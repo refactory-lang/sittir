@@ -941,7 +941,7 @@ The judge of a narrowing the derivation cannot see: the authored rule still deri
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::needsSentinelWithin`
 
-Whether any part of a rule needs a sentinel (`dsl/primitives/role.ts::needsSentinel`), which is what lets a narrowing witness be judged by its text.
+Whether any part of a kind's rule needs a sentinel (`dsl/primitives/role.ts::needsSentinel`), which is what lets a narrowing witness be judged by its text. The rules its derivation expands (`Derivation::expands`) count as its parts: a witness names a visible kind, and a parameter's modifiers stand in a hidden rule of it.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::judgesWitnessText`
 

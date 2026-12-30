@@ -213,7 +213,9 @@ export class GrammarView {
 		let ids = this.literalIdsCache.get(text);
 		if (ids === undefined) {
 			const { tables } = this;
-			const candidates = (tables.idsByName.get(text) ?? []).filter((id) => tables.named[id] === 0);
+			const spelled = (tables.idsByName.get(text) ?? []).filter((id) => tables.named[id] === 0);
+			const literal = spelled.filter((id) => this.tokenRules.get(id)?.type !== 'SYMBOL');
+			const candidates = literal.length > 0 ? literal : spelled;
 			const moving = candidates.filter((id) => tables.moves[id] === 1);
 			ids = moving.length > 0 ? moving : candidates.slice(0, 1);
 			this.literalIdsCache.set(text, ids);
@@ -231,6 +233,10 @@ export class GrammarView {
 			this.namedIdsCache.set(name, ids);
 		}
 		return ids;
+	}
+
+	tokenIdsOf(name: string): readonly number[] {
+		return [...new Set([...this.namedIds(name), ...(this.tokenIdsByRule.get(name) ?? []).filter((id) => this.tables.moves[id] === 1)])];
 	}
 
 	isLexical(name: string): boolean {

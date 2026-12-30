@@ -1,4 +1,4 @@
-import { needsSentinel, zeroWidthNamesOf } from './primitives/role.ts';
+import { besideSentinels, needsSentinel, zeroWidthNamesOf } from './primitives/role.ts';
 import { layerRecordOf } from './layer-record.ts';
 import {
 	withContent,
@@ -2032,7 +2032,9 @@ function applyClauseHoist(
 	if (seqBody !== undefined) {
 		const recursedSeqBody = applyClauseHoist(parentKind, seqBody, ctx, counter, ambientPrecs, enclosingFieldName);
 
-		if (matchesEmpty(recursedSeqBody)) {
+		if (!isSeqType(unwrapPrec(besideSentinels(recursedSeqBody, ctx.sentinels)).type)) {
+			return recursedSeqBody === seqBody ? rule : withOptionalContent(rule, recursedSeqBody);
+		} else if (matchesEmpty(recursedSeqBody)) {
 			counter.opt += 1;
 			if (recursedSeqBody === seqBody) return rule;
 			return withOptionalContent(rule, recursedSeqBody);
@@ -2123,7 +2125,7 @@ function applyClauseHoist(
 
 	if (isChoiceType(rule.type)) {
 		let choiceRule = rule;
-		const permutationChoice = isPermutationChoice(rule, rulesBag, ctx.kwRules, ctx.wordMatcher);
+		const permutationChoice = isPermutationChoice(besideSentinels(rule, ctx.sentinels), rulesBag, ctx.kwRules, ctx.wordMatcher);
 		const selfFold = selfReferentialFoldOf(parentKind, rule) !== undefined;
 		if (permutationChoice) {
 			choiceRule = ctx.shapes.noted('permutation-arm-keyword', parentKind, rule, promotePermutationArmKeywords(rule, ctx));

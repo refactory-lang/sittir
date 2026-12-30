@@ -305,7 +305,7 @@ export interface KindMembers {
 		| TSKindId.NumberBigintBinary
 		| TSKindId.NumberBigintOctal
 		| TSKindId.NumberBigintDecimal;
-	[464]:
+	[468]:
 		| TSKindId.DebuggerStatement
 		| TSKindId.ExpressionStatement
 		| TSKindId.FunctionDeclaration
@@ -336,7 +336,7 @@ export interface KindMembers {
 		| TSKindId.ThrowStatement
 		| TSKindId.EmptyStatement
 		| TSKindId.LabeledStatement;
-	[465]:
+	[469]:
 		| TSKindId.FunctionDeclaration
 		| TSKindId.GeneratorFunctionDeclaration
 		| TSKindId.ClassDeclaration
@@ -350,7 +350,7 @@ export interface KindMembers {
 		| TSKindId.EnumDeclaration
 		| TSKindId.InterfaceDeclaration
 		| TSKindId.AmbientDeclaration;
-	[466]:
+	[470]:
 		| TSKindId.FunctionDeclaration
 		| TSKindId.GeneratorFunctionDeclaration
 		| TSKindId.ClassDeclaration
@@ -366,7 +366,7 @@ export interface KindMembers {
 		| TSKindId.ImportAliasEntityName
 		| TSKindId.ImportAliasExternalModuleReference
 		| TSKindId.AmbientDeclaration;
-	[467]:
+	[471]:
 		| TSKindId.FunctionDeclaration
 		| TSKindId.GeneratorFunctionDeclaration
 		| TSKindId.ClassDeclaration
@@ -381,14 +381,15 @@ export interface KindMembers {
 		| TSKindId.InterfaceDeclaration
 		| TSKindId.ImportAliasEntityName
 		| TSKindId.ImportAliasExternalModuleReference;
-	[468]:
+	[473]:
+		| TSKindId.InterfaceDeclaration
 		| TSKindId.FunctionDeclaration
 		| TSKindId.GeneratorFunctionDeclaration
 		| TSKindId.ClassDeclaration
 		| TSKindId.FunctionSignature
 		| TSKindId.AbstractClassDeclaration
-		| TSKindId.InterfaceDeclaration;
-	[469]:
+		| 472;
+	[474]:
 		| TSKindId.DebuggerStatement
 		| TSKindId.ExpressionStatement
 		| TSKindId.FunctionDeclaration
@@ -413,7 +414,7 @@ export interface KindMembers {
 		| TSKindId.ThrowStatement
 		| TSKindId.EmptyStatement
 		| TSKindId.LabeledStatement;
-	[470]:
+	[475]:
 		| TSKindId.DebuggerStatement
 		| TSKindId.ExpressionStatement
 		| TSKindId.FunctionDeclaration
@@ -437,7 +438,7 @@ export interface KindMembers {
 		| TSKindId.ReturnStatement
 		| TSKindId.ThrowStatement
 		| TSKindId.LabeledStatement;
-	[471]:
+	[476]:
 		| TSKindId.FunctionDeclaration
 		| TSKindId.GeneratorFunctionDeclaration
 		| TSKindId.ClassDeclaration
@@ -445,7 +446,7 @@ export interface KindMembers {
 		| TSKindId.FunctionSignature
 		| TSKindId.AbstractClassDeclaration
 		| TSKindId.EnumDeclaration;
-	[472]:
+	[477]:
 		| TSKindId.DebuggerStatement
 		| TSKindId.ExpressionStatement
 		| TSKindId.StatementBlock
@@ -6848,91 +6849,91 @@ export interface IsGuards {
 }
 
 function _holds_exportStatement(kind: number): boolean {
-	return kind === 432 || (kind >= 501 && kind <= 508);
+	return kind === 436 || (kind >= 506 && kind <= 513);
 }
 
 function _holds_declaration(kind: number): boolean {
-	return kind < 312
-		? kind < 251
-			? (kind >= 209 && kind <= 211) || kind === 248
-			: kind === 251 || kind === 253 || kind === 304
-		: kind < 321
-			? (kind >= 312 && kind <= 315) || kind === 319
-			: kind === 321 || kind === 324 || kind === 491 || kind === 492;
+	return kind < 316
+		? kind < 255
+			? (kind >= 213 && kind <= 215) || kind === 252
+			: kind === 255 || kind === 257 || kind === 308
+		: kind < 325
+			? (kind >= 316 && kind <= 319) || kind === 323
+			: kind === 325 || kind === 328 || kind === 496 || kind === 497;
 }
 
 function _holds_statement(kind: number): boolean {
-	return kind < 304
-		? kind < 220
-			? kind < 213
-				? kind === 200 || (kind >= 208 && kind <= 211)
-				: kind === 213 || (kind >= 215 && kind <= 218)
-			: kind < 251
-				? (kind >= 220 && kind <= 230) || kind === 248
-				: kind === 251 || kind === 253
-		: kind < 324
-			? kind < 319
-				? kind === 304 || (kind >= 312 && kind <= 315)
-				: kind === 319 || kind === 321
-			: kind < 491
-				? kind === 324 || kind === 432
-				: kind === 491 || kind === 492 || (kind >= 501 && kind <= 508);
+	return kind < 308
+		? kind < 224
+			? kind < 217
+				? kind === 204 || (kind >= 212 && kind <= 215)
+				: kind === 217 || (kind >= 219 && kind <= 222)
+			: kind < 255
+				? (kind >= 224 && kind <= 234) || kind === 252
+				: kind === 255 || kind === 257
+		: kind < 328
+			? kind < 323
+				? kind === 308 || (kind >= 316 && kind <= 319)
+				: kind === 323 || kind === 325
+			: kind < 496
+				? kind === 328 || kind === 436
+				: kind === 496 || kind === 497 || (kind >= 506 && kind <= 513);
 }
 
 function _holds_variableDeclarator(kind: number): boolean {
-	return kind === 443 || kind === 444;
+	return kind === 447 || kind === 448;
 }
 
 function _holds_expression(kind: number): boolean {
-	return kind < 264
-		? kind < 244
+	return kind < 268
+		? kind < 248
 			? kind < 134
 				? kind === 1 || kind === 117
-				: (kind >= 134 && kind <= 145) || kind === 236 || kind === 239 || kind === 240
-			: kind < 252
-				? kind === 244 || kind === 247 || kind === 250
-				: kind === 252 || kind === 254 || (kind >= 259 && kind <= 262)
-		: kind < 281
-			? kind < 272
-				? kind === 264 || kind === 266 || kind === 270
-				: kind === 272 || kind === 276 || kind === 278
-			: kind < 422
-				? (kind >= 281 && kind <= 285) || kind === 301 || (kind >= 305 && kind <= 308)
-				: kind === 422 || kind === 423 || (kind >= 433 && kind <= 439) || kind === 445 || kind === 446;
+				: (kind >= 134 && kind <= 145) || kind === 240 || kind === 243 || kind === 244
+			: kind < 256
+				? kind === 248 || kind === 251 || kind === 254
+				: kind === 256 || kind === 258 || (kind >= 263 && kind <= 266)
+		: kind < 285
+			? kind < 276
+				? kind === 268 || kind === 270 || kind === 274
+				: kind === 276 || kind === 280 || kind === 282
+			: kind < 426
+				? (kind >= 285 && kind <= 289) || kind === 305 || (kind >= 309 && kind <= 312)
+				: kind === 426 || kind === 427 || (kind >= 437 && kind <= 443) || kind === 449 || kind === 450;
 }
 
 function _holds_primaryExpression(kind: number): boolean {
-	return kind < 252
-		? kind < 240
+	return kind < 256
+		? kind < 244
 			? kind < 134
 				? kind === 1 || kind === 117
-				: (kind >= 134 && kind <= 145) || kind === 236
-			: kind < 247
-				? kind === 240 || kind === 244
-				: kind === 247 || kind === 250
-		: kind < 281
-			? kind < 276
-				? kind === 252 || kind === 261 || kind === 262
-				: kind === 276 || kind === 278
-			: kind < 433
-				? (kind >= 281 && kind <= 285) || kind === 301
-				: (kind >= 433 && kind <= 437) || kind === 445 || kind === 446;
+				: (kind >= 134 && kind <= 145) || kind === 240
+			: kind < 251
+				? kind === 244 || kind === 248
+				: kind === 251 || kind === 254
+		: kind < 285
+			? kind < 280
+				? kind === 256 || kind === 265 || kind === 266
+				: kind === 280 || kind === 282
+			: kind < 437
+				? (kind >= 285 && kind <= 289) || kind === 305
+				: (kind >= 437 && kind <= 441) || kind === 449 || kind === 450;
 }
 
 function _holds_callExpression(kind: number): boolean {
-	return kind >= 433 && kind <= 435;
+	return kind >= 437 && kind <= 439;
 }
 
 function _holds_binaryExpression(kind: number): boolean {
-	return kind === 422 || kind === 423;
+	return kind === 426 || kind === 427;
 }
 
 function _holds_updateExpression(kind: number): boolean {
-	return kind === 438 || kind === 439;
+	return kind === 442 || kind === 443;
 }
 
 function _holds_string(kind: number): boolean {
-	return kind === 436 || kind === 437;
+	return kind === 440 || kind === 441;
 }
 
 function _holds_comment(kind: number): boolean {
@@ -6944,183 +6945,187 @@ function _holds_number(kind: number): boolean {
 }
 
 function _holds_metaProperty(kind: number): boolean {
-	return kind === 445 || kind === 446;
+	return kind === 449 || kind === 450;
 }
 
 function _holds_pattern(kind: number): boolean {
-	return kind === 263 || kind === 293;
+	return kind === 267 || kind === 297;
 }
 
 function _holds_methodDefinition(kind: number): boolean {
-	return kind >= 484 && kind <= 486;
+	return kind >= 489 && kind <= 491;
 }
 
 function _holds_publicFieldDefinition(kind: number): boolean {
-	return kind >= 496 && kind <= 498;
+	return kind >= 501 && kind <= 503;
 }
 
 function _holds_methodSignature(kind: number): boolean {
-	return kind >= 487 && kind <= 489;
+	return kind >= 492 && kind <= 494;
 }
 
 function _holds_abstractMethodSignature(kind: number): boolean {
-	return kind >= 493 && kind <= 495;
+	return kind >= 498 && kind <= 500;
 }
 
 function _holds_importAlias(kind: number): boolean {
-	return kind === 491 || kind === 492;
+	return kind === 496 || kind === 497;
 }
 
 function _holds_type(kind: number): boolean {
-	return kind < 351
+	return kind < 355
 		? kind < 72
 			? kind < 39
 				? kind === 1 || kind === 12
 				: kind === 39 || (kind >= 58 && kind <= 63)
-			: kind < 246
+			: kind < 250
 				? kind === 72 || (kind >= 126 && kind <= 128)
-				: kind === 246 || kind === 339 || (kind >= 342 && kind <= 345)
-		: kind < 402
-			? kind < 359
-				? (kind >= 351 && kind <= 354) || kind === 356
-				: kind === 359 || (kind >= 368 && kind <= 370) || kind === 373
-			: kind < 453
-				? kind === 402 || kind === 407
-				: kind === 453 || kind === 455 || kind === 552;
+				: kind === 250 || kind === 343 || (kind >= 346 && kind <= 349)
+		: kind < 406
+			? kind < 363
+				? (kind >= 355 && kind <= 358) || kind === 360
+				: kind === 363 || (kind >= 372 && kind <= 374) || kind === 377
+			: kind < 457
+				? kind === 406 || kind === 411
+				: kind === 457 || kind === 459 || kind === 557;
 }
 
 function _holds_primaryType(kind: number): boolean {
-	return kind < 345
+	return kind < 349
 		? kind < 72
 			? kind < 39
 				? kind === 1 || kind === 12
 				: kind === 39 || (kind >= 58 && kind <= 63)
-			: kind < 246
+			: kind < 250
 				? kind === 72 || (kind >= 126 && kind <= 128)
-				: kind === 246 || kind === 342
-		: kind < 368
-			? kind < 356
-				? kind === 345 || (kind >= 351 && kind <= 354)
-				: kind === 356 || kind === 359
-			: kind < 407
-				? kind === 368 || kind === 369 || kind === 402
-				: kind === 407 || kind === 552;
+				: kind === 250 || kind === 346
+		: kind < 372
+			? kind < 360
+				? kind === 349 || (kind >= 355 && kind <= 358)
+				: kind === 360 || kind === 363
+			: kind < 411
+				? kind === 372 || kind === 373 || kind === 406
+				: kind === 411 || kind === 557;
 }
 
 function _holds_unionType(kind: number): boolean {
-	return kind === 453;
+	return kind === 457;
 }
 
 function _holds_intersectionType(kind: number): boolean {
-	return kind === 455;
+	return kind === 459;
 }
 
 function _holds_classBodyMember(kind: number): boolean {
-	return kind === 291 || kind === 408 || kind === 409 || (kind >= 425 && kind <= 428);
+	return kind === 295 || kind === 412 || kind === 413 || (kind >= 429 && kind <= 432);
 }
 
 function _holds_enumBodyElement(kind: number): boolean {
-	return kind === 323 || kind === 378;
+	return kind === 327 || kind === 382;
 }
 
 function _holds_forInitializer(kind: number): boolean {
-	return kind >= 450 && kind <= 452;
+	return kind >= 454 && kind <= 456;
 }
 
 function _holds_exportDeclaration(kind: number): boolean {
-	return kind >= 501 && kind <= 504;
+	return kind >= 506 && kind <= 509;
 }
 
 function _holds_exportAssignment(kind: number): boolean {
-	return kind === 505 || kind === 506;
+	return kind === 510 || kind === 511;
 }
 
 function _holds_exportedDeclaration(kind: number): boolean {
-	return kind === 507 || kind === 508;
+	return kind === 512 || kind === 513;
 }
 
 function _holds_forDeclaration(kind: number): boolean {
-	return kind >= 447 && kind <= 449;
+	return kind >= 451 && kind <= 453;
 }
 
 function _holds_numberBigint(kind: number): boolean {
 	return kind >= 142 && kind <= 145;
 }
 
-function _holds_464(kind: number): boolean {
-	return kind < 253
-		? kind < 220
-			? (kind >= 208 && kind <= 210) || kind === 213 || (kind >= 215 && kind <= 218)
-			: (kind >= 220 && kind <= 230) || kind === 248 || kind === 251
-		: kind < 319
-			? kind === 253 || kind === 304 || (kind >= 312 && kind <= 315)
-			: kind === 319 || kind === 321 || kind === 324;
-}
-
-function _holds_465(kind: number): boolean {
-	return kind < 304
-		? kind < 251
-			? kind === 209 || kind === 210 || kind === 248
-			: kind === 251 || kind === 253
-		: kind < 319
-			? kind === 304 || (kind >= 312 && kind <= 315)
-			: kind === 319 || kind === 321 || kind === 324;
-}
-
-function _holds_466(kind: number): boolean {
-	return kind < 312
-		? kind < 251
-			? kind === 209 || kind === 210 || kind === 248
-			: kind === 251 || kind === 253 || kind === 304
-		: kind < 321
-			? (kind >= 312 && kind <= 315) || kind === 319
-			: kind === 321 || kind === 324 || kind === 491 || kind === 492;
-}
-
-function _holds_467(kind: number): boolean {
-	return kind < 313
-		? kind < 251
-			? kind === 209 || kind === 210 || kind === 248
-			: kind === 251 || kind === 253 || kind === 304
-		: kind < 321
-			? (kind >= 313 && kind <= 315) || kind === 319
-			: kind === 321 || kind === 324 || kind === 491 || kind === 492;
-}
-
 function _holds_468(kind: number): boolean {
-	return kind < 304 ? kind === 248 || kind === 251 || kind === 253 : kind === 304 || kind === 313 || kind === 319;
+	return kind < 257
+		? kind < 224
+			? (kind >= 212 && kind <= 214) || kind === 217 || (kind >= 219 && kind <= 222)
+			: (kind >= 224 && kind <= 234) || kind === 252 || kind === 255
+		: kind < 323
+			? kind === 257 || kind === 308 || (kind >= 316 && kind <= 319)
+			: kind === 323 || kind === 325 || kind === 328;
 }
 
 function _holds_469(kind: number): boolean {
-	return kind < 251
-		? kind < 215
-			? kind === 208 || kind === 209 || kind === 213
-			: (kind >= 215 && kind <= 218) || (kind >= 220 && kind <= 230) || kind === 248
-		: kind < 304
-			? kind === 251 || kind === 253
-			: kind === 304 || kind === 313 || kind === 321;
+	return kind < 308
+		? kind < 255
+			? kind === 213 || kind === 214 || kind === 252
+			: kind === 255 || kind === 257
+		: kind < 323
+			? kind === 308 || (kind >= 316 && kind <= 319)
+			: kind === 323 || kind === 325 || kind === 328;
 }
 
 function _holds_470(kind: number): boolean {
-	return kind < 248
-		? kind < 215
-			? kind === 208 || kind === 209 || kind === 213
-			: (kind >= 215 && kind <= 218) || (kind >= 220 && kind <= 228) || kind === 230
-		: kind < 304
-			? kind === 248 || kind === 251 || kind === 253
-			: kind === 304 || kind === 313 || kind === 321;
+	return kind < 316
+		? kind < 255
+			? kind === 213 || kind === 214 || kind === 252
+			: kind === 255 || kind === 257 || kind === 308
+		: kind < 325
+			? (kind >= 316 && kind <= 319) || kind === 323
+			: kind === 325 || kind === 328 || kind === 496 || kind === 497;
 }
 
 function _holds_471(kind: number): boolean {
-	return kind < 253
-		? kind === 209 || kind === 248 || kind === 251
-		: kind < 313
-			? kind === 253 || kind === 304
-			: kind === 313 || kind === 321;
+	return kind < 317
+		? kind < 255
+			? kind === 213 || kind === 214 || kind === 252
+			: kind === 255 || kind === 257 || kind === 308
+		: kind < 325
+			? (kind >= 317 && kind <= 319) || kind === 323
+			: kind === 325 || kind === 328 || kind === 496 || kind === 497;
 }
 
-function _holds_472(kind: number): boolean {
-	return kind < 215 ? kind === 208 || kind === 213 : (kind >= 215 && kind <= 218) || (kind >= 220 && kind <= 230);
+function _holds_473(kind: number): boolean {
+	return kind < 308
+		? kind === 252 || kind === 255 || kind === 257
+		: kind < 323
+			? kind === 308 || kind === 317
+			: kind === 323 || kind === 472;
+}
+
+function _holds_474(kind: number): boolean {
+	return kind < 255
+		? kind < 219
+			? kind === 212 || kind === 213 || kind === 217
+			: (kind >= 219 && kind <= 222) || (kind >= 224 && kind <= 234) || kind === 252
+		: kind < 308
+			? kind === 255 || kind === 257
+			: kind === 308 || kind === 317 || kind === 325;
+}
+
+function _holds_475(kind: number): boolean {
+	return kind < 252
+		? kind < 219
+			? kind === 212 || kind === 213 || kind === 217
+			: (kind >= 219 && kind <= 222) || (kind >= 224 && kind <= 232) || kind === 234
+		: kind < 308
+			? kind === 252 || kind === 255 || kind === 257
+			: kind === 308 || kind === 317 || kind === 325;
+}
+
+function _holds_476(kind: number): boolean {
+	return kind < 257
+		? kind === 213 || kind === 252 || kind === 255
+		: kind < 317
+			? kind === 257 || kind === 308
+			: kind === 317 || kind === 325;
+}
+
+function _holds_477(kind: number): boolean {
+	return kind < 219 ? kind === 212 || kind === 217 : (kind >= 219 && kind <= 222) || (kind >= 224 && kind <= 234);
 }
 
 function _holds_layout(kind: number): boolean {
@@ -7198,14 +7203,6 @@ export function isMember(kind: number, type: number): boolean {
 			return _holds_forDeclaration(type);
 		case TSKindId.NumberBigint:
 			return _holds_numberBigint(type);
-		case 464:
-			return _holds_464(type);
-		case 465:
-			return _holds_465(type);
-		case 466:
-			return _holds_466(type);
-		case 467:
-			return _holds_467(type);
 		case 468:
 			return _holds_468(type);
 		case 469:
@@ -7214,8 +7211,16 @@ export function isMember(kind: number, type: number): boolean {
 			return _holds_470(type);
 		case 471:
 			return _holds_471(type);
-		case 472:
-			return _holds_472(type);
+		case 473:
+			return _holds_473(type);
+		case 474:
+			return _holds_474(type);
+		case 475:
+			return _holds_475(type);
+		case 476:
+			return _holds_476(type);
+		case 477:
+			return _holds_477(type);
 		case TSKindId.AccessibilityModifier:
 			return _holds_accessibilityModifier(type);
 		case TSKindId.PredefinedType:
@@ -7228,108 +7233,108 @@ export function isMember(kind: number, type: number): boolean {
 export function membersOf(kind: number): readonly number[] {
 	switch (kind) {
 		case TSKindId.ExportStatement:
-			return [501, 502, 503, 504, 505, 506, 507, 508, 432];
+			return [506, 507, 508, 509, 510, 511, 512, 513, 436];
 		case TSKindId.Declaration:
-			return [251, 253, 248, 210, 209, 211, 304, 313, 314, 315, 324, 321, 319, 491, 492, 312];
+			return [255, 257, 252, 214, 213, 215, 308, 317, 318, 319, 328, 325, 323, 496, 497, 316];
 		case TSKindId.Statement:
 			return [
-				501, 502, 503, 504, 505, 506, 507, 508, 432, 200, 226, 208, 251, 253, 248, 210, 209, 211, 304, 313, 314, 315,
-				324, 321, 319, 491, 492, 312, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 227, 228, 229, 230
+				506, 507, 508, 509, 510, 511, 512, 513, 436, 204, 230, 212, 255, 257, 252, 214, 213, 215, 308, 317, 318, 319,
+				328, 325, 323, 496, 497, 316, 217, 219, 220, 221, 222, 224, 225, 226, 227, 228, 229, 231, 232, 233, 234
 			];
 		case TSKindId.VariableDeclarator:
-			return [443, 444];
+			return [447, 448];
 		case TSKindId.Expression:
 			return [
-				306, 307, 308, 305, 262, 261, 236, 117, 1, 281, 282, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145,
-				436, 437, 276, 278, 283, 284, 285, 240, 244, 250, 252, 247, 445, 446, 433, 434, 435, 301, 264, 266, 260, 272,
-				423, 422, 270, 438, 439, 259, 239, 254
+				310, 311, 312, 309, 266, 265, 240, 117, 1, 285, 286, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145,
+				440, 441, 280, 282, 287, 288, 289, 244, 248, 254, 256, 251, 449, 450, 437, 438, 439, 305, 268, 270, 264, 276,
+				427, 426, 274, 442, 443, 263, 243, 258
 			];
 		case TSKindId.PrimaryExpression:
 			return [
-				262, 261, 236, 117, 1, 281, 282, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 436, 437, 276, 278,
-				283, 284, 285, 240, 244, 250, 252, 247, 445, 446, 433, 434, 435, 301
+				266, 265, 240, 117, 1, 285, 286, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 440, 441, 280, 282,
+				287, 288, 289, 244, 248, 254, 256, 251, 449, 450, 437, 438, 439, 305
 			];
 		case TSKindId.CallExpression:
-			return [433, 434, 435];
+			return [437, 438, 439];
 		case TSKindId.BinaryExpression:
-			return [423, 422];
+			return [427, 426];
 		case TSKindId.UpdateExpression:
-			return [438, 439];
+			return [442, 443];
 		case TSKindId.String:
-			return [436, 437];
+			return [440, 441];
 		case TSKindId.Number:
 			return [134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145];
 		case TSKindId.MetaProperty:
-			return [445, 446];
+			return [449, 450];
 		case TSKindId.Pattern:
-			return [263, 293];
+			return [267, 297];
 		case TSKindId.MethodDefinition:
-			return [484, 485, 486];
+			return [489, 490, 491];
 		case TSKindId.PublicFieldDefinition:
-			return [496, 497, 498];
+			return [501, 502, 503];
 		case TSKindId.MethodSignature:
-			return [487, 488, 489];
+			return [492, 493, 494];
 		case TSKindId.AbstractMethodSignature:
-			return [493, 494, 495];
+			return [498, 499, 500];
 		case TSKindId.ImportAlias:
-			return [491, 492];
+			return [496, 497];
 		case TSKindId.Type:
 			return [
-				453, 455, 246, 552, 356, 58, 59, 60, 61, 62, 126, 39, 127, 128, 63, 72, 1, 345, 359, 368, 369, 351, 352, 354,
-				353, 342, 12, 407, 402, 370, 343, 344, 373, 339
+				457, 459, 250, 557, 360, 58, 59, 60, 61, 62, 126, 39, 127, 128, 63, 72, 1, 349, 363, 372, 373, 355, 356, 358,
+				357, 346, 12, 411, 406, 374, 347, 348, 377, 343
 			];
 		case TSKindId.PrimaryType:
 			return [
-				246, 552, 356, 58, 59, 60, 61, 62, 126, 39, 127, 128, 63, 72, 1, 345, 359, 368, 369, 351, 352, 354, 353, 342,
-				12, 407, 402
+				250, 557, 360, 58, 59, 60, 61, 62, 126, 39, 127, 128, 63, 72, 1, 349, 363, 372, 373, 355, 356, 358, 357, 346,
+				12, 411, 406
 			];
 		case TSKindId.UnionType:
-			return [453];
+			return [457];
 		case TSKindId.IntersectionType:
-			return [455];
+			return [459];
 		case TSKindId.ClassBodyMember:
-			return [426, 427, 291, 408, 409, 428, 425];
+			return [430, 431, 295, 412, 413, 432, 429];
 		case TSKindId.EnumBodyElement:
-			return [378, 323];
+			return [382, 327];
 		case TSKindId.ForInitializer:
-			return [450, 451, 452];
+			return [454, 455, 456];
 		case TSKindId.ExportDeclaration:
-			return [501, 502, 503, 504];
+			return [506, 507, 508, 509];
 		case TSKindId.ExportAssignment:
-			return [505, 506];
+			return [510, 511];
 		case TSKindId.ExportedDeclaration:
-			return [507, 508];
+			return [512, 513];
 		case TSKindId.ForDeclaration:
-			return [447, 448, 449];
+			return [451, 452, 453];
 		case TSKindId.NumberBigint:
 			return [142, 143, 144, 145];
-		case 464:
-			return [
-				226, 208, 251, 253, 248, 210, 209, 304, 313, 314, 315, 324, 321, 319, 312, 213, 215, 216, 217, 218, 220, 221,
-				222, 223, 224, 225, 227, 228, 229, 230
-			];
-		case 465:
-			return [251, 253, 248, 210, 209, 304, 313, 314, 315, 324, 321, 319, 312];
-		case 466:
-			return [251, 253, 248, 210, 209, 304, 313, 314, 315, 324, 321, 319, 491, 492, 312];
-		case 467:
-			return [251, 253, 248, 210, 209, 304, 313, 314, 315, 324, 321, 319, 491, 492];
 		case 468:
-			return [251, 253, 248, 304, 313, 319];
+			return [
+				230, 212, 255, 257, 252, 214, 213, 308, 317, 318, 319, 328, 325, 323, 316, 217, 219, 220, 221, 222, 224, 225,
+				226, 227, 228, 229, 231, 232, 233, 234
+			];
 		case 469:
-			return [
-				226, 208, 251, 253, 248, 209, 304, 313, 321, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 227, 228,
-				229, 230
-			];
+			return [255, 257, 252, 214, 213, 308, 317, 318, 319, 328, 325, 323, 316];
 		case 470:
-			return [
-				226, 208, 251, 253, 248, 209, 304, 313, 321, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 227, 228,
-				230
-			];
+			return [255, 257, 252, 214, 213, 308, 317, 318, 319, 328, 325, 323, 496, 497, 316];
 		case 471:
-			return [251, 253, 248, 209, 304, 313, 321];
-		case 472:
-			return [226, 208, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 227, 228, 229, 230];
+			return [255, 257, 252, 214, 213, 308, 317, 318, 319, 328, 325, 323, 496, 497];
+		case 473:
+			return [323, 255, 257, 252, 308, 317, 472];
+		case 474:
+			return [
+				230, 212, 255, 257, 252, 213, 308, 317, 325, 217, 219, 220, 221, 222, 224, 225, 226, 227, 228, 229, 231, 232,
+				233, 234
+			];
+		case 475:
+			return [
+				230, 212, 255, 257, 252, 213, 308, 317, 325, 217, 219, 220, 221, 222, 224, 225, 226, 227, 228, 229, 231, 232,
+				234
+			];
+		case 476:
+			return [255, 257, 252, 213, 308, 317, 325];
+		case 477:
+			return [230, 212, 217, 219, 220, 221, 222, 224, 225, 226, 227, 228, 229, 231, 232, 233, 234];
 		case TSKindId.AccessibilityModifier:
 			return [52, 53, 54];
 		case TSKindId.PredefinedType:

@@ -270,12 +270,7 @@
 						},
 						{
 							"kind": "slot",
-							"name": "optional",
-							"join": {
-								"previous": false,
-								"next": true,
-								"ends": "?"
-							}
+							"name": "optional"
 						},
 						{
 							"kind": "seam",
@@ -5884,12 +5879,7 @@
 						},
 						{
 							"kind": "slot",
-							"name": "optional",
-							"join": {
-								"previous": false,
-								"next": true,
-								"ends": "?"
-							}
+							"name": "optional"
 						},
 						{
 							"kind": "seam",
@@ -6296,12 +6286,7 @@
 						},
 						{
 							"kind": "slot",
-							"name": "optional",
-							"join": {
-								"previous": false,
-								"next": true,
-								"ends": "?"
-							}
+							"name": "optional"
 						},
 						{
 							"kind": "seam",
@@ -7303,11 +7288,7 @@
 		},
 		{
 			"kind": "text",
-			"text": "?",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"text": "?"
 		},
 		{
 			"kind": "seam",
@@ -7418,11 +7399,7 @@
 		},
 		{
 			"kind": "text",
-			"text": "?",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"text": "?"
 		},
 		{
 			"kind": "seam",
@@ -7729,12 +7706,7 @@
 						},
 						{
 							"kind": "slot",
-							"name": "optional",
-							"join": {
-								"previous": false,
-								"next": true,
-								"ends": "?"
-							}
+							"name": "optional"
 						},
 						{
 							"kind": "seam",

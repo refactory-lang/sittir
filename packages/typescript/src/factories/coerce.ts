@@ -6816,7 +6816,7 @@ function _tagged29(
 			return coerceToSubscriptExpression(v as never);
 		case TSKindId.LhsExpression:
 			return coerceToLhsExpression(v as never);
-		case 551:
+		case 556:
 			return coerceToLhsExpression(v as never);
 		case TSKindId.RestPattern:
 			return coerceToRestPattern(v as never);
@@ -11740,12 +11740,10 @@ export function coerceToInternalModule(input: T.InternalModule.Loose): ReturnTyp
 }
 
 export function coerceToInterfaceDeclaration<const I extends T.InterfaceDeclaration.Loose>(
-	input: RefusingInput<I, T.InterfaceDeclaration.Loose>
-): ReturnType<typeof F.buildInterfaceDeclaration>;
+	input: I & RefuseUndeclared<I, T.InterfaceDeclaration.Loose>
+): FoldBuilt<I, TSKindId.InterfaceDeclaration, T.FoldFacts>;
 
-export function coerceToInterfaceDeclaration(
-	input: T.InterfaceDeclaration.Loose
-): ReturnType<typeof F.buildInterfaceDeclaration> {
+export function coerceToInterfaceDeclaration(input: T.InterfaceDeclaration.Loose): T.InterfaceDeclaration.Bound {
 	if (!_isLooseConfig<T.InterfaceDeclaration.LooseConfig>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.InterfaceDeclaration, input);
 		return input as unknown as ReturnType<typeof F.buildInterfaceDeclaration>;

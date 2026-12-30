@@ -571,6 +571,14 @@ The externals of a layer with a zero-width role (`isZeroWidthRole`). Enrich, lin
 
 Whether no parse can reach this content, because it needs a token the scanner never emits. By structure: a symbol needs one when it is a sentinel, a sequence when one member does, a choice when every arm does; an optional or repeat never does; any other wrapper does what its content does. Enrich leaves such content as written, link drops it whole, and the walk that finds the join seams passes by a choice's arm that needs one beside other content, so all three read this one answer.
 
+### `packages/codegen/src/dsl/primitives/role.ts::holdsOnlySentinels`
+
+Whether a sequence's member is nothing but a sentinel, bare or optional: a mark for the scanner that adds no content.
+
+### `packages/codegen/src/dsl/primitives/role.ts::besideSentinels`
+
+A rule as it reads without its sentinels: a sequence leaves out the members that are nothing but one (`holdsOnlySentinels`), and a sequence left with one member is that member. Enrich judges an optional group and a choice of permutations in this form, so a word marked with an optional sentinel is still one word and is not lifted into a group of its own. The rule itself keeps its marks, which the parser needs. Link drops them later in its own way (`withoutReferences`). A rule without a sentinel comes back as the same object.
+
 ### `packages/codegen/src/dsl/primitives/arm.ts::arm`
 
 The `arm` namespace exists so the placeholder can be spelled `default`, which

@@ -1,9 +1,9 @@
 {
 	"parser": {
-		"source": "616aba4838fbe4c450cca1dcc8938417a1ae2acc317f05c973b63fa6f8441d6a",
-		"wasm": "188876c889c2253ccb96a80c0bcd2c38f83da68bab4463188f18d14f671c0871"
+		"source": "568f0ab1b1d8dce57b12c80e4569b8cb9537873fadfd348d38203b2aff3d2e67",
+		"wasm": "69a8aac6feb95d2df07797af4c4a3c5c88798bbf3a710756cf6b4071796fccb5"
 	},
-	"inputs": "d99b47e48f7ee26bb4396d3126acc541b859f8092718eefd9abe4d2f4d83f86a",
+	"inputs": "88212a329d7f641215065405014cdfb0a8ae4ba57bdc5a2b633e6f340c9fd55f",
 	"seams": [
 		{"seam":"_expressions:members.0","next":"proven","ends":"+-"},
 		{"seam":"_expressions:members.1","next":"proven","ends":"+-"},
@@ -12,7 +12,6 @@
 		{"seam":"_extends_clause_single:members.1/members.0","next":"proven","ends":"<"},
 		{"seam":"_for_header:members.3","next":"proven","ends":"+-"},
 		{"seam":"_initializer:members.1","next":"proven","ends":"+-"},
-		{"seam":"_kw_optional:root","next":"proven","ends":"?"},
 		{"seam":"_pair_import_attribute_elements:members.2","next":"proven","ends":"+-"},
 		{"seam":"_parameter_name:members.4","next":"proven","ends":"/"},
 		{"seam":"_parameter_name_without_receiver:members.4","next":"proven","ends":"/"},
@@ -101,6 +100,7 @@
 		{"seam":"for_statement:members.4/members.0","next":"proven","ends":"+-"},
 		{"seam":"for_statement:members.6","next":"proven","ends":"+-"},
 		{"seam":"generic_type:members.1","next":"proven","ends":"<"},
+		{"seam":"generic_type:members.1/members.1","next":"proven","ends":"<"},
 		{"seam":"if_statement:members.2","next":"proven","ends":"+-"},
 		{"seam":"import_type:members.6","next":"proven","ends":"<"},
 		{"seam":"import_type:members.6/members.0","next":"proven","ends":"<"},
@@ -109,8 +109,6 @@
 		{"seam":"labeled_statement:members.2","next":"proven","ends":"+-"},
 		{"seam":"member_expression:members.1","previous":"proven"},
 		{"seam":"member_expression:members.1/members.0","previous":"proven"},
-		{"seam":"method_definition_plain:members.7","next":"unproven","ends":"?"},
-		{"seam":"method_definition_plain:members.7/members.0","next":"unproven","ends":"?"},
 		{"seam":"method_definition_plain:members.8","next":"proven","ends":"<"},
 		{"seam":"module_block:members.1","next":"proven","ends":"+-"},
 		{"seam":"module_block:members.1/content","next":"proven","ends":"!+-/<"},
@@ -119,8 +117,6 @@
 		{"seam":"new_expression:members.1/members.1/members.0/members.0","next":"proven","ends":"<"},
 		{"seam":"non_null_expression:members.1","next":"proven","ends":"!"},
 		{"seam":"object_assignment_pattern:members.2","next":"proven","ends":"+-"},
-		{"seam":"optional_parameter:members.1","next":"proven","ends":"?"},
-		{"seam":"optional_type:members.1","next":"proven","ends":"?"},
 		{"seam":"pair:members.2","next":"proven","ends":"+-"},
 		{"seam":"parenthesized_expression:members.1","next":"proven","ends":"+-"},
 		{"seam":"parenthesized_type:members.1","next":"proven","ends":"-"},

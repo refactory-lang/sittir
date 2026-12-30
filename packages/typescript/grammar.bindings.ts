@@ -142,7 +142,6 @@ export default grammar(
 			abstract_class_declaration: { '0/0': field('attributes'), '1': field('abstract') },
 			abstract_method_signature_plain: { '3/0': field('generator') },
 			as_expression: { '2': field('type') },
-			asserts: { '0': field('asserts') },
 			assignment_pattern: { '0': field('name'), '2': field('default') },
 			call_expression_call: { '0/0': field('callee') },
 			call_expression_member: { '0': field('callee'), '1': field('optional_chain') },

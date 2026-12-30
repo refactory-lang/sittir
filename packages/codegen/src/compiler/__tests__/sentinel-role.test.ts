@@ -41,6 +41,25 @@ describe('the zero-width externals: a sentinel the scanner never emits, and a lo
 		expect(linked).toContain('"!"');
 	}, 60_000);
 
+	it('takes a word with an optional sentinel after it for the word alone, in an option and in a permutation', async () => {
+		const word = (name: string, marked: boolean): string => (marked ? `seq(field('${name}', '${name}'), optional($._never))` : `field('${name}', '${name}')`);
+		const words = (marked: boolean): string =>
+			`externals: ($, previous) => { role($._never, 'sentinel'); return previous; }, rules: { mark: ($) => seq(optional(${word('c', marked)}), choice(seq(optional(${word('a', marked)}), optional(${word('b', marked)})), seq(${word('b', marked)}, ${word('a', marked)})), field('word', $.word)) }`;
+		const modelOf = async (marked: boolean): Promise<{ codes: string[]; rules: string }> => {
+			const raw = await evaluateTempGrammar(
+				{ extras: '/\\s/', externals: '$._never', rules: "source: ($) => repeat(choice($.word, $.mark)), mark: ($) => seq('!', $.word)" },
+				words(marked)
+			);
+			const collected = diagnosePredicted(raw);
+			completeNodeMap(collected, raw.name);
+			return {
+				codes: [...(raw.layerDiagnostics ?? []), ...collected.diagnostics].map((d) => d.code).filter((code) => code === 'structured-choice-arm' || code === 'optional-sequence-visible' || code === 'layer-not-enrich-fixpoint'),
+				rules: Object.keys(collected.linked.rules).sort().join(' ')
+			};
+		};
+		expect(await modelOf(true)).toEqual(await modelOf(false));
+	}, 60_000);
+
 	it('models what holds a lookahead, an external the scanner does emit, without the token', async () => {
 		const raw = await evaluateTempGrammar(
 			{ extras: '/\\s/', externals: '$._ahead', rules: "source: ($) => repeat(choice($.word, $.group)), group: ($) => seq('(', $.word, ')')" },

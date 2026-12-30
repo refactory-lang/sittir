@@ -18,6 +18,7 @@ import type {
 	OptionalType,
 	RestType,
 	InferType,
+	PropertySignature,
 	TypeParameter,
 	ReadonlyType,
 	FormalParametersElements,
@@ -157,6 +158,33 @@ export interface FoldFacts {
 					| NumberFloatScientific
 					| NumberBinary
 					| NumberOctal;
+			};
+		};
+		readonly [TSKindId.InterfaceDeclaration]: {
+			readonly name: {
+				readonly texts: {};
+				readonly leaf: Identifier;
+			};
+			readonly typeParameters: {
+				readonly texts: {};
+				readonly leaf: TypeParameter;
+				readonly through: {
+					readonly [TSKindId.TypeParameters]: 'elements';
+				};
+			};
+			readonly extendsTypeClause: {
+				readonly texts: {};
+				readonly leaf: Identifier;
+				readonly through: {
+					readonly [TSKindId.ExtendsTypeClause]: 'types';
+				};
+			};
+			readonly body: {
+				readonly texts: {};
+				readonly leaf: PropertySignature;
+				readonly through: {
+					readonly [TSKindId.InterfaceBody]: 'members';
+				};
 			};
 		};
 		readonly [TSKindId.RequiredParameter]: {

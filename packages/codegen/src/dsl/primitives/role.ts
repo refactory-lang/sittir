@@ -61,6 +61,26 @@ export function needsSentinel(rule: AnyRule | GrammarRule, sentinels: ReadonlySe
 	return needs(rule);
 }
 
+function holdsOnlySentinels(rule: AnyRule | GrammarRule, sentinels: ReadonlySet<string>): boolean {
+	switch (rule.type) {
+		case SYMBOL:
+			return sentinels.has(rule.name);
+		case CHOICE:
+			return rule.members.some((member) => member.type !== 'BLANK') && rule.members.every((member) => member.type === 'BLANK' || holdsOnlySentinels(member, sentinels));
+		case OPTIONAL:
+			return holdsOnlySentinels(rule.content as AnyRule | GrammarRule, sentinels);
+		default:
+			return false;
+	}
+}
+
+export function besideSentinels<R extends AnyRule | GrammarRule>(rule: R, sentinels: ReadonlySet<string>): R {
+	if (sentinels.size === 0 || (rule.type !== SEQ && rule.type !== CHOICE)) return rule;
+	const members = (rule.members as R[]).filter((member) => rule.type !== SEQ || !holdsOnlySentinels(member, sentinels)).map((member) => besideSentinels(member, sentinels));
+	if (rule.type === SEQ && members.length === 1 && rule.members.length > 1) return members[0]!;
+	return members.length === rule.members.length && members.every((member, at) => member === rule.members[at]) ? rule : ({ ...rule, members } as R);
+}
+
 export function withRoleScope<T>(fn: () => T): {
 	roles: Map<string, ExternalRole>;
 	result: T;

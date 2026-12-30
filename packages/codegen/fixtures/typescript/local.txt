@@ -2717,3 +2717,95 @@ interface I {
             (identifier))
           (type_annotation
             (predefined_type)))))))
+
+================================================================================
+A conditional after what could also be a modifier, a type or a key
+================================================================================
+
+x = (readonly ? .5 : b);
+x = (public ? .5 : b);
+x = (override ? .5 : b);
+x = a < (["s" ? .5 : b]);
+x = a < ([`t` ? .5 : b]);
+x = a < (("s" ? .5 : b));
+{
+  "s" ? .5 : b;
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (expression_statement
+    (assignment_expression
+      (lhs_expression
+        (identifier))
+      (parenthesized_expression
+        (ternary_expression
+          (identifier)
+          (number_float_leading_point)
+          (identifier)))))
+  (expression_statement
+    (assignment_expression
+      (lhs_expression
+        (identifier))
+      (parenthesized_expression
+        (ternary_expression
+          (identifier)
+          (number_float_leading_point)
+          (identifier)))))
+  (expression_statement
+    (assignment_expression
+      (lhs_expression
+        (identifier))
+      (parenthesized_expression
+        (ternary_expression
+          (identifier)
+          (number_float_leading_point)
+          (identifier)))))
+  (expression_statement
+    (assignment_expression
+      (lhs_expression
+        (identifier))
+      (binary_expression_default
+        (identifier)
+        (parenthesized_expression
+          (array
+            (ternary_expression
+              (string_double
+                (string_fragment))
+              (number_float_leading_point)
+              (identifier)))))))
+  (expression_statement
+    (assignment_expression
+      (lhs_expression
+        (identifier))
+      (binary_expression_default
+        (identifier)
+        (parenthesized_expression
+          (array
+            (ternary_expression
+              (template_string
+                (string_fragment))
+              (number_float_leading_point)
+              (identifier)))))))
+  (expression_statement
+    (assignment_expression
+      (lhs_expression
+        (identifier))
+      (binary_expression_default
+        (identifier)
+        (parenthesized_expression
+          (parenthesized_expression
+            (ternary_expression
+              (string_double
+                (string_fragment))
+              (number_float_leading_point)
+              (identifier)))))))
+  (statement_block
+    (expression_statement
+      (ternary_expression
+        (string_double
+          (string_fragment))
+        (number_float_leading_point)
+        (identifier)))
+    (automatic_semicolon)))

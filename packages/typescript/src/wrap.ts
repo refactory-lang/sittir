@@ -12273,347 +12273,349 @@ function viewAndTypeExpression(data: RecordPosition, tree: TreeHandle): T.AndTyp
 
 function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined {
 	switch (data.$type) {
-		case 192 /* Program */:
+		case 196 /* Program */:
 			return viewProgram(data, tree);
 		case 2 /* HashBangLine */:
 			return viewHashBangLine(data, tree);
-		case 194 /* NamespaceExport */:
+		case 198 /* NamespaceExport */:
 			return viewNamespaceExport(data, tree);
-		case 195 /* ExportClause */:
+		case 199 /* ExportClause */:
 			return viewExportClause(data, tree);
-		case 196 /* ExportSpecifier */:
+		case 200 /* ExportSpecifier */:
 			return viewExportSpecifier(data, tree);
-		case 200 /* ImportStatement */:
+		case 204 /* ImportStatement */:
 			return viewImportStatement(data, tree);
-		case 201 /* ImportClause */:
+		case 205 /* ImportClause */:
 			return viewImportClause(data, tree);
-		case 203 /* NamespaceImport */:
+		case 207 /* NamespaceImport */:
 			return viewNamespaceImport(data, tree);
-		case 204 /* NamedImports */:
+		case 208 /* NamedImports */:
 			return viewNamedImports(data, tree);
-		case 205 /* ImportSpecifier */:
+		case 209 /* ImportSpecifier */:
 			return viewImportSpecifier(data, tree);
-		case 206 /* ImportAttribute */:
+		case 210 /* ImportAttribute */:
 			return viewImportAttribute(data, tree);
-		case 208 /* ExpressionStatement */:
+		case 212 /* ExpressionStatement */:
 			return viewExpressionStatement(data, tree);
-		case 209 /* VariableDeclaration */:
+		case 213 /* VariableDeclaration */:
 			return viewVariableDeclaration(data, tree);
-		case 210 /* LexicalDeclaration */:
+		case 214 /* LexicalDeclaration */:
 			return viewLexicalDeclaration(data, tree);
-		case 211 /* UsingDeclaration */:
+		case 215 /* UsingDeclaration */:
 			return viewUsingDeclaration(data, tree);
-		case 213 /* StatementBlock */:
+		case 217 /* StatementBlock */:
 			return viewStatementBlock(data, tree);
-		case 214 /* ElseClause */:
+		case 218 /* ElseClause */:
 			return viewElseClause(data, tree);
-		case 215 /* IfStatement */:
+		case 219 /* IfStatement */:
 			return viewIfStatement(data, tree);
-		case 216 /* SwitchStatement */:
+		case 220 /* SwitchStatement */:
 			return viewSwitchStatement(data, tree);
-		case 217 /* ForStatement */:
+		case 221 /* ForStatement */:
 			return viewForStatement(data, tree);
-		case 218 /* ForInStatement */:
+		case 222 /* ForInStatement */:
 			return viewForInStatement(data, tree);
-		case 220 /* WhileStatement */:
+		case 224 /* WhileStatement */:
 			return viewWhileStatement(data, tree);
-		case 221 /* DoStatement */:
+		case 225 /* DoStatement */:
 			return viewDoStatement(data, tree);
-		case 222 /* TryStatement */:
+		case 226 /* TryStatement */:
 			return viewTryStatement(data, tree);
-		case 223 /* WithStatement */:
+		case 227 /* WithStatement */:
 			return viewWithStatement(data, tree);
-		case 224 /* BreakStatement */:
+		case 228 /* BreakStatement */:
 			return viewBreakStatement(data, tree);
-		case 225 /* ContinueStatement */:
+		case 229 /* ContinueStatement */:
 			return viewContinueStatement(data, tree);
-		case 226 /* DebuggerStatement */:
+		case 230 /* DebuggerStatement */:
 			return viewDebuggerStatement(data, tree);
-		case 227 /* ReturnStatement */:
+		case 231 /* ReturnStatement */:
 			return viewReturnStatement(data, tree);
-		case 228 /* ThrowStatement */:
+		case 232 /* ThrowStatement */:
 			return viewThrowStatement(data, tree);
-		case 230 /* LabeledStatement */:
+		case 234 /* LabeledStatement */:
 			return viewLabeledStatement(data, tree);
-		case 231 /* SwitchBody */:
+		case 235 /* SwitchBody */:
 			return viewSwitchBody(data, tree);
-		case 232 /* SwitchCase */:
+		case 236 /* SwitchCase */:
 			return viewSwitchCase(data, tree);
-		case 233 /* SwitchDefault */:
+		case 237 /* SwitchDefault */:
 			return viewSwitchDefault(data, tree);
-		case 234 /* CatchClause */:
+		case 238 /* CatchClause */:
 			return viewCatchClause(data, tree);
-		case 235 /* FinallyClause */:
+		case 239 /* FinallyClause */:
 			return viewFinallyClause(data, tree);
-		case 236 /* ParenthesizedExpression */:
+		case 240 /* ParenthesizedExpression */:
 			return viewParenthesizedExpression(data, tree);
-		case 239 /* YieldExpression */:
+		case 243 /* YieldExpression */:
 			return viewYieldExpression(data, tree);
-		case 240 /* Object */:
+		case 244 /* Object */:
 			return viewObject(data, tree);
-		case 241 /* ObjectPattern */:
+		case 245 /* ObjectPattern */:
 			return viewObjectPattern(data, tree);
-		case 242 /* AssignmentPattern */:
+		case 246 /* AssignmentPattern */:
 			return viewAssignmentPattern(data, tree);
-		case 243 /* ObjectAssignmentPattern */:
+		case 247 /* ObjectAssignmentPattern */:
 			return viewObjectAssignmentPattern(data, tree);
-		case 244 /* Array */:
+		case 248 /* Array */:
 			return viewArray(data, tree);
-		case 245 /* ArrayPattern */:
+		case 249 /* ArrayPattern */:
 			return viewArrayPattern(data, tree);
-		case 247 /* Class */:
+		case 251 /* Class */:
 			return viewClass(data, tree);
-		case 248 /* ClassDeclaration */:
+		case 252 /* ClassDeclaration */:
 			return viewClassDeclaration(data, tree);
-		case 249 /* ClassHeritage */:
+		case 253 /* ClassHeritage */:
 			return viewClassHeritage(data, tree);
-		case 250 /* FunctionExpression */:
+		case 254 /* FunctionExpression */:
 			return viewFunctionExpression(data, tree);
-		case 251 /* FunctionDeclaration */:
+		case 255 /* FunctionDeclaration */:
 			return viewFunctionDeclaration(data, tree);
-		case 252 /* GeneratorFunction */:
+		case 256 /* GeneratorFunction */:
 			return viewGeneratorFunction(data, tree);
-		case 253 /* GeneratorFunctionDeclaration */:
+		case 257 /* GeneratorFunctionDeclaration */:
 			return viewGeneratorFunctionDeclaration(data, tree);
-		case 254 /* ArrowFunction */:
+		case 258 /* ArrowFunction */:
 			return viewArrowFunction(data, tree);
-		case 259 /* NewExpression */:
+		case 263 /* NewExpression */:
 			return viewNewExpression(data, tree);
-		case 260 /* AwaitExpression */:
+		case 264 /* AwaitExpression */:
 			return viewAwaitExpression(data, tree);
-		case 261 /* MemberExpression */:
+		case 265 /* MemberExpression */:
 			return viewMemberExpression(data, tree);
-		case 262 /* SubscriptExpression */:
+		case 266 /* SubscriptExpression */:
 			return viewSubscriptExpression(data, tree);
-		case 263 /* LhsExpression */:
+		case 267 /* LhsExpression */:
 			return viewLhsExpression(data, tree);
-		case 264 /* AssignmentExpression */:
+		case 268 /* AssignmentExpression */:
 			return viewAssignmentExpression(data, tree);
-		case 266 /* AugmentedAssignmentExpression */:
+		case 270 /* AugmentedAssignmentExpression */:
 			return viewAugmentedAssignmentExpression(data, tree);
-		case 269 /* SpreadElement */:
+		case 273 /* SpreadElement */:
 			return viewSpreadElement(data, tree);
-		case 270 /* TernaryExpression */:
+		case 274 /* TernaryExpression */:
 			return viewTernaryExpression(data, tree);
-		case 272 /* UnaryExpression */:
+		case 276 /* UnaryExpression */:
 			return viewUnaryExpression(data, tree);
-		case 274 /* SequenceExpression */:
+		case 278 /* SequenceExpression */:
 			return viewSequenceExpression(data, tree);
 		case 109 /* EscapeSequence */:
 			return viewEscapeSequence(data, tree);
-		case 276 /* TemplateString */:
+		case 280 /* TemplateString */:
 			return viewTemplateString(data, tree);
-		case 277 /* TemplateSubstitution */:
+		case 281 /* TemplateSubstitution */:
 			return viewTemplateSubstitution(data, tree);
-		case 278 /* Regex */:
+		case 282 /* Regex */:
 			return viewRegex(data, tree);
 		case 116 /* PrivatePropertyIdentifier */:
 			return viewPrivatePropertyIdentifier(data, tree);
-		case 286 /* Arguments */:
+		case 290 /* Arguments */:
 			return viewArguments(data, tree);
-		case 287 /* Decorator */:
+		case 291 /* Decorator */:
 			return viewDecorator(data, tree);
-		case 288 /* DecoratorCallExpression */:
+		case 292 /* DecoratorCallExpression */:
 			return viewDecoratorCallExpression(data, tree);
-		case 289 /* ClassBody */:
+		case 293 /* ClassBody */:
 			return viewClassBody(data, tree);
-		case 290 /* FormalParameters */:
+		case 294 /* FormalParameters */:
 			return viewFormalParameters(data, tree);
-		case 476 /* FormalParameters */:
+		case 481 /* FormalParameters */:
 			return viewFormalParameters(data, tree);
-		case 291 /* ClassStaticBlock */:
+		case 295 /* ClassStaticBlock */:
 			return viewClassStaticBlock(data, tree);
-		case 293 /* RestPattern */:
+		case 297 /* RestPattern */:
 			return viewRestPattern(data, tree);
-		case 295 /* Pair */:
+		case 299 /* Pair */:
 			return viewPair(data, tree);
-		case 473 /* Pair */:
+		case 478 /* Pair */:
 			return viewPair(data, tree);
-		case 296 /* PairPattern */:
+		case 300 /* PairPattern */:
 			return viewPairPattern(data, tree);
-		case 298 /* ComputedPropertyName */:
+		case 302 /* ComputedPropertyName */:
 			return viewComputedPropertyName(data, tree);
-		case 301 /* NonNullExpression */:
+		case 305 /* NonNullExpression */:
 			return viewNonNullExpression(data, tree);
-		case 304 /* FunctionSignature */:
+		case 308 /* FunctionSignature */:
 			return viewFunctionSignature(data, tree);
-		case 305 /* TypeAssertion */:
+		case 309 /* TypeAssertion */:
 			return viewTypeAssertion(data, tree);
-		case 306 /* AsExpression */:
+		case 310 /* AsExpression */:
 			return viewAsExpression(data, tree);
-		case 307 /* SatisfiesExpression */:
+		case 311 /* SatisfiesExpression */:
 			return viewSatisfiesExpression(data, tree);
-		case 308 /* InstantiationExpression */:
+		case 312 /* InstantiationExpression */:
 			return viewInstantiationExpression(data, tree);
-		case 309 /* ExtendsClause */:
+		case 313 /* ExtendsClause */:
 			return viewExtendsClause(data, tree);
-		case 310 /* ExtendsClauseSingle */:
+		case 314 /* ExtendsClauseSingle */:
 			return viewExtendsClauseSingle(data, tree);
-		case 311 /* ImplementsClause */:
+		case 315 /* ImplementsClause */:
 			return viewImplementsClause(data, tree);
-		case 312 /* AmbientDeclaration */:
+		case 316 /* AmbientDeclaration */:
 			return viewAmbientDeclaration(data, tree);
-		case 313 /* AbstractClassDeclaration */:
+		case 317 /* AbstractClassDeclaration */:
 			return viewAbstractClassDeclaration(data, tree);
-		case 314 /* Module */:
+		case 318 /* Module */:
 			return viewModule(data, tree);
-		case 315 /* InternalModule */:
+		case 319 /* InternalModule */:
 			return viewInternalModule(data, tree);
-		case 319 /* InterfaceDeclaration */:
+		case 323 /* InterfaceDeclaration */:
 			return viewInterfaceDeclaration(data, tree);
-		case 320 /* ExtendsTypeClause */:
+		case 472 /* InterfaceDeclaration */:
+			return viewInterfaceDeclaration(data, tree);
+		case 324 /* ExtendsTypeClause */:
 			return viewExtendsTypeClause(data, tree);
-		case 321 /* EnumDeclaration */:
+		case 325 /* EnumDeclaration */:
 			return viewEnumDeclaration(data, tree);
-		case 322 /* EnumBody */:
+		case 326 /* EnumBody */:
 			return viewEnumBody(data, tree);
-		case 323 /* EnumAssignment */:
+		case 327 /* EnumAssignment */:
 			return viewEnumAssignment(data, tree);
-		case 324 /* TypeAliasDeclaration */:
+		case 328 /* TypeAliasDeclaration */:
 			return viewTypeAliasDeclaration(data, tree);
-		case 327 /* RequiredParameter */:
+		case 331 /* RequiredParameter */:
 			return viewRequiredParameter(data, tree);
-		case 478 /* RequiredParameter */:
+		case 483 /* RequiredParameter */:
 			return viewRequiredParameter(data, tree);
-		case 328 /* OptionalParameter */:
+		case 332 /* OptionalParameter */:
 			return viewOptionalParameter(data, tree);
-		case 330 /* TypeAnnotation */:
+		case 334 /* TypeAnnotation */:
 			return viewTypeAnnotation(data, tree);
-		case 331 /* Asserts */:
+		case 335 /* Asserts */:
 			return viewAsserts(data, tree);
-		case 332 /* AssertsAnnotation */:
+		case 336 /* AssertsAnnotation */:
 			return viewAssertsAnnotation(data, tree);
-		case 334 /* TupleParameter */:
+		case 338 /* TupleParameter */:
 			return viewTupleParameter(data, tree);
-		case 335 /* OptionalTupleParameter */:
+		case 339 /* OptionalTupleParameter */:
 			return viewOptionalTupleParameter(data, tree);
-		case 336 /* OptionalType */:
+		case 340 /* OptionalType */:
 			return viewOptionalType(data, tree);
-		case 337 /* RestType */:
+		case 341 /* RestType */:
 			return viewRestType(data, tree);
-		case 339 /* ConstructorType */:
+		case 343 /* ConstructorType */:
 			return viewConstructorType(data, tree);
-		case 341 /* TemplateType */:
+		case 345 /* TemplateType */:
 			return viewTemplateType(data, tree);
-		case 342 /* TemplateLiteralType */:
+		case 346 /* TemplateLiteralType */:
 			return viewTemplateLiteralType(data, tree);
-		case 343 /* InferType */:
+		case 347 /* InferType */:
 			return viewInferType(data, tree);
-		case 344 /* ConditionalType */:
+		case 348 /* ConditionalType */:
 			return viewConditionalType(data, tree);
-		case 345 /* GenericType */:
+		case 349 /* GenericType */:
 			return viewGenericType(data, tree);
-		case 346 /* TypePredicate */:
+		case 350 /* TypePredicate */:
 			return viewTypePredicate(data, tree);
-		case 347 /* TypePredicateAnnotation */:
+		case 351 /* TypePredicateAnnotation */:
 			return viewTypePredicateAnnotation(data, tree);
-		case 348 /* TypeQueryMemberExpression */:
+		case 352 /* TypeQueryMemberExpression */:
 			return viewTypeQueryMemberExpression(data, tree);
-		case 349 /* TypeQuerySubscriptExpression */:
+		case 353 /* TypeQuerySubscriptExpression */:
 			return viewTypeQuerySubscriptExpression(data, tree);
-		case 350 /* TypeQueryInstantiationExpression */:
+		case 354 /* TypeQueryInstantiationExpression */:
 			return viewTypeQueryInstantiationExpression(data, tree);
-		case 351 /* TypeQuery */:
+		case 355 /* TypeQuery */:
 			return viewTypeQuery(data, tree);
-		case 352 /* IndexTypeQuery */:
+		case 356 /* IndexTypeQuery */:
 			return viewIndexTypeQuery(data, tree);
-		case 353 /* LookupType */:
+		case 357 /* LookupType */:
 			return viewLookupType(data, tree);
-		case 354 /* LiteralType */:
+		case 358 /* LiteralType */:
 			return viewLiteralType(data, tree);
-		case 356 /* ParenthesizedType */:
+		case 360 /* ParenthesizedType */:
 			return viewParenthesizedType(data, tree);
-		case 358 /* TypeArguments */:
+		case 362 /* TypeArguments */:
 			return viewTypeArguments(data, tree);
-		case 359 /* ObjectType */:
+		case 363 /* ObjectType */:
 			return viewObjectType(data, tree);
-		case 360 /* CallSignature */:
+		case 364 /* CallSignature */:
 			return viewCallSignature(data, tree);
-		case 480 /* CallSignature */:
+		case 485 /* CallSignature */:
 			return viewCallSignature(data, tree);
-		case 361 /* PropertySignature */:
+		case 365 /* PropertySignature */:
 			return viewPropertySignature(data, tree);
-		case 362 /* TypeParameters */:
+		case 366 /* TypeParameters */:
 			return viewTypeParameters(data, tree);
-		case 363 /* TypeParameter */:
+		case 367 /* TypeParameter */:
 			return viewTypeParameter(data, tree);
-		case 364 /* DefaultType */:
+		case 368 /* DefaultType */:
 			return viewDefaultType(data, tree);
-		case 365 /* Constraint */:
+		case 369 /* Constraint */:
 			return viewConstraint(data, tree);
-		case 366 /* ConstructSignature */:
+		case 370 /* ConstructSignature */:
 			return viewConstructSignature(data, tree);
-		case 367 /* IndexSignature */:
+		case 371 /* IndexSignature */:
 			return viewIndexSignature(data, tree);
-		case 368 /* ArrayType */:
+		case 372 /* ArrayType */:
 			return viewArrayType(data, tree);
-		case 369 /* TupleType */:
+		case 373 /* TupleType */:
 			return viewTupleType(data, tree);
-		case 370 /* ReadonlyType */:
+		case 374 /* ReadonlyType */:
 			return viewReadonlyType(data, tree);
-		case 373 /* FunctionType */:
+		case 377 /* FunctionType */:
 			return viewFunctionType(data, tree);
-		case 374 /* ExportSpecifiers */:
+		case 378 /* ExportSpecifiers */:
 			return viewExportSpecifiers(data, tree);
-		case 375 /* ImportSpecifiers */:
+		case 379 /* ImportSpecifiers */:
 			return viewImportSpecifiers(data, tree);
-		case 377 /* FormalParametersElements */:
+		case 381 /* FormalParametersElements */:
 			return viewFormalParametersElements(data, tree);
-		case 477 /* FormalParametersElements */:
+		case 482 /* FormalParametersElements */:
 			return viewFormalParametersElements(data, tree);
-		case 378 /* EnumBodyElementName */:
+		case 382 /* EnumBodyElementName */:
 			return viewEnumBodyElementName(data, tree);
-		case 380 /* EnumBodyElements */:
+		case 384 /* EnumBodyElements */:
 			return viewEnumBodyElements(data, tree);
-		case 381 /* Types */:
+		case 385 /* Types */:
 			return viewTypes(data, tree);
-		case 382 /* TypeParametersElements */:
+		case 386 /* TypeParametersElements */:
 			return viewTypeParametersElements(data, tree);
-		case 383 /* TupleTypeMembers */:
+		case 387 /* TupleTypeMembers */:
 			return viewTupleTypeMembers(data, tree);
-		case 384 /* ImportClauseGroup */:
+		case 388 /* ImportClauseGroup */:
 			return viewImportClauseGroup(data, tree);
-		case 385 /* CatchClauseGroup */:
+		case 389 /* CatchClauseGroup */:
 			return viewCatchClauseGroup(data, tree);
-		case 386 /* GetAccessorSignature */:
+		case 390 /* GetAccessorSignature */:
 			return viewGetAccessorSignature(data, tree);
-		case 388 /* GlobalModuleDeclaration */:
+		case 392 /* GlobalModuleDeclaration */:
 			return viewGlobalModuleDeclaration(data, tree);
-		case 389 /* ModuleBlock */:
+		case 393 /* ModuleBlock */:
 			return viewModuleBlock(data, tree);
-		case 391 /* ImportAttributeElements */:
+		case 395 /* ImportAttributeElements */:
 			return viewImportAttributeElements(data, tree);
-		case 392 /* ReexportSpecifier */:
+		case 396 /* ReexportSpecifier */:
 			return viewReexportSpecifier(data, tree);
-		case 395 /* ReexportSpecifiers */:
+		case 399 /* ReexportSpecifiers */:
 			return viewReexportSpecifiers(data, tree);
-		case 396 /* ReexportClause */:
+		case 400 /* ReexportClause */:
 			return viewReexportClause(data, tree);
-		case 399 /* ImportTypeAttributes */:
+		case 403 /* ImportTypeAttributes */:
 			return viewImportTypeAttributes(data, tree);
-		case 402 /* ImportType */:
+		case 406 /* ImportType */:
 			return viewImportType(data, tree);
-		case 403 /* MappedTypeTypeParameter */:
+		case 407 /* MappedTypeTypeParameter */:
 			return viewMappedTypeTypeParameter(data, tree);
-		case 405 /* MappedTypeReadonlyToken */:
+		case 409 /* MappedTypeReadonlyToken */:
 			return viewMappedTypeReadonlyToken(data, tree);
-		case 406 /* MappedTypeQuestionToken */:
+		case 410 /* MappedTypeQuestionToken */:
 			return viewMappedTypeQuestionToken(data, tree);
-		case 407 /* MappedType */:
+		case 411 /* MappedType */:
 			return viewMappedType(data, tree);
-		case 408 /* ConstructorDeclaration */:
+		case 412 /* ConstructorDeclaration */:
 			return viewConstructorDeclaration(data, tree);
-		case 409 /* ConstructorSignature */:
+		case 413 /* ConstructorSignature */:
 			return viewConstructorSignature(data, tree);
-		case 418 /* ForBinding */:
+		case 422 /* ForBinding */:
 			return viewForBinding(data, tree);
-		case 419 /* ObjectTypeContent */:
+		case 423 /* ObjectTypeContent */:
 			return viewObjectTypeContent(data, tree);
 		case 132 /* CommentLine */:
 			return viewCommentLine(data, tree);
 		case 133 /* CommentBlock */:
 			return viewCommentBlock(data, tree);
-		case 420 /* LiteralTypeNegativeNumber */:
+		case 424 /* LiteralTypeNegativeNumber */:
 			return viewLiteralTypeNegativeNumber(data, tree);
 		case 134 /* NumberHex */:
 			return viewNumberHex(data, tree);
@@ -12637,135 +12639,135 @@ function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined 
 			return viewNumberBigintOctal(data, tree);
 		case 145 /* NumberBigintDecimal */:
 			return viewNumberBigintDecimal(data, tree);
-		case 422 /* BinaryExpressionIn */:
+		case 426 /* BinaryExpressionIn */:
 			return viewBinaryExpressionIn(data, tree);
-		case 423 /* BinaryExpressionDefault */:
+		case 427 /* BinaryExpressionDefault */:
 			return viewBinaryExpressionDefault(data, tree);
-		case 426 /* ClassBodyMemberMethod */:
+		case 430 /* ClassBodyMemberMethod */:
 			return viewClassBodyMemberMethod(data, tree);
-		case 427 /* ClassBodyMemberMethodSig */:
+		case 431 /* ClassBodyMemberMethodSig */:
 			return viewClassBodyMemberMethodSig(data, tree);
-		case 428 /* ClassBodyMemberDeclaration */:
+		case 432 /* ClassBodyMemberDeclaration */:
 			return viewClassBodyMemberDeclaration(data, tree);
-		case 429 /* ImportStatementClause */:
+		case 433 /* ImportStatementClause */:
 			return viewImportStatementClause(data, tree);
-		case 430 /* YieldExpressionDelegate */:
+		case 434 /* YieldExpressionDelegate */:
 			return viewYieldExpressionDelegate(data, tree);
-		case 432 /* ExportStatementNamespaceExport */:
+		case 436 /* ExportStatementNamespaceExport */:
 			return viewExportStatementNamespaceExport(data, tree);
-		case 433 /* CallExpressionCall */:
+		case 437 /* CallExpressionCall */:
 			return viewCallExpressionCall(data, tree);
-		case 434 /* CallExpressionTemplateCall */:
+		case 438 /* CallExpressionTemplateCall */:
 			return viewCallExpressionTemplateCall(data, tree);
-		case 435 /* CallExpressionMember */:
+		case 439 /* CallExpressionMember */:
 			return viewCallExpressionMember(data, tree);
-		case 436 /* StringDouble */:
+		case 440 /* StringDouble */:
 			return viewStringDouble(data, tree);
-		case 437 /* StringSingle */:
+		case 441 /* StringSingle */:
 			return viewStringSingle(data, tree);
-		case 438 /* UpdateExpressionPostfix */:
+		case 442 /* UpdateExpressionPostfix */:
 			return viewUpdateExpressionPostfix(data, tree);
-		case 439 /* UpdateExpressionPrefix */:
+		case 443 /* UpdateExpressionPrefix */:
 			return viewUpdateExpressionPrefix(data, tree);
-		case 440 /* ArrowFunctionParameter */:
+		case 444 /* ArrowFunctionParameter */:
 			return viewArrowFunctionParameter(data, tree);
-		case 441 /* ClassHeritageExtendsClause */:
+		case 445 /* ClassHeritageExtendsClause */:
 			return viewClassHeritageExtendsClause(data, tree);
-		case 442 /* ImportClauseDefaultImport */:
+		case 446 /* ImportClauseDefaultImport */:
 			return viewImportClauseDefaultImport(data, tree);
-		case 443 /* VariableDeclaratorPlain */:
+		case 447 /* VariableDeclaratorPlain */:
 			return viewVariableDeclaratorPlain(data, tree);
-		case 444 /* VariableDeclaratorDefinite */:
+		case 448 /* VariableDeclaratorDefinite */:
 			return viewVariableDeclaratorDefinite(data, tree);
-		case 447 /* ForDeclarationFunctionScoped */:
+		case 451 /* ForDeclarationFunctionScoped */:
 			return viewForDeclarationFunctionScoped(data, tree);
-		case 448 /* ForDeclarationBlockScoped */:
+		case 452 /* ForDeclarationBlockScoped */:
 			return viewForDeclarationBlockScoped(data, tree);
-		case 449 /* ForDeclarationDisposable */:
+		case 453 /* ForDeclarationDisposable */:
 			return viewForDeclarationDisposable(data, tree);
-		case 450 /* ForInitializerBlockScoped */:
+		case 454 /* ForInitializerBlockScoped */:
 			return viewForInitializerBlockScoped(data, tree);
-		case 451 /* ForInitializerFunctionScoped */:
+		case 455 /* ForInitializerFunctionScoped */:
 			return viewForInitializerFunctionScoped(data, tree);
-		case 452 /* ForInitializerDisposable */:
+		case 456 /* ForInitializerDisposable */:
 			return viewForInitializerDisposable(data, tree);
-		case 460 /* SetterParameters */:
+		case 464 /* SetterParameters */:
 			return viewSetterParameters(data, tree);
-		case 461 /* SetterParameter */:
+		case 465 /* SetterParameter */:
 			return viewSetterParameter(data, tree);
-		case 484 /* MethodDefinitionPlain */:
+		case 489 /* MethodDefinitionPlain */:
 			return viewMethodDefinitionPlain(data, tree);
-		case 485 /* MethodDefinitionGetter */:
+		case 490 /* MethodDefinitionGetter */:
 			return viewMethodDefinitionGetter(data, tree);
-		case 486 /* MethodDefinitionSetter */:
+		case 491 /* MethodDefinitionSetter */:
 			return viewMethodDefinitionSetter(data, tree);
-		case 487 /* MethodSignaturePlain */:
+		case 492 /* MethodSignaturePlain */:
 			return viewMethodSignaturePlain(data, tree);
-		case 488 /* MethodSignatureGetter */:
+		case 493 /* MethodSignatureGetter */:
 			return viewMethodSignatureGetter(data, tree);
-		case 489 /* MethodSignatureSetter */:
+		case 494 /* MethodSignatureSetter */:
 			return viewMethodSignatureSetter(data, tree);
-		case 491 /* ImportAliasEntityName */:
+		case 496 /* ImportAliasEntityName */:
 			return viewImportAliasEntityName(data, tree);
-		case 492 /* ImportAliasExternalModuleReference */:
+		case 497 /* ImportAliasExternalModuleReference */:
 			return viewImportAliasExternalModuleReference(data, tree);
-		case 493 /* AbstractMethodSignaturePlain */:
+		case 498 /* AbstractMethodSignaturePlain */:
 			return viewAbstractMethodSignaturePlain(data, tree);
-		case 494 /* AbstractMethodSignatureGetter */:
+		case 499 /* AbstractMethodSignatureGetter */:
 			return viewAbstractMethodSignatureGetter(data, tree);
-		case 495 /* AbstractMethodSignatureSetter */:
+		case 500 /* AbstractMethodSignatureSetter */:
 			return viewAbstractMethodSignatureSetter(data, tree);
-		case 496 /* PublicFieldDefinitionPlain */:
+		case 501 /* PublicFieldDefinitionPlain */:
 			return viewPublicFieldDefinitionPlain(data, tree);
-		case 497 /* PublicFieldDefinitionAccessor */:
+		case 502 /* PublicFieldDefinitionAccessor */:
 			return viewPublicFieldDefinitionAccessor(data, tree);
-		case 498 /* PublicFieldDefinitionAccessorDefinite */:
+		case 503 /* PublicFieldDefinitionAccessorDefinite */:
 			return viewPublicFieldDefinitionAccessorDefinite(data, tree);
-		case 499 /* ObjectProperties */:
+		case 504 /* ObjectProperties */:
 			return viewObjectProperties(data, tree);
-		case 500 /* ObjectPatternProperties */:
+		case 505 /* ObjectPatternProperties */:
 			return viewObjectPatternProperties(data, tree);
-		case 501 /* ExportDeclarationNamed */:
+		case 506 /* ExportDeclarationNamed */:
 			return viewExportDeclarationNamed(data, tree);
-		case 502 /* ExportDeclarationFrom */:
+		case 507 /* ExportDeclarationFrom */:
 			return viewExportDeclarationFrom(data, tree);
-		case 503 /* ExportDeclarationNamespace */:
+		case 508 /* ExportDeclarationNamespace */:
 			return viewExportDeclarationNamespace(data, tree);
-		case 504 /* ExportDeclarationAll */:
+		case 509 /* ExportDeclarationAll */:
 			return viewExportDeclarationAll(data, tree);
-		case 505 /* ExportAssignmentDefault */:
+		case 510 /* ExportAssignmentDefault */:
 			return viewExportAssignmentDefault(data, tree);
-		case 506 /* ExportAssignmentEquals */:
+		case 511 /* ExportAssignmentEquals */:
 			return viewExportAssignmentEquals(data, tree);
-		case 507 /* ExportedDeclarationPlain */:
+		case 512 /* ExportedDeclarationPlain */:
 			return viewExportedDeclarationPlain(data, tree);
-		case 508 /* ExportedDeclarationDefault */:
+		case 513 /* ExportedDeclarationDefault */:
 			return viewExportedDeclarationDefault(data, tree);
-		case 514 /* ReceiverParameterDeclaration */:
+		case 519 /* ReceiverParameterDeclaration */:
 			return viewReceiverParameterDeclaration(data, tree);
-		case 515 /* FormalParametersElementsReceiver */:
+		case 520 /* FormalParametersElementsReceiver */:
 			return viewFormalParametersElementsReceiver(data, tree);
-		case 516 /* FormalParametersElementsReceiverGroup */:
+		case 521 /* FormalParametersElementsReceiverGroup */:
 			return viewFormalParametersElementsReceiverGroup(data, tree);
-		case 246 /* QualifiedIdentifier */:
+		case 250 /* QualifiedIdentifier */:
 			return viewQualifiedIdentifier(data, tree);
-		case 318 /* QualifiedIdentifier */:
+		case 322 /* QualifiedIdentifier */:
 			return viewQualifiedIdentifier(data, tree);
-		case 482 /* QualifiedIdentifier */:
+		case 487 /* QualifiedIdentifier */:
 			return viewQualifiedIdentifier(data, tree);
-		case 475 /* QualifiedIdentifier */:
+		case 480 /* QualifiedIdentifier */:
 			return viewQualifiedIdentifier(data, tree);
-		case 483 /* QualifiedIdentifier */:
+		case 488 /* QualifiedIdentifier */:
 			return viewQualifiedIdentifier(data, tree);
-		case 550 /* InterfaceBody */:
+		case 555 /* InterfaceBody */:
 			return viewInterfaceBody(data, tree);
-		case 453 /* OrTypeExpression */:
+		case 457 /* OrTypeExpression */:
 			return viewOrTypeExpression(data, tree);
-		case 454 /* OrTypeExpression */:
+		case 458 /* OrTypeExpression */:
 			return viewOrTypeExpression(data, tree);
-		case 455 /* AndTypeExpression */:
+		case 459 /* AndTypeExpression */:
 			return viewAndTypeExpression(data, tree);
-		case 456 /* AndTypeExpression */:
+		case 460 /* AndTypeExpression */:
 			return viewAndTypeExpression(data, tree);
 	}
 	return undefined;
@@ -12949,6 +12951,17 @@ export const nativeSlots: NativeSlots = Object.freeze({
 			return viewInterfaceDeclaration$body$native.call(this as RecordHandle);
 		}
 	}),
+	[472]: Object.freeze({
+		typeParameters(this: object) {
+			return viewInterfaceDeclaration$typeParameters$native.call(this as RecordHandle);
+		},
+		extendsTypeClause(this: object) {
+			return viewInterfaceDeclaration$extendsTypeClause$native.call(this as RecordHandle);
+		},
+		body(this: object) {
+			return viewInterfaceDeclaration$body$native.call(this as RecordHandle);
+		}
+	}),
 	[TSKindId.EnumDeclaration]: Object.freeze({
 		body(this: object) {
 			return viewEnumDeclaration$body$native.call(this as RecordHandle);
@@ -12972,7 +12985,7 @@ export const nativeSlots: NativeSlots = Object.freeze({
 			return viewRequiredParameter$type$native.call(this as RecordHandle);
 		}
 	}),
-	[478]: Object.freeze({
+	[483]: Object.freeze({
 		attributes(this: object) {
 			return viewRequiredParameter$attributes$native.call(this as RecordHandle);
 		},
@@ -13034,7 +13047,7 @@ export const nativeSlots: NativeSlots = Object.freeze({
 			return viewCallSignature$parameters$native.call(this as RecordHandle);
 		}
 	}),
-	[480]: Object.freeze({
+	[485]: Object.freeze({
 		typeParameters(this: object) {
 			return viewCallSignature$typeParameters$native.call(this as RecordHandle);
 		},
