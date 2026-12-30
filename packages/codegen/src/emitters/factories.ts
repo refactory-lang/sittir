@@ -1430,6 +1430,12 @@ export function foldBuiltType(node: AssembledNode, input: FoldInput, nodeMap: No
 	return `FoldBuilt<${given}, ${id}, T.FoldFacts>`;
 }
 
+export function foldItemsBuiltType(node: AssembledNode, items: AssembledNode, keyed: boolean, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string | undefined {
+	const storage = storageNodeOf(items);
+	const options = storage instanceof AssembledList ? listHasOptions(storage) : leadingOptionsOf(items, nodeMap) !== undefined;
+	return foldBuiltType(node, { shape: 'items', param: refusingTypeParam(true), options, keyed }, nodeMap, kindEntries);
+}
+
 function foldReadsOf(node: FieldCarryingNode, surface: FactorySurface, nodeMap: NodeMap): readonly { readonly slot: AssembledNonterminal; readonly param: string }[] {
 	if (surface.spreadFacts) return [{ slot: surface.spreadFacts.slot, param: refusingTypeParam(surface.spreadFacts.multiple) }];
 	if (surface.singleField !== undefined) return [{ slot: surface.singleField, param: refusingTypeParam(false) }];

@@ -289,9 +289,11 @@ type FoldList<V, Slot, Read, List extends readonly unknown[], Facts extends Fold
 	: V extends { readonly $type: unknown }
 		? FoldThrough<V, Slot, FoldLone<FoldValue<V, Slot, List[number], Facts, never, Depth>, NonNullable<Read>>>
 		: V extends readonly [...infer Lead, infer Last]
-			? number extends Lead['length']
-				? FoldEnded<FoldItem<Lead[number], Slot, List[number], Facts, Depth>, FoldItem<Last, Slot, List[number], Facts, Depth>, EndedIn<List>>
-				: { readonly [I in keyof V]: FoldItem<V[I], Slot, List[number], Facts, Depth> }
+			? Lead extends readonly []
+				? FoldOnly<Last, Slot, FoldItem<Last, Slot, List[number], Facts, Depth>>
+				: number extends Lead['length']
+					? FoldEnded<FoldItem<Lead[number], Slot, List[number], Facts, Depth>, FoldItem<Last, Slot, List[number], Facts, Depth>, EndedIn<List>>
+					: { readonly [I in keyof V]: FoldItem<V[I], Slot, List[number], Facts, Depth> }
 			: V extends readonly [infer First, ...infer Rest]
 				? readonly [FoldItem<First, Slot, List[number], Facts, Depth>, ...{ [I in keyof Rest]: FoldItem<Rest[I], Slot, List[number], Facts, Depth> }]
 				: V extends { readonly length: 0 }
@@ -299,6 +301,15 @@ type FoldList<V, Slot, Read, List extends readonly unknown[], Facts extends Fold
 					: V extends readonly (infer Item)[]
 						? FoldArray<V, List, FoldItem<Item, Slot, List[number], Facts, Depth>, Extract<Read, undefined>>
 						: FoldLone<FoldValue<V, Slot, List[number], Facts, never, Depth>, NonNullable<Read>>;
+type FoldOnly<V, Slot, Item> = 0 extends 1 & V
+	? readonly [Item]
+	: Slot extends { readonly through: unknown }
+		? FoldThrough<V, Slot, readonly [Item]> extends infer Held
+			? Held extends readonly unknown[] | undefined
+				? Held
+				: readonly [Held]
+			: never
+		: readonly [Item];
 type EndedIn<List extends readonly unknown[]> = List extends readonly [unknown, ...unknown[]] ? never : [] extends List ? never : List;
 type FoldEnded<Each, Last, Ended> = [Ended] extends [never] ? readonly [Each | Last, ...(Each | Last)[]] : [Last] extends [Each] ? readonly [Each, ...Each[]] : readonly [...Each[], Last];
 type FoldItem<V, Slot, Each, Facts extends FoldFacts, Depth extends FoldDepth> = 0 extends 1 & V ? V : V extends undefined ? V : FoldValue<V, Slot, Each, Facts, Each, Depth>;

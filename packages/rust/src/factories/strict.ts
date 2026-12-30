@@ -2,9 +2,9 @@
 import * as F from './raw.js';
 import * as K from './overlays/routes.js';
 import { withEmptyForm } from '@sittir/common/utils';
-import type { EmptyForm, Seat } from '@sittir/types';
+import type { EmptyForm, FoldBuilt, FoldItems, RefusingInput, Seat } from '@sittir/types';
 import { TSKindId } from '../types.js';
-import type * as T from '../types.js';
+import type * as T from '../types-internal.js';
 export {
 	buildSourceFile,
 	buildEmptyStatement,
@@ -407,9 +407,12 @@ export const structPattern$seated: Seat<
 	ReturnType<typeof F.buildStructPattern>
 > = K.structPattern$fields(F.buildStructPattern, F.buildStructPatternElements);
 
-export const parametersElements$seated: Seat<
-	T.ParametersElements.BuildArgs,
-	ReturnType<typeof F.buildParametersElements>
+export const parametersElements$seated: <const A extends T.ParametersElements.BuildArgs>(
+	...args: RefusingInput<A, T.ParametersElements.BuildArgs>
+) => FoldBuilt<
+	FoldItems<A, TSKindId.ParametersElements, 'items', true, false>,
+	TSKindId.ParametersElements,
+	T.FoldFacts
 > = K.parametersElements$items(F.buildParametersElements, F.buildAttributedParameter);
 
 export const rangeExpressionUpperBounded$seated: Seat<
