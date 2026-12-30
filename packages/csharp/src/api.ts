@@ -74,6 +74,7 @@ export const hooks: LanguageHooks<CsharpAPI> = Object.freeze<LanguageHooks<Cshar
 	records: () => import('./factories/records.js'),
 	draftBuilders: () => import('./factories/draft.js'),
 	setters: () => import('./factories/setters.js'),
+	counts: () => import('./factories/counts.js'),
 	resolveSlot: () => import('./factories/coerce.js').then((m) => m.resolveSlot),
 	trivia: Object.freeze({
 		...triviaFacts,

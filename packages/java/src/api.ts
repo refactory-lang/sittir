@@ -72,6 +72,7 @@ export const hooks: LanguageHooks<JavaAPI> = Object.freeze<LanguageHooks<JavaAPI
 	records: () => import('./factories/records.js'),
 	draftBuilders: () => import('./factories/draft.js'),
 	setters: () => import('./factories/setters.js'),
+	counts: () => import('./factories/counts.js'),
 	resolveSlot: () => import('./factories/coerce.js').then((m) => m.resolveSlot),
 	trivia: triviaFacts,
 	rootKinds: Object.freeze([156]),

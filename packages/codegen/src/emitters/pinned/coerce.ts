@@ -317,8 +317,6 @@ export function emitCoerce(builders: B, input: CoerceEmitInput, pin: string, kin
 				return itemFunction(item);
 			case 'coerceHelper':
 				return [helpers[item.name]()].flat();
-			case 'countedBuilder':
-				return [t.expressionStatement(call(id('counted'), id(item.name), num(item.takes), typeof item.builds === 'string' ? str(item.builds) : refOf(item.builds)))];
 			case 'refusedWordsImport': {
 				const names = input.words.map(({ name }) => specifier(name));
 				return names.length === 0 ? [] : [imported('../refused-words.js', ...names)];

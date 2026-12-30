@@ -818,7 +818,7 @@ describe('the pinned child emits a portable build module', () => {
 			narrowings: {}
 		});
 		expect(diagnostics).toEqual([]);
-		expect(text).toContain("import { counted, decimalSpelling, noFormBuildsError, refuseOtherPath, refuseUnheld } from '@sittir/common/portable/utils';");
+		expect(text).toContain("import { decimalSpelling, noFormBuildsError, refuseOtherPath, refuseUnheld } from '@sittir/common/portable/utils';");
 		expect(text).toContain("const parts = decimalSpelling(input.$value, { integer: 'integer', fraction: 'fraction' }, false);");
 		expect(text).toContain("const parts = decimalSpelling(input.$value, { integer: 'integer', exponent: 'exponent', marker: 'marker' }, true);");
 		expect(text).toContain("if (parts === undefined) return unspelled('literal.number.float', input.$value);");

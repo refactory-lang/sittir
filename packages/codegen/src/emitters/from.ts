@@ -13,7 +13,7 @@ import { isNonEmpty, isBuilderTextLeaf } from '../compiler/model/node-map.ts';
 import { bareNumberShape, interiorSlotGuards, numberInputTest, numberInputType, numberTextArgs, looseRefusal, numericInputRefusal } from './interior.ts';
 import { bareInteriorText, numericLeafShape, numericSlotShape, type NumberShape } from '../compiler/model/interior.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
-import { kindDiscriminantEntry, kindDiscriminantExpr, kindRefOf } from './kind-discriminant.ts';
+import { kindDiscriminantExpr } from './kind-discriminant.ts';
 import { collectKindEntries, hasCatalogEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import type { AssembledNode, AssembledNonterminal } from '../compiler/model/node-map.ts';
 
@@ -24,7 +24,7 @@ type SlottedForFrom = BranchLikeForFrom | AssembledList | AssembledAlias<Assembl
 const isListForFrom = (node: SlottedForFrom): node is AssembledList | AssembledAlias<AssembledList> => storageNodeOf(node) instanceof AssembledList;
 
 import { wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
-import { arityOf, emptyOverloads, declaredOverload, functionText, signatureInput, type Parameter, refuseUndeclared, refusingParam, seatFunction, type FunctionDeclaration, type Signature, isRequired, isMultiple, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, canonicalSeparatedListField, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, type LeadingOptions, coercerShadow, shadowedWordsAt, typeText, LIST_ROW_TYPES } from './shared.ts';
+import { arityOf, type BuilderStamp, emptyOverloads, declaredOverload, functionText, signatureInput, type Parameter, refuseUndeclared, refusingParam, seatFunction, type FunctionDeclaration, type Signature, isRequired, isMultiple, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, canonicalSeparatedListField, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, type LeadingOptions, coercerShadow, shadowedWordsAt, typeText, LIST_ROW_TYPES } from './shared.ts';
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { fromBareInput, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 import { registeredSlots } from '../compiler/model/shared.ts';
@@ -43,7 +43,7 @@ import type { TriviaSibling } from '../compiler/model/spelled-trivia.ts';
 import { directSlotOf, slotResolverKinds } from '../compiler/model/from.ts';
 import { SlotFunctions, storedSlotOf, type Words } from './slot-functions.ts';
 import { quoteKey } from '../util/identifier-shape.ts';
-import type { CoerceEmitInput, CountedBuilderItem } from './inputs/coerce.ts';
+import type { CoerceEmitInput } from './inputs/coerce.ts';
 
 export interface EmitFromConfig extends InnerSideCtx {
 	grammar: string;
@@ -104,7 +104,7 @@ export function importsOf(source: string, typeOnly: boolean, names: readonly [st
 
 const IMPORT_CANDIDATES: readonly ModuleImport[] = [
 	{ kind: 'namespaceImport', source: './raw.js', name: 'F', typeOnly: false },
-	importsOf('@sittir/common/utils', false, ['numberText', 'spelledInterior', 'counted']),
+	importsOf('@sittir/common/utils', false, ['numberText', 'spelledInterior']),
 	{ kind: 'namespaceImport', source: '../types-internal.js', name: 'T', typeOnly: true },
 	importsOf('../kinds.js', false, ['TSKindId']),
 	importsOf('@sittir/common/utils', false, ['Delimiter']),
@@ -148,7 +148,7 @@ function functionItem(writer: string, { name, overloads, implementation, body }:
 	return { kind: 'function', name, writer, overloads: overloads.map(signatureInput), implementation: signatureInput(implementation), body };
 }
 
-type CoercerCtx = InnerSideCtx & { readonly kindEntries: readonly KindEnumEntry[]; readonly counted: Map<string, CountedBuilderItem> };
+type CoercerCtx = InnerSideCtx & { readonly kindEntries: readonly KindEnumEntry[]; readonly counted: Map<string, BuilderStamp> };
 
 function countingCoercer(ctx: CoercerCtx, declaration: FunctionDeclaration, kind: string): FunctionDeclaration {
 	const takes = arityOf([declaration.implementation]);
@@ -157,8 +157,7 @@ function countingCoercer(ctx: CoercerCtx, declaration: FunctionDeclaration, kind
 }
 
 function countCoercer(ctx: CoercerCtx, name: string, kind: string, takes: number): void {
-	const builds = hasCatalogEntry(ctx.kindEntries, kind) ? kindRefOf(kindDiscriminantEntry(kind, ctx.kindEntries)) : kind;
-	ctx.counted.set(name, { kind: 'countedBuilder', name, builds, takes });
+	ctx.counted.set(name, { builds: kindDiscriminantExpr(kind, ctx.nodeMap, ctx.kindEntries), takes });
 }
 
 export namespace from {
@@ -1145,6 +1144,10 @@ export class FromEmitter implements CodegenEmitter<CoerceEmitDraft> {
 		}
 	}
 
+	get counted(): ReadonlyMap<string, BuilderStamp> {
+		return this.#ctx.counted;
+	}
+
 	finalize(): CoerceEmitDraft {
 		const resolver = slotResolver(this.#slotted, this.#kindEntries, this.#functions);
 		const functions = this.#functions.functions;
@@ -1155,10 +1158,8 @@ export class FromEmitter implements CodegenEmitter<CoerceEmitDraft> {
 		const args = referencesOf(code).names.has('_Args') ? [textItem(ARGS_HELPER)] : [];
 		const helpers = this.#functions.helpers(referencesOf(code).names);
 		const read = referencesOf([...args, ...code]);
-		const counted = [...this.#ctx.counted.values()];
-		const counting = [...(counted.length === 0 ? [] : ['counted']), ...(counted.some(({ builds }) => typeof builds === 'object' && 'member' in builds) ? ['TSKindId'] : [])];
-		const used = { names: new Set([...read.names, ...helpers.references, ...counting]), qualifiers: new Set([...read.qualifiers, ...helpers.references, ...counting]) };
+		const used = { names: new Set([...read.names, ...helpers.references]), qualifiers: new Set([...read.qualifiers, ...helpers.references]) };
 		const { words } = this.#functions;
-		return { items: [...usedImports(IMPORT_CANDIDATES, used), ...(words.length === 0 ? [] : [{ kind: 'refusedWordsImport' as const }]), ...args, ...helpers.items, ...functions, ...code, ...counted], words };
+		return { items: [...usedImports(IMPORT_CANDIDATES, used), ...(words.length === 0 ? [] : [{ kind: 'refusedWordsImport' as const }]), ...args, ...helpers.items, ...functions, ...code], words };
 	}
 }

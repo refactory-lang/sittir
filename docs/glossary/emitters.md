@@ -11731,7 +11731,7 @@ The most arguments any of `signatures` takes, or `undefined` when one of them ta
 
 ### `packages/codegen/src/emitters/shared.ts::BuilderStamp`
 
-What a generated module marks one of its builders with: the expression for the name a refusal gives it, and the number of arguments it takes.
+What `factories/counts.ts` marks one builder with: the expression for the kind it is, and the number of arguments it takes.
 
 ### `packages/codegen/src/emitters/from.ts::countingCoercer`
 
@@ -11739,11 +11739,11 @@ What a generated module marks one of its builders with: the expression for the n
 
 ### `packages/codegen/src/emitters/from.ts::countCoercer`
 
-Records one coercer's mark on the context. The coercer module prints the marks as items after its functions, so the functions are the text they would be without them.
+Records one coercer's mark on the context. `factories/counts.ts` prints the marks, so `factories/coerce.ts` holds no statement and a bundle of one coercer keeps no other.
 
-### `packages/codegen/src/emitters/inputs/coerce.ts::CountedBuilderItem`
+### `packages/codegen/src/emitters/from.ts::FromEmitter::counted`
 
-The statement that marks one coercer with its count (`counted`). `builds` is the kind's id, or the name a refusal uses where the kind has none.
+The coercers' marks, recorded as they are emitted, for `factories/counts.ts`.
 
 ### `packages/codegen/src/emitters/node-members.ts::oneValueSetters`
 
@@ -13389,6 +13389,10 @@ How a list whose one item always spells its separator treats a `Delimiter.None`,
 ### `packages/codegen/src/emitters/factories.ts::FactoryEmitter::finalizeSetters`
 
 The text of `factories/setters.ts`: for each kind the function that makes a node's `$with` members, and the functions they build through. A setter reads its node's other values, runs the kind's data constructor over them with the new one, and ends in `setSlot`, `setSlots` or `setListOptions`, so its text names no storage. Call it after every node is dispatched.
+
+### `packages/codegen/src/emitters/factories.ts::FactoryEmitter::finalizeCounts`
+
+The text of `factories/counts.ts`: one `counted` statement for each raw builder and each coercer that takes a fixed number of arguments. It is the only module that marks them, and importing it is what marks them, so an ES module's single evaluation marks a language once. An engine imports it under `verifyStructure: 'runtime'` and no other module does, which keeps the builder modules free of statements that would hold every builder in a bundle.
 
 ### `packages/codegen/src/emitters/factories.ts::childBuilderImports`
 

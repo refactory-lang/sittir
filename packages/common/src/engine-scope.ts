@@ -176,6 +176,8 @@ export function renderText(handle: EngineHandle | undefined, node: object): stri
 
 const BUILDER_KIND = Symbol('sittir.builderKind');
 const BUILDER_TAKES = Symbol('sittir.builderTakes');
+const FORWARDS_TO: unique symbol = Symbol('sittir.builderForwardsTo');
+const TAKES_AT_LEAST: unique symbol = Symbol('sittir.builderTakesAtLeast');
 
 export interface BuilderCount {
 	readonly kind?: number | string | undefined;
@@ -185,6 +187,8 @@ export interface BuilderCount {
 interface Counted {
 	[BUILDER_KIND]?: number | string;
 	[BUILDER_TAKES]?: number;
+	[FORWARDS_TO]?: (...args: never[]) => unknown;
+	[TAKES_AT_LEAST]?: number;
 }
 
 /** Marks `builder` with the number of arguments it takes, and returns it. Generated modules call this on each builder whose count is fixed; `kind` is given where the builder is the one its kind is named by. */
@@ -196,13 +200,18 @@ export function counted<F extends (...args: never[]) => unknown>(builder: F, tak
 }
 
 export function builderCountOf(builder: (...args: never[]) => unknown): BuilderCount | undefined {
-	const { [BUILDER_KIND]: kind, [BUILDER_TAKES]: takes } = builder as Counted;
-	return takes === undefined ? undefined : { takes, kind };
+	const { [BUILDER_KIND]: kind, [BUILDER_TAKES]: takes, [FORWARDS_TO]: target, [TAKES_AT_LEAST]: least = 0 } = builder as Counted;
+	if (takes !== undefined) return { takes, kind };
+	const forwarded = target === undefined ? undefined : builderCountOf(target);
+	return forwarded === undefined ? undefined : { takes: Math.max(forwarded.takes, least), kind: forwarded.kind };
 }
 
+/** Records that `wrapper` passes every argument on to `builder`, so it takes what `builder` takes, at least `least`, and returns it. The count is read when the wrapper is called, since `builder` may be marked after `wrapper` is made. */
 export function countedLike<F extends (...args: never[]) => unknown>(wrapper: F, builder: (...args: never[]) => unknown, least = 0): F {
-	const count = builderCountOf(builder);
-	return count === undefined ? wrapper : counted(wrapper, Math.max(count.takes, least), count.kind);
+	const forwarding = wrapper as Counted;
+	forwarding[FORWARDS_TO] = builder;
+	if (least > 0) forwarding[TAKES_AT_LEAST] = least;
+	return wrapper;
 }
 
 const rootKinds = new WeakMap<object, string>();

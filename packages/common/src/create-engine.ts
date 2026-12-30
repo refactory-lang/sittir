@@ -30,7 +30,7 @@ import type {
 } from '@sittir/types';
 import { engineClosed, engineOpened } from './engine-census.ts';
 import { ParseErrors } from './parse-errors.ts';
-import { bindTree, builderCountOf, rootKindOf, engineOf, foreignEngine, hydrateStored, inEngine, nodeStorageOf, stampEngineStorage, type EngineHandle, type OpenDraft, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';
+import { bindTree, builderCountOf, counted, rootKindOf, engineOf, foreignEngine, hydrateStored, inEngine, nodeStorageOf, stampEngineStorage, type EngineHandle, type OpenDraft, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';
 import { DraftSession, type TextCheck } from './draft.ts';
 import { draftCopy, draftUpdate } from './with-draft.ts';
 import { keepLayout, layoutShell } from './exemplars.ts';
@@ -101,7 +101,7 @@ async function loadBuilders<API extends LanguageAPI, K extends keyof typeof BUIL
 	}
 }
 
-const BUILDER_MODULES = { records: 'record builders', draftBuilders: 'draft builders', setters: 'setters', resolveSlot: 'slot resolver' } as const;
+const BUILDER_MODULES = { records: 'record builders', draftBuilders: 'draft builders', setters: 'setters', resolveSlot: 'slot resolver', counts: 'argument counts' } as const;
 
 function nativeEngineOptions<API extends LanguageAPI>(
 	options: EngineSettings<API> | undefined,
@@ -363,12 +363,13 @@ function hoistedAdmitterOf(mode: EngineOptions<LanguageAPI>['verifyStructure'], 
 	};
 }
 
-function loadModules<API extends LanguageAPI>(language: LanguageIdentity<API>, hooks: LanguageHooks<API>, storage: NodeStorage, mode: BuilderMode) {
+function loadModules<API extends LanguageAPI>(language: LanguageIdentity<API>, hooks: LanguageHooks<API>, storage: NodeStorage, mode: BuilderMode, verify: EngineOptions<LanguageAPI>['verifyStructure']) {
 	return Promise.all([
 		storage === 'arena' ? loadBuilders(language, hooks, 'records') : undefined,
 		loadBuilders(language, hooks, 'draftBuilders'),
 		loadBuilders(language, hooks, 'setters'),
-		mode === 'default' ? loadBuilders(language, hooks, 'resolveSlot') : undefined
+		mode === 'default' ? loadBuilders(language, hooks, 'resolveSlot') : undefined,
+		verify === 'runtime' ? loadBuilders(language, hooks, 'counts') : undefined
 	]);
 }
 
@@ -680,11 +681,24 @@ function noFile(language: string, source: string | Uint8Array, errors: readonly 
 	return `the source does not read as a ${language} file: ${count}, the first at line ${lines.length}, column ${lines.at(-1)!.length + 1}`;
 }
 
+const countedPortableTables = new WeakSet<object>();
+
+/** Marks every builder of a portable build table, each of which takes one structure; a table is walked once however many engines hand it out. */
+function countPortableBuilders(table: object): void {
+	if (countedPortableTables.has(table)) return;
+	countedPortableTables.add(table);
+	for (const member of Object.values(table) as readonly unknown[]) {
+		if (typeof member === 'function') counted(member as Builder, 1);
+		if (typeof member === 'function' || (typeof member === 'object' && member !== null)) countPortableBuilders(member);
+	}
+}
+
 async function assemblePortableSurface<API extends PortableLanguageAPI>(language: Language<API>, options: PortableSurfaceOptions<API>): Promise<PortableSurface<API>> {
 	const hooks = await loadLanguage(language);
 	if (hooks.portableModules === undefined) throw new Error(`language "${language.name}" has no portable surface: its grammar has no bindings`);
 	const storage = nodeStorageOf(options);
-	const [[build, project, structures], modules] = await Promise.all([loadPortableModules(language, hooks.portableModules), loadModules(language, hooks, storage, 'strict')]);
+	const [[build, project, structures], modules] = await Promise.all([loadPortableModules(language, hooks.portableModules), loadModules(language, hooks, storage, 'strict', options.verifyStructure)]);
+	if (options.verifyStructure === 'runtime') countPortableBuilders(build as object);
 	const engine = assembleEngine(language, hooks, 'strict', build as API['build']['strict'], options, storage, modules);
 	const projected: PortableSurface<API>['project'] = (node, carried) => {
 		const foreign = foreignEngine(node, engine);
@@ -776,6 +790,6 @@ export async function createEngine<API extends LanguageAPI>(
 	const hooks = await loadLanguage(language);
 	const mode = options?.api ?? 'default';
 	const storage = nodeStorageOf(options);
-	const [table, modules] = await Promise.all([loadNamespace(language, hooks, mode), loadModules(language, hooks, storage, mode)]);
+	const [table, modules] = await Promise.all([loadNamespace(language, hooks, mode), loadModules(language, hooks, storage, mode, options?.verifyStructure)]);
 	return assembleEngine(language, hooks, mode, table, options, storage, modules);
 }

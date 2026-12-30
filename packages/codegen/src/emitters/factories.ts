@@ -4327,17 +4327,12 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		const unrecorded = [...dispatched].filter(([name, isFunction]) => isFunction && !recorded.has(name)).map(([name]) => name);
 		if (unrecorded.length > 0) throw new Error(`arena storage has no builder for ${unrecorded.join(', ')}`);
 		const placers = [...this.#placers().values()];
-		const stamped = [...dispatched.keys()].flatMap((name) => {
-			const stamp = this.#counts.get(name);
-			return stamp === undefined ? [] : [{ name, ...stamp }];
-		});
-		const namesKinds = stamped.some(({ builds }) => builds.startsWith('TSKindId.')) || placers.length > 0;
 		const lines = [
 			GENERATED_HEADER,
 			'',
 			"import * as O from './objects.js';",
-			`import { ${[...(stamped.length === 0 ? [] : ['counted']), 'dispatched', 'recordBuilders', ...(placers.some((placer) => placer.includes('hasLeading(')) ? ['hasLeading'] : [])].join(', ')} } from '@sittir/common/utils';`,
-			...(namesKinds ? ["import { TSKindId } from '../kinds.js';"] : []),
+			`import { ${['dispatched', 'recordBuilders', ...(placers.some((placer) => placer.includes('hasLeading(')) ? ['hasLeading'] : [])].join(', ')} } from '@sittir/common/utils';`,
+			...(placers.length === 0 ? [] : ["import { TSKindId } from '../kinds.js';"]),
 			'',
 			"export * from './objects.js';",
 			'',
@@ -4345,11 +4340,25 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 			'',
 			...[...dispatched].map(([name, isFunction]) => (isFunction ? `export const ${name} = /* @__PURE__ */ dispatched(() => records()?.${name} ?? O.${name});` : `export const ${name} = O.${name};`)),
 			'',
-			...stamped.map(({ name, builds, takes }) => `counted(${name}, ${takes}, ${builds});`),
-			'',
 			...placers.flatMap((placer) => [placer, ''])
 		];
 		return lines.join('\n');
+	}
+
+	finalizeCounts(coercers: ReadonlyMap<string, BuilderStamp>): string {
+		const marks = (module: string, stamps: ReadonlyMap<string, BuilderStamp>): string[] => [...stamps].map(([name, { builds, takes }]) => `counted(${module}.${name}, ${takes}, ${builds});`);
+		const lines = [...marks('F', this.#counts), ...marks('C', coercers)];
+		return [
+			GENERATED_HEADER,
+			'',
+			"import * as C from './coerce.js';",
+			"import * as F from './raw.js';",
+			"import { counted } from '@sittir/common/utils';",
+			...(lines.some((line) => line.includes('TSKindId.')) ? ["import { TSKindId } from '../kinds.js';"] : []),
+			'',
+			...lines,
+			''
+		].join('\n');
 	}
 
 	#placers(): ReadonlyMap<string, string> {

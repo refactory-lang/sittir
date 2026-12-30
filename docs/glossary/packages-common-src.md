@@ -2249,11 +2249,19 @@ Marks a builder with its `BuilderCount` and returns it. Generated modules call i
 
 ### `packages/common/src/engine-scope.ts::builderCountOf`
 
-The mark `counted` left on a builder, or `undefined` for one that takes any number.
+What a builder takes: its own mark, or, for one that forwards (`countedLike`), the mark of the builder it forwards to, followed when asked. `undefined` for one that takes any number.
 
 ### `packages/common/src/engine-scope.ts::countedLike`
 
-Gives a function that forwards every argument to `builder` the same count, taking at least `least`. Nothing happens when `builder` takes any number.
+Records that `wrapper` passes every argument on to `builder` and so takes what it takes, at least `least`. It records the builder and not the count, because the wrapper is made when a namespace is built, which may be before `factories/counts.ts` has marked the builder.
+
+### `packages/common/src/engine-scope.ts::FORWARDS_TO`
+
+The builder a forwarding wrapper passes its arguments to.
+
+### `packages/common/src/engine-scope.ts::TAKES_AT_LEAST`
+
+The fewest a forwarding wrapper takes, where it has places of its own beside the builder's.
 
 ### `packages/common/src/engine-scope.ts::rootKinds`
 
@@ -2294,6 +2302,14 @@ The name a refusal gives the builder at `path`: the kind of the table member the
 ### `packages/common/src/create-engine.ts::countingTrivia`
 
 The engine's `trivia` with its builders refusing a second argument, each type declaring one text. Under the default mode it is `trivia` itself. The names are the paths a caller takes (`trivia.comment`, `trivia.spelled`).
+
+### `packages/common/src/create-engine.ts::countedPortableTables`
+
+The portable build tables already marked.
+
+### `packages/common/src/create-engine.ts::countPortableBuilders`
+
+Marks every function of a portable build table as taking one argument, which is what a portable builder's type declares: the fact is stated here once, and `portable/build.ts` marks nothing. It runs when a portable engine under `verifyStructure: 'runtime'` is made, once for a table.
 
 ### `packages/common/src/create-engine.ts::countingCall`
 
