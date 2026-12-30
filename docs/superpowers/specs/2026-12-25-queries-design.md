@@ -60,8 +60,11 @@ Rules:
 
 - **Children and descendants are what stands in the slots:** no punctuation, no comments, and no flag such as `static`. A value that is one fixed word, such as rust's `i32` or python's `pass`, comes as the number of its kind, as its accessor gives it. They come in the order in which the form holds its slots, which on every source of the corpora is the order of the code.
 - **A union of kinds** has the slots that all of them have.
-- **A built or edited tree is to be queryable as it stands** (the user, 2026-12-28: "Approve the target; mechanism proposed first"), with no render and no parse in between. This replaces the rule of 2026-12-25 that only code that was read can be searched. A leaf has no children and no descendants. A draft that is still open, a snapshot and a bare kind number are not nodes of a tree and have no `$query()`. *Not built, and the way is open:* in arena storage both entry points of the walk take the identity of one read, so a walk over the records as they stand is new; in object storage a built tree lives in JavaScript only, so it needs either generated code that walks it or a copy handed to Rust. No table is read at run time for it. The engine API's owner proposes the way for each storage with its cost before a plan step is built. Until then a built node, a draft and the changed copy `$with` returns are refused, and a leaf is asked through `engine.query(leaf)`.
-- **One limit stays:** a test on the text of a node that has parts, such as `n.callee.match(/^self\./)`, needs the code as it was read ([section 9](#where-a-text-comes-from)). On a changed node it is refused, so one query can answer on a parsed tree and be refused on an edited one.
+- **A built or edited tree can be searched as it stands** (the user, 2026-12-28: "Approve the target; mechanism proposed first"), with no render and no parse in between, in both storages, with the same views, conditions and order of hits. This replaces the rule of 2026-12-25 that only code that was read can be searched. A built node, the copy that `$with` returns, a tree after `$update` and every part of them offer `$query()`. How it is done is in [section 9](#code-that-was-built-or-changed). *Not built. Today only code that was read can be searched, and one edit takes `$query` from every node of its tree.* A leaf has no children and no descendants; `$query()` on it isn't built, and until it is, a leaf is asked through `engine.query(leaf)`. A snapshot and a bare kind number are not nodes of a tree and have no `$query()`.
+- **By type,** every built node with slots has `$query`, as a read one does, and its views hold built nodes. The empty form of a kind has the views of the full kind, so an empty block can still stand wherever a block can. *Not built.*
+- **A draft that is still open has no `$query()`** (the user, 2026-12-29: "why would I want a, say I were transforming a node, I would be querying the prior state...."). Inside a function given to `$update` or `$withEdits` the caller searches the node itself: `fn.$query()` finds the code as it was, and `fn` stays so until the function ends. Hits are edited through the loop of [section 8](#8-edits-in-a-loop). Once the edit has returned, the tree it made can be searched.
+- **`$update` ends the queries made before it** on that tree. A view, or a walk that was begun, refuses its next step in both storages: "this node was read before an edit changed its tree: read it again from its root". An `$update` that fails or writes nothing ends none.
+- **`$with` and `$withEdits` end none.** They return a copy and leave the receiver as it was, so a view over the receiver goes on.
 - **An unknown name** on `$query()` is refused, and so is writing to it. Symbols and `then` read as `undefined`, so nothing breaks when JavaScript itself looks for them.
 - **A kind is asked for** by its number, by a supertype, or by a [portable path](#5-portable-paths). A path the language doesn't have finds nothing. Something that is no kind is an error.
 
@@ -286,6 +289,20 @@ fns.forEach(fn => root.$update(d => { d.statements.push(testFor(fn)); }));
 - **What crosses is numbers and the texts that were given,** not JSON. *Not built: today the plan and the results are JSON.*
 - **A change to the code, a release or the end of the engine stops a walk** at its next step, and also hits that have been fetched and not looked at. A change that failed doesn't.
 
+### Code that was built or changed
+
+*Not built.*
+
+**JavaScript walks what was built or changed. Where it reaches a part that stands as it was read, Rust searches that part.** After an edit in a long file that is the path from the root to the edit and what stands beside it. Code that was only read keeps the path above, at no cost.
+
+- **Rust gets those parts in one call** with several starts, not in a call for each.
+- **The order is the order of the slots,** as everywhere ([section 2](#2-where-a-query-starts)).
+- **What is a hit** follows one rule in Rust and in JavaScript: a node or a leaf always, a word held as the number of its kind only where its slot shows that kind as a named one. So `pass` is a hit, and the `+` of `a + b` isn't.
+- **In arena storage the walk reads the records** and makes a node only for a hit.
+- **A condition on a changed node is tested in JavaScript,** by the evaluator of [section 10](#10-two-evaluators-one-meaning). It asks the node for its slots by name. No generated table is read.
+- **A text condition on a built or changed node with parts** renders that node, as the table below says.
+- **Where a print leaves a tree standing as read,** all of it is Rust's again. No print does so today.
+
 ### Where a text comes from
 
 | asked for | its text |
@@ -299,7 +316,7 @@ fns.forEach(fn => root.$update(d => { d.statements.push(testFor(fn)); }));
 
 ## 10. Two evaluators, one meaning
 
-Rust tests conditions for code that was read. The portable guards test the same conditions in JavaScript, for any value in hand, as generated code. The generator has an evaluator of its own besides (`plan-holds.ts`), and the tests hold Rust's answers against it. All of them read the slots by the model's numbers, never by the parser's fields. The generated conditions of the portable paths know a few tests more than `where` offers: the first, the last or the only item of a list, or those after the first. **Every operator has to pass the same cases in Rust and in JavaScript, against results written down independently.**
+Rust tests conditions for code that was read. The portable guards test the same conditions in JavaScript, for any value in hand, as generated code. The generator has an evaluator of its own besides (`plan-holds.ts`), and the tests hold Rust's answers against it. All of them read the slots by the model's numbers, never by the parser's fields. The generated conditions of the portable paths know a few tests more than `where` offers: the first, the last or the only item of a list, or those after the first. **Every operator has to pass the same cases in Rust and in JavaScript, against results written down independently.** Before JavaScript answers for changed code, two more tests stand: every operator on every slot of every node of the corpora, through both, with the same answer; and for changed code, where Rust has no answer to compare, a tree that is edited, searched, printed and parsed again gives the same hits.
 
 Where the two still differ, each stated in `query-open-differences.test.ts`:
 
