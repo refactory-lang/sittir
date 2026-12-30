@@ -27,7 +27,7 @@ import { inTreeEngine, treeEngineHandle, type ViewNode } from './engine-scope.ts
 import type { CellSite } from './record-cell.ts';
 import { isCoordinate, readNode, type ReadIdentity, type TreeHandle } from './read.ts';
 import type { Arena } from './built-arena.ts';
-import { dataOf, HANDLE, isObjectNode, refuseEditedLink, refuseExpiredLink, rootChanges, type Held, type Link, type ObjectLink } from './handle.ts';
+import { dataOf, HANDLE, isLeafLiteral, isObjectNode, refuseEditedLink, refuseExpiredLink, rootChanges, type Held, type Link, type ObjectLink } from './handle.ts';
 import { childView, linked, linkOf, readChild } from './stored-slot.ts';
 import { treeOf } from './tree-token.ts';
 import { handleArenaOf } from './built-ref.ts';
@@ -102,9 +102,9 @@ export function queryFacet(node: object, hooks: QueryHooks): object {
 	const type = (node as AnyUntypedNode).$type;
 	const kind = typeof type === 'number' ? type : -1;
 	if (tree?.query === undefined || from === undefined) {
-		if (!isObjectNode(node)) throw new Error(NO_TREE);
+		if (!isObjectNode(node) && !isLeafLiteral(node)) throw new Error(NO_TREE);
 		const context: Context = { native: undefined, hooks, start: startAt(node, undefined) };
-		return new Proxy<Facet>({ node, kind, from: { stored: node }, context }, FACET);
+		return new Proxy<Facet>({ node, kind, from: { stored: node as Held }, context }, FACET);
 	}
 	const context: Context = { native: { tree, query: tree.query, read: routeReadOf(node) }, hooks, start: startAt(node, tree.arena) };
 	return new Proxy<Facet>({ node, kind, from, context }, FACET);
