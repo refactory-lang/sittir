@@ -1040,7 +1040,9 @@ macro_rules! napi_engine {
             /// Has the subtrees the records of `records` root and the leaves
             /// of the `TextRef`s of `leaves`, what changed records of the
             /// tree whose root is at `owner` hold, the records of `beside`,
-            /// what their sides hold, and those of `builtRecords` and
+            /// what their sides hold (five words of `holders` say of each
+            /// changed record where its bytes in the output start and end and
+            /// how many of the three are its), and those of `builtRecords` and
             /// `builtLeaves`, what its built records hold, move onto the
             /// output at `to`, the one the last `arenaPublish` kept: the
             /// subtrees a part each turn of `arenaDrain` or all when
@@ -1048,32 +1050,36 @@ macro_rules! napi_engine {
             /// print wrote anew a `TextRef` of its bytes there:
             /// `written` holds four words for each, the address of the record
             /// or the run its cell is in, how many words past that address
-            /// the cell is, and where its bytes start and end. All or
-            /// none, which it answers (`ArenaChunks::move_to_output`): after
-            /// none, another call with less can follow.
+            /// the cell is, and where its bytes start and end. All or none:
+            /// it answers the places among the changed records of those that
+            /// can't stand there, none when all moved, after which another
+            /// call without them can follow, and `null` where no call can
+            /// (`ArenaChunks::move_to_output`).
             #[cfg(feature = "arena")]
-            #[::napi_derive::napi(ts_args_type = "engine: object, owner: number, to: number, records: number[], leaves: number[], beside: number[], builtRecords: number[], builtLeaves: number[], written: number[]")]
+            #[::napi_derive::napi(ts_args_type = "engine: object, owner: number, to: number, holders: number[], records: number[], leaves: number[], beside: number[], builtRecords: number[], builtLeaves: number[], written: number[]")]
             #[allow(clippy::too_many_arguments, reason = "each parameter is one of the JavaScript call's arguments")]
-            pub fn arena_move_to_output(engine: &::napi::bindgen_prelude::External<EngineHandle>, env: ::napi::Env, owner: f64, to: f64, records: Vec<u32>, leaves: Vec<u32>, beside: Vec<u32>, built_records: Vec<u32>, built_leaves: Vec<u32>, written: Vec<u32>) -> ::napi::Result<bool> {
+            pub fn arena_move_to_output(engine: &::napi::bindgen_prelude::External<EngineHandle>, env: ::napi::Env, owner: f64, to: f64, holders: Vec<u32>, records: Vec<u32>, leaves: Vec<u32>, beside: Vec<u32>, built_records: Vec<u32>, built_leaves: Vec<u32>, written: Vec<u32>) -> ::napi::Result<Option<Vec<u32>>> {
                 let mut engine = engine.enter("arenaMoveToOutput")?;
                 let owner = $crate::arena::Address($crate::napi_engine::checked_whole(owner, "owner")?);
                 let to = $crate::arena::Address($crate::napi_engine::checked_whole(to, "to")?);
-                $crate::napi_engine::move_to_output(&env, engine.arena_mut(), owner, to, [&records, &leaves, &beside, &built_records, &built_leaves], &written)
+                $crate::napi_engine::move_to_output(&env, engine.arena_mut(), owner, to, &holders, [&records, &leaves, &beside, &built_records, &built_leaves], &written)
             }
 
             /// Finishes the moves the tree whose root is at `owner` waits
             /// for since `arenaMoveToOutput`, or with `parts`, the addresses
-            /// of records of it, those of what lies in those records and of
+            /// of records of it, and `holders`, those of the records that
+            /// hold them, up to its root, those of what the first hold and of
             /// the subtrees they lie in, and no other, and answers whether
             /// the tree waits for none any more
             /// (`ArenaChunks::finish_moves`).
             #[cfg(feature = "arena")]
-            #[::napi_derive::napi(ts_args_type = "engine: object, owner: number, parts?: number[]")]
-            pub fn arena_finish_moves(engine: &::napi::bindgen_prelude::External<EngineHandle>, env: ::napi::Env, owner: f64, parts: Option<Vec<u32>>) -> ::napi::Result<bool> {
+            #[::napi_derive::napi(ts_args_type = "engine: object, owner: number, parts?: number[], holders?: number[]")]
+            pub fn arena_finish_moves(engine: &::napi::bindgen_prelude::External<EngineHandle>, env: ::napi::Env, owner: f64, parts: Option<Vec<u32>>, holders: Option<Vec<u32>>) -> ::napi::Result<bool> {
                 let mut engine = engine.enter("arenaFinishMoves")?;
                 let owner = $crate::arena::Address($crate::napi_engine::checked_whole(owner, "owner")?);
-                let parts: Option<Vec<$crate::arena::Address>> = parts.map(|parts| parts.into_iter().map($crate::arena::Address).collect());
-                $crate::napi_engine::finish_moves(&env, engine.arena_mut(), owner, parts.as_deref())
+                let [parts, holders] = [parts, holders].map(|at| at.map(|at| at.into_iter().map($crate::arena::Address).collect::<Vec<_>>()));
+                let parts = parts.as_deref().map(|records| $crate::arena::Parts { records, holders: holders.as_deref().unwrap_or_default() });
+                $crate::napi_engine::finish_moves(&env, engine.arena_mut(), owner, parts)
             }
 
             /// Runs `f` on the node the key `node` names (`NodeId::key`) in
@@ -2619,9 +2625,9 @@ pub fn keep_published<G: crate::arena::RecordGrammar>(env: &napi::Env, engine: &
 ///
 /// What `ArenaChunks::move_to_output` refuses.
 #[cfg(feature = "arena")]
-pub fn move_to_output(env: &napi::Env, arena: &mut crate::engine::BuiltArena, owner: crate::arena::Address, to: crate::arena::Address, unchanged: [&[u32]; 5], written: &[u32]) -> napi::Result<bool> {
+pub fn move_to_output(env: &napi::Env, arena: &mut crate::engine::BuiltArena, owner: crate::arena::Address, to: crate::arena::Address, holders: &[u32], unchanged: [&[u32]; 5], written: &[u32]) -> napi::Result<Option<Vec<u32>>> {
     let [records, leaves, beside, built_records, built_leaves] = &unchanged.map(|words| words.iter().map(|&word| crate::arena::Address(word)).collect::<Vec<_>>());
-    let moved = arena.chunks.move_to_output(owner, to, crate::arena::Unchanged { records, leaves, beside, built_records, built_leaves }, written.as_chunks().0);
+    let moved = arena.chunks.move_to_output(owner, to, crate::arena::Unchanged { holders: holders.as_chunks().0, records, leaves, beside, built_records, built_leaves }, written.as_chunks().0);
     settle_done(*env, arena);
     moved.map_err(|e| napi::Error::from_reason(e.to_string()))
 }
@@ -2632,7 +2638,7 @@ pub fn move_to_output(env: &napi::Env, arena: &mut crate::engine::BuiltArena, ow
 ///
 /// What `ArenaChunks::finish_moves` refuses.
 #[cfg(feature = "arena")]
-pub fn finish_moves(env: &napi::Env, arena: &mut crate::engine::BuiltArena, owner: crate::arena::Address, parts: Option<&[crate::arena::Address]>) -> napi::Result<bool> {
+pub fn finish_moves(env: &napi::Env, arena: &mut crate::engine::BuiltArena, owner: crate::arena::Address, parts: Option<crate::arena::Parts<'_>>) -> napi::Result<bool> {
     let finished = arena.chunks.finish_moves(owner, parts);
     settle_done(*env, arena);
     finished.map_err(|e| napi::Error::from_reason(e.to_string()))

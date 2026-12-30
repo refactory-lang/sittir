@@ -451,9 +451,16 @@ pub(in crate::arena) fn copied_to(arena: &ArenaChunks, source: Address, pieces: 
     crate::spacing::Placed { copies: pieces.iter().map(|&(from, out, len)| crate::spacing::Copied { from: text + from, out, len }).collect(), ..crate::spacing::Placed::default() }
 }
 
-/// `records` as the subtrees a changed record holds.
-pub(in crate::arena) fn whole(records: &[Address]) -> super::publish::Unchanged<'_> {
-    super::publish::Unchanged { records, ..super::publish::Unchanged::default() }
+/// Has `records`, the subtrees one changed record of the tree at `owner`
+/// holds, move onto the output at `to`.
+pub(in crate::arena) fn move_whole(arena: &mut ArenaChunks, owner: Address, to: Address, records: &[Address]) -> Result<Option<Vec<u32>>, super::ArenaError> {
+    let holders = [[0, u32::MAX, u32::try_from(records.len()).expect("a count"), 0, 0]];
+    arena.move_to_output(owner, to, super::publish::Unchanged { holders: &holders, records, ..super::publish::Unchanged::default() }, &[])
+}
+
+/// `records` as parts of a tree, `holders` those that hold them.
+pub(in crate::arena) const fn parts<'a>(records: &'a [Address], holders: &'a [Address]) -> super::publish::Parts<'a> {
+    super::publish::Parts { records, holders }
 }
 
 /// A copy of the tree's `NODE`, and the output of a print that copied its
@@ -475,13 +482,13 @@ fn a_copy_s_spans_and_leaves_move_onto_an_output_that_copied_its_bytes() {
     let read_holds = arena.text_holds(source).expect("its holds");
     let (copy, to) = printed_copy(&mut arena, &tree);
     let copy_holds = arena.text_holds(source).expect("its holds") - read_holds;
-    assert_eq!(arena.move_to_output(copy, to, whole(&[copy]), &[]), Ok(true));
+    assert_eq!(move_whole(&mut arena, copy, to, &[copy]), Ok(Some(Vec::new())));
     assert_eq!((arena.text_holds(source), arena.text_holds(to), arena.moves_wait()), (Ok(read_holds + copy_holds), Ok(2), true), "the print moves none of it");
     arena.finish_moves(copy, None).expect("moved");
     let bytes = super::side::record_bytes(&arena, copy).expect("its bytes");
     assert_eq!((bytes.entry, bytes.span, bytes.text(&arena)), (to, Span { start: 2, end: 32 }, Ok(&TEXT.as_bytes()[..30])));
     assert_eq!((arena.text_holds(source), arena.text_holds(to), arena.moves_wait()), (Ok(read_holds), Ok(copy_holds + 1), false), "each span and leaf gave its hold of the source for one of the output");
-    assert_eq!(arena.move_to_output(copy, to, whole(&[copy]), &[]), Ok(false), "a subtree already there, whose bytes that print copied from nowhere");
+    assert_eq!(move_whole(&mut arena, copy, to, &[copy]), Ok(None), "an output that was moved onto already");
     assert_eq!(arena.text_holds(to), Ok(copy_holds + 1));
     arena.release(Held::Record(copy), false).expect("released");
     arena.release(Held::Text(to), false).expect("the caller's hold");
@@ -535,8 +542,8 @@ fn moves_end_where_they_do_at_once_when_each_turn_visits_one_cell_and_the_tree_r
     assert!(read.len() > 5, "{read:?}");
     let kept = |arena: &mut ArenaChunks, to: Address| arena.text_holds(to).expect("its holds");
     let placed = copied_to(&arena, read_source(&arena, tree.side).expect("its source"), &[(0, 2, 30)]);
-    arena.placed = Some((to, placed));
-    assert_eq!(arena.move_to_output(one, to, whole(&[one]), &[]), Ok(true));
+    arena.output = Some(super::publish::Output::of(to, placed.copies));
+    assert_eq!(move_whole(&mut arena, one, to, &[one]), Ok(Some(Vec::new())));
     let mut turns = 0;
     while arena.moves_wait() {
         assert_eq!(arena.move_on(1), Ok(0));
@@ -545,8 +552,8 @@ fn moves_end_where_they_do_at_once_when_each_turn_visits_one_cell_and_the_tree_r
     }
     assert!(turns > 5, "{turns} turns");
     let placed = copied_to(&arena, read_source(&arena, tree.side).expect("its source"), &[(0, 2, 30)]);
-    arena.placed = Some((at, placed));
-    assert_eq!(arena.move_to_output(other, at, whole(&[other]), &[]), Ok(true));
+    arena.output = Some(super::publish::Output::of(at, placed.copies));
+    assert_eq!(move_whole(&mut arena, other, at, &[other]), Ok(Some(Vec::new())));
     assert!(arena.move_on(usize::MAX).expect("moved") > 0, "a turn with room left says so");
     assert_eq!((texts(&arena, other), kept(&mut arena, at)), (read, kept(&mut arena, to)));
 }
@@ -562,7 +569,7 @@ fn what_a_built_record_holds_that_a_print_copied_in_two_pieces_moves_onto_a_text
     let placed = copied_to(&arena, source, &[(0, 2, 12), (12, 20, 18)]);
     let to = arena.keep_output(&[b'x'; 64], placed, crate::line_endings::BreakSpelling::Lf).expect("room").expect("kept");
     let built = super::publish::Unchanged { built_records: &[copy], ..super::publish::Unchanged::default() };
-    assert_eq!(arena.move_to_output(copy, to, built, &[]), Ok(true));
+    assert_eq!(arena.move_to_output(copy, to, built, &[]), Ok(Some(Vec::new())));
     assert_eq!(arena.text_holds(source), Ok(holds));
     arena.finish_moves(copy, None).expect("moved");
     assert_eq!(texts(&arena, copy), read);
@@ -587,9 +594,9 @@ fn a_part_finishes_the_moves_of_what_it_holds_and_of_the_subtree_it_lies_in_alon
     let to = arena.keep_output(out.as_bytes(), placed, crate::line_endings::BreakSpelling::Lf).expect("room").expect("kept");
     let read = [texts(&arena, copies[0]), texts(&arena, copies[1])];
     let stands_on = |arena: &ArenaChunks| [copies[0], copies[1]].map(|at| super::side::record_bytes(arena, at).expect("its bytes").entry);
-    assert_eq!(arena.move_to_output(owner, to, whole(&copies), &[]), Ok(true));
-    assert_eq!((arena.finish_moves(owner, Some(&[copies[1]])), stands_on(&arena)), (Ok(false), [source, to]));
-    assert_eq!((arena.finish_moves(owner, Some(&[copies[1]])), stands_on(&arena)), (Ok(false), [source, to]), "moved already");
+    assert_eq!(move_whole(&mut arena, owner, to, &copies), Ok(Some(Vec::new())));
+    assert_eq!((arena.finish_moves(owner, Some(parts(&[copies[1]], &[]))), stands_on(&arena)), (Ok(false), [source, to]));
+    assert_eq!((arena.finish_moves(owner, Some(parts(&[copies[1]], &[]))), stands_on(&arena)), (Ok(false), [source, to]), "moved already");
     let mut inside = Vec::new();
     let shape = arena.record_layout(copies[0], arena.header_kind(copies[0]).expect("a kind")).expect("a layout").expect("a shape");
     super::cell::record_cells(&arena, copies[0], shape, super::cell::Lists::Items, |_, _, word| {
@@ -599,7 +606,7 @@ fn a_part_finishes_the_moves_of_what_it_holds_and_of_the_subtree_it_lies_in_alon
         Ok(())
     })
     .expect("its cells");
-    assert_eq!((arena.finish_moves(owner, Some(&inside[..1])), stands_on(&arena), arena.moves_wait()), (Ok(true), [to, to], false), "the subtree it lies in");
+    assert_eq!((arena.finish_moves(owner, Some(parts(&inside[..1], &copies[..1]))), stands_on(&arena), arena.moves_wait()), (Ok(true), [to, to], false), "the subtree it lies in");
     assert_eq!([texts(&arena, copies[0]), texts(&arena, copies[1])], read);
 }
 
@@ -609,7 +616,7 @@ fn a_tree_released_before_its_moves_ended_takes_them_with_it() {
         let mut arena = Builder::new().arena;
         let tree = parsed(&mut arena);
         let (copy, to) = printed_copy(&mut arena, &tree);
-        assert_eq!(arena.move_to_output(copy, to, whole(&[copy]), &[]), Ok(true));
+        assert_eq!(move_whole(&mut arena, copy, to, &[copy]), Ok(Some(Vec::new())));
         arena.release(Held::Text(to), false).expect("the caller's hold");
         for _ in 0..turns {
             arena.move_on(1).expect("moved");
@@ -629,8 +636,8 @@ fn a_tree_that_finishes_its_moves_leaves_another_s_and_turns_take_each_tree_in_t
     let source = read_source(&arena, tree.side).expect("its source");
     let trees = [printed_copy(&mut arena, &tree), printed_copy(&mut arena, &tree)];
     for (copy, to) in trees {
-        arena.placed = Some((to, copied_to(&arena, source, &[(0, 2, 30)])));
-        assert_eq!(arena.move_to_output(copy, to, whole(&[copy]), &[]), Ok(true));
+        arena.output = Some(super::publish::Output::of(to, copied_to(&arena, source, &[(0, 2, 30)]).copies));
+        assert_eq!(move_whole(&mut arena, copy, to, &[copy]), Ok(Some(Vec::new())));
     }
     let holds = |arena: &mut ArenaChunks| trees.map(|(_, to)| arena.text_holds(to).expect("its holds"));
     assert_eq!(holds(&mut arena), [2, 2]);
@@ -655,8 +662,53 @@ fn a_subtree_an_output_copied_in_two_pieces_or_not_at_all_stays_where_it_is() {
         let (holds, spelling) = (arena.text_holds(source), spelled(&arena, copy).0);
         let placed = copied_to(&arena, source, pieces);
         let to = arena.keep_output(&[b'x'; 64], placed, crate::line_endings::BreakSpelling::Lf).expect("room").expect("kept");
-        assert_eq!(arena.move_to_output(copy, to, whole(&[copy]), &[]), Ok(false));
+        assert_eq!(move_whole(&mut arena, copy, to, &[copy]), Ok(Some(vec![0])));
         assert_eq!((arena.text_holds(source), spelled(&arena, copy).0), (holds, spelling));
-        assert_eq!(arena.move_to_output(copy, Address(to.0 + 4), whole(&[copy]), &[]), Ok(false), "an output that is not the last one kept");
+        assert_eq!(move_whole(&mut arena, copy, Address(to.0 + 4), &[copy]), Ok(None), "an output that is not the last one kept");
     }
+}
+
+#[test]
+fn bytes_a_print_wrote_to_two_places_are_told_by_the_record_that_holds_them_in_each() {
+    let mut arena = Builder::new().arena;
+    let tree = parsed(&mut arena);
+    let source = read_source(&arena, tree.side).expect("its source");
+    let copies = copy_all(&mut arena, &[tree.records[NODE], tree.records[NODE], tree.records[LAST]]).expect("copied");
+    let read: Vec<_> = copies.iter().map(|&at| texts(&arena, at)).collect();
+    let holds = arena.text_holds(source);
+    let out = format!("xx{0}yy{0}zz{1}", &TEXT[..30], &TEXT[36..44]);
+    let placed = copied_to(&arena, source, &[(0, 34, 30), (36, 66, 8), (0, 2, 30)]);
+    let to = arena.keep_output(out.as_bytes(), placed, crate::line_endings::BreakSpelling::Lf).expect("room").expect("kept");
+    let moved = |arena: &mut ArenaChunks, holders: &[[u32; 5]], records: &[Address]| arena.move_to_output(copies[0], to, super::publish::Unchanged { holders, records, ..super::publish::Unchanged::default() }, &[]);
+    let whole = [0, 74, 1, 0, 0];
+    assert_eq!(moved(&mut arena, &[whole, whole, whole], &copies), Ok(Some(vec![0, 1])), "both lie in the bytes of each");
+    assert_eq!(moved(&mut arena, &[[0, 33, 1, 0, 0], [33, 40, 1, 0, 0], whole], &copies), Ok(Some(vec![1])), "a part of the second lies in its holder's");
+    assert_eq!((arena.text_holds(source), arena.text_holds(to), arena.moves_wait()), (holds, Ok(1), false), "nothing changed");
+    assert_eq!(moved(&mut arena, &[[0, 33, 1, 0, 0], [33, 65, 1, 0, 0], whole], &copies), Ok(Some(Vec::new())));
+    arena.finish_moves(copies[0], None).expect("moved");
+    let stands = |at: Address| super::side::record_bytes(&arena, at).map(|bytes| (bytes.entry, bytes.span.start));
+    assert_eq!(copies.iter().map(|&at| stands(at)).collect::<Vec<_>>(), [Ok((to, 2)), Ok((to, 34)), Ok((to, 66))]);
+    assert_eq!(copies.iter().map(|&at| texts(&arena, at)).collect::<Vec<_>>(), read);
+}
+
+#[test]
+fn a_turn_adds_a_bounded_part_of_a_wide_list_whose_holder_moves_at_once_with_an_error() {
+    let mut arena = Builder::new().arena;
+    let items = 5_000;
+    let under = std::iter::once(Error(node(10..12, Vec::new()))).chain((0..items).map(|_| Leaf(1..2))).collect();
+    let tree = parse_with(&mut arena, TEXT, &node(0..44, under), &[(0, TriviaSide::Inner, &[Entry::Record(1)])]);
+    let source = read_source(&arena, tree.side).expect("its source");
+    let copy = copy_all(&mut arena, &[tree.records[0]]).expect("copied")[0];
+    let (read, holds) = (texts(&arena, copy), arena.text_holds(source).expect("its holds"));
+    let placed = copied_to(&arena, source, &[(0, 2, 44)]);
+    let to = arena.keep_output(format!("xx{TEXT}").as_bytes(), placed, crate::line_endings::BreakSpelling::Lf).expect("room").expect("kept");
+    assert_eq!(move_whole(&mut arena, copy, to, &[copy]), Ok(Some(Vec::new())));
+    arena.move_on(1).expect("moved");
+    let moved = arena.text_holds(to).expect("its holds");
+    assert_eq!((moved, arena.text_holds(source)), (4, Ok(holds - 2)), "the caller's, the moves', the record's and the error's");
+    arena.move_on(100).expect("moved");
+    let moved = arena.text_holds(to).expect("its holds");
+    assert!((50..200).contains(&moved), "{moved} holds after a turn of 100 cells");
+    arena.finish_moves(copy, None).expect("moved");
+    assert_eq!((texts(&arena, copy), arena.moves_wait()), (read, false));
 }

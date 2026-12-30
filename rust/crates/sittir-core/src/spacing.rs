@@ -719,34 +719,42 @@ pub struct Placed {
     pub token_breaks: bool,
 }
 
-impl Placed {
-    /// Puts the copies in the order of their source addresses, as `moved`
-    /// searches them, and leaves out each that shares a byte
-    /// with another: bytes written to two places, as those of a node that
-    /// stands twice, do not say which place is whose.
-    pub fn sort(&mut self) {
-        self.copies.sort_unstable_by_key(|copy| (copy.from, copy.len));
+/// Copies of a print in the order of their source addresses, no two of which
+/// share a source byte: each such byte went to one place of the output.
+#[derive(Debug, Clone, Default)]
+pub struct Pieces(Vec<Copied>);
+
+impl Pieces {
+    /// Those of `copies` that share no source byte with another, and the
+    /// others in the order they stand in the output: bytes written to two
+    /// places, as those of a node that stands twice, do not say which place
+    /// is whose.
+    #[must_use]
+    pub fn of(mut copies: Vec<Copied>) -> (Self, Vec<Copied>) {
+        copies.sort_unstable_by_key(|copy| (copy.from, copy.len));
         let mut reached = 0;
-        let mut shared = vec![false; self.copies.len()];
-        for at in 0..self.copies.len() {
-            let Copied { from, len, .. } = self.copies[at];
+        let mut shares = vec![false; copies.len()];
+        for at in 0..copies.len() {
+            let Copied { from, len, .. } = copies[at];
             if from < reached {
-                shared[at] = true;
-                if let Some(before) = self.copies[..at].iter().rposition(|copy| copy.from + copy.len > from) {
-                    shared[before..at].iter_mut().zip(&self.copies[before..at]).filter(|(_, copy)| copy.from + copy.len > from).for_each(|(shared, _)| *shared = true);
+                shares[at] = true;
+                if let Some(before) = copies[..at].iter().rposition(|copy| copy.from + copy.len > from) {
+                    shares[before..at].iter_mut().zip(&copies[before..at]).filter(|(_, copy)| copy.from + copy.len > from).for_each(|(shares, _)| *shares = true);
                 }
             }
             reached = reached.max(from + len);
         }
-        let mut shared = shared.into_iter();
-        self.copies.retain(|_| !shared.next().unwrap_or(false));
+        let mut shares = shares.into_iter();
+        let (mut shared, alone): (Vec<_>, Vec<_>) = copies.into_iter().partition(|_| shares.next().unwrap_or(false));
+        shared.sort_unstable_by_key(|copy| copy.out);
+        (Self(alone), shared)
     }
 
-    /// The copy that holds the source byte at `at`, of sorted copies: the
-    /// one that starts last at or before it, when it reaches that far.
+    /// The copy that holds the source byte at `at`: the one that starts last
+    /// at or before it, when it reaches that far.
     fn holding(&self, at: usize) -> Option<&Copied> {
-        let after = self.copies.partition_point(|copy| copy.from <= at);
-        self.copies[..after].last().filter(|copy| at < copy.from + copy.len)
+        let after = self.0.partition_point(|copy| copy.from <= at);
+        self.0[..after].last().filter(|copy| at < copy.from + copy.len)
     }
 
     /// The copy that holds the `len` source bytes at `from`, all of which
@@ -757,6 +765,16 @@ impl Placed {
         let Some(more) = len.checked_sub(1) else { return self.holding(from).or_else(|| self.holding(from.checked_sub(1)?)) };
         let last = from.checked_add(more)?;
         self.holding(from).filter(|copy| last < copy.from + copy.len)
+    }
+}
+
+impl Copied {
+    /// The part of it that lies in the bytes `out` of the output, which it
+    /// reaches into.
+    #[must_use]
+    pub fn within(&self, out: &std::ops::Range<usize>) -> Self {
+        let start = self.out.max(out.start);
+        Self { from: self.from + (start - self.out), out: start, len: (self.out + self.len).min(out.end) - start }
     }
 }
 
@@ -5048,15 +5066,13 @@ mod strength_tests {
 
 #[cfg(test)]
 mod placed_tests {
-    use super::{Copied, Placed};
+    use super::{Copied, Pieces};
 
-    fn placed(copies: &[(usize, usize, usize)]) -> Placed {
-        let mut placed = Placed { copies: copies.iter().map(|&(from, out, len)| Copied { from, out, len }).collect(), values: Vec::new(), frames: Vec::new(), end: 0, token_breaks: false };
-        placed.sort();
-        placed
+    fn placed(copies: &[(usize, usize, usize)]) -> Pieces {
+        Pieces::of(copies.iter().map(|&(from, out, len)| Copied { from, out, len }).collect()).0
     }
 
-    fn moved(placed: &Placed, from: usize, len: usize) -> Option<std::ops::Range<usize>> {
+    fn moved(placed: &Pieces, from: usize, len: usize) -> Option<std::ops::Range<usize>> {
         placed.piece(from, len).map(|copy| copy.out + (from - copy.from)).map(|out| out..out + len)
     }
 
@@ -5085,6 +5101,15 @@ mod placed_tests {
         assert_eq!(moved(&placed, 1008, 2), None, "the copy that shares bytes is left out whole");
         assert_eq!(moved(&placed, 2001, 3), None, "a node that stands twice");
         assert_eq!(moved(&placed, 3001, 3), Some(91..94), "a copy that shares none stays");
-        assert_eq!(placed.copies.len(), 1);
+        assert_eq!(placed.0.len(), 1);
+    }
+
+    #[test]
+    fn copies_that_share_bytes_are_told_by_their_place_and_cut_to_a_part_of_it() {
+        let copies = [(2000, 70, 8), (3000, 90, 5), (2000, 50, 8), (2006, 20, 4)].map(|(from, out, len)| Copied { from, out, len });
+        let (_, shared) = Pieces::of(copies.to_vec());
+        assert_eq!(shared.iter().map(|copy| copy.out).collect::<Vec<_>>(), [20, 50, 70]);
+        assert_eq!(shared[1].within(&(52..55)), Copied { from: 2002, out: 52, len: 3 });
+        assert_eq!(shared[1].within(&(40..100)), shared[1]);
     }
 }

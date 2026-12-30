@@ -247,8 +247,8 @@ export interface NativeEngineLike<TNode = unknown> {
 	externalBuffers?(): void;
 	arenaPublish?(address: number, leading: boolean, trailing: boolean): Published<string>;
 	arenaPublishToFile?(address: number, leading: boolean, trailing: boolean, path: string, create: boolean): Published<boolean>;
-	arenaMoveToOutput?(owner: number, to: number, records: number[], leaves: number[], beside: number[], builtRecords: number[], builtLeaves: number[], written: number[]): boolean;
-	arenaFinishMoves?(owner: number, parts?: number[]): boolean;
+	arenaMoveToOutput?(owner: number, to: number, holders: number[], records: number[], leaves: number[], beside: number[], builtRecords: number[], builtLeaves: number[], written: number[]): number[] | null;
+	arenaFinishMoves?(owner: number, parts?: number[], holders?: number[]): boolean;
 	/** Renders the record at `address` of the arena `owner` holds, a built one or, with `read`, the read its route starts at, one that read left. Present when the addon carries the record codec. */
 	arenaRender?(owner: object, address: number, leading: boolean, trailing: boolean, options: object | undefined, read: ReadIdentity | undefined): string;
 	renderBuiltLeaf?(
@@ -1025,8 +1025,8 @@ function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: Kin
 			copiedChanged: () => arenaCopiedChanged.call(engine),
 			publish: arenaPublish && ((at, leading, trailing) => arenaPublish.call(engine, at, leading, trailing)),
 			publishToFile: arenaPublishToFile && ((at, leading, trailing, path, create) => arenaPublishToFile.call(engine, at, leading, trailing, path, create)),
-			moveToOutput: arenaMoveToOutput && ((owner, to, { records, leaves, beside, builtRecords, builtLeaves }, written) => arenaMoveToOutput.call(engine, owner, to, records, leaves, beside, builtRecords, builtLeaves, written)),
-			finishMoves: arenaFinishMoves && ((owner, parts) => arenaFinishMoves.call(engine, owner, parts)),
+			moveToOutput: arenaMoveToOutput && ((owner, to, { holders, records, leaves, beside, builtRecords, builtLeaves }, written) => arenaMoveToOutput.call(engine, owner, to, holders, records, leaves, beside, builtRecords, builtLeaves, written)),
+			finishMoves: arenaFinishMoves && ((owner, parts, holders) => arenaFinishMoves.call(engine, owner, parts, holders)),
 			standing: (at, values) => arenaStanding.call(engine, at, values),
 			bump: (at) => holdSaturated.call(engine, at),
 			release: (at, held) => arenaRelease.call(engine, at, held),

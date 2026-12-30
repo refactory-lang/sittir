@@ -178,12 +178,13 @@ export declare function arenaDrain(engine: object, budget: number, told?: number
 /**
  * r" Finishes the moves the tree whose root is at `owner` waits
  * r" for since `arenaMoveToOutput`, or with `parts`, the addresses
- * r" of records of it, those of what lies in those records and of
+ * r" of records of it, and `holders`, those of the records that
+ * r" hold them, up to its root, those of what the first hold and of
  * r" the subtrees they lie in, and no other, and answers whether
  * r" the tree waits for none any more
  * r" (`ArenaChunks::finish_moves`).
  */
-export declare function arenaFinishMoves(engine: object, owner: number, parts?: number[]): boolean
+export declare function arenaFinishMoves(engine: object, owner: number, parts?: number[], holders?: number[]): boolean
 
 /**
  * r" The bytes the built arena's chunks take, of them the bytes
@@ -198,7 +199,9 @@ export declare function arenaMemory(engine: object, builders: Float64Array): { c
  * r" Has the subtrees the records of `records` root and the leaves
  * r" of the `TextRef`s of `leaves`, what changed records of the
  * r" tree whose root is at `owner` hold, the records of `beside`,
- * r" what their sides hold, and those of `builtRecords` and
+ * r" what their sides hold (five words of `holders` say of each
+ * r" changed record where its bytes in the output start and end and
+ * r" how many of the three are its), and those of `builtRecords` and
  * r" `builtLeaves`, what its built records hold, move onto the
  * r" output at `to`, the one the last `arenaPublish` kept: the
  * r" subtrees a part each turn of `arenaDrain` or all when
@@ -206,11 +209,13 @@ export declare function arenaMemory(engine: object, builders: Float64Array): { c
  * r" print wrote anew a `TextRef` of its bytes there:
  * r" `written` holds four words for each, the address of the record
  * r" or the run its cell is in, how many words past that address
- * r" the cell is, and where its bytes start and end. All or
- * r" none, which it answers (`ArenaChunks::move_to_output`): after
- * r" none, another call with less can follow.
+ * r" the cell is, and where its bytes start and end. All or none:
+ * r" it answers the places among the changed records of those that
+ * r" can't stand there, none when all moved, after which another
+ * r" call without them can follow, and `null` where no call can
+ * r" (`ArenaChunks::move_to_output`).
  */
-export declare function arenaMoveToOutput(engine: object, owner: number, to: number, records: number[], leaves: number[], beside: number[], builtRecords: number[], builtLeaves: number[], written: number[]): boolean
+export declare function arenaMoveToOutput(engine: object, owner: number, to: number, holders: number[], records: number[], leaves: number[], beside: number[], builtRecords: number[], builtLeaves: number[], written: number[]): Array<number> | null
 
 /**
  * r" `planHolds` for nodes a read left records of in the built

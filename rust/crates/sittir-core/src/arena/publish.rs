@@ -15,7 +15,7 @@ use super::side::{span_place, RowFields};
 use super::{Address, ArenaChunks, ArenaError, ArenaRead, Cell, CellWord, TextRef};
 use crate::byte_facts::ByteFacts;
 use crate::line_endings::BreakSpelling;
-use crate::spacing::Placed;
+use crate::spacing::{Copied, Pieces, Placed};
 use crate::types::Span;
 
 /// `len` bytes from `offset` of the text at `entry`, those a record or a leaf
@@ -66,24 +66,75 @@ enum Kept {
     Leaf(Address),
 }
 
-/// A subtree or leaf that moves, the bytes it names, how they moved, and
-/// whether it moves at once with the one before it, whose side holds it.
-#[derive(Debug, Clone, Copy)]
+/// A subtree or leaf that moves, how the bytes it names moved, and the
+/// entries its side holds outside those, each as its own bytes moved, which
+/// move at once with it.
+#[derive(Debug)]
 struct Root {
     kept: Kept,
-    bytes: Stood,
     displaced: Displaced,
-    beside: bool,
+    beside: Vec<(Kept, Displaced)>,
 }
 
 /// A slice to write anew: where its words lie, a leaf's in a `TextRef` chunk
 /// or a span in a side record, and what they say once moved.
 type Slice = (Address, TextRef);
 
+/// The output a print that was kept left (`ArenaChunks::keep_output`), by its
+/// pool entry, and what the print copied into it: the pieces no source byte
+/// of which went to two places, and those that share some.
+#[derive(Debug)]
+pub(super) struct Output {
+    entry: Address,
+    pieces: Pieces,
+    shared: Vec<Copied>,
+}
+
+impl Output {
+    pub(super) fn of(entry: Address, copies: Vec<Copied>) -> Self {
+        let (pieces, shared) = Pieces::of(copies);
+        Self { entry, pieces, shared }
+    }
+
+    pub(super) fn is_at(&self, entry: Address) -> bool {
+        self.entry == entry
+    }
+
+    /// The pieces that share source bytes with others of the output, and
+    /// with none within the bytes `out` of it.
+    fn within(&self, out: &std::ops::Range<usize>) -> Pieces {
+        let from = self.shared.partition_point(|copy| copy.out + copy.len <= out.start);
+        Pieces::of(self.shared[from..].iter().take_while(|copy| copy.out < out.end).map(|copy| copy.within(out)).collect()).0
+    }
+}
+
+/// Where the bytes a record holds lie in an output: in the one place they
+/// went to, or else in the one of its own bytes there, `out`.
+struct Places<'a> {
+    output: &'a Output,
+    out: Option<std::ops::Range<usize>>,
+    own: Option<Pieces>,
+}
+
+impl<'a> Places<'a> {
+    fn of(output: &'a Output, out: Option<std::ops::Range<usize>>) -> Self {
+        Self { output, out, own: None }
+    }
+
+    fn piece(&mut self, from: usize, len: usize) -> Option<Copied> {
+        let alone = self.output.pieces.piece(from, len).copied();
+        alone.or_else(|| self.own.get_or_insert(self.output.within(self.out.as_ref()?)).piece(from, len).copied())
+    }
+}
+
 /// What a published tree is to move onto its output, by address
 /// (`ArenaChunks::move_to_output`).
 #[derive(Debug, Clone, Copy, Default)]
 pub struct Unchanged<'a> {
+    /// For each changed record, where its bytes start and end in the output,
+    /// and how many of `records`, of `leaves` and of `beside` are its, which
+    /// come in the order of these.
+    pub holders: &'a [[u32; 5]],
     /// The roots of the subtrees changed records hold.
     pub records: &'a [Address],
     /// The `TextRef`s of the leaves they hold, in their slots and in their
@@ -105,29 +156,33 @@ struct Part {
 }
 
 /// What `move_to_output` made ready before it changes anything: what moves at
-/// once and the slices of it, what moves later, and for each leaf the print
-/// wrote anew its `TextRef` and the word its cell is to hold.
+/// once and the slices of it, what moves later, for each leaf the print
+/// wrote anew its `TextRef` and the word its cell is to hold, and the changed
+/// records that can't stand in the output, by their places among
+/// `Unchanged::holders`.
 #[derive(Debug, Default)]
 struct Staged {
     now: Part,
     slices: Vec<Slice>,
     later: Part,
     written: Vec<(Address, CellWord)>,
+    refused: Vec<u32>,
 }
 
 /// A cell a print wrote its leaf of anew (`ArenaChunks::written_cells`).
 type WrittenCell = (Address, u32, Address, crate::slot::ChangedEdges, TextRef);
 
 /// The moves a published tree waits for: its root `owner`, one hold of each
-/// text it moves to, the subtrees not begun, the next one last, those begun,
-/// the one gone on with last, and the slices not written yet of what was
-/// visited. No edit reaches the tree while they wait: it finishes them first
+/// text it moves to, the subtrees not begun by their addresses, the lowest,
+/// which is the next, last, none in the place of one that was taken out, those
+/// begun, the one gone on with last, and the slices not written yet of what
+/// was visited. No edit reaches the tree while they wait: it finishes them first
 /// (`ArenaChunks::finish_moves`), and they go with the tree.
 #[derive(Debug)]
 pub(super) struct Moves {
     owner: Address,
     held: Vec<Address>,
-    roots: Vec<Root>,
+    roots: Vec<(Address, Option<Root>)>,
     begun: Vec<Begun>,
     slices: Vec<Slice>,
 }
@@ -144,8 +199,21 @@ struct Begun {
 enum Step {
     /// What this cell names.
     Cell(CellWord),
-    /// The items from `from` on of the list whose run starts at `run`.
-    Items { run: Address, from: u32 },
+    /// The items of `list` from `from` to `to`.
+    Items { list: ListCell, from: u32, to: u32 },
+}
+
+/// The first `count` of `held`, which keeps the rest.
+fn first_of<'a>(held: &mut &'a [Address], count: u32) -> Result<&'a [Address], ArenaError> {
+    held.split_off(..count as usize).ok_or(ArenaError::Malformed { what: "count of what a changed record holds", word: count })
+}
+
+/// Records of a published tree, and those that hold them, up to its root
+/// (`ArenaChunks::finish_moves`).
+#[derive(Debug, Clone, Copy, Default)]
+pub struct Parts<'a> {
+    pub records: &'a [Address],
+    pub holders: &'a [Address],
 }
 
 /// How many cells `finish_moves` visits before it writes the slices of them.
@@ -170,11 +238,10 @@ impl ArenaChunks {
         }
         placed.copies.sort_unstable_by_key(|copy| (copy.from, copy.len));
         let facts = self.output_facts(&placed, spelling);
-        placed.sort();
         let entry = self.pool_entry(out)?;
         self.hold_text(entry)?;
         self.keep_facts(entry, facts);
-        self.placed = Some((entry, placed));
+        self.output = Some(Output::of(entry, placed.copies));
         Ok(Some(entry))
     }
 
@@ -195,7 +262,7 @@ impl ArenaChunks {
 
     /// Lets go of what the last print copied (`keep_output`).
     pub fn forget_output(&mut self) {
-        self.placed = None;
+        self.output = None;
     }
 
     /// Has what `unchanged` names, of the tree whose root is at `owner`,
@@ -210,11 +277,12 @@ impl ArenaChunks {
     /// that holds the cell that names it, how many words past its first that
     /// cell is, which can be more than an address counts, and the bytes of
     /// the output that are its own: the cell gets a `TextRef` of those bytes
-    /// in place of the one it named. False, and nothing changed, when `to` is
-    /// not that output, when the print copied what a changed record holds in
-    /// more than one piece, in no piece or in two places, and for a cell that
-    /// names no leaf or bytes past the output. What that print copied is
-    /// kept then, for another try with less, and let go of otherwise. A slice
+    /// in place of the one it named. Answers which of the changed records, by
+    /// their places among `holders`, hold something the print copied in more
+    /// than one piece, in no piece or in two places of theirs: with any,
+    /// nothing changed, and what the print copied is kept for another try
+    /// without them. None, and nothing changed, when `to` is not that output,
+    /// and for a cell that names no leaf or bytes past the output. A slice
     /// that is not written now, though it was read before, waits with the
     /// subtrees.
     ///
@@ -222,54 +290,60 @@ impl ArenaChunks {
     ///
     /// What reading the records refuses, and what the arena refuses a new
     /// `TextRef` or text, each before anything changes.
-    pub fn move_to_output(&mut self, owner: Address, to: Address, unchanged: Unchanged<'_>, written: &[[u32; 4]]) -> Result<bool, ArenaError> {
-        let Some((_, placed)) = self.placed.take_if(|(entry, _)| *entry == to) else { return Ok(false) };
+    pub fn move_to_output(&mut self, owner: Address, to: Address, unchanged: Unchanged<'_>, written: &[[u32; 4]]) -> Result<Option<Vec<u32>>, ArenaError> {
+        let Some(output) = self.output.take_if(|output| output.is_at(to)) else { return Ok(None) };
         let mut staged = Staged::default();
-        let cells = self.stage(to, &placed, unchanged, written, &mut staged);
-        let Staged { now, slices, later, written } = staged;
+        let cells = self.stage(&output, unchanged, written, &mut staged);
+        let Staged { now, slices, later, written, refused } = staged;
         let held = now.held.into_iter().chain(later.held);
         let Ok(Some(cells)) = cells else {
             self.release_batch(held.chain(written.into_iter().map(|(new, _)| new)).map(|at| (Held::Text(at), false)))?;
-            self.placed = cells.is_ok().then_some((to, placed));
-            return cells.map(|_| false);
+            self.output = (!refused.is_empty()).then_some(output);
+            return cells.map(|_| (!refused.is_empty()).then_some(refused));
         };
         for ((holder, at, ..), (_, word)) in cells.iter().zip(&written) {
             if let Ok(words) = self.words_mut(*holder, at + 1) {
                 words[*at as usize] = word.0;
             }
         }
-        let mut moves = Moves { owner, held: held.collect(), roots: later.roots, begun: Vec::new(), slices };
-        moves.roots.reverse();
+        let mut moves = Moves { owner, held: held.collect(), roots: Vec::new(), begun: Vec::new(), slices };
+        moves.wait(later.roots);
         let moved = self.rewrite(&mut moves.slices);
         let settled = self.settle_moves(moves);
         let released = self.release_batch(cells.into_iter().map(|(_, _, old, ..)| (Held::Text(old), false)));
         debug_assert!(moved.is_ok() && settled.is_ok() && released.is_ok(), "what was checked before was refused: {moved:?} {settled:?} {released:?}");
-        Ok(true)
+        Ok(Some(refused))
     }
 
     /// Makes ready into `staged` what `move_to_output` is to change, and
     /// answers the cells of the leaves the print wrote anew; none when the
-    /// tree can't stand in the output. What it made is in `staged` whatever
-    /// it answers.
-    fn stage(&mut self, to: Address, placed: &Placed, unchanged: Unchanged<'_>, written: &[[u32; 4]], staged: &mut Staged) -> Result<Option<Vec<WrittenCell>>, ArenaError> {
+    /// tree can't stand in the output, with the changed records that can't in
+    /// `Staged::refused`. What it made is in `staged` whatever it answers.
+    fn stage(&mut self, output: &Output, unchanged: Unchanged<'_>, written: &[[u32; 4]], staged: &mut Staged) -> Result<Option<Vec<WrittenCell>>, ArenaError> {
+        let to = output.entry;
         let Some(cells) = self.written_cells(to, written)? else { return Ok(None) };
         let mut stood = Vec::new();
-        for (kept, part, built) in (unchanged.leaves.iter().map(|&at| (Kept::Leaf(at), false, false)))
-            .chain(unchanged.beside.iter().map(|&at| (Kept::Record(at), false, false)))
-            .chain(unchanged.built_leaves.iter().map(|&at| (Kept::Leaf(at), false, true)))
-            .chain(unchanged.records.iter().map(|&at| (Kept::Record(at), true, false)))
-            .chain(unchanged.built_records.iter().map(|&at| (Kept::Record(at), true, true)))
-        {
+        let Unchanged { mut records, mut leaves, mut beside, .. } = unchanged;
+        for (&[start, end, subtrees, slices, entries], n) in unchanged.holders.iter().zip(0..) {
+            let mut places = Places::of(output, Some(start as usize..end as usize));
+            let [subtrees, slices, entries] = [first_of(&mut records, subtrees)?, first_of(&mut leaves, slices)?, first_of(&mut beside, entries)?];
+            for (kept, part) in (slices.iter().map(|&at| (Kept::Leaf(at), false))).chain(entries.iter().map(|&at| (Kept::Record(at), false))).chain(subtrees.iter().map(|&at| (Kept::Record(at), true))) {
+                stood.clear();
+                let part = if part { &mut staged.later } else { &mut staged.now };
+                if !(self.stood(kept, &mut stood)? && self.displace(&stood, &mut places, &mut part.roots)?) {
+                    staged.refused.push(n);
+                    break;
+                }
+            }
+        }
+        if !staged.refused.is_empty() {
+            return Ok(None);
+        }
+        let mut places = Places::of(output, None);
+        for (kept, part) in (unchanged.built_leaves.iter().map(|&at| (Kept::Leaf(at), false))).chain(unchanged.built_records.iter().map(|&at| (Kept::Record(at), true))) {
             stood.clear();
             let part = if part { &mut staged.later } else { &mut staged.now };
-            let whole = self.stood(kept, false, &mut stood)?;
-            if whole && self.displace(&stood, placed, to, &mut part.roots)? {
-                continue;
-            }
-            if !built {
-                return Ok(None);
-            }
-            if whole {
+            if self.stood(kept, &mut stood)? && !self.displace(&stood, &mut places, &mut part.roots)? {
                 self.set_apart(&stood, part)?;
             }
         }
@@ -280,7 +354,7 @@ impl ArenaChunks {
             }
         }
         for root in &staged.now.roots {
-            self.gather_whole(root.kept, &root.displaced, true, &mut staged.slices)?;
+            self.gather_root(root, &mut staged.slices)?;
         }
         for (holder, at, _, changed, text) in &cells {
             self.words_mut(*holder, at + 1)?;
@@ -318,20 +392,20 @@ impl ArenaChunks {
     /// Adds to `stood` the leaf or the root `kept` with the bytes it names,
     /// and after a root each entry its side holds of the same text outside
     /// those bytes, an `ERROR` before or after it, which moves at once with
-    /// it as its own bytes do (`Root::beside`). One that names no slice of a
+    /// it (`Root::beside`). One that names no slice of a
     /// text adds nothing. False for a changed record, whose bytes are a base
     /// slice.
-    fn stood(&self, kept: Kept, beside: bool, stood: &mut Vec<(Kept, Stood, bool)>) -> Result<bool, ArenaError> {
+    fn stood(&self, kept: Kept, stood: &mut Vec<(Kept, Stood)>) -> Result<bool, ArenaError> {
         let root = match kept {
             Kept::Leaf(at) => {
-                stood.extend(Stood::of(&self.text_ref_at(at)?).map(|bytes| (kept, bytes, beside)));
+                stood.extend(Stood::of(&self.text_ref_at(at)?).map(|bytes| (kept, bytes)));
                 return Ok(true);
             }
             Kept::Record(at) => at,
         };
         let Some((_, text, changed)) = span_place(self, super::side_of(self, root)?)? else { return Ok(true) };
         let Some(bytes) = Stood::of(&text).filter(|_| !changed) else { return Ok(!changed) };
-        stood.push((kept, bytes, beside));
+        stood.push((kept, bytes));
         let (_, _, Some(rows)) = RowFields::of_record(self, root)? else { return Ok(true) };
         let outside = |text: &TextRef| Stood::of(text).is_some_and(|other| other.entry == bytes.entry && !bytes.holds(&other));
         for row in rows.cells().filter(|row| row.0 != 0) {
@@ -341,7 +415,7 @@ impl ArenaChunks {
                     Cell::Leaf { text, .. } | Cell::NamedLeaf { text, .. } | Cell::Text { text } if outside(&self.text_ref_at(text)?) => Kept::Leaf(text),
                     _ => continue,
                 };
-                if !self.stood(kept, true, stood)? {
+                if !self.stood(kept, stood)? {
                     return Ok(false);
                 }
             }
@@ -349,40 +423,40 @@ impl ArenaChunks {
         Ok(true)
     }
 
-    /// Adds to `roots` each of `stood` as `placed` moved its bytes to the
-    /// output at `to`; false, and none added, when it copied one in no one
-    /// piece. The text one names can be the output itself, since a print
-    /// that spells the text it was copied from shares its pool entry: what it
-    /// swapped still moved.
-    fn displace(&self, stood: &[(Kept, Stood, bool)], placed: &Placed, to: Address, roots: &mut Vec<Root>) -> Result<bool, ArenaError> {
-        let from = roots.len();
-        for &(kept, stood, beside) in stood {
-            let Some(displaced) = self.displaced(placed, stood, to)? else {
-                roots.truncate(from);
-                return Ok(false);
-            };
-            roots.push(Root { kept, bytes: stood, displaced, beside });
+    /// Adds to `roots` the first of `stood`, with the others beside it, as the
+    /// print moved the bytes of each to one of `places`; false, and none
+    /// added, when it copied one in no one piece. The text one names can be
+    /// the output itself, since a print that spells the text it was copied
+    /// from shares its pool entry: what it swapped still moved.
+    fn displace(&self, stood: &[(Kept, Stood)], places: &mut Places<'_>, roots: &mut Vec<Root>) -> Result<bool, ArenaError> {
+        let Some((&(kept, bytes), others)) = stood.split_first() else { return Ok(true) };
+        let Some(displaced) = self.displaced(places, bytes)? else { return Ok(false) };
+        let mut beside = Vec::new();
+        for &(kept, bytes) in others {
+            let Some(displaced) = self.displaced(places, bytes)? else { return Ok(false) };
+            beside.push((kept, displaced));
         }
+        roots.push(Root { kept, displaced, beside });
         Ok(true)
     }
 
-    /// The piece `placed` copied the bytes `stood` in, and where to in the
-    /// output at `to`; none for bytes it copied in no one piece.
-    fn displaced(&self, placed: &Placed, stood: Stood, to: Address) -> Result<Option<Displaced>, ArenaError> {
+    /// The piece the print copied the bytes `stood` in to one of `places`,
+    /// and where to in the output; none for bytes it copied in no one piece.
+    fn displaced(&self, places: &mut Places<'_>, stood: Stood) -> Result<Option<Displaced>, ArenaError> {
         let text = self.entry_text(stood.entry)?.as_ptr() as usize;
-        let Some(piece) = placed.piece(text + stood.offset as usize, stood.len as usize) else { return Ok(None) };
+        let Some(piece) = places.piece(text + stood.offset as usize, stood.len as usize) else { return Ok(None) };
         let word = |at: usize| u32::try_from(at).map_err(|_| ArenaError::Full);
         let from = piece.from.checked_sub(text).ok_or(ArenaError::Malformed { what: "copied piece", word: stood.offset })?;
-        Ok(Some(Displaced { stood: Stood { entry: stood.entry, offset: word(from)?, len: word(piece.len)? }, to, out: word(piece.out)? }))
+        Ok(Some(Displaced { stood: Stood { entry: stood.entry, offset: word(from)?, len: word(piece.len)? }, to: places.output.entry, out: word(piece.out)? }))
     }
 
     /// Adds to `part` each of `stood`, bytes of one text, to move onto a
     /// text of their own: all from the first of them to the last, with the
     /// facts of those bytes.
-    fn set_apart(&mut self, stood: &[(Kept, Stood, bool)], part: &mut Part) -> Result<(), ArenaError> {
-        let Some(&(_, Stood { entry, .. }, _)) = stood.first() else { return Ok(()) };
-        let start = stood.iter().map(|(_, bytes, _)| bytes.offset).min().unwrap_or(0);
-        let end = stood.iter().map(|(_, bytes, _)| bytes.offset + bytes.len).max().unwrap_or(start);
+    fn set_apart(&mut self, stood: &[(Kept, Stood)], part: &mut Part) -> Result<(), ArenaError> {
+        let Some((&(kept, Stood { entry, .. }), others)) = stood.split_first() else { return Ok(()) };
+        let start = stood.iter().map(|(_, bytes)| bytes.offset).min().unwrap_or(0);
+        let end = stood.iter().map(|(_, bytes)| bytes.offset + bytes.len).max().unwrap_or(start);
         let text = self.entry_text(entry)?.get(start as usize..end as usize).ok_or(ArenaError::OutOfBounds { chunk: entry.chunk(), word: start, len: end - start })?.to_vec();
         let facts = self.facts.get(&entry.0).map(|facts| ByteFacts::of_copies(facts.spelling(), std::iter::once((facts, Span { start, end }, 0))));
         let to = self.pool_entry(&text)?;
@@ -392,7 +466,7 @@ impl ArenaChunks {
             self.keep_facts(to, facts);
         }
         let displaced = Displaced { stood: Stood { entry, offset: start, len: end - start }, to, out: 0 };
-        part.roots.extend(stood.iter().map(|&(kept, bytes, beside)| Root { kept, bytes, displaced, beside }));
+        part.roots.push(Root { kept, displaced, beside: others.iter().map(|&(kept, _)| (kept, displaced)).collect() });
         Ok(())
     }
 
@@ -420,67 +494,50 @@ impl ArenaChunks {
     }
 
     /// Finishes the moves the tree whose root is at `owner` waits for, or
-    /// with `parts`, the addresses of records of it, those of what lies in
-    /// those records and of the subtrees they lie in, and no other, begun or
-    /// not. Answers whether the tree waits for none any more.
+    /// with `parts`, records of it and those that hold them, other than its
+    /// root, those of what the first hold and of the subtrees they lie in,
+    /// and no other, begun or not. Answers whether the tree waits for none
+    /// any more.
     ///
     /// # Errors
     ///
     /// As `move_on`.
-    pub fn finish_moves(&mut self, owner: Address, parts: Option<&[Address]>) -> Result<bool, ArenaError> {
+    pub fn finish_moves(&mut self, owner: Address, parts: Option<Parts<'_>>) -> Result<bool, ArenaError> {
         let Some(at) = self.moves.iter().position(|moves| moves.owner == owner) else { return Ok(true) };
-        let concerned = parts.filter(|parts| !parts.contains(&owner)).map(|parts| self.concerned(&self.moves[at], parts)).transpose()?;
+        let concerned = parts.filter(|parts| !parts.records.contains(&owner)).map(|parts| self.concerned(&self.moves[at], parts)).transpose()?;
         let Some(mut moves) = self.moves.remove(at) else { return Ok(true) };
         let left = concerned.map(|concerned| moves.set_aside(&concerned));
         let mut moved = Ok(());
         while moved.is_ok() && !moves.ended() {
             moved = self.advance(&mut moves, &mut { FINISHED_AT_ONCE });
         }
-        if let Some((mut roots, mut begun)) = left {
-            roots.append(&mut moves.roots);
-            begun.append(&mut moves.begun);
-            (moves.roots, moves.begun) = (roots, begun);
+        if let Some(left) = left {
+            moves.take_back(left);
         }
         let ended = moves.ended();
         self.settle_moves(moves)?;
         moved.map(|()| ended)
     }
 
-    /// Which of the subtrees and leaves `moves` waits with concern the
-    /// records at `parts`, in the order of their addresses: those that are
-    /// one of them, those whose bytes hold one's own, where they stood or,
-    /// once begun, where they moved to, and those a walk of one meets. A
-    /// record on a text nothing moves to that lies in one of them holds
-    /// none.
-    fn concerned(&self, moves: &Moves, parts: &[Address]) -> Result<Vec<Address>, ArenaError> {
-        let begun = || moves.begun.iter().map(|begun| &begun.root);
-        let mut waiting: Vec<Address> = moves.roots.iter().chain(begun()).map(|root| root.kept.at()).collect();
-        waiting.sort_unstable();
-        let (mut met, mut left) = (Vec::new(), Vec::new());
-        for &part in parts {
-            if waiting.binary_search(&part).is_ok() {
-                met.push(part);
-                continue;
-            }
-            if let Some(bytes) = span_place(self, super::side_of(self, part)?)?.filter(|(_, _, changed)| !changed).and_then(|(_, text, _)| Stood::of(&text)) {
-                let known = met.len();
-                met.extend(moves.roots.iter().chain(begun()).filter(|root| root.bytes.holds(&bytes)).chain(begun().filter(|root| root.moved().holds(&bytes))).map(|root| root.kept.at()));
-                if met.len() > known && !moves.held.contains(&bytes.entry) {
-                    continue;
-                }
-            }
-            left.push(part);
-        }
+    /// Which of the subtrees `moves` waits with concern `parts`, by their
+    /// addresses: those that are one of its records, hold one or are met by a
+    /// walk of one, which ends at a record on a text nothing moves to: that one
+    /// is one of them, or lies in one.
+    fn concerned(&self, moves: &Moves, parts: Parts<'_>) -> Result<Vec<Address>, ArenaError> {
+        let mut met: Vec<Address> = parts.holders.iter().copied().filter(|&at| moves.waits(at)).collect();
+        let mut left = parts.records.to_vec();
         while let Some(at) = left.pop() {
-            if waiting.binary_search(&at).is_ok() {
+            if moves.waits(at) {
                 met.push(at);
                 continue;
             }
+            let bytes = span_place(self, super::side_of(self, at)?)?.filter(|(_, _, changed)| !changed).and_then(|(_, text, _)| Stood::of(&text));
+            if bytes.is_some_and(|bytes| !moves.held.contains(&bytes.entry)) {
+                continue;
+            }
             let mut hold = |cell: CellWord| {
-                match Cell::decode(cell, self)? {
-                    Cell::Child { at, .. } => left.push(at),
-                    Cell::Leaf { text, .. } | Cell::NamedLeaf { text, .. } | Cell::Text { text } if waiting.binary_search(&text).is_ok() => met.push(text),
-                    _ => {}
+                if let Cell::Child { at, .. } = Cell::decode(cell, self)? {
+                    left.push(at);
                 }
                 Ok(())
             };
@@ -493,7 +550,6 @@ impl ArenaChunks {
                 record_cells(self, at, shape, Lists::Items, |_, _, cell| hold(cell))?;
             }
         }
-        met.sort_unstable();
         Ok(met)
     }
 
@@ -547,17 +603,23 @@ impl ArenaChunks {
             }
         }
         let mut left = begun.pop().map_or_else(Vec::new, |begun| begun.left);
-        let Some((root, before)) = roots.split_last() else { return Ok(!begun.is_empty()) };
-        let mut beside = before.iter().rev().take_while(|root| root.beside);
-        let count = beside.clone().count();
-        let gathered = self.gather(root.kept, &root.displaced, true, slices, &mut left).and_then(|()| beside.try_for_each(|root| self.gather_whole(root.kept, &root.displaced, true, slices)));
+        let Some((at, Some(root))) = roots.pop() else { return Ok(!begun.is_empty()) };
+        let mut beside = root.beside.iter();
+        let gathered = self.gather(root.kept, &root.displaced, true, slices, &mut left).and_then(|()| beside.try_for_each(|(kept, displaced)| self.gather_whole(*kept, displaced, true, slices)));
         if gathered.is_err() {
             slices.truncate(from);
+            roots.push((at, Some(root)));
         } else {
-            begun.push(Begun { root: *root, left });
-            roots.truncate(before.len() - count);
+            begun.push(Begun { root, left });
+            moves.pass_taken();
         }
         gathered.map(|()| true)
+    }
+
+    /// Adds to `slices` all that moves of `root` and of what is beside it.
+    fn gather_root(&self, root: &Root, slices: &mut Vec<Slice>) -> Result<(), ArenaError> {
+        self.gather_whole(root.kept, &root.displaced, true, slices)?;
+        root.beside.iter().try_for_each(|(kept, displaced)| self.gather_whole(*kept, displaced, true, slices))
     }
 
     /// Adds to `slices` all that moves of `kept`, whose bytes moved as
@@ -574,14 +636,13 @@ impl ArenaChunks {
     /// `gather_cell` for the cell `step` is; for the items of a list, the
     /// next of them are added to `left`, before the rest of the list.
     fn gather_step(&self, step: Step, under: &Displaced, slices: &mut Vec<Slice>, left: &mut Vec<Step>) -> Result<(), ArenaError> {
-        let (run, from) = match step {
+        let (list, from, end) = match step {
             Step::Cell(cell) => return self.gather_cell(cell, under, slices, left),
-            Step::Items { run, from } => (run, from),
+            Step::Items { list, from, to } => (list, from, to),
         };
-        let list = ListCell::of_run(run, self)?;
-        let to = list.len.min(from.saturating_add(ITEMS_AT_ONCE));
-        if to < list.len {
-            left.push(Step::Items { run, from: to });
+        let to = end.min(from.saturating_add(ITEMS_AT_ONCE));
+        if to < end {
+            left.push(Step::Items { list, from: to, to: end });
         }
         left.extend(list.cells(self)?.skip(from as usize).take((to - from) as usize).map(Step::Cell));
         Ok(())
@@ -603,10 +664,11 @@ impl ArenaChunks {
     ///
     /// An `ERROR` is written only beside a node that names the text the
     /// `ERROR` is of. So what the record's sides hold of that text is added
-    /// with it, whole, and the leaves the record holds then too, and where
-    /// one of them lies outside the bytes that moved, the record stays, and
-    /// what it holds with it. The entries of a `root` outside its own bytes
-    /// move by themselves (`stood`).
+    /// with it, whole, and then the leaves it holds too, of a list those with
+    /// such an entry beside them. Where one of the entries lies outside the
+    /// bytes that moved, the record stays, and what it holds with it. The
+    /// entries of a `root` outside its own bytes move by themselves
+    /// (`stood`).
     fn gather(&self, kept: Kept, under: &Displaced, root: bool, slices: &mut Vec<Slice>, left: &mut Vec<Step>) -> Result<(), ArenaError> {
         let at = match kept {
             Kept::Leaf(at) => {
@@ -621,8 +683,11 @@ impl ArenaChunks {
             slices.push((place, text));
         }
         let (alone, count) = (slices.len(), left.len());
+        let mut beside = Vec::new();
         if let (_, _, Some(rows)) = RowFields::of_record(self, at)? {
-            for row in rows.cells().filter(|row| row.0 != 0) {
+            let outer = [rows.leading, rows.trailing, rows.inner].into_iter().flatten().map(|row| (None, row));
+            for (site, row) in outer.chain(rows.sites.iter().map(|&(key, row)| (Some(key), row))).filter(|(_, row)| row.0 != 0) {
+                let before = slices.len();
                 for held in RowFields::row_cells(self, row)? {
                     let (kept, text) = match Cell::decode(held, self)? {
                         Cell::Child { at, .. } => (Kept::Record(at), span_place(self, super::side_of(self, at)?)?.map(|(_, text, _)| text)),
@@ -641,21 +706,43 @@ impl ArenaChunks {
                         None => left.push(Step::Cell(held)),
                     }
                 }
+                if let Some(key) = site.filter(|_| slices.len() > before) {
+                    let (word, item, _) = RowFields::site_of(key);
+                    beside.push((word, item));
+                }
             }
         }
         let with_sides = slices.len() > alone;
         let Some(shape) = self.record_layout(at, self.header_kind(at)?)? else { return Ok(()) };
-        record_cells(self, at, shape, if with_sides { Lists::Items } else { Lists::Runs }, |shape, _, word| {
+        record_cells(self, at, shape, Lists::Runs, |shape, _, word| {
+            if shape.run {
+                return self.gather_items(word, beside.iter().filter(|(slot, _)| *slot == shape.word).map(|&(_, item)| item), under, slices, left);
+            }
             if with_sides && !matches!(Cell::decode(word, self)?, Cell::Child { .. }) {
                 return self.gather_cell(word, under, slices, left);
             }
-            if with_sides || !shape.run {
-                left.push(Step::Cell(word));
-            } else if word.0 != 0 {
-                left.push(Step::Items { run: word.address(), from: 0 });
-            }
+            left.push(Step::Cell(word));
             Ok(())
         })
+    }
+
+    /// `gather_cell` for the items `now`, which come in order, of the list the
+    /// cell `list` names, and the items between them added to `left`.
+    fn gather_items(&self, list: CellWord, now: impl Iterator<Item = u32>, under: &Displaced, slices: &mut Vec<Slice>, left: &mut Vec<Step>) -> Result<(), ArenaError> {
+        let list = ListCell::of_word(list, self)?;
+        let mut from = 0;
+        for item in now {
+            let Some(cell) = list.cell(self, item)?.filter(|_| from <= item) else { continue };
+            if from < item {
+                left.push(Step::Items { list, from, to: item });
+            }
+            self.gather_cell(cell, under, slices, left)?;
+            from = item + 1;
+        }
+        if from < list.len {
+            left.push(Step::Items { list, from, to: list.len });
+        }
+        Ok(())
     }
 
     /// Writes `slices` and takes them out as it does. Each gives its hold of
@@ -714,40 +801,60 @@ impl Kept {
     }
 }
 
-impl Root {
-    /// The bytes it names once it moved.
-    fn moved(&self) -> Stood {
-        let Displaced { stood, to, out } = self.displaced;
-        Stood { entry: to, offset: self.bytes.offset - stood.offset + out, len: self.bytes.len }
-    }
-}
-
 impl Moves {
     /// Whether nothing is left to visit or to write.
     fn ended(&self) -> bool {
         self.roots.is_empty() && self.slices.is_empty() && self.begun.iter().all(|begun| begun.left.is_empty())
     }
 
-    /// Takes out and answers the subtrees not begun and those begun that are
-    /// not at one of the addresses `concerned`, which are in order, nor move
-    /// at once with one that is.
-    fn set_aside(&mut self, concerned: &[Address]) -> (Vec<Root>, Vec<Begun>) {
-        let concerns = |root: &Root| concerned.binary_search(&root.kept.at()).is_ok();
-        let (mut now, mut later) = (Vec::new(), Vec::new());
-        let mut roots = std::mem::take(&mut self.roots);
-        while let Some(root) = roots.pop() {
-            let beside = roots.iter().rev().take_while(|root| root.beside).count();
-            let group = roots.split_off(roots.len() - beside);
-            let into = if concerns(&root) || group.iter().any(concerns) { &mut now } else { &mut later };
-            into.push(root);
-            into.extend(group.into_iter().rev());
+    /// Adds `roots` to the subtrees not begun.
+    fn wait(&mut self, roots: impl IntoIterator<Item = Root>) {
+        self.roots.retain(|(_, root)| root.is_some());
+        self.roots.extend(roots.into_iter().map(|root| (root.kept.at(), Some(root))));
+        self.roots.sort_unstable_by_key(|&(at, _)| std::cmp::Reverse(at));
+    }
+
+    /// Drops the places of those taken out after the last subtree not begun.
+    fn pass_taken(&mut self) {
+        while let Some((_, None)) = self.roots.last() {
+            self.roots.pop();
         }
-        now.reverse();
-        later.reverse();
-        self.roots = now;
-        let (now, later_begun) = std::mem::take(&mut self.begun).into_iter().partition(|begun| concerns(&begun.root));
-        self.begun = now;
-        (later, later_begun)
+    }
+
+    /// Where the subtree at `at` lies among those not begun, or lay before it
+    /// was taken out.
+    fn place_of(&self, at: Address) -> Option<usize> {
+        self.roots.binary_search_by_key(&std::cmp::Reverse(at), |&(at, _)| std::cmp::Reverse(at)).ok()
+    }
+
+    /// Whether the subtree at `at` is not begun, or begun and not ended.
+    fn waits(&self, at: Address) -> bool {
+        self.place_of(at).is_some_and(|place| self.roots[place].1.is_some()) || self.begun.iter().any(|begun| begun.root.kept.at() == at)
+    }
+
+    /// Takes out and answers all but the subtrees at the addresses
+    /// `concerned` and the slices to write.
+    fn set_aside(&mut self, concerned: &[Address]) -> Self {
+        let mut roots = Vec::new();
+        for &at in concerned {
+            let place = self.place_of(at);
+            roots.extend(place.and_then(|place| self.roots[place].1.take()).map(|root| (at, Some(root))));
+        }
+        roots.sort_unstable_by_key(|&(at, _)| std::cmp::Reverse(at));
+        self.pass_taken();
+        let (begun, left) = std::mem::take(&mut self.begun).into_iter().partition(|begun| concerned.contains(&begun.root.kept.at()));
+        self.begun = begun;
+        Self { owner: self.owner, held: Vec::new(), roots: std::mem::replace(&mut self.roots, roots), begun: left, slices: Vec::new() }
+    }
+
+    /// Adds what `set_aside` answered to what is left.
+    fn take_back(&mut self, left: Self) {
+        let unfinished = std::mem::replace(&mut self.roots, left.roots);
+        if !unfinished.is_empty() {
+            self.wait(unfinished.into_iter().filter_map(|(_, root)| root));
+        }
+        self.begun.retain(|begun| !begun.left.is_empty());
+        self.begun.splice(..0, left.begun);
     }
 }
 
@@ -756,7 +863,7 @@ mod tests {
     use super::super::cell::header;
     use super::super::count::tests::{Builder, PAIR};
     use super::super::count::OWNED;
-    use super::super::read_copies::{cell, copied_to, copy_all, live, node, parse, parsed, printed_copy, texts, whole, Under::Leaf, LAST, NODE, TEXT};
+    use super::super::read_copies::{cell, copied_to, copy_all, live, move_whole, node, parse, parsed, parts, printed_copy, texts, Under::Leaf, LAST, NODE, TEXT};
     use super::super::side::read_source;
     use super::*;
     use crate::types::KindId;
@@ -772,7 +879,7 @@ mod tests {
         let read = texts(&arena, copy);
         let placed = copied_to(&arena, source, &[(0, 2, 44)]);
         let to = arena.keep_output(format!("xx{TEXT}").as_bytes(), placed, BreakSpelling::Lf).expect("room").expect("kept");
-        assert_eq!(arena.move_to_output(copy, to, whole(&[copy]), &[]), Ok(true));
+        assert_eq!(move_whole(&mut arena, copy, to, &[copy]), Ok(Some(Vec::new())));
         let mut turns = 0;
         while arena.moves_wait() {
             assert_eq!(arena.move_on(1), Ok(0));
@@ -792,7 +899,7 @@ mod tests {
         let read_holds = arena.text_holds(source).expect("its holds");
         let (copy, to) = printed_copy(&mut arena, &tree);
         let (read, copy_holds) = (texts(&arena, copy), arena.text_holds(source).expect("its holds") - read_holds);
-        assert_eq!(arena.move_to_output(copy, to, whole(&[copy]), &[]), Ok(true));
+        assert_eq!(move_whole(&mut arena, copy, to, &[copy]), Ok(Some(Vec::new())));
         let mut moves = arena.moves.pop_front().expect("its moves");
         while arena.visit(&mut moves).expect("visited") {}
         let gathered = moves.slices.len();
@@ -824,7 +931,7 @@ mod tests {
         let copies = copy_all(arena, &[tree.records[NODE], tree.records[LAST]]).expect("copied");
         let placed = copied_to(arena, source, &[(0, 2, 30), (36, 34, 8)]);
         let to = arena.keep_output(format!("xx{}yy{}", &TEXT[..30], &TEXT[36..44]).as_bytes(), placed, BreakSpelling::Lf).expect("room").expect("kept");
-        assert_eq!(arena.move_to_output(copies[0], to, whole(&copies), &[]), Ok(true));
+        assert_eq!(move_whole(arena, copies[0], to, &copies), Ok(Some(Vec::new())));
         ([source, to], copies)
     }
 
@@ -837,7 +944,7 @@ mod tests {
         let mut named = Vec::new();
         while let Some(step) = left.pop() {
             match step {
-                Step::Items { run, from } => left.extend(ListCell::of_run(run, arena).expect("a list").cells(arena).expect("its items").skip(from as usize).map(Step::Cell)),
+                Step::Items { list, from, to } => left.extend(list.cells(arena).expect("its items").take(to as usize).skip(from as usize).map(Step::Cell)),
                 Step::Cell(cell) => {
                     if let Ok(Cell::Child { at, .. }) = Cell::decode(cell, arena) {
                         named.push(at);
@@ -860,9 +967,9 @@ mod tests {
             arena.move_on(turns).expect("moved");
             let left = arena.moves[0].begun[0].left.clone();
             assert_ne!(left, []);
-            assert_eq!((arena.finish_moves(copies[0], Some(&[copies[1]])), entry_of(&arena, copies[1])), (Ok(false), to));
+            assert_eq!((arena.finish_moves(copies[0], Some(parts(&[copies[1]], &[]))), entry_of(&arena, copies[1])), (Ok(false), to));
             assert_eq!((arena.moves[0].begun.len(), &arena.moves[0].begun[0].left, arena.moves[0].roots.len()), (1, &left, 0));
-            assert_eq!(arena.finish_moves(copies[0], Some(&[inside[turns % inside.len()]])), Ok(true));
+            assert_eq!(arena.finish_moves(copies[0], Some(parts(&[inside[turns % inside.len()]], &copies[..1]))), Ok(true));
             assert_eq!(([0, 1].map(|n| texts(&arena, copies[n])), arena.moves_wait()), (read, false));
         }
     }
@@ -879,11 +986,35 @@ mod tests {
             arena.words_mut(list, 2).expect("the list")[1] = cell(copies[1]).0;
             arena.hold(copies[1]).expect("held by the list");
             arena.move_on(begun).expect("moved");
-            let on_output = |arena: &ArenaChunks| arena.moves.iter().map(|moves| moves.roots.len() + moves.begun.iter().filter(|begun| !begun.left.is_empty()).count()).sum::<usize>();
-            assert_eq!((arena.finish_moves(copies[0], Some(&[empty])), on_output(&arena)), (Ok(false), 2), "{begun}");
-            assert_eq!((arena.finish_moves(copies[0], Some(&[part])), on_output(&arena)), (Ok(false), 1), "{begun}");
+            let on_output = |arena: &ArenaChunks| arena.moves.iter().map(|moves| moves.roots.iter().filter(|(_, root)| root.is_some()).count() + moves.begun.iter().filter(|begun| !begun.left.is_empty()).count()).sum::<usize>();
+            assert_eq!((arena.finish_moves(copies[0], Some(parts(&[empty], &[]))), on_output(&arena)), (Ok(false), 2), "{begun}");
+            assert_eq!((arena.finish_moves(copies[0], Some(parts(&[part], &[]))), on_output(&arena)), (Ok(false), 1), "{begun}");
             assert_eq!(entry_of(&arena, copies[1]), to);
-            assert_eq!(arena.finish_moves(copies[0], Some(&[empty, copies[1], copies[0]])), Ok(true), "several at once, one of them moved already");
+            assert_eq!(arena.finish_moves(copies[0], Some(parts(&[empty, copies[1], copies[0]], &[]))), Ok(true), "several at once, one of them moved already");
         }
+    }
+
+    #[test]
+    fn a_subtree_taken_out_leaves_the_others_to_be_found_and_moved_and_one_that_failed_waits_again() {
+        let mut arena = Builder::new().arena;
+        let tree = parsed(&mut arena);
+        let source = read_source(&arena, tree.side).expect("its source");
+        let copies = copy_all(&mut arena, &[tree.records[LAST]; 6]).expect("copied");
+        let places: Vec<(usize, usize, usize)> = (0..6).map(|n| (36, n * 10, 8)).collect();
+        let placed = copied_to(&arena, source, &places);
+        let to = arena.keep_output(&[b'x'; 64], placed, BreakSpelling::Lf).expect("room").expect("kept");
+        let holders: Vec<[u32; 5]> = (0..6).map(|n| [n * 10, n * 10 + 10, 1, 0, 0]).collect();
+        let records: Vec<Address> = [3, 0, 5, 1, 4, 2].map(|n: usize| copies[n]).to_vec();
+        let owner = copies[5];
+        assert_eq!(arena.move_to_output(owner, to, Unchanged { holders: &holders, records: &records, ..Unchanged::default() }, &[]), Ok(Some(Vec::new())));
+        let on = |arena: &ArenaChunks| copies.iter().map(|&at| entry_of(arena, at) == to).collect::<Vec<_>>();
+        assert_eq!((arena.finish_moves(owner, Some(parts(&[copies[2]], &[]))), on(&arena)), (Ok(false), vec![false, false, true, false, false, false]));
+        assert_eq!((arena.finish_moves(owner, Some(parts(&[copies[0], copies[2]], &[copies[1]]))), on(&arena)), (Ok(false), vec![true, true, true, false, false, false]));
+        assert_eq!(arena.moves[0].roots.len(), 3, "those after the last that waits are dropped");
+        let kept = std::mem::replace(&mut arena.moves[0].roots[1].1.as_mut().expect("the second").displaced.to, Address::new(4_000, 0).expect("an address"));
+        assert!(arena.finish_moves(owner, Some(parts(&[copies[4]], &[]))).is_err());
+        arena.moves[0].slices.iter_mut().for_each(|(_, text)| if let TextRef::Slice { entry, .. } = text { *entry = to });
+        arena.moves[0].begun.iter_mut().for_each(|begun| begun.root.displaced.to = kept);
+        assert_eq!((arena.finish_moves(owner, None), on(&arena)), (Ok(true), vec![true; 6]));
     }
 }

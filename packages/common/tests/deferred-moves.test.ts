@@ -142,6 +142,7 @@ describe('what a published print left unchanged', () => {
 	it.each([
 		['before an item', 'fn f() {}\n@\nfn g() { a; }\n\nfn k() {}\n', (root: any) => fn(root, 1), '@\nfn g() { a; }'],
 		['inside an item', 'fn f() {}\nfn g() { a; @ b; }\n\nfn k() {}\n', (root: any) => fn(root, 1).body(), '{ a; @ b; }'],
+		['between the items of a list of leaves', 'fn f() {}\nfn g() { [1, @ 2, 3]; }\n\nfn k() {}\n', (root: any) => fn(root, 1).body(), '{ [1, @ 2, 3]; }'],
 		['before the first item of its list', 'fn f() {}\nfn g() { @ a; b; }\n\nfn k() {}\n', (root: any) => fn(root, 1).body(), '{ @ a; b; }']
 	])('moves an item at once with an `ERROR` %s, which prints beside a node of its own text alone', async (_where, source, part, spelled) => {
 		using engine = await opened();
@@ -218,24 +219,77 @@ describe('what a published print left unchanged', () => {
 		expect(String(root)).toBe(String(fresh));
 	});
 
-	it('leaves a changed item that a built node holds on its text where the output holds that text twice', async () => {
-		using engine = await opened();
-		const { build } = engine;
-		const donor = engine.parse('fn a() { p( ) ; q; }\n');
-		const old = entryOf(donor)!;
-		fn(donor, 0).$update((draft: any) => void (draft.name = 'b'));
+	const holding = async (engine: any, items: (donors: readonly any[]) => any[]): Promise<{ readonly root: any; readonly old: () => readonly boolean[] }> => {
+		const donors = ['a', 'c'].map((name) => engine.parse(`fn ${name}() { p( ) ; q; }\n// ${name}\n`));
 		const root = engine.parse('fn f() {}\n\nfn g() {}\n');
-		const source = entryOf(root)!;
-		fn(root, 0).$update((draft: any) => void (draft.body = build.block({ statements: [fn(donor, 0), fn(donor, 0)] })));
+		const texts = [root, ...donors].map((tree) => entryOf(tree)!);
+		donors.forEach((donor, n) => rename(donor, 0, `renamed${n}`));
+		fn(root, 0).$update((draft: any) => void (draft.body = engine.build.block({ statements: items(donors) })));
 		const text = String(root);
 		expect(standsAsRead(root)).toBe(true);
 		await turn();
 		await turn();
-		expect([source, old].map((entry) => textEntriesOf(root).has(entry))).toEqual([false, true]);
 		expect(String(root)).toBe(text);
-		const fresh = engine.parse(text);
-		for (const tree of [root, fresh]) fn(tree, 0).body().statements()[1].$update((draft: any) => void draft.body.statements.pop());
+		return { root, old: () => texts.map((entry) => textEntriesOf(root).has(entry)) };
+	};
+	const takesEdits = (engine: any, root: any, items: readonly number[]): void => {
+		const fresh = engine.parse(String(root));
+		for (const at of items) for (const tree of [root, fresh]) fn(fn(tree, 0).body(), at).$update((draft: any) => void draft.body.statements.pop());
 		expect(String(root)).toBe(String(fresh));
+	};
+
+	it('moves each of two changed items of one text that a built node holds onto its own place', async () => {
+		using engine = await opened();
+		const { root, old } = await holding(engine, ([a, c]) => [fn(a, 0), fn(a, 0), fn(c, 0)]);
+		expect(old()).toEqual([false, false, false]);
+		takesEdits(engine, root, [0, 1, 2]);
+	});
+
+	it('leaves a changed item that holds one node twice on its text, and moves the others a built node holds', async () => {
+		using engine = await opened();
+		const { root, old } = await holding(engine, ([a, c]) => {
+			fn(a, 0).body().$update((draft: any) => void draft.statements.push(draft.statements[0]));
+			return [fn(a, 0), fn(c, 0), fn(c, 0)];
+		});
+		expect(old()).toEqual([false, true, false]);
+		takesEdits(engine, root, [1, 2]);
+		fn(fn(root, 0).body(), 0).$update((draft: any) => void draft.body.statements.pop());
+		expect(String(fn(fn(root, 0).body(), 0))).toBe('fn renamed0() { p( ) ; q; }\n// a\n');
+	});
+
+	it('moves for a copy inside one of two equal items that one alone', async () => {
+		using engine = await opened();
+		const root = engine.parse('fn f(a:  A) { a( ) ; }\nfn g() {}\n');
+		const source = entryOf(root)!;
+		const item = fn(root, 0);
+		root.$update((draft: any) => void (draft.statements = [engine.build.modItemInline({ name: 'm', body: [item, item] }), draft.statements[1]]));
+		String(root);
+		expect(entryOf(root)).not.toBe(source);
+		const on = (): number[] => [...fn(root, 0).body()].map((held: any) => textEntriesOf(held).get(source) ?? 0);
+		const [own, other] = on();
+		expect([own, other]).toEqual([own, own]);
+		expect(own).toBeGreaterThan(0);
+		void fn(root, 0).body()[0].body().$with.statements();
+		expect(on()).toEqual([0, own]);
+	});
+
+	it('moves a bounded part of a wide list a turn where an `ERROR` lies beside an item of it', async () => {
+		using engine = await opened();
+		const items = Array.from({ length: 2_000 }, (_, n) => (n === 1_000 ? `@ ${n}` : `${n}`)).join(', ');
+		const root = engine.parse(`fn f() {}\n\nfn g() { [${items}]; }\n`);
+		const source = entryOf(root)!;
+		rename(root, 0, 'h');
+		const text = String(root);
+		const left = (): number => textEntriesOf(root).get(source) ?? 0;
+		for (let [before, n] = [left(), 0]; n < 100; n++) {
+			native.arenaDrain(arenaRefOf(root)!.arena.owner, 1);
+			expect(before - left()).toBeLessThan(8);
+			before = left();
+		}
+		expect(left()).toBeGreaterThan(1_500);
+		await turn();
+		await turn();
+		expect([left(), String(root)]).toEqual([0, text]);
 	});
 
 	it('moves for a print with options only the part that is printed, a built one too', async () => {
