@@ -158094,6 +158094,854 @@ const macro_clause_case_match$184_transcriber = (value: macro_clause_case_match$
 			return unbuilt('macro.clause.case.match.transcriber', value);
 	}
 };
+type macro_group$420_tokens$Item = _I61;
+const macro_group$420_tokens = (value: macro_group$420_tokens$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '$':
+				return 5;
+			case '!':
+				return b.nonSpecialToken(30);
+			case '!=':
+				return b.nonSpecialToken(84);
+			case '#':
+				return b.nonSpecialToken(27);
+			case '%':
+				return b.nonSpecialToken(90);
+			case '%=':
+				return b.nonSpecialToken(95);
+			case '&':
+				return b.nonSpecialToken(58);
+			case '&&':
+				return b.nonSpecialToken(79);
+			case '&=':
+				return b.nonSpecialToken(96);
+			case "'":
+				return b.nonSpecialToken(55);
+			case '*':
+				return b.nonSpecialToken(9);
+			case '*=':
+				return b.nonSpecialToken(93);
+			case '+':
+				return b.nonSpecialToken(8);
+			case '+=':
+				return b.nonSpecialToken(91);
+			case ',':
+				return b.nonSpecialToken(134);
+			case '-':
+				return b.nonSpecialToken(78);
+			case '-=':
+				return b.nonSpecialToken(92);
+			case '->':
+				return b.nonSpecialToken(135);
+			case '.':
+				return b.nonSpecialToken(112);
+			case '..':
+				return b.nonSpecialToken(103);
+			case '...':
+				return b.nonSpecialToken(54);
+			case '..=':
+				return b.nonSpecialToken(137);
+			case '/':
+				return b.nonSpecialToken(89);
+			case '/=':
+				return b.nonSpecialToken(94);
+			case ':':
+				return b.nonSpecialToken(4);
+			case '::':
+				return b.nonSpecialToken(52);
+			case ';':
+				return b.nonSpecialToken(2);
+			case '<':
+				return b.nonSpecialToken(48);
+			case '<<':
+				return b.nonSpecialToken(87);
+			case '<<=':
+				return b.nonSpecialToken(99);
+			case '<=':
+				return b.nonSpecialToken(85);
+			case '=':
+				return b.nonSpecialToken(43);
+			case '==':
+				return b.nonSpecialToken(83);
+			case '=>':
+				return b.nonSpecialToken(3);
+			case '>':
+				return b.nonSpecialToken(49);
+			case '>=':
+				return b.nonSpecialToken(86);
+			case '>>':
+				return b.nonSpecialToken(88);
+			case '>>=':
+				return b.nonSpecialToken(100);
+			case '?':
+				return b.nonSpecialToken(10);
+			case '@':
+				return b.nonSpecialToken(116);
+			case '^':
+				return b.nonSpecialToken(82);
+			case '^=':
+				return b.nonSpecialToken(98);
+			case '_':
+				return b.nonSpecialToken(136);
+			case 'as':
+				return b.nonSpecialToken(53);
+			case 'async':
+				return b.nonSpecialToken(114);
+			case 'await':
+				return b.nonSpecialToken(113);
+			case 'break':
+				return b.nonSpecialToken(110);
+			case 'const':
+				return b.nonSpecialToken(37);
+			case 'continue':
+				return b.nonSpecialToken(111);
+			case 'crate':
+				return b.nonSpecialToken(130);
+			case 'default':
+				return b.nonSpecialToken(38);
+			case 'enum':
+				return b.nonSpecialToken(35);
+			case 'fn':
+				return b.nonSpecialToken(139);
+			case 'for':
+				return b.nonSpecialToken(47);
+			case 'gen':
+				return b.nonSpecialToken(39);
+			case 'if':
+				return b.nonSpecialToken(104);
+			case 'impl':
+				return b.nonSpecialToken(45);
+			case 'let':
+				return b.nonSpecialToken(50);
+			case 'loop':
+				return b.nonSpecialToken(108);
+			case 'match':
+				return b.nonSpecialToken(106);
+			case 'mod':
+				return b.nonSpecialToken(140);
+			case 'mut':
+				return b.nonSpecialToken(60);
+			case 'pub':
+				return b.nonSpecialToken(141);
+			case 'return':
+				return b.nonSpecialToken(101);
+			case 'self':
+				return b.nonSpecialToken(128);
+			case 'static':
+				return b.nonSpecialToken(56);
+			case 'struct':
+				return b.nonSpecialToken(142);
+			case 'super':
+				return b.nonSpecialToken(129);
+			case 'trait':
+				return b.nonSpecialToken(46);
+			case 'type':
+				return b.nonSpecialToken(42);
+			case 'union':
+				return b.nonSpecialToken(34);
+			case 'unsafe':
+				return b.nonSpecialToken(31);
+			case 'use':
+				return b.nonSpecialToken(51);
+			case 'where':
+				return b.nonSpecialToken(44);
+			case 'while':
+				return b.nonSpecialToken(107);
+			case '|':
+				return b.nonSpecialToken(81);
+			case '|=':
+				return b.nonSpecialToken(97);
+			case '||':
+				return b.nonSpecialToken(80);
+			case '~':
+				return b.nonSpecialToken(138);
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(60);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(53);
+					if (value === 'async') return b.nonSpecialToken(114);
+					if (value === 'await') return b.nonSpecialToken(113);
+					if (value === 'break') return b.nonSpecialToken(110);
+					if (value === 'const') return b.nonSpecialToken(37);
+					if (value === 'continue') return b.nonSpecialToken(111);
+					if (value === 'default') return b.nonSpecialToken(38);
+					if (value === 'enum') return b.nonSpecialToken(35);
+					if (value === 'fn') return b.nonSpecialToken(139);
+					if (value === 'for') return b.nonSpecialToken(47);
+					if (value === 'gen') return b.nonSpecialToken(39);
+					if (value === 'if') return b.nonSpecialToken(104);
+					if (value === 'impl') return b.nonSpecialToken(45);
+					if (value === 'let') return b.nonSpecialToken(50);
+					if (value === 'loop') return b.nonSpecialToken(108);
+					if (value === 'match') return b.nonSpecialToken(106);
+					if (value === 'mod') return b.nonSpecialToken(140);
+					if (value === 'pub') return b.nonSpecialToken(141);
+					if (value === 'return') return b.nonSpecialToken(101);
+					if (value === 'static') return b.nonSpecialToken(56);
+					if (value === 'struct') return b.nonSpecialToken(142);
+					if (value === 'trait') return b.nonSpecialToken(46);
+					if (value === 'type') return b.nonSpecialToken(42);
+					if (value === 'union') return b.nonSpecialToken(34);
+					if (value === 'unsafe') return b.nonSpecialToken(31);
+					if (value === 'use') return b.nonSpecialToken(51);
+					if (value === 'where') return b.nonSpecialToken(44);
+					if (value === 'while') return b.nonSpecialToken(107);
+					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(60);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(53);
+				if (value === 'async') return b.nonSpecialToken(114);
+				if (value === 'await') return b.nonSpecialToken(113);
+				if (value === 'break') return b.nonSpecialToken(110);
+				if (value === 'const') return b.nonSpecialToken(37);
+				if (value === 'continue') return b.nonSpecialToken(111);
+				if (value === 'default') return b.nonSpecialToken(38);
+				if (value === 'enum') return b.nonSpecialToken(35);
+				if (value === 'fn') return b.nonSpecialToken(139);
+				if (value === 'for') return b.nonSpecialToken(47);
+				if (value === 'gen') return b.nonSpecialToken(39);
+				if (value === 'if') return b.nonSpecialToken(104);
+				if (value === 'impl') return b.nonSpecialToken(45);
+				if (value === 'let') return b.nonSpecialToken(50);
+				if (value === 'loop') return b.nonSpecialToken(108);
+				if (value === 'match') return b.nonSpecialToken(106);
+				if (value === 'mod') return b.nonSpecialToken(140);
+				if (value === 'pub') return b.nonSpecialToken(141);
+				if (value === 'return') return b.nonSpecialToken(101);
+				if (value === 'static') return b.nonSpecialToken(56);
+				if (value === 'struct') return b.nonSpecialToken(142);
+				if (value === 'trait') return b.nonSpecialToken(46);
+				if (value === 'type') return b.nonSpecialToken(42);
+				if (value === 'union') return b.nonSpecialToken(34);
+				if (value === 'unsafe') return b.nonSpecialToken(31);
+				if (value === 'use') return b.nonSpecialToken(51);
+				if (value === 'where') return b.nonSpecialToken(44);
+				if (value === 'while') return b.nonSpecialToken(107);
+				return b.nonSpecialToken(b.identifier(value));
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.nonSpecialToken(literal_number_integer$143({ $path: 'literal.number.integer', $value: value }));
+		}
+		return b.nonSpecialToken(literal_number_float$164({ $path: 'literal.number.float', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (seated(value, [5, 260, 420, 421, 422])) return value;
+		if (
+			seated(
+				value,
+				[
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55,
+					56, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101,
+					103, 104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139,
+					140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 164, 328, 331, 332, 333, 334, 336, 370, 371,
+					379
+				]
+			)
+		)
+			return b.nonSpecialToken(value);
+		return unseated('macro.group.tokens', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('macro.group.tokens', value);
+	switch (value.$path) {
+		case 'identifier':
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 60
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, '_')
+									? 136
+									: statesOnly(value, 'as')
+										? 53
+										: statesOnly(value, 'async')
+											? 114
+											: statesOnly(value, 'await')
+												? 113
+												: statesOnly(value, 'break')
+													? 110
+													: statesOnly(value, 'const')
+														? 37
+														: statesOnly(value, 'continue')
+															? 111
+															: statesOnly(value, 'default')
+																? 38
+																: statesOnly(value, 'enum')
+																	? 35
+																	: statesOnly(value, 'fn')
+																		? 139
+																		: statesOnly(value, 'for')
+																			? 47
+																			: statesOnly(value, 'gen')
+																				? 39
+																				: statesOnly(value, 'if')
+																					? 104
+																					: statesOnly(value, 'impl')
+																						? 45
+																						: statesOnly(value, 'let')
+																							? 50
+																							: statesOnly(value, 'loop')
+																								? 108
+																								: statesOnly(value, 'match')
+																									? 106
+																									: statesOnly(value, 'mod')
+																										? 140
+																										: statesOnly(value, 'pub')
+																											? 141
+																											: statesOnly(value, 'return')
+																												? 101
+																												: statesOnly(value, 'static')
+																													? 56
+																													: statesOnly(value, 'struct')
+																														? 142
+																														: statesOnly(value, 'trait')
+																															? 46
+																															: statesOnly(value, 'type')
+																																? 42
+																																: statesOnly(value, 'union')
+																																	? 34
+																																	: statesOnly(value, 'unsafe')
+																																		? 31
+																																		: statesOnly(value, 'use')
+																																			? 51
+																																			: statesOnly(value, 'where')
+																																				? 44
+																																				: statesOnly(value, 'while')
+																																					? 107
+																																					: identifier$1(value)
+			);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.nonSpecialToken(literal_boolean_false$119(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
+		case 'literal.character':
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$147(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$152(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$149(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$151(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$150(value));
+			return b.nonSpecialToken(literal_character$148(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.nonSpecialToken(literal_number_float$164(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.nonSpecialToken(literal_number_integer$143(value));
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return b.nonSpecialToken(literal_number_integer_binary$145(value));
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return b.nonSpecialToken(literal_number_integer_hex$144(value));
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return b.nonSpecialToken(literal_number_integer_octal$146(value));
+		case 'string':
+		case 'literal.string':
+			return b.nonSpecialToken(literal_string$332(value));
+		case 'bytes':
+		case 'literal.string.bytes':
+			return b.nonSpecialToken(literal_string_bytes$332(value));
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return b.nonSpecialToken(literal_string_bytes_raw$333(value));
+		case 'c':
+		case 'literal.string.c':
+			return b.nonSpecialToken(literal_string_c$332(value));
+		case 'c.raw':
+		case 'literal.string.c.raw':
+			return b.nonSpecialToken(literal_string_c_raw$333(value));
+		case 'string.raw':
+		case 'literal.string.raw':
+			return b.nonSpecialToken(literal_string_raw$333(value));
+		case 'brace':
+		case 'macro.group.brace':
+			return macro_group_brace$422(value);
+		case 'bracket':
+		case 'macro.group.bracket':
+			return macro_group_bracket$421(value);
+		case 'paren':
+		case 'macro.group.paren':
+			return macro_group_paren$420(value);
+		default:
+			return unbuilt('macro.group.tokens', value);
+	}
+};
+type macro_group$421_tokens$Item = _I61;
+const macro_group$421_tokens = (value: macro_group$421_tokens$Item) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '$':
+				return 5;
+			case '!':
+				return b.nonSpecialToken(30);
+			case '!=':
+				return b.nonSpecialToken(84);
+			case '#':
+				return b.nonSpecialToken(27);
+			case '%':
+				return b.nonSpecialToken(90);
+			case '%=':
+				return b.nonSpecialToken(95);
+			case '&':
+				return b.nonSpecialToken(58);
+			case '&&':
+				return b.nonSpecialToken(79);
+			case '&=':
+				return b.nonSpecialToken(96);
+			case "'":
+				return b.nonSpecialToken(55);
+			case '*':
+				return b.nonSpecialToken(9);
+			case '*=':
+				return b.nonSpecialToken(93);
+			case '+':
+				return b.nonSpecialToken(8);
+			case '+=':
+				return b.nonSpecialToken(91);
+			case ',':
+				return b.nonSpecialToken(134);
+			case '-':
+				return b.nonSpecialToken(78);
+			case '-=':
+				return b.nonSpecialToken(92);
+			case '->':
+				return b.nonSpecialToken(135);
+			case '.':
+				return b.nonSpecialToken(112);
+			case '..':
+				return b.nonSpecialToken(103);
+			case '...':
+				return b.nonSpecialToken(54);
+			case '..=':
+				return b.nonSpecialToken(137);
+			case '/':
+				return b.nonSpecialToken(89);
+			case '/=':
+				return b.nonSpecialToken(94);
+			case ':':
+				return b.nonSpecialToken(4);
+			case '::':
+				return b.nonSpecialToken(52);
+			case ';':
+				return b.nonSpecialToken(2);
+			case '<':
+				return b.nonSpecialToken(48);
+			case '<<':
+				return b.nonSpecialToken(87);
+			case '<<=':
+				return b.nonSpecialToken(99);
+			case '<=':
+				return b.nonSpecialToken(85);
+			case '=':
+				return b.nonSpecialToken(43);
+			case '==':
+				return b.nonSpecialToken(83);
+			case '=>':
+				return b.nonSpecialToken(3);
+			case '>':
+				return b.nonSpecialToken(49);
+			case '>=':
+				return b.nonSpecialToken(86);
+			case '>>':
+				return b.nonSpecialToken(88);
+			case '>>=':
+				return b.nonSpecialToken(100);
+			case '?':
+				return b.nonSpecialToken(10);
+			case '@':
+				return b.nonSpecialToken(116);
+			case '^':
+				return b.nonSpecialToken(82);
+			case '^=':
+				return b.nonSpecialToken(98);
+			case '_':
+				return b.nonSpecialToken(136);
+			case 'as':
+				return b.nonSpecialToken(53);
+			case 'async':
+				return b.nonSpecialToken(114);
+			case 'await':
+				return b.nonSpecialToken(113);
+			case 'break':
+				return b.nonSpecialToken(110);
+			case 'const':
+				return b.nonSpecialToken(37);
+			case 'continue':
+				return b.nonSpecialToken(111);
+			case 'crate':
+				return b.nonSpecialToken(130);
+			case 'default':
+				return b.nonSpecialToken(38);
+			case 'enum':
+				return b.nonSpecialToken(35);
+			case 'fn':
+				return b.nonSpecialToken(139);
+			case 'for':
+				return b.nonSpecialToken(47);
+			case 'gen':
+				return b.nonSpecialToken(39);
+			case 'if':
+				return b.nonSpecialToken(104);
+			case 'impl':
+				return b.nonSpecialToken(45);
+			case 'let':
+				return b.nonSpecialToken(50);
+			case 'loop':
+				return b.nonSpecialToken(108);
+			case 'match':
+				return b.nonSpecialToken(106);
+			case 'mod':
+				return b.nonSpecialToken(140);
+			case 'mut':
+				return b.nonSpecialToken(60);
+			case 'pub':
+				return b.nonSpecialToken(141);
+			case 'return':
+				return b.nonSpecialToken(101);
+			case 'self':
+				return b.nonSpecialToken(128);
+			case 'static':
+				return b.nonSpecialToken(56);
+			case 'struct':
+				return b.nonSpecialToken(142);
+			case 'super':
+				return b.nonSpecialToken(129);
+			case 'trait':
+				return b.nonSpecialToken(46);
+			case 'type':
+				return b.nonSpecialToken(42);
+			case 'union':
+				return b.nonSpecialToken(34);
+			case 'unsafe':
+				return b.nonSpecialToken(31);
+			case 'use':
+				return b.nonSpecialToken(51);
+			case 'where':
+				return b.nonSpecialToken(44);
+			case 'while':
+				return b.nonSpecialToken(107);
+			case '|':
+				return b.nonSpecialToken(81);
+			case '|=':
+				return b.nonSpecialToken(97);
+			case '||':
+				return b.nonSpecialToken(80);
+			case '~':
+				return b.nonSpecialToken(138);
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'mut') return b.nonSpecialToken(60);
+					if (value === 'self') return b.nonSpecialToken(128);
+					if (value === 'super') return b.nonSpecialToken(129);
+					if (value === 'crate') return b.nonSpecialToken(130);
+					if (value === '_') return b.nonSpecialToken(136);
+					if (value === 'as') return b.nonSpecialToken(53);
+					if (value === 'async') return b.nonSpecialToken(114);
+					if (value === 'await') return b.nonSpecialToken(113);
+					if (value === 'break') return b.nonSpecialToken(110);
+					if (value === 'const') return b.nonSpecialToken(37);
+					if (value === 'continue') return b.nonSpecialToken(111);
+					if (value === 'default') return b.nonSpecialToken(38);
+					if (value === 'enum') return b.nonSpecialToken(35);
+					if (value === 'fn') return b.nonSpecialToken(139);
+					if (value === 'for') return b.nonSpecialToken(47);
+					if (value === 'gen') return b.nonSpecialToken(39);
+					if (value === 'if') return b.nonSpecialToken(104);
+					if (value === 'impl') return b.nonSpecialToken(45);
+					if (value === 'let') return b.nonSpecialToken(50);
+					if (value === 'loop') return b.nonSpecialToken(108);
+					if (value === 'match') return b.nonSpecialToken(106);
+					if (value === 'mod') return b.nonSpecialToken(140);
+					if (value === 'pub') return b.nonSpecialToken(141);
+					if (value === 'return') return b.nonSpecialToken(101);
+					if (value === 'static') return b.nonSpecialToken(56);
+					if (value === 'struct') return b.nonSpecialToken(142);
+					if (value === 'trait') return b.nonSpecialToken(46);
+					if (value === 'type') return b.nonSpecialToken(42);
+					if (value === 'union') return b.nonSpecialToken(34);
+					if (value === 'unsafe') return b.nonSpecialToken(31);
+					if (value === 'use') return b.nonSpecialToken(51);
+					if (value === 'where') return b.nonSpecialToken(44);
+					if (value === 'while') return b.nonSpecialToken(107);
+					return b.nonSpecialToken(b.identifier(value));
+				}
+				if (value === 'mut') return b.nonSpecialToken(60);
+				if (value === 'self') return b.nonSpecialToken(128);
+				if (value === 'super') return b.nonSpecialToken(129);
+				if (value === 'crate') return b.nonSpecialToken(130);
+				if (value === '_') return b.nonSpecialToken(136);
+				if (value === 'as') return b.nonSpecialToken(53);
+				if (value === 'async') return b.nonSpecialToken(114);
+				if (value === 'await') return b.nonSpecialToken(113);
+				if (value === 'break') return b.nonSpecialToken(110);
+				if (value === 'const') return b.nonSpecialToken(37);
+				if (value === 'continue') return b.nonSpecialToken(111);
+				if (value === 'default') return b.nonSpecialToken(38);
+				if (value === 'enum') return b.nonSpecialToken(35);
+				if (value === 'fn') return b.nonSpecialToken(139);
+				if (value === 'for') return b.nonSpecialToken(47);
+				if (value === 'gen') return b.nonSpecialToken(39);
+				if (value === 'if') return b.nonSpecialToken(104);
+				if (value === 'impl') return b.nonSpecialToken(45);
+				if (value === 'let') return b.nonSpecialToken(50);
+				if (value === 'loop') return b.nonSpecialToken(108);
+				if (value === 'match') return b.nonSpecialToken(106);
+				if (value === 'mod') return b.nonSpecialToken(140);
+				if (value === 'pub') return b.nonSpecialToken(141);
+				if (value === 'return') return b.nonSpecialToken(101);
+				if (value === 'static') return b.nonSpecialToken(56);
+				if (value === 'struct') return b.nonSpecialToken(142);
+				if (value === 'trait') return b.nonSpecialToken(46);
+				if (value === 'type') return b.nonSpecialToken(42);
+				if (value === 'union') return b.nonSpecialToken(34);
+				if (value === 'unsafe') return b.nonSpecialToken(31);
+				if (value === 'use') return b.nonSpecialToken(51);
+				if (value === 'where') return b.nonSpecialToken(44);
+				if (value === 'while') return b.nonSpecialToken(107);
+				return b.nonSpecialToken(b.identifier(value));
+		}
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.nonSpecialToken(literal_number_integer$143({ $path: 'literal.number.integer', $value: value }));
+		}
+		return b.nonSpecialToken(literal_number_float$164({ $path: 'literal.number.float', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true)
+			return b.nonSpecialToken(literal_boolean_true$118({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false)
+			return b.nonSpecialToken(literal_boolean_false$119({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (seated(value, [5, 260, 420, 421, 422])) return value;
+		if (
+			seated(
+				value,
+				[
+					1, 2, 3, 4, 8, 9, 10, 27, 30, 31, 34, 35, 37, 38, 39, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55,
+					56, 58, 60, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101,
+					103, 104, 106, 107, 108, 110, 111, 112, 113, 114, 116, 118, 119, 128, 129, 130, 134, 135, 136, 137, 138, 139,
+					140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 164, 328, 331, 332, 333, 334, 336, 370, 371,
+					379
+				]
+			)
+		)
+			return b.nonSpecialToken(value);
+		return unseated('macro.group.tokens', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('macro.group.tokens', value);
+	switch (value.$path) {
+		case 'identifier':
+			if (value.$value === 'super') return b.nonSpecialToken(identifier$129(value));
+			if (value.$value === 'crate') return b.nonSpecialToken(identifier$130(value));
+			return b.nonSpecialToken(
+				statesOnly(value, 'mut')
+					? 60
+					: statesOnly(value, 'self')
+						? 128
+						: statesOnly(value, 'super')
+							? 129
+							: statesOnly(value, 'crate')
+								? 130
+								: statesOnly(value, '_')
+									? 136
+									: statesOnly(value, 'as')
+										? 53
+										: statesOnly(value, 'async')
+											? 114
+											: statesOnly(value, 'await')
+												? 113
+												: statesOnly(value, 'break')
+													? 110
+													: statesOnly(value, 'const')
+														? 37
+														: statesOnly(value, 'continue')
+															? 111
+															: statesOnly(value, 'default')
+																? 38
+																: statesOnly(value, 'enum')
+																	? 35
+																	: statesOnly(value, 'fn')
+																		? 139
+																		: statesOnly(value, 'for')
+																			? 47
+																			: statesOnly(value, 'gen')
+																				? 39
+																				: statesOnly(value, 'if')
+																					? 104
+																					: statesOnly(value, 'impl')
+																						? 45
+																						: statesOnly(value, 'let')
+																							? 50
+																							: statesOnly(value, 'loop')
+																								? 108
+																								: statesOnly(value, 'match')
+																									? 106
+																									: statesOnly(value, 'mod')
+																										? 140
+																										: statesOnly(value, 'pub')
+																											? 141
+																											: statesOnly(value, 'return')
+																												? 101
+																												: statesOnly(value, 'static')
+																													? 56
+																													: statesOnly(value, 'struct')
+																														? 142
+																														: statesOnly(value, 'trait')
+																															? 46
+																															: statesOnly(value, 'type')
+																																? 42
+																																: statesOnly(value, 'union')
+																																	? 34
+																																	: statesOnly(value, 'unsafe')
+																																		? 31
+																																		: statesOnly(value, 'use')
+																																			? 51
+																																			: statesOnly(value, 'where')
+																																				? 44
+																																				: statesOnly(value, 'while')
+																																					? 107
+																																					: identifier$1(value)
+			);
+		case 'false':
+		case 'literal.boolean.false':
+			return b.nonSpecialToken(literal_boolean_false$119(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.nonSpecialToken(literal_boolean_true$118(value));
+		case 'character':
+		case 'literal.character':
+			if (
+				(typeof value.content !== 'string'
+					? !partIs(value.content, 'literal.string.escape')
+					: /^(?:(?:[^\\']))$/u.test(value.content)) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$147(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:x[0-9a-fA-F]{2}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$152(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:[^xu]))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$149(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u\{[0-9a-fA-F]+\}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$151(value));
+			if (
+				partIs(value.content, 'literal.string.escape') &&
+				/^(?:(?:u[0-9a-fA-F]{4}))$/u.test(value.content.$value) &&
+				value.content !== undefined
+			)
+				return b.nonSpecialToken(literal_character$150(value));
+			return b.nonSpecialToken(literal_character$148(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.nonSpecialToken(literal_number_float$164(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.nonSpecialToken(literal_number_integer$143(value));
+		case 'binary':
+		case 'literal.number.integer.binary':
+			return b.nonSpecialToken(literal_number_integer_binary$145(value));
+		case 'hex':
+		case 'literal.number.integer.hex':
+			return b.nonSpecialToken(literal_number_integer_hex$144(value));
+		case 'octal':
+		case 'literal.number.integer.octal':
+			return b.nonSpecialToken(literal_number_integer_octal$146(value));
+		case 'string':
+		case 'literal.string':
+			return b.nonSpecialToken(literal_string$332(value));
+		case 'bytes':
+		case 'literal.string.bytes':
+			return b.nonSpecialToken(literal_string_bytes$332(value));
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return b.nonSpecialToken(literal_string_bytes_raw$333(value));
+		case 'c':
+		case 'literal.string.c':
+			return b.nonSpecialToken(literal_string_c$332(value));
+		case 'c.raw':
+		case 'literal.string.c.raw':
+			return b.nonSpecialToken(literal_string_c_raw$333(value));
+		case 'string.raw':
+		case 'literal.string.raw':
+			return b.nonSpecialToken(literal_string_raw$333(value));
+		case 'brace':
+		case 'macro.group.brace':
+			return macro_group_brace$422(value);
+		case 'bracket':
+		case 'macro.group.bracket':
+			return macro_group_bracket$421(value);
+		case 'paren':
+		case 'macro.group.paren':
+			return macro_group_paren$420(value);
+		default:
+			return unbuilt('macro.group.tokens', value);
+	}
+};
 type macro_group$422_tokens$Item = _I61;
 const macro_group$422_tokens = (value: macro_group$422_tokens$Item) => {
 	if (typeof value === 'string') {
@@ -204178,6 +205026,14 @@ const macro_clause_case_match$184 = (
 		transcriber: macro_clause_case_match$184_transcriber(input.transcriber)
 	});
 };
+const macro_group$420 = (input: PathInput<RustMap, 'macro.group'>): ReturnType<typeof b.delimTokenTreeParen> => {
+	refuseUnheld('macro.group', input, ['tokens']);
+	return b.delimTokenTreeParen(...(input.tokens ?? []).map(macro_group$420_tokens));
+};
+const macro_group$421 = (input: PathInput<RustMap, 'macro.group'>): ReturnType<typeof b.delimTokenTreeBracket> => {
+	refuseUnheld('macro.group', input, ['tokens']);
+	return b.delimTokenTreeBracket(...(input.tokens ?? []).map(macro_group$421_tokens));
+};
 const macro_group$422 = (input: PathInput<RustMap, 'macro.group'>): ReturnType<typeof b.delimTokenTreeBrace> => {
 	refuseUnheld('macro.group', input, ['tokens']);
 	return b.delimTokenTreeBrace(...(input.tokens ?? []).map(macro_group$422_tokens));
@@ -207541,9 +208397,192 @@ const macro_clause_case_match = (
 	refuseOtherPath('macro.clause.case.match', input);
 	return macro_clause_case_match$184(input);
 };
-const macro_group = (input: PathInput<RustMap, 'macro.group'>): ReturnType<typeof b.delimTokenTreeBrace> => {
+const macro_group = (
+	input: PathInput<RustMap, 'macro.group'>
+):
+	| ReturnType<typeof b.delimTokenTreeParen>
+	| ReturnType<typeof b.delimTokenTreeBrace>
+	| ReturnType<typeof b.delimTokenTreeBracket> => {
 	refuseOtherPath('macro.group', input);
-	return macro_group$422(input);
+	if (
+		(input.tokens ?? []).every(
+			(item) =>
+				typeof item !== 'string' ||
+				[
+					'!',
+					'!=',
+					'#',
+					'$',
+					'%',
+					'%=',
+					'&',
+					'&&',
+					'&=',
+					"'",
+					'*',
+					'*=',
+					'+',
+					'+=',
+					',',
+					'-',
+					'-=',
+					'->',
+					'.',
+					'..',
+					'...',
+					'..=',
+					'/',
+					'/=',
+					':',
+					'::',
+					';',
+					'<',
+					'<<',
+					'<<=',
+					'<=',
+					'=',
+					'==',
+					'=>',
+					'>',
+					'>=',
+					'>>',
+					'>>=',
+					'?',
+					'@',
+					'^',
+					'^=',
+					'_',
+					'as',
+					'async',
+					'await',
+					'break',
+					'const',
+					'continue',
+					'crate',
+					'default',
+					'enum',
+					'fn',
+					'for',
+					'gen',
+					'if',
+					'impl',
+					'let',
+					'loop',
+					'match',
+					'mod',
+					'mut',
+					'pub',
+					'return',
+					'self',
+					'static',
+					'struct',
+					'super',
+					'trait',
+					'type',
+					'union',
+					'unsafe',
+					'use',
+					'where',
+					'while',
+					'|',
+					'|=',
+					'||',
+					'~'
+				].includes(item) ||
+				/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(item)
+		)
+	)
+		return macro_group$420(input);
+	if (
+		(input.tokens ?? []).every(
+			(item) =>
+				typeof item !== 'string' ||
+				[
+					'!',
+					'!=',
+					'#',
+					'$',
+					'%',
+					'%=',
+					'&',
+					'&&',
+					'&=',
+					"'",
+					'*',
+					'*=',
+					'+',
+					'+=',
+					',',
+					'-',
+					'-=',
+					'->',
+					'.',
+					'..',
+					'...',
+					'..=',
+					'/',
+					'/=',
+					':',
+					'::',
+					';',
+					'<',
+					'<<',
+					'<<=',
+					'<=',
+					'=',
+					'==',
+					'=>',
+					'>',
+					'>=',
+					'>>',
+					'>>=',
+					'?',
+					'@',
+					'^',
+					'^=',
+					'_',
+					'as',
+					'async',
+					'await',
+					'break',
+					'const',
+					'continue',
+					'crate',
+					'default',
+					'enum',
+					'fn',
+					'for',
+					'gen',
+					'if',
+					'impl',
+					'let',
+					'loop',
+					'match',
+					'mod',
+					'mut',
+					'pub',
+					'return',
+					'self',
+					'static',
+					'struct',
+					'super',
+					'trait',
+					'type',
+					'union',
+					'unsafe',
+					'use',
+					'where',
+					'while',
+					'|',
+					'|=',
+					'||',
+					'~'
+				].includes(item) ||
+				/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(item)
+		)
+	)
+		return macro_group$422(input);
+	return macro_group$421(input);
 };
 const macro_group_brace = (
 	input: PathInput<RustMap, 'macro.group.brace'>

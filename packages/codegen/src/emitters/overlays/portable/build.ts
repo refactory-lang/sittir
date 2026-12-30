@@ -891,7 +891,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 			return [kind];
 		});
 	const holderSlots = [...nodeMap.nodes.values()].flatMap((holder) =>
-		holder.kindId === undefined || isMergeDisplay(holder)
+		holder.kindId === undefined || holder.standsBesideSource === true || isMergeDisplay(holder)
 			? []
 			: storageNodeOf(holder).slots.flatMap((slot) => {
 					const seat = finalSeatOf(slot);

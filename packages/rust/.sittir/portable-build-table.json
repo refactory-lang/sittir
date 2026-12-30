@@ -112817,10 +112817,6 @@
 							"items"
 						],
 						[
-							450,
-							"callee"
-						],
-						[
 							451,
 							"element"
 						],
@@ -114904,36 +114900,6 @@
 							"default": true
 						}
 					],
-					"holders": [
-						[
-							259,
-							"arguments"
-						],
-						[
-							380,
-							"arguments"
-						],
-						[
-							420,
-							"tokens"
-						],
-						[
-							421,
-							"tokens"
-						],
-						[
-							422,
-							"tokens"
-						],
-						[
-							502,
-							"arguments"
-						],
-						[
-							501,
-							"arguments"
-						]
-					],
 					"valueless": true
 				},
 				{
@@ -115443,36 +115409,6 @@
 							"variant": "delim_token_tree",
 							"value": 421
 						}
-					],
-					"holders": [
-						[
-							259,
-							"arguments"
-						],
-						[
-							380,
-							"arguments"
-						],
-						[
-							420,
-							"tokens"
-						],
-						[
-							421,
-							"tokens"
-						],
-						[
-							422,
-							"tokens"
-						],
-						[
-							502,
-							"arguments"
-						],
-						[
-							501,
-							"arguments"
-						]
 					],
 					"valueless": true
 				}
