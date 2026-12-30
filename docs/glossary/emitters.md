@@ -13558,6 +13558,18 @@ What a grammar's guards module (`portable/is.ts`) is emitted from: its paths, an
 
 One path a guard is written for: the kinds that decide it, those of which only some nodes read there, and, where there are any of those, the name of its test, which the guards module declares and the query module imports. `texts` are the texts a claim reads there, which no kind spells (`guarded-paths.ts::textsClaimedAt`).
 
+### `packages/codegen/src/emitters/inputs/portable-structures.ts::PortableStructuresEmitInput`
+
+What a grammar's structures module (`portable/structures.ts`) is emitted from: the paths the language reads, and `unread`, the other paths of the contract's tree, each with the `$path`s its guard holds for, whether it is a namespace, and the read paths that state its facts (`readsStating`).
+
+### `packages/codegen/src/emitters/inputs/portable-structures.ts::StructuredPath`
+
+A path and the `$path`s of the structures its guard holds for.
+
+### `packages/codegen/src/emitters/pinned/portable-structures.ts::emitPortableStructures`
+
+Writes a grammar's structures module through the pinned builders: `portableStructures(is, kinds)`, the guards of the portable surface, which is the language's guard at each path wrapped so that it also holds for a structure with a `$path` of that path (`structureGuard`). A path's test is `pathsUnder` of the path, or, where an alias or facts in another order add to it, an arrow that tests each root and listed `$path`. A path of the contract's tree that the language has no spelling of gets, in place of a language guard, its guards at the read paths that state the path's facts, or `unreadGuard` where none does, and in the surface's `kinds` a `pathKind` or `namespaceKind`, so both trees of a contract are whole on every language. `kinds` rewrites only the branches that hold such a path and spreads the rest from the language's. It is a module of its own so that only a program that makes a portable surface loads it.
+
 ### `packages/codegen/src/emitters/inputs/portable-is.ts::GuardedKind`
 
 A kind of which only some nodes read at a path: the paths it can read as that hold the guard's path, those that do not (`null` where it may read as none), and whether its bare id holds.

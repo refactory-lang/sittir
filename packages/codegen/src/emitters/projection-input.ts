@@ -2,7 +2,9 @@ import { type PortableBuildArm, type PortableBuildTable, type PortableSeat, cont
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { VOCABULARY_DIR } from '../bindings/facts.ts';
 import { readableEntries } from '../bindings/read-entries.ts';
+import { compositionOf, contractTreePaths, readVocabulary } from '../bindings/vocabulary.ts';
 import { NODE_MODEL_FILE } from '@sittir/model/grammars';
 import type { NodeModelRecord } from '@sittir/model/node-model';
 import { slotClaimsOf } from '@sittir/model/portable-unread';
@@ -12,6 +14,8 @@ import { resolvedModelNodes } from '../bindings/input.ts';
 import type { PathsEmitInput, PortableReadInput, ProjectionEmitInput } from './inputs/portable-project.ts';
 import type { PortableIsEmitInput } from './inputs/portable-is.ts';
 import type { PortableQueryEmitInput } from './inputs/portable-query.ts';
+import type { PortableStructuresEmitInput } from './inputs/portable-structures.ts';
+import { readsStating, structurePathsAt } from './overlays/portable/namespaces.ts';
 import { claimedTextsOf, guardedPathsOf, textKindsOf } from './overlays/portable/guarded-paths.ts';
 import { idPathOf } from './overlays/portable/id-paths.ts';
 
@@ -122,6 +126,7 @@ const GUARD_VALUES_MODULE = '@sittir/common/portable/guards';
 export interface PortableModuleInputs {
 	readonly paths: PathsEmitInput;
 	readonly is: PortableIsEmitInput;
+	readonly structures: PortableStructuresEmitInput;
 	readonly query: PortableQueryEmitInput;
 	readonly project: ProjectionEmitInput;
 }
@@ -143,9 +148,20 @@ export const portableModuleInputsOf = async (grammar: string, outDir: string, si
 		})
 	);
 	const paths = guardedPathsOf(read, claimedTextsOf(build));
+	const vocabulary = await readVocabulary(VOCABULARY_DIR);
+	const { aliases } = vocabulary.composedAs(compositionOf(grammar));
+	const kinds = [...vocabulary.kinds.keys()];
+	const unread = contractTreePaths(vocabulary)
+		.filter((path) => !Object.hasOwn(read.paths, path))
+		.map((path) => ({ path, namespace: !vocabulary.kinds.has(path), structure: structurePathsAt(path, aliases, kinds), through: readsStating(path, aliases, Object.keys(read.paths)) }));
 	return {
 		paths: { ...slots, imports: { values: GUARD_VALUES_MODULE }, fixedText, entries },
 		is: { imports: { values: GUARD_VALUES_MODULE, paths: imports.paths }, paths, texts: textKindsOf(read) },
+		structures: {
+			imports: { values: GUARD_VALUES_MODULE },
+			paths: Object.entries(read.paths).map(([path, { structurePaths }]) => ({ path, structure: structurePaths })),
+			unread
+		},
 		query: { imports: { is: imports.is, types: '@sittir/types' }, paths, modifiers: read.modifiers, slotModifiers: read.slotModifiers },
 		project: { ...facts, ...slots, imports: { values: VALUES_MODULE, natives: imports.natives, paths: imports.paths }, fixedText, entries, idPaths, ...tableInput(read, querySlots, build), grammar }
 	};
