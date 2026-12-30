@@ -204,6 +204,11 @@ export function refuseExpiredLink(link: AnyLink | null | undefined): void {
 	if (root !== undefined) throw new Error(root.owner!.refusal ?? EXPIRED_VIEW);
 }
 
+export function refuseEditedLink(link: ObjectLink | null): void {
+	const root = link === null ? undefined : (replacedRootOf(link) as ObjectRoot | undefined);
+	if (root !== undefined && root.born >= 0) throw new Error(EXPIRED_VIEW);
+}
+
 export function refuseExpired(view: object): void {
 	resolveRoot(view);
 	refuseExpiredLink((view as { readonly $link?: AnyLink | null }).$link);

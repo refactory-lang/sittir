@@ -338,7 +338,7 @@ The leading run of `ofKinds` and `where` steps that can go into the native walk.
 
 ### `packages/common/src/query.ts::batches`
 
-Calls the native walk repeatedly, for one node and then for `BATCH_GROWTH` times as many at each call up to `LARGEST_BATCH`, resuming from the cursor each call returns. One batch of entries is yielded per call, so a terminal that has its answer makes no further calls. Each batch becomes entries through `entriesOf`. A call is refused once the tree the query began in was changed (`refuseExpiredLink`), before any node of it is read.
+Calls the native walk repeatedly, for one node and then for `BATCH_GROWTH` times as many at each call up to `LARGEST_BATCH`, resuming from the cursor each call returns. One batch of entries is yielded per call, so a terminal that has its answer makes no further calls. Each batch becomes entries through `entriesOf`. A call is refused once the tree the query began in was changed (`refuseEnded`), before any node of it is read. In arena storage a release refuses it too, since the records are gone.
 
 ### `packages/common/src/query.ts::entriesOf`
 
@@ -2920,6 +2920,10 @@ The root of the tree a link belongs to: up from the link's own root through ever
 ### `packages/common/src/handle.ts::isExpired`
 
 Whether the view a link reached was read before an edit changed its tree, or the tree of a holder its root was placed in since. It looks at no link while no root was replaced (`giveOwner`).
+
+### `packages/common/src/handle.ts::refuseEditedLink`
+
+Refuses a route of object storage once an edit replaced the root it leads to, and lets one through whose tree was only released: such a tree's nodes still hold their data, so a query over it goes on (`query.ts::refuseEnded`). The start of a released tree is marked by `born`, and one an edit replaced keeps the count it was made at.
 
 ### `packages/common/src/handle.ts::refuseExpiredLink`
 

@@ -26,7 +26,7 @@ import { inTreeEngine, treeEngineHandle, type ViewNode } from './engine-scope.ts
 import type { CellSite } from './record-cell.ts';
 import { readNode, type ReadIdentity, type TreeHandle } from './read.ts';
 import type { Arena } from './built-arena.ts';
-import { isObjectNode, refuseExpiredLink, type Link, type ObjectLink } from './handle.ts';
+import { isObjectNode, refuseEditedLink, refuseExpiredLink, type Link, type ObjectLink } from './handle.ts';
 import { childView, linked, linkOf } from './stored-slot.ts';
 import { treeOf } from './tree-token.ts';
 import { handleArenaOf } from './built-ref.ts';
@@ -107,6 +107,11 @@ type Start = { readonly arena: undefined; readonly link: ObjectLink | null } | {
 
 function startAt(node: object, arena: Arena | undefined): Start {
 	return arena === undefined ? { arena, link: isObjectNode(node) ? linkOf(node) : null } : { arena, link: linkUnder(node, arena) };
+}
+
+function refuseEnded(start: Start): void {
+	if (start.arena === undefined) refuseEditedLink(start.link);
+	else refuseExpiredLink(start.link);
 }
 
 interface Context {
@@ -433,7 +438,7 @@ function* slotEntries(
 	source: { readonly slot: string; readonly node: object },
 	early: readonly Declarative[]
 ): Iterable<readonly Entry[]> {
-	refuseExpiredLink(context.start.link);
+	refuseEnded(context.start);
 	yield* declarativeSteps([viewedItems(context, source).map(entryOfItem)], early, context);
 }
 
@@ -488,7 +493,7 @@ function* batches(
 	let from = source.from;
 	let resume: readonly number[] | undefined;
 	for (let limit = 1; ; limit = Math.min(limit * BATCH_GROWTH, LARGEST_BATCH)) {
-		refuseExpiredLink(start.link);
+		refuseEnded(start);
 		const batch = query.descendants(
 			{
 				from,
@@ -646,7 +651,7 @@ function routeLinks<L>(start: L, prefixes: readonly number[], next: (link: L, st
 function* hydrated(batches: Iterable<readonly Entry[]>, start: Start): Iterable<unknown> {
 	for (const batch of batches)
 		for (const entry of batch) {
-			refuseExpiredLink(start.link);
+			refuseEnded(start);
 			yield entry.hydrate();
 		}
 }

@@ -44,6 +44,14 @@ describe.each(['object', 'arena'] as const)('a query held across an edit of its 
 		for (const walk of walks) expect(() => walk.next()).toThrow(EXPIRED_VIEW);
 	});
 
+	it('refuses after the edited tree was released too, as an edit ended it first', () => {
+		const tree = parsed();
+		const view = tree.root.$query().$descendants;
+		rename(tree);
+		py.release(tree.root);
+		expect(() => [...view]).toThrow(EXPIRED_VIEW);
+	});
+
 	it('goes on after an edit that fails or changes nothing, and after an edit of another tree', () => {
 		const tree = parsed();
 		const view = tree.root.$query().$descendants.ofType(K.Call);
