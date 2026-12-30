@@ -1534,7 +1534,7 @@
 		},
 		{
 			"kind": "text",
-			"text": "/"
+			"text": "*/"
 		}
 	],
 	"compilation_unit": [

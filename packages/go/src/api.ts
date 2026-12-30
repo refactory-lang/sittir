@@ -80,7 +80,7 @@ export const hooks: LanguageHooks<GoAPI> = Object.freeze<LanguageHooks<GoAPI>>({
 		...triviaFacts,
 		comment: coerceToCommentLine,
 		spelled: Object.freeze([
-			{ open: '/*', close: '/', build: (text: string) => buildCommentBlock(text as `/*${string}/`, false) },
+			{ open: '/*', close: '*/', build: (text: string) => buildCommentBlock(text as `/*${string}*/`, false) },
 			{ open: '//', close: '', build: (text: string) => buildCommentLine(text as `//${string}`, false) }
 		])
 	}),

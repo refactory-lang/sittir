@@ -90134,6 +90134,14 @@ const expression_assignment_compound_subtract$lacked = (slot: string) => {
 			return undefined;
 	}
 };
+const expression_call$lacked = (slot: string) => {
+	switch (slot) {
+		case 'typeArguments':
+			return 'python lacks the feature GenericCalls';
+		default:
+			return undefined;
+	}
+};
 const expression_call_member$lacked = (slot: string) => {
 	switch (slot) {
 		case 'typeArguments':
@@ -92615,7 +92623,7 @@ const expression_binary_shift_right$213 = (
 const expression_call$227 = (
 	input: ArmInput<PathInput<PythonMap, 'expression.call', 'call'>, expression_call$Slots>
 ): ReturnType<typeof b.call> => {
-	refuseUnheld('expression.call', input, ['arguments', 'callee']);
+	refuseUnheld('expression.call', input, ['arguments', 'callee'], [], [], expression_call$lacked);
 	if (input.arguments === undefined) return missing('expression.call.arguments');
 	const arguments$first = (listed(input.arguments) ? input.arguments : [])[0];
 	const arguments$rest = (listed(input.arguments) ? input.arguments : []).slice(1);

@@ -732,17 +732,18 @@ export function emitGrammarMap(mapInput: PortableMapInput, exact: ExactSets): Gr
 	const copies = [...narrowing.keys()].filter((member) => isFoldedCopy(member) && (narrowed.includes(foldNarrowingNameOf(member)) || (member.kindId !== undefined && built.has(member.kindId))));
 	const copyNames = copies.map(foldNarrowingNameOf).sort();
 	const imported = narrowed.filter((name) => !copyNames.includes(name));
-	if (narrowed.length > 0)
-		lines.splice(
-			lines.indexOf(''),
-			0,
-			"import type { SupertypeSurface } from '@sittir/types';",
-			...(imported.length === 0 ? [] : [`import type { ${imported.join(', ')} } from '${moduleSpecifier(PORTABLE_MAP_FILE, 'types-internal.ts')}';`])
-		);
+	const copyTypes = copies.map((copy) => `export type ${foldNarrowingNameOf(copy)} = ${foldMemberTypeText(copy, nodeMap, mapInput.kindEntries, narrowing, 'T.')};`);
+	const surfaces = [...['NonEmptyArray', 'TwoOrMoreArray'].filter((name) => copyTypes.some((type) => type.includes(`${name}<`))), ...(narrowed.length === 0 ? [] : ['SupertypeSurface'])].sort();
+	lines.splice(
+		lines.indexOf(''),
+		0,
+		...(surfaces.length === 0 ? [] : [`import type { ${surfaces.join(', ')} } from '@sittir/types';`]),
+		...(imported.length === 0 ? [] : [`import type { ${imported.join(', ')} } from '${moduleSpecifier(PORTABLE_MAP_FILE, 'types-internal.ts')}';`])
+	);
 	lines.splice(
 		lines.findIndex((line) => line.startsWith(`export interface ${map} `)),
 		0,
-		...copies.flatMap((copy) => [`export type ${foldNarrowingNameOf(copy)} = ${foldMemberTypeText(copy, nodeMap, mapInput.kindEntries, narrowing, 'T.')};`, ''])
+		...copyTypes.flatMap((type) => [type, ''])
 	);
 	const textInputs = textBuiltPaths(mapInput);
 	return {

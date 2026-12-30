@@ -548,6 +548,7 @@ export interface PortableIds {
 	'element.struct': TSKindId.WithInitializer;
 	'element.struct.field': TSKindId.WithInitializer;
 	expression:
+		| 586
 		| TSKindId.AliasQualifiedName
 		| TSKindId.AnonymousMethodExpression
 		| TSKindId.AnonymousObjectCreationExpression
@@ -722,6 +723,7 @@ export interface PortableIds {
 	'expression.declaration': TSKindId.DeclarationExpression;
 	'expression.function': TSKindId.AnonymousMethodExpression;
 	'expression.identifier':
+		| 586
 		| TSKindId.AliasQualifiedName
 		| TSKindId.BaseKeyword
 		| TSKindId.GenericName
@@ -799,6 +801,7 @@ export interface PortableIds {
 	'expression.yield': TSKindId.YieldStatementReturn;
 	file: TSKindId.CompilationUnit;
 	identifier:
+		| 586
 		| TSKindId.AliasQualifiedName
 		| TSKindId.BaseKeyword
 		| TSKindId.GenericName
@@ -806,7 +809,7 @@ export interface PortableIds {
 		| TSKindId.NullableType
 		| TSKindId.QualifiedName
 		| TSKindId.ThisKeyword;
-	'identifier.instantiation': TSKindId.GenericName | TSKindId.NullableType;
+	'identifier.instantiation': 586 | TSKindId.GenericName | TSKindId.NullableType;
 	'identifier.qualified': TSKindId.AliasQualifiedName | TSKindId.QualifiedName;
 	'identifier.qualified.alias': TSKindId.AliasQualifiedName;
 	'identifier.receiver': TSKindId.ThisKeyword;
@@ -909,6 +912,7 @@ export interface PortableIds {
 		| TSKindId.VerbatimStringLiteralBytes
 		| TSKindId.VerbatimStringLiteralText;
 	pattern:
+		| 586
 		| TSKindId.AliasQualifiedName
 		| TSKindId.AndPattern
 		| TSKindId.AnonymousMethodExpression
@@ -1014,6 +1018,7 @@ export interface PortableIds {
 		| TSKindId.WithExpression
 		| TSKindId.YieldStatementReturn;
 	'pattern.constant':
+		| 586
 		| TSKindId.AliasQualifiedName
 		| TSKindId.AnonymousMethodExpression
 		| TSKindId.AnonymousObjectCreationExpression
@@ -1140,6 +1145,7 @@ export interface PortableIds {
 	'pattern.expression.unary': TSKindId.NegatedPattern;
 	'pattern.expression.unary.not': TSKindId.NegatedPattern;
 	'pattern.identifier':
+		| 586
 		| TSKindId.AliasQualifiedName
 		| TSKindId.BaseKeyword
 		| TSKindId.GenericName
@@ -1182,6 +1188,7 @@ export interface PortableIds {
 		| TSKindId.VerbatimStringLiteralText;
 	'pattern.wildcard': TSKindId.Discard;
 	statement:
+		| 586
 		| TSKindId.AccessorDeclaration
 		| TSKindId.AliasQualifiedName
 		| TSKindId.AnonymousMethodExpression
@@ -1379,6 +1386,7 @@ export interface PortableIds {
 		| TSKindId.VariableDeclarator;
 	'statement.empty': TSKindId.EmptyStatement;
 	'statement.expression':
+		| 586
 		| TSKindId.AliasQualifiedName
 		| TSKindId.AnonymousMethodExpression
 		| TSKindId.AnonymousObjectCreationExpression
@@ -1487,6 +1495,7 @@ export interface PortableIds {
 	'statement.throw': TSKindId.ThrowStatement;
 	'statement.try': TSKindId.TryStatement;
 	type:
+		| 586
 		| TSKindId.AliasQualifiedName
 		| TSKindId.ArrayRankSpecifier
 		| TSKindId.ArrayType
@@ -1557,6 +1566,7 @@ export interface PortableIds {
 	'type.element.tuple': TSKindId.TupleElement;
 	'type.element.tuple.member': TSKindId.TupleElement;
 	'type.expression':
+		| 586
 		| TSKindId.ArrayType
 		| TSKindId.FunctionPointerType
 		| TSKindId.GenericName
@@ -1569,11 +1579,12 @@ export interface PortableIds {
 	'type.expression.collection.tuple': TSKindId.TupleType;
 	'type.expression.function': TSKindId.FunctionPointerType;
 	'type.expression.function.pointer': TSKindId.FunctionPointerType;
-	'type.expression.instantiation': TSKindId.GenericName | TSKindId.NullableType;
+	'type.expression.instantiation': 586 | TSKindId.GenericName | TSKindId.NullableType;
 	'type.expression.instantiation.nullable': TSKindId.NullableType;
 	'type.expression.reference': TSKindId.PointerType | TSKindId.RefType;
 	'type.expression.reference.raw': TSKindId.PointerType;
 	'type.identifier':
+		| 586
 		| TSKindId.AliasQualifiedName
 		| TSKindId.BaseKeyword
 		| TSKindId.GenericName

@@ -188210,7 +188210,7 @@ const comment_block_doc$133 = (
 ): ReturnType<typeof b.commentBlock> => {
 	refuseUnheld('comment.block.doc', input, ['$value']);
 	const text = input.$value;
-	if (!new RegExp('^/\\*\\*', 'u').test('/*' + text + '*/'))
+	if (!new RegExp('^/\\*\\*[^/]', 'u').test('/*' + text + '*/'))
 		throw new Error('portable build: the comment_block built for comment.block.doc does not read as comment.block.doc');
 	return b.commentBlock(text);
 };

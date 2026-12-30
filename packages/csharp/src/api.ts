@@ -81,7 +81,7 @@ export const hooks: LanguageHooks<CsharpAPI> = Object.freeze<LanguageHooks<Cshar
 		comment: coerceToCommentArm1,
 		spelled: Object.freeze([
 			{ open: '//', close: '', build: (text: string) => buildCommentArm1(text as `//${string}`, false) },
-			{ open: '/*', close: '/', build: (text: string) => buildCommentArm2(text as `/*${string}/`, false) }
+			{ open: '/*', close: '*/', build: (text: string) => buildCommentArm2(text as `/*${string}*/`, false) }
 		])
 	}),
 	rootKinds: Object.freeze([256]),

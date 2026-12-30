@@ -31,7 +31,7 @@ describe.each(['go', 'java', 'python', 'rust', 'scm', 'typescript'])('%s: one ru
 		const { innerRegions, namedUnits } = hooks.trivia;
 		const accessorOf = await loadSlotAccessorOf(grammar);
 		const comment = INNER_COMMENT[grammar] ?? '/* inner */';
-		const entry = grammar in INNER_COMMENT ? comment : (engine.build as any).blockComment(' inner *');
+		const entry = grammar in INNER_COMMENT ? comment : (engine.build as any).blockComment(' inner ');
 		const wrong: string[] = [];
 		const seen = { empty: 0, full: 0 };
 		for (const { name, source } of loadCorpusEntries(grammar)) {

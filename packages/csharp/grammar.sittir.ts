@@ -4,10 +4,11 @@ import resolutions from './.sittir/resolutions.json' with { type: 'json' };
 import { baseRulesOf } from '../codegen/src/dsl/shared.ts';
 import { replaceSymbols } from '../codegen/src/dsl/rule-patterns.ts';
 import type { ReplacingFn } from '@sittir/model/transform';
-import type { ChoiceRule, GrammarRule, StringRule, TokenRule } from '@sittir/model/grammar-json';
+import type { ChoiceRule, GrammarRule, StringRule, SymbolRule, TokenRule } from '@sittir/model/grammar-json';
 import type { RuntimeRule } from '@sittir/model/runtime-shapes';
 import type { AuthoringRule } from '../codegen/src/grammar-shapes/authoring-rule.ts';
 import type { WitnessFormItem } from '../codegen/src/dsl/primitives/rule-cause.ts';
+import { blockCommentEnd, blockCommentText } from '../codegen/src/dsl/shared-comments.ts';
 import { decimalExponent } from '../codegen/src/dsl/shared-numbers.ts';
 import { sharedPunctuation } from '../codegen/src/dsl/shared-punctuation.ts';
 import { alias, arm, copy, edit, enrich, field, match, narrow, prec, preference, reauthored, refine, role, token, variant, vocabulary, wire } from '../codegen/src/dsl/dsl-authoring.ts';
@@ -50,6 +51,12 @@ const primaryOperand = (kind: string, rest: readonly WitnessFormItem[], text: st
 const CHARACTER_ESCAPES = [/[abefnrtv'"\\?0]/, /x[0-9a-fA-F]{1,4}/, /u[0-9a-fA-F]{4}/, /U[0-9a-fA-F]{8}/];
 
 const INVOCATION_OPERAND = primaryOperand('invocation_expression', [{ symbol: 'argument_list' }], 'x = a switch { 1 => 2 }();\n');
+const UNBOUND_CALLEE = ['x = f<>(1);\n', 'x = f<,>(1);\n'].map((text) => ({
+	text,
+	form: [{ symbol: 'generic_name' }, { symbol: 'argument_list' }],
+	kind: 'invocation_expression',
+	production: 'C# type_argument_list: a call names its type arguments; an unbound generic name stands in typeof and nameof alone'
+}));
 const ELEMENT_ACCESS_OPERAND = primaryOperand('element_access_expression', [{ symbol: 'bracketed_argument_list' }], 'x = a switch { 1 => 2 }[0];\n');
 const MEMBER_ACCESS_OPERAND = primaryOperand('member_access_expression', ['.', { symbol: 'identifier' }], 'x = a switch { 1 => 2 }.b;\n');
 const POSTFIX_OPERAND = primaryOperand('postfix_unary_expression', ['!'], 'x = a switch { 1 => 2 }!;\n');
@@ -137,6 +144,40 @@ const attributeItems = ($: Parameters<ReplacingFn>[0]) => field('attributes', se
 const unlikelyDeclaration = ($: Parameters<ReplacingFn>[0]) => prec(-1, prec.dynamic(-2 * DECISIVE, $.declaration_expression));
 const joinedPatterns = (word: string, rank: number): ReplacingFn => ($) => field('patterns', seq(prec.left(rank, $.pattern), prec.right(0, repeat1(prec.left(rank, seq(word, $.pattern))))));
 const optionalModifiers = ($: Parameters<ReplacingFn>[0]) => optional(field('modifiers', $.modifiers));
+
+// What an operator that binds tightest can stand on, with the name it takes.
+const primaryExpression = ($: Record<string, SymbolRule>, name: GrammarRule) =>
+	choice(
+		'base',
+		'this',
+		name,
+		$.literal,
+		$.interpolated_string_expression,
+		$.parenthesized_expression,
+		alias($._parenthesized_lvalue_expression, $.parenthesized_lvalue_expression),
+		$.tuple_expression,
+		$.member_access_expression,
+		$.conditional_access_expression,
+		$.invocation_expression,
+		$.element_access_expression,
+		$.postfix_unary_expression,
+		$.object_creation_expression,
+		$.implicit_object_creation_expression,
+		$.anonymous_object_creation_expression,
+		prec.dynamic(-1, $.array_creation_expression),
+		$.implicit_array_creation_expression,
+		$.stackalloc_expression,
+		$.implicit_stackalloc_expression,
+		$.collection_expression,
+		$.anonymous_method_expression,
+		$.checked_expression,
+		$.default_expression,
+		$.sizeof_expression,
+		$.typeof_expression,
+		$.makeref_expression,
+		$.reftype_expression,
+		$.refvalue_expression
+	);
 
 export default grammar(enrich(base), wire({
 	resolutions,
@@ -300,6 +341,7 @@ export default grammar(enrich(base), wire({
 		}
 	},
 	edits: {
+		comment: { '1/0/1': blockCommentText, '1/0/2': blockCommentEnd },
 		operator_declaration: { 1: optionalModifiers },
 		field_declaration: { 1: optionalModifiers },
 		event_field_declaration: { 1: optionalModifiers },
@@ -504,50 +546,25 @@ export default grammar(enrich(base), wire({
 		_subpattern_optional1: vocabulary(($) => seq(field('member', choice($.expression, $._identifier)), ':')),
 		default_switch_label: vocabulary(() => 'default'),
 		_simple_name_expression: vocabulary(($) => choice($._identifier, prec.dynamic(-1, $.generic_name))),
-		_primary_expression: vocabulary({ serves: 'conditional_access_expression' }, ($) =>
-			choice(
-				'base',
-				'this',
-				$._simple_name_expression,
-				$.literal,
-				$.interpolated_string_expression,
-				$.parenthesized_expression,
-				alias($._parenthesized_lvalue_expression, $.parenthesized_lvalue_expression),
-				$.tuple_expression,
-				$.member_access_expression,
-				$.conditional_access_expression,
-				$.invocation_expression,
-				$.element_access_expression,
-				$.postfix_unary_expression,
-				$.object_creation_expression,
-				$.implicit_object_creation_expression,
-				$.anonymous_object_creation_expression,
-				prec.dynamic(-1, $.array_creation_expression),
-				$.implicit_array_creation_expression,
-				$.stackalloc_expression,
-				$.implicit_stackalloc_expression,
-				$.collection_expression,
-				$.anonymous_method_expression,
-				$.checked_expression,
-				$.default_expression,
-				$.sizeof_expression,
-				$.typeof_expression,
-				$.makeref_expression,
-				$.reftype_expression,
-				$.refvalue_expression
-			)
-		),
+		_primary_expression: vocabulary({ serves: 'conditional_access_expression' }, ($) => primaryExpression($, $._simple_name_expression)),
 		_unary_operand: vocabulary(($) =>
 			choice($._primary_expression, $.prefix_unary_expression, $.cast_expression, $.await_expression, alias($._pointer_indirection_expression, $.pointer_indirection_expression))
 		),
 		conditional_access_expression: reauthored('misreads-valid-syntax', CONDITIONAL_ACCESS_MISREAD, ($, original) =>
 			edit(original.content, { 'condition:': $._primary_expression })
 		),
-		invocation_expression: reauthored('accepts-invalid-syntax', INVOCATION_OPERAND, ($, original) =>
+		_bound_type_argument_list: vocabulary(($) => edit(copy('type_argument_list', { name: '_bound_type_argument_list' }), { 'types:': seq($.type, repeat(seq(',', $.type))) })),
+		_bound_generic_name: vocabulary(($) =>
+			edit(copy('generic_name', { name: '_bound_generic_name' }), { 'type_argument_list:': field('type_argument_list', alias($._bound_type_argument_list, $.type_argument_list)) })
+		),
+		_called_expression: vocabulary({ serves: 'invocation_expression' }, ($) => primaryExpression($, $._identifier)),
+		// `f<>(x)` is no call: the brackets are empty in `typeof(G<>)` and
+		// `nameof(G<>)` alone.
+		invocation_expression: reauthored('accepts-invalid-syntax', [...INVOCATION_OPERAND, ...UNBOUND_CALLEE], ($, original) =>
 			edit(original.content, {
 				'function:': choice(
-					$._primary_expression,
-					prec.dynamic(DECISIVE, choice($.generic_name, $.member_access_expression, $.conditional_access_expression)),
+					$._called_expression,
+					prec.dynamic(DECISIVE, choice(alias($._bound_generic_name, $.generic_name), $.member_access_expression, $.conditional_access_expression)),
 					prec.dynamic(2 * DECISIVE, alias('nameof', $.identifier))
 				)
 			})
