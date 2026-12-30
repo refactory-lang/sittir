@@ -251,6 +251,11 @@ describe('FoldRead', () => {
 		expectTypeOf<FoldRead<Narrow, ThroughItems, HeldItems, Facts>>().toEqualTypeOf<readonly [Param.Bound]>();
 		expectTypeOf<FoldRead<Narrow | undefined, ThroughItems, HeldItems | undefined, Facts>>().toEqualTypeOf<readonly [Param.Bound] | undefined>();
 		expectTypeOf<FoldRead<Param.Bound, ThroughItems, HeldItems, Facts>>().toEqualTypeOf<readonly [Param.Bound]>();
+		interface Two extends Items.Bound {
+			readonly element: () => readonly [Param.Bound, Param.Bound];
+		}
+		expectTypeOf<FoldRead<readonly [Two], ThroughItems, HeldItems, Facts>>().toEqualTypeOf<readonly [Param.Bound, Param.Bound]>();
+		expectTypeOf<FoldRead<readonly [Param.Bound], ThroughItems, HeldItems, Facts>>().toEqualTypeOf<readonly [Param.Bound]>();
 		expectTypeOf<FoldRead<Narrow, SuperSlot, HeldItems, Facts>>().toEqualTypeOf<HeldItems>();
 	});
 	it('reads an array as the list kind an array builds there, and an array that may be empty as absent too', () => {

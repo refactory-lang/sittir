@@ -456,7 +456,7 @@ export const EXPECT_DIAGNOSTICS_STALE = 'expect-diagnostics-stale';
 
 export const SURFACED_COMPILER_CODES: ReadonlySet<string> = new Set(['groups-config-invalid', 'refine-config-invalid', 'token-interior-unstructurable', 'inline-list-cycle']);
 
-export const REFUSED_PORTABLE_CODES: ReadonlySet<PickDiagnosticCode> = new Set(['portable-presence-unflagged', 'portable-preset-stepless', 'portable-wrapper-seats-differ', 'portable-claim-unread', 'portable-kind-uncaptured', 'portable-modifier-unwritten', 'portable-slot-undeclared', 'portable-slot-unread']);
+export const REFUSED_PORTABLE_CODES: ReadonlySet<PickDiagnosticCode> = new Set(['portable-pick-undecided', 'portable-presence-unflagged', 'portable-preset-stepless', 'portable-wrapper-seats-differ', 'portable-claim-unread', 'portable-kind-uncaptured', 'portable-modifier-unwritten', 'portable-slot-undeclared', 'portable-slot-unread']);
 
 export const FLOORED_PORTABLE_CODES: ReadonlySet<PickDiagnosticCode> = new Set(['portable-kind-unclaimed']);
 
