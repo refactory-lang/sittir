@@ -553,7 +553,7 @@ export class Arena {
 		chunksOf = (arena) => arena.#chunksWritten();
 		standingOf = (arena, at) => {
 			const chunk = chunkOf(at, arena.format);
-			return (arena.#parsedChunks[chunk] ?? arena.#words.chunks[chunk]) as ChunkWords;
+			return arena.#recordWords[chunk]!;
 		};
 	}
 
@@ -596,6 +596,8 @@ export class Arena {
 	readonly #roots = new Map<number, RouteRoot>();
 	readonly #errors = new Map<number, readonly unknown[]>();
 	readonly #allocations: number[] = [];
+	/** The words of each chunk that holds records, a read's or a builder's. */
+	readonly #recordWords: (ChunkWords | undefined)[] = [];
 	readonly #reader: RecordWords;
 	readonly #pool = new Map<string, number>();
 	readonly #poolTexts: (string[] | undefined)[] = [];
@@ -704,6 +706,7 @@ export class Arena {
 			(chunk, data, meta, allocation) => {
 				this.#parsedChunks[chunk] = undefined;
 				this.#allocations[chunk] = allocation;
+				this.#recordWords[chunk] = data as ChunkWords;
 				this.#tables[chunk] = { ...countViews(meta, data.length), ranked: 0 };
 			},
 			freed,
@@ -724,6 +727,7 @@ export class Arena {
 			bytes,
 			(chunk, data, meta) => {
 				this.#parsedChunks[chunk] = undefined;
+				this.#recordWords[chunk] = undefined;
 				const cells = (this.#cells[chunk] = metaWords(meta));
 				this.#holds[chunk] = entryHolds(meta, cells);
 				this.#heads[chunk] = new Uint32Array(data.buffer, data.byteOffset, data.byteLength >>> 2);
@@ -738,6 +742,7 @@ export class Arena {
 
 	#keepTextRefs(chunk: number, read: TextRefChunk, allocation: number): TextRefChunk {
 		this.#parsedChunks[chunk] = undefined;
+		this.#recordWords[chunk] = undefined;
 		this.#allocations[chunk] = allocation;
 		this.#cells[chunk] = metaWords(read.meta);
 		return (this.#textRefChunks[chunk] = read);
@@ -757,6 +762,7 @@ export class Arena {
 			this.#tables[chunk] = undefined;
 			this.#replacements[chunk] = undefined;
 			this.#allocations[chunk] = 0;
+			this.#recordWords[chunk] = undefined;
 			const read = this.#parsedChunks[chunk];
 			if (read !== undefined) this.#parsedChunks[chunk] = read instanceof Uint8Array ? RELEASED_BYTES : RELEASED_WORDS;
 			this.#cells[chunk] = undefined;
@@ -1646,7 +1652,7 @@ export class Arena {
 		if (!isRecordPosition(node)) return;
 		const view = node as RecordHandle;
 		resolveRoot(view);
-		if (this.#standsIn(view.$at, view.$allocation) !== undefined && (view.$link == null || !isExpired(view.$link))) this.release(view.$at);
+		if (this.#standsIn(view.$at, view.$allocation) && (view.$link == null || !isExpired(view.$link))) this.release(view.$at);
 		view.$cache = undefined;
 	}
 
@@ -1677,7 +1683,7 @@ export class Arena {
 	refuseReleasedRead(at: number, allocation: number): void {
 		this.#crossReleases();
 		if (this.#heldIn(at, allocation)) return;
-		throw new Error(this.#standsIn(at, allocation) === undefined ? freedRecord(at) : releasedRecord(at));
+		throw new Error(this.#standsIn(at, allocation) ? releasedRecord(at) : freedRecord(at));
 	}
 
 	refuseReleasedView(link: Link | null | undefined, at: number, allocation: number, passed: { [RELEASE_COUNT]?: number } | undefined): void {
@@ -1694,16 +1700,15 @@ export class Arena {
 		Object.assign(view, { $at: start.at, $allocation: this.allocationOf(start.at), $cache: undefined, $_layout: undefined, $link: start });
 	}
 
-	#standsIn(at: number, allocation: number): ChunkWords | undefined {
+	#standsIn(at: number, allocation: number): boolean {
 		const chunk = chunkOf(at, this.format);
-		if (this.#allocations[chunk] !== allocation) return undefined;
-		const words = this.#parsedChunks[chunk] ?? this.#words.chunks[chunk];
-		return words === undefined || words.length === 0 ? undefined : (words as ChunkWords);
+		return this.#allocations[chunk] === allocation && (this.#recordWords[chunk]?.length ?? 0) !== 0;
 	}
 
 	#heldIn(at: number, allocation: number): boolean {
-		const words = this.#standsIn(at, allocation);
-		return words !== undefined && (words[at & this.#wordMask]! & this.#releasedBit) === 0;
+		const chunk = chunkOf(at, this.format);
+		const words = this.#recordWords[chunk];
+		return words !== undefined && words.length !== 0 && this.#allocations[chunk] === allocation && (words[at & this.#wordMask]! & this.#releasedBit) === 0;
 	}
 
 	/** Refuses the record at `at` once it is released. */
@@ -2552,6 +2557,7 @@ export class Arena {
 			this.#keepTextRefs(chunk, read, read.allocation);
 			return undefined;
 		}
+		this.#recordWords[chunk] = 'data' in read ? (read.data as ChunkWords) : undefined;
 		if (!('data' in read)) return (this.#parsedChunks[chunk] = read.meta);
 		this.#tables[chunk] = { ...countViews(read.meta, read.data.length), ranked: 0 };
 		this.#allocations[chunk] = read.allocation;
@@ -3088,8 +3094,9 @@ export class Arena {
 	}
 
 	allocationOf(at: number): number {
-		this.#chunk(at, 1);
-		return this.#allocations[chunkOf(at, this.format)]!;
+		const chunk = chunkOf(at, this.format);
+		if ((this.#recordWords[chunk]?.length ?? 0) === 0) this.#chunk(at, 1);
+		return this.#allocations[chunk]!;
 	}
 
 	#linkOfView(view: object): Link | null {
