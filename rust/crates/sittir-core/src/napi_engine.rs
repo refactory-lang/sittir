@@ -1011,14 +1011,16 @@ macro_rules! napi_engine {
 
             /// `arenaPublish` whose output is written to `path`
             /// (`save_rendered`) in place of its text, and kept once that
-            /// succeeded: `[wrote, words, slots]`.
+            /// succeeded: `[wrote, words, slots]`. An output the arena then
+            /// refuses to keep is not kept, and the call answers that it
+            /// wrote, since the file stands.
             #[cfg(feature = "arena")]
             #[::napi_derive::napi(ts_args_type = "engine: object, address: number, leading: boolean, trailing: boolean, path: string, create: boolean", ts_return_type = "[wrote: boolean, words: number[], slots: string[]]")]
             pub fn arena_publish_to_file(engine: &::napi::bindgen_prelude::External<EngineHandle>, env: ::napi::Env, address: f64, leading: bool, trailing: bool, path: String, create: bool) -> ::napi::Result<(bool, Vec<u32>, Vec<String>)> {
                 let mut engine = engine.enter("arenaPublishToFile")?;
                 let (canonical, placed) = print_placed(&engine, address, leading, trailing)?;
                 let wrote = $crate::napi_engine::save_rendered(&path, &canonical, create)?;
-                let (words, slots) = $crate::napi_engine::keep_published(&env, &mut engine, &canonical, placed)?;
+                let (words, slots) = $crate::napi_engine::keep_published(&env, &mut engine, &canonical, placed).unwrap_or_default();
                 Ok((wrote, words, slots))
             }
 
@@ -1047,8 +1049,8 @@ macro_rules! napi_engine {
             /// `written` holds four words for each, the address of the record
             /// or the run its cell is in, how many words past that address
             /// the cell is, and where its bytes start and end. All or
-            /// none, which it answers (`ArenaChunks::move_to_output`); then
-            /// lets go of what that print copied.
+            /// none, which it answers (`ArenaChunks::move_to_output`): after
+            /// none, another call with less can follow.
             #[cfg(feature = "arena")]
             #[::napi_derive::napi(ts_args_type = "engine: object, owner: number, to: number, records: number[], leaves: number[], beside: number[], builtRecords: number[], builtLeaves: number[], written: number[]")]
             #[allow(clippy::too_many_arguments, reason = "each parameter is one of the JavaScript call's arguments")]
@@ -1062,8 +1064,8 @@ macro_rules! napi_engine {
             /// Finishes the moves the tree whose root is at `owner` waits
             /// for since `arenaMoveToOutput`, or with `part`, the address
             /// of a record of it, those of what lies in that record and of
-            /// the subtree it lies in, and answers whether the tree waits
-            /// for none any more (`ArenaChunks::finish_moves`).
+            /// the subtree it lies in, and no other, and answers whether the
+            /// tree waits for none any more (`ArenaChunks::finish_moves`).
             #[cfg(feature = "arena")]
             #[::napi_derive::napi(ts_args_type = "engine: object, owner: number, part?: number")]
             pub fn arena_finish_moves(engine: &::napi::bindgen_prelude::External<EngineHandle>, env: ::napi::Env, owner: f64, part: Option<f64>) -> ::napi::Result<bool> {

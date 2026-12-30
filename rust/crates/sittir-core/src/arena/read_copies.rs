@@ -65,7 +65,7 @@ fn member() -> CellWord {
     CellWord::unit(KindId(9)).expect("a unit")
 }
 
-fn cell(at: Address) -> CellWord {
+pub(in crate::arena) fn cell(at: Address) -> CellWord {
     CellWord::of(at, ChangedEdges::default()).expect("a cell")
 }
 
@@ -228,18 +228,18 @@ fn spelled(arena: &ArenaChunks, at: Address) -> (String, Vec<Address>) {
     (spelling.record(at), spelling.met)
 }
 
-const TEXT: &str = "0123456789 123456789 123456789 123456789 1234";
+pub(in crate::arena) const TEXT: &str = "0123456789 123456789 123456789 123456789 1234";
 
 /// A root whose cell names a node, with a comment and an item after it.
 /// Under the node lie a comment that leads its first item, an item with
 /// a node of its own that a comment trails, and a leaf; the comment after
 /// the node trails it, and the item after that has an error on its inner
 /// side. The numbers are the records' in document order.
-const NODE: usize = 1;
+pub(in crate::arena) const NODE: usize = 1;
 const INNER: usize = 2;
 const FIRST: usize = 3;
 const BESIDE: usize = 7;
-const LAST: usize = 8;
+pub(in crate::arena) const LAST: usize = 8;
 
 fn tree() -> Node {
     let first = node(10..14, vec![Leaf(10..12)]);
@@ -256,14 +256,14 @@ const SIDES: &[(usize, TriviaSide, &[Entry])] = &[
     (LAST, TriviaSide::Inner, &[Entry::Record(9)]),
 ];
 
-fn parsed(arena: &mut ArenaChunks) -> Parsed {
+pub(in crate::arena) fn parsed(arena: &mut ArenaChunks) -> Parsed {
     parse_with(arena, TEXT, &tree(), SIDES)
 }
 
 /// Copies `asked` as JavaScript does, in chunks of 64 words opened as the
 /// copies ask for room, a long run in one of its own; each copy placed so far
 /// when a call is refused is released.
-fn copy_all(arena: &mut ArenaChunks, asked: &[Address]) -> Result<Vec<Address>, ArenaError> {
+pub(in crate::arena) fn copy_all(arena: &mut ArenaChunks, asked: &[Address]) -> Result<Vec<Address>, ArenaError> {
     let mut batch: Vec<u32> = asked.iter().flat_map(|&at| [cell(at).0, held::RECORD]).collect();
     let (mut wants, mut resumes) = (64, false);
     loop {
@@ -284,7 +284,7 @@ fn copy_all(arena: &mut ArenaChunks, asked: &[Address]) -> Result<Vec<Address>, 
 
 /// What is live in `arena`: entries of parsed trees, entries builders placed,
 /// and `TextRef`s.
-fn live(arena: &ArenaChunks) -> (usize, usize, u32) {
+pub(in crate::arena) fn live(arena: &ArenaChunks) -> (usize, usize, u32) {
     (parsed_live(arena), built_live(arena), arena.live_text_refs())
 }
 
@@ -446,19 +446,19 @@ fn a_batch_copies_records_of_several_trees_and_one_asked_for_twice_twice() {
 
 /// What a print that copied the `len` bytes at `from` of the text at
 /// `source` to `out` of its output leaves.
-fn copied_to(arena: &ArenaChunks, source: Address, pieces: &[(usize, usize, usize)]) -> crate::spacing::Placed {
+pub(in crate::arena) fn copied_to(arena: &ArenaChunks, source: Address, pieces: &[(usize, usize, usize)]) -> crate::spacing::Placed {
     let text = arena.entry_text(source).expect("the source").as_ptr() as usize;
     crate::spacing::Placed { copies: pieces.iter().map(|&(from, out, len)| crate::spacing::Copied { from: text + from, out, len }).collect(), ..crate::spacing::Placed::default() }
 }
 
 /// `records` as the subtrees a changed record holds.
-fn whole(records: &[Address]) -> super::publish::Unchanged<'_> {
+pub(in crate::arena) fn whole(records: &[Address]) -> super::publish::Unchanged<'_> {
     super::publish::Unchanged { records, ..super::publish::Unchanged::default() }
 }
 
 /// A copy of the tree's `NODE`, and the output of a print that copied its
 /// bytes two bytes on, kept with the caller's hold.
-fn printed_copy(arena: &mut ArenaChunks, tree: &Parsed) -> (Address, Address) {
+pub(in crate::arena) fn printed_copy(arena: &mut ArenaChunks, tree: &Parsed) -> (Address, Address) {
     let copy = copy_all(arena, &[tree.records[NODE]]).expect("copied")[0];
     let source = read_source(arena, tree.side).expect("its source");
     let out = format!("xx{}yy{}", &TEXT[..30], copy.0);
@@ -492,7 +492,7 @@ fn a_copy_s_spans_and_leaves_move_onto_an_output_that_copied_its_bytes() {
 
 /// The text of each record and each leaf slice of the tree at `at`, those its
 /// sides hold among them, wherever the slice lies.
-fn texts(arena: &ArenaChunks, at: Address) -> Vec<String> {
+pub(in crate::arena) fn texts(arena: &ArenaChunks, at: Address) -> Vec<String> {
     let slice = |entry: Address, from: u32, to: u32| String::from_utf8_lossy(&arena.entry_text(entry).expect("its text")[from as usize..to as usize]).into_owned();
     let (mut texts, mut records) = (Vec::new(), vec![at]);
     while let Some(at) = records.pop() {

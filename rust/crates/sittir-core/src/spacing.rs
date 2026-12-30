@@ -856,10 +856,12 @@ impl<'t> Run<'t> {
     }
 
     /// What announces `text`, the run's bytes from `at` of its source, as a
-    /// copy of them (`SpacingWriter::copying`): none for a run whose lines
-    /// move or whose breaks are spelled anew, which writes other bytes.
+    /// copy of them (`SpacingWriter::copying`): none for a run whose breaks
+    /// are spelled anew, or whose lines move so that it writes other bytes.
+    /// One that starts no line writes the source's wherever it lands.
     fn copies_from(&self, at: usize, text: &[u8]) -> Option<(usize, usize, usize)> {
-        (!self.split && self.shift.is_none() && !text.is_empty()).then(|| (self.source[at..].as_ptr() as usize, text.as_ptr() as usize, text.len()))
+        let source = self.source.get(at..).filter(|source| !self.split && !text.is_empty() && (self.shift.is_none() || source.starts_with(text)))?;
+        Some((source.as_ptr() as usize, text.as_ptr() as usize, text.len()))
     }
 
     /// The range filled last ends at `end`, filled with `part`.
@@ -1501,7 +1503,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         let from = self.enter_run(run, &text);
         let text = &text[from..];
         let body = &text[..text.len() - text.iter().rev().take_while(|&&byte| is_blank(byte)).count()];
-        self.copying = run.copies_from(start + from, body);
+        self.copying = self.copies.as_ref().and_then(|_| run.copies_from(start + from, body));
         self.in_run = true;
         self.write_chunk(body, run_write(run.split, &exact, from));
         self.in_run = false;
@@ -1567,7 +1569,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         let start = run.at;
         let (text, exact) = run.text(run.end.max(run.at));
         let from = self.enter_run(&mut run, &text);
-        self.copying = run.copies_from(start + from, &text[from..]);
+        self.copying = self.copies.as_ref().and_then(|_| run.copies_from(start + from, &text[from..]));
         self.in_run = true;
         self.close_leaf(run.kind, &text[from..], run_write(run.split, &exact, from));
         self.in_run = false;

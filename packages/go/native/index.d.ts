@@ -179,8 +179,8 @@ export declare function arenaDrain(engine: object, budget: number, told?: number
  * r" Finishes the moves the tree whose root is at `owner` waits
  * r" for since `arenaMoveToOutput`, or with `part`, the address
  * r" of a record of it, those of what lies in that record and of
- * r" the subtree it lies in, and answers whether the tree waits
- * r" for none any more (`ArenaChunks::finish_moves`).
+ * r" the subtree it lies in, and no other, and answers whether the
+ * r" tree waits for none any more (`ArenaChunks::finish_moves`).
  */
 export declare function arenaFinishMoves(engine: object, owner: number, part?: number): boolean
 
@@ -206,8 +206,8 @@ export declare function arenaMemory(engine: object, builders: Float64Array): { c
  * r" `written` holds four words for each, the address of the record
  * r" or the run its cell is in, how many words past that address
  * r" the cell is, and where its bytes start and end. All or
- * r" none, which it answers (`ArenaChunks::move_to_output`); then
- * r" lets go of what that print copied.
+ * r" none, which it answers (`ArenaChunks::move_to_output`): after
+ * r" none, another call with less can follow.
  */
 export declare function arenaMoveToOutput(engine: object, owner: number, to: number, records: number[], leaves: number[], beside: number[], builtRecords: number[], builtLeaves: number[], written: number[]): boolean
 
@@ -243,7 +243,9 @@ export declare function arenaPublish(engine: object, address: number, leading: b
 /**
  * r" `arenaPublish` whose output is written to `path`
  * r" (`save_rendered`) in place of its text, and kept once that
- * r" succeeded: `[wrote, words, slots]`.
+ * r" succeeded: `[wrote, words, slots]`. An output the arena then
+ * r" refuses to keep is not kept, and the call answers that it
+ * r" wrote, since the file stands.
  */
 export declare function arenaPublishToFile(engine: object, address: number, leading: boolean, trailing: boolean, path: string, create: boolean): [wrote: boolean, words: number[], slots: string[]]
 

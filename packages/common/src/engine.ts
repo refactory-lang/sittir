@@ -21,7 +21,7 @@ import { mintTreeToken, registerTree, treeStandsAsRead, type TreeToken } from '.
 import type { DescendantBatch, TreeQuery } from './query.ts';
 import { ParseErrors } from './parse-errors.ts';
 import { cellFormatOf, type CellFormat } from './record-cell.ts';
-import { grantBuilderBytes, type ArenaChunk, type ArenaRecords, type Published, type ParsedChunk, type ParsedRecords, type WritableWords } from './built-arena.ts';
+import { grantBuilderBytes, publication, type ArenaChunk, type ArenaRecords, type Published, type ParsedChunk, type ParsedRecords, type WritableWords } from './built-arena.ts';
 import { mapTriviaEntries, type TriviaSides } from './trivia.ts';
 import { arenaRefOf, handleArenaOf, refuseReleasedLeaf } from './built-ref.ts';
 import type { LeafHandle } from './handle.ts';
@@ -855,16 +855,16 @@ export function createNativeEngine<
 						return record;
 					};
 					const read = (): ReturnType<typeof built.arena.readOfView> => built.arena.readOfView(node as object);
-					const publishes = (): boolean => perCall === undefined && ours && read() === undefined;
+					const publishes = (): boolean => publication.on && perCall === undefined && ours && read() === undefined;
 					return createRenderHandle(
 						() => {
 							const record = live();
-							const published = publishes() ? built.arena.publish(node as object, changed.leading, changed.trailing) : undefined;
+							const published = publishes() ? built.arena.publish(node as object, record, changed.leading, changed.trailing) : undefined;
 							return published ?? arenaRender.call(engine, built.arena.owner, record, changed.leading, changed.trailing, perCall, read());
 						},
 						(path, create) => {
 							const record = live();
-							const published = publishes() ? built.arena.publishToFile(node as object, changed.leading, changed.trailing, path, create) : undefined;
+							const published = publishes() ? built.arena.publishToFile(node as object, record, changed.leading, changed.trailing, path, create) : undefined;
 							return published ?? arenaRenderToFile.call(engine, built.arena.owner, record, changed.leading, changed.trailing, path, create, perCall, read());
 						},
 						writeText

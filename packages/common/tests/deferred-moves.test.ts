@@ -1,10 +1,11 @@
 // A published print installs what an edit changed; what it left alone moves
 // onto the output in later turns of the event loop. The tree reads, prints and
 // takes edits alike before, between and after them.
+import { randomUUID } from 'node:crypto';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { getActiveBackend } from '../../rust/src/backend.ts';
 import rust from '../../rust/src/index.ts';
@@ -189,6 +190,70 @@ describe('what a published print left unchanged', () => {
 		expect(String(root)).toBe(String(fresh));
 	});
 
+	it.each<[string, boolean]>([
+		['whose tree goes', true],
+		['whose tree stays', false]
+	])('lets go of the text of a changed item %s where a built node holds it', async (_donor, released) => {
+		using engine = await opened();
+		const { build } = engine;
+		const donor = engine.parse(`// ${'x'.repeat(2_000)}\nfn a() { p( ) ; q; }\n`);
+		const old = entryOf(donor)!;
+		fn(donor, 0).$update((draft: any) => void (draft.name = 'b'));
+		const root = engine.parse('fn f() {}\n\nfn g() {}\n');
+		fn(root, 0).$update((draft: any) => void (draft.body = build.block({ statements: [fn(donor, 0)] })));
+		if (released) engine.release(donor);
+		const text = String(root);
+		expect(text).toContain('fn b() {');
+		expect(standsAsRead(root)).toBe(true);
+		await turn();
+		await turn();
+		expect(textEntriesOf(root).has(old)).toBe(false);
+		expect(String(root)).toBe(text);
+		const inner = (tree: any): any => fn(tree, 0).body().statements()[0];
+		const fresh = engine.parse(text);
+		for (const tree of [root, fresh]) {
+			inner(tree).$update((draft: any) => void (draft.name = 'c'));
+			inner(tree).body().$update((draft: any) => void draft.statements.pop());
+		}
+		expect(String(root)).toBe(String(fresh));
+	});
+
+	it('leaves a changed item that a built node holds on its text where the output holds that text twice', async () => {
+		using engine = await opened();
+		const { build } = engine;
+		const donor = engine.parse('fn a() { p( ) ; q; }\n');
+		const old = entryOf(donor)!;
+		fn(donor, 0).$update((draft: any) => void (draft.name = 'b'));
+		const root = engine.parse('fn f() {}\n\nfn g() {}\n');
+		const source = entryOf(root)!;
+		fn(root, 0).$update((draft: any) => void (draft.body = build.block({ statements: [fn(donor, 0), fn(donor, 0)] })));
+		const text = String(root);
+		expect(standsAsRead(root)).toBe(true);
+		await turn();
+		await turn();
+		expect([source, old].map((entry) => textEntriesOf(root).has(entry))).toEqual([false, true]);
+		expect(String(root)).toBe(text);
+		const fresh = engine.parse(text);
+		for (const tree of [root, fresh]) fn(tree, 0).body().statements()[1].$update((draft: any) => void draft.body.statements.pop());
+		expect(String(root)).toBe(String(fresh));
+	});
+
+	it('moves for a print with options only the part that is printed, a built one too', async () => {
+		using engine = await opened();
+		const root = engine.parse(SOURCE);
+		const source = entryOf(root)!;
+		fn(root, 3).body().$update((draft: any, build: any) => void (draft.statements = [draft.statements[1], build.expressionStatement(build.block({ statements: [draft.statements[0]] }))]));
+		String(root);
+		expect(standsAsRead(root)).toBe(true);
+		const on = (node: any): number => textEntriesOf(node).get(source) ?? 0;
+		const [before, made] = [on(root), fn(root, 3).body().statements().at(-1)];
+		expect(standsAsRead(made)).toBe(false);
+		expect(on(made)).toBeGreaterThan(0);
+		const own = on(made);
+		String(engine.render(made, { layout: { newline: '\r\n' } }));
+		expect([on(made), on(root)]).toEqual([0, before - own]);
+	});
+
 	it('moves for a copy only the part that is copied', async () => {
 		using engine = await opened();
 		const { root, source } = printed(engine);
@@ -275,6 +340,22 @@ describe('a publication that fails', () => {
 	});
 });
 
+describe('with publication off', () => {
+	it('a print asks for nothing of it', async () => {
+		onTestFinished(() => void (publication.on = true));
+		publication.on = false;
+		using engine = await opened();
+		const root = engine.parse(SOURCE);
+		rename(root, 3, 'renamed');
+		const asked = (['publish', 'publishToFile', 'readOfView'] as const).map((name) => vi.spyOn(Arena.prototype, name));
+		expect(String(root)).toBe(RENAMED);
+		const path = join(directory, 'off.rs');
+		await engine.write(path, root);
+		expect(readFileSync(path, 'utf8')).toBe(RENAMED);
+		expect(asked.map(({ mock }) => mock.calls.length)).toEqual([0, 0, 2]);
+	});
+});
+
 describe('a print to a file', () => {
 	it('is published once it was written', async () => {
 		using engine = await opened();
@@ -290,6 +371,25 @@ describe('a print to a file', () => {
 		expect(textEntriesOf(root).has(source)).toBe(false);
 		rename(root, 5, 'again');
 		expect(String(root)).toBe(RENAMED.replace('fn f5(', 'fn again('));
+	});
+
+	it.each<[string, () => { mockImplementationOnce(fail: () => never): unknown }]>([
+		['native code moves it', () => vi.spyOn(native, 'arenaMoveToOutput')],
+		['JavaScript makes a new record', () => vi.spyOn(Arena.prototype, 'push')]
+	])('has succeeded once the file stands, though publication fails as %s', async (_when, spied) => {
+		const spy = spied();
+		using engine = await opened();
+		const root = engine.parse(SOURCE);
+		rename(root, 3, 'renamed');
+		const { arena } = arenaRefOf(root)!;
+		arena.writeReplacements();
+		const before = arena.census();
+		const path = join(directory, `${randomUUID()}.rs`);
+		let failed = 0;
+		spy.mockImplementationOnce(() => { failed++; throw new Error('no room'); });
+		await engine.write(path, root);
+		expect([failed, readFileSync(path, 'utf8'), standsAsRead(root), arena.census()]).toEqual([1, RENAMED, false, before]);
+		expect([String(root), standsAsRead(root)]).toEqual([RENAMED, true]);
 	});
 
 	it('is not published when the write fails', async () => {
