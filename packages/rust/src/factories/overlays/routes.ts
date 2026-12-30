@@ -1494,14 +1494,15 @@ export const blockComment$regular =
 
 export const parametersElements$items = <
 	PF extends (...args: never[]) => unknown,
-	CF extends (...args: never[]) => unknown
+	CF extends (...args: never[]) => unknown,
+	R = ReturnType<PF>
 >(
 	parent: PF,
 	child: CF
 ) => {
 	const isConfig = (e: unknown): boolean => isGroupConfig(e, (key) => key === 'attributes' || key === 'content');
-	return (...args: ReadonlyArray<ArgsOf<PF>[number] | ArgsOf<CF>[0] | undefined>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
+	return (...args: ReadonlyArray<ArgsOf<PF>[number] | ArgsOf<CF>[0] | undefined>): R =>
+		_s<R>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };
 
 export const rangeExpressionBounded$exclusive =

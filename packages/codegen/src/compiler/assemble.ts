@@ -3,7 +3,7 @@ import { emitShapeFailure, type EmitShapeFailure } from './diagnostics/emit-diag
 import { collapseRenamesOf, ownedVariants, variantChildrenOfGrammar, type VariantChild } from './model/variant-children.ts';
 import { copyBaseOf, type CopyBase } from '../dsl/automatic-variants.ts';
 import { storageNodeOf, AssembledAlias, isHiddenPunctuationLeaf, kindIdentityOf, ownedSlotsOf, unwrittenPassFacts } from './model/node-map.ts';
-import { linkFolds, refuseDroppedFoldKinds, type DroppedSubtype } from './alias-envelopes.ts';
+import { linkFolds, holdDifferingFoldKinds, type DroppedSubtype } from './alias-envelopes.ts';
 import { irKeyOfTypeName, lowerCamelCase } from './model/casing.ts';
 
 import {
@@ -365,7 +365,7 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 		idFolds: normalized.generatedIdTables.folds,
 		foldPlaces: normalized.foldPlaces
 	});
-	refuseDroppedFoldKinds(nodes, droppedSubtypes);
+	holdDifferingFoldKinds(nodes, droppedSubtypes);
 	for (const node of nodes.values()) {
 		if (node.foldedInto !== undefined && node.kindId !== undefined) nodeByKindId.set(node.kindId, node.foldedInto);
 	}
