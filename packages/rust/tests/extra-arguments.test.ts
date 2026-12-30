@@ -84,6 +84,11 @@ describe.each(storages)('a builder given more arguments than it takes, in %s sto
 		expect(String(checked.render(fn.$with.name(checked.build.identifier('g'))))).toBe('fn g() {}');
 	});
 
+	it('takes any number at a setter of a list', () => {
+		const x = checked.build.identifier('x');
+		expect(String(checked.render(checked.build.arguments(x).$with.elements(x, x)))).toBe('(x, x)');
+	});
+
 	it('is refused by a draft builder', () => {
 		const fn = checked.build.functionItem({ name: checked.build.identifier('f'), parameters: checked.build.parameters(), body: checked.build.block() });
 		expect(() => fn.$withEdits((draft: any, build: any) => void (draft.name = build.identifier('g', 'h')))).toThrow(refusal('identifier', 1, 2));
@@ -97,6 +102,8 @@ describe.each(storages)('a builder given more arguments than it takes, in %s sto
 
 	it('is dropped as before with the check off', () => {
 		expect(String(unchecked.render(unchecked.build.identifier('a', 'b')))).toBe('a');
+		const fn = unchecked.build.functionItem({ name: unchecked.build.identifier('f'), parameters: unchecked.build.parameters(), body: unchecked.build.block() });
+		expect(String(unchecked.render(fn.$with.name(unchecked.build.identifier('g'), unchecked.build.identifier('h'))))).toBe('fn g() {}');
 	});
 
 	it('counts the arguments its caller gave, from every builder', () => {

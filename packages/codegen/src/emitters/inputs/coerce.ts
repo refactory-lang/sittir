@@ -150,7 +150,14 @@ export interface RefusedWordsImport {
 	readonly kind: 'refusedWordsImport';
 }
 
-export type CoerceItem = SlotFunctionInput | ListTestInput | TaggedFunctionInput | LexedFunctionInput | SpellingPattern | LeadFunctionInput | NumberFunctionInput | ItemFunctionInput | CoerceHelperItem | RefusedWordsImport;
+export interface CountedBuilderItem {
+	readonly kind: 'countedBuilder';
+	readonly name: string;
+	readonly builds: KindRefInput | string;
+	readonly takes: number;
+}
+
+export type CoerceItem = CountedBuilderItem | SlotFunctionInput | ListTestInput | TaggedFunctionInput | LexedFunctionInput | SpellingPattern | LeadFunctionInput | NumberFunctionInput | ItemFunctionInput | CoerceHelperItem | RefusedWordsImport;
 
 export interface CoerceEmitInput {
 	readonly items: readonly (TypesItem | CoerceItem)[];

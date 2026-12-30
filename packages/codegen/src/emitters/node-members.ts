@@ -12,7 +12,7 @@ import { kindDiscriminantExpr } from './kind-discriminant.ts';
 import { nestsIn } from './membership.ts';
 import type { KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { splicedDisplayOf } from '../compiler/model/spliced-envelopes.ts';
-import { argumentsStatement, oneOfTest, spelledReadExpr } from './shared.ts';
+import { oneOfTest, spelledReadExpr } from './shared.ts';
 import type { ViewedKinds } from './viewed-kinds.ts';
 import type { GroupSeatHint, ListViewPlan, SeatPlan } from './factories.ts';
 
@@ -163,19 +163,18 @@ export function appliedSetter(entry: SetterEntry, settled: (body: string) => str
 	return `hoistedWith(node, ${asciiJson(entry.name)}, ${asciiJson(entry.hoist.storage)}, ${asciiJson(entry.hoist.slot)}, ${entry.hoist.optional}, ${entry.hoist.multiple}, ${entry.hoist.list === undefined ? 'undefined' : `{ ${entry.hoist.list} }`}, handle, args, (args) => ${placed === undefined ? applied('args') : `args.length === 0 ? ${placedApplied('args')} : ${entry.hoist.listPlaced === undefined ? applied('args') : `applySetter(args, (${entry.hoist.listPlaced.params}) => ${settled(entry.hoist.listPlaced.body)})`}`}${place === '' ? ', undefined' : place}, ${entry.hoist.list === undefined ? entry.hoist.wrap : 'undefined'}, ${oneOfTest('kind', entry.hoist.whole)}${entry.hoist.alone.length > 0 ? `, ${oneOfTest('kind', entry.hoist.alone)}` : inner !== undefined || entry.hoist.nests ? ', undefined' : ''}${inner !== undefined ? `, ${inner}` : entry.hoist.nests ? ', undefined' : ''}${entry.hoist.nests ? ', true' : ''})`;
 }
 
-function takesOneValue({ params, hoist }: SetterEntry): boolean {
-	return hoist === undefined ? !params.startsWith('...') : !hoist.multiple && hoist.list === undefined;
+export function oneValueSetters(setters: readonly SetterEntry[]): string[] {
+	return setters.filter(({ params, hoist }) => (hoist === undefined ? !params.startsWith('...') : !hoist.multiple && hoist.list === undefined)).map(({ name }) => name);
 }
 
 export function withLines(name: string, kind: string, inputs: readonly HeldRead[], readers: readonly string[], setters: readonly SetterEntry[]): string[] {
 	const unread = setters.length === 0 ? '_' : '';
 	const caseLines = (entry: SetterEntry): string[] => {
 		const read = inputs.filter(({ local }) => entry.reads === undefined || entry.reads.includes(local));
-		const count = takesOneValue(entry) ? [`    ${argumentsStatement('handle', asciiJson(kind), 1, 'args', asciiJson(entry.name))}`] : [];
 		const applied = `      return ${appliedSetter(entry)};`;
 		return read.length === 0
-			? [`    case ${asciiJson(entry.name)}:`, ...count, applied]
-			: [`    case ${asciiJson(entry.name)}: {`, ...count, '      const inputs = builtInputs(node);', ...read.map(({ line }) => `    ${line}`), applied, '    }'];
+			? [`    case ${asciiJson(entry.name)}:`, applied]
+			: [`    case ${asciiJson(entry.name)}: {`, '      const inputs = builtInputs(node);', ...read.map(({ line }) => `    ${line}`), applied, '    }'];
 	};
 	return [
 		`function ${name}(${unread}node: object, setter: string, ${unread}args: readonly unknown[]): unknown {`,

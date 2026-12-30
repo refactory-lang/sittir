@@ -38,8 +38,6 @@ export interface EngineHandle {
 	readonly settle: <T>(node: T) => T;
 	readonly admit?: (kindId: unknown, args: readonly unknown[], declared?: readonly string[], keysOnly?: boolean) => void;
 	readonly admitText?: (kind: number, pattern: RegExp, text: string) => void;
-	/** Checks that a builder of `kind`, or its `$with` setter `setter`, was given no more arguments than it takes, for an engine verifying structure at run time. */
-	readonly admitArguments?: (kind: number | string, args: ArrayLike<unknown>, takes: number, setter?: string) => void;
 	readonly admitGroup?: (kind: number, parts: Readonly<Record<string, unknown>>, needed: readonly string[]) => void;
 	/** Checks that a node a loose builder of `kind` is given is one of that kind, for an engine verifying structure at run time. */
 	readonly admitOwn?: (kind: number, input: unknown) => void;
@@ -174,6 +172,37 @@ export function renderText(handle: EngineHandle | undefined, node: object): stri
 	if (handle === undefined) throw new Error(NO_ENGINE);
 	if (!isLive(handle.current)) throw new Error(ENGINE_DISPOSED);
 	return handle.current.render(node as AnyUntypedNode).toString();
+}
+
+const BUILDER_KIND = Symbol('sittir.builderKind');
+const BUILDER_TAKES = Symbol('sittir.builderTakes');
+
+export interface BuilderCount {
+	readonly kind: number | string;
+	readonly takes: number;
+}
+
+interface Counted {
+	[BUILDER_KIND]?: number | string;
+	[BUILDER_TAKES]?: number;
+}
+
+/** Marks `builder` with the number of arguments it takes and the name a refusal gives it, and returns it. Generated modules call this on each builder whose count is fixed. */
+export function counted<F extends (...args: never[]) => unknown>(builder: F, kind: number | string, takes: number): F {
+	const marked = builder as Counted;
+	marked[BUILDER_KIND] = kind;
+	marked[BUILDER_TAKES] = takes;
+	return builder;
+}
+
+export function builderCountOf(builder: (...args: never[]) => unknown): BuilderCount | undefined {
+	const { [BUILDER_KIND]: kind, [BUILDER_TAKES]: takes } = builder as Counted;
+	return kind === undefined || takes === undefined ? undefined : { kind, takes };
+}
+
+export function countedLike<F extends (...args: never[]) => unknown>(wrapper: F, builder: (...args: never[]) => unknown, least = 0): F {
+	const count = builderCountOf(builder);
+	return count === undefined ? wrapper : counted(wrapper, count.kind, Math.max(count.takes, least));
 }
 
 /** A builder that calls the builder `pick` returns on each call: what a language's `raw.ts` exports, so the engine in scope decides which backend builds. */

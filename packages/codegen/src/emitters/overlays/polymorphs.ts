@@ -7,7 +7,7 @@ import type { InnerSideCtx } from '../../compiler/model/trivia.ts';
 import { AbstractAssembledCompound, AssembledEnum, AssembledList, AssembledSupertype, delimiterPreferenceOf, isAuthoredCompound, isKindIdStored, isNodeRef, isRequired, slotFilledWhenOmitted, storageKindOfRef, storageNodeOf, type AssembledNode, type AssembledNonterminal } from '../../compiler/model/node-map.ts';
 import { pascalCase } from '../../compiler/model/casing.ts';
 import type { KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
-import { argumentsStatement, arrayTypeOf, isOneOf, keyTest, coercerShadow, slotMinimum, leadingOptionsOf, declaredOverload, functionTypeOf, functionTypeText, plainParams, refusingParam, seatDeclaration, withTrailingParam, type LeadingOptions, type LooseRefusal, type Parameter, type RefusingParams } from '../shared.ts';
+import { arrayTypeOf, isOneOf, keyTest, coercerShadow, slotMinimum, leadingOptionsOf, declaredOverload, functionTypeOf, functionTypeText, plainParams, refusingParam, seatDeclaration, withTrailingParam, type LeadingOptions, type LooseRefusal, type Parameter, type RefusingParams } from '../shared.ts';
 import { quoteKey } from '../../util/identifier-shape.ts';
 import { classifyFactoryShape, ownTextLeaf, registeredSlots, resolveDirectFactorySlot } from '../../compiler/model/shared.ts';
 import { looseRefusal, numericSeatRefusal } from '../interior.ts';
@@ -368,7 +368,7 @@ function composeBranch(wireSet: PolymorphWireSet, wires: PolymorphWires, ctx: In
 	const m = methodName(wireSet.parentKey, 'branch');
 	out.combinators.push(
 		`export const ${m} = <PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>`,
-		'	(...args: readonly unknown[]): R => _s<R>(parent)(...args);'
+		...forwardingArrow('parent', ['	(...args: readonly unknown[]): R => _s<R>(parent)(...args);'])
 	);
 	const branched = seatedDeclarationOf(wireSet.node, name, ctx, wires.kindEntries);
 	out.seated.strict.push(branched('strict', `T.${wireSet.node.typeName}.BuildArgs`, returnTypeText(p.strict.type), printValueExpression(combinatorCall(m, p.strict.value))));
@@ -542,11 +542,17 @@ function routeParentOf(parent: AssembledNode, wires: PolymorphWires, route: read
 	return { kind: parent.kind, label: [parent.kind, ...path].join('.'), options: builderArityOf(parent, nodeMap, kindEntries) === 1 ? 0 : 1 };
 }
 
-const countLine = ({ label, options }: RouteParent, required: number): string => `		${argumentsStatement('currentHandle()', asciiJson(label), required + options).trimStart()}`;
+function wrappedArrow(helper: string, given: string, arrow: readonly [string, ...string[]]): string[] {
+	const lines: string[] = [...arrow];
+	const lead = /^\t(?:return )?/.exec(arrow[0])![0];
+	lines[0] = `${lead}${helper}(${arrow[0].slice(lead.length)}`;
+	lines[lines.length - 1] = `${lines.at(-1)!.slice(0, -1)}, ${given});`;
+	return lines;
+}
 
-const countedRoute = (parent: RouteParent, required: number, params: string, type: string, body: readonly string[]): string[] => [`	function (${params}): ${type} {`, countLine(parent, required), ...body, '	};'];
+const countedArrow = ({ label, options }: RouteParent, required: number, arrow: readonly [string, ...string[]]): string[] => wrappedArrow('counted', `${asciiJson(label)}, ${required + options}`, arrow);
 
-const forwardCall = (type: string, config: string): string => `_s<${type}>(parent)(${config} as never, options as never)`;
+const forwardingArrow = (target: string, arrow: readonly [string, ...string[]]): string[] => wrappedArrow('countedLike', target, arrow);
 
 const optionsOf = (parentRef: string): Parameter => ({ label: 'options', optional: true, type: `OptionsArg<${parentRef}>` });
 
@@ -610,16 +616,16 @@ function shape(
 				method: positional
 					? [
 							`export const ${m} = <${PFV}${generic}>(parent: PF, value: ArgsOf<PF>[0]) =>`,
-							...countedRoute(owner, 0, 'options?: OptionsArg<PF>', type, [`		return ${forwardCall(type, 'value')};`])
+							...countedArrow(owner, 0, [`	(options?: OptionsArg<PF>): ${type} => _s<${type}>(parent)(value as never, options as never);`])
 						]
 					: registered
 						? [
 								`export const ${m} = <${PF}${generic}>(parent: PF, value: unknown) =>`,
-								...countedRoute(owner, 0, 'options?: OptionsArg<PF>', type, [`		return _s<${type}>(parent)(undefined as never, _m(options, { ${k}: value }) as never);`])
+								...countedArrow(owner, 0, [`	(options?: OptionsArg<PF>): ${type} => _s<${type}>(parent)(undefined as never, _m(options, { ${k}: value }) as never);`])
 							]
 						: [
 								`export const ${m} = <${PF}${generic}>(parent: PF, value: unknown) =>`,
-								...countedRoute(owner, 0, 'options?: OptionsArg<PF>', type, [`		return ${forwardCall(type, `{ ${k}: value }`)};`])
+								...countedArrow(owner, 0, [`	(options?: OptionsArg<PF>): ${type} => _s<${type}>(parent)({ ${k}: value } as never, options as never);`])
 							],
 				paramFor: (p) => plainParams([optionsOf(p)])
 			};
@@ -628,7 +634,7 @@ function shape(
 			return {
 				method: [
 					`export const ${m} = <${PFV}${generic}>(parent: PF, value: unknown) =>`,
-					...countedRoute(owner, 1, 'arg: ArgsOf<PF>[0], options?: OptionsArg<PF>', type, [`		return _s<${type}>(parent)(arg as never, _m(options, { ${k}: value }) as never);`])
+					...countedArrow(owner, 1, [`	(arg: ArgsOf<PF>[0], options?: OptionsArg<PF>): ${type} => _s<${type}>(parent)(arg as never, _m(options, { ${k}: value }) as never);`])
 				],
 				paramFor: (p) => withTrailingParam(refusingParam('arg', `ArgsOf<${p}>[0]`, { loose }), optionsOf(p))
 			};
@@ -640,11 +646,11 @@ function shape(
 			method: positional
 				? [
 						`export const ${m} = <${PFV}, ${CF}${generic}>(parent: PF, child: CF) =>`,
-						`	(...args: ArgsOf<CF>): ${type} => _p<${type}>(parent)(${CALL_C}(...args));`
+						...forwardingArrow('child', [`	(...args: ArgsOf<CF>): ${type} => _p<${type}>(parent)(${CALL_C}(...args));`])
 					]
 				: [
 						`export const ${m} = <${PF}, ${CF}${generic}>(parent: PF, child: CF) =>`,
-						`	(...args: ArgsOf<CF>): ${type} => _p<${type}>(parent)({ ${k}: ${CALL_C}(...args) });`
+						...forwardingArrow('child', [`	(...args: ArgsOf<CF>): ${type} => _p<${type}>(parent)({ ${k}: ${CALL_C}(...args) });`])
 					],
 			paramFor: (_p, c) => refusingParam('args', `ArgsOf<${c}>`, { rest: true, loose, ...(words === undefined ? {} : { words }) })
 		};
@@ -655,7 +661,10 @@ function shape(
 			return {
 				method: [
 					`export const ${m} = <${PF}, ${CF}${generic}>(parent: PF, child: CF) =>`,
-					...countedRoute(owner, 1, `config: ${merged('PF', 'CF')}, options?: OptionsArg<PF>`, type, [`		return ${forwardCall(type, `_m(config, { ${k}: ${CALL_C}({}) })`)};`])
+					...countedArrow(owner, 1, [
+						`	(config: ${merged('PF', 'CF')}, options?: OptionsArg<PF>): ${type} =>`,
+						`		_s<${type}>(parent)(_m(config, { ${k}: ${CALL_C}({}) }) as never, options as never);`
+					])
 				],
 				paramFor: (p, c) => refusingConfig(merged(p, c), p, loose)
 			};
@@ -664,16 +673,17 @@ function shape(
 		return {
 			method: [
 				`export const ${m} = <${PF}, ${CF}${generic}>(parent: PF, child: CF) =>`,
-				`	function (config: ${merged('PF', 'CF')}, options?: OptionsArg<PF>): ${type} {`,
-				countLine(owner, 1),
+				...countedArrow(owner, 1, [
+				`	(config: ${merged('PF', 'CF')}, options?: OptionsArg<PF>): ${type} => {`,
 				`		const rest: Record<string, unknown> = {};`,
 				`		const inner: Record<string, unknown> = {};`,
 				`		for (const [key, value] of Object.entries(_o(config))) {`,
 				`			if (${keyTests}) inner[key] = value;`,
 				`			else rest[key] = value;`,
 				`		}`,
-				`		return ${forwardCall(type, `{ ...rest, ${k}: ${CALL_C}(inner) }`)};`,
+				`		return _s<${type}>(parent)({ ...rest, ${k}: ${CALL_C}(inner) } as never, options as never);`,
 				`	};`
+				])
 			],
 			paramFor: (p, c) => refusingConfig(merged(p, c), p, loose)
 		};
@@ -683,7 +693,7 @@ function shape(
 		return {
 			method: [
 				`export const ${m} = <${PF}, ${CF}${generic}>(parent: PF, child: CF) =>`,
-				...countedRoute(owner, 1, `${config}: OmitEach<ArgsOf<PF>[0], '${k}'>, options?: OptionsArg<PF>`, type, [`		return ${forwardCall(type, `{ ...config, ${k}: ${CALL_C}() }`)};`])
+				...countedArrow(owner, 1, [`	(${config}: OmitEach<ArgsOf<PF>[0], '${k}'>, options?: OptionsArg<PF>): ${type} => _s<${type}>(parent)({ ...config, ${k}: ${CALL_C}() } as never, options as never);`])
 			],
 			paramFor: (p) => refusingConfig(`OmitEach<ConfigObject<ArgsOf<${p}>[0]>, '${k}'>`, p, loose, config === 'config?')
 		};
@@ -692,11 +702,12 @@ function shape(
 		return {
 			method: [
 				`export const ${m} = <${PF}, ${CF}${generic}>(parent: PF, child: CF) =>`,
-				`	function (config: OmitEach<ArgsOf<PF>[0], '${k}'> & { ${k}: ArgsOf<CF>[0] }, options?: OptionsArg<PF>): ${type} {`,
-				countLine(owner, 1),
+				...countedArrow(owner, 1, [
+				`	(config: OmitEach<ArgsOf<PF>[0], '${k}'> & { ${k}: ArgsOf<CF>[0] }, options?: OptionsArg<PF>): ${type} => {`,
 				`		const { ${k}: seated, ...rest } = config;`,
-				`		return ${forwardCall(type, `{ ...rest, ${k}: ${CALL_C}(seated) }`)};`,
+				`		return _s<${type}>(parent)({ ...rest, ${k}: ${CALL_C}(seated) } as never, options as never);`,
 				`	};`
+				])
 			],
 			paramFor: (p, c) => refusingConfig(`OmitEach<ArgsOf<${p}>[0], '${k}'> & { ${k}: ArgsOf<${c}>[0] }`, p, loose)
 		};
@@ -704,11 +715,12 @@ function shape(
 	return {
 		method: [
 			`export const ${m} = <${PF}, ${CF}${generic}>(parent: PF, child: CF) =>`,
-			`	function (config: OmitEach<ArgsOf<PF>[0], '${k}'> & { ${k}: ArgsOf<CF> }, options?: OptionsArg<PF>): ${type} {`,
-			countLine(owner, 1),
+			...countedArrow(owner, 1, [
+			`	(config: OmitEach<ArgsOf<PF>[0], '${k}'> & { ${k}: ArgsOf<CF> }, options?: OptionsArg<PF>): ${type} => {`,
 			`		const { ${k}: seated, ...rest } = config;`,
-			`		return ${forwardCall(type, `{ ...rest, ${k}: ${CALL_C}(...seated) }`)};`,
+			`		return _s<${type}>(parent)({ ...rest, ${k}: ${CALL_C}(...seated) } as never, options as never);`,
 			`	};`
+			])
 		],
 		paramFor: (p, c) => refusingConfig(`OmitEach<ArgsOf<${p}>[0], '${k}'> & { ${k}: ArgsOf<${c}> }`, p, loose)
 	};
@@ -739,7 +751,10 @@ function flattenShape(
 		return {
 			method: [
 				`export const ${m} = <${PFV}, ${CF}>(parent: PF, child: CF) =>`,
-				...countedRoute(owner, 1, `config?: unknown, ${OPTS}`, 'ReturnType<PF>', [`		return config === undefined || _built(config) || ${asciiJson(k)} in Object(config) ? ${CALL_PO('config')} : ${CALL_PO(`${CALL_C}(config)`)};`])
+				...countedArrow(owner, 1, [
+					`	(config?: unknown, ${OPTS}): ReturnType<PF> =>`,
+					`		config === undefined || _built(config) || ${asciiJson(k)} in Object(config) ? ${CALL_PO('config')} : ${CALL_PO(`${CALL_C}(config)`)};`
+				])
 			],
 			typeFor
 		};
@@ -765,8 +780,8 @@ function flattenShape(
 	return {
 		method: [
 			`export const ${m} = <${PF}, ${CF}>(parent: PF, child: CF) =>`,
-			`	function (config?: unknown, ${OPTS}): ReturnType<PF> {`,
-			countLine(owner, 1),
+			...countedArrow(owner, 1, [
+			`	(config?: unknown, ${OPTS}): ReturnType<PF> => {`,
 			`		if (typeof config !== 'object' || Array.isArray(config) || isNodeValue(config)) return ${CALL_PO('config')};`,
 			`		const rest: Record<string, unknown> = {};`,
 			`		const inner: Record<string, unknown> = {};`,
@@ -779,6 +794,7 @@ function flattenShape(
 			`		}`,
 			`		return ${CALL_PO(`seated ? { ...rest, ${k}: ${buildGroup} } : rest`)};`,
 			`	};`
+			])
 		],
 		typeFor: flattened
 	};
@@ -791,8 +807,8 @@ function alwaysFlattenShape(owner: RouteParent, k: string, keys: readonly Flatte
 	return {
 		method: [
 			`export const ${m} = <${PF}, ${CF}>(parent: PF, child: CF) =>`,
-			`	function (config?: unknown, ${OPTS}): ReturnType<PF> {`,
-			countLine(owner, 1),
+			...countedArrow(owner, 1, [
+			`	(config?: unknown, ${OPTS}): ReturnType<PF> => {`,
 			`		if (isNodeValue(config) || ((typeof config !== 'object' || Array.isArray(config)) && config !== undefined && currentHandle()?.admit !== undefined)) return ${CALL_PO('config')};`,
 			`		const rest: Record<string, unknown> = {};`,
 			`		const inner: Record<string, unknown> = {};`,
@@ -804,6 +820,7 @@ function alwaysFlattenShape(owner: RouteParent, k: string, keys: readonly Flatte
 			`		if (rest[${asciiJson(k)}] !== undefined && currentHandle()?.admit !== undefined) throw new TypeError(${asciiJson(`${owner.kind}: undeclared config key '${k}'`)});`,
 			`		return ${CALL_PO(`{ ...rest, ${k}: ${buildGroup} }`)};`,
 			`	};`
+			])
 		],
 		typeFor: (p, c, config, surface) =>
 			keys.length === 0
@@ -848,13 +865,14 @@ function elementsShape(
 		method: [
 			`export const ${m} = <${PF}, ${CF}>(parent: PF, child: CF) => {`,
 			`	const isConfig = ${configTest(groupKeys)};`,
-			`	return function (config?: unknown, ${OPTS}): ReturnType<PF> {`,
-			countLine(owner, 1),
+			...countedArrow(owner, 1, [
+			`	return (config?: unknown, ${OPTS}): ReturnType<PF> => {`,
 			`		if (config === undefined) return ${CALL_PO('config')};`,
 			`		const seat = _o(config)[${asciiJson(k)}];`,
 			`		if (!Array.isArray(seat)) return ${CALL_PO('config')};`,
 			`		return ${CALL_PO(`{ ..._o(config), ${k}: seat.map((e) => (isConfig(e) ? ${CALL_C}(e) : e)) }`)};`,
-			`	};`,
+			`	};`
+			]),
 			`};`
 		],
 		typeFor: seated
@@ -867,13 +885,14 @@ function tupleShape(owner: RouteParent, k: string, m: string, optional: boolean)
 	return {
 		method: [
 			`export const ${m} = <${PF}, ${CF}>(parent: PF, child: CF) => {`,
-			`	return function (config?: unknown, ${OPTS}): ReturnType<PF> {`,
-			countLine(owner, 1),
+			...countedArrow(owner, 1, [
+			`	return (config?: unknown, ${OPTS}): ReturnType<PF> => {`,
 			`		if (config === undefined) return ${CALL_PO('config')};`,
 			`		const seat = _o(config)[${asciiJson(k)}];`,
 			`		if (!Array.isArray(seat) || seat.length === 0) return ${CALL_PO('config')};`,
 			`		return ${CALL_PO(`{ ..._o(config), ${k}: ${CALL_C}(...seat) }`)};`,
-			`	};`,
+			`	};`
+			]),
 			`};`
 		],
 		typeFor: seated
@@ -1084,7 +1103,7 @@ function formMethod(owner: RouteParent, name: string, { given, pins, options: pr
 	if (given.shape === 'config') {
 		return [
 			`export const ${name} = <${PFS}${generic}>(parent: PF, ${mount}) =>`,
-			...countedRoute(owner, 1, `config${optional ? '?' : ''}: unknown, options?: OptionsArg<PF>`, type, [`		return ${build(merged('config'), `, ${options}`)};`])
+			...countedArrow(owner, 1, [`	(config${optional ? '?' : ''}: unknown, options?: OptionsArg<PF>): ${type} => ${build(merged('config'), `, ${options}`)};`])
 		];
 	}
 	const key = given.slot.propertyName;
@@ -1100,7 +1119,7 @@ function formMethod(owner: RouteParent, name: string, { given, pins, options: pr
 		case 'direct':
 			return [
 				`export const ${name} = <${PFS}${generic}>(parent: PF, ${mounted}) =>`,
-				...countedRoute(owner, 1, `value${optional ? '?' : ''}: unknown, options?: OptionsArg<PF>`, type, [`		return ${build(taken('value', 'value'), `, ${options}`)};`])
+				...countedArrow(owner, 1, [`	(value${optional ? '?' : ''}: unknown, options?: OptionsArg<PF>): ${type} => ${build(taken('value', 'value'), `, ${options}`)};`])
 			];
 		case 'spread':
 			return [
@@ -1110,7 +1129,7 @@ function formMethod(owner: RouteParent, name: string, { given, pins, options: pr
 		case 'forwarded':
 			return [
 				`export const ${name} = <${PFS}, ${CF}${generic}>(parent: PF, child: CF, held: number, ${mounted}) =>`,
-				`	(...args: readonly unknown[]): ${type} => ${build(`args.length === 1 && ${taken('args[0]', `formArgument(args, held, ${CALL_C})`)}`, '')};`
+				...forwardingArrow('child, 1', [`	(...args: readonly unknown[]): ${type} => ${build(`args.length === 1 && ${taken('args[0]', `formArgument(args, held, ${CALL_C})`)}`, '')};`])
 			];
 	}
 }

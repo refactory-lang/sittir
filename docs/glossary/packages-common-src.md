@@ -122,8 +122,6 @@ The one object an engine shares with every node it stamps. `current` is the live
 
 `records` and `arena`, when present, are the record builder module the engine's builders dispatch to and the arena those builders write into (`useRecordConstruction`); `objects` is there instead for an engine that keeps its nodes as objects (`ObjectStorage`). `withNode` is the language's setters, which every `$with` runs through in either storage (`setterOf`); `verifyStored` is the writer check a record builder runs on the values it stores (`storedVerifierOf`). `editors` is what the engine edits a node with (`DraftEditors`): the members `$update`, `$withEdits` and `$trivia.with` reach the editor through it (`editorOf`).
 
-`admitArguments(kind, args, takes, setter?)`, present on the same terms as `admit`, is what a builder, a route or a `$with` setter hands the arguments it was given (`argumentAdmitterOf`): `kind` is a kind id, or the name a refusal uses where there is no id to give.
-
 ### `packages/common/src/engine-scope.ts::inEngine`
 
 Runs a synchronous call with a handle in scope and restores the previous one afterwards, also when the call throws. Every builder call, wrap and lazy child hydration, and `$with` and `$trivia` setter runs inside it, so a node created there is stamped with that engine's handle. It never wraps an `await`: the scope is a module-level variable that only a synchronous call may hold.
@@ -2059,10 +2057,6 @@ The handle's `admitText`, chosen once at assembly: `undefined` in the default mo
 
 The handle's `admitGroup`, chosen once at assembly: `undefined` in the default mode, and in `'runtime'` mode a check that throws when a part of an optional group is given without one the group needs, naming both.
 
-### `packages/common/src/create-engine.ts::argumentAdmitterOf`
-
-The handle's `admitArguments`, chosen once at assembly: `undefined` in the default mode, and in `'runtime'` mode a check that throws when a builder or a `$with` setter is given more arguments than it takes, naming it and both counts (`parameters: takes 1 argument, not 2`). The arguments are counted up to the last one that isn't `undefined`, so a caller that forwards an optional it didn't get, or names one the types accept, is not refused. It closes over the static structure and trivia tables only: a draft session's handle carries it, and a hook that reached the engine would keep the engine alive through a kept draft builder.
-
 ### `packages/common/src/verify-structure.ts::checkRow`
 
 One kind's structure row checked against one node's stored values: its required slots, its single-valued and non-empty lists, its `final` list rule (`checkFinal`), the texts in slots that take none (`checkTexts`), its node-only slots (`rejectNonNode` and `rejectForeignKind`), its boolean, kind id and text slots (`requireScalar`, which holds each item of a list to the slot and names the index of one that fails; every single-valued one, a registered option such as a terminator included, has a `single` row too, so a list there is refused as a list), each node of a fold it stores at a narrowed position (`placementMisfit`, against the fold's own row in `table`, thrown after the slot's label), and its choice of arms (`checkArms`). `verifyStructure` runs it on each object node it walks; a record builder runs it on the values it is about to write (`storedVerifierOf`).
@@ -2239,9 +2233,41 @@ Admits a value against a spliced envelope, refusing with a message that names th
 
 Wraps a shared builder that also carries members, so the result keeps the builder's type.
 
+The result is a new function, so it takes over the builder's count (`countedLike`).
+
+### `packages/common/src/engine-scope.ts::BuilderCount`
+
+What a mark on a builder says: the name a refusal gives it, a kind id or a string, and the number of arguments it takes.
+
+### `packages/common/src/engine-scope.ts::counted`
+
+Marks a builder with its `BuilderCount` and returns it. Generated modules call it as they load, so the count sits with the builder and no table is looked up by name. The mark is two properties under symbols of this module, which no key listing of a builder namespace shows.
+
+### `packages/common/src/engine-scope.ts::builderCountOf`
+
+The mark `counted` left on a builder, or `undefined` for one that takes any number.
+
+### `packages/common/src/engine-scope.ts::countedLike`
+
+Gives a function that forwards every argument to `builder` the same count, taking at least `least`. Nothing happens when `builder` takes any number.
+
+### `packages/common/src/create-engine.ts::argumentAdmitterOf`
+
+The check an engine makes on what it is called with, chosen once at assembly: `undefined` in the default mode, and in `'runtime'` mode a function that throws when a builder or a `$with` setter is given more arguments than it takes, naming it and both counts (`parameters: takes 1 argument, not 2`). The arguments are counted up to the last one that isn't `undefined`, so a caller that forwards an optional it didn't get, or names one the types accept, is not refused. It closes over the static structure and trivia tables only.
+
+### `packages/common/src/create-engine.ts::countingCall`
+
+The call an engine makes a handed-out builder with: under `'runtime'` it checks the builder's mark first, and otherwise it is `call` itself, so the check adds nothing when off.
+
+### `packages/common/src/create-engine.ts::countingSetters`
+
+`withNode`, through which every `$with` setter is called: under `'runtime'` it asks the setters module's `setterTakes` and checks first, and otherwise it is the module's own function.
+
 ### `packages/common/src/runtime.ts::choiceBuilder`
 
 The builder a choice goes by, over its default form's. On the loose side a builder gives back a node of its own kind, and a node of any of a choice's forms is the choice's own: python's `build.float` takes the node of a scientific float, though it builds a plain one. The default form's own builder (`build.floatPoint`) still refuses it, which is why the choice needs a function of its own. `isOtherForm` is generated code, one `switch` on the kind id that holds for the other forms, so no list of kinds is kept and an argument that is none of them costs one test. On the strict side it is `delegate`.
+
+Either way the result takes over the default form's builder's count (`countedLike`).
 
 ### `packages/common/src/runtime.ts::withEmptyForm`
 
@@ -3249,7 +3275,7 @@ The refusal of a part of a draft that reaches anything but the builders of its o
 
 ### `packages/common/src/draft.ts::DraftSession`
 
-The constructions of one callback. It keeps each draft node's data in a `WeakMap`, made on the first construction, and the handle its builders run under. The handle is the callback's own: its `records` are the language's draft builders, so the dispatch of `factories/raw.ts` sends every nested build to them, and it carries none of the engine's middleware or `settle`, which take finished nodes, nor its `admit`, since a draft checks what it is given when it stages a node. It does carry the engine's `admitText`, `admitGroup` and `admitArguments`: the parts of an optional group are only complete in the builder that derives them, and the number of arguments a builder was given is known only in the call, so a draft's builders check both as any other builder does. It reads the engine through the engine's own handle, so disposal reaches it.
+The constructions of one callback. It keeps each draft node's data in a `WeakMap`, made on the first construction, and the handle its builders run under. The handle is the callback's own: its `records` are the language's draft builders, so the dispatch of `factories/raw.ts` sends every nested build to them, and it carries none of the engine's middleware or `settle`, which take finished nodes, nor its `admit`, since a draft checks what it is given when it stages a node. It does carry the engine's `admitText` and `admitGroup`: the parts of an optional group are only complete in the builder that derives them, so a draft's builders check them as any other builder does. It reads the engine through the engine's own handle, so disposal reaches it.
 
 It also knows the parts of the draft the callback has been shown, and the item behind each (`show`, `partOf`). Its builders take such a part as a node.
 

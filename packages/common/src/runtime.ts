@@ -1,6 +1,7 @@
 import type { AnyUntypedNode, EmptyForm, GrammarTypeMap } from '@sittir/types';
 import { describeValue, isNode as isAnyNode, isNodeValue, isNodeWhere } from './utils.ts';
 import { draftInScope } from './draft.ts';
+import { countedLike } from './engine-scope.ts';
 import { sidesOf, slotOf } from './node-data.ts';
 import { checkedKindId } from './kind-id.ts';
 
@@ -110,11 +111,11 @@ export function coerceBooleanKeywordStorage(value: unknown): boolean {
 }
 
 export function delegate<F extends (...args: never[]) => unknown>(builder: F): NoInfer<F> {
-	return ((...args: never[]) => builder(...args)) as F;
+	return countedLike(((...args: never[]) => builder(...args)) as F, builder);
 }
 
 export function choiceBuilder<F extends (...args: never[]) => unknown>(builder: F, loose: boolean, isOtherForm: (kind: number) => boolean): NoInfer<F> {
-	return loose ? (((...args: never[]) => (args.length === 1 && isNodeWhere(args[0], isOtherForm) ? args[0] : builder(...args))) as F) : delegate(builder);
+	return loose ? countedLike(((...args: never[]) => (args.length === 1 && isNodeWhere(args[0], isOtherForm) ? args[0] : builder(...args))) as F, builder) : delegate(builder);
 }
 
 export function withEmptyForm<Empty, F extends (...args: never[]) => unknown>(builder: F): EmptyForm<Empty, F> {

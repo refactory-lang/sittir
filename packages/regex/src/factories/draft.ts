@@ -4,13 +4,12 @@ import type * as T from '../types-internal.js';
 import { TSKindId } from '../kinds.js';
 import type { Admit, LeafLiteral, NonEmptyArgs, TwoOrMoreArgs, NumberBeside } from '@sittir/types';
 import type { EngineHandle, ListViewWrapper } from '@sittir/common/utils';
-import { currentHandle, restItems, isNodeValue } from '@sittir/common/utils';
+import { restItems, isNodeValue } from '@sittir/common/utils';
 import { stageLeaf, stageNode } from '@sittir/common/utils';
 import * as D from './data.js';
 import * as R from './raw.js';
 
 export function buildPattern(value: Admit<T.Alternation | T.Term>): T.Pattern.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.Pattern, arguments, 1);
 	const { _content } = D.buildPattern$data(value);
 	return stageNode(TSKindId.Pattern as const, { _content }) as unknown as T.Pattern.Bound;
 }
@@ -40,13 +39,11 @@ export const buildNonBoundaryAssertion: TSKindId.NonBoundaryAssertion = TSKindId
 export function buildLookaroundAssertion(
 	value: Admit<T.LookaheadAssertion | T.LookbehindAssertion>
 ): T.LookaroundAssertion.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.LookaroundAssertion, arguments, 1);
 	const { _content } = D.buildLookaroundAssertion$data(value);
 	return stageNode(TSKindId.LookaroundAssertion as const, { _content }) as unknown as T.LookaroundAssertion.Bound;
 }
 
 export function buildLookaheadAssertion(config: T.LookaheadAssertion.Config): T.LookaheadAssertion.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.LookaheadAssertion, arguments, 1);
 	const { _operator, _pattern } = D.buildLookaheadAssertion$data(config, buildPattern);
 	return stageNode(TSKindId.LookaheadAssertion as const, {
 		_operator,
@@ -55,7 +52,6 @@ export function buildLookaheadAssertion(config: T.LookaheadAssertion.Config): T.
 }
 
 export function buildLookbehindAssertion(config: T.LookbehindAssertion.Config): T.LookbehindAssertion.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.LookbehindAssertion, arguments, 1);
 	const { _operator, _pattern } = D.buildLookbehindAssertion$data(config, buildPattern);
 	return stageNode(TSKindId.LookbehindAssertion as const, {
 		_operator,
@@ -64,14 +60,12 @@ export function buildLookbehindAssertion(config: T.LookbehindAssertion.Config): 
 }
 
 export function buildPatternCharacter(text: string): LeafLiteral<T.PatternCharacter.Bound['$type']> {
-	currentHandle()?.admitArguments?.(TSKindId.PatternCharacter, arguments, 1);
 	return stageLeaf(TSKindId.PatternCharacter as const, D.buildPatternCharacter$text(text)) as unknown as LeafLiteral<
 		T.PatternCharacter.Bound['$type']
 	>;
 }
 
 export function buildCharacterClass(config: Partial<T.CharacterClass.Config> = {}): T.CharacterClass.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.CharacterClass, arguments, 1);
 	const { _negation, _leading, _class_atoms, _trailing } = D.buildCharacterClass$data(config);
 	return stageNode(TSKindId.CharacterClass as const, {
 		_negation,
@@ -82,7 +76,6 @@ export function buildCharacterClass(config: Partial<T.CharacterClass.Config> = {
 }
 
 export function buildPosixCharacterClass(value: Admit<T.PosixClassName>): T.PosixCharacterClass.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.PosixCharacterClass, arguments, 1);
 	const { _posix_class_name } = D.buildPosixCharacterClass$data(value);
 	return stageNode(TSKindId.PosixCharacterClass as const, {
 		_posix_class_name
@@ -90,27 +83,23 @@ export function buildPosixCharacterClass(value: Admit<T.PosixClassName>): T.Posi
 }
 
 export function buildPosixClassName(text: string): LeafLiteral<T.PosixClassName.Bound['$type']> {
-	currentHandle()?.admitArguments?.(TSKindId.PosixClassName, arguments, 1);
 	return stageLeaf(TSKindId.PosixClassName as const, D.buildPosixClassName$text(text)) as unknown as LeafLiteral<
 		T.PosixClassName.Bound['$type']
 	>;
 }
 
 export function buildClassRange(config: T.ClassRange.Config): T.ClassRange.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.ClassRange, arguments, 1);
 	const { _start, _end } = D.buildClassRange$data(config);
 	return stageNode(TSKindId.ClassRange as const, { _start, _end }) as unknown as T.ClassRange.Bound;
 }
 
 export function buildClassCharacter(text: string): LeafLiteral<T.ClassCharacter.Bound['$type']> {
-	currentHandle()?.admitArguments?.(TSKindId.ClassCharacter, arguments, 1);
 	return stageLeaf(TSKindId.ClassCharacter as const, D.buildClassCharacter$text(text)) as unknown as LeafLiteral<
 		T.ClassCharacter.Bound['$type']
 	>;
 }
 
 export function buildAnonymousCapturingGroup(...args: unknown[]) {
-	currentHandle()?.admitArguments?.(TSKindId.AnonymousCapturingGroup, args, 1);
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
 		return _buildAnonymousCapturingGroup(undefined as unknown as Parameters<typeof _buildAnonymousCapturingGroup>[0]);
 	}
@@ -146,7 +135,6 @@ function _buildAnonymousCapturingGroup(value: Admit<T.Pattern>): T.AnonymousCapt
 }
 
 export function buildNamedCapturingGroup(config: T.NamedCapturingGroup.Config): T.NamedCapturingGroup.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.NamedCapturingGroup, arguments, 1);
 	const { _operator, _group_name, _pattern } = D.buildNamedCapturingGroup$data(config, buildPattern);
 	return stageNode(TSKindId.NamedCapturingGroup as const, {
 		_operator,
@@ -156,7 +144,6 @@ export function buildNamedCapturingGroup(config: T.NamedCapturingGroup.Config): 
 }
 
 export function buildNonCapturingGroup(...args: unknown[]) {
-	currentHandle()?.admitArguments?.(TSKindId.NonCapturingGroup, args, 1);
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
 		return _buildNonCapturingGroup(undefined as unknown as Parameters<typeof _buildNonCapturingGroup>[0]);
 	}
@@ -188,42 +175,35 @@ function _buildNonCapturingGroup(value: Admit<T.Pattern>): T.NonCapturingGroup.B
 }
 
 export function buildFlags(text: string): LeafLiteral<T.Flags.Bound['$type']> {
-	currentHandle()?.admitArguments?.(TSKindId.Flags, arguments, 1);
 	return stageLeaf(TSKindId.Flags as const, D.buildFlags$text(text)) as unknown as LeafLiteral<T.Flags.Bound['$type']>;
 }
 
 export function buildZeroOrMore(config: Partial<T.ZeroOrMore.Config> = {}): T.ZeroOrMore.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.ZeroOrMore, arguments, 1);
 	const { _lazy } = D.buildZeroOrMore$data(config);
 	return stageNode(TSKindId.ZeroOrMore as const, { _lazy }) as unknown as T.ZeroOrMore.Bound;
 }
 
 export function buildOneOrMore(config: Partial<T.OneOrMore.Config> = {}): T.OneOrMore.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.OneOrMore, arguments, 1);
 	const { _lazy } = D.buildOneOrMore$data(config);
 	return stageNode(TSKindId.OneOrMore as const, { _lazy }) as unknown as T.OneOrMore.Bound;
 }
 
 export function buildOptional(config: Partial<T.Optional.Config> = {}): T.Optional.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.Optional, arguments, 1);
 	const { _lazy } = D.buildOptional$data(config);
 	return stageNode(TSKindId.Optional as const, { _lazy }) as unknown as T.Optional.Bound;
 }
 
 export function buildCountQuantifier(config: T.CountQuantifier.Config): T.CountQuantifier.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.CountQuantifier, arguments, 1);
 	const { _content, _lazy } = D.buildCountQuantifier$data(config);
 	return stageNode(TSKindId.CountQuantifier as const, { _content, _lazy }) as unknown as T.CountQuantifier.Bound;
 }
 
 export function buildBackreferenceEscape(value: Admit<T.GroupName>): T.BackreferenceEscape.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.BackreferenceEscape, arguments, 1);
 	const { _group_name } = D.buildBackreferenceEscape$data(value);
 	return stageNode(TSKindId.BackreferenceEscape as const, { _group_name }) as unknown as T.BackreferenceEscape.Bound;
 }
 
 export function buildNamedGroupBackreference(value: Admit<T.GroupName>): T.NamedGroupBackreference.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.NamedGroupBackreference, arguments, 1);
 	const { _group_name } = D.buildNamedGroupBackreference$data(value);
 	return stageNode(TSKindId.NamedGroupBackreference as const, {
 		_group_name
@@ -231,7 +211,6 @@ export function buildNamedGroupBackreference(value: Admit<T.GroupName>): T.Named
 }
 
 export function buildDecimalEscape(text: string): LeafLiteral<T.DecimalEscape.Bound['$type']> {
-	currentHandle()?.admitArguments?.(TSKindId.DecimalEscape, arguments, 1);
 	return stageLeaf(TSKindId.DecimalEscape as const, D.buildDecimalEscape$text(text)) as unknown as LeafLiteral<
 		T.DecimalEscape.Bound['$type']
 	>;
@@ -240,13 +219,11 @@ export function buildDecimalEscape(text: string): LeafLiteral<T.DecimalEscape.Bo
 export function buildCharacterClassEscape(
 	value: Admit<T.CharacterClassEscapeText1 | T.CharacterClassEscapeArm | T.UnicodeCharacterEscape>
 ): T.CharacterClassEscape.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.CharacterClassEscape, arguments, 1);
 	const { _content } = D.buildCharacterClassEscape$data(value);
 	return stageNode(TSKindId.CharacterClassEscape as const, { _content }) as unknown as T.CharacterClassEscape.Bound;
 }
 
 export function buildCharacterClassEscapeText1(text: string): LeafLiteral<T.CharacterClassEscapeText1.Bound['$type']> {
-	currentHandle()?.admitArguments?.(TSKindId.CharacterClassEscapeText1, arguments, 1);
 	return stageLeaf(
 		TSKindId.CharacterClassEscapeText1 as const,
 		D.buildCharacterClassEscapeText1$text(text)
@@ -254,7 +231,6 @@ export function buildCharacterClassEscapeText1(text: string): LeafLiteral<T.Char
 }
 
 export function buildCharacterClassEscapeText2(text: string): LeafLiteral<T.CharacterClassEscapeText2.Bound['$type']> {
-	currentHandle()?.admitArguments?.(TSKindId.CharacterClassEscapeText2, arguments, 1);
 	return stageLeaf(
 		TSKindId.CharacterClassEscapeText2 as const,
 		D.buildCharacterClassEscapeText2$text(text)
@@ -262,7 +238,6 @@ export function buildCharacterClassEscapeText2(text: string): LeafLiteral<T.Char
 }
 
 export function buildUnicodeCharacterEscape(text: string): LeafLiteral<T.UnicodeCharacterEscape.Bound['$type']> {
-	currentHandle()?.admitArguments?.(TSKindId.UnicodeCharacterEscape, arguments, 1);
 	return stageLeaf(
 		TSKindId.UnicodeCharacterEscape as const,
 		D.buildUnicodeCharacterEscape$text(text)
@@ -272,7 +247,6 @@ export function buildUnicodeCharacterEscape(text: string): LeafLiteral<T.Unicode
 export function buildUnicodePropertyValueExpression(
 	config: T.UnicodePropertyValueExpression.Config
 ): T.UnicodePropertyValueExpression.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.UnicodePropertyValueExpression, arguments, 1);
 	const { _unicode_property_value_expression_group, _unicode_property_value } =
 		D.buildUnicodePropertyValueExpression$data(config);
 	return stageNode(TSKindId.UnicodePropertyValueExpression as const, {
@@ -282,7 +256,6 @@ export function buildUnicodePropertyValueExpression(
 }
 
 export function buildUnicodePropertyValue(text: string): LeafLiteral<T.UnicodePropertyValue.Bound['$type']> {
-	currentHandle()?.admitArguments?.(TSKindId.UnicodePropertyValue, arguments, 1);
 	return stageLeaf(
 		TSKindId.UnicodePropertyValue as const,
 		D.buildUnicodePropertyValue$text(text)
@@ -290,14 +263,12 @@ export function buildUnicodePropertyValue(text: string): LeafLiteral<T.UnicodePr
 }
 
 export function buildControlEscape(text: string): LeafLiteral<T.ControlEscape.Bound['$type']> {
-	currentHandle()?.admitArguments?.(TSKindId.ControlEscape, arguments, 1);
 	return stageLeaf(TSKindId.ControlEscape as const, D.buildControlEscape$text(text)) as unknown as LeafLiteral<
 		T.ControlEscape.Bound['$type']
 	>;
 }
 
 export function buildControlLetterEscape(text: string): LeafLiteral<T.ControlLetterEscape.Bound['$type']> {
-	currentHandle()?.admitArguments?.(TSKindId.ControlLetterEscape, arguments, 1);
 	return stageLeaf(
 		TSKindId.ControlLetterEscape as const,
 		D.buildControlLetterEscape$text(text)
@@ -305,13 +276,11 @@ export function buildControlLetterEscape(text: string): LeafLiteral<T.ControlLet
 }
 
 export function buildIdentityEscape(input: string, affix: boolean = true): T.IdentityEscape.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.IdentityEscape, arguments, 2);
 	const { _content } = D.buildIdentityEscape$data(input, affix);
 	return stageNode(TSKindId.IdentityEscape as const, { _content }) as unknown as T.IdentityEscape.Bound;
 }
 
 export function buildGroupName(text: string): LeafLiteral<T.GroupName.Bound['$type']> {
-	currentHandle()?.admitArguments?.(TSKindId.GroupName, arguments, 1);
 	return stageLeaf(TSKindId.GroupName as const, D.buildGroupName$text(text)) as unknown as LeafLiteral<
 		T.GroupName.Bound['$type']
 	>;
@@ -320,7 +289,6 @@ export function buildGroupName(text: string): LeafLiteral<T.GroupName.Bound['$ty
 export function buildDecimalDigits(
 	text: string | NumberBeside<TSKindId> | bigint
 ): LeafLiteral<T.DecimalDigits.Bound['$type']> {
-	currentHandle()?.admitArguments?.(TSKindId.DecimalDigits, arguments, 1);
 	return stageLeaf(TSKindId.DecimalDigits as const, D.buildDecimalDigits$text(text)) as unknown as LeafLiteral<
 		T.DecimalDigits.Bound['$type']
 	>;
@@ -329,13 +297,11 @@ export function buildDecimalDigits(
 export const buildLazy: TSKindId.Lazy = TSKindId.Lazy;
 
 export function buildTermGroup(config: T.TermGroup.Config): T.TermGroup.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.TermGroup, arguments, 1);
 	const { _content, _quantifier } = D.buildTermGroup$data(config);
 	return stageNode(TSKindId.TermGroup as const, { _content, _quantifier }) as unknown as T.TermGroup.Bound;
 }
 
 export function buildCountQuantifierGroup(value?: Admit<T.DecimalDigits>): T.CountQuantifierGroup.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.CountQuantifierGroup, arguments, 1);
 	const { _decimal_digits } = D.buildCountQuantifierGroup$data(value);
 	return stageNode(TSKindId.CountQuantifierGroup as const, {
 		_decimal_digits
@@ -343,7 +309,6 @@ export function buildCountQuantifierGroup(value?: Admit<T.DecimalDigits>): T.Cou
 }
 
 export function buildCountQuantifierArm(config: T.CountQuantifierArm.Config): T.CountQuantifierArm.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.CountQuantifierArm, arguments, 1);
 	const { _decimal_digits, _count_quantifier_group } = D.buildCountQuantifierArm$data(config);
 	return stageNode(TSKindId.CountQuantifierArm as const, {
 		_decimal_digits,
@@ -354,7 +319,6 @@ export function buildCountQuantifierArm(config: T.CountQuantifierArm.Config): T.
 export function buildCharacterClassEscapeArm(
 	config: T.CharacterClassEscapeArm.Config
 ): T.CharacterClassEscapeArm.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.CharacterClassEscapeArm, arguments, 1);
 	const { _character_class_escape_text2, _unicode_property_value_expression } =
 		D.buildCharacterClassEscapeArm$data(config);
 	return stageNode(TSKindId.CharacterClassEscapeArm as const, {
@@ -366,7 +330,6 @@ export function buildCharacterClassEscapeArm(
 export function buildUnicodePropertyValueExpressionGroup(
 	value: Admit<T.UnicodePropertyName>
 ): T.UnicodePropertyValueExpressionGroup.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.UnicodePropertyValueExpressionGroup, arguments, 1);
 	const { _unicode_property_name } = D.buildUnicodePropertyValueExpressionGroup$data(value);
 	return stageNode(TSKindId.UnicodePropertyValueExpressionGroup as const, {
 		_unicode_property_name
@@ -376,7 +339,6 @@ export function buildUnicodePropertyValueExpressionGroup(
 export const buildNegation: TSKindId.Negation = TSKindId.Negation;
 
 export function buildInlineFlagsGroupEnable(config: T.InlineFlagsGroupEnable.Config): T.InlineFlagsGroupEnable.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.InlineFlagsGroupEnable, arguments, 1);
 	const { _enabled, _pattern } = D.buildInlineFlagsGroupEnable$data(config, buildPattern);
 	return stageNode(TSKindId.InlineFlagsGroupEnable as const, {
 		_enabled,
@@ -385,7 +347,6 @@ export function buildInlineFlagsGroupEnable(config: T.InlineFlagsGroupEnable.Con
 }
 
 export function buildInlineFlagsGroupToggle(config: T.InlineFlagsGroupToggle.Config): T.InlineFlagsGroupToggle.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.InlineFlagsGroupToggle, arguments, 1);
 	const { _enabled, _disabled, _pattern } = D.buildInlineFlagsGroupToggle$data(config, buildPattern);
 	return stageNode(TSKindId.InlineFlagsGroupToggle as const, {
 		_enabled,
@@ -397,7 +358,6 @@ export function buildInlineFlagsGroupToggle(config: T.InlineFlagsGroupToggle.Con
 export function buildInlineFlagsGroupDisable(
 	config: T.InlineFlagsGroupDisable.Config
 ): T.InlineFlagsGroupDisable.Bound {
-	currentHandle()?.admitArguments?.(TSKindId.InlineFlagsGroupDisable, arguments, 1);
 	const { _disabled, _pattern } = D.buildInlineFlagsGroupDisable$data(config, buildPattern);
 	return stageNode(TSKindId.InlineFlagsGroupDisable as const, {
 		_disabled,
@@ -414,7 +374,6 @@ export const buildBlankline: TSKindId.Blankline = TSKindId.Blankline;
 export const buildDoubleBlankline: TSKindId.DoubleBlankline = TSKindId.DoubleBlankline;
 
 export function buildUnicodePropertyName(text: string): LeafLiteral<T.UnicodePropertyName.Bound['$type']> {
-	currentHandle()?.admitArguments?.(TSKindId.UnicodePropertyName, arguments, 1);
 	return stageLeaf(
 		TSKindId.UnicodePropertyName as const,
 		D.buildUnicodePropertyName$text(text)

@@ -13,7 +13,7 @@ import { isNonEmpty, isBuilderTextLeaf } from '../compiler/model/node-map.ts';
 import { bareNumberShape, interiorSlotGuards, numberInputTest, numberInputType, numberTextArgs, looseRefusal, numericInputRefusal } from './interior.ts';
 import { bareInteriorText, numericLeafShape, numericSlotShape, type NumberShape } from '../compiler/model/interior.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
-import { kindDiscriminantExpr } from './kind-discriminant.ts';
+import { kindDiscriminantEntry, kindDiscriminantExpr, kindRefOf } from './kind-discriminant.ts';
 import { collectKindEntries, hasCatalogEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import type { AssembledNode, AssembledNonterminal } from '../compiler/model/node-map.ts';
 
@@ -24,7 +24,7 @@ type SlottedForFrom = BranchLikeForFrom | AssembledList | AssembledAlias<Assembl
 const isListForFrom = (node: SlottedForFrom): node is AssembledList | AssembledAlias<AssembledList> => storageNodeOf(node) instanceof AssembledList;
 
 import { wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
-import { arityOf, argumentsStatement, emptyOverloads, declaredOverload, functionText, signatureInput, type Parameter, refuseUndeclared, refusingParam, seatFunction, type FunctionDeclaration, type Signature, isRequired, isMultiple, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, canonicalSeparatedListField, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, type LeadingOptions, coercerShadow, shadowedWordsAt, typeText, LIST_ROW_TYPES } from './shared.ts';
+import { arityOf, emptyOverloads, declaredOverload, functionText, signatureInput, type Parameter, refuseUndeclared, refusingParam, seatFunction, type FunctionDeclaration, type Signature, isRequired, isMultiple, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, canonicalSeparatedListField, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, type LeadingOptions, coercerShadow, shadowedWordsAt, typeText, LIST_ROW_TYPES } from './shared.ts';
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { fromBareInput, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 import { registeredSlots } from '../compiler/model/shared.ts';
@@ -43,7 +43,7 @@ import type { TriviaSibling } from '../compiler/model/spelled-trivia.ts';
 import { directSlotOf, slotResolverKinds } from '../compiler/model/from.ts';
 import { SlotFunctions, storedSlotOf, type Words } from './slot-functions.ts';
 import { quoteKey } from '../util/identifier-shape.ts';
-import type { CoerceEmitInput } from './inputs/coerce.ts';
+import type { CoerceEmitInput, CountedBuilderItem } from './inputs/coerce.ts';
 
 export interface EmitFromConfig extends InnerSideCtx {
 	grammar: string;
@@ -104,7 +104,7 @@ export function importsOf(source: string, typeOnly: boolean, names: readonly [st
 
 const IMPORT_CANDIDATES: readonly ModuleImport[] = [
 	{ kind: 'namespaceImport', source: './raw.js', name: 'F', typeOnly: false },
-	importsOf('@sittir/common/utils', false, ['numberText', 'spelledInterior']),
+	importsOf('@sittir/common/utils', false, ['numberText', 'spelledInterior', 'counted']),
 	{ kind: 'namespaceImport', source: '../types-internal.js', name: 'T', typeOnly: true },
 	importsOf('../kinds.js', false, ['TSKindId']),
 	importsOf('@sittir/common/utils', false, ['Delimiter']),
@@ -144,36 +144,40 @@ function coercerOptionsForm(kind: string, nodeMap: NodeMap, kindEntries: readonl
 
 type CoercerBlock = string | FunctionItem;
 
-function admittingArguments(declaration: FunctionDeclaration, kind: string, kindEntries: readonly KindEnumEntry[], nodeMap: NodeMap): FunctionDeclaration {
-	const takes = arityOf([declaration.implementation]);
-	if (takes === undefined) return declaration;
-	const reads = declaration.body.some((line) => line.includes('currentHandle()?.'));
-	const check = argumentsStatement(reads ? 'handle' : 'currentHandle()', kindDiscriminantCheck(kind, kindEntries, nodeMap), takes);
-	const body = reads ? ['  const handle = currentHandle();', check, ...declaration.body.map((line) => line.replaceAll('currentHandle()?.', 'handle?.'))] : [check, ...declaration.body];
-	return { ...declaration, body };
-}
-
 function functionItem(writer: string, { name, overloads, implementation, body }: FunctionDeclaration): FunctionItem {
 	return { kind: 'function', name, writer, overloads: overloads.map(signatureInput), implementation: signatureInput(implementation), body };
+}
+
+type CoercerCtx = InnerSideCtx & { readonly kindEntries: readonly KindEnumEntry[]; readonly counted: Map<string, CountedBuilderItem> };
+
+function countingCoercer(ctx: CoercerCtx, declaration: FunctionDeclaration, kind: string): FunctionDeclaration {
+	const takes = arityOf([declaration.implementation]);
+	if (takes !== undefined) countCoercer(ctx, declaration.name, kind, takes);
+	return declaration;
+}
+
+function countCoercer(ctx: CoercerCtx, name: string, kind: string, takes: number): void {
+	const builds = hasCatalogEntry(ctx.kindEntries, kind) ? kindRefOf(kindDiscriminantEntry(kind, ctx.kindEntries)) : kind;
+	ctx.counted.set(name, { kind: 'countedBuilder', name, builds, takes });
 }
 
 export namespace from {
 	export function leaf(
 		output: CoercerBlock[],
 		node: AssembledNode,
-		ctx: InnerSideCtx,
+		ctx: CoercerCtx,
 		kindEntries: readonly KindEnumEntry[]
 	): void {
 		if (!node.rawFactoryName || !node.fromFunctionName) return;
 		const form = leafFromForm(node);
 		if (form === 'string') output.push(emitStringLikeFrom(node, numericLeafShape(node.kind, node), ctx, kindEntries));
-		else if (form === 'keyword') output.push(emitKeywordFrom(node, ctx, kindEntries));
+		else if (form === 'keyword') output.push(emitKeywordFrom(node, ctx));
 	}
 
 	export function branch(
 		output: CoercerBlock[],
 		node: BranchLikeForFrom,
-		ctx: InnerSideCtx,
+		ctx: CoercerCtx,
 		functions: SlotFunctions,
 		kindEntries: readonly KindEnumEntry[]
 	): void {
@@ -183,7 +187,7 @@ export namespace from {
 	export function separatedList(
 		output: CoercerBlock[],
 		node: AssembledList | AssembledAlias<AssembledList>,
-		ctx: InnerSideCtx,
+		ctx: CoercerCtx,
 		functions: SlotFunctions,
 		kindEntries: readonly KindEnumEntry[]
 	): void {
@@ -305,7 +309,7 @@ function givenWhereOnlyTheListStands(value: string, listed: ReturnType<typeof ho
 
 function emitBranchFrom(
 	node: FormChildForFrom | AssembledAlias<FormChildForFrom>,
-	ctx: InnerSideCtx,
+	ctx: CoercerCtx,
 	functions: SlotFunctions,
 	kindEntries: readonly KindEnumEntry[]
 ): CoercerBlock[] {
@@ -420,7 +424,7 @@ function emitBranchFrom(
 			: [{ typeParams: [inputGeneric], params: inputParams(refused(refusal, numericRefusal), optionsParams), returnType: foldBuilt === undefined ? widest : verbatimType(foldBuilt) }];
 	const config = foldBuilt === undefined && spelledType === undefined && refusal === undefined && numericRefusal === undefined && optionsParams.length === 0 ? refusingParam('input', looseType(node.typeName), { optional: opt === '?', loose, ...(shadowed === undefined ? {} : { words: shadowed }) }) : undefined;
 	const declareWith = (leading: readonly Signature[], implementation: Signature, body: readonly string[]): CoercerBlock => {
-		const declaration = admittingArguments({ name: fn, overloads: [...leading, ...publicOverloads], implementation, body }, node.kind, kindEntries, nodeMap);
+		const declaration = countingCoercer(ctx, { name: fn, overloads: [...leading, ...publicOverloads], implementation, body }, node.kind);
 		return foldBuilt === undefined
 			? functionItem('branch', declaration)
 			: functionText({ ...declaration, implementation: { ...implementation, returnType: qualifiedIdentifier(`T.${typeName}`, 'Bound') } });
@@ -428,7 +432,7 @@ function emitBranchFrom(
 	let declare = (body: readonly string[]): CoercerBlock =>
 		config === undefined
 			? declareWith(emptyOverloads(ctx, node.kind), signature, body)
-			: functionItem('branch', admittingArguments(seatFunction(ctx, node.kind, fn, [config], { params: [{ label: 'input', optional: opt === '?', type: looseType(node.typeName) }], returnType: widest, body }), node.kind, kindEntries, nodeMap));
+			: functionItem('branch', countingCoercer(ctx, seatFunction(ctx, node.kind, fn, [config], { params: [{ label: 'input', optional: opt === '?', type: looseType(node.typeName) }], returnType: widest, body }), node.kind));
 	if (spreadTarget !== null) {
 		if (spelledType !== undefined || refusal !== undefined) {
 			throw emitShapeFailure({
@@ -673,7 +677,7 @@ function emitRestParamFromResolver(
 	tName: string,
 	kind: string,
 	kindEntries: readonly KindEnumEntry[],
-	ctx: InnerSideCtx,
+	ctx: CoercerCtx,
 	listKey: string,
 	itemSlot: AssembledNonterminal | undefined,
 	ownConfigOnly: boolean,
@@ -742,7 +746,7 @@ function emitRepeatedChildrenFrom(
 	slot: AssembledNonterminal,
 	kind: string,
 	kindEntries: readonly KindEnumEntry[],
-	ctx: InnerSideCtx,
+	ctx: CoercerCtx,
 	functions: SlotFunctions,
 	leadingOptions?: LeadingOptions
 ): CoercerBlock {
@@ -773,43 +777,43 @@ function emitSingularChildrenFrom(
 	functions: SlotFunctions,
 	kind: string,
 	kindEntries: readonly KindEnumEntry[],
-	ctx: InnerSideCtx,
+	ctx: CoercerCtx,
 	inputWiden?: string
 ): CoercerBlock {
 	const { nodeMap } = ctx;
 	const typeCheck = kindDiscriminantCheck(kind, kindEntries, nodeMap);
 	const hasNumericDiscriminant = findOwnKindEntry(kindEntries, kind) !== undefined;
 	if (!hasNumericDiscriminant) {
-		return optionalConfigCoercer(ctx, kindEntries, kind, fn, `${elementType} | ${tName}`, factoryReturnType(factory), [
+		return optionalConfigCoercer(ctx, kind, fn, `${elementType} | ${tName}`, factoryReturnType(factory), [
 			`  return ${factory}(input as Parameters<typeof ${factory}>[0]);`
-		], slot);
+		], { slot, kindEntries });
 	}
 	const inputType = `${resolvesLooseInput(slot, nodeMap) ? looseElementType(elementType, slot, nodeMap) : elementType}${inputWiden !== undefined ? ` | ${inputWiden}` : ''} | ${tName}`;
-	return optionalConfigCoercer(ctx, kindEntries, kind, fn, inputType, factoryReturnType(factory), [
+	return optionalConfigCoercer(ctx, kind, fn, inputType, factoryReturnType(factory), [
 		...(holdsOwnKind(nodeMap.nodes.get(kind), nodeMap)
 			? []
 			: [
 					`  if (isNodeOfKind(input, ${typeCheck})) return input as unknown as ${factoryReturnTypeExpr(factory)};`
 				]),
 		`  return ${factory}(${childFromInput(nodeMap.nodes.get(kind)!, { slot, multiple: false }, 'input', functions) ?? `input as Parameters<typeof ${factory}>[0]`});`
-	], slot);
+	], { slot, kindEntries });
 }
 
-function optionalConfigCoercer(ctx: InnerSideCtx, kindEntries: readonly KindEnumEntry[], kind: string, fn: string, input: string, returnType: TypeExpression, body: readonly string[], slot?: AssembledNonterminal): CoercerBlock {
+function optionalConfigCoercer(ctx: CoercerCtx, kind: string, fn: string, input: string, returnType: TypeExpression, body: readonly string[], slot?: { readonly slot: AssembledNonterminal; readonly kindEntries: readonly KindEnumEntry[] }): CoercerBlock {
 	const { nodeMap } = ctx;
 	const node = nodeMap.nodes.get(kind);
-	const words = node === undefined ? undefined : shadowedWordsAt(node, slot, nodeMap, kindEntries, false);
-	return functionItem('optional config', admittingArguments(seatFunction(ctx, kind, fn, [refusingParam('input', input, { optional: true, loose: looseRefusal(nodeMap), ...(words === undefined ? {} : { words }) })], {
+	const words = node === undefined ? undefined : shadowedWordsAt(node, slot?.slot, nodeMap, slot?.kindEntries ?? [], false);
+	return functionItem('optional config', countingCoercer(ctx, seatFunction(ctx, kind, fn, [refusingParam('input', input, { optional: true, loose: looseRefusal(nodeMap), ...(words === undefined ? {} : { words }) })], {
 		params: [{ label: 'input', optional: true, type: input }],
 		returnType,
 		body
-	}), kind, kindEntries, nodeMap));
+	}), kind));
 }
 
 function emitChildrenFrom(
 	node: ChildrenFromNode,
 	kindEntries: readonly KindEnumEntry[],
-	ctx: InnerSideCtx,
+	ctx: CoercerCtx,
 	functions: SlotFunctions
 ): CoercerBlock {
 	const { nodeMap } = ctx;
@@ -830,7 +834,7 @@ function emitChildrenFrom(
 		}
 	}
 	if (facts === null) {
-		return optionalConfigCoercer(ctx, kindEntries, node.kind, fn, `${elementType} | ${tName}`, factoryReturnType(factory), [
+		return optionalConfigCoercer(ctx, node.kind, fn, `${elementType} | ${tName}`, factoryReturnType(factory), [
 			`  return ${factory}(input as Parameters<typeof ${factory}>[0]);`
 		]);
 	}
@@ -864,7 +868,7 @@ function emitChildrenFrom(
 function emitSeparatedListFrom(
 	node: AssembledList | AssembledAlias<AssembledList>,
 	kindEntries: readonly KindEnumEntry[],
-	ctx: InnerSideCtx,
+	ctx: CoercerCtx,
 	functions: SlotFunctions
 ): CoercerBlock[] {
 	const { nodeMap } = ctx;
@@ -915,30 +919,31 @@ export function keywordLeafArity(node: AssembledNode): number | undefined {
 	return leafFromForm(node) === 'keyword' ? 1 : undefined;
 }
 
-function emitStringLikeFrom(node: LeafFromNode, shape: NumberShape | undefined, ctx: InnerSideCtx, kindEntries: readonly KindEnumEntry[]): FunctionItem {
+function emitStringLikeFrom(node: LeafFromNode, shape: NumberShape | undefined, ctx: CoercerCtx, kindEntries: readonly KindEnumEntry[]): FunctionItem {
 	const { nodeMap } = ctx;
 	const factory = `F.${node.rawFactoryName!}`;
 	const returnType = factoryReturnTypeExpr(factory);
 	const input = looseType(node.typeName);
-	return functionItem('leaf text', admittingArguments(seatFunction(ctx, node.kind, node.fromFunctionName!, [refusingParam('input', input, { loose: looseRefusal(nodeMap) })], {
+	return functionItem('leaf text', countingCoercer(ctx, seatFunction(ctx, node.kind, node.fromFunctionName!, [refusingParam('input', input, { loose: looseRefusal(nodeMap) })], {
 		params: [{ label: 'input', type: input }],
 		returnType: factoryReturnType(factory),
 		body: [
 			`  if (typeof input !== 'string'${shape === undefined ? '' : ` && !${numberInputTest('input')}`}) ${returnOwnNode(node, returnType, kindEntries, nodeMap)}`,
 			`  return ${factory}(input as Parameters<typeof ${factory}>[0]);`
 		]
-	}), node.kind, kindEntries, nodeMap));
+	}), node.kind));
 }
 
-function emitKeywordFrom(node: LeafFromNode, ctx: InnerSideCtx, kindEntries: readonly KindEnumEntry[]): FunctionItem {
+function emitKeywordFrom(node: LeafFromNode, ctx: CoercerCtx): FunctionItem {
 	const factory = `F.${node.rawFactoryName!}`;
+	countCoercer(ctx, node.fromFunctionName!, node.kind, 1);
 	return {
 		kind: 'function',
 		name: node.fromFunctionName!,
 		writer: 'keyword',
 		overloads: [],
 		implementation: { parameters: [{ name: '_input', optional: true, type: qualifiedIdentifier(`T.${node.typeName}`, 'Loose') }], returnType: typeofType(factory) },
-		body: [argumentsStatement('currentHandle()', kindDiscriminantCheck(node.kind, kindEntries, ctx.nodeMap), 1), `  return ${factory};`]
+		body: [`  return ${factory};`]
 	};
 }
 
@@ -1090,15 +1095,15 @@ export interface CoerceEmitDraft {
 }
 
 export class FromEmitter implements CodegenEmitter<CoerceEmitDraft> {
-	readonly #ctx: EmitFromConfig;
+	readonly #ctx: EmitFromConfig & CoercerCtx;
 	readonly #kindEntries: readonly KindEnumEntry[];
 	readonly #functions: SlotFunctions;
 	readonly #output: CoercerBlock[] = [];
 	readonly #slotted: SlottedForFrom[] = [];
 
 	constructor(config: EmitFromConfig) {
-		this.#ctx = config;
 		this.#kindEntries = collectKindEntries(config.nodeMap, config.generatedIdTables);
+		this.#ctx = { ...config, kindEntries: this.#kindEntries, counted: new Map() };
 		this.#functions = new SlotFunctions(config, this.#kindEntries);
 	}
 
@@ -1150,8 +1155,10 @@ export class FromEmitter implements CodegenEmitter<CoerceEmitDraft> {
 		const args = referencesOf(code).names.has('_Args') ? [textItem(ARGS_HELPER)] : [];
 		const helpers = this.#functions.helpers(referencesOf(code).names);
 		const read = referencesOf([...args, ...code]);
-		const used = { names: new Set([...read.names, ...helpers.references]), qualifiers: new Set([...read.qualifiers, ...helpers.references]) };
+		const counted = [...this.#ctx.counted.values()];
+		const counting = [...(counted.length === 0 ? [] : ['counted']), ...(counted.some(({ builds }) => typeof builds === 'object' && 'member' in builds) ? ['TSKindId'] : [])];
+		const used = { names: new Set([...read.names, ...helpers.references, ...counting]), qualifiers: new Set([...read.qualifiers, ...helpers.references, ...counting]) };
 		const { words } = this.#functions;
-		return { items: [...usedImports(IMPORT_CANDIDATES, used), ...(words.length === 0 ? [] : [{ kind: 'refusedWordsImport' as const }]), ...args, ...helpers.items, ...functions, ...code], words };
+		return { items: [...usedImports(IMPORT_CANDIDATES, used), ...(words.length === 0 ? [] : [{ kind: 'refusedWordsImport' as const }]), ...args, ...helpers.items, ...functions, ...code, ...counted], words };
 	}
 }

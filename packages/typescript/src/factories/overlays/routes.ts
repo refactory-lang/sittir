@@ -10,7 +10,7 @@ import type {
 	Seat,
 	ShadowedTextsAt
 } from '@sittir/types';
-import { currentHandle, formArgument, formConfig, isFormConfig, isNodeValue } from '@sittir/common/utils';
+import { counted, countedLike, formArgument, formConfig, isFormConfig, isNodeValue } from '@sittir/common/utils';
 import type * as T from '../../types-internal.js';
 import type * as Overlay from './groups.js';
 import type * as LooseBuilders from '../loose.js';
@@ -1100,38 +1100,48 @@ const _fwd = <R>(f: unknown, arg: unknown, options: unknown): R =>
 	options === undefined ? _s<R>(f)(arg) : _s<R>(f)(arg, options);
 
 export const namespaceExport$default = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
-	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('namespace_export.default', arguments, 0);
-		return _s<ReturnType<PF>>(parent)(value as never, options as never);
-	};
+	counted(
+		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
+		'namespace_export.default',
+		0
+	);
 
 export const importStatement$clause = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
 	parent: PF,
 	child: CF
 ) =>
-	function (
-		config: OmitEach<ArgsOf<PF>[0], 'moduleSpecifier'> & ConfigObject<ArgsOf<CF>[0]>,
-		options?: OptionsArg<PF>
-	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('import_statement.clause', arguments, 2);
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'importClause' || key === 'source') inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, moduleSpecifier: _c(child)(inner) } as never, options as never);
-	};
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'moduleSpecifier'> & ConfigObject<ArgsOf<CF>[0]>,
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const rest: Record<string, unknown> = {};
+			const inner: Record<string, unknown> = {};
+			for (const [key, value] of Object.entries(_o(config))) {
+				if (key === 'importClause' || key === 'source') inner[key] = value;
+				else rest[key] = value;
+			}
+			return _s<ReturnType<PF>>(parent)({ ...rest, moduleSpecifier: _c(child)(inner) } as never, options as never);
+		},
+		'import_statement.clause',
+		2
+	);
 
-export const importClauseGroup$namespaceImport =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const importClauseGroup$namespaceImport = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
-export const importClauseGroup$namedImports =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const importClauseGroup$namedImports = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
 export const importClauseDefaultImport$importClauseGroup = <
 	PF extends (config: never) => unknown,
@@ -1140,14 +1150,17 @@ export const importClauseDefaultImport$importClauseGroup = <
 	parent: PF,
 	child: CF
 ) =>
-	function (
-		config: OmitEach<ArgsOf<PF>[0], 'importClauseGroup'> & { importClauseGroup: ArgsOf<CF>[0] },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('import_clause_default_import.importClauseGroup', arguments, 1);
-		const { importClauseGroup: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, importClauseGroup: _c(child)(seated) } as never, options as never);
-	};
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'importClauseGroup'> & { importClauseGroup: ArgsOf<CF>[0] },
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const { importClauseGroup: seated, ...rest } = config;
+			return _s<ReturnType<PF>>(parent)({ ...rest, importClauseGroup: _c(child)(seated) } as never, options as never);
+		},
+		'import_clause_default_import.importClauseGroup',
+		1
+	);
 
 export const importClauseDefaultImport$importClauseGroup$namespaceImport = <
 	PF extends (config: never) => unknown,
@@ -1156,14 +1169,20 @@ export const importClauseDefaultImport$importClauseGroup$namespaceImport = <
 	parent: PF,
 	child: CF
 ) =>
-	function (
-		config: OmitEach<ArgsOf<PF>[0], 'importClauseGroup'> & { importClauseGroup: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('import_clause_default_import.importClauseGroup.namespaceImport', arguments, 1);
-		const { importClauseGroup: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, importClauseGroup: _c(child)(...seated) } as never, options as never);
-	};
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'importClauseGroup'> & { importClauseGroup: ArgsOf<CF> },
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const { importClauseGroup: seated, ...rest } = config;
+			return _s<ReturnType<PF>>(parent)(
+				{ ...rest, importClauseGroup: _c(child)(...seated) } as never,
+				options as never
+			);
+		},
+		'import_clause_default_import.importClauseGroup.namespaceImport',
+		1
+	);
 
 export const importClauseDefaultImport$importClauseGroup$namedImports = <
 	PF extends (config: never) => unknown,
@@ -1172,86 +1191,124 @@ export const importClauseDefaultImport$importClauseGroup$namedImports = <
 	parent: PF,
 	child: CF
 ) =>
-	function (
-		config: OmitEach<ArgsOf<PF>[0], 'importClauseGroup'> & { importClauseGroup: ArgsOf<CF> },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('import_clause_default_import.importClauseGroup.namedImports', arguments, 1);
-		const { importClauseGroup: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, importClauseGroup: _c(child)(...seated) } as never, options as never);
-	};
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'importClauseGroup'> & { importClauseGroup: ArgsOf<CF> },
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const { importClauseGroup: seated, ...rest } = config;
+			return _s<ReturnType<PF>>(parent)(
+				{ ...rest, importClauseGroup: _c(child)(...seated) } as never,
+				options as never
+			);
+		},
+		'import_clause_default_import.importClauseGroup.namedImports',
+		1
+	);
 
-export const importClause$namespaceImport =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const importClause$namespaceImport = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
-export const importClause$namedImports =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const importClause$namedImports = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
-export const importClause$defaultImport =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const importClause$defaultImport = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
-export const importClause$defaultImport$importClauseGroup =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const importClause$defaultImport$importClauseGroup = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
-export const importClause$defaultImport$importClauseGroup$namespaceImport =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const importClause$defaultImport$importClauseGroup$namespaceImport = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
-export const importClause$defaultImport$importClauseGroup$namedImports =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const importClause$defaultImport$importClauseGroup$namedImports = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
 export const importSpecifier$default = <PF extends (...args: never[]) => unknown>(
 	parent: PF,
 	kind: number,
 	pins: Readonly<Record<string, unknown>>
 ) =>
-	function (config: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('import_specifier.default', arguments, 1);
-		return _s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), export: pins.export }, options);
-	};
+	counted(
+		(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+			_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), export: pins.export }, options),
+		'import_specifier.default',
+		1
+	);
 
-export const importAttribute$with =
-	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
-		parent: PF,
-		child: CF,
-		held: number,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(...args: readonly unknown[]): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			args.length === 1 && loose && isFormConfig(args[0], 'elements', kind, pins)
-				? { ...formConfig(args[0], kind, pins), operator: pins.operator }
-				: { elements: formArgument(args, held, _c(child)), operator: pins.operator }
-		);
+export const importAttribute$with = <
+	PF extends (...args: never[]) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF,
+	held: number,
+	kind: number,
+	pins: Readonly<Record<string, unknown>>,
+	loose: boolean
+) =>
+	countedLike(
+		(...args: readonly unknown[]): ReturnType<PF> =>
+			_s<ReturnType<PF>>(parent)(
+				args.length === 1 && loose && isFormConfig(args[0], 'elements', kind, pins)
+					? { ...formConfig(args[0], kind, pins), operator: pins.operator }
+					: { elements: formArgument(args, held, _c(child)), operator: pins.operator }
+			),
+		child,
+		1
+	);
 
-export const importAttribute$assert =
-	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
-		parent: PF,
-		child: CF,
-		held: number,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(...args: readonly unknown[]): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			args.length === 1 && loose && isFormConfig(args[0], 'elements', kind, pins)
-				? { ...formConfig(args[0], kind, pins), operator: pins.operator }
-				: { elements: formArgument(args, held, _c(child)), operator: pins.operator }
-		);
+export const importAttribute$assert = <
+	PF extends (...args: never[]) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF,
+	held: number,
+	kind: number,
+	pins: Readonly<Record<string, unknown>>,
+	loose: boolean
+) =>
+	countedLike(
+		(...args: readonly unknown[]): ReturnType<PF> =>
+			_s<ReturnType<PF>>(parent)(
+				args.length === 1 && loose && isFormConfig(args[0], 'elements', kind, pins)
+					? { ...formConfig(args[0], kind, pins), operator: pins.operator }
+					: { elements: formArgument(args, held, _c(child)), operator: pins.operator }
+			),
+		child,
+		1
+	);
 
 export const catchClause$flatten$catchClauseGroup = <
 	PF extends (config: never) => unknown,
@@ -1260,21 +1317,24 @@ export const catchClause$flatten$catchClauseGroup = <
 	parent: PF,
 	child: CF
 ) =>
-	function (config?: unknown, options?: unknown): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('catch_clause', arguments, 1);
-		if (typeof config !== 'object' || Array.isArray(config) || isNodeValue(config))
-			return _fwd<ReturnType<PF>>(parent, config, options);
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		let seated = false;
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'parameter' || key === 'type') {
-				inner[key] = value;
-				seated = seated || value !== undefined;
-			} else rest[key] = value;
-		}
-		return _fwd<ReturnType<PF>>(parent, seated ? { ...rest, catchClauseGroup: _c(child)(inner) } : rest, options);
-	};
+	counted(
+		(config?: unknown, options?: unknown): ReturnType<PF> => {
+			if (typeof config !== 'object' || Array.isArray(config) || isNodeValue(config))
+				return _fwd<ReturnType<PF>>(parent, config, options);
+			const rest: Record<string, unknown> = {};
+			const inner: Record<string, unknown> = {};
+			let seated = false;
+			for (const [key, value] of Object.entries(_o(config))) {
+				if (key === 'parameter' || key === 'type') {
+					inner[key] = value;
+					seated = seated || value !== undefined;
+				} else rest[key] = value;
+			}
+			return _fwd<ReturnType<PF>>(parent, seated ? { ...rest, catchClauseGroup: _c(child)(inner) } : rest, options);
+		},
+		'catch_clause',
+		1
+	);
 
 export const arrowFunction$parameter = <
 	PF extends (config: never) => unknown,
@@ -1283,14 +1343,17 @@ export const arrowFunction$parameter = <
 	parent: PF,
 	child: CF
 ) =>
-	function (
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('arrow_function.parameter', arguments, 1);
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
-	};
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const { content: seated, ...rest } = config;
+			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
+		},
+		'arrow_function.parameter',
+		1
+	);
 
 export const arrowFunction$callSignature = <
 	PF extends (config: never) => unknown,
@@ -1299,159 +1362,201 @@ export const arrowFunction$callSignature = <
 	parent: PF,
 	child: CF
 ) =>
-	function (
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
-		options?: OptionsArg<PF>
-	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('arrow_function.callSignature', arguments, 1);
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'typeParameters' || key === 'parameters' || key === 'returnType') inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
-	};
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const rest: Record<string, unknown> = {};
+			const inner: Record<string, unknown> = {};
+			for (const [key, value] of Object.entries(_o(config))) {
+				if (key === 'typeParameters' || key === 'parameters' || key === 'returnType') inner[key] = value;
+				else rest[key] = value;
+			}
+			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
+		},
+		'arrow_function.callSignature',
+		1
+	);
 
-export const classHeritage$extendsClause =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const classHeritage$extendsClause = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
-export const classHeritage$implementsClause =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const classHeritage$implementsClause = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
 export const memberExpression$dot = <PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 	parent: PF,
 	kind: number,
 	pins: Readonly<Record<string, unknown>>
 ) =>
-	function (config: unknown, options?: OptionsArg<PF>): R {
-		currentHandle()?.admitArguments?.('member_expression.dot', arguments, 1);
-		return _s<R>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
-	};
+	counted(
+		(config: unknown, options?: OptionsArg<PF>): R =>
+			_s<R>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options),
+		'member_expression.dot',
+		1
+	);
 
 export const memberExpression$optional = <PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 	parent: PF,
 	kind: number,
 	pins: Readonly<Record<string, unknown>>
 ) =>
-	function (config: unknown, options?: OptionsArg<PF>): R {
-		currentHandle()?.admitArguments?.('member_expression.optional', arguments, 1);
-		return _s<R>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
-	};
+	counted(
+		(config: unknown, options?: OptionsArg<PF>): R =>
+			_s<R>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options),
+		'member_expression.optional',
+		1
+	);
 
-export const lhsExpression$memberExpression =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const lhsExpression$memberExpression = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
-export const lhsExpression$subscriptExpression =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const lhsExpression$subscriptExpression = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
 export const lhsExpression$undefined = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
-	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('_lhs_expression.undefined', arguments, 0);
-		return _s<ReturnType<PF>>(parent)(value as never, options as never);
-	};
+	counted(
+		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
+		'_lhs_expression.undefined',
+		0
+	);
 
-export const lhsExpression$identifier =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const lhsExpression$identifier = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
-export const lhsExpression$nonNullExpression =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const lhsExpression$nonNullExpression = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
-export const restPattern$memberExpression =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const restPattern$memberExpression = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
-export const restPattern$subscriptExpression =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const restPattern$subscriptExpression = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
 export const restPattern$undefined = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
-	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('rest_pattern.undefined', arguments, 0);
-		return _s<ReturnType<PF>>(parent)(value as never, options as never);
-	};
+	counted(
+		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
+		'rest_pattern.undefined',
+		0
+	);
 
-export const restPattern$identifier =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const restPattern$identifier = <PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
-export const restPattern$nonNullExpression =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const restPattern$nonNullExpression = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
-export const asserts$typePredicate =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const asserts$typePredicate = <PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
-export const asserts$identifier =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const asserts$identifier = <PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
 export const asserts$this = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
-	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('asserts.this', arguments, 0);
-		return _s<ReturnType<PF>>(parent)(value as never, options as never);
-	};
+	counted(
+		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
+		'asserts.this',
+		0
+	);
 
 export const typeQueryMemberExpression$dot = <PF extends (...args: never[]) => unknown>(
 	parent: PF,
 	kind: number,
 	pins: Readonly<Record<string, unknown>>
 ) =>
-	function (config: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('type_query_member_expression.dot', arguments, 1);
-		return _s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
-	};
+	counted(
+		(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+			_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options),
+		'type_query_member_expression.dot',
+		1
+	);
 
 export const typeQueryMemberExpression$qmarkDot = <PF extends (...args: never[]) => unknown>(
 	parent: PF,
 	kind: number,
 	pins: Readonly<Record<string, unknown>>
 ) =>
-	function (config: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('type_query_member_expression.qmarkDot', arguments, 1);
-		return _s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
-	};
+	counted(
+		(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+			_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options),
+		'type_query_member_expression.qmarkDot',
+		1
+	);
 
-export const numberFloatPoint$branch =
-	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
-	(...args: readonly unknown[]): R =>
-		_s<R>(parent)(...args);
+export const numberFloatPoint$branch = <PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
+	countedLike((...args: readonly unknown[]): R => _s<R>(parent)(...args), parent);
 
-export const numberFloatLeadingPoint$branch =
-	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
-	(...args: readonly unknown[]): R =>
-		_s<R>(parent)(...args);
+export const numberFloatLeadingPoint$branch = <PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+	parent: PF
+) => countedLike((...args: readonly unknown[]): R => _s<R>(parent)(...args), parent);
 
 export const constraint$extends = <PF extends (value: never) => unknown>(parent: PF, value: unknown) =>
-	function (arg: ArgsOf<PF>[0], options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('constraint.extends', arguments, 2);
-		return _s<ReturnType<PF>>(parent)(arg as never, _m(options, { operator: value }) as never);
-	};
+	counted(
+		(arg: ArgsOf<PF>[0], options?: OptionsArg<PF>): ReturnType<PF> =>
+			_s<ReturnType<PF>>(parent)(arg as never, _m(options, { operator: value }) as never),
+		'constraint.extends',
+		2
+	);
 
 export const constraint$colon = <PF extends (value: never) => unknown>(parent: PF, value: unknown) =>
-	function (arg: ArgsOf<PF>[0], options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('constraint.colon', arguments, 2);
-		return _s<ReturnType<PF>>(parent)(arg as never, _m(options, { operator: value }) as never);
-	};
+	counted(
+		(arg: ArgsOf<PF>[0], options?: OptionsArg<PF>): ReturnType<PF> =>
+			_s<ReturnType<PF>>(parent)(arg as never, _m(options, { operator: value }) as never),
+		'constraint.colon',
+		2
+	);
 
 export const classBodyMemberMethod$plain = <
 	PF extends (config: never) => unknown,
@@ -1460,33 +1565,36 @@ export const classBodyMemberMethod$plain = <
 	parent: PF,
 	child: CF
 ) =>
-	function (
-		config: OmitEach<ArgsOf<PF>[0], 'methodDefinition'> & ConfigObject<ArgsOf<CF>[0]>,
-		options?: OptionsArg<PF>
-	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('class_body_member_method.plain', arguments, 2);
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (
-				key === 'accessibilityModifier' ||
-				key === 'static' ||
-				key === 'override' ||
-				key === 'readonly' ||
-				key === 'async' ||
-				key === 'generator' ||
-				key === 'name' ||
-				key === 'optional' ||
-				key === 'typeParameters' ||
-				key === 'parameters' ||
-				key === 'returnType' ||
-				key === 'body'
-			)
-				inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, methodDefinition: _c(child)(inner) } as never, options as never);
-	};
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'methodDefinition'> & ConfigObject<ArgsOf<CF>[0]>,
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const rest: Record<string, unknown> = {};
+			const inner: Record<string, unknown> = {};
+			for (const [key, value] of Object.entries(_o(config))) {
+				if (
+					key === 'accessibilityModifier' ||
+					key === 'static' ||
+					key === 'override' ||
+					key === 'readonly' ||
+					key === 'async' ||
+					key === 'generator' ||
+					key === 'name' ||
+					key === 'optional' ||
+					key === 'typeParameters' ||
+					key === 'parameters' ||
+					key === 'returnType' ||
+					key === 'body'
+				)
+					inner[key] = value;
+				else rest[key] = value;
+			}
+			return _s<ReturnType<PF>>(parent)({ ...rest, methodDefinition: _c(child)(inner) } as never, options as never);
+		},
+		'class_body_member_method.plain',
+		2
+	);
 
 export const classBodyMemberMethod$getter = <
 	PF extends (config: never) => unknown,
@@ -1495,27 +1603,30 @@ export const classBodyMemberMethod$getter = <
 	parent: PF,
 	child: CF
 ) =>
-	function (
-		config: OmitEach<ArgsOf<PF>[0], 'methodDefinition'> & ConfigObject<ArgsOf<CF>[0]>,
-		options?: OptionsArg<PF>
-	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('class_body_member_method.getter', arguments, 2);
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (
-				key === 'accessibilityModifier' ||
-				key === 'static' ||
-				key === 'override' ||
-				key === 'name' ||
-				key === 'type' ||
-				key === 'body'
-			)
-				inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, methodDefinition: _c(child)(inner) } as never, options as never);
-	};
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'methodDefinition'> & ConfigObject<ArgsOf<CF>[0]>,
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const rest: Record<string, unknown> = {};
+			const inner: Record<string, unknown> = {};
+			for (const [key, value] of Object.entries(_o(config))) {
+				if (
+					key === 'accessibilityModifier' ||
+					key === 'static' ||
+					key === 'override' ||
+					key === 'name' ||
+					key === 'type' ||
+					key === 'body'
+				)
+					inner[key] = value;
+				else rest[key] = value;
+			}
+			return _s<ReturnType<PF>>(parent)({ ...rest, methodDefinition: _c(child)(inner) } as never, options as never);
+		},
+		'class_body_member_method.getter',
+		2
+	);
 
 export const classBodyMemberMethod$setter = <
 	PF extends (config: never) => unknown,
@@ -1524,62 +1635,78 @@ export const classBodyMemberMethod$setter = <
 	parent: PF,
 	child: CF
 ) =>
-	function (
-		config: OmitEach<ArgsOf<PF>[0], 'methodDefinition'> & ConfigObject<ArgsOf<CF>[0]>,
-		options?: OptionsArg<PF>
-	): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('class_body_member_method.setter', arguments, 2);
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (
-				key === 'accessibilityModifier' ||
-				key === 'static' ||
-				key === 'override' ||
-				key === 'name' ||
-				key === 'parameter' ||
-				key === 'body'
-			)
-				inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, methodDefinition: _c(child)(inner) } as never, options as never);
-	};
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'methodDefinition'> & ConfigObject<ArgsOf<CF>[0]>,
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const rest: Record<string, unknown> = {};
+			const inner: Record<string, unknown> = {};
+			for (const [key, value] of Object.entries(_o(config))) {
+				if (
+					key === 'accessibilityModifier' ||
+					key === 'static' ||
+					key === 'override' ||
+					key === 'name' ||
+					key === 'parameter' ||
+					key === 'body'
+				)
+					inner[key] = value;
+				else rest[key] = value;
+			}
+			return _s<ReturnType<PF>>(parent)({ ...rest, methodDefinition: _c(child)(inner) } as never, options as never);
+		},
+		'class_body_member_method.setter',
+		2
+	);
 
-export const classBodyMemberMethodSig$plain =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const classBodyMemberMethodSig$plain = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
-export const classBodyMemberMethodSig$getter =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const classBodyMemberMethodSig$getter = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
-export const classBodyMemberMethodSig$setter =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const classBodyMemberMethodSig$setter = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
 export const publicFieldDefinitionPlain$qmark = <PF extends (...args: never[]) => unknown>(
 	parent: PF,
 	kind: number,
 	pins: Readonly<Record<string, unknown>>
 ) =>
-	function (config: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('public_field_definition_plain.qmark', arguments, 1);
-		return _s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
-	};
+	counted(
+		(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+			_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options),
+		'public_field_definition_plain.qmark',
+		1
+	);
 
 export const publicFieldDefinitionPlain$bang = <PF extends (...args: never[]) => unknown>(
 	parent: PF,
 	kind: number,
 	pins: Readonly<Record<string, unknown>>
 ) =>
-	function (config: unknown, options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('public_field_definition_plain.bang', arguments, 1);
-		return _s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
-	};
+	counted(
+		(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+			_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options),
+		'public_field_definition_plain.bang',
+		1
+	);
 
 export const formalParametersElementsReceiver$formalParametersElementsReceiverGroup = <
 	PF extends (config: never) => unknown,
@@ -1588,389 +1715,573 @@ export const formalParametersElementsReceiver$formalParametersElementsReceiverGr
 	parent: PF,
 	child: CF
 ) => {
-	return function (config?: unknown, options?: unknown): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('formal_parameters_elements_receiver', arguments, 1);
-		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
-		const seat = _o(config)['formalParametersElementsReceiverGroup'];
-		if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
-		return _fwd<ReturnType<PF>>(
-			parent,
-			{ ..._o(config), formalParametersElementsReceiverGroup: _c(child)(...seat) },
-			options
-		);
-	};
+	return counted(
+		(config?: unknown, options?: unknown): ReturnType<PF> => {
+			if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
+			const seat = _o(config)['formalParametersElementsReceiverGroup'];
+			if (!Array.isArray(seat) || seat.length === 0) return _fwd<ReturnType<PF>>(parent, config, options);
+			return _fwd<ReturnType<PF>>(
+				parent,
+				{ ..._o(config), formalParametersElementsReceiverGroup: _c(child)(...seat) },
+				options
+			);
+		},
+		'formal_parameters_elements_receiver',
+		1
+	);
 };
 
-export const yieldExpressionDelegate$as =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const yieldExpressionDelegate$satisfies =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const yieldExpressionDelegate$instantiation =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const yieldExpressionDelegate$typeAssertion =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const yieldExpressionDelegate$assignment =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const yieldExpressionDelegate$augmentedAssignment =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const yieldExpressionDelegate$await =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const yieldExpressionDelegate$unary =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const yieldExpressionDelegate$binary =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const yieldExpressionDelegate$ternary =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const yieldExpressionDelegate$update =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const yieldExpressionDelegate$new =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const yieldExpressionDelegate$yield =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const yieldExpressionDelegate$arrowFunction =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const yieldExpressionDelegate$binary$in =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const yieldExpressionDelegate$update$postfix =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const yieldExpressionDelegate$update$prefix =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const yieldExpressionDelegate$arrowFunction$parameter =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const yieldExpressionDelegate$arrowFunction$callSignature =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const yieldExpression$delegate =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const yieldExpression$delegate$as =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const yieldExpression$delegate$satisfies =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const yieldExpression$delegate$instantiation =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const yieldExpression$delegate$typeAssertion =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const yieldExpression$delegate$assignment =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const yieldExpression$delegate$augmentedAssignment =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const yieldExpression$delegate$await =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const yieldExpression$delegate$unary =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const yieldExpression$delegate$binary =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const yieldExpression$delegate$ternary =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const yieldExpression$delegate$update =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const yieldExpression$delegate$new =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const yieldExpression$delegate$yield =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const yieldExpression$delegate$arrowFunction =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const yieldExpression$delegate$binary$in =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const yieldExpression$delegate$update$postfix =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const yieldExpression$delegate$update$prefix =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const yieldExpression$delegate$arrowFunction$parameter =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const yieldExpression$delegate$arrowFunction$callSignature =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const ambientDeclaration$function =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const ambientDeclaration$generatorFunction =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const ambientDeclaration$class =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const ambientDeclaration$lexical =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const ambientDeclaration$variable =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const ambientDeclaration$functionSignature =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const ambientDeclaration$abstractClass =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const ambientDeclaration$module =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const ambientDeclaration$internalModule =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const ambientDeclaration$typeAlias =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const ambientDeclaration$enum =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const ambientDeclaration$interface =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const ambientDeclaration$globalModuleDeclaration =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const ambientDeclaration$importAlias$entityName =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const ambientDeclaration$importAlias$externalModuleReference =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const literalType$negativeNumber =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const literalType$hex =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const literalType$floatPoint =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const literalType$floatLeadingPoint =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const literalType$floatScientific =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const literalType$legacyOctal =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const literalType$decimal =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const literalType$binary =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const literalType$octal =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const literalType$bigint =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const literalType$double =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const literalType$single =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const yieldExpressionDelegate$as = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const yieldExpressionDelegate$satisfies = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const yieldExpressionDelegate$instantiation = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const yieldExpressionDelegate$typeAssertion = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const yieldExpressionDelegate$assignment = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const yieldExpressionDelegate$augmentedAssignment = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const yieldExpressionDelegate$await = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const yieldExpressionDelegate$unary = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const yieldExpressionDelegate$binary = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const yieldExpressionDelegate$ternary = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const yieldExpressionDelegate$update = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const yieldExpressionDelegate$new = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const yieldExpressionDelegate$yield = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const yieldExpressionDelegate$arrowFunction = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const yieldExpressionDelegate$binary$in = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const yieldExpressionDelegate$update$postfix = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const yieldExpressionDelegate$update$prefix = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const yieldExpressionDelegate$arrowFunction$parameter = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const yieldExpressionDelegate$arrowFunction$callSignature = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const yieldExpression$delegate = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const yieldExpression$delegate$as = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const yieldExpression$delegate$satisfies = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const yieldExpression$delegate$instantiation = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const yieldExpression$delegate$typeAssertion = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const yieldExpression$delegate$assignment = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const yieldExpression$delegate$augmentedAssignment = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const yieldExpression$delegate$await = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const yieldExpression$delegate$unary = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const yieldExpression$delegate$binary = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const yieldExpression$delegate$ternary = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const yieldExpression$delegate$update = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const yieldExpression$delegate$new = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const yieldExpression$delegate$yield = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const yieldExpression$delegate$arrowFunction = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const yieldExpression$delegate$binary$in = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const yieldExpression$delegate$update$postfix = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const yieldExpression$delegate$update$prefix = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const yieldExpression$delegate$arrowFunction$parameter = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const yieldExpression$delegate$arrowFunction$callSignature = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const ambientDeclaration$function = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const ambientDeclaration$generatorFunction = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const ambientDeclaration$class = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const ambientDeclaration$lexical = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const ambientDeclaration$variable = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const ambientDeclaration$functionSignature = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const ambientDeclaration$abstractClass = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const ambientDeclaration$module = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const ambientDeclaration$internalModule = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const ambientDeclaration$typeAlias = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const ambientDeclaration$enum = <PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const ambientDeclaration$interface = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const ambientDeclaration$globalModuleDeclaration = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const ambientDeclaration$importAlias$entityName = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const ambientDeclaration$importAlias$externalModuleReference = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const literalType$negativeNumber = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const literalType$hex = <PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const literalType$floatPoint = <PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const literalType$floatLeadingPoint = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const literalType$floatScientific = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const literalType$legacyOctal = <PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const literalType$decimal = <PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const literalType$binary = <PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const literalType$octal = <PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const literalType$bigint = <PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const literalType$double = <PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
+
+export const literalType$single = <PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
 export const literalType$true = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
-	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('literal_type.true', arguments, 0);
-		return _s<ReturnType<PF>>(parent)(value as never, options as never);
-	};
+	counted(
+		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
+		'literal_type.true',
+		0
+	);
 
 export const literalType$false = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
-	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('literal_type.false', arguments, 0);
-		return _s<ReturnType<PF>>(parent)(value as never, options as never);
-	};
+	counted(
+		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
+		'literal_type.false',
+		0
+	);
 
 export const literalType$null = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
-	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('literal_type.null', arguments, 0);
-		return _s<ReturnType<PF>>(parent)(value as never, options as never);
-	};
+	counted(
+		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
+		'literal_type.null',
+		0
+	);
 
 export const literalType$undefined = <PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
-	function (options?: OptionsArg<PF>): ReturnType<PF> {
-		currentHandle()?.admitArguments?.('literal_type.undefined', arguments, 0);
-		return _s<ReturnType<PF>>(parent)(value as never, options as never);
-	};
+	counted(
+		(options?: OptionsArg<PF>): ReturnType<PF> => _s<ReturnType<PF>>(parent)(value as never, options as never),
+		'literal_type.undefined',
+		0
+	);
 
-export const literalType$bigint$hex =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const literalType$bigint$hex = <PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
-export const literalType$bigint$binary =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const literalType$bigint$binary = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
-export const literalType$bigint$octal =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const literalType$bigint$octal = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
-export const literalType$bigint$decimal =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const literalType$bigint$decimal = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);

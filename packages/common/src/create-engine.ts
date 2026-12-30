@@ -29,7 +29,7 @@ import type {
 } from '@sittir/types';
 import { engineClosed, engineOpened } from './engine-census.ts';
 import { ParseErrors } from './parse-errors.ts';
-import { bindTree, engineOf, foreignEngine, hydrateStored, inEngine, nodeStorageOf, stampEngineStorage, type EngineHandle, type OpenDraft, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';
+import { bindTree, builderCountOf, engineOf, foreignEngine, hydrateStored, inEngine, nodeStorageOf, stampEngineStorage, type EngineHandle, type OpenDraft, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';
 import { DraftSession, type TextCheck } from './draft.ts';
 import { draftCopy, draftUpdate } from './with-draft.ts';
 import { keepLayout, layoutShell } from './exemplars.ts';
@@ -129,6 +129,29 @@ function engineCall(handle: EngineHandle): BuilderCall {
 
 function draftCall(session: DraftSession): BuilderCall {
 	return (builder, self, args, path) => session.build(builder, self, args, path);
+}
+
+type ArgumentCheck = (kind: number | string, args: ArrayLike<unknown>, takes: number, setter?: string) => void;
+
+type SetterCounts = (kind: number, setter: string) => number | undefined;
+
+function countingSetters(withNode: EngineHandle['withNode'], takesOf: SetterCounts | undefined, admit: ArgumentCheck | undefined): EngineHandle['withNode'] {
+	if (admit === undefined || withNode === undefined || takesOf === undefined) return withNode;
+	return (node, setter, args) => {
+		const kind = (node as { readonly $type: number }).$type;
+		const takes = takesOf(kind, setter);
+		if (takes !== undefined) admit(kind, args, takes, setter);
+		return withNode(node, setter, args);
+	};
+}
+
+function countingCall(call: BuilderCall, admit: ArgumentCheck | undefined): BuilderCall {
+	if (admit === undefined) return call;
+	return (builder, self, args, path) => {
+		const count = builderCountOf(builder);
+		if (count !== undefined) admit(count.kind, args, count.takes);
+		return call(builder, self, args, path);
+	};
 }
 
 function scopedBuild<B>(build: B, call: BuilderCall): B {
@@ -254,7 +277,7 @@ function admitterOf(mode: EngineOptions<LanguageAPI>['verifyStructure'], table: 
 	};
 }
 
-function argumentAdmitterOf(mode: EngineOptions<LanguageAPI>['verifyStructure'], table: StructureTable, trivia: LanguageHooks<LanguageAPI>['trivia']): EngineHandle['admitArguments'] {
+function argumentAdmitterOf(mode: EngineOptions<LanguageAPI>['verifyStructure'], table: StructureTable, trivia: LanguageHooks<LanguageAPI>['trivia']): ArgumentCheck | undefined {
 	if (mode !== 'runtime') return undefined;
 	return (kind, args, takes, setter) => {
 		let given = args.length;
@@ -328,11 +351,13 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 	const view = hooks.view as ViewNode;
 	const viewed = (data: object): object => view(data as NodeData, handle, null);
 	const named: NamedMembership = { ...hooks.membership, nameOf: (kind) => hooks.trivia.kindName(kind as API['kindId']), view: (stored) => storedNodeOf(hydrateStored(stored) as object, handle).node };
+	const admitArguments = argumentAdmitterOf(options?.verifyStructure, hooks.structure, hooks.trivia);
+	const setterModule = setters as { readonly withNode?: EngineHandle['withNode']; readonly setterTakes?: SetterCounts };
 	const handle: TreeEngineHandle = {
 		current: identity,
 		hydrate: hooks.hydrate,
 		view,
-		withNode: (setters as { readonly withNode?: EngineHandle['withNode'] }).withNode,
+		withNode: countingSetters(setterModule.withNode, setterModule.setterTakes, admitArguments),
 		querySlots: hooks.querySlots,
 		nativeSlots: hooks.nativeSlots,
 		structure: hooks.structure,
@@ -342,7 +367,6 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 		admit: admitterOf(options?.verifyStructure, hooks.structure, named),
 		admitOwn: ownAdmitterOf(options?.verifyStructure, hooks.structure, named),
 		admitText: textAdmitterOf(options?.verifyStructure, hooks.structure),
-		admitArguments: argumentAdmitterOf(options?.verifyStructure, hooks.structure, hooks.trivia),
 		admitGroup: groupAdmitterOf(options?.verifyStructure, hooks.structure),
 		admitHoisted: hoistedAdmitterOf(options?.verifyStructure, hooks.structure, named)
 	};
@@ -350,7 +374,7 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 	const parseChain = interceptorChain(interceptors.map((hook) => hook.parse?.bind(hook)));
 	const renderChain = interceptorChain(interceptors.map((hook) => hook.render?.bind(hook)));
 	const fileHooks = interceptors.flatMap((hook) => (hook.file === undefined ? [] : [hook.file.bind(hook)]));
-	const call = engineCall(handle);
+	const call = countingCall(engineCall(handle), admitArguments);
 	const build = scopedBuild(table, call) as BuildSurface<API, M>;
 	const materializeNative = (target: Parameters<typeof native.render>[0], rendered: Rendered): string => {
 		if (!metricsEnabled) return rendered.toString();
@@ -576,7 +600,7 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 	builderScopes.set(frozen, (table) => scopedBuild(table, call));
 	const openDraft = (): OpenDraft => {
 		const session = new DraftSession(handle, draftBuilders, refuseTexts, resolveSlot);
-		return { session, handle, build: scopedBuild(table, draftCall(session)) };
+		return { session, handle, build: scopedBuild(table, countingCall(draftCall(session), admitArguments)) };
 	};
 	handle.editors = Object.freeze({
 		open: openDraft,

@@ -1121,8 +1121,9 @@ export function arityOf(signatures: readonly { readonly params: readonly Paramet
 	return places.every((held) => held !== undefined) ? Math.max(...places) : undefined;
 }
 
-export function argumentsStatement(handle: string, kind: string, takes: number, given = 'arguments', setter?: string): string {
-	return `  ${handle}?.admitArguments?.(${kind}, ${given}, ${takes}${setter === undefined ? '' : `, ${setter}`});`;
+export interface BuilderStamp {
+	readonly builds: string;
+	readonly takes: number;
 }
 
 export function parameterListText(parameters: readonly Parameter[]): string {

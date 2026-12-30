@@ -818,7 +818,7 @@ describe('the pinned child emits a portable build module', () => {
 			narrowings: {}
 		});
 		expect(diagnostics).toEqual([]);
-		expect(text).toContain("import { currentHandle, decimalSpelling, noFormBuildsError, refuseOtherPath, refuseUnheld } from '@sittir/common/portable/utils';");
+		expect(text).toContain("import { counted, decimalSpelling, noFormBuildsError, refuseOtherPath, refuseUnheld } from '@sittir/common/portable/utils';");
 		expect(text).toContain("const parts = decimalSpelling(input.$value, { integer: 'integer', fraction: 'fraction' }, false);");
 		expect(text).toContain("const parts = decimalSpelling(input.$value, { integer: 'integer', exponent: 'exponent', marker: 'marker' }, true);");
 		expect(text).toContain("if (parts === undefined) return unspelled('literal.number.float', input.$value);");
@@ -1237,7 +1237,7 @@ describe('the pinned child emits a portable build module', () => {
 		}
 		expect(aliasIn(text, 'declaration_owner$1_left$Item')).toContain("ArmInput<PathInput<PythonMap, 'expression.held'>, expression_held$10$Slots>");
 		expect(aliasIn(text, 'declaration_owner$1_right$Item')).toContain("ArmInput<PathInput<PythonMap, 'expression.held'>, expression_held$11$Slots>");
-		expect(text).toContain("function declaration_owner(input: ArmInput<PathInput<PythonMap, 'declaration.owner'>, declaration_owner$Slots>)");
+		expect(text).toContain("const declaration_owner = (input: ArmInput<PathInput<PythonMap, 'declaration.owner'>, declaration_owner$Slots>)");
 		const owner = await ownerOf(text);
 		expect(owner({ $path: 'declaration.owner', left: { $path: 'expression.held', item: one }, right: { $path: 'expression.held', item: two } })).toEqual({
 			owner: { left: { heldOne: { item: { one: [] } } }, right: { heldTwo: { item: { two: [] } } } }
@@ -1719,7 +1719,7 @@ describe('the generated build of an arm whose slot a merge mount fills', () => {
 		const elsewhere = { ...negative, mounted: { ...negative.mounted!, holder: PAIR + 100 } };
 		const alone = arm(NEGATIVE + 1, 'negative', [route('value', [{ key: 'value' }], [word(NEGATIVE + 1, 'value')])]);
 		const { text, diagnostics } = await emitBuild(pairInput({ 'element.pair': pair, 'literal.negative': { root: true, arms: [alone, elsewhere] } }));
-		expect(text).toContain('function literal_negative(');
+		expect(text).toContain('const literal_negative = ');
 		expect(diagnostics).toEqual([{ code: 'portable-emit-unfit-slot', path: 'literal.negative', message: 'arm 31 mounts into its holder' }]);
 	}, 60_000);
 });

@@ -2,7 +2,7 @@ import { asciiJson } from '../util/generated-source.ts';
 import { storageNodeOf } from '../compiler/model/node-map.ts';
 import type { AssembledAlias, AssembledList, AssembledNonterminal, AuthoredCompound } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
-import { triviaMembers, UPDATE_MEMBER_LINE, withLines, type HeldRead, type SetterEntry, type TriviaPositions } from './node-members.ts';
+import { oneValueSetters, triviaMembers, UPDATE_MEMBER_LINE, withLines, type HeldRead, type SetterEntry, type TriviaPositions } from './node-members.ts';
 
 import type { RecordLayout, RecordPlace } from './record-layout.ts';
 import { nodeRecordLayout } from './render-module.ts';
@@ -199,7 +199,7 @@ interface ViewKind {
 }
 
 export class BuiltViewTable {
-	readonly #withs = new Map<number, { readonly name: string; readonly kind: string }>();
+	readonly #withs = new Map<number, { readonly name: string; readonly kind: string; readonly takesOne: readonly string[] }>();
 	readonly #leaves = new Map<number, { readonly name: string; readonly body: string }>();
 	readonly #required = new Map<number, string>();
 	readonly #widths = new Map<number, number>();
@@ -209,7 +209,7 @@ export class BuiltViewTable {
 		const kindId = viewKindId(node);
 		if (this.#withs.has(kindId)) throw new Error(`record views: ${node.kind} has two record builders that each write its setters`);
 		const name = `with${node.typeName}`;
-		this.#withs.set(kindId, { name, kind: node.typeName });
+		this.#withs.set(kindId, { name, kind: node.typeName, takesOne: oneValueSetters(setters) });
 		this.#places.set(kindId, `[${places.join(', ')}]`);
 		return withLines(name, node.kind, inputs, readers, setters);
 	}
@@ -222,6 +222,16 @@ export class BuiltViewTable {
 			...[...this.#withs].sort(([a], [b]) => a - b).flatMap(([kindId, { name, kind }]) => [`    case ${kindId} /* ${kind} */:`, `      return ${name}(node, setter, args);`]),
 			'  }',
 			'  throw new Error(`no builder writes kind ${kind}, so a node of that kind has no $with`);',
+			'}',
+			'',
+			'export function setterTakes(kind: number, setter: string): number | undefined {',
+			'  switch (kind) {',
+			...[...this.#withs]
+				.filter(([, { takesOne }]) => takesOne.length > 0)
+				.sort(([a], [b]) => a - b)
+				.flatMap(([kindId, { kind, takesOne }]) => [`    case ${kindId} /* ${kind} */:`, `      return ${takesOne.map((setter) => `setter === ${asciiJson(setter)}`).join(' || ')} ? 1 : undefined;`]),
+			'  }',
+			'  return undefined;',
 			'}'
 		];
 	}
