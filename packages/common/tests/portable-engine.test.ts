@@ -12,7 +12,7 @@ const IF = { $path: 'statement.if', condition: 'a', statements: ['b'], alternati
 const keptIn = (value: unknown, isNode: (value: unknown) => boolean): readonly unknown[] =>
 	isNode(value) ? [value] : typeof value !== 'object' || value === null ? [] : Object.values(value).flatMap((held) => keptIn(held, isNode));
 
-describe.each(['arena', 'object'] as const)('a portable engine on %s storage', (nodeStorage) => {
+describe.each(['arena', 'object'] as const)('a portable surface on %s storage', (nodeStorage) => {
 	it('parses into structures and renders what its builders make of them', async () => {
 		using engine = await createEngine(python, { api: 'portable', nodeStorage });
 		const file = engine.parse(SOURCE);
@@ -124,7 +124,7 @@ describe('the tree of a portable parse in arena storage', () => {
 describe.each([
 	['arena', /was released/],
 	['object', /^if a:\n    b\n$/]
-] as const)('what a portable engine built on %s storage', (nodeStorage, afterwards) => {
+] as const)('what a portable surface built on %s storage', (nodeStorage, afterwards) => {
 	const rendered = (render: () => { toString(): string }): string => {
 		try {
 			return render().toString();
@@ -153,7 +153,7 @@ describe.each([
 	});
 });
 
-describe('the options of a portable engine', () => {
+describe('the options of a portable surface', () => {
 	it('renders with the options it was made with', async () => {
 		using engine = await createEngine(python, { api: 'portable', render: { layout: { indent: '\t' } } });
 		expect(engine.render(engine.build.statement.if(IF as never)).toString()).toBe('if a:\n\tb\n');

@@ -758,9 +758,9 @@ The trivia attached to the node.
 
 Every ERROR and MISSING region of the source, in source order; empty when the source parsed cleanly.
 
-### `packages/types/src/engine-api.ts::PortableEngineOptions`
+### `packages/types/src/engine-api.ts::PortableSurfaceOptions`
 
-The options a portable engine takes.
+The options a portable surface takes.
 
 ### `packages/types/src/engine-api.ts::SpelledTrivia`
 
@@ -1519,6 +1519,10 @@ The arms of a kind's one required choice of arms, emitted from the arm stamps th
 The value the shared kind tree holds at a vocabulary namespace, a prefix of kind paths that is no kind itself (`vocabularyNamespaces`): `{ $namespace: path }`, frozen and the same object in every language, beside a kind's `PortableKind`. It has no `$path`, since no node reads as a namespace itself; a namespace names the kinds beneath it. `ofType` takes it as it takes a portable kind and selects what the namespace's guard holds for (`ofTypeSteps`), and each grammar's generated `PortableKindsAt` stamps it on the namespace's entry (`emitPortableSurface`).
 
 An alias path has the same node: it is no kind, and it names what its target holds in a language that holds the alias.
+
+### `packages/types/src/portable.ts::PathsMayMeet`
+
+Whether some `$path` of one union and some of another might be the same string, which is how a language guard on the portable surface decides to drop a structure from a true branch. TypeScript reduces two different literals to `never` when it intersects them, but not two template types that differ, such as `` `literal.${string}` `` and `` `expression.call.${string}` ``. `SegmentsMayMeet` therefore compares them segment by segment, and answers no only where two literal segments differ. A segment holding a `${string}` can stand for several segments, so it ends the comparison with yes (`{} extends Record<S, 1>` holds for such an `S` and for no literal): a member is dropped only where it can't be one the guard holds for, and kept, intersected with the accepted paths, wherever it might.
 
 ### `packages/types/src/query-plan.ts::PortableDecimalParts`
 
@@ -2820,9 +2824,121 @@ The string input accepted for path `P`: the string members of its input type, or
 
 What a grammar's map states for a member of a path, in a one-element tuple, or the empty tuple where it states nothing. The tuple keeps a stated `never` apart from nothing stated.
 
+### `packages/types/src/portable.ts::PortableSurfaceGuards`
+
+The type of a portable surface's `is`: the language's guard tree with each guard also taking structures. It is a mapped type over the interfaces the language's own guards already have, so it is instantiated only where a surface's `is` is read.
+
+### `packages/types/src/vocabulary/contract.ts::FeatureOf`
+
+Each feature flag's marker interface, augmented by the generated `augment.ts`.
+
+### `packages/types/src/vocabulary/contract.ts::Closed`
+
+The features a set of flags stands for: the intersection of each flag's marker, which extends the features it builds on, so `{ classes: true }` includes `methods`.
+
+### `packages/types/src/vocabulary/contract.ts::Lacks`
+
+What a flag's type is asked to be when the language has no such feature, so that the refusal names the feature.
+
+### `packages/types/src/vocabulary/contract.ts::Offered`
+
+The constraint on the flags a surface may become: each flag the language holds stays as written, and each other one must be `Lacks`, which `true` is not.
+
+### `packages/types/src/vocabulary/contract.ts::LanguageFeatures`
+
+Per language with a portable surface, the feature flags it composes; augmented by the generated `augment.ts`.
+
+### `packages/types/src/vocabulary/contract.ts::NotBuilt`
+
+Per vocabulary path that a language composes and does not build, the languages that lack the builder; augmented by the generated `augment.ts`.
+
+### `packages/types/src/vocabulary/contract.ts::NotBuiltBy`
+
+What `build` holds at a path some language with the contract's features does not build. It has no call signature, so the refusal names the languages.
+
+### `packages/types/src/vocabulary/contract.ts::TakesText`
+
+Per vocabulary path, the languages whose guard answers true for some bare text there; augmented by the generated `augment.ts`.
+
+### `packages/types/src/vocabulary/contract.ts::TextArm`
+
+`string` where a language with the contract's features takes a text at the path, and `never` otherwise: what a guard keeps of a value's text members.
+
+### `packages/types/src/vocabulary/contract.ts::NamesOnly`
+
+Whether every `$path` a guard's type claims lies under the guard's own path. A path with a modifier or refinement segment (`clause.case.label`) is claimed as its kind's whole set, since a `$path` may hold those segments in any order; a failed guard must then remove no structure, so the structure arms are marked too. A path `$path` does name exactly keeps the narrowing of both branches, which rests on its guard holding for every structure under it.
+
+### `packages/types/src/vocabulary/contract.ts::Holding`
+
+The languages that have every flag of a contract: with `{}`, all of them.
+
+### `packages/types/src/vocabulary/contract.ts::FeatureContract`
+
+The contract a set of feature flags stands for, with the languages that have them as `holders`, which decides the paths `build` offers.
+
+### `packages/types/src/vocabulary/contract.ts::Lacking`
+
+The languages among a contract's `holders` that do not build a path. A grammar map without `holders` lacks none.
+
+### `packages/types/src/vocabulary/contract.ts::Builder`
+
+The function that builds a path, or `NotBuiltBy` where a language with the contract lacks it. A contract offers only what every such language builds, so a build that type-checks exists on whichever of them runs it.
+
+### `packages/types/src/vocabulary/contract.ts::Build`
+
+What `build` holds at a path: the `$missing` marker where the contract lacks the feature, and `Builder` otherwise.
+
+### `packages/types/src/vocabulary/contract.ts::Unnarrowed`
+
+The mark on the members a failed guard must not remove, `KeptArms` and the structures under a path `$path` can't name exactly: a class with a private member, so no plain type is assignable to a marked one. It is exported from the package so that a consumer's own declarations can name it; a mark that is not exported stops `declaration` emit of any value a guard has narrowed.
+
+### `packages/types/src/vocabulary/contract.ts::KeptArms`
+
+The node and kind id members of a value's type, and its text members where the path takes a text (`TextArm`), each marked `Unnarrowed`. A guard that holds keeps them, since any of them may answer true without being the path's structure, so a value that can be one is checked, with `isNode` or `typeof`, before a member is read. The mark keeps a failed guard from removing them: a type predicate removes from the other branch whatever is assignable to the asserted type, a plain type is not assignable to a marked one, and a value that fails the guard may still be any of them.
+
+### `packages/types/src/vocabulary/contract.ts::TreeMode`
+
+Which tree `PathTree` is read as: the build functions, the guards or the kinds.
+
+### `packages/types/src/vocabulary/contract.ts::PathTree`
+
+The vocabulary's paths nested by segment, augmented by the generated `augment.ts`. One tree serves `build`, `is` and `kinds`, so the three cannot list different paths.
+
+### `packages/types/src/vocabulary/contract.ts::PathGuard`
+
+A guard over a contract. A node, kind id or text on its own, and an `unknown` value, get a plain `boolean`: a guard can say nothing about the members of a node or an id, and narrowing one would also rule it out where the guard fails. A value that may be a structure narrows to the path's structure, beside whatever nodes and kind ids its type holds, and its texts where the path takes one (`KeptArms`). A comparison of `$path` cannot narrow such a value, because the open type of a value outside the contract may hold the same path.
+
+### `packages/types/src/vocabulary/contract.ts::PathAt`
+
+A path's member of the tree: a build function (`Missing<Feature>`, which has no call signature, where the contract lacks the path, and `NotBuiltBy` where a language with the contract does not build it), a guard, or its kind.
+
+### `packages/types/src/vocabulary/contract.ts::SpaceAt`
+
+A namespace's member of the tree: nothing to build, a guard whose structures are known only by their open `$path`, and its `$namespace`.
+
+### `packages/types/src/vocabulary/contract.ts::AliasAt`
+
+An alias path's member of the tree: nothing to build, the guard of what it reaches, and its `$namespace`.
+
+### `packages/types/src/vocabulary/map.ts::Outside`
+
+The type of a value in a contract's slot whose kind the contract lacks: its true `$path` is open under its namespace, and `$outside`, which no value has, keeps it from being written by hand. A value that was read passes through; only a guard looks into it. `Contract` states `composed`, which is what gives its slots this type; a grammar's map, and any other map, is untouched.
+
 ### `packages/types/src/vocabulary/map.ts::Slot`
 
 The type of a path's slot in a grammar: what the grammar's map states for it, or else what the vocabulary declares, with each path's modifiers and nodes added.
+
+### `packages/types/src/vocabulary/map.ts::Held`
+
+What a slot holds of the vocabulary's types `D`, per member: under a contract, a kind the contract lacks becomes `Outside` of its namespace; under a grammar's map with nodes, a path the map has no node for is dropped; and a kind read as text adds that text's input. It is one conditional per member because a second pass over `D` costs types in every slot of the vocabulary.
+
+### `packages/types/src/vocabulary/map.ts::AnyOutside`
+
+The values a contract can't name, as `Outside` of every namespace. A contract surface's projection gives them, since a node read through it keeps its true path whatever the contract has. It names every namespace and not only those holding a lacked path: finding those means reading every path, which costs a tenth of the vocabulary's types, and a contract that lacks nothing in a namespace is rare.
+
+### `packages/types/src/vocabulary/map.ts::Outsides`
+
+The `Outside` of each namespace, each instantiated once. A slot's union takes its lacked members from here, so members of one namespace are one type and collapse; an `Outside` instantiated per member leaves a union the compiler refuses to narrow.
 
 The vocabulary's side stands in the conditional's branch, so the compiler expands it only where someone reads the slot. A slot's declared type can hold more than a hundred paths, and every program that imports a language checks every slot's declaration. Passed to a helper type as an argument, that side is expanded at each declaration, and the vocabulary takes seven times the types and memory to check. `packages/tools/tests/vocabulary/type-count.test.ts` holds the count.
 
@@ -2860,7 +2976,7 @@ The misfits of a path's `$arms`: each arm's forms as `FormMisfit` judges them, a
 
 ### `packages/types/src/vocabulary/map.ts::Valued`
 
-For a type `D` shaped `{ $path; $value: string }`, the text input of that path. Any other `D` gives `never`.
+For a type `D` shaped `{ $path; $value: string }`, the text input of that path. Any other `D` gives `never`. A slot takes the same text through `Held`, which decides it in the one pass it makes over `D`.
 
 ### `packages/types/src/vocabulary/map.ts::Form`
 

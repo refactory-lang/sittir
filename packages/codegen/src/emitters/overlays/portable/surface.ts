@@ -31,6 +31,7 @@ export function emitPortableSurface({ nodeType, namespaces, aliases, root, kindI
 	const braces = (parts: readonly string[]): string => (parts.length === 0 ? '{}' : `{ ${parts.join('; ')} }`);
 	const members = (under: string, at: string): string[] =>
 		[...byPath.get(under)!.children].map(([name, child]) => `readonly ${q(name)}: ${at}[${q(child.path)}]`);
+	const structurePathsOf = ({ structurePaths: { under, also } }: NamespaceNode): string => [...under.flatMap((root) => [q(root), `\`${root}.\${string}\``]), ...also.map(q)].join(' | ');
 	const idsOf = (kinds: readonly string[]): string[] => [...new Set(kinds.map(kindIdOf))];
 	return [
 		GENERATED_HEADER,
@@ -45,6 +46,10 @@ export function emitPortableSurface({ nodeType, namespaces, aliases, root, kindI
 		'',
 		'export interface PortableTexts {',
 		...nodes.map((n) => `\t${q(n.path)}: ${textsOf(n).map(q).join(' | ') || 'never'};`),
+		'}',
+		'',
+		'export interface PortableStructurePaths {',
+		...nodes.map((n) => `\t${q(n.path)}: ${structurePathsOf(n)};`),
 		'}',
 		'',
 		'export interface PortableKindsAt {',

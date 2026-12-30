@@ -60,7 +60,7 @@ export function emitDescriptor(builders: B, input: DescriptorEmitInput, pin: str
 	const language = typeRef(portable === undefined ? 'Language' : 'PortableLanguage', api);
 	const hook = (name: string) => t.lookupType({ objectType: language, indexType: literal(name) });
 	const imports = [
-		typeImported('@sittir/types', specifier('ApiSurface'), specifier('BuilderMode'), specifier('CreateEngineOptions'), t.importSpecifier.as({ export: 'Engine', name: 'EngineOf' }), ...(portable === undefined ? ['Language'] : ['PortableEngine', 'PortableEngineOptions', 'PortableLanguage']).map(specifier)),
+		typeImported('@sittir/types', specifier('ApiSurface'), specifier('BuilderMode'), specifier('CreateEngineOptions'), t.importSpecifier.as({ export: 'Engine', name: 'EngineOf' }), ...(portable === undefined ? ['Language'] : ['PortableSurface', 'PortableSurfaceOptions', 'PortableLanguage']).map(specifier)),
 		types('./api.js', api),
 		values('@sittir/common/language', 'languageGuards'),
 		t.importStatement.clauseFrom({ importClause: t.importClause(t.namespaceImport(id(self))), source: str('./descriptor.js') }),
@@ -102,7 +102,7 @@ export function emitDescriptor(builders: B, input: DescriptorEmitInput, pin: str
 			...(result === undefined ? {} : { typeArguments: t.typeArguments(result) }),
 			arguments: t.arguments(t.arrowFunction.parameter({ content: id('m'), body: made }))
 		});
-	const eitherEngine = union([typeRef('EngineOf', api, 'BuilderMode'), typeRef('PortableEngine', api)]);
+	const eitherEngine = union([typeRef('EngineOf', api, 'BuilderMode'), typeRef('PortableSurface', api)]);
 	const made = call(dot(id('m'), 'createEngine'), id(self), id('options'));
 	const create =
 		portable === undefined
@@ -131,15 +131,15 @@ export function emitDescriptor(builders: B, input: DescriptorEmitInput, pin: str
 						content: t.functionSignature({
 							name: 'createEngine',
 							typeParameters: t.typeParameters(parameterOf('R', optionsOfApi, optionsOfApi)),
-							parameters: given(typeRef('PortableEngineOptions', api, 'R')),
-							returnType: promised(typeRef('PortableEngine', api)),
+							parameters: given(typeRef('PortableSurfaceOptions', api, 'R')),
+							returnType: promised(typeRef('PortableSurface', api)),
 							terminator: ';'
 						})
 					}),
 					t.exportStatementDefaultDeclaration({
 						content: t.functionDeclaration({
 							name: 'createEngine',
-							parameters: maybe(union([typeRef('CreateEngineOptions', api, optionsOfApi, 'BuilderMode'), typeRef('PortableEngineOptions', api)])),
+							parameters: maybe(union([typeRef('CreateEngineOptions', api, optionsOfApi, 'BuilderMode'), typeRef('PortableSurfaceOptions', api)])),
 							returnType: promised(eitherEngine),
 							body: block(ret(throughCommon(ternary(binary(t.memberExpression({ object: id('options'), operator: '?.', property: 'api' }), '===', str('portable')), made, made), eitherEngine)))
 						})
