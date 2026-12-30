@@ -376,9 +376,23 @@ The `forEach` terminal.
 
 The `at` terminal. A non-negative index stops at that item; a negative one must read the whole sequence to count from the end.
 
+### `packages/common/src/query.ts::StoredNode`
+
+A node as a condition reads it in object storage: the data it stores, its route from the root (none under a node that has none), the engine handle its texts are printed through, and the view of it, made only when a text has to be printed.
+
+### `packages/common/src/query.ts::storedNodeOf`
+
+A node object as the condition evaluator reads it (`StoredNode`).
+
+### `packages/common/src/query.ts::storedItems`
+
+How the JavaScript evaluator (`planSubjects`) reads the slots of a node in object storage, by the numbers of `querySlots`: a keyword's presence or count as that many keywords, the blank arm of an optional preference as no value, and any other value as it is stored, so a word the grammar spells more than one way is compared as written. A token whose parts were not read has no slots.
+
+A node that still stands as it was read is compared by the bytes its own coordinate spans, as Rust compares it. A changed or built one has no such bytes and is compared by its rendered text, without its own leading and trailing comments. A comment that a node inside it holds at its edge stays in that text.
+
 ### `packages/common/src/query.ts::whereHolds`
 
-Keeps the entries of a batch whose slots satisfy a `where` condition: entries are grouped by kind and by the read their routes start at, the receiver's for a walk's and the node's own for a slot's item, the plan of each kind comes from the step (`whereStep`) and is evaluated natively over the group's addresses in one call. An entry that is not a parsed node has no slots to read and is refused.
+Keeps the entries of a batch whose slots satisfy a `where` condition. A node that was built or changed is asked here (`holds` over `storedItems`). The other entries are grouped by kind and by the read their routes start at, the receiver's for a walk's and the node's own for a slot's item, the plan of each kind comes from the step (`whereStep`) and is evaluated natively over the group's addresses in one call. An entry that is not a parsed node has no slots to read and is refused.
 
 ### `packages/common/src/query.ts::sharedPlan`
 

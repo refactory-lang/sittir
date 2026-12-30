@@ -21,6 +21,7 @@ import type {
 	SlotRef,
 	SlotSubject,
 	TextRef,
+	TriviaSetter,
 	NodeCoordinate
 } from '@sittir/types';
 import { inTreeEngine, isLive, treeEngineHandle, type EngineHandle, type ViewNode } from './engine-scope.ts';
@@ -29,6 +30,8 @@ import { isCoordinate, readNode, type ReadIdentity, type TreeHandle } from './re
 import type { Arena } from './built-arena.ts';
 import { dataOf, HANDLE, isLeafLiteral, isObjectNode, refuseEditedLink, refuseExpiredLink, rootChanges, type Held, type Link, type ObjectLink } from './handle.ts';
 import { childView, linked, linkOf, opaqueText, readChild } from './stored-slot.ts';
+import { BLANK_KIND_ID } from './blank-arm.ts';
+import { sourceTextOf } from './node-data.ts';
 import { treeOf } from './tree-token.ts';
 import { holds, planSubjects, type PlanItems } from '@sittir/model/plan-holds';
 import { handleArenaOf } from './built-ref.ts';
@@ -669,7 +672,7 @@ function storedChildren(hooks: QueryHooks, data: object, link: ObjectLink | null
 	return children;
 }
 
-interface StoredNode {
+export interface StoredNode {
 	readonly data: object;
 	readonly route: ObjectLink | null;
 	readonly handle: EngineHandle | undefined;
@@ -683,7 +686,7 @@ class StoredKeyword {
 	) {}
 }
 
-function storedNodeOf(node: Held): StoredNode {
+export function storedNodeOf(node: Held): StoredNode {
 	return { data: dataOf(node), route: linkOf(node), handle: node[HANDLE], view: () => node };
 }
 
@@ -694,7 +697,12 @@ function printed(handle: EngineHandle | undefined, node: AnyUntypedNode | number
 	return output.toString();
 }
 
-function storedItems({ querySlots, view }: QueryHooks, handle: EngineHandle | undefined): PlanItems<StoredNode> {
+function withoutSides(node: AnyUntypedNode): AnyUntypedNode {
+	const { $trivia } = node as { readonly $trivia?: Partial<TriviaSetter<AnyUntypedNode>> };
+	return $trivia?.with === undefined ? node : $trivia.with({ leading: [], trailing: [] });
+}
+
+export function storedItems({ querySlots, view }: Pick<QueryHooks, 'querySlots' | 'view'>, handle: EngineHandle | undefined): PlanItems<StoredNode> {
 	const words = new Map<number, string>();
 	const wordText = (kind: number): string => {
 		const known = words.get(kind);
@@ -720,15 +728,14 @@ function storedItems({ querySlots, view }: QueryHooks, handle: EngineHandle | un
 				return { data: dataOf(isCoordinate(value) ? (readChild(value) as object) : value), route: link, handle, view: () => childView(value, handle, link, view) } satisfies StoredNode;
 			};
 			if (Array.isArray(held)) return held.map(itemOf);
-			return held === undefined || held === null ? [] : [itemOf(held, -1)];
+			return held === undefined || held === null || held === BLANK_KIND_ID ? [] : [itemOf(held, -1)];
 		},
 		textOf(item) {
 			if (typeof item === 'string') return item;
 			if (typeof item === 'number') return wordText(item);
 			if (item instanceof StoredKeyword) return item.text;
 			if (!isStored(item)) return undefined;
-			const { $text } = item.data as { readonly $text?: unknown };
-			return typeof $text === 'string' ? $text : printed(handle, item.view() as AnyUntypedNode);
+			return sourceTextOf(item.data) ?? printed(handle, withoutSides(item.view() as AnyUntypedNode));
 		},
 		typeOf: (item) => (typeof item === 'number' ? [item] : item instanceof StoredKeyword ? (item.kind === undefined ? [] : [item.kind]) : isStored(item) ? [kindOf(item.data) ?? -1] : []),
 		delimiterOf(item) {
