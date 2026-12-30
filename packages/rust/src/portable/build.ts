@@ -31,7 +31,6 @@ import {
 	literalValueIs,
 	noFormBuildsError,
 	partIs,
-	refuseItems,
 	refuseOtherPath,
 	refuseOtherValue,
 	refuseUnheld,
@@ -188971,6 +188970,1910 @@ const type_expression_reference_raw$399_type = (value: type_expression_reference
 			return unbuilt('type.expression.reference.raw.type', value);
 	}
 };
+const attribute$lacked = (slot: string) => {
+	switch (slot) {
+		case 'typeArguments':
+			return 'rust lacks the feature TypeScriptTypes';
+		default:
+			return undefined;
+	}
+};
+const clause_case_match$lacked = (slot: string) => {
+	switch (slot) {
+		case 'statements':
+			return 'rust lacks the feature PythonStatements';
+		default:
+			return undefined;
+	}
+};
+const clause_import_list_scoped$lacked = (slot: string) => {
+	switch (slot) {
+		case 'items':
+			return null;
+		default:
+			return undefined;
+	}
+};
+const declaration_constant$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ConstantAttributes';
+		case 'declarators':
+			return 'rust lacks the feature ConstantDeclaratorLists';
+		case 'names':
+		case 'values':
+			return 'rust lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_constant_private$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ConstantAttributes';
+		case 'declarators':
+			return 'rust lacks the feature ConstantDeclaratorLists';
+		case 'names':
+		case 'values':
+			return 'rust lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_constant_public$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ConstantAttributes';
+		case 'declarators':
+			return 'rust lacks the feature ConstantDeclaratorLists';
+		case 'names':
+		case 'values':
+			return 'rust lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_constant_public_internal$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ConstantAttributes';
+		case 'declarators':
+			return 'rust lacks the feature ConstantDeclaratorLists';
+		case 'names':
+		case 'values':
+			return 'rust lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_constant_public_restricted$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ConstantAttributes';
+		case 'declarators':
+			return 'rust lacks the feature ConstantDeclaratorLists';
+		case 'names':
+		case 'values':
+			return 'rust lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_function$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature FunctionAttributes';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_function_extern$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature FunctionAttributes';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_function_extern_private$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature FunctionAttributes';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_function_extern_public$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature FunctionAttributes';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_function_extern_public_internal$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature FunctionAttributes';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_function_extern_public_restricted$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature FunctionAttributes';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_function_private$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature FunctionAttributes';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_function_public$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature FunctionAttributes';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_function_public_internal$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature FunctionAttributes';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_function_public_restricted$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature FunctionAttributes';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_function_signature$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature FunctionAttributes';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'statements':
+			return null;
+		default:
+			return undefined;
+	}
+};
+const declaration_function_signature_extern$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature FunctionAttributes';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'statements':
+			return null;
+		default:
+			return undefined;
+	}
+};
+const declaration_function_signature_extern_private$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature FunctionAttributes';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'statements':
+			return null;
+		default:
+			return undefined;
+	}
+};
+const declaration_function_signature_extern_public$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature FunctionAttributes';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'statements':
+			return null;
+		default:
+			return undefined;
+	}
+};
+const declaration_function_signature_extern_public_internal$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature FunctionAttributes';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'statements':
+			return null;
+		default:
+			return undefined;
+	}
+};
+const declaration_function_signature_extern_public_restricted$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature FunctionAttributes';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'statements':
+			return null;
+		default:
+			return undefined;
+	}
+};
+const declaration_function_signature_private$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature FunctionAttributes';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'statements':
+			return null;
+		default:
+			return undefined;
+	}
+};
+const declaration_function_signature_public$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature FunctionAttributes';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'statements':
+			return null;
+		default:
+			return undefined;
+	}
+};
+const declaration_function_signature_public_internal$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature FunctionAttributes';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'statements':
+			return null;
+		default:
+			return undefined;
+	}
+};
+const declaration_function_signature_public_restricted$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature FunctionAttributes';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'statements':
+			return null;
+		default:
+			return undefined;
+	}
+};
+const declaration_member_enum_member$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+		case 'fields':
+			return null;
+		default:
+			return undefined;
+	}
+};
+const declaration_member_enum_member_private$lacked = (slot: string) => {
+	switch (slot) {
+		case 'arguments':
+		case 'members':
+			return 'rust lacks the feature JavaDeclarations';
+		case 'attributes':
+		case 'fields':
+			return null;
+		default:
+			return undefined;
+	}
+};
+const declaration_member_enum_member_public$lacked = (slot: string) => {
+	switch (slot) {
+		case 'arguments':
+		case 'members':
+			return 'rust lacks the feature JavaDeclarations';
+		case 'attributes':
+		case 'fields':
+			return null;
+		default:
+			return undefined;
+	}
+};
+const declaration_member_enum_member_public_internal$lacked = (slot: string) => {
+	switch (slot) {
+		case 'arguments':
+		case 'members':
+			return 'rust lacks the feature JavaDeclarations';
+		case 'attributes':
+		case 'fields':
+			return null;
+		default:
+			return undefined;
+	}
+};
+const declaration_member_enum_member_public_restricted$lacked = (slot: string) => {
+	switch (slot) {
+		case 'arguments':
+		case 'members':
+			return 'rust lacks the feature JavaDeclarations';
+		case 'attributes':
+		case 'fields':
+			return null;
+		default:
+			return undefined;
+	}
+};
+const declaration_member_enum_member_struct$lacked = (slot: string) => {
+	switch (slot) {
+		case 'arguments':
+		case 'members':
+			return 'rust lacks the feature JavaDeclarations';
+		case 'attributes':
+			return null;
+		default:
+			return undefined;
+	}
+};
+const declaration_member_enum_member_struct_private$lacked = (slot: string) => {
+	switch (slot) {
+		case 'arguments':
+		case 'members':
+			return 'rust lacks the feature JavaDeclarations';
+		case 'attributes':
+			return null;
+		default:
+			return undefined;
+	}
+};
+const declaration_member_enum_member_struct_public$lacked = (slot: string) => {
+	switch (slot) {
+		case 'arguments':
+		case 'members':
+			return 'rust lacks the feature JavaDeclarations';
+		case 'attributes':
+			return null;
+		default:
+			return undefined;
+	}
+};
+const declaration_member_enum_member_struct_public_internal$lacked = (slot: string) => {
+	switch (slot) {
+		case 'arguments':
+		case 'members':
+			return 'rust lacks the feature JavaDeclarations';
+		case 'attributes':
+			return null;
+		default:
+			return undefined;
+	}
+};
+const declaration_member_enum_member_struct_public_restricted$lacked = (slot: string) => {
+	switch (slot) {
+		case 'arguments':
+		case 'members':
+			return 'rust lacks the feature JavaDeclarations';
+		case 'attributes':
+			return null;
+		default:
+			return undefined;
+	}
+};
+const declaration_member_enum_member_tuple$lacked = (slot: string) => {
+	switch (slot) {
+		case 'arguments':
+		case 'members':
+			return 'rust lacks the feature JavaDeclarations';
+		case 'attributes':
+			return null;
+		default:
+			return undefined;
+	}
+};
+const declaration_member_enum_member_tuple_private$lacked = (slot: string) => {
+	switch (slot) {
+		case 'arguments':
+		case 'members':
+			return 'rust lacks the feature JavaDeclarations';
+		case 'attributes':
+			return null;
+		default:
+			return undefined;
+	}
+};
+const declaration_member_enum_member_tuple_public$lacked = (slot: string) => {
+	switch (slot) {
+		case 'arguments':
+		case 'members':
+			return 'rust lacks the feature JavaDeclarations';
+		case 'attributes':
+			return null;
+		default:
+			return undefined;
+	}
+};
+const declaration_member_enum_member_tuple_public_internal$lacked = (slot: string) => {
+	switch (slot) {
+		case 'arguments':
+		case 'members':
+			return 'rust lacks the feature JavaDeclarations';
+		case 'attributes':
+			return null;
+		default:
+			return undefined;
+	}
+};
+const declaration_member_enum_member_tuple_public_restricted$lacked = (slot: string) => {
+	switch (slot) {
+		case 'arguments':
+		case 'members':
+			return 'rust lacks the feature JavaDeclarations';
+		case 'attributes':
+			return null;
+		default:
+			return undefined;
+	}
+};
+const declaration_member_field$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return null;
+		case 'declarators':
+			return 'rust lacks the feature FieldDeclaratorLists';
+		case 'names':
+			return 'rust lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_field_private$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return null;
+		case 'declarators':
+			return 'rust lacks the feature FieldDeclaratorLists';
+		case 'names':
+			return 'rust lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_field_public$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return null;
+		case 'declarators':
+			return 'rust lacks the feature FieldDeclaratorLists';
+		case 'names':
+			return 'rust lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_field_public_internal$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return null;
+		case 'declarators':
+			return 'rust lacks the feature FieldDeclaratorLists';
+		case 'names':
+			return 'rust lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_field_public_restricted$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return null;
+		case 'declarators':
+			return 'rust lacks the feature FieldDeclaratorLists';
+		case 'names':
+			return 'rust lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_extern$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_extern_private$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_extern_public$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_extern_public_internal$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_extern_public_restricted$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_private$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_public$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_public_internal$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_public_restricted$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_signature$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'statements':
+			return null;
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_signature_extern$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'statements':
+			return null;
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_signature_extern_private$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'statements':
+			return null;
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_signature_extern_public$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'statements':
+			return null;
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_signature_extern_public_internal$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'statements':
+			return null;
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_signature_extern_public_restricted$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'statements':
+			return null;
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_signature_private$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'statements':
+			return null;
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_signature_public$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'statements':
+			return null;
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_signature_public_internal$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'statements':
+			return null;
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_signature_public_restricted$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'statements':
+			return null;
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_signature_static$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'statements':
+			return null;
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_signature_static_extern$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'statements':
+			return null;
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_signature_static_extern_private$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'statements':
+			return null;
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_signature_static_extern_public$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'statements':
+			return null;
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_signature_static_extern_public_internal$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'statements':
+			return null;
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_signature_static_extern_public_restricted$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'statements':
+			return null;
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_signature_static_private$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'statements':
+			return null;
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_signature_static_public$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'statements':
+			return null;
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_signature_static_public_internal$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'statements':
+			return null;
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_signature_static_public_restricted$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'statements':
+			return null;
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_static$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_static_extern$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_static_extern_private$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_static_extern_public$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_static_extern_public_internal$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_static_extern_public_restricted$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_static_private$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_static_public$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_static_public_internal$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_member_method_static_public_restricted$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ClassAttributes';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		case 'thrown':
+			return 'rust lacks the feature ExceptionSpecifications';
+		default:
+			return undefined;
+	}
+};
+const declaration_module$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature JavaDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_module_foreign$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature JavaDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_module_private$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature JavaDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_module_public$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature JavaDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_module_public_internal$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature JavaDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_module_public_restricted$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature JavaDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_parameter$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return null;
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'names':
+			return 'rust lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_parameter_receiver$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return null;
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'names':
+			return 'rust lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_parameter_variadic$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return null;
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'names':
+			return 'rust lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_type_enum$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature TypeAttributes';
+		case 'implements':
+			return 'rust lacks the feature EnumConformance';
+		default:
+			return undefined;
+	}
+};
+const declaration_type_enum_private$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature TypeAttributes';
+		case 'implements':
+			return 'rust lacks the feature EnumConformance';
+		default:
+			return undefined;
+	}
+};
+const declaration_type_enum_public$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature TypeAttributes';
+		case 'implements':
+			return 'rust lacks the feature EnumConformance';
+		default:
+			return undefined;
+	}
+};
+const declaration_type_enum_public_internal$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature TypeAttributes';
+		case 'implements':
+			return 'rust lacks the feature EnumConformance';
+		default:
+			return undefined;
+	}
+};
+const declaration_type_enum_public_restricted$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature TypeAttributes';
+		case 'implements':
+			return 'rust lacks the feature EnumConformance';
+		default:
+			return undefined;
+	}
+};
+const declaration_type_interface_trait$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature TypeAttributes';
+		case 'permitting':
+			return 'rust lacks the feature JavaDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_type_interface_trait_private$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature TypeAttributes';
+		case 'permitting':
+			return 'rust lacks the feature JavaDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_type_interface_trait_public$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature TypeAttributes';
+		case 'permitting':
+			return 'rust lacks the feature JavaDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_type_interface_trait_public_internal$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature TypeAttributes';
+		case 'permitting':
+			return 'rust lacks the feature JavaDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_type_interface_trait_public_restricted$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature TypeAttributes';
+		case 'permitting':
+			return 'rust lacks the feature JavaDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_type_parameter$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return null;
+		case 'names':
+			return 'rust lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_type_parameter_lifetime$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return null;
+		case 'names':
+			return 'rust lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_type_parameter_value$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return null;
+		case 'names':
+			return 'rust lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_type_struct$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature StructAttributes';
+		case 'implements':
+			return 'rust lacks the feature StructConformance';
+		case 'members':
+			return 'rust lacks the feature StructMembers';
+		default:
+			return undefined;
+	}
+};
+const declaration_type_struct_private$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature StructAttributes';
+		case 'implements':
+			return 'rust lacks the feature StructConformance';
+		case 'members':
+			return 'rust lacks the feature StructMembers';
+		default:
+			return undefined;
+	}
+};
+const declaration_type_struct_public$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature StructAttributes';
+		case 'implements':
+			return 'rust lacks the feature StructConformance';
+		case 'members':
+			return 'rust lacks the feature StructMembers';
+		default:
+			return undefined;
+	}
+};
+const declaration_type_struct_public_internal$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature StructAttributes';
+		case 'implements':
+			return 'rust lacks the feature StructConformance';
+		case 'members':
+			return 'rust lacks the feature StructMembers';
+		default:
+			return undefined;
+	}
+};
+const declaration_type_struct_public_restricted$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature StructAttributes';
+		case 'implements':
+			return 'rust lacks the feature StructConformance';
+		case 'members':
+			return 'rust lacks the feature StructMembers';
+		case 'parameters':
+			return 'rust lacks the feature PrimaryConstructors';
+		default:
+			return undefined;
+	}
+};
+const declaration_type_struct_tuple$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature StructAttributes';
+		case 'implements':
+			return 'rust lacks the feature StructConformance';
+		case 'members':
+			return 'rust lacks the feature StructMembers';
+		case 'parameters':
+			return 'rust lacks the feature PrimaryConstructors';
+		default:
+			return undefined;
+	}
+};
+const declaration_type_struct_tuple_private$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature StructAttributes';
+		case 'implements':
+			return 'rust lacks the feature StructConformance';
+		case 'members':
+			return 'rust lacks the feature StructMembers';
+		case 'parameters':
+			return 'rust lacks the feature PrimaryConstructors';
+		default:
+			return undefined;
+	}
+};
+const declaration_type_struct_tuple_public$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature StructAttributes';
+		case 'implements':
+			return 'rust lacks the feature StructConformance';
+		case 'members':
+			return 'rust lacks the feature StructMembers';
+		case 'parameters':
+			return 'rust lacks the feature PrimaryConstructors';
+		default:
+			return undefined;
+	}
+};
+const declaration_type_struct_tuple_public_internal$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature StructAttributes';
+		case 'implements':
+			return 'rust lacks the feature StructConformance';
+		case 'members':
+			return 'rust lacks the feature StructMembers';
+		case 'parameters':
+			return 'rust lacks the feature PrimaryConstructors';
+		default:
+			return undefined;
+	}
+};
+const declaration_type_struct_tuple_public_restricted$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature StructAttributes';
+		case 'implements':
+			return 'rust lacks the feature StructConformance';
+		case 'members':
+			return 'rust lacks the feature StructMembers';
+		case 'parameters':
+			return 'rust lacks the feature PrimaryConstructors';
+		default:
+			return undefined;
+	}
+};
+const declaration_type_struct_unit$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature StructAttributes';
+		case 'fields':
+			return null;
+		case 'implements':
+			return 'rust lacks the feature StructConformance';
+		case 'members':
+			return 'rust lacks the feature StructMembers';
+		case 'parameters':
+			return 'rust lacks the feature PrimaryConstructors';
+		default:
+			return undefined;
+	}
+};
+const declaration_type_struct_unit_private$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature StructAttributes';
+		case 'fields':
+			return null;
+		case 'implements':
+			return 'rust lacks the feature StructConformance';
+		case 'members':
+			return 'rust lacks the feature StructMembers';
+		case 'parameters':
+			return 'rust lacks the feature PrimaryConstructors';
+		default:
+			return undefined;
+	}
+};
+const declaration_type_struct_unit_public$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature StructAttributes';
+		case 'fields':
+			return null;
+		case 'implements':
+			return 'rust lacks the feature StructConformance';
+		case 'members':
+			return 'rust lacks the feature StructMembers';
+		case 'parameters':
+			return 'rust lacks the feature PrimaryConstructors';
+		default:
+			return undefined;
+	}
+};
+const declaration_type_struct_unit_public_internal$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature StructAttributes';
+		case 'fields':
+			return null;
+		case 'implements':
+			return 'rust lacks the feature StructConformance';
+		case 'members':
+			return 'rust lacks the feature StructMembers';
+		case 'parameters':
+			return 'rust lacks the feature PrimaryConstructors';
+		default:
+			return undefined;
+	}
+};
+const declaration_type_struct_unit_public_restricted$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature StructAttributes';
+		case 'fields':
+			return null;
+		case 'implements':
+			return 'rust lacks the feature StructConformance';
+		case 'members':
+			return 'rust lacks the feature StructMembers';
+		case 'parameters':
+			return 'rust lacks the feature PrimaryConstructors';
+		default:
+			return undefined;
+	}
+};
+const declaration_variable$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature JavaDeclarations';
+		case 'declarators':
+			return 'rust lacks the feature DeclaratorLists';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'names':
+		case 'values':
+			return 'rust lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_variable_private$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature JavaDeclarations';
+		case 'declarators':
+			return 'rust lacks the feature DeclaratorLists';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'names':
+		case 'values':
+			return 'rust lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_variable_public$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature JavaDeclarations';
+		case 'declarators':
+			return 'rust lacks the feature DeclaratorLists';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'names':
+		case 'values':
+			return 'rust lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_variable_public_internal$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature JavaDeclarations';
+		case 'declarators':
+			return 'rust lacks the feature DeclaratorLists';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'names':
+		case 'values':
+			return 'rust lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const declaration_variable_public_restricted$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature JavaDeclarations';
+		case 'declarators':
+			return 'rust lacks the feature DeclaratorLists';
+		case 'dimensions':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'names':
+		case 'values':
+			return 'rust lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const element_predicate_lifetime$lacked = (slot: string) => {
+	switch (slot) {
+		case 'typeParameters':
+			return null;
+		default:
+			return undefined;
+	}
+};
+const expression_assignment$lacked = (slot: string) => {
+	switch (slot) {
+		case 'targets':
+		case 'values':
+			return 'rust lacks the feature GoExpressions';
+		default:
+			return undefined;
+	}
+};
+const expression_assignment_compound_add$lacked = (slot: string) => {
+	switch (slot) {
+		case 'targets':
+		case 'values':
+			return 'rust lacks the feature GoExpressions';
+		default:
+			return undefined;
+	}
+};
+const expression_assignment_compound_bitwise_and$lacked = (slot: string) => {
+	switch (slot) {
+		case 'targets':
+		case 'values':
+			return 'rust lacks the feature GoExpressions';
+		default:
+			return undefined;
+	}
+};
+const expression_assignment_compound_bitwise_or$lacked = (slot: string) => {
+	switch (slot) {
+		case 'targets':
+		case 'values':
+			return 'rust lacks the feature GoExpressions';
+		default:
+			return undefined;
+	}
+};
+const expression_assignment_compound_bitwise_xor$lacked = (slot: string) => {
+	switch (slot) {
+		case 'targets':
+		case 'values':
+			return 'rust lacks the feature GoExpressions';
+		default:
+			return undefined;
+	}
+};
+const expression_assignment_compound_divide$lacked = (slot: string) => {
+	switch (slot) {
+		case 'targets':
+		case 'values':
+			return 'rust lacks the feature GoExpressions';
+		default:
+			return undefined;
+	}
+};
+const expression_assignment_compound_modulo$lacked = (slot: string) => {
+	switch (slot) {
+		case 'targets':
+		case 'values':
+			return 'rust lacks the feature GoExpressions';
+		default:
+			return undefined;
+	}
+};
+const expression_assignment_compound_multiply$lacked = (slot: string) => {
+	switch (slot) {
+		case 'targets':
+		case 'values':
+			return 'rust lacks the feature GoExpressions';
+		default:
+			return undefined;
+	}
+};
+const expression_assignment_compound_shift_left$lacked = (slot: string) => {
+	switch (slot) {
+		case 'targets':
+		case 'values':
+			return 'rust lacks the feature GoExpressions';
+		default:
+			return undefined;
+	}
+};
+const expression_assignment_compound_shift_right$lacked = (slot: string) => {
+	switch (slot) {
+		case 'targets':
+		case 'values':
+			return 'rust lacks the feature GoExpressions';
+		default:
+			return undefined;
+	}
+};
+const expression_assignment_compound_subtract$lacked = (slot: string) => {
+	switch (slot) {
+		case 'targets':
+		case 'values':
+			return 'rust lacks the feature GoExpressions';
+		default:
+			return undefined;
+	}
+};
+const expression_call_macro$lacked = (slot: string) => {
+	switch (slot) {
+		case 'typeArguments':
+			return null;
+		default:
+			return undefined;
+	}
+};
+const expression_collection_list$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature JavaExpressions';
+		case 'dimensions':
+		case 'lengths':
+			return 'rust lacks the feature ArrayCreationExpressions';
+		default:
+			return undefined;
+	}
+};
+const expression_collection_list_repeat$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature JavaExpressions';
+		case 'dimensions':
+		case 'lengths':
+			return 'rust lacks the feature ArrayCreationExpressions';
+		case 'elements':
+			return null;
+		default:
+			return undefined;
+	}
+};
+const expression_lambda$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature CsharpExpressions';
+		case 'typeParameters':
+			return 'rust lacks the feature GenericLambdas';
+		default:
+			return undefined;
+	}
+};
+const literal_string_escape$lacked = (slot: string) => {
+	switch (slot) {
+		case 'elements':
+			return null;
+		default:
+			return undefined;
+	}
+};
+const literal_string_text$lacked = (slot: string) => {
+	switch (slot) {
+		case 'elements':
+			return null;
+		default:
+			return undefined;
+	}
+};
+const statement_import$lacked = (slot: string) => {
+	switch (slot) {
+		case 'names':
+			return 'rust lacks the feature ImportLists';
+		default:
+			return undefined;
+	}
+};
+const statement_import_private$lacked = (slot: string) => {
+	switch (slot) {
+		case 'names':
+			return 'rust lacks the feature ImportLists';
+		default:
+			return undefined;
+	}
+};
+const statement_import_public$lacked = (slot: string) => {
+	switch (slot) {
+		case 'names':
+			return 'rust lacks the feature ImportLists';
+		default:
+			return undefined;
+	}
+};
+const statement_import_public_internal$lacked = (slot: string) => {
+	switch (slot) {
+		case 'names':
+			return 'rust lacks the feature ImportLists';
+		default:
+			return undefined;
+	}
+};
+const statement_import_public_restricted$lacked = (slot: string) => {
+	switch (slot) {
+		case 'names':
+			return 'rust lacks the feature ImportLists';
+		default:
+			return undefined;
+	}
+};
+const statement_loop_for_each$lacked = (slot: string) => {
+	switch (slot) {
+		case 'alternative':
+			return 'rust lacks the feature PythonStatements';
+		default:
+			return undefined;
+	}
+};
+const statement_loop_while$lacked = (slot: string) => {
+	switch (slot) {
+		case 'alternative':
+			return 'rust lacks the feature PythonStatements';
+		default:
+			return undefined;
+	}
+};
+const statement_return$lacked = (slot: string) => {
+	switch (slot) {
+		case 'values':
+			return 'rust lacks the feature GoStatements';
+		default:
+			return undefined;
+	}
+};
+const type_expression_collection_list$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'dimensions':
+		case 'lengths':
+			return 'rust lacks the feature CsharpTypes';
+		default:
+			return undefined;
+	}
+};
+const type_expression_collection_list_sized$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature ArrayDimensions';
+		case 'dimensions':
+		case 'lengths':
+			return 'rust lacks the feature CsharpTypes';
+		default:
+			return undefined;
+	}
+};
+const type_expression_function$lacked = (slot: string) => {
+	switch (slot) {
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
+const type_expression_function_extern$lacked = (slot: string) => {
+	switch (slot) {
+		case 'results':
+			return 'rust lacks the feature GoDeclarations';
+		default:
+			return undefined;
+	}
+};
 const argument$433 = (input: ArmInput<PathInput<RustMap, 'argument'>, argument$Slots>) => {
 	refuseUnheld('argument', input, ['attributes', 'value']);
 	if (input.attributes === undefined) return missing('argument.attributes');
@@ -188982,8 +190885,7 @@ const argument$433 = (input: ArmInput<PathInput<RustMap, 'argument'>, argument$S
 const attribute$195 = (
 	input: ArmInput<PathInput<RustMap, 'attribute'>, attribute$Slots>
 ): ReturnType<typeof b.attribute> => {
-	refuseItems('attribute', input, 'typeArguments', 'rust lacks the feature TypeScriptTypes');
-	refuseUnheld('attribute', input, ['path', 'tokens', 'typeArguments', 'value']);
+	refuseUnheld('attribute', input, ['path', 'tokens', 'value'], [], [], attribute$lacked);
 	if (input.tokens === undefined)
 		return input.value === undefined
 			? b.attribute({ path: input.path === undefined ? missing('attribute.path') : attribute$195_path(input.path) })
@@ -189042,8 +190944,14 @@ const clause_bounds_use$249 = (
 const clause_case_match$295 = (
 	input: ArmInput<PathInput<RustMap, 'clause.case.match'>, clause_case_match$407_406_295$Slots>
 ): ReturnType<typeof b.lastMatchArm> => {
-	refuseItems('clause.case.match', input, 'statements', 'rust lacks the feature PythonStatements');
-	refuseUnheld('clause.case.match', input, ['attributes', 'body', 'guard', 'pattern', 'statements']);
+	refuseUnheld(
+		'clause.case.match',
+		input,
+		['attributes', 'body', 'guard', 'pattern'],
+		[],
+		[],
+		clause_case_match$lacked
+	);
 	if (!(input.guard === undefined) && !(input.pattern !== undefined))
 		throw new Error('portable build: clause.case.match: guard builds only beside pattern');
 	return b.lastMatchArm({
@@ -189058,8 +190966,14 @@ const clause_case_match$295 = (
 const clause_case_match$406 = (
 	input: ArmInput<PathInput<RustMap, 'clause.case.match'>, clause_case_match$407_406_295$Slots>
 ): ReturnType<typeof b.matchArmExpression> => {
-	refuseItems('clause.case.match', input, 'statements', 'rust lacks the feature PythonStatements');
-	refuseUnheld('clause.case.match', input, ['attributes', 'body', 'guard', 'pattern', 'statements']);
+	refuseUnheld(
+		'clause.case.match',
+		input,
+		['attributes', 'body', 'guard', 'pattern'],
+		[],
+		[],
+		clause_case_match$lacked
+	);
 	if (!(input.guard === undefined) && !(input.pattern !== undefined))
 		throw new Error('portable build: clause.case.match: guard builds only beside pattern');
 	return b.matchArmExpression({
@@ -189074,8 +190988,14 @@ const clause_case_match$406 = (
 const clause_case_match$407 = (
 	input: ArmInput<PathInput<RustMap, 'clause.case.match'>, clause_case_match$407_406_295$Slots>
 ): ReturnType<typeof b.matchArmBlock> => {
-	refuseItems('clause.case.match', input, 'statements', 'rust lacks the feature PythonStatements');
-	refuseUnheld('clause.case.match', input, ['attributes', 'body', 'guard', 'pattern', 'statements']);
+	refuseUnheld(
+		'clause.case.match',
+		input,
+		['attributes', 'body', 'guard', 'pattern'],
+		[],
+		[],
+		clause_case_match$lacked
+	);
 	if (!(input.guard === undefined) && !(input.pattern !== undefined))
 		throw new Error('portable build: clause.case.match: guard builds only beside pattern');
 	return b.matchArmBlock({
@@ -189102,8 +191022,7 @@ const clause_import_list$229 = (
 const clause_import_list_scoped$228 = (
 	input: ArmInput<PathInput<RustMap, 'clause.import.list.scoped', 'scoped'>, clause_import_list_scoped$Slots>
 ): ReturnType<typeof b.scopedUseList> => {
-	refuseItems('clause.import.list.scoped', input, 'items');
-	refuseUnheld('clause.import.list.scoped', input, ['items', 'list', 'path']);
+	refuseUnheld('clause.import.list.scoped', input, ['list', 'path'], [], [], clause_import_list_scoped$lacked);
 	return b.scopedUseList({
 		path: input.path === undefined ? undefined : clause_import_list_scoped$228_path(input.path),
 		list: clause_import_list_scoped$228_list(input.list)
@@ -189174,19 +191093,7 @@ const comment_line_doc_inner$337 = (
 const declaration_constant$208 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.constant', 'constant'>, declaration_constant$Slots>
 ): ReturnType<typeof b.constItem> => {
-	refuseItems('declaration.constant', input, 'attributes', 'rust lacks the feature ConstantAttributes');
-	refuseItems('declaration.constant', input, 'declarators', 'rust lacks the feature ConstantDeclaratorLists');
-	refuseItems('declaration.constant', input, 'names', 'rust lacks the feature GoDeclarations');
-	refuseItems('declaration.constant', input, 'values', 'rust lacks the feature GoDeclarations');
-	refuseUnheld('declaration.constant', input, [
-		'attributes',
-		'declarators',
-		'name',
-		'names',
-		'type',
-		'value',
-		'values'
-	]);
+	refuseUnheld('declaration.constant', input, ['name', 'type', 'value'], [], [], declaration_constant$lacked);
 	return b.constItem({
 		name: input.name === undefined ? missing('declaration.constant.name') : declaration_constant$208_name(input.name),
 		type: input.type === undefined ? missing('declaration.constant.type') : declaration_constant$208_type(input.type),
@@ -189199,19 +191106,14 @@ const declaration_constant_private$208 = (
 		declaration_constant_private$Slots
 	>
 ): ReturnType<typeof b.constItem> => {
-	refuseItems('declaration.constant.private', input, 'attributes', 'rust lacks the feature ConstantAttributes');
-	refuseItems('declaration.constant.private', input, 'declarators', 'rust lacks the feature ConstantDeclaratorLists');
-	refuseItems('declaration.constant.private', input, 'names', 'rust lacks the feature GoDeclarations');
-	refuseItems('declaration.constant.private', input, 'values', 'rust lacks the feature GoDeclarations');
-	refuseUnheld('declaration.constant.private', input, [
-		'attributes',
-		'declarators',
-		'name',
-		'names',
-		'type',
-		'value',
-		'values'
-	]);
+	refuseUnheld(
+		'declaration.constant.private',
+		input,
+		['name', 'type', 'value'],
+		[],
+		[],
+		declaration_constant_private$lacked
+	);
 	return b.constItem({
 		name:
 			input.name === undefined
@@ -189231,19 +191133,14 @@ const declaration_constant_public$208 = (
 		declaration_constant_public$Slots
 	>
 ): ReturnType<typeof b.constItem> => {
-	refuseItems('declaration.constant.public', input, 'attributes', 'rust lacks the feature ConstantAttributes');
-	refuseItems('declaration.constant.public', input, 'declarators', 'rust lacks the feature ConstantDeclaratorLists');
-	refuseItems('declaration.constant.public', input, 'names', 'rust lacks the feature GoDeclarations');
-	refuseItems('declaration.constant.public', input, 'values', 'rust lacks the feature GoDeclarations');
-	refuseUnheld('declaration.constant.public', input, [
-		'attributes',
-		'declarators',
-		'name',
-		'names',
-		'type',
-		'value',
-		'values'
-	]);
+	refuseUnheld(
+		'declaration.constant.public',
+		input,
+		['name', 'type', 'value'],
+		[],
+		[],
+		declaration_constant_public$lacked
+	);
 	return b.constItem({
 		name:
 			input.name === undefined
@@ -189263,24 +191160,14 @@ const declaration_constant_public_internal$208 = (
 		declaration_constant_public_internal$Slots
 	>
 ): ReturnType<typeof b.constItem> => {
-	refuseItems('declaration.constant.public.internal', input, 'attributes', 'rust lacks the feature ConstantAttributes');
-	refuseItems(
+	refuseUnheld(
 		'declaration.constant.public.internal',
 		input,
-		'declarators',
-		'rust lacks the feature ConstantDeclaratorLists'
+		['name', 'type', 'value'],
+		[],
+		[],
+		declaration_constant_public_internal$lacked
 	);
-	refuseItems('declaration.constant.public.internal', input, 'names', 'rust lacks the feature GoDeclarations');
-	refuseItems('declaration.constant.public.internal', input, 'values', 'rust lacks the feature GoDeclarations');
-	refuseUnheld('declaration.constant.public.internal', input, [
-		'attributes',
-		'declarators',
-		'name',
-		'names',
-		'type',
-		'value',
-		'values'
-	]);
 	return b.constItem({
 		name:
 			input.name === undefined
@@ -189300,30 +191187,14 @@ const declaration_constant_public_restricted$208 = (
 		declaration_constant_public_restricted$Slots
 	>
 ): ReturnType<typeof b.constItem> => {
-	refuseItems(
+	refuseUnheld(
 		'declaration.constant.public.restricted',
 		input,
-		'attributes',
-		'rust lacks the feature ConstantAttributes'
+		['name', 'path', 'type', 'value'],
+		[],
+		[],
+		declaration_constant_public_restricted$lacked
 	);
-	refuseItems(
-		'declaration.constant.public.restricted',
-		input,
-		'declarators',
-		'rust lacks the feature ConstantDeclaratorLists'
-	);
-	refuseItems('declaration.constant.public.restricted', input, 'names', 'rust lacks the feature GoDeclarations');
-	refuseItems('declaration.constant.public.restricted', input, 'values', 'rust lacks the feature GoDeclarations');
-	refuseUnheld('declaration.constant.public.restricted', input, [
-		'attributes',
-		'declarators',
-		'name',
-		'names',
-		'path',
-		'type',
-		'value',
-		'values'
-	]);
 	if (textIsOneOf(input.path, ['crate', 'self']))
 		throw new Error(
 			'portable build: declaration.constant.public.restricted with the stated path does not read as declaration.constant.public.restricted'
@@ -189496,24 +191367,13 @@ const declaration_extension$215 = (
 const declaration_function$211 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.function', 'function'>, declaration_function$Slots>
 ): ReturnType<typeof b.functionItem> => {
-	refuseItems('declaration.function', input, 'attributes', 'rust lacks the feature FunctionAttributes');
-	refuseItems('declaration.function', input, 'results', 'rust lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.function',
 		input,
-		[
-			'attributes',
-			'bounds',
-			'name',
-			'parameters',
-			'receiver',
-			'results',
-			'returnType',
-			'statements',
-			'trailingExpression',
-			'typeParameters'
-		],
-		['async', 'const', 'unsafe']
+		['bounds', 'name', 'parameters', 'receiver', 'returnType', 'statements', 'trailingExpression', 'typeParameters'],
+		['async', 'const', 'unsafe'],
+		[],
+		declaration_function$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.function.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -189631,25 +191491,23 @@ const declaration_function_extern$211 = (
 		declaration_function_extern$Slots
 	>
 ): ReturnType<typeof b.functionItem> => {
-	refuseItems('declaration.function.extern', input, 'attributes', 'rust lacks the feature FunctionAttributes');
-	refuseItems('declaration.function.extern', input, 'results', 'rust lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.function.extern',
 		input,
 		[
 			'abi',
-			'attributes',
 			'bounds',
 			'name',
 			'parameters',
 			'receiver',
-			'results',
 			'returnType',
 			'statements',
 			'trailingExpression',
 			'typeParameters'
 		],
-		['async', 'const', 'unsafe']
+		['async', 'const', 'unsafe'],
+		[],
+		declaration_function_extern$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.function.extern.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -189779,25 +191637,23 @@ const declaration_function_extern_private$211 = (
 		declaration_function_extern_private$Slots
 	>
 ): ReturnType<typeof b.functionItem> => {
-	refuseItems('declaration.function.extern.private', input, 'attributes', 'rust lacks the feature FunctionAttributes');
-	refuseItems('declaration.function.extern.private', input, 'results', 'rust lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.function.extern.private',
 		input,
 		[
 			'abi',
-			'attributes',
 			'bounds',
 			'name',
 			'parameters',
 			'receiver',
-			'results',
 			'returnType',
 			'statements',
 			'trailingExpression',
 			'typeParameters'
 		],
-		['async', 'const', 'unsafe']
+		['async', 'const', 'unsafe'],
+		[],
+		declaration_function_extern_private$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.function.extern.private.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -189945,25 +191801,23 @@ const declaration_function_extern_public$211 = (
 		declaration_function_extern_public$Slots
 	>
 ): ReturnType<typeof b.functionItem> => {
-	refuseItems('declaration.function.extern.public', input, 'attributes', 'rust lacks the feature FunctionAttributes');
-	refuseItems('declaration.function.extern.public', input, 'results', 'rust lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.function.extern.public',
 		input,
 		[
 			'abi',
-			'attributes',
 			'bounds',
 			'name',
 			'parameters',
 			'receiver',
-			'results',
 			'returnType',
 			'statements',
 			'trailingExpression',
 			'typeParameters'
 		],
-		['async', 'const', 'unsafe']
+		['async', 'const', 'unsafe'],
+		[],
+		declaration_function_extern_public$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.function.extern.public.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -190103,30 +191957,23 @@ const declaration_function_extern_public_internal$211 = (
 		declaration_function_extern_public_internal$Slots
 	>
 ): ReturnType<typeof b.functionItem> => {
-	refuseItems(
-		'declaration.function.extern.public.internal',
-		input,
-		'attributes',
-		'rust lacks the feature FunctionAttributes'
-	);
-	refuseItems('declaration.function.extern.public.internal', input, 'results', 'rust lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.function.extern.public.internal',
 		input,
 		[
 			'abi',
-			'attributes',
 			'bounds',
 			'name',
 			'parameters',
 			'receiver',
-			'results',
 			'returnType',
 			'statements',
 			'trailingExpression',
 			'typeParameters'
 		],
-		['async', 'const', 'unsafe']
+		['async', 'const', 'unsafe'],
+		[],
+		declaration_function_extern_public_internal$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.function.extern.public.internal.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -190274,36 +192121,24 @@ const declaration_function_extern_public_restricted$211 = (
 		declaration_function_extern_public_restricted$Slots
 	>
 ): ReturnType<typeof b.functionItem> => {
-	refuseItems(
-		'declaration.function.extern.public.restricted',
-		input,
-		'attributes',
-		'rust lacks the feature FunctionAttributes'
-	);
-	refuseItems(
-		'declaration.function.extern.public.restricted',
-		input,
-		'results',
-		'rust lacks the feature GoDeclarations'
-	);
 	refuseUnheld(
 		'declaration.function.extern.public.restricted',
 		input,
 		[
 			'abi',
-			'attributes',
 			'bounds',
 			'name',
 			'parameters',
 			'path',
 			'receiver',
-			'results',
 			'returnType',
 			'statements',
 			'trailingExpression',
 			'typeParameters'
 		],
-		['async', 'const', 'unsafe']
+		['async', 'const', 'unsafe'],
+		[],
+		declaration_function_extern_public_restricted$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.function.extern.public.restricted.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -190622,24 +192457,13 @@ const declaration_function_private$211 = (
 		declaration_function_private$Slots
 	>
 ): ReturnType<typeof b.functionItem> => {
-	refuseItems('declaration.function.private', input, 'attributes', 'rust lacks the feature FunctionAttributes');
-	refuseItems('declaration.function.private', input, 'results', 'rust lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.function.private',
 		input,
-		[
-			'attributes',
-			'bounds',
-			'name',
-			'parameters',
-			'receiver',
-			'results',
-			'returnType',
-			'statements',
-			'trailingExpression',
-			'typeParameters'
-		],
-		['async', 'const', 'unsafe']
+		['bounds', 'name', 'parameters', 'receiver', 'returnType', 'statements', 'trailingExpression', 'typeParameters'],
+		['async', 'const', 'unsafe'],
+		[],
+		declaration_function_private$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.function.private.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -190769,24 +192593,13 @@ const declaration_function_public$211 = (
 		declaration_function_public$Slots
 	>
 ): ReturnType<typeof b.functionItem> => {
-	refuseItems('declaration.function.public', input, 'attributes', 'rust lacks the feature FunctionAttributes');
-	refuseItems('declaration.function.public', input, 'results', 'rust lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.function.public',
 		input,
-		[
-			'attributes',
-			'bounds',
-			'name',
-			'parameters',
-			'receiver',
-			'results',
-			'returnType',
-			'statements',
-			'trailingExpression',
-			'typeParameters'
-		],
-		['async', 'const', 'unsafe']
+		['bounds', 'name', 'parameters', 'receiver', 'returnType', 'statements', 'trailingExpression', 'typeParameters'],
+		['async', 'const', 'unsafe'],
+		[],
+		declaration_function_public$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.function.public.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -190916,24 +192729,13 @@ const declaration_function_public_internal$211 = (
 		declaration_function_public_internal$Slots
 	>
 ): ReturnType<typeof b.functionItem> => {
-	refuseItems('declaration.function.public.internal', input, 'attributes', 'rust lacks the feature FunctionAttributes');
-	refuseItems('declaration.function.public.internal', input, 'results', 'rust lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.function.public.internal',
 		input,
-		[
-			'attributes',
-			'bounds',
-			'name',
-			'parameters',
-			'receiver',
-			'results',
-			'returnType',
-			'statements',
-			'trailingExpression',
-			'typeParameters'
-		],
-		['async', 'const', 'unsafe']
+		['bounds', 'name', 'parameters', 'receiver', 'returnType', 'statements', 'trailingExpression', 'typeParameters'],
+		['async', 'const', 'unsafe'],
+		[],
+		declaration_function_public_internal$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.function.public.internal.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -191075,30 +192877,23 @@ const declaration_function_public_restricted$211 = (
 		declaration_function_public_restricted$Slots
 	>
 ): ReturnType<typeof b.functionItem> => {
-	refuseItems(
-		'declaration.function.public.restricted',
-		input,
-		'attributes',
-		'rust lacks the feature FunctionAttributes'
-	);
-	refuseItems('declaration.function.public.restricted', input, 'results', 'rust lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.function.public.restricted',
 		input,
 		[
-			'attributes',
 			'bounds',
 			'name',
 			'parameters',
 			'path',
 			'receiver',
-			'results',
 			'returnType',
 			'statements',
 			'trailingExpression',
 			'typeParameters'
 		],
-		['async', 'const', 'unsafe']
+		['async', 'const', 'unsafe'],
+		[],
+		declaration_function_public_restricted$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.function.public.restricted.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -191405,14 +193200,13 @@ const declaration_function_signature$212 = (
 		declaration_function_signature$Slots
 	>
 ): ReturnType<typeof b.functionSignatureItem> => {
-	refuseItems('declaration.function.signature', input, 'attributes', 'rust lacks the feature FunctionAttributes');
-	refuseItems('declaration.function.signature', input, 'results', 'rust lacks the feature GoDeclarations');
-	refuseItems('declaration.function.signature', input, 'statements');
 	refuseUnheld(
 		'declaration.function.signature',
 		input,
-		['attributes', 'bounds', 'name', 'parameters', 'receiver', 'results', 'returnType', 'statements', 'typeParameters'],
-		['async', 'const', 'safe', 'unsafe']
+		['bounds', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		['async', 'const', 'safe', 'unsafe'],
+		[],
+		declaration_function_signature$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.function.signature.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -191516,30 +193310,13 @@ const declaration_function_signature_extern$212 = (
 		declaration_function_signature_extern$Slots
 	>
 ): ReturnType<typeof b.functionSignatureItem> => {
-	refuseItems(
-		'declaration.function.signature.extern',
-		input,
-		'attributes',
-		'rust lacks the feature FunctionAttributes'
-	);
-	refuseItems('declaration.function.signature.extern', input, 'results', 'rust lacks the feature GoDeclarations');
-	refuseItems('declaration.function.signature.extern', input, 'statements');
 	refuseUnheld(
 		'declaration.function.signature.extern',
 		input,
-		[
-			'abi',
-			'attributes',
-			'bounds',
-			'name',
-			'parameters',
-			'receiver',
-			'results',
-			'returnType',
-			'statements',
-			'typeParameters'
-		],
-		['async', 'const', 'safe', 'unsafe']
+		['abi', 'bounds', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		['async', 'const', 'safe', 'unsafe'],
+		[],
+		declaration_function_signature_extern$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.function.signature.extern.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -191653,35 +193430,13 @@ const declaration_function_signature_extern_private$212 = (
 		declaration_function_signature_extern_private$Slots
 	>
 ): ReturnType<typeof b.functionSignatureItem> => {
-	refuseItems(
-		'declaration.function.signature.extern.private',
-		input,
-		'attributes',
-		'rust lacks the feature FunctionAttributes'
-	);
-	refuseItems(
-		'declaration.function.signature.extern.private',
-		input,
-		'results',
-		'rust lacks the feature GoDeclarations'
-	);
-	refuseItems('declaration.function.signature.extern.private', input, 'statements');
 	refuseUnheld(
 		'declaration.function.signature.extern.private',
 		input,
-		[
-			'abi',
-			'attributes',
-			'bounds',
-			'name',
-			'parameters',
-			'receiver',
-			'results',
-			'returnType',
-			'statements',
-			'typeParameters'
-		],
-		['async', 'const', 'safe', 'unsafe']
+		['abi', 'bounds', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		['async', 'const', 'safe', 'unsafe'],
+		[],
+		declaration_function_signature_extern_private$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.function.signature.extern.private.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -191797,35 +193552,13 @@ const declaration_function_signature_extern_public$212 = (
 		declaration_function_signature_extern_public$Slots
 	>
 ): ReturnType<typeof b.functionSignatureItem> => {
-	refuseItems(
-		'declaration.function.signature.extern.public',
-		input,
-		'attributes',
-		'rust lacks the feature FunctionAttributes'
-	);
-	refuseItems(
-		'declaration.function.signature.extern.public',
-		input,
-		'results',
-		'rust lacks the feature GoDeclarations'
-	);
-	refuseItems('declaration.function.signature.extern.public', input, 'statements');
 	refuseUnheld(
 		'declaration.function.signature.extern.public',
 		input,
-		[
-			'abi',
-			'attributes',
-			'bounds',
-			'name',
-			'parameters',
-			'receiver',
-			'results',
-			'returnType',
-			'statements',
-			'typeParameters'
-		],
-		['async', 'const', 'safe', 'unsafe']
+		['abi', 'bounds', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		['async', 'const', 'safe', 'unsafe'],
+		[],
+		declaration_function_signature_extern_public$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.function.signature.extern.public.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -191941,35 +193674,13 @@ const declaration_function_signature_extern_public_internal$212 = (
 		declaration_function_signature_extern_public_internal$Slots
 	>
 ): ReturnType<typeof b.functionSignatureItem> => {
-	refuseItems(
-		'declaration.function.signature.extern.public.internal',
-		input,
-		'attributes',
-		'rust lacks the feature FunctionAttributes'
-	);
-	refuseItems(
-		'declaration.function.signature.extern.public.internal',
-		input,
-		'results',
-		'rust lacks the feature GoDeclarations'
-	);
-	refuseItems('declaration.function.signature.extern.public.internal', input, 'statements');
 	refuseUnheld(
 		'declaration.function.signature.extern.public.internal',
 		input,
-		[
-			'abi',
-			'attributes',
-			'bounds',
-			'name',
-			'parameters',
-			'receiver',
-			'results',
-			'returnType',
-			'statements',
-			'typeParameters'
-		],
-		['async', 'const', 'safe', 'unsafe']
+		['abi', 'bounds', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		['async', 'const', 'safe', 'unsafe'],
+		[],
+		declaration_function_signature_extern_public_internal$lacked
 	);
 	if (input.parameters === undefined)
 		return missing('declaration.function.signature.extern.public.internal.parameters');
@@ -192098,36 +193809,13 @@ const declaration_function_signature_extern_public_restricted$212 = (
 		declaration_function_signature_extern_public_restricted$Slots
 	>
 ): ReturnType<typeof b.functionSignatureItem> => {
-	refuseItems(
-		'declaration.function.signature.extern.public.restricted',
-		input,
-		'attributes',
-		'rust lacks the feature FunctionAttributes'
-	);
-	refuseItems(
-		'declaration.function.signature.extern.public.restricted',
-		input,
-		'results',
-		'rust lacks the feature GoDeclarations'
-	);
-	refuseItems('declaration.function.signature.extern.public.restricted', input, 'statements');
 	refuseUnheld(
 		'declaration.function.signature.extern.public.restricted',
 		input,
-		[
-			'abi',
-			'attributes',
-			'bounds',
-			'name',
-			'parameters',
-			'path',
-			'receiver',
-			'results',
-			'returnType',
-			'statements',
-			'typeParameters'
-		],
-		['async', 'const', 'safe', 'unsafe']
+		['abi', 'bounds', 'name', 'parameters', 'path', 'receiver', 'returnType', 'typeParameters'],
+		['async', 'const', 'safe', 'unsafe'],
+		[],
+		declaration_function_signature_extern_public_restricted$lacked
 	);
 	if (input.parameters === undefined)
 		return missing('declaration.function.signature.extern.public.restricted.parameters');
@@ -192417,19 +194105,13 @@ const declaration_function_signature_private$212 = (
 		declaration_function_signature_private$Slots
 	>
 ): ReturnType<typeof b.functionSignatureItem> => {
-	refuseItems(
-		'declaration.function.signature.private',
-		input,
-		'attributes',
-		'rust lacks the feature FunctionAttributes'
-	);
-	refuseItems('declaration.function.signature.private', input, 'results', 'rust lacks the feature GoDeclarations');
-	refuseItems('declaration.function.signature.private', input, 'statements');
 	refuseUnheld(
 		'declaration.function.signature.private',
 		input,
-		['attributes', 'bounds', 'name', 'parameters', 'receiver', 'results', 'returnType', 'statements', 'typeParameters'],
-		['async', 'const', 'safe', 'unsafe']
+		['bounds', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		['async', 'const', 'safe', 'unsafe'],
+		[],
+		declaration_function_signature_private$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.function.signature.private.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -192539,19 +194221,13 @@ const declaration_function_signature_public$212 = (
 		declaration_function_signature_public$Slots
 	>
 ): ReturnType<typeof b.functionSignatureItem> => {
-	refuseItems(
-		'declaration.function.signature.public',
-		input,
-		'attributes',
-		'rust lacks the feature FunctionAttributes'
-	);
-	refuseItems('declaration.function.signature.public', input, 'results', 'rust lacks the feature GoDeclarations');
-	refuseItems('declaration.function.signature.public', input, 'statements');
 	refuseUnheld(
 		'declaration.function.signature.public',
 		input,
-		['attributes', 'bounds', 'name', 'parameters', 'receiver', 'results', 'returnType', 'statements', 'typeParameters'],
-		['async', 'const', 'safe', 'unsafe']
+		['bounds', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		['async', 'const', 'safe', 'unsafe'],
+		[],
+		declaration_function_signature_public$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.function.signature.public.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -192661,24 +194337,13 @@ const declaration_function_signature_public_internal$212 = (
 		declaration_function_signature_public_internal$Slots
 	>
 ): ReturnType<typeof b.functionSignatureItem> => {
-	refuseItems(
-		'declaration.function.signature.public.internal',
-		input,
-		'attributes',
-		'rust lacks the feature FunctionAttributes'
-	);
-	refuseItems(
-		'declaration.function.signature.public.internal',
-		input,
-		'results',
-		'rust lacks the feature GoDeclarations'
-	);
-	refuseItems('declaration.function.signature.public.internal', input, 'statements');
 	refuseUnheld(
 		'declaration.function.signature.public.internal',
 		input,
-		['attributes', 'bounds', 'name', 'parameters', 'receiver', 'results', 'returnType', 'statements', 'typeParameters'],
-		['async', 'const', 'safe', 'unsafe']
+		['bounds', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		['async', 'const', 'safe', 'unsafe'],
+		[],
+		declaration_function_signature_public_internal$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.function.signature.public.internal.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -192788,35 +194453,13 @@ const declaration_function_signature_public_restricted$212 = (
 		declaration_function_signature_public_restricted$Slots
 	>
 ): ReturnType<typeof b.functionSignatureItem> => {
-	refuseItems(
-		'declaration.function.signature.public.restricted',
-		input,
-		'attributes',
-		'rust lacks the feature FunctionAttributes'
-	);
-	refuseItems(
-		'declaration.function.signature.public.restricted',
-		input,
-		'results',
-		'rust lacks the feature GoDeclarations'
-	);
-	refuseItems('declaration.function.signature.public.restricted', input, 'statements');
 	refuseUnheld(
 		'declaration.function.signature.public.restricted',
 		input,
-		[
-			'attributes',
-			'bounds',
-			'name',
-			'parameters',
-			'path',
-			'receiver',
-			'results',
-			'returnType',
-			'statements',
-			'typeParameters'
-		],
-		['async', 'const', 'safe', 'unsafe']
+		['bounds', 'name', 'parameters', 'path', 'receiver', 'returnType', 'typeParameters'],
+		['async', 'const', 'safe', 'unsafe'],
+		[],
+		declaration_function_signature_public_restricted$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.function.signature.public.restricted.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -193265,8 +194908,14 @@ const declaration_member_enum_member$203 = (
 		declaration_member_enum_member$Slots
 	>
 ): ReturnType<typeof b.enumVariant> => {
-	refuseItems('declaration.member.enum_member', input, 'fields');
-	refuseUnheld('declaration.member.enum_member', input, ['attributes', 'fields', 'name', 'value']);
+	refuseUnheld(
+		'declaration.member.enum_member',
+		input,
+		['attributes', 'name', 'value'],
+		[],
+		[],
+		declaration_member_enum_member$lacked
+	);
 	return b.enumVariant({
 		name: declaration_member_enum_member$203_name(input.name),
 		value: input.value === undefined ? undefined : declaration_member_enum_member$203_value(input.value)
@@ -193278,17 +194927,14 @@ const declaration_member_enum_member_private$203 = (
 		declaration_member_enum_member_private$Slots
 	>
 ): ReturnType<typeof b.enumVariant> => {
-	refuseItems('declaration.member.enum_member.private', input, 'arguments', 'rust lacks the feature JavaDeclarations');
-	refuseItems('declaration.member.enum_member.private', input, 'fields');
-	refuseItems('declaration.member.enum_member.private', input, 'members', 'rust lacks the feature JavaDeclarations');
-	refuseUnheld('declaration.member.enum_member.private', input, [
-		'arguments',
-		'attributes',
-		'fields',
-		'members',
-		'name',
-		'value'
-	]);
+	refuseUnheld(
+		'declaration.member.enum_member.private',
+		input,
+		['attributes', 'name', 'value'],
+		[],
+		[],
+		declaration_member_enum_member_private$lacked
+	);
 	return b.enumVariant({
 		name: declaration_member_enum_member_private$203_name(input.name),
 		value: input.value === undefined ? undefined : declaration_member_enum_member_private$203_value(input.value),
@@ -193301,17 +194947,14 @@ const declaration_member_enum_member_public$203 = (
 		declaration_member_enum_member_public$Slots
 	>
 ): ReturnType<typeof b.enumVariant> => {
-	refuseItems('declaration.member.enum_member.public', input, 'arguments', 'rust lacks the feature JavaDeclarations');
-	refuseItems('declaration.member.enum_member.public', input, 'fields');
-	refuseItems('declaration.member.enum_member.public', input, 'members', 'rust lacks the feature JavaDeclarations');
-	refuseUnheld('declaration.member.enum_member.public', input, [
-		'arguments',
-		'attributes',
-		'fields',
-		'members',
-		'name',
-		'value'
-	]);
+	refuseUnheld(
+		'declaration.member.enum_member.public',
+		input,
+		['attributes', 'name', 'value'],
+		[],
+		[],
+		declaration_member_enum_member_public$lacked
+	);
 	return b.enumVariant({
 		name: declaration_member_enum_member_public$203_name(input.name),
 		value: input.value === undefined ? undefined : declaration_member_enum_member_public$203_value(input.value),
@@ -193324,27 +194967,14 @@ const declaration_member_enum_member_public_internal$203 = (
 		declaration_member_enum_member_public_internal$Slots
 	>
 ): ReturnType<typeof b.enumVariant> => {
-	refuseItems(
+	refuseUnheld(
 		'declaration.member.enum_member.public.internal',
 		input,
-		'arguments',
-		'rust lacks the feature JavaDeclarations'
+		['attributes', 'name', 'value'],
+		[],
+		[],
+		declaration_member_enum_member_public_internal$lacked
 	);
-	refuseItems('declaration.member.enum_member.public.internal', input, 'fields');
-	refuseItems(
-		'declaration.member.enum_member.public.internal',
-		input,
-		'members',
-		'rust lacks the feature JavaDeclarations'
-	);
-	refuseUnheld('declaration.member.enum_member.public.internal', input, [
-		'arguments',
-		'attributes',
-		'fields',
-		'members',
-		'name',
-		'value'
-	]);
 	return b.enumVariant({
 		name: declaration_member_enum_member_public_internal$203_name(input.name),
 		value:
@@ -193358,28 +194988,14 @@ const declaration_member_enum_member_public_restricted$203 = (
 		declaration_member_enum_member_public_restricted$Slots
 	>
 ): ReturnType<typeof b.enumVariant> => {
-	refuseItems(
+	refuseUnheld(
 		'declaration.member.enum_member.public.restricted',
 		input,
-		'arguments',
-		'rust lacks the feature JavaDeclarations'
+		['attributes', 'name', 'path', 'value'],
+		[],
+		[],
+		declaration_member_enum_member_public_restricted$lacked
 	);
-	refuseItems('declaration.member.enum_member.public.restricted', input, 'fields');
-	refuseItems(
-		'declaration.member.enum_member.public.restricted',
-		input,
-		'members',
-		'rust lacks the feature JavaDeclarations'
-	);
-	refuseUnheld('declaration.member.enum_member.public.restricted', input, [
-		'arguments',
-		'attributes',
-		'fields',
-		'members',
-		'name',
-		'path',
-		'value'
-	]);
 	if (textIsOneOf(input.path, ['crate', 'self']))
 		throw new Error(
 			'portable build: declaration.member.enum_member.public.restricted with the stated path does not read as declaration.member.enum_member.public.restricted'
@@ -193423,16 +195039,14 @@ const declaration_member_enum_member_struct$203 = (
 		declaration_member_enum_member_struct$Slots
 	>
 ): ReturnType<typeof b.enumVariant> => {
-	refuseItems('declaration.member.enum_member.struct', input, 'arguments', 'rust lacks the feature JavaDeclarations');
-	refuseItems('declaration.member.enum_member.struct', input, 'members', 'rust lacks the feature JavaDeclarations');
-	refuseUnheld('declaration.member.enum_member.struct', input, [
-		'arguments',
-		'attributes',
-		'fields',
-		'members',
-		'name',
-		'value'
-	]);
+	refuseUnheld(
+		'declaration.member.enum_member.struct',
+		input,
+		['attributes', 'fields', 'name', 'value'],
+		[],
+		[],
+		declaration_member_enum_member_struct$lacked
+	);
 	const fields$first = (input.fields ?? [])[0];
 	const fields$rest = (input.fields ?? []).slice(1);
 	return b.enumVariant({
@@ -193454,26 +195068,14 @@ const declaration_member_enum_member_struct_private$203 = (
 		declaration_member_enum_member_struct_private$Slots
 	>
 ): ReturnType<typeof b.enumVariant> => {
-	refuseItems(
+	refuseUnheld(
 		'declaration.member.enum_member.struct.private',
 		input,
-		'arguments',
-		'rust lacks the feature JavaDeclarations'
+		['attributes', 'fields', 'name', 'value'],
+		[],
+		[],
+		declaration_member_enum_member_struct_private$lacked
 	);
-	refuseItems(
-		'declaration.member.enum_member.struct.private',
-		input,
-		'members',
-		'rust lacks the feature JavaDeclarations'
-	);
-	refuseUnheld('declaration.member.enum_member.struct.private', input, [
-		'arguments',
-		'attributes',
-		'fields',
-		'members',
-		'name',
-		'value'
-	]);
 	const fields$first = (input.fields ?? [])[0];
 	const fields$rest = (input.fields ?? []).slice(1);
 	return b.enumVariant({
@@ -193496,26 +195098,14 @@ const declaration_member_enum_member_struct_public$203 = (
 		declaration_member_enum_member_struct_public$Slots
 	>
 ): ReturnType<typeof b.enumVariant> => {
-	refuseItems(
+	refuseUnheld(
 		'declaration.member.enum_member.struct.public',
 		input,
-		'arguments',
-		'rust lacks the feature JavaDeclarations'
+		['attributes', 'fields', 'name', 'value'],
+		[],
+		[],
+		declaration_member_enum_member_struct_public$lacked
 	);
-	refuseItems(
-		'declaration.member.enum_member.struct.public',
-		input,
-		'members',
-		'rust lacks the feature JavaDeclarations'
-	);
-	refuseUnheld('declaration.member.enum_member.struct.public', input, [
-		'arguments',
-		'attributes',
-		'fields',
-		'members',
-		'name',
-		'value'
-	]);
 	const fields$first = (input.fields ?? [])[0];
 	const fields$rest = (input.fields ?? []).slice(1);
 	return b.enumVariant({
@@ -193538,26 +195128,14 @@ const declaration_member_enum_member_struct_public_internal$203 = (
 		declaration_member_enum_member_struct_public_internal$Slots
 	>
 ): ReturnType<typeof b.enumVariant> => {
-	refuseItems(
+	refuseUnheld(
 		'declaration.member.enum_member.struct.public.internal',
 		input,
-		'arguments',
-		'rust lacks the feature JavaDeclarations'
+		['attributes', 'fields', 'name', 'value'],
+		[],
+		[],
+		declaration_member_enum_member_struct_public_internal$lacked
 	);
-	refuseItems(
-		'declaration.member.enum_member.struct.public.internal',
-		input,
-		'members',
-		'rust lacks the feature JavaDeclarations'
-	);
-	refuseUnheld('declaration.member.enum_member.struct.public.internal', input, [
-		'arguments',
-		'attributes',
-		'fields',
-		'members',
-		'name',
-		'value'
-	]);
 	const fields$first = (input.fields ?? [])[0];
 	const fields$rest = (input.fields ?? []).slice(1);
 	return b.enumVariant({
@@ -193583,27 +195161,14 @@ const declaration_member_enum_member_struct_public_restricted$203 = (
 		declaration_member_enum_member_struct_public_restricted$Slots
 	>
 ): ReturnType<typeof b.enumVariant> => {
-	refuseItems(
+	refuseUnheld(
 		'declaration.member.enum_member.struct.public.restricted',
 		input,
-		'arguments',
-		'rust lacks the feature JavaDeclarations'
+		['attributes', 'fields', 'name', 'path', 'value'],
+		[],
+		[],
+		declaration_member_enum_member_struct_public_restricted$lacked
 	);
-	refuseItems(
-		'declaration.member.enum_member.struct.public.restricted',
-		input,
-		'members',
-		'rust lacks the feature JavaDeclarations'
-	);
-	refuseUnheld('declaration.member.enum_member.struct.public.restricted', input, [
-		'arguments',
-		'attributes',
-		'fields',
-		'members',
-		'name',
-		'path',
-		'value'
-	]);
 	const fields$first = (input.fields ?? [])[0];
 	const fields$rest = (input.fields ?? []).slice(1);
 	if (textIsOneOf(input.path, ['crate', 'self']))
@@ -193669,16 +195234,14 @@ const declaration_member_enum_member_tuple$203 = (
 		declaration_member_enum_member_tuple$Slots
 	>
 ): ReturnType<typeof b.enumVariant> => {
-	refuseItems('declaration.member.enum_member.tuple', input, 'arguments', 'rust lacks the feature JavaDeclarations');
-	refuseItems('declaration.member.enum_member.tuple', input, 'members', 'rust lacks the feature JavaDeclarations');
-	refuseUnheld('declaration.member.enum_member.tuple', input, [
-		'arguments',
-		'attributes',
-		'fields',
-		'members',
-		'name',
-		'value'
-	]);
+	refuseUnheld(
+		'declaration.member.enum_member.tuple',
+		input,
+		['attributes', 'fields', 'name', 'value'],
+		[],
+		[],
+		declaration_member_enum_member_tuple$lacked
+	);
 	const fields$first = (input.fields ?? [])[0];
 	const fields$rest = (input.fields ?? []).slice(1);
 	return b.enumVariant({
@@ -193700,26 +195263,14 @@ const declaration_member_enum_member_tuple_private$203 = (
 		declaration_member_enum_member_tuple_private$Slots
 	>
 ): ReturnType<typeof b.enumVariant> => {
-	refuseItems(
+	refuseUnheld(
 		'declaration.member.enum_member.tuple.private',
 		input,
-		'arguments',
-		'rust lacks the feature JavaDeclarations'
+		['attributes', 'fields', 'name', 'value'],
+		[],
+		[],
+		declaration_member_enum_member_tuple_private$lacked
 	);
-	refuseItems(
-		'declaration.member.enum_member.tuple.private',
-		input,
-		'members',
-		'rust lacks the feature JavaDeclarations'
-	);
-	refuseUnheld('declaration.member.enum_member.tuple.private', input, [
-		'arguments',
-		'attributes',
-		'fields',
-		'members',
-		'name',
-		'value'
-	]);
 	const fields$first = (input.fields ?? [])[0];
 	const fields$rest = (input.fields ?? []).slice(1);
 	return b.enumVariant({
@@ -193742,26 +195293,14 @@ const declaration_member_enum_member_tuple_public$203 = (
 		declaration_member_enum_member_tuple_public$Slots
 	>
 ): ReturnType<typeof b.enumVariant> => {
-	refuseItems(
+	refuseUnheld(
 		'declaration.member.enum_member.tuple.public',
 		input,
-		'arguments',
-		'rust lacks the feature JavaDeclarations'
+		['attributes', 'fields', 'name', 'value'],
+		[],
+		[],
+		declaration_member_enum_member_tuple_public$lacked
 	);
-	refuseItems(
-		'declaration.member.enum_member.tuple.public',
-		input,
-		'members',
-		'rust lacks the feature JavaDeclarations'
-	);
-	refuseUnheld('declaration.member.enum_member.tuple.public', input, [
-		'arguments',
-		'attributes',
-		'fields',
-		'members',
-		'name',
-		'value'
-	]);
 	const fields$first = (input.fields ?? [])[0];
 	const fields$rest = (input.fields ?? []).slice(1);
 	return b.enumVariant({
@@ -193784,26 +195323,14 @@ const declaration_member_enum_member_tuple_public_internal$203 = (
 		declaration_member_enum_member_tuple_public_internal$Slots
 	>
 ): ReturnType<typeof b.enumVariant> => {
-	refuseItems(
+	refuseUnheld(
 		'declaration.member.enum_member.tuple.public.internal',
 		input,
-		'arguments',
-		'rust lacks the feature JavaDeclarations'
+		['attributes', 'fields', 'name', 'value'],
+		[],
+		[],
+		declaration_member_enum_member_tuple_public_internal$lacked
 	);
-	refuseItems(
-		'declaration.member.enum_member.tuple.public.internal',
-		input,
-		'members',
-		'rust lacks the feature JavaDeclarations'
-	);
-	refuseUnheld('declaration.member.enum_member.tuple.public.internal', input, [
-		'arguments',
-		'attributes',
-		'fields',
-		'members',
-		'name',
-		'value'
-	]);
 	const fields$first = (input.fields ?? [])[0];
 	const fields$rest = (input.fields ?? []).slice(1);
 	return b.enumVariant({
@@ -193829,27 +195356,14 @@ const declaration_member_enum_member_tuple_public_restricted$203 = (
 		declaration_member_enum_member_tuple_public_restricted$Slots
 	>
 ): ReturnType<typeof b.enumVariant> => {
-	refuseItems(
+	refuseUnheld(
 		'declaration.member.enum_member.tuple.public.restricted',
 		input,
-		'arguments',
-		'rust lacks the feature JavaDeclarations'
+		['attributes', 'fields', 'name', 'path', 'value'],
+		[],
+		[],
+		declaration_member_enum_member_tuple_public_restricted$lacked
 	);
-	refuseItems(
-		'declaration.member.enum_member.tuple.public.restricted',
-		input,
-		'members',
-		'rust lacks the feature JavaDeclarations'
-	);
-	refuseUnheld('declaration.member.enum_member.tuple.public.restricted', input, [
-		'arguments',
-		'attributes',
-		'fields',
-		'members',
-		'name',
-		'path',
-		'value'
-	]);
 	const fields$first = (input.fields ?? [])[0];
 	const fields$rest = (input.fields ?? []).slice(1);
 	if (textIsOneOf(input.path, ['crate', 'self']))
@@ -193912,9 +195426,14 @@ const declaration_member_enum_member_tuple_public_restricted$203 = (
 const declaration_member_field$205 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.member.field', 'field'>, declaration_member_field$205_434$Slots>
 ): ReturnType<typeof b.fieldDeclaration> => {
-	refuseItems('declaration.member.field', input, 'declarators', 'rust lacks the feature FieldDeclaratorLists');
-	refuseItems('declaration.member.field', input, 'names', 'rust lacks the feature GoDeclarations');
-	refuseUnheld('declaration.member.field', input, ['attributes', 'declarators', 'name', 'names', 'type']);
+	refuseUnheld(
+		'declaration.member.field',
+		input,
+		['attributes', 'name', 'type'],
+		[],
+		[],
+		declaration_member_field$lacked
+	);
 	return b.fieldDeclaration({
 		name:
 			input.name === undefined
@@ -193929,9 +195448,7 @@ const declaration_member_field$205 = (
 const declaration_member_field$434 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.member.field', 'field'>, declaration_member_field$205_434$Slots>
 ) => {
-	refuseItems('declaration.member.field', input, 'declarators', 'rust lacks the feature FieldDeclaratorLists');
-	refuseItems('declaration.member.field', input, 'names', 'rust lacks the feature GoDeclarations');
-	refuseUnheld('declaration.member.field', input, ['attributes', 'declarators', 'names', 'type']);
+	refuseUnheld('declaration.member.field', input, ['attributes', 'type'], [], [], declaration_member_field$lacked);
 	return {
 		attributeItems: (input.attributes ?? []).map(declaration_member_field$434_attributes),
 		type:
@@ -193946,9 +195463,14 @@ const declaration_member_field_private$205 = (
 		declaration_member_field_private$205_434$Slots
 	>
 ): ReturnType<typeof b.fieldDeclaration> => {
-	refuseItems('declaration.member.field.private', input, 'declarators', 'rust lacks the feature FieldDeclaratorLists');
-	refuseItems('declaration.member.field.private', input, 'names', 'rust lacks the feature GoDeclarations');
-	refuseUnheld('declaration.member.field.private', input, ['attributes', 'declarators', 'name', 'names', 'type']);
+	refuseUnheld(
+		'declaration.member.field.private',
+		input,
+		['attributes', 'name', 'type'],
+		[],
+		[],
+		declaration_member_field_private$lacked
+	);
 	return b.fieldDeclaration({
 		name:
 			input.name === undefined
@@ -193967,9 +195489,14 @@ const declaration_member_field_private$434 = (
 		declaration_member_field_private$205_434$Slots
 	>
 ) => {
-	refuseItems('declaration.member.field.private', input, 'declarators', 'rust lacks the feature FieldDeclaratorLists');
-	refuseItems('declaration.member.field.private', input, 'names', 'rust lacks the feature GoDeclarations');
-	refuseUnheld('declaration.member.field.private', input, ['attributes', 'declarators', 'names', 'type']);
+	refuseUnheld(
+		'declaration.member.field.private',
+		input,
+		['attributes', 'type'],
+		[],
+		[],
+		declaration_member_field_private$lacked
+	);
 	return {
 		attributeItems: (input.attributes ?? []).map(declaration_member_field_private$434_attributes),
 		type:
@@ -193985,9 +195512,14 @@ const declaration_member_field_public$205 = (
 		declaration_member_field_public$205_434$Slots
 	>
 ): ReturnType<typeof b.fieldDeclaration> => {
-	refuseItems('declaration.member.field.public', input, 'declarators', 'rust lacks the feature FieldDeclaratorLists');
-	refuseItems('declaration.member.field.public', input, 'names', 'rust lacks the feature GoDeclarations');
-	refuseUnheld('declaration.member.field.public', input, ['attributes', 'declarators', 'name', 'names', 'type']);
+	refuseUnheld(
+		'declaration.member.field.public',
+		input,
+		['attributes', 'name', 'type'],
+		[],
+		[],
+		declaration_member_field_public$lacked
+	);
 	return b.fieldDeclaration({
 		name:
 			input.name === undefined
@@ -194006,9 +195538,14 @@ const declaration_member_field_public$434 = (
 		declaration_member_field_public$205_434$Slots
 	>
 ) => {
-	refuseItems('declaration.member.field.public', input, 'declarators', 'rust lacks the feature FieldDeclaratorLists');
-	refuseItems('declaration.member.field.public', input, 'names', 'rust lacks the feature GoDeclarations');
-	refuseUnheld('declaration.member.field.public', input, ['attributes', 'declarators', 'names', 'type']);
+	refuseUnheld(
+		'declaration.member.field.public',
+		input,
+		['attributes', 'type'],
+		[],
+		[],
+		declaration_member_field_public$lacked
+	);
 	return {
 		attributeItems: (input.attributes ?? []).map(declaration_member_field_public$434_attributes),
 		type:
@@ -194024,20 +195561,14 @@ const declaration_member_field_public_internal$205 = (
 		declaration_member_field_public_internal$205_434$Slots
 	>
 ): ReturnType<typeof b.fieldDeclaration> => {
-	refuseItems(
+	refuseUnheld(
 		'declaration.member.field.public.internal',
 		input,
-		'declarators',
-		'rust lacks the feature FieldDeclaratorLists'
+		['attributes', 'name', 'type'],
+		[],
+		[],
+		declaration_member_field_public_internal$lacked
 	);
-	refuseItems('declaration.member.field.public.internal', input, 'names', 'rust lacks the feature GoDeclarations');
-	refuseUnheld('declaration.member.field.public.internal', input, [
-		'attributes',
-		'declarators',
-		'name',
-		'names',
-		'type'
-	]);
 	return b.fieldDeclaration({
 		name:
 			input.name === undefined
@@ -194056,14 +195587,14 @@ const declaration_member_field_public_internal$434 = (
 		declaration_member_field_public_internal$205_434$Slots
 	>
 ) => {
-	refuseItems(
+	refuseUnheld(
 		'declaration.member.field.public.internal',
 		input,
-		'declarators',
-		'rust lacks the feature FieldDeclaratorLists'
+		['attributes', 'type'],
+		[],
+		[],
+		declaration_member_field_public_internal$lacked
 	);
-	refuseItems('declaration.member.field.public.internal', input, 'names', 'rust lacks the feature GoDeclarations');
-	refuseUnheld('declaration.member.field.public.internal', input, ['attributes', 'declarators', 'names', 'type']);
 	return {
 		attributeItems: (input.attributes ?? []).map(declaration_member_field_public_internal$434_attributes),
 		type:
@@ -194079,21 +195610,14 @@ const declaration_member_field_public_restricted$205 = (
 		declaration_member_field_public_restricted$205_434$Slots
 	>
 ): ReturnType<typeof b.fieldDeclaration> => {
-	refuseItems(
+	refuseUnheld(
 		'declaration.member.field.public.restricted',
 		input,
-		'declarators',
-		'rust lacks the feature FieldDeclaratorLists'
+		['attributes', 'name', 'path', 'type'],
+		[],
+		[],
+		declaration_member_field_public_restricted$lacked
 	);
-	refuseItems('declaration.member.field.public.restricted', input, 'names', 'rust lacks the feature GoDeclarations');
-	refuseUnheld('declaration.member.field.public.restricted', input, [
-		'attributes',
-		'declarators',
-		'name',
-		'names',
-		'path',
-		'type'
-	]);
 	if (textIsOneOf(input.path, ['crate', 'self']))
 		throw new Error(
 			'portable build: declaration.member.field.public.restricted with the stated path does not read as declaration.member.field.public.restricted'
@@ -194147,20 +195671,14 @@ const declaration_member_field_public_restricted$434 = (
 		declaration_member_field_public_restricted$205_434$Slots
 	>
 ) => {
-	refuseItems(
+	refuseUnheld(
 		'declaration.member.field.public.restricted',
 		input,
-		'declarators',
-		'rust lacks the feature FieldDeclaratorLists'
+		['attributes', 'path', 'type'],
+		[],
+		[],
+		declaration_member_field_public_restricted$lacked
 	);
-	refuseItems('declaration.member.field.public.restricted', input, 'names', 'rust lacks the feature GoDeclarations');
-	refuseUnheld('declaration.member.field.public.restricted', input, [
-		'attributes',
-		'declarators',
-		'names',
-		'path',
-		'type'
-	]);
 	if (textIsOneOf(input.path, ['crate', 'self']))
 		throw new Error(
 			'portable build: declaration.member.field.public.restricted with the stated path does not read as declaration.member.field.public.restricted'
@@ -194205,28 +195723,13 @@ const declaration_member_field_public_restricted$434 = (
 const declaration_member_method$502 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.member.method', 'method'>, declaration_member_method$Slots>
 ): ReturnType<typeof b.methodDeclaration> => {
-	refuseItems('declaration.member.method', input, 'attributes', 'rust lacks the feature ClassAttributes');
-	refuseItems('declaration.member.method', input, 'dimensions', 'rust lacks the feature ArrayDimensions');
-	refuseItems('declaration.member.method', input, 'results', 'rust lacks the feature GoDeclarations');
-	refuseItems('declaration.member.method', input, 'thrown', 'rust lacks the feature ExceptionSpecifications');
 	refuseUnheld(
 		'declaration.member.method',
 		input,
-		[
-			'attributes',
-			'bounds',
-			'dimensions',
-			'name',
-			'parameters',
-			'receiver',
-			'results',
-			'returnType',
-			'statements',
-			'thrown',
-			'trailingExpression',
-			'typeParameters'
-		],
-		['async', 'const', 'default', 'unsafe']
+		['bounds', 'name', 'parameters', 'receiver', 'returnType', 'statements', 'trailingExpression', 'typeParameters'],
+		['async', 'const', 'default', 'unsafe'],
+		[],
+		declaration_member_method$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -194303,29 +195806,23 @@ const declaration_member_method_extern$502 = (
 		declaration_member_method_extern$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
-	refuseItems('declaration.member.method.extern', input, 'attributes', 'rust lacks the feature ClassAttributes');
-	refuseItems('declaration.member.method.extern', input, 'dimensions', 'rust lacks the feature ArrayDimensions');
-	refuseItems('declaration.member.method.extern', input, 'results', 'rust lacks the feature GoDeclarations');
-	refuseItems('declaration.member.method.extern', input, 'thrown', 'rust lacks the feature ExceptionSpecifications');
 	refuseUnheld(
 		'declaration.member.method.extern',
 		input,
 		[
 			'abi',
-			'attributes',
 			'bounds',
-			'dimensions',
 			'name',
 			'parameters',
 			'receiver',
-			'results',
 			'returnType',
 			'statements',
-			'thrown',
 			'trailingExpression',
 			'typeParameters'
 		],
-		['async', 'const', 'default', 'unsafe']
+		['async', 'const', 'default', 'unsafe'],
+		[],
+		declaration_member_method_extern$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.extern.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -194461,44 +195958,23 @@ const declaration_member_method_extern_private$502 = (
 		declaration_member_method_extern_private$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
-	refuseItems(
-		'declaration.member.method.extern.private',
-		input,
-		'attributes',
-		'rust lacks the feature ClassAttributes'
-	);
-	refuseItems(
-		'declaration.member.method.extern.private',
-		input,
-		'dimensions',
-		'rust lacks the feature ArrayDimensions'
-	);
-	refuseItems('declaration.member.method.extern.private', input, 'results', 'rust lacks the feature GoDeclarations');
-	refuseItems(
-		'declaration.member.method.extern.private',
-		input,
-		'thrown',
-		'rust lacks the feature ExceptionSpecifications'
-	);
 	refuseUnheld(
 		'declaration.member.method.extern.private',
 		input,
 		[
 			'abi',
-			'attributes',
 			'bounds',
-			'dimensions',
 			'name',
 			'parameters',
 			'receiver',
-			'results',
 			'returnType',
 			'statements',
-			'thrown',
 			'trailingExpression',
 			'typeParameters'
 		],
-		['async', 'const', 'default', 'unsafe']
+		['async', 'const', 'default', 'unsafe'],
+		[],
+		declaration_member_method_extern_private$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.extern.private.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -194648,34 +196124,23 @@ const declaration_member_method_extern_public$502 = (
 		declaration_member_method_extern_public$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
-	refuseItems('declaration.member.method.extern.public', input, 'attributes', 'rust lacks the feature ClassAttributes');
-	refuseItems('declaration.member.method.extern.public', input, 'dimensions', 'rust lacks the feature ArrayDimensions');
-	refuseItems('declaration.member.method.extern.public', input, 'results', 'rust lacks the feature GoDeclarations');
-	refuseItems(
-		'declaration.member.method.extern.public',
-		input,
-		'thrown',
-		'rust lacks the feature ExceptionSpecifications'
-	);
 	refuseUnheld(
 		'declaration.member.method.extern.public',
 		input,
 		[
 			'abi',
-			'attributes',
 			'bounds',
-			'dimensions',
 			'name',
 			'parameters',
 			'receiver',
-			'results',
 			'returnType',
 			'statements',
-			'thrown',
 			'trailingExpression',
 			'typeParameters'
 		],
-		['async', 'const', 'default', 'unsafe']
+		['async', 'const', 'default', 'unsafe'],
+		[],
+		declaration_member_method_extern_public$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.extern.public.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -194825,49 +196290,23 @@ const declaration_member_method_extern_public_internal$502 = (
 		declaration_member_method_extern_public_internal$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
-	refuseItems(
-		'declaration.member.method.extern.public.internal',
-		input,
-		'attributes',
-		'rust lacks the feature ClassAttributes'
-	);
-	refuseItems(
-		'declaration.member.method.extern.public.internal',
-		input,
-		'dimensions',
-		'rust lacks the feature ArrayDimensions'
-	);
-	refuseItems(
-		'declaration.member.method.extern.public.internal',
-		input,
-		'results',
-		'rust lacks the feature GoDeclarations'
-	);
-	refuseItems(
-		'declaration.member.method.extern.public.internal',
-		input,
-		'thrown',
-		'rust lacks the feature ExceptionSpecifications'
-	);
 	refuseUnheld(
 		'declaration.member.method.extern.public.internal',
 		input,
 		[
 			'abi',
-			'attributes',
 			'bounds',
-			'dimensions',
 			'name',
 			'parameters',
 			'receiver',
-			'results',
 			'returnType',
 			'statements',
-			'thrown',
 			'trailingExpression',
 			'typeParameters'
 		],
-		['async', 'const', 'default', 'unsafe']
+		['async', 'const', 'default', 'unsafe'],
+		[],
+		declaration_member_method_extern_public_internal$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.extern.public.internal.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -195029,50 +196468,24 @@ const declaration_member_method_extern_public_restricted$502 = (
 		declaration_member_method_extern_public_restricted$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
-	refuseItems(
-		'declaration.member.method.extern.public.restricted',
-		input,
-		'attributes',
-		'rust lacks the feature ClassAttributes'
-	);
-	refuseItems(
-		'declaration.member.method.extern.public.restricted',
-		input,
-		'dimensions',
-		'rust lacks the feature ArrayDimensions'
-	);
-	refuseItems(
-		'declaration.member.method.extern.public.restricted',
-		input,
-		'results',
-		'rust lacks the feature GoDeclarations'
-	);
-	refuseItems(
-		'declaration.member.method.extern.public.restricted',
-		input,
-		'thrown',
-		'rust lacks the feature ExceptionSpecifications'
-	);
 	refuseUnheld(
 		'declaration.member.method.extern.public.restricted',
 		input,
 		[
 			'abi',
-			'attributes',
 			'bounds',
-			'dimensions',
 			'name',
 			'parameters',
 			'path',
 			'receiver',
-			'results',
 			'returnType',
 			'statements',
-			'thrown',
 			'trailingExpression',
 			'typeParameters'
 		],
-		['async', 'const', 'default', 'unsafe']
+		['async', 'const', 'default', 'unsafe'],
+		[],
+		declaration_member_method_extern_public_restricted$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.extern.public.restricted.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -195419,28 +196832,13 @@ const declaration_member_method_private$502 = (
 		declaration_member_method_private$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
-	refuseItems('declaration.member.method.private', input, 'attributes', 'rust lacks the feature ClassAttributes');
-	refuseItems('declaration.member.method.private', input, 'dimensions', 'rust lacks the feature ArrayDimensions');
-	refuseItems('declaration.member.method.private', input, 'results', 'rust lacks the feature GoDeclarations');
-	refuseItems('declaration.member.method.private', input, 'thrown', 'rust lacks the feature ExceptionSpecifications');
 	refuseUnheld(
 		'declaration.member.method.private',
 		input,
-		[
-			'attributes',
-			'bounds',
-			'dimensions',
-			'name',
-			'parameters',
-			'receiver',
-			'results',
-			'returnType',
-			'statements',
-			'thrown',
-			'trailingExpression',
-			'typeParameters'
-		],
-		['async', 'const', 'default', 'unsafe']
+		['bounds', 'name', 'parameters', 'receiver', 'returnType', 'statements', 'trailingExpression', 'typeParameters'],
+		['async', 'const', 'default', 'unsafe'],
+		[],
+		declaration_member_method_private$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.private.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -195572,28 +196970,13 @@ const declaration_member_method_public$502 = (
 		declaration_member_method_public$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
-	refuseItems('declaration.member.method.public', input, 'attributes', 'rust lacks the feature ClassAttributes');
-	refuseItems('declaration.member.method.public', input, 'dimensions', 'rust lacks the feature ArrayDimensions');
-	refuseItems('declaration.member.method.public', input, 'results', 'rust lacks the feature GoDeclarations');
-	refuseItems('declaration.member.method.public', input, 'thrown', 'rust lacks the feature ExceptionSpecifications');
 	refuseUnheld(
 		'declaration.member.method.public',
 		input,
-		[
-			'attributes',
-			'bounds',
-			'dimensions',
-			'name',
-			'parameters',
-			'receiver',
-			'results',
-			'returnType',
-			'statements',
-			'thrown',
-			'trailingExpression',
-			'typeParameters'
-		],
-		['async', 'const', 'default', 'unsafe']
+		['bounds', 'name', 'parameters', 'receiver', 'returnType', 'statements', 'trailingExpression', 'typeParameters'],
+		['async', 'const', 'default', 'unsafe'],
+		[],
+		declaration_member_method_public$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.public.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -195725,43 +197108,13 @@ const declaration_member_method_public_internal$502 = (
 		declaration_member_method_public_internal$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
-	refuseItems(
-		'declaration.member.method.public.internal',
-		input,
-		'attributes',
-		'rust lacks the feature ClassAttributes'
-	);
-	refuseItems(
-		'declaration.member.method.public.internal',
-		input,
-		'dimensions',
-		'rust lacks the feature ArrayDimensions'
-	);
-	refuseItems('declaration.member.method.public.internal', input, 'results', 'rust lacks the feature GoDeclarations');
-	refuseItems(
-		'declaration.member.method.public.internal',
-		input,
-		'thrown',
-		'rust lacks the feature ExceptionSpecifications'
-	);
 	refuseUnheld(
 		'declaration.member.method.public.internal',
 		input,
-		[
-			'attributes',
-			'bounds',
-			'dimensions',
-			'name',
-			'parameters',
-			'receiver',
-			'results',
-			'returnType',
-			'statements',
-			'thrown',
-			'trailingExpression',
-			'typeParameters'
-		],
-		['async', 'const', 'default', 'unsafe']
+		['bounds', 'name', 'parameters', 'receiver', 'returnType', 'statements', 'trailingExpression', 'typeParameters'],
+		['async', 'const', 'default', 'unsafe'],
+		[],
+		declaration_member_method_public_internal$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.public.internal.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -195905,44 +197258,23 @@ const declaration_member_method_public_restricted$502 = (
 		declaration_member_method_public_restricted$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
-	refuseItems(
-		'declaration.member.method.public.restricted',
-		input,
-		'attributes',
-		'rust lacks the feature ClassAttributes'
-	);
-	refuseItems(
-		'declaration.member.method.public.restricted',
-		input,
-		'dimensions',
-		'rust lacks the feature ArrayDimensions'
-	);
-	refuseItems('declaration.member.method.public.restricted', input, 'results', 'rust lacks the feature GoDeclarations');
-	refuseItems(
-		'declaration.member.method.public.restricted',
-		input,
-		'thrown',
-		'rust lacks the feature ExceptionSpecifications'
-	);
 	refuseUnheld(
 		'declaration.member.method.public.restricted',
 		input,
 		[
-			'attributes',
 			'bounds',
-			'dimensions',
 			'name',
 			'parameters',
 			'path',
 			'receiver',
-			'results',
 			'returnType',
 			'statements',
-			'thrown',
 			'trailingExpression',
 			'typeParameters'
 		],
-		['async', 'const', 'default', 'unsafe']
+		['async', 'const', 'default', 'unsafe'],
+		[],
+		declaration_member_method_public_restricted$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.public.restricted.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -196253,28 +197585,13 @@ const declaration_member_method_signature$504 = (
 		declaration_member_method_signature$Slots
 	>
 ): ReturnType<typeof b.signatureMethodDeclaration> => {
-	refuseItems('declaration.member.method.signature', input, 'attributes', 'rust lacks the feature ClassAttributes');
-	refuseItems('declaration.member.method.signature', input, 'dimensions', 'rust lacks the feature ArrayDimensions');
-	refuseItems('declaration.member.method.signature', input, 'results', 'rust lacks the feature GoDeclarations');
-	refuseItems('declaration.member.method.signature', input, 'statements');
-	refuseItems('declaration.member.method.signature', input, 'thrown', 'rust lacks the feature ExceptionSpecifications');
 	refuseUnheld(
 		'declaration.member.method.signature',
 		input,
-		[
-			'attributes',
-			'bounds',
-			'dimensions',
-			'name',
-			'parameters',
-			'receiver',
-			'results',
-			'returnType',
-			'statements',
-			'thrown',
-			'typeParameters'
-		],
-		['async', 'const', 'default', 'safe', 'unsafe']
+		['bounds', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		['async', 'const', 'default', 'safe', 'unsafe'],
+		[],
+		declaration_member_method_signature$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -196384,44 +197701,13 @@ const declaration_member_method_signature_extern$504 = (
 		declaration_member_method_signature_extern$Slots
 	>
 ): ReturnType<typeof b.signatureMethodDeclaration> => {
-	refuseItems(
-		'declaration.member.method.signature.extern',
-		input,
-		'attributes',
-		'rust lacks the feature ClassAttributes'
-	);
-	refuseItems(
-		'declaration.member.method.signature.extern',
-		input,
-		'dimensions',
-		'rust lacks the feature ArrayDimensions'
-	);
-	refuseItems('declaration.member.method.signature.extern', input, 'results', 'rust lacks the feature GoDeclarations');
-	refuseItems('declaration.member.method.signature.extern', input, 'statements');
-	refuseItems(
-		'declaration.member.method.signature.extern',
-		input,
-		'thrown',
-		'rust lacks the feature ExceptionSpecifications'
-	);
 	refuseUnheld(
 		'declaration.member.method.signature.extern',
 		input,
-		[
-			'abi',
-			'attributes',
-			'bounds',
-			'dimensions',
-			'name',
-			'parameters',
-			'receiver',
-			'results',
-			'returnType',
-			'statements',
-			'thrown',
-			'typeParameters'
-		],
-		['async', 'const', 'default', 'safe', 'unsafe']
+		['abi', 'bounds', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		['async', 'const', 'default', 'safe', 'unsafe'],
+		[],
+		declaration_member_method_signature_extern$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.extern.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -196537,49 +197823,13 @@ const declaration_member_method_signature_extern_private$504 = (
 		declaration_member_method_signature_extern_private$Slots
 	>
 ): ReturnType<typeof b.signatureMethodDeclaration> => {
-	refuseItems(
-		'declaration.member.method.signature.extern.private',
-		input,
-		'attributes',
-		'rust lacks the feature ClassAttributes'
-	);
-	refuseItems(
-		'declaration.member.method.signature.extern.private',
-		input,
-		'dimensions',
-		'rust lacks the feature ArrayDimensions'
-	);
-	refuseItems(
-		'declaration.member.method.signature.extern.private',
-		input,
-		'results',
-		'rust lacks the feature GoDeclarations'
-	);
-	refuseItems('declaration.member.method.signature.extern.private', input, 'statements');
-	refuseItems(
-		'declaration.member.method.signature.extern.private',
-		input,
-		'thrown',
-		'rust lacks the feature ExceptionSpecifications'
-	);
 	refuseUnheld(
 		'declaration.member.method.signature.extern.private',
 		input,
-		[
-			'abi',
-			'attributes',
-			'bounds',
-			'dimensions',
-			'name',
-			'parameters',
-			'receiver',
-			'results',
-			'returnType',
-			'statements',
-			'thrown',
-			'typeParameters'
-		],
-		['async', 'const', 'default', 'safe', 'unsafe']
+		['abi', 'bounds', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		['async', 'const', 'default', 'safe', 'unsafe'],
+		[],
+		declaration_member_method_signature_extern_private$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.extern.private.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -196709,49 +197959,13 @@ const declaration_member_method_signature_extern_public$504 = (
 		declaration_member_method_signature_extern_public$Slots
 	>
 ): ReturnType<typeof b.signatureMethodDeclaration> => {
-	refuseItems(
-		'declaration.member.method.signature.extern.public',
-		input,
-		'attributes',
-		'rust lacks the feature ClassAttributes'
-	);
-	refuseItems(
-		'declaration.member.method.signature.extern.public',
-		input,
-		'dimensions',
-		'rust lacks the feature ArrayDimensions'
-	);
-	refuseItems(
-		'declaration.member.method.signature.extern.public',
-		input,
-		'results',
-		'rust lacks the feature GoDeclarations'
-	);
-	refuseItems('declaration.member.method.signature.extern.public', input, 'statements');
-	refuseItems(
-		'declaration.member.method.signature.extern.public',
-		input,
-		'thrown',
-		'rust lacks the feature ExceptionSpecifications'
-	);
 	refuseUnheld(
 		'declaration.member.method.signature.extern.public',
 		input,
-		[
-			'abi',
-			'attributes',
-			'bounds',
-			'dimensions',
-			'name',
-			'parameters',
-			'receiver',
-			'results',
-			'returnType',
-			'statements',
-			'thrown',
-			'typeParameters'
-		],
-		['async', 'const', 'default', 'safe', 'unsafe']
+		['abi', 'bounds', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		['async', 'const', 'default', 'safe', 'unsafe'],
+		[],
+		declaration_member_method_signature_extern_public$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.extern.public.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -196885,49 +198099,13 @@ const declaration_member_method_signature_extern_public_internal$504 = (
 		declaration_member_method_signature_extern_public_internal$Slots
 	>
 ): ReturnType<typeof b.signatureMethodDeclaration> => {
-	refuseItems(
-		'declaration.member.method.signature.extern.public.internal',
-		input,
-		'attributes',
-		'rust lacks the feature ClassAttributes'
-	);
-	refuseItems(
-		'declaration.member.method.signature.extern.public.internal',
-		input,
-		'dimensions',
-		'rust lacks the feature ArrayDimensions'
-	);
-	refuseItems(
-		'declaration.member.method.signature.extern.public.internal',
-		input,
-		'results',
-		'rust lacks the feature GoDeclarations'
-	);
-	refuseItems('declaration.member.method.signature.extern.public.internal', input, 'statements');
-	refuseItems(
-		'declaration.member.method.signature.extern.public.internal',
-		input,
-		'thrown',
-		'rust lacks the feature ExceptionSpecifications'
-	);
 	refuseUnheld(
 		'declaration.member.method.signature.extern.public.internal',
 		input,
-		[
-			'abi',
-			'attributes',
-			'bounds',
-			'dimensions',
-			'name',
-			'parameters',
-			'receiver',
-			'results',
-			'returnType',
-			'statements',
-			'thrown',
-			'typeParameters'
-		],
-		['async', 'const', 'default', 'safe', 'unsafe']
+		['abi', 'bounds', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		['async', 'const', 'default', 'safe', 'unsafe'],
+		[],
+		declaration_member_method_signature_extern_public_internal$lacked
 	);
 	if (input.parameters === undefined)
 		return missing('declaration.member.method.signature.extern.public.internal.parameters');
@@ -197072,50 +198250,13 @@ const declaration_member_method_signature_extern_public_restricted$504 = (
 		declaration_member_method_signature_extern_public_restricted$Slots
 	>
 ): ReturnType<typeof b.signatureMethodDeclaration> => {
-	refuseItems(
-		'declaration.member.method.signature.extern.public.restricted',
-		input,
-		'attributes',
-		'rust lacks the feature ClassAttributes'
-	);
-	refuseItems(
-		'declaration.member.method.signature.extern.public.restricted',
-		input,
-		'dimensions',
-		'rust lacks the feature ArrayDimensions'
-	);
-	refuseItems(
-		'declaration.member.method.signature.extern.public.restricted',
-		input,
-		'results',
-		'rust lacks the feature GoDeclarations'
-	);
-	refuseItems('declaration.member.method.signature.extern.public.restricted', input, 'statements');
-	refuseItems(
-		'declaration.member.method.signature.extern.public.restricted',
-		input,
-		'thrown',
-		'rust lacks the feature ExceptionSpecifications'
-	);
 	refuseUnheld(
 		'declaration.member.method.signature.extern.public.restricted',
 		input,
-		[
-			'abi',
-			'attributes',
-			'bounds',
-			'dimensions',
-			'name',
-			'parameters',
-			'path',
-			'receiver',
-			'results',
-			'returnType',
-			'statements',
-			'thrown',
-			'typeParameters'
-		],
-		['async', 'const', 'default', 'safe', 'unsafe']
+		['abi', 'bounds', 'name', 'parameters', 'path', 'receiver', 'returnType', 'typeParameters'],
+		['async', 'const', 'default', 'safe', 'unsafe'],
+		[],
+		declaration_member_method_signature_extern_public_restricted$lacked
 	);
 	if (input.parameters === undefined)
 		return missing('declaration.member.method.signature.extern.public.restricted.parameters');
@@ -197429,43 +198570,13 @@ const declaration_member_method_signature_private$504 = (
 		declaration_member_method_signature_private$Slots
 	>
 ): ReturnType<typeof b.signatureMethodDeclaration> => {
-	refuseItems(
-		'declaration.member.method.signature.private',
-		input,
-		'attributes',
-		'rust lacks the feature ClassAttributes'
-	);
-	refuseItems(
-		'declaration.member.method.signature.private',
-		input,
-		'dimensions',
-		'rust lacks the feature ArrayDimensions'
-	);
-	refuseItems('declaration.member.method.signature.private', input, 'results', 'rust lacks the feature GoDeclarations');
-	refuseItems('declaration.member.method.signature.private', input, 'statements');
-	refuseItems(
-		'declaration.member.method.signature.private',
-		input,
-		'thrown',
-		'rust lacks the feature ExceptionSpecifications'
-	);
 	refuseUnheld(
 		'declaration.member.method.signature.private',
 		input,
-		[
-			'attributes',
-			'bounds',
-			'dimensions',
-			'name',
-			'parameters',
-			'receiver',
-			'results',
-			'returnType',
-			'statements',
-			'thrown',
-			'typeParameters'
-		],
-		['async', 'const', 'default', 'safe', 'unsafe']
+		['bounds', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		['async', 'const', 'default', 'safe', 'unsafe'],
+		[],
+		declaration_member_method_signature_private$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.private.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -197577,43 +198688,13 @@ const declaration_member_method_signature_public$504 = (
 		declaration_member_method_signature_public$Slots
 	>
 ): ReturnType<typeof b.signatureMethodDeclaration> => {
-	refuseItems(
-		'declaration.member.method.signature.public',
-		input,
-		'attributes',
-		'rust lacks the feature ClassAttributes'
-	);
-	refuseItems(
-		'declaration.member.method.signature.public',
-		input,
-		'dimensions',
-		'rust lacks the feature ArrayDimensions'
-	);
-	refuseItems('declaration.member.method.signature.public', input, 'results', 'rust lacks the feature GoDeclarations');
-	refuseItems('declaration.member.method.signature.public', input, 'statements');
-	refuseItems(
-		'declaration.member.method.signature.public',
-		input,
-		'thrown',
-		'rust lacks the feature ExceptionSpecifications'
-	);
 	refuseUnheld(
 		'declaration.member.method.signature.public',
 		input,
-		[
-			'attributes',
-			'bounds',
-			'dimensions',
-			'name',
-			'parameters',
-			'receiver',
-			'results',
-			'returnType',
-			'statements',
-			'thrown',
-			'typeParameters'
-		],
-		['async', 'const', 'default', 'safe', 'unsafe']
+		['bounds', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		['async', 'const', 'default', 'safe', 'unsafe'],
+		[],
+		declaration_member_method_signature_public$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.public.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -197725,48 +198806,13 @@ const declaration_member_method_signature_public_internal$504 = (
 		declaration_member_method_signature_public_internal$Slots
 	>
 ): ReturnType<typeof b.signatureMethodDeclaration> => {
-	refuseItems(
-		'declaration.member.method.signature.public.internal',
-		input,
-		'attributes',
-		'rust lacks the feature ClassAttributes'
-	);
-	refuseItems(
-		'declaration.member.method.signature.public.internal',
-		input,
-		'dimensions',
-		'rust lacks the feature ArrayDimensions'
-	);
-	refuseItems(
-		'declaration.member.method.signature.public.internal',
-		input,
-		'results',
-		'rust lacks the feature GoDeclarations'
-	);
-	refuseItems('declaration.member.method.signature.public.internal', input, 'statements');
-	refuseItems(
-		'declaration.member.method.signature.public.internal',
-		input,
-		'thrown',
-		'rust lacks the feature ExceptionSpecifications'
-	);
 	refuseUnheld(
 		'declaration.member.method.signature.public.internal',
 		input,
-		[
-			'attributes',
-			'bounds',
-			'dimensions',
-			'name',
-			'parameters',
-			'receiver',
-			'results',
-			'returnType',
-			'statements',
-			'thrown',
-			'typeParameters'
-		],
-		['async', 'const', 'default', 'safe', 'unsafe']
+		['bounds', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		['async', 'const', 'default', 'safe', 'unsafe'],
+		[],
+		declaration_member_method_signature_public_internal$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.public.internal.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -197890,49 +198936,13 @@ const declaration_member_method_signature_public_restricted$504 = (
 		declaration_member_method_signature_public_restricted$Slots
 	>
 ): ReturnType<typeof b.signatureMethodDeclaration> => {
-	refuseItems(
-		'declaration.member.method.signature.public.restricted',
-		input,
-		'attributes',
-		'rust lacks the feature ClassAttributes'
-	);
-	refuseItems(
-		'declaration.member.method.signature.public.restricted',
-		input,
-		'dimensions',
-		'rust lacks the feature ArrayDimensions'
-	);
-	refuseItems(
-		'declaration.member.method.signature.public.restricted',
-		input,
-		'results',
-		'rust lacks the feature GoDeclarations'
-	);
-	refuseItems('declaration.member.method.signature.public.restricted', input, 'statements');
-	refuseItems(
-		'declaration.member.method.signature.public.restricted',
-		input,
-		'thrown',
-		'rust lacks the feature ExceptionSpecifications'
-	);
 	refuseUnheld(
 		'declaration.member.method.signature.public.restricted',
 		input,
-		[
-			'attributes',
-			'bounds',
-			'dimensions',
-			'name',
-			'parameters',
-			'path',
-			'receiver',
-			'results',
-			'returnType',
-			'statements',
-			'thrown',
-			'typeParameters'
-		],
-		['async', 'const', 'default', 'safe', 'unsafe']
+		['bounds', 'name', 'parameters', 'path', 'receiver', 'returnType', 'typeParameters'],
+		['async', 'const', 'default', 'safe', 'unsafe'],
+		[],
+		declaration_member_method_signature_public_restricted$lacked
 	);
 	if (input.parameters === undefined)
 		return missing('declaration.member.method.signature.public.restricted.parameters');
@@ -198206,43 +199216,13 @@ const declaration_member_method_signature_static$504 = (
 		declaration_member_method_signature_static$Slots
 	>
 ): ReturnType<typeof b.signatureMethodDeclaration> => {
-	refuseItems(
-		'declaration.member.method.signature.static',
-		input,
-		'attributes',
-		'rust lacks the feature ClassAttributes'
-	);
-	refuseItems(
-		'declaration.member.method.signature.static',
-		input,
-		'dimensions',
-		'rust lacks the feature ArrayDimensions'
-	);
-	refuseItems('declaration.member.method.signature.static', input, 'results', 'rust lacks the feature GoDeclarations');
-	refuseItems('declaration.member.method.signature.static', input, 'statements');
-	refuseItems(
-		'declaration.member.method.signature.static',
-		input,
-		'thrown',
-		'rust lacks the feature ExceptionSpecifications'
-	);
 	refuseUnheld(
 		'declaration.member.method.signature.static',
 		input,
-		[
-			'attributes',
-			'bounds',
-			'dimensions',
-			'name',
-			'parameters',
-			'receiver',
-			'results',
-			'returnType',
-			'statements',
-			'thrown',
-			'typeParameters'
-		],
-		['async', 'const', 'default', 'safe', 'unsafe']
+		['bounds', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		['async', 'const', 'default', 'safe', 'unsafe'],
+		[],
+		declaration_member_method_signature_static$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.static.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -198352,49 +199332,13 @@ const declaration_member_method_signature_static_extern$504 = (
 		declaration_member_method_signature_static_extern$Slots
 	>
 ): ReturnType<typeof b.signatureMethodDeclaration> => {
-	refuseItems(
-		'declaration.member.method.signature.static.extern',
-		input,
-		'attributes',
-		'rust lacks the feature ClassAttributes'
-	);
-	refuseItems(
-		'declaration.member.method.signature.static.extern',
-		input,
-		'dimensions',
-		'rust lacks the feature ArrayDimensions'
-	);
-	refuseItems(
-		'declaration.member.method.signature.static.extern',
-		input,
-		'results',
-		'rust lacks the feature GoDeclarations'
-	);
-	refuseItems('declaration.member.method.signature.static.extern', input, 'statements');
-	refuseItems(
-		'declaration.member.method.signature.static.extern',
-		input,
-		'thrown',
-		'rust lacks the feature ExceptionSpecifications'
-	);
 	refuseUnheld(
 		'declaration.member.method.signature.static.extern',
 		input,
-		[
-			'abi',
-			'attributes',
-			'bounds',
-			'dimensions',
-			'name',
-			'parameters',
-			'receiver',
-			'results',
-			'returnType',
-			'statements',
-			'thrown',
-			'typeParameters'
-		],
-		['async', 'const', 'default', 'safe', 'unsafe']
+		['abi', 'bounds', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		['async', 'const', 'default', 'safe', 'unsafe'],
+		[],
+		declaration_member_method_signature_static_extern$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.static.extern.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -198522,49 +199466,13 @@ const declaration_member_method_signature_static_extern_private$504 = (
 		declaration_member_method_signature_static_extern_private$Slots
 	>
 ): ReturnType<typeof b.signatureMethodDeclaration> => {
-	refuseItems(
-		'declaration.member.method.signature.static.extern.private',
-		input,
-		'attributes',
-		'rust lacks the feature ClassAttributes'
-	);
-	refuseItems(
-		'declaration.member.method.signature.static.extern.private',
-		input,
-		'dimensions',
-		'rust lacks the feature ArrayDimensions'
-	);
-	refuseItems(
-		'declaration.member.method.signature.static.extern.private',
-		input,
-		'results',
-		'rust lacks the feature GoDeclarations'
-	);
-	refuseItems('declaration.member.method.signature.static.extern.private', input, 'statements');
-	refuseItems(
-		'declaration.member.method.signature.static.extern.private',
-		input,
-		'thrown',
-		'rust lacks the feature ExceptionSpecifications'
-	);
 	refuseUnheld(
 		'declaration.member.method.signature.static.extern.private',
 		input,
-		[
-			'abi',
-			'attributes',
-			'bounds',
-			'dimensions',
-			'name',
-			'parameters',
-			'receiver',
-			'results',
-			'returnType',
-			'statements',
-			'thrown',
-			'typeParameters'
-		],
-		['async', 'const', 'default', 'safe', 'unsafe']
+		['abi', 'bounds', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		['async', 'const', 'default', 'safe', 'unsafe'],
+		[],
+		declaration_member_method_signature_static_extern_private$lacked
 	);
 	if (input.parameters === undefined)
 		return missing('declaration.member.method.signature.static.extern.private.parameters');
@@ -198703,49 +199611,13 @@ const declaration_member_method_signature_static_extern_public$504 = (
 		declaration_member_method_signature_static_extern_public$Slots
 	>
 ): ReturnType<typeof b.signatureMethodDeclaration> => {
-	refuseItems(
-		'declaration.member.method.signature.static.extern.public',
-		input,
-		'attributes',
-		'rust lacks the feature ClassAttributes'
-	);
-	refuseItems(
-		'declaration.member.method.signature.static.extern.public',
-		input,
-		'dimensions',
-		'rust lacks the feature ArrayDimensions'
-	);
-	refuseItems(
-		'declaration.member.method.signature.static.extern.public',
-		input,
-		'results',
-		'rust lacks the feature GoDeclarations'
-	);
-	refuseItems('declaration.member.method.signature.static.extern.public', input, 'statements');
-	refuseItems(
-		'declaration.member.method.signature.static.extern.public',
-		input,
-		'thrown',
-		'rust lacks the feature ExceptionSpecifications'
-	);
 	refuseUnheld(
 		'declaration.member.method.signature.static.extern.public',
 		input,
-		[
-			'abi',
-			'attributes',
-			'bounds',
-			'dimensions',
-			'name',
-			'parameters',
-			'receiver',
-			'results',
-			'returnType',
-			'statements',
-			'thrown',
-			'typeParameters'
-		],
-		['async', 'const', 'default', 'safe', 'unsafe']
+		['abi', 'bounds', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		['async', 'const', 'default', 'safe', 'unsafe'],
+		[],
+		declaration_member_method_signature_static_extern_public$lacked
 	);
 	if (input.parameters === undefined)
 		return missing('declaration.member.method.signature.static.extern.public.parameters');
@@ -198888,49 +199760,13 @@ const declaration_member_method_signature_static_extern_public_internal$504 = (
 		declaration_member_method_signature_static_extern_public_internal$Slots
 	>
 ): ReturnType<typeof b.signatureMethodDeclaration> => {
-	refuseItems(
-		'declaration.member.method.signature.static.extern.public.internal',
-		input,
-		'attributes',
-		'rust lacks the feature ClassAttributes'
-	);
-	refuseItems(
-		'declaration.member.method.signature.static.extern.public.internal',
-		input,
-		'dimensions',
-		'rust lacks the feature ArrayDimensions'
-	);
-	refuseItems(
-		'declaration.member.method.signature.static.extern.public.internal',
-		input,
-		'results',
-		'rust lacks the feature GoDeclarations'
-	);
-	refuseItems('declaration.member.method.signature.static.extern.public.internal', input, 'statements');
-	refuseItems(
-		'declaration.member.method.signature.static.extern.public.internal',
-		input,
-		'thrown',
-		'rust lacks the feature ExceptionSpecifications'
-	);
 	refuseUnheld(
 		'declaration.member.method.signature.static.extern.public.internal',
 		input,
-		[
-			'abi',
-			'attributes',
-			'bounds',
-			'dimensions',
-			'name',
-			'parameters',
-			'receiver',
-			'results',
-			'returnType',
-			'statements',
-			'thrown',
-			'typeParameters'
-		],
-		['async', 'const', 'default', 'safe', 'unsafe']
+		['abi', 'bounds', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		['async', 'const', 'default', 'safe', 'unsafe'],
+		[],
+		declaration_member_method_signature_static_extern_public_internal$lacked
 	);
 	if (input.parameters === undefined)
 		return missing('declaration.member.method.signature.static.extern.public.internal.parameters');
@@ -199081,50 +199917,13 @@ const declaration_member_method_signature_static_extern_public_restricted$504 = 
 		declaration_member_method_signature_static_extern_public_restricted$Slots
 	>
 ): ReturnType<typeof b.signatureMethodDeclaration> => {
-	refuseItems(
-		'declaration.member.method.signature.static.extern.public.restricted',
-		input,
-		'attributes',
-		'rust lacks the feature ClassAttributes'
-	);
-	refuseItems(
-		'declaration.member.method.signature.static.extern.public.restricted',
-		input,
-		'dimensions',
-		'rust lacks the feature ArrayDimensions'
-	);
-	refuseItems(
-		'declaration.member.method.signature.static.extern.public.restricted',
-		input,
-		'results',
-		'rust lacks the feature GoDeclarations'
-	);
-	refuseItems('declaration.member.method.signature.static.extern.public.restricted', input, 'statements');
-	refuseItems(
-		'declaration.member.method.signature.static.extern.public.restricted',
-		input,
-		'thrown',
-		'rust lacks the feature ExceptionSpecifications'
-	);
 	refuseUnheld(
 		'declaration.member.method.signature.static.extern.public.restricted',
 		input,
-		[
-			'abi',
-			'attributes',
-			'bounds',
-			'dimensions',
-			'name',
-			'parameters',
-			'path',
-			'receiver',
-			'results',
-			'returnType',
-			'statements',
-			'thrown',
-			'typeParameters'
-		],
-		['async', 'const', 'default', 'safe', 'unsafe']
+		['abi', 'bounds', 'name', 'parameters', 'path', 'receiver', 'returnType', 'typeParameters'],
+		['async', 'const', 'default', 'safe', 'unsafe'],
+		[],
+		declaration_member_method_signature_static_extern_public_restricted$lacked
 	);
 	if (input.parameters === undefined)
 		return missing('declaration.member.method.signature.static.extern.public.restricted.parameters');
@@ -199442,48 +200241,13 @@ const declaration_member_method_signature_static_private$504 = (
 		declaration_member_method_signature_static_private$Slots
 	>
 ): ReturnType<typeof b.signatureMethodDeclaration> => {
-	refuseItems(
-		'declaration.member.method.signature.static.private',
-		input,
-		'attributes',
-		'rust lacks the feature ClassAttributes'
-	);
-	refuseItems(
-		'declaration.member.method.signature.static.private',
-		input,
-		'dimensions',
-		'rust lacks the feature ArrayDimensions'
-	);
-	refuseItems(
-		'declaration.member.method.signature.static.private',
-		input,
-		'results',
-		'rust lacks the feature GoDeclarations'
-	);
-	refuseItems('declaration.member.method.signature.static.private', input, 'statements');
-	refuseItems(
-		'declaration.member.method.signature.static.private',
-		input,
-		'thrown',
-		'rust lacks the feature ExceptionSpecifications'
-	);
 	refuseUnheld(
 		'declaration.member.method.signature.static.private',
 		input,
-		[
-			'attributes',
-			'bounds',
-			'dimensions',
-			'name',
-			'parameters',
-			'receiver',
-			'results',
-			'returnType',
-			'statements',
-			'thrown',
-			'typeParameters'
-		],
-		['async', 'const', 'default', 'safe', 'unsafe']
+		['bounds', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		['async', 'const', 'default', 'safe', 'unsafe'],
+		[],
+		declaration_member_method_signature_static_private$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.static.private.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -199607,48 +200371,13 @@ const declaration_member_method_signature_static_public$504 = (
 		declaration_member_method_signature_static_public$Slots
 	>
 ): ReturnType<typeof b.signatureMethodDeclaration> => {
-	refuseItems(
-		'declaration.member.method.signature.static.public',
-		input,
-		'attributes',
-		'rust lacks the feature ClassAttributes'
-	);
-	refuseItems(
-		'declaration.member.method.signature.static.public',
-		input,
-		'dimensions',
-		'rust lacks the feature ArrayDimensions'
-	);
-	refuseItems(
-		'declaration.member.method.signature.static.public',
-		input,
-		'results',
-		'rust lacks the feature GoDeclarations'
-	);
-	refuseItems('declaration.member.method.signature.static.public', input, 'statements');
-	refuseItems(
-		'declaration.member.method.signature.static.public',
-		input,
-		'thrown',
-		'rust lacks the feature ExceptionSpecifications'
-	);
 	refuseUnheld(
 		'declaration.member.method.signature.static.public',
 		input,
-		[
-			'attributes',
-			'bounds',
-			'dimensions',
-			'name',
-			'parameters',
-			'receiver',
-			'results',
-			'returnType',
-			'statements',
-			'thrown',
-			'typeParameters'
-		],
-		['async', 'const', 'default', 'safe', 'unsafe']
+		['bounds', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		['async', 'const', 'default', 'safe', 'unsafe'],
+		[],
+		declaration_member_method_signature_static_public$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.static.public.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -199776,48 +200505,13 @@ const declaration_member_method_signature_static_public_internal$504 = (
 		declaration_member_method_signature_static_public_internal$Slots
 	>
 ): ReturnType<typeof b.signatureMethodDeclaration> => {
-	refuseItems(
-		'declaration.member.method.signature.static.public.internal',
-		input,
-		'attributes',
-		'rust lacks the feature ClassAttributes'
-	);
-	refuseItems(
-		'declaration.member.method.signature.static.public.internal',
-		input,
-		'dimensions',
-		'rust lacks the feature ArrayDimensions'
-	);
-	refuseItems(
-		'declaration.member.method.signature.static.public.internal',
-		input,
-		'results',
-		'rust lacks the feature GoDeclarations'
-	);
-	refuseItems('declaration.member.method.signature.static.public.internal', input, 'statements');
-	refuseItems(
-		'declaration.member.method.signature.static.public.internal',
-		input,
-		'thrown',
-		'rust lacks the feature ExceptionSpecifications'
-	);
 	refuseUnheld(
 		'declaration.member.method.signature.static.public.internal',
 		input,
-		[
-			'attributes',
-			'bounds',
-			'dimensions',
-			'name',
-			'parameters',
-			'receiver',
-			'results',
-			'returnType',
-			'statements',
-			'thrown',
-			'typeParameters'
-		],
-		['async', 'const', 'default', 'safe', 'unsafe']
+		['bounds', 'name', 'parameters', 'receiver', 'returnType', 'typeParameters'],
+		['async', 'const', 'default', 'safe', 'unsafe'],
+		[],
+		declaration_member_method_signature_static_public_internal$lacked
 	);
 	if (input.parameters === undefined)
 		return missing('declaration.member.method.signature.static.public.internal.parameters');
@@ -199952,49 +200646,13 @@ const declaration_member_method_signature_static_public_restricted$504 = (
 		declaration_member_method_signature_static_public_restricted$Slots
 	>
 ): ReturnType<typeof b.signatureMethodDeclaration> => {
-	refuseItems(
-		'declaration.member.method.signature.static.public.restricted',
-		input,
-		'attributes',
-		'rust lacks the feature ClassAttributes'
-	);
-	refuseItems(
-		'declaration.member.method.signature.static.public.restricted',
-		input,
-		'dimensions',
-		'rust lacks the feature ArrayDimensions'
-	);
-	refuseItems(
-		'declaration.member.method.signature.static.public.restricted',
-		input,
-		'results',
-		'rust lacks the feature GoDeclarations'
-	);
-	refuseItems('declaration.member.method.signature.static.public.restricted', input, 'statements');
-	refuseItems(
-		'declaration.member.method.signature.static.public.restricted',
-		input,
-		'thrown',
-		'rust lacks the feature ExceptionSpecifications'
-	);
 	refuseUnheld(
 		'declaration.member.method.signature.static.public.restricted',
 		input,
-		[
-			'attributes',
-			'bounds',
-			'dimensions',
-			'name',
-			'parameters',
-			'path',
-			'receiver',
-			'results',
-			'returnType',
-			'statements',
-			'thrown',
-			'typeParameters'
-		],
-		['async', 'const', 'default', 'safe', 'unsafe']
+		['bounds', 'name', 'parameters', 'path', 'receiver', 'returnType', 'typeParameters'],
+		['async', 'const', 'default', 'safe', 'unsafe'],
+		[],
+		declaration_member_method_signature_static_public_restricted$lacked
 	);
 	if (input.parameters === undefined)
 		return missing('declaration.member.method.signature.static.public.restricted.parameters');
@@ -200288,28 +200946,13 @@ const declaration_member_method_static$502 = (
 		declaration_member_method_static$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
-	refuseItems('declaration.member.method.static', input, 'attributes', 'rust lacks the feature ClassAttributes');
-	refuseItems('declaration.member.method.static', input, 'dimensions', 'rust lacks the feature ArrayDimensions');
-	refuseItems('declaration.member.method.static', input, 'results', 'rust lacks the feature GoDeclarations');
-	refuseItems('declaration.member.method.static', input, 'thrown', 'rust lacks the feature ExceptionSpecifications');
 	refuseUnheld(
 		'declaration.member.method.static',
 		input,
-		[
-			'attributes',
-			'bounds',
-			'dimensions',
-			'name',
-			'parameters',
-			'receiver',
-			'results',
-			'returnType',
-			'statements',
-			'thrown',
-			'trailingExpression',
-			'typeParameters'
-		],
-		['async', 'const', 'default', 'unsafe']
+		['bounds', 'name', 'parameters', 'receiver', 'returnType', 'statements', 'trailingExpression', 'typeParameters'],
+		['async', 'const', 'default', 'unsafe'],
+		[],
+		declaration_member_method_static$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.static.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -200439,34 +201082,23 @@ const declaration_member_method_static_extern$502 = (
 		declaration_member_method_static_extern$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
-	refuseItems('declaration.member.method.static.extern', input, 'attributes', 'rust lacks the feature ClassAttributes');
-	refuseItems('declaration.member.method.static.extern', input, 'dimensions', 'rust lacks the feature ArrayDimensions');
-	refuseItems('declaration.member.method.static.extern', input, 'results', 'rust lacks the feature GoDeclarations');
-	refuseItems(
-		'declaration.member.method.static.extern',
-		input,
-		'thrown',
-		'rust lacks the feature ExceptionSpecifications'
-	);
 	refuseUnheld(
 		'declaration.member.method.static.extern',
 		input,
 		[
 			'abi',
-			'attributes',
 			'bounds',
-			'dimensions',
 			'name',
 			'parameters',
 			'receiver',
-			'results',
 			'returnType',
 			'statements',
-			'thrown',
 			'trailingExpression',
 			'typeParameters'
 		],
-		['async', 'const', 'default', 'unsafe']
+		['async', 'const', 'default', 'unsafe'],
+		[],
+		declaration_member_method_static_extern$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.static.extern.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -200618,49 +201250,23 @@ const declaration_member_method_static_extern_private$502 = (
 		declaration_member_method_static_extern_private$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
-	refuseItems(
-		'declaration.member.method.static.extern.private',
-		input,
-		'attributes',
-		'rust lacks the feature ClassAttributes'
-	);
-	refuseItems(
-		'declaration.member.method.static.extern.private',
-		input,
-		'dimensions',
-		'rust lacks the feature ArrayDimensions'
-	);
-	refuseItems(
-		'declaration.member.method.static.extern.private',
-		input,
-		'results',
-		'rust lacks the feature GoDeclarations'
-	);
-	refuseItems(
-		'declaration.member.method.static.extern.private',
-		input,
-		'thrown',
-		'rust lacks the feature ExceptionSpecifications'
-	);
 	refuseUnheld(
 		'declaration.member.method.static.extern.private',
 		input,
 		[
 			'abi',
-			'attributes',
 			'bounds',
-			'dimensions',
 			'name',
 			'parameters',
 			'receiver',
-			'results',
 			'returnType',
 			'statements',
-			'thrown',
 			'trailingExpression',
 			'typeParameters'
 		],
-		['async', 'const', 'default', 'unsafe']
+		['async', 'const', 'default', 'unsafe'],
+		[],
+		declaration_member_method_static_extern_private$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.static.extern.private.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -200818,49 +201424,23 @@ const declaration_member_method_static_extern_public$502 = (
 		declaration_member_method_static_extern_public$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
-	refuseItems(
-		'declaration.member.method.static.extern.public',
-		input,
-		'attributes',
-		'rust lacks the feature ClassAttributes'
-	);
-	refuseItems(
-		'declaration.member.method.static.extern.public',
-		input,
-		'dimensions',
-		'rust lacks the feature ArrayDimensions'
-	);
-	refuseItems(
-		'declaration.member.method.static.extern.public',
-		input,
-		'results',
-		'rust lacks the feature GoDeclarations'
-	);
-	refuseItems(
-		'declaration.member.method.static.extern.public',
-		input,
-		'thrown',
-		'rust lacks the feature ExceptionSpecifications'
-	);
 	refuseUnheld(
 		'declaration.member.method.static.extern.public',
 		input,
 		[
 			'abi',
-			'attributes',
 			'bounds',
-			'dimensions',
 			'name',
 			'parameters',
 			'receiver',
-			'results',
 			'returnType',
 			'statements',
-			'thrown',
 			'trailingExpression',
 			'typeParameters'
 		],
-		['async', 'const', 'default', 'unsafe']
+		['async', 'const', 'default', 'unsafe'],
+		[],
+		declaration_member_method_static_extern_public$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.static.extern.public.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -201014,49 +201594,23 @@ const declaration_member_method_static_extern_public_internal$502 = (
 		declaration_member_method_static_extern_public_internal$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
-	refuseItems(
-		'declaration.member.method.static.extern.public.internal',
-		input,
-		'attributes',
-		'rust lacks the feature ClassAttributes'
-	);
-	refuseItems(
-		'declaration.member.method.static.extern.public.internal',
-		input,
-		'dimensions',
-		'rust lacks the feature ArrayDimensions'
-	);
-	refuseItems(
-		'declaration.member.method.static.extern.public.internal',
-		input,
-		'results',
-		'rust lacks the feature GoDeclarations'
-	);
-	refuseItems(
-		'declaration.member.method.static.extern.public.internal',
-		input,
-		'thrown',
-		'rust lacks the feature ExceptionSpecifications'
-	);
 	refuseUnheld(
 		'declaration.member.method.static.extern.public.internal',
 		input,
 		[
 			'abi',
-			'attributes',
 			'bounds',
-			'dimensions',
 			'name',
 			'parameters',
 			'receiver',
-			'results',
 			'returnType',
 			'statements',
-			'thrown',
 			'trailingExpression',
 			'typeParameters'
 		],
-		['async', 'const', 'default', 'unsafe']
+		['async', 'const', 'default', 'unsafe'],
+		[],
+		declaration_member_method_static_extern_public_internal$lacked
 	);
 	if (input.parameters === undefined)
 		return missing('declaration.member.method.static.extern.public.internal.parameters');
@@ -201227,50 +201781,24 @@ const declaration_member_method_static_extern_public_restricted$502 = (
 		declaration_member_method_static_extern_public_restricted$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
-	refuseItems(
-		'declaration.member.method.static.extern.public.restricted',
-		input,
-		'attributes',
-		'rust lacks the feature ClassAttributes'
-	);
-	refuseItems(
-		'declaration.member.method.static.extern.public.restricted',
-		input,
-		'dimensions',
-		'rust lacks the feature ArrayDimensions'
-	);
-	refuseItems(
-		'declaration.member.method.static.extern.public.restricted',
-		input,
-		'results',
-		'rust lacks the feature GoDeclarations'
-	);
-	refuseItems(
-		'declaration.member.method.static.extern.public.restricted',
-		input,
-		'thrown',
-		'rust lacks the feature ExceptionSpecifications'
-	);
 	refuseUnheld(
 		'declaration.member.method.static.extern.public.restricted',
 		input,
 		[
 			'abi',
-			'attributes',
 			'bounds',
-			'dimensions',
 			'name',
 			'parameters',
 			'path',
 			'receiver',
-			'results',
 			'returnType',
 			'statements',
-			'thrown',
 			'trailingExpression',
 			'typeParameters'
 		],
-		['async', 'const', 'default', 'unsafe']
+		['async', 'const', 'default', 'unsafe'],
+		[],
+		declaration_member_method_static_extern_public_restricted$lacked
 	);
 	if (input.parameters === undefined)
 		return missing('declaration.member.method.static.extern.public.restricted.parameters');
@@ -201634,43 +202162,13 @@ const declaration_member_method_static_private$502 = (
 		declaration_member_method_static_private$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
-	refuseItems(
-		'declaration.member.method.static.private',
-		input,
-		'attributes',
-		'rust lacks the feature ClassAttributes'
-	);
-	refuseItems(
-		'declaration.member.method.static.private',
-		input,
-		'dimensions',
-		'rust lacks the feature ArrayDimensions'
-	);
-	refuseItems('declaration.member.method.static.private', input, 'results', 'rust lacks the feature GoDeclarations');
-	refuseItems(
-		'declaration.member.method.static.private',
-		input,
-		'thrown',
-		'rust lacks the feature ExceptionSpecifications'
-	);
 	refuseUnheld(
 		'declaration.member.method.static.private',
 		input,
-		[
-			'attributes',
-			'bounds',
-			'dimensions',
-			'name',
-			'parameters',
-			'receiver',
-			'results',
-			'returnType',
-			'statements',
-			'thrown',
-			'trailingExpression',
-			'typeParameters'
-		],
-		['async', 'const', 'default', 'unsafe']
+		['bounds', 'name', 'parameters', 'receiver', 'returnType', 'statements', 'trailingExpression', 'typeParameters'],
+		['async', 'const', 'default', 'unsafe'],
+		[],
+		declaration_member_method_static_private$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.static.private.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -201814,33 +202312,13 @@ const declaration_member_method_static_public$502 = (
 		declaration_member_method_static_public$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
-	refuseItems('declaration.member.method.static.public', input, 'attributes', 'rust lacks the feature ClassAttributes');
-	refuseItems('declaration.member.method.static.public', input, 'dimensions', 'rust lacks the feature ArrayDimensions');
-	refuseItems('declaration.member.method.static.public', input, 'results', 'rust lacks the feature GoDeclarations');
-	refuseItems(
-		'declaration.member.method.static.public',
-		input,
-		'thrown',
-		'rust lacks the feature ExceptionSpecifications'
-	);
 	refuseUnheld(
 		'declaration.member.method.static.public',
 		input,
-		[
-			'attributes',
-			'bounds',
-			'dimensions',
-			'name',
-			'parameters',
-			'receiver',
-			'results',
-			'returnType',
-			'statements',
-			'thrown',
-			'trailingExpression',
-			'typeParameters'
-		],
-		['async', 'const', 'default', 'unsafe']
+		['bounds', 'name', 'parameters', 'receiver', 'returnType', 'statements', 'trailingExpression', 'typeParameters'],
+		['async', 'const', 'default', 'unsafe'],
+		[],
+		declaration_member_method_static_public$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.static.public.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -201988,48 +202466,13 @@ const declaration_member_method_static_public_internal$502 = (
 		declaration_member_method_static_public_internal$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
-	refuseItems(
-		'declaration.member.method.static.public.internal',
-		input,
-		'attributes',
-		'rust lacks the feature ClassAttributes'
-	);
-	refuseItems(
-		'declaration.member.method.static.public.internal',
-		input,
-		'dimensions',
-		'rust lacks the feature ArrayDimensions'
-	);
-	refuseItems(
-		'declaration.member.method.static.public.internal',
-		input,
-		'results',
-		'rust lacks the feature GoDeclarations'
-	);
-	refuseItems(
-		'declaration.member.method.static.public.internal',
-		input,
-		'thrown',
-		'rust lacks the feature ExceptionSpecifications'
-	);
 	refuseUnheld(
 		'declaration.member.method.static.public.internal',
 		input,
-		[
-			'attributes',
-			'bounds',
-			'dimensions',
-			'name',
-			'parameters',
-			'receiver',
-			'results',
-			'returnType',
-			'statements',
-			'thrown',
-			'trailingExpression',
-			'typeParameters'
-		],
-		['async', 'const', 'default', 'unsafe']
+		['bounds', 'name', 'parameters', 'receiver', 'returnType', 'statements', 'trailingExpression', 'typeParameters'],
+		['async', 'const', 'default', 'unsafe'],
+		[],
+		declaration_member_method_static_public_internal$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.static.public.internal.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -202189,49 +202632,23 @@ const declaration_member_method_static_public_restricted$502 = (
 		declaration_member_method_static_public_restricted$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
-	refuseItems(
-		'declaration.member.method.static.public.restricted',
-		input,
-		'attributes',
-		'rust lacks the feature ClassAttributes'
-	);
-	refuseItems(
-		'declaration.member.method.static.public.restricted',
-		input,
-		'dimensions',
-		'rust lacks the feature ArrayDimensions'
-	);
-	refuseItems(
-		'declaration.member.method.static.public.restricted',
-		input,
-		'results',
-		'rust lacks the feature GoDeclarations'
-	);
-	refuseItems(
-		'declaration.member.method.static.public.restricted',
-		input,
-		'thrown',
-		'rust lacks the feature ExceptionSpecifications'
-	);
 	refuseUnheld(
 		'declaration.member.method.static.public.restricted',
 		input,
 		[
-			'attributes',
 			'bounds',
-			'dimensions',
 			'name',
 			'parameters',
 			'path',
 			'receiver',
-			'results',
 			'returnType',
 			'statements',
-			'thrown',
 			'trailingExpression',
 			'typeParameters'
 		],
-		['async', 'const', 'default', 'unsafe']
+		['async', 'const', 'default', 'unsafe'],
+		[],
+		declaration_member_method_static_public_restricted$lacked
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.static.public.restricted.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -202563,8 +202980,7 @@ const declaration_member_method_static_public_restricted$502 = (
 const declaration_module$396 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.module', 'module'>, declaration_module$Slots>
 ): ReturnType<typeof b.modItemExternal> => {
-	refuseItems('declaration.module', input, 'attributes', 'rust lacks the feature JavaDeclarations');
-	refuseUnheld('declaration.module', input, ['attributes', 'name']);
+	refuseUnheld('declaration.module', input, ['name'], [], [], declaration_module$lacked);
 	return b.modItemExternal({
 		name: input.name === undefined ? missing('declaration.module.name') : declaration_module$396_name(input.name)
 	});
@@ -202572,8 +202988,7 @@ const declaration_module$396 = (
 const declaration_module$397 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.module', 'module'>, declaration_module$Slots>
 ): ReturnType<typeof b.modItemInline> => {
-	refuseItems('declaration.module', input, 'attributes', 'rust lacks the feature JavaDeclarations');
-	refuseUnheld('declaration.module', input, ['attributes', 'name', 'statements']);
+	refuseUnheld('declaration.module', input, ['name', 'statements'], [], [], declaration_module$lacked);
 	if (input.statements === undefined) return missing('declaration.module.statements');
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
@@ -202590,8 +203005,14 @@ const declaration_module$397 = (
 const declaration_module_foreign$197 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.module.foreign', 'foreign'>, declaration_module_foreign$Slots>
 ): ReturnType<typeof b.foreignModItem> => {
-	refuseItems('declaration.module.foreign', input, 'attributes', 'rust lacks the feature JavaDeclarations');
-	refuseUnheld('declaration.module.foreign', input, ['abi', 'attributes', 'statements'], ['unsafe']);
+	refuseUnheld(
+		'declaration.module.foreign',
+		input,
+		['abi', 'statements'],
+		['unsafe'],
+		[],
+		declaration_module_foreign$lacked
+	);
 	if (input.statements === undefined) return missing('declaration.module.foreign.statements');
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
@@ -202611,8 +203032,7 @@ const declaration_module_foreign$197 = (
 const declaration_module_private$396 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.module.private', 'module.private'>, declaration_module_private$Slots>
 ): ReturnType<typeof b.modItemExternal> => {
-	refuseItems('declaration.module.private', input, 'attributes', 'rust lacks the feature JavaDeclarations');
-	refuseUnheld('declaration.module.private', input, ['attributes', 'name']);
+	refuseUnheld('declaration.module.private', input, ['name'], [], [], declaration_module_private$lacked);
 	return b.modItemExternal({
 		name:
 			input.name === undefined
@@ -202624,8 +203044,7 @@ const declaration_module_private$396 = (
 const declaration_module_private$397 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.module.private', 'module.private'>, declaration_module_private$Slots>
 ): ReturnType<typeof b.modItemInline> => {
-	refuseItems('declaration.module.private', input, 'attributes', 'rust lacks the feature JavaDeclarations');
-	refuseUnheld('declaration.module.private', input, ['attributes', 'name', 'statements']);
+	refuseUnheld('declaration.module.private', input, ['name', 'statements'], [], [], declaration_module_private$lacked);
 	if (input.statements === undefined) return missing('declaration.module.private.statements');
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
@@ -202646,8 +203065,7 @@ const declaration_module_private$397 = (
 const declaration_module_public$396 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.module.public', 'module.public'>, declaration_module_public$Slots>
 ): ReturnType<typeof b.modItemExternal> => {
-	refuseItems('declaration.module.public', input, 'attributes', 'rust lacks the feature JavaDeclarations');
-	refuseUnheld('declaration.module.public', input, ['attributes', 'name']);
+	refuseUnheld('declaration.module.public', input, ['name'], [], [], declaration_module_public$lacked);
 	return b.modItemExternal({
 		name:
 			input.name === undefined
@@ -202659,8 +203077,7 @@ const declaration_module_public$396 = (
 const declaration_module_public$397 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.module.public', 'module.public'>, declaration_module_public$Slots>
 ): ReturnType<typeof b.modItemInline> => {
-	refuseItems('declaration.module.public', input, 'attributes', 'rust lacks the feature JavaDeclarations');
-	refuseUnheld('declaration.module.public', input, ['attributes', 'name', 'statements']);
+	refuseUnheld('declaration.module.public', input, ['name', 'statements'], [], [], declaration_module_public$lacked);
 	if (input.statements === undefined) return missing('declaration.module.public.statements');
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
@@ -202684,8 +203101,14 @@ const declaration_module_public_internal$396 = (
 		declaration_module_public_internal$Slots
 	>
 ): ReturnType<typeof b.modItemExternal> => {
-	refuseItems('declaration.module.public.internal', input, 'attributes', 'rust lacks the feature JavaDeclarations');
-	refuseUnheld('declaration.module.public.internal', input, ['attributes', 'name']);
+	refuseUnheld(
+		'declaration.module.public.internal',
+		input,
+		['name'],
+		[],
+		[],
+		declaration_module_public_internal$lacked
+	);
 	return b.modItemExternal({
 		name:
 			input.name === undefined
@@ -202700,8 +203123,14 @@ const declaration_module_public_internal$397 = (
 		declaration_module_public_internal$Slots
 	>
 ): ReturnType<typeof b.modItemInline> => {
-	refuseItems('declaration.module.public.internal', input, 'attributes', 'rust lacks the feature JavaDeclarations');
-	refuseUnheld('declaration.module.public.internal', input, ['attributes', 'name', 'statements']);
+	refuseUnheld(
+		'declaration.module.public.internal',
+		input,
+		['name', 'statements'],
+		[],
+		[],
+		declaration_module_public_internal$lacked
+	);
 	if (input.statements === undefined) return missing('declaration.module.public.internal.statements');
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
@@ -202725,8 +203154,14 @@ const declaration_module_public_restricted$396 = (
 		declaration_module_public_restricted$Slots
 	>
 ): ReturnType<typeof b.modItemExternal> => {
-	refuseItems('declaration.module.public.restricted', input, 'attributes', 'rust lacks the feature JavaDeclarations');
-	refuseUnheld('declaration.module.public.restricted', input, ['attributes', 'name', 'path']);
+	refuseUnheld(
+		'declaration.module.public.restricted',
+		input,
+		['name', 'path'],
+		[],
+		[],
+		declaration_module_public_restricted$lacked
+	);
 	if (textIsOneOf(input.path, ['crate', 'self']))
 		throw new Error(
 			'portable build: declaration.module.public.restricted with the stated path does not read as declaration.module.public.restricted'
@@ -202770,8 +203205,14 @@ const declaration_module_public_restricted$397 = (
 		declaration_module_public_restricted$Slots
 	>
 ): ReturnType<typeof b.modItemInline> => {
-	refuseItems('declaration.module.public.restricted', input, 'attributes', 'rust lacks the feature JavaDeclarations');
-	refuseUnheld('declaration.module.public.restricted', input, ['attributes', 'name', 'path', 'statements']);
+	refuseUnheld(
+		'declaration.module.public.restricted',
+		input,
+		['name', 'path', 'statements'],
+		[],
+		[],
+		declaration_module_public_restricted$lacked
+	);
 	if (input.statements === undefined) return missing('declaration.module.public.restricted.statements');
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
@@ -202827,9 +203268,14 @@ const declaration_module_public_restricted$397 = (
 const declaration_parameter$235 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.parameter', 'parameter'>, declaration_parameter$496_235_377_449$Slots>
 ): ReturnType<typeof b.parameter> => {
-	refuseItems('declaration.parameter', input, 'dimensions', 'rust lacks the feature ArrayDimensions');
-	refuseItems('declaration.parameter', input, 'names', 'rust lacks the feature GoDeclarations');
-	refuseUnheld('declaration.parameter', input, ['attributes', 'dimensions', 'name', 'names', 'type'], ['mutable']);
+	refuseUnheld(
+		'declaration.parameter',
+		input,
+		['attributes', 'name', 'type'],
+		['mutable'],
+		[],
+		declaration_parameter$lacked
+	);
 	return b.parameter({
 		name: input.name === undefined ? missing('declaration.parameter.name') : declaration_parameter$235_name(input.name),
 		type: input.type === undefined ? missing('declaration.parameter.type') : declaration_parameter$235_type(input.type),
@@ -202839,9 +203285,7 @@ const declaration_parameter$235 = (
 const declaration_parameter$377 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.parameter', 'parameter'>, declaration_parameter$496_235_377_449$Slots>
 ) => {
-	refuseItems('declaration.parameter', input, 'dimensions', 'rust lacks the feature ArrayDimensions');
-	refuseItems('declaration.parameter', input, 'names', 'rust lacks the feature GoDeclarations');
-	refuseUnheld('declaration.parameter', input, ['attributes', 'dimensions', 'names', 'type']);
+	refuseUnheld('declaration.parameter', input, ['attributes', 'type'], [], [], declaration_parameter$lacked);
 	if (input.attributes === undefined) return missing('declaration.parameter.attributes');
 	return {
 		attributes: (input.attributes ?? []).map(declaration_parameter$377_attributes),
@@ -202852,9 +203296,7 @@ const declaration_parameter$377 = (
 const declaration_parameter$449 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.parameter', 'parameter'>, declaration_parameter$496_235_377_449$Slots>
 ) => {
-	refuseItems('declaration.parameter', input, 'dimensions', 'rust lacks the feature ArrayDimensions');
-	refuseItems('declaration.parameter', input, 'names', 'rust lacks the feature GoDeclarations');
-	refuseUnheld('declaration.parameter', input, ['attributes', 'dimensions', 'names', 'type']);
+	refuseUnheld('declaration.parameter', input, ['attributes', 'type'], [], [], declaration_parameter$lacked);
 	if (input.attributes === undefined) return missing('declaration.parameter.attributes');
 	return {
 		attributes: (input.attributes ?? []).map(declaration_parameter$449_attributes),
@@ -202865,22 +203307,19 @@ const declaration_parameter$449 = (
 const declaration_parameter$496 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.parameter', 'parameter'>, declaration_parameter$496_235_377_449$Slots>
 ) => {
-	refuseItems('declaration.parameter', input, 'attributes');
-	refuseItems('declaration.parameter', input, 'dimensions', 'rust lacks the feature ArrayDimensions');
-	refuseItems('declaration.parameter', input, 'names', 'rust lacks the feature GoDeclarations');
-	refuseUnheld('declaration.parameter', input, ['attributes', 'dimensions', 'name', 'names']);
+	refuseUnheld('declaration.parameter', input, ['name'], [], [], declaration_parameter$lacked);
 	return input.name === undefined ? missing('declaration.parameter.name') : declaration_parameter$496_name(input.name);
 };
 const declaration_parameter_receiver$233 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.parameter.receiver'>, declaration_parameter_receiver$Slots>
 ): ReturnType<typeof b.selfParameter> => {
-	refuseItems('declaration.parameter.receiver', input, 'dimensions', 'rust lacks the feature ArrayDimensions');
-	refuseItems('declaration.parameter.receiver', input, 'names', 'rust lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.parameter.receiver',
 		input,
-		['attributes', 'dimensions', 'lifetime', 'names'],
-		['mutable', 'reference']
+		['attributes', 'lifetime'],
+		['mutable', 'reference'],
+		[],
+		declaration_parameter_receiver$lacked
 	);
 	return b.selfParameter({
 		lifetime: input.lifetime === undefined ? undefined : declaration_parameter_receiver$233_lifetime(input.lifetime),
@@ -202891,9 +203330,14 @@ const declaration_parameter_receiver$233 = (
 const declaration_parameter_receiver$458 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.parameter.receiver'>, declaration_parameter_receiver$Slots>
 ): ReturnType<typeof b.receiverParameterDeclaration> => {
-	refuseItems('declaration.parameter.receiver', input, 'dimensions', 'rust lacks the feature ArrayDimensions');
-	refuseItems('declaration.parameter.receiver', input, 'names', 'rust lacks the feature GoDeclarations');
-	refuseUnheld('declaration.parameter.receiver', input, ['attributes', 'dimensions', 'names', 'type'], ['mutable']);
+	refuseUnheld(
+		'declaration.parameter.receiver',
+		input,
+		['attributes', 'type'],
+		['mutable'],
+		[],
+		declaration_parameter_receiver$lacked
+	);
 	return b.receiverParameterDeclaration({
 		type:
 			input.type === undefined
@@ -202908,9 +203352,14 @@ const declaration_parameter_variadic$234 = (
 		declaration_parameter_variadic$Slots
 	>
 ): ReturnType<typeof b.variadicParameter> => {
-	refuseItems('declaration.parameter.variadic', input, 'dimensions', 'rust lacks the feature ArrayDimensions');
-	refuseItems('declaration.parameter.variadic', input, 'names', 'rust lacks the feature GoDeclarations');
-	refuseUnheld('declaration.parameter.variadic', input, ['attributes', 'dimensions', 'names', 'pattern'], ['mutable']);
+	refuseUnheld(
+		'declaration.parameter.variadic',
+		input,
+		['attributes', 'pattern'],
+		['mutable'],
+		[],
+		declaration_parameter_variadic$lacked
+	);
 	return b.variadicParameter({
 		pattern: input.pattern === undefined ? undefined : declaration_parameter_variadic$234_pattern(input.pattern),
 		mutable: (input.$modifiers ?? []).includes('mutable')
@@ -202919,16 +203368,14 @@ const declaration_parameter_variadic$234 = (
 const declaration_type_enum$201 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
 ): ReturnType<typeof b.enumItem> => {
-	refuseItems('declaration.type.enum', input, 'attributes', 'rust lacks the feature TypeAttributes');
-	refuseItems('declaration.type.enum', input, 'implements', 'rust lacks the feature EnumConformance');
-	refuseUnheld('declaration.type.enum', input, [
-		'attributes',
-		'bounds',
-		'implements',
-		'members',
-		'name',
-		'typeParameters'
-	]);
+	refuseUnheld(
+		'declaration.type.enum',
+		input,
+		['bounds', 'members', 'name', 'typeParameters'],
+		[],
+		[],
+		declaration_type_enum$lacked
+	);
 	if (input.members === undefined) return missing('declaration.type.enum.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
@@ -202970,16 +203417,14 @@ const declaration_type_enum_private$201 = (
 		declaration_type_enum_private$Slots
 	>
 ): ReturnType<typeof b.enumItem> => {
-	refuseItems('declaration.type.enum.private', input, 'attributes', 'rust lacks the feature TypeAttributes');
-	refuseItems('declaration.type.enum.private', input, 'implements', 'rust lacks the feature EnumConformance');
-	refuseUnheld('declaration.type.enum.private', input, [
-		'attributes',
-		'bounds',
-		'implements',
-		'members',
-		'name',
-		'typeParameters'
-	]);
+	refuseUnheld(
+		'declaration.type.enum.private',
+		input,
+		['bounds', 'members', 'name', 'typeParameters'],
+		[],
+		[],
+		declaration_type_enum_private$lacked
+	);
 	if (input.members === undefined) return missing('declaration.type.enum.private.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
@@ -203023,16 +203468,14 @@ const declaration_type_enum_private$201 = (
 const declaration_type_enum_public$201 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.enum.public', 'enum.public'>, declaration_type_enum_public$Slots>
 ): ReturnType<typeof b.enumItem> => {
-	refuseItems('declaration.type.enum.public', input, 'attributes', 'rust lacks the feature TypeAttributes');
-	refuseItems('declaration.type.enum.public', input, 'implements', 'rust lacks the feature EnumConformance');
-	refuseUnheld('declaration.type.enum.public', input, [
-		'attributes',
-		'bounds',
-		'implements',
-		'members',
-		'name',
-		'typeParameters'
-	]);
+	refuseUnheld(
+		'declaration.type.enum.public',
+		input,
+		['bounds', 'members', 'name', 'typeParameters'],
+		[],
+		[],
+		declaration_type_enum_public$lacked
+	);
 	if (input.members === undefined) return missing('declaration.type.enum.public.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
@@ -203079,16 +203522,14 @@ const declaration_type_enum_public_internal$201 = (
 		declaration_type_enum_public_internal$Slots
 	>
 ): ReturnType<typeof b.enumItem> => {
-	refuseItems('declaration.type.enum.public.internal', input, 'attributes', 'rust lacks the feature TypeAttributes');
-	refuseItems('declaration.type.enum.public.internal', input, 'implements', 'rust lacks the feature EnumConformance');
-	refuseUnheld('declaration.type.enum.public.internal', input, [
-		'attributes',
-		'bounds',
-		'implements',
-		'members',
-		'name',
-		'typeParameters'
-	]);
+	refuseUnheld(
+		'declaration.type.enum.public.internal',
+		input,
+		['bounds', 'members', 'name', 'typeParameters'],
+		[],
+		[],
+		declaration_type_enum_public_internal$lacked
+	);
 	if (input.members === undefined) return missing('declaration.type.enum.public.internal.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
@@ -203135,17 +203576,14 @@ const declaration_type_enum_public_restricted$201 = (
 		declaration_type_enum_public_restricted$Slots
 	>
 ): ReturnType<typeof b.enumItem> => {
-	refuseItems('declaration.type.enum.public.restricted', input, 'attributes', 'rust lacks the feature TypeAttributes');
-	refuseItems('declaration.type.enum.public.restricted', input, 'implements', 'rust lacks the feature EnumConformance');
-	refuseUnheld('declaration.type.enum.public.restricted', input, [
-		'attributes',
-		'bounds',
-		'implements',
-		'members',
-		'name',
-		'path',
-		'typeParameters'
-	]);
+	refuseUnheld(
+		'declaration.type.enum.public.restricted',
+		input,
+		['bounds', 'members', 'name', 'path', 'typeParameters'],
+		[],
+		[],
+		declaration_type_enum_public_restricted$lacked
+	);
 	if (input.members === undefined) return missing('declaration.type.enum.public.restricted.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
@@ -203248,13 +203686,13 @@ const declaration_type_interface_trait$216 = (
 		declaration_type_interface_trait$Slots
 	>
 ): ReturnType<typeof b.traitItem> => {
-	refuseItems('declaration.type.interface.trait', input, 'attributes', 'rust lacks the feature TypeAttributes');
-	refuseItems('declaration.type.interface.trait', input, 'permitting', 'rust lacks the feature JavaDeclarations');
 	refuseUnheld(
 		'declaration.type.interface.trait',
 		input,
-		['attributes', 'bounds', 'extends', 'members', 'name', 'permitting', 'typeParameters'],
-		['unsafe']
+		['bounds', 'extends', 'members', 'name', 'typeParameters'],
+		['unsafe'],
+		[],
+		declaration_type_interface_trait$lacked
 	);
 	if (input.members === undefined) return missing('declaration.type.interface.trait.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -203308,18 +203746,13 @@ const declaration_type_interface_trait_private$216 = (
 		declaration_type_interface_trait_private$Slots
 	>
 ): ReturnType<typeof b.traitItem> => {
-	refuseItems('declaration.type.interface.trait.private', input, 'attributes', 'rust lacks the feature TypeAttributes');
-	refuseItems(
-		'declaration.type.interface.trait.private',
-		input,
-		'permitting',
-		'rust lacks the feature JavaDeclarations'
-	);
 	refuseUnheld(
 		'declaration.type.interface.trait.private',
 		input,
-		['attributes', 'bounds', 'extends', 'members', 'name', 'permitting', 'typeParameters'],
-		['unsafe']
+		['bounds', 'extends', 'members', 'name', 'typeParameters'],
+		['unsafe'],
+		[],
+		declaration_type_interface_trait_private$lacked
 	);
 	if (input.members === undefined) return missing('declaration.type.interface.trait.private.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -203374,18 +203807,13 @@ const declaration_type_interface_trait_public$216 = (
 		declaration_type_interface_trait_public$Slots
 	>
 ): ReturnType<typeof b.traitItem> => {
-	refuseItems('declaration.type.interface.trait.public', input, 'attributes', 'rust lacks the feature TypeAttributes');
-	refuseItems(
-		'declaration.type.interface.trait.public',
-		input,
-		'permitting',
-		'rust lacks the feature JavaDeclarations'
-	);
 	refuseUnheld(
 		'declaration.type.interface.trait.public',
 		input,
-		['attributes', 'bounds', 'extends', 'members', 'name', 'permitting', 'typeParameters'],
-		['unsafe']
+		['bounds', 'extends', 'members', 'name', 'typeParameters'],
+		['unsafe'],
+		[],
+		declaration_type_interface_trait_public$lacked
 	);
 	if (input.members === undefined) return missing('declaration.type.interface.trait.public.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -203440,23 +203868,13 @@ const declaration_type_interface_trait_public_internal$216 = (
 		declaration_type_interface_trait_public_internal$Slots
 	>
 ): ReturnType<typeof b.traitItem> => {
-	refuseItems(
-		'declaration.type.interface.trait.public.internal',
-		input,
-		'attributes',
-		'rust lacks the feature TypeAttributes'
-	);
-	refuseItems(
-		'declaration.type.interface.trait.public.internal',
-		input,
-		'permitting',
-		'rust lacks the feature JavaDeclarations'
-	);
 	refuseUnheld(
 		'declaration.type.interface.trait.public.internal',
 		input,
-		['attributes', 'bounds', 'extends', 'members', 'name', 'permitting', 'typeParameters'],
-		['unsafe']
+		['bounds', 'extends', 'members', 'name', 'typeParameters'],
+		['unsafe'],
+		[],
+		declaration_type_interface_trait_public_internal$lacked
 	);
 	if (input.members === undefined) return missing('declaration.type.interface.trait.public.internal.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -203511,23 +203929,13 @@ const declaration_type_interface_trait_public_restricted$216 = (
 		declaration_type_interface_trait_public_restricted$Slots
 	>
 ): ReturnType<typeof b.traitItem> => {
-	refuseItems(
-		'declaration.type.interface.trait.public.restricted',
-		input,
-		'attributes',
-		'rust lacks the feature TypeAttributes'
-	);
-	refuseItems(
-		'declaration.type.interface.trait.public.restricted',
-		input,
-		'permitting',
-		'rust lacks the feature JavaDeclarations'
-	);
 	refuseUnheld(
 		'declaration.type.interface.trait.public.restricted',
 		input,
-		['attributes', 'bounds', 'extends', 'members', 'name', 'path', 'permitting', 'typeParameters'],
-		['unsafe']
+		['bounds', 'extends', 'members', 'name', 'path', 'typeParameters'],
+		['unsafe'],
+		[],
+		declaration_type_interface_trait_public_restricted$lacked
 	);
 	if (input.members === undefined) return missing('declaration.type.interface.trait.public.restricted.members');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -203656,8 +204064,14 @@ const declaration_type_interface_trait_public_restricted$216 = (
 const declaration_type_parameter$223 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type_parameter', 'type_parameter'>, declaration_type_parameter$Slots>
 ): ReturnType<typeof b.typeParameter> => {
-	refuseItems('declaration.type_parameter', input, 'names', 'rust lacks the feature GoDeclarations');
-	refuseUnheld('declaration.type_parameter', input, ['attributes', 'bounds', 'default', 'name', 'names']);
+	refuseUnheld(
+		'declaration.type_parameter',
+		input,
+		['attributes', 'bounds', 'default', 'name'],
+		[],
+		[],
+		declaration_type_parameter$lacked
+	);
 	const bounds$first = (input.bounds ?? [])[0];
 	const bounds$rest = (input.bounds ?? []).slice(1);
 	return b.typeParameter({
@@ -203680,8 +204094,14 @@ const declaration_type_parameter_lifetime$224 = (
 		declaration_type_parameter_lifetime$Slots
 	>
 ): ReturnType<typeof b.lifetimeParameter> => {
-	refuseItems('declaration.type_parameter.lifetime', input, 'names', 'rust lacks the feature GoDeclarations');
-	refuseUnheld('declaration.type_parameter.lifetime', input, ['attributes', 'bounds', 'name', 'names']);
+	refuseUnheld(
+		'declaration.type_parameter.lifetime',
+		input,
+		['attributes', 'bounds', 'name'],
+		[],
+		[],
+		declaration_type_parameter_lifetime$lacked
+	);
 	const bounds$first = (input.bounds ?? [])[0];
 	const bounds$rest = (input.bounds ?? []).slice(1);
 	return b.lifetimeParameter({
@@ -203700,8 +204120,14 @@ const declaration_type_parameter_value$222 = (
 		declaration_type_parameter_value$Slots
 	>
 ): ReturnType<typeof b.constParameter> => {
-	refuseItems('declaration.type_parameter.value', input, 'names', 'rust lacks the feature GoDeclarations');
-	refuseUnheld('declaration.type_parameter.value', input, ['attributes', 'default', 'name', 'names', 'type']);
+	refuseUnheld(
+		'declaration.type_parameter.value',
+		input,
+		['attributes', 'default', 'name', 'type'],
+		[],
+		[],
+		declaration_type_parameter_value$lacked
+	);
 	return b.constParameter({
 		name: declaration_type_parameter_value$222_name(input.name),
 		type: declaration_type_parameter_value$222_type(input.type),
@@ -203714,18 +204140,14 @@ const declaration_type_struct$452 = (
 		declaration_type_struct$Slots
 	>
 ): ReturnType<typeof b.structItemNamed> => {
-	refuseItems('declaration.type.struct', input, 'attributes', 'rust lacks the feature StructAttributes');
-	refuseItems('declaration.type.struct', input, 'implements', 'rust lacks the feature StructConformance');
-	refuseItems('declaration.type.struct', input, 'members', 'rust lacks the feature StructMembers');
-	refuseUnheld('declaration.type.struct', input, [
-		'attributes',
-		'bounds',
-		'fields',
-		'implements',
-		'members',
-		'name',
-		'typeParameters'
-	]);
+	refuseUnheld(
+		'declaration.type.struct',
+		input,
+		['bounds', 'fields', 'name', 'typeParameters'],
+		[],
+		[],
+		declaration_type_struct$lacked
+	);
 	if (input.fields === undefined) return missing('declaration.type.struct.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
@@ -203771,18 +204193,14 @@ const declaration_type_struct$453 = (
 		declaration_type_struct$Slots
 	>
 ): ReturnType<typeof b.structItemTuple> => {
-	refuseItems('declaration.type.struct', input, 'attributes', 'rust lacks the feature StructAttributes');
-	refuseItems('declaration.type.struct', input, 'implements', 'rust lacks the feature StructConformance');
-	refuseItems('declaration.type.struct', input, 'members', 'rust lacks the feature StructMembers');
-	refuseUnheld('declaration.type.struct', input, [
-		'attributes',
-		'bounds',
-		'fields',
-		'implements',
-		'members',
-		'name',
-		'typeParameters'
-	]);
+	refuseUnheld(
+		'declaration.type.struct',
+		input,
+		['bounds', 'fields', 'name', 'typeParameters'],
+		[],
+		[],
+		declaration_type_struct$lacked
+	);
 	if (input.fields === undefined) return missing('declaration.type.struct.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
@@ -203828,17 +204246,14 @@ const declaration_type_struct$454 = (
 		declaration_type_struct$Slots
 	>
 ): ReturnType<typeof b.structItemUnit> => {
-	refuseItems('declaration.type.struct', input, 'attributes', 'rust lacks the feature StructAttributes');
-	refuseItems('declaration.type.struct', input, 'implements', 'rust lacks the feature StructConformance');
-	refuseItems('declaration.type.struct', input, 'members', 'rust lacks the feature StructMembers');
-	refuseUnheld('declaration.type.struct', input, [
-		'attributes',
-		'bounds',
-		'implements',
-		'members',
-		'name',
-		'typeParameters'
-	]);
+	refuseUnheld(
+		'declaration.type.struct',
+		input,
+		['bounds', 'name', 'typeParameters'],
+		[],
+		[],
+		declaration_type_struct$lacked
+	);
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const bounds$first = (input.bounds ?? [])[0];
@@ -203873,18 +204288,14 @@ const declaration_type_struct_private$452 = (
 		declaration_type_struct_private$Slots
 	>
 ): ReturnType<typeof b.structItemNamed> => {
-	refuseItems('declaration.type.struct.private', input, 'attributes', 'rust lacks the feature StructAttributes');
-	refuseItems('declaration.type.struct.private', input, 'implements', 'rust lacks the feature StructConformance');
-	refuseItems('declaration.type.struct.private', input, 'members', 'rust lacks the feature StructMembers');
-	refuseUnheld('declaration.type.struct.private', input, [
-		'attributes',
-		'bounds',
-		'fields',
-		'implements',
-		'members',
-		'name',
-		'typeParameters'
-	]);
+	refuseUnheld(
+		'declaration.type.struct.private',
+		input,
+		['bounds', 'fields', 'name', 'typeParameters'],
+		[],
+		[],
+		declaration_type_struct_private$lacked
+	);
 	if (input.fields === undefined) return missing('declaration.type.struct.private.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
@@ -203931,18 +204342,14 @@ const declaration_type_struct_public$452 = (
 		declaration_type_struct_public$Slots
 	>
 ): ReturnType<typeof b.structItemNamed> => {
-	refuseItems('declaration.type.struct.public', input, 'attributes', 'rust lacks the feature StructAttributes');
-	refuseItems('declaration.type.struct.public', input, 'implements', 'rust lacks the feature StructConformance');
-	refuseItems('declaration.type.struct.public', input, 'members', 'rust lacks the feature StructMembers');
-	refuseUnheld('declaration.type.struct.public', input, [
-		'attributes',
-		'bounds',
-		'fields',
-		'implements',
-		'members',
-		'name',
-		'typeParameters'
-	]);
+	refuseUnheld(
+		'declaration.type.struct.public',
+		input,
+		['bounds', 'fields', 'name', 'typeParameters'],
+		[],
+		[],
+		declaration_type_struct_public$lacked
+	);
 	if (input.fields === undefined) return missing('declaration.type.struct.public.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
@@ -203989,28 +204396,14 @@ const declaration_type_struct_public_internal$452 = (
 		declaration_type_struct_public_internal$Slots
 	>
 ): ReturnType<typeof b.structItemNamed> => {
-	refuseItems(
+	refuseUnheld(
 		'declaration.type.struct.public.internal',
 		input,
-		'attributes',
-		'rust lacks the feature StructAttributes'
+		['bounds', 'fields', 'name', 'typeParameters'],
+		[],
+		[],
+		declaration_type_struct_public_internal$lacked
 	);
-	refuseItems(
-		'declaration.type.struct.public.internal',
-		input,
-		'implements',
-		'rust lacks the feature StructConformance'
-	);
-	refuseItems('declaration.type.struct.public.internal', input, 'members', 'rust lacks the feature StructMembers');
-	refuseUnheld('declaration.type.struct.public.internal', input, [
-		'attributes',
-		'bounds',
-		'fields',
-		'implements',
-		'members',
-		'name',
-		'typeParameters'
-	]);
 	if (input.fields === undefined) return missing('declaration.type.struct.public.internal.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
@@ -204057,36 +204450,14 @@ const declaration_type_struct_public_restricted$452 = (
 		declaration_type_struct_public_restricted$Slots
 	>
 ): ReturnType<typeof b.structItemNamed> => {
-	refuseItems(
+	refuseUnheld(
 		'declaration.type.struct.public.restricted',
 		input,
-		'attributes',
-		'rust lacks the feature StructAttributes'
+		['bounds', 'fields', 'name', 'path', 'typeParameters'],
+		[],
+		[],
+		declaration_type_struct_public_restricted$lacked
 	);
-	refuseItems(
-		'declaration.type.struct.public.restricted',
-		input,
-		'implements',
-		'rust lacks the feature StructConformance'
-	);
-	refuseItems('declaration.type.struct.public.restricted', input, 'members', 'rust lacks the feature StructMembers');
-	refuseItems(
-		'declaration.type.struct.public.restricted',
-		input,
-		'parameters',
-		'rust lacks the feature PrimaryConstructors'
-	);
-	refuseUnheld('declaration.type.struct.public.restricted', input, [
-		'attributes',
-		'bounds',
-		'fields',
-		'implements',
-		'members',
-		'name',
-		'parameters',
-		'path',
-		'typeParameters'
-	]);
 	if (input.fields === undefined) return missing('declaration.type.struct.public.restricted.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
@@ -204189,20 +204560,14 @@ const declaration_type_struct_tuple$453 = (
 		declaration_type_struct_tuple$Slots
 	>
 ): ReturnType<typeof b.structItemTuple> => {
-	refuseItems('declaration.type.struct.tuple', input, 'attributes', 'rust lacks the feature StructAttributes');
-	refuseItems('declaration.type.struct.tuple', input, 'implements', 'rust lacks the feature StructConformance');
-	refuseItems('declaration.type.struct.tuple', input, 'members', 'rust lacks the feature StructMembers');
-	refuseItems('declaration.type.struct.tuple', input, 'parameters', 'rust lacks the feature PrimaryConstructors');
-	refuseUnheld('declaration.type.struct.tuple', input, [
-		'attributes',
-		'bounds',
-		'fields',
-		'implements',
-		'members',
-		'name',
-		'parameters',
-		'typeParameters'
-	]);
+	refuseUnheld(
+		'declaration.type.struct.tuple',
+		input,
+		['bounds', 'fields', 'name', 'typeParameters'],
+		[],
+		[],
+		declaration_type_struct_tuple$lacked
+	);
 	if (input.fields === undefined) return missing('declaration.type.struct.tuple.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
@@ -204248,25 +204613,14 @@ const declaration_type_struct_tuple_private$453 = (
 		declaration_type_struct_tuple_private$Slots
 	>
 ): ReturnType<typeof b.structItemTuple> => {
-	refuseItems('declaration.type.struct.tuple.private', input, 'attributes', 'rust lacks the feature StructAttributes');
-	refuseItems('declaration.type.struct.tuple.private', input, 'implements', 'rust lacks the feature StructConformance');
-	refuseItems('declaration.type.struct.tuple.private', input, 'members', 'rust lacks the feature StructMembers');
-	refuseItems(
+	refuseUnheld(
 		'declaration.type.struct.tuple.private',
 		input,
-		'parameters',
-		'rust lacks the feature PrimaryConstructors'
+		['bounds', 'fields', 'name', 'typeParameters'],
+		[],
+		[],
+		declaration_type_struct_tuple_private$lacked
 	);
-	refuseUnheld('declaration.type.struct.tuple.private', input, [
-		'attributes',
-		'bounds',
-		'fields',
-		'implements',
-		'members',
-		'name',
-		'parameters',
-		'typeParameters'
-	]);
 	if (input.fields === undefined) return missing('declaration.type.struct.tuple.private.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
@@ -204313,25 +204667,14 @@ const declaration_type_struct_tuple_public$453 = (
 		declaration_type_struct_tuple_public$Slots
 	>
 ): ReturnType<typeof b.structItemTuple> => {
-	refuseItems('declaration.type.struct.tuple.public', input, 'attributes', 'rust lacks the feature StructAttributes');
-	refuseItems('declaration.type.struct.tuple.public', input, 'implements', 'rust lacks the feature StructConformance');
-	refuseItems('declaration.type.struct.tuple.public', input, 'members', 'rust lacks the feature StructMembers');
-	refuseItems(
+	refuseUnheld(
 		'declaration.type.struct.tuple.public',
 		input,
-		'parameters',
-		'rust lacks the feature PrimaryConstructors'
+		['bounds', 'fields', 'name', 'typeParameters'],
+		[],
+		[],
+		declaration_type_struct_tuple_public$lacked
 	);
-	refuseUnheld('declaration.type.struct.tuple.public', input, [
-		'attributes',
-		'bounds',
-		'fields',
-		'implements',
-		'members',
-		'name',
-		'parameters',
-		'typeParameters'
-	]);
 	if (input.fields === undefined) return missing('declaration.type.struct.tuple.public.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
@@ -204378,40 +204721,14 @@ const declaration_type_struct_tuple_public_internal$453 = (
 		declaration_type_struct_tuple_public_internal$Slots
 	>
 ): ReturnType<typeof b.structItemTuple> => {
-	refuseItems(
+	refuseUnheld(
 		'declaration.type.struct.tuple.public.internal',
 		input,
-		'attributes',
-		'rust lacks the feature StructAttributes'
+		['bounds', 'fields', 'name', 'typeParameters'],
+		[],
+		[],
+		declaration_type_struct_tuple_public_internal$lacked
 	);
-	refuseItems(
-		'declaration.type.struct.tuple.public.internal',
-		input,
-		'implements',
-		'rust lacks the feature StructConformance'
-	);
-	refuseItems(
-		'declaration.type.struct.tuple.public.internal',
-		input,
-		'members',
-		'rust lacks the feature StructMembers'
-	);
-	refuseItems(
-		'declaration.type.struct.tuple.public.internal',
-		input,
-		'parameters',
-		'rust lacks the feature PrimaryConstructors'
-	);
-	refuseUnheld('declaration.type.struct.tuple.public.internal', input, [
-		'attributes',
-		'bounds',
-		'fields',
-		'implements',
-		'members',
-		'name',
-		'parameters',
-		'typeParameters'
-	]);
 	if (input.fields === undefined) return missing('declaration.type.struct.tuple.public.internal.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
@@ -204458,41 +204775,14 @@ const declaration_type_struct_tuple_public_restricted$453 = (
 		declaration_type_struct_tuple_public_restricted$Slots
 	>
 ): ReturnType<typeof b.structItemTuple> => {
-	refuseItems(
+	refuseUnheld(
 		'declaration.type.struct.tuple.public.restricted',
 		input,
-		'attributes',
-		'rust lacks the feature StructAttributes'
+		['bounds', 'fields', 'name', 'path', 'typeParameters'],
+		[],
+		[],
+		declaration_type_struct_tuple_public_restricted$lacked
 	);
-	refuseItems(
-		'declaration.type.struct.tuple.public.restricted',
-		input,
-		'implements',
-		'rust lacks the feature StructConformance'
-	);
-	refuseItems(
-		'declaration.type.struct.tuple.public.restricted',
-		input,
-		'members',
-		'rust lacks the feature StructMembers'
-	);
-	refuseItems(
-		'declaration.type.struct.tuple.public.restricted',
-		input,
-		'parameters',
-		'rust lacks the feature PrimaryConstructors'
-	);
-	refuseUnheld('declaration.type.struct.tuple.public.restricted', input, [
-		'attributes',
-		'bounds',
-		'fields',
-		'implements',
-		'members',
-		'name',
-		'parameters',
-		'path',
-		'typeParameters'
-	]);
 	if (input.fields === undefined) return missing('declaration.type.struct.tuple.public.restricted.fields');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
@@ -204592,21 +204882,14 @@ const declaration_type_struct_tuple_public_restricted$453 = (
 const declaration_type_struct_unit$454 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.struct.unit', 'unit'>, declaration_type_struct_unit$Slots>
 ): ReturnType<typeof b.structItemUnit> => {
-	refuseItems('declaration.type.struct.unit', input, 'attributes', 'rust lacks the feature StructAttributes');
-	refuseItems('declaration.type.struct.unit', input, 'fields');
-	refuseItems('declaration.type.struct.unit', input, 'implements', 'rust lacks the feature StructConformance');
-	refuseItems('declaration.type.struct.unit', input, 'members', 'rust lacks the feature StructMembers');
-	refuseItems('declaration.type.struct.unit', input, 'parameters', 'rust lacks the feature PrimaryConstructors');
-	refuseUnheld('declaration.type.struct.unit', input, [
-		'attributes',
-		'bounds',
-		'fields',
-		'implements',
-		'members',
-		'name',
-		'parameters',
-		'typeParameters'
-	]);
+	refuseUnheld(
+		'declaration.type.struct.unit',
+		input,
+		['bounds', 'name', 'typeParameters'],
+		[],
+		[],
+		declaration_type_struct_unit$lacked
+	);
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const bounds$first = (input.bounds ?? [])[0];
@@ -204641,26 +204924,14 @@ const declaration_type_struct_unit_private$454 = (
 		declaration_type_struct_unit_private$Slots
 	>
 ): ReturnType<typeof b.structItemUnit> => {
-	refuseItems('declaration.type.struct.unit.private', input, 'attributes', 'rust lacks the feature StructAttributes');
-	refuseItems('declaration.type.struct.unit.private', input, 'fields');
-	refuseItems('declaration.type.struct.unit.private', input, 'implements', 'rust lacks the feature StructConformance');
-	refuseItems('declaration.type.struct.unit.private', input, 'members', 'rust lacks the feature StructMembers');
-	refuseItems(
+	refuseUnheld(
 		'declaration.type.struct.unit.private',
 		input,
-		'parameters',
-		'rust lacks the feature PrimaryConstructors'
+		['bounds', 'name', 'typeParameters'],
+		[],
+		[],
+		declaration_type_struct_unit_private$lacked
 	);
-	refuseUnheld('declaration.type.struct.unit.private', input, [
-		'attributes',
-		'bounds',
-		'fields',
-		'implements',
-		'members',
-		'name',
-		'parameters',
-		'typeParameters'
-	]);
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const bounds$first = (input.bounds ?? [])[0];
@@ -204696,21 +204967,14 @@ const declaration_type_struct_unit_public$454 = (
 		declaration_type_struct_unit_public$Slots
 	>
 ): ReturnType<typeof b.structItemUnit> => {
-	refuseItems('declaration.type.struct.unit.public', input, 'attributes', 'rust lacks the feature StructAttributes');
-	refuseItems('declaration.type.struct.unit.public', input, 'fields');
-	refuseItems('declaration.type.struct.unit.public', input, 'implements', 'rust lacks the feature StructConformance');
-	refuseItems('declaration.type.struct.unit.public', input, 'members', 'rust lacks the feature StructMembers');
-	refuseItems('declaration.type.struct.unit.public', input, 'parameters', 'rust lacks the feature PrimaryConstructors');
-	refuseUnheld('declaration.type.struct.unit.public', input, [
-		'attributes',
-		'bounds',
-		'fields',
-		'implements',
-		'members',
-		'name',
-		'parameters',
-		'typeParameters'
-	]);
+	refuseUnheld(
+		'declaration.type.struct.unit.public',
+		input,
+		['bounds', 'name', 'typeParameters'],
+		[],
+		[],
+		declaration_type_struct_unit_public$lacked
+	);
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const bounds$first = (input.bounds ?? [])[0];
@@ -204746,36 +205010,14 @@ const declaration_type_struct_unit_public_internal$454 = (
 		declaration_type_struct_unit_public_internal$Slots
 	>
 ): ReturnType<typeof b.structItemUnit> => {
-	refuseItems(
+	refuseUnheld(
 		'declaration.type.struct.unit.public.internal',
 		input,
-		'attributes',
-		'rust lacks the feature StructAttributes'
+		['bounds', 'name', 'typeParameters'],
+		[],
+		[],
+		declaration_type_struct_unit_public_internal$lacked
 	);
-	refuseItems('declaration.type.struct.unit.public.internal', input, 'fields');
-	refuseItems(
-		'declaration.type.struct.unit.public.internal',
-		input,
-		'implements',
-		'rust lacks the feature StructConformance'
-	);
-	refuseItems('declaration.type.struct.unit.public.internal', input, 'members', 'rust lacks the feature StructMembers');
-	refuseItems(
-		'declaration.type.struct.unit.public.internal',
-		input,
-		'parameters',
-		'rust lacks the feature PrimaryConstructors'
-	);
-	refuseUnheld('declaration.type.struct.unit.public.internal', input, [
-		'attributes',
-		'bounds',
-		'fields',
-		'implements',
-		'members',
-		'name',
-		'parameters',
-		'typeParameters'
-	]);
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const bounds$first = (input.bounds ?? [])[0];
@@ -204811,42 +205053,14 @@ const declaration_type_struct_unit_public_restricted$454 = (
 		declaration_type_struct_unit_public_restricted$Slots
 	>
 ): ReturnType<typeof b.structItemUnit> => {
-	refuseItems(
+	refuseUnheld(
 		'declaration.type.struct.unit.public.restricted',
 		input,
-		'attributes',
-		'rust lacks the feature StructAttributes'
+		['bounds', 'name', 'path', 'typeParameters'],
+		[],
+		[],
+		declaration_type_struct_unit_public_restricted$lacked
 	);
-	refuseItems('declaration.type.struct.unit.public.restricted', input, 'fields');
-	refuseItems(
-		'declaration.type.struct.unit.public.restricted',
-		input,
-		'implements',
-		'rust lacks the feature StructConformance'
-	);
-	refuseItems(
-		'declaration.type.struct.unit.public.restricted',
-		input,
-		'members',
-		'rust lacks the feature StructMembers'
-	);
-	refuseItems(
-		'declaration.type.struct.unit.public.restricted',
-		input,
-		'parameters',
-		'rust lacks the feature PrimaryConstructors'
-	);
-	refuseUnheld('declaration.type.struct.unit.public.restricted', input, [
-		'attributes',
-		'bounds',
-		'fields',
-		'implements',
-		'members',
-		'name',
-		'parameters',
-		'path',
-		'typeParameters'
-	]);
 	const typeParameters$first = (input.typeParameters ?? [])[0];
 	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const bounds$first = (input.bounds ?? [])[0];
@@ -205678,16 +205892,13 @@ const declaration_type_union_public_restricted$200 = (
 const declaration_variable$209 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.variable', 'variable'>, declaration_variable$Slots>
 ): ReturnType<typeof b.staticItem> => {
-	refuseItems('declaration.variable', input, 'attributes', 'rust lacks the feature JavaDeclarations');
-	refuseItems('declaration.variable', input, 'declarators', 'rust lacks the feature DeclaratorLists');
-	refuseItems('declaration.variable', input, 'dimensions', 'rust lacks the feature ArrayDimensions');
-	refuseItems('declaration.variable', input, 'names', 'rust lacks the feature GoDeclarations');
-	refuseItems('declaration.variable', input, 'values', 'rust lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.variable',
 		input,
-		['attributes', 'declarators', 'dimensions', 'name', 'names', 'type', 'value', 'values'],
-		['byReference', 'mutable', 'safe', 'static', 'unsafe']
+		['name', 'type', 'value'],
+		['byReference', 'mutable', 'safe', 'static', 'unsafe'],
+		[],
+		declaration_variable$lacked
 	);
 	return b.staticItem({
 		name: input.name === undefined ? missing('declaration.variable.name') : declaration_variable$209_name(input.name),
@@ -205702,16 +205913,13 @@ const declaration_variable$209 = (
 const declaration_variable$225 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.variable', 'variable'>, declaration_variable$Slots>
 ): ReturnType<typeof b.letDeclaration> => {
-	refuseItems('declaration.variable', input, 'attributes', 'rust lacks the feature JavaDeclarations');
-	refuseItems('declaration.variable', input, 'declarators', 'rust lacks the feature DeclaratorLists');
-	refuseItems('declaration.variable', input, 'dimensions', 'rust lacks the feature ArrayDimensions');
-	refuseItems('declaration.variable', input, 'names', 'rust lacks the feature GoDeclarations');
-	refuseItems('declaration.variable', input, 'values', 'rust lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.variable',
 		input,
-		['alternative', 'attributes', 'declarators', 'dimensions', 'name', 'names', 'type', 'value', 'values'],
-		['mutable']
+		['alternative', 'name', 'type', 'value'],
+		['mutable'],
+		[],
+		declaration_variable$lacked
 	);
 	return b.letDeclaration({
 		name: input.name === undefined ? missing('declaration.variable.name') : declaration_variable$225_name(input.name),
@@ -205727,16 +205935,13 @@ const declaration_variable_private$209 = (
 		declaration_variable_private$Slots
 	>
 ): ReturnType<typeof b.staticItem> => {
-	refuseItems('declaration.variable.private', input, 'attributes', 'rust lacks the feature JavaDeclarations');
-	refuseItems('declaration.variable.private', input, 'declarators', 'rust lacks the feature DeclaratorLists');
-	refuseItems('declaration.variable.private', input, 'dimensions', 'rust lacks the feature ArrayDimensions');
-	refuseItems('declaration.variable.private', input, 'names', 'rust lacks the feature GoDeclarations');
-	refuseItems('declaration.variable.private', input, 'values', 'rust lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.variable.private',
 		input,
-		['attributes', 'declarators', 'dimensions', 'name', 'names', 'type', 'value', 'values'],
-		['byReference', 'mutable', 'safe', 'static', 'unsafe']
+		['name', 'type', 'value'],
+		['byReference', 'mutable', 'safe', 'static', 'unsafe'],
+		[],
+		declaration_variable_private$lacked
 	);
 	return b.staticItem({
 		name:
@@ -205761,16 +205966,13 @@ const declaration_variable_public$209 = (
 		declaration_variable_public$Slots
 	>
 ): ReturnType<typeof b.staticItem> => {
-	refuseItems('declaration.variable.public', input, 'attributes', 'rust lacks the feature JavaDeclarations');
-	refuseItems('declaration.variable.public', input, 'declarators', 'rust lacks the feature DeclaratorLists');
-	refuseItems('declaration.variable.public', input, 'dimensions', 'rust lacks the feature ArrayDimensions');
-	refuseItems('declaration.variable.public', input, 'names', 'rust lacks the feature GoDeclarations');
-	refuseItems('declaration.variable.public', input, 'values', 'rust lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.variable.public',
 		input,
-		['attributes', 'declarators', 'dimensions', 'name', 'names', 'type', 'value', 'values'],
-		['byReference', 'mutable', 'safe', 'static', 'unsafe']
+		['name', 'type', 'value'],
+		['byReference', 'mutable', 'safe', 'static', 'unsafe'],
+		[],
+		declaration_variable_public$lacked
 	);
 	return b.staticItem({
 		name:
@@ -205795,16 +205997,13 @@ const declaration_variable_public_internal$209 = (
 		declaration_variable_public_internal$Slots
 	>
 ): ReturnType<typeof b.staticItem> => {
-	refuseItems('declaration.variable.public.internal', input, 'attributes', 'rust lacks the feature JavaDeclarations');
-	refuseItems('declaration.variable.public.internal', input, 'declarators', 'rust lacks the feature DeclaratorLists');
-	refuseItems('declaration.variable.public.internal', input, 'dimensions', 'rust lacks the feature ArrayDimensions');
-	refuseItems('declaration.variable.public.internal', input, 'names', 'rust lacks the feature GoDeclarations');
-	refuseItems('declaration.variable.public.internal', input, 'values', 'rust lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.variable.public.internal',
 		input,
-		['attributes', 'declarators', 'dimensions', 'name', 'names', 'type', 'value', 'values'],
-		['byReference', 'mutable', 'safe', 'static', 'unsafe']
+		['name', 'type', 'value'],
+		['byReference', 'mutable', 'safe', 'static', 'unsafe'],
+		[],
+		declaration_variable_public_internal$lacked
 	);
 	return b.staticItem({
 		name:
@@ -205829,16 +206028,13 @@ const declaration_variable_public_restricted$209 = (
 		declaration_variable_public_restricted$Slots
 	>
 ): ReturnType<typeof b.staticItem> => {
-	refuseItems('declaration.variable.public.restricted', input, 'attributes', 'rust lacks the feature JavaDeclarations');
-	refuseItems('declaration.variable.public.restricted', input, 'declarators', 'rust lacks the feature DeclaratorLists');
-	refuseItems('declaration.variable.public.restricted', input, 'dimensions', 'rust lacks the feature ArrayDimensions');
-	refuseItems('declaration.variable.public.restricted', input, 'names', 'rust lacks the feature GoDeclarations');
-	refuseItems('declaration.variable.public.restricted', input, 'values', 'rust lacks the feature GoDeclarations');
 	refuseUnheld(
 		'declaration.variable.public.restricted',
 		input,
-		['attributes', 'declarators', 'dimensions', 'name', 'names', 'path', 'type', 'value', 'values'],
-		['byReference', 'mutable', 'safe', 'static', 'unsafe']
+		['name', 'path', 'type', 'value'],
+		['byReference', 'mutable', 'safe', 'static', 'unsafe'],
+		[],
+		declaration_variable_public_restricted$lacked
 	);
 	if (textIsOneOf(input.path, ['crate', 'self']))
 		throw new Error(
@@ -205939,8 +206135,7 @@ const element_predicate_lifetime$394 = (
 		element_predicate_lifetime$Slots
 	>
 ): ReturnType<typeof b.wherePredicateLifetime> => {
-	refuseItems('element.predicate.lifetime', input, 'typeParameters');
-	refuseUnheld('element.predicate.lifetime', input, ['bounded', 'bounds', 'typeParameters']);
+	refuseUnheld('element.predicate.lifetime', input, ['bounded', 'bounds'], [], [], element_predicate_lifetime$lacked);
 	if (input.bounds === undefined) return missing('element.predicate.lifetime.bounds');
 	return b.wherePredicateLifetime({
 		bounded: element_predicate_lifetime$394_bounded(input.bounded),
@@ -206017,9 +206212,7 @@ const element_type_binding$251 = (
 const expression_assignment$271 = (
 	input: ArmInput<PathInput<RustMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
 ): ReturnType<typeof b.assignmentExpression> => {
-	refuseItems('expression.assignment', input, 'targets', 'rust lacks the feature GoExpressions');
-	refuseItems('expression.assignment', input, 'values', 'rust lacks the feature GoExpressions');
-	refuseUnheld('expression.assignment', input, ['left', 'right', 'targets', 'values']);
+	refuseUnheld('expression.assignment', input, ['left', 'right'], [], [], expression_assignment$lacked);
 	return b.assignmentExpression({
 		left: input.left === undefined ? missing('expression.assignment.left') : expression_assignment$271_left(input.left),
 		right:
@@ -206032,9 +206225,14 @@ const expression_assignment_compound_add$272 = (
 		expression_assignment_compound_add$Slots
 	>
 ): ReturnType<typeof b.compoundAssignmentExpr> => {
-	refuseItems('expression.assignment.compound.add', input, 'targets', 'rust lacks the feature GoExpressions');
-	refuseItems('expression.assignment.compound.add', input, 'values', 'rust lacks the feature GoExpressions');
-	refuseUnheld('expression.assignment.compound.add', input, ['left', 'right', 'targets', 'values']);
+	refuseUnheld(
+		'expression.assignment.compound.add',
+		input,
+		['left', 'right'],
+		[],
+		[],
+		expression_assignment_compound_add$lacked
+	);
 	return b.compoundAssignmentExpr({
 		left: expression_assignment_compound_add$272_left(input.left),
 		right: expression_assignment_compound_add$272_right(input.right),
@@ -206047,9 +206245,14 @@ const expression_assignment_compound_bitwise_and$272 = (
 		expression_assignment_compound_bitwise_and$Slots
 	>
 ): ReturnType<typeof b.compoundAssignmentExpr> => {
-	refuseItems('expression.assignment.compound.bitwise_and', input, 'targets', 'rust lacks the feature GoExpressions');
-	refuseItems('expression.assignment.compound.bitwise_and', input, 'values', 'rust lacks the feature GoExpressions');
-	refuseUnheld('expression.assignment.compound.bitwise_and', input, ['left', 'right', 'targets', 'values']);
+	refuseUnheld(
+		'expression.assignment.compound.bitwise_and',
+		input,
+		['left', 'right'],
+		[],
+		[],
+		expression_assignment_compound_bitwise_and$lacked
+	);
 	return b.compoundAssignmentExpr({
 		left: expression_assignment_compound_bitwise_and$272_left(input.left),
 		right: expression_assignment_compound_bitwise_and$272_right(input.right),
@@ -206062,9 +206265,14 @@ const expression_assignment_compound_bitwise_or$272 = (
 		expression_assignment_compound_bitwise_or$Slots
 	>
 ): ReturnType<typeof b.compoundAssignmentExpr> => {
-	refuseItems('expression.assignment.compound.bitwise_or', input, 'targets', 'rust lacks the feature GoExpressions');
-	refuseItems('expression.assignment.compound.bitwise_or', input, 'values', 'rust lacks the feature GoExpressions');
-	refuseUnheld('expression.assignment.compound.bitwise_or', input, ['left', 'right', 'targets', 'values']);
+	refuseUnheld(
+		'expression.assignment.compound.bitwise_or',
+		input,
+		['left', 'right'],
+		[],
+		[],
+		expression_assignment_compound_bitwise_or$lacked
+	);
 	return b.compoundAssignmentExpr({
 		left: expression_assignment_compound_bitwise_or$272_left(input.left),
 		right: expression_assignment_compound_bitwise_or$272_right(input.right),
@@ -206077,9 +206285,14 @@ const expression_assignment_compound_bitwise_xor$272 = (
 		expression_assignment_compound_bitwise_xor$Slots
 	>
 ): ReturnType<typeof b.compoundAssignmentExpr> => {
-	refuseItems('expression.assignment.compound.bitwise_xor', input, 'targets', 'rust lacks the feature GoExpressions');
-	refuseItems('expression.assignment.compound.bitwise_xor', input, 'values', 'rust lacks the feature GoExpressions');
-	refuseUnheld('expression.assignment.compound.bitwise_xor', input, ['left', 'right', 'targets', 'values']);
+	refuseUnheld(
+		'expression.assignment.compound.bitwise_xor',
+		input,
+		['left', 'right'],
+		[],
+		[],
+		expression_assignment_compound_bitwise_xor$lacked
+	);
 	return b.compoundAssignmentExpr({
 		left: expression_assignment_compound_bitwise_xor$272_left(input.left),
 		right: expression_assignment_compound_bitwise_xor$272_right(input.right),
@@ -206092,9 +206305,14 @@ const expression_assignment_compound_divide$272 = (
 		expression_assignment_compound_divide$Slots
 	>
 ): ReturnType<typeof b.compoundAssignmentExpr> => {
-	refuseItems('expression.assignment.compound.divide', input, 'targets', 'rust lacks the feature GoExpressions');
-	refuseItems('expression.assignment.compound.divide', input, 'values', 'rust lacks the feature GoExpressions');
-	refuseUnheld('expression.assignment.compound.divide', input, ['left', 'right', 'targets', 'values']);
+	refuseUnheld(
+		'expression.assignment.compound.divide',
+		input,
+		['left', 'right'],
+		[],
+		[],
+		expression_assignment_compound_divide$lacked
+	);
 	return b.compoundAssignmentExpr({
 		left: expression_assignment_compound_divide$272_left(input.left),
 		right: expression_assignment_compound_divide$272_right(input.right),
@@ -206107,9 +206325,14 @@ const expression_assignment_compound_modulo$272 = (
 		expression_assignment_compound_modulo$Slots
 	>
 ): ReturnType<typeof b.compoundAssignmentExpr> => {
-	refuseItems('expression.assignment.compound.modulo', input, 'targets', 'rust lacks the feature GoExpressions');
-	refuseItems('expression.assignment.compound.modulo', input, 'values', 'rust lacks the feature GoExpressions');
-	refuseUnheld('expression.assignment.compound.modulo', input, ['left', 'right', 'targets', 'values']);
+	refuseUnheld(
+		'expression.assignment.compound.modulo',
+		input,
+		['left', 'right'],
+		[],
+		[],
+		expression_assignment_compound_modulo$lacked
+	);
 	return b.compoundAssignmentExpr({
 		left: expression_assignment_compound_modulo$272_left(input.left),
 		right: expression_assignment_compound_modulo$272_right(input.right),
@@ -206122,9 +206345,14 @@ const expression_assignment_compound_multiply$272 = (
 		expression_assignment_compound_multiply$Slots
 	>
 ): ReturnType<typeof b.compoundAssignmentExpr> => {
-	refuseItems('expression.assignment.compound.multiply', input, 'targets', 'rust lacks the feature GoExpressions');
-	refuseItems('expression.assignment.compound.multiply', input, 'values', 'rust lacks the feature GoExpressions');
-	refuseUnheld('expression.assignment.compound.multiply', input, ['left', 'right', 'targets', 'values']);
+	refuseUnheld(
+		'expression.assignment.compound.multiply',
+		input,
+		['left', 'right'],
+		[],
+		[],
+		expression_assignment_compound_multiply$lacked
+	);
 	return b.compoundAssignmentExpr({
 		left: expression_assignment_compound_multiply$272_left(input.left),
 		right: expression_assignment_compound_multiply$272_right(input.right),
@@ -206137,9 +206365,14 @@ const expression_assignment_compound_shift_left$272 = (
 		expression_assignment_compound_shift_left$Slots
 	>
 ): ReturnType<typeof b.compoundAssignmentExpr> => {
-	refuseItems('expression.assignment.compound.shift_left', input, 'targets', 'rust lacks the feature GoExpressions');
-	refuseItems('expression.assignment.compound.shift_left', input, 'values', 'rust lacks the feature GoExpressions');
-	refuseUnheld('expression.assignment.compound.shift_left', input, ['left', 'right', 'targets', 'values']);
+	refuseUnheld(
+		'expression.assignment.compound.shift_left',
+		input,
+		['left', 'right'],
+		[],
+		[],
+		expression_assignment_compound_shift_left$lacked
+	);
 	return b.compoundAssignmentExpr({
 		left: expression_assignment_compound_shift_left$272_left(input.left),
 		right: expression_assignment_compound_shift_left$272_right(input.right),
@@ -206152,9 +206385,14 @@ const expression_assignment_compound_shift_right$272 = (
 		expression_assignment_compound_shift_right$Slots
 	>
 ): ReturnType<typeof b.compoundAssignmentExpr> => {
-	refuseItems('expression.assignment.compound.shift_right', input, 'targets', 'rust lacks the feature GoExpressions');
-	refuseItems('expression.assignment.compound.shift_right', input, 'values', 'rust lacks the feature GoExpressions');
-	refuseUnheld('expression.assignment.compound.shift_right', input, ['left', 'right', 'targets', 'values']);
+	refuseUnheld(
+		'expression.assignment.compound.shift_right',
+		input,
+		['left', 'right'],
+		[],
+		[],
+		expression_assignment_compound_shift_right$lacked
+	);
 	return b.compoundAssignmentExpr({
 		left: expression_assignment_compound_shift_right$272_left(input.left),
 		right: expression_assignment_compound_shift_right$272_right(input.right),
@@ -206167,9 +206405,14 @@ const expression_assignment_compound_subtract$272 = (
 		expression_assignment_compound_subtract$Slots
 	>
 ): ReturnType<typeof b.compoundAssignmentExpr> => {
-	refuseItems('expression.assignment.compound.subtract', input, 'targets', 'rust lacks the feature GoExpressions');
-	refuseItems('expression.assignment.compound.subtract', input, 'values', 'rust lacks the feature GoExpressions');
-	refuseUnheld('expression.assignment.compound.subtract', input, ['left', 'right', 'targets', 'values']);
+	refuseUnheld(
+		'expression.assignment.compound.subtract',
+		input,
+		['left', 'right'],
+		[],
+		[],
+		expression_assignment_compound_subtract$lacked
+	);
 	return b.compoundAssignmentExpr({
 		left: expression_assignment_compound_subtract$272_left(input.left),
 		right: expression_assignment_compound_subtract$272_right(input.right),
@@ -206572,8 +206815,7 @@ const expression_call$276 = (
 const expression_call_macro$259 = (
 	input: ArmInput<PathInput<RustMap, 'expression.call.macro', 'macro'>, expression_call_macro$Slots>
 ): ReturnType<typeof b.macroInvocation> => {
-	refuseItems('expression.call.macro', input, 'typeArguments');
-	refuseUnheld('expression.call.macro', input, ['arguments', 'callee', 'typeArguments']);
+	refuseUnheld('expression.call.macro', input, ['arguments', 'callee'], [], [], expression_call_macro$lacked);
 	return b.macroInvocation({
 		callee: expression_call_macro$259_callee(input.callee),
 		arguments: expression_call_macro$259_arguments(input.arguments)
@@ -206706,10 +206948,7 @@ const expression_cast_conversion$273 = (
 const expression_collection_list$451 = (
 	input: ArmInput<PathInput<RustMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
 ): ReturnType<typeof b.arrayExpressionList> => {
-	refuseItems('expression.collection.list', input, 'attributes', 'rust lacks the feature JavaExpressions');
-	refuseItems('expression.collection.list', input, 'dimensions', 'rust lacks the feature ArrayCreationExpressions');
-	refuseItems('expression.collection.list', input, 'lengths', 'rust lacks the feature ArrayCreationExpressions');
-	refuseUnheld('expression.collection.list', input, ['attributes', 'dimensions', 'elements', 'lengths']);
+	refuseUnheld('expression.collection.list', input, ['elements'], [], [], expression_collection_list$lacked);
 	const elements$first = (input.elements ?? [])[0];
 	const elements$rest = (input.elements ?? []).slice(1);
 	return b.arrayExpressionList(
@@ -206727,23 +206966,14 @@ const expression_collection_list_repeat$450 = (
 		expression_collection_list_repeat$Slots
 	>
 ): ReturnType<typeof b.arrayExpressionRepeat> => {
-	refuseItems('expression.collection.list.repeat', input, 'attributes', 'rust lacks the feature JavaExpressions');
-	refuseItems(
+	refuseUnheld(
 		'expression.collection.list.repeat',
 		input,
-		'dimensions',
-		'rust lacks the feature ArrayCreationExpressions'
+		['element', 'length'],
+		[],
+		[],
+		expression_collection_list_repeat$lacked
 	);
-	refuseItems('expression.collection.list.repeat', input, 'elements');
-	refuseItems('expression.collection.list.repeat', input, 'lengths', 'rust lacks the feature ArrayCreationExpressions');
-	refuseUnheld('expression.collection.list.repeat', input, [
-		'attributes',
-		'dimensions',
-		'element',
-		'elements',
-		'length',
-		'lengths'
-	]);
 	return b.arrayExpressionRepeat({
 		element: expression_collection_list_repeat$450_element(input.element),
 		length: expression_collection_list_repeat$450_length(input.length)
@@ -206811,13 +207041,13 @@ const expression_instantiation$245 = (
 const expression_lambda$381 = (
 	input: ArmInput<PathInput<RustMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 ): ReturnType<typeof b.closureExpressionBlock> => {
-	refuseItems('expression.lambda', input, 'attributes', 'rust lacks the feature CsharpExpressions');
-	refuseItems('expression.lambda', input, 'typeParameters', 'rust lacks the feature GenericLambdas');
 	refuseUnheld(
 		'expression.lambda',
 		input,
-		['attributes', 'parameters', 'returnType', 'statements', 'trailingExpression', 'typeParameters'],
-		['async', 'move', 'static']
+		['parameters', 'returnType', 'statements', 'trailingExpression'],
+		['async', 'move', 'static'],
+		[],
+		expression_lambda$lacked
 	);
 	if (input.parameters === undefined) return missing('expression.lambda.parameters');
 	if (input.statements === undefined) return missing('expression.lambda.statements');
@@ -206859,13 +207089,13 @@ const expression_lambda$381 = (
 const expression_lambda$382 = (
 	input: ArmInput<PathInput<RustMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
 ): ReturnType<typeof b.closureExpressionExpr> => {
-	refuseItems('expression.lambda', input, 'attributes', 'rust lacks the feature CsharpExpressions');
-	refuseItems('expression.lambda', input, 'typeParameters', 'rust lacks the feature GenericLambdas');
 	refuseUnheld(
 		'expression.lambda',
 		input,
-		['attributes', 'body', 'parameters', 'statements', 'trailingExpression', 'typeParameters'],
-		['async', 'move', 'static']
+		['body', 'parameters', 'statements', 'trailingExpression'],
+		['async', 'move', 'static'],
+		[],
+		expression_lambda$lacked
 	);
 	if (input.parameters === undefined) return missing('expression.lambda.parameters');
 	const parameters$first = (listed(input.parameters) ? input.parameters : [])[0];
@@ -207357,32 +207587,28 @@ const literal_string_c_raw$333 = (
 const literal_string_escape$153 = (
 	input: PathInput<RustMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceSimple> => {
-	refuseItems('literal.string.escape', input, 'elements');
-	refuseUnheld('literal.string.escape', input, ['$value', 'elements']);
+	refuseUnheld('literal.string.escape', input, ['$value'], [], [], literal_string_escape$lacked);
 	const text = input.$value;
 	return b.escapeSequenceSimple(text);
 };
 const literal_string_escape$154 = (
 	input: PathInput<RustMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceUnicodeFixed> => {
-	refuseItems('literal.string.escape', input, 'elements');
-	refuseUnheld('literal.string.escape', input, ['$value', 'elements']);
+	refuseUnheld('literal.string.escape', input, ['$value'], [], [], literal_string_escape$lacked);
 	const text = input.$value;
 	return b.escapeSequenceUnicodeFixed(text);
 };
 const literal_string_escape$155 = (
 	input: PathInput<RustMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceUnicodeBraced> => {
-	refuseItems('literal.string.escape', input, 'elements');
-	refuseUnheld('literal.string.escape', input, ['$value', 'elements']);
+	refuseUnheld('literal.string.escape', input, ['$value'], [], [], literal_string_escape$lacked);
 	const text = input.$value;
 	return b.escapeSequenceUnicodeBraced(text);
 };
 const literal_string_escape$156 = (
 	input: PathInput<RustMap, 'literal.string.escape', 'escape'>
 ): ReturnType<typeof b.escapeSequenceHex> => {
-	refuseItems('literal.string.escape', input, 'elements');
-	refuseUnheld('literal.string.escape', input, ['$value', 'elements']);
+	refuseUnheld('literal.string.escape', input, ['$value'], [], [], literal_string_escape$lacked);
 	const text = input.$value;
 	return b.escapeSequenceHex(text);
 };
@@ -207396,8 +207622,7 @@ const literal_string_raw$333 = (
 const literal_string_text$159 = (
 	input: PathInput<RustMap, 'literal.string.text', 'text'>
 ): ReturnType<typeof b.stringContent> => {
-	refuseItems('literal.string.text', input, 'elements');
-	refuseUnheld('literal.string.text', input, ['$value', 'elements']);
+	refuseUnheld('literal.string.text', input, ['$value'], [], [], literal_string_text$lacked);
 	return b.stringContent(typeof input === 'string' ? input : input.$value);
 };
 const macro_clause_case_match$184 = (
@@ -208177,8 +208402,7 @@ const statement_if$287 = (
 const statement_import$226 = (
 	input: ArmInput<PathInput<RustMap, 'statement.import', 'import'>, statement_import$Slots>
 ): ReturnType<typeof b.useDeclaration> => {
-	refuseItems('statement.import', input, 'names', 'rust lacks the feature ImportLists');
-	refuseUnheld('statement.import', input, ['argument', 'names']);
+	refuseUnheld('statement.import', input, ['argument'], [], [], statement_import$lacked);
 	return b.useDeclaration({
 		argument:
 			input.argument === undefined
@@ -208189,8 +208413,7 @@ const statement_import$226 = (
 const statement_import_private$226 = (
 	input: ArmInput<PathInput<RustMap, 'statement.import.private', 'import.private'>, statement_import_private$Slots>
 ): ReturnType<typeof b.useDeclaration> => {
-	refuseItems('statement.import.private', input, 'names', 'rust lacks the feature ImportLists');
-	refuseUnheld('statement.import.private', input, ['argument', 'names']);
+	refuseUnheld('statement.import.private', input, ['argument'], [], [], statement_import_private$lacked);
 	return b.useDeclaration({
 		argument:
 			input.argument === undefined
@@ -208202,8 +208425,7 @@ const statement_import_private$226 = (
 const statement_import_public$226 = (
 	input: ArmInput<PathInput<RustMap, 'statement.import.public', 'import.public'>, statement_import_public$Slots>
 ): ReturnType<typeof b.useDeclaration> => {
-	refuseItems('statement.import.public', input, 'names', 'rust lacks the feature ImportLists');
-	refuseUnheld('statement.import.public', input, ['argument', 'names']);
+	refuseUnheld('statement.import.public', input, ['argument'], [], [], statement_import_public$lacked);
 	return b.useDeclaration({
 		argument:
 			input.argument === undefined
@@ -208218,8 +208440,14 @@ const statement_import_public_internal$226 = (
 		statement_import_public_internal$Slots
 	>
 ): ReturnType<typeof b.useDeclaration> => {
-	refuseItems('statement.import.public.internal', input, 'names', 'rust lacks the feature ImportLists');
-	refuseUnheld('statement.import.public.internal', input, ['argument', 'names']);
+	refuseUnheld(
+		'statement.import.public.internal',
+		input,
+		['argument'],
+		[],
+		[],
+		statement_import_public_internal$lacked
+	);
 	return b.useDeclaration({
 		argument:
 			input.argument === undefined
@@ -208234,8 +208462,14 @@ const statement_import_public_restricted$226 = (
 		statement_import_public_restricted$Slots
 	>
 ): ReturnType<typeof b.useDeclaration> => {
-	refuseItems('statement.import.public.restricted', input, 'names', 'rust lacks the feature ImportLists');
-	refuseUnheld('statement.import.public.restricted', input, ['argument', 'names', 'path']);
+	refuseUnheld(
+		'statement.import.public.restricted',
+		input,
+		['argument', 'path'],
+		[],
+		[],
+		statement_import_public_restricted$lacked
+	);
 	if (textIsOneOf(input.path, ['crate', 'self']))
 		throw new Error(
 			'portable build: statement.import.public.restricted with the stated path does not read as statement.import.public.restricted'
@@ -208295,15 +208529,14 @@ const statement_loop$298 = (
 const statement_loop_for_each$299 = (
 	input: ArmInput<PathInput<RustMap, 'statement.loop.for_each', 'for_each'>, statement_loop_for_each$Slots>
 ): ReturnType<typeof b.forExpression> => {
-	refuseItems('statement.loop.for_each', input, 'alternative', 'rust lacks the feature PythonStatements');
-	refuseUnheld('statement.loop.for_each', input, [
-		'alternative',
-		'iterable',
-		'label',
-		'statements',
-		'target',
-		'trailingExpression'
-	]);
+	refuseUnheld(
+		'statement.loop.for_each',
+		input,
+		['iterable', 'label', 'statements', 'target', 'trailingExpression'],
+		[],
+		[],
+		statement_loop_for_each$lacked
+	);
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.forExpression({
@@ -208333,14 +208566,14 @@ const statement_loop_for_each$299 = (
 const statement_loop_while$297 = (
 	input: ArmInput<PathInput<RustMap, 'statement.loop.while', 'while'>, statement_loop_while$Slots>
 ): ReturnType<typeof b.whileExpression> => {
-	refuseItems('statement.loop.while', input, 'alternative', 'rust lacks the feature PythonStatements');
-	refuseUnheld('statement.loop.while', input, [
-		'alternative',
-		'condition',
-		'label',
-		'statements',
-		'trailingExpression'
-	]);
+	refuseUnheld(
+		'statement.loop.while',
+		input,
+		['condition', 'label', 'statements', 'trailingExpression'],
+		[],
+		[],
+		statement_loop_while$lacked
+	);
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.whileExpression({
@@ -208378,8 +208611,7 @@ const statement_match$292 = (
 const statement_return$274 = (
 	input: ArmInput<PathInput<RustMap, 'statement.return', 'return'>, statement_return$Slots>
 ): ReturnType<typeof b.returnExpression> => {
-	refuseItems('statement.return', input, 'values', 'rust lacks the feature GoStatements');
-	refuseUnheld('statement.return', input, ['expression', 'values']);
+	refuseUnheld('statement.return', input, ['expression'], [], [], statement_return$lacked);
 	return b.returnExpression(
 		input.expression === undefined ? undefined : statement_return$274_expression(input.expression)
 	);
@@ -208425,10 +208657,7 @@ const type_expression_call_macro$501 = (
 const type_expression_collection_list$367 = (
 	input: ArmInput<PathInput<RustMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
 ): ReturnType<typeof b.sliceType> => {
-	refuseItems('type.expression.collection.list', input, 'attributes', 'rust lacks the feature ArrayDimensions');
-	refuseItems('type.expression.collection.list', input, 'dimensions', 'rust lacks the feature CsharpTypes');
-	refuseItems('type.expression.collection.list', input, 'lengths', 'rust lacks the feature CsharpTypes');
-	refuseUnheld('type.expression.collection.list', input, ['attributes', 'dimensions', 'element', 'lengths']);
+	refuseUnheld('type.expression.collection.list', input, ['element'], [], [], type_expression_collection_list$lacked);
 	return b.sliceType(
 		input.element === undefined
 			? missing('type.expression.collection.list.element')
@@ -208441,16 +208670,14 @@ const type_expression_collection_list_sized$241 = (
 		type_expression_collection_list_sized$Slots
 	>
 ): ReturnType<typeof b.arrayType> => {
-	refuseItems('type.expression.collection.list.sized', input, 'attributes', 'rust lacks the feature ArrayDimensions');
-	refuseItems('type.expression.collection.list.sized', input, 'dimensions', 'rust lacks the feature CsharpTypes');
-	refuseItems('type.expression.collection.list.sized', input, 'lengths', 'rust lacks the feature CsharpTypes');
-	refuseUnheld('type.expression.collection.list.sized', input, [
-		'attributes',
-		'dimensions',
-		'element',
-		'length',
-		'lengths'
-	]);
+	refuseUnheld(
+		'type.expression.collection.list.sized',
+		input,
+		['element', 'length'],
+		[],
+		[],
+		type_expression_collection_list_sized$lacked
+	);
 	return b.arrayType({
 		element:
 			input.element === undefined
@@ -208483,8 +208710,14 @@ const type_expression_collection_tuple$243 = (
 const type_expression_function$392 = (
 	input: ArmInput<PathInput<RustMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
 ): ReturnType<typeof b.functionTypeTrait> => {
-	refuseItems('type.expression.function', input, 'results', 'rust lacks the feature GoDeclarations');
-	refuseUnheld('type.expression.function', input, ['parameters', 'results', 'returnType', 'trait']);
+	refuseUnheld(
+		'type.expression.function',
+		input,
+		['parameters', 'returnType', 'trait'],
+		[],
+		[],
+		type_expression_function$lacked
+	);
 	if (input.parameters === undefined) return missing('type.expression.function.parameters');
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
@@ -208507,12 +208740,13 @@ const type_expression_function$392 = (
 const type_expression_function$393 = (
 	input: ArmInput<PathInput<RustMap, 'type.expression.function', 'function'>, type_expression_function$Slots>
 ): ReturnType<typeof b.functionTypePointer> => {
-	refuseItems('type.expression.function', input, 'results', 'rust lacks the feature GoDeclarations');
 	refuseUnheld(
 		'type.expression.function',
 		input,
-		['parameters', 'results', 'returnType', 'typeParameters'],
-		['unsafe']
+		['parameters', 'returnType', 'typeParameters'],
+		['unsafe'],
+		[],
+		type_expression_function$lacked
 	);
 	if (input.parameters === undefined) return missing('type.expression.function.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];
@@ -208550,12 +208784,13 @@ const type_expression_function_extern$393 = (
 		type_expression_function_extern$Slots
 	>
 ): ReturnType<typeof b.functionTypePointer> => {
-	refuseItems('type.expression.function.extern', input, 'results', 'rust lacks the feature GoDeclarations');
 	refuseUnheld(
 		'type.expression.function.extern',
 		input,
-		['abi', 'parameters', 'results', 'returnType', 'typeParameters'],
-		['unsafe']
+		['abi', 'parameters', 'returnType', 'typeParameters'],
+		['unsafe'],
+		[],
+		type_expression_function_extern$lacked
 	);
 	if (input.parameters === undefined) return missing('type.expression.function.extern.parameters');
 	const typeParameters$first = (input.typeParameters ?? [])[0];

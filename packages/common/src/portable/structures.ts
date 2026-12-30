@@ -72,12 +72,6 @@ export const unrouted = (owner: string, slot: string, why?: string): never => {
 	throw new Error(`${owner} has no slot ${slot}${why === undefined ? '' : `: ${why}`}`);
 };
 
-export function refuseItems(owner: string, structure: unknown, slot: string, why?: string): void {
-	if (typeof structure !== 'object' || structure === null) return;
-	const value = (structure as Readonly<Record<string, unknown>>)[slot];
-	if (value !== undefined && !(Array.isArray(value) && value.length === 0)) unrouted(owner, slot, why);
-}
-
 export const unbuilt = (owner: string, value: { readonly $path?: string } | null | undefined): never => {
 	if (value === null) throw new Error(`${owner} takes no null. A null is a hole, which only a list that has holes takes; the null literal is { $path: 'literal.null' }`);
 	throw new Error(`${owner} takes no ${value?.$path ?? (Array.isArray(value) ? 'list' : typeof value === 'object' ? 'structure with no $path' : typeof value)}`);
@@ -93,7 +87,14 @@ export const unset = (owner: string, fact: string): never => {
 	throw new Error(`${owner}: $at names ${fact}, which it does not set`);
 };
 
-export function refuseUnheld(owner: string, structure: unknown, slots: readonly string[] = [], modifiers: readonly string[] = [], facts: readonly string[] = []): void {
+export function refuseUnheld(
+	owner: string,
+	structure: unknown,
+	slots: readonly string[] = [],
+	modifiers: readonly string[] = [],
+	facts: readonly string[] = [],
+	lacked?: (slot: string) => string | null | undefined
+): void {
 	if (typeof structure !== 'object' || structure === null) return;
 	for (const key in structure) {
 		const value = (structure as Readonly<Record<string, unknown>>)[key];
@@ -104,7 +105,10 @@ export function refuseUnheld(owner: string, structure: unknown, slots: readonly 
 			if (modifier !== undefined) throw new Error(`${owner} builds no modifier ${modifier}`);
 		} else if (key === '$at') {
 			for (const fact in value) if ((value as Readonly<Record<string, unknown>>)[fact] !== undefined && !facts.includes(fact)) unset(owner, fact);
-		} else if (!slots.includes(key)) unrouted(owner, key);
+		} else if (!slots.includes(key)) {
+			const why = lacked?.(key);
+			if (why === undefined || !(Array.isArray(value) && value.length === 0)) unrouted(owner, key, why ?? undefined);
+		}
 	}
 }
 
