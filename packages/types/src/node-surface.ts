@@ -952,6 +952,7 @@ type ResolveInput<V, ByBound> =
 		: never;
 type BoundFormOf<Self, ByBound> = Self extends { readonly $type: infer T } ? (T extends keyof ByBound ? ByBound[T] : Self) : Self;
 type EditedTrivia<Self, ByBound> = Self extends { readonly $trivia: TriviaSetter<any, infer Trivia> } ? TriviaSetter<BoundFormOf<Self, ByBound>, Trivia> : never;
+type EditedQuery<Self, ByBound> = BoundFormOf<Self, ByBound> extends { readonly $query: infer Query } ? Query : never;
 type LeftOutRead<Self, K> = K extends keyof Self ? (Self[K] extends () => infer R ? (undefined extends R ? undefined : [Extract<R, readonly unknown[]>] extends [never] ? undefined : readonly []) : undefined) : undefined;
 type SetRead<Self, K, V, ByBound> = undefined extends V ? ResolveInput<Exclude<V, undefined>, ByBound> | LeftOutRead<BoundFormOf<Self, ByBound>, K> : ResolveInput<V, ByBound>;
 export type WithSlot<Self, K extends PropertyKey, V, ByBound> = Remap<Self, K | ClearedBy<Self, K> | '$with' | '$trivia' | '$query' | '$snapshot'> & {
@@ -960,6 +961,7 @@ export type WithSlot<Self, K extends PropertyKey, V, ByBound> = Remap<Self, K | 
 	readonly [P in ClearedBy<Self, K>]: () => LeftOutRead<BoundFormOf<Self, ByBound>, P>;
 } & {
 	readonly $trivia: EditedTrivia<Self, ByBound>;
+	readonly $query: EditedQuery<Self, ByBound>;
 	readonly $with: WithOf<WithSlot<Self, K, V, ByBound>, ByBound>;
 };
 
@@ -1098,7 +1100,7 @@ type BranchGetter<N, ByChild, P, Present extends boolean, Required extends strin
 		: never
 	: never;
 
-type Edited<Surface> = Remap<Surface, '$query' | '$snapshot'>;
+type Edited<Surface> = Remap<Surface, '$snapshot'>;
 
 type BranchNode<Surface, N, B, ByChild, Present extends boolean> = Edited<Surface> &
 	BranchHas<Edited<Surface>, N, B, ByChild> &

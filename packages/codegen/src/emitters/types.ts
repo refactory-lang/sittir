@@ -930,12 +930,13 @@ function nodeSurfaceInterfaces(node: AssembledNode, ctx: InnerSideCtx & { readon
 			members.push({ name: '$type', readonly: true, type: typeOf });
 			const wither = base === 'Bound' ? 'BoundWithNode' : 'WithNode';
 			members.push({ name: '$with', readonly: true, type: genericType(wither, self, byKindId('Bound'), ...(name === base ? [] : [typeIdentifier(name)])) });
+			const queried = base === 'Bound' && emptyForms(ctx).has(node.kind) ? typeIdentifier(base) : self;
+			members.push({
+				name: '$query',
+				readonly: true,
+				type: functionType(genericType('QueryFacet', queried, byKindId(base), typeIdentifier('PortableReads'), typeIdentifier('KindMembers'), typeIdentifier('FixedTextKindId')))
+			});
 			if (base === 'Parsed') {
-				members.push({
-					name: '$query',
-					readonly: true,
-					type: functionType(genericType('QueryFacet', self, byKindId('Parsed'), typeIdentifier('PortableReads'), typeIdentifier('KindMembers'), typeIdentifier('FixedTextKindId')))
-				});
 				members.push({ name: '$snapshot', readonly: true, type: functionType(genericType('Snapshot', typeOf)) });
 			}
 		}

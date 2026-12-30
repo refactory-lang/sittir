@@ -314,16 +314,16 @@ type ItemsOf<R> = R extends { readonly $type: unknown } ? R : R extends readonly
 type SlotItem<N, K> = K extends keyof CountedHintOf<N> ? CountedHintOf<N>[K] : N[K & keyof N] extends () => infer R ? ItemsOf<Exclude<R, undefined>> : never;
 
 /**
- * A parsed node's query facet: a lazy view per slot, over the items the slot's accessor returns, or for a repeated keyword
+ * A node's query facet: a lazy view per slot, over the items the slot's accessor returns, or for a repeated keyword
  * its keywords one by one, each by its kind id where the accessor returns their count,
- * and the views of the node's structural children and descendants. `ByParsed` maps each kind id of
- * the grammar to its parsed node type, `Ids` each vocabulary path to the kind ids the grammar reads there and `Members` each
+ * and the views of the node's structural children and descendants. `ByKind` maps each kind id of
+ * the grammar to its node type, parsed under a parsed node and bound under a built or edited one, `Ids` each vocabulary path to the kind ids the grammar reads there and `Members` each
  * supertype and enum kind id to its members (see {@link View}), and `Units` names the kind ids a keyword leaf reads as, which a
  * walk yields as bare numbers.
  */
-export type QueryFacet<N, ByParsed, Ids = {}, Members = {}, Units = never> = { readonly [K in SlotNameOf<N>]: View<SlotItem<N, K>, Ids, Members> } & {
+export type QueryFacet<N, ByKind, Ids = {}, Members = {}, Units = never> = { readonly [K in SlotNameOf<N>]: View<SlotItem<N, K>, Ids, Members> } & {
 	/** The node's direct structural children in source order: named, across its slots, without anonymous tokens or trivia; a keyword leaf as its kind id. */
-	readonly $children: View<ByParsed[keyof ByParsed] | Units, Ids, Members>;
+	readonly $children: View<ByKind[keyof ByKind] | Units, Ids, Members>;
 	/** The node's structural descendants in depth-first pre-order, the node itself excluded; a keyword leaf as its kind id. Comments and other extras are trivia, never descendants. */
-	readonly $descendants: View<ByParsed[keyof ByParsed] | Units, Ids, Members>;
+	readonly $descendants: View<ByKind[keyof ByKind] | Units, Ids, Members>;
 };

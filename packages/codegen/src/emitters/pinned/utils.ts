@@ -50,9 +50,9 @@ export function emitUtils(builders: B, input: UtilsEmitInput, pin: string, kinds
 	const held = slotFact('kinds', ({ held }) => held, () => t.array());
 	const wordLists = new Map(alike(input.querySlots.flatMap(([, slots]) => slots.flatMap(({ keyword, named }) => (keyword === undefined && named !== undefined ? [['', named] as const] : [])))).map(([, named], i) => [JSON.stringify(named), { name: `words${i}`, named }]));
 	const visits = input.querySlots.flatMap(([kindId, slots]) => {
-		const parts = slots.flatMap(({ keyword, keywordKind, named, storageKey }) => {
-			if (keyword === undefined) return [[storageKey, named === undefined ? 'NO_WORDS' : wordLists.get(JSON.stringify(named))!.name] as const];
-			return keywordKind === undefined || named?.includes(keywordKind) !== true ? [] : [[storageKey, keywordKind] as const];
+		const parts = slots.flatMap(({ keyword, keywordKind, named, storageKey }): (readonly [storageKey: string, shown: string | number])[] => {
+			if (keyword === undefined) return [[storageKey, named === undefined ? 'NO_WORDS' : wordLists.get(JSON.stringify(named))!.name]];
+			return keywordKind === undefined || named?.includes(keywordKind) !== true ? [] : [[storageKey, keywordKind]];
 		});
 		return parts.length === 0 ? [] : [[kindId, parts] as const];
 	});

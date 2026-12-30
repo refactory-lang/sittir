@@ -539,13 +539,11 @@ export interface Engine<API extends LanguageAPI, in out M extends ApiSurface = '
 	 */
 	readonly parse: (source: string | Uint8Array, options?: ParseOptions) => API['root'];
 	/**
-	 * The query facet of a node this engine parsed: what `node.$query()` returns for a node with
-	 * structure, a view per slot over the slot's items, and `$children` and `$descendants`. A parsed
-	 * leaf has no `$query` member; its facet has no slots and nothing below it.
+	 * The query facet of a node this engine parsed, built or edited: what `node.$query()` returns for a node with
+	 * structure, a view per slot over the slot's items, and `$children` and `$descendants`. A leaf has no `$query`
+	 * member; its facet has no slots and nothing below it. An `$update` ends the queries made on the tree before it.
 	 *
-	 * @throws When `node` holds no parsed tree: it was built, it or anything else in its tree was changed
-	 * after it was parsed, or it was copied without its tree. Render it, parse the text, and query the root that `parse` returns. Also when its
-	 * tree's engine is disposed.
+	 * @throws When the node's tree or engine is disposed.
 	 */
 	readonly query: <N extends API['node']>(node: N) => FacetOf<N>;
 	/**
