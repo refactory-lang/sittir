@@ -1406,7 +1406,7 @@ export type FoldInput =
 	| { readonly shape: 'slots'; readonly reads: readonly { readonly slot: AssembledNonterminal; readonly param: string }[] }
 	| { readonly shape: 'config'; readonly param: string; readonly direct?: AssembledNonterminal }
 	| { readonly shape: 'value'; readonly param: string }
-	| { readonly shape: 'items'; readonly param: string; readonly options: boolean; readonly keyed: boolean };
+	| { readonly shape: 'items'; readonly param: string; readonly options: boolean | readonly string[]; readonly keyed: boolean };
 
 export function foldBuiltType(node: AssembledNode, input: FoldInput, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string | undefined {
 	const [first] = foldSlotsOf(node, nodeMap);
@@ -1423,16 +1423,19 @@ export function foldBuiltType(node: AssembledNode, input: FoldInput, nodeMap: No
 				return input.direct === undefined ? input.param : valueAt(input.param, asciiJson(input.direct.propertyName));
 			case 'value':
 				return valueAt(input.param, slot);
-			case 'items':
-				return `FoldItems<${input.param}, ${id}, ${slot}, ${input.options}, ${input.keyed}${selfHeld ? ', true' : ''}>`;
+			case 'items': {
+				const options = typeof input.options === 'boolean' ? input.options : input.options.map((key) => asciiJson(key)).join(' | ');
+				return `FoldItems<${input.param}, ${id}, ${slot}, ${options}, ${input.keyed}${selfHeld ? ', true' : ''}>`;
+			}
 		}
 	})();
 	return `FoldBuilt<${given}, ${id}, T.FoldFacts>`;
 }
 
-export function foldItemsBuiltType(node: AssembledNode, items: AssembledNode, keyed: boolean, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string | undefined {
+export function foldItemsBuiltType(node: AssembledNode, items: AssembledNode, keyed: boolean, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], surface: 'seat' | 'coercer' = 'coercer'): string | undefined {
 	const storage = storageNodeOf(items);
-	const options = storage instanceof AssembledList ? listHasOptions(storage) : leadingOptionsOf(items, nodeMap) !== undefined;
+	const keys = storage instanceof AssembledList ? listOptionKeys(separatedListSurface(storage, nodeMap, kindEntries)) : (leadingOptionsOf(items, nodeMap)?.keys ?? []);
+	const options = keys.length === 0 ? false : surface === 'seat' ? keys : true;
 	return foldBuiltType(node, { shape: 'items', param: refusingTypeParam(true), options, keyed }, nodeMap, kindEntries);
 }
 

@@ -508,7 +508,7 @@ export const structPattern$seated: Seat<
 export const parametersElements$seated: <const A extends T.ParametersElements.LooseArgs>(
 	...args: RefusingInput<A, T.ParametersElements.LooseArgs | ShadowedTextsAt<T.ParametersElements, 'items'>>
 ) => FoldBuilt<
-	FoldItems<A, TSKindId.ParametersElements, 'items', true, true>,
+	FoldItems<A, TSKindId.ParametersElements, 'items', 'delimiter', true>,
 	TSKindId.ParametersElements,
 	T.FoldFacts
 > = K.parametersElements$items(C.coerceToParametersElements, C.coerceToAttributedParameter);

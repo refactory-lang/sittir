@@ -1346,7 +1346,7 @@ What a number, bigint or boolean builds at a slot: the slot's leaves whose scala
 
 ### `packages/types/src/node-surface.ts::AfterOptions`
 
-The arguments of a loose list builder past a leading options object, when the builder takes one (`Options`). The head is taken as options when it is neither a node, nor text, nor a number or boolean, nor an array, nor `undefined`, nor a config that holds the list's own key (`Slot`): the type-level side of the generated builder's run-time split, which takes a head with no `$type` whose keys are all option names. The key is asked about in the last branch, as `Slot extends keyof Head`: beside the others in one test, TypeScript would cross every item with an object that holds the key.
+The arguments left after a list builder's leading options. A node, scalar, array or `undefined` stays in the arguments. A seat that accepts group configs supplies the list's option keys. It skips an untagged object only when every key is an option, so `{}` and a typed `ListOptions` count as options while a group config counts as an item. The optional `$type?: never` in `ListOptions` adds no run-time key. A coercer that takes no group configs can use `true` and keep only a config with the list's own key (`Slot`). With `false`, all arguments stay.
 
 ### `packages/types/src/node-surface.ts::FoldSelf`
 
@@ -1354,7 +1354,7 @@ What a builder over one slot or one list hands back unchanged when it is given a
 
 ### `packages/types/src/node-surface.ts::FoldItems`
 
-The type-level side of how a generated list builder finds its items: after a leading options object (`AfterOptions`), in one array, or under the list's key in a lone config. It gives a config of the one slot instead of a read, so a list builder's result goes through the same `FoldBuilt` as every other fold builder's. A lone node with a `$type` is an item unless its kind is the fold's own, since the builder hands back a node of its own kind and never reads it as its items. It may still be the list the fold forwards to: `FoldRead` tells, since only the slot's facts name the kinds it reads through, and a list of one such node reads as that node's own items. `Keyed` is a parameter because not every list builder takes a config under its key.
+A generated list builder finds its items after a leading options object (`AfterOptions`), in one array, or under the list's key in a lone config. `Options` names the allowed option keys where the first item can itself be a plain group config. It gives a config of the one slot instead of a read, so a list builder's result goes through the same `FoldBuilt` as every other fold builder's. A lone node with a `$type` is an item unless its kind is the fold's own, since the builder hands back a node of its own kind and never reads it as its items. It may still be the list the fold forwards to: `FoldRead` tells, since only the slot's facts name the kinds it reads through, and a list of one such node reads as that node's own items. `Keyed` is a parameter because not every list builder takes a config under its key.
 
 It spells the arguments by their parts (`readonly [Head, ...Rest]`, `readonly [Only]`) and not as `A`, because in the true branch of a condition TypeScript intersects a type parameter with what it was tested against. Where the head is a union, each member would then be crossed with the whole tuple, and the list would read as one of unknown length that no slot takes.
 
