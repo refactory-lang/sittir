@@ -462,7 +462,7 @@ The type of `$with` on a node: its slot setters. A node passes itself in (`WithO
 
 ### `packages/types/src/node-surface.ts::WithSlot`
 
-The node after `$with.<slot>(v)` (the accessor reads the slot's input resolved through the `.Bound` map, so the replaced slot reads as its kind's `.Bound` surface): the node with the slot's accessor and `$with` removed by key-remapping and re-added, the accessor reading the slot's input type and `$with` pointing back at this type, so a chain accumulates. A plain intersection would leave each an overload pair in which the original signature wins. A resolved node that is itself a `ReadonlyArray` (a list view) is kept as it is, not read as a plain array. On a kind that is a required choice of arms, the slots the setter clears (the kind's `$clears` hint) are re-added reading what an unset slot reads (`LeftOutRead`), so a refinement an earlier setter in the chain gave a cleared slot does not outlive the switch.
+The node after `$with.<slot>(v)`. Key remapping replaces the accessor and `$with` so the old signatures cannot win an overload check. Both the set slot and any alternatives cleared by the setter read through `SetRead`. The next setter uses this edited type, so a chain retains the reads of untouched slots.
 
 An edited node keeps its parsed shape, so a child the edit left alone still reads as the parsed node it is. Its `$trivia` is retyped too (`EditedTrivia`): the setters return the kind's `.Bound` rather than the parsed node. An edited node is no longer the parsed node it was built from, and typing it this way is what lets the checker compare an edited node with the kind's `.Bound` and finish. With a parsed `$trivia`, that comparison asked again whether the parsed node is a `.Bound`, through `$with`, and each turn built a new edited type (`WithSlot<WithSlot<…>>`). The cycle never met a pair it had already seen, so the check ran out of stack depth (TS2321), or failed, depending on which files the program had checked first. An edited node is therefore not assignable to the parsed type; a slot takes it as an admitted input.
 
@@ -472,7 +472,7 @@ What the accessor of a slot `K` reads once the slot is left out: the empty list 
 
 ### `packages/types/src/node-surface.ts::SetRead`
 
-What an accessor reads after its setter was given a `V`: the input resolved to bound nodes, and `LeftOutRead` where `V` admits `undefined`.
+The ordinary bound accessor of the slot after a setter changes or clears it. If the bound map gives no accessor, resolve the input type and include `LeftOutRead` when it may be omitted.
 
 ### `packages/types/src/node-surface.ts::EditedTrivia`
 
@@ -492,7 +492,7 @@ The surface of a tree-bound node: the same computation as `BoundOf` with childre
 
 ### `packages/types/src/node-surface.ts::Admit`
 
-What an input admits where it names a node: each member with a numeric `$type` becomes the object `{ readonly $type: Id } & NodeMarker` of that kind, written out in place so a hover shows it flat, plus the reads a narrowing record narrows (`AdmitNode`). A node that already carries a fold narrowing (`NarrowingMember`, which `Narrowed` sets on what a fold builder returns) is kept whole, which makes `Admit` idempotent on it: a setter's value is admitted twice, once by `ConfigFieldValue` and once by the setter, and a second pass that collapsed it would drop the reads the first kept. Both arms are facts of the object at run time, the ones `isNode` tests: every node holds a source stamp, set where a builder, a read or a validator's copy creates it, and every object read from a parse also holds its tree's token, a parsed leaf included. `Renderable`, what `engine.render` takes, is defined as `Admit` of a bare `$type`, so the two cannot drift apart. Arrays and tuples are mapped element by element, and everything else (leaf text, kind ids, brands, config objects) is unchanged. It distributes over unions. A built node, a parsed node and an edited node (a draft) all pass by kind with no structural comparison beyond a fold position's narrowed reads, so nesting a draft into a builder or a parent's slot cannot exceed the checker's depth. A storage-shaped object is refused, because the storage interfaces are internal and hold neither arm; so is a structured clone or a JSON copy of a parsed node, which leaves its tree behind. Builder parameters, strict config fields, setters and the generated coercers' internals all admit through it. By itself it cannot refuse an untyped node, since TypeScript admits a plain `number` into any numeric enum; a function that admits a node adds `RefuseUndeclared` over the value it infers. The loose surface applies it to each node arm where that arm enters the widening (the passthrough of `TagEachArm`, `LooseOrConfigBag` and the depth and cycle cut-offs, a leaf's node arm, a kind enum's node arm), never to a widened value as a whole: a kind-tagged config (`{ $type: Name } & <config>`) also carries a numeric `$type`, and for a kind without fields it is the same type as that kind's storage, so only the place a node arm is introduced can tell the two apart.
+What an input admits where it names a node: each member with a numeric `$type` becomes the object `{ readonly $type: Id } & NodeMarker` of that kind, written out in place so a hover shows it flat, plus the reads a narrowing record narrows (`AdmitNode`). A node that already carries `NarrowingMember` is kept whole, which makes `Admit` idempotent on it: a setter's value is admitted twice, once by `ConfigFieldValue` and once by the setter, and a second pass that collapsed it would drop the reads the first kept. Both arms are facts of the object at run time, the ones `isNode` tests: every node holds a source stamp, set where a builder, a read or a validator's copy creates it, and every object read from a parse also holds its tree's token, a parsed leaf included. `Renderable`, what `engine.render` takes, is defined as `Admit` of a bare `$type`, so the two cannot drift apart. Arrays and tuples are mapped element by element, and everything else (leaf text, kind ids, brands, config objects) is unchanged. It distributes over unions. A built node, a parsed node and an edited node (a draft) all pass by kind with no structural comparison beyond a fold position's narrowed reads, so nesting a draft into a builder or a parent's slot cannot exceed the checker's depth. A storage-shaped object is refused, because the storage interfaces are internal and hold neither arm; so is a structured clone or a JSON copy of a parsed node, which leaves its tree behind. Builder parameters, strict config fields, setters and the generated coercers' internals all admit through it. By itself it cannot refuse an untyped node, since TypeScript admits a plain `number` into any numeric enum; a function that admits a node adds `RefuseUndeclared` over the value it infers. The loose surface applies it to each node arm where that arm enters the widening (the passthrough of `TagEachArm`, `LooseOrConfigBag` and the depth and cycle cut-offs, a leaf's node arm, a kind enum's node arm), never to a widened value as a whole: a kind-tagged config (`{ $type: Name } & <config>`) also carries a numeric `$type`, and for a kind without fields it is the same type as that kind's storage, so only the place a node arm is introduced can tell the two apart.
 
 ### `packages/types/src/node-surface.ts::DirectValue`
 
@@ -1276,7 +1276,7 @@ The member every other node has (`NodeMethods::toString`), so a leaf stands in a
 
 ### `packages/types/src/node-surface.ts::FoldRead`
 
-A position narrows its slot to the grammar kind it holds, so a fold builder's result has to say exactly what it was given for a position to take it or refuse it. Every fold builder, strict and loose, reads each slot through this one type, whatever form the value came in, so a value reads the same wherever it is given. Three rules decide the read:
+The input a fold records to check whether a position will take it. A later accessor reads the kind's ordinary surface. Strict and loose builders use the same rules for computing this input.
 
 - Where the types can tell what a value builds, the read is that kind and no other. A keyword's text is its kind id, other text is the leaf the slot builds from it, a number or boolean is the leaves whose scalar takes it, and a config is the node of its kind.
 - Where they can't, the read is what the slot reads, `Read`, which is at least as wide as what may be built. A position narrower than that then refuses the node, and never takes a node it can't hold.
@@ -1300,7 +1300,7 @@ What a slot's read says of an empty slot: `undefined`, or the empty list an acce
 
 ### `packages/types/src/node-surface.ts::FoldThrough`
 
-When a builder takes a wrapper whole, a slot that reads through it uses the original input recorded on a narrowed list for placement. The live accessor can already have a wider type. Other wrappers use the accessor directly. `Slot.through` names that accessor by the wrapper's kind id. Any other value reads as `Otherwise`.
+When a slot accepts a wrapper, `Slot.through` names its accessor by kind id. Placement uses the input recorded for that accessor if available, then the declared return type. This matters when the wrapper's ordinary accessor admits a wider value. Any other value gives `Otherwise`.
 
 ### `packages/types/src/node-surface.ts::FoldList`
 
@@ -1324,13 +1324,13 @@ What a slot, or one item of a list slot, reads from one value. It distributes ov
 
 ### `packages/types/src/node-surface.ts::FoldNode`
 
-The node a config of a fold builds: the fold's node, narrowed to what each of its slots reads from the config. An omitted slot reads as `undefined` given. `FoldBuilt` reads the outer value through it and `FoldValue` a config nested in a slot, so both levels follow the same rules. `Held` is the node whose reads stand in where the types can't tell: any node of the fold for the outer value, and the node the slot holds for a nested config.
+The node built from a fold config. `FoldBuilt` handles the outer value and `FoldValue` a config nested in a slot. Both use `BuiltWith` to record each supplied slot for placement, including `undefined` for an omission. The accessor still reads as the kind declares. `Held` provides the fallback when the input alone does not determine the value.
 
-It builds the narrowed node itself instead of giving the reads to `SupertypeSurface`, because that resolves every node in them again. A node that was built is already the bound node its accessor returns. Resolving it once more makes a pair of nodes of it, one for each mark a node may carry, so a path built one step at a time doubled in size with each step and stopped type-checking at the eleventh.
+It builds the placement facts directly instead of giving the reads to `SupertypeSurface`, because that resolves every node in them again. A node that was built is already the bound node its accessor returns. Resolving it once more makes a pair of nodes of it, one for each mark a node may carry, so a path built one step at a time doubled in size with each step and stopped type-checking at the eleventh.
 
 ### `packages/types/src/node-surface.ts::FoldSurface`
 
-What an accessor of a fold's node returns for a read: each leaf, kind id and unnarrowed node resolved to its bound node, as `Resolve` does, a list item by item, and a node that is already a narrowed bound node as it is (`ReadsAsBound`).
+The bound representation of a supplied fold value for placement and setter checks. It resolves leaves, kind ids and plain nodes, maps lists item by item and reuses a bound node that already carries its own restrictions (`ReadsAsBound`).
 
 ### `packages/types/src/node-surface.ts::ReadsAsBound`
 
@@ -1384,25 +1384,35 @@ A node of the fold handed back by its own builder. A bound node keeps its exact 
 
 ### `packages/types/src/node-surface.ts::AdmitNode`
 
-`Admit`'s collapse of one node type to what an input checks: `{ readonly $type: Id } & NodeMarker`, plus each read the type narrows (`NarrowedKeys`), admitted in turn. A plain node type declares no narrowed reads and collapses to its kind alone; a narrowing record (rust's `ScopedTypeIdentifier`, a `qualified_identifier` whose `name()` is an identifier) keeps the reads it narrows, so the position that names it still refuses a fold whose reads do not fit. Arrays and tuples map item by item, and any other value passes unchanged.
+`Admit` checks the numeric `$type` and `NodeMarker`. A restricted position also requires all the narrowed slots. A grammar surface can meet this condition through its accessors and a builder through a required `NarrowingMember`. A list of unknown length cannot pass as a singleton. Arrays and tuples map item by item, and other values pass unchanged.
 
-A position that constrains `items` also accepts a list whose `NarrowingMember` carries all the required reads. The marker must be present for that check, so a list of unknown length cannot pass as a singleton.
+### `packages/types/src/node-surface.ts::BuiltWith`
 
-### `packages/types/src/node-surface.ts::NarrowedList`
+A builder result keeps the ordinary accessors of `S`. Its required `NarrowingMember` records the admitted inputs of `R` for placement. A second handle can edit the node before an accessor is called. Splitting the surface into `Omit` and `Pick` keeps the same accessor signatures while letting TypeScript compare only the keys in question. Intersecting with all of `S` directly exceeded the checker's instantiation depth on nested folds.
 
-The kind and exact admitted reads of a list narrowed through `items`, or `never` for other narrowings. A builder or a setter knows the tuple it was given. A caller holding the resulting list can observe a later edit through another handle.
+### `packages/types/src/node-surface.ts::BuiltInput`
+
+The placement facts of an already built input, or `Admit` of a value with no required marker. Retaining the full surface at every level would expand the setters and getters again for each enclosing fold.
+
+### `packages/types/src/node-surface.ts::BuiltInputs`
+
+The slots of a builder input, with each return value reduced through `BuiltInput`. Together with the node's kind and marker these are the facts a restricted position checks.
+
+### `packages/types/src/node-surface.ts::BuiltSurface`
+
+The result type a portable builder emits for a restricted form. It maps the form's kind to its bound surface and records the form's restrictions through `BuiltWith`. A grammar position uses `SupertypeSurface` to impose restrictions on the read itself.
+
+### `packages/types/src/node-surface.ts::KeptReads`
+
+A setter keeps the placement facts for unrelated slots, drops those of cleared alternatives and records a new fact when it knows more than the slot's declared read. If none remain, the result is the ordinary setter result.
 
 ### `packages/types/src/node-surface.ts::Narrowed`
 
-The surface of a kind where something narrower than the kind is known. A slot that holds a copy shown as its source reads as this, built or parsed, and so does what a fold's builder returns, since both go through `Resolve`. The `$with` of its own comes first in the intersection: its overloads then win, and the node stays assignable to the whole kind, whose `$with` is still a member. It is exported because declaration output has to name it, and with it the unique symbol `NarrowingMember`, wherever a program exports such a node.
-
-A node typed as its whole kind is not one of these. Setting a slot on it gives the whole kind back, whatever the value.
-
-A narrowed list keeps the ordinary list signature for `items()`. The exact tuple participates in input checking through `NarrowingMember`.
+A grammar position may restrict the reads of a kind. `Resolve` applies those restrictions to both built and parsed surfaces, for example Rust's `QualifiedIdentifier.TypePath`. Its own `$with` comes first in the intersection so its overloads win. The kind's setters remain available for assignability. Declaration output may name this type and its optional `NarrowingMember`.
 
 ### `packages/types/src/node-surface.ts::NarrowedSetters`
 
-The setters of a `Narrowed` node. Each takes what the kind's own setter takes, because the edited node may go anywhere the kind goes; the place it is put into decides whether it fits. A slot that takes a list keeps both of its forms, items given apart and items in one array. A slot that holds a list node (`$listSlots`) also takes that list's builder arguments, with or without its leading options, so every form the kind's own setter accepts returns the narrowed node.
+The setters of a `Narrowed` or `BuiltWith` node. Each takes what the kind's own setter takes, because the edited node may go anywhere the kind goes; the place it is put into decides whether it fits. A slot that takes a list keeps both of its forms, items given apart and items in one array. A slot that holds a list node (`$listSlots`) also takes that list's builder arguments, with or without its leading options, so every form the kind's own setter accepts can retain placement facts.
 
 ### `packages/types/src/node-surface.ts::NarrowedReads`
 
@@ -1410,19 +1420,15 @@ The reads a fold's narrowed kind has of its own: for each slot the narrowing nam
 
 ### `packages/types/src/node-surface.ts::SetNarrowed`
 
-What a narrowed node's setter returns: the node the kind's own setter returns, narrowed by the value given (`GivenRead`) and by the narrowings of the slots left alone. Setting a slot drops the narrowings of the slots it clears (`ClearedBy`), since those no longer hold what was read from them.
-
-The slot that was set starts from what the kind's own setter declares it to read as, never from the slot's read before the edit. A child put into a parsed node was not parsed, so it reads as a built one, while the children left alone still read as parsed.
+The kind's setter result with placement facts computed by `GivenRead` and `KeptReads`. A replaced slot starts from the setter's declared result, and the setter drops facts for every alternative it clears (`ClearedBy`). Untouched parsed children keep their parsed reads.
 
 ### `packages/types/src/node-surface.ts::GivenRead`
 
-What a slot reads as once a value of type `V` was given to it, where the kind's own setter declares it to read as `Declared`. A setter also takes values the slot never reads back: a config, a wrapper whose items the slot stores, a list written as separate arguments. So the value narrows the read only where it is one of the declared reads. A node keeps its kind (`GivenNode`), and its own narrowings where it has any. A list is taken item by item and reads as `readonly`, as every list a node returns is frozen (`GivenItems`). It is the same list whether its items are given apart or in one array, and whether or not options lead them (`RowItems`). A list node given alone is not one item, and its type doesn't say how many it holds, so the slot reads as declared. Anything else does too.
+The placement fact a setter can retain for a value `V` against the slot's declared read `Declared`. A setter also takes values the slot never reads back: a config, a wrapper whose items the slot stores, a list written as separate arguments. So the value narrows the placement fact only where it is one of the declared reads. A node keeps its kind (`GivenNode`), and its own narrowings where it has any. A list is taken item by item and reads as `readonly`, as every list a node returns is frozen (`GivenItems`). It is the same list whether its items are given apart or in one array, and whether or not options lead them (`RowItems`). A list node given alone is not one item, and its type doesn't say how many it holds, so the slot reads as declared. Anything else does too.
 
 ### `packages/types/src/node-surface.ts::NarrowingMember`
 
-`Narrowed` sets it on the surface of a fold's narrowed kind, holding the narrowing as `Admit` gives it. `Resolve` follows it to map such a node through another surface map by its narrowing rather than by its `$type`, which names the fold, and `Admit` keeps a node that carries it whole, so the narrowing's reads survive a second admission.
-
-For a list narrowed through `items`, this type-only member is required and records the admitted input. It gives no length guarantee on the live list.
+`Narrowed` carries an optional type-only description of a grammar restriction so `Resolve` can map it to another surface. `BuiltWith` requires the marker and records what a builder or setter supplied. `Admit` preserves the marker through repeated checks. This gives a restricted position evidence about the input without promising the same value on the next live read. No runtime field is added.
 
 ### `packages/types/src/node-surface.ts::FoldGiven`
 

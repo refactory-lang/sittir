@@ -1,7 +1,6 @@
 /**
- * Type-level pins for a fold's builder: it returns the exact type of its
- * input, and a position takes it only when the input fits the grammar kind
- * that position holds.
+ * A fold retains the input for placement checks. Its live reads follow
+ * the kind even after an edit through another handle.
  *
  * Compile-time only: `pnpm --filter @sittir/rust type-check`.
  */
@@ -9,6 +8,7 @@
 import rust from '../src/index.ts';
 import { createEngine } from '@sittir/common';
 import type * as T from '../src/types.ts';
+import type { NarrowingMember } from '@sittir/types';
 
 const rs = await createEngine(rust);
 const rsStrict = await createEngine(rust, { api: 'strict' });
@@ -136,16 +136,17 @@ export function aSetterOnAPathHeldAsATypeKeepsWhatItIsGiven(
 
 type Equals<A, B> = (<X>() => X extends A ? 1 : 2) extends <X>() => X extends B ? 1 : 2 ? true : false;
 function expectTrue<_T extends true>(): void {}
+type Given<N extends { readonly [NarrowingMember]: unknown }> = N[typeof NarrowingMember];
 
-export function aReplacedChildOfAParsedPathIsNotParsed(parsed: HeldPath<ReturnType<T.FieldDeclaration.Parsed['type']>>, other: T.Identifier.Parsed): void {
+export function settersKeepTheUntouchedParsedQualifier(parsed: HeldPath<ReturnType<T.FieldDeclaration.Parsed['type']>>, other: T.Identifier.Parsed): void {
 	const set = parsed.$with.name(rsStrict.build.identifier('Y'));
-	expectTrue<Equals<ReturnType<typeof set.name>, T.Identifier.Bound>>();
+	expectTrue<Equals<ReturnType<typeof set.name>, ReturnType<T.QualifiedIdentifier.Bound['name']>>>();
 	expectTrue<Equals<ReturnType<typeof set.qualifier>, ReturnType<typeof parsed.qualifier>>>();
 	const qualified = set.$with.qualifier(rsStrict.build.identifier('z'));
-	expectTrue<Equals<ReturnType<typeof qualified.name>, T.Identifier.Bound>>();
-	expectTrue<Equals<ReturnType<typeof qualified.qualifier>, T.Identifier.Bound>>();
+	expectTrue<Equals<ReturnType<typeof qualified.name>, ReturnType<T.QualifiedIdentifier.Bound['name']>>>();
+	expectTrue<Equals<ReturnType<typeof qualified.qualifier>, ReturnType<T.QualifiedIdentifier.Bound['qualifier']>>>();
 	const moved = parsed.$with.name(other);
-	expectTrue<Equals<ReturnType<typeof moved.name>, T.Identifier.Bound>>();
+	expectTrue<Equals<ReturnType<typeof moved.name>, ReturnType<T.QualifiedIdentifier.Bound['name']>>>();
 	rsStrict.build.fieldDeclaration({ name: rsStrict.build.identifier('a'), type: moved });
 }
 
@@ -156,11 +157,14 @@ export function aPathGivenAsAConfigFitsWhereItsNodeDoes(): void {
 	ir.fieldDeclaration({ name: 'a', type: path });
 	const steps = ir.qualifiedIdentifier({ qualifier: ir.qualifiedIdentifier({ qualifier: 'x', name: 'y' }), name: 'Z' });
 	ir.fieldDeclaration({ name: 'a', type: steps });
-	expectTrue<Equals<ReturnType<ReturnType<typeof path.qualifier>['name']>, T.Identifier.Bound>>();
-	expectTrue<Equals<ReturnType<ReturnType<typeof path.qualifier>['qualifier']>, T.Identifier.Bound>>();
+	expectTrue<Equals<ReturnType<typeof path.qualifier>, ReturnType<T.QualifiedIdentifier.Bound['qualifier']>>>();
+	type Input = ReturnType<Given<typeof path>['qualifier']>;
+	expectTrue<Equals<ReturnType<Input['name']>['$type'], typeof rs.kinds.Identifier>>();
+	expectTrue<Equals<ReturnType<Input['qualifier']>['$type'], typeof rs.kinds.Identifier>>();
 	const deep = ir.qualifiedIdentifier({ qualifier: { $type, qualifier: { $type, qualifier: 'super', name: 'x' }, name: 'y' }, name: 'Z' });
 	ir.fieldDeclaration({ name: 'a', type: deep });
-	expectTrue<Equals<ReturnType<ReturnType<ReturnType<typeof deep.qualifier>['qualifier']>['qualifier']>, typeof Super>>();
+	type Inner = ReturnType<ReturnType<Given<typeof deep>['qualifier']>['qualifier']>;
+	expectTrue<Equals<ReturnType<Inner['qualifier']>, typeof Super>>();
 	const ending = ir.qualifiedIdentifier({ qualifier: { $type, qualifier: 'x', name: 'y' }, name: 'super' });
 	// @ts-expect-error a path ending in super names no type
 	ir.fieldDeclaration({ name: 'a', type: ending });
@@ -168,16 +172,17 @@ export function aPathGivenAsAConfigFitsWhereItsNodeDoes(): void {
 	void wide;
 }
 
-export function aConfigOfThePathsOwnKindReadsAsThePathItBuilds(): void {
+export function aConfigOfThePathsOwnKindKeepsItsPlacement(): void {
 	const ir = rs.build;
 	const { QualifiedIdentifier: $type } = rs.kinds;
 	const own = ir.qualifiedIdentifier({ $type, qualifier: 'x', name: 'Y' });
-	expectTrue<Equals<ReturnType<typeof own.name>, T.Identifier.Bound>>();
+	expectTrue<Equals<ReturnType<typeof own.name>, ReturnType<T.QualifiedIdentifier.Bound['name']>>>();
 	ir.fieldDeclaration({ name: 'a', type: own });
 	// @ts-expect-error a path ending in super names no type
 	ir.fieldDeclaration({ name: 'a', type: ir.qualifiedIdentifier({ $type, qualifier: 'x', name: 'super' }) });
 	const generic = ir.qualifiedIdentifier({ qualifier: { $type: rs.kinds.BracketedType, type: 'T' }, name: 'Y' });
-	expectTrue<Equals<ReturnType<typeof generic.qualifier>, T.BracketedType.Bound>>();
+	expectTrue<Equals<ReturnType<typeof generic.qualifier>, ReturnType<T.QualifiedIdentifier.Bound['qualifier']>>>();
+	expectTrue<Equals<ReturnType<Given<typeof generic>['qualifier']>['$type'], typeof rs.kinds.BracketedType>>();
 }
 
 export function anInputWhoseNodesFitBuildsItsKind(
@@ -203,14 +208,15 @@ export function aPathBuiltAStepAtATimeStaysAPath(): void {
 	void bound;
 }
 
-export function aStrictPathReadsTheNodesItIsGiven(): void {
+export function aStrictPathKeepsTheInputForPlacement(): void {
 	const ir = rsStrict.build;
 	const { QualifiedIdentifier: $type } = rsStrict.kinds;
 	const [x, y] = [ir.identifier('x'), ir.identifier('Y')];
 	const deep = ir.qualifiedIdentifier({ qualifier: ir.qualifiedIdentifier({ qualifier: ir.qualifiedIdentifier({ name: x }), name: x }), name: y });
 	ir.fieldDeclaration({ name: ir.identifier('a'), type: deep });
-	expectTrue<Equals<ReturnType<ReturnType<ReturnType<typeof deep.qualifier>['qualifier']>['qualifier']>, undefined>>();
-	expectTrue<Equals<ReturnType<typeof deep.name>, T.Identifier.Bound>>();
+	type Inner = ReturnType<ReturnType<Given<typeof deep>['qualifier']>['qualifier']>;
+	expectTrue<Equals<ReturnType<Inner['qualifier']>, undefined>>();
+	expectTrue<Equals<ReturnType<typeof deep.name>, ReturnType<T.QualifiedIdentifier.Bound['name']>>>();
 	// @ts-expect-error the strict surface takes a node, not a config
 	ir.qualifiedIdentifier({ qualifier: { $type, name: x }, name: y });
 	// @ts-expect-error the strict surface takes a config of slots, with no tag

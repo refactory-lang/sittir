@@ -2188,7 +2188,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const armReturnType = (arm: PortableBuildArm): TypeNode | undefined => {
 		if (arm.builder === undefined) return undefined;
 		const narrowed = input.narrowings[arm.kind];
-		if (narrowed !== undefined) return typeRef(uses('SupertypeSurface'), uses(narrowed), uses('BoundByKindId'));
+		if (narrowed !== undefined) return typeRef(uses('BuiltSurface'), uses(narrowed), uses('BoundByKindId'));
 		const fold = input.folds?.[arm.kind];
 		return fold === undefined ? builtType(arm.builder) : t.qualifiedIdentifier({ qualifier: uses(foldAlias(fold)), name: 'Bound' });
 	};
@@ -2463,7 +2463,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const narrowedNames = [...new Set(Object.values(input.narrowings))].filter((name) => live.has(name)).sort();
 	const copyNames = narrowedNames.filter((name) => input.copies?.includes(name) === true);
 	const memberNames = narrowedNames.filter((name) => !copyNames.includes(name));
-	const surfaceNames = [...(Object.keys(input.narrowings).length === 0 ? [] : ['NarrowingMember']), ...(live.has('SupertypeSurface') ? ['SupertypeSurface'] : [])];
+	const surfaceNames = [...(Object.keys(input.narrowings).length === 0 ? [] : ['NarrowingMember']), ...(live.has('BuiltSurface') ? ['BuiltSurface'] : [])];
 	const utilNames = VALUE_HELPERS.filter((name) => live.has(name));
 	const wordNames = [...new Set(refusedWords.flatMap((list) => list?.name ?? []))].filter((name) => live.has(name));
 	const valueImport = (names: readonly string[], source: string) => t.importStatement.clauseFrom({ importClause: clauseOf(names), source: str(source) });
@@ -2478,7 +2478,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 						typeImport(['ArmInput', 'BuildInput', 'PathInput', 'StatedInput', 'StructureInput', 'TailInput', 'Text', 'Unmapped', 'WrappedBuild'].filter((name) => live.has(name)), input.imports.vocabulary),
 						typeImport([input.map, ...copyNames], input.imports.map),
 						...(surfaceNames.length === 0 ? [] : [typeImport(surfaceNames, input.imports.surface)]),
-						...(live.has('SupertypeSurface') ? [typeImport(['BoundByKindId'], input.imports.types)] : []),
+						...(live.has('BuiltSurface') ? [typeImport(['BoundByKindId'], input.imports.types)] : []),
 						...(memberNames.length === 0 ? [] : [typeImport(memberNames, input.imports.internal)]),
 						...(foldNames.length === 0
 							? []

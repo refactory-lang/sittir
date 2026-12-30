@@ -12,7 +12,7 @@ import type {
 	WrappedBuild
 } from '@sittir/types/vocabulary';
 import type { TypeScriptMap, Pair$473 } from './map.js';
-import type { NarrowingMember, SupertypeSurface } from '@sittir/types';
+import type { NarrowingMember, BuiltSurface } from '@sittir/types';
 import type { BoundByKindId } from '../types.js';
 import type {
 	AndTypeExpression as Built$AndTypeExpression,
@@ -194972,7 +194972,7 @@ const element_pair$295 = (
 };
 const element_pair$473 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'element.pair', 'pair'>, element_pair$473$Slots>
-): SupertypeSurface<Pair$473, BoundByKindId> => {
+): BuiltSurface<Pair$473, BoundByKindId> => {
 	refuseUnheld('element.pair', input, ['key', 'value']);
 	return b.pair({
 		key: element_pair$473_key(input.key),

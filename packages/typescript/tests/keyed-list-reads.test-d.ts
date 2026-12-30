@@ -1,23 +1,27 @@
 /**
- * Type-level pins: a list builder given its items under the list's own key reads them back, as it does given them one by one.
+ * A keyed list and a positional list retain the input count for placement.
+ * Both expose the current length when read.
  *
  * Compile-time only: `pnpm --filter @sittir/typescript type-check`.
  */
 
 import typescript from '../src/index.ts';
 import { createEngine } from '@sittir/common';
+import type { NarrowingMember } from '@sittir/types';
 
 const { build } = await createEngine(typescript);
 const a = build.identifier('a');
 const b = build.identifier('b');
 
-type Two = 2;
-const count = <L extends number>(items: { readonly length: L }): L => items.length;
+type Pair = { readonly [NarrowingMember]: { types(): { readonly length: 2 } } };
 
-export const either: readonly Two[] = [
-	count(build.orTypeExpression(a, b).types()),
-	count(build.orTypeExpression([a, b]).types()),
-	count(build.orTypeExpression({ types: [a, b] }).types()),
-	count(build.orTypeExpression({ delimiter: 1 }, a, b).types()),
-	count(build.andTypeExpression({ types: [a, b] }).types())
-];
+const pairs = [
+	build.orTypeExpression(a, b),
+	build.orTypeExpression([a, b]),
+	build.orTypeExpression({ types: [a, b] }),
+	build.orTypeExpression({ delimiter: 1 }, a, b),
+	build.andTypeExpression({ types: [a, b] })
+] as const satisfies readonly Pair[];
+
+type Lengths<T extends readonly { types(): readonly unknown[] }[]> = { [I in keyof T]: ReturnType<T[I]['types']>['length'] };
+export const editedLengths: Lengths<typeof pairs> = [3, 3, 3, 3, 3];

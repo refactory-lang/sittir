@@ -1,7 +1,6 @@
 /**
- * Type-level pins for a fold's builders in each input shape: each returns the
- * exact type of its input, and a position takes it only when the input fits
- * the grammar kind that position holds.
+ * A fold retains the input for placement checks. Its live reads follow
+ * the kind even after an edit through another handle.
  *
  * Compile-time only: `pnpm --filter @sittir/python type-check`.
  */
@@ -12,6 +11,9 @@ import type { TSKindId } from '../src/kinds.ts';
 import type * as T from '../src/types.ts';
 import { createEngine } from '@sittir/common';
 import { Delimiter } from '@sittir/common/utils';
+import type { NarrowingMember } from '@sittir/types';
+
+type Given<N extends { readonly [NarrowingMember]: unknown }> = N[typeof NarrowingMember];
 
 const py = await createEngine(python);
 
@@ -153,18 +155,20 @@ export function aTupleBuiltFromOneArrayReadsAsItsItemsGivenApart(): void {
 
 const pyStrict = await createEngine(python, { api: 'strict' });
 
-export function aConfigOfTheBuildersOwnKindReadsAsTheNodeItBuilds(): void {
+export function aConfigOfTheBuildersOwnKindKeepsItsInput(): void {
 	const { build: ir, kinds } = py;
 	const rest = ir.spreadPattern({ $type: kinds.SpreadPattern, pattern: 'a' });
-	expectTrue<Equals<ReturnType<typeof rest.pattern>, T.Identifier.Bound>>();
+	expectTrue<Equals<ReturnType<typeof rest.pattern>, ReturnType<T.SpreadPattern.Bound['pattern']>>>();
+	expectTrue<Equals<ReturnType<Given<typeof rest>['pattern']>['$type'], typeof kinds.Identifier>>();
 	const wide: T.SpreadPattern.Bound = rest;
 	void wide;
 }
 
-export function aConfigOfAnotherKindReadsAsThatKind(): void {
+export function aConfigOfAnotherKindKeepsItsInput(): void {
 	const { build: ir, kinds } = py;
 	const rest = ir.spreadPattern({ $type: kinds.Attribute, object: 'x', property: 'y' });
-	expectTrue<Equals<ReturnType<typeof rest.pattern>, T.Attribute.Bound>>();
+	expectTrue<Equals<ReturnType<typeof rest.pattern>, ReturnType<T.SpreadPattern.Bound['pattern']>>>();
+	expectTrue<Equals<ReturnType<Given<typeof rest>['pattern']>['$type'], typeof kinds.Attribute>>();
 }
 
 export function anItemGivenAsAConfigFitsWhereItsNodeDoes(): void {
@@ -184,11 +188,12 @@ export function aNameKnownOnlyAtRunTimeFitsWhereANameDoes(name: string): void {
 	void [given, nested];
 }
 
-export function aStrictBuilderReadsTheNodesItIsGiven(): void {
+export function aStrictBuilderKeepsItsInput(): void {
 	const { build: ir, kinds } = pyStrict;
 	const a = ir.identifier('a');
 	const rest = ir.spreadPattern(a);
-	expectTrue<Equals<ReturnType<typeof rest.pattern>, T.Identifier.Bound>>();
+	expectTrue<Equals<ReturnType<typeof rest.pattern>, ReturnType<T.SpreadPattern.Bound['pattern']>>>();
+	expectTrue<Equals<ReturnType<Given<typeof rest>['pattern']>['$type'], typeof kinds.Identifier>>();
 	// @ts-expect-error the strict surface takes the value, not a config of its own kind
 	ir.spreadPattern({ $type: kinds.SpreadPattern, pattern: a });
 }

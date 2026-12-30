@@ -11,7 +11,7 @@ import type {
 	WrappedBuild
 } from '@sittir/types/vocabulary';
 import type { PythonMap, DottedName$314, DottedName$316, DottedName$325 } from './map.js';
-import type { NarrowingMember, SupertypeSurface } from '@sittir/types';
+import type { NarrowingMember, BuiltSurface } from '@sittir/types';
 import type { BoundByKindId } from '../types.js';
 import type {
 	CasePatternList,
@@ -93052,7 +93052,7 @@ const identifier_qualified$234 = (
 };
 const identifier_qualified$314 = (
 	input: ArmInput<PathInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$314$Slots>
-): SupertypeSurface<DottedName$314, BoundByKindId> => {
+): BuiltSurface<DottedName$314, BoundByKindId> => {
 	refuseUnheld('identifier.qualified', input, ['name', 'qualifier']);
 	return b.dottedName({
 		qualifier:
@@ -93073,13 +93073,13 @@ const identifier_qualified$315 = (
 };
 const identifier_qualified$316 = (
 	input: ArmInput<PathInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$315_316$Slots>
-): SupertypeSurface<DottedName$316, BoundByKindId> => {
+): BuiltSurface<DottedName$316, BoundByKindId> => {
 	refuseUnheld('identifier.qualified', input, ['name']);
 	return b.dottedName({ name: identifier_qualified$316_name(input.name) });
 };
 const identifier_qualified$325 = (
 	input: ArmInput<PathInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$325$Slots>
-): SupertypeSurface<DottedName$325, BoundByKindId> => {
+): BuiltSurface<DottedName$325, BoundByKindId> => {
 	refuseUnheld('identifier.qualified', input, ['name', 'qualifier']);
 	return b.dottedName({
 		qualifier:
@@ -93529,13 +93529,13 @@ const pattern_element_pair$194 = (
 };
 const pattern_element_spread$206 = (
 	input: ArmInput<PathInput<PythonMap, 'pattern.element.spread', 'spread'>, pattern_element_spread$206_300$Slots>
-): SupertypeSurface<ListSplatPattern, BoundByKindId> => {
+): BuiltSurface<ListSplatPattern, BoundByKindId> => {
 	refuseUnheld('pattern.element.spread', input, ['pattern']);
 	return b.spreadPattern(pattern_element_spread$206_pattern(input.pattern));
 };
 const pattern_element_spread$300 = (
 	input: ArmInput<PathInput<PythonMap, 'pattern.element.spread', 'spread'>, pattern_element_spread$206_300$Slots>
-): SupertypeSurface<SplatPatternList, BoundByKindId> => {
+): BuiltSurface<SplatPatternList, BoundByKindId> => {
 	refuseUnheld('pattern.element.spread', input, ['pattern']);
 	return b.spreadPattern(pattern_element_spread$300_pattern(input.pattern));
 };
@@ -93547,7 +93547,7 @@ const pattern_element_spread_map$207 = (
 };
 const pattern_element_spread_map$301 = (
 	input: ArmInput<PathInput<PythonMap, 'pattern.element.spread.map', 'map'>, pattern_element_spread_map$301$Slots>
-): SupertypeSurface<SplatPatternDictionary, BoundByKindId> => {
+): BuiltSurface<SplatPatternDictionary, BoundByKindId> => {
 	refuseUnheld('pattern.element.spread.map', input, ['pattern']);
 	return b.mapSpreadPattern(pattern_element_spread_map$301_pattern(input.pattern));
 };
@@ -93753,7 +93753,7 @@ const pattern_expression_collection_tuple_bare$221 = (
 		PathInput<PythonMap, 'pattern.expression.collection.tuple.bare', 'bare'>,
 		pattern_expression_collection_tuple_bare$Slots
 	>
-): SupertypeSurface<PatternList, BoundByKindId> => {
+): BuiltSurface<PatternList, BoundByKindId> => {
 	refuseUnheld('pattern.expression.collection.tuple.bare', input, ['elements'], ['trailingComma']);
 	if (input.elements === undefined) return missing('pattern.expression.collection.tuple.bare.elements');
 	return (input.$modifiers ?? []).includes('trailingComma')
@@ -93778,7 +93778,7 @@ const pattern_expression_collection_tuple_bare$280 = (
 		PathInput<PythonMap, 'pattern.expression.collection.tuple.bare', 'bare'>,
 		pattern_expression_collection_tuple_bare$Slots
 	>
-): SupertypeSurface<CasePatternList, BoundByKindId> => {
+): BuiltSurface<CasePatternList, BoundByKindId> => {
 	refuseUnheld('pattern.expression.collection.tuple.bare', input, ['elements'], ['trailingComma']);
 	if (input.elements === undefined) return missing('pattern.expression.collection.tuple.bare.elements');
 	return (input.$modifiers ?? []).includes('trailingComma')
@@ -95917,7 +95917,7 @@ const pattern_expression_collection_tuple_bare = (
 		PathInput<PythonMap, 'pattern.expression.collection.tuple.bare'>,
 		pattern_expression_collection_tuple_bare$Slots
 	>
-): SupertypeSurface<PatternList, BoundByKindId> | SupertypeSurface<CasePatternList, BoundByKindId> => {
+): BuiltSurface<PatternList, BoundByKindId> | BuiltSurface<CasePatternList, BoundByKindId> => {
 	refuseOtherPath('pattern.expression.collection.tuple.bare', input);
 	if (
 		(input.elements ?? []).every((item) =>

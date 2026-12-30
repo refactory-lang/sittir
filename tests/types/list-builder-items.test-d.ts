@@ -16,10 +16,18 @@ const strictOne = strict.parametersElements(p);
 const strictTwo = strict.parametersElements(p, q);
 const looseOne = loose.parametersElements(p);
 const looseTwo = loose.parametersElements(p, q);
-const heldTwo = loose.parameters(strictTwo).elements();
+const paramsWithTwo = loose.parameters(strictTwo);
+const aliasOfParams = paramsWithTwo;
+paramsWithTwo.$update((draft) => {
+	draft.elements = undefined;
+});
+// @ts-expect-error An edit through another handle can remove the elements.
+void aliasOfParams.elements().length;
+type Held<L extends { readonly [NarrowingMember]: { elements(): unknown } }> = ReturnType<L[typeof NarrowingMember]['elements']>;
+type HeldCount<L extends { items(): readonly unknown[] }> = Count<ReturnType<L['items']>>;
 
-type GivenCount<L extends { readonly [NarrowingMember]?: { items(): readonly unknown[] } }> = Count<
-	ReturnType<NonNullable<L[typeof NarrowingMember]>['items']>
+type GivenCount<L extends { readonly [NarrowingMember]: { items(): readonly unknown[] } }> = Count<
+	ReturnType<L[typeof NarrowingMember]['items']>
 >;
 
 const options: ListOptions<{ delimiter?: Delimiter.Trailing }> = { delimiter: Delimiter.Trailing };
@@ -29,7 +37,7 @@ const strictFirst = strict.parametersElements({ content: p }, q);
 const looseFirst = loose.parametersElements({ content: p }, q);
 const looseLast = loose.parametersElements(p, { content: q });
 const groups = strict.parametersElements({ content: p }, { content: q });
-const heldGroups = loose.parameters(groups).elements();
+const paramsWithGroups = loose.parameters(groups);
 const withOptions = loose.parametersElements(options, { content: p }, q);
 const withEmptyOptions = strict.parametersElements({}, { content: p });
 const replaced = strictTwo.$with.items(q);
@@ -39,14 +47,14 @@ type GivenCounts = readonly [
 	GivenCount<typeof strictTwo>,
 	GivenCount<typeof looseOne>,
 	GivenCount<typeof looseTwo>,
-	GivenCount<typeof heldTwo>,
+	HeldCount<Held<typeof paramsWithTwo>>,
 	GivenCount<typeof strictGroup>,
 	GivenCount<typeof looseGroup>,
 	GivenCount<typeof strictFirst>,
 	GivenCount<typeof looseFirst>,
 	GivenCount<typeof looseLast>,
 	GivenCount<typeof groups>,
-	GivenCount<typeof heldGroups>,
+	HeldCount<Held<typeof paramsWithGroups>>,
 	GivenCount<typeof withOptions>,
 	GivenCount<typeof withEmptyOptions>,
 	GivenCount<typeof replaced>
@@ -71,7 +79,7 @@ strictTwo.$update((draft) => {
 });
 export const liveLength: Same<typeof alias.length, number> = true;
 export const structuralLength: Same<Count<ReturnType<typeof alias.items>>, number> = true;
-export const forwardedLength: Same<Count<ReturnType<typeof heldTwo.items>>, number> = true;
+export const forwarded: Same<ReturnType<typeof paramsWithTwo.elements>, ReturnType<rust.Parameters.Bound['elements']>> = true;
 export const replacedLength: Same<Count<ReturnType<typeof replaced.items>>, number> = true;
 // @ts-expect-error An edit through another handle can remove the second item.
 export const second: NonNullable<(typeof alias)[number]> = alias[1];

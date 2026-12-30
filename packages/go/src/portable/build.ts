@@ -2,7 +2,7 @@
 import { ir as b } from '../ir-strict.js';
 import type { ArmInput, BuildInput, PathInput, TailInput, Text } from '@sittir/types/vocabulary';
 import type { GoMap, ParameterDeclaration$297, PointerType$303 } from './map.js';
-import type { NarrowingMember, SupertypeSurface } from '@sittir/types';
+import type { NarrowingMember, BuiltSurface } from '@sittir/types';
 import type { BoundByKindId } from '../types.js';
 import type { ParameterDeclaration as Built$ParameterDeclaration, PointerType as Built$PointerType } from '../types.js';
 import {
@@ -80427,7 +80427,7 @@ const declaration_parameter$162 = (
 };
 const declaration_parameter$297 = (
 	input: ArmInput<PathInput<GoMap, 'declaration.parameter', 'parameter'>, declaration_parameter$297_162$Slots>
-): SupertypeSurface<ParameterDeclaration$297, BoundByKindId> => {
+): BuiltSurface<ParameterDeclaration$297, BoundByKindId> => {
 	refuseUnheld('declaration.parameter', input, ['names', 'type'], [], [], declaration_parameter$lacked);
 	return b.parameterDeclaration({
 		type: input.type === undefined ? missing('declaration.parameter.type') : declaration_parameter$297_type(input.type)
@@ -83181,7 +83181,7 @@ const type_expression_reference$172 = (
 };
 const type_expression_reference$303 = (
 	input: ArmInput<PathInput<GoMap, 'type.expression.reference', 'reference'>, type_expression_reference$303_172$Slots>
-): SupertypeSurface<PointerType$303, BoundByKindId> => {
+): BuiltSurface<PointerType$303, BoundByKindId> => {
 	refuseUnheld('type.expression.reference', input, ['type']);
 	return b.pointerType(type_expression_reference$303_type(input.type));
 };
