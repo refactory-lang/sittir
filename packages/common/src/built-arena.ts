@@ -187,6 +187,7 @@ const TEXT_REF_BITS_WORD = 2;
 const ENTRY_MIN_BYTES = 8;
 const LONGEST_TEXT_BY_UNIT = 32;
 const COPIED_AT = 4;
+const COPIES_AHEAD = 16;
 const SHORTEST_SLICED_STRING = process.versions.bun === undefined ? 13 : 2;
 const SPACE = 0x20;
 const EXACT_SPAN_READS = 3;
@@ -551,6 +552,13 @@ interface RecordSides {
 	readonly rows: EditableRows;
 }
 
+interface CopiesAhead {
+	readonly asked: readonly number[];
+	readonly made: ArrayLike<number>;
+	readonly releases: number;
+	next: number;
+}
+
 interface LeafHolder {
 	readonly holder: number;
 	readonly rows: SideRowsHead | undefined;
@@ -589,6 +597,7 @@ export class Arena {
 	}
 
 	#placing = 0;
+	#ahead: CopiesAhead | undefined;
 	#leafHolder: LeafHolder | undefined;
 	readonly format: CellFormat;
 	readonly owner: object;
@@ -1188,7 +1197,46 @@ export class Arena {
 	}
 
 	placeCopy(at: number): number {
-		return this.#ownCell(builtCell(at), false) >>> 2;
+		const ahead = this.#ahead;
+		if (ahead === undefined || ahead.asked[ahead.next] !== builtCell(at) || ahead.releases !== this.#releaseCount) return this.#ownCell(builtCell(at), false) >>> 2;
+		ahead.next += 2;
+		return ahead.made[ahead.next - 2]! >>> 2;
+	}
+
+	copyingAhead<T>(items: readonly unknown[], place: (items: readonly unknown[]) => T): T {
+		const copies = this.#copiesOf(items);
+		if (copies === undefined) return place(items);
+		const { read, asked } = copies;
+		const outer = this.#ahead;
+		const ahead = (this.#ahead = { asked, made: this.#ownCells(asked).slice(COPIED_AT), next: 0, releases: this.#releaseCount });
+		try {
+			return place(read);
+		} finally {
+			this.#ahead = outer;
+			for (let n = ahead.next; n < asked.length; n += 2) this.dropCell(ahead.made[n]!, false);
+		}
+	}
+
+	/** `items`, each read once by its place, and the cell and the form of each record among them that `place` copies, in order; `undefined` for a list too short to gain from it, one whose ends are no such record, and one with a value whose reading can run a caller's code. */
+	#copiesOf(items: readonly unknown[]): { readonly read: readonly unknown[]; readonly asked: readonly number[] } | undefined {
+		const { length } = items;
+		if (length < COPIES_AHEAD || !(this.#isCopied(items[0]) || this.#isCopied(items[length - 1]))) return undefined;
+		const read: unknown[] = [];
+		for (let n = 0; n < length; n++) read.push(items[n]);
+		const { record } = this.format.held;
+		const asked: number[] = [];
+		for (let n = 0; n < length; n++) {
+			const item = read[n];
+			if (typeof item === 'object' && item !== null && arenaRefOf(item)?.arena !== this) return undefined;
+			if (this.#isCopied(item)) asked.push(builtCell((item as RecordHandle).$at), record);
+		}
+		return { read, asked };
+	}
+
+	#isCopied(item: unknown): boolean {
+		if (typeof item !== 'object' || item === null) return false;
+		const ref = arenaRefOf(item);
+		return ref?.arena === this && ref.at !== undefined && !this.#pairOf.has(ref.at) && !this.#survives(item as RecordHandle) && this.#movable(item as RecordHandle) === undefined;
 	}
 
 	#ownCell(cell: number, run: boolean): number {
@@ -2272,28 +2320,45 @@ export class Arena {
 		return { cell: builtCell(at), counted: true };
 	};
 
-	/** A row of the entries `cells` are: with `keeps` each is held once more, for a holder that stands for the one the row lies in, and else copied. */
-	#rowCopy(cells: ArrayLike<number>, keeps = false): number {
-		if (cells.length === 0) return 0;
-		const run = this.run(cells.length);
+	/** A row of the entries each of `rows` is, those of one that has none 0: with `keeps` each entry is held once more, for a holder that stands for the one the rows lie in, and else copied, the records of all of them in one call. */
+	#rowCopies(rows: readonly ArrayLike<number>[], keeps = false): number[] {
+		const { record, run: held } = this.format.held;
+		const runs: (BuiltPlace | undefined)[] = [];
 		const own: number[] = [];
-		const { record } = this.format.held;
-		if (!keeps) for (let n = 0; n < cells.length; n++) if (this.#namesRecords(cells[n]!)) own.push(cells[n]!, record);
-		const copied = own.length === 0 ? undefined : this.#ownCells(own);
-		let next = COPIED_AT;
-		for (let n = 0; n < cells.length; n++) {
-			if (keeps || !this.#namesRecords(cells[n]!)) run.data[run.base + 1 + n] = this.holdCell(cells[n]!);
-			else {
-				run.data[run.base + 1 + n] = copied![next]!;
-				next += 2;
+		let copied: WritableWords | undefined;
+		let next = 0;
+		try {
+			for (const cells of rows) {
+				runs.push(cells.length === 0 ? undefined : this.run(cells.length));
+				if (!keeps) for (let n = 0; n < cells.length; n++) if (this.#namesRecords(cells[n]!)) own.push(cells[n]!, record);
 			}
+			if (own.length > 0) copied = this.#ownCells(own);
+			for (const [at, run] of runs.entries()) {
+				const cells = rows[at]!;
+				for (let n = 0; n < cells.length; n++) {
+					if (keeps || !this.#namesRecords(cells[n]!)) run!.data[run!.base + 1 + n] = this.holdCell(cells[n]!);
+					else {
+						run!.data[run!.base + 1 + n] = copied![COPIED_AT + next]!;
+						next += 2;
+					}
+				}
+			}
+		} catch (error) {
+			if (copied !== undefined) for (; next < own.length; next += 2) this.dropCell(copied[COPIED_AT + next]!, false);
+			for (const run of runs) if (run !== undefined) this.drop(run.at, held);
+			throw error;
 		}
-		return builtCell(run.at);
+		return runs.map((run) => (run === undefined ? 0 : builtCell(run.at)));
 	}
 
-	#copyRows(rows: EditableRows, keeps = false): void {
-		for (const side of TRIVIA_SIDES) if (rows[side] !== undefined) rows[side] = this.#rowCopy(this.#rowCells(rows[side]), keeps);
-		rows.sites = rows.sites.map(([key, row]) => [key, this.#rowCopy(this.#rowCells(row), keeps)] as const);
+	/** Puts a copy in the place of each of `rows` (`#rowCopies`), and answers the copies. */
+	#copyRows(rows: EditableRows, keeps = false): number[] {
+		const sides = TRIVIA_SIDES.filter((side) => rows[side] !== undefined);
+		if (sides.length + rows.sites.length === 0) return [];
+		const copies = this.#rowCopies([...sides.map((side) => rows[side]!), ...rows.sites.map(([, row]) => row)].map((row) => this.#rowCells(row)), keeps);
+		sides.forEach((side, n) => (rows[side] = copies[n]!));
+		rows.sites = rows.sites.map(([key], n) => [key, copies[sides.length + n]!] as const);
+		return copies;
 	}
 
 	#placeSides({ data, base, at }: BuiltPlace, layout: number, rows: EditableRows): void {
@@ -3213,11 +3278,21 @@ export class Arena {
 
 	#writeCarried(record: BuiltDraft, kind: number): void {
 		const { layout, rows } = record.copyOf === undefined ? { layout: 0, rows: editableRows(undefined) } : this.#carriedSides(record, record.copyOf, kind);
-		if (record.live === undefined) this.#copyRows(rows, record.keeps);
-		else if (record.placedSides === undefined && this.#keepLiveSide(record, layout, rows)) return;
-		const movable = record.live === undefined || record.placedSides === undefined ? undefined : this.#movableRows(record.live, rows);
-		for (const { key, cells, row } of record.placedSides ?? []) setRowAt(rows, key, row !== undefined && movable?.delete(row) === true ? row : this.#rowCopy(cells));
-		this.#placeSides(record, layout, rows);
+		if (record.live !== undefined && record.placedSides === undefined && this.#keepLiveSide(record, layout, rows)) return;
+		const made = record.live === undefined ? this.#copyRows(rows, record.keeps) : [];
+		try {
+			if (record.placedSides !== undefined) {
+				const movable = record.live === undefined ? undefined : this.#movableRows(record.live, rows);
+				const moved = record.placedSides.map(({ row }) => row !== undefined && movable?.delete(row) === true);
+				let next = made.length;
+				for (const copy of this.#rowCopies(record.placedSides.filter((_, n) => !moved[n]).map(({ cells }) => cells))) made.push(copy);
+				for (const [n, { key, row }] of record.placedSides.entries()) setRowAt(rows, key, moved[n] ? row! : made[next++]!);
+			}
+			this.#placeSides(record, layout, rows);
+		} catch (error) {
+			for (const row of made) this.dropCell(row, true);
+			throw error;
+		}
 	}
 
 	#movableRows(live: number, rows: EditableRows): Set<number> {
@@ -4325,11 +4400,13 @@ function unchangedRun(change: ListChange, items: ChunkWords, values: readonly nu
 export function storeList(arena: Arena, record: BuiltDraft, cell: number, items: readonly unknown[]): void {
 	if (items.length === 0) return;
 	for (let item = 2 ** arena.format.nodeId.itemBits; item < items.length; item++) if (placesLeaf(arena, items[item])) throw new Error(leafItemPastNames(item, arena.format.nodeId));
-	const run = arena.run(items.length);
-	record.data[record.base + cell] = builtCell(run.at);
-	arena.placingLeaves(() => {
-		for (let n = 0; n < items.length; n++) run.data[run.base + 1 + n] = cellOf(arena, items[n], record, cell, n);
-	});
+	arena.placingLeaves(() =>
+		arena.copyingAhead(items, (items) => {
+			const run = arena.run(items.length);
+			record.data[record.base + cell] = builtCell(run.at);
+			for (let n = 0; n < items.length; n++) run.data[run.base + 1 + n] = cellOf(arena, items[n], record, cell, n);
+		})
+	);
 }
 
 export function storeListOptions(arena: Arena, record: BuiltDraft, delimiter: number | undefined, separator: number | undefined): void {

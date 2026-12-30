@@ -1490,7 +1490,7 @@ Writes one slot's cell into a fresh record at the literal word offset a generate
 
 ### `packages/common/src/built-arena.ts::storeList`
 
-Writes a list slot's cell: a run of the items' cells, each `stride` words, and the run's address and length. An empty list writes nothing, the absent list cell. A leaf at an item a node's name cannot hold, whether a literal, a placed leaf's view or a read's node a `TextRef` would name there (`placesLeaf`), is refused before the list is written (`leafItemPastNames`).
+Writes a list slot's cell: a run of the items' cells, each `stride` words, and the run's address and length. An empty list writes nothing, the absent list cell. A leaf at an item a node's name cannot hold, whether a literal, a placed leaf's view or a read's node a `TextRef` would name there (`placesLeaf`), is refused before the list is written (`leafItemPastNames`). The records it copies are copied together (`Arena::copyingAhead`).
 
 ### `packages/common/src/built-arena.ts::storeListOptions`
 
@@ -1735,7 +1735,13 @@ Notes the cell a leaf literal of this engine is written to as the leaf's first p
 
 ### `packages/common/src/built-arena.ts::Arena::placeCopy`
 
-The address of a copy of the record at `at`, parsed or built, made with everything below it, for a cell or a root that is to own it.
+The address of a copy of the record at `at`, parsed or built, made with everything below it, for a cell or a root that is to own it: the next of those `copyingAhead` made, if it is that record's and nothing was released since, else one made now.
+
+### `packages/common/src/built-arena.ts::Arena::copyingAhead`
+
+Runs `place`, which puts `items` in a record one after another, with the copies it needs made already, in one native call. Each crossing to native code costs about as much as copying a small record, and an edit that adds one item to a parsed list copies all the others.
+
+The copies are of the records `place` is sure to copy: none that moves (a root at its first placement), none of the tree an `$update` changes, and no leaf. It is done for a list of 16 items or more whose first or last item is such a record, so a list of new nodes pays for two questions, and not at all for a list with a value that is no node of this arena and no primitive, since reading such a value can run a caller's code, which could edit or release what was copied. What `place` did not take, because it threw, is given back.
 
 ### `packages/common/src/built-arena.ts::recordWordsOf`
 

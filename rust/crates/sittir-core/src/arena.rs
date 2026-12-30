@@ -517,6 +517,43 @@ impl ArenaChunk {
             ArenaChunk::TextRefs { mem, meta } => mem.byte_len() + meta.byte_len(),
         }
     }
+
+    /// Has the next use of its memory ask where the buffers over it stand
+    /// (`Mem::forget`).
+    fn forget(&self) {
+        match self {
+            ArenaChunk::Words { mem, counts } => {
+                mem.forget();
+                counts.meta().forget();
+            }
+            ArenaChunk::Bytes { mem, cells } => {
+                mem.forget();
+                cells.forget();
+            }
+            ArenaChunk::TextRefs { mem, meta } => {
+                mem.forget();
+                meta.forget();
+            }
+        }
+    }
+
+    /// Names its memory by its number, `chunk` (`Mem::belongs_to`).
+    fn belongs_to(&mut self, chunk: u32) {
+        match self {
+            ArenaChunk::Words { mem, counts } => {
+                mem.belongs_to(chunk);
+                counts.meta_mut().belongs_to(chunk);
+            }
+            ArenaChunk::Bytes { mem, cells } => {
+                mem.belongs_to(chunk);
+                cells.belongs_to(chunk);
+            }
+            ArenaChunk::TextRefs { mem, meta } => {
+                mem.belongs_to(chunk);
+                meta.belongs_to(chunk);
+            }
+        }
+    }
 }
 
 /// The most chunks a built arena holds: a built cell keeps 16 bits for its
@@ -684,7 +721,8 @@ impl ArenaChunks {
     /// Seals the words chunk `chunk`: it counts in `meta` (`sized_meta`)
     /// from here on, and the meta it had is spare. For a chunk that is no
     /// words chunk `meta` is spare.
-    pub fn seal(&mut self, chunk: u32, meta: Mem<u8>) {
+    pub fn seal(&mut self, chunk: u32, mut meta: Mem<u8>) {
+        meta.belongs_to(chunk);
         let before = match self.chunks.get_mut(chunk as usize) {
             Some(Some(ArenaChunk::Words { counts, .. })) => {
                 let now = meta.byte_len();
@@ -741,7 +779,8 @@ impl ArenaChunks {
     }
 
     /// Takes chunk `chunk` into the arena, counting its bytes.
-    fn put(&mut self, chunk: u32, built: ArenaChunk) {
+    fn put(&mut self, chunk: u32, mut built: ArenaChunk) {
+        built.belongs_to(chunk);
         self.bytes += built.byte_len();
         self.chunks[chunk as usize] = Some(built);
     }
@@ -1192,16 +1231,22 @@ impl ArenaChunks {
         Some(sealed)
     }
 
-    /// Counts a native call that enters the arena (`Calls::begin`).
+    /// Begins a native call that enters the arena (`Calls::begin`): each
+    /// chunk the last one used is found anew.
     #[must_use]
     pub fn begin_call(&self) -> bool {
-        self.calls.begin()
+        self.calls.begin(|chunk| {
+            if let Some(Some(chunk)) = self.chunks.get(chunk as usize) {
+                chunk.forget();
+            }
+        })
     }
 
-    /// The arena's calls, for memory a buffer is pinned over (`Mem::pin`).
+    /// The arena's calls, for memory of chunk `chunk` a buffer is pinned
+    /// over (`Mem::pin`).
     #[must_use]
-    pub fn calls(&self) -> CallsAt {
-        CallsAt::of(&self.calls)
+    pub fn calls(&self, chunk: u32) -> CallsAt {
+        CallsAt::of(&self.calls, chunk)
     }
 
     /// Settles the spare memory: past the bytes kept waiting
