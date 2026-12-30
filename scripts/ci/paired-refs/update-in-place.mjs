@@ -3,7 +3,12 @@
 // the read, a rename of an item nothing touched yet, a rename of the first
 // item again, a reverse of the list, a print, the same print again, then a
 // rename and its print, and a reverse. A second read of the same text times a
-// reverse as its first edit, a third one rename and its print. An edit's time
+// reverse as its first edit, a third one rename and its print, then a copy of
+// an item nothing touched, one of the renamed item, and rounds of a rename and
+// its print: first with no turn of the event loop between them, then with
+// SETTLING_TURNS after each, whose own time is a row too, since an engine can
+// leave work to them. The last row is a round over a file an eighth as long:
+// read, rename, print, copy one item, release. An edit's time
 // depends on what stood before it: a record as its read left it, one an edit
 // changed, or one a print left; a print's on that and on how much changed
 // since. n is 800 and 6400, so a row that grows with the list shows it. The
@@ -18,16 +23,20 @@ import { performance } from 'node:perf_hooks';
 export const UPDATED_LIST_ITEMS = [800, 6400];
 export const updatedListName = (n) => `${n} updated items`;
 
+const ROUNDS = 10;
+const SETTLING_TURNS = 64;
+const turn = () => new Promise((resolve) => setImmediate(resolve));
+
 const item = (name) => `fn ${name}(a: A) -> R {\n    a();\n    b + 1;\n}\n`;
 const spelled = (text) => text.replace(/\s/g, '');
 
-/** The updated lists over `engine`: `timed(n)` reads one of n items, times each edit and the print, checks the text the edits leave and releases its trees. */
+/** The updated lists over `engine`: `timed(n)` reads one of n items, times each edit and the print, checks the text the edits leave and releases its trees; it turns the event loop where a row says so. */
 export function updatedLists(engine) {
   const printed = (root) => {
     const result = engine.render(root);
     try { return result.toString(); } finally { result[Symbol.dispose]?.(); }
   };
-  function timed(n) {
+  async function timed(n) {
     const names = Array.from({ length: n }, (_, i) => `f${i}`);
     const source = names.map(item).join('\n');
     const root = engine.parse(source);
@@ -69,11 +78,43 @@ export function updatedLists(engine) {
     renamed('onlyRenameMs', once, first, 'x');
     const one = time('printOnlyRenameMs', () => printed(once));
     if (one !== source.replace(`fn f${first}(`, 'fn x(')) throw new Error(`the ${n} items with one renamed print as ${JSON.stringify(one.slice(0, 80))}…, not their source with that name`);
+    const copied = (tree, at) => tree.statements()[at].$with.name(engine.build.identifier('c'));
+    const copies = [time('copyAfterPrintMs', () => copied(once, second)), time('copyChangedAfterPrintMs', () => copied(once, first))];
+    for (const copy of copies) if (!spelled(printed(copy)).startsWith('fnc(a:A)->R{')) throw new Error(`a copy of one of the ${n} items prints as ${JSON.stringify(printed(copy))}`);
+    const round = (tree, k) => {
+      tree.statements()[k * 3].$update((draft) => void (draft.name = `w${k}`));
+      return printed(tree);
+    };
+    let last;
+    time('roundsMs', () => {
+      for (let k = 0; k < ROUNDS; k++) last = round(once, k);
+    });
+    steps.settledRoundsMs = 0;
+    steps.settlingTurnsMs = 0;
+    for (let k = 0; k < ROUNDS; k++) {
+      const start = performance.now();
+      for (let turns = 0; turns < SETTLING_TURNS; turns++) await turn();
+      const settled = performance.now();
+      last = round(once, k + ROUNDS);
+      steps.settledRoundsMs += performance.now() - settled;
+      steps.settlingTurnsMs += settled - start;
+    }
+    const looped = Array.from({ length: n }, (_, i) => (i === first ? 'x' : i % 3 === 0 && i < 6 * ROUNDS ? `w${i / 3}` : `f${i}`));
+    if (last !== looped.map(item).join('\n')) throw new Error(`the ${n} items renamed in rounds print as ${JSON.stringify(last.slice(0, 80))}…, not their source with those names`);
+    const part = names.slice(0, n >> 3).map((_, i) => item(`f${i}`)).join('\n');
+    time('fileRoundsMs', () => {
+      for (let k = 0; k < ROUNDS; k++) {
+        const file = engine.parse(part);
+        round(file, k);
+        copied(file, 1);
+        file[Symbol.dispose]?.();
+      }
+    });
     root[Symbol.dispose]?.();
     fresh[Symbol.dispose]?.();
     once[Symbol.dispose]?.();
     engine.diagnostics?.arenaMemory?.();
-    return { steps, sha256: createHash('sha256').update(text).update(turned).update(one).digest('hex') };
+    return { steps, sha256: createHash('sha256').update(text).update(turned).update(one).update(last).digest('hex') };
   }
   return { timed };
 }

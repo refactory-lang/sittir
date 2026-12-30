@@ -1,0 +1,306 @@
+// A published print installs what an edit changed; what it left alone moves
+// onto the output in later turns of the event loop. The tree reads, prints and
+// takes edits alike before, between and after them.
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { createEngine } from '@sittir/common';
+import { getActiveBackend } from '../../rust/src/backend.ts';
+import rust from '../../rust/src/index.ts';
+import { Arena, publication } from '../src/built-arena.ts';
+import { arenaRefOf } from '../src/built-ref.ts';
+import { entryOf, textEntriesOf, turn } from './text-entries.ts';
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+const backend = getActiveBackend();
+if (backend.name !== 'native') throw new Error(`native backend unavailable: ${backend.reason}`);
+const native = backend.native as any;
+
+const COUNT = 40;
+const nth = (n: number): string => `// ${n}\nfn f${n}(a:  A) {\n    a( ) ; // t${n}\n    b  + ${n};\n}\n`;
+const SOURCE = Array.from({ length: COUNT }, (_, n) => nth(n)).join('\n');
+const RENAMED = SOURCE.replace('fn f3(', 'fn renamed(');
+const EMPTY = { entries: 0, counts: 0, textRefs: 0, poolEntries: 0, holds: 0 };
+
+const opened = async (): Promise<any> => createEngine(rust, { nodeStorage: 'arena' });
+const fn = (root: any, at: number): any => root.statements()[at];
+const rename = (root: any, at: number, name: string): void => fn(root, at).$update((draft: any) => void (draft.name = name));
+const standsAsRead = (node: object): boolean => arenaRefOf(node)!.arena.standsAsRead(arenaRefOf(node)!.at!);
+const textsOf = (root: any): string[] => [...root.statements()].flatMap((item: any) => [String(item), item.name().$text(), ...[...item.body().statements()].map(String)]);
+
+const printed = (engine: any): { readonly root: any; readonly source: number; readonly output: number } => {
+	const root = engine.parse(SOURCE);
+	const source = entryOf(root)!;
+	rename(root, 3, 'renamed');
+	expect(String(root)).toBe(RENAMED);
+	return { root, source, output: entryOf(root)! };
+};
+
+let directory: string;
+beforeAll(() => {
+	publication.on = true;
+	directory = mkdtempSync(join(tmpdir(), 'sittir-deferred-moves-'));
+});
+afterAll(() => {
+	publication.on = false;
+	rmSync(directory, { recursive: true, force: true });
+});
+afterEach(() => void vi.restoreAllMocks());
+
+describe('what a published print left unchanged', () => {
+	it('stays on the text it was read from until later turns move it, and reads the same throughout', async () => {
+		using engine = await opened();
+		const { root, source, output } = printed(engine);
+		const read = engine.parse(RENAMED);
+		const fresh = textsOf(read);
+		expect([standsAsRead(root), output === source, textEntriesOf(root).has(source)]).toEqual([true, false, true]);
+		expect(textsOf(root)).toEqual(fresh);
+		await turn();
+		await turn();
+		expect(entryOf(root)).toBe(output);
+		expect(new Map([...textEntriesOf(root)].sort())).toEqual(new Map([...textEntriesOf(read)].sort()));
+		expect([textsOf(root), String(root)]).toEqual([fresh, RENAMED]);
+	});
+
+	it('moves a bounded part of itself each turn', async () => {
+		const turns = vi.spyOn(native, 'arenaDrain');
+		using engine = await opened();
+		const items = 6_000;
+		const root = engine.parse(Array.from({ length: items }, (_, n) => `fn f${n}() { a(); }\n`).join(''));
+		const source = entryOf(root)!;
+		rename(root, 3, 'renamed');
+		String(root);
+		const left: number[] = [];
+		for (let n = 0; n < 200 && (textEntriesOf(root).get(source) ?? 0) > 0; n++) {
+			left.push(textEntriesOf(root).get(source)!);
+			await turn();
+		}
+		expect(left.length).toBeGreaterThan(3);
+		for (let n = 1; n < left.length; n++) expect(left[n]!).toBeLessThan(left[n - 1]!);
+		expect(turns.mock.calls.length).toBeGreaterThanOrEqual(left.length);
+		expect(textEntriesOf(root).get(source)).toBeUndefined();
+	});
+
+	describe.each([
+		['before a turn', 0],
+		['after its turns', 2]
+	])('%s', (_when, turns) => {
+		const readied = async (engine: any): Promise<{ readonly root: any; readonly source: number; readonly fresh: any }> => {
+			const { root, source } = printed(engine);
+			for (let n = 0; n < turns; n++) await turn();
+			return { root, source, fresh: engine.parse(RENAMED) };
+		};
+
+		it.each<[string, (root: any, engine: any) => unknown]>([
+			['an $update of an item', (root) => rename(root, 7, 'again')],
+			['an $update of its list', (root) => root.$update((draft: any) => void draft.statements.reverse())],
+			['an $update through a statement', (root) => fn(root, 9).body().statements()[0].$update((draft: any) => void draft.$trivia.with({ trailing: [] }))]
+		])('takes %s as a read of the print does', async (_edit, edit) => {
+			using engine = await opened();
+			const { root, source, fresh } = await readied(engine);
+			for (const tree of [root, fresh]) edit(tree, engine);
+			expect(textEntriesOf(root).has(source)).toBe(false);
+			expect(String(root)).toBe(String(fresh));
+		});
+
+		it.each<[string, (root: any, engine: any) => any]>([
+			['a $withEdits of the tree', (root) => root.$withEdits((draft: any) => void (draft.statements[5].name = 'copied'))],
+			['a $with of the tree', (root) => root.$with.statements(...root.statements().slice(1, 5))],
+			['a $withEdits of an item', (root) => fn(root, 3).$withEdits((draft: any) => void draft.body.statements.pop())],
+			['a new tree that takes the changed item', (root, engine) => engine.build.sourceFile({ statements: [fn(root, 3)] })],
+			['an edit of another tree that takes the changed item', (root, engine) => { const other = engine.parse('fn z() {}\n'); other.$update((draft: any) => void draft.statements.push(fn(root, 3))); return other; }]
+		])('gives %s what a read of the print does', async (_copy, copy) => {
+			using engine = await opened();
+			const { root, fresh } = await readied(engine);
+			const [mine, theirs] = [copy(root, engine), copy(fresh, engine)];
+			expect(String(mine)).toBe(String(theirs));
+			expect([String(root), textsOf(root)]).toEqual([RENAMED, textsOf(fresh)]);
+		});
+
+		it('prints with options, and each item by itself, as a read of the print does', async () => {
+			using engine = await opened();
+			const { root, fresh } = await readied(engine);
+			const options = [{ layout: { newline: '\r\n' } }, { layout: { indent: '  ' } }, { listStyles: { parameters: { trailing: true } } }];
+			const all = (tree: any): string[] => [tree, ...tree.statements()].flatMap((node: any) => [String(node), ...options.map((option) => { try { return String(engine.render(node, option)); } catch (error) { return String(error); } })]);
+			expect(all(root)).toEqual(all(fresh));
+		});
+
+		it('leaves nothing behind once the tree is released', async () => {
+			using engine = await opened();
+			const { root } = printed(engine);
+			for (let n = 0; n < turns; n++) await turn();
+			const { arena } = arenaRefOf(root)!;
+			engine.release(root);
+			for (let n = 0; n < 3; n++) await turn();
+			expect(arena.census()).toEqual(EMPTY);
+			expect(engine.diagnostics.arenaMemory().live).toBe(0);
+		});
+	});
+
+	it.each([
+		['before an item', 'fn f() {}\n@\nfn g() { a; }\n\nfn k() {}\n', (root: any) => fn(root, 1), '@\nfn g() { a; }'],
+		['inside an item', 'fn f() {}\nfn g() { a; @ b; }\n\nfn k() {}\n', (root: any) => fn(root, 1).body(), '{ a; @ b; }'],
+		['before the first item of its list', 'fn f() {}\nfn g() { @ a; b; }\n\nfn k() {}\n', (root: any) => fn(root, 1).body(), '{ @ a; b; }']
+	])('moves an item at once with an `ERROR` %s, which prints beside a node of its own text alone', async (_where, source, part, spelled) => {
+		using engine = await opened();
+		const root = engine.parse(source);
+		const old = entryOf(root)!;
+		rename(root, 0, 'h');
+		String(root);
+		const statements = (): string[] => [...part(root).statements?.() ?? []].map(String);
+		const parts = statements();
+		for (let n = 0; n < 200 && textEntriesOf(root).has(old); n++) {
+			expect([String(part(root)), statements()], `after ${n} cells`).toEqual([spelled, parts]);
+			native.arenaDrain(arenaRefOf(root)!.arena.owner, 1);
+		}
+		expect(textEntriesOf(root).has(old)).toBe(false);
+		expect([String(part(root)), statements()]).toEqual([spelled, parts]);
+	});
+
+	it('moves with a tree placed in a new holder before it did', async () => {
+		using engine = await opened();
+		const { build } = engine;
+		const block = (): any => engine.parse('fn f() {\n    a( ) ;\n    b  + 1;\n    c;\n}\n').statements()[0].body();
+		const made = block().$withEdits((draft: any) => void draft.statements.pop());
+		expect(String(made)).toBe('{\n    a( ) ;\n    b  + 1;\n}');
+		const holder = build.functionItem({ name: 'g', parameters: [], body: made });
+		expect(String(holder)).toBe('fn g() {\n    a( ) ;\n    b  + 1;\n}');
+		holder.$update((draft: any) => void draft.body.statements.shift());
+		expect(String(holder)).toBe('fn g() {\n    b  + 1;\n}');
+	});
+
+	it.each<[string, (draft: any, build: any) => void]>([
+		['a statement', (draft, build) => void (draft.body.statements = [build.expressionStatement(build.block({ statements: [draft.body.statements[0]] }))])],
+		['a name', (draft, build) => void (draft.body = build.block({ statements: [build.expressionStatement(draft.name)] }))]
+	])('lets go of the old text where a built node holds %s of it', async (_part, edit) => {
+		using engine = await opened();
+		const root = engine.parse('fn f() {\n    a( ) ;\n    c;\n}\n\nfn g() {}\n');
+		const source = entryOf(root)!;
+		fn(root, 0).$update(edit);
+		const text = String(root);
+		expect(standsAsRead(root)).toBe(true);
+		await turn();
+		await turn();
+		expect(textEntriesOf(root).has(source)).toBe(false);
+		expect(String(root)).toBe(text);
+		const fresh = engine.parse(text);
+		for (const tree of [root, fresh]) fn(tree, 0).$update((draft: any, build: any) => void draft.body.statements.push(build.expressionStatement(build.identifier('z'))));
+		expect(String(root)).toBe(String(fresh));
+	});
+
+	it('moves for a copy only the part that is copied', async () => {
+		using engine = await opened();
+		const { root, source } = printed(engine);
+		const on = (node: any): number => textEntriesOf(node).get(source) ?? 0;
+		for (const at of [5, 3]) {
+			const [left, own] = [on(root), on(fn(root, at))];
+			expect(own).toBeGreaterThan(0);
+			expect(String(fn(root, at).$with.name(engine.build.identifier('copied')))).toBe(nth(at).trimEnd().replace(at === 3 ? 'f3' : 'f5', 'copied'));
+			expect([on(root), on(fn(root, at))]).toEqual([left - own, 0]);
+		}
+	});
+
+	it('holds no more texts however many edits and prints one turn makes', async () => {
+		using engine = await opened();
+		const { root } = printed(engine);
+		const most = textEntriesOf(root).size;
+		for (let n = 0; n < 20; n++) {
+			rename(root, n % COUNT, `r${n}`);
+			String(root);
+			expect(textEntriesOf(root).size, `after print ${n}`).toBeLessThanOrEqual(most);
+		}
+		await turn();
+		await turn();
+		expect(textEntriesOf(root).size).toBe(most - 1);
+	});
+});
+
+describe('a publication that fails', () => {
+	const state = (root: any): unknown => {
+		const { arena } = arenaRefOf(root)!;
+		arena.writeReplacements();
+		return { stands: standsAsRead(root), entries: [...textEntriesOf(root)], census: arena.census() };
+	};
+
+	it('before native code moves anything leaves the tree as it was, and the next print is published', async () => {
+		const moves = vi.spyOn(native, 'arenaMoveToOutput');
+		using engine = await opened();
+		const root = engine.parse(SOURCE);
+		rename(root, 3, 'renamed');
+		const before = state(root);
+		moves.mockImplementationOnce(() => {
+			throw new Error('no moves');
+		});
+		expect(() => String(root)).toThrow('no moves');
+		expect(state(root)).toEqual(before);
+		expect([String(root), standsAsRead(root)]).toEqual([RENAMED, true]);
+	});
+
+	it.each([1, 2, 3])('as JavaScript makes its new record %i leaves the tree as it was, and the next print is published', async (last) => {
+		using engine = await opened();
+		const root = engine.parse(SOURCE);
+		rename(root, 3, 'renamed');
+		fn(root, 4).body().$update((draft: any) => void draft.$trivia.with({ leading: [engine.build.blockComment(engine.build.blockCommentRegular(' n '))] }));
+		const before = state(root);
+		const push = Arena.prototype.push;
+		let calls = 0;
+		const pushes = vi.spyOn(Arena.prototype, 'push').mockImplementation(function (this: Arena, ...args) {
+			if (++calls === last) throw new Error('no room');
+			return push.apply(this, args);
+		});
+		expect(() => String(root)).toThrow('no room');
+		pushes.mockRestore();
+		expect(state(root)).toEqual(before);
+		expect(standsAsRead(root)).toBe(false);
+		String(root);
+		expect(standsAsRead(root)).toBe(true);
+	});
+
+	it.each<[string, (root: any) => unknown]>([
+		['an $update', (root) => rename(root, 7, 'again')],
+		['a $withEdits', (root) => root.$withEdits((draft: any) => void (draft.statements[7].name = 'again'))],
+		['a $with', (root) => root.$with.statements(...root.statements().slice(1))]
+	])('to finish its moves refuses %s that waits for them, and leaves the tree', async (_edit, edit) => {
+		const finish = vi.spyOn(native, 'arenaFinishMoves');
+		using engine = await opened();
+		const { root } = printed(engine);
+		const before = state(root);
+		finish.mockImplementationOnce(() => { throw new Error('not moved'); });
+		expect(() => edit(root)).toThrow('not moved');
+		expect(state(root)).toEqual(before);
+		expect(String(root)).toBe(RENAMED);
+		const made = edit(root);
+		expect(String(made ?? root)).toContain(made === undefined ? 'fn again(' : 'fn renamed(');
+	});
+});
+
+describe('a print to a file', () => {
+	it('is published once it was written', async () => {
+		using engine = await opened();
+		const root = engine.parse(SOURCE);
+		const source = entryOf(root)!;
+		rename(root, 3, 'renamed');
+		const path = join(directory, 'written.rs');
+		await engine.write(path, root);
+		expect(readFileSync(path, 'utf8')).toBe(RENAMED);
+		expect([standsAsRead(root), entryOf(root) === source]).toEqual([true, false]);
+		await turn();
+		await turn();
+		expect(textEntriesOf(root).has(source)).toBe(false);
+		rename(root, 5, 'again');
+		expect(String(root)).toBe(RENAMED.replace('fn f5(', 'fn again('));
+	});
+
+	it('is not published when the write fails', async () => {
+		using engine = await opened();
+		const root = engine.parse(SOURCE);
+		rename(root, 3, 'renamed');
+		const { arena } = arenaRefOf(root)!;
+		arena.writeReplacements();
+		const before = arena.census();
+		await expect((async () => engine.write(join(directory, 'none', 'a.rs'), root))()).rejects.toThrow(/none/);
+		expect([standsAsRead(root), arena.census()]).toEqual([false, before]);
+		expect(String(root)).toBe(RENAMED);
+	});
+});

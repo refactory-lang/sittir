@@ -1586,7 +1586,7 @@ Names the function each crossing of releases hands the chunks it freed to. The b
 
 ### `packages/common/src/engine.ts::NativeEngineLike::drainLater`
 
-Asks for one cleanup turn of the event loop, after the call that asked has left the engine: the turn enters the engine once (`NativeModuleLike.arenaDrain`) and gives up freed chunk memory no chunk took, under one budget a turn. A turn names the freed chunks the arena was not told of, which it sweeps, and carries back how many it was told of, which lets native code reuse their memory. A turn that leaves work asks for the next. A turn the engine refuses, such as one in which a buffer would not detach, asks for the next too, eight times in a row at most, so what failed is tried again with no further call; past that it waits for the next freed chunk, the next call that settles the engine, or disposal. One turn waits at a time, it does not keep the process alive, and it holds the engine's handle weakly, so a collected or disposed engine has none. Absent when the addon has no `arenaDrain` and where the runtime has no `setImmediate`.
+Asks for one cleanup turn of the event loop, after the call that asked has left the engine: the turn enters the engine once (`NativeModuleLike.arenaDrain`), moves on the subtrees that published trees left unchanged (`Arena.publish`), each tree in turn, and gives up freed chunk memory no chunk took, under one budget a turn. A turn names the freed chunks the arena was not told of, which it sweeps, and carries back how many it was told of, which lets native code reuse their memory. A turn that leaves work asks for the next. A turn the engine refuses, such as one in which a buffer would not detach, asks for the next too, eight times in a row at most, so what failed is tried again with no further call; past that it waits for the next freed chunk, the next call that settles the engine, or disposal. One turn waits at a time, it does not keep the process alive, and it holds the engine's handle weakly, so a collected or disposed engine has none. Absent when the addon has no `arenaDrain` and where the runtime has no `setImmediate`.
 
 ### `packages/common/src/engine.ts::NativeEngineLike::readEntryText`
 
@@ -1909,7 +1909,7 @@ Names the arena's sweep as the function the engine hands each chunk a crossing o
 
 ### `packages/common/src/built-arena.ts::ArenaRecords::drainLater`
 
-Asks the engine for a cleanup turn (`NativeEngineLike.drainLater`). The arena's sweep calls it whenever a crossing freed a chunk, since that chunk's memory may wait for a chunk of its length that never comes.
+Asks the engine for a cleanup turn (`NativeEngineLike.drainLater`). The arena's sweep calls it whenever a crossing freed a chunk, since that chunk's memory may wait for a chunk of its length that never comes, and so does each print that was published.
 
 ### `packages/common/src/built-arena.ts::Arena::refuseOtherLanguage`
 
@@ -4610,13 +4610,25 @@ A copy of `length` words from word `at`, which a later write to the chunk does n
 
 ### `packages/common/src/built-arena.ts::publication`
 
-Whether a print publishes (`Arena.publish`). Off: publication is not complete, and only its own tests turn it on. Two cases are known to behave otherwise with it on: a changed record that holds an `ERROR` entry on a side loses that entry when it is copied after the print, and an `$update` of a list of a published root takes a new run where it kept the old one.
+Whether a print publishes (`Arena.publish`, `Arena.publishToFile`), and whether an `$update` writes over a record of a parsed tree that stands as its read left it and has one holder; off, an edit gives such a record a copy. The two go together: writing over it is allowed only with publication. Off by default; its own tests turn it on.
 
 ### `packages/common/src/built-arena.ts::Arena::publish`
 
-Prints the root `node` through the native call that also keeps the output as a text of the pool, and moves the tree onto that text, so that it no longer needs the text it was read from: the text printed, or `undefined` where nothing is published and the caller prints as before. That is so while `publication` is off, during an edit, for a node that is not the root of its tree, and for a root no edit changed.
+Prints the root `node` through the native call that also keeps the output as a text of the pool, and has the tree stand in that text, so that it no longer needs the text it was read from: the text printed, or `undefined` where nothing is published and the caller prints as before. That is so while `publication` is off, during an edit, for a node that is not the root of its tree, for a root no edit changed, and for a file that holds a comment of its own, whose output holds more than the file's own bytes.
 
-What moves is all or nothing. Each changed record becomes a record that stands as a read left it, over its own bytes in the output; a built record one of them holds keeps its bytes there as the text it keeps, so its holder finds it and it is still written from its slots; each subtree no edit touched moves by the displacement of the copy that holds it; a leaf written anew gets a slice of the output. The tree stays as it is when the print cannot say where one of these stands: a changed record written through its holder's slice whose first or last byte was replaced, a leaf with a text of its own that the print did not write as a value, a record written twice.
+A publication is all or nothing. What it needs is made first: the new side record of each changed record and of each built one a changed one holds, then, in the native call, the TextRefs of the leaves written anew. A failure up to there gives back what was made and leaves the tree as it was. After it only words are written. Each changed record then stands as a read left it, over its own bytes in the output; a built record one of them holds keeps its bytes there as the text it keeps, so its holder finds it and it is still written from its slots.
+
+The subtrees no edit touched are not moved here but in later turns of the engine's cleanup (`drainLater`), each by the displacement of the copy that holds it. Until then they read the same bytes where they were. Whatever builds from the tree's records finishes those moves first (`finishMoves`).
+
+The tree stays as it is when the print can't say where one of its parts stands: a changed record written through its holder's slice whose first or last byte was replaced, a leaf with a text of its own that the print did not write as a value, a record written twice, or a subtree whose lines the print indented anew.
+
+### `packages/common/src/built-arena.ts::Arena::publishToFile`
+
+`publish` for a print written to the file at `path`: whether it wrote, or `undefined` where nothing is published and the caller writes the file as before. The tree is published only once the write succeeded. `create` refuses a file at that path.
+
+### `packages/common/src/built-arena.ts::Arena::finishMoves`
+
+Finishes the moves that `node` waits for since the print of its tree was published: those of what it holds and of the unchanged subtree it lies in. The rest of the tree goes on waiting. Called before a copy of `node` and a print of it with options of its own; an edit of a tree and its placement in a holder finish those of the whole tree. Each of them finds a part by the bytes its holder names, so without this what they give would depend on whether the event loop had turned. A failure is thrown before the caller changes anything, and the moves left wait for the next call or turn. Costs a look-up when no tree waits.
 
 ### `packages/common/src/built-arena.ts::ArenaRecords::publish`
 
@@ -4626,13 +4638,37 @@ Bound to `NativeEngineLike.arenaPublish`. `undefined` on an addon without it, an
 
 Bound to `NativeEngineLike.arenaMoveToOutput`.
 
+### `packages/common/src/built-arena.ts::ArenaRecords::publishToFile`
+
+Bound to `NativeEngineLike.arenaPublishToFile`. `undefined` on an addon without it, and then a print to a file publishes nothing.
+
+### `packages/common/src/built-arena.ts::ArenaRecords::finishMoves`
+
+Bound to `NativeEngineLike.arenaFinishMoves`.
+
+### `packages/common/src/built-arena.ts::Published`
+
+What a native call that publishes answers: what it made, the text or whether the file was written, then `words` and `slots`, as `NativeEngineLike.arenaPublish` describes them.
+
+### `packages/common/src/built-arena.ts::Unchanged`
+
+What a published tree is to move onto its output, by address. `records` and `leaves` are the subtrees and the TextRefs of the leaves its changed records hold, `beside` the records their sides hold. The print must have copied each of these in one piece, or nothing is published. `builtRecords` and `builtLeaves` are what its built records hold of other texts; one of them that the print did not copy in one piece gets a text of its own, since nothing asks for its place in its holder's text. Only `records` and `builtRecords` move later.
+
 ### `packages/common/src/engine.ts::NativeEngineLike::arenaPublish`
 
 `arenaRender` for a record of the engine's own arena under the engine's options, which also keeps the output as a text of the pool: `[text, words, slots]`. `words` is empty when nothing is kept, as for a print with a width set or one that wrote a line break inside a token it copied from no source. Else it holds the output's entry, of which one hold is the caller's to give back, how many records follow and the output's length in bytes; then three words for each record the print wrote through a frame of its own (its address, and where its own bytes start and end); then five for each value of a changed holder written anew (the holder's address, its slot as an index into `slots`, its item, and where its bytes start and end).
 
+### `packages/common/src/engine.ts::NativeEngineLike::arenaPublishToFile`
+
+`arenaPublish` for an output written to the file at `path`: whether it wrote, in place of the text. The output is kept once the write succeeded.
+
 ### `packages/common/src/engine.ts::NativeEngineLike::arenaMoveToOutput`
 
-Moves onto the output `to`, the one the last `arenaPublish` kept: the subtrees that `records` root and the leaves of the TextRefs of `leaves`, each by the displacement of the copy that holds its bytes; and gives each leaf of `written`, three words for the address of the cell that names it and where its bytes start and end, a TextRef of those bytes. False when one of these has no certain place: then nothing changed. Either way native code lets go of what the print copied.
+Has the tree whose root is at `owner` stand in the output `to`, the one the last `arenaPublish` kept: `records`, `leaves`, `beside`, `builtRecords` and `builtLeaves` as `Unchanged` describes them, each moving by the displacement of the copy that holds its bytes; and `written`, four words for each leaf the print wrote anew (the address of the record or the run its cell is in, how many words past that address the cell is, and where its bytes start and end), whose cell gets a TextRef of those bytes. The subtrees of `records` and `builtRecords` wait for `arenaDrain` or `arenaFinishMoves`; the rest moves now. False, or a refusal, leaves everything as it was. Either way native code lets go of what the print copied.
+
+### `packages/common/src/engine.ts::NativeEngineLike::arenaFinishMoves`
+
+Finishes the moves the tree whose root is at `owner` waits for since `arenaMoveToOutput`, or with `part`, the address of a record of the tree, those of what lies in that record and of the subtree it lies in. Answers whether the tree waits for none any more. The release of the tree drops them.
 
 ### `packages/common/src/record-cell.ts::BuiltSide::at`
 
@@ -4640,4 +4676,4 @@ The bytes of a record that stands as a read left it: a span with neither a table
 
 ### `packages/common/src/built-arena.ts::Publication`
 
-What a publication changes, found before any word is written (`Arena.publish`): `sides`, each changed record with its bytes in the output, and each built record one of them holds, in a slot or as a comment, with the built comments beside that one (`kept`); `records`, the roots of the subtrees no edit touched; `leaves`, the TextRefs of unchanged leaves of changed records; `written`, four words for each leaf written anew: the record or the run its cell is in, how many words past that one's first the cell is, and where its bytes start and end.
+What a publication changes, found before any word is written (`Arena.publish`): `sides`, each changed record with its bytes in the output, and each built record one of them holds, in a slot or as a comment, with the built comments beside that one (`kept`), and the flanks its side is to hold; `unchanged`, what no edit touched (`Unchanged`); `written`, four words for each leaf written anew: the record or the run its cell is in, how many words past that one's first the cell is, and where its bytes start and end.

@@ -21,7 +21,7 @@ import { mintTreeToken, registerTree, treeStandsAsRead, type TreeToken } from '.
 import type { DescendantBatch, TreeQuery } from './query.ts';
 import { ParseErrors } from './parse-errors.ts';
 import { cellFormatOf, type CellFormat } from './record-cell.ts';
-import { grantBuilderBytes, type ArenaChunk, type ArenaRecords, type ParsedChunk, type ParsedRecords, type WritableWords } from './built-arena.ts';
+import { grantBuilderBytes, type ArenaChunk, type ArenaRecords, type Published, type ParsedChunk, type ParsedRecords, type WritableWords } from './built-arena.ts';
 import { mapTriviaEntries, type TriviaSides } from './trivia.ts';
 import { arenaRefOf, handleArenaOf, refuseReleasedLeaf } from './built-ref.ts';
 import type { LeafHandle } from './handle.ts';
@@ -245,8 +245,10 @@ export interface NativeEngineLike<TNode = unknown> {
 	arenaMemory?(builders: Float64Array): { chunks: number; counts: number; live: number };
 	/** Refuses, by name, a runtime that does not allow external array buffers. Present when the addon carries the record codec. */
 	externalBuffers?(): void;
-	arenaPublish?(address: number, leading: boolean, trailing: boolean): [text: string, words: number[], slots: string[]];
-	arenaMoveToOutput?(to: number, records: number[], leaves: number[], written: number[]): boolean;
+	arenaPublish?(address: number, leading: boolean, trailing: boolean): Published<string>;
+	arenaPublishToFile?(address: number, leading: boolean, trailing: boolean, path: string, create: boolean): Published<boolean>;
+	arenaMoveToOutput?(owner: number, to: number, records: number[], leaves: number[], beside: number[], builtRecords: number[], builtLeaves: number[], written: number[]): boolean;
+	arenaFinishMoves?(owner: number, part?: number): boolean;
 	/** Renders the record at `address` of the arena `owner` holds, a built one or, with `read`, the read its route starts at, one that read left. Present when the addon carries the record codec. */
 	arenaRender?(owner: object, address: number, leading: boolean, trailing: boolean, options: object | undefined, read: ReadIdentity | undefined): string;
 	renderBuiltLeaf?(
@@ -355,7 +357,9 @@ const ENGINE_FUNCTIONS = [
 	'renderToFile',
 	'arenaRender',
 	'arenaPublish',
+	'arenaPublishToFile',
 	'arenaMoveToOutput',
+	'arenaFinishMoves',
 	'arenaRenderToFile',
 	'renderBuiltLeaf',
 	'renderBuiltLeafToFile',
@@ -406,11 +410,11 @@ export type NativeModuleLike<TNode = unknown> = {
 	readonly arenaTextRefs?: (handle: EngineHandle, least: number, told?: number) => ReturnType<NonNullable<NativeEngineLike<TNode>['arenaTextRefs']>>;
 	/** The chunk of the built arena's strings that builders append text to, with at least `least` bytes of room, writable over its native memory, its number, and its meta, its cell count then the bytes written. Lent to the engine's arena alone, whose writes are the only ones. Present when the addon carries the record codec. */
 	readonly arenaBytes?: (handle: EngineHandle, least: number, told?: number) => Omit<ArenaChunk<Uint8Array>, 'sealed'>;
-	/** One turn of the engine's cleanup: gives up the memory of freed chunks no chunk took since, at most `budget` buffers. `told` is as `arenaRelease` takes it. Answers whether another turn has work, and the freed chunks not told of yet. */
+	/** One turn of the engine's cleanup: moves on what published trees left unchanged, visiting at most `budget` of its cells, and with what is left of it gives up the memory of freed chunks no chunk took since, a buffer counting as 256 cells. `told` is as `arenaRelease` takes it. Answers whether another turn has work, and the freed chunks not told of yet. */
 	readonly arenaDrain?: (handle: EngineHandle, budget: number, told?: number) => { more: boolean; freed: number[] };
 };
 
-const DRAIN_BUDGET = 64;
+const DRAIN_BUDGET = 16_384;
 const DRAIN_RETRIES = 8;
 
 interface DrainState {
@@ -843,20 +847,26 @@ export function createNativeEngine<
 					throw new Error(ARENA_FEATURE_REFUSED);
 				const at = built.at;
 				if (at !== undefined) {
+					const ours = built.arena.owner === engine.handle;
 					const live = (): number => {
 						const record = built.arena.liveAt(node as object);
+						if (perCall !== undefined || !ours) built.arena.finishMoves(node as object);
 						built.arena.writeReplacements();
 						return record;
 					};
-					const text = (): string => {
-						const record = live();
-						const read = built.arena.readOfView(node as object);
-						const published = perCall === undefined && read === undefined && built.arena.owner === engine.handle ? built.arena.publish(node as object, changed.leading, changed.trailing) : undefined;
-						return published ?? arenaRender.call(engine, built.arena.owner, record, changed.leading, changed.trailing, perCall, read);
-					};
+					const read = (): ReturnType<typeof built.arena.readOfView> => built.arena.readOfView(node as object);
+					const publishes = (): boolean => perCall === undefined && ours && read() === undefined;
 					return createRenderHandle(
-						text,
-						(path, create) => arenaRenderToFile.call(engine, built.arena.owner, live(), changed.leading, changed.trailing, path, create, perCall, built.arena.readOfView(node as object)),
+						() => {
+							const record = live();
+							const published = publishes() ? built.arena.publish(node as object, changed.leading, changed.trailing) : undefined;
+							return published ?? arenaRender.call(engine, built.arena.owner, record, changed.leading, changed.trailing, perCall, read());
+						},
+						(path, create) => {
+							const record = live();
+							const published = publishes() ? built.arena.publishToFile(node as object, changed.leading, changed.trailing, path, create) : undefined;
+							return published ?? arenaRenderToFile.call(engine, built.arena.owner, record, changed.leading, changed.trailing, path, create, perCall, read());
+						},
 						writeText
 					);
 				}
@@ -971,7 +981,7 @@ export function nativeArenaRecords(native: object): ArenaRecords | undefined {
 }
 
 function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: KindView): ArenaRecords {
-	const { arenaPublish, arenaMoveToOutput } = engine;
+	const { arenaPublish, arenaPublishToFile, arenaMoveToOutput, arenaFinishMoves } = engine;
 	const { arenaWords, arenaTextRefs, arenaCopy, arenaCopiedChanged, arenaStanding, holdSaturated, arenaRelease, crossReleases, crossKeepingFailure, onFreed, drainLater: drain, parseRecords, readWords, readEntryText, arenaDescendants, arenaPlanHolds, arenaSnapshotLayouts, arenaSlotLayouts, arenaSlotSeparator } = engine;
 	const arenaBytes = builderBytes.get(engine);
 	const reserve = releaseRoom.get(engine);
@@ -1014,7 +1024,9 @@ function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: Kin
 			copy: (batch) => arenaCopy.call(engine, batch),
 			copiedChanged: () => arenaCopiedChanged.call(engine),
 			publish: arenaPublish && ((at, leading, trailing) => arenaPublish.call(engine, at, leading, trailing)),
-			moveToOutput: arenaMoveToOutput && ((to, records, leaves, written) => arenaMoveToOutput.call(engine, to, records, leaves, written)),
+			publishToFile: arenaPublishToFile && ((at, leading, trailing, path, create) => arenaPublishToFile.call(engine, at, leading, trailing, path, create)),
+			moveToOutput: arenaMoveToOutput && ((owner, to, { records, leaves, beside, builtRecords, builtLeaves }, written) => arenaMoveToOutput.call(engine, owner, to, records, leaves, beside, builtRecords, builtLeaves, written)),
+			finishMoves: arenaFinishMoves && ((owner, part) => arenaFinishMoves.call(engine, owner, part)),
 			standing: (at, values) => arenaStanding.call(engine, at, values),
 			bump: (at) => holdSaturated.call(engine, at),
 			release: (at, held) => arenaRelease.call(engine, at, held),

@@ -67,6 +67,7 @@ pub use hydrate::{hydrate_error, hydrate_whole, hydrate_wrapped, parsed_side, sp
 pub use memory::{BufferId, Calls, CallsAt, ChunkMem, ChunkUnit, Mem, MemAt, Pinned, SpareMem};
 pub use parsed::{aligned_kids, runs_agree, AlignedKids, BackerParity, RecordGrammar};
 pub use prep::{own_seat, prepare_root, seat_through, view_kind_in, CellAt, LayoutAt, PrepareRecord, RecordAt, RecordPrep, SettingAt, SettingOf, SlotAt};
+pub use publish::Unchanged;
 pub use prepared::{PrepPlace, Prepared, PreparedNode, PreparedSlot};
 pub use view::{built_leaf_place, checked_record, held_changed, leaf_place, opaque_text, place_of, record_of, source_root, ParsedNode, RecordCtx, RecordItems, RecordLayout, RecordSlot, RecordView, VerbatimRecord};
 pub use write::{LayoutField, Link, Linked, RecordSink, WriteCell, captured_cell, coordinate_cell, leaf_cell, opaque_token, write_list, write_record, write_slot};
@@ -615,6 +616,9 @@ pub struct ArenaChunks {
     /// The output the last print that was kept left (`keep_output`), and
     /// what that print copied into it.
     placed: Option<(Address, crate::spacing::Placed)>,
+    /// What published trees have still to move onto their output
+    /// (`move_on`), each tree at most once.
+    moves: std::collections::VecDeque<publish::Moves>,
 }
 
 /// The spare memory of an arena, by what it holds.
@@ -630,7 +634,7 @@ impl ArenaChunks {
     pub fn new(shape: ShapeOf) -> Self {
         Self { chunks: vec![None], shape, released: false, open: [None; 3], free: std::collections::VecDeque::new(), untold: std::collections::VecDeque::new(), told: 0, deferring: false, replaced: None,
             #[cfg(test)]
-            freed_read: 0, overflow: HashMap::default(), sources: None, reads: None, text_refs: None, pool: hashbrown::HashTable::new(), facts: HashMap::default(), pool_hasher: std::hash::RandomState::new(), bytes: 0, javascript_opens_builder_chunks: false, allocations: vec![AllocationIdentity(0)], next_allocation: 1, copying: copy::Copying::default(), spare: Spares::default(), calls: Box::default(), placed: None }
+            freed_read: 0, overflow: HashMap::default(), sources: None, reads: None, text_refs: None, pool: hashbrown::HashTable::new(), facts: HashMap::default(), pool_hasher: std::hash::RandomState::new(), bytes: 0, javascript_opens_builder_chunks: false, allocations: vec![AllocationIdentity(0)], next_allocation: 1, copying: copy::Copying::default(), spare: Spares::default(), calls: Box::default(), placed: None, moves: std::collections::VecDeque::new() }
     }
 
     /// A new shared words chunk of `len` words, zeroed, which builders
@@ -1263,6 +1267,7 @@ impl ArenaChunks {
         self.overflow.clear();
         self.facts.clear();
         self.spare = Spares::default();
+        self.moves.clear();
         self.untold.clear();
         std::mem::take(&mut self.bytes)
     }

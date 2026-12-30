@@ -44,6 +44,20 @@ describe('a tree whose print was published', () => {
 		expect(String(root)).toBe('fn f() {\n    // note\n    w;\n    y;\n}\n');
 	});
 
+	it('is published again once a comment was written inside a built node it holds', async () => {
+		using engine = await opened('rust');
+		const { build } = engine;
+		const root = engine.parse('fn f() { x }\nfn g() {}\n');
+		const fn = (): any => root.statements()[0];
+		fn().$update((draft: any) => void (draft.body = build.block({ statements: [] })));
+		expect(String(root)).toBe('fn f() {}\nfn g() {}\n');
+		fn()
+			.body()
+			.$update((draft: any) => void draft.$trivia.with({ inner: [build.blockComment(build.blockCommentRegular(' n '))] }));
+		expect(String(root)).toBe('fn f() {\n    /* n */\n}\nfn g() {}\n');
+		expect([root, fn()].map(standsAsRead)).toEqual([true, true]);
+	});
+
 	describe.each([
 		['leading', '/* c */ g()'],
 		['trailing', 'g() /* c */']

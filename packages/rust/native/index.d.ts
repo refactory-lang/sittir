@@ -165,14 +165,24 @@ export declare function arenaDescendants(engine: object, from: string, kinds: Ar
 
 /**
  * r" One turn of the engine's cleanup, which the binding runs
- * r" from the event loop once chunks were freed: the memory of
- * r" freed chunks no chunk took since is given up, at most
- * r" `budget` buffers, each detached and then left to its
- * r" finalizer. `told` is as `arenaRelease` takes it. Answers
+ * r" from the event loop once chunks were freed or a print was
+ * r" published: published trees move on (`arenaMoveToOutput`), and
+ * r" the memory of freed chunks no chunk took since is given up,
+ * r" each buffer detached and then left to its finalizer, within
+ * r" `budget` (`drain`). `told` is as `arenaRelease` takes it. Answers
  * r" `{ more, freed }`: whether another turn has work, and the
  * r" freed chunks JavaScript was not told of.
  */
 export declare function arenaDrain(engine: object, budget: number, told?: number | undefined | null): Drained
+
+/**
+ * r" Finishes the moves the tree whose root is at `owner` waits
+ * r" for since `arenaMoveToOutput`, or with `part`, the address
+ * r" of a record of it, those of what lies in that record and of
+ * r" the subtree it lies in, and answers whether the tree waits
+ * r" for none any more (`ArenaChunks::finish_moves`).
+ */
+export declare function arenaFinishMoves(engine: object, owner: number, part?: number): boolean
 
 /**
  * r" The bytes the built arena's chunks take, of them the bytes
@@ -184,17 +194,22 @@ export declare function arenaDrain(engine: object, budget: number, told?: number
 export declare function arenaMemory(engine: object, builders: Float64Array): { chunks: number; counts: number; live: number }
 
 /**
- * r" Moves onto the output at `to`, the one the last `arenaPublish`
- * r" kept, the subtrees the records of `records` root and the
- * r" leaves of the `TextRef`s of `leaves`, and gives each leaf
- * r" that print wrote anew a `TextRef` of its bytes there:
+ * r" Has the subtrees the records of `records` root and the leaves
+ * r" of the `TextRef`s of `leaves`, what changed records of the
+ * r" tree whose root is at `owner` hold, the records of `beside`,
+ * r" what their sides hold, and those of `builtRecords` and
+ * r" `builtLeaves`, what its built records hold, move onto the
+ * r" output at `to`, the one the last `arenaPublish` kept: the
+ * r" subtrees a part each turn of `arenaDrain` or all when
+ * r" `arenaFinishMoves` asks, the rest now. Gives each leaf that
+ * r" print wrote anew a `TextRef` of its bytes there:
  * r" `written` holds four words for each, the address of the record
  * r" or the run its cell is in, how many words past that address
  * r" the cell is, and where its bytes start and end. All or
  * r" none, which it answers (`ArenaChunks::move_to_output`); then
  * r" lets go of what that print copied.
  */
-export declare function arenaMoveToOutput(engine: object, to: number, records: number[], leaves: number[], written: number[]): boolean
+export declare function arenaMoveToOutput(engine: object, owner: number, to: number, records: number[], leaves: number[], beside: number[], builtRecords: number[], builtLeaves: number[], written: number[]): boolean
 
 /**
  * r" `planHolds` for nodes a read left records of in the built
@@ -224,6 +239,13 @@ export declare function arenaPlanHolds(engine: object, addresses: string, plan: 
  * r" bytes start and end. Refuses as `arenaRender`.
  */
 export declare function arenaPublish(engine: object, address: number, leading: boolean, trailing: boolean): [text: string, words: number[], slots: string[]]
+
+/**
+ * r" `arenaPublish` whose output is written to `path`
+ * r" (`save_rendered`) in place of its text, and kept once that
+ * r" succeeded: `[wrote, words, slots]`.
+ */
+export declare function arenaPublishToFile(engine: object, address: number, leading: boolean, trailing: boolean, path: string, create: boolean): [wrote: boolean, words: number[], slots: string[]]
 
 /**
  * r" Releases each entry `batch` names, as pairs of its address,

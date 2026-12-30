@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { cellFormatOf, wordOf } from '@sittir/common/engine';
 import { Delimiter } from '@sittir/common/utils';
@@ -55,6 +55,21 @@ function numbers(seed: number): (below: number) => number {
 }
 
 type Origin = 'built' | 'parsed';
+
+const publishesParsed = (origin: Origin): void => {
+	beforeAll(() => void (publication.on = origin === 'parsed'));
+	afterAll(() => void (publication.on = false));
+};
+
+const unpublished = (rs: any, root: any): string => {
+	const published = publication.on;
+	publication.on = false;
+	try {
+		return String(rs.render(root));
+	} finally {
+		publication.on = published;
+	}
+};
 
 function parsedFile(rs: any, make: (b: any) => any): any {
 	const built = make(rs.build);
@@ -153,6 +168,8 @@ const STEPS: readonly (readonly [title: string, edit: Callback, expected: (was: 
 ];
 
 describe.each(['built', 'parsed'] as const)('an $update of a list in arena storage, on a tree %s', (origin) => {
+	publishesParsed(origin);
+
 	it.each(STEPS)('that %s keeps the address of each item that stays, and its run while its length does', async (_, edit, expected) => {
 		using rs = await opened();
 		const { root, fns: start } = grown(rs, origin);
@@ -172,10 +189,7 @@ describe.each(['built', 'parsed'] as const)('an $update of a list in arena stora
 		expect(released(rs, root)).toEqual(EMPTY);
 	});
 
-	it('leaves the census of the same tree made afresh after every step of a random walk of edits', async ({ onTestFinished }) => {
-		const published = publication.on;
-		onTestFinished(() => void (publication.on = published));
-		publication.on = false;
+	it('leaves the census of the same tree made afresh after every step of a random walk of edits', async () => {
 		using rs = await opened();
 		using fresh = await opened();
 		const random = numbers(origin === 'built' ? 11 : 12);
@@ -223,7 +237,7 @@ describe.each(['built', 'parsed'] as const)('an $update of a list in arena stora
 				else addresses.set(fn.id, addressOf(items[n]));
 			}
 			const same = twin === undefined ? fileOf(fresh.build, fns) : twin.edit(edit);
-			expect(String(rs.render(root)), about).toBe(String(fresh.render(same)));
+			expect(unpublished(rs, root), about).toBe(unpublished(fresh, same));
 			expect(comparable(origin, root), about).toEqual(comparable(origin, same));
 			if (twin === undefined) fresh.release(same);
 		}
@@ -437,6 +451,8 @@ const wordsLeft = (node: object, before: readonly number[][]): readonly number[]
 };
 
 describe.each(['built', 'parsed'] as const)('an $update that moves a node in arena storage, on a tree %s', (origin) => {
+	publishesParsed(origin);
+
 	it.each(MOVES)('moves it %s', async (_, { edit, made: fresh, kept, copied = [] }) => {
 		using rs = await opened();
 		const { root } = grown(rs, origin, NESTED_SETUP);
@@ -556,6 +572,8 @@ describe.each(['built', 'parsed'] as const)('an $update that fails in arena stor
 const EXPIRED = 'this node was read before an edit changed its tree: read it again from its root';
 
 describe.each(['built', 'parsed'] as const)('the views an $update in arena storage ends, on a tree %s', (origin) => {
+	publishesParsed(origin);
+
 	it('ends each view taken before it, of a child, of what the child holds and of a query hit, though their records stay where they were', async () => {
 		using rs = await opened();
 		const root = origin === 'parsed' ? parsedFile(rs, LIST.read) : fileOf(rs.build, START);
@@ -859,6 +877,20 @@ describe.each(['object', 'arena'] as const)('an $update of a list that is its ow
 });
 
 describe('an $update in arena storage that writes over a record of a parsed tree', () => {
+	publishesParsed('parsed');
+
+	it.each([true, false])('writes there with publication on, and beside it with publication off (%s)', async (on) => {
+		onTestFinished(() => void (publication.on = true));
+		publication.on = on;
+		using rs = await opened();
+		const { root } = grown(rs, 'parsed');
+		const places = (): readonly number[] => root.statements().map(addressOf);
+		const before = places();
+		update(root, (draft) => void (draft.statements[4].name = 'q'));
+		expect(places().map((at, n) => at === before[n])).toEqual(before.map((_, n) => on || n !== 4));
+		expect(released(rs, root)).toEqual(EMPTY);
+	});
+
 	const commented = (rs: any, node: any): void => {
 		const note = rs.parse('/* n */').$trivia.inner()[0];
 		update(node, (draft) => void draft.$trivia.with({ leading: [note, ...draft.$trivia.leading()] }));
