@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { holds } from '../../codegen/src/bindings/plan-holds.ts';
+import { holds } from '@sittir/model/plan-holds';
 import { identityOf } from '../../common/tests/support/occurrences.ts';
 import { conditionReads, readRowsOf } from '../../common/tests/support/probed.ts';
 import { slotSubjects } from '../../common/tests/support/slot-subjects.ts';

@@ -2411,10 +2411,6 @@ What a grammar's generated guards and path modules import, at `@sittir/common/po
 
 The delimiter a list item is stamped with, as a one-item list, else none.
 
-### `packages/common/src/portable/slot-values.ts::anchoredValues`
-
-A slot's values as an anchored step reads them: the first, the last, every one after the first (`rest`), the one value when it holds exactly one (`only`, none otherwise), or all of them. A unit takes a place as a node does: the bare `/` of `def m(self, /)` is a second parameter, so `self` is not the only one. The portable read tests' `via` steps and the `child` step of `holds` both narrow by it, as the native child step does.
-
 ### `packages/common/src/blank-arm.ts::blankArmStored`
 
 Stores a value in a slot whose blank arm is `null`. A `null` becomes the `BLANK_KIND_ID` marker, so a stored slot value is never `null`.

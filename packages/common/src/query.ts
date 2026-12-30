@@ -23,13 +23,14 @@ import type {
 	TextRef,
 	NodeCoordinate
 } from '@sittir/types';
-import { inTreeEngine, treeEngineHandle, type ViewNode } from './engine-scope.ts';
+import { inTreeEngine, isLive, treeEngineHandle, type EngineHandle, type ViewNode } from './engine-scope.ts';
 import type { CellSite } from './record-cell.ts';
 import { isCoordinate, readNode, type ReadIdentity, type TreeHandle } from './read.ts';
 import type { Arena } from './built-arena.ts';
 import { dataOf, HANDLE, isLeafLiteral, isObjectNode, refuseEditedLink, refuseExpiredLink, rootChanges, type Held, type Link, type ObjectLink } from './handle.ts';
-import { childView, linked, linkOf, readChild } from './stored-slot.ts';
+import { childView, linked, linkOf, opaqueText, readChild } from './stored-slot.ts';
 import { treeOf } from './tree-token.ts';
+import { holds, planSubjects, type PlanItems } from '@sittir/model/plan-holds';
 import { handleArenaOf } from './built-ref.ts';
 import { coordinateAddress, hydrateWith, nodeAddressOf, type NodeAddress } from './utils.ts';
 import { linkUnder, routeReadOf } from './record-view.ts';
@@ -362,6 +363,7 @@ interface Entry {
 	readonly kind: number | undefined;
 	readonly address: NodeAddress | undefined;
 	readonly node: object | undefined;
+	readonly stored?: StoredNode | undefined;
 	readonly hydrate: () => unknown;
 }
 
@@ -524,7 +526,7 @@ function* storedEntries({ hooks, start }: Context, from: Held, depth: number | u
 			const data = dataOf((isCoordinate(held) ? readChild(held) : held) as object);
 			const route = link === null ? null : linked(link, key, item);
 			const view = (): unknown => childView(held, from[HANDLE], route, hooks.view);
-			batch.push({ kind: kindOf(data), address: undefined, node: undefined, hydrate: view });
+			batch.push({ kind: kindOf(data), address: undefined, node: undefined, stored: { data, route, handle: from[HANDLE], view }, hydrate: view });
 			if (depth === undefined || at < depth) pending.push(...storedChildren(hooks, data, route, at + 1).reverse());
 		}
 		if (batch.length < limit) continue;
@@ -554,6 +556,75 @@ function storedChildren(hooks: QueryHooks, data: object, link: ObjectLink | null
 		}
 	);
 	return children;
+}
+
+interface StoredNode {
+	readonly data: object;
+	readonly route: ObjectLink | null;
+	readonly handle: EngineHandle | undefined;
+	readonly view: () => unknown;
+}
+
+class StoredKeyword {
+	constructor(
+		readonly text: string,
+		readonly kind: number | undefined
+	) {}
+}
+
+function storedNodeOf(node: Held): StoredNode {
+	return { data: dataOf(node), route: linkOf(node), handle: node[HANDLE], view: () => node };
+}
+
+function printed(handle: EngineHandle | undefined, node: AnyUntypedNode | number): string {
+	const engine = handle?.current;
+	if (engine === undefined || !isLive(engine)) throw new Error('query: engine disposed; parse the source again with a live engine');
+	using output = engine.render(node);
+	return output.toString();
+}
+
+function storedItems({ querySlots, view }: QueryHooks, handle: EngineHandle | undefined): PlanItems<StoredNode> {
+	const words = new Map<number, string>();
+	const wordText = (kind: number): string => {
+		const known = words.get(kind);
+		if (known !== undefined) return known;
+		const text = printed(handle, kind);
+		words.set(kind, text);
+		return text;
+	};
+	const isStored = (item: unknown): item is StoredNode => typeof item === 'object' && item !== null && !(item instanceof StoredKeyword);
+	return {
+		isNode: isStored,
+		isChild: (item) => typeof item !== 'string',
+		itemsIn({ data, route }, { slots }) {
+			const kind = kindOf(data) ?? -1;
+			const row = querySlots[kind]?.find(([, number]) => number === slots[kind]);
+			if (row === undefined || opaqueText(data) !== undefined) return undefined;
+			const [, , keyword, key, keywordKind] = row;
+			const held = (data as Readonly<Record<string, unknown>>)[key];
+			if (keyword !== undefined) return Array.from({ length: Number(held ?? 0) }, () => new StoredKeyword(keyword, keywordKind));
+			const itemOf = (value: unknown, item: number): unknown => {
+				if (typeof value !== 'object' || value === null) return value;
+				const link = route === null ? null : linked(route, key, item);
+				return { data: dataOf(isCoordinate(value) ? (readChild(value) as object) : value), route: link, handle, view: () => childView(value, handle, link, view) } satisfies StoredNode;
+			};
+			if (Array.isArray(held)) return held.map(itemOf);
+			return held === undefined || held === null ? [] : [itemOf(held, -1)];
+		},
+		textOf(item) {
+			if (typeof item === 'string') return item;
+			if (typeof item === 'number') return wordText(item);
+			if (item instanceof StoredKeyword) return item.text;
+			if (!isStored(item)) return undefined;
+			const { $text } = item.data as { readonly $text?: unknown };
+			return typeof $text === 'string' ? $text : printed(handle, item.view() as AnyUntypedNode);
+		},
+		typeOf: (item) => (typeof item === 'number' ? [item] : item instanceof StoredKeyword ? (item.kind === undefined ? [] : [item.kind]) : isStored(item) ? [kindOf(item.data) ?? -1] : []),
+		delimiterOf(item) {
+			const stamped = isStored(item) ? (item.data as { readonly _delimiter?: unknown })._delimiter : undefined;
+			return typeof stamped === 'number' ? [stamped] : [];
+		}
+	};
 }
 
 function* batches(
@@ -793,20 +864,25 @@ function* sliceBatches(
 }
 
 function whereHolds(batch: readonly Entry[], planFor: PlanFor, context: Context): readonly Entry[] {
-	const native = nativeOf(context);
 	const groups: { readonly kind: number; readonly read: ReadIdentity | undefined; readonly entries: Entry[] }[] = [];
+	const kept = new Set<Entry>();
+	let items: PlanItems<StoredNode> | undefined;
 	for (const entry of batch) {
 		const { kind } = entry;
-		if (kind === undefined || entry.address === undefined)
-			refuse('query: where reads the slots of parsed nodes only');
-		const read = entry.node === undefined ? native.read : routeReadOf(entry.node);
+		const stored = entry.stored ?? (entry.address === undefined && entry.node !== undefined && isObjectNode(entry.node) ? storedNodeOf(entry.node) : undefined);
+		if (kind !== undefined && stored !== undefined) {
+			items ??= storedItems(context.hooks, stored.handle);
+			if (holds(planFor(kind), planSubjects([stored], items))) kept.add(entry);
+			continue;
+		}
+		if (kind === undefined || entry.address === undefined) refuse('query: where reads the slots of nodes only');
+		const read = entry.node === undefined ? nativeOf(context).read : routeReadOf(entry.node);
 		const known = groups.find((group) => group.kind === kind && group.read === read);
 		if (known === undefined) groups.push({ kind, read, entries: [entry] });
 		else known.entries.push(entry);
 	}
-	const kept = new Set<Entry>();
 	for (const { kind, read, entries } of groups) {
-		const holds = native.query.planHolds(
+		const holds = nativeOf(context).query.planHolds(
 			entries.map((entry) => entry.address!),
 			planFor(kind),
 			read
