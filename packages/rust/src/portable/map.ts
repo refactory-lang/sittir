@@ -550,9 +550,7 @@ export interface RustMap extends V.GrammarMap {
 						{
 							readonly body:
 								| V.Read<RustMap, 'statement.block'>
-								| V.Read<RustMap, 'statement.block.async'>
 								| V.Read<RustMap, 'statement.block.const'>
-								| V.Read<RustMap, 'statement.block.generator'>
 								| V.Read<RustMap, 'statement.block.try'>
 								| V.Read<RustMap, 'statement.block.unsafe'>
 								| V.Read<RustMap, 'statement.if'>
@@ -775,9 +773,7 @@ export interface RustMap extends V.GrammarMap {
 					{
 						readonly body:
 							| V.Read<RustMap, 'statement.block'>
-							| V.Read<RustMap, 'statement.block.async'>
 							| V.Read<RustMap, 'statement.block.const'>
-							| V.Read<RustMap, 'statement.block.generator'>
 							| V.Read<RustMap, 'statement.block.try'>
 							| V.Read<RustMap, 'statement.block.unsafe'>
 							| V.Read<RustMap, 'statement.if'>

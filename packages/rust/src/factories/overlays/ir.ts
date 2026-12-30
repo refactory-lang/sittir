@@ -285,10 +285,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.expressionStatement$terminated(F.buildExpressionStatement, $at('buildExpressionStatementTerminated'));
 	const expressionStatement$unsafeBlock: Overlay.Routes<Builders>['expressionStatement$unsafeBlock'] =
 		K.expressionStatement$unsafeBlock(F.buildExpressionStatement, $at('buildUnsafeBlock'));
-	const expressionStatement$asyncBlock: Overlay.Routes<Builders>['expressionStatement$asyncBlock'] =
-		K.expressionStatement$asyncBlock(F.buildExpressionStatement, $at('buildAsyncBlock'));
-	const expressionStatement$genBlock: Overlay.Routes<Builders>['expressionStatement$genBlock'] =
-		K.expressionStatement$genBlock(F.buildExpressionStatement, $at('buildGenBlock'));
 	const expressionStatement$tryBlock: Overlay.Routes<Builders>['expressionStatement$tryBlock'] =
 		K.expressionStatement$tryBlock(F.buildExpressionStatement, $at('buildTryBlock'));
 	const expressionStatement$block: Overlay.Routes<Builders>['expressionStatement$block'] = K.expressionStatement$block(
@@ -313,8 +309,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		Object.assign(delegate($at('buildExpressionStatement')), {
 			terminated: expressionStatement$terminated,
 			unsafeBlock: expressionStatement$unsafeBlock,
-			asyncBlock: expressionStatement$asyncBlock,
-			genBlock: expressionStatement$genBlock,
 			tryBlock: expressionStatement$tryBlock,
 			block: expressionStatement$block,
 			ifExpression: expressionStatement$ifExpression,
@@ -1373,8 +1367,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			parenthesized: $at('buildParenthesizedExpression'),
 			struct: $at('buildStructExpression'),
 			unsafeBlock: $at('buildUnsafeBlock'),
-			asyncBlock: $at('buildAsyncBlock'),
-			genBlock: $at('buildGenBlock'),
 			tryBlock: $at('buildTryBlock'),
 			block: $at('buildBlock'),
 			if: $at('buildIfExpression'),
@@ -1384,6 +1376,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			for: $at('buildForExpression'),
 			constBlock: $at('buildConstBlock'),
 			labeledBlock: $at('buildLabeledBlock'),
+			asyncBlock: $at('buildAsyncBlock'),
+			genBlock: $at('buildGenBlock'),
 			range: rangeExpression
 		} as const),
 		pattern: Object.freeze({ or: orPattern } as const),

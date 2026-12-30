@@ -44,7 +44,7 @@ const nodes: readonly Case[] = [
 	['a new name, for another one', 'typescript', 'await /* n */ x;\n', expression, 'expression', (_, build) => build.identifier('y'), 'await y'],
 	['a new string', 'typescript', "x = /* n */ 'a';\n", expression, 'right', (_, build) => build.stringSingle('b'), "x = 'b'"],
 	['a new number', 'typescript', 'x = /* n */ 1;\n', expression, 'right', (_, build) => build.number(2), 'x = 2'],
-	['a new closure, for one with a comment between its words', 'rust', 'fn m() { let a = async /* k */ move || x; }\n', letValue, 'value', (_, build) => build.closureExpression.expr({ async: true, move: true, parameters: build.closureParameters(), body: build.identifier('g') }), 'let a = async move | | g;'],
+	['a new closure, for one with a comment between its words', 'rust', 'fn m() { let a = async /* k */ move || x; }\n', letValue, 'value', (_, build) => build.closureExpression.expr({ async: true, move: true, parameters: build.closureParameters(), body: build.identifier('g') }), 'let a = async move || g;'],
 	['a new block', 'python', noted, functionItem, 'body', (_held, build, other) => build.suiteBlock(...statementsOf(other)), 'def f(): b()'],
 	['the block of another function', 'python', noted, functionItem, 'body', (_held, _build, other) => functionItem(other(plain)).body(), 'def f(): b()'],
 	['a new list', 'rust', 'fn m() { let a = /* 1 */ [1, /* end */] /* 7 */; }\n', array, 'elements', (_, build) => listOf(build, nine(build)), '/* 1 */ [9] /* 7 */'],
