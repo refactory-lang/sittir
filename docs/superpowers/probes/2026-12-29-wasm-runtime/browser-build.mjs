@@ -44,7 +44,8 @@ const host = {
 };
 // Build a test-only entry in memory. Neither the page nor the worker can request
 // a live engine from the bundles we serve.
-async function checkInstances(dist) {
+async function testModule(lang) {
+  const dist = resolve(root, 'packages', lang, 'dist');
   const { outputFiles } = await build({
     stdin: {
       contents: `
@@ -60,32 +61,44 @@ async function checkInstances(dist) {
     plugins: [host], bundle: true, format: 'esm', platform: 'browser', target: 'es2023',
     define: { 'process.versions.bun': 'undefined' }, minify: true, write: false
   });
-  const bytes = await readFile(join(out, 'regex.wasm'));
+  const bytes = await readFile(join(out, lang + '.wasm'));
   const url = 'data:text/javascript;base64,' + Buffer.from(outputFiles[0].contents).toString('base64');
+  return async (storage, id) => (await import(url + '#' + storage + id)).open(bytes, storage);
+}
+
+async function checkInstances(from, to, ownSource) {
+  const openSource = await testModule(from);
+  const openTarget = from === to ? openSource : await testModule(to);
   for (const storage of ['object', 'arena']) {
-    const open = async id => (await import(url + '#' + storage + id)).open(bytes, storage);
-    const first = await open(1);
-    const second = await open(2);
+    const first = await openSource(storage, 1);
+    let second;
     try {
-      const node = first.parse(fixtures.regex);
-      const own = second.parse('z(y|x)+');
-      assert.equal(String(first.render(node)), fixtures.regex);
-      assert.throws(() => second.render(node), /cannot render/);
+      second = await openTarget(storage, 2);
+      const node = first.parse(fixtures[from]);
+      const own = second.parse(ownSource);
+      assert.equal(String(first.render(node)), fixtures[from]);
+      assert.throws(() => second.render(node), {
+        message: `cannot render a ${from} node through a ${to} engine`
+      });
       assert.throws(() => structuredClone(node), { name: 'DataCloneError' });
-      assert.equal(String(second.render(own)), 'z(y|x)+');
+      assert.equal(String(second.render(own)), ownSource);
     } finally {
       first.dispose();
-      second.dispose();
+      second?.dispose();
     }
   }
-  console.log('Separate Wasm instances refused foreign nodes in both storages');
+  console.log(`${from} → ${to}: separate Wasm instances refused foreign nodes in both storages`);
 }
 
 await mkdir(out, { recursive: true });
-for (const lang of filter.length ? filter : Object.keys(fixtures)) {
+const languages = filter.length ? filter : Object.keys(fixtures);
+if (languages.includes('regex')) await checkInstances('regex', 'regex', 'z(y|x)+');
+if (languages.includes('typescript') && languages.includes('rust')) {
+  await checkInstances('typescript', 'rust', fixtures.rust);
+}
+for (const lang of languages) {
   if (!Object.hasOwn(fixtures, lang)) throw Error('Unknown language ' + lang);
   const dist = resolve(root, 'packages', lang, 'dist');
-  if (lang === 'regex') await checkInstances(dist);
   const result = await build({
     stdin: {
       contents: `
