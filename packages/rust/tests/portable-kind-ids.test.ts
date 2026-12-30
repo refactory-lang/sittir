@@ -38,9 +38,18 @@ describe('rust\'s portable guards read a kind id of rust', () => {
 		expect(is.declaration.function(def as never)).toBe(false);
 	});
 
-	it('serve the same view on every rust engine, and on the portable engine', async () => {
+	it('serve the same view on every rust engine', () => {
 		expect(engine.is.portable).toBe(is);
-		expect((await createEngine(rust, { api: 'portable' })).is).toBe(is);
+	});
+
+	it('answer on the portable surface as they do on an engine, and there take a structure too', async () => {
+		const surface = (await createEngine(rust, { api: 'portable' })).is;
+		expect(surface.type.primitive.boolean(K.BoolKeyword)).toBe(true);
+		expect(surface.declaration.function(engine.parse('fn f() {}').statements()[0]!)).toBe(true);
+		const [read] = (await createEngine(rust, { api: 'portable' })).parse('fn f() {}').statements ?? [];
+		expect(surface.declaration.function(read!)).toBe(true);
+		expect(() => is.declaration.function(read as never)).not.toThrow();
+		expect(is.declaration.function(read as never)).toBe(false);
 	});
 
 	it('are a view of their own on an engine of a copied descriptor', async () => {

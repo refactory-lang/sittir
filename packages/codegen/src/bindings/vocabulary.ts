@@ -495,6 +495,13 @@ export async function readVocabulary(dir: string): Promise<Vocabulary> {
 	return view(undefined);
 }
 
+export const contractTreePaths = ({ kinds, aliases }: Pick<Vocabulary, 'kinds' | 'aliases'>): readonly string[] =>
+	[
+		...new Set(
+			[...kinds.keys(), ...aliases.map((alias) => alias.path)].flatMap((path) => path.split('.').map((_, i, segments) => segments.slice(0, i + 1).join('.')))
+		)
+	].sort(byCodepoint);
+
 export const writtenPath = (vocabulary: Pick<Vocabulary, 'kinds'>, path: string): string => vocabulary.kinds.get(path)?.owner ?? path;
 
 export function leavesOut(vocabulary: Pick<Vocabulary, 'kinds'>, path: string, name: string): boolean {

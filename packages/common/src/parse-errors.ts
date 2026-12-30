@@ -2,7 +2,7 @@ import type { ErrorRegion } from '@sittir/types';
 
 /**
  * Thrown by `engine.parse(source, { errors: 'throw' })` when the source did
- * not parse cleanly, and by a portable engine's `parse` when an error leaves no
+ * not parse cleanly, and by a portable surface's `parse` when an error leaves no
  * file structure to return.
  */
 export class ParseErrors extends Error {
