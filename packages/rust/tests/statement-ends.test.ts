@@ -60,7 +60,14 @@ describe('a closure without parameters after a word that takes an operand', () =
 	});
 
 	it('leaves a word without an operand as it is', () => {
-		for (const body of ['return;', 'return', 'break;', "break 'a;", "break 'a", "break 'c';", "break 'a: loop {};"]) expect(rs.parse(`fn f() { ${body} }`).$errors, body).toEqual([]);
+		for (const body of ['return;', 'return', 'break;', "break 'a;", "break 'a", "break 'c';"]) expect(rs.parse(`fn f() { ${body} }`).$errors, body).toEqual([]);
+	});
+
+	it('reads a parenthesized labelled loop after break as its value', () => {
+		const tree = rs.parse("fn f() { break ('a: loop {}); }");
+		const kinds = [...tree.$query().$descendants].flatMap((node) => (typeof node === 'object' ? [node.$type] : []));
+		expect(tree.$errors).toEqual([]);
+		expect(kinds).toContain(rs.kinds.ParenthesizedExpression);
 	});
 });
 

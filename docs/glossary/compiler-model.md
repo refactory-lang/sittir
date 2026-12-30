@@ -5969,7 +5969,11 @@ Whether a member of an owner's rule can match no child at all, so the alignment 
 
 ### `packages/codegen/src/compiler/model/join-seams/oracle.ts::ownerNode`
 
-The nearest ancestor of `next` whose grammar type is the owner the seam key names, or null when there is none. A corpus witness counts for a seam only when that owner is above the leaf; an owner the tree never shows (a hidden rule) is exempt, since no node can be found for it.
+The nearest ancestor of `next` whose grammar type is the owner the seam key names, or null when there is none.
+
+### `packages/codegen/src/compiler/model/join-seams/oracle.ts::ownerIsAbove`
+
+Whether the owner the seam key names is above a leaf of a parsed text (`ownerNode`). An owner the tree never shows (a hidden rule) passes, since no node can be found for it. A corpus witness counts for a seam only when it holds, and so does the state a `lookahead` credits (`statesReading`).
 
 ### `packages/codegen/src/compiler/model/join-seams/oracle.ts::memberBefore`
 
@@ -5989,13 +5993,13 @@ The `lookahead` externals the log shows read, with no width, where the token tha
 
 ### `packages/codegen/src/compiler/model/join-seams/oracle.ts::TokenRead`
 
-What `statesReading` asks about one token of a built text: where it ends, its symbol, the state of the check that asks, the states in which the walk has that symbol at the check's seam (`seamStates`), the grammar's `lookahead` externals, and whether one of them is valid in a state.
+What `statesReading` asks about one token of a built text: where it ends, its symbol, the state of the check that asks, the states in which the walk has that symbol at the check's seam (`seamStates`), whether the seam's owner is above the token in the parsed text (`owned`), the grammar's `lookahead` externals, and whether one of them is valid in a state.
 
 ### `packages/codegen/src/compiler/model/join-seams/oracle.ts::statesReading`
 
 The parse states that read a token of a built text: those the log shows lexing it, and the asking check's own state where a `lookahead` stood before the token. A scanner emits a `lookahead` from the text ahead alone, wherever the token is valid, so the same text gets it in every state that takes it, and the token is read right after it. Rust's `break || b` reads `_before_operand` in the state after `break` and the first `|` in the next one. The same holds for a state the parser only passes by reductions, which the log never shows lexing: after `if a {}` as a statement, `|| b` gets the `lookahead` in the block's last state, and the state after the `if` takes it as well.
 
-The check's state counts only where the token was read at the check's seam, that is, in a state the walk gives the seam for that symbol. After `return`, the text `& &a` reads two borrows, and it says nothing about a binary `&` before a borrow, which the walk also has in the state after `return`. Such a check stays unbuildable, and the seam keeps the mark its other states prove.
+The check's state counts only where the token was read at the check's seam: in a state the walk gives the seam for that symbol, and with the seam's owner above the token in the parsed text (`ownerIsAbove`). After `return`, the text `& &a` reads two borrows, and it says nothing about a binary `&` before a borrow, which the walk also has in the state after `return`. The text `return .. ..` reads `..` in a state the walk gives a lower-bounded range, but it parses as an upper-bounded range, so it says nothing about the lower-bounded one. Such a check stays unbuildable, and the seam keeps the mark its other states prove.
 
 Without the first rule, every check in a state where a `lookahead` is valid stays unbuildable, and a seam that no other state proves keeps an unproven arm.
 

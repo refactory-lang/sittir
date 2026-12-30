@@ -8,7 +8,7 @@ import {
 	leavesOf,
 	lexStatesOf,
 	memberBefore,
-	ownerNode,
+	ownerIsAbove,
 	type ParseOracle,
 	sameTree,
 	SEAM_SPACE,
@@ -100,10 +100,7 @@ export function corpusWitnesses(
 	const seamsOf = byFirstName(seams, firstNames);
 	const terminalIds = (name: string): readonly number[] =>
 		(tables.idsByName.get(name) ?? []).filter((id) => tables.isTerminal(id));
-	const holds = (seam: ConcreteSeam, next: TS.Node): boolean => {
-		const owner = seam.key.slice(0, seam.key.indexOf(':'));
-		return !(tables.idsByName.get(owner) ?? []).some((id) => tables.visible[id] === 1) || ownerNode(seam.key, next) !== null;
-	};
+	const holds = (seam: ConcreteSeam, next: TS.Node): boolean => ownerIsAbove(tables, seam.key, next);
 	const spaced: SeamWitness[] = [];
 	const merged: MergeWitness[] = [];
 	const seen = new Set<string>();

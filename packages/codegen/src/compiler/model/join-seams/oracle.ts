@@ -1,6 +1,7 @@
 import type * as TS from 'web-tree-sitter';
 import type { GrammarRule } from '@sittir/model/grammar-json';
 import { type ParsedTree, type ParserLanguage, treeParser, type TreeParser } from '../../../engine-loader.ts';
+import type { ParserTables } from './parser-tables.ts';
 
 const STATE_LINE = /state:(\d+), row:(\d+), col:(\d+)/;
 const LEXED_LINE = /^lexed_lookahead sym:(.*), size:(\d+)/;
@@ -176,6 +177,11 @@ export function ownerNode(seam: string, next: TS.Node): TS.Node | null {
 	return node;
 }
 
+export function ownerIsAbove(tables: Pick<ParserTables, 'idsByName' | 'visible'>, seam: string, leaf: TS.Node): boolean {
+	const owner = seam.slice(0, seam.indexOf(':'));
+	return !(tables.idsByName.get(owner) ?? []).some((id) => tables.visible[id] === 1) || ownerNode(seam, leaf) !== null;
+}
+
 export function memberBefore(
 	rules: Readonly<Record<string, GrammarRule>>,
 	seam: string,
@@ -239,13 +245,14 @@ export interface TokenRead {
 	readonly symbol: string;
 	readonly state: number;
 	readonly seamStates: ReadonlySet<number>;
+	readonly owned: boolean;
 	readonly lookaheads: ReadonlySet<string>;
 	readonly isValid: (state: number, lookahead: string) => boolean;
 }
 
 export function statesReading(events: readonly LexEvent[], read: TokenRead): Set<number> {
 	const states = lexStatesOf(events, read.end, undefined, read.symbol);
-	const atSeam = [...states].some((state) => read.seamStates.has(state));
+	const atSeam = read.owned && [...states].some((state) => read.seamStates.has(state));
 	if (atSeam && lookaheadsBefore(events, read.end, read.lookaheads).some((lookahead) => read.isValid(read.state, lookahead))) states.add(read.state);
 	return states;
 }
