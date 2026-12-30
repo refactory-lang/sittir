@@ -587,6 +587,27 @@
 			"class": "whitespace",
 			"live": "pub extern fn b() {}",
 			"snapshot": ""
+		},
+		{
+			"entry": "Async blocks as statements",
+			"line": 2,
+			"class": "whitespace",
+			"live": "async { let x = 10; };",
+			"snapshot": "async {"
+		},
+		{
+			"entry": "Generator blocks as statements",
+			"line": 2,
+			"class": "whitespace",
+			"live": "gen { let x = 10; };",
+			"snapshot": "gen {"
+		},
+		{
+			"entry": "A statement that ends at its block, before an operator",
+			"line": 2,
+			"class": "whitespace",
+			"live": "    {} || 1;",
+			"snapshot": "    {}"
 		}
 	],
 	"typescript": [
