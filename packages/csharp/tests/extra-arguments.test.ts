@@ -1,6 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
+import { scopeBuilders } from '@sittir/common/engine';
 import csharp from '../src/index.ts';
+import { ir } from '../src/ir.ts';
 
 describe.each(['object', 'arena'] as const)('a csharp builder given more arguments than it takes, in %s storage', (nodeStorage) => {
 	let checked: any;
@@ -25,6 +27,11 @@ describe.each(['object', 'arena'] as const)('a csharp builder given more argumen
 			expect(() => engine.build.realLiteral.point('1.2', 'x')).toThrow(/^real_literal\.point: takes 1 argument, not 2$/);
 			expect(() => engine.build.memberAccessExpression.base.dot(undefined, undefined, undefined, undefined, 'x')).toThrow(/^member_access_expression\.base\.dot: takes /);
 		}
+	});
+
+	it('keeps its family when the family alone is scoped', () => {
+		const family = scopeBuilders(checked, ir.attributeList) as any;
+		expect(() => family.targeted(undefined, undefined, 'x')).toThrow(/^attribute_list\.targeted: takes /);
 	});
 
 	it('is named by its own path when another path holds the same builder', () => {

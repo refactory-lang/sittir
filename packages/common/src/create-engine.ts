@@ -122,6 +122,12 @@ function attempting<T>(handle: EngineHandle, run: () => T): T {
 
 type Builder = (...args: never[]) => unknown;
 
+/** Where a refusal's name for a builder starts: `from`, read when its wrapper was made, stands for segment `at` of the path, and the segments after it are the caller's. */
+interface NameRoot {
+	readonly from: object;
+	readonly at: number;
+}
+
 type BuilderCall = (builder: Builder, self: unknown, args: readonly unknown[], path: string) => unknown;
 
 function engineCall(handle: EngineHandle): BuilderCall {
@@ -147,12 +153,11 @@ function extraArguments(name: string, takes: number, given: number): TypeError {
 	return new TypeError(`${name}: takes ${takes} argument${takes === 1 ? '' : 's'}, not ${given}`);
 }
 
-/** The name a refusal gives the builder at `path` of `table`: the kind of the table's member, then the rest of the path the caller took. */
-function builderName(table: object, path: string, kindName: KindNamer): string {
-	const [, root, ...route] = path.split('.');
-	const member = root === undefined ? table : (table as Readonly<Record<string, object>>)[root]!;
-	const kind = rootKindOf(member) ?? (typeof member === 'function' ? builderCountOf(member as Builder)?.kind : undefined);
-	return [kind === undefined ? (root ?? 'build') : kindName(kind), ...route].join('.');
+/** The name a refusal gives the builder at `path`: the kind of the member `named` starts at, or its key, then the rest of the path the caller took. */
+function builderName({ from, at }: NameRoot, path: string, kindName: KindNamer): string {
+	const segments = path.split('.');
+	const kind = rootKindOf(from) ?? (typeof from === 'function' ? builderCountOf(from as Builder)?.kind : undefined);
+	return [kind === undefined ? segments[at]! : kindName(kind), ...segments.slice(at + 1)].join('.');
 }
 
 function countingSetters(withNode: EngineHandle['withNode'], takesOf: SetterCounts | undefined, kindName: KindNamer | undefined): EngineHandle['withNode'] {
@@ -166,12 +171,11 @@ function countingSetters(withNode: EngineHandle['withNode'], takesOf: SetterCoun
 	};
 }
 
-function countingCall(call: BuilderCall, table: object, kindName: KindNamer | undefined): BuilderCall {
-	if (kindName === undefined) return call;
+function countingCall(call: BuilderCall, named: NameRoot, kindName: KindNamer): BuilderCall {
 	return (builder, self, args, path) => {
 		const count = builderCountOf(builder);
 		const given = count === undefined ? undefined : excessOf(args, count.takes);
-		if (given !== undefined) throw extraArguments(builderName(table, path, kindName), count!.takes, given);
+		if (given !== undefined) throw extraArguments(builderName(named, path, kindName), count!.takes, given);
 		return call(builder, self, args, path);
 	};
 }
@@ -195,33 +199,38 @@ function countingTrivia<T extends LanguageHooks<LanguageAPI>['trivia']>(trivia: 
 
 type HeldMembers = Map<string | symbol, { readonly member: unknown; readonly wrapper: unknown }>;
 
-/** `build` with every builder under it run through `call`. With `perPath`, each path hands out its own function, so two paths to one builder can be told apart. */
-function scopedBuild<B>(build: B, call: BuilderCall, perPath: boolean): B {
+/** `build` with every builder under it run through `call`. With `checking`, each path hands out its own function, so two paths to one builder can be told apart, and each makes its call through the one `checking` gives for it. */
+function scopedBuild<B>(build: B, call: BuilderCall, checking?: (named: NameRoot) => BuilderCall): B {
+	const perPath = checking !== undefined;
 	const proxies = new WeakMap<object, unknown>();
-	const scope = (value: unknown, key: string | symbol, holder?: string): unknown => {
+	const scope = (value: unknown, key: string | symbol, holder?: string, from?: NameRoot): unknown => {
 		if (value === null || (typeof value !== 'function' && typeof value !== 'object')) return value;
 		const known = perPath ? undefined : proxies.get(value);
 		if (known !== undefined) return known;
 		const path = holder === undefined ? String(key) : `${holder}.${String(key)}`;
 		const held: HeldMembers | undefined = perPath ? new Map() : undefined;
+		const named: NameRoot | undefined = perPath ? (from ?? { from: value, at: 0 }) : undefined;
+		const made = checking === undefined || named === undefined ? call : checking(named);
+		// A member of the table is named for itself, unless the table is a family, whose kind then leads every name under it.
+		const under = perPath && holder === undefined && rootKindOf(value) === undefined ? undefined : named;
 		const shell = typeof value === 'function' ? () => undefined : {};
 		const proxy = new Proxy(shell, {
 			get: (_, key, receiver) => {
 				const member: unknown = Reflect.get(value, key, receiver);
 				if (!Object.hasOwn(value, key)) return member;
-				return held === undefined ? scope(member, key, path) : heldIn(held, member, key, path);
+				return held === undefined ? scope(member, key, path) : heldIn(held, member, key, path, under);
 			},
 			has: (_, key) => Reflect.has(value, key),
 			ownKeys: () => Reflect.ownKeys(value),
 			getOwnPropertyDescriptor: (_, key) => {
 				const descriptor = Reflect.getOwnPropertyDescriptor(value, key);
 				if (descriptor === undefined) return undefined;
-				return 'value' in descriptor ? { ...descriptor, value: held === undefined ? scope(descriptor.value, key, path) : heldIn(held, descriptor.value, key, path), configurable: true } : { ...descriptor, configurable: true };
+				return 'value' in descriptor ? { ...descriptor, value: held === undefined ? scope(descriptor.value, key, path) : heldIn(held, descriptor.value, key, path, under), configurable: true } : { ...descriptor, configurable: true };
 			},
 			getPrototypeOf: () => Reflect.getPrototypeOf(value),
 			apply: (_, self, args: unknown[]) => {
 				if (typeof value !== 'function') throw new TypeError('builder is not callable');
-				return call(value as Builder, self, args, path);
+				return made(value as Builder, self, args, path);
 			},
 			set: refuseWrite,
 			defineProperty: refuseWrite,
@@ -232,10 +241,10 @@ function scopedBuild<B>(build: B, call: BuilderCall, perPath: boolean): B {
 		if (!perPath) proxies.set(value, proxy);
 		return proxy;
 	};
-	const heldIn = (held: HeldMembers, member: unknown, key: string | symbol, path: string): unknown => {
+	const heldIn = (held: HeldMembers, member: unknown, key: string | symbol, path: string, named: NameRoot | undefined): unknown => {
 		const known = held.get(key);
 		if (known !== undefined && known.member === member) return known.wrapper;
-		const wrapper = scope(member, key, path);
+		const wrapper = scope(member, key, path, named ?? { from: member as object, at: path.split('.').length });
 		held.set(key, { member, wrapper });
 		return wrapper;
 	};
@@ -398,7 +407,6 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 	const view = hooks.view as ViewNode;
 	const viewed = (data: object): object => view(data as NodeData, handle, null);
 	const named: NamedMembership = { ...hooks.membership, nameOf: (kind) => hooks.trivia.kindName(kind as API['kindId']), view: (stored) => storedNodeOf(hydrateStored(stored) as object, handle).node };
-	const counting = kindName !== undefined;
 	const setterModule = setters as { readonly withNode?: EngineHandle['withNode']; readonly setterTakes?: SetterCounts };
 	const handle: TreeEngineHandle = {
 		current: identity,
@@ -421,7 +429,7 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 	const parseChain = interceptorChain(interceptors.map((hook) => hook.parse?.bind(hook)));
 	const renderChain = interceptorChain(interceptors.map((hook) => hook.render?.bind(hook)));
 	const fileHooks = interceptors.flatMap((hook) => (hook.file === undefined ? [] : [hook.file.bind(hook)]));
-	const scopedFor = <T extends object>(table: T, call: BuilderCall): T => scopedBuild(table, countingCall(call, table, kindName), counting);
+	const scopedFor = <T extends object>(table: T, call: BuilderCall): T => scopedBuild(table, call, kindName === undefined ? undefined : (named) => countingCall(call, named, kindName));
 	const build = scopedFor(table, engineCall(handle)) as BuildSurface<API, M>;
 	const materializeNative = (target: Parameters<typeof native.render>[0], rendered: Rendered): string => {
 		if (!metricsEnabled) return rendered.toString();

@@ -78,7 +78,7 @@ The wrappers one holder keeps for the members read under it, each with the membe
 
 The builder namespace with every call made through `call` (`BuilderCall`): for the engine's own `build` that runs it, including its build middleware, inside the engine's handle (`engineCall`), and for a callback's `build` inside the callback's own (`DraftSession.build`). Each function and namespace it reaches through an own property is wrapped, so nested variant builders and their `strict` and `coerce` flavours are scoped like the top-level ones, and a builder that calls another builder keeps the same handle. The result of each call, after its middleware, passes through the handle's `settle`.
 
-A wrapper is made when its path is first read and kept while that path holds the same member, so the same path returns the same one, and a member replaced in the table is wrapped anew. It tells `call` that path, as the caller writes it (`build.string`), which a callback's session names when it refuses an option later and a refusal of extra arguments names. Without `perPath` one wrapper is kept per value, so two names of one builder share it. With `perPath`, which an engine under `verifyStructure: 'runtime'` asks for, each holder keeps its own, so two paths to one builder are two functions and each knows its own path. The first read of a path then also makes a map for the members read under it.
+A wrapper is made when its path is first read and kept while that path holds the same member, so the same path returns the same one, and a member replaced in the table is wrapped anew. It tells `call` that path, as the caller writes it (`build.string`), which a callback's session names when it refuses an option later and a refusal of extra arguments names. Without `perPath` one wrapper is kept per value, so two names of one builder share it. With `checking`, which an engine under `verifyStructure: 'runtime'` gives, each holder keeps its own, so two paths to one builder are two functions and each knows its own path, and each makes its call through the `BuilderCall` that `checking` gives for its `NameRoot`. The first read of a path then also makes that call, its name root where the path starts a new one, and a map for the members read under it. Without it every wrapper calls `call`, so the check adds nothing to a call.
 
 ### `packages/common/src/create-engine.ts::Builder`
 
@@ -2295,9 +2295,13 @@ The number of arguments `args` gives a builder that takes `takes`, when that is 
 
 The refusal of extra arguments: the builder's name and both counts (`parameters: takes 1 argument, not 2`).
 
+### `packages/common/src/create-engine.ts::NameRoot`
+
+Where a refusal's name for a builder starts. It is taken when the builder's wrapper is made, only under `perPath`, so a refusal reads nothing from the table: a member replaced or computed by an accessor after that cannot rename the wrapper or raise its own error in place of the refusal. `from` is the table itself (`at` 0) where the table is a family, which `namedRoot` marked, and otherwise the member of the table the path goes through (`at` 1).
+
 ### `packages/common/src/create-engine.ts::builderName`
 
-The name a refusal gives the builder at `path`: the kind of the table member the path starts at, then the rest of the path as the caller took it (`global_statement.return`). The member's kind is the one `namedRoot` recorded, else its mark's; a namespace of neither, such as a portable one, keeps its key. It reads the table being scoped, which `scopeBuilders` can make any table, and runs only when a call is refused.
+The name a refusal gives the builder at `path`: the kind of `NameRoot::from`, then the rest of the path as the caller took it (`global_statement.return`; `attribute_list.targeted` when the family alone is scoped). The kind is the one `namedRoot` recorded, else its mark's; a member of neither, such as a portable namespace, keeps its key. It runs only when a call is refused.
 
 ### `packages/common/src/create-engine.ts::countingTrivia`
 
