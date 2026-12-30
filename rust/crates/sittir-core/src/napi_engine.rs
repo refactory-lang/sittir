@@ -992,10 +992,11 @@ macro_rules! napi_engine {
             /// (`ArenaChunks::keep_output`): `[text, words, slots]`. `words`
             /// is empty for a print that keeps nothing. Else it starts with
             /// the output's entry, one hold of which is the caller's, how
-            /// many records follow and the output's length in bytes: then
-            /// three words for each record the
-            /// print wrote through a frame of its own, its address and where
-            /// its own bytes start and end in the output; then five for each
+            /// many records follow, the output's length in bytes and the
+            /// flanks a read of it as a file would stamp (`Flanks::word`):
+            /// then three words for each record the print wrote through a
+            /// frame of its own, its address and where its own bytes start
+            /// and end in the output; then five for each
             /// value of a changed holder written anew, its holder's address,
             /// its slot as an index into `slots`, its item, and where its
             /// bytes start and end. Refuses as `arenaRender`.
@@ -2538,10 +2539,14 @@ pub fn keep_published<G: crate::arena::RecordGrammar>(env: &napi::Env, engine: &
         "\r\n" => BreakSpelling::Crlf,
         _ => BreakSpelling::Other,
     };
+    let flanks = match crate::utf8::trim_start(out).len() {
+        0 => crate::layout_kinds::Flanks::default(),
+        left => crate::layout_kinds::Flanks::beside(out, crate::types::narrow(out.len() - left), crate::types::narrow(placed.end.min(out.len()))),
+    };
     let kept = engine.built_mut().keep_output(out, placed, spelling).map_err(|e| napi::Error::from_reason(e.to_string()))?;
     settle(env, engine.arena_mut())?;
     let Some(entry) = kept else { return Ok((Vec::new(), Vec::new())) };
-    let answer = [entry.0, u32::try_from(frames.len()).map_err(|_| napi::Error::from_reason("more records than a word counts"))?, length];
+    let answer = [entry.0, u32::try_from(frames.len()).map_err(|_| napi::Error::from_reason("more records than a word counts"))?, length, flanks.word()];
     Ok((answer.into_iter().chain(frames.into_iter().flatten()).chain(values).collect(), slots))
 }
 

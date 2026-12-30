@@ -3,7 +3,7 @@
 //! ranges its edits replaced.
 
 use super::depth::Levels;
-use super::{is_blank, Copied, Fills, Run, SpacingWriter, WrittenNode};
+use super::{is_blank, Copied, Fills, Run, SpacingWriter};
 use crate::layout::{BaseSlice, ReplacedPart, ReplacedRows};
 use crate::layout_kinds::LayoutKinds;
 use crate::options::{EdgeArm, KindFlags, Side};
@@ -272,16 +272,21 @@ pub(super) struct Splice<'s, 'a, O: Output + ?Sized> {
 
 /// Where a changed node over `span` of `source` lies in the output, `copied`
 /// the copies of the source's bytes around what was filled, in their order,
-/// and `fills` what its template wrote itself: from the first of both to the
-/// end of the last. None where that tells no place: with nothing written,
-/// and where it would start or end in a blank that can be the node's own or
-/// lie between two values, or started or ended in one that is gone.
+/// and `fills` what its template wrote: from the first of both to the end of
+/// the last. An entry beside the first or the last value it holds lies in it,
+/// as in no read node: a copy of its bytes holds all that it does. None where
+/// that tells no place: with nothing written, and where it would start or end
+/// in a blank that can be the node's own or lie between two values, or
+/// started or ended in one that is gone.
 fn place_of(copied: &[Copied], source: &[u8], span: Span, fills: Fills) -> Option<std::ops::Range<usize>> {
-    let filled = match fills {
-        Fills::Unknown => return None,
-        Fills::None => None,
-        Fills::Within(filled) => Some(filled),
-    };
+    let Fills { own: filled, sides, unknown: false, .. } = fills else { return None };
+    let own = own_place(copied, source, span, filled)?;
+    Some(sides.map_or(own.clone(), |sides| own.start.min(sides.start)..own.end.max(sides.end)))
+}
+
+/// `place_of` but for the entries beside what the node holds, `filled` the
+/// rest of what its template wrote.
+fn own_place(copied: &[Copied], source: &[u8], span: Span, filled: Option<std::ops::Range<usize>>) -> Option<std::ops::Range<usize>> {
     let from = source.as_ptr() as usize;
     let std::ops::Range { start, end } = span.range();
     let blank = |at: usize| source.get(at).is_some_and(|&byte| is_blank(byte));
@@ -334,12 +339,17 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
     /// Records where each changed node the slice went on through lies
     /// (`place_of`).
     fn place_joined(&mut self) {
-        let (Some(copied), Some(placed)) = (&self.copied, self.w.copies.as_mut()) else { return };
+        let (Some(copied), Some(placed)) = (&self.copied, &self.w.copies) else { return };
         if self.joined.is_empty() {
             return;
         }
         let copied: Vec<_> = copied.iter().map(|&copy| placed.copies[copy]).collect();
-        placed.frames.extend(self.joined.drain(..).filter_map(|(node, span, fills)| Some(WrittenNode { node, out: place_of(&copied, self.source, span, fills)? })));
+        for (node, span, fills) in self.joined.drain(..) {
+            let run = fills.run;
+            if let Some(out) = place_of(&copied, self.source, span, fills) {
+                self.w.place_node(node, out, run);
+            }
+        }
     }
 
     /// Has the writer write bytes of the slice, as `write` does, and notes
@@ -1685,7 +1695,7 @@ mod place_tests {
     fn of(source: &[u8], pieces: &[(usize, usize, usize)], (start, end): (u32, u32), filled: Option<std::ops::Range<usize>>) -> Option<std::ops::Range<usize>> {
         let at = source.as_ptr() as usize;
         let copied: Vec<_> = pieces.iter().map(|&(from, out, len)| Copied { from: at + from, out, len }).collect();
-        place_of(&copied, source, Span { start, end }, filled.map_or(Fills::None, Fills::Within))
+        place_of(&copied, source, Span { start, end }, Fills { own: filled, ..Fills::default() })
     }
 
     #[test]
@@ -1718,6 +1728,20 @@ mod place_tests {
         assert_eq!(of(LINES, &[(0, 0, 2), (6, 7, 6)], (2, 10), Some(5..7)), None);
         assert_eq!(of(LINES, &[(0, 0, 9), (11, 12, 1)], (2, 11), Some(9..12)), None);
         assert_eq!(of(LINES, &[(0, 0, 2), (11, 6, 1)], (2, 11), Some(3..6)), None);
+    }
+
+    #[test]
+    fn a_node_lies_around_the_entries_beside_what_it_holds() {
+        let at = LIST.as_ptr() as usize;
+        let place = |copied: &[(usize, usize, usize)], own, sides| {
+            let copied: Vec<_> = copied.iter().map(|&(from, out, len)| Copied { from: at + from, out, len }).collect();
+            place_of(&copied, LIST, Span { start: 2, end: 12 }, Fills { own, sides, ..Fills::default() })
+        };
+        assert_eq!(place(&[(0, 0, 2), (2, 8, 13)], None, Some(2..7)), Some(2..18), "one before its first value");
+        assert_eq!(place(&[(0, 0, 12), (12, 18, 3)], None, Some(13..18)), Some(2..18), "one after its last");
+        assert_eq!(place(&[(0, 0, 6), (6, 12, 9)], None, Some(6..11)), Some(2..18), "one between two");
+        assert_eq!(place(&[(0, 0, 2), (4, 11, 11)], Some(8..11), Some(2..7)), Some(2..19), "one before a first value replaced");
+        assert_eq!(place(&[(0, 0, 2), (5, 8, 10)], None, Some(2..7)), None, "one before a blank that may not be its own");
     }
 
     #[test]

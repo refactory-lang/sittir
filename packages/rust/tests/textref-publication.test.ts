@@ -89,12 +89,12 @@ describe('a tree whose print was published', () => {
 	it.each([
 		['a built comment', (b: any) => b.lineComment(' note')],
 		['a comment given as text', () => '/* note */']
-	])('stays as it is with %s that an edit wrote before an item, and takes an edit as a fresh read of its print does', async (_what, comment) => {
+	])('stands in its output with %s that an edit wrote before an item, and takes edits as a fresh read of its print does', async (_what, comment) => {
 		using engine = await opened();
 		const root = engine.parse(SOURCE);
 		fn(root, 1).$update((d: any) => void d.$trivia.with({ leading: [comment(engine.build)] }));
 		const printed = String(root);
-		expect(standsAsRead(root)).toBe(false);
+		expect(standsAsRead(root)).toBe(true);
 		expect(String(root)).toBe(printed);
 		for (const second of ['renames the other function', 'swaps the two functions'] as const) {
 			const fresh = engine.parse(String(root));

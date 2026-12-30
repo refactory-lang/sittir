@@ -213,10 +213,11 @@ export declare function arenaPlanHolds(engine: object, addresses: string, plan: 
  * r" (`ArenaChunks::keep_output`): `[text, words, slots]`. `words`
  * r" is empty for a print that keeps nothing. Else it starts with
  * r" the output's entry, one hold of which is the caller's, how
- * r" many records follow and the output's length in bytes: then
- * r" three words for each record the
- * r" print wrote through a frame of its own, its address and where
- * r" its own bytes start and end in the output; then five for each
+ * r" many records follow, the output's length in bytes and the
+ * r" flanks a read of it as a file would stamp (`Flanks::word`):
+ * r" then three words for each record the print wrote through a
+ * r" frame of its own, its address and where its own bytes start
+ * r" and end in the output; then five for each
  * r" value of a changed holder written anew, its holder's address,
  * r" its slot as an index into `slots`, its item, and where its
  * r" bytes start and end. Refuses as `arenaRender`.

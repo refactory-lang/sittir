@@ -44,6 +44,75 @@ describe('a tree whose print was published', () => {
 		expect(String(root)).toBe('fn f() {\n    // note\n    w;\n    y;\n}\n');
 	});
 
+	describe.each([
+		['leading', '/* c */ g()'],
+		['trailing', 'g() /* c */']
+	])('with a %s comment on a built node', (side, spelled) => {
+		const commented = ({ build }: any): any => {
+			const made = build.callExpression({ function: build.identifier('g'), arguments: [] });
+			made.$update((draft: any) => void draft.$trivia.with({ [side]: [build.blockComment(build.blockCommentRegular(' c '))] }));
+			return made;
+		};
+
+		it('takes an edit beside it', async () => {
+			using engine = await opened('rust');
+			const root = engine.parse('fn f() { h(a, x, b); }\n');
+			const call = (): any => root.statements()[0].body().statements()[0].content().expression();
+			call().$update((draft: any) => void (draft.arguments[1] = commented(engine)));
+			expect(String(root)).toBe(`fn f() { h(a, ${spelled}, b); }\n`);
+			expect(standsAsRead(root)).toBe(true);
+			call().$update((draft: any) => void (draft.arguments[2] = engine.build.identifier('d')));
+			expect(String(root)).toBe(`fn f() { h(a, ${spelled}, d); }\n`);
+		});
+
+		it('keeps it where it stands at an edge of a node that moves', async () => {
+			using engine = await opened('rust');
+			const root = engine.parse('fn f() { h(a, x + y, b); }\n');
+			const call = (): any => root.statements()[0].body().statements()[0].content().expression();
+			call().$update((draft: any) => void (draft.arguments[1].expression[side === 'leading' ? 'left' : 'right'] = commented(engine)));
+			const sum = side === 'leading' ? `${spelled} + y` : `x + ${spelled}`;
+			expect(String(root)).toBe(`fn f() { h(a, ${sum}, b); }\n`);
+			call().$update((draft: any) => void draft.arguments.reverse());
+			expect(String(root)).toBe(`fn f() { h(b, ${sum}, a); }\n`);
+		});
+	});
+
+	it('that is a file prints a comment of its own once', async () => {
+		using engine = await opened('rust');
+		const root = engine.parse('\nfn f() {}\n');
+		root.$update((draft: any) => void draft.$trivia.with({ leading: [engine.build.lineComment(' head')] }));
+		const printed = String(root);
+		expect(printed.match(/head/g)).toEqual(['head']);
+		expect(String(root)).toBe(printed);
+	});
+
+	it.each([
+		['the last line kept', (items: any[]) => void items.shift()],
+		['the last line gone', (items: any[]) => void items.pop()],
+		['its lines reversed', (items: any[]) => void items.reverse()]
+	])('that is a file takes a comment after its last line as a read of it does, with %s', async (_how, edit) => {
+		using engine = await opened('rust');
+		const root = engine.parse('\n&a;\n&b;\n&c;\n');
+		root.$update((draft: any) => edit(draft.statements));
+		const printed = String(root);
+		expect(standsAsRead(root)).toBe(true);
+		const [published, fresh] = [root, engine.parse(printed)];
+		for (const file of [published, fresh]) file.$update((draft: any) => void draft.$trivia.with({ trailing: [engine.build.lineComment(' end')] }));
+		expect(String(published)).toBe(String(fresh));
+	});
+
+	it('keeps the gaps of that print where a later one is given options, as a read of it does', async () => {
+		using engine = await opened('rust');
+		const { build, kinds } = engine;
+		const root = engine.parse('fn k(a: T) {}\n');
+		root.statements()[0].parameters()[0].$update((draft: any) => void draft.$trivia.with({ leading: [build.blockComment(build.blockCommentRegular(' c '))] }));
+		const print = (node: object): string => String(engine.render(node, { blockComment: { after: kinds.Newline } }));
+		expect(print(root)).toBe('fn k(/* c */\na: T) {}\n');
+		const printed = String(root);
+		expect(printed).toBe('fn k(/* c */ a: T) {}\n');
+		expect([print(root), print(engine.parse(printed))]).toEqual([printed, printed]);
+	});
+
 	it('that is no file prints its own comments once', async () => {
 		using engine = await opened('rust');
 		const made = engine.parse('// lead\nfn f() {} // trail\n').statements()[0].$withEdits((draft: any) => void (draft.name = 'g'));
