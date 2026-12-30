@@ -63,3 +63,28 @@ describe('a closure without parameters after a word that takes an operand', () =
 		for (const body of ['return;', 'return', 'break;', "break 'a;", "break 'a", "break 'c';", "break 'a: loop {};"]) expect(rs.parse(`fn f() { ${body} }`).$errors, body).toEqual([]);
 	});
 });
+
+describe('a range that ends in a character or a labelled loop', () => {
+	const ENDS: readonly (readonly [statement: string, end: string])[] = [
+		["'a'..'z';", "'z'"],
+		["0..'z';", "'z'"],
+		["x..'b';", "'b'"],
+		["x..='b';", "'b'"],
+		["return 'a'..'z';", "'z'"],
+		["return ..'z';", "'z'"],
+		["break 'l 'a'..'z';", "'z'"],
+		["break 'l ..'z';", "'z'"],
+		["yield 'a'..'z';", "'z'"],
+		["for c in 'a'..'z' {}", "'z'"],
+		["0.. 'a: loop {}", "'a: loop {}"]
+	];
+
+	it.each(ENDS.map(([statement, end]) => ({ statement, end })))('$statement', ({ statement, end }) => {
+		const tree = rs.parse(`fn f() { ${statement} }`);
+		const ranges = [...tree.$query().$descendants].flatMap((node) =>
+			typeof node === 'object' && (node.$type === rs.kinds.RangeExpressionBounded || node.$type === rs.kinds.RangeExpressionUpperBounded) ? [node as unknown as { end(): unknown }] : []
+		);
+		expect(tree.$errors).toEqual([]);
+		expect(ranges.map((range) => textOf(range.end()))).toEqual([end]);
+	});
+});

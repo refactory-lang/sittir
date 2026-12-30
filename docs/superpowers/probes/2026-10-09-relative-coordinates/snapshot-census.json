@@ -1,34 +1,6 @@
 {
 	"rust": [
 		{
-			"entry": "Async Block",
-			"line": 2,
-			"class": "whitespace",
-			"live": "async { let x = 10; }",
-			"snapshot": "async {"
-		},
-		{
-			"entry": "Async closure",
-			"line": 1,
-			"class": "whitespace",
-			"live": "let _ = async || ();",
-			"snapshot": "let _ = async | | ();"
-		},
-		{
-			"entry": "Async move async move closure",
-			"line": 1,
-			"class": "whitespace",
-			"live": "let a = async move || async move {};",
-			"snapshot": "let a = async move | | async move {};"
-		},
-		{
-			"entry": "Gen Block",
-			"line": 2,
-			"class": "whitespace",
-			"live": "gen { let x = 10; }",
-			"snapshot": "gen {"
-		},
-		{
 			"entry": "Function declarations",
 			"line": 27,
 			"class": "whitespace",
@@ -369,14 +341,7 @@
 			"line": 6,
 			"class": "whitespace",
 			"live": "h(|| -> i { j });",
-			"snapshot": "h(| | -> i {"
-		},
-		{
-			"entry": "Generators",
-			"line": 1,
-			"class": "whitespace",
-			"live": "move || {",
-			"snapshot": "move | | {"
+			"snapshot": "h(|| -> i {"
 		},
 		{
 			"entry": "Unsafe blocks",
