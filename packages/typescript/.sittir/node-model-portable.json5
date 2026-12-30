@@ -8254,13 +8254,13 @@
       ],
       "slots": [
         {
-          "name": "source",
+          "name": "module",
           "route": "slot",
-          "slot": "source",
+          "slot": "module",
           "path": [
             {
               "owner": "import_type",
-              "slot": "source"
+              "slot": "module"
             }
           ]
         },

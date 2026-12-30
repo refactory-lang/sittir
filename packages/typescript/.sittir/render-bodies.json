@@ -4697,7 +4697,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "source"
+			"name": "module"
 		},
 		{
 			"kind": "if",

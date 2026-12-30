@@ -178527,6 +178527,30 @@ const type_expression_call_import$402_attributes = (value: type_expression_call_
 			return unbuilt('type.expression.call.import.attributes', value);
 	}
 };
+type type_expression_call_import$402_module$Item = _I16;
+const type_expression_call_import$402_module = (value: type_expression_call_import$402_module$Item) => {
+	if (typeof value === 'string') {
+		return untexted('type.expression.call.import.module', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('type.expression.call.import.module', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [275, 436, 437])) return value;
+		return unseated('type.expression.call.import.module', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('type.expression.call.import.module', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('type.expression.call.import.module', value);
+		case 'literal.string':
+			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
+				return literal_string$436(value);
+			return literal_string$437(value);
+		default:
+			return unbuilt('type.expression.call.import.module', value);
+	}
+};
 type type_expression_call_import$402_qualifier$Item = _I78;
 const type_expression_call_import$402_qualifier = (value: type_expression_call_import$402_qualifier$Item) => {
 	if (typeof value === 'string') {
@@ -178558,30 +178582,6 @@ const type_expression_call_import$402_qualifier = (value: type_expression_call_i
 			return identifier_simple$1(value);
 		default:
 			return unbuilt('type.expression.call.import.qualifier', value);
-	}
-};
-type type_expression_call_import$402_source$Item = _I16;
-const type_expression_call_import$402_source = (value: type_expression_call_import$402_source$Item) => {
-	if (typeof value === 'string') {
-		return untexted('type.expression.call.import.source', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('type.expression.call.import.source', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [275, 436, 437])) return value;
-		return unseated('type.expression.call.import.source', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('type.expression.call.import.source', value);
-	switch (value.$path) {
-		case undefined:
-			if (Array.isArray(value)) return unbuilt('type.expression.call.import.source', value);
-		case 'literal.string':
-			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
-				return literal_string$436(value);
-			return literal_string$437(value);
-		default:
-			return unbuilt('type.expression.call.import.source', value);
 	}
 };
 type type_expression_call_import$402_typeArguments$item$Item = _I3;
@@ -198698,11 +198698,11 @@ const type_expression_binary_logical_or$453 = (
 const type_expression_call_import$402 = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.expression.call.import', 'import'>, type_expression_call_import$Slots>
 ): ReturnType<typeof b.importType> => {
-	refuseUnheld('type.expression.call.import', input, ['attributes', 'qualifier', 'source', 'typeArguments']);
+	refuseUnheld('type.expression.call.import', input, ['attributes', 'module', 'qualifier', 'typeArguments']);
 	const typeArguments$first = (input.typeArguments ?? [])[0];
 	const typeArguments$rest = (input.typeArguments ?? []).slice(1);
 	return b.importType({
-		source: type_expression_call_import$402_source(input.source),
+		module: type_expression_call_import$402_module(input.module),
 		attributes:
 			input.attributes === undefined ? undefined : type_expression_call_import$402_attributes(input.attributes),
 		qualifier: input.qualifier === undefined ? undefined : type_expression_call_import$402_qualifier(input.qualifier),

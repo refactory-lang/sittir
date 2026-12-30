@@ -32806,16 +32806,16 @@ fn prepare_import_type_attributes<N: ImportTypeAttributesPrepare + ?Sized>(node:
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::IMPORT_TYPE, layout = [kind::IMPORT_KEYWORD, kind::LPAREN, kind::COMMA, kind::RPAREN, kind::DOT], words = 6, order = [source, attributes, qualifier, type_arguments], edges =([token(kind::IMPORT_KEYWORD)], [slot(type_arguments), slot(qualifier), token(kind::RPAREN)]), fields = ImportTypeFields, prepare = ImportTypePrepare, view = ImportTypeNodeRecord, prepare_fn = prepare_import_type)]
+#[node(kind = kind::IMPORT_TYPE, layout = [kind::IMPORT_KEYWORD, kind::LPAREN, kind::COMMA, kind::RPAREN, kind::DOT], words = 6, order = [module, attributes, qualifier, type_arguments], edges =([token(kind::IMPORT_KEYWORD)], [slot(type_arguments), slot(qualifier), token(kind::RPAREN)]), fields = ImportTypeFields, prepare = ImportTypePrepare, view = ImportTypeNodeRecord, prepare_fn = prepare_import_type)]
 pub struct ImportTypeNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[height]
     height: u16,
-    #[wire(key = "_source")]
-    #[slot(number = 0, field = field::SOURCE, word = 2)]
-    pub source: ::sittir_core::SlotValue<StringNode>,
+    #[wire(key = "_module")]
+    #[slot(number = 0, field = field::MODULE, word = 2)]
+    pub module: ::sittir_core::SlotValue<StringNode>,
     #[wire(key = "_attributes")]
     #[slot(number = 1, field = field::ATTRIBUTES, word = 3)]
     pub attributes: Option<::sittir_core::SlotValue<ImportTypeAttributesNode>>,
@@ -32887,7 +32887,7 @@ fn prepare_import_type<N: ImportTypePrepare + ?Sized>(node: &mut N, overlay: &mu
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(402), (None, None), ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.source, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.module, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.attributes, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.qualifier, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.type_arguments, overlay, ctx)?;
@@ -51866,8 +51866,8 @@ fn render_import_type_attributes<N: ImportTypeAttributesFields + ?Sized>(node: &
 
 fn render_import_type<N: ImportTypeFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let attributes = View::new(node.attributes(), "{}");
+    let module = node.module();
     let qualifier = View::new(node.qualifier(), "{}");
-    let source = node.source();
     let type_arguments = View::new(node.type_arguments(), "{}");
     w.edge(::sittir_core::types::KindId(402), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("import")?;
@@ -51875,7 +51875,7 @@ fn render_import_type<N: ImportTypeFields + ?Sized>(node: &N, w: &mut dyn ::sitt
     w.site_at(options::SITE_IMPORT_TYPE_LPAREN_BEFORE);
     w.text("(")?;
     w.site_at(options::SITE_IMPORT_TYPE_LPAREN_AFTER);
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_source", ::sittir_core::types::ItemIndex(0), w, |w| source.render(w))?;
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_module", ::sittir_core::types::ItemIndex(0), w, |w| module.render(w))?;
     if attributes.is_present() {
         w.site_at(options::SITE_IMPORT_TYPE_COMMA_BEFORE);
         w.text(",")?;

@@ -40851,11 +40851,11 @@ export interface TypeScriptMap extends V.GrammarMap {
 		};
 		readonly 'type.expression.call.import': {
 			readonly attributes: V.Read<TypeScriptMap, 'clause.import.attributes'>;
+			readonly module: V.Read<TypeScriptMap, 'literal.string'>;
 			readonly qualifier:
 				| V.Read<TypeScriptMap, 'identifier.qualified', 'qualified_identifier$475'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
 				| V.Text<TypeScriptMap, 'identifier.simple'>;
-			readonly source: V.Read<TypeScriptMap, 'literal.string'>;
 			readonly typeArguments:
 				| V.Read<TypeScriptMap, 'identifier.qualified', 'nested_type_identifier'>
 				| V.Read<TypeScriptMap, 'identifier.simple'>
@@ -40932,7 +40932,7 @@ export interface TypeScriptMap extends V.GrammarMap {
 				| T.NumberFloatLeadingPoint.Parsed
 				| T.NumberFloatPoint.Parsed
 				| T.NumberFloatScientific.Parsed;
-			readonly $forms: V.Form<'source'>;
+			readonly $forms: V.Form<'module'>;
 		};
 		readonly 'type.expression.collection.list': {
 			readonly element:
@@ -44724,8 +44724,8 @@ export interface TypeScriptMap extends V.GrammarMap {
 		readonly 'type.element.tuple.member': { readonly name: 'pattern.element.spread' };
 		readonly 'type.expression.call.import': {
 			readonly attributes: 'clause.import.attributes';
+			readonly module: 'literal.string';
 			readonly qualifier: 'identifier.qualified';
-			readonly source: 'literal.string';
 		};
 		readonly 'type.expression.comprehension.map': { readonly typeParameter: 'type.declaration.type_parameter' };
 		readonly 'type.expression.comprehension.map.mutable': { readonly typeParameter: 'type.declaration.type_parameter' };

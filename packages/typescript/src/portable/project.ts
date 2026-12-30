@@ -4221,11 +4221,11 @@ const route330 = (node: any): any => {
 	return types_seated;
 };
 const route331 = (node: any): any => {
-	const node_source = node.source();
-	const source0_0 = node_source;
-	const source_value = presentValue(source0_0);
-	const source_seated = source_value === undefined ? undefined : slotValue(source_value, seat312, false, false, false);
-	return source_seated;
+	const node_module = node.module();
+	const module0_0 = node_module;
+	const module_value = presentValue(module0_0);
+	const module_seated = module_value === undefined ? undefined : slotValue(module_value, seat312, false, false, false);
+	return module_seated;
 };
 const route332 = (node: any): any => {
 	const node_attributes = node.attributes();
@@ -21211,13 +21211,13 @@ const type_expression_call_import$402 = (
 ): any => {
 	const own = nodeText(node);
 	if (own !== undefined) return spelledText(node, own, mode, false, 'type.expression.call.import', carried);
-	const source_seated = route331(node);
+	const module_seated = route331(node);
 	const attributes_seated = route332(node);
 	const qualifier_seated = route333(node);
 	const typeArguments_seated = route334(node);
 	const structure0 = {
 		$path: 'type.expression.call.import',
-		...(source_seated === undefined ? {} : { source: read(source_seated, carried, 1) }),
+		...(module_seated === undefined ? {} : { module: read(module_seated, carried, 1) }),
 		...(attributes_seated === undefined ? {} : { attributes: read(attributes_seated, carried, 1) }),
 		...(qualifier_seated === undefined ? {} : { qualifier: read(qualifier_seated, carried, 1, fold4) }),
 		typeArguments: typeArguments_seated === undefined ? [] : read(typeArguments_seated, carried, 1, fold0)

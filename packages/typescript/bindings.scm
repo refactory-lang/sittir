@@ -534,6 +534,7 @@
 (infer_type type: (_) @bounds)
 (type_query) @type.expression.unary.typeof
 (import_type) @type.expression.call.import
+(import_type source: (_) @module)
 (import_type_attributes) @clause.import.attributes
 (import_type_attributes (import_attribute_elements item: (_) @elements))
 ((import_type_attributes trailing_comma: _ @dropped) (#set! reason "a comma after the attributes is layout: tsc holds the same attributes without it"))

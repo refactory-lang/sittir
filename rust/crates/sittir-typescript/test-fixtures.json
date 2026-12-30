@@ -71092,7 +71092,7 @@
             "$type": 351,
             "_expression": {
               "$type": 402,
-              "_source": {
+              "_module": {
                 "$type": 437,
                 "_elements": [
                   {
@@ -71210,7 +71210,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (type_alias_declaration name: (identifier) value: (index_type_query type: (identifier))) statements: (type_alias_declaration name: (identifier) value: (index_type_query type: (qualified_identifier qualifier: (identifier) name: (identifier)))) statements: (type_alias_declaration name: (identifier) value: (index_type_query type: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier)))))) statements: (type_alias_declaration name: (identifier) value: (index_type_query type: (parenthesized_type type: (identifier)))) statements: (type_alias_declaration name: (identifier) value: (type_query expression: (identifier))) statements: (type_alias_declaration name: (identifier) value: (type_query expression: (type_query_member_expression object: (identifier) property: (identifier)))) statements: (type_alias_declaration name: (identifier) value: (type_query expression: (import_type source: (string_single elements: (string_fragment))))) statements: (type_alias_declaration name: (identifier) value: (index_type_query type: (type_query expression: (identifier)))) statements: (type_alias_declaration name: (identifier) value: (index_type_query type: (lookup_type object_type: (identifier) index_type: (predefined_type)))) statements: (type_alias_declaration name: (identifier) value: (and_type_expression types: (index_type_query type: (identifier)) types: (identifier))) statements: (type_alias_declaration name: (identifier) value: (lookup_type object_type: (type_query expression: (identifier)) index_type: (predefined_type))))",
+    "expectedReparseTree": "(program statements: (type_alias_declaration name: (identifier) value: (index_type_query type: (identifier))) statements: (type_alias_declaration name: (identifier) value: (index_type_query type: (qualified_identifier qualifier: (identifier) name: (identifier)))) statements: (type_alias_declaration name: (identifier) value: (index_type_query type: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier)))))) statements: (type_alias_declaration name: (identifier) value: (index_type_query type: (parenthesized_type type: (identifier)))) statements: (type_alias_declaration name: (identifier) value: (type_query expression: (identifier))) statements: (type_alias_declaration name: (identifier) value: (type_query expression: (type_query_member_expression object: (identifier) property: (identifier)))) statements: (type_alias_declaration name: (identifier) value: (type_query expression: (import_type module: (string_single elements: (string_fragment))))) statements: (type_alias_declaration name: (identifier) value: (index_type_query type: (type_query expression: (identifier)))) statements: (type_alias_declaration name: (identifier) value: (index_type_query type: (lookup_type object_type: (identifier) index_type: (predefined_type)))) statements: (type_alias_declaration name: (identifier) value: (and_type_expression types: (index_type_query type: (identifier)) types: (identifier))) statements: (type_alias_declaration name: (identifier) value: (lookup_type object_type: (type_query expression: (identifier)) index_type: (predefined_type))))",
     "expectedSourceOut": "\ntype T = keyof Person;\ntype T = keyof Person.P;\ntype T = keyof Person<P>;\ntype T = keyof (Person);\n\ntype T = typeof Person;\ntype T = typeof Person.P;\ntype T = typeof import('person');\n\ntype T = keyof typeof Person;\n\ntype T = keyof U[number];\ntype T = keyof U & V;\n\ntype T = typeof array[number];\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -71468,7 +71468,7 @@
         "$type": 351,
         "_expression": {
           "$type": 402,
-          "_source": {
+          "_module": {
             "$type": 437,
             "_elements": [
               {
@@ -71486,7 +71486,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (type_query expression: (import_type source: (string_single elements: (string_fragment)))))",
+    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (type_query expression: (import_type module: (string_single elements: (string_fragment)))))",
     "expectedSourceOut": "type T = typeof import('person');",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -72087,7 +72087,7 @@
       "$type": 351,
       "_expression": {
         "$type": 402,
-        "_source": {
+        "_module": {
           "$type": 437,
           "_elements": [
             {
@@ -72104,7 +72104,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_query expression: (import_type source: (string_single elements: (string_fragment))))",
+    "expectedReparseTree": "(type_query expression: (import_type module: (string_single elements: (string_fragment))))",
     "expectedSourceOut": "typeof import('person')",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -72198,7 +72198,7 @@
     "grammar": "typescript",
     "input": {
       "$type": 402,
-      "_source": {
+      "_module": {
         "$type": 437,
         "_elements": [
           {
@@ -72214,7 +72214,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_type source: (string_single elements: (string_fragment)))",
+    "expectedReparseTree": "(import_type module: (string_single elements: (string_fragment)))",
     "expectedSourceOut": "import('person')",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -91560,11 +91560,7 @@
             "_types": [
               {
                 "$type": 402,
-                "_qualifier": {
-                  "$text": "ReadStream",
-                  "$type": 1
-                },
-                "_source": {
+                "_module": {
                   "$type": 437,
                   "_elements": [
                     {
@@ -91572,6 +91568,10 @@
                       "$type": 108
                     }
                   ]
+                },
+                "_qualifier": {
+                  "$text": "ReadStream",
+                  "$type": 1
                 }
               },
               {
@@ -91613,7 +91613,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (type_alias_declaration name: (identifier) value: (and_type_expression types: (import_type source: (string_single elements: (string_fragment)) qualifier: (identifier)) types: (object_type members: (object_type_content item: (method_signature_plain name: (identifier) parameters: (formal_parameters)))))))",
+    "expectedReparseTree": "(program statements: (type_alias_declaration name: (identifier) value: (and_type_expression types: (import_type module: (string_single elements: (string_fragment)) qualifier: (identifier)) types: (object_type members: (object_type_content item: (method_signature_plain name: (identifier) parameters: (formal_parameters)))))))",
     "expectedSourceOut": "\ntype Foo = import('node:fs').ReadStream & {\n  bar();\n};\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -91641,11 +91641,7 @@
         "_types": [
           {
             "$type": 402,
-            "_qualifier": {
-              "$text": "ReadStream",
-              "$type": 1
-            },
-            "_source": {
+            "_module": {
               "$type": 437,
               "_elements": [
                 {
@@ -91653,6 +91649,10 @@
                   "$type": 108
                 }
               ]
+            },
+            "_qualifier": {
+              "$text": "ReadStream",
+              "$type": 1
             }
           },
           {
@@ -91692,7 +91692,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (and_type_expression types: (import_type source: (string_single elements: (string_fragment)) qualifier: (identifier)) types: (object_type members: (object_type_content item: (method_signature_plain name: (identifier) parameters: (formal_parameters))))))",
+    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (and_type_expression types: (import_type module: (string_single elements: (string_fragment)) qualifier: (identifier)) types: (object_type members: (object_type_content item: (method_signature_plain name: (identifier) parameters: (formal_parameters))))))",
     "expectedSourceOut": "type Foo = import('node:fs').ReadStream & {\n  bar();\n};",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -91713,11 +91713,7 @@
       "_types": [
         {
           "$type": 402,
-          "_qualifier": {
-            "$text": "ReadStream",
-            "$type": 1
-          },
-          "_source": {
+          "_module": {
             "$type": 437,
             "_elements": [
               {
@@ -91725,6 +91721,10 @@
                 "$type": 108
               }
             ]
+          },
+          "_qualifier": {
+            "$text": "ReadStream",
+            "$type": 1
           }
         },
         {
@@ -91763,7 +91763,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(and_type_expression types: (import_type source: (string_single elements: (string_fragment)) qualifier: (identifier)) types: (object_type members: (object_type_content item: (method_signature_plain name: (identifier) parameters: (formal_parameters)))))",
+    "expectedReparseTree": "(and_type_expression types: (import_type module: (string_single elements: (string_fragment)) qualifier: (identifier)) types: (object_type members: (object_type_content item: (method_signature_plain name: (identifier) parameters: (formal_parameters)))))",
     "expectedSourceOut": "import('node:fs').ReadStream & {\n  bar();\n}",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -91777,11 +91777,7 @@
     "grammar": "typescript",
     "input": {
       "$type": 402,
-      "_qualifier": {
-        "$text": "ReadStream",
-        "$type": 1
-      },
-      "_source": {
+      "_module": {
         "$type": 437,
         "_elements": [
           {
@@ -91789,6 +91785,10 @@
             "$type": 108
           }
         ]
+      },
+      "_qualifier": {
+        "$text": "ReadStream",
+        "$type": 1
       }
     },
     "kind": "render",
@@ -91797,7 +91797,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_type source: (string_single elements: (string_fragment)) qualifier: (identifier))",
+    "expectedReparseTree": "(import_type module: (string_single elements: (string_fragment)) qualifier: (identifier))",
     "expectedSourceOut": "import('node:fs').ReadStream",
     "grammar": "typescript",
     "kind": "roundtrip",

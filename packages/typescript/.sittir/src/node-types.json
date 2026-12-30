@@ -5460,6 +5460,16 @@
           }
         ]
       },
+      "module": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      },
       "qualifier": {
         "multiple": false,
         "required": false,
@@ -5470,16 +5480,6 @@
           },
           {
             "type": "qualified_identifier",
-            "named": true
-          }
-        ]
-      },
-      "source": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "string",
             "named": true
           }
         ]

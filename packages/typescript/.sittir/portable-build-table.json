@@ -95681,10 +95681,10 @@
 					"builder": "importType",
 					"slots": [
 						{
-							"name": "source",
+							"name": "module",
 							"steps": [
 								{
-									"key": "source"
+									"key": "module"
 								}
 							],
 							"multiple": false,
@@ -95693,7 +95693,7 @@
 								{
 									"at": [
 										402,
-										"source"
+										"module"
 									],
 									"kinds": [
 										275,
@@ -95916,7 +95916,7 @@
 						{
 							"absent": [],
 							"required": [
-								"source"
+								"module"
 							]
 						}
 					],
@@ -108628,7 +108628,7 @@
 			}
 		},
 		"402": {
-			"source": {
+			"module": {
 				"number": 0,
 				"kinds": [
 					436,
