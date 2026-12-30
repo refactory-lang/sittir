@@ -1190,7 +1190,7 @@ export function buildGenericName$data(
 	buildTypeArgumentList: (...args: any[]) => T.TypeArgumentList.Bound
 ): Pick<T.GenericName, '_type' | '_type_argument_list'> {
 	const _type = config.type;
-	const _type_argument_list = orDefault(
+	const _type_argument_list = orDefault<T.TypeArgumentList.Bound>(
 		wrapHoisted(
 			config.typeArgumentList,
 			(v: readonly never[]) =>

@@ -7377,35 +7377,35 @@ function _holds_attributeArgument(kind: number): boolean {
 					: kind === 461 || kind === 463 || kind === 464
 			: kind < 491
 				? (kind >= 467 && kind <= 475) || kind === 480 || kind === 483
-				: kind < 558
-					? kind === 491 || kind === 541 || kind === 542
-					: (kind >= 558 && kind <= 565) || kind === 577 || kind === 578;
+				: kind < 559
+					? kind === 491 || kind === 542 || kind === 543
+					: (kind >= 559 && kind <= 566) || kind === 578 || kind === 579;
 }
 
 function _holds_attributeList(kind: number): boolean {
-	return kind === 261 || kind === 566;
+	return kind === 261 || kind === 567;
 }
 
 function _holds_typeDeclaration(kind: number): boolean {
 	return kind < 280
 		? kind === 270 || kind === 272 || kind === 278
-		: kind === 280 || kind === 571 || kind === 572 || kind === 575 || kind === 576;
+		: kind === 280 || kind === 572 || kind === 573 || kind === 576 || kind === 577;
 }
 
 function _holds_enumDeclaration(kind: number): boolean {
-	return kind === 571 || kind === 572;
+	return kind === 572 || kind === 573;
 }
 
 function _holds_recordDeclaration(kind: number): boolean {
-	return kind === 575 || kind === 576;
+	return kind === 576 || kind === 577;
 }
 
 function _holds_declarationListBody(kind: number): boolean {
-	return kind === 573 || kind === 574;
+	return kind === 574 || kind === 575;
 }
 
 function _holds_typeParameterConstraint(kind: number): boolean {
-	return kind >= 553 && kind <= 557;
+	return kind >= 554 && kind <= 558;
 }
 
 function _holds_declaration(kind: number): boolean {
@@ -7417,9 +7417,9 @@ function _holds_declaration(kind: number): boolean {
 				: kind === 280 || kind === 292 || kind === 293
 		: kind < 307
 			? kind === 296 || kind === 297 || (kind >= 299 && kind <= 302) || kind === 305
-			: kind < 571
+			: kind < 572
 				? kind === 307 || kind === 485
-				: kind === 571 || kind === 572 || kind === 575 || kind === 576;
+				: kind === 572 || kind === 573 || kind === 576 || kind === 577;
 }
 
 function _holds_argument(kind: number): boolean {
@@ -7439,9 +7439,9 @@ function _holds_argument(kind: number): boolean {
 				: (kind >= 450 && kind <= 452) || (kind >= 454 && kind <= 457) || (kind >= 461 && kind <= 464)
 			: kind < 491
 				? (kind >= 467 && kind <= 475) || kind === 480 || kind === 483
-				: kind < 558
-					? kind === 491 || kind === 539 || kind === 540
-					: (kind >= 558 && kind <= 565) || kind === 577 || kind === 578;
+				: kind < 559
+					? kind === 491 || kind === 540 || kind === 541
+					: (kind >= 559 && kind <= 566) || kind === 578 || kind === 579;
 }
 
 function _holds_type(kind: number): boolean {
@@ -7459,25 +7459,25 @@ function _holds_statement(kind: number): boolean {
 		? kind < 358
 			? kind === 316 || (kind >= 349 && kind <= 356)
 			: kind === 358 || kind === 359 || kind === 364 || kind === 365 || (kind >= 370 && kind <= 372)
-		: kind < 551
+		: kind < 552
 			? (kind >= 375 && kind <= 379) || kind === 488
-			: kind === 551 || kind === 552 || kind === 568 || kind === 569 || (kind >= 581 && kind <= 583);
+			: kind === 552 || kind === 553 || kind === 569 || kind === 570 || (kind >= 582 && kind <= 584);
 }
 
 function _holds_yieldStatement(kind: number): boolean {
-	return kind === 568 || kind === 569;
+	return kind === 569 || kind === 570;
 }
 
 function _holds_switchStatement(kind: number): boolean {
-	return kind === 551 || kind === 552;
+	return kind === 552 || kind === 553;
 }
 
 function _holds_switchSection(kind: number): boolean {
-	return kind === 579 || kind === 580;
+	return kind === 580 || kind === 581;
 }
 
 function _holds_gotoStatement(kind: number): boolean {
-	return kind >= 581 && kind <= 583;
+	return kind >= 582 && kind <= 584;
 }
 
 function _holds_pattern(kind: number): boolean {
@@ -7501,9 +7501,9 @@ function _holds_expression(kind: number): boolean {
 				: (kind >= 450 && kind <= 452) || (kind >= 454 && kind <= 457) || kind === 461
 			: kind < 483
 				? kind === 463 || kind === 464 || (kind >= 467 && kind <= 475) || kind === 480
-				: kind < 558
+				: kind < 559
 					? kind === 483 || kind === 491
-					: (kind >= 558 && kind <= 565) || kind === 577 || kind === 578;
+					: (kind >= 559 && kind <= 566) || kind === 578 || kind === 579;
 }
 
 function _holds_nonLvalueExpression(kind: number): boolean {
@@ -7521,7 +7521,7 @@ function _holds_nonLvalueExpression(kind: number): boolean {
 				: (kind >= 454 && kind <= 457) || kind === 461 || kind === 463 || kind === 464
 			: kind < 491
 				? (kind >= 467 && kind <= 474) || kind === 480 || kind === 483
-				: kind === 491 || (kind >= 558 && kind <= 565) || kind === 577 || kind === 578;
+				: kind === 491 || (kind >= 559 && kind <= 566) || kind === 578 || kind === 579;
 }
 
 function _holds_lvalueExpression(kind: number): boolean {
@@ -7535,19 +7535,19 @@ function _holds_lvalueExpression(kind: number): boolean {
 }
 
 function _holds_postfixUnaryExpression(kind: number): boolean {
-	return kind === 561 || kind === 562;
+	return kind === 562 || kind === 563;
 }
 
 function _holds_prefixUnaryExpression(kind: number): boolean {
-	return kind >= 563 && kind <= 565;
+	return kind >= 564 && kind <= 566;
 }
 
 function _holds_conditionalAccessExpression(kind: number): boolean {
-	return kind === 577 || kind === 578;
+	return kind === 578 || kind === 579;
 }
 
 function _holds_interpolatedStringExpression(kind: number): boolean {
-	return kind >= 558 && kind <= 560;
+	return kind >= 559 && kind <= 561;
 }
 
 function _holds_literal(kind: number): boolean {
@@ -7680,29 +7680,29 @@ export function membersOf(kind: number): readonly number[] {
 	switch (kind) {
 		case TSKindId.AttributeArgument:
 			return [
-				541, 542, 44, 404, 558, 559, 560, 421, 577, 578, 135, 223, 224, 225, 226, 227, 210, 211, 212, 213, 214, 215,
-				216, 140, 141, 480, 232, 233, 483, 403, 427, 561, 562, 563, 564, 565, 432, 444, 445, 424, 423, 425, 426, 457,
+				542, 543, 44, 404, 559, 560, 561, 421, 578, 579, 135, 223, 224, 225, 226, 227, 210, 211, 212, 213, 214, 215,
+				216, 140, 141, 480, 232, 233, 483, 403, 427, 562, 563, 564, 565, 566, 432, 444, 445, 424, 423, 425, 426, 457,
 				428, 433, 463, 447, 464, 467, 468, 469, 470, 471, 472, 473, 474, 450, 451, 452, 454, 455, 456, 461, 408, 491,
 				37, 442, 475, 1, 328, 434, 407, 446
 			];
 		case TSKindId.AttributeList:
-			return [261, 566];
+			return [261, 567];
 		case TSKindId.TypeDeclaration:
-			return [270, 272, 571, 572, 278, 280, 575, 576];
+			return [270, 272, 572, 573, 278, 280, 576, 577];
 		case TSKindId.EnumDeclaration:
-			return [571, 572];
+			return [572, 573];
 		case TSKindId.RecordDeclaration:
-			return [575, 576];
+			return [576, 577];
 		case TSKindId.DeclarationListBody:
-			return [573, 574];
+			return [574, 575];
 		case TSKindId.TypeParameterConstraint:
-			return [553, 554, 555, 556, 557];
+			return [554, 555, 556, 557, 558];
 		case TSKindId.Declaration:
-			return [270, 272, 571, 572, 280, 296, 300, 301, 302, 575, 576, 297, 299, 305, 278, 267, 292, 293, 307, 260, 485];
+			return [270, 272, 572, 573, 280, 296, 300, 301, 302, 576, 577, 297, 299, 305, 278, 267, 292, 293, 307, 260, 485];
 		case TSKindId.Argument:
 			return [
-				539, 540, 44, 404, 558, 559, 560, 421, 577, 578, 135, 223, 224, 225, 226, 227, 210, 211, 212, 213, 214, 215,
-				216, 140, 141, 480, 232, 233, 483, 403, 427, 561, 562, 563, 564, 565, 432, 444, 445, 424, 423, 425, 426, 457,
+				540, 541, 44, 404, 559, 560, 561, 421, 578, 579, 135, 223, 224, 225, 226, 227, 210, 211, 212, 213, 214, 215,
+				216, 140, 141, 480, 232, 233, 483, 403, 427, 562, 563, 564, 565, 566, 432, 444, 445, 424, 423, 425, 426, 457,
 				428, 433, 463, 447, 464, 467, 468, 469, 470, 471, 472, 473, 474, 450, 451, 452, 454, 455, 456, 461, 408, 491,
 				37, 442, 475, 1, 328, 434, 407, 446, 462
 			];
@@ -7713,42 +7713,42 @@ export function membersOf(kind: number): readonly number[] {
 			];
 		case TSKindId.Statement:
 			return [
-				316, 349, 350, 351, 352, 353, 354, 355, 356, 358, 359, 568, 569, 551, 552, 364, 365, 370, 371, 372, 581, 582,
-				583, 375, 376, 377, 378, 379, 488
+				316, 349, 350, 351, 352, 353, 354, 355, 356, 358, 359, 569, 570, 552, 553, 364, 365, 370, 371, 372, 582, 583,
+				584, 375, 376, 377, 378, 379, 488
 			];
 		case TSKindId.YieldStatement:
-			return [568, 569];
+			return [569, 570];
 		case TSKindId.SwitchStatement:
-			return [551, 552];
+			return [552, 553];
 		case TSKindId.SwitchSection:
-			return [579, 580];
+			return [580, 581];
 		case TSKindId.GotoStatement:
-			return [581, 582, 583];
+			return [582, 583, 584];
 		case TSKindId.Pattern:
 			return [383, 396, 87, 388, 385, 393, 382, 384, 392, 395, 394, 387, 386];
 		case TSKindId.Expression:
 			return [
-				44, 404, 558, 559, 560, 421, 577, 578, 135, 223, 224, 225, 226, 227, 210, 211, 212, 213, 214, 215, 216, 140,
-				141, 480, 232, 233, 483, 403, 427, 561, 562, 563, 564, 565, 432, 444, 445, 424, 423, 425, 426, 457, 428, 433,
+				44, 404, 559, 560, 561, 421, 578, 579, 135, 223, 224, 225, 226, 227, 210, 211, 212, 213, 214, 215, 216, 140,
+				141, 480, 232, 233, 483, 403, 427, 562, 563, 564, 565, 566, 432, 444, 445, 424, 423, 425, 426, 457, 428, 433,
 				463, 447, 464, 467, 468, 469, 470, 471, 472, 473, 474, 450, 451, 452, 454, 455, 456, 461, 408, 491, 37, 442,
 				475, 1, 328, 434, 407, 446
 			];
 		case TSKindId.NonLvalueExpression:
 			return [
-				44, 404, 558, 559, 560, 421, 577, 578, 135, 223, 224, 225, 226, 227, 210, 211, 212, 213, 214, 215, 216, 140,
-				141, 480, 232, 233, 483, 403, 427, 561, 562, 563, 564, 565, 432, 444, 445, 424, 423, 425, 426, 457, 428, 433,
+				44, 404, 559, 560, 561, 421, 578, 579, 135, 223, 224, 225, 226, 227, 210, 211, 212, 213, 214, 215, 216, 140,
+				141, 480, 232, 233, 483, 403, 427, 562, 563, 564, 565, 566, 432, 444, 445, 424, 423, 425, 426, 457, 428, 433,
 				463, 447, 464, 467, 468, 469, 470, 471, 472, 473, 474, 450, 451, 452, 454, 455, 456, 461, 408, 491
 			];
 		case TSKindId.LvalueExpression:
 			return [37, 442, 475, 1, 328, 434, 407, 446];
 		case TSKindId.PostfixUnaryExpression:
-			return [561, 562];
+			return [562, 563];
 		case TSKindId.PrefixUnaryExpression:
-			return [563, 564, 565];
+			return [564, 565, 566];
 		case TSKindId.ConditionalAccessExpression:
-			return [577, 578];
+			return [578, 579];
 		case TSKindId.InterpolatedStringExpression:
-			return [558, 559, 560];
+			return [559, 560, 561];
 		case TSKindId.Literal:
 			return [135, 223, 224, 225, 226, 227, 210, 211, 212, 213, 214, 215, 216, 140, 141, 480, 232, 233, 483];
 		case TSKindId.CharacterLiteral:

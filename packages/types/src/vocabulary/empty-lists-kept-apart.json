@@ -583,9 +583,6 @@
 	"declaration.type.struct.record.public.internal": [
 		"parameters"
 	],
-	"expression.call": [
-		"typeArguments"
-	],
 	"expression.call.construct": [
 		"arguments",
 		"initializers",

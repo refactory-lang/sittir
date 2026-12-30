@@ -110,6 +110,7 @@ export default grammar(
 		generated: true,
 		edits: {
 			_argument_name: { '0': field('parameter') },
+			_bound_generic_name: { '0': field('type') },
 			_class_declaration_initializer: { '0': field('attributes'), '5': field('bounds') },
 			_constructor_declaration_initializer: { '0': field('attributes'), '4/0': field('initializer') },
 			_delegate_declaration_initializer: { '0': field('attributes'), '3': field('return_type') },
