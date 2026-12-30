@@ -29,7 +29,7 @@ import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { fromBareInput, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 import { registeredSlots } from '../compiler/model/shared.ts';
 import { classifyFactoryShape, resolveSingleFieldFactorySlot, bareTextSlot, classifyFromEmission } from '../compiler/model/shared.ts';
-import { admitStatement, heldArgumentsType, heldNodeCast, childElementType, foldBuiltType, listHasOptions, separatedListSurface, spellingTypeOf, listOptionKeys, spellingKeysOf, storedSlotType } from './factories.ts';
+import { admitStatement, heldArgumentsType, heldNodeCast, childElementType, foldBuiltType, foldItemsBuiltType, separatedListSurface, spellingTypeOf, listOptionKeys, spellingKeysOf, storedSlotType } from './factories.ts';
 import { hoistedListKind, holdsOwnKind, nestsInArray } from '../compiler/model/held-lists.ts';
 import { listSpreadTarget } from '../compiler/model/factories.ts';
 import { defaultFormOf, pinnedPropertiesOf } from '../compiler/model/refine-forms.ts';
@@ -447,8 +447,7 @@ function emitBranchFrom(
 			`  if (args.length > 1${oneItem}) return ${factory}(${spreadNode.fromFunctionName!}(...(args as Parameters<typeof ${spreadNode.fromFunctionName!}>))${heldNodeCast(nodeStorage.soleSlot!, spreadNode, nodeMap, kindEntries)})${asBound};`,
 			`  const input = args[0] as ${inputType}${inputOptional ? ' | undefined' : ''};`
 		];
-		const spreadStorage = storageNodeOf(spreadNode);
-		const spreadBuilt = foldBuiltType(node, { shape: 'items', param: 'A', options: spreadStorage instanceof AssembledList && listHasOptions(spreadStorage), keyed: true }, nodeMap, kindEntries);
+		const spreadBuilt = foldItemsBuiltType(node, spreadNode, true, nodeMap, kindEntries);
 		const spreadReturn = spreadBuilt === undefined ? widest : verbatimType(spreadBuilt);
 		const spreadParams: readonly Parameter[] = [{ label: 'args', rest: true, type: arrayType(predefinedType('unknown')) }];
 		declare =
@@ -695,7 +694,7 @@ function emitRestParamFromResolver(
 	const foldBuilt =
 		node === undefined || canonical === undefined
 			? undefined
-			: foldBuiltType(node, { shape: 'items', param: 'A', options: leadingOptions !== undefined, keyed: true }, nodeMap, kindEntries);
+			: foldItemsBuiltType(node, node, true, nodeMap, kindEntries);
 	const bound = qualifiedIdentifier(tName, 'Bound');
 	const returnType = foldBuilt === undefined ? factoryReturnTypeExpr(factory) : printTypeExpression(bound);
 	const built = foldBuilt === undefined ? buildCallExpr('_elems') : `${buildCallExpr('_elems')} as unknown as ${returnType}`;

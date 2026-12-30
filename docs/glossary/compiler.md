@@ -7365,13 +7365,13 @@ What an assembled kind holds of each fold its slots name, as `merge-shape.ts::he
 
 A subtype a supertype doesn't hold because it holds another under the same name: the two references, each with its storage id. `assemble.ts::resolveHiddenSubtypes` records one each time a name comes back with another storage id, and `refuseDroppedFoldKinds` judges them once the folds are linked.
 
-### `packages/codegen/src/compiler/alias-envelopes.ts::refuseDroppedFoldKinds`
+### `packages/codegen/src/compiler/alias-envelopes.ts::holdDifferingFoldKinds`
 
-Refuses a supertype that shows two kinds of one `merge` under the fold's name and so holds only the first, where a slot of theirs admits different kinds or differs in requiredness or arity (`admittedDifference`). Generation stops with a `supertype-fold-kind-dropped` failure naming the supertype, both kinds and the slot. Without it the supertype's type leaves the second kind out and the generated build refuses it where the supertype is held. Kinds whose slots agree pass, since every reader of the held kind reads the same facts of the dropped one; how many items a list needs is not compared, because each reader takes the fold's own minimum. A name that is no fold is not judged. A source and its copy never reach it: they arrive under different names, and the supertype holds both.
+Gives a supertype that shows several kinds of one `merge` under the fold's name each of them that differs from those it already holds (`admittedDiffer`). `resolveHiddenSubtypes` keeps one subtype per name, so the first stands for the others where their slots admit the same: typescript's `union_type`, whose two kinds do, stays one. It runs once the folds are linked, since a reference names its kind only then.
 
-### `packages/codegen/src/compiler/alias-envelopes.ts::admittedDifference`
+### `packages/codegen/src/compiler/alias-envelopes.ts::admittedDiffer`
 
-The first slot of two kinds of one fold that differs in requiredness, in arity or in the concrete kinds and literals it admits (`heldKindsOf`), as the text `refuseDroppedFoldKinds` reports, or undefined when every slot agrees. The two kinds have the same slot names, which `mergeDifference` checked when the fold was linked.
+Whether a slot of two kinds of one fold differs in requiredness, in arity or in the concrete kinds and literals it admits (`heldKindsOf`). How many items a kind needs doesn't count: a node of the fold takes its form from its items.
 
 ### `packages/codegen/src/compiler/alias-envelopes.ts::mergeRefusal`
 

@@ -11131,6 +11131,10 @@ The overload signatures of a refusing parameter list over a function's plain imp
 
 A parameter list with no type parameters, for a signature none of whose parameters holds a node, so it has nothing to refuse.
 
+### `packages/codegen/src/emitters/shared.ts::functionTypeText`
+
+A signature printed as a function type: its type parameters, its parameters and its return. `functionTypeOf` prints a signature that has no seat through it, and a seat whose return depends on its arguments is written with it, because the `Seat` alias takes one return for every call.
+
 ### `packages/codegen/src/emitters/shared.ts::functionTypeOf`
 
 A refusing signature as a function type, printed from the shape `refusingParam` recorded, for a declared type rather than a declaration (`declaredOverload`): a polymorph form builder's type is declared on the bundle it is seated in. A seat prints as its alias. A seated entry whose kind has an optional branch passes the names the branch requires as `branch`, the alias's `Needed`, which follows the numeric arguments (`seatRefusalArgs`). The branch belongs to the result, not the parameter, so it is not part of `ParamSeat`.
@@ -12596,6 +12600,8 @@ A declaration of a name bound to a reference.
 
 The printer of a kind's `$seated` table entry, for the strict or the loose surface: a `Seat` over the surface's row and the builder's return, carrying the numeric refusal the surface applies (`numericSeatRefusal`). Both `composeSeats` and `composeBranch` declare their entries through it, so every seated parent with a numeric slot refuses the literals its builder refuses, and one without prints the seat it always did.
 
+A fold over a list (`foldItemsNodeOf`) is declared as a function type of its own, with the return `foldItemsBuiltType` gives. `Seat` has one return for every call, so it would hide what the builder underneath says about its items, and a slot that holds one item would refuse a list built from one. The combinator then returns the declared type (`DECLARED_RETURN`), since its own `ReturnType` of the parent is the widest one.
+
 ### `packages/codegen/src/emitters/shared.ts::SeatGeneric`
 
 The generic a seat is spelled with: `Seat`, `ConfigSeat` or `OptionalConfigSeat`.
@@ -13181,6 +13187,10 @@ Where a fold builder's input holds its slots: `slots`, each slot in a type param
 ### `packages/codegen/src/emitters/factories.ts::foldBuiltType`
 
 The return type of a fold's builder, strict or loose, or `undefined` for a kind that is no fold. A fold position narrows its slot type to the grammar kind it holds, so a builder that returned the fold's widest type would be refused where its input fits (a parsed case tuple's case patterns rebuilt with `bareTuplePattern` and placed at `case_clause.pattern`) and accepted where it does not. It writes only how the input is put as a config of the fold's slots (`FoldInput`) and names the grammar's `FoldFacts` for the rest, so what a slot builds from text or a scalar has one source for every builder. A fold that holds its own kind is flagged (`holdsOwnKind`), since its builder takes a node of that kind as the slot's value. The loose emitter declares the builder as an overload with this return over an implementation that keeps the builder's own return type, since the body can't produce a type that depends on its input.
+
+### `packages/codegen/src/emitters/factories.ts::foldItemsBuiltType`
+
+The return type of a fold's builder that takes a list's items as its arguments (`foldBuiltType` over `FoldItems`), or `undefined` for a kind that is no fold. `items` is the kind whose builder takes the items: the node itself for a list, or the list it forwards to. That kind decides whether an options object may lead the arguments. `keyed` says whether a lone config may hold the items under the slot's key, which the loose builders take and the strict ones don't. The loose coercers and both surfaces' seats (`polymorphs.ts::seatedDeclarationOf`) write the type through it.
 
 ### `packages/codegen/src/emitters/factories.ts::forwardedFoldType`
 
