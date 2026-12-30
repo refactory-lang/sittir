@@ -2283,7 +2283,7 @@ fn chunk_answer(env: napi::Env, chunks: &mut crate::arena::ArenaChunks, buffers:
     use napi::JsValue;
     let env = &env;
     let gone = |chunk: u32| napi::Error::from_reason(format!("the built chunk {chunk} is not live"));
-    let calls = chunks.calls();
+    let calls = chunks.calls(chunk);
     let data = match kind {
         ChunkKind::Strings => buffers.view(env, calls, chunks.bytes_part(chunk).ok_or_else(|| gone(chunk))?)?,
         _ => buffers.view(env, calls, chunks.words_part(chunk).ok_or_else(|| gone(chunk))?)?,
@@ -2293,7 +2293,7 @@ fn chunk_answer(env: napi::Env, chunks: &mut crate::arena::ArenaChunks, buffers:
     settle_buffers(*env, chunks, buffers)?;
     let sealed = sealed
         .map(|(sealed, meta)| -> napi::Result<napi::bindgen_prelude::Object<'_>> {
-            let meta = buffers.view(env, calls, meta)?;
+            let meta = buffers.view(env, chunks.calls(sealed), meta)?;
             let mut object = napi::bindgen_prelude::Object::new(env)?;
             napi::bindgen_prelude::JsObjectValue::set_named_property(&mut object, "chunk", sealed)?;
             napi::bindgen_prelude::JsObjectValue::set_named_property(&mut object, "meta", meta)?;
@@ -2715,7 +2715,7 @@ fn chunk_read(env: napi::Env, arena: &mut crate::engine::BuiltArena, chunk: u32)
         return Ok(None);
     };
     let Some(allocation) = built.allocation(chunk) else { return Ok(None) };
-    let calls = built.calls();
+    let calls = built.calls(chunk);
     let data = match (name, built.words_part(chunk)) {
         (Some(name), Some(mem)) => Some((name, buffers.view(env, calls, mem)?)),
         _ => None,
