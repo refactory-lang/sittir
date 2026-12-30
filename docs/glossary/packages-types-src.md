@@ -1346,7 +1346,7 @@ What a number, bigint or boolean builds at a slot: the slot's leaves whose scala
 
 ### `packages/types/src/node-surface.ts::AfterOptions`
 
-The arguments left after a list builder's leading options. A node, scalar, array or `undefined` stays in the arguments. A seat that accepts group configs supplies the list's option keys. It skips an untagged object only when every key is an option, so `{}` and a typed `ListOptions` count as options while a group config counts as an item. The optional `$type?: never` in `ListOptions` adds no run-time key. A coercer that takes no group configs can use `true` and keep only a config with the list's own key (`Slot`). With `false`, all arguments stay.
+The arguments left after a list builder's leading options. A node, scalar, array or `undefined` stays in the arguments. `Options` holds the list's option keys. An untagged object is skipped only when every key is an option, as the generated builder decides at run time, so `{}` and a typed `ListOptions` count as options while a group config, or a config under the list's own key, counts as an item. The optional `$type?: never` in `ListOptions` adds no run-time key. A head typed as either is taken both ways, so the count is a union. With `false`, all arguments stay.
 
 ### `packages/types/src/node-surface.ts::FoldSelf`
 

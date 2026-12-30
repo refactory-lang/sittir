@@ -219,6 +219,10 @@ describe('FoldItems', () => {
 		type Mixed = { delimiter: 2; content: Param.Bound };
 		expectTypeOf<ItemsOf<[Mixed]>['element']>().toEqualTypeOf<readonly [Mixed]>();
 		expectTypeOf<ItemsOf<[{ element: [Param.Bound] }]>>().toEqualTypeOf<{ element: [Param.Bound] }>();
+		type Either = ItemsOf<[Options | Group, Param.Bound]>['element'];
+		expectTypeOf<Either['length']>().toEqualTypeOf<1 | 2>();
+		expectTypeOf<ItemsOf<[undefined, Param.Bound]>['element']['length']>().toEqualTypeOf<2>();
+		expectTypeOf<ItemsOf<[{}, Param.Bound]>['element']['length']>().toEqualTypeOf<1>();
 	});
 });
 

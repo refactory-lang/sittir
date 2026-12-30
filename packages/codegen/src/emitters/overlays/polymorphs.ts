@@ -341,7 +341,7 @@ function seatedDeclarationOf(
 	const items = foldItemsNodeOf(node, nodeMap, kindEntries);
 	return (surface, argsType, returnType, expr) => {
 		const row = refusingParam('args', argsType, { rest: true, loose: looseRefusal(nodeMap), numeric: numericSeatRefusal(node, nodeMap, surface), ...seatWords(surface) });
-		const built = items === undefined ? undefined : foldItemsBuiltType(node, items, surface === 'loose', nodeMap, kindEntries, 'seat');
+		const built = items === undefined ? undefined : foldItemsBuiltType(node, items, surface === 'loose', nodeMap, kindEntries);
 		const type = built === undefined ? functionTypeOf(row, returnType, branch === undefined ? undefined : branch.needed.map((name) => asciiJson(name)).join(' | ')) : declaredOverload(row, built).map(functionTypeText).join(' & ');
 		return seatDeclaration(ctx, node.kind, name, type, expr);
 	};
