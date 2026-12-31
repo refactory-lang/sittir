@@ -46,20 +46,32 @@ export const openedOr = (item: unknown, open: Open): unknown => {
 interface Lender {
 	readonly wrapper: { readonly $type: number };
 	readonly mark: boolean;
+	readonly sides: readonly Side[];
 }
 
 let lentTo = new Map<object, readonly Lender[]>();
-let lent = new Set<object>();
+let lent = new Map<object, Set<Side>>();
 let whole = new Set<object>();
 let marks: Lender[] | undefined;
+
+const OUTER = ['leading', 'trailing'] as const;
 
 const lend = (wrapper: { readonly $type: number }, found: unknown): void => {
 	const commented = ownsSides(wrapper) && sidesOf(wrapper) !== undefined;
 	if (hasKind(found)) {
 		if (!commented && (marks === undefined || marks.length === 0)) return;
-		lentTo.set(found, [...(marks ?? []), ...(commented ? [{ wrapper, mark: false }] : [])]);
+		lentTo.set(found, [...(marks ?? []), ...(commented ? [{ wrapper, mark: false, sides: OUTER }] : [])]);
 		if (marks !== undefined) marks = [];
-	} else if (commented && typeof found === 'number') marks?.push({ wrapper, mark: true });
+	} else if (!commented) return;
+	else if (typeof found === 'number') marks?.push({ wrapper, mark: true, sides: OUTER });
+	else if (Array.isArray(found)) {
+		lendSide(wrapper, found[0], 'leading');
+		lendSide(wrapper, found.at(-1), 'trailing');
+	}
+};
+
+const lendSide = (wrapper: { readonly $type: number }, found: unknown, side: Side): void => {
+	if (hasKind(found)) lentTo.set(found, [...(lentTo.get(found) ?? []), { wrapper, mark: false, sides: [side] }]);
 };
 
 export const unreadIn = (items: unknown, unreadOf: (item: ReadNode) => string | undefined): string | undefined => {
@@ -212,7 +224,7 @@ export const withRead = <T>(read: () => T): T => {
 	handedOn = new Set();
 	shownAs = new Map();
 	lentTo = new Map();
-	lent = new Set();
+	lent = new Map();
 	whole = new Set();
 	try {
 		return read();
@@ -270,13 +282,15 @@ const commentsOn = (node: object, isComment: (kind: number) => boolean): Comment
 	const leading: unknown[] = [];
 	const trailing: unknown[] = [];
 	const after: unknown[] = [];
-	for (const { wrapper, mark } of lenders) {
+	for (const { wrapper, mark, sides } of lenders) {
 		const theirs = ownCommentsOn(wrapper, isComment);
 		if (theirs === undefined) continue;
-		if (mark) leading.push(...(theirs.leading ?? []), ...(theirs.trailing ?? []));
+		const leads = sides.includes('leading') ? (theirs.leading ?? []) : [];
+		const trails = sides.includes('trailing') ? (theirs.trailing ?? []) : [];
+		if (mark) leading.push(...leads, ...trails);
 		else {
-			leading.push(...(theirs.leading ?? []));
-			after.push(...(theirs.trailing ?? []));
+			leading.push(...leads);
+			after.push(...trails);
 		}
 	}
 	leading.push(...(own?.leading ?? []));
@@ -330,7 +344,7 @@ const takeConsumed = (node: { readonly $type: number }, holder: Structured, isCo
 	for (const row of rowsOf(node)) {
 		for (const item of itemsAt(node, row)) {
 			if (!hasKind(item) || shownAs.has(item) || whole.has(item)) continue;
-			const comments = lent.has(item) ? undefined : ownCommentsOn(item, isComment);
+			const comments = unlent(item, ownCommentsOn(item, isComment));
 			if (comments !== undefined) {
 				const shown = shownUnder(item);
 				if (comments.leading !== undefined) attach(shown[0] ?? holder, 'leading', comments.leading.map(read), shown.length > 0);
@@ -342,15 +356,21 @@ const takeConsumed = (node: { readonly $type: number }, holder: Structured, isCo
 	}
 };
 
+const unlent = (node: object, comments: Comments | undefined): Comments | undefined => {
+	const taken = lent.get(node);
+	if (taken === undefined || comments === undefined) return comments;
+	return Object.fromEntries(Object.entries(comments).filter(([side]) => side !== 'inner' && !taken.has(side as Side)));
+};
+
 export const commented = <T>(node: { readonly $type: number }, result: T, isComment: (kind: number) => boolean, read: CommentReader, carried: PortableCarried | undefined): T => {
 	if (owners?.length === 0 || (result as unknown) === node || !isStructured(result)) return result;
 	const readComment: ReadComment = (entry) => read(entry, carried, 1);
 	takeConsumed(node, result, isComment, readComment);
 	const own = commentsOn(node, isComment);
 	if (own !== undefined) {
-		const given = lent.has(node) ? (['inner'] as const) : TRIVIA_SIDES;
-		for (const side of given) if (own[side] !== undefined) attach(result, side, own[side].map(readComment), side === 'leading');
-		for (const { wrapper } of lentTo.get(node) ?? []) lent.add(wrapper);
+		const taken = lent.get(node);
+		for (const side of TRIVIA_SIDES) if (own[side] !== undefined && taken?.has(side) !== true) attach(result, side, own[side].map(readComment), side === 'leading');
+		for (const { wrapper, sides } of lentTo.get(node) ?? []) lent.set(wrapper, new Set([...(lent.get(wrapper) ?? []), ...sides]));
 	}
 	shownAs.set(node, result);
 	return result;

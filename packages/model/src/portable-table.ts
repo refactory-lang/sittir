@@ -42,6 +42,7 @@ export interface PortableContainer {
 	readonly holder?: number;
 	readonly slots?: readonly PortableSlotRoute[];
 	readonly sets?: { readonly kind: number; readonly modifiers: readonly string[]; readonly elements?: readonly number[] };
+	readonly terminated?: true;
 }
 
 export interface PortableSeat {

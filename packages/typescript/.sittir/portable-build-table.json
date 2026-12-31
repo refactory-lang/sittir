@@ -1077,6 +1077,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -1441,6 +1442,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -1920,6 +1922,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -3427,6 +3430,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -4118,6 +4122,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -5724,6 +5729,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -6380,6 +6386,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -6932,6 +6939,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -7584,6 +7592,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -8250,6 +8259,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -12123,6 +12133,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -12633,6 +12644,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -13039,6 +13051,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -13545,6 +13558,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -14065,6 +14079,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -16514,6 +16529,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -16855,6 +16871,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -17206,6 +17223,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -17557,6 +17575,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -28657,6 +28676,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -29540,6 +29560,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -30319,6 +30340,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -31198,6 +31220,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -32091,6 +32114,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -41324,6 +41348,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -42218,6 +42243,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -43007,6 +43033,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -43896,6 +43923,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -44799,6 +44827,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -52553,6 +52582,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -52874,6 +52904,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -53203,6 +53234,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -53495,6 +53527,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -61347,6 +61380,7 @@
 										},
 										{
 											"builder": "classBodyMemberMethodSig",
+											"terminated": true,
 											"key": "methodSignature"
 										}
 									]
@@ -61379,6 +61413,7 @@
 										},
 										{
 											"builder": "classBodyMemberDeclaration",
+											"terminated": true,
 											"key": "member"
 										}
 									]
@@ -61962,6 +61997,7 @@
 										},
 										{
 											"builder": "classBodyMemberMethodSig",
+											"terminated": true,
 											"key": "methodSignature"
 										}
 									]
@@ -61994,6 +62030,7 @@
 										},
 										{
 											"builder": "classBodyMemberDeclaration",
+											"terminated": true,
 											"key": "member"
 										}
 									]
@@ -77723,6 +77760,7 @@
 										},
 										{
 											"builder": "classBodyMemberMethodSig",
+											"terminated": true,
 											"key": "methodSignature"
 										}
 									]
@@ -77755,6 +77793,7 @@
 										},
 										{
 											"builder": "classBodyMemberDeclaration",
+											"terminated": true,
 											"key": "member"
 										}
 									]
@@ -79189,6 +79228,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -79873,6 +79913,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -81277,6 +81318,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -84100,6 +84142,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -87182,6 +87225,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -88498,6 +88542,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -88775,6 +88820,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -89039,6 +89085,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression",
 											"kind": 208
 										}
@@ -89270,6 +89317,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression",
 											"kind": 208
 										}
@@ -89734,6 +89782,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -90315,6 +90364,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -90553,6 +90603,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression",
 											"kind": 208
 										}
@@ -90863,6 +90914,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -91101,6 +91153,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression",
 											"kind": 208
 										}
@@ -91551,6 +91604,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -91789,6 +91843,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression",
 											"kind": 208
 										}
@@ -92264,6 +92319,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -92502,6 +92558,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression",
 											"kind": 208
 										}
@@ -92839,6 +92896,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -93077,6 +93135,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression",
 											"kind": 208
 										}
@@ -93475,6 +93534,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -93966,6 +94026,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]
@@ -94240,6 +94301,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement",
+											"terminated": true,
 											"key": "expression"
 										}
 									]

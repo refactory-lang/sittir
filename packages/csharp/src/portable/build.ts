@@ -10,6 +10,7 @@ import {
 	admittedStructure,
 	admittedWord,
 	atLeast,
+	commentedAround,
 	commentedBuild,
 	decimalSpelling,
 	holdsNone,
@@ -20,9 +21,11 @@ import {
 	refuseOtherValue,
 	refuseUnheld,
 	spelledValueIs,
+	standsBeside,
 	statesOnly,
 	unbuilt
 } from '@sittir/common/portable/utils';
+import type { SeatAgain } from '@sittir/common/portable/utils';
 import { refusedWords0, refusedWords1, refusedWords2, refusedWords3 } from '../refused-words.js';
 import type { CsharpNode } from '../types.js';
 import { isNode as isAnyNode } from '@sittir/common/utils';
@@ -23983,6 +23986,8 @@ const clause_case_switch$580_statements = (value: clause_case_switch$Slots['stat
 		return unseated('clause.case.switch.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('clause.case.switch.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, clause_case_switch$580_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -24164,6 +24169,7 @@ const clause_case_switch$580_statements = (value: clause_case_switch$Slots['stat
 			return unbuilt('clause.case.switch.statements', value);
 	}
 };
+const clause_case_switch$580_statements$again: SeatAgain = (value) => clause_case_switch$580_statements(value);
 type clause_case_switch$581_statements$Item = _I10;
 const clause_case_switch$581_statements = (value: clause_case_switch$Slots['statements']) => {
 	if (typeof value === 'string') {
@@ -24201,6 +24207,8 @@ const clause_case_switch$581_statements = (value: clause_case_switch$Slots['stat
 		return unseated('clause.case.switch.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('clause.case.switch.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, clause_case_switch$581_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -24382,6 +24390,7 @@ const clause_case_switch$581_statements = (value: clause_case_switch$Slots['stat
 			return unbuilt('clause.case.switch.statements', value);
 	}
 };
+const clause_case_switch$581_statements$again: SeatAgain = (value) => clause_case_switch$581_statements(value);
 type clause_catch$366_guard$Item = _I3;
 const clause_catch$366_guard = (value: clause_catch$Slots['guard']) => {
 	if (typeof value === 'string') {
@@ -24842,6 +24851,8 @@ const clause_catch$366_statements = (value: clause_catch$Slots['statements']) =>
 		return unseated('clause.catch.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('clause.catch.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, clause_catch$366_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -25023,6 +25034,7 @@ const clause_catch$366_statements = (value: clause_catch$Slots['statements']) =>
 			return unbuilt('clause.catch.statements', value);
 	}
 };
+const clause_catch$366_statements$again: SeatAgain = (value) => clause_catch$366_statements(value);
 type clause_catch$366_type$Item = _I11;
 const clause_catch$366_type = (value: clause_catch$Slots['type']) => {
 	if (typeof value === 'string') {
@@ -30918,6 +30930,8 @@ const declaration_function$379_statements = (value: declaration_function$Slots['
 		return unseated('declaration.function.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_function$379_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -31099,6 +31113,7 @@ const declaration_function$379_statements = (value: declaration_function$Slots['
 			return unbuilt('declaration.function.statements', value);
 	}
 };
+const declaration_function$379_statements$again: SeatAgain = (value) => declaration_function$379_statements(value);
 type declaration_function$379_typeParameters$item$Item = _I19;
 const declaration_function$379_typeParameters$item = (value: declaration_function$Slots['typeParameters']) => {
 	if (typeof value === 'string') {
@@ -32265,6 +32280,8 @@ const declaration_member_accessor_adder$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.adder.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_member_accessor_adder$304_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -32446,6 +32463,8 @@ const declaration_member_accessor_adder$304_statements = (
 			return unbuilt('declaration.member.accessor.adder.statements', value);
 	}
 };
+const declaration_member_accessor_adder$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_adder$304_statements(value);
 type declaration_member_accessor_adder_private$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.adder.private']['attributes']['attribute.list'];
@@ -32921,6 +32940,13 @@ const declaration_member_accessor_adder_private$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.adder.private.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_adder_private$304_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -33102,6 +33128,8 @@ const declaration_member_accessor_adder_private$304_statements = (
 			return unbuilt('declaration.member.accessor.adder.private.statements', value);
 	}
 };
+const declaration_member_accessor_adder_private$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_adder_private$304_statements(value);
 type declaration_member_accessor_adder_private_protected$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.adder.private.protected']['attributes']['attribute.list'];
@@ -33577,6 +33605,13 @@ const declaration_member_accessor_adder_private_protected$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.adder.private.protected.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_adder_private_protected$304_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -33758,6 +33793,8 @@ const declaration_member_accessor_adder_private_protected$304_statements = (
 			return unbuilt('declaration.member.accessor.adder.private.protected.statements', value);
 	}
 };
+const declaration_member_accessor_adder_private_protected$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_adder_private_protected$304_statements(value);
 type declaration_member_accessor_adder_protected$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.adder.protected']['attributes']['attribute.list'];
@@ -34233,6 +34270,13 @@ const declaration_member_accessor_adder_protected$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.adder.protected.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_adder_protected$304_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -34414,6 +34458,8 @@ const declaration_member_accessor_adder_protected$304_statements = (
 			return unbuilt('declaration.member.accessor.adder.protected.statements', value);
 	}
 };
+const declaration_member_accessor_adder_protected$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_adder_protected$304_statements(value);
 type declaration_member_accessor_adder_protected_internal$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.adder.protected.internal']['attributes']['attribute.list'];
@@ -34889,6 +34935,13 @@ const declaration_member_accessor_adder_protected_internal$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.adder.protected.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_adder_protected_internal$304_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -35070,6 +35123,8 @@ const declaration_member_accessor_adder_protected_internal$304_statements = (
 			return unbuilt('declaration.member.accessor.adder.protected.internal.statements', value);
 	}
 };
+const declaration_member_accessor_adder_protected_internal$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_adder_protected_internal$304_statements(value);
 type declaration_member_accessor_adder_public_internal$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.adder.public.internal']['attributes']['attribute.list'];
@@ -35545,6 +35600,13 @@ const declaration_member_accessor_adder_public_internal$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.adder.public.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_adder_public_internal$304_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -35726,6 +35788,8 @@ const declaration_member_accessor_adder_public_internal$304_statements = (
 			return unbuilt('declaration.member.accessor.adder.public.internal.statements', value);
 	}
 };
+const declaration_member_accessor_adder_public_internal$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_adder_public_internal$304_statements(value);
 type declaration_member_accessor_adder_signature$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.adder.signature']['attributes']['attribute.list'];
@@ -36390,6 +36454,13 @@ const declaration_member_accessor_getter$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.getter.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_getter$304_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -36571,6 +36642,8 @@ const declaration_member_accessor_getter$304_statements = (
 			return unbuilt('declaration.member.accessor.getter.statements', value);
 	}
 };
+const declaration_member_accessor_getter$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_getter$304_statements(value);
 type declaration_member_accessor_getter_private$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.getter.private']['attributes']['attribute.list'];
@@ -37046,6 +37119,13 @@ const declaration_member_accessor_getter_private$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.getter.private.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_getter_private$304_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -37227,6 +37307,8 @@ const declaration_member_accessor_getter_private$304_statements = (
 			return unbuilt('declaration.member.accessor.getter.private.statements', value);
 	}
 };
+const declaration_member_accessor_getter_private$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_getter_private$304_statements(value);
 type declaration_member_accessor_getter_private_protected$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.getter.private.protected']['attributes']['attribute.list'];
@@ -37702,6 +37784,13 @@ const declaration_member_accessor_getter_private_protected$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.getter.private.protected.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_getter_private_protected$304_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -37883,6 +37972,8 @@ const declaration_member_accessor_getter_private_protected$304_statements = (
 			return unbuilt('declaration.member.accessor.getter.private.protected.statements', value);
 	}
 };
+const declaration_member_accessor_getter_private_protected$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_getter_private_protected$304_statements(value);
 type declaration_member_accessor_getter_protected$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.getter.protected']['attributes']['attribute.list'];
@@ -38358,6 +38449,13 @@ const declaration_member_accessor_getter_protected$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.getter.protected.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_getter_protected$304_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -38539,6 +38637,8 @@ const declaration_member_accessor_getter_protected$304_statements = (
 			return unbuilt('declaration.member.accessor.getter.protected.statements', value);
 	}
 };
+const declaration_member_accessor_getter_protected$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_getter_protected$304_statements(value);
 type declaration_member_accessor_getter_protected_internal$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.getter.protected.internal']['attributes']['attribute.list'];
@@ -39014,6 +39114,13 @@ const declaration_member_accessor_getter_protected_internal$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.getter.protected.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_getter_protected_internal$304_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -39195,6 +39302,8 @@ const declaration_member_accessor_getter_protected_internal$304_statements = (
 			return unbuilt('declaration.member.accessor.getter.protected.internal.statements', value);
 	}
 };
+const declaration_member_accessor_getter_protected_internal$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_getter_protected_internal$304_statements(value);
 type declaration_member_accessor_getter_public_internal$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.getter.public.internal']['attributes']['attribute.list'];
@@ -39670,6 +39779,13 @@ const declaration_member_accessor_getter_public_internal$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.getter.public.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_getter_public_internal$304_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -39851,6 +39967,8 @@ const declaration_member_accessor_getter_public_internal$304_statements = (
 			return unbuilt('declaration.member.accessor.getter.public.internal.statements', value);
 	}
 };
+const declaration_member_accessor_getter_public_internal$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_getter_public_internal$304_statements(value);
 type declaration_member_accessor_getter_signature$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.getter.signature']['attributes']['attribute.list'];
@@ -40515,6 +40633,13 @@ const declaration_member_accessor_remover$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.remover.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_remover$304_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -40696,6 +40821,8 @@ const declaration_member_accessor_remover$304_statements = (
 			return unbuilt('declaration.member.accessor.remover.statements', value);
 	}
 };
+const declaration_member_accessor_remover$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_remover$304_statements(value);
 type declaration_member_accessor_remover_private$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.remover.private']['attributes']['attribute.list'];
@@ -41171,6 +41298,13 @@ const declaration_member_accessor_remover_private$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.remover.private.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_remover_private$304_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -41352,6 +41486,8 @@ const declaration_member_accessor_remover_private$304_statements = (
 			return unbuilt('declaration.member.accessor.remover.private.statements', value);
 	}
 };
+const declaration_member_accessor_remover_private$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_remover_private$304_statements(value);
 type declaration_member_accessor_remover_private_protected$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.remover.private.protected']['attributes']['attribute.list'];
@@ -41827,6 +41963,13 @@ const declaration_member_accessor_remover_private_protected$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.remover.private.protected.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_remover_private_protected$304_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -42008,6 +42151,8 @@ const declaration_member_accessor_remover_private_protected$304_statements = (
 			return unbuilt('declaration.member.accessor.remover.private.protected.statements', value);
 	}
 };
+const declaration_member_accessor_remover_private_protected$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_remover_private_protected$304_statements(value);
 type declaration_member_accessor_remover_protected$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.remover.protected']['attributes']['attribute.list'];
@@ -42483,6 +42628,13 @@ const declaration_member_accessor_remover_protected$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.remover.protected.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_remover_protected$304_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -42664,6 +42816,8 @@ const declaration_member_accessor_remover_protected$304_statements = (
 			return unbuilt('declaration.member.accessor.remover.protected.statements', value);
 	}
 };
+const declaration_member_accessor_remover_protected$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_remover_protected$304_statements(value);
 type declaration_member_accessor_remover_protected_internal$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.remover.protected.internal']['attributes']['attribute.list'];
@@ -43139,6 +43293,13 @@ const declaration_member_accessor_remover_protected_internal$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.remover.protected.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_remover_protected_internal$304_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -43320,6 +43481,8 @@ const declaration_member_accessor_remover_protected_internal$304_statements = (
 			return unbuilt('declaration.member.accessor.remover.protected.internal.statements', value);
 	}
 };
+const declaration_member_accessor_remover_protected_internal$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_remover_protected_internal$304_statements(value);
 type declaration_member_accessor_remover_public_internal$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.remover.public.internal']['attributes']['attribute.list'];
@@ -43795,6 +43958,13 @@ const declaration_member_accessor_remover_public_internal$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.remover.public.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_remover_public_internal$304_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -43976,6 +44146,8 @@ const declaration_member_accessor_remover_public_internal$304_statements = (
 			return unbuilt('declaration.member.accessor.remover.public.internal.statements', value);
 	}
 };
+const declaration_member_accessor_remover_public_internal$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_remover_public_internal$304_statements(value);
 type declaration_member_accessor_remover_signature$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.remover.signature']['attributes']['attribute.list'];
@@ -44640,6 +44812,13 @@ const declaration_member_accessor_setter$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.setter.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_setter$304_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -44821,6 +45000,8 @@ const declaration_member_accessor_setter$304_statements = (
 			return unbuilt('declaration.member.accessor.setter.statements', value);
 	}
 };
+const declaration_member_accessor_setter$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_setter$304_statements(value);
 type declaration_member_accessor_setter_init$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.setter.init']['attributes']['attribute.list'];
@@ -45296,6 +45477,13 @@ const declaration_member_accessor_setter_init$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.setter.init.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_setter_init$304_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -45477,6 +45665,8 @@ const declaration_member_accessor_setter_init$304_statements = (
 			return unbuilt('declaration.member.accessor.setter.init.statements', value);
 	}
 };
+const declaration_member_accessor_setter_init$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_setter_init$304_statements(value);
 type declaration_member_accessor_setter_init_private$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.setter.init.private']['attributes']['attribute.list'];
@@ -45952,6 +46142,13 @@ const declaration_member_accessor_setter_init_private$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.setter.init.private.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_setter_init_private$304_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -46133,6 +46330,8 @@ const declaration_member_accessor_setter_init_private$304_statements = (
 			return unbuilt('declaration.member.accessor.setter.init.private.statements', value);
 	}
 };
+const declaration_member_accessor_setter_init_private$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_setter_init_private$304_statements(value);
 type declaration_member_accessor_setter_init_private_protected$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.setter.init.private.protected']['attributes']['attribute.list'];
@@ -46608,6 +46807,13 @@ const declaration_member_accessor_setter_init_private_protected$304_statements =
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.setter.init.private.protected.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_setter_init_private_protected$304_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -46789,6 +46995,8 @@ const declaration_member_accessor_setter_init_private_protected$304_statements =
 			return unbuilt('declaration.member.accessor.setter.init.private.protected.statements', value);
 	}
 };
+const declaration_member_accessor_setter_init_private_protected$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_setter_init_private_protected$304_statements(value);
 type declaration_member_accessor_setter_init_protected$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.setter.init.protected']['attributes']['attribute.list'];
@@ -47264,6 +47472,13 @@ const declaration_member_accessor_setter_init_protected$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.setter.init.protected.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_setter_init_protected$304_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -47445,6 +47660,8 @@ const declaration_member_accessor_setter_init_protected$304_statements = (
 			return unbuilt('declaration.member.accessor.setter.init.protected.statements', value);
 	}
 };
+const declaration_member_accessor_setter_init_protected$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_setter_init_protected$304_statements(value);
 type declaration_member_accessor_setter_init_protected_internal$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.setter.init.protected.internal']['attributes']['attribute.list'];
@@ -47920,6 +48137,13 @@ const declaration_member_accessor_setter_init_protected_internal$304_statements 
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.setter.init.protected.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_setter_init_protected_internal$304_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -48101,6 +48325,8 @@ const declaration_member_accessor_setter_init_protected_internal$304_statements 
 			return unbuilt('declaration.member.accessor.setter.init.protected.internal.statements', value);
 	}
 };
+const declaration_member_accessor_setter_init_protected_internal$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_setter_init_protected_internal$304_statements(value);
 type declaration_member_accessor_setter_init_public_internal$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.setter.init.public.internal']['attributes']['attribute.list'];
@@ -48576,6 +48802,13 @@ const declaration_member_accessor_setter_init_public_internal$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.setter.init.public.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_setter_init_public_internal$304_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -48757,6 +48990,8 @@ const declaration_member_accessor_setter_init_public_internal$304_statements = (
 			return unbuilt('declaration.member.accessor.setter.init.public.internal.statements', value);
 	}
 };
+const declaration_member_accessor_setter_init_public_internal$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_setter_init_public_internal$304_statements(value);
 type declaration_member_accessor_setter_init_signature$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.setter.init.signature']['attributes']['attribute.list'];
@@ -49424,6 +49659,13 @@ const declaration_member_accessor_setter_private$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.setter.private.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_setter_private$304_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -49605,6 +49847,8 @@ const declaration_member_accessor_setter_private$304_statements = (
 			return unbuilt('declaration.member.accessor.setter.private.statements', value);
 	}
 };
+const declaration_member_accessor_setter_private$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_setter_private$304_statements(value);
 type declaration_member_accessor_setter_private_protected$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.setter.private.protected']['attributes']['attribute.list'];
@@ -50080,6 +50324,13 @@ const declaration_member_accessor_setter_private_protected$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.setter.private.protected.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_setter_private_protected$304_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -50261,6 +50512,8 @@ const declaration_member_accessor_setter_private_protected$304_statements = (
 			return unbuilt('declaration.member.accessor.setter.private.protected.statements', value);
 	}
 };
+const declaration_member_accessor_setter_private_protected$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_setter_private_protected$304_statements(value);
 type declaration_member_accessor_setter_protected$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.setter.protected']['attributes']['attribute.list'];
@@ -50736,6 +50989,13 @@ const declaration_member_accessor_setter_protected$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.setter.protected.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_setter_protected$304_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -50917,6 +51177,8 @@ const declaration_member_accessor_setter_protected$304_statements = (
 			return unbuilt('declaration.member.accessor.setter.protected.statements', value);
 	}
 };
+const declaration_member_accessor_setter_protected$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_setter_protected$304_statements(value);
 type declaration_member_accessor_setter_protected_internal$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.setter.protected.internal']['attributes']['attribute.list'];
@@ -51392,6 +51654,13 @@ const declaration_member_accessor_setter_protected_internal$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.setter.protected.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_setter_protected_internal$304_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -51573,6 +51842,8 @@ const declaration_member_accessor_setter_protected_internal$304_statements = (
 			return unbuilt('declaration.member.accessor.setter.protected.internal.statements', value);
 	}
 };
+const declaration_member_accessor_setter_protected_internal$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_setter_protected_internal$304_statements(value);
 type declaration_member_accessor_setter_public_internal$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.setter.public.internal']['attributes']['attribute.list'];
@@ -52048,6 +52319,13 @@ const declaration_member_accessor_setter_public_internal$304_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.accessor.setter.public.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_accessor_setter_public_internal$304_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -52229,6 +52507,8 @@ const declaration_member_accessor_setter_public_internal$304_statements = (
 			return unbuilt('declaration.member.accessor.setter.public.internal.statements', value);
 	}
 };
+const declaration_member_accessor_setter_public_internal$304_statements$again: SeatAgain = (value) =>
+	declaration_member_accessor_setter_public_internal$304_statements(value);
 type declaration_member_accessor_setter_signature$304_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.accessor.setter.signature']['attributes']['attribute.list'];
@@ -52967,6 +53247,8 @@ const declaration_member_constructor$297_statements = (value: declaration_member
 		return unseated('declaration.member.constructor.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.constructor.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_member_constructor$297_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -53148,6 +53430,8 @@ const declaration_member_constructor$297_statements = (value: declaration_member
 			return unbuilt('declaration.member.constructor.statements', value);
 	}
 };
+const declaration_member_constructor$297_statements$again: SeatAgain = (value) =>
+	declaration_member_constructor$297_statements(value);
 type declaration_member_constructor_private$297_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.constructor.private']['attributes']['attribute.list'];
@@ -53720,6 +54004,13 @@ const declaration_member_constructor_private$297_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.constructor.private.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_constructor_private$297_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -53901,6 +54192,8 @@ const declaration_member_constructor_private$297_statements = (
 			return unbuilt('declaration.member.constructor.private.statements', value);
 	}
 };
+const declaration_member_constructor_private$297_statements$again: SeatAgain = (value) =>
+	declaration_member_constructor_private$297_statements(value);
 type declaration_member_constructor_private_protected$297_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.constructor.private.protected']['attributes']['attribute.list'];
@@ -54478,6 +54771,13 @@ const declaration_member_constructor_private_protected$297_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.constructor.private.protected.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_constructor_private_protected$297_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -54659,6 +54959,8 @@ const declaration_member_constructor_private_protected$297_statements = (
 			return unbuilt('declaration.member.constructor.private.protected.statements', value);
 	}
 };
+const declaration_member_constructor_private_protected$297_statements$again: SeatAgain = (value) =>
+	declaration_member_constructor_private_protected$297_statements(value);
 type declaration_member_constructor_protected$297_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.constructor.protected']['attributes']['attribute.list'];
@@ -55236,6 +55538,13 @@ const declaration_member_constructor_protected$297_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.constructor.protected.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_constructor_protected$297_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -55417,6 +55726,8 @@ const declaration_member_constructor_protected$297_statements = (
 			return unbuilt('declaration.member.constructor.protected.statements', value);
 	}
 };
+const declaration_member_constructor_protected$297_statements$again: SeatAgain = (value) =>
+	declaration_member_constructor_protected$297_statements(value);
 type declaration_member_constructor_protected_internal$297_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.constructor.protected.internal']['attributes']['attribute.list'];
@@ -55994,6 +56305,13 @@ const declaration_member_constructor_protected_internal$297_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.constructor.protected.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_constructor_protected_internal$297_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -56175,6 +56493,8 @@ const declaration_member_constructor_protected_internal$297_statements = (
 			return unbuilt('declaration.member.constructor.protected.internal.statements', value);
 	}
 };
+const declaration_member_constructor_protected_internal$297_statements$again: SeatAgain = (value) =>
+	declaration_member_constructor_protected_internal$297_statements(value);
 type declaration_member_constructor_public$297_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.constructor.public']['attributes']['attribute.list'];
@@ -56743,6 +57063,13 @@ const declaration_member_constructor_public$297_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.constructor.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_constructor_public$297_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -56924,6 +57251,8 @@ const declaration_member_constructor_public$297_statements = (
 			return unbuilt('declaration.member.constructor.public.statements', value);
 	}
 };
+const declaration_member_constructor_public$297_statements$again: SeatAgain = (value) =>
+	declaration_member_constructor_public$297_statements(value);
 type declaration_member_constructor_public_internal$297_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.constructor.public.internal']['attributes']['attribute.list'];
@@ -57501,6 +57830,13 @@ const declaration_member_constructor_public_internal$297_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.constructor.public.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_constructor_public_internal$297_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -57682,6 +58018,8 @@ const declaration_member_constructor_public_internal$297_statements = (
 			return unbuilt('declaration.member.constructor.public.internal.statements', value);
 	}
 };
+const declaration_member_constructor_public_internal$297_statements$again: SeatAgain = (value) =>
+	declaration_member_constructor_public_internal$297_statements(value);
 type declaration_member_constructor_signature$297_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.constructor.signature']['attributes']['attribute.list'];
@@ -60053,6 +60391,8 @@ const declaration_member_destructor$299_statements = (value: declaration_member_
 		return unseated('declaration.member.destructor.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.destructor.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_member_destructor$299_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -60234,6 +60574,8 @@ const declaration_member_destructor$299_statements = (value: declaration_member_
 			return unbuilt('declaration.member.destructor.statements', value);
 	}
 };
+const declaration_member_destructor$299_statements$again: SeatAgain = (value) =>
+	declaration_member_destructor$299_statements(value);
 type declaration_member_destructor_extern$299_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.destructor.extern']['attributes']['attribute.list'];
@@ -60732,6 +61074,13 @@ const declaration_member_destructor_extern$299_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.destructor.extern.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_destructor_extern$299_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -60913,6 +61262,8 @@ const declaration_member_destructor_extern$299_statements = (
 			return unbuilt('declaration.member.destructor.extern.statements', value);
 	}
 };
+const declaration_member_destructor_extern$299_statements$again: SeatAgain = (value) =>
+	declaration_member_destructor_extern$299_statements(value);
 type declaration_member_enum_member$277_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.enum_member']['attributes']['attribute.list'];
@@ -96269,6 +96620,8 @@ const declaration_member_method$300_statements = (value: declaration_member_meth
 		return unseated('declaration.member.method.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_member_method$300_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -96450,6 +96803,8 @@ const declaration_member_method$300_statements = (value: declaration_member_meth
 			return unbuilt('declaration.member.method.statements', value);
 	}
 };
+const declaration_member_method$300_statements$again: SeatAgain = (value) =>
+	declaration_member_method$300_statements(value);
 type declaration_member_method$300_typeParameters$item$Item = _I19;
 const declaration_member_method$300_typeParameters$item = (
 	value: declaration_member_method$Slots['typeParameters']
@@ -97185,6 +97540,8 @@ const declaration_member_method_private$300_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.private.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_member_method_private$300_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -97366,6 +97723,8 @@ const declaration_member_method_private$300_statements = (
 			return unbuilt('declaration.member.method.private.statements', value);
 	}
 };
+const declaration_member_method_private$300_statements$again: SeatAgain = (value) =>
+	declaration_member_method_private$300_statements(value);
 type declaration_member_method_private$300_typeParameters$item$Item = _I19;
 const declaration_member_method_private$300_typeParameters$item = (
 	value: declaration_member_method_private$Slots['typeParameters']
@@ -98124,6 +98483,13 @@ const declaration_member_method_private_protected$300_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.private.protected.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_private_protected$300_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -98305,6 +98671,8 @@ const declaration_member_method_private_protected$300_statements = (
 			return unbuilt('declaration.member.method.private.protected.statements', value);
 	}
 };
+const declaration_member_method_private_protected$300_statements$again: SeatAgain = (value) =>
+	declaration_member_method_private_protected$300_statements(value);
 type declaration_member_method_private_protected$300_typeParameters$item$Item = _I19;
 const declaration_member_method_private_protected$300_typeParameters$item = (
 	value: declaration_member_method_private_protected$Slots['typeParameters']
@@ -99048,6 +99416,13 @@ const declaration_member_method_protected$300_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.protected.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_protected$300_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -99229,6 +99604,8 @@ const declaration_member_method_protected$300_statements = (
 			return unbuilt('declaration.member.method.protected.statements', value);
 	}
 };
+const declaration_member_method_protected$300_statements$again: SeatAgain = (value) =>
+	declaration_member_method_protected$300_statements(value);
 type declaration_member_method_protected$300_typeParameters$item$Item = _I19;
 const declaration_member_method_protected$300_typeParameters$item = (
 	value: declaration_member_method_protected$Slots['typeParameters']
@@ -99987,6 +100364,13 @@ const declaration_member_method_protected_internal$300_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.protected.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_protected_internal$300_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -100168,6 +100552,8 @@ const declaration_member_method_protected_internal$300_statements = (
 			return unbuilt('declaration.member.method.protected.internal.statements', value);
 	}
 };
+const declaration_member_method_protected_internal$300_statements$again: SeatAgain = (value) =>
+	declaration_member_method_protected_internal$300_statements(value);
 type declaration_member_method_protected_internal$300_typeParameters$item$Item = _I19;
 const declaration_member_method_protected_internal$300_typeParameters$item = (
 	value: declaration_member_method_protected_internal$Slots['typeParameters']
@@ -100889,6 +101275,8 @@ const declaration_member_method_public$300_statements = (
 		return unseated('declaration.member.method.public.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_member_method_public$300_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -101070,6 +101458,8 @@ const declaration_member_method_public$300_statements = (
 			return unbuilt('declaration.member.method.public.statements', value);
 	}
 };
+const declaration_member_method_public$300_statements$again: SeatAgain = (value) =>
+	declaration_member_method_public$300_statements(value);
 type declaration_member_method_public$300_typeParameters$item$Item = _I19;
 const declaration_member_method_public$300_typeParameters$item = (
 	value: declaration_member_method_public$Slots['typeParameters']
@@ -101828,6 +102218,13 @@ const declaration_member_method_public_internal$300_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.public.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_public_internal$300_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -102009,6 +102406,8 @@ const declaration_member_method_public_internal$300_statements = (
 			return unbuilt('declaration.member.method.public.internal.statements', value);
 	}
 };
+const declaration_member_method_public_internal$300_statements$again: SeatAgain = (value) =>
+	declaration_member_method_public_internal$300_statements(value);
 type declaration_member_method_public_internal$300_typeParameters$item$Item = _I19;
 const declaration_member_method_public_internal$300_typeParameters$item = (
 	value: declaration_member_method_public_internal$Slots['typeParameters']
@@ -113786,6 +114185,8 @@ const declaration_member_method_static$300_statements = (
 		return unseated('declaration.member.method.static.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.static.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_member_method_static$300_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -113967,6 +114368,8 @@ const declaration_member_method_static$300_statements = (
 			return unbuilt('declaration.member.method.static.statements', value);
 	}
 };
+const declaration_member_method_static$300_statements$again: SeatAgain = (value) =>
+	declaration_member_method_static$300_statements(value);
 type declaration_member_method_static$300_typeParameters$item$Item = _I19;
 const declaration_member_method_static$300_typeParameters$item = (
 	value: declaration_member_method_static$Slots['typeParameters']
@@ -114725,6 +115128,13 @@ const declaration_member_method_static_private$300_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.private.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_static_private$300_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -114906,6 +115316,8 @@ const declaration_member_method_static_private$300_statements = (
 			return unbuilt('declaration.member.method.static.private.statements', value);
 	}
 };
+const declaration_member_method_static_private$300_statements$again: SeatAgain = (value) =>
+	declaration_member_method_static_private$300_statements(value);
 type declaration_member_method_static_private$300_typeParameters$item$Item = _I19;
 const declaration_member_method_static_private$300_typeParameters$item = (
 	value: declaration_member_method_static_private$Slots['typeParameters']
@@ -115664,6 +116076,13 @@ const declaration_member_method_static_private_protected$300_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.private.protected.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_static_private_protected$300_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -115845,6 +116264,8 @@ const declaration_member_method_static_private_protected$300_statements = (
 			return unbuilt('declaration.member.method.static.private.protected.statements', value);
 	}
 };
+const declaration_member_method_static_private_protected$300_statements$again: SeatAgain = (value) =>
+	declaration_member_method_static_private_protected$300_statements(value);
 type declaration_member_method_static_private_protected$300_typeParameters$item$Item = _I19;
 const declaration_member_method_static_private_protected$300_typeParameters$item = (
 	value: declaration_member_method_static_private_protected$Slots['typeParameters']
@@ -116604,6 +117025,13 @@ const declaration_member_method_static_protected$300_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.protected.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_static_protected$300_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -116785,6 +117213,8 @@ const declaration_member_method_static_protected$300_statements = (
 			return unbuilt('declaration.member.method.static.protected.statements', value);
 	}
 };
+const declaration_member_method_static_protected$300_statements$again: SeatAgain = (value) =>
+	declaration_member_method_static_protected$300_statements(value);
 type declaration_member_method_static_protected$300_typeParameters$item$Item = _I19;
 const declaration_member_method_static_protected$300_typeParameters$item = (
 	value: declaration_member_method_static_protected$Slots['typeParameters']
@@ -117543,6 +117973,13 @@ const declaration_member_method_static_protected_internal$300_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.protected.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_static_protected_internal$300_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -117724,6 +118161,8 @@ const declaration_member_method_static_protected_internal$300_statements = (
 			return unbuilt('declaration.member.method.static.protected.internal.statements', value);
 	}
 };
+const declaration_member_method_static_protected_internal$300_statements$again: SeatAgain = (value) =>
+	declaration_member_method_static_protected_internal$300_statements(value);
 type declaration_member_method_static_protected_internal$300_typeParameters$item$Item = _I19;
 const declaration_member_method_static_protected_internal$300_typeParameters$item = (
 	value: declaration_member_method_static_protected_internal$Slots['typeParameters']
@@ -118483,6 +118922,13 @@ const declaration_member_method_static_public$300_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_static_public$300_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -118664,6 +119110,8 @@ const declaration_member_method_static_public$300_statements = (
 			return unbuilt('declaration.member.method.static.public.statements', value);
 	}
 };
+const declaration_member_method_static_public$300_statements$again: SeatAgain = (value) =>
+	declaration_member_method_static_public$300_statements(value);
 type declaration_member_method_static_public$300_typeParameters$item$Item = _I19;
 const declaration_member_method_static_public$300_typeParameters$item = (
 	value: declaration_member_method_static_public$Slots['typeParameters']
@@ -119422,6 +119870,13 @@ const declaration_member_method_static_public_internal$300_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_static_public_internal$300_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -119603,6 +120058,8 @@ const declaration_member_method_static_public_internal$300_statements = (
 			return unbuilt('declaration.member.method.static.public.internal.statements', value);
 	}
 };
+const declaration_member_method_static_public_internal$300_statements$again: SeatAgain = (value) =>
+	declaration_member_method_static_public_internal$300_statements(value);
 type declaration_member_method_static_public_internal$300_typeParameters$item$Item = _I19;
 const declaration_member_method_static_public_internal$300_typeParameters$item = (
 	value: declaration_member_method_static_public_internal$Slots['typeParameters']
@@ -120302,6 +120759,13 @@ const declaration_member_operator_arithmetic_add$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.arithmetic.add.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_arithmetic_add$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -120483,6 +120947,8 @@ const declaration_member_operator_arithmetic_add$292_statements = (
 			return unbuilt('declaration.member.operator.arithmetic.add.statements', value);
 	}
 };
+const declaration_member_operator_arithmetic_add$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_arithmetic_add$292_statements(value);
 type declaration_member_operator_arithmetic_add_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.arithmetic.add.public']['attributes']['attribute.list'];
@@ -121153,6 +121619,13 @@ const declaration_member_operator_arithmetic_add_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.arithmetic.add.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_arithmetic_add_public$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -121334,6 +121807,8 @@ const declaration_member_operator_arithmetic_add_public$292_statements = (
 			return unbuilt('declaration.member.operator.arithmetic.add.public.statements', value);
 	}
 };
+const declaration_member_operator_arithmetic_add_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_arithmetic_add_public$292_statements(value);
 type declaration_member_operator_arithmetic_divide$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.arithmetic.divide']['attributes']['attribute.list'];
@@ -122004,6 +122479,13 @@ const declaration_member_operator_arithmetic_divide$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.arithmetic.divide.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_arithmetic_divide$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -122185,6 +122667,8 @@ const declaration_member_operator_arithmetic_divide$292_statements = (
 			return unbuilt('declaration.member.operator.arithmetic.divide.statements', value);
 	}
 };
+const declaration_member_operator_arithmetic_divide$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_arithmetic_divide$292_statements(value);
 type declaration_member_operator_arithmetic_divide_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.arithmetic.divide.public']['attributes']['attribute.list'];
@@ -122855,6 +123339,13 @@ const declaration_member_operator_arithmetic_divide_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.arithmetic.divide.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_arithmetic_divide_public$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -123036,6 +123527,8 @@ const declaration_member_operator_arithmetic_divide_public$292_statements = (
 			return unbuilt('declaration.member.operator.arithmetic.divide.public.statements', value);
 	}
 };
+const declaration_member_operator_arithmetic_divide_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_arithmetic_divide_public$292_statements(value);
 type declaration_member_operator_arithmetic_modulo$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.arithmetic.modulo']['attributes']['attribute.list'];
@@ -123706,6 +124199,13 @@ const declaration_member_operator_arithmetic_modulo$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.arithmetic.modulo.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_arithmetic_modulo$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -123887,6 +124387,8 @@ const declaration_member_operator_arithmetic_modulo$292_statements = (
 			return unbuilt('declaration.member.operator.arithmetic.modulo.statements', value);
 	}
 };
+const declaration_member_operator_arithmetic_modulo$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_arithmetic_modulo$292_statements(value);
 type declaration_member_operator_arithmetic_modulo_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.arithmetic.modulo.public']['attributes']['attribute.list'];
@@ -124557,6 +125059,13 @@ const declaration_member_operator_arithmetic_modulo_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.arithmetic.modulo.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_arithmetic_modulo_public$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -124738,6 +125247,8 @@ const declaration_member_operator_arithmetic_modulo_public$292_statements = (
 			return unbuilt('declaration.member.operator.arithmetic.modulo.public.statements', value);
 	}
 };
+const declaration_member_operator_arithmetic_modulo_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_arithmetic_modulo_public$292_statements(value);
 type declaration_member_operator_arithmetic_multiply$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.arithmetic.multiply']['attributes']['attribute.list'];
@@ -125408,6 +125919,13 @@ const declaration_member_operator_arithmetic_multiply$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.arithmetic.multiply.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_arithmetic_multiply$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -125589,6 +126107,8 @@ const declaration_member_operator_arithmetic_multiply$292_statements = (
 			return unbuilt('declaration.member.operator.arithmetic.multiply.statements', value);
 	}
 };
+const declaration_member_operator_arithmetic_multiply$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_arithmetic_multiply$292_statements(value);
 type declaration_member_operator_arithmetic_multiply_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.arithmetic.multiply.public']['attributes']['attribute.list'];
@@ -126259,6 +126779,13 @@ const declaration_member_operator_arithmetic_multiply_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.arithmetic.multiply.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_arithmetic_multiply_public$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -126440,6 +126967,8 @@ const declaration_member_operator_arithmetic_multiply_public$292_statements = (
 			return unbuilt('declaration.member.operator.arithmetic.multiply.public.statements', value);
 	}
 };
+const declaration_member_operator_arithmetic_multiply_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_arithmetic_multiply_public$292_statements(value);
 type declaration_member_operator_arithmetic_subtract$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.arithmetic.subtract']['attributes']['attribute.list'];
@@ -127110,6 +127639,13 @@ const declaration_member_operator_arithmetic_subtract$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.arithmetic.subtract.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_arithmetic_subtract$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -127291,6 +127827,8 @@ const declaration_member_operator_arithmetic_subtract$292_statements = (
 			return unbuilt('declaration.member.operator.arithmetic.subtract.statements', value);
 	}
 };
+const declaration_member_operator_arithmetic_subtract$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_arithmetic_subtract$292_statements(value);
 type declaration_member_operator_arithmetic_subtract_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.arithmetic.subtract.public']['attributes']['attribute.list'];
@@ -127961,6 +128499,13 @@ const declaration_member_operator_arithmetic_subtract_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.arithmetic.subtract.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_arithmetic_subtract_public$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -128142,6 +128687,8 @@ const declaration_member_operator_arithmetic_subtract_public$292_statements = (
 			return unbuilt('declaration.member.operator.arithmetic.subtract.public.statements', value);
 	}
 };
+const declaration_member_operator_arithmetic_subtract_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_arithmetic_subtract_public$292_statements(value);
 type declaration_member_operator_bitwise_and$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.bitwise.and']['attributes']['attribute.list'];
@@ -128812,6 +129359,13 @@ const declaration_member_operator_bitwise_and$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.bitwise.and.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_bitwise_and$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -128993,6 +129547,8 @@ const declaration_member_operator_bitwise_and$292_statements = (
 			return unbuilt('declaration.member.operator.bitwise.and.statements', value);
 	}
 };
+const declaration_member_operator_bitwise_and$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_bitwise_and$292_statements(value);
 type declaration_member_operator_bitwise_and_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.bitwise.and.public']['attributes']['attribute.list'];
@@ -129663,6 +130219,13 @@ const declaration_member_operator_bitwise_and_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.bitwise.and.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_bitwise_and_public$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -129844,6 +130407,8 @@ const declaration_member_operator_bitwise_and_public$292_statements = (
 			return unbuilt('declaration.member.operator.bitwise.and.public.statements', value);
 	}
 };
+const declaration_member_operator_bitwise_and_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_bitwise_and_public$292_statements(value);
 type declaration_member_operator_bitwise_or$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.bitwise.or']['attributes']['attribute.list'];
@@ -130513,6 +131078,13 @@ const declaration_member_operator_bitwise_or$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.bitwise.or.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_bitwise_or$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -130694,6 +131266,8 @@ const declaration_member_operator_bitwise_or$292_statements = (
 			return unbuilt('declaration.member.operator.bitwise.or.statements', value);
 	}
 };
+const declaration_member_operator_bitwise_or$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_bitwise_or$292_statements(value);
 type declaration_member_operator_bitwise_or_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.bitwise.or.public']['attributes']['attribute.list'];
@@ -131364,6 +131938,13 @@ const declaration_member_operator_bitwise_or_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.bitwise.or.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_bitwise_or_public$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -131545,6 +132126,8 @@ const declaration_member_operator_bitwise_or_public$292_statements = (
 			return unbuilt('declaration.member.operator.bitwise.or.public.statements', value);
 	}
 };
+const declaration_member_operator_bitwise_or_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_bitwise_or_public$292_statements(value);
 type declaration_member_operator_bitwise_xor$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.bitwise.xor']['attributes']['attribute.list'];
@@ -132215,6 +132798,13 @@ const declaration_member_operator_bitwise_xor$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.bitwise.xor.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_bitwise_xor$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -132396,6 +132986,8 @@ const declaration_member_operator_bitwise_xor$292_statements = (
 			return unbuilt('declaration.member.operator.bitwise.xor.statements', value);
 	}
 };
+const declaration_member_operator_bitwise_xor$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_bitwise_xor$292_statements(value);
 type declaration_member_operator_bitwise_xor_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.bitwise.xor.public']['attributes']['attribute.list'];
@@ -133066,6 +133658,13 @@ const declaration_member_operator_bitwise_xor_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.bitwise.xor.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_bitwise_xor_public$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -133247,6 +133846,8 @@ const declaration_member_operator_bitwise_xor_public$292_statements = (
 			return unbuilt('declaration.member.operator.bitwise.xor.public.statements', value);
 	}
 };
+const declaration_member_operator_bitwise_xor_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_bitwise_xor_public$292_statements(value);
 type declaration_member_operator_boolean_false$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.boolean.false']['attributes']['attribute.list'];
@@ -133917,6 +134518,13 @@ const declaration_member_operator_boolean_false$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.boolean.false.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_boolean_false$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -134098,6 +134706,8 @@ const declaration_member_operator_boolean_false$292_statements = (
 			return unbuilt('declaration.member.operator.boolean.false.statements', value);
 	}
 };
+const declaration_member_operator_boolean_false$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_boolean_false$292_statements(value);
 type declaration_member_operator_boolean_false_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.boolean.false.public']['attributes']['attribute.list'];
@@ -134768,6 +135378,13 @@ const declaration_member_operator_boolean_false_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.boolean.false.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_boolean_false_public$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -134949,6 +135566,8 @@ const declaration_member_operator_boolean_false_public$292_statements = (
 			return unbuilt('declaration.member.operator.boolean.false.public.statements', value);
 	}
 };
+const declaration_member_operator_boolean_false_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_boolean_false_public$292_statements(value);
 type declaration_member_operator_boolean_true$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.boolean.true']['attributes']['attribute.list'];
@@ -135619,6 +136238,13 @@ const declaration_member_operator_boolean_true$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.boolean.true.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_boolean_true$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -135800,6 +136426,8 @@ const declaration_member_operator_boolean_true$292_statements = (
 			return unbuilt('declaration.member.operator.boolean.true.statements', value);
 	}
 };
+const declaration_member_operator_boolean_true$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_boolean_true$292_statements(value);
 type declaration_member_operator_boolean_true_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.boolean.true.public']['attributes']['attribute.list'];
@@ -136470,6 +137098,13 @@ const declaration_member_operator_boolean_true_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.boolean.true.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_boolean_true_public$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -136651,6 +137286,8 @@ const declaration_member_operator_boolean_true_public$292_statements = (
 			return unbuilt('declaration.member.operator.boolean.true.public.statements', value);
 	}
 };
+const declaration_member_operator_boolean_true_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_boolean_true_public$292_statements(value);
 type declaration_member_operator_comparison_equal$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.comparison.equal']['attributes']['attribute.list'];
@@ -137321,6 +137958,13 @@ const declaration_member_operator_comparison_equal$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.comparison.equal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_comparison_equal$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -137502,6 +138146,8 @@ const declaration_member_operator_comparison_equal$292_statements = (
 			return unbuilt('declaration.member.operator.comparison.equal.statements', value);
 	}
 };
+const declaration_member_operator_comparison_equal$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_comparison_equal$292_statements(value);
 type declaration_member_operator_comparison_equal_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.comparison.equal.public']['attributes']['attribute.list'];
@@ -138172,6 +138818,13 @@ const declaration_member_operator_comparison_equal_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.comparison.equal.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_comparison_equal_public$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -138353,6 +139006,8 @@ const declaration_member_operator_comparison_equal_public$292_statements = (
 			return unbuilt('declaration.member.operator.comparison.equal.public.statements', value);
 	}
 };
+const declaration_member_operator_comparison_equal_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_comparison_equal_public$292_statements(value);
 type declaration_member_operator_comparison_greater$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.comparison.greater']['attributes']['attribute.list'];
@@ -139023,6 +139678,13 @@ const declaration_member_operator_comparison_greater$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.comparison.greater.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_comparison_greater$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -139204,6 +139866,8 @@ const declaration_member_operator_comparison_greater$292_statements = (
 			return unbuilt('declaration.member.operator.comparison.greater.statements', value);
 	}
 };
+const declaration_member_operator_comparison_greater$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_comparison_greater$292_statements(value);
 type declaration_member_operator_comparison_greater_equal$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.comparison.greater_equal']['attributes']['attribute.list'];
@@ -139874,6 +140538,13 @@ const declaration_member_operator_comparison_greater_equal$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.comparison.greater_equal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_comparison_greater_equal$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -140055,6 +140726,8 @@ const declaration_member_operator_comparison_greater_equal$292_statements = (
 			return unbuilt('declaration.member.operator.comparison.greater_equal.statements', value);
 	}
 };
+const declaration_member_operator_comparison_greater_equal$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_comparison_greater_equal$292_statements(value);
 type declaration_member_operator_comparison_greater_equal_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.comparison.greater_equal.public']['attributes']['attribute.list'];
@@ -140725,6 +141398,13 @@ const declaration_member_operator_comparison_greater_equal_public$292_statements
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.comparison.greater_equal.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_comparison_greater_equal_public$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -140906,6 +141586,8 @@ const declaration_member_operator_comparison_greater_equal_public$292_statements
 			return unbuilt('declaration.member.operator.comparison.greater_equal.public.statements', value);
 	}
 };
+const declaration_member_operator_comparison_greater_equal_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_comparison_greater_equal_public$292_statements(value);
 type declaration_member_operator_comparison_greater_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.comparison.greater.public']['attributes']['attribute.list'];
@@ -141576,6 +142258,13 @@ const declaration_member_operator_comparison_greater_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.comparison.greater.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_comparison_greater_public$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -141757,6 +142446,8 @@ const declaration_member_operator_comparison_greater_public$292_statements = (
 			return unbuilt('declaration.member.operator.comparison.greater.public.statements', value);
 	}
 };
+const declaration_member_operator_comparison_greater_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_comparison_greater_public$292_statements(value);
 type declaration_member_operator_comparison_less$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.comparison.less']['attributes']['attribute.list'];
@@ -142427,6 +143118,13 @@ const declaration_member_operator_comparison_less$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.comparison.less.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_comparison_less$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -142608,6 +143306,8 @@ const declaration_member_operator_comparison_less$292_statements = (
 			return unbuilt('declaration.member.operator.comparison.less.statements', value);
 	}
 };
+const declaration_member_operator_comparison_less$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_comparison_less$292_statements(value);
 type declaration_member_operator_comparison_less_equal$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.comparison.less_equal']['attributes']['attribute.list'];
@@ -143278,6 +143978,13 @@ const declaration_member_operator_comparison_less_equal$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.comparison.less_equal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_comparison_less_equal$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -143459,6 +144166,8 @@ const declaration_member_operator_comparison_less_equal$292_statements = (
 			return unbuilt('declaration.member.operator.comparison.less_equal.statements', value);
 	}
 };
+const declaration_member_operator_comparison_less_equal$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_comparison_less_equal$292_statements(value);
 type declaration_member_operator_comparison_less_equal_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.comparison.less_equal.public']['attributes']['attribute.list'];
@@ -144129,6 +144838,13 @@ const declaration_member_operator_comparison_less_equal_public$292_statements = 
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.comparison.less_equal.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_comparison_less_equal_public$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -144310,6 +145026,8 @@ const declaration_member_operator_comparison_less_equal_public$292_statements = 
 			return unbuilt('declaration.member.operator.comparison.less_equal.public.statements', value);
 	}
 };
+const declaration_member_operator_comparison_less_equal_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_comparison_less_equal_public$292_statements(value);
 type declaration_member_operator_comparison_less_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.comparison.less.public']['attributes']['attribute.list'];
@@ -144980,6 +145698,13 @@ const declaration_member_operator_comparison_less_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.comparison.less.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_comparison_less_public$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -145161,6 +145886,8 @@ const declaration_member_operator_comparison_less_public$292_statements = (
 			return unbuilt('declaration.member.operator.comparison.less.public.statements', value);
 	}
 };
+const declaration_member_operator_comparison_less_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_comparison_less_public$292_statements(value);
 type declaration_member_operator_comparison_not_equal$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.comparison.not_equal']['attributes']['attribute.list'];
@@ -145831,6 +146558,13 @@ const declaration_member_operator_comparison_not_equal$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.comparison.not_equal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_comparison_not_equal$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -146012,6 +146746,8 @@ const declaration_member_operator_comparison_not_equal$292_statements = (
 			return unbuilt('declaration.member.operator.comparison.not_equal.statements', value);
 	}
 };
+const declaration_member_operator_comparison_not_equal$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_comparison_not_equal$292_statements(value);
 type declaration_member_operator_comparison_not_equal_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.comparison.not_equal.public']['attributes']['attribute.list'];
@@ -146682,6 +147418,13 @@ const declaration_member_operator_comparison_not_equal_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.comparison.not_equal.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_comparison_not_equal_public$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -146863,6 +147606,8 @@ const declaration_member_operator_comparison_not_equal_public$292_statements = (
 			return unbuilt('declaration.member.operator.comparison.not_equal.public.statements', value);
 	}
 };
+const declaration_member_operator_comparison_not_equal_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_comparison_not_equal_public$292_statements(value);
 type declaration_member_operator_conversion_explicit$293_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.conversion.explicit']['attributes']['attribute.list'];
@@ -147533,6 +148278,13 @@ const declaration_member_operator_conversion_explicit$293_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.conversion.explicit.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_conversion_explicit$293_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -147714,6 +148466,8 @@ const declaration_member_operator_conversion_explicit$293_statements = (
 			return unbuilt('declaration.member.operator.conversion.explicit.statements', value);
 	}
 };
+const declaration_member_operator_conversion_explicit$293_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_conversion_explicit$293_statements(value);
 type declaration_member_operator_conversion_explicit_public$293_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.conversion.explicit.public']['attributes']['attribute.list'];
@@ -148384,6 +149138,13 @@ const declaration_member_operator_conversion_explicit_public$293_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.conversion.explicit.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_conversion_explicit_public$293_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -148565,6 +149326,8 @@ const declaration_member_operator_conversion_explicit_public$293_statements = (
 			return unbuilt('declaration.member.operator.conversion.explicit.public.statements', value);
 	}
 };
+const declaration_member_operator_conversion_explicit_public$293_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_conversion_explicit_public$293_statements(value);
 type declaration_member_operator_conversion_implicit$293_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.conversion.implicit']['attributes']['attribute.list'];
@@ -149235,6 +149998,13 @@ const declaration_member_operator_conversion_implicit$293_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.conversion.implicit.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_conversion_implicit$293_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -149416,6 +150186,8 @@ const declaration_member_operator_conversion_implicit$293_statements = (
 			return unbuilt('declaration.member.operator.conversion.implicit.statements', value);
 	}
 };
+const declaration_member_operator_conversion_implicit$293_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_conversion_implicit$293_statements(value);
 type declaration_member_operator_conversion_implicit_public$293_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.conversion.implicit.public']['attributes']['attribute.list'];
@@ -150086,6 +150858,13 @@ const declaration_member_operator_conversion_implicit_public$293_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.conversion.implicit.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_conversion_implicit_public$293_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -150267,6 +151046,8 @@ const declaration_member_operator_conversion_implicit_public$293_statements = (
 			return unbuilt('declaration.member.operator.conversion.implicit.public.statements', value);
 	}
 };
+const declaration_member_operator_conversion_implicit_public$293_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_conversion_implicit_public$293_statements(value);
 type declaration_member_operator_shift_left$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.shift.left']['attributes']['attribute.list'];
@@ -150936,6 +151717,13 @@ const declaration_member_operator_shift_left$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.shift.left.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_shift_left$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -151117,6 +151905,8 @@ const declaration_member_operator_shift_left$292_statements = (
 			return unbuilt('declaration.member.operator.shift.left.statements', value);
 	}
 };
+const declaration_member_operator_shift_left$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_shift_left$292_statements(value);
 type declaration_member_operator_shift_left_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.shift.left.public']['attributes']['attribute.list'];
@@ -151787,6 +152577,13 @@ const declaration_member_operator_shift_left_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.shift.left.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_shift_left_public$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -151968,6 +152765,8 @@ const declaration_member_operator_shift_left_public$292_statements = (
 			return unbuilt('declaration.member.operator.shift.left.public.statements', value);
 	}
 };
+const declaration_member_operator_shift_left_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_shift_left_public$292_statements(value);
 type declaration_member_operator_shift_right$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.shift.right']['attributes']['attribute.list'];
@@ -152638,6 +153437,13 @@ const declaration_member_operator_shift_right$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.shift.right.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_shift_right$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -152819,6 +153625,8 @@ const declaration_member_operator_shift_right$292_statements = (
 			return unbuilt('declaration.member.operator.shift.right.statements', value);
 	}
 };
+const declaration_member_operator_shift_right$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_shift_right$292_statements(value);
 type declaration_member_operator_shift_right_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.shift.right.public']['attributes']['attribute.list'];
@@ -153489,6 +154297,13 @@ const declaration_member_operator_shift_right_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.shift.right.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_shift_right_public$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -153670,6 +154485,8 @@ const declaration_member_operator_shift_right_public$292_statements = (
 			return unbuilt('declaration.member.operator.shift.right.public.statements', value);
 	}
 };
+const declaration_member_operator_shift_right_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_shift_right_public$292_statements(value);
 type declaration_member_operator_shift_right_unsigned$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.shift.right_unsigned']['attributes']['attribute.list'];
@@ -154340,6 +155157,13 @@ const declaration_member_operator_shift_right_unsigned$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.shift.right_unsigned.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_shift_right_unsigned$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -154521,6 +155345,8 @@ const declaration_member_operator_shift_right_unsigned$292_statements = (
 			return unbuilt('declaration.member.operator.shift.right_unsigned.statements', value);
 	}
 };
+const declaration_member_operator_shift_right_unsigned$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_shift_right_unsigned$292_statements(value);
 type declaration_member_operator_shift_right_unsigned_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.shift.right_unsigned.public']['attributes']['attribute.list'];
@@ -155191,6 +156017,13 @@ const declaration_member_operator_shift_right_unsigned_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.shift.right_unsigned.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_shift_right_unsigned_public$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -155372,6 +156205,8 @@ const declaration_member_operator_shift_right_unsigned_public$292_statements = (
 			return unbuilt('declaration.member.operator.shift.right_unsigned.public.statements', value);
 	}
 };
+const declaration_member_operator_shift_right_unsigned_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_shift_right_unsigned_public$292_statements(value);
 type declaration_member_operator_unary_bitwise_not$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.unary.bitwise_not']['attributes']['attribute.list'];
@@ -156042,6 +156877,13 @@ const declaration_member_operator_unary_bitwise_not$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.unary.bitwise_not.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_unary_bitwise_not$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -156223,6 +157065,8 @@ const declaration_member_operator_unary_bitwise_not$292_statements = (
 			return unbuilt('declaration.member.operator.unary.bitwise_not.statements', value);
 	}
 };
+const declaration_member_operator_unary_bitwise_not$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_unary_bitwise_not$292_statements(value);
 type declaration_member_operator_unary_bitwise_not_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.unary.bitwise_not.public']['attributes']['attribute.list'];
@@ -156893,6 +157737,13 @@ const declaration_member_operator_unary_bitwise_not_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.unary.bitwise_not.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_unary_bitwise_not_public$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -157074,6 +157925,8 @@ const declaration_member_operator_unary_bitwise_not_public$292_statements = (
 			return unbuilt('declaration.member.operator.unary.bitwise_not.public.statements', value);
 	}
 };
+const declaration_member_operator_unary_bitwise_not_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_unary_bitwise_not_public$292_statements(value);
 type declaration_member_operator_unary_not$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.unary.not']['attributes']['attribute.list'];
@@ -157741,6 +158594,13 @@ const declaration_member_operator_unary_not$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.unary.not.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_unary_not$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -157922,6 +158782,8 @@ const declaration_member_operator_unary_not$292_statements = (
 			return unbuilt('declaration.member.operator.unary.not.statements', value);
 	}
 };
+const declaration_member_operator_unary_not$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_unary_not$292_statements(value);
 type declaration_member_operator_unary_not_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.unary.not.public']['attributes']['attribute.list'];
@@ -158592,6 +159454,13 @@ const declaration_member_operator_unary_not_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.unary.not.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_unary_not_public$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -158773,6 +159642,8 @@ const declaration_member_operator_unary_not_public$292_statements = (
 			return unbuilt('declaration.member.operator.unary.not.public.statements', value);
 	}
 };
+const declaration_member_operator_unary_not_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_unary_not_public$292_statements(value);
 type declaration_member_operator_update_decrement$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.update.decrement']['attributes']['attribute.list'];
@@ -159443,6 +160314,13 @@ const declaration_member_operator_update_decrement$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.update.decrement.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_update_decrement$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -159624,6 +160502,8 @@ const declaration_member_operator_update_decrement$292_statements = (
 			return unbuilt('declaration.member.operator.update.decrement.statements', value);
 	}
 };
+const declaration_member_operator_update_decrement$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_update_decrement$292_statements(value);
 type declaration_member_operator_update_decrement_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.update.decrement.public']['attributes']['attribute.list'];
@@ -160294,6 +161174,13 @@ const declaration_member_operator_update_decrement_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.update.decrement.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_update_decrement_public$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -160475,6 +161362,8 @@ const declaration_member_operator_update_decrement_public$292_statements = (
 			return unbuilt('declaration.member.operator.update.decrement.public.statements', value);
 	}
 };
+const declaration_member_operator_update_decrement_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_update_decrement_public$292_statements(value);
 type declaration_member_operator_update_increment$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.update.increment']['attributes']['attribute.list'];
@@ -161145,6 +162034,13 @@ const declaration_member_operator_update_increment$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.update.increment.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_update_increment$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -161326,6 +162222,8 @@ const declaration_member_operator_update_increment$292_statements = (
 			return unbuilt('declaration.member.operator.update.increment.statements', value);
 	}
 };
+const declaration_member_operator_update_increment$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_update_increment$292_statements(value);
 type declaration_member_operator_update_increment_public$292_attributes$Item =
 	| _I15
 	| CsharpMap['narrowings']['declaration.member.operator.update.increment.public']['attributes']['attribute.list'];
@@ -161996,6 +162894,13 @@ const declaration_member_operator_update_increment_public$292_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.operator.update.increment.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_operator_update_increment_public$292_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -162177,6 +163082,8 @@ const declaration_member_operator_update_increment_public$292_statements = (
 			return unbuilt('declaration.member.operator.update.increment.public.statements', value);
 	}
 };
+const declaration_member_operator_update_increment_public$292_statements$again: SeatAgain = (value) =>
+	declaration_member_operator_update_increment_public$292_statements(value);
 type declaration_member_property$307_accessors$Item = _I21;
 const declaration_member_property$307_accessors = (value: declaration_member_property$Slots['accessors']) => {
 	if (typeof value === 'string') {
@@ -290157,6 +291064,8 @@ const expression_function$451_statements = (value: expression_function$Slots['st
 		return unseated('expression.function.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.function.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, expression_function$451_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -290338,6 +291247,7 @@ const expression_function$451_statements = (value: expression_function$Slots['st
 			return unbuilt('expression.function.statements', value);
 	}
 };
+const expression_function$451_statements$again: SeatAgain = (value) => expression_function$451_statements(value);
 type expression_interpolation$439_alignment$Item = _I3;
 const expression_interpolation$439_alignment = (value: expression_interpolation$Slots['alignment']) => {
 	if (typeof value === 'string') {
@@ -291826,6 +292736,8 @@ const expression_lambda$447_statements = (value: expression_lambda$Slots['statem
 		return unseated('expression.lambda.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.lambda.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, expression_lambda$447_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -292007,6 +292919,7 @@ const expression_lambda$447_statements = (value: expression_lambda$Slots['statem
 			return unbuilt('expression.lambda.statements', value);
 	}
 };
+const expression_lambda$447_statements$again: SeatAgain = (value) => expression_lambda$447_statements(value);
 type expression_makeref$469_expression$Item = _I3;
 const expression_makeref$469_expression = (value: expression_makeref$Slots['expression']) => {
 	if (typeof value === 'string') {
@@ -313771,6 +314684,8 @@ const statement_block$316_statements = (value: statement_block$Slots['statements
 		return unseated('statement.block.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.block.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_block$316_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -313952,6 +314867,7 @@ const statement_block$316_statements = (value: statement_block$Slots['statements
 			return unbuilt('statement.block.statements', value);
 	}
 };
+const statement_block$316_statements$again: SeatAgain = (value) => statement_block$316_statements(value);
 type statement_block_checked$350_statements$Item = _I10;
 const statement_block_checked$350_statements = (value: statement_block_checked$Slots['statements']) => {
 	if (typeof value === 'string') {
@@ -313989,6 +314905,8 @@ const statement_block_checked$350_statements = (value: statement_block_checked$S
 		return unseated('statement.block.checked.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.block.checked.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_block_checked$350_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -314170,6 +315088,8 @@ const statement_block_checked$350_statements = (value: statement_block_checked$S
 			return unbuilt('statement.block.checked.statements', value);
 	}
 };
+const statement_block_checked$350_statements$again: SeatAgain = (value) =>
+	statement_block_checked$350_statements(value);
 type statement_block_unchecked$350_statements$Item = _I10;
 const statement_block_unchecked$350_statements = (value: statement_block_unchecked$Slots['statements']) => {
 	if (typeof value === 'string') {
@@ -314207,6 +315127,8 @@ const statement_block_unchecked$350_statements = (value: statement_block_uncheck
 		return unseated('statement.block.unchecked.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.block.unchecked.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_block_unchecked$350_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -314388,6 +315310,8 @@ const statement_block_unchecked$350_statements = (value: statement_block_uncheck
 			return unbuilt('statement.block.unchecked.statements', value);
 	}
 };
+const statement_block_unchecked$350_statements$again: SeatAgain = (value) =>
+	statement_block_unchecked$350_statements(value);
 type statement_block_unsafe$370_statements$Item = _I10;
 const statement_block_unsafe$370_statements = (value: statement_block_unsafe$Slots['statements']) => {
 	if (typeof value === 'string') {
@@ -314425,6 +315349,8 @@ const statement_block_unsafe$370_statements = (value: statement_block_unsafe$Slo
 		return unseated('statement.block.unsafe.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.block.unsafe.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_block_unsafe$370_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -314606,6 +315532,7 @@ const statement_block_unsafe$370_statements = (value: statement_block_unsafe$Slo
 			return unbuilt('statement.block.unsafe.statements', value);
 	}
 };
+const statement_block_unsafe$370_statements$again: SeatAgain = (value) => statement_block_unsafe$370_statements(value);
 type statement_fixed$355_declaration$Item = _I67;
 const statement_fixed$355_declaration = (value: statement_fixed$Slots['declaration']) => {
 	if (typeof value === 'string') {
@@ -314676,6 +315603,8 @@ const statement_fixed$355_statements = (value: statement_fixed$Slots['statements
 		return unseated('statement.fixed.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.fixed.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_fixed$355_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -314857,6 +315786,7 @@ const statement_fixed$355_statements = (value: statement_fixed$Slots['statements
 			return unbuilt('statement.fixed.statements', value);
 	}
 };
+const statement_fixed$355_statements$again: SeatAgain = (value) => statement_fixed$355_statements(value);
 type statement_goto$582_label$Item = _I1;
 const statement_goto$582_label = (value: statement_goto$582_label$Item) => {
 	if (typeof value === 'string') {
@@ -315317,6 +316247,8 @@ const statement_if$376_alternative$1 = (value: statement_if$Slots['alternative']
 		return unseated('statement.if.alternative', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.if.alternative', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_if$376_alternative$1$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -315498,6 +316430,7 @@ const statement_if$376_alternative$1 = (value: statement_if$Slots['alternative']
 			return unbuilt('statement.if.alternative', value);
 	}
 };
+const statement_if$376_alternative$1$again: SeatAgain = (value) => statement_if$376_alternative$1(value);
 const statement_if$376_alternative$only = (
 	value: ArmInput<PathInput<CsharpMap, 'statement.if', 'if'>, statement_if$Slots>['alternative']
 ) => {
@@ -315950,6 +316883,8 @@ const statement_if$376_statements = (value: statement_if$Slots['statements']) =>
 		return unseated('statement.if.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.if.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_if$376_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -316131,6 +317066,7 @@ const statement_if$376_statements = (value: statement_if$Slots['statements']) =>
 			return unbuilt('statement.if.statements', value);
 	}
 };
+const statement_if$376_statements$again: SeatAgain = (value) => statement_if$376_statements(value);
 type statement_import$260_argument$Item = _I68;
 const statement_import$260_argument = (value: statement_import$Slots['argument']) => {
 	if (typeof value === 'string') {
@@ -316192,6 +317128,8 @@ const statement_labeled$375_body = (value: statement_labeled$Slots['body']) => {
 		return unseated('statement.labeled.body', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.labeled.body', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_labeled$375_body$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -316373,6 +317311,7 @@ const statement_labeled$375_body = (value: statement_labeled$Slots['body']) => {
 			return unbuilt('statement.labeled.body', value);
 	}
 };
+const statement_labeled$375_body$again: SeatAgain = (value) => statement_labeled$375_body(value);
 type statement_labeled$375_label$Item = _I1;
 const statement_labeled$375_label = (value: statement_labeled$375_label$Item) => {
 	if (typeof value === 'string') {
@@ -316436,6 +317375,8 @@ const statement_lock$359_statements = (value: statement_lock$Slots['statements']
 		return unseated('statement.lock.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.lock.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_lock$359_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -316617,6 +317558,7 @@ const statement_lock$359_statements = (value: statement_lock$Slots['statements']
 			return unbuilt('statement.lock.statements', value);
 	}
 };
+const statement_lock$359_statements$again: SeatAgain = (value) => statement_lock$359_statements(value);
 type statement_lock$359_value$Item = _I3;
 const statement_lock$359_value = (value: statement_lock$Slots['value']) => {
 	if (typeof value === 'string') {
@@ -318277,6 +319219,8 @@ const statement_loop_counted$356_statements = (value: statement_loop_counted$Slo
 		return unseated('statement.loop.counted.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.counted.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_loop_counted$356_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -318458,6 +319402,7 @@ const statement_loop_counted$356_statements = (value: statement_loop_counted$Slo
 			return unbuilt('statement.loop.counted.statements', value);
 	}
 };
+const statement_loop_counted$356_statements$again: SeatAgain = (value) => statement_loop_counted$356_statements(value);
 type statement_loop_do_while$352_condition$Item = _I3;
 const statement_loop_do_while$352_condition = (value: statement_loop_do_while$Slots['condition']) => {
 	if (typeof value === 'string') {
@@ -318892,6 +319837,8 @@ const statement_loop_do_while$352_statements = (value: statement_loop_do_while$S
 		return unseated('statement.loop.do_while.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.do_while.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_loop_do_while$352_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -319073,6 +320020,8 @@ const statement_loop_do_while$352_statements = (value: statement_loop_do_while$S
 			return unbuilt('statement.loop.do_while.statements', value);
 	}
 };
+const statement_loop_do_while$352_statements$again: SeatAgain = (value) =>
+	statement_loop_do_while$352_statements(value);
 type statement_loop_for_each$372_iterable$Item = _I3;
 const statement_loop_for_each$372_iterable = (value: statement_loop_for_each$Slots['iterable']) => {
 	if (typeof value === 'string') {
@@ -319507,6 +320456,8 @@ const statement_loop_for_each$372_statements = (value: statement_loop_for_each$S
 		return unseated('statement.loop.for_each.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.for_each.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_loop_for_each$372_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -319688,6 +320639,8 @@ const statement_loop_for_each$372_statements = (value: statement_loop_for_each$S
 			return unbuilt('statement.loop.for_each.statements', value);
 	}
 };
+const statement_loop_for_each$372_statements$again: SeatAgain = (value) =>
+	statement_loop_for_each$372_statements(value);
 type statement_loop_for_each$372_target$Item = _I70;
 const statement_loop_for_each$372_target = (value: statement_loop_for_each$Slots['target']) => {
 	if (typeof value === 'string') {
@@ -320522,6 +321475,8 @@ const statement_loop_while$377_statements = (value: statement_loop_while$Slots['
 		return unseated('statement.loop.while.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.while.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_loop_while$377_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -320703,6 +321658,7 @@ const statement_loop_while$377_statements = (value: statement_loop_while$Slots['
 			return unbuilt('statement.loop.while.statements', value);
 	}
 };
+const statement_loop_while$377_statements$again: SeatAgain = (value) => statement_loop_while$377_statements(value);
 type statement_resource$371_resources$Item = _I71;
 const statement_resource$371_resources = (value: statement_resource$Slots['resources']) => {
 	if (typeof value === 'string') {
@@ -321159,6 +322115,8 @@ const statement_resource$371_statements = (value: statement_resource$Slots['stat
 		return unseated('statement.resource.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.resource.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_resource$371_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -321340,6 +322298,7 @@ const statement_resource$371_statements = (value: statement_resource$Slots['stat
 			return unbuilt('statement.resource.statements', value);
 	}
 };
+const statement_resource$371_statements$again: SeatAgain = (value) => statement_resource$371_statements(value);
 type statement_return$358_expression$Item = _I3;
 const statement_return$358_expression = (value: statement_return$Slots['expression']) => {
 	if (typeof value === 'string') {
@@ -322661,6 +323620,8 @@ const statement_try$365_finalizer = (value: statement_try$Slots['finalizer']) =>
 		return unseated('statement.try.finalizer', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.try.finalizer', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_try$365_finalizer$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -322842,6 +323803,7 @@ const statement_try$365_finalizer = (value: statement_try$Slots['finalizer']) =>
 			return unbuilt('statement.try.finalizer', value);
 	}
 };
+const statement_try$365_finalizer$again: SeatAgain = (value) => statement_try$365_finalizer(value);
 type statement_try$365_handlers$Item = _I74;
 const statement_try$365_handlers = (value: statement_try$Slots['handlers']) => {
 	if (typeof value === 'string') {
@@ -322901,6 +323863,8 @@ const statement_try$365_statements = (value: statement_try$Slots['statements']) 
 		return unseated('statement.try.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.try.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_try$365_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'function':
 		case 'declaration.function':
@@ -323082,6 +324046,7 @@ const statement_try$365_statements = (value: statement_try$Slots['statements']) 
 			return unbuilt('statement.try.statements', value);
 	}
 };
+const statement_try$365_statements$again: SeatAgain = (value) => statement_try$365_statements(value);
 type type_element_dimension$334_lengths$Item = _I39;
 const type_element_dimension$334_lengths = (value: type_element_dimension$Slots['lengths']) => {
 	if (value === null) return null;

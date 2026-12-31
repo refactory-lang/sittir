@@ -2291,6 +2291,18 @@ Whether a list a build takes is empty, told by the item at one of its ends, whic
 
 Raises that a slot, or a path's own build function, doesn't take what it is given: a structure, named by its `$path`, something that is no structure, named by its type, or `undefined`. A `null` gets a message of its own, since callers mean the null literal by it, or a value their JSON lacks: a null is a hole in a list that has holes, and the literal is `{ $path: 'literal.null' }`.
 
+### `packages/common/src/portable/structures.ts::SeatAgain`
+
+A seat, typed so that the seat which hands itself to `commentedAround` doesn't need its own inferred type to check the call.
+
+### `packages/common/src/portable/structures.ts::standsBeside`
+
+Whether a structure states a comment on a side that lies outside its node, `leading` or `trailing`. It takes the structure rather than its `$trivia`, so an emitted seat doesn't make the type checker resolve that property on its input type.
+
+### `packages/common/src/portable/structures.ts::commentedAround`
+
+Builds a structure through a seat that can wrap it in a node with its own terminator, such as an expression statement's `;`, with the structure's `leading` and `trailing` on the node the seat returns, so a trailing comment comes after the terminator. Where the seat wraps nothing, that node is the structure's own. It runs the seat again on the structure without those two sides and writes them on what the seat returns. It returns `never` so that the seat's inferred type is the node its own cases return.
+
 ### `packages/common/src/portable/structures.ts::commentedBuild`
 
 Writes the comments a structure carries in `$trivia` onto the node a build arm made from it, and returns that node. A comment structure is checked first: its path is a comment's, its `$value`, where it has one, is text, and it states nothing else, so no form fallback accepts what its own form would refuse. A missing `$value` is the empty text. `comment` builds each comment in the node's language, which may take several comments for one. `leading` and `trailing` go on the node itself. `inner` goes on the node itself where it has an inner site, so a file that holds statements refuses it as the direct API does. Else it goes on the shallowest node under it that has nothing under it, an inner site and no inner comment yet, the last of that depth, so a body's comments come back into the body a function's structure holds. The search never passes a node with an inner site, nor enters a node another structure could have built (`structures`, the kinds the build's arms make), so it writes into no call or block the caller gave; where no node takes it, it is written before the node. A structure without `$trivia` costs one property read. A built leaf holds no comments until it is placed, so a leaf's are written after the outermost build returns (`commentOncePlaced`), `inner` before the leaf as `leading`; a commented leaf that no build places is refused then, as the direct API refuses it.

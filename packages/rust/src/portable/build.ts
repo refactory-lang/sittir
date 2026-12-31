@@ -27,6 +27,7 @@ import {
 	admittedStructure,
 	admittedWord,
 	atLeast,
+	commentedAround,
 	commentedBuild,
 	holdsNone,
 	literalValueIs,
@@ -36,12 +37,14 @@ import {
 	refuseOtherValue,
 	refuseUnheld,
 	spelledValueIs,
+	standsBeside,
 	statedTextOf,
 	statesOnly,
 	textIsOneOf,
 	unbuilt,
 	unrouted
 } from '@sittir/common/portable/utils';
+import type { SeatAgain } from '@sittir/common/portable/utils';
 import {
 	refusedWords0,
 	refusedWords1,
@@ -18666,6 +18669,8 @@ const declaration_function$211_statements = (value: declaration_function$Slots['
 		return unseated('declaration.function.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_function$211_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -19302,6 +19307,7 @@ const declaration_function$211_statements = (value: declaration_function$Slots['
 			return unbuilt('declaration.function.statements', value);
 	}
 };
+const declaration_function$211_statements$again: SeatAgain = (value) => declaration_function$211_statements(value);
 type declaration_function$211_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.function']['trailingExpression']['identifier.qualified'];
@@ -20337,6 +20343,8 @@ const declaration_function_extern$211_statements = (value: declaration_function_
 		return unseated('declaration.function.extern.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.extern.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_function_extern$211_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -20973,6 +20981,8 @@ const declaration_function_extern$211_statements = (value: declaration_function_
 			return unbuilt('declaration.function.extern.statements', value);
 	}
 };
+const declaration_function_extern$211_statements$again: SeatAgain = (value) =>
+	declaration_function_extern$211_statements(value);
 type declaration_function_extern$211_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.function.extern']['trailingExpression']['identifier.qualified'];
@@ -22040,6 +22050,13 @@ const declaration_function_extern_private$211_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.extern.private.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_function_extern_private$211_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -22676,6 +22693,8 @@ const declaration_function_extern_private$211_statements = (
 			return unbuilt('declaration.function.extern.private.statements', value);
 	}
 };
+const declaration_function_extern_private$211_statements$again: SeatAgain = (value) =>
+	declaration_function_extern_private$211_statements(value);
 type declaration_function_extern_private$211_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.function.extern.private']['trailingExpression']['identifier.qualified'];
@@ -23743,6 +23762,13 @@ const declaration_function_extern_public$211_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.extern.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_function_extern_public$211_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -24379,6 +24405,8 @@ const declaration_function_extern_public$211_statements = (
 			return unbuilt('declaration.function.extern.public.statements', value);
 	}
 };
+const declaration_function_extern_public$211_statements$again: SeatAgain = (value) =>
+	declaration_function_extern_public$211_statements(value);
 type declaration_function_extern_public$211_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.function.extern.public']['trailingExpression']['identifier.qualified'];
@@ -25468,6 +25496,13 @@ const declaration_function_extern_public_internal$211_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.extern.public.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_function_extern_public_internal$211_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -26104,6 +26139,8 @@ const declaration_function_extern_public_internal$211_statements = (
 			return unbuilt('declaration.function.extern.public.internal.statements', value);
 	}
 };
+const declaration_function_extern_public_internal$211_statements$again: SeatAgain = (value) =>
+	declaration_function_extern_public_internal$211_statements(value);
 type declaration_function_extern_public_internal$211_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.function.extern.public.internal']['trailingExpression']['identifier.qualified'];
@@ -27289,6 +27326,13 @@ const declaration_function_extern_public_restricted$211_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.extern.public.restricted.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_function_extern_public_restricted$211_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -27925,6 +27969,8 @@ const declaration_function_extern_public_restricted$211_statements = (
 			return unbuilt('declaration.function.extern.public.restricted.statements', value);
 	}
 };
+const declaration_function_extern_public_restricted$211_statements$again: SeatAgain = (value) =>
+	declaration_function_extern_public_restricted$211_statements(value);
 type declaration_function_extern_public_restricted$211_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.function.extern.public.restricted']['trailingExpression']['identifier.qualified'];
@@ -28942,6 +28988,8 @@ const declaration_function_private$211_statements = (value: declaration_function
 		return unseated('declaration.function.private.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.private.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_function_private$211_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -29578,6 +29626,8 @@ const declaration_function_private$211_statements = (value: declaration_function
 			return unbuilt('declaration.function.private.statements', value);
 	}
 };
+const declaration_function_private$211_statements$again: SeatAgain = (value) =>
+	declaration_function_private$211_statements(value);
 type declaration_function_private$211_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.function.private']['trailingExpression']['identifier.qualified'];
@@ -30591,6 +30641,8 @@ const declaration_function_public$211_statements = (value: declaration_function_
 		return unseated('declaration.function.public.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_function_public$211_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -31227,6 +31279,8 @@ const declaration_function_public$211_statements = (value: declaration_function_
 			return unbuilt('declaration.function.public.statements', value);
 	}
 };
+const declaration_function_public$211_statements$again: SeatAgain = (value) =>
+	declaration_function_public$211_statements(value);
 type declaration_function_public$211_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.function.public']['trailingExpression']['identifier.qualified'];
@@ -32269,6 +32323,13 @@ const declaration_function_public_internal$211_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.public.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_function_public_internal$211_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -32905,6 +32966,8 @@ const declaration_function_public_internal$211_statements = (
 			return unbuilt('declaration.function.public.internal.statements', value);
 	}
 };
+const declaration_function_public_internal$211_statements$again: SeatAgain = (value) =>
+	declaration_function_public_internal$211_statements(value);
 type declaration_function_public_internal$211_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.function.public.internal']['trailingExpression']['identifier.qualified'];
@@ -34045,6 +34108,13 @@ const declaration_function_public_restricted$211_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.function.public.restricted.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_function_public_restricted$211_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -34681,6 +34751,8 @@ const declaration_function_public_restricted$211_statements = (
 			return unbuilt('declaration.function.public.restricted.statements', value);
 	}
 };
+const declaration_function_public_restricted$211_statements$again: SeatAgain = (value) =>
+	declaration_function_public_restricted$211_statements(value);
 type declaration_function_public_restricted$211_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.function.public.restricted']['trailingExpression']['identifier.qualified'];
@@ -51745,6 +51817,8 @@ const declaration_member_method$503_statements = (value: declaration_member_meth
 		return unseated('declaration.member.method.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_member_method$503_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -52381,6 +52455,8 @@ const declaration_member_method$503_statements = (value: declaration_member_meth
 			return unbuilt('declaration.member.method.statements', value);
 	}
 };
+const declaration_member_method$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method$503_statements(value);
 type declaration_member_method$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method']['trailingExpression']['identifier.qualified'];
@@ -53429,6 +53505,8 @@ const declaration_member_method_extern$503_statements = (
 		return unseated('declaration.member.method.extern.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.extern.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_member_method_extern$503_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -54065,6 +54143,8 @@ const declaration_member_method_extern$503_statements = (
 			return unbuilt('declaration.member.method.extern.statements', value);
 	}
 };
+const declaration_member_method_extern$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method_extern$503_statements(value);
 type declaration_member_method_extern$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method.extern']['trailingExpression']['identifier.qualified'];
@@ -55154,6 +55234,13 @@ const declaration_member_method_extern_private$503_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.extern.private.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_extern_private$503_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -55790,6 +55877,8 @@ const declaration_member_method_extern_private$503_statements = (
 			return unbuilt('declaration.member.method.extern.private.statements', value);
 	}
 };
+const declaration_member_method_extern_private$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method_extern_private$503_statements(value);
 type declaration_member_method_extern_private$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method.extern.private']['trailingExpression']['identifier.qualified'];
@@ -56875,6 +56964,13 @@ const declaration_member_method_extern_public$503_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.extern.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_extern_public$503_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -57511,6 +57607,8 @@ const declaration_member_method_extern_public$503_statements = (
 			return unbuilt('declaration.member.method.extern.public.statements', value);
 	}
 };
+const declaration_member_method_extern_public$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method_extern_public$503_statements(value);
 type declaration_member_method_extern_public$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method.extern.public']['trailingExpression']['identifier.qualified'];
@@ -58600,6 +58698,13 @@ const declaration_member_method_extern_public_internal$503_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.extern.public.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_extern_public_internal$503_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -59236,6 +59341,8 @@ const declaration_member_method_extern_public_internal$503_statements = (
 			return unbuilt('declaration.member.method.extern.public.internal.statements', value);
 	}
 };
+const declaration_member_method_extern_public_internal$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method_extern_public_internal$503_statements(value);
 type declaration_member_method_extern_public_internal$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method.extern.public.internal']['trailingExpression']['identifier.qualified'];
@@ -60421,6 +60528,13 @@ const declaration_member_method_extern_public_restricted$503_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.extern.public.restricted.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_extern_public_restricted$503_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -61057,6 +61171,8 @@ const declaration_member_method_extern_public_restricted$503_statements = (
 			return unbuilt('declaration.member.method.extern.public.restricted.statements', value);
 	}
 };
+const declaration_member_method_extern_public_restricted$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method_extern_public_restricted$503_statements(value);
 type declaration_member_method_extern_public_restricted$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method.extern.public.restricted']['trailingExpression']['identifier.qualified'];
@@ -62095,6 +62211,8 @@ const declaration_member_method_private$503_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.private.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_member_method_private$503_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -62731,6 +62849,8 @@ const declaration_member_method_private$503_statements = (
 			return unbuilt('declaration.member.method.private.statements', value);
 	}
 };
+const declaration_member_method_private$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method_private$503_statements(value);
 type declaration_member_method_private$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method.private']['trailingExpression']['identifier.qualified'];
@@ -63756,6 +63876,8 @@ const declaration_member_method_public$503_statements = (
 		return unseated('declaration.member.method.public.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_member_method_public$503_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -64392,6 +64514,8 @@ const declaration_member_method_public$503_statements = (
 			return unbuilt('declaration.member.method.public.statements', value);
 	}
 };
+const declaration_member_method_public$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method_public$503_statements(value);
 type declaration_member_method_public$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method.public']['trailingExpression']['identifier.qualified'];
@@ -65448,6 +65572,13 @@ const declaration_member_method_public_internal$503_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.public.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_public_internal$503_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -66084,6 +66215,8 @@ const declaration_member_method_public_internal$503_statements = (
 			return unbuilt('declaration.member.method.public.internal.statements', value);
 	}
 };
+const declaration_member_method_public_internal$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method_public_internal$503_statements(value);
 type declaration_member_method_public_internal$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method.public.internal']['trailingExpression']['identifier.qualified'];
@@ -67236,6 +67369,13 @@ const declaration_member_method_public_restricted$503_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.public.restricted.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_public_restricted$503_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -67872,6 +68012,8 @@ const declaration_member_method_public_restricted$503_statements = (
 			return unbuilt('declaration.member.method.public.restricted.statements', value);
 	}
 };
+const declaration_member_method_public_restricted$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method_public_restricted$503_statements(value);
 type declaration_member_method_public_restricted$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method.public.restricted']['trailingExpression']['identifier.qualified'];
@@ -81893,6 +82035,8 @@ const declaration_member_method_static$503_statements = (
 		return unseated('declaration.member.method.static.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.static.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, declaration_member_method_static$503_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -82529,6 +82673,8 @@ const declaration_member_method_static$503_statements = (
 			return unbuilt('declaration.member.method.static.statements', value);
 	}
 };
+const declaration_member_method_static$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method_static$503_statements(value);
 type declaration_member_method_static$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method.static']['trailingExpression']['identifier.qualified'];
@@ -83614,6 +83760,13 @@ const declaration_member_method_static_extern$503_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.extern.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_static_extern$503_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -84250,6 +84403,8 @@ const declaration_member_method_static_extern$503_statements = (
 			return unbuilt('declaration.member.method.static.extern.statements', value);
 	}
 };
+const declaration_member_method_static_extern$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method_static_extern$503_statements(value);
 type declaration_member_method_static_extern$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method.static.extern']['trailingExpression']['identifier.qualified'];
@@ -85339,6 +85494,13 @@ const declaration_member_method_static_extern_private$503_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.extern.private.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_static_extern_private$503_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -85975,6 +86137,8 @@ const declaration_member_method_static_extern_private$503_statements = (
 			return unbuilt('declaration.member.method.static.extern.private.statements', value);
 	}
 };
+const declaration_member_method_static_extern_private$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method_static_extern_private$503_statements(value);
 type declaration_member_method_static_extern_private$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method.static.extern.private']['trailingExpression']['identifier.qualified'];
@@ -87064,6 +87228,13 @@ const declaration_member_method_static_extern_public$503_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.extern.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_static_extern_public$503_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -87700,6 +87871,8 @@ const declaration_member_method_static_extern_public$503_statements = (
 			return unbuilt('declaration.member.method.static.extern.public.statements', value);
 	}
 };
+const declaration_member_method_static_extern_public$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method_static_extern_public$503_statements(value);
 type declaration_member_method_static_extern_public$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method.static.extern.public']['trailingExpression']['identifier.qualified'];
@@ -88790,6 +88963,13 @@ const declaration_member_method_static_extern_public_internal$503_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.extern.public.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_static_extern_public_internal$503_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -89426,6 +89606,8 @@ const declaration_member_method_static_extern_public_internal$503_statements = (
 			return unbuilt('declaration.member.method.static.extern.public.internal.statements', value);
 	}
 };
+const declaration_member_method_static_extern_public_internal$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method_static_extern_public_internal$503_statements(value);
 type declaration_member_method_static_extern_public_internal$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method.static.extern.public.internal']['trailingExpression']['identifier.qualified'];
@@ -90612,6 +90794,13 @@ const declaration_member_method_static_extern_public_restricted$503_statements =
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.extern.public.restricted.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_static_extern_public_restricted$503_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -91248,6 +91437,8 @@ const declaration_member_method_static_extern_public_restricted$503_statements =
 			return unbuilt('declaration.member.method.static.extern.public.restricted.statements', value);
 	}
 };
+const declaration_member_method_static_extern_public_restricted$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method_static_extern_public_restricted$503_statements(value);
 type declaration_member_method_static_extern_public_restricted$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method.static.extern.public.restricted']['trailingExpression']['identifier.qualified'];
@@ -92304,6 +92495,13 @@ const declaration_member_method_static_private$503_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.private.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_static_private$503_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -92940,6 +93138,8 @@ const declaration_member_method_static_private$503_statements = (
 			return unbuilt('declaration.member.method.static.private.statements', value);
 	}
 };
+const declaration_member_method_static_private$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method_static_private$503_statements(value);
 type declaration_member_method_static_private$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method.static.private']['trailingExpression']['identifier.qualified'];
@@ -93996,6 +94196,13 @@ const declaration_member_method_static_public$503_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_static_public$503_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -94632,6 +94839,8 @@ const declaration_member_method_static_public$503_statements = (
 			return unbuilt('declaration.member.method.static.public.statements', value);
 	}
 };
+const declaration_member_method_static_public$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method_static_public$503_statements(value);
 type declaration_member_method_static_public$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method.static.public']['trailingExpression']['identifier.qualified'];
@@ -95688,6 +95897,13 @@ const declaration_member_method_static_public_internal$503_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.internal.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_static_public_internal$503_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -96324,6 +96540,8 @@ const declaration_member_method_static_public_internal$503_statements = (
 			return unbuilt('declaration.member.method.static.public.internal.statements', value);
 	}
 };
+const declaration_member_method_static_public_internal$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method_static_public_internal$503_statements(value);
 type declaration_member_method_static_public_internal$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method.static.public.internal']['trailingExpression']['identifier.qualified'];
@@ -97476,6 +97694,13 @@ const declaration_member_method_static_public_restricted$503_statements = (
 	}
 	if (value === null || typeof value !== 'object')
 		return unbuilt('declaration.member.method.static.public.restricted.statements', value);
+	if (standsBeside(value))
+		return commentedAround(
+			value,
+			declaration_member_method_static_public_restricted$503_statements$again,
+			commentNodes,
+			structureKinds
+		);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -98112,6 +98337,8 @@ const declaration_member_method_static_public_restricted$503_statements = (
 			return unbuilt('declaration.member.method.static.public.restricted.statements', value);
 	}
 };
+const declaration_member_method_static_public_restricted$503_statements$again: SeatAgain = (value) =>
+	declaration_member_method_static_public_restricted$503_statements(value);
 type declaration_member_method_static_public_restricted$503_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['declaration.member.method.static.public.restricted']['trailingExpression']['identifier.qualified'];
@@ -145702,6 +145929,8 @@ const expression_lambda$381_statements = (value: expression_lambda$Slots['statem
 		return unseated('expression.lambda.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.lambda.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, expression_lambda$381_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -146338,6 +146567,7 @@ const expression_lambda$381_statements = (value: expression_lambda$Slots['statem
 			return unbuilt('expression.lambda.statements', value);
 	}
 };
+const expression_lambda$381_statements$again: SeatAgain = (value) => expression_lambda$381_statements(value);
 type expression_lambda$381_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['expression.lambda']['trailingExpression']['identifier.qualified'];
@@ -147222,6 +147452,8 @@ const expression_lambda$382_statements = (value: expression_lambda$Slots['statem
 		return unseated('expression.lambda.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.lambda.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, expression_lambda$382_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -147858,6 +148090,7 @@ const expression_lambda$382_statements = (value: expression_lambda$Slots['statem
 			return unbuilt('expression.lambda.statements', value);
 	}
 };
+const expression_lambda$382_statements$again: SeatAgain = (value) => expression_lambda$382_statements(value);
 type expression_lambda$382_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['expression.lambda']['trailingExpression']['identifier.qualified'];
@@ -156807,6 +157040,7 @@ const file$179_statements = (value: file$Slots['statements']) => {
 		return unseated('file.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('file.statements', value);
+	if (standsBeside(value)) return commentedAround(value, file$179_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -157443,6 +157677,7 @@ const file$179_statements = (value: file$Slots['statements']) => {
 			return unbuilt('file.statements', value);
 	}
 };
+const file$179_statements$again: SeatAgain = (value) => file$179_statements(value);
 type identifier_label$303_name$Item = _I14;
 const identifier_label$303_name = (value: identifier_label$303_name$Item) => {
 	if (typeof value === 'string') {
@@ -170273,6 +170508,8 @@ const pattern_statement_block_const$498_statements = (value: pattern_statement_b
 		return unseated('pattern.statement.block.const.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('pattern.statement.block.const.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, pattern_statement_block_const$498_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -170909,6 +171146,8 @@ const pattern_statement_block_const$498_statements = (value: pattern_statement_b
 			return unbuilt('pattern.statement.block.const.statements', value);
 	}
 };
+const pattern_statement_block_const$498_statements$again: SeatAgain = (value) =>
+	pattern_statement_block_const$498_statements(value);
 type pattern_statement_block_const$498_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['pattern.statement.block.const']['trailingExpression']['identifier.qualified'];
@@ -171348,6 +171587,8 @@ const statement_block$313_statements = (value: statement_block$Slots['statements
 		return unseated('statement.block.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.block.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_block$313_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -171984,6 +172225,7 @@ const statement_block$313_statements = (value: statement_block$Slots['statements
 			return unbuilt('statement.block.statements', value);
 	}
 };
+const statement_block$313_statements$again: SeatAgain = (value) => statement_block$313_statements(value);
 type statement_block$313_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['statement.block']['trailingExpression']['identifier.qualified'];
@@ -172442,6 +172684,8 @@ const statement_block$373_statements = (value: statement_block$Slots['statements
 		return unseated('statement.block.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.block.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_block$373_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -173078,6 +173322,7 @@ const statement_block$373_statements = (value: statement_block$Slots['statements
 			return unbuilt('statement.block.statements', value);
 	}
 };
+const statement_block$373_statements$again: SeatAgain = (value) => statement_block$373_statements(value);
 type statement_block$373_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['statement.block']['trailingExpression']['identifier.qualified'];
@@ -173514,6 +173759,8 @@ const statement_block_async$310_statements = (value: statement_block_async$Slots
 		return unseated('statement.block.async.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.block.async.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_block_async$310_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -174150,6 +174397,7 @@ const statement_block_async$310_statements = (value: statement_block_async$Slots
 			return unbuilt('statement.block.async.statements', value);
 	}
 };
+const statement_block_async$310_statements$again: SeatAgain = (value) => statement_block_async$310_statements(value);
 type statement_block_async$310_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['statement.block.async']['trailingExpression']['identifier.qualified'];
@@ -174586,6 +174834,8 @@ const statement_block_const$300_statements = (value: statement_block_const$Slots
 		return unseated('statement.block.const.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.block.const.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_block_const$300_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -175222,6 +175472,7 @@ const statement_block_const$300_statements = (value: statement_block_const$Slots
 			return unbuilt('statement.block.const.statements', value);
 	}
 };
+const statement_block_const$300_statements$again: SeatAgain = (value) => statement_block_const$300_statements(value);
 type statement_block_const$300_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['statement.block.const']['trailingExpression']['identifier.qualified'];
@@ -175658,6 +175909,8 @@ const statement_block_generator$311_statements = (value: statement_block_generat
 		return unseated('statement.block.generator.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.block.generator.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_block_generator$311_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -176294,6 +176547,8 @@ const statement_block_generator$311_statements = (value: statement_block_generat
 			return unbuilt('statement.block.generator.statements', value);
 	}
 };
+const statement_block_generator$311_statements$again: SeatAgain = (value) =>
+	statement_block_generator$311_statements(value);
 type statement_block_generator$311_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['statement.block.generator']['trailingExpression']['identifier.qualified'];
@@ -176733,6 +176988,8 @@ const statement_block_try$312_statements = (value: statement_block_try$Slots['st
 		return unseated('statement.block.try.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.block.try.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_block_try$312_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -177369,6 +177626,7 @@ const statement_block_try$312_statements = (value: statement_block_try$Slots['st
 			return unbuilt('statement.block.try.statements', value);
 	}
 };
+const statement_block_try$312_statements$again: SeatAgain = (value) => statement_block_try$312_statements(value);
 type statement_block_try$312_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['statement.block.try']['trailingExpression']['identifier.qualified'];
@@ -177805,6 +178063,8 @@ const statement_block_unsafe$309_statements = (value: statement_block_unsafe$Slo
 		return unseated('statement.block.unsafe.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.block.unsafe.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_block_unsafe$309_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -178441,6 +178701,7 @@ const statement_block_unsafe$309_statements = (value: statement_block_unsafe$Slo
 			return unbuilt('statement.block.unsafe.statements', value);
 	}
 };
+const statement_block_unsafe$309_statements$again: SeatAgain = (value) => statement_block_unsafe$309_statements(value);
 type statement_block_unsafe$309_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['statement.block.unsafe']['trailingExpression']['identifier.qualified'];
@@ -179693,6 +179954,8 @@ const statement_if$287_statements = (value: statement_if$Slots['statements']) =>
 		return unseated('statement.if.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.if.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_if$287_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -180329,6 +180592,7 @@ const statement_if$287_statements = (value: statement_if$Slots['statements']) =>
 			return unbuilt('statement.if.statements', value);
 	}
 };
+const statement_if$287_statements$again: SeatAgain = (value) => statement_if$287_statements(value);
 type statement_if$287_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['statement.if']['trailingExpression']['identifier.qualified'];
@@ -181193,6 +181457,8 @@ const statement_loop$298_statements = (value: statement_loop$Slots['statements']
 		return unseated('statement.loop.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_loop$298_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -181829,6 +182095,7 @@ const statement_loop$298_statements = (value: statement_loop$Slots['statements']
 			return unbuilt('statement.loop.statements', value);
 	}
 };
+const statement_loop$298_statements$again: SeatAgain = (value) => statement_loop$298_statements(value);
 type statement_loop$298_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['statement.loop']['trailingExpression']['identifier.qualified'];
@@ -182655,6 +182922,8 @@ const statement_loop_for_each$299_statements = (value: statement_loop_for_each$S
 		return unseated('statement.loop.for_each.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.for_each.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_loop_for_each$299_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -183291,6 +183560,8 @@ const statement_loop_for_each$299_statements = (value: statement_loop_for_each$S
 			return unbuilt('statement.loop.for_each.statements', value);
 	}
 };
+const statement_loop_for_each$299_statements$again: SeatAgain = (value) =>
+	statement_loop_for_each$299_statements(value);
 type statement_loop_for_each$299_target$Item =
 	| _I9
 	| RustMap['narrowings']['statement.loop.for_each']['target']['identifier.qualified'];
@@ -184306,6 +184577,8 @@ const statement_loop_while$297_statements = (value: statement_loop_while$Slots['
 		return unseated('statement.loop.while.statements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.loop.while.statements', value);
+	if (standsBeside(value))
+		return commentedAround(value, statement_loop_while$297_statements$again, commentNodes, structureKinds);
 	switch (value.$path) {
 		case 'attribute': {
 			if (!(value.$modifiers ?? []).includes('inner')) return b.attributeItem(attribute$195(value));
@@ -184942,6 +185215,7 @@ const statement_loop_while$297_statements = (value: statement_loop_while$Slots['
 			return unbuilt('statement.loop.while.statements', value);
 	}
 };
+const statement_loop_while$297_statements$again: SeatAgain = (value) => statement_loop_while$297_statements(value);
 type statement_loop_while$297_trailingExpression$Item =
 	| _I1
 	| RustMap['narrowings']['statement.loop.while']['trailingExpression']['identifier.qualified'];

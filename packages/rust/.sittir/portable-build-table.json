@@ -6700,6 +6700,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -7853,6 +7854,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -9018,6 +9020,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -10221,6 +10224,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -11404,6 +11408,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -12740,6 +12745,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -14018,6 +14024,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -15184,6 +15191,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -16330,6 +16338,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -17629,6 +17638,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -35340,6 +35350,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -36678,6 +36689,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -37858,6 +37870,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -39076,6 +39089,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -40274,6 +40288,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -41625,6 +41640,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -42918,6 +42934,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -44099,6 +44116,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -45260,6 +45278,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -46574,6 +46593,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -65642,6 +65662,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -66810,6 +66831,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -67990,6 +68012,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -69208,6 +69231,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -70406,6 +70430,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -71757,6 +71782,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -73050,6 +73076,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -74231,6 +74258,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -75392,6 +75420,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -76706,6 +76735,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -107976,6 +108006,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -108551,6 +108582,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -112151,6 +112183,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -125522,6 +125555,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -125898,6 +125932,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -126284,6 +126319,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -126658,6 +126694,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -127043,6 +127080,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -127410,6 +127448,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -127795,6 +127834,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -128162,6 +128202,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -128841,6 +128882,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -129913,6 +129955,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -130566,6 +130609,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"
@@ -131076,6 +131120,7 @@
 									"within": [
 										{
 											"builder": "expressionStatement.terminated",
+											"terminated": true,
 											"key": "expression",
 											"through": [
 												"content"

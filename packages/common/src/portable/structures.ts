@@ -207,6 +207,20 @@ export const commentedBuild = <N>(node: N, input: unknown, comment: CommentNodes
 	return node;
 };
 
+export type SeatAgain = (value: never) => unknown;
+
+export const standsBeside = (structure: unknown): boolean => {
+	const sides = (structure as { readonly $trivia?: Sides }).$trivia;
+	return sides?.leading !== undefined || sides?.trailing !== undefined;
+};
+
+export const commentedAround = (value: unknown, seat: SeatAgain, comment: CommentNodes, structures: readonly number[]): never => {
+	const structure = value as { readonly $trivia: Sides };
+	const { leading, trailing, ...rest } = structure.$trivia;
+	const built = seat({ ...structure, $trivia: Object.keys(rest).length === 0 ? undefined : rest } as never);
+	return commentedBuild(built, { $trivia: { leading, trailing } }, comment, structures) as never;
+};
+
 export function refuseOtherValue(path: string, structure: string | { readonly $value?: unknown }, own: boolean | number | string): void {
 	const value = typeof structure === 'string' ? structure : structure.$value;
 	if (value !== undefined && !literalValueIs(value, own)) throw new Error(`${path} takes no $value ${typeof value === 'string' ? JSON.stringify(value) : String(value)}`);

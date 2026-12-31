@@ -84,11 +84,11 @@ const COMMENT_FORMS: Readonly<Record<string, readonly string[]>> = {
 	'comment.html': ['comment.html', 'comment.line']
 };
 
-const VALUE_HELPERS = ['admittedStructure', 'admittedWord', 'atLeast', 'commentLines', 'commentedBuild', 'decimalSpelling', 'holdsNone', 'literalValueIs', 'marked', 'noFormBuildsError', 'partIs', 'refuseOtherPath', 'refuseOtherValue', 'refuseUnheld', 'respelled', 'spelledFrom', 'spelledValueIs', 'statedTextOf', 'statesOnly', 'textIsOneOf', 'textMatches', 'unbuilt', 'unrouted', 'unset'];
+const VALUE_HELPERS = ['admittedStructure', 'admittedWord', 'atLeast', 'commentLines', 'commentedAround', 'commentedBuild', 'decimalSpelling', 'holdsNone', 'literalValueIs', 'marked', 'noFormBuildsError', 'partIs', 'refuseOtherPath', 'refuseOtherValue', 'refuseUnheld', 'respelled', 'spelledFrom', 'spelledValueIs', 'standsBeside', 'statedTextOf', 'statesOnly', 'textIsOneOf', 'textMatches', 'unbuilt', 'unrouted', 'unset'];
 
 export function emitPortableModule(builders: B, input: PortableEmitInput<PortableBuildTable>, pin: string, kinds: PinnedKinds): { readonly program: Built<B['program']>; readonly diagnostics: readonly PortableEmitDiagnostic[] } {
 	const t = pinnedGapsOf(builders, pin);
-	const { id, dot, call, builderRef, str, num, obj, binary, and, paren, typeIs, ternary, ret, block, when, constant, key, typeRef, builtType, union, arrow, listOf, flagged, shaped, raise, kindOf, objectOf } = codeKit(t, kinds);
+	const { lambda: untyped, id, dot, call, builderRef, str, num, obj, binary, and, paren, typeIs, ternary, ret, block, when, constant, key, typeRef, builtType, union, arrow, listOf, flagged, shaped, raise, kindOf, objectOf } = codeKit(t, kinds);
 	const stringType = kinds.StringKeyword;
 	const numberType = kinds.NumberKeyword;
 	const booleanType = kinds.BooleanKeyword;
@@ -1341,7 +1341,12 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		for (const held of at.parted) if (held !== part) statements.push(when(partIs(value, held), unbuilt(`${owner}.${slot.name}`, value)));
 		statements.push(...scalarBranches(owner, slot, skip, value, at.exact.scalars));
 		const refused = () => unbuilt(`${owner}.${slot.name}`, value);
+		const again = `${name}$again`;
 		statements.push(when(call(id(uses('isNode')), value), block(...placedByKind(owner, slot, skip, value))), when(isNoStructure(value), refused()));
+		const reseats = carriesComments && !owner.startsWith('comment.') && at.structures.length + at.takerPaths.length > 0 && slot.seats.some((seat) => seat.within?.[skip]?.terminated === true);
+		if (reseats) {
+			statements.push(when(call(id(uses('standsBeside')), value), ret(call(id(uses('commentedAround')), value, id(again), id(uses('commentNodes')), id('structureKinds')))));
+		}
 		statements.push(
 			...structureCases(
 				name,
@@ -1354,7 +1359,10 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			)
 		);
 		recordItemType(name, at, text !== undefined);
-		slotFunctions.set(name, [constant(name, arrow('value', slotItemType(owner, arm, at, name), block(...statements)))]);
+		const forwarded = reseats
+			? [t.lexicalDeclaration({ kind: 'const', declarators: [t.variableDeclaratorPlain({ name: again, type: t.typeAnnotation(uses('SeatAgain')), value: untyped(['value'], call(id(name), id('value'))) })] })]
+			: [];
+		slotFunctions.set(name, [constant(name, arrow('value', slotItemType(owner, arm, at, name), block(...statements))), ...forwarded]);
 		return name;
 	};
 
@@ -2527,6 +2535,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 							? []
 							: [t.importStatement.clauseFrom({ typeOnly: true, importClause: aliasedClause(foldNames), source: str(input.imports.types) })]),
 						...(utilNames.length === 0 ? [] : [valueImport(utilNames, input.imports.utils)]),
+						...(live.has('SeatAgain') ? [typeImport(['SeatAgain'], input.imports.utils)] : []),
 						...(wordNames.length === 0 ? [] : [valueImport(wordNames, input.imports.words)]),
 						...(live.has('isNode')
 							? [

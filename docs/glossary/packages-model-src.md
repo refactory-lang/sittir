@@ -2625,6 +2625,10 @@ Whether the container's element slot, the one at `key`, may be left out; it says
 
 The mount the container carries.
 
+### `packages/model/src/portable-table.ts::PortableContainer::terminated`
+
+The container's kind writes nothing before its element and always writes something after it, so a comment leading or trailing the element belongs on the container.
+
 ### `packages/model/src/portable-table.ts::PortableSeat`
 
 A seat: the holder and key it sits at, the kinds it takes, its leaf text, and whether it is repeated.

@@ -244,6 +244,27 @@ describe.each(['arena', 'object'] as const)('comments stay with the value they b
 		expect(rebuilt(csharp, 'var z = stackalloc int[ /* c */ ] { 1, 2, 3 };\n')).toBe('var z = /* c */ stackalloc int[] { 1, 2, 3 };\n');
 	});
 
+	it.each([
+		'x = y\n# d\nz\n',
+		'def f():\n    x = y\n    # d\n    z\n',
+		'# d\na = 1\nb\n',
+		'x = y\n# d\nz  # c\n'
+	])('keeps a comment on the python name it stands before, in %j', (source) => {
+		expect(rebuilt(other, source)).toBe(source.replace(/(\S)  #/g, '$1 #'));
+	});
+
+	it.each([
+		['x = a as T; // c\n', 'x = a as T; // c\n'],
+		['class C {\n  a: T; // c\n  b: U;\n}\n', 'class C {\n  a: T; // c\n  b: U;\n}\n'],
+		['x = a // c\n;\n', 'x = a; // c\n']
+	])('writes a comment after the semicolon of the statement it trails in %j', (source, written) => {
+		expect(rebuilt(typescript, source)).toBe(written);
+	});
+
+	it('writes a comment after the semicolon in rust too', () => {
+		expect(rebuilt(rust, 'fn f() { g(); // c\n }\n')).toBe('fn f() {\n    g(); // c\n}\n');
+	});
+
 	it("keeps a comment through a build another engine's build interrupts", () => {
 		const call = {
 			$path: 'expression.call',
