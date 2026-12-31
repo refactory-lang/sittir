@@ -185,7 +185,11 @@ Each step starts with a failing test, in both storages.
 
   Arena is slower only in a loop over every node of a built tree. The walk is faster there too, but making each node costs more, with or without a query ([issue 1904](https://github.com/refactory-lang/sittir/issues/1904)).
 
-  Against the merge base, queries on a tree as read take ×0.96 to ×1.03 in both storages. Building with no query takes ×0.91 to ×1.01 in object storage and ×1.03 to ×1.04 in arena, in two runs alike. Swapping the runtime code of the merge base in on an M-series Mac showed no such difference (typescript, 3.66 against 3.62 ms), so its cause is open.
+  Against the merge base, queries on a tree as read take ×0.96 to ×1.03 in both storages. Building with no query takes ×0.91 to ×1.01 in object storage. In arena it is likely a little slower, and the cause is not found:
+
+  - [A timing of our own](https://github.com/refactory-lang/sittir/actions/runs/52927630104), 20 turns, gives ×1.016 python, ×1.025 typescript and ×1.010 rust after queries have run, and ×1.022, ×1.039 and ×1.075 in a process that has run none. With the built packages of the two trees traded between their folders, the difference stays with the code and not the folder.
+  - [The paired benchmark](https://github.com/refactory-lang/sittir/actions/runs/52928392630), construction rows in rust alone: 7 equal, 36 inconclusive, 0 slower. Its noise on the build rows, 3.5% to 444%, is too wide to show a difference of this size.
+  - Replacing `query.js`, `engine.js` with `create-engine.js`, `built-arena.js` or `utils.js` by the merge base's, one at a time, removes it in none of the cases.
 
 ## 5. Expose typed selection and eliminate implicit JavaScript filters
 
