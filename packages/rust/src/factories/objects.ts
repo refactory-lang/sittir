@@ -114,6 +114,7 @@ import {
 	_slotRe_buildRawStringLiteralStart_prefix,
 	_slotRe_buildRawStringLiteralStart_hashes,
 	_slotRe_buildRawStringLiteralEnd_hashes,
+	_followingRe_buildBlockCommentDocOuter,
 	_delimited_buildBlockComment
 } from './data.js';
 export {
@@ -152,6 +153,7 @@ export {
 	_slotRe_buildRawStringLiteralStart_prefix,
 	_slotRe_buildRawStringLiteralStart_hashes,
 	_slotRe_buildRawStringLiteralEnd_hashes,
+	_followingRe_buildBlockCommentDocOuter,
 	_delimited_buildBlockComment
 };
 
@@ -16002,9 +16004,9 @@ export function buildLineCommentRegular(text: string): LeafLiteral<T.LineComment
 }
 
 export function buildBlockCommentDocOuter<V extends Admit<T.BlockCommentContent>>(
-	...value: [value?: V] & RefuseUndeclared<V>
+	value: V & RefuseUndeclared<V>
 ): T.BlockCommentDocOuter.Bound;
-export function buildBlockCommentDocOuter(value?: Admit<T.BlockCommentContent>): T.BlockCommentDocOuter.Bound {
+export function buildBlockCommentDocOuter(value: Admit<T.BlockCommentContent>): T.BlockCommentDocOuter.Bound {
 	const { _doc } = D.buildBlockCommentDocOuter$data(value);
 	const handle = currentHandle();
 	const start = startOf(handle);

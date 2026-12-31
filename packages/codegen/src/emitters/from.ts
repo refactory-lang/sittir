@@ -283,7 +283,7 @@ function siblingLeadRefusalType(fullForm: FullForm, siblings: readonly TriviaSib
 	const textless = siblings.findIndex((sibling) => sibling.texts === undefined);
 	const typed = textless === -1 ? siblings : siblings.slice(0, textless);
 	const leads = typed.flatMap((sibling) =>
-		(sibling.texts ?? []).map((text) => tupleType([literalType(text), literalType(sibling.builder)]))
+		(sibling.texts ?? []).map(({ text, unless }) => tupleType([literalType(text), literalType(sibling.builder), ...(unless === undefined ? [] : [stringUnionType(unless)])]))
 	);
 	if (leads.length === 0) return undefined;
 	const [open] = fullForm.open.texts;

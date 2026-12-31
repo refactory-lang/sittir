@@ -18,7 +18,7 @@ The text between a full form's delimiters, or the text itself when it does not c
 
 ### `packages/types/src/full-form.ts::LeadCheck`
 
-Walks a polymorph's sibling leads in the runtime's order and, for the first lead the interior starts with, gives an object type whose one key reads `starts the way <builder> does; build it with <builder>`. An argument intersected with it fails to compile with that key in the message. `unknown` when no lead matches.
+Walks a polymorph's sibling leads in the runtime's order and, for the first lead the interior starts with and none of the lead's third member (`LeadText.unless`) or the end behind it, gives an object type whose one key reads `starts the way <builder> does; build it with <builder>`. An argument intersected with it fails to compile with that key in the message. `unknown` when no lead matches.
 
 ### `packages/types/src/full-form.ts::SiblingLeadRefusal`
 

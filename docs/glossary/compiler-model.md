@@ -7784,11 +7784,23 @@ The `ir` key a loose trivia string is built through: every grammar's `comment`.
 
 ### `packages/codegen/src/compiler/model/spelled-trivia.ts::TriviaSibling`
 
-A non-default arm of a polymorph with a full form: `lead`, the start-anchored regex of how its text can begin, `texts`, the same alternatives as literal texts when every one of them is a literal, and `builder`, the `ir` key that builds it (named in the refusal). A sibling with a pattern among its alternatives has no `texts`: it, and every sibling after it, is refused at runtime only, never at type level.
+A non-default arm of a polymorph with a full form: `lead`, the start-anchored regex of how its text can begin, `texts`, the same alternatives as literal texts when every one of them is a literal (`LeadText`), and `builder`, the `ir` key that builds it (named in the refusal). A sibling with a pattern among its alternatives, or a literal whose condition can't be listed (`leadTextOf`), has no `texts`: it, and every sibling after it, is refused at runtime only, never at type level.
+
+### `packages/codegen/src/compiler/model/spelled-trivia.ts::LeadText`
+
+A literal a sibling's text can begin with, for the typed refusal: `text`, and `unless`, the characters after which it is no opening. Nothing behind it is no opening either: rust's `/***/` is a plain comment.
+
+### `packages/codegen/src/compiler/model/spelled-trivia.ts::leadTextOf`
+
+A lead as a `LeadText`. The types can only compare texts, so what has to follow is turned into the characters that may not: every character the condition doesn't admit, if the condition is about one character and they are few (`LISTED_CHARS`). Otherwise there is none, and the lead is refused at run time only.
+
+### `packages/codegen/src/compiler/model/spelled-trivia.ts::LISTED_CHARS`
+
+The most characters a type lists in `LeadText.unless`.
 
 ### `packages/codegen/src/compiler/model/spelled-trivia.ts::LeadAlternative`
 
-One way a kind's text can begin: a literal text or a pattern source. `siblingLeads` derives both the runtime regex and the typed `texts` from one list of these, so the two refusals read one fact. A pattern counts as literal only through a kind's `fixedLiteralText`; a pattern terminal never does.
+One way a kind's text can begin: a literal text, with `followedBy` where it opens the kind only before certain text, or a pattern source. `siblingLeads` derives both the runtime regex and the typed `texts` from one list of these, so the two refusals read one fact. A pattern counts as literal only through a kind's `fixedLiteralText`; a pattern terminal never does.
 
 ### `packages/codegen/src/compiler/model/spelled-trivia.ts::TriviaForm`
 
@@ -7816,7 +7828,7 @@ The sentence naming two kinds a trivia position cannot tell apart by how they op
 
 ### `packages/codegen/src/compiler/model/spelled-trivia.ts::siblingLeads`
 
-The non-default arms of a polymorph, each with its leading regex (the `leadSources` alternatives, compiled by `leadingRegex`) and its builder; none for a kind that is not a polymorph. A full-form coercer refuses an interior that starts the way one of them can. An arm with no `ir` key throws. The regex escapes the literals and groups the patterns; `texts` is set only when every alternative is a literal.
+The non-default arms of a polymorph, each with its leading regex (the `leadSources` alternatives, compiled by `leadingRegex`) and its builder; none for a kind that is not a polymorph. A full-form coercer refuses an interior that starts the way one of them can. An arm with no `ir` key throws. The regex escapes the literals, adds what has to follow one as a lookahead, and groups the patterns; `texts` is set only when every alternative gives a `LeadText`.
 
 ### `packages/codegen/src/compiler/model/spelled-trivia.ts::leadSources`
 

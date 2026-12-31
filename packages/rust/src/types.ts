@@ -13032,15 +13032,15 @@ export interface LineCommentDocInner {
 
 export interface BlockCommentDocOuter {
 	readonly $type: TSKindId.BlockCommentDocOuter;
-	readonly _doc?: BlockCommentContent;
+	readonly _doc: BlockCommentContent;
 	readonly __slotNames__?: {
 		readonly _doc: 'doc';
 	};
 	readonly __slotHints__?: {
-		readonly doc: SlotHint<T.BlockCommentContent, true>;
+		readonly doc: SlotHint<T.BlockCommentContent>;
 	};
 	readonly __draftSlots__?: DraftSlots<BlockCommentDocOuter>;
-	readonly doc: () => BlockCommentContent | undefined;
+	readonly doc: () => BlockCommentContent;
 }
 
 export interface BlockCommentDocInner {
@@ -34865,8 +34865,8 @@ export namespace BlockCommentDocOuter {
 	}
 	export type Loose = LooseFor<TSKindId.BlockCommentDocOuter>;
 	export type LooseConfig = LooseConfigFor<TSKindId.BlockCommentDocOuter>;
-	export type BuildArgs = [value?: Admit<T.BlockCommentContent>];
-	export type LooseArgs = [value?: T.BlockCommentDocOuter.Loose];
+	export type BuildArgs = [value: Admit<T.BlockCommentContent>];
+	export type LooseArgs = [value: T.BlockCommentDocOuter.Loose];
 	export type Kind = TSKindId.BlockCommentDocOuter;
 }
 

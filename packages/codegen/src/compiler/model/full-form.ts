@@ -9,7 +9,7 @@ import { type FullForm, type FullFormAffix } from '@sittir/model/node-model-memb
 
 function affixOf(member: RenderRule, forms: FullForms): FullFormAffix | undefined {
 	if (member.multiplicity !== undefined) return undefined;
-	if (member.type === STRING) return { texts: [member.value] };
+	if (member.type === STRING) return { texts: [member.value], ...(member.followedBy === undefined ? {} : { followedBy: member.followedBy }) };
 	if (member.type === SYMBOL) {
 		const text = forms.fixedText(member.name);
 		return text === undefined ? undefined : { texts: [text] };
@@ -31,8 +31,8 @@ function enumContentAsText(affixes: readonly (FullFormAffix | undefined)[]): rea
 function joinRun(run: readonly FullFormAffix[]): FullFormAffix | undefined {
 	if (run.length === 0) return { texts: [''] };
 	if (run.length === 1) return run[0];
-	if (run.some((affix) => affix.slot !== undefined)) return undefined;
-	return { texts: [run.map((affix) => affix.texts[0]).join('')] };
+	if (run.some((affix) => affix.slot !== undefined) || run.slice(0, -1).some((affix) => affix.followedBy !== undefined)) return undefined;
+	return { ...run.at(-1)!, texts: [run.map((affix) => affix.texts[0]).join('')] };
 }
 
 function isTextContent(member: RenderRule, node: AbstractAssembledCompound, forms: FullForms): boolean {

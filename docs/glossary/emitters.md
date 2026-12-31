@@ -10834,6 +10834,14 @@ Builds a `RepeatNode`: `body` written once per occurrence the count slot `test` 
 
 A kind's own edge, as the body's `edge` lookup answers it for a seam name (`kindEdgeWriterOf`): the kind's id, the side, and on the grammar root's edges only `flank`, whether that side is a flank only. An edge that has a `flank` is written through `RenderSink::root_edge`, with it, and any other through `RenderSink::edge`.
 
+### `packages/codegen/src/emitters/factories.ts::followedBy`
+
+What has to follow the opening of a kind with a full form, so the pattern its content has to begin with; nothing where any content may.
+
+### `packages/codegen/src/emitters/factories.ts::followedByKey`
+
+The key under which the regex for `followedBy` is registered.
+
 ### `packages/codegen/src/emitters/factories.ts::slotGuardKey`
 
 ```text

@@ -17416,7 +17416,7 @@ function withLineCommentDocInner(node: object, setter: string, args: readonly un
 
 function buildBlockCommentDocOuter$patch(
 	source: object,
-	value?: Admit<T.BlockCommentContent>
+	value: Admit<T.BlockCommentContent>
 ): T.BlockCommentDocOuter.Bound {
 	const { _doc } = D.buildBlockCommentDocOuter$data(value);
 	const handle = currentHandle();
@@ -17429,7 +17429,7 @@ function withBlockCommentDocOuter(node: object, setter: string, args: readonly u
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'doc':
-			return applySetter(args, (value?: Admit<T.BlockCommentContent>) =>
+			return applySetter(args, (value: Admit<T.BlockCommentContent>) =>
 				rebuilt(node, handle, () => buildBlockCommentDocOuter$patch(node, value))
 			);
 	}

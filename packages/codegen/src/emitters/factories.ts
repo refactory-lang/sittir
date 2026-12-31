@@ -50,7 +50,7 @@ import {
 	textStoragesOf,
 	delimiterMembersFor
 } from '../compiler/model/node-map.ts';
-import { anchoredLeafRegex, regexLiteral } from '../compiler/model/leaf-pattern.ts';
+import { anchoredLeafRegex, leadingRegex, regexLiteral } from '../compiler/model/leaf-pattern.ts';
 import type { BuilderSurface } from './overlays/module.ts';
 import { keyTest, oneOfTest, storedIdsOf, arrayTypeOf, openItemsOver, type OpenItems, bareNodesType, DELIMITER_IMPORT, finalSeatOf, itemsTypeOf, slotItemsTypeOf, slotListTypeOf, isRequired, isMultiple, isNonEmpty, standsEmpty, narrowedTypeText, nodeTypeText, forwardedOptionsTarget, reportSkippedParserSymbol, needsNonEmptyHoist, emptyDefaultOf, assertOmittedSlotsFilled, kindEnumTextEntries, kindEnumSpelledEntries, type KindEnumTextEntry, canonicalSeparatedListField, escForSource, emitsPlainBuiltAlias, isAuthoredCompound, enumMemberDiscriminant, optionKeysOf, emptyOverloads, listOptionsParam, listRestParamType, resolvesLooseInput, looseElementType, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, leadingOptionsOf, slotAliases, type LeadingOptions, declaredOverload, signatureText, type Signature, optionalRefusing, plainParams, refuseUndeclared, typeText, refusingParam, refusingTypeParam, declaredParameters, arityOf, type BuilderStamp, parameterListText, type Parameter, withTrailingParam, type RefusingParams, spelledReadImports, importLocalName, optionsTypeOf, LIST_ROW_TYPES, slotMaximum } from './shared.ts';
 import { quoteKey } from '../util/identifier-shape.ts';
@@ -152,6 +152,15 @@ function collectStorageCoercionImports(nodeMap: NodeMap, kindEntries: readonly K
 
 function emitFluentSetterHelpers(): string[] {
 	return [];
+}
+
+function followedBy(node: AssembledNode): string | undefined {
+	const nodeStorage = storageNodeOf(node);
+	return nodeStorage instanceof AbstractAssembledCompound ? nodeStorage.fullForm?.open.followedBy : undefined;
+}
+
+function followedByKey(kind: string): string {
+	return `${kind} followedBy`;
 }
 
 function slotGuardKey(kind: string, slot: string): string {
@@ -314,6 +323,13 @@ function buildLeafReConsts(
 			leafReConsts.set(slotGuardKey(kind, slot), constName);
 			declare(constName, literal);
 		}
+	}
+	for (const [kind, node] of nodeMap.nodes) {
+		const pattern = node.rawFactoryName === undefined ? undefined : followedBy(node);
+		if (pattern === undefined) continue;
+		const constName = `_followingRe_${node.rawFactoryName!}`;
+		leafReConsts.set(followedByKey(kind), constName);
+		declare(constName, regexLiteral(leadingRegex(kind, pattern)));
 	}
 	return leafReConsts;
 }
@@ -2782,6 +2798,11 @@ function fieldCarryingFactoryText(
 				`  if (${present}!${guard}.test(${f.storageKey})) ${patternMismatchThrow(label, f.storageKey)}`
 			);
 		}
+		const following = leafReConsts.get(followedByKey(node.kind));
+		if (following !== undefined) {
+			const [opening] = (nodeStorage as AbstractAssembledCompound).fullForm!.open.texts;
+			head.push(`  if (!${following}.test(nodeText(${f.storageKey}) ?? '')) throw new Error(\`${node.kind}: \${JSON.stringify(nodeText(${f.storageKey}) ?? '')} cannot follow ${asciiJson(opening!)}\`);`);
+		}
 		dataHead.push(...head);
 		slotHeads.set(f.storageKey, head);
 	}
@@ -4205,7 +4226,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		lines.push(`import type { ${SITTIR_TYPES_IMPORT_CANDIDATES.join(', ')} } from '@sittir/types';`);
 		if (hasDelimited(nodeMap)) lines.push(`import type { DelimitedSpec } from '@sittir/common/utils';`);
 		lines.push(`import type { ${OBJECT_MEMBER_TYPES.join(', ')} } from '@sittir/common/utils';`);
-		const utilsImports = ['currentHandle', 'admitChildren', ...(hasDelimited(nodeMap) ? ['checkDelimited'] : []), ...(anyShapes(nodeMap, kindEntries) ? ['hasSlot'] : []), ...(anyOptionsOnlyRoutes(nodeMap, kindEntries) ? ['isNodeValue'] : []),...seatedSetterImports(config, kindEntries), 'rebuilt', 'refuseJSON', 'nodeEquals', 'RECEIVER', ...OBJECT_MEMBER_VALUES, ...triviaInnerImports(config), 'describeValue', 'restItems', ...blankArmImports(nodeMap), ...spelledReadImports(nodeMap), ...(usesElementWrap ? ['toElement'] : []), ...storageCoercionImports];
+		const utilsImports = ['currentHandle', 'admitChildren', ...(hasDelimited(nodeMap) ? ['checkDelimited'] : []), ...([...nodeMap.nodes.values()].some((node) => followedBy(node) !== undefined) ? ['nodeText'] : []), ...(anyShapes(nodeMap, kindEntries) ? ['hasSlot'] : []), ...(anyOptionsOnlyRoutes(nodeMap, kindEntries) ? ['isNodeValue'] : []),...seatedSetterImports(config, kindEntries), 'rebuilt', 'refuseJSON', 'nodeEquals', 'RECEIVER', ...OBJECT_MEMBER_VALUES, ...triviaInnerImports(config), 'describeValue', 'restItems', ...blankArmImports(nodeMap), ...spelledReadImports(nodeMap), ...(usesElementWrap ? ['toElement'] : []), ...storageCoercionImports];
 		const utilsImportAt = lines.length;
 		lines.push(utilsImportLine(utilsImports));
 		lines.push('');

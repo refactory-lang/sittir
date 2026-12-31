@@ -45,10 +45,8 @@ describe.each(['object', 'arena'] as const)('a comment is written as the kind it
 		['lineComment', '/ x', 'docOuter'],
 		['lineComment', '/', 'docOuter'],
 		['lineComment', '! x', 'docInner']
-	])('%s refuses the plain text %j, which would read as %s', (kind, text, other) => {
-		const refusal = new RegExp(`starts the way ir\\.${kind}\\.${other} does`);
-		expect(() => loose.build[kind](text)).toThrow(refusal);
-		expect(() => strict.build[kind](strict.build[`${kind}Regular`](text))).toThrow(refusal);
+	])('the default %s refuses the plain text %j, which would read as %s', (kind, text, other) => {
+		expect(() => loose.build[kind](text)).toThrow(new RegExp(`starts the way ir\\.${kind}\\.${other} does`));
 	});
 
 	it.each([

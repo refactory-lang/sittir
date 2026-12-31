@@ -206,7 +206,7 @@ function _lead_line_comment(text: string): string {
 	return text;
 }
 
-const _pattern_block_comment_lead = /^(?:\*)/u;
+const _pattern_block_comment_lead = /^(?:\*(?=[^*/]))/u;
 const _pattern_block_comment_lead1 = /^(?:!)/u;
 function _lead_block_comment(text: string): string {
 	if (_pattern_block_comment_lead.test(text)) return _led(text, 'ir.blockComment.docOuter');
@@ -13110,13 +13110,19 @@ export function coerceToOuterLineDocCommentMarker(
 export function coerceToBlockComment<const I extends T.BlockComment.Loose>(
 	...input: [
 		input?: I &
-			SiblingLeadRefusal<I, '/*', '*/', [['*', 'ir.blockComment.docOuter'], ['!', 'ir.blockComment.docInner']]>
+			SiblingLeadRefusal<
+				I,
+				'/*',
+				'*/',
+				[['*', 'ir.blockComment.docOuter', '*' | '/'], ['!', 'ir.blockComment.docInner']]
+			>
 	] &
 		RefuseUndeclared<I, T.BlockComment.Loose>
 ): ReturnType<typeof F.buildBlockComment>;
 
 export function coerceToBlockComment<const I extends T.BlockComment.Loose>(
-	input?: I & SiblingLeadRefusal<I, '/*', '*/', [['*', 'ir.blockComment.docOuter'], ['!', 'ir.blockComment.docInner']]>
+	input?: I &
+		SiblingLeadRefusal<I, '/*', '*/', [['*', 'ir.blockComment.docOuter', '*' | '/'], ['!', 'ir.blockComment.docInner']]>
 ): ReturnType<typeof F.buildBlockComment> {
 	if (input !== undefined && isNodeOfKind(input, TSKindId.BlockComment))
 		return input as unknown as ReturnType<typeof F.buildBlockComment>;
@@ -15305,14 +15311,14 @@ export function coerceToLineCommentRegular(
 	return F.buildLineCommentRegular(input as Parameters<typeof F.buildLineCommentRegular>[0]);
 }
 
-export function coerceToBlockCommentDocOuter<const A extends [input?: T.BlockCommentDocOuter.Loose | undefined]>(
+export function coerceToBlockCommentDocOuter<const A extends [input: T.BlockCommentDocOuter.Loose]>(
 	...input: A & RefusingArgument<A, T.BlockCommentDocOuter.Loose>
 ): ReturnType<typeof F.buildBlockCommentDocOuter>;
 
 export function coerceToBlockCommentDocOuter(
-	input?: T.BlockCommentDocOuter.Loose
+	input: T.BlockCommentDocOuter.Loose
 ): ReturnType<typeof F.buildBlockCommentDocOuter> {
-	if (input !== undefined && isNodeOfKind(input, TSKindId.BlockCommentDocOuter))
+	if (isNodeOfKind(input, TSKindId.BlockCommentDocOuter))
 		return input as unknown as ReturnType<typeof F.buildBlockCommentDocOuter>;
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'doc', TSKindId.BlockCommentDocOuter))
 		currentHandle()?.admit?.(TSKindId.BlockCommentDocOuter, [input], undefined, true);

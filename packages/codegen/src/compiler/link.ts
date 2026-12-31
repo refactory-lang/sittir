@@ -2479,6 +2479,7 @@ function clone<T>(value: T): T {
 interface RenderAsLiteralStamp {
 	readonly value: string;
 	readonly immediate: boolean;
+	readonly followedBy?: string;
 }
 
 export interface RenderAsStamps {
@@ -2491,8 +2492,8 @@ export function renderAsStampsOf(renderAs: Readonly<Record<string, Rule<'evaluat
 	const blanks = new Set<string>();
 	for (const [sym, body] of Object.entries(renderAs)) {
 		if (Object.hasOwn(visibleAs, sym)) continue;
-		if (body.type === STRING) literals[sym] = { value: body.value, immediate: false };
-		else if (body.type === TOKEN && body.content.type === STRING) literals[sym] = { value: body.content.value, immediate: isImmediateToken(body) };
+		const text = body.type === TOKEN ? body.content : body;
+		if (text.type === STRING) literals[sym] = { value: text.value, immediate: isImmediateToken(body), ...(text.followedBy === undefined ? {} : { followedBy: text.followedBy }) };
 		else if (isBlank(body)) blanks.add(sym);
 	}
 	return { literals, blanks };
@@ -2551,10 +2552,18 @@ function literalRuleForStamp(
 	const literal: StringRule<'link'> = {
 		type: STRING,
 		value: stamp.value,
+		...(stamp.followedBy === undefined ? {} : { followedBy: stamp.followedBy }),
 		...(parsedAs === undefined ? {} : { resolvedKindId: parsedAs.id }),
 		...(isParserHiddenKind(symbol, ctx.kindEntries) ? {} : { aliasedTo: symbol })
 	};
 	return literalReplacing(literal, stamp.immediate, id, replaced);
+}
+function followedByOf(rule: Rule<'link'> | undefined): string | undefined {
+	const text = rule?.type === TOKEN ? rule.content : rule;
+	return text?.type === STRING ? text.followedBy : undefined;
+}
+function requiredBehindText(members: readonly Rule<'link'>[]): Rule<'link'>[] {
+	return members.map((member, at) => (member.type === OPTIONAL && followedByOf(members[at - 1]) !== undefined ? member.content : member));
 }
 function rewriteRuleForStamp(rule: Rule<'link'>, ctx: RenderAsStampCtx): Rule<'link'> {
 	const { symToLit, blankStamps } = ctx;
@@ -2586,7 +2595,7 @@ function rewriteRuleForStamp(rule: Rule<'link'>, ctx: RenderAsStampCtx): Rule<'l
 			return { ...rule, content: rewriteRuleForStamp(rule.content, ctx) } as Rule<'link'>;
 
 		case SEQ:
-			return { ...rule, members: rule.members.map((m) => rewriteRuleForStamp(m, ctx)) };
+			return { ...rule, members: requiredBehindText(rule.members.map((m) => rewriteRuleForStamp(m, ctx))) };
 
 		case CHOICE: {
 			const stamped = { ...rule, members: rule.members.map((m) => rewriteRuleForStamp(m, ctx)) };

@@ -4,19 +4,25 @@ import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import { storageNodeOf, AbstractAssembledCompound, AssembledPolymorph, AssembledSupertype, isNodeRef, storageKindOfRef, type AssembledNode } from './node-map.ts';
 import { type FullFormAffix } from '@sittir/model/node-model-members';
 import { leadingRegex } from './leaf-pattern.ts';
+import { leadingChars, patternDfa } from './pattern-automaton.ts';
 import { escapeRegexLiteral } from '../../util/word-matcher.ts';
 import { exportedIrKeyOf } from './surface.ts';
 import type { SpelledTriviaForm, SpelledTriviaTable } from '@sittir/model/node-model-members';
 
 export const COMMENT_IR_KEY = 'comment';
 
+export interface LeadText {
+	readonly text: string;
+	readonly unless?: readonly string[];
+}
+
 export interface TriviaSibling {
 	readonly lead: RegExp;
-	readonly texts?: readonly string[];
+	readonly texts?: readonly LeadText[];
 	readonly builder: string;
 }
 
-export type LeadAlternative = { readonly literal: string } | { readonly pattern: string };
+export type LeadAlternative = { readonly literal: string; readonly followedBy?: string } | { readonly pattern: string };
 
 export interface TriviaForm {
 	readonly kind: string;
@@ -99,8 +105,8 @@ export function siblingLeads(nodeMap: NodeMap, node: AssembledNode): TriviaSibli
 		const builderPath = arm === undefined ? undefined : arm.builderPath;
 		if (arm === undefined || builderPath === undefined) throw emitShapeFailure({ code: 'trivia-arm-without-builder', message: `trivia: '${node.kind}' arm '${name}' has no builder` });
 		const leads = leadSources(nodeMap, name, new Set());
-		const sources = leads.map((lead) => ('literal' in lead ? escapeRegexLiteral(lead.literal) : `(?:${lead.pattern})`));
-		const texts = leads.flatMap((lead) => ('literal' in lead ? [lead.literal] : []));
+		const sources = leads.map((lead) => ('literal' in lead ? `${escapeRegexLiteral(lead.literal)}${lead.followedBy === undefined ? '' : `(?=${lead.followedBy})`}` : `(?:${lead.pattern})`));
+		const texts = leads.flatMap(leadTextOf);
 		return [
 			{
 				lead: leadingRegex(name, sources.join('|')),
@@ -111,6 +117,19 @@ export function siblingLeads(nodeMap: NodeMap, node: AssembledNode): TriviaSibli
 	});
 }
 
+const LISTED_CHARS = 16;
+
+function leadTextOf(lead: LeadAlternative): LeadText[] {
+	if (!('literal' in lead)) return [];
+	if (lead.followedBy === undefined) return [{ text: lead.literal }];
+	const dfa = patternDfa(lead.followedBy);
+	const [start] = dfa?.states ?? [];
+	if (dfa === undefined || start === undefined || start.accepting || !start.edges.every((edge) => dfa.states[edge.to]!.accepting)) return [];
+	const refused = leadingChars(dfa).complement();
+	if (refused.size() > LISTED_CHARS) return [];
+	return [{ text: lead.literal, unless: refused.ranges.flatMap(([low, high]) => Array.from({ length: high - low + 1 }, (_, at) => String.fromCodePoint(low + at))) }];
+}
+
 function leadSources(nodeMap: NodeMap, kind: string, seen: ReadonlySet<string>): LeadAlternative[] {
 	const node = nodeMap.nodes.get(kind);
 	if (node === undefined || seen.has(kind)) throw emitShapeFailure({ code: 'trivia-start-unreadable', message: `trivia: cannot read how '${kind}' starts` });
@@ -118,6 +137,6 @@ function leadSources(nodeMap: NodeMap, kind: string, seen: ReadonlySet<string>):
 	return storageNodeOf(node).leadingTerminals.flatMap((terminal) => {
 		if (terminal === 'empty') throw emitShapeFailure({ code: 'trivia-can-start-empty', message: `trivia: '${kind}' can start empty, so any text could read as it` });
 		if ('symbol' in terminal) return leadSources(nodeMap, terminal.symbol, within);
-		return ['literal' in terminal ? { literal: terminal.literal } : { pattern: terminal.pattern }];
+		return ['literal' in terminal ? terminal : { pattern: terminal.pattern }];
 	});
 }
