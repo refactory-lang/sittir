@@ -14,11 +14,31 @@ function unreached(source: string): readonly string[] {
 	return starts.filter((start) => start[1] === undefined && start[2]!.startsWith('function') && !reached.has(start[3]!)).map((start) => start[3]!).filter((name, at, all) => all.indexOf(name) === at);
 }
 
+/** The names a module imports and never names again, a re-export from another module not being a use. */
+function unusedImports(source: string): readonly string[] {
+	const imported = [...source.matchAll(/^import (?:type )?(?:\* as ([\w$]+)|\{([^}]*)\}) from [^;]+;/gm)].flatMap(([, whole, names]) =>
+		whole !== undefined ? [whole] : [...names!.matchAll(/(?:type )?([\w$]+)(?: as ([\w$]+))?/g)].map(([, name, local]) => local ?? name!)
+	);
+	const rest = source.replace(/^import (?:type )?(?:\* as [\w$]+|\{[^}]*\}) from [^;]+;/gm, '').replace(/^export (?:type )?\{[^}]*\} from [^;]+;/gm, '').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
+	const named = new Set([...rest.matchAll(/[\w$]+/g)].map(([word]) => word));
+	return imported.filter((name) => !named.has(name));
+}
+
 describe('a generated module', () => {
-	it.each(allGrammars())('%s: declares no private function its exports never call', (grammar) => {
+	const generated = (grammar: string): readonly (readonly [file: string, source: string])[] => {
 		const factories = join(REPO_ROOT, 'packages', grammar, 'src/factories');
-		const files = readdirSync(factories).filter((file) => file.endsWith('.ts'));
-		expect(files).toContain('coerce.ts');
-		expect(files.flatMap((file) => unreached(readFileSync(join(factories, file), 'utf8')).map((name) => `${file}: ${name}`))).toEqual([]);
+		return readdirSync(factories).filter((file) => file.endsWith('.ts')).map((file) => [file, readFileSync(join(factories, file), 'utf8')] as const);
+	};
+
+	it.each(allGrammars())('%s: imports no name it never uses', (grammar) => {
+		const files = generated(grammar);
+		expect(files.map(([file]) => file)).toContain('coerce.ts');
+		expect(files.flatMap(([file, source]) => unusedImports(source).map((name) => `${file}: ${name}`))).toEqual([]);
+	});
+
+	it.each(allGrammars())('%s: declares no private function its exports never call', (grammar) => {
+		const files = generated(grammar);
+		expect(files.map(([file]) => file)).toContain('coerce.ts');
+		expect(files.flatMap(([file, source]) => unreached(source).map((name) => `${file}: ${name}`))).toEqual([]);
 	});
 });

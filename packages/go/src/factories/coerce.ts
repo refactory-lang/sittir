@@ -34,9 +34,8 @@ import {
 	restItems,
 	withOptions
 } from '@sittir/common/utils';
-import { coerceToCommentLine } from './comments.js';
-export { coerceToCommentLine } from './comments.js';
 import { resolveCommentSlot } from './comments.js';
+export { coerceToCommentLine } from './comments.js';
 import { refusedWords0, refusedWords1, refusedWords2 } from '../refused-words.js';
 function _refuse(v: unknown, where: string, takes: string): never {
 	throw new Error(`${where}: takes ${takes}, not ${typeof v === 'string' ? JSON.stringify(v) : describeValue(v)}`);

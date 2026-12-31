@@ -30,9 +30,8 @@ import {
 	restItems,
 	withOptions
 } from '@sittir/common/utils';
-import { coerceToCommentArm1 } from './comments.js';
-export { coerceToCommentArm1 } from './comments.js';
 import { resolveCommentSlot } from './comments.js';
+export { coerceToCommentArm1 } from './comments.js';
 import {
 	refusedWords0,
 	refusedWords4,
