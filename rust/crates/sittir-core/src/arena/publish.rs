@@ -133,9 +133,10 @@ impl<'a> Places<'a> {
 #[derive(Debug, Clone, Copy, Default)]
 pub struct Unchanged<'a> {
     /// For each changed record, where its bytes start and end in the output,
-    /// and how many of `records`, of `leaves` and of `beside` are its, which
-    /// come in the order of these.
-    pub holders: &'a [[u32; 5]],
+    /// how many of `records`, of `leaves` and of `beside` are its, which
+    /// come in the order of these, and how many of its leaves, the first
+    /// ones, its sides hold.
+    pub holders: &'a [[u32; 6]],
     /// The roots of the subtrees changed records hold.
     pub records: &'a [Address],
     /// The `TextRef`s of the leaves they hold, in their slots and in their
@@ -326,13 +327,16 @@ impl ArenaChunks {
         let Some(cells) = self.written_cells(to, written)? else { return Ok(None) };
         let mut stood = Vec::new();
         let Unchanged { mut records, mut leaves, mut beside, .. } = unchanged;
-        for (&[start, end, subtrees, slices, entries], n) in unchanged.holders.iter().zip(0..) {
+        for (&[start, end, subtrees, slices, entries, beside_it], n) in unchanged.holders.iter().zip(0..) {
             let mut places = Places::of(output, Some(start as usize..end as usize));
             let [subtrees, slices, entries] = [first_of(&mut records, subtrees)?, first_of(&mut leaves, slices)?, first_of(&mut beside, entries)?];
-            for (kept, part) in (slices.iter().map(|&at| (Kept::Leaf(at), false))).chain(entries.iter().map(|&at| (Kept::Record(at), false))).chain(subtrees.iter().map(|&at| (Kept::Record(at), true))) {
+            let leaves = slices.iter().zip(0..).map(|(&at, leaf)| (Kept::Leaf(at), false, leaf >= beside_it));
+            for (kept, part, within) in leaves.chain(entries.iter().map(|&at| (Kept::Record(at), false, false))).chain(subtrees.iter().map(|&at| (Kept::Record(at), true, true))) {
                 stood.clear();
                 let part = if part { &mut staged.later } else { &mut staged.now };
-                if !(self.stood(kept, &mut stood)? && self.displace(&stood, &mut places, &mut part.roots)?) {
+                let stands = self.stood(kept, &mut stood)? && self.displace(&stood, &mut places, &mut part.roots)?;
+                let there = |&(_, bytes): &(Kept, Stood)| part.roots.last().is_some_and(|root| Self::lies_in(&root.displaced, bytes, &(start..end)));
+                if !(stands && (!within || stood.first().is_none_or(there))) {
                     staged.refused.push(n);
                     break;
                 }
@@ -440,6 +444,15 @@ impl ArenaChunks {
         }
         roots.push(Root { kept, displaced, beside });
         Ok(true)
+    }
+
+    /// Whether the bytes `stood` names lie within `out` of the output, as
+    /// `displaced` moves them. A print takes the blanks a run of source bytes
+    /// starts or ends with for layout, so a record that starts or ends with
+    /// blanks of a token of its own gets a place without them.
+    fn lies_in(displaced: &Displaced, stood: Stood, out: &std::ops::Range<u32>) -> bool {
+        let start = displaced.out + (stood.offset - displaced.stood.offset);
+        out.start <= start && start + stood.len <= out.end
     }
 
     /// The piece the print copied the bytes `stood` in to one of `places`,
@@ -1009,7 +1022,7 @@ mod tests {
         let places: Vec<(usize, usize, usize)> = (0..6).map(|n| (36, n * 10, 8)).collect();
         let placed = copied_to(&arena, source, &places);
         let to = arena.keep_output(&[b'x'; 64], placed, BreakSpelling::Lf).expect("room").expect("kept");
-        let holders: Vec<[u32; 5]> = (0..6).map(|n| [n * 10, n * 10 + 10, 1, 0, 0]).collect();
+        let holders: Vec<[u32; 6]> = (0..6).map(|n| [n * 10, n * 10 + 10, 1, 0, 0, 0]).collect();
         let records: Vec<Address> = [3, 0, 5, 1, 4, 2].map(|n: usize| copies[n]).to_vec();
         let owner = copies[5];
         assert_eq!(arena.move_to_output(shape_of(&arena), owner, to, Unchanged { holders: &holders, records: &records, ..Unchanged::default() }, &[]), Ok(Some(Vec::new())));

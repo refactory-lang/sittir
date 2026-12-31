@@ -4,7 +4,8 @@
 // storage: a second edit made after such a print writes what the same edit of
 // a fresh read of the output does, or, where the two differ because a read
 // tells less than the edited tree knows, what it writes with publication off;
-// and printing again changes nothing.
+// and printing again changes nothing, for a tree and for a copy of a part of
+// one.
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { allGrammars } from '@sittir/codegen/grammars';
@@ -17,7 +18,7 @@ import { languageByName } from '../src/languages.ts';
 type Read = () => unknown;
 type Path = readonly (readonly [slot: string, item: number | undefined])[];
 type Drafted = Record<string, unknown>;
-type Node = { readonly $type: number; readonly $with?: object; readonly $update: (callback: (draft: Drafted) => void) => void } & Readonly<Record<string, unknown>>;
+type Node = { readonly $type: number; readonly $with?: object; readonly $update: (callback: (draft: Drafted) => void) => void; readonly $withEdits: (callback: (draft: Drafted) => void) => Node } & Readonly<Record<string, unknown>>;
 
 const LIST_EDITS = {
 	'removes the first item': (items: unknown[]) => void items.shift(),
@@ -86,6 +87,15 @@ const tried = <T>(run: () => T): T | undefined => {
 	}
 };
 
+const withoutPublication = (run: () => string): string => {
+	publication.on = false;
+	try {
+		return answer(run);
+	} finally {
+		publication.on = true;
+	}
+};
+
 beforeAll(() => void (publication.on = true));
 afterAll(() => void (publication.on = false));
 
@@ -132,16 +142,9 @@ describe.each(allGrammars())('the %s corpus', (grammar) => {
 				}
 				return undefined;
 			};
-			const withoutPublication = (source: string, edits: readonly Edit[]): string => {
-				publication.on = false;
-				try {
-					return answer(() => {
-						const root = parse(source);
-						return edits.reduce((_, edit) => apply(root, edit), '');
-					});
-				} finally {
-					publication.on = true;
-				}
+			const edited = (source: string, edits: readonly Edit[]): string => {
+				const root = parse(source);
+				return edits.reduce((_, edit) => apply(root, edit), '');
 			};
 
 			const entries = loadCorpusEntries(grammar).filter(({ source }) => source.length < LONGEST);
@@ -163,11 +166,43 @@ describe.each(allGrammars())('the %s corpus', (grammar) => {
 				if (second === undefined) continue;
 				compared++;
 				const [got, wanted] = [answer(() => apply(root, second)), answer(() => apply(fresh, second))];
-				if (got !== wanted && got !== withoutPublication(source, [first, second])) differ.set(`${label}, then ${JSON.stringify(second)}`, { printed, got, wanted });
+				if (got !== wanted && got !== withoutPublication(() => edited(source, [first, second]))) differ.set(`${label}, then ${JSON.stringify(second)}`, { printed, got, wanted });
 				for (const tree of [root, fresh]) tried(() => engine.release(tree as never));
 			}
 			expect(Object.fromEntries(differ)).toEqual({});
 			expect(compared).toBeGreaterThan(ATTEMPTS / 20);
+		},
+		FULL_PIPELINE_TIMEOUT
+	);
+
+	it(
+		'prints a copy that lost the first or the last item of a list alike each time',
+		async () => {
+			using engine = await createEngine(await languageByName(grammar), { nodeStorage: 'arena' });
+			const random = numbers(SEED);
+			const parse = (text: string): Node => engine.parse(text) as unknown as Node;
+			const entries = loadCorpusEntries(grammar).filter(({ source }) => source.length < LONGEST);
+			const differ = new Map<string, unknown>();
+			let printed = 0;
+			for (let attempt = 0; attempt < ATTEMPTS; attempt++) {
+				const { name, source } = entries[random(entries.length)]!;
+				const root = tried(() => parse(source));
+				if (root === undefined) continue;
+				const lists = [...nodesOf(root)].flatMap(([node, path]) => slotsOf(node).filter((slot) => (itemsOf(heldIn(node, slot))?.length ?? 0) > 1).map((slot) => ({ path, slot })));
+				if (lists.length === 0) continue;
+				const { path, slot } = lists[random(lists.length)]!;
+				const what = random(2) === 0 ? 'removes the first item' : 'removes the last item';
+				const copyIn = (tree: Node): Node => nodeAt(tree, path).$withEdits((draft) => LIST_EDITS[what](draft[slot] as unknown[]));
+				const copy = tried(() => copyIn(root));
+				if (copy === undefined) continue;
+				printed++;
+				const [first, again] = [answer(() => String(copy)), answer(() => String(copy))];
+				const plain = withoutPublication(() => String(copyIn(parse(source))));
+				if (first !== again || first !== plain) differ.set(`${name}: ${what} of ${slot} at ${JSON.stringify(path)}`, { first, again, plain });
+				tried(() => engine.release(root as never));
+			}
+			expect(Object.fromEntries(differ)).toEqual({});
+			expect(printed).toBeGreaterThan(ATTEMPTS / 20);
 		},
 		FULL_PIPELINE_TIMEOUT
 	);

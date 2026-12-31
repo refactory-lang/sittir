@@ -459,7 +459,7 @@ pub(in crate::arena) fn shape_of(arena: &ArenaChunks) -> super::ReadShape {
 /// Has `records`, the subtrees one changed record of the tree at `owner`
 /// holds, move onto the output at `to`.
 pub(in crate::arena) fn move_whole(arena: &mut ArenaChunks, owner: Address, to: Address, records: &[Address]) -> Result<Option<Vec<u32>>, super::ArenaError> {
-    let holders = [[0, u32::MAX, u32::try_from(records.len()).expect("a count"), 0, 0]];
+    let holders = [[0, u32::MAX, u32::try_from(records.len()).expect("a count"), 0, 0, 0]];
     arena.move_to_output(shape_of(arena), owner, to, super::publish::Unchanged { holders: &holders, records, ..super::publish::Unchanged::default() }, &[])
 }
 
@@ -685,12 +685,12 @@ fn bytes_a_print_wrote_to_two_places_are_told_by_the_record_that_holds_them_in_e
     let out = format!("xx{0}yy{0}zz{1}", &TEXT[..30], &TEXT[36..44]);
     let placed = copied_to(&arena, source, &[(0, 34, 30), (36, 66, 8), (0, 2, 30)]);
     let to = arena.keep_output(out.as_bytes(), placed, crate::line_endings::BreakSpelling::Lf).expect("room").expect("kept");
-    let moved = |arena: &mut ArenaChunks, holders: &[[u32; 5]], records: &[Address]| arena.move_to_output(shape_of(arena), copies[0], to, super::publish::Unchanged { holders, records, ..super::publish::Unchanged::default() }, &[]);
-    let whole = [0, 74, 1, 0, 0];
+    let moved = |arena: &mut ArenaChunks, holders: &[[u32; 6]], records: &[Address]| arena.move_to_output(shape_of(arena), copies[0], to, super::publish::Unchanged { holders, records, ..super::publish::Unchanged::default() }, &[]);
+    let whole = [0, 74, 1, 0, 0, 0];
     assert_eq!(moved(&mut arena, &[whole, whole, whole], &copies), Ok(Some(vec![0, 1])), "both lie in the bytes of each");
-    assert_eq!(moved(&mut arena, &[[0, 33, 1, 0, 0], [33, 40, 1, 0, 0], whole], &copies), Ok(Some(vec![1])), "a part of the second lies in its holder's");
+    assert_eq!(moved(&mut arena, &[[0, 33, 1, 0, 0, 0], [33, 40, 1, 0, 0, 0], whole], &copies), Ok(Some(vec![1])), "a part of the second lies in its holder's");
     assert_eq!((arena.text_holds(source), arena.text_holds(to), arena.moves_wait()), (holds, Ok(1), false), "nothing changed");
-    assert_eq!(moved(&mut arena, &[[0, 33, 1, 0, 0], [33, 65, 1, 0, 0], whole], &copies), Ok(Some(Vec::new())));
+    assert_eq!(moved(&mut arena, &[[0, 33, 1, 0, 0, 0], [33, 65, 1, 0, 0, 0], whole], &copies), Ok(Some(Vec::new())));
     arena.finish_moves(copies[0], None).expect("moved");
     let stands = |at: Address| super::side::record_bytes(&arena, at).map(|bytes| (bytes.entry, bytes.span.start));
     assert_eq!(copies.iter().map(|&at| stands(at)).collect::<Vec<_>>(), [Ok((to, 2)), Ok((to, 34)), Ok((to, 66))]);

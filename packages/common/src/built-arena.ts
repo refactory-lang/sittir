@@ -2821,7 +2821,7 @@ export class Arena {
 	publish(node: object, at: number, leading: boolean, trailing: boolean): string | undefined {
 		if (this.#publish === undefined || !this.#canPublish(node, at)) return undefined;
 		const [text, words, slots] = this.#publish(at, leading, trailing);
-		this.#publishOutput(at, words, slots);
+		this.#publishOutput(at, words, slots, this.#isFile(at) ? undefined : text);
 		return text;
 	}
 
@@ -2844,11 +2844,12 @@ export class Arena {
 		return this.engine().rootKinds.includes(this.kindAt(at));
 	}
 
-	#publishOutput(root: number, words: readonly number[], slots: readonly string[]): void {
+	#publishOutput(root: number, words: readonly number[], slots: readonly string[], text?: string): void {
 		const [entry] = words;
 		if (entry === undefined) return;
 		const { frames, values } = this.#placesIn(root, words, slots);
-		const staying = new Set<number>();
+		const own = frames.get(root);
+		const staying = new Set<number>(text !== undefined && own !== undefined && blanksBeside(text, words[2]!, own) ? [root] : []);
 		try {
 			for (let known = -1; staying.size > known && !staying.has(root); ) {
 				known = staying.size;
@@ -2948,6 +2949,7 @@ export class Arena {
 		const [records, leaves, beside] = [unchanged.records.length, unchanged.leaves.length, unchanged.beside.length];
 		plan.sides.push({ at, span, kept: false, flanks });
 		if (!this.#planEntries(plan, this.#sideEntries(at), base.entry)) return false;
+		const besideIt = unchanged.leaves.length - leaves;
 		const record = this.#reader.words(at, this.#widthOf(kind));
 		const from = wordOf(at, this.format);
 		for (const place of places) {
@@ -2972,7 +2974,7 @@ export class Arena {
 			}
 		}
 		plan.parts.push(part);
-		unchanged.holders.push(span.start, span.end, unchanged.records.length - records, unchanged.leaves.length - leaves, unchanged.beside.length - beside);
+		unchanged.holders.push(span.start, span.end, unchanged.records.length - records, unchanged.leaves.length - leaves, unchanged.beside.length - beside, besideIt);
 		return true;
 	}
 
@@ -4437,6 +4439,12 @@ function foreignValue(value: unknown): string {
 	if (typeof kind !== 'number') return `an object with keys ${Object.keys(value).slice(0, 6).join(', ')}`;
 	if (coordinateOf(value) !== undefined) return `a node of kind ${kind} read from a tree`;
 	return `an object node of kind ${kind}`;
+}
+
+/** Whether blanks alone stand at the start of `text`, `length` bytes long, before the bytes `own` of it, or at its end after them. */
+function blanksBeside(text: string, length: number, own: ByteSpan): boolean {
+	const [before, after] = [text.length - text.trimStart().length, text.length - text.trimEnd().length];
+	return (before > 0 && own.start === before) || (after > 0 && own.end === length - after);
 }
 
 function unchangedRun(change: ListChange, items: ChunkWords, values: readonly number[]): boolean {
