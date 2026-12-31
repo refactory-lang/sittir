@@ -258,7 +258,7 @@ Before adopting an expression row, list its exact prerequisite features and the 
 
 **The target's `build[x]` is the entry point, including when its implementation is a lowering.** Here `x` denotes a canonical portable path. `build[x]` is shorthand for the existing nested API, such as `build.literal.string.raw`. No public flat dictionary or extra lowering call is required.
 
-For identifier output, supply the original spelling to the public [portable `build.identifier()`](2026-12-25-portable-api-design.md#identifier-conventions), either directly or through an enclosing portable builder. Only that function applies naming conventions. A lowering that creates a string key must preserve its intended text independently of identifier casing.
+For identifier output, supply the original spelling to the public [portable `build.identifier()`](2026-12-25-portable-api-design.md#non-structural-formatting), either directly or through an enclosing portable builder. The portable identifier builder applies the same build-time formatting as loose low-level construction, exactly once. The lowering never formats names itself. A lowering that creates a string key must preserve its intended text independently of identifier casing.
 
 ### First invocation
 

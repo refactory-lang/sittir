@@ -46,7 +46,7 @@ flowchart TD
 
 ## Applying identifier conventions
 
-The [portable toggle](2026-12-25-portable-api-design.md#identifier-conventions) enables mechanical spelling changes inside the destination's public `build.identifier()` alone. Translation passes the original identifier spelling through unchanged. Conventions can run on an isolated identifier, before any project exists. A supported target path can still apply a convention. This step never selects a lowering or invokes a rename. There is no second traversal.
+Translation passes the original spelling to the destination’s public `build.identifier()`. The [non-structural formatting switch](2026-12-25-portable-api-design.md#non-structural-formatting) enables the same mechanical formatting at construction as in loose low-level builds. The stored target name is the spelling that reads, queries and rendering see. Conventions can run on an isolated identifier, before any project exists. A supported target path can still apply a convention. This step never selects a lowering or invokes a rename. There is no second traversal.
 
 ### Word boundaries
 
@@ -69,7 +69,7 @@ With a `snake_case` default, `getUserID(userID)` becomes `get_user_id(user_id)`.
 - A declaration slot configured for `SCREAMING_SNAKE_CASE` can turn `maxRetries` into `MAX_RETRIES` while a use in a default slot becomes `max_retries`. Only a syntactic rule at the use site can change that selection.
 - `client.getUserID` can become `client.get_user_id` even for an external API. The switch cannot tell which API the name denotes.
 
-Record the original spelling, chosen convention, final spelling and route for changed identifiers when translation evidence is requested. A structural round trip compares against the convention-applied target. It proves no reference correspondence. Existing checks for a semantically verified translation remain independent and must still pass. An unresolved reference can block that claim without blocking mechanical conversion.
+Record the original spelling, chosen convention, final spelling and route for changed identifiers when translation evidence is requested. Compare the reparsed identifier with the stored target spelling without formatting it again. It proves no reference correspondence. Existing checks for a semantically verified translation remain independent and must still pass. An unresolved reference can block that claim without blocking mechanical conversion.
 
 ## Evidence carried with a result
 

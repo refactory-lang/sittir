@@ -9,7 +9,7 @@ The aim: code from a builder looks as the language's own formatter would write i
 | section | state |
 | --- | --- |
 | [1. What a render copies and what it writes](#1-what-a-render-copies-and-what-it-writes) | built |
-| [2. Options](#2-options) | built, except that a spelling such as `0x` or `0X` is no render option yet, and that a choice isn't taken over through a token or a repetition |
+| [2. Options](#2-options) | build-time identifier formatting is proposed. Render options are built, except that a spelling such as `0x` or `0X` is no render option yet, and that a choice isn't taken over through a token or a repetition |
 | [3. Addresses](#3-addresses) | built. Some gaps in rust, typescript and scm still have two addresses, and some places in C#, Java, Go and Rust have none |
 | [4. What a gap holds by default](#4-what-a-gap-holds-by-default) | built |
 | [5. Where several marks meet](#5-where-several-marks-meet) | built |
@@ -41,7 +41,7 @@ engine.render(node);
 engine.render(node, { layout: { width: 80 } });
 ```
 
-Both objects have one type, the language's `Options`. Where several sources name the same thing, the first of these wins:
+Both objects use the language's `Options` for formatting at render time. The proposed [build-time spelling choices](#non-structural-formatting) extend only the engine options. Where several sources name the same thing, the first of these wins:
 
 1. the options of the `render` call;
 2. the options given to `createEngine`;
@@ -103,6 +103,25 @@ options: {
 `_labels` says which addresses belong together. The value is declared once, under the label. An address that belongs to a label can still declare a value of its own: that changes its default and leaves it in the group.
 
 **In TypeScript** an address is a nested object with camel-cased names, a token under its name: `block: { lbrace: { after } }`, `body: { before }`. The generator writes each kind's places once, on the kind's namespace (`T.Block.Hints`), and `Options` is mapped from those, so the types and the native reader come from one table. They stand on the namespace because a member on the node's own type made the type-check of the whole package slower.
+
+### Non-structural formatting
+
+**Proposed extension.** A grammar can use the same `options` block to choose the spelling of a leaf while keeping its kind, slots and children fixed. The first use is identifier case. It can change which name the program refers to, so it requires explicit opt-in at construction. The [builder](2026-12-25-portable-api-design.md#non-structural-formatting) stores the resulting text. Reads, queries and rendering then see the same spelling.
+
+**Proposed spelling.** Add `case` as a choice on an identifier or an identifier slot. A Python grammar could declare these defaults.
+
+```ts
+options: {
+  identifier: { case: preference('snake_case') },
+  class_definition: { 'name:/case': preference('PascalCase') }
+}
+```
+
+The identifier rule supplies the default. The narrower `class_definition/name:/case` address applies when building that slot. Use the destination grammar address and its existing labels. Portable paths need no separate configuration. Generate the typed options from the same declarations. Reject unknown addresses, case values and attempts to apply `case` to non-identifier slots. An absent preference or an explicit `preserve` leaves the spelling alone. The other proposed choices are `camelCase`, `snake_case`, `SCREAMING_SNAKE_CASE` and `PascalCase`.
+
+The shared `applyConventions` switch defaults to off. It controls whether the portable and loose builders format identifier text. The preference determines how. Resolve the choice at construction using the existing engine options and grammar defaults. For example, `render: { identifier: { case: 'camelCase' } }` at engine creation overrides the grammar's identifier default. A slot can still have a more specific preference. No style inference is proposed for names.
+
+Generate the engine options and per-render subset from the same declarations. Exclude build-time choices from the per-render type and reject them at runtime on a render call. Changing a spelling requires building from the original input again. [Section 7](#7-what-an-option-may-not-do) still governs rendering.
 
 ## 4. What a gap holds by default
 

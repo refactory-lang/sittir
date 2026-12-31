@@ -54,9 +54,11 @@ The same `getter({ … })` on a typescript engine writes `get x() {⏎  return 1
 - **It sees the value alone,** not what stands around it, so a python method reads as if it had no decorators. That stays until queries run in Rust, where a test can ask the enclosing node (the user, 2026-12-23: "Accept for now").
 - **`is` and `kinds` hold the paths the language reads,** each language its own. Another path is a type error. Untyped code that asks a query for one gets nothing. At run time a portable surface also has a guard and a kind for the other paths of the vocabulary, for code written over `WithFeatures<C>` (section 6).
 
-### Identifier conventions
+### Non-structural formatting
 
-**Decision.** The portable `build.identifier()` function alone applies identifier conventions, mechanically and without resolving bindings. The destination grammar declares the spelling conventions. The portable caller switches them on. The following option names, off-by-default behavior and syntactic overrides are proposed.
+**Decision.** Format identifier text at build time, mechanically and without resolving bindings. The destination grammar declares [case preferences in its existing options block](2026-12-25-formatting-design.md#non-structural-formatting). One proposed engine switch, `applyConventions`, defaults to off. It covers portable and default (loose) low-level builders. Strict construction preserves the spelling it receives.
+
+With a `snake_case` default, both portable calls below store `parse_http_response2`. A query sees that spelling before the first render.
 
 ```ts
 using target = await createEngine(python, {
@@ -67,26 +69,28 @@ target.build.identifier('parseHTTPResponse2')
 target.build.identifier({ $value: 'parseHTTPResponse2' })
 ```
 
-A grammar can declare conventions alongside its other options. This example illustrates the proposed option shape. It does not prescribe defaults for a particular language.
+For a Rust grammar with the same proposed default, the caller can also supply a plain string to a low-level builder.
 
 ```ts
-options: {
-  conventions: {
-    identifiers: {
-      default: 'snake_case',
-      'declaration.function.name': 'snake_case',
-      'declaration.type.name': 'PascalCase',
-      'declaration.constant.name': 'SCREAMING_SNAKE_CASE'
-    }
-  }
-}
+using loose = await rust.createEngine({ applyConventions: true })
+loose.build.identifier('parseHTTPResponse2') // parse_http_response2
+loose.build.statement.function({
+  name: 'parseHTTPResponse2', // parse_http_response2
+  parameters: [],
+  body: loose.build.block()
+})
+
+using strict = await rust.createEngine({ api: 'strict', applyConventions: true })
+strict.build.identifier('parseHTTPResponse2') // parseHTTPResponse2
 ```
 
-Use existing portable paths and identifier slots. In the example, `declaration.type.name` means the `name` slot of `declaration.type` and its descendants. Resolve a selector against the vocabulary at generation. Prefer the most specific matching path for that slot, then the grammar's default. A missing convention preserves spelling. Allow an explicit `preserve` exception. Diagnose malformed selectors, unknown cases and non-identifier slots. Keep these declarations separate from [render options](2026-12-25-formatting-design.md#7-what-an-option-may-not-do). Rendering a finished node never recases it.
+**Choose the identifier first.** Ordinary argument handling selects the kind and slot. Formatting never decides which arm a string selects or makes a new input shape legal. Where a loose builder already accepts text for an identifier, apply the same rule to positional, config and shorthand values. A standalone identifier takes the grammar default or engine override. A parent building a name from text can use its narrower slot preference. For example, with the [Python options](2026-12-25-formatting-design.md#non-structural-formatting), `http_client` in a class name becomes `HttpClient`. Placing a previously built local identifier in that slot preserves its stored spelling.
 
-**One implementation.** Inside portable `build.identifier()`, obtain the spelling, apply the selected case if enabled, then validate and construct the target identifier. With the default above, both calls build an identifier spelled `parse_http_response2`. With the switch off, both retain `parseHTTPResponse2`. A standalone call has no parent and uses the default. When a public parent builder constructs a name, the existing destination slot can select an override. The parent delegates the unmodified name to `build.identifier()` and performs no conversion itself. Bare text in an identifier slot, the long form and `build.identifier.simple` use the same identifier implementation exactly once. The family and its default form must not call each other recursively. A qualified name uses its individual identifier parts. Leave separators, syntax markers, comments, literal strings and string keys alone. An identifier key or member name is still an identifier. An identifier supplied as text to a string slot is still just text. There is no casing pass over arbitrary strings.
+**Format once.** Portable `build.identifier()` and loose identifier construction share one spelling function. It takes the original spelling and the resolved case, then the ordinary target builder validates and stores the result. The loose path works without loading portable bindings. A portable call that delegates to strict construction passes the already formatted spelling. Test invocation counts even where applying the same case twice would produce identical text.
 
-The switch applies to portable construction, including the destination rebuild for translation and foreign attachment. Lowerings call the same public builders. Apply the convention once at the final identifier site. Do not change input structures, recase intermediate values, or revisit an already built local node at placement. Reads, projection, ordinary direct construction and rendering remain unchanged. Keep the option out of the structure and never cache a converted spelling on a path's callable.
+Portable parent builders and lowerings pass the original spelling through the public identifier builder. Bare text, the long form and `build.identifier.simple` converge there. A translation or foreign attachment uses the destination settings during its top-down rebuild. Never cache a formatted spelling on a path's callable or mutate the source. A qualified name formats its individual identifier parts. Identifier keys and member names qualify. String keys, literal text, separators, comments and syntax markers stay untouched.
+
+Parsing, reading, projection and rendering never apply this option. With the switch off or a `preserve` choice, keep the input spelling. The setting lives on the engine. Only the resulting text is stored in the node.
 
 **Mechanical means binding-unaware.** The operation looks only at the identifier text and the syntactic position the builder already knows. Never look up a declaration, infer a role from a reference, follow an alias or reserve a fresh name. A use may receive a different convention from its declaration. Two names may converge. See [translation examples and limits](2026-12-29-portable-translation-design.md#applying-identifier-conventions).
 
