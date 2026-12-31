@@ -69,7 +69,7 @@ describe.each(CASES)('%s, %s storage: the native delimiter and count leaves read
 				if ((stamp & 2) !== 0) trailing += 1;
 				for (const delimiter of [1, 2]) if (holds({ op: 'delimiter', delimiter }) !== ((stamp & delimiter) !== 0)) misses.push(`${name} delimiter ${delimiter} against ${stamp}`);
 				for (const [accessor, slot, , storage] of stored) {
-					const values = (data[storage] as readonly unknown[]).filter((item) => item !== null).length;
+					const values = (data[storage] as readonly unknown[]).length;
 					const slots = { [node.$type]: slot };
 					if (holds({ op: 'count', min: values, slots }) !== true || holds({ op: 'count', min: values + 1, slots }) !== false) misses.push(`${name}.${accessor} count ${values}`);
 				}

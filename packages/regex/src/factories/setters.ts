@@ -1733,3 +1733,63 @@ export function withNode(node: object, setter: string, args: readonly unknown[])
 	}
 	throw new Error(`no builder writes kind ${kind}, so a node of that kind has no $with`);
 }
+
+export function setterTakes(kind: number, setter: string): number | undefined {
+	switch (kind) {
+		case 43 /* IdentityEscape */:
+			return setter === 'content' ? 1 : undefined;
+		case 51 /* Pattern */:
+			return setter === 'content' ? 1 : undefined;
+		case 55 /* LookaroundAssertion */:
+			return setter === 'content' ? 1 : undefined;
+		case 56 /* LookaheadAssertion */:
+			return setter === 'operator' || setter === 'pattern' ? 1 : undefined;
+		case 57 /* LookbehindAssertion */:
+			return setter === 'operator' || setter === 'pattern' ? 1 : undefined;
+		case 58 /* CharacterClass */:
+			return setter === 'negation' || setter === 'leading' || setter === 'trailing' ? 1 : undefined;
+		case 59 /* PosixCharacterClass */:
+			return setter === 'posixClassName' ? 1 : undefined;
+		case 61 /* ClassRange */:
+			return setter === 'start' || setter === 'end' ? 1 : undefined;
+		case 62 /* AnonymousCapturingGroup */:
+			return setter === 'pattern' ? 1 : undefined;
+		case 63 /* NamedCapturingGroup */:
+			return setter === 'operator' || setter === 'groupName' || setter === 'pattern' ? 1 : undefined;
+		case 64 /* NonCapturingGroup */:
+			return setter === 'pattern' ? 1 : undefined;
+		case 67 /* ZeroOrMore */:
+			return setter === 'lazy' ? 1 : undefined;
+		case 68 /* OneOrMore */:
+			return setter === 'lazy' ? 1 : undefined;
+		case 69 /* Optional */:
+			return setter === 'lazy' ? 1 : undefined;
+		case 70 /* CountQuantifier */:
+			return setter === 'content' || setter === 'lazy' ? 1 : undefined;
+		case 71 /* BackreferenceEscape */:
+			return setter === 'groupName' ? 1 : undefined;
+		case 72 /* NamedGroupBackreference */:
+			return setter === 'groupName' ? 1 : undefined;
+		case 73 /* CharacterClassEscape */:
+			return setter === 'content' ? 1 : undefined;
+		case 75 /* UnicodePropertyValueExpression */:
+			return setter === 'unicodePropertyValueExpressionGroup' || setter === 'unicodePropertyValue' ? 1 : undefined;
+		case 78 /* TermGroup */:
+			return setter === 'content' || setter === 'quantifier' ? 1 : undefined;
+		case 79 /* CountQuantifierGroup */:
+			return setter === 'decimalDigits' ? 1 : undefined;
+		case 80 /* CountQuantifierArm */:
+			return setter === 'decimalDigits' || setter === 'countQuantifierGroup' ? 1 : undefined;
+		case 81 /* CharacterClassEscapeArm */:
+			return setter === 'characterClassEscapeText2' || setter === 'unicodePropertyValueExpression' ? 1 : undefined;
+		case 82 /* UnicodePropertyValueExpressionGroup */:
+			return setter === 'unicodePropertyName' ? 1 : undefined;
+		case 84 /* InlineFlagsGroupEnable */:
+			return setter === 'enabled' || setter === 'pattern' ? 1 : undefined;
+		case 85 /* InlineFlagsGroupToggle */:
+			return setter === 'enabled' || setter === 'disabled' || setter === 'pattern' ? 1 : undefined;
+		case 86 /* InlineFlagsGroupDisable */:
+			return setter === 'disabled' || setter === 'pattern' ? 1 : undefined;
+	}
+	return undefined;
+}

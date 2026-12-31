@@ -3,9 +3,9 @@ import * as F from './raw.js';
 import * as C from './coerce.js';
 import * as K from './overlays/routes.js';
 import { withEmptyForm } from '@sittir/common/utils';
-import type { EmptyForm, Seat, ShadowedTextsAt } from '@sittir/types';
+import type { EmptyForm, FoldBuilt, FoldItems, RefusingInput, Seat, ShadowedTextsAt } from '@sittir/types';
 import { TSKindId } from '../types.js';
-import type * as T from '../types.js';
+import type * as T from '../types-internal.js';
 export {
 	coerceToSourceFile as buildSourceFile,
 	coerceToEmptyStatement as buildEmptyStatement,
@@ -505,14 +505,12 @@ export const structPattern$seated: Seat<
 	ReturnType<typeof C.coerceToStructPattern>
 > = K.structPattern$fields(C.coerceToStructPattern, C.coerceToStructPatternElements);
 
-export const parametersElements$seated: Seat<
-	T.ParametersElements.LooseArgs,
-	ReturnType<typeof C.coerceToParametersElements>,
-	false,
-	undefined,
-	{},
-	never,
-	ShadowedTextsAt<T.ParametersElements, 'items'>
+export const parametersElements$seated: <const A extends T.ParametersElements.LooseArgs>(
+	...args: RefusingInput<A, T.ParametersElements.LooseArgs | ShadowedTextsAt<T.ParametersElements, 'items'>>
+) => FoldBuilt<
+	FoldItems<A, TSKindId.ParametersElements, 'items', 'delimiter', true>,
+	TSKindId.ParametersElements,
+	T.FoldFacts
 > = K.parametersElements$items(C.coerceToParametersElements, C.coerceToAttributedParameter);
 
 export const rangeExpressionUpperBounded$seated: Seat<

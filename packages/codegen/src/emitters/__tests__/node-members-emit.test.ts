@@ -116,8 +116,9 @@ describe('objectViewLines', () => {
 		expect(textOf({ accessors })).not.toContain('readInterior');
 	});
 
-	it('gives a node the members of a parsed one only when its data names a position', () => {
-		expect(textOf({})).not.toMatch(/\$query|\$snapshot/);
+	it('lets every node with a handle be searched, and gives the members of a parsed one only when its data names a position', () => {
+		expect(linesOf({})).toContain('    $query: handle && objectQuery,');
+		expect(textOf({})).not.toContain('$snapshot');
 		expect(linesOf({})).toContain('  if (data.$_layout?.at !== undefined) showPosition(node);');
 	});
 

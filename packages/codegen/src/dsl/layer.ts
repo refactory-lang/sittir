@@ -18,7 +18,7 @@ import {
 import type { TransformPatchMap } from '../grammar-shapes/path-type.ts';
 import type { ExternalRole } from '../types/ir.ts';
 import { layerRecordOf, mergedRecords, synthesizedOf, withLayerRecord, type LayerFixpoint, type LayerRecord, type LayerRecords, type StageBases } from './layer-record.ts';
-import { sentinelNamesOf, withRoleScope } from './primitives/role.ts';
+import { zeroWidthNamesOf, withRoleScope } from './primitives/role.ts';
 import { ruleCauseOf, withRuleCause, type RuleCauseDeclaration } from './primitives/rule-cause.ts';
 import { isTokenWrapperType } from '../types/runtime-shapes.ts';
 import { type RuntimeRule } from '@sittir/model/runtime-shapes';
@@ -330,7 +330,7 @@ function layerResult(ctx: LayerCtx, bodies: ReadonlyMap<string, unknown>, lists:
 function enrichFixpoint(result: GrammarResult, ctx: LayerCtx, effects: readonly Effect[], roles: ReadonlyMap<string, ExternalRole>): LayerFixpoint {
 	const before = baseRulesOf<unknown>(result) ?? {};
 	const displayFamilies = displayFamiliesOf(effects, shownDisplaysOf(before as Record<string, AnyRule>));
-	const sentinels = sentinelNamesOf(new Map([...(ctx.inherited?.records.externalRoles ?? []), ...roles]));
+	const sentinels = zeroWidthNamesOf(new Map([...(ctx.inherited?.records.externalRoles ?? []), ...roles]));
 	const checked = enrich(withEnrichSidecarsOf(result, ctx.base, ctx.wire.liftCopies), { displayFamilies, sentinels }) as unknown as GrammarResult;
 	const after = baseRulesOf<unknown>(checked) ?? {};
 	const changed = [...new Set([...Object.keys(before), ...Object.keys(after)])]

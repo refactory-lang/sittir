@@ -13,7 +13,7 @@ import type {
 	WidenSlots
 } from '@sittir/types';
 import type { EngineHandle, ListViewWrapper } from '@sittir/common/utils';
-import { checkDelimited, restItems, isNodeValue } from '@sittir/common/utils';
+import { checkDelimited, refuseSetting, restItems, isNodeValue } from '@sittir/common/utils';
 import { stageLeaf, stageNode } from '@sittir/common/utils';
 import * as D from './data.js';
 import * as R from './raw.js';
@@ -3258,6 +3258,67 @@ export function settingKey(kind: number, slot: string): string | undefined {
 	return undefined;
 }
 
+export function checkSetting(kind: number, slot: string, value: unknown): void {
+	switch (kind) {
+		case 300 /* Resources */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting('Resources.delimiter', 'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken', value);
+			}
+			return;
+		case 301 /* ElementValues */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'ElementValues.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 302 /* EnumConstants */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'EnumConstants.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 303 /* VariableInitializers */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'VariableInitializers.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+	}
+}
+
 export function itemsSlot(kind: number): string | undefined {
 	switch (kind) {
 		case 220 /* ResourceSpecification */:
@@ -3400,4 +3461,22 @@ export function triviaInterior(kind: number): boolean {
 			return true;
 	}
 	return false;
+}
+
+export function refusedComments(kind: number, side: 'leading' | 'trailing'): readonly number[] {
+	switch (kind) {
+		case 11 /* StringFragment */:
+		case 142 /* EscapeSequenceSimple */:
+		case 143 /* EscapeSequenceOctal */:
+		case 144 /* EscapeSequenceUnicodeFixed */:
+		case 145 /* EscapeSequenceLineBreak */:
+		case 164 /* MultilineStringFragment */:
+		case 165 /* StringInterpolation */:
+			return [117 /* LineComment */, 118 /* BlockComment */];
+		case 131 /* TextBlockWhiteSpace */:
+			return [117 /* LineComment */];
+		case 132 /* _LineTerminator */:
+			return side === 'leading' ? [117 /* LineComment */] : [117 /* LineComment */, 118 /* BlockComment */];
+	}
+	return [];
 }

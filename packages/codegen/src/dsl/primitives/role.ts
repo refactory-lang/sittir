@@ -6,7 +6,7 @@ import { isSymbolLike } from '../../types/runtime-shapes.ts';
 
 let currentRoles: Map<string, ExternalRole> | null = null;
 
-const VALID_ROLE_NAMES: ReadonlySet<ExternalRole['role']> = new Set(['indent', 'dedent', 'newline', 'sentinel']);
+const VALID_ROLE_NAMES: ReadonlySet<ExternalRole['role']> = new Set(['indent', 'dedent', 'newline', 'sentinel', 'lookahead']);
 
 export function role(symbol: Rule, roleName: ExternalRole['role']): Rule {
 	if (!isSymbolLike(symbol)) {
@@ -25,8 +25,20 @@ export function role(symbol: Rule, roleName: ExternalRole['role']): Rule {
 	return symbol;
 }
 
+function namesWithRole(roles: ReadonlyMap<string, ExternalRole> | undefined, has: (role: ExternalRole['role']) => boolean): ReadonlySet<string> {
+	return new Set([...(roles ?? [])].filter(([, { role }]) => has(role)).map(([name]) => name));
+}
+
 export function sentinelNamesOf(roles: ReadonlyMap<string, ExternalRole> | undefined): ReadonlySet<string> {
-	return new Set([...(roles ?? [])].filter(([, { role }]) => role === 'sentinel').map(([name]) => name));
+	return namesWithRole(roles, (role) => role === 'sentinel');
+}
+
+export function isZeroWidthRole(role: ExternalRole['role']): role is 'sentinel' | 'lookahead' {
+	return role === 'sentinel' || role === 'lookahead';
+}
+
+export function zeroWidthNamesOf(roles: ReadonlyMap<string, ExternalRole> | undefined): ReadonlySet<string> {
+	return namesWithRole(roles, isZeroWidthRole);
 }
 
 export function needsSentinel(rule: AnyRule | GrammarRule, sentinels: ReadonlySet<string>): boolean {

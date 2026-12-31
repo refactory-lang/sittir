@@ -1,5 +1,5 @@
 import { describe, expectTypeOf, it } from 'vitest';
-import type { Admit, BoundOf, FoldRead, NodeMarker, HoldsTree, ListItems, ListOptions, ParsedOf, SlotHint, ListSlotHint, ListViewHint, NodeMethods, WithNode } from '../src/index.ts';
+import type { Admit, BoundOf, FoldItems, FoldRead, NodeMarker, HoldsTree, ListItems, ListOptions, ParsedOf, SlotHint, ListSlotHint, ListViewHint, NodeMethods, WithNode } from '../src/index.ts';
 
 const enum K {
 	Fn = 1,
@@ -208,6 +208,24 @@ interface SuperSlot {
 }
 type HeldItems = readonly (Param.Bound | K.Kw)[];
 
+describe('FoldItems', () => {
+	it('skips a leading object only when all its keys belong to the list options', () => {
+		type ItemsOf<A> = FoldItems<A, K.Items, 'element', 'separator' | 'delimiter', true>;
+		type Group = { content: Param.Bound };
+		type Options = ListOptions<{ separator?: ','; delimiter?: 2 }>;
+		type Pair = ItemsOf<[Options, Group, Param.Bound]>['element'];
+		expectTypeOf<Pair['length']>().toEqualTypeOf<2>();
+		expectTypeOf<Pair[0]>().toEqualTypeOf<Group>();
+		type Mixed = { delimiter: 2; content: Param.Bound };
+		expectTypeOf<ItemsOf<[Mixed]>['element']>().toEqualTypeOf<readonly [Mixed]>();
+		expectTypeOf<ItemsOf<[{ element: [Param.Bound] }]>>().toEqualTypeOf<{ element: [Param.Bound] }>();
+		type Either = ItemsOf<[Options | Group, Param.Bound]>['element'];
+		expectTypeOf<Either['length']>().toEqualTypeOf<1 | 2>();
+		expectTypeOf<ItemsOf<[undefined, Param.Bound]>['element']['length']>().toEqualTypeOf<2>();
+		expectTypeOf<ItemsOf<[{}, Param.Bound]>['element']['length']>().toEqualTypeOf<1>();
+	});
+});
+
 describe('FoldRead', () => {
 	it('reads a list item by item, as a list that is not written to', () => {
 		expectTypeOf<FoldRead<[Param.Bound, 'super'], SuperSlot, HeldItems, Facts>>().toEqualTypeOf<readonly [Param.Bound, K.Kw]>();
@@ -251,6 +269,11 @@ describe('FoldRead', () => {
 		expectTypeOf<FoldRead<Narrow, ThroughItems, HeldItems, Facts>>().toEqualTypeOf<readonly [Param.Bound]>();
 		expectTypeOf<FoldRead<Narrow | undefined, ThroughItems, HeldItems | undefined, Facts>>().toEqualTypeOf<readonly [Param.Bound] | undefined>();
 		expectTypeOf<FoldRead<Param.Bound, ThroughItems, HeldItems, Facts>>().toEqualTypeOf<readonly [Param.Bound]>();
+		interface Two extends Items.Bound {
+			readonly element: () => readonly [Param.Bound, Param.Bound];
+		}
+		expectTypeOf<FoldRead<readonly [Two], ThroughItems, HeldItems, Facts>>().toEqualTypeOf<readonly [Param.Bound, Param.Bound]>();
+		expectTypeOf<FoldRead<readonly [Param.Bound], ThroughItems, HeldItems, Facts>>().toEqualTypeOf<readonly [Param.Bound]>();
 		expectTypeOf<FoldRead<Narrow, SuperSlot, HeldItems, Facts>>().toEqualTypeOf<HeldItems>();
 	});
 	it('reads an array as the list kind an array builds there, and an array that may be empty as absent too', () => {

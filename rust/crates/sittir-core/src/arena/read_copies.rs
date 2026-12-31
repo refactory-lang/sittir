@@ -8,7 +8,7 @@ use super::copy::Tail;
 use super::count::tests::{freed_numbers, Builder, ParsedRoot, LEAF, PAIR};
 use super::count::{held, Held, OWNED};
 use super::side::{read_source, RowFields, SideRecord};
-use super::{text_span, Address, ArenaChunk, ArenaChunks, ArenaError, ArenaRead, ChunkKind, ParsedWriter, RecordSpace, TextRef, CHUNK_WORDS, LONG_RUN_WORDS, MAX_BUILT_CHUNKS};
+use super::{text_span, Address, ArenaChunks, ArenaError, ArenaRead, ChunkKind, ParsedWriter, RecordSpace, TextRef, CHUNK_WORDS, LONG_RUN_WORDS, MAX_BUILT_CHUNKS};
 use crate::slot::ChangedEdges;
 use crate::trivia_table::TriviaSide;
 use crate::types::{narrow, KindId, Span};
@@ -212,9 +212,15 @@ impl<'a> Spelling<'a> {
     }
 }
 
-/// The live entries of parsed trees.
-pub(in crate::arena) fn parsed_live(arena: &ArenaChunks) -> u32 {
-    arena.chunks.iter().flatten().map(|chunk| if let ArenaChunk::Words { counts, parsed: true, .. } = chunk { counts.live() } else { 0 }).sum()
+/// The live entries in the chunk open for reads' records, which holds every
+/// record a read of these fixtures writes.
+pub(in crate::arena) fn parsed_live(arena: &ArenaChunks) -> usize {
+    arena.reads.and_then(|(chunk, _)| Some((chunk, arena.allocation(chunk)?))).map_or(0, |open| arena.live_entries(&[open]))
+}
+
+/// The live entries of every other words chunk, which builders wrote.
+pub(in crate::arena) fn built_live(arena: &ArenaChunks) -> usize {
+    arena.live_entries(&arena.word_chunks()) - parsed_live(arena)
 }
 
 fn spelled(arena: &ArenaChunks, at: Address) -> (String, Vec<Address>) {
@@ -278,8 +284,8 @@ fn copy_all(arena: &mut ArenaChunks, asked: &[Address]) -> Result<Vec<Address>, 
 
 /// What is live in `arena`: entries of parsed trees, entries builders placed,
 /// and `TextRef`s.
-fn live(arena: &ArenaChunks) -> (u32, usize, u32) {
-    (parsed_live(arena), arena.live_entries(), arena.live_text_refs())
+fn live(arena: &ArenaChunks) -> (usize, usize, u32) {
+    (parsed_live(arena), built_live(arena), arena.live_text_refs())
 }
 
 #[test]
@@ -299,12 +305,12 @@ fn a_copy_spells_what_its_original_does_in_entries_of_its_own_where_builders_wri
     }
     met.sort_unstable();
     met.dedup();
-    assert_eq!((parsed_live(&arena), arena.live_entries()), (before, met.len()), "the copies' entries lie with the builders'");
+    assert_eq!((parsed_live(&arena), built_live(&arena)), (before, met.len()), "the copies' entries lie with the builders'");
     assert_eq!(arena.count_of(side), Ok(1), "no copy names the read");
     for copy in copies {
         arena.release(Held::Record(copy), false).expect("released");
     }
-    assert_eq!((parsed_live(&arena), arena.live_entries(), arena.text_holds(source)), (before, 0, Ok(holds)));
+    assert_eq!((parsed_live(&arena), built_live(&arena), arena.text_holds(source)), (before, 0, Ok(holds)));
 }
 
 #[test]
@@ -338,7 +344,7 @@ fn a_copy_reads_on_when_its_original_s_chunks_are_freed_and_their_numbers_come_b
     arena.reads = None;
     let copy = copy_all(&mut arena, &[tree.records[NODE]]).expect("copied")[0];
     let node = spelled(&arena, copy).0;
-    arena.take_freed();
+    freed_numbers(&mut arena);
     tree.release(&mut arena);
     assert_eq!(freed_numbers(&mut arena), [tree.side.chunk()], "the parsed records, not the source or the TextRefs, which the copy names");
     arena.chunks.resize_with(MAX_BUILT_CHUNKS as usize, || None);

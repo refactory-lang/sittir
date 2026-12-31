@@ -779,6 +779,7 @@ describe('the generated files', () => {
 				"import type * as gate from './utils.ts';",
 				"import type * as V from './index.ts';",
 				"import type * as features from './features/index.ts';",
+				"import type { AliasAt, PathAt, SpaceAt, TreeMode } from './contract.ts';",
 				"import type * as accessors from './features/methods/accessors/index.ts';",
 				"import type * as asyncAwait from './features/async-await/index.ts';",
 				"import type * as methods from './features/methods/index.ts';",
@@ -817,9 +818,27 @@ describe('the generated files', () => {
 				"\t\treadonly 'declaration.method.getter': { readonly static: object };",
 				'\t}',
 				'}',
+				'',
+				"declare module './contract.ts' {",
+				'\tinterface FeatureOf {',
+				"\t\treadonly 'accessors': features.Accessors;",
+				"\t\treadonly 'asyncAwait': features.AsyncAwait;",
+				"\t\treadonly 'methods': features.Methods;",
+				'\t}',
+				'\tinterface PathTree<G extends GrammarMap, M extends TreeMode> {',
+				"\t\treadonly declaration: PathAt<G, 'declaration', M, 'declaration' | `declaration.${string}`> & { readonly function: PathAt<G, 'declaration.function', M, 'declaration.function' | `declaration.function.${string}`>; readonly method: PathAt<G, 'declaration.method', M, 'declaration.method' | `declaration.method.${string}`> & { readonly getter: PathAt<G, 'declaration.method.getter', M, `declaration.method.${string}`>; }; };",
+				'\t}',
+				'}',
 				''
 			].join('\n')
 		);
+	});
+
+	it("give the path above each kind marked as its family's default form that kind's path", async () => {
+		const marked = await readVocabularySource(
+			vocabulary({ ...CLEAN, 'declaration.ts': DECLARATION.replace('extends SubKindOf<V.Declaration<G>> {', 'extends SubKindOf<V.Declaration<G>>, DefaultForm {') })
+		);
+		expect(augmentation(marked, plan(marked))).toContain("\tinterface DefaultForms {\n\t\treadonly 'declaration': 'declaration.function';\n\t}\n");
 	});
 
 	it('export every feature’s marker from the features index', async () => {

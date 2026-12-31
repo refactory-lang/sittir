@@ -1,8 +1,28 @@
 import { describe, expect, it } from 'vitest';
-import { namespaceSection, namespaceTree } from '../namespaces.ts';
+import { namespaceSection, namespaceTree, readsStating, structurePathsAt } from '../namespaces.ts';
 
 const tree = (entries: Record<string, readonly string[]>) =>
-	namespaceTree(new Map(Object.entries(entries).map(([kind, vocabs]) => [kind, vocabs.map((vocab) => ({ vocab }))])));
+	namespaceTree(new Map(Object.entries(entries).map(([kind, vocabs]) => [kind, vocabs.map((vocab) => ({ vocab }))])), [], []);
+
+describe('structurePathsAt', () => {
+	const KINDS = ['declaration.member.method.public', 'declaration.member.method.public.static', 'declaration.member.method.static', 'expression.call', 'statement.if'];
+
+	it('takes a path and what lies under it as one root, and names apart the paths that state its facts in another order', () => {
+		expect(structurePathsAt('declaration.member.method.static', [], KINDS)).toEqual({ under: ['declaration.member.method.static'], also: ['declaration.member.method.public.static'] });
+	});
+
+	it('answers a path no read is spelled under by the reads that state its facts, the broadest of them', () => {
+		const reads = ['declaration.member.method.extern.public', 'declaration.member.method.public', 'declaration.member.method.public.static', 'declaration.member.method.static'];
+		expect(readsStating('declaration.member.method.public', [], reads)).toEqual(['declaration.member.method.public']);
+		expect(readsStating('declaration.member.method.extern', [], reads)).toEqual(['declaration.member.method.extern.public']);
+		expect(readsStating('declaration.member.method.private', [], reads)).toEqual([]);
+	});
+
+	it('adds as a root what an alias of the language places under the path', () => {
+		const alias = { name: 'Expression.If', path: 'expression.if', targetName: 'Statement.If', target: 'statement.if', feature: undefined };
+		expect(structurePathsAt('expression', [alias], KINDS)).toEqual({ under: ['expression', 'statement.if'], also: [] });
+	});
+});
 
 describe('namespaceTree', () => {
 	it('admits a crossing under every path whose facts it names', () => {

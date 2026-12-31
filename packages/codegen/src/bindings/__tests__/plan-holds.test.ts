@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { QueryPlan, QuerySubject, SlotSubject, StepAnchor } from '@sittir/types';
-import { holds, type PlanSubjects } from '../plan-holds.ts';
+import { holds, type PlanSubjects } from '@sittir/model/plan-holds';
 
 const DEF = 1;
 const NAME = { slots: { [DEF]: 0 } };
@@ -34,6 +34,21 @@ describe('holds', () => {
 		expect(holds({ op: 'present', ...NAME }, subjects)).toBe(true);
 		expect(holds({ op: 'present', ...ASYNC }, subjects)).toBe(false);
 		expect(holds({ op: 'not', of: { op: 'present', ...ASYNC } }, subjects)).toBe(true);
+	});
+
+	it('holds a presence leaf when the slot has an item, one with no text included, for a caller that counts them', () => {
+		const counting = (held: number | undefined): PlanSubjects => ({ texts: () => [], count: () => held });
+		expect([undefined, 0, 1].map((held) => holds({ op: 'present', ...NAME }, counting(held)))).toEqual([false, false, true]);
+	});
+
+	it('holds no condition on a hole among the children of a child step, and anchors past it', () => {
+		const child: PlanSubjects = { texts };
+		const always: QueryPlan<QuerySubject> = { op: 'and', of: [] };
+		const holding = (children: readonly (PlanSubjects | undefined)[], anchor?: 'first' | 'last'): boolean =>
+			holds({ op: 'child', ...NAME, ...(anchor === undefined ? {} : { anchor }), of: always }, { texts, children: () => children });
+		expect([holding([undefined, child]), holding([undefined, child], 'first'), holding([undefined, child], 'last')]).toEqual([true, true, true]);
+		expect(holding([child, undefined], 'last')).toBe(true);
+		expect([holding([undefined]), holding([undefined], 'first')]).toEqual([false, false]);
 	});
 
 	it('holds an absence leaf when a reached node has the slot and it holds nothing', () => {

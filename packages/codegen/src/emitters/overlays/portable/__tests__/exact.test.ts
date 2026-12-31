@@ -2,6 +2,7 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { generate } from '../../../../generate.ts';
 import { exactSetsOf, rawGroupOf, type ExactSlots } from '../exact.ts';
 import type { PortableMapInput } from '../portable-map.ts';
+import { guardedOf, type ReadEntry } from '../../../../bindings/routes.ts';
 import { tmpdir } from 'node:os';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 
@@ -52,7 +53,7 @@ const exactOf = (grammar: string): Promise<ExactSlots> => {
 
 describe('exactSetsOf', () => {
 	it('keeps the paths a slot holds uncollapsed, where the role they share would admit the whole namespace', () => {
-		expect(setAt('attribute', 'path').kinds).toEqual(['identifier', 'identifier.qualified']);
+		expect(setAt('attribute', 'path').kinds).toEqual(['identifier.qualified', 'identifier.simple']);
 	});
 
 	it('keeps a kind whose modifier its arm builds out of raw, and puts one whose modifier no arm builds in the per-kind group', () => {
@@ -93,7 +94,7 @@ describe('exactSetsOf', () => {
 	}, 30_000);
 
 	it("narrows a slot to the kinds its claim's tests guarantee: a constant's name is the identifier its claim tests, where a variable's from the same field holds patterns too", () => {
-		expect(setIn(python, 'declaration.constant', 'name').kinds).toEqual(['identifier']);
+		expect(setIn(python, 'declaration.constant', 'name').kinds).toEqual(['identifier.simple']);
 		expect(setIn(python, 'declaration.variable', 'name').kinds).toContain('pattern.expression.collection.tuple');
 	});
 
@@ -109,7 +110,7 @@ describe('exactSetsOf', () => {
 
 	it("leaves out of a base path's slot what a refinement takes several steps down: a plain call's callee is neither, with type arguments or without", () => {
 		const callees = setAt('expression.call', 'callee').kinds;
-		expect(callees).toContain('identifier');
+		expect(callees).toContain('identifier.simple');
 		expect(callees).not.toContain('expression.member');
 		expect(callees).not.toContain('identifier.qualified');
 	});
@@ -130,7 +131,7 @@ describe('exactSetsOf', () => {
 
 	it("leaves out of a base path's slot what its refinement's selector on that slot takes: a pattern-named declarator reads as declaration.variable.pattern", async () => {
 		const typescript = await exactOf('typescript');
-		expect(setIn(typescript, 'declaration.variable', 'name').kinds).toEqual(['identifier']);
+		expect(setIn(typescript, 'declaration.variable', 'name').kinds).toEqual(['identifier.simple']);
 		expect(setIn(typescript, 'declaration.variable.pattern', 'name').kinds).toEqual(['pattern.expression.collection.list', 'pattern.expression.collection.object']);
 	}, FULL_PIPELINE_TIMEOUT);
 
@@ -176,7 +177,7 @@ describe('exactSetsOf, python', () => {
 	});
 
 	it("narrows a slot to the kind its claim's pattern pins: a constant's name is an identifier", () => {
-		expect(setIn(python, 'declaration.constant', 'name').kinds).toEqual(['identifier']);
+		expect(setIn(python, 'declaration.constant', 'name').kinds).toEqual(['identifier.simple']);
 	});
 });
 
@@ -208,7 +209,7 @@ describe('exactSetsOf, typescript', () => {
 		const PRIVATE = 'typescript:private_property_identifier';
 		expect(setIn(typescript, 'expression.binary.membership.in', 'left').unmapped).toContain(PRIVATE);
 		expect(setIn(typescript, 'expression.member', 'property').unmapped).toEqual([]);
-		expect(setIn(typescript, 'expression.member', 'property').kinds).toContain('identifier');
+		expect(setIn(typescript, 'expression.member', 'property').kinds).toContain('identifier.simple');
 	});
 
 	it('reads an alias that only relaxes the identifier it holds as that identifier, while a kind with a slot no claim reads stays raw', () => {
@@ -216,4 +217,63 @@ describe('exactSetsOf, typescript', () => {
 		expect(setIn(typescript, 'statement.labeled', 'label').raw).toEqual([]);
 		expect(reasonsAt(typescript, 'declaration.function', 'returnType', 'mapped_type')).toEqual(['unread']);
 	});
+});
+
+interface PinnedLiteral {
+	readonly slot: string;
+	readonly text: string;
+}
+
+const pinnedBy = (entry: ReadEntry): readonly PinnedLiteral[] => {
+	const { pins, children } = guardedOf(entry);
+	return [
+		...pins.map(({ slot, text }) => ({ slot, text })),
+		...children.flatMap((child) => {
+			const slot = child.subject.down.at(-1)?.field;
+			return 'text' in child && child.subject.up === 0 && slot != null ? [{ slot, text: child.text }] : [];
+		})
+	];
+};
+
+function takenPins({ routes, modifiers }: Pick<PortableMapInput, 'routes' | 'modifiers'>, slots: ExactSlots): { readonly asked: number; readonly taken: readonly string[] } {
+	let asked = 0;
+	const taken = new Set<string>();
+	for (const [kind, entries] of routes.readEntries)
+		for (const base of entries) {
+			const own = pinnedBy(base);
+			for (const refinement of entries.filter(({ vocab, refines }) => vocab !== base.vocab && refines.includes(base.vocab)))
+				for (const { slot, text } of pinnedBy(refinement)) {
+					if (own.some((pin) => pin.slot === slot && pin.text === text)) continue;
+					asked++;
+					const at = base.slots.filter((route) => route.path?.at(-1)?.slot === slot);
+					const held = at.some((route) => (route.route === 'presence' ? route.token === text : slots.get(base.vocab)?.get(route.name)?.texts.includes(text) === true));
+					if (held || modifiers.get(base.vocab)?.includes(text) === true) taken.add(`${kind}: ${base.vocab} takes ${slot} ${text}, which ${refinement.vocab} pins`);
+				}
+		}
+	return { asked, taken: [...taken] };
+}
+
+describe("a base path leaves out each literal one of its refinements pins", () => {
+	it.each(['go', 'java', 'python', 'rust', 'typescript'])('%s', { timeout: FULL_PIPELINE_TIMEOUT }, async (grammar) => {
+		const slots = await exactOf(grammar);
+		const { asked, taken } = takenPins(mapInputs.get(grammar)!, slots);
+		expect(asked).toBeGreaterThan(20);
+		expect(taken).toEqual([]);
+	});
+
+	it('names a base path that takes one, as a slot or as a modifier', async () => {
+		const slots = await exactOf('typescript');
+		const input = mapInputs.get('typescript')!;
+		const path = 'declaration.member.method';
+		const modifiers = new Map([...input.modifiers, [path, ['static']]]);
+		expect(takenPins({ routes: input.routes, modifiers }, slots).taken).toContain(`method_definition_plain: ${path} takes static static, which ${path}.static pins`);
+		const [kind, entries] = [...input.routes.readEntries].find(([, list]) => list.some(({ vocab }) => vocab === path && list.length > 1))!;
+		const base = entries.find(({ vocab }) => vocab === path)!;
+		const name = base.slots.find((route) => route.name === 'name')!;
+		const holding = { ...base, slots: [{ ...name, name: 'operator', path: [{ owner: kind, slot: 'static' }] }] };
+		const readEntries = new Map([[kind, entries.map((entry) => (entry === base ? holding : entry))]]);
+		const operator = { ...setIn(slots, path, name.name), texts: ['static'] };
+		const taken = takenPins({ routes: { ...input.routes, readEntries }, modifiers: new Map() }, new Map([[path, new Map([['operator', operator]])]])).taken;
+		expect(taken).toContain(`${kind}: ${path} takes static static, which ${path}.static pins`);
+	}, FULL_PIPELINE_TIMEOUT);
 });

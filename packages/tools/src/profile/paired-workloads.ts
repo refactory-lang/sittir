@@ -126,6 +126,12 @@ interface CommentedListModule {
 	commentedLists(engine: Engine): { timed(n: number): { buildMs: number; renderMs: number; sha256: string } };
 }
 
+interface UpdatedListModule {
+	readonly UPDATED_LIST_ITEMS: readonly number[];
+	updatedListName(n: number): string;
+	updatedLists(engine: Engine): { timed(n: number): { steps: Readonly<Record<string, number>>; sha256: string } };
+}
+
 interface HeldModule {
 	settle(): Promise<void>;
 	heldTrees(
@@ -326,6 +332,23 @@ async function rustWorkload(request: WorkloadRequest, engine: Engine): Promise<W
 			}
 		};
 	}
+	if (request.kind === 'update') {
+		const { UPDATED_LIST_ITEMS, updatedListName, updatedLists } = await scriptModule<UpdatedListModule>('scripts/ci/paired-refs/update-in-place.mjs');
+		const lists = updatedLists(engine);
+		return {
+			calibrated: true,
+			warmup: () => void lists.timed(UPDATED_LIST_ITEMS[0]!),
+			sample: () => {
+				const values: Record<string, number> = {};
+				const identity = UPDATED_LIST_ITEMS.map((n) => {
+					const { steps, sha256 } = lists.timed(n);
+					for (const [step, ms] of Object.entries(steps)) values[`${updatedListName(n)}.${step}`] = ms;
+					return { name: updatedListName(n), rendered: sha256 };
+				});
+				return { values, identity, entries: () => identity.map(({ name, rendered }) => ({ name, rendered, edits: {} })) };
+			}
+		};
+	}
 	const edit = construction.parsedList(cases);
 	if (request.kind === 'list') {
 		const name = (list: ListSample) => `${list.items} parsed items`;
@@ -426,8 +449,11 @@ interface EngineHandle {
 	dispose(): void;
 }
 
+interface NativeEngineModule {
+	nativeEngine(addon: RecordAddon): EngineHandle;
+}
+
 interface RecordAddon {
-	readonly SittirEngine: new () => EngineHandle;
 	parseRecords(handle: unknown, source: string): string;
 	arenaRenderAt(handle: unknown, root: number, leading: boolean, trailing: boolean, options: undefined, templates: undefined, read: readonly [number, number]): string;
 }
@@ -440,8 +466,9 @@ interface ParsedRootRecord {
 async function hydrationWorkload(request: WorkloadRequest): Promise<Workload> {
 	const batches = await batchModule();
 	const addon = addonOf<RecordAddon>(request);
+	const { nativeEngine } = await scriptModule<NativeEngineModule>('scripts/ci/paired-refs/native-engine.mjs');
 	const withEngine = <T>(use: (engine: EngineHandle) => T): T => {
-		const engine = new addon.SittirEngine();
+		const engine = nativeEngine(addon);
 		try {
 			return use(engine);
 		} finally {

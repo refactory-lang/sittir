@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { arenaRefOf } from '../../common/src/built-ref.ts';
 import rust from '../src/index.ts';
 import { constructions, expectGiven, objects, records, type Engine } from './constructions.mts';
+import { writtenChunksOf } from '../../common/src/built-arena.ts';
 
 const comment = (rs: Engine, text: string) => rs.build.blockComment(rs.build.blockCommentRegular(` ${text} `));
 
@@ -55,7 +56,7 @@ describe('a built leaf holds no storage', () => {
 	it('writes no record until it is placed, and its holder reads back a leaf of its kind and text', () => {
 		const b = records.build;
 		const arena = arenaRefOf(named(records, 'anchor'))!.arena;
-		const written = () => arena.chunks().words.reduce((words, chunk) => words + chunk.length, 0);
+		const written = () => writtenChunksOf(arena).words.reduce((words, chunk) => words + chunk.length, 0);
 		const before = written();
 		const name = b.identifier('f');
 		expect(written()).toBe(before);

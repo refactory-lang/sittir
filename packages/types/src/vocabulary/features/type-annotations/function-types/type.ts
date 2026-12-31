@@ -8,7 +8,7 @@ export namespace Type {
 			readonly $path: K;
 			readonly parameters: Slot<G, K, 'parameters', V.Declaration.Parameter.AnyWithType<G> | string>[];
 			readonly returnType?: Slot<G, K, 'returnType', V.Identifier.Any<G> | V.Type.Any<G>>;
-			readonly trait?: Slot<G, K, 'trait', V.Identifier<G> | V.Identifier.Qualified<G> | V.Identifier.Any<G>>;
+			readonly trait?: Slot<G, K, 'trait', V.Identifier.Simple<G> | V.Identifier.Qualified<G> | V.Identifier.Any<G>>;
 			// r only
 		}
 	}

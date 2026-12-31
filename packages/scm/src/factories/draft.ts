@@ -444,6 +444,8 @@ export function settingKey(_kind: number, _slot: string): string | undefined {
 	return undefined;
 }
 
+export function checkSetting(_kind: number, _slot: string, _value: unknown): void {}
+
 export function itemsSlot(_kind: number): string | undefined {
 	return undefined;
 }
@@ -494,4 +496,18 @@ export function triviaInterior(kind: number): boolean {
 			return true;
 	}
 	return false;
+}
+
+export function refusedComments(kind: number, side: 'leading' | 'trailing'): readonly number[] {
+	switch (kind) {
+		case 1 /* EscapeSequence */:
+		case 11 /* StringContentText */:
+		case 42 /* StringContent */:
+			return [12 /* Comment */];
+		case 6 /* ImmediateIdentifier */:
+		case 41 /* ImmediateString */:
+		case 53 /* PredicateType */:
+			return side === 'leading' ? [12 /* Comment */] : [];
+	}
+	return [];
 }

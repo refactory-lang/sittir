@@ -7,7 +7,7 @@ What a builder takes, what a node gives back, and what neither lets you write.
 | section | state |
 | --- | --- |
 | [1. A builder never writes wrong code](#1-a-builder-never-writes-wrong-code) | the principle. Keys, slots and texts are checked today |
-| [2. What a builder is given](#2-what-a-builder-is-given) | built, except most of [what a kind may write around a node](#what-a-kind-may-write-around-it), and the slots of a draft, which still take what a setter takes ([issue 1726](https://github.com/refactory-lang/sittir/issues/1726)) |
+| [2. What a builder is given](#2-what-a-builder-is-given) | built, except most of [what a kind may write around a node](#what-a-kind-may-write-around-it), [what the vocabulary gives a builder](#what-the-vocabulary-gives-a-builder), and the slots of a draft, which still take what a setter takes ([issue 1726](https://github.com/refactory-lang/sittir/issues/1726)) |
 | [3. Groups sit on their parent](#3-groups-sit-on-their-parent) | built |
 | [4. Optional branches and arms](#4-optional-branches-and-arms) | built, except [a node's type knows its arm](#a-nodes-type-knows-its-arm) ([plan](../plans/2026-12-02-arm-shapes.md)) |
 | [5. A parent that is only a choice](#5-a-parent-that-is-only-a-choice) | built |
@@ -40,13 +40,14 @@ The user decided this for every rule of the kind on 2026-12-25 ("Write it; 'runt
 
 **A key a kind doesn't have.** The loose builders' types refuse it at any depth, also in a value held in a variable. What is nested too deep for the types to open is refused as too deep, not let through. The strict builders' types refuse the key in an object written at the call. In a config held in a variable they let it through, and by default the key is dropped. `'runtime'` names it: `function_declaration: undeclared config key 'nme'`.
 
-**More arguments than a builder takes.** JavaScript ignores them, so rust's `build.parameters(...list)` with two parameters writes `(input: &str)` and loses the second, where `build.parameters(list)` keeps both. The types refuse such a call. By default nothing is checked. `'runtime'` refuses it and names the builder and how many arguments it takes (the user, 2026-12-28: "Refuse under 'runtime'"): `parameters: takes 1 argument, not 2`, with both counts as digits and `argument` in the singular only for 1 (`break: takes 0 arguments, not 1`). *Not built.*
+**More arguments than a builder takes.** JavaScript ignores them, so rust's `build.parameters(...list)` with two parameters writes `(input: &str)` and loses the second, where `build.parameters(list)` keeps both. The types refuse such a call. By default nothing is checked. `'runtime'` refuses it and names the builder and how many arguments it takes (the user, 2026-12-28: "Refuse under 'runtime'"): `parameters: takes 1 argument, not 2`, with both counts as digits and `argument` in the singular only for 1. A builder reached by a route is named by its kind and the route (the user, 2026-12-29: "Kind plus route"): `global_statement.break: takes 0 arguments, not 1`. The name follows the path the caller took, so one builder reached by two paths is refused under each as `list_attribute` or `attribute_list.targeted`. A portable builder is named by its path, and a trivia builder as `trivia.comment` or `trivia.spelled`.
 
 - **A trailing `undefined` doesn't count** (the user, 2026-12-28): the arguments are counted up to the last one that isn't `undefined`. So `globalStatement.break(undefined)`, which the types accept, builds, and code that forwards an optional it didn't get keeps working.
 - **There is no exception for a builder of one value** (the user, 2026-12-28: "Refused under 'runtime', as the rule says"). `names.map(build.identifier)` is refused, because `map` passes the index and the array as well; the caller writes `names.map((n) => build.identifier(n))`. With the check off it works as before.
 - **A setter is a builder here:** `fn.$with.name(a, b)` keeps `a` and drops `b` by default, and is refused under `'runtime'`.
-- **The check stands in the builder,** as an optional call on the engine's handle that exists only under `'runtime'`: with the check off no argument is evaluated and nothing is called. It covers the default and the strict builders, the routes and forms, the portable builders, the setters of one value, and the builders a draft's callback gets. It doesn't cover the builders `hooks.namespaces` hands out, which run without an engine; `hooks` is for `createEngine` only.
-- **What it may cost with the check off:** a read of the handle in a builder that read none before; a route or portable builder written as a function where it was an arrow, so that it has `arguments`; and the `arguments` object itself, which a function that mentions it creates on entry until the code is optimized. With the check on, the check is handed the arguments, to leave trailing `undefined`s out of the count. A paired run decides: no arena row may be decided slower with the check off. If one is, the count is kept per builder where the engine hands the builder out, and the builder itself stays as it is.
+- **The check is made where the engine hands a builder out** (the user, 2026-12-30: "move both checks to runtime only"). An engine under `'runtime'` reads the number of arguments a builder takes, marked on the builder, when a caller calls a builder the engine handed out. The raw and coerce builders are marked by a generated `factories/counts.ts` that only such an engine imports, so the builder modules hold no statement that would keep every builder in a bundle. A route or a form is marked when its namespace is built, since nothing can name it before. A portable builder takes one structure by its type, which the portable module states for each of its builders as it loads, so the table carries it to whichever engine scopes it. A `$with` setter is checked where the engine takes the setter call, against the setters module's `setterTakes`; a setter that writes through a group takes what the group's setter takes. It covers the default and the strict builders, the routes and forms, the portable builders, the setters of one value, the builders a draft's callback gets, and `engine.trivia`'s comment builders. A call one builder makes to another isn't checked again, except that a setter that writes through a present group is counted a second time by the group's setter, with the same count, so the second refuses nothing the first passed. It doesn't cover the builders `hooks.namespaces` hands out, which run without an engine; `hooks` is for `createEngine` only.
+- **No generated builder or setter contains any of it, and none mentions `arguments`.** V8 makes that object on entry, in optimized code too: a check that stood in the builders and passed it on cost 56 bytes on every leaf built with the check off, and a paired run decided five arena rows slower (rust `nonAsciiLiteralFirstTextMs` ×1.106 and `nonAsciiLiteralTextAgainMs` ×1.072, typescript `nonAsciiLiteralAcquireMs` ×1.058 and `literalTextAgainMs` ×1.035, scm `nonAsciiLiteralAcquireMs` ×1.053).
+- **What it costs.** With the check off no raw or coerce builder is marked. Some marking still runs then: a route or form builder is marked as its namespace is built, a builder that forwards records what it forwards to, each family namespace records its kind, and the portable module, when it is loaded, marks each of its builders: 165 (go), 183 (python), 194 (java), 307 (typescript), 330 (rust) and 549 (C#) marks; rust's add about 30 KiB to a portable engine's heap and C#'s about 42 KiB (the user's table can be scoped by a strict engine that never makes the portable surface, so the module states the fact itself). Under `'runtime'`, `createEngine` imports `factories/counts.ts` (once for a language, as a module is), makes one function for the builders and one for the setters, and wraps the two trivia builders. A builder is wrapped when its path is first read, as it is with the check off, but kept by path and not by builder: two paths to one builder are then two functions, and the first read of a path costs its own wrapper. A builder call reads the marks and counts its arguments, and a setter call asks `setterTakes`, a switch on the kind id and the setter's name. Measured for rust and csharp against the tree without the check, on a loaded laptop: heap after the first `createEngine` is 0.4 to 0.6 % larger, the upper figure a portable engine's, and the load time is inside the noise; the first `'runtime'` engine takes about 1 to 2 ms and 90 to 110 KB more than one with the check off. With the check off a builder's wrapper is about 50 to 65 bytes larger than in the tree without the check (reading every path of rust's `engine.build` takes 561 KB against 540). Under `'runtime'` a path's first read takes about 2 µs and 2 KB, against 1.6 to 1.8 KB with the check off; reading every path of rust's `engine.build` makes 591 wrappers where 319 are made with the check off (csharp 747 and 437).
 
 **A node of another language, or of none.** The types refuse it: a node's `$type` is a member of its language's own enum, and a plain number is refused as well.
 
@@ -93,6 +94,142 @@ A builder that needs one slot takes that slot's value itself, beside its config.
 - **A member's text that gets past the types** goes through rule 1 like any other: it becomes the leaf it matches, which prints the same text. If no leaf of the slot matches, it is refused in every mode, and the error names the slot and the member's kind id. Under `verifyStructure: 'runtime'` it is always refused.
 - **A number that isn't a kind id the slot holds is a number.** Where the slot takes one it builds the literal, so typescript's `arguments(75)` is `(75)`, although 75 is also the id of `super`. Only the types can refuse a kind id there. A member of the caller's own enum is a number.
 - **Where the slot takes no number,** a loose builder refuses it at the call and names the slot. A strict one builds the node, which fails when it is printed, or at the call under `'runtime'`.
+
+### What the vocabulary gives a builder
+
+*Approved as the direction (the user, 2026-12-31: "we need to formalize the concept of vocabulary-driven projection down to the low-level api (i.e. whatever is mapped to qualified identifier gains this builder, much like Boolean literals, number literals get special behavior)"). The parts that change what a builder takes are marked "Proposed".*
+
+A grammar's bindings say which kind is which path of the vocabulary. The path says what the kind means, so it also says which JavaScript value stands for the kind. The kind's default builder takes that value. A slot that holds the kind takes a boolean or a number as well; for a name see [below](#a-qualified-name-as-one-text).
+
+| path | what the vocabulary declares there | the builder takes |
+| --- | --- | --- |
+| `literal.boolean` and what lies beneath it | `$value: boolean` | `true`, `false` |
+| `literal.number` and what lies beneath it, except `literal.number.negative` | `$value: number \| bigint`, narrowed to `number` for a float and to `bigint` for a big integer | a number, a bigint |
+| `identifier.qualified` under each of its names (`dotted`, `nested`, `scoped`) | a `name` and a `qualifier` | the [whole name as one text](#a-qualified-name-as-one-text) |
+
+`literal.number.negative` declares no `$value`: its number is a node of its own.
+
+**Two facts, each with one source:**
+
+| fact | source |
+| --- | --- |
+| *which* kinds take the value | the path that the kind's binding claims |
+| *how* the value is written | the grammar: a number's base, prefix and parts from its pattern, a boolean's word from its token, a name's mark (`.` or `::`) and its two slots from its rule |
+
+Neither can stand in for the other. A path can't say that go writes `0x` before a hex number. And a pattern can't say that its digits are a number.
+
+**What is so today.** Both facts are read from the grammar, so the first is guessed:
+
+- **Numbers:** a kind takes a number if its pattern looks like one (`numberShape`, `numericLeafKinds`).
+- **Booleans:** the two kinds whose texts are `true` and `false` in any case (`booleanLeafKinds`).
+- **Qualified names:** nothing.
+
+**What changes when the path decides:**
+
+| | today | then |
+| --- | --- | --- |
+| the numbers and booleans of rust, typescript, python, go, java and c# | taken | the same kinds, the same output |
+| an escape or a character by its octal digits (`\12`) in typescript, python, go and java | takes a number, because its digits look like one | takes text: its path is `literal.string.escape` or `literal.character`. *Proposed* |
+| regex's `decimalDigits`, and with it `countQuantifier(3)` | takes a number | the same: regex gets a first binding, for its digits (the user, 2026-12-31) |
+
+**Which kind a bare number at a slot becomes** goes on as now. Of the slot's kinds that take a number, it is the first whose pattern accepts the number as JavaScript prints it, the grammar's default first. So `1` is the decimal integer, never a hex one, and c#'s `1.5f` stays a kind the caller names.
+
+**Where it is stamped.** The generator reads the bindings before it writes the direct API, and puts on each kind of the model the path it claims, under the vocabulary's own name for it (`identifier.scoped` is stamped as `identifier.qualified`), with the slots that hold the path's members. Today the bindings are read only afterwards, for the portable API. The emitters of the direct API read the stamp. They never open the bindings and never compare a kind's name or its text.
+
+- **A claim that holds for one text of a kind** is stamped with that text: rust's `boolean_literal` is `literal.boolean.true` where it reads `true`.
+- **A kind that claims such a path but whose grammar doesn't say how to write the value** stops the generation and is named.
+- **A grammar without bindings** has no such path, so its builders take text and nodes only.
+- **Bindings that don't claim the grammar's root** only say what the kinds mean: their paths are stamped, and nothing is renamed and no portable API is made. Regex has one line, `(decimal_digits) @literal.number.integer`, and keeps the name `decimalDigits`. *Not built. Today a bindings file always makes a portable API, so generation stops until the root is claimed.*
+
+  | `grammar.bindings.ts` beside `bindings.scm` | the root is claimed | generation |
+  | --- | --- | --- |
+  | yes | yes | renames and the portable API, as today |
+  | yes | no | stops, as today, so no language loses its portable API unnoticed |
+  | no | yes | asks for the file, as today |
+  | no | no | stamps the paths |
+
+  `bindings-inventory --write` writes no `grammar.bindings.ts` for bindings without the root.
+
+#### A qualified name as one text
+
+`t.qualifiedIdentifier('A.B.C')` builds what the nested config builds, `{ qualifier: { … }, name: 'C' }` with `A.B` on the left (the user, 2026-12-31: "the name's builder takes it"). *Not built. Today every one of these builders throws at a text with a mark, and the types of python's `dottedName` and rust's `qualifiedIdentifier` let it through.*
+
+| builder | mark | parts |
+| --- | --- | --- |
+| typescript `qualifiedIdentifier`, java `scopedIdentifier` and `scopedTypeIdentifier`, c# `qualifiedName` | `.` | two or more |
+| typescript's qualified name after `typeof` | `.` | two or more |
+| python `dottedName` | `.` | one or more |
+| rust `qualifiedIdentifier` | `::` | two or more, or a mark in front |
+| go `qualifiedType` | `.` | two |
+| c# `aliasQualifiedName` | `::` | two |
+
+- **The text is split at the builder's last mark.** What follows goes to the slot of `name`, what comes before to the slot of `qualifier`. There, a text without a mark goes in as it does today, and one with a mark goes to the kind of that slot that this section gives a text. So c#'s `global::B.C` is `global::B` with the name `C`.
+- **Each part is what its slot makes of a text.** Rust's `crate`, `self` and `super` need no rule: the left slot already takes them as kinds, so `crate::a` and `super::super::a` hold what the parser reads.
+- **A mark in front** means that nothing stands on the left, where the grammar allows that: rust's `::a::b` is `::a` with the name `b`, as parsed.
+- **Every part is a plain name.** `A<B>.C`, a part with a space and an empty part are refused, and the error names the part. A part with type arguments is built from nodes.
+- **A text without a mark** is refused where the grammar needs one. That changes one builder: rust's `qualifiedIdentifier('a')` writes `::a` today, which nobody reads from the call. It refuses `'a'` and takes `'::a'`, as part of this design (the user, 2026-12-31: "Let's fix this as part of that larger design").
+- **A third part where two fit** is refused at run time, and by the types in a text written at the call: go's `qualifiedType('a.b.C')`.
+- **A kind that no such text can spell** gets nothing: python's `memberType`, whose left end has type arguments.
+- **Default builders only.** The strict ones take nodes and the portable ones structures, as before.
+
+**At a slot** nothing is chosen by a text's shape, as before:
+
+| the slot | takes `'A.B'` |
+| --- | --- |
+| sends every text to that builder already: python's `import` | yes: `importStatement('os.path')` |
+| holds a plain name as well: the name of typescript's generic type | no. The caller names the kind: `genericType({ type: t.qualifiedIdentifier('A.B'), … })` |
+| holds many kinds: python's case pattern | no, and a plain `'a'` is refused there too, as today |
+
+#### A name from its parts
+
+*Direction by the user, 2026-12-31: "build.identifier (at the namespace level) would take one or more identifier.simple, and then route the output to identifier.simple or identifier.qualified as needed". Not built. That the direct API gets the call too and that `map(build.identifier)` is refused is the user's decision as well. The rest below is proposed.*
+
+`build.identifier` stands for the family of names. One plain name gives `identifier.simple`, several give `identifier.qualified`:
+
+| call | today | then |
+| --- | --- | --- |
+| `build.identifier('a')` | `a` | the same |
+| `build.identifier('A', 'B', 'C')` | builds `A`; the others are lost without a word | `A.B.C`, in rust `A::B::C` |
+| `build.identifier('crate', 'a')` in rust | `crate` | `crate::a` |
+| `build.identifier('A.B')` | refused | refused: no mark is read from a text here |
+| `build.identifier()` | refused | refused |
+| `build.identifier.qualified({ qualifier: 'A', name: 'B' })` | c# and go only | all six languages |
+
+Each name is a text or a node of `identifier.simple`. The language writes its own mark, so one call works in every language. What a plain name can't say is said by the kind's own builder: a leading `::`, type arguments, c#'s `A::B`.
+
+**The number of names decides the type.** One name gives `Identifier.Simple`, as today, and still goes where only a plain name fits. Two or more give `Identifier.Qualified`. A spread `...parts` needs a type that has at least one name in it, and gives the union of the two; a `string[]` doesn't compile.
+
+**A third name where two fit** is refused by the types and by the build: go's `build.identifier('a', 'b', 'c')`. C# isn't concerned, since its name of two parts, `A::B`, is a path of its own (`identifier.qualified.alias`), and this call never builds it.
+
+**Which kind it becomes, the slot decides.** The four languages without the builder today have several kinds on the path, and nothing says which one a name built on its own is:
+
+| language | the kinds, with the slots that hold each today |
+| --- | --- |
+| typescript | in a type: 147 slots; the name of a module or a decorator: 4; after `typeof`: 3; parts of an import type or an alias: 4 |
+| java | a type: 123; the name of a package, a module or an annotation: 17 |
+| rust | a path: 280; a type: 181; the type of a struct literal: 2 |
+| python | a dotted name: 19 and 2 more, by the place; a type after type arguments: 26, which no plain names can build |
+
+- **On its own** it is the kind whose binding says so, one for each language: typescript's `nested_identifier`, java's `scoped_identifier`, rust's `scoped_identifier`, python's `dotted_name`. The vocabulary marks the default form of a family with `DefaultForm`; this is the same mark for a path of several kinds, in the bindings.
+- **At a slot that holds another kind of the same path,** it becomes that kind, with the same parts, on both surfaces that take a name this way. The slot's own code does it, by one more `case` for the kind id, so a slot that fits pays nothing. Only a name of plain parts changes its kind. One with type arguments that the slot's kind has no place for is refused, as now.
+- *Today* the direct API lets such a node in, and the render throws: java's `fieldDeclaration({ type: scopedIdentifier(…) })` says `unknown kind id 265 (scoped_identifier) in UnannotatedTypeNode`.
+- **In an expression** `a.b` is no qualified name in typescript, python, go, java and c#, but a member access, `build.expression.member`. There the slot refuses the name, as today: `expression.binary.arithmetic.add.left takes no identifier.qualified`. Rust's slots take it.
+
+**`names.map(build.identifier)`** builds each name today, because the index is ignored. With several names allowed, the index would arrive as a second one. So it is refused (the user, 2026-12-31: "Yes"):
+
+| | today | then |
+| --- | --- | --- |
+| `['a', 'b'].map(build.identifier)` | `a` and `b`; refused under `'runtime'` | refused by the types, and at the call in every mode |
+| `['a', 'b'].map((name) => build.identifier(name))` | `a` and `b` | the same |
+
+The signature for one name ends in `...none: never[]`. Tried on a small declaration: `map` is refused, and `identifier('a')`, `identifier('A', 'B', 'C')` and a spread are typed as above. At run time an argument that is neither a text nor a plain name is refused by its position; for one text that costs the check of the number of arguments.
+
+**No array form.** A list's builder takes `args(a, b)` and `args([a, b])`, because its value is the array. A name isn't a list, and an array of names already means several names at a slot.
+
+**The direct API** gets the same call, `t.identifier('A', 'B')`, in the default builders (the user, 2026-12-31: "Yes"). `t.identifier('a')` stays the grammar's plain name.
+
+- *For it:* the number of arguments decides, so no text is read for its shape, and one spelling serves both surfaces.
+- *Against it:* there `identifier` is one kind of the grammar, and this makes it build another one. In go the result is a `qualifiedType`, which the call doesn't say.
 
 ### Which kind a node goes into
 
@@ -312,6 +449,7 @@ The model decides the rule once per holder slot and stamps the slot with its cha
 
 - **Get.** The slot's name stays. The read goes through each wrapper and returns the last one's content: a list when any step holds a list. A list without items reads as `[]`. An optional wrapper around a list that is never empty means zero or more items, as `OPTIONAL(REPEAT1(…))` does within one rule, so the slot reads `[]` without the wrapper too: python's `[]` has `elements()` = `[]`, and java's `class A {}` has `implements()` = `[]` (the user, 2026-12-26: "optional over repeat is flattened to repeat", "Multiplicity = zero or more"). Where the wrapper may itself be empty its presence says something, as in `new Foo` and `new Foo()`, and the slot is `undefined` without it. A list that always has an item reads as a non-empty array.
 - **Set.** The setter takes what is inside, `$with.parameters(a, b)` or `$with.parameters([a, b])` (the user, 2026-12-17: "Both: items or one array"). One array is the list of items, never one item. When the wrapper is there, the setter replaces what it holds and leaves the wrapper with its own facts: `$with.parameters(a, b, c)` on `def f(a, b,):` gives `def f(a, b, c,):` (the user, 2026-11-15: "Set through the existing wrapper"). When it isn't, the setter builds it with its own builder.
+- **A list has neither `items()` nor `$with`** (the user, 2026-12-30: "Yes"). A list is read as an array: by index, by iteration, by `length`. It is set from the node that holds it, `fn.$with.parameters(a, b)`, and changed with `$withEdits` or `$update`: `xs.$withEdits((draft) => { draft.push(c); })`. An option of the list is changed there too, `draft.delimiter = Delimiter.Trailing`, since the holder's setter takes items and no options. *Not built.* First `$withEdits` is timed against `$with.items` on long lists in both storages, and the kinds that read as a list and have other slots besides their items are listed; whether there are any isn't checked, and their other setters would need a decision.
 - **The wrapper itself is input too** (the user, 2026-11-18: "Input also admits the wrapper"). A builder and a setter take a wrapper of the chain whole, with what it holds.
 - **Build.** A builder takes what is inside, on both surfaces.
 - **To reach the wrapper,** go through the tree. No second getter returns it (the user, 2026-11-15).

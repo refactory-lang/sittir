@@ -312,7 +312,7 @@ The path whose claims write a path: the kind that takes the value for a derived 
 
 ### `packages/codegen/src/bindings/vocabulary.ts::leavesOut`
 
-Whether a path has no member of a name because the nearest kind that declares it says `never`. A value leaves a modifier of its kind out this way (`PrivateName` and `computed`), and the bindings then give the path no route for it.
+Whether a path has no member of a name because the nearest kind that declares it says `never`. A value leaves a modifier of its kind out this way (`PrivateName` and `abstract`), and the bindings then give the path no route for it.
 
 ### `packages/codegen/src/bindings/path-facts.ts::pathFacts`
 
@@ -374,7 +374,7 @@ Whether a path relative to the vocabulary directory is a source the reader reads
 
 ### `packages/codegen/src/bindings/vocabulary.ts::vocabularySources`
 
-Every vocabulary source (`isVocabularySource`), as posix paths relative to the directory, in codepoint order. The reader, the bindings hash and the generated-output manifest all take the vocabulary from this one list, so the staleness stamp covers exactly what the reader reads.
+Every vocabulary source (`isVocabularySource`), as posix paths relative to the directory, in codepoint order. The reader, the bindings hash and the generated-output manifest all take the vocabulary's sources from this one list, so the staleness stamp covers exactly what the reader reads. The manifest adds `EMPTY_LISTS_KEPT_APART`.
 
 ### `packages/codegen/src/bindings/vocabulary.ts::modifierSegment`
 
@@ -2093,6 +2093,18 @@ The values of a path's facts that stand under another value of the same fact, ea
 
 The synonyms the vocabulary resolves.
 
+### `packages/codegen/src/bindings/vocabulary.ts::Vocabulary::slotsOfEveryComposition`
+
+The slots of a path with no composition applied, which a composed view keeps beside its own `slots`. A language's build needs it to name a slot another language's structure states and it lacks.
+
+### `packages/codegen/src/bindings/vocabulary.ts::Vocabulary::emptyListsKeptApart`
+
+By path, the list slots whose `[]` some grammar tells apart from no slot, as `vocabulary/empty-lists-kept-apart.json` lists them. A vocabulary directory without the file has none.
+
+### `packages/codegen/src/bindings/vocabulary.ts::EMPTY_LISTS_KEPT_APART`
+
+The vocabulary file that states `Vocabulary::emptyListsKeptApart`. `tool vocabulary-features --write` generates it from every grammar's build table, and `--check` fails when it is out of date, so a grammar change that adds or removes an empty form is followed by the tool and one more codegen. Codegen output depends on it, so the generated-output manifest counts it as a source of every bound grammar. `grammar.bindings.ts` does not, so the bindings hash leaves it out.
+
 ### `packages/codegen/src/bindings/vocabulary.ts::VocabularyKind`
 
 The kind of a vocabulary entry.
@@ -2129,9 +2141,21 @@ Whether a vocabulary path carries a text-valued `$value`: the path is a kind tha
 
 The flags a path declares in the vocabulary: its slots typed as a flag, or none when the vocabulary has no such kind. It is the one derivation of a path's declared flags: the flag paths, the portable emitter's input, the build table's `PortableBuildPath.flags` and the feature guard all read it. The build table carries it whether or not an arm builds the flag, so a refused key can say it is a flag of the path.
 
+### `packages/codegen/src/bindings/vocabulary.ts::declaresDefaultForm`
+
+Whether a declared kind is marked as its family's default form: its heritage names `DefaultForm`. The vocabulary's kinds and the vocabulary generator's plan both read the marker here.
+
+### `packages/codegen/src/bindings/vocabulary.ts::headOf`
+
+The path above a family's default form, or undefined for any other path. The vocabulary declares the default form by the marker `DefaultForm` in the kind's heritage. A build takes the head's path for the form, at the root (`PortableValueBuild::text`) and in a slot (`mapTailsOf`).
+
+### `packages/codegen/src/bindings/vocabulary.ts::VocabularyKind::defaultForm`
+
+Whether the kind is its family's default form: its declaration extends `DefaultForm`.
+
 ### `packages/codegen/src/bindings/vocabulary.ts::textKind`
 
-Whether the vocabulary declares a path a text kind: its type is `Text<G, P>`, so it has no slots, no forms and no structure input, only its text. The grammar map gives such a path no slot overrides or forms, and the generated build gives it no structure case. `textValued` excludes it.
+Whether the vocabulary declares a path a text kind: its type is `Text<G, P>`, so it has no slots, no forms and no structure input, only its text. In a family whose default form holds a text (`identifier`), a text kind takes its text as its `$value` too, as the plain name does: `{ $path: 'identifier.receiver', $value: 'self' }`. The grammar map gives such a path no slot overrides or forms, and the generated build gives it no structure case. `textValued` excludes it.
 
 ### `packages/codegen/src/bindings/vocabulary.ts::takesLists`
 
@@ -2497,53 +2521,17 @@ Each of a kind's read entries with the paths it refines (`ReadEntry.refines`): t
 
 The paths of the kind's other read entries this one refines: where both hold, this one reads. Stamped once by `stampRefinements`; every consumer reads it and none re-derives it from the paths: the read table carries it as `PortableReadEntry.refines` for `readableEntries` and `entriesHolding`, and the emitters' exact sets (`refinedBy`), family coverage, build forms, projection guards and the surface's exact check take it from here.
 
-### `packages/codegen/src/bindings/plan-holds.ts::holds`
-
-The JavaScript evaluation of a plan over what its `PlanSubjects` read: the texts, the node types for an `is` leaf, and the child subjects for a `child` step. A presence leaf (`present`) holds when its subject reads any text: a child sits in the slot. An absence leaf (`absent`) holds when a reached node has the slot and the slot holds nothing, so on a node without the slot both fail. A `child` step takes the nodes and units its slot holds, narrows them by its anchor (`anchoredValues`), and holds when its condition holds on one of them, evaluated with that child as the node. It is the oracle the native evaluator is tested against. The classifier runs a portable read test's plans, whose subject may be the node itself, through it; the reader codegen generates for a grammar evaluates the same plans in its own code.
-
-### `packages/codegen/src/bindings/plan-holds.ts::PlanSubjects`
-
-What a caller of `holds` reads for a node: the texts a subject holds, the node types (`$type`) it holds, and the subjects of the values a slot holds, nodes and units. A caller that reads no types or no children leaves them out, and an `is` leaf or a `child` step is refused there (`NO_TYPES`, `NO_CHILDREN`).
-
-### `packages/codegen/src/bindings/plan-holds.ts::NO_TYPES`
-
-The node-type reader of a caller that reads none: an `is` plan is refused there rather than read as holding nowhere.
-
-### `packages/codegen/src/bindings/plan-holds.ts::NO_CHILDREN`
-
-The child reader of a caller that reads none: a `child` step is refused there rather than read as holding nowhere.
-
-### `packages/codegen/src/bindings/plan-holds.ts::PlanSubjects::empty`
-
-Whether a node the plan reaches has the subject's slot and holds nothing there. A caller that can't tell a slot that holds nothing from one the node doesn't have leaves it out, and an `absent` leaf is refused there.
-
-### `packages/codegen/src/bindings/plan-holds.ts::PlanSubjects::count`
-
-How many values a slot holds, over the reached nodes that have it, or `undefined` when none of them has it: a `count` leaf fails there, whatever its bounds.
-
-### `packages/codegen/src/bindings/plan-holds.ts::PlanSubjects::delimiters`
-
-The delimiter subjects a query plan reads through.
-
-### `packages/codegen/src/bindings/read-entries.ts::PlanItems`
-
-How a caller of `planSubjects` reads the items a plan reaches: which items are nodes, which a `child` step reaches (`isChild`: a node or a unit, and not the part of a token), a node's items in the slot a subject numbers for its kind (`undefined` where the kind has no such slot, which an `absent` leaf tells from a slot that holds nothing), an item's text, its node types, and its delimiter flags. The path of a bare kind id (`id-paths.ts::idPathOf`) reads the id alone through it, and the family coverage check (`covered.ts::familyCoverageOf`) reads the cases a kind's slots allow through it, and its readers throw for a text, a type or a delimiter the grammar does not fix, so such a case is never taken as decided.
-
 ### `packages/codegen/src/bindings/read-entries.ts::reachedBy`
 
 The items a condition's `via` steps reach from the given items: each step keeps the nodes among them (`PlanItems.isNode`) and reads each one's items in the slot the step numbers, narrowed by the step's anchor (`anchoredValues`).
 
-### `packages/codegen/src/bindings/read-entries.ts::itemsAt`
-
-A slot's values as a text comparison at a place reads them (`ItemPlace`): the one at that place, none past either end, and all of them without one.
-
-### `packages/codegen/src/bindings/read-entries.ts::planSubjects`
-
-The `PlanSubjects` of reached items, read through `PlanItems`: a subject reads the items themselves (`self`) or the items of the slot it numbers on each reached node, and from those their texts, their node types, the subjects of each node or unit a `child` step reaches, and how many there are, over the reached nodes that have the slot; a `child` step does not reach the part of a token (`PlanItems.isChild`), which `eq`, `match` and `present` read; the delimiter flags are the reached items' own.
-
 ### `packages/codegen/src/bindings/read-entries.ts::conditionHolds`
 
 Whether a portable read entry's condition holds for a value: its plan, run by `holds` over the subjects (`planSubjects`) of everything its `via` steps reach from the value (`reachedBy`). An empty reach leaves every subject empty, so a negated plan over it holds.
+
+### `packages/codegen/src/bindings/read-entries.ts::portableKindOfPath`
+
+The part of a path that names its kind, without the facts after it (`kindOfPath` over the generated `vocabularyNamespaces`).
 
 ### `packages/codegen/src/bindings/read-entries.ts::portablePathHasFacts`
 
@@ -2655,11 +2643,15 @@ The fixed texts each enum slot of a token's interior admits, keyed by the holder
 
 ### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitInput::valueBuilds`
 
-The paths no kind reads as, which build by their `$value` alone: for an integer, a float, `true` and `false`, the path under it that takes the value (python's `literal.number` builds `42` as `literal.number.integer`). Only the paths whose vocabulary declares a `$value` are here, so each one's function is typed. A path whose arms pick by the value has a build row of its own instead, as typescript's `literal.number` does.
+The paths no kind reads as, which build by their `$value` alone: for an integer, a float, `true` and `false`, the path under it that takes the value (python's `literal.number` builds `42` as `literal.number.integer`). Of those only the paths whose vocabulary declares a `$value` are here, so each one's function is typed. A family with a default form is here with its `text`: that form's path, which its function builds from a bare text or from a structure with `$value` (`identifier` builds `'x'` as `identifier.simple`), typed by `HeadInput`. A path whose arms pick by the value has a build row of its own instead, as typescript's `literal.number` does.
 
 ### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitInput::readsEmptyWhenAbsent`
 
 Each path's slots that read empty when absent (`readsEmptyWhenAbsent`), worked out in codegen's process: the pinned emitter imports nothing from `@sittir/common`. The emitter's presence tests and its root refusal leave these slots out of what a form needs.
+
+### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitInput::lackedLists`
+
+By path, the list slots the vocabulary gives the path that this language's build holds in no arm and that no grammar tells apart from no slot (`Vocabulary::emptyListsKeptApart`), each with why a list with items is refused: the features the language lacks, or `null` where the language has the feature but not the slot at this path. An arm takes `[]` at one as nothing and refuses anything else (`unrouted`).
 
 ### `packages/codegen/src/bindings/input.ts::ResolvedModelNode`
 
@@ -2704,3 +2696,7 @@ One message of the pinned child's protocol, in either direction, as a line of JS
 ### `packages/codegen/src/bindings/read.ts::emitModule`
 
 Runs one module's pinned emitter in the pinned child (`runPinned`'s `emit` mode) for one grammar. The memo keys the entry by the grammar and the module, so each module of each grammar keeps one stored emit, replaced when its input or an emitter changes. A request names no output file, so a run that writes to another folder reads the same entry.
+
+### `packages/codegen/src/bindings/vocabulary.ts::contractTreePaths`
+
+Every path of a contract's tree: each kind and alias, and each prefix of one. A portable surface needs a guard at each.

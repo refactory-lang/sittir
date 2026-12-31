@@ -12,6 +12,7 @@ import base from './base.ts';
 import resolutions from './.sittir/resolutions.json' with { type: 'json' };
 import type { AuthoringRule } from '../codegen/src/grammar-shapes/authoring-rule.ts';
 import type { ChoiceRule, GrammarRule, SeqRule, SymbolRule } from '@sittir/model/grammar-json';
+import { blockCommentEnd, blockCommentText } from '../codegen/src/dsl/shared-comments.ts';
 import { sharedPunctuation } from '../codegen/src/dsl/shared-punctuation.ts';
 import type { PrecedenceEntry } from '../codegen/src/dsl/rule-patterns.ts';
 import type { WitnessFormItem } from '../codegen/src/dsl/primitives/rule-cause.ts';
@@ -797,8 +798,8 @@ export default grammar(enrich(base), wire({
 		decorator: { 1: field('expression') },
 		type_query: { 1: field('expression') },
 		comment: {
-			'1/0/1': regex(/([^*]|\*+[^*\/])*\**/),
-			'1/0/2': { type: 'STRING', value: '*/' },
+			'1/0/1': blockCommentText,
+			'1/0/2': blockCommentEnd,
 			0: variant('line'),
 			1: variant('block')
 		},

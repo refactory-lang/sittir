@@ -139,9 +139,70 @@ Between equals the rank decides: a space, then tight, then a line break, more br
 
 - **A blank line beside a node** doesn't shrink the gap: the larger of the two stands. So does the line break that a comment needs behind it.
 - **A gap lies between two things.** What was asked for before the first text or after the last is dropped, so a node rendered on its own has no whitespace around it. Kept are the two ends of a whole file, a whitespace token of the tree, and the break after a comment that ends only at a line end.
-- **A comment that ends its line** holds a line break for whatever follows. Nothing takes it away.
+- **A comment that ends its line** holds a line break for whatever follows. Nothing takes it away. Where the line may not end, the comment goes to its end ([below](#a-comment-that-ends-its-line)).
 - **Depth** is moved by `indent` and `dedent`, and paid by the first text of a line, at the depth of that moment. So the closing bracket stands at the outer depth. An indent whose dedent comes before any text is dropped with its line break: `{}`.
 - **No line ends in a space.** A space held before a line break is dropped.
+
+### A comment that ends its line
+
+*Approved (the user, 2026-12-31): its place is the end of the line, past a following `;` or `,`. In a list it stays beside its item where the line may end behind the `,`, and one on the last item goes to the end. A doc comment never moves. Not built. Today it is written where it was set, so `return // c⏎x` returns nothing.*
+
+`// c` and `# c` run to the end of their line, so whatever follows one stands on the next. The writer decides at the gap the comment was set in, when it knows the text that comes next. Three questions, in this order:
+
+| at the gap | what happens |
+| --- | --- |
+| 1. Is the next text a `;`, a `,` or a closing `)`, `]` or `}`, with no line break asked for before it? | That text is written first, as often as one follows. Then question 2 is asked of the gap behind it. |
+| 2. Does the line end here anyway, or may it? | The comment stays, and its line ends. |
+| 3. Otherwise | The comment is **held**, and written where the line ends. |
+
+| edit | written |
+| --- | --- |
+| `// c` before the value of typescript's `return y;` | `return y; // c` |
+| `# c` before `y` in python's `x = y` | `x = y # c` |
+| `// c` before `b` in `f(a, b)`, every language | `f(a, // c⏎b)`: the line may end there, so nothing moves |
+| `// c` after `a` in `f(a, b)`, every language | `f(a, // c⏎b)`: past the `,`, and there the line may end |
+| `// c` after `b` in `f(a, b);`, with or without a trailing `,` | `f(a, b); // c`: past the `)` and the `;` |
+| the same where the list has a line for each item | `b, // c⏎)`: a line break is asked for before the `)`, so the comment stays with its item |
+| `// c` after `y` in `{ return y; }` on one line | `{ return y; } // c` |
+| `// c` after the `T` of typescript's `interface I { a: T; }` | `a: T; // c` |
+
+**A line ends anyway** where the gap has a line break that the comment didn't bring itself, as between two statements, and at the start and the end of what is rendered. So a comment above a statement stays there, in python too.
+
+**Where the line ends.** A held comment is written before the next line break of the output that stands between two tokens. It doesn't stop at a gap where a line only *may* end: the line ends where something else ends it.
+
+- **A statement over several lines** has the comment on its first line: `return {⏎    a: 1,⏎};` becomes `return { // c⏎    a: 1,⏎};`.
+- **A line break inside a token** isn't one: a template or a string over several lines, a block comment, python's `\` with its line break. The comment goes on to the next.
+- **A copied piece of source** counts with its own line breaks. `return ` before a copied `{⏎a: 1⏎}` puts the comment behind the `{`.
+- **With no line break left,** it stands at the end of what is rendered.
+- **Nothing else releases it.** It passes the end of the node it was set in and of every node around that one, and a copied piece of source is no end either.
+
+**Several on one line** stand as they do today, only further along: the first ends the line, and each further one has a line of its own below. Today `// c1` and `// c2` after the value of `return y;` print `return y // c1⏎// c2⏎;`. Each brings the line break behind it, so two never read as one comment. Those below stand at the deeper of the two depths around them:
+
+| edit | written |
+| --- | --- |
+| `// c1` and `// c2` before the value of `return y;` | `return y; // c1⏎// c2` |
+| `// c1` before the value of `return f(a, b);`, `// c2` before `b` | `return f(a, // c1⏎// c2⏎b);`: `// c2` ends the line, so the held one goes first |
+
+A comment that already ends a line of a copied piece counts as the further one, and goes below in the same way.
+
+**What comes with it.** A held comment stands after a space, as any comment behind code does. The line breaks it brought, its own and those the caller put beside it, leave the gap with it, and the gap is weighed as if it had never been there. Its text doesn't count towards the [line width](#9-line-width).
+
+**Whether a line may end at a gap** is one fact, and the options and the line width need the same one ([section 7](#7-what-an-option-may-not-do)). It is never written by hand for the sake of comments. There are two kinds:
+
+| language | the fact |
+| --- | --- |
+| typescript, go, rust, java, c# | One for each gap, derived as section 7 says. Where a gap's neighbours disagree, it is no. |
+| python | Not one for each gap: `a +⏎b` is right inside brackets and wrong outside. A line may end while a `(`, `[` or `{` is open, and nowhere else. The writer counts the brackets it writes and copies. Python's `layout.newline` tells it to, and no other language pays for it. |
+
+- **The fact is only as good as the grammar.** Typescript's and go's have to refuse the breaks their compilers refuse before it is derived from them. Python's rule doesn't wait for its grammar.
+- **Rust, java and c#** take a line break nearly everywhere, so there almost nothing moves. Until their fact is derived, a comment stays where it was set, as today. Question 1 needs no fact and holds in every language from the start.
+- **A gap without such a comment pays nothing.** The questions are asked where one is set.
+
+**A doc comment never moves.** It says by its place what it documents: past the `,` of `a: u8 /// d⏎, b: u8`, rust reads it as the documentation of `b`. Rust's and c#'s `///` stay where they were set. Typescript, go and python have no doc comment that ends its line.
+
+**What it costs:** read back, a moved comment belongs to the statement or to the next item, no longer to the value it was set on.
+
+**Prior art:** prettier's `lineSuffix` holds a comment until the next line break, and black moves one to the end of its line. Prettier also goes past a following `;` and `,`. Neither keeps two apart: both write `// c1 // c2`. The writer already holds a node's trailing comments past the tokens its owner writes after it (`SpacingWriter::defer_trailing`); a held comment goes further, to the line break.
 
 ## 6. Spaces the language needs
 
@@ -153,7 +214,7 @@ Two things are the writer's own, whatever was declared.
 
 Only the writer can decide it: whether an optional neighbour is there depends on the node, and the first character of a copied piece is known only then.
 
-**Where it comes from.** For each place the generator reads the parser's own table: which tokens can follow, and would they lex as one. The table claims too much, so every claim is tried: the parser reads the shortest text with and without the space, and the space stays only where the trees differ (the user, 2026-11-12). Where the parser's states disagree about a place, the space is written (the user, 2026-11-12: "Any state arms it"): a few outputs have a space they don't need, such as rust's `| |` of an empty closure, and none reads differently.
+**Where it comes from.** For each place the generator reads the parser's own table: which tokens can follow, and would they lex as one. The table claims too much, so every claim is tried: the parser reads the shortest text with and without the space, and the space stays only where the trees differ (the user, 2026-11-12). Where the parser's states disagree about a place, the space is written (the user, 2026-11-12: "Any state arms it"): a few outputs have a space they don't need, and none reads differently.
 
 **A token whose text varies is marked by its own kind.** A whole number before a `.` would read on into a longer number, so `1.toFixed()` is written `1 .toFixed()`; `1.5` and `0x1` are tokens of other kinds and need no space. The place before the `.` can't carry the mark, because a name that ends in a digit can stand there too, and `a1.b` must stay as it is. The generator therefore tries such a token with one text for each character it can end in, and a place's mark counts only after punctuation.
 
@@ -259,7 +320,7 @@ A grammar takes part by declaring `layout: { newline: 'lists' }`. Python can't y
 - the text of what didn't parse, as it stands;
 - what the caller put beside a node, whitespace included.
 
-It never moves a comment to another side, never joins a comment that stood alone onto code, and never computes any other fact about the source's gaps. An extra that is only whitespace, such as python's `\`, is layout.
+It never moves a comment to another side, save past a `;` or a `,` ([section 5](#a-comment-that-ends-its-line)), never joins a comment that stood alone onto code, and never computes any other fact about the source's gaps. An extra that is only whitespace, such as python's `\`, is layout.
 
 **Checks, in both storages:** the output parses to the same tree. Every comment is there once, in order, in the same relation to its line. Formatting the output again changes nothing. Rust's or-pattern over several lines with a leading `|`, and typescript's union, equal their one-line forms. Both storages give the same bytes. `styleFrom` over a file, then `reformat` of that file, gives back its list spacing wherever the file is consistent.
 

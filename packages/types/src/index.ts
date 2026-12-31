@@ -19,6 +19,8 @@ export type {
 	QueryPaths,
 	QuerySlotModifiers,
 	QuerySlotKinds,
+	VisitPlaces,
+	VisitStored,
 	QuerySlotPaths,
 	SlotModifierRefusal,
 	SlotModifierTest,
@@ -45,9 +47,10 @@ export type {
 	PortableCarry,
 	PortableModules,
 	PortableGuard,
+	PortableSurfaceGuards,
 	PortableKind,
 	PortableNamespace,
-	PortableSurface
+	PortableTypes
 } from './portable.ts';
 export type { PortableDecimalParts, StepAnchor } from './query-plan.ts';
 import type { Admit, ListItems, NodeMarker, WithRefusedWords } from './node-surface.ts';
@@ -396,17 +399,23 @@ export type CoOptionalRows<
 	Needed extends PropertyKey,
 	BranchOptions extends PropertyKey
 > = Row extends readonly [(infer C)?, (infer O)?]
-	?
-			| [config: BranchPresent<C, Needed>, options?: O]
-			| (Row extends readonly [unknown, ...unknown[]]
-					? [
-							config: BranchPresent<C, Needed> | BranchAbsent<C, Branch>,
-							options?: OmitEach<O, BranchOptions> & { readonly [K in BranchOptions]?: never }
-					  ]
-					: [
-							config?: BranchPresent<C, Needed> | BranchAbsent<C, Branch>,
-							options?: OmitEach<O, BranchOptions> & { readonly [K in BranchOptions]?: never }
-					  ])
+	? 2 extends Row['length']
+		?
+				| [config: BranchPresent<C, Needed>, options?: O]
+				| (Row extends readonly [unknown, ...unknown[]]
+						? [
+								config: BranchPresent<C, Needed> | BranchAbsent<C, Branch>,
+								options?: OmitEach<O, BranchOptions> & { readonly [K in BranchOptions]?: never }
+						  ]
+						: [
+								config?: BranchPresent<C, Needed> | BranchAbsent<C, Branch>,
+								options?: OmitEach<O, BranchOptions> & { readonly [K in BranchOptions]?: never }
+						  ])
+		:
+				| [config: BranchPresent<C, Needed>]
+				| (Row extends readonly [unknown, ...unknown[]]
+						? [config: BranchPresent<C, Needed> | BranchAbsent<C, Branch>]
+						: [config?: BranchPresent<C, Needed> | BranchAbsent<C, Branch>])
 	: never;
 type ArmConfig<C, All extends PropertyKey, Keys extends PropertyKey, Needed extends PropertyKey> = C extends { readonly $type: number }
 	? C
@@ -866,6 +875,12 @@ export type LooseConfigOf<
  *  numeric `length` of its own, so one would pass for the bag wherever that slot takes a number. */
 type RefusesArrays<T> = 'length' extends SlotNamesOf<T>[keyof SlotNamesOf<T>] ? { readonly [Symbol.iterator]?: never } : {};
 
+/** @internal — the settings of a list, which its bag takes beside its items as the options argument does. A node keeps
+ *  them under these two keys, which name no slot of it; a kind with a slot of such a name has it among its slots. */
+type ListSettings<T> = {
+	readonly [K in Exclude<keyof T & ('_separator' | '_delimiter'), keyof SlotNamesOf<T>> as K extends `_${infer Name}` ? Name : never]?: T[K];
+};
+
 /** @internal — body of `LooseConfigOf`: the field and children
  *  projections, each one config level deeper. */
 type LooseConfigBody<
@@ -880,7 +895,8 @@ type LooseConfigBody<
 }
 	? { readonly $type?: K }
 	: {}) &
-	RefusesArrays<T> & {
+	RefusesArrays<T> &
+	ListSettings<T> & {
 	readonly [K in keyof FieldsOf<T> as K extends Exclude<RequiredKeys<FieldsOf<T>>, OmittableKeys<T> | DefaultFormKeys<T>>
 		? SlotKey<T, K & string>
 		: never]: ArraysOfItems<WithRefusedWords<Exclude<WidenLooseFieldValue<T, K, Scalars, Strings, [...Depth, 0], NsMap, Hops>, undefined>, T, SlotKey<T, K & string>>>;
@@ -1292,11 +1308,15 @@ export interface BareArray<T, Key extends PropertyKey> {
 type WidenBareArrays<T, Scalars, Strings, Depth extends number[], NsMap, Hops extends number[], Nodes> = Hops['length'] extends MaxBareHops
 	? never
 	: T extends BareArray<infer K extends { readonly $type: number }, infer Key>
-		? ArrayOrItem<WithRefusedWords<BareLoose<K, Key, Scalars, Strings, Depth, NsMap, [...Hops, 0]>, K, SlotKey<K, Key & string>>, Nodes>
+		? ArrayOrItem<BareLoose<K, Key, Scalars, Strings, Depth, NsMap, [...Hops, 0]>, Nodes, Strings, K, SlotKey<K, Key & string>>
 		: never;
 
-/** @internal — the arrays in `V`, and the nodes, tagged bags and kind ids in it whose kind is one of `Nodes` ({@link BareNodesAt}). */
-type ArrayOrItem<V, Nodes> = Extract<V, readonly unknown[]> | (unknown extends Nodes ? never : WithNodesOf<Extract<V, { readonly $type: unknown }>, Nodes, {}, {}> | KindIdsOf<V, Nodes>);
+/** @internal — the arrays in `V`, and the nodes, tagged bags and kind ids in it whose kind is one of `Nodes` ({@link BareNodesAt}).
+ *  Any text at all is one too, where one of `Nodes` is read from a text of its own choosing. */
+type ArrayOrItem<V, Nodes, Strings, Holder, Key> = WithRefusedWords<Extract<V, readonly unknown[]>, Holder, Key> | (unknown extends Nodes ? never : WithNodesOf<Extract<V, { readonly $type: unknown }> | AnyTextOf<V>, Nodes, {}, Strings> | KindIdsOf<V, Nodes>);
+
+/** @internal — the members of `V` that take any text at all. */
+type AnyTextOf<V> = V extends string ? (string extends V ? V : never) : never;
 
 /** @internal — the kind ids in `V` that are among `Nodes`. A plain number is none. */
 type KindIdsOf<V, Nodes> = V extends number ? (number extends V ? never : V extends Nodes ? V : never) : never;
@@ -1658,8 +1678,9 @@ export type {
 	FacetOf,
 	EngineIdentity,
 	CreateEngineOptions,
-	PortableEngine,
-	PortableEngineOptions,
+	PortableSurface,
+	PortableSurfaceOptions,
+	WithFeatures,
 	PortableLanguage,
 	PortableLanguageAPI,
 	EngineOptions,
@@ -1740,3 +1761,4 @@ type NumericRefusals<I, Bare extends boolean | undefined, W extends Readonly<Rec
 export type RefuseNumeric<I, Bare extends boolean | undefined, W extends Readonly<Record<string, boolean>>> = [NumericRefusals<I, Bare, W>] extends [never]
 	? unknown
 	: { readonly refused: NumericRefusals<I, Bare, W> };
+export type { FeatureContract, NotBuiltBy, PathGuard, PathTree, Unnarrowed } from './vocabulary/contract.ts';

@@ -74,8 +74,6 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly parenthesized: Builders['buildParenthesizedExpression'];
 		readonly struct: Builders['buildStructExpression'];
 		readonly unsafeBlock: Builders['buildUnsafeBlock'];
-		readonly asyncBlock: Builders['buildAsyncBlock'];
-		readonly genBlock: Builders['buildGenBlock'];
 		readonly tryBlock: Builders['buildTryBlock'];
 		readonly block: Builders['buildBlock'];
 		readonly if: Builders['buildIfExpression'];
@@ -85,6 +83,8 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly for: Builders['buildForExpression'];
 		readonly constBlock: Builders['buildConstBlock'];
 		readonly labeledBlock: Builders['buildLabeledBlock'];
+		readonly asyncBlock: Builders['buildAsyncBlock'];
+		readonly genBlock: Builders['buildGenBlock'];
 		readonly range: Overlay.Routes<Builders>['rangeExpression'];
 	};
 	readonly pattern: {

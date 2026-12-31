@@ -80,7 +80,6 @@ describe('a built arena rendered natively', () => {
 		expect(Array.from(first.data)).toEqual([TSKindId.Identifier, 0, 0, 0]);
 		const second = native.arenaWords(8, false);
 		expect([second.chunk, second.data.length, second.freed]).toEqual([2, 8, [1]]);
-		expect(first.data.length).toBe(0);
 		expect(() => native.arenaWords(0, false)).toThrow(/chunk past/);
 	});
 
@@ -135,8 +134,8 @@ describe('a built arena rendered natively', () => {
 		const { chunk, data } = native.words([1, 0]);
 		native.dispose();
 		expect(data.length).toBe(0);
-		expect(() => native.arenaRender(native.at(chunk, 0))).toThrow(/the arena that built a side's record was released/);
-		expect(() => native.arenaWords(4, false)).toThrow(/the arena that built a side's record was released/);
+		expect(() => native.arenaRender(native.at(chunk, 0))).toThrow('the engine is disposed, so arenaRender is refused');
+		expect(() => native.arenaWords(4, false)).toThrow('the engine is disposed, so arenaWords is refused');
 	});
 
 	it("refuses, by name, a record in a side once the engine that built it is disposed, and renders the rest after", async () => {

@@ -228,7 +228,6 @@ export function emitBackend(builders: B, input: BackendEmitInput, pin: string, k
 				'@sittir/common/engine',
 				'JsBackendStatusLike',
 				'NativeBackendStatusLike',
-				'NativeEngineInstance',
 				'NativeModuleLike'
 			),
 			values('./hash.js', 'RENDER_MODULE_HASH'),
@@ -259,16 +258,16 @@ export function emitBackend(builders: B, input: BackendEmitInput, pin: string, k
 			),
 			exported(
 				t.interfaceDeclaration({
-					name: 'NativeEngine',
-					extendsTypeClause: t.extendsTypeClause('NativeEngineInstance'),
+					name: 'NativeModule',
+					extendsTypeClause: t.extendsTypeClause(t.genericType({ type: 'NativeModuleLike', typeArguments: t.typeArguments(kinds.UnknownKeyword) })),
 					body: t.interfaceBody.curly({
 						members: [
-							member('renderModuleHash', 'string'),
-							member('nativeRenderNodeAbi', 'number'),
+							t.methodSignaturePlain({ name: 'renderModuleHash', parameters: t.formalParameters(), returnType: t.typeAnnotation(kinds.StringKeyword) }),
+							t.methodSignaturePlain({ name: 'nativeRenderNodeAbi', parameters: t.formalParameters(), returnType: t.typeAnnotation(kinds.NumberKeyword) }),
 							t.methodSignaturePlain({
 								name: 'findAndRead',
 								parameters: t.formalParameters(
-									t.formalParametersElements(param('source', 'string'), param('pattern', 'string'))
+									t.formalParametersElements(param('engine', kinds.ObjectKeyword), param('source', 'string'), param('pattern', 'string'))
 								),
 								returnType: t.typeAnnotation(kinds.StringKeyword)
 							})
@@ -278,49 +277,11 @@ export function emitBackend(builders: B, input: BackendEmitInput, pin: string, k
 			).$trivia.leading(
 				doc(
 					`Structural shape of the grammar-local \`sittir-${grammar}\` native module: its`,
-					'`SittirEngine` class and its functions. Declared locally',
+					'functions. Declared locally',
 					'(not imported) so the package type-checks even when the native package is',
 					'not installed.'
 				),
 				'\n'
-			),
-			exported(
-				t.interfaceDeclaration({
-					name: 'NativeModule',
-					extendsTypeClause: t.extendsTypeClause(
-						t.genericType({ type: 'NativeModuleLike', typeArguments: t.typeArguments(kinds.UnknownKeyword, 'NativeEngine') })
-					),
-					body: t.interfaceBody.curly({
-						members: [
-							t.propertySignature({
-								name: 'SittirEngine',
-								type: t.typeAnnotation(
-									t.constructorType({
-										parameters: t.formalParameters(
-											t.formalParametersElements(
-												t.optionalParameter({
-													name: 'options',
-													type: t.typeAnnotation(
-														t.objectType.curly({
-															members: [
-																t.propertySignature({
-																	optional: true,
-																	name: 'options',
-																	type: t.typeAnnotation(kinds.ObjectKeyword)
-																})
-															]
-														})
-													)
-												})
-											)
-										),
-										type: 'NativeEngine'
-									})
-								)
-							})
-						]
-					})
-				})
 			),
 			variable('let', 'cached', nil, union(['BackendStatus', t.literalType(t.null)])).$trivia.leading(
 				doc(
@@ -526,13 +487,8 @@ export function emitBackend(builders: B, input: BackendEmitInput, pin: string, k
 				}),
 				caught(
 					[
-						variable(
-							'const',
-							'engine',
-							t.newExpression({ callee: dot(id('loaded'), 'SittirEngine'), arguments: t.arguments() })
-						),
-						set('nativeHash', dot(id('engine'), 'renderModuleHash')),
-						set('nativeRenderNodeAbi', dot(id('engine'), 'nativeRenderNodeAbi')),
+						set('nativeHash', call(dot(id('loaded'), 'renderModuleHash'))),
+						set('nativeRenderNodeAbi', call(dot(id('loaded'), 'nativeRenderNodeAbi'))),
 						set(
 							'hashMatch',
 							binary(
@@ -645,6 +601,7 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: Pi
 		dot,
 		call,
 		str,
+		doc,
 		num,
 		typeRef,
 		header,
@@ -758,7 +715,7 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: Pi
 						record(
 							member('map', map.name),
 							member('kinds', 'PortableKinds'),
-							member('is', 'PortableIs'),
+							member('is', typeRef('PortableSurfaceGuards', 'PortableIs', 'PortableIds', 'PortableTexts', 'PortableStructurePaths', nodeType, 'TSKindId')),
 							member('build', typeQuery('portableBuild'))
 						)
 					)
@@ -783,12 +740,15 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: Pi
 		pair('records', lambda([], call(t.import, str('./factories/records.js')))),
 		pair('draftBuilders', lambda([], call(t.import, str('./factories/draft.js')))),
 		pair('setters', lambda([], call(t.import, str('./factories/setters.js')))),
+			pair('counts', lambda([], call(t.import, str('./factories/counts.js')))),
 		pair('resolveSlot', lambda([], loaded('./factories/coerce.js', dot(id('m'), 'resolveSlot')))),
 		pair('trivia', trivia),
 		pair('rootKinds', freeze(t.array(...input.rootKinds.map(num)))),
 		'querySlots',
 		'querySlotPaths',
 		'querySlotKinds',
+		'visitStored',
+		'visitPlaces',
 		'nativeSlots',
 		'structure',
 		pair('membership', freeze(t.object('isMember', 'membersOf'))),
@@ -825,13 +785,14 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: Pi
 			)
 		),
 		pair('view', id('viewNode')),
-		...bound.flatMap(({ build, project }) => [
+		...bound.flatMap(({ build, project, structures }) => [
 			pair(
 				'portableModules',
 				freeze(
 					t.object(
 						pair('build', lambda([], loaded(build, dot(id('m'), 'portableBuild')))),
-						pair('project', lambda([], loaded(project, dot(id('m'), 'project'))))
+						pair('project', lambda([], loaded(project, dot(id('m'), 'project')))),
+						pair('structures', lambda([], loaded(structures, dot(id('m'), 'portableStructures'))))
 					)
 				)
 			),
@@ -842,21 +803,21 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: Pi
 	);
 	const root = t.program({
 		statements: [
-			types('@sittir/types', 'IndentOption', 'KindTypes', 'LanguageAPI', 'LanguageHooks').$trivia.leading(header()),
+			types('@sittir/types', 'IndentOption', 'KindTypes', 'LanguageAPI', 'LanguageHooks', ...bound.map(() => 'PortableSurfaceGuards')).$trivia.leading(header()),
 			types('@sittir/common/utils', 'TreeHandle'),
 			imported('@sittir/common/engine', specifier('nativeLanguageEngine'), typeSpecifier('ParsedRoot')),
 			...modeImports,
 			imported('./is.js', specifier('isMember'), specifier('membersOf'), typeSpecifier('is')),
 			...bound.flatMap(({ surface, query, build, map }) => [
 				values(query, 'queryPaths', 'queryModifiers', 'querySlotModifiers'),
-				types(surface, 'PortableIs', 'PortableKinds'),
+				types(surface, 'PortableIds', 'PortableIs', 'PortableKinds', 'PortableStructurePaths', 'PortableTexts'),
 				types(build, 'portableBuild'),
 				types(map.module, map.name)
 			]),
 			types('./kinds.js', 'TSKindId'),
 			types('./types.js', 'FixedTextKindId', 'TypeKeyOf', 'NamespaceMap', nodeType, typeMap),
 			types('./options.js', 'IndentChar', 'Options'),
-			values('./utils.js', 'querySlots', 'querySlotPaths', 'querySlotKinds', 'structure', 'triviaFacts'),
+			values('./utils.js', 'querySlots', 'querySlotPaths', 'querySlotKinds', 'visitStored', 'visitPlaces', 'structure', 'triviaFacts'),
 			...factoryImports,
 			values('./factories/objects.js', 'viewNode'),
 			values('./hash.js', 'RENDER_MODULE_HASH'),
@@ -884,7 +845,13 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: Pi
 						})
 					]
 				})
-			})
+			}).$trivia.leading(
+				doc(
+					'The hooks `createEngine` loads this language by. A builder taken from `namespaces` directly runs outside an engine,',
+					'so nothing it is given is checked at run time.'
+				),
+				'\n'
+			)
 		]
 	});
 	return { root, diagnostics: [] };

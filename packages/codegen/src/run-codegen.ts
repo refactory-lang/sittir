@@ -25,7 +25,7 @@ import { renderModuleSrcDir } from './emitters/render-module-paths.ts';
 import { manifestPath, recordNativeBuild, recordedGeneration, sourceFingerprint, writeManifestForGrammar, type SourceFingerprint } from './scripts/generated-manifest.ts';
 import { REPO_ROOT, PORTABLE_FITS_TEST, PORTABLE_SURFACE_FILE, grammarPackage, moduleSpecifier, isGrammar, nativeCrateDir, parserNameOf, sittirDirOf, type GrammarPackage } from './grammars.ts';
 import { OPTION_SLOTS_FILE } from './emitters/option-slots.ts';
-import { GRAMMAR_ENTRY, NODE_MODEL_FILE, PORTABLE_BUILD_FILE, PORTABLE_IS_FILE, PORTABLE_MAP_FILE, PORTABLE_PATHS_FILE, PORTABLE_PROJECT_FILE, PORTABLE_QUERY_FILE, PORTABLE_READ_TABLE_FILE, PORTABLE_TABLE_FILE, PORTABLE_NODE_MODEL_FILE, REFUSED_WORDS_FILE, nativeCrateRelDir } from '@sittir/model/grammars';
+import { GRAMMAR_ENTRY, NODE_MODEL_FILE, PORTABLE_BUILD_FILE, PORTABLE_IS_FILE, PORTABLE_MAP_FILE, PORTABLE_PATHS_FILE, PORTABLE_PROJECT_FILE, PORTABLE_QUERY_FILE, PORTABLE_STRUCTURES_FILE, PORTABLE_READ_TABLE_FILE, PORTABLE_TABLE_FILE, PORTABLE_NODE_MODEL_FILE, REFUSED_WORDS_FILE, nativeCrateRelDir } from '@sittir/model/grammars';
 import { conflictResolutionsPath } from './transpile/conflict-resolutions-file.ts';
 import { nativeCrateFiles } from './emitters/native-crate.ts';
 import type { NodeMap } from './compiler/types.ts';
@@ -325,6 +325,7 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 	await writeFile(join(factoriesDir, 'data.ts'), result.factoriesData);
 	await writeFile(join(factoriesDir, 'draft.ts'), result.factoriesDrafts);
 	await writeFile(join(factoriesDir, 'coerce.ts'), result.from);
+	await writeFile(join(factoriesDir, 'counts.ts'), result.factoriesCounts);
 	for (const [path, text] of Object.entries(result.builderNamespaceFiles)) await writeFile(join(outDir, path), text);
 	await writeFile(join(outDir, 'wrap.ts'), result.wrap);
 	await writeFile(join(outDir, 'utils.ts'), result.utils);
@@ -380,7 +381,7 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 		);
 	}
 
-	for (const file of [PORTABLE_PATHS_FILE, PORTABLE_IS_FILE, PORTABLE_QUERY_FILE, PORTABLE_PROJECT_FILE]) rmSync(join(outDir, file), { force: true });
+	for (const file of [PORTABLE_PATHS_FILE, PORTABLE_IS_FILE, PORTABLE_STRUCTURES_FILE, PORTABLE_QUERY_FILE, PORTABLE_PROJECT_FILE]) rmSync(join(outDir, file), { force: true });
 	await writeFile(join(sittirDir, NODE_MODEL_FILE), result.nodeModel);
 	if (result.enrichedShape === undefined) rmSync(join(sittirDir, ENRICHED_SHAPE_FILE), { force: true });
 	else await writeFile(join(sittirDir, ENRICHED_SHAPE_FILE), result.enrichedShape);
@@ -406,6 +407,7 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 		const written = {
 			[PORTABLE_PATHS_FILE]: await emitGenerated(grammar, { module: 'src/portable/paths.ts', input: inputs.paths }),
 			[PORTABLE_IS_FILE]: await emitGenerated(grammar, { module: 'src/portable/is.ts', input: inputs.is }),
+			[PORTABLE_STRUCTURES_FILE]: await emitGenerated(grammar, { module: 'src/portable/structures.ts', input: inputs.structures }),
 			[PORTABLE_QUERY_FILE]: await emitGenerated(grammar, { module: 'src/portable/query.ts', input: inputs.query }),
 			[PORTABLE_PROJECT_FILE]: await emitGenerated(grammar, { module: 'src/portable/project.ts', input: inputs.project })
 		};

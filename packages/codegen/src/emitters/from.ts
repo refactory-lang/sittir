@@ -24,12 +24,12 @@ type SlottedForFrom = BranchLikeForFrom | AssembledList | AssembledAlias<Assembl
 const isListForFrom = (node: SlottedForFrom): node is AssembledList | AssembledAlias<AssembledList> => storageNodeOf(node) instanceof AssembledList;
 
 import { wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
-import { emptyOverloads, declaredOverload, functionText, signatureInput, type Parameter, refuseUndeclared, refusingParam, seatFunction, type FunctionDeclaration, type Signature, isRequired, isMultiple, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, canonicalSeparatedListField, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, type LeadingOptions, coercerShadow, shadowedWordsAt, typeText, LIST_ROW_TYPES } from './shared.ts';
+import { arityOf, type BuilderStamp, emptyOverloads, declaredOverload, functionText, signatureInput, type Parameter, refuseUndeclared, refusingParam, seatFunction, type FunctionDeclaration, type Signature, isRequired, isMultiple, needsNonEmptyHoist, fromEmitsChildrenCoercer, emptyDefaultOf, canonicalSeparatedListField, resolvesLooseInput, looseElementType, forwardedOptionsTarget, leadingOptionsOf, type LeadingOptions, coercerShadow, shadowedWordsAt, typeText, LIST_ROW_TYPES } from './shared.ts';
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { fromBareInput, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 import { registeredSlots } from '../compiler/model/shared.ts';
 import { classifyFactoryShape, resolveSingleFieldFactorySlot, bareTextSlot, classifyFromEmission } from '../compiler/model/shared.ts';
-import { admitStatement, heldArgumentsType, heldNodeCast, childElementType, foldBuiltType, listHasOptions, separatedListSurface, spellingTypeOf, listOptionKeys, spellingKeysOf, storedSlotType } from './factories.ts';
+import { admitStatement, heldArgumentsType, heldNodeCast, childElementType, foldBuiltType, foldItemsBuiltType, separatedListSurface, spellingTypeOf, listOptionKeys, spellingKeysOf, storedSlotType } from './factories.ts';
 import { hoistedListKind, holdsOwnKind, nestsInArray } from '../compiler/model/held-lists.ts';
 import { listSpreadTarget } from '../compiler/model/factories.ts';
 import { defaultFormOf, pinnedPropertiesOf } from '../compiler/model/refine-forms.ts';
@@ -95,7 +95,7 @@ const ARGS_HELPER = [
 ].join('\n');
 
 const TYPES_IMPORT_ALWAYS = 'AnyUntypedNode';
-const TYPES_IMPORT_OPTIONAL = ['Admit', 'BareArray', 'BareNodesAt', 'LooseValue', ...LIST_ROW_TYPES, 'RefusedWordsAt', 'ShadowedTextsAt', 'NonEmptyArray', 'NumberBeside', 'NumericInput', 'PlainBuilders', 'RefuseUndeclared', 'RefusingInput', 'WidenSlots', 'SiblingLeadRefusal', 'CoercedSpelling', 'WithSpelling', 'SupertypeSurface', 'FoldItems', 'FoldGiven', 'FoldBuilt'] as const;
+const TYPES_IMPORT_OPTIONAL = ['Admit', 'BareArray', 'BareNodesAt', 'LooseValue', ...LIST_ROW_TYPES, 'RefusedWordsAt', 'ShadowedTextsAt', 'NonEmptyArray', 'NumberBeside', 'NumericInput', 'PlainBuilders', 'RefuseUndeclared', 'RefusingArgument', 'RefusingInput', 'WidenSlots', 'SiblingLeadRefusal', 'CoercedSpelling', 'WithSpelling', 'SupertypeSurface', 'FoldItems', 'FoldGiven', 'FoldBuilt'] as const;
 
 export function importsOf(source: string, typeOnly: boolean, names: readonly [string, ...string[]]): ModuleImport {
 	const [first, ...rest] = names;
@@ -148,23 +148,35 @@ function functionItem(writer: string, { name, overloads, implementation, body }:
 	return { kind: 'function', name, writer, overloads: overloads.map(signatureInput), implementation: signatureInput(implementation), body };
 }
 
+type CoercerCtx = InnerSideCtx & { readonly kindEntries: readonly KindEnumEntry[]; readonly counted: Map<string, BuilderStamp> };
+
+function countingCoercer(ctx: CoercerCtx, declaration: FunctionDeclaration, kind: string): FunctionDeclaration {
+	const takes = arityOf([declaration.implementation]);
+	if (takes !== undefined) countCoercer(ctx, declaration.name, kind, takes);
+	return declaration;
+}
+
+function countCoercer(ctx: CoercerCtx, name: string, kind: string, takes: number): void {
+	ctx.counted.set(name, { builds: kindDiscriminantExpr(kind, ctx.nodeMap, ctx.kindEntries), takes });
+}
+
 export namespace from {
 	export function leaf(
 		output: CoercerBlock[],
 		node: AssembledNode,
-		ctx: InnerSideCtx,
+		ctx: CoercerCtx,
 		kindEntries: readonly KindEnumEntry[]
 	): void {
 		if (!node.rawFactoryName || !node.fromFunctionName) return;
 		const form = leafFromForm(node);
 		if (form === 'string') output.push(emitStringLikeFrom(node, numericLeafShape(node.kind, node), ctx, kindEntries));
-		else if (form === 'keyword') output.push(emitKeywordFrom(node));
+		else if (form === 'keyword') output.push(emitKeywordFrom(node, ctx));
 	}
 
 	export function branch(
 		output: CoercerBlock[],
 		node: BranchLikeForFrom,
-		ctx: InnerSideCtx,
+		ctx: CoercerCtx,
 		functions: SlotFunctions,
 		kindEntries: readonly KindEnumEntry[]
 	): void {
@@ -174,7 +186,7 @@ export namespace from {
 	export function separatedList(
 		output: CoercerBlock[],
 		node: AssembledList | AssembledAlias<AssembledList>,
-		ctx: InnerSideCtx,
+		ctx: CoercerCtx,
 		functions: SlotFunctions,
 		kindEntries: readonly KindEnumEntry[]
 	): void {
@@ -296,7 +308,7 @@ function givenWhereOnlyTheListStands(value: string, listed: ReturnType<typeof ho
 
 function emitBranchFrom(
 	node: FormChildForFrom | AssembledAlias<FormChildForFrom>,
-	ctx: InnerSideCtx,
+	ctx: CoercerCtx,
 	functions: SlotFunctions,
 	kindEntries: readonly KindEnumEntry[]
 ): CoercerBlock[] {
@@ -411,7 +423,7 @@ function emitBranchFrom(
 			: [{ typeParams: [inputGeneric], params: inputParams(refused(refusal, numericRefusal), optionsParams), returnType: foldBuilt === undefined ? widest : verbatimType(foldBuilt) }];
 	const config = foldBuilt === undefined && spelledType === undefined && refusal === undefined && numericRefusal === undefined && optionsParams.length === 0 ? refusingParam('input', looseType(node.typeName), { optional: opt === '?', loose, ...(shadowed === undefined ? {} : { words: shadowed }) }) : undefined;
 	const declareWith = (leading: readonly Signature[], implementation: Signature, body: readonly string[]): CoercerBlock => {
-		const declaration = { name: fn, overloads: [...leading, ...publicOverloads], implementation, body };
+		const declaration = countingCoercer(ctx, { name: fn, overloads: [...leading, ...publicOverloads], implementation, body }, node.kind);
 		return foldBuilt === undefined
 			? functionItem('branch', declaration)
 			: functionText({ ...declaration, implementation: { ...implementation, returnType: qualifiedIdentifier(`T.${typeName}`, 'Bound') } });
@@ -419,7 +431,7 @@ function emitBranchFrom(
 	let declare = (body: readonly string[]): CoercerBlock =>
 		config === undefined
 			? declareWith(emptyOverloads(ctx, node.kind), signature, body)
-			: functionItem('branch', seatFunction(ctx, node.kind, fn, [config], { params: [{ label: 'input', optional: opt === '?', type: looseType(node.typeName) }], returnType: widest, body }));
+			: functionItem('branch', countingCoercer(ctx, seatFunction(ctx, node.kind, fn, [config], { params: [{ label: 'input', optional: opt === '?', type: looseType(node.typeName) }], returnType: widest, body }), node.kind));
 	if (spreadTarget !== null) {
 		if (spelledType !== undefined || refusal !== undefined) {
 			throw emitShapeFailure({
@@ -438,8 +450,7 @@ function emitBranchFrom(
 			`  if (args.length > 1${oneItem}) return ${factory}(${spreadNode.fromFunctionName!}(...(args as Parameters<typeof ${spreadNode.fromFunctionName!}>))${heldNodeCast(nodeStorage.soleSlot!, spreadNode, nodeMap, kindEntries)})${asBound};`,
 			`  const input = args[0] as ${inputType}${inputOptional ? ' | undefined' : ''};`
 		];
-		const spreadStorage = storageNodeOf(spreadNode);
-		const spreadBuilt = foldBuiltType(node, { shape: 'items', param: 'A', options: spreadStorage instanceof AssembledList && listHasOptions(spreadStorage), keyed: true }, nodeMap, kindEntries);
+		const spreadBuilt = foldItemsBuiltType(node, spreadNode, true, nodeMap, kindEntries);
 		const spreadReturn = spreadBuilt === undefined ? widest : verbatimType(spreadBuilt);
 		const spreadParams: readonly Parameter[] = [{ label: 'args', rest: true, type: arrayType(predefinedType('unknown')) }];
 		declare =
@@ -665,7 +676,7 @@ function emitRestParamFromResolver(
 	tName: string,
 	kind: string,
 	kindEntries: readonly KindEnumEntry[],
-	ctx: InnerSideCtx,
+	ctx: CoercerCtx,
 	listKey: string,
 	itemSlot: AssembledNonterminal | undefined,
 	ownConfigOnly: boolean,
@@ -686,7 +697,7 @@ function emitRestParamFromResolver(
 	const foldBuilt =
 		node === undefined || canonical === undefined
 			? undefined
-			: foldBuiltType(node, { shape: 'items', param: 'A', options: leadingOptions !== undefined, keyed: true }, nodeMap, kindEntries);
+			: foldItemsBuiltType(node, node, true, nodeMap, kindEntries);
 	const bound = qualifiedIdentifier(tName, 'Bound');
 	const returnType = foldBuilt === undefined ? factoryReturnTypeExpr(factory) : printTypeExpression(bound);
 	const built = foldBuilt === undefined ? buildCallExpr('_elems') : `${buildCallExpr('_elems')} as unknown as ${returnType}`;
@@ -734,7 +745,7 @@ function emitRepeatedChildrenFrom(
 	slot: AssembledNonterminal,
 	kind: string,
 	kindEntries: readonly KindEnumEntry[],
-	ctx: InnerSideCtx,
+	ctx: CoercerCtx,
 	functions: SlotFunctions,
 	leadingOptions?: LeadingOptions
 ): CoercerBlock {
@@ -765,7 +776,7 @@ function emitSingularChildrenFrom(
 	functions: SlotFunctions,
 	kind: string,
 	kindEntries: readonly KindEnumEntry[],
-	ctx: InnerSideCtx,
+	ctx: CoercerCtx,
 	inputWiden?: string
 ): CoercerBlock {
 	const { nodeMap } = ctx;
@@ -787,21 +798,21 @@ function emitSingularChildrenFrom(
 	], { slot, kindEntries });
 }
 
-function optionalConfigCoercer(ctx: InnerSideCtx, kind: string, fn: string, input: string, returnType: TypeExpression, body: readonly string[], slot?: { readonly slot: AssembledNonterminal; readonly kindEntries: readonly KindEnumEntry[] }): CoercerBlock {
+function optionalConfigCoercer(ctx: CoercerCtx, kind: string, fn: string, input: string, returnType: TypeExpression, body: readonly string[], slot?: { readonly slot: AssembledNonterminal; readonly kindEntries: readonly KindEnumEntry[] }): CoercerBlock {
 	const { nodeMap } = ctx;
 	const node = nodeMap.nodes.get(kind);
 	const words = node === undefined ? undefined : shadowedWordsAt(node, slot?.slot, nodeMap, slot?.kindEntries ?? [], false);
-	return functionItem('optional config', seatFunction(ctx, kind, fn, [refusingParam('input', input, { optional: true, loose: looseRefusal(nodeMap), ...(words === undefined ? {} : { words }) })], {
+	return functionItem('optional config', countingCoercer(ctx, seatFunction(ctx, kind, fn, [refusingParam('input', input, { optional: true, loose: looseRefusal(nodeMap), ...(words === undefined ? {} : { words }) })], {
 		params: [{ label: 'input', optional: true, type: input }],
 		returnType,
 		body
-	}));
+	}), kind));
 }
 
 function emitChildrenFrom(
 	node: ChildrenFromNode,
 	kindEntries: readonly KindEnumEntry[],
-	ctx: InnerSideCtx,
+	ctx: CoercerCtx,
 	functions: SlotFunctions
 ): CoercerBlock {
 	const { nodeMap } = ctx;
@@ -856,7 +867,7 @@ function emitChildrenFrom(
 function emitSeparatedListFrom(
 	node: AssembledList | AssembledAlias<AssembledList>,
 	kindEntries: readonly KindEnumEntry[],
-	ctx: InnerSideCtx,
+	ctx: CoercerCtx,
 	functions: SlotFunctions
 ): CoercerBlock[] {
 	const { nodeMap } = ctx;
@@ -907,23 +918,24 @@ export function keywordLeafArity(node: AssembledNode): number | undefined {
 	return leafFromForm(node) === 'keyword' ? 1 : undefined;
 }
 
-function emitStringLikeFrom(node: LeafFromNode, shape: NumberShape | undefined, ctx: InnerSideCtx, kindEntries: readonly KindEnumEntry[]): FunctionItem {
+function emitStringLikeFrom(node: LeafFromNode, shape: NumberShape | undefined, ctx: CoercerCtx, kindEntries: readonly KindEnumEntry[]): FunctionItem {
 	const { nodeMap } = ctx;
 	const factory = `F.${node.rawFactoryName!}`;
 	const returnType = factoryReturnTypeExpr(factory);
 	const input = looseType(node.typeName);
-	return functionItem('leaf text', seatFunction(ctx, node.kind, node.fromFunctionName!, [refusingParam('input', input, { loose: looseRefusal(nodeMap) })], {
+	return functionItem('leaf text', countingCoercer(ctx, seatFunction(ctx, node.kind, node.fromFunctionName!, [refusingParam('input', input, { loose: looseRefusal(nodeMap) })], {
 		params: [{ label: 'input', type: input }],
 		returnType: factoryReturnType(factory),
 		body: [
 			`  if (typeof input !== 'string'${shape === undefined ? '' : ` && !${numberInputTest('input')}`}) ${returnOwnNode(node, returnType, kindEntries, nodeMap)}`,
 			`  return ${factory}(input as Parameters<typeof ${factory}>[0]);`
 		]
-	}));
+	}), node.kind));
 }
 
-function emitKeywordFrom(node: LeafFromNode): FunctionItem {
+function emitKeywordFrom(node: LeafFromNode, ctx: CoercerCtx): FunctionItem {
 	const factory = `F.${node.rawFactoryName!}`;
+	countCoercer(ctx, node.fromFunctionName!, node.kind, 1);
 	return {
 		kind: 'function',
 		name: node.fromFunctionName!,
@@ -1082,15 +1094,15 @@ export interface CoerceEmitDraft {
 }
 
 export class FromEmitter implements CodegenEmitter<CoerceEmitDraft> {
-	readonly #ctx: EmitFromConfig;
+	readonly #ctx: EmitFromConfig & CoercerCtx;
 	readonly #kindEntries: readonly KindEnumEntry[];
 	readonly #functions: SlotFunctions;
 	readonly #output: CoercerBlock[] = [];
 	readonly #slotted: SlottedForFrom[] = [];
 
 	constructor(config: EmitFromConfig) {
-		this.#ctx = config;
 		this.#kindEntries = collectKindEntries(config.nodeMap, config.generatedIdTables);
+		this.#ctx = { ...config, kindEntries: this.#kindEntries, counted: new Map() };
 		this.#functions = new SlotFunctions(config, this.#kindEntries);
 	}
 
@@ -1130,6 +1142,10 @@ export class FromEmitter implements CodegenEmitter<CoerceEmitDraft> {
 		if (nodeStorage instanceof AssembledPattern || nodeStorage instanceof AssembledEnum || isBuilderTextLeaf(node)) {
 			this.emitLeaf(node as Parameters<FromEmitter['emitLeaf']>[0]);
 		}
+	}
+
+	get counted(): ReadonlyMap<string, BuilderStamp> {
+		return this.#ctx.counted;
 	}
 
 	finalize(): CoerceEmitDraft {

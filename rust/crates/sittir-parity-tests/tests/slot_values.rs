@@ -2,7 +2,8 @@
 //! (`query::slot_values`, the hits `slot_hits` visits): for every slot of
 //! every record on every fixture of the eight grammars, in arena storage and
 //! in object storage, the same values in the same order, each a node of the
-//! same kind or a text with no node, spelling the same bytes, and a slot is
+//! same kind, a text with no node, spelling the same bytes, or a hole of a
+//! list, and a slot is
 //! available to both or to neither, a slot number past a kind's slots to
 //! neither. A node's bytes are those its span holds in the source, a unit's
 //! its kind's text, whether or not the source spells it. A flag's and a
@@ -19,7 +20,8 @@ use sittir_parity_tests::{edge_and_malformed_sources, fixture_sources, parsed, s
 use std::collections::{BTreeMap, BTreeSet};
 
 /// One value: the kind of the node that spells it, none for a text, and its
-/// bytes, none for a unit whose kind has no text.
+/// bytes, none for a unit whose kind has no text; neither for a hole of a
+/// list.
 type Value = (Option<KindId>, Option<Vec<u8>>);
 
 /// `answer` of the context a query of `backing` reads its nodes with.
@@ -59,6 +61,7 @@ fn decoded<G: RecordGrammar, N: RecordCells, B: Backing<G>>(arena: &dyn ArenaRea
         hits.into_iter()
             .map(|hit| match hit {
                 SlotHit::Text(text) => (None, Some(text.to_vec())),
+                SlotHit::Hole => (None, None),
                 SlotHit::Node(node) => {
                     let bytes = match node.site {
                         NodeSite::Record(record) => sittir_core::arena::record_bytes(arena, record).and_then(|bytes| bytes.text(arena)).ok().map(<[u8]>::to_vec),
@@ -112,7 +115,7 @@ fn queried<G: EngineGrammar, B: Backing<G>>(backing: &B, nodes: &mut dyn Nodes<'
     let (mut values, mut spelling) = (Vec::new(), Vec::new());
     let holds = with_query(backing, |query| {
         slot_values(nodes, at, query, slots, &mut |node, text| {
-            values.push((node.map(|(_, kind)| kind), Some(text.to_vec())));
+            values.push((node.map(|(_, kind)| kind), text.map(<[u8]>::to_vec)));
             spelling.push(node.map(|(index, _)| index));
         })
     });
@@ -146,9 +149,9 @@ struct SlotRead {
 fn each_record<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, options: fn() -> ResolvedOptions, source: &str, mut each: impl FnMut(KindId, RecordShape, bool, Vec<SlotRead>)) {
     let mut engine = Engine::new(grammar, options()).expect("an engine");
     let Some((read, root)) = engine.parse_records::<N>(source).ok().as_ref().and_then(sittir_parity_tests::rooted) else { return };
-    let built = engine.written().built();
-    let arena: &dyn ArenaRead = &*built;
-    let over = sittir_parity_tests::records_of(&engine, &built, read, root).expect("a tree over the records");
+    let built = engine.built();
+    let arena: &dyn ArenaRead = built;
+    let over = sittir_parity_tests::records_of(&engine, built, read, root).expect("a tree over the records");
     let tree = parsed(grammar, options(), source);
     let in_tree = tree_nodes(&tree, &over);
     let ctx = over.read_ctx();
@@ -186,7 +189,7 @@ fn each_record<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G
 fn shown<G: EngineGrammar>(values: Option<&[Value]>) -> String {
     values.map_or_else(
         || "unavailable".to_owned(),
-        |values| format!("[{}]", values.iter().map(|(kind, bytes)| format!("{} {:?}", kind.map_or("text", G::kind_name), bytes.as_deref().map(String::from_utf8_lossy))).collect::<Vec<_>>().join(", ")),
+        |values| format!("[{}]", values.iter().map(|(kind, bytes)| format!("{} {:?}", kind.map_or(if bytes.is_some() { "text" } else { "hole" }, G::kind_name), bytes.as_deref().map(String::from_utf8_lossy))).collect::<Vec<_>>().join(", ")),
     )
 }
 
@@ -429,8 +432,8 @@ fn a_word_the_parser_adds_has_its_kind_s_text() {
 fn a_visit_that_stops_ends_the_walk() {
     let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
     let root = engine.parse_records::<sittir_rust::render::AnyNode>("fn f() {}\nfn g() {}\n").expect("a read").root.expect("a root");
-    let built = engine.written().built();
-    let arena: &dyn ArenaRead = &*built;
+    let built = engine.built();
+    let arena: &dyn ArenaRead = built;
     assert_eq!(arena.header_kind(root), Ok(sittir_rust::render::kind_ids::SOURCE_FILE));
     let statements = SlotId(1);
     let mut visits = 0;

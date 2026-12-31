@@ -29,6 +29,7 @@ import {
 	rebuilt,
 	applySetter,
 	fillsSlot,
+	refuseSetting,
 	describeValue,
 	restItems,
 	blankArmStored,
@@ -147,10 +148,10 @@ import {
 	place69,
 	place70,
 	place72,
-	place75,
 	place76,
 	place77,
 	place78,
+	place79,
 	place8,
 	placeDelimTokenTree,
 	placeEach,
@@ -264,8 +265,6 @@ function buildExpressionStatement$patch(
 	value: Admit<
 		| T.ExpressionStatementTerminated
 		| T.UnsafeBlock
-		| T.AsyncBlock
-		| T.GenBlock
 		| T.TryBlock
 		| T.Block
 		| T.IfExpression
@@ -294,8 +293,6 @@ function withExpressionStatement(node: object, setter: string, args: readonly un
 					value: Admit<
 						| T.ExpressionStatementTerminated
 						| T.UnsafeBlock
-						| T.AsyncBlock
-						| T.GenBlock
 						| T.TryBlock
 						| T.Block
 						| T.IfExpression
@@ -381,7 +378,7 @@ function withMacroRule(node: object, setter: string, args: readonly unknown[]): 
 							nests: true,
 							optional: false,
 							make: (...items: never[]) =>
-								(buildParenTokenTreeMacro as unknown as (...items: never[]) => never)(...placeEach(items, place78)),
+								(buildParenTokenTreeMacro as unknown as (...items: never[]) => never)(...placeEach(items, place79)),
 							arrays: true
 						},
 						(value: Admit<T.TokenTreePattern>) =>
@@ -402,7 +399,7 @@ function withMacroRule(node: object, setter: string, args: readonly unknown[]): 
 							nests: true,
 							optional: false,
 							make: (...items: never[]) =>
-								(buildParenTokenTreeMacro as unknown as (...items: never[]) => never)(...placeEach(items, place78)),
+								(buildParenTokenTreeMacro as unknown as (...items: never[]) => never)(...placeEach(items, place79)),
 							arrays: true
 						},
 						(value: Admit<T.TokenTree>) =>
@@ -1381,7 +1378,7 @@ function withUnionItem(node: object, setter: string, args: readonly unknown[]): 
 									element: {
 										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place75 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place76 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -1689,7 +1686,7 @@ function withEnumItem(node: object, setter: string, args: readonly unknown[]): u
 									element: {
 										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place75 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place76 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -2973,7 +2970,7 @@ function withTypeItem(node: object, setter: string, args: readonly unknown[]): u
 									element: {
 										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place75 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place76 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -3401,7 +3398,7 @@ function withFunctionItem(node: object, setter: string, args: readonly unknown[]
 									element: {
 										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place75 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place76 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -3868,7 +3865,7 @@ function withFunctionSignatureItem(node: object, setter: string, args: readonly 
 									element: {
 										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place75 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place76 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -4222,7 +4219,7 @@ function withImplItem(node: object, setter: string, args: readonly unknown[]): u
 									element: {
 										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place75 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place76 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -4565,7 +4562,7 @@ function withTraitItem(node: object, setter: string, args: readonly unknown[]): 
 									element: {
 										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place75 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place76 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -4841,7 +4838,7 @@ function withAssociatedType(node: object, setter: string, args: readonly unknown
 									element: {
 										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place75 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place76 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -5072,7 +5069,7 @@ function withHigherRankedTraitBound(node: object, setter: string, args: readonly
 									element: {
 										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place75 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place76 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -5173,7 +5170,7 @@ function withTypeParameters(node: object, setter: string, args: readonly unknown
 									element: {
 										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place75 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place76 }
 									}
 								},
 								(value: Admit<NonNullable<T.TypeParametersElements>>) => _buildTypeParameters$patch(node, value)
@@ -11472,6 +11469,17 @@ function _buildMacroRules$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'MacroRules.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.MacroRules as const,
@@ -11591,6 +11599,17 @@ function _buildEnumVariantListElements$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'EnumVariantListElements.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.EnumVariantListElements as const,
@@ -11725,6 +11744,17 @@ function _buildFieldDeclarationListElements$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'FieldDeclarationListElements.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.FieldDeclarationListElements as const,
@@ -11859,6 +11889,17 @@ function _buildOrderedFieldDeclarationListElements$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'OrderedFieldDeclarationListElements.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.OrderedFieldDeclarationListElements as const,
@@ -11978,6 +12019,17 @@ function _buildWherePredicates$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'WherePredicates.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.WherePredicates as const,
@@ -12102,6 +12154,17 @@ function _buildTypeParametersElements$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'TypeParametersElements.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.TypeParametersElements as const,
@@ -12124,7 +12187,7 @@ function withTypeParametersElements(node: object, setter: string, args: readonly
 							slot: 'items',
 							keys: (key) => key === 'attributeItems' || key === 'content',
 							make: buildAttributedTypeParameter,
-							wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place75 }
+							wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place76 }
 						},
 						(
 							...vs: NonEmptyArray<
@@ -12268,6 +12331,17 @@ function _buildUseClauses$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'UseClauses.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.UseClauses as const,
@@ -12406,6 +12480,17 @@ function _buildParametersElements$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'ParametersElements.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.ParametersElements as const,
@@ -12533,6 +12618,17 @@ function _buildUseBoundsElements$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'UseBoundsElements.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.UseBoundsElements as const,
@@ -12654,6 +12750,17 @@ function _buildTypeArgumentsElements$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'TypeArgumentsElements.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.TypeArgumentsElements as const,
@@ -12784,6 +12891,17 @@ function _buildArgumentsElements$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'ArgumentsElements.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.ArgumentsElements as const,
@@ -12913,6 +13031,17 @@ function _buildFieldInitializerListElements$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'FieldInitializerListElements.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.FieldInitializerListElements as const,
@@ -13023,6 +13152,17 @@ function _buildPatterns$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'Patterns.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(source, TSKindId.Patterns as const, _delimiter, undefined) as unknown as T.Patterns.Bound;
 		}
 	}
@@ -13123,6 +13263,17 @@ function _buildStructPatternElements$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'StructPatternElements.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.StructPatternElements as const,
@@ -13585,8 +13736,8 @@ function _buildClosureParametersElements$set(
 						case 326:
 						case 321:
 						case 322:
-						case 497:
-						case 500:
+						case 498:
+						case 501:
 						case 440:
 						case 441:
 						case 429:
@@ -13614,6 +13765,17 @@ function _buildClosureParametersElements$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'ClosureParametersElements.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.ClosureParametersElements as const,
@@ -13902,6 +14064,17 @@ function _buildArrayExpressionListElements$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'ArrayExpressionListElements.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.ArrayExpressionListElements as const,
@@ -16068,7 +16241,7 @@ function withFunctionTypePointer(node: object, setter: string, args: readonly un
 									element: {
 										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place75 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place76 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -16400,7 +16573,7 @@ function withWherePredicateTypeBound(node: object, setter: string, args: readonl
 									element: {
 										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place75 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place76 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -17165,8 +17338,6 @@ function withMatchArmBlock(node: object, setter: string, args: readonly unknown[
 				(
 					value: Admit<
 						| T.UnsafeBlock
-						| T.AsyncBlock
-						| T.GenBlock
 						| T.TryBlock
 						| T.Block
 						| T.IfExpression
@@ -19401,7 +19572,7 @@ function withStructItemNamed(node: object, setter: string, args: readonly unknow
 									element: {
 										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place75 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place76 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -19714,7 +19885,7 @@ function withStructItemTuple(node: object, setter: string, args: readonly unknow
 									element: {
 										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place75 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place76 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -19991,7 +20162,7 @@ function withStructItemUnit(node: object, setter: string, args: readonly unknown
 									element: {
 										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place75 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place76 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -20140,7 +20311,7 @@ function withAttributedTypeParameter(node: object, setter: string, args: readonl
 			);
 		case 'content':
 			return applySetter(args, (value: Admit<T.TypeParameter | T.LifetimeParameter | T.ConstParameter>) =>
-				rebuilt(node, handle, () => buildAttributedTypeParameter$set(node, 'content', { content: place75(value) }))
+				rebuilt(node, handle, () => buildAttributedTypeParameter$set(node, 'content', { content: place76(value) }))
 			);
 	}
 	throw new Error(`attributed_type_parameter has no $with.${setter}`);
@@ -20688,7 +20859,7 @@ function withParametersElementsReceiver(node: object, setter: string, args: read
 	switch (setter) {
 		case 'receiver':
 			return applySetter(args, (value: Admit<T.AttributedParameterReceiver>) =>
-				rebuilt(node, handle, () => buildParametersElementsReceiver$set(node, 'receiver', { receiver: place76(value) }))
+				rebuilt(node, handle, () => buildParametersElementsReceiver$set(node, 'receiver', { receiver: place77(value) }))
 			);
 		case 'parametersElementsReceiverGroup':
 			return applySetter(args, (...args: unknown[]) =>
@@ -20715,7 +20886,7 @@ function withParametersElementsReceiver(node: object, setter: string, args: read
 						},
 						(value?: Admit<T.ParametersElementsReceiverGroup>) =>
 							buildParametersElementsReceiver$set(node, 'parametersElementsReceiverGroup', {
-								parametersElementsReceiverGroup: place77(value)
+								parametersElementsReceiverGroup: place78(value)
 							})
 					)
 				)
@@ -20734,7 +20905,7 @@ function withParametersElementsReceiver(node: object, setter: string, args: read
 						},
 						args,
 						(value: Admit<T.AttributedParameterReceiver>) =>
-							buildParametersElementsReceiver$set(node, 'receiver', { receiver: place76(value) }),
+							buildParametersElementsReceiver$set(node, 'receiver', { receiver: place77(value) }),
 						() => readGroup_receiver.call(node)
 					)
 				)
@@ -20746,7 +20917,7 @@ function withParametersElementsReceiver(node: object, setter: string, args: read
 						{ slot: 'receiver', key: 'content', field: 'content', make: buildAttributedParameterReceiver },
 						args,
 						(value: Admit<T.AttributedParameterReceiver>) =>
-							buildParametersElementsReceiver$set(node, 'receiver', { receiver: place76(value) }),
+							buildParametersElementsReceiver$set(node, 'receiver', { receiver: place77(value) }),
 						() => readGroup_receiver.call(node)
 					)
 				)
@@ -20862,7 +21033,7 @@ function withParenTokenTreeMacro(node: object, setter: string, args: readonly un
 						| T.TokenRepetitionPattern
 						| T.TokenBindingPattern
 					>[]
-				) => rebuilt(node, handle, () => buildParenTokenTreeMacro$patch(node, ...placeEach(restItems(vs), place78)))
+				) => rebuilt(node, handle, () => buildParenTokenTreeMacro$patch(node, ...placeEach(restItems(vs), place79)))
 			);
 	}
 	throw new Error(`paren_token_tree_macro has no $with.${setter}`);
@@ -20904,7 +21075,7 @@ function withBracketTokenTreeMacro(node: object, setter: string, args: readonly 
 						| T.TokenRepetitionPattern
 						| T.TokenBindingPattern
 					>[]
-				) => rebuilt(node, handle, () => buildBracketTokenTreeMacro$patch(node, ...placeEach(restItems(vs), place78)))
+				) => rebuilt(node, handle, () => buildBracketTokenTreeMacro$patch(node, ...placeEach(restItems(vs), place79)))
 			);
 	}
 	throw new Error(`bracket_token_tree_macro has no $with.${setter}`);
@@ -20946,7 +21117,7 @@ function withBraceTokenTreeMacro(node: object, setter: string, args: readonly un
 						| T.TokenRepetitionPattern
 						| T.TokenBindingPattern
 					>[]
-				) => rebuilt(node, handle, () => buildBraceTokenTreeMacro$patch(node, ...placeEach(restItems(vs), place78)))
+				) => rebuilt(node, handle, () => buildBraceTokenTreeMacro$patch(node, ...placeEach(restItems(vs), place79)))
 			);
 	}
 	throw new Error(`brace_token_tree_macro has no $with.${setter}`);
@@ -21589,7 +21760,7 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 									element: {
 										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place75 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place76 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -22057,7 +22228,7 @@ function withSignatureMethodDeclaration(node: object, setter: string, args: read
 									element: {
 										keys: (key) => key === 'attributeItems' || key === 'content',
 										make: buildAttributedTypeParameter,
-										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place75 }
+										wrapper: { kind: TSKindId.AttributedTypeParameter, content: 'content', place: place76 }
 									},
 									inner: TSKindId.TypeParametersElements
 								},
@@ -22605,42 +22776,524 @@ export function withNode(node: object, setter: string, args: readonly unknown[])
 			return withOrPatternPrefix(node, setter, args);
 		case 446 /* TuplePatternElements */:
 			return withTuplePatternElements(node, setter, args);
-		case 450 /* ArrayExpressionRepeat */:
+		case 451 /* ArrayExpressionRepeat */:
 			return withArrayExpressionRepeat(node, setter, args);
-		case 451 /* ArrayExpressionList */:
+		case 452 /* ArrayExpressionList */:
 			return withArrayExpressionList(node, setter, args);
-		case 452 /* StructItemNamed */:
+		case 453 /* StructItemNamed */:
 			return withStructItemNamed(node, setter, args);
-		case 453 /* StructItemTuple */:
+		case 454 /* StructItemTuple */:
 			return withStructItemTuple(node, setter, args);
-		case 454 /* StructItemUnit */:
+		case 455 /* StructItemUnit */:
 			return withStructItemUnit(node, setter, args);
-		case 455 /* AttributedTypeParameter */:
+		case 456 /* AttributedTypeParameter */:
 			return withAttributedTypeParameter(node, setter, args);
-		case 456 /* TraitInterfaceDeclarationBody */:
+		case 457 /* TraitInterfaceDeclarationBody */:
 			return withTraitInterfaceDeclarationBody(node, setter, args);
-		case 457 /* ExtensionDeclarationBody */:
+		case 458 /* ExtensionDeclarationBody */:
 			return withExtensionDeclarationBody(node, setter, args);
-		case 458 /* ReceiverParameterDeclaration */:
+		case 459 /* ReceiverParameterDeclaration */:
 			return withReceiverParameterDeclaration(node, setter, args);
-		case 459 /* AttributedParameterReceiver */:
+		case 460 /* AttributedParameterReceiver */:
 			return withAttributedParameterReceiver(node, setter, args);
-		case 460 /* ParametersElementsReceiver */:
+		case 461 /* ParametersElementsReceiver */:
 			return withParametersElementsReceiver(node, setter, args);
-		case 461 /* ParametersElementsReceiverGroup */:
+		case 462 /* ParametersElementsReceiverGroup */:
 			return withParametersElementsReceiverGroup(node, setter, args);
-		case 496 /* ClosureParameter */:
+		case 497 /* ClosureParameter */:
 			return withClosureParameter(node, setter, args);
-		case 497 /* ConstPattern */:
+		case 498 /* ConstPattern */:
 			return withConstPattern(node, setter, args);
-		case 500 /* MacroPattern */:
+		case 501 /* MacroPattern */:
 			return withMacroPattern(node, setter, args);
-		case 501 /* MacroType */:
+		case 502 /* MacroType */:
 			return withMacroType(node, setter, args);
-		case 502 /* MethodDeclaration */:
+		case 503 /* MethodDeclaration */:
 			return withMethodDeclaration(node, setter, args);
-		case 504 /* SignatureMethodDeclaration */:
+		case 505 /* SignatureMethodDeclaration */:
 			return withSignatureMethodDeclaration(node, setter, args);
 	}
 	throw new Error(`no builder writes kind ${kind}, so a node of that kind has no $with`);
+}
+
+export function setterTakes(kind: number, setter: string): number | undefined {
+	switch (kind) {
+		case 127 /* Shebang */:
+			return setter === 'content' ? 1 : undefined;
+		case 131 /* Metavariable */:
+			return setter === 'name' ? 1 : undefined;
+		case 143 /* IntegerLiteralDecimal */:
+			return setter === 'content' || setter === 'suffix' ? 1 : undefined;
+		case 144 /* IntegerLiteralHex */:
+			return setter === 'content' || setter === 'suffix' ? 1 : undefined;
+		case 145 /* IntegerLiteralBinary */:
+			return setter === 'content' || setter === 'suffix' ? 1 : undefined;
+		case 146 /* IntegerLiteralOctal */:
+			return setter === 'content' || setter === 'suffix' ? 1 : undefined;
+		case 147 /* CharLiteralPlain */:
+			return setter === 'byte' || setter === 'content' ? 1 : undefined;
+		case 149 /* CharLiteralEscapedSimple */:
+			return setter === 'byte' || setter === 'content' ? 1 : undefined;
+		case 150 /* CharLiteralEscapedUnicodeFixed */:
+			return setter === 'byte' || setter === 'content' ? 1 : undefined;
+		case 151 /* CharLiteralEscapedUnicodeBraced */:
+			return setter === 'byte' || setter === 'content' ? 1 : undefined;
+		case 152 /* CharLiteralEscapedHex */:
+			return setter === 'byte' || setter === 'content' ? 1 : undefined;
+		case 153 /* EscapeSequenceSimple */:
+			return setter === 'content' ? 1 : undefined;
+		case 154 /* EscapeSequenceUnicodeFixed */:
+			return setter === 'content' ? 1 : undefined;
+		case 155 /* EscapeSequenceUnicodeBraced */:
+			return setter === 'content' ? 1 : undefined;
+		case 156 /* EscapeSequenceHex */:
+			return setter === 'content' ? 1 : undefined;
+		case 161 /* RawStringLiteralStart */:
+			return setter === 'prefix' || setter === 'hashes' ? 1 : undefined;
+		case 163 /* RawStringLiteralEnd */:
+			return setter === 'hashes' ? 1 : undefined;
+		case 164 /* FloatLiteral */:
+			return setter === 'content' || setter === 'suffix' ? 1 : undefined;
+		case 179 /* SourceFile */:
+			return setter === 'shebang' ? 1 : undefined;
+		case 182 /* ExpressionStatement */:
+			return setter === 'content' ? 1 : undefined;
+		case 187 /* TokenBindingPattern */:
+			return setter === 'name' || setter === 'fragment' ? 1 : undefined;
+		case 188 /* TokenRepetitionPattern */:
+			return setter === 'separator' || setter === 'kleene' ? 1 : undefined;
+		case 191 /* TokenRepetition */:
+			return setter === 'separator' || setter === 'kleene' ? 1 : undefined;
+		case 192 /* NonSpecialToken */:
+			return setter === 'content' ? 1 : undefined;
+		case 193 /* AttributeItem */:
+			return setter === 'attribute' ? 1 : undefined;
+		case 194 /* InnerAttributeItem */:
+			return setter === 'attribute' ? 1 : undefined;
+		case 195 /* Attribute */:
+			return setter === 'path' || setter === 'input' ? 1 : undefined;
+		case 197 /* ForeignModItem */:
+			return setter === 'unsafe' || setter === 'externModifier' ? 1 : undefined;
+		case 200 /* UnionItem */:
+			return setter === 'visibilityModifier' || setter === 'name' ? 1 : undefined;
+		case 201 /* EnumItem */:
+			return setter === 'visibilityModifier' || setter === 'name' ? 1 : undefined;
+		case 203 /* EnumVariant */:
+			return setter === 'visibilityModifier' || setter === 'name' || setter === 'value' ? 1 : undefined;
+		case 205 /* FieldDeclaration */:
+			return setter === 'visibilityModifier' || setter === 'name' || setter === 'type' ? 1 : undefined;
+		case 207 /* ExternCrateDeclaration */:
+			return setter === 'visibilityModifier' || setter === 'module' || setter === 'name' ? 1 : undefined;
+		case 208 /* ConstItem */:
+			return setter === 'visibilityModifier' || setter === 'name' || setter === 'type' || setter === 'value'
+				? 1
+				: undefined;
+		case 209 /* StaticItem */:
+			return setter === 'visibilityModifier' ||
+				setter === 'unsafe' ||
+				setter === 'safe' ||
+				setter === 'byReference' ||
+				setter === 'mutable' ||
+				setter === 'name' ||
+				setter === 'type' ||
+				setter === 'value'
+				? 1
+				: undefined;
+		case 210 /* TypeItem */:
+			return setter === 'visibilityModifier' || setter === 'name' || setter === 'value' ? 1 : undefined;
+		case 211 /* FunctionItem */:
+			return setter === 'visibilityModifier' ||
+				setter === 'defaultness' ||
+				setter === 'const' ||
+				setter === 'async' ||
+				setter === 'unsafe' ||
+				setter === 'extern' ||
+				setter === 'name' ||
+				setter === 'returnType' ||
+				setter === 'body'
+				? 1
+				: undefined;
+		case 212 /* FunctionSignatureItem */:
+			return setter === 'visibilityModifier' ||
+				setter === 'defaultness' ||
+				setter === 'const' ||
+				setter === 'async' ||
+				setter === 'unsafe' ||
+				setter === 'safe' ||
+				setter === 'extern' ||
+				setter === 'name' ||
+				setter === 'returnType'
+				? 1
+				: undefined;
+		case 215 /* ImplItem */:
+			return setter === 'unsafe' || setter === 'trait' || setter === 'type' ? 1 : undefined;
+		case 216 /* TraitItem */:
+			return setter === 'visibilityModifier' || setter === 'unsafe' || setter === 'name' ? 1 : undefined;
+		case 217 /* AssociatedType */:
+			return setter === 'name' ? 1 : undefined;
+		case 219 /* HigherRankedTraitBound */:
+			return setter === 'type' ? 1 : undefined;
+		case 220 /* RemovedTraitBound */:
+			return setter === 'type' ? 1 : undefined;
+		case 222 /* ConstParameter */:
+			return setter === 'name' || setter === 'type' || setter === 'default' ? 1 : undefined;
+		case 223 /* TypeParameter */:
+			return setter === 'name' || setter === 'default' ? 1 : undefined;
+		case 224 /* LifetimeParameter */:
+			return setter === 'name' ? 1 : undefined;
+		case 225 /* LetDeclaration */:
+			return setter === 'mutable' ||
+				setter === 'name' ||
+				setter === 'type' ||
+				setter === 'value' ||
+				setter === 'alternative'
+				? 1
+				: undefined;
+		case 226 /* UseDeclaration */:
+			return setter === 'visibilityModifier' ? 1 : undefined;
+		case 228 /* ScopedUseList */:
+			return setter === 'path' ? 1 : undefined;
+		case 230 /* UseAsClause */:
+			return setter === 'path' || setter === 'name' ? 1 : undefined;
+		case 231 /* UseWildcard */:
+			return setter === 'useWildcardGroup' || setter === 'path' ? 1 : undefined;
+		case 233 /* SelfParameter */:
+			return setter === 'reference' || setter === 'lifetime' || setter === 'mutable' ? 1 : undefined;
+		case 234 /* VariadicParameter */:
+			return setter === 'mutable' || setter === 'pattern' ? 1 : undefined;
+		case 235 /* Parameter */:
+			return setter === 'mutable' || setter === 'name' || setter === 'type' ? 1 : undefined;
+		case 236 /* ExternModifier */:
+			return setter === 'abi' ? 1 : undefined;
+		case 237 /* VisibilityModifier */:
+			return setter === 'content' ? 1 : undefined;
+		case 239 /* BracketedType */:
+			return setter === 'type' || setter === 'trait' ? 1 : undefined;
+		case 240 /* Lifetime */:
+			return setter === 'name' ? 1 : undefined;
+		case 241 /* ArrayType */:
+			return setter === 'element' || setter === 'length' ? 1 : undefined;
+		case 245 /* GenericFunction */:
+			return setter === 'function' ? 1 : undefined;
+		case 246 /* GenericType */:
+			return setter === 'type' ? 1 : undefined;
+		case 247 /* GenericTypeWithTurbofish */:
+			return setter === 'type' ? 1 : undefined;
+		case 251 /* TypeBinding */:
+			return setter === 'associatedType' || setter === 'type' ? 1 : undefined;
+		case 252 /* ReferenceType */:
+			return setter === 'lifetime' || setter === 'exclusive' || setter === 'type' ? 1 : undefined;
+		case 259 /* MacroInvocation */:
+			return setter === 'callee' ? 1 : undefined;
+		case 263 /* QualifiedIdentifier */:
+			return setter === 'qualifier' || setter === 'name' ? 1 : undefined;
+		case 267 /* UnaryExpression */:
+			return setter === 'operator' || setter === 'argument' ? 1 : undefined;
+		case 268 /* TryExpression */:
+			return setter === 'argument' ? 1 : undefined;
+		case 270 /* BinaryExpression */:
+			return setter === 'left' || setter === 'operator' || setter === 'right' ? 1 : undefined;
+		case 271 /* AssignmentExpression */:
+			return setter === 'left' || setter === 'right' ? 1 : undefined;
+		case 272 /* CompoundAssignmentExpr */:
+			return setter === 'left' || setter === 'operator' || setter === 'right' ? 1 : undefined;
+		case 273 /* TypeCastExpression */:
+			return setter === 'expression' || setter === 'type' ? 1 : undefined;
+		case 274 /* ReturnExpression */:
+			return setter === 'expression' ? 1 : undefined;
+		case 275 /* YieldExpression */:
+			return setter === 'expression' ? 1 : undefined;
+		case 276 /* CallExpression */:
+			return setter === 'function' ? 1 : undefined;
+		case 279 /* ParenthesizedExpression */:
+			return setter === 'expression' ? 1 : undefined;
+		case 282 /* StructExpression */:
+			return setter === 'type' ? 1 : undefined;
+		case 284 /* ShorthandFieldInitializer */:
+			return setter === 'name' ? 1 : undefined;
+		case 285 /* FieldInitializer */:
+			return setter === 'name' || setter === 'value' ? 1 : undefined;
+		case 286 /* BaseFieldInitializer */:
+			return setter === 'value' ? 1 : undefined;
+		case 287 /* IfExpression */:
+			return setter === 'condition' || setter === 'consequence' || setter === 'alternative' ? 1 : undefined;
+		case 288 /* LetCondition */:
+			return setter === 'pattern' || setter === 'value' ? 1 : undefined;
+		case 289 /* LetChain */:
+			return setter === 'left' ? 1 : undefined;
+		case 291 /* ElseClause */:
+			return setter === 'body' ? 1 : undefined;
+		case 292 /* MatchExpression */:
+			return setter === 'subject' ? 1 : undefined;
+		case 295 /* LastMatchArm */:
+			return setter === 'match' ||
+				setter === 'body' ||
+				setter === 'trailingComma' ||
+				setter === 'pattern' ||
+				setter === 'condition'
+				? 1
+				: undefined;
+		case 296 /* MatchPattern */:
+			return setter === 'pattern' || setter === 'condition' ? 1 : undefined;
+		case 297 /* WhileExpression */:
+			return setter === 'label' || setter === 'condition' || setter === 'body' ? 1 : undefined;
+		case 298 /* LoopExpression */:
+			return setter === 'label' || setter === 'body' ? 1 : undefined;
+		case 299 /* ForExpression */:
+			return setter === 'label' || setter === 'target' || setter === 'iterable' || setter === 'body' ? 1 : undefined;
+		case 300 /* ConstBlock */:
+			return setter === 'body' ? 1 : undefined;
+		case 303 /* Label */:
+			return setter === 'name' ? 1 : undefined;
+		case 304 /* BreakExpression */:
+			return setter === 'label' || setter === 'expression' ? 1 : undefined;
+		case 305 /* ContinueExpression */:
+			return setter === 'label' ? 1 : undefined;
+		case 306 /* IndexExpression */:
+			return setter === 'object' || setter === 'index' ? 1 : undefined;
+		case 307 /* AwaitExpression */:
+			return setter === 'expression' ? 1 : undefined;
+		case 308 /* FieldExpression */:
+			return setter === 'object' || setter === 'property' ? 1 : undefined;
+		case 309 /* UnsafeBlock */:
+			return setter === 'body' ? 1 : undefined;
+		case 310 /* AsyncBlock */:
+			return setter === 'move' || setter === 'body' ? 1 : undefined;
+		case 311 /* GenBlock */:
+			return setter === 'move' || setter === 'body' ? 1 : undefined;
+		case 312 /* TryBlock */:
+			return setter === 'body' ? 1 : undefined;
+		case 313 /* Block */:
+			return setter === 'trailingExpression' ? 1 : undefined;
+		case 315 /* GenericPattern */:
+			return setter === 'type' ? 1 : undefined;
+		case 318 /* TupleStructPattern */:
+			return setter === 'type' ? 1 : undefined;
+		case 319 /* StructPattern */:
+			return setter === 'type' ? 1 : undefined;
+		case 322 /* MutPattern */:
+			return setter === 'name' || setter === 'pattern' ? 1 : undefined;
+		case 324 /* RefPattern */:
+			return setter === 'exclusive' || setter === 'name' || setter === 'pattern' ? 1 : undefined;
+		case 325 /* CapturedPattern */:
+			return setter === 'name' || setter === 'pattern' ? 1 : undefined;
+		case 326 /* ReferencePattern */:
+			return setter === 'exclusive' || setter === 'pattern' ? 1 : undefined;
+		case 330 /* NegativeLiteral */:
+			return setter === 'value' ? 1 : undefined;
+		case 332 /* StringLiteral */:
+			return setter === 'stringOpen' ? 1 : undefined;
+		case 333 /* RawStringLiteral */:
+			return setter === 'rawStringLiteralStart' ||
+				setter === 'stringContent' ||
+				setter === 'rawStringLiteralEnd' ||
+				setter === 'prefix'
+				? 1
+				: undefined;
+		case 337 /* LineComment */:
+			return setter === 'content' ? 1 : undefined;
+		case 340 /* BlockComment */:
+			return setter === 'content' ? 1 : undefined;
+		case 342 /* MacroRules */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 343 /* EnumVariantListElements */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 344 /* FieldDeclarationListElements */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 345 /* OrderedFieldDeclarationListElements */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 346 /* WherePredicates */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 347 /* TypeParametersElements */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 348 /* UseClauses */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 349 /* ParametersElements */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 350 /* UseBoundsElements */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 351 /* TypeArgumentsElements */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 352 /* ArgumentsElements */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 353 /* FieldInitializerListElements */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 354 /* Patterns */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 355 /* StructPatternElements */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 356 /* UseWildcardGroup */:
+			return setter === 'path' ? 1 : undefined;
+		case 365 /* ParenthesizedType */:
+			return setter === 'type' ? 1 : undefined;
+		case 366 /* TupleTypeElements */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 367 /* SliceType */:
+			return setter === 'element' ? 1 : undefined;
+		case 372 /* ClosureParametersElements */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 373 /* LabeledBlock */:
+			return setter === 'label' || setter === 'body' ? 1 : undefined;
+		case 374 /* AttributedElement */:
+			return setter === 'expression' ? 1 : undefined;
+		case 375 /* ArrayExpressionListElements */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 376 /* TupleExpressionElements */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 377 /* AttributedParameter */:
+			return setter === 'content' ? 1 : undefined;
+		case 380 /* AttributeInput */:
+			return setter === 'value' ? 1 : undefined;
+		case 381 /* ClosureExpressionBlock */:
+			return setter === 'static' ||
+				setter === 'async' ||
+				setter === 'move' ||
+				setter === 'returnType' ||
+				setter === 'body'
+				? 1
+				: undefined;
+		case 382 /* ClosureExpressionExpr */:
+			return setter === 'static' || setter === 'async' || setter === 'move' || setter === 'body' ? 1 : undefined;
+		case 383 /* ReferenceExpressionRaw */:
+			return setter === 'argument' ? 1 : undefined;
+		case 384 /* ReferenceExpressionRawMutable */:
+			return setter === 'argument' ? 1 : undefined;
+		case 385 /* ReferenceExpressionMutable */:
+			return setter === 'argument' ? 1 : undefined;
+		case 386 /* ReferenceExpressionBare */:
+			return setter === 'argument' ? 1 : undefined;
+		case 387 /* ImplItemPositiveClause */:
+			return setter === 'trait' ? 1 : undefined;
+		case 388 /* ImplItemNegativeClause */:
+			return setter === 'trait' ? 1 : undefined;
+		case 389 /* VisibilityModifierPublicScopePath */:
+			return setter === 'path' ? 1 : undefined;
+		case 390 /* VisibilityModifierPublicScope */:
+			return setter === 'content' ? 1 : undefined;
+		case 391 /* VisibilityModifierPublic */:
+			return setter === 'visibilityModifierPublicScope' ? 1 : undefined;
+		case 392 /* FunctionTypeTrait */:
+			return setter === 'trait' || setter === 'returnType' ? 1 : undefined;
+		case 393 /* FunctionTypePointer */:
+			return setter === 'unsafe' || setter === 'extern' || setter === 'returnType' ? 1 : undefined;
+		case 394 /* WherePredicateLifetime */:
+			return setter === 'bounded' ? 1 : undefined;
+		case 395 /* WherePredicateTypeBound */:
+			return setter === 'bounded' ? 1 : undefined;
+		case 396 /* ModItemExternal */:
+			return setter === 'visibilityModifier' || setter === 'name' ? 1 : undefined;
+		case 397 /* ModItemInline */:
+			return setter === 'visibilityModifier' || setter === 'name' ? 1 : undefined;
+		case 398 /* PointerTypeImmutable */:
+			return setter === 'type' ? 1 : undefined;
+		case 399 /* PointerTypeMutable */:
+			return setter === 'type' ? 1 : undefined;
+		case 401 /* RangeExpressionBounded */:
+			return setter === 'start' || setter === 'end' ? 1 : undefined;
+		case 402 /* RangeExpressionLowerBounded */:
+			return setter === 'start' ? 1 : undefined;
+		case 403 /* RangeExpressionUpperBounded */:
+			return setter === 'end' ? 1 : undefined;
+		case 405 /* ExpressionStatementTerminated */:
+			return setter === 'expression' ? 1 : undefined;
+		case 406 /* MatchArmExpression */:
+			return setter === 'match' || setter === 'body' || setter === 'pattern' || setter === 'condition' ? 1 : undefined;
+		case 407 /* MatchArmBlock */:
+			return setter === 'match' || setter === 'body' || setter === 'pattern' || setter === 'condition' ? 1 : undefined;
+		case 409 /* LineCommentDocOuter */:
+			return setter === 'doc' ? 1 : undefined;
+		case 410 /* LineCommentDocInner */:
+			return setter === 'doc' ? 1 : undefined;
+		case 411 /* BlockCommentDocOuter */:
+			return setter === 'doc' ? 1 : undefined;
+		case 412 /* BlockCommentDocInner */:
+			return setter === 'doc' ? 1 : undefined;
+		case 423 /* FieldPatternShorthand */:
+			return setter === 'byReference' || setter === 'mutable' || setter === 'member' ? 1 : undefined;
+		case 424 /* FieldPatternNamed */:
+			return setter === 'byReference' || setter === 'mutable' || setter === 'member' || setter === 'pattern'
+				? 1
+				: undefined;
+		case 425 /* MacroDefinitionParen */:
+			return setter === 'name' ? 1 : undefined;
+		case 426 /* MacroDefinitionBracket */:
+			return setter === 'name' ? 1 : undefined;
+		case 427 /* MacroDefinitionBrace */:
+			return setter === 'name' ? 1 : undefined;
+		case 428 /* RangePatternUpperBounded */:
+			return setter === 'end' ? 1 : undefined;
+		case 429 /* RangePatternBounded */:
+			return setter === 'start' || setter === 'end' ? 1 : undefined;
+		case 430 /* RangePatternLowerBounded */:
+			return setter === 'start' ? 1 : undefined;
+		case 431 /* AttributedFieldDeclaration */:
+			return setter === 'fieldDeclaration' ? 1 : undefined;
+		case 432 /* AttributedEnumVariant */:
+			return setter === 'enumVariant' ? 1 : undefined;
+		case 433 /* Argument */:
+			return setter === 'expression' ? 1 : undefined;
+		case 434 /* AttributedOrderedField */:
+			return setter === 'visibilityModifier' || setter === 'type' ? 1 : undefined;
+		case 435 /* TypeArgument */:
+			return setter === 'content' ? 1 : undefined;
+		case 437 /* ParenthesizedTraitBound */:
+			return setter === 'type' ? 1 : undefined;
+		case 441 /* ParenthesizedPattern */:
+			return setter === 'pattern' ? 1 : undefined;
+		case 444 /* OrPatternList */:
+			return setter === 'leadingVert' ? 1 : undefined;
+		case 445 /* OrPatternPrefix */:
+			return setter === 'pattern' ? 1 : undefined;
+		case 446 /* TuplePatternElements */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 451 /* ArrayExpressionRepeat */:
+			return setter === 'element' || setter === 'length' ? 1 : undefined;
+		case 453 /* StructItemNamed */:
+			return setter === 'visibilityModifier' || setter === 'name' ? 1 : undefined;
+		case 454 /* StructItemTuple */:
+			return setter === 'visibilityModifier' || setter === 'name' ? 1 : undefined;
+		case 455 /* StructItemUnit */:
+			return setter === 'visibilityModifier' || setter === 'name' ? 1 : undefined;
+		case 456 /* AttributedTypeParameter */:
+			return setter === 'content' ? 1 : undefined;
+		case 459 /* ReceiverParameterDeclaration */:
+			return setter === 'mutable' || setter === 'type' ? 1 : undefined;
+		case 460 /* AttributedParameterReceiver */:
+			return setter === 'content' ? 1 : undefined;
+		case 461 /* ParametersElementsReceiver */:
+			return setter === 'receiver' || setter === 'content' ? 1 : undefined;
+		case 497 /* ClosureParameter */:
+			return setter === 'content' ? 1 : undefined;
+		case 498 /* ConstPattern */:
+			return setter === 'body' ? 1 : undefined;
+		case 501 /* MacroPattern */:
+			return setter === 'callee' ? 1 : undefined;
+		case 502 /* MacroType */:
+			return setter === 'callee' ? 1 : undefined;
+		case 503 /* MethodDeclaration */:
+			return setter === 'visibilityModifier' ||
+				setter === 'defaultness' ||
+				setter === 'const' ||
+				setter === 'async' ||
+				setter === 'unsafe' ||
+				setter === 'extern' ||
+				setter === 'name' ||
+				setter === 'returnType' ||
+				setter === 'body'
+				? 1
+				: undefined;
+		case 505 /* SignatureMethodDeclaration */:
+			return setter === 'visibilityModifier' ||
+				setter === 'defaultness' ||
+				setter === 'const' ||
+				setter === 'async' ||
+				setter === 'unsafe' ||
+				setter === 'safe' ||
+				setter === 'extern' ||
+				setter === 'name' ||
+				setter === 'returnType'
+				? 1
+				: undefined;
+	}
+	return undefined;
 }

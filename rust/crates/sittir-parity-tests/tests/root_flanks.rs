@@ -68,8 +68,8 @@ fn the_record_of_a_source_s_root_holds_the_flanks_a_snapshot_stamps() {
     for (source, expected) in SOURCES {
         let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
         let root = engine.parse_records::<sittir_rust::render::AnyNode>(source).expect("a read").root.expect("a root");
-        let built = engine.written().built();
-        let side = SideRecord::read(&*built, Address(built.words(root, 2).expect("a header")[1])).expect("a side record");
+        let built = engine.built();
+        let side = SideRecord::read(built, Address(built.words(root, 2).expect("a header")[1])).expect("a side record");
         assert_eq!(side.flanks, *expected, "{source:?}");
     }
 }

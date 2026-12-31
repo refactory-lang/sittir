@@ -3,8 +3,8 @@
 //
 // The SHA-256 digest of this render module's generated sources at codegen
 // time. The grammar-owned `sittir-go` native module exports it as
-// `SittirEngine.renderModuleHash`; the backend shim
+// `renderModuleHash`; the backend shim
 // (packages/go/src/backend.ts) compares it against the TS-side copy to
 // detect a native binary built from older generated code.
 
-pub const RENDER_MODULE_HASH: &str = "91dc7fb1c2fb06aa35c91304bc231e09a16833eea0215dd67426461374d163d1";
+pub const RENDER_MODULE_HASH: &str = "7ed0905388463ea376f2d7995ee539938089eac2cead0e6b9f815e8cbb6ca11a";

@@ -11,6 +11,7 @@ import {
 	wrapHoistedEach,
 	isNodeOfKind,
 	hydrateStored,
+	refuseSetting,
 	describeValue,
 	toElement,
 	kindIdStorage,
@@ -153,7 +154,7 @@ export const _slotRe_buildHexFloatingPointLiteral_content =
 	/^(?:(?:0[xX]([0-9a-fA-F]+(_+[0-9a-fA-F]+)*\.?|([0-9a-fA-F]+(_+[0-9a-fA-F]+)*)?\.[0-9a-fA-F]+(_+[0-9a-fA-F]+)*)[pP][+-]?[0-9]+(_+[0-9]+)*))$/u;
 export const _slotRe_buildHexFloatingPointLiteral_suffix = /^(?:f|F|d|D)$/u;
 export const _slotRe_buildLineComment_content = /^(?:(?:[^\n]*))$/u;
-export const _slotRe_buildBlockComment_content = /^(?:(?:[^*]*\*+([^/*][^*]*\*+)*))$/u;
+export const _slotRe_buildBlockComment_content = /^(?:(?:([^*]|\*+[^*/])*\**))$/u;
 export const _slotRe_buildCharacterLiteralPlain_content = /^(?:(?:[^\\'\r\n]))$/u;
 export const _slotRe_buildCharacterLiteralEscapedSimple_content = /^(?:(?:[bstnfr"'\\]))$/u;
 export const _slotRe_buildCharacterLiteralEscapedOctal_content = /^(?:(?:[0-3][0-7]{0,2}|[4-7][0-7]?))$/u;
@@ -194,9 +195,9 @@ export const _slotRe_buildEscapeSequenceLineBreak_content = /^(?:(?:\r?\n|\r))$/
 export const _delimited_buildBlockComment: DelimitedSpec = {
 	kind: 'block_comment',
 	id: TSKindId.BlockComment as const,
-	excluded: /[\u{a}\u{d}\u{2f}]/u,
+	excluded: /[\u{a}\u{d}\u{2a}]/u,
 	open: '/*',
-	close: '/',
+	close: '*/',
 	host: '$r'
 };
 export const _delimited_buildCharacterLiteralEscapedSimple: DelimitedSpec = {
@@ -1800,7 +1801,7 @@ export function buildBlockComment$data(input: string, affix: boolean): Pick<T.Bl
 	if (!affix) {
 		if (typeof input !== 'string')
 			throw new Error(`block_comment.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '/*', '/', 'block_comment');
+		value = unaffixed(input, '/*', '*/', 'block_comment');
 	}
 	const _content = value;
 	if (typeof _content !== 'string')
@@ -1816,6 +1817,13 @@ export function buildResources$data(
 ): Pick<T.Resources, '_item' | '_delimiter'> {
 	const _item = rejectBareText(elements, 'Resources.items', 'a built Resource');
 	const _delimiter = options.delimiter;
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting('Resources.delimiter', 'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken', _delimiter);
 	return { _item, _delimiter } as unknown as Pick<T.Resources, '_item' | '_delimiter'>;
 }
 
@@ -1829,6 +1837,17 @@ export function buildElementValues$data(
 		'a built Expression / ElementValueArrayInitializer / MarkerAnnotation / Annotation'
 	);
 	const _delimiter = options.delimiter;
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting(
+			'ElementValues.delimiter',
+			'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+			_delimiter
+		);
 	return { _item, _delimiter } as unknown as Pick<T.ElementValues, '_item' | '_delimiter'>;
 }
 
@@ -1846,6 +1865,17 @@ export function buildEnumConstants$data(
 	);
 	const _item = _mapped;
 	const _delimiter = options.delimiter;
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting(
+			'EnumConstants.delimiter',
+			'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+			_delimiter
+		);
 	return { _item, _delimiter } as unknown as Pick<T.EnumConstants, '_item' | '_delimiter'>;
 }
 
@@ -1855,6 +1885,17 @@ export function buildVariableInitializers$data(
 ): Pick<T.VariableInitializers, '_item' | '_delimiter'> {
 	const _item = rejectBareText(elements, 'VariableInitializers.items', 'a built Expression / ArrayInitializer');
 	const _delimiter = options.delimiter;
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting(
+			'VariableInitializers.delimiter',
+			'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+			_delimiter
+		);
 	return { _item, _delimiter } as unknown as Pick<T.VariableInitializers, '_item' | '_delimiter'>;
 }
 

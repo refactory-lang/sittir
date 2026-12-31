@@ -722,7 +722,7 @@ The generated line that hands a call's input to the current engine handle: `curr
 
 ### `packages/codegen/src/emitters/factories.ts::listStructureRow`
 
-A separated list's structure row: a non-empty list's elements, under its content key, must hold an item (`<kind>.elements`). Its elements are also the row's one list, taken from index 0, with holes where the element slot admits them. A list whose last element takes a kind of its own rows that final seat (`finalRowsOf`), as a compound slot does. Its elements' fold positions (`foldPlacementsOf`) and, for a list fold, its narrowings (`foldNarrowingRows`) are recorded as a compound row's are.
+A separated list's structure row: a non-empty list's elements, under its content key, must hold an item (`<kind>.elements`). Its elements are also the row's one list, taken from index 0, with holes where the element slot admits them. `options` names the list's own settings (`listOptionKeys`), which its config takes beside the items. A list whose last element takes a kind of its own rows that final seat (`finalRowsOf`), as a compound slot does. Its elements' fold positions (`foldPlacementsOf`) and, for a list fold, its narrowings (`foldNarrowingRows`) are recorded as a compound row's are.
 
 ### `packages/codegen/src/emitters/factories.ts::structureRow`
 
@@ -4388,6 +4388,10 @@ What a rebuild constructs around an existing node, as sorted, distinct kind ids:
 
 The grammar's list kinds as sorted kind ids: every `AssembledList` the model holds with a kind id. A list node's items reach the parent's delimiters, so its own sides are the whitespace between those delimiters and its edge items. A construct that holds an array between delimiters of its own, such as a string around its fragments, is a different model class and is not in the set. Emitted once per grammar as the native `SURFACE_KINDS.lists` (`emitKindIdRust`), where the trivia table gives a comment at a list node's edge to the item ending or starting there, since the surface exposes the items in the list's place.
 
+### `packages/codegen/src/emitters/wrap.ts::isNamedByParser`
+
+Whether the parser shows a kind as a named node: not an anonymous token, and not hidden.
+
 ### `packages/codegen/src/emitters/wrap.ts::layoutMemberKindIds`
 
 The grammar's extras that are layout members (`continuationTriviaKinds`, python's line continuation) as sorted kind ids. Emitted as the native `SURFACE_KINDS.layout`: the trivia table places such an extra as layout, like a run of whitespace, and a side holds it as its whitespace member with its text.
@@ -7173,6 +7177,10 @@ A slot's `through`, from `chainStepsOf`: each node's kind id and slot number, an
 
 The ids of the kinds a slot's accessor can give: those the last slot it reads through holds, a supertype or an enum as its members. Every kind an item of the slot can be has an id, since a condition on the items would otherwise never be about it, so one without stops the build.
 
+### `packages/codegen/src/emitters/client-utils.ts::namedUnitsAt`
+
+The words a slot shows as named, by the kind number a node holds them as. A query returns such a word, and leaves out any other word the slot holds. It is an answer of the slot, not of the word: rust's `+` is one as the content of a macro's tokens and none as the operator of `a + b`. Two sources make it, the same two the native walk reads (`CellShape::shows_named`): a word whose own kind, or whose enum of words, the parser names, and a token the slot shows under a named kind (`listedTokens`). An enum is kept whole until its name is asked, as its members alone have none. `namedUnitKindIds` is the list over the whole grammar, which answers a different question and disagrees with it in four languages. `querySlotRows` puts it on each slot as `named`, and the utils module writes it into `visitStored`, the generated function that hands a query what a node holds in object storage.
+
 ### `packages/codegen/src/emitters/client-utils.ts::holdingBoth`
 
 One slot of a row for a kind id two nodes share, holding what it holds in either. A reader has only the id, so it cannot tell the two apart.
@@ -7188,6 +7196,10 @@ One slot of a kind's row of `querySlots`: the accessor a node reads it through, 
 ### `packages/codegen/src/emitters/pinned/utils.ts::emitUtils`
 
 Writes the grammar's `utils.ts` through the pinned builders: `triviaFacts` frozen and checked with `satisfies`, `querySlots` and `structure` as frozen objects keyed by kind id, `querySlotPaths` and `querySlotKinds` as a `switch` on the kind and the slot over one constant per distinct answer, and the runtime bound to the type map and destructured as `isNode`. The language hooks carry the structure table to the engine, where `verifyStructure: 'runtime'` checks each built node against its kind's row.
+
+### `packages/codegen/src/emitters/inputs/utils.ts::QueryPlaceInput`
+
+Where a record of the kind holds the slot in arena storage (`recordPlacesOf`): the word of its cell, with whether that names a list, or the word of its keyword, with its bit or as a count. The utils module writes it into `visitPlaces` as constants.
 
 ### `packages/codegen/src/emitters/inputs/utils.ts::WhitespaceFactsInput`
 
@@ -10733,8 +10745,8 @@ Whether a separated list's builder takes an options object: a separator kind to 
 
 The keys a list's options object may carry, `separator` and/or `delimiter`,
 derived once from the surface flags. The strict factory's options-first test,
-the coercer's options split, the list's `$with` option setters
-and the base list type's option storage
+the coercer's options split, the return type of a seat over a list,
+the list's `$with` option setters and the base list type's option storage
 (`listOptionStorageSignatures`) all read it, so they never disagree on what
 counts as an option.
 
@@ -10906,7 +10918,7 @@ The version of the wire between the JS packages and a native build: the render n
 
 ### `packages/codegen/src/emitters/types.ts::nodeSurfaceInterfaces`
 
-The declarations of a kind's `Bound` and `Parsed` interfaces. Every `Parsed` extends `HoldsTree`, because every object a read returns holds its tree's token. A terminal kind (no main type) gets the same members twice: `Bound` over `NodeMethods<typeof ir>` and, when it holds sides, `HoldsTrivia<…, true>` (no `$trivia.with`), and `Parsed` over the same and `HoldsTree`, because a parsed leaf renders itself like any node (`leafView`). A kind with a main type extends `NodeMethodsOf` when it holds sides, and `NodeMethods<typeof ir>` with `WithEdits<typeof ir, BoundByKindId>` when it holds none (a comment kind), so every node type with a `$with` has `$withEdits` and no leaf has it. Each declares `$type` first, then `$with` over `this`, then (on `Parsed` only) `$query`, the node's `QueryFacet` over `PortableQueryIds<PortableReads>` (every vocabulary path, mapped to the kind ids the grammar reads there), `KindMembers` (each supertype and enum kind id, mapped to the kind ids it holds for, from the guards' module) and `FixedTextKindId` (the kind ids a walk yields as bare numbers: a unit read stores a dataless leaf, whose text is fixed), and `$snapshot`, the kind's `Snapshot`, then its own members. A draft drops `$query` and `$snapshot` with `$with` and `$trivia` (`WithSlot`), so only a node read from a parse has them. A kind that seats a flattened group gets its `Bound` and `Parsed` as type aliases instead, `BoundSurface & FlatShapesOf<…>` and `ParsedSurface & FlatShapesOf<…>`, because an interface cannot extend the present-or-absent union; each unexported surface interface carries the members, and its `$with` returns the alias while reading its hints from the interface itself, so a rebuilt node keeps the union without the alias referring to itself. The kind's empty form is then an alias too, whose `$trivia` names the alias where an interface would use `this`. The order matters: the checker compares a target's properties in declaration order, and a mismatched kind must fail on the `$type` discriminant before it reaches the deep `$with` and accessor members; without it every non-matching arm of a wide union is compared structurally to the checker's depth limit.
+The declarations of a kind's `Bound` and `Parsed` interfaces. Every `Parsed` extends `HoldsTree`, because every object a read returns holds its tree's token. A terminal kind (no main type) gets the same members twice: `Bound` over `NodeMethods<typeof ir>` and, when it holds sides, `HoldsTrivia<…, true>` (no `$trivia.with`), and `Parsed` over the same and `HoldsTree`, because a parsed leaf renders itself like any node (`leafView`). A kind with a main type extends `NodeMethodsOf` when it holds sides, and `NodeMethods<typeof ir>` with `WithEdits<typeof ir, BoundByKindId>` when it holds none (a comment kind), so every node type with a `$with` has `$withEdits` and no leaf has it. Each declares `$type` first, then `$with` over `this`, then `$query`, the node's `QueryFacet` over the kind ids of its own side (`BoundByKindId` or `ParsedByKindId`), over `PortableQueryIds<PortableReads>` (every vocabulary path, mapped to the kind ids the grammar reads there), `KindMembers` (each supertype and enum kind id, mapped to the kind ids it holds for, from the guards' module) and `FixedTextKindId` (the kind ids a walk yields as bare numbers: a unit read stores a dataless leaf, whose text is fixed), and, on `Parsed` only, `$snapshot`, the kind's `Snapshot`, then its own members. The `$query` of a `Bound` whose kind has an empty form is typed over `Bound` instead of `this`: the empty form narrows a list slot to the empty list, and a view over that would have no item type, so the empty form would no longer fit where the kind is asked for. A copy from `$with` has the `$query` of the kind's `Bound` and no `$snapshot` (`WithSlot`). A kind that seats a flattened group gets its `Bound` and `Parsed` as type aliases instead, `BoundSurface & FlatShapesOf<…>` and `ParsedSurface & FlatShapesOf<…>`, because an interface cannot extend the present-or-absent union; each unexported surface interface carries the members, and its `$with` returns the alias while reading its hints from the interface itself, so a rebuilt node keeps the union without the alias referring to itself. The kind's empty form is then an alias too, whose `$trivia` names the alias where an interface would use `this`. The order matters: the checker compares a target's properties in declaration order, and a mismatched kind must fail on the `$type` discriminant before it reaches the deep `$with` and accessor members; without it every non-matching arm of a wide union is compared structurally to the checker's depth limit.
 
 ### `packages/codegen/src/emitters/shared.ts::listOptionsParam`
 
@@ -11127,6 +11139,10 @@ The overload signatures of a refusing parameter list over a function's plain imp
 
 A parameter list with no type parameters, for a signature none of whose parameters holds a node, so it has nothing to refuse.
 
+### `packages/codegen/src/emitters/shared.ts::functionTypeText`
+
+A signature printed as a function type: its type parameters, its parameters and its return. `functionTypeOf` prints a signature that has no seat through it, and a seat whose return depends on its arguments is written with it, because the `Seat` alias takes one return for every call.
+
 ### `packages/codegen/src/emitters/shared.ts::functionTypeOf`
 
 A refusing signature as a function type, printed from the shape `refusingParam` recorded, for a declared type rather than a declaration (`declaredOverload`): a polymorph form builder's type is declared on the bundle it is seated in. A seat prints as its alias. A seated entry whose kind has an optional branch passes the names the branch requires as `branch`, the alias's `Needed`, which follows the numeric arguments (`seatRefusalArgs`). The branch belongs to the result, not the parameter, so it is not part of `ParamSeat`.
@@ -11333,7 +11349,7 @@ The one place a text guard's type refusal is worded: `<label>: text must be a st
 
 ### `packages/codegen/src/emitters/factories.ts::listOptionStorageSignatures`
 
-The storage signatures a separated list's interface declares for its options, one optional `_<key>` per `listOptionKeys` key: `_separator` holds the separator's kind id, `_delimiter` the `Delimiter` flags. The key list is the one the builder's options and the `$with` option setters read, so a list stores exactly the options it takes.
+The members under which a separated list's interface stores its settings, `_separator` and `_delimiter`: the options argument's own members (`listOptionParts`), each optional. So the interface names only the separators and delimiters the list can have, and the config takes the same (`ListSettings` in the types package).
 
 ### `packages/codegen/src/emitters/test.ts::delimiterSamples`
 
@@ -11623,6 +11639,10 @@ The source of the functions `factories/draft.ts` answers a draft with (`DraftFun
 
 The grammar's `triviaInterior(kind)`: a `switch` on the kind ids whose views have no `$trivia` (`triviaPositionsOf`), the comment kinds and what they are made of, compound or leaf. The draft refuses sides on a part of those kinds (`DraftEdit::setSides`). It isn't among the facts of a kind's builder, since a leaf kind has none (`DraftFacts`).
 
+### `packages/codegen/src/emitters/draft-kinds.ts::refusedCommentsLines`
+
+The grammar's `refusedComments(kind, side)`: a `switch` on the kind ids beside which some comment cannot stand (`commentSidesOf`), kinds with the same answer together. A kind is found under its rule's name, and under its alias only when the rule has no answer of its own. The whitespace members are left out of the answers, since they are layout.
+
 ### `packages/codegen/src/emitters/factories.ts::assertFacetDrafted`
 
 Fails generation when a kind's builder sets an option on the child it is given (a string its quote on its start) and that child's builder does not take one value and options, so a draft could not build the child again with the option.
@@ -11707,6 +11727,44 @@ The text of `factories/data.ts`: the pass's data constructors (`DataConstructors
 
 The text of `factories/raw.ts`, the module every other module imports builders from. It re-exports `objects.ts` and replaces each exported builder function with one that runs the same builder of the backend of the engine in scope (`dispatched`, `recordBuilders`): the record builders in an engine that builds records, the object builders otherwise. The storage is chosen on each call, since an engine can be created after the module is imported. Each dispatching builder names its own object builder, never the object module as a value, and its call is marked pure, so a bundler keeps only the builders a program reaches. A builder that `records.ts` lacks is refused here, at generation: at run time it would build an object node inside an engine that builds records. A builder constant (a kind id) is re-exported as it is. Every builder it exports dispatches, so a validator that scopes them to an engine (`loadScopedBuilders`) builds in that engine's backend. The record module is typed by the object module's types: both are generated from the same signatures, and TypeScript cannot prove two copies of a generic overload set assignable to each other.
 
+After the exports it marks each builder that takes a fixed number of arguments (`counted`), with the count the objects module recorded for it as it was written (`Backend`'s `counts`). The exports themselves are unchanged by the marks.
+
+### `packages/codegen/src/emitters/factories.ts::builderArityOf`
+
+How many arguments the public builder of `node` takes, or `undefined` when it takes any number (items, leading options) or the kind is not a compound with a builder of its own. A builder that forwards to another takes the most any of its declared signatures takes, and an affixed text builder takes its input and the affix flag. The route emitter reads it to know whether a parent has an options place.
+
+### `packages/codegen/src/emitters/factories.ts::arityOfConstruction`
+
+`builderArityOf` from a surface and a forwarded construction the caller already holds. Resolving a forwarded construction walks every kind it forwards to, so the builder emitter, which has both in hand, does not resolve them a second time.
+
+### `packages/codegen/src/emitters/shared.ts::placesOf`
+
+How many arguments a parameter list takes, or `undefined` for any number. A rest parameter typed by a parameter tuple is not open: a refusal wraps fixed places that way (`optionalRefusing`), so it counts as the places of its tuple. A rest of any other type takes any number.
+
+### `packages/codegen/src/emitters/shared.ts::arityOf`
+
+The most arguments any of `signatures` takes, or `undefined` when one of them takes any number (`placesOf`).
+
+### `packages/codegen/src/emitters/shared.ts::BuilderStamp`
+
+What `factories/counts.ts` marks one builder with: the expression for the kind it is, and the number of arguments it takes.
+
+### `packages/codegen/src/emitters/from.ts::countingCoercer`
+
+`declaration` unchanged, its count recorded when its implementation takes a fixed number. A coercer is what the default engine hands out, and it passes a fixed number of arguments on to the builder, so it needs a mark of its own.
+
+### `packages/codegen/src/emitters/from.ts::countCoercer`
+
+Records one coercer's mark on the context. `factories/counts.ts` prints the marks, so `factories/coerce.ts` holds no statement and a bundle of one coercer keeps no other.
+
+### `packages/codegen/src/emitters/from.ts::FromEmitter::counted`
+
+The coercers' marks, recorded as they are emitted, for `factories/counts.ts`.
+
+### `packages/codegen/src/emitters/node-members.ts::oneValueSetters`
+
+The names of the `$with` setters among `setters` that take exactly one value, so that a second argument is refused: not a rest setter, and not a hoisted slot that holds many values or a list. A seated key's setter takes rest arguments to forward them, so it isn't among these; `BuiltViewTable` takes its count from the group setter it writes through.
+
 ### `packages/codegen/src/emitters/factories.ts::utilsImportLine`
 
 The builder modules' import from `@sittir/common/utils`; the record module adds the record stores to the names the others share, and `pruneUnusedImports` leaves each module the ones it uses.
@@ -11734,6 +11792,8 @@ The shared helpers a setter calls, imported into `setters.ts` and pruned where n
 ### `packages/codegen/src/emitters/record-construction.ts::BuiltViewTable::withNodeLines`
 
 `withNode`, through which every `$with` reaches the setters of a node's kind (`setterOf`): a `switch` over the kind ids that have setters. A kind no builder writes is refused.
+
+Beside it the module exports `setterTakes(kind, setter)`, a `switch` over the same kind ids that answers 1 for a setter of one value and `undefined` otherwise. A kind's own setters are read by `oneValueSetters`; a setter that writes through a group takes what the group's setter takes, so the count has one source. A group with no record builder fails generation. Only an engine under `verifyStructure: 'runtime'` asks it, so no setter contains a check.
 
 ### `packages/codegen/src/emitters/factories.ts::sharedNames`
 
@@ -12340,6 +12400,8 @@ The sides on which the grammar root meets its neighbours tight (its entry in `ti
 
 The namespace reference the IR module exposes for a node map, given how each member is referenced, and the group namespaces it holds. A group entry's type is named through the overlay (`groupTypeOf`); its value stays spelled in `builderNamespace`.
 
+A root that is a namespace of the module's own (a family with routes, or a group) is wrapped in `namedRoot` with its kind, since a refusal at a route names the kind first and the value's own mark, if it has one, may be another kind's: a choice copies the mark of the form it builds by default.
+
 ### `packages/codegen/src/emitters/ir.ts::BuilderNamespace`
 
 The result of `builderNamespaceOf`.
@@ -12591,6 +12653,8 @@ A declaration of a name bound to a reference.
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::seatedDeclarationOf`
 
 The printer of a kind's `$seated` table entry, for the strict or the loose surface: a `Seat` over the surface's row and the builder's return, carrying the numeric refusal the surface applies (`numericSeatRefusal`). Both `composeSeats` and `composeBranch` declare their entries through it, so every seated parent with a numeric slot refuses the literals its builder refuses, and one without prints the seat it always did.
+
+A fold over a list (`foldItemsNodeOf`) is declared as a function type of its own, with the return `foldItemsBuiltType` gives. `Seat` has one return for every call, so it would hide what the builder underneath says about its items, and a slot that holds one item would refuse a list built from one. The combinator then returns the declared type (`DECLARED_RETURN`), since its own `ReturnType` of the parent is the widest one.
 
 ### `packages/codegen/src/emitters/shared.ts::SeatGeneric`
 
@@ -12928,7 +12992,7 @@ The arguments a seat's alias and its `RefusingInput` share after the declared in
 
 ### `packages/codegen/src/emitters/shared.ts::seatOverloads`
 
-A seat's overload signatures, the same signatures in the same order as the seat's alias: `Seat` is one row call `<const A extends Args>(...args: RefusingInput<A, Args, …>)`, `ConfigSeat` one config call `<const I extends Loose>(input: RefusingInput<I, Loose, …>)`, and `OptionalConfigSeat` that call over `Loose | undefined` followed by `(input?: undefined)`. A coercer declared this way has its alias's type, which each grammar's `coercer-is-its-seat` type test pins by identity. No coercer seat names the branch `Needed` a `Seat` may take, so every declaration returns the coercer's result as it is.
+A seat's overload signatures, the same signatures in the same order as the seat's alias: `Seat` is one row call `<const A extends Args>(...args: RefusingInput<A, Args, …>)`, `ConfigSeat` one config call `<const A extends [input: Loose]>(...input: A & RefusingArgument<A, Loose, …>)`, and `OptionalConfigSeat` that call with `[input?: Loose | undefined]`. A call of one argument is declared over its argument list so that a value typed `any` can be refused. A coercer declared this way has its alias's type, which each grammar's `coercer-is-its-seat` type test pins by identity. No coercer seat names the branch `Needed` a `Seat` may take, so every declaration returns the coercer's result as it is.
 
 ### `packages/codegen/src/emitters/shared.ts::TypeText`
 
@@ -13172,11 +13236,15 @@ The slots a fold's builder gives values for, in the order its config lists them:
 
 ### `packages/codegen/src/emitters/factories.ts::FoldInput`
 
-Where a fold builder's input holds its slots: `slots`, each slot in a type parameter of its own (the strict builders); `config`, one config, or the value of the slot the builder takes directly (`direct`); `value`, one slot's value or a config holding it; `items`, a list builder's arguments, with whether options may lead them (`options`) and whether a lone config may hold them under the slot's key (`keyed`).
+Where a fold builder's input holds its slots: `slots`, each slot in a type parameter of its own (the strict builders); `config`, one config, or the value of the slot the builder takes directly (`direct`); `value`, one slot's value or a config holding it; `items`, a list builder's arguments, with the option keys an object that leads them may hold, none where the list takes no options (`options`), and whether a lone config may hold them under the slot's key (`keyed`).
 
 ### `packages/codegen/src/emitters/factories.ts::foldBuiltType`
 
 The return type of a fold's builder, strict or loose, or `undefined` for a kind that is no fold. A fold position narrows its slot type to the grammar kind it holds, so a builder that returned the fold's widest type would be refused where its input fits (a parsed case tuple's case patterns rebuilt with `bareTuplePattern` and placed at `case_clause.pattern`) and accepted where it does not. It writes only how the input is put as a config of the fold's slots (`FoldInput`) and names the grammar's `FoldFacts` for the rest, so what a slot builds from text or a scalar has one source for every builder. A fold that holds its own kind is flagged (`holdsOwnKind`), since its builder takes a node of that kind as the slot's value. The loose emitter declares the builder as an overload with this return over an implementation that keeps the builder's own return type, since the body can't produce a type that depends on its input.
+
+### `packages/codegen/src/emitters/factories.ts::foldItemsBuiltType`
+
+The return type of a fold's builder that takes a list's items as its arguments (`foldBuiltType` over `FoldItems`), or `undefined` for a kind that is no fold. `items` is the kind whose builder takes the items: the node itself for a list, or the list it forwards to. That kind decides which option keys an object that leads the arguments may hold (`listOptionKeys` or `leadingOptionsOf`), and `FoldItems` takes those keys: a seat also takes a group config as an item, and only an object whose keys are all options is skipped. Coercers and seats pass the same keys. `keyed` says whether a lone config may hold the items under the slot's key, which the loose builders take and the strict ones don't. The loose coercers and both surfaces' seats (`polymorphs.ts::seatedDeclarationOf`) write the type through it.
 
 ### `packages/codegen/src/emitters/factories.ts::forwardedFoldType`
 
@@ -13330,6 +13398,10 @@ The nodes a forwarding builder hands its arguments to: its `forwardedTargetKind`
 
 How a setter's body reads one option of the options object its arguments lead with: the expression for the option of the given key (`leadingOptionsSet`).
 
+### `packages/codegen/src/emitters/factories.ts::listSettings`
+
+A list's options with the key a node keeps each under and the statement that refuses a value it can't have: a comparison with each kind id of the separator, or each member of `Delimiter`, that the option's type names, and a call only where none matches. The builders' shared data step, the setters and the drafts' `checkSetting` all take the statement from here. The refusal writes a kind as `kinds.<member>`, as a caller does.
+
 ### `packages/codegen/src/emitters/factories.ts::loneItemDelimiter`
 
 How a list whose one item always spells its separator treats a `Delimiter.None`, or `undefined` for any other list. `dropped` writes the test that one item is left with `None`, over the items and the delimiter the caller names, and `refusal` the call that refuses it (`packages/common/src/utils.ts::refuseLoneDelimiter`). A builder and a `delimiter` setter refuse there. A setter that puts in new items stores no delimiter there instead, since the caller asked for the items and not for the delimiter. A setter given the items and the options refuses the `None` it is given and drops one the list already had. The builder and the setters (`emitSeparatedListFactory`) both write it from here, so the two hold the same rule.
@@ -13337,6 +13409,10 @@ How a list whose one item always spells its separator treats a `Delimiter.None`,
 ### `packages/codegen/src/emitters/factories.ts::FactoryEmitter::finalizeSetters`
 
 The text of `factories/setters.ts`: for each kind the function that makes a node's `$with` members, and the functions they build through. A setter reads its node's other values, runs the kind's data constructor over them with the new one, and ends in `setSlot`, `setSlots` or `setListOptions`, so its text names no storage. Call it after every node is dispatched.
+
+### `packages/codegen/src/emitters/factories.ts::FactoryEmitter::finalizeCounts`
+
+The text of `factories/counts.ts`: one `counted` statement for each raw builder and each coercer that takes a fixed number of arguments. It is the only module that marks them, and importing it is what marks them, so an ES module's single evaluation marks a language once. An engine imports it under `verifyStructure: 'runtime'` and no other module does, which keeps the builder modules free of statements that would hold every builder in a bundle.
 
 ### `packages/codegen/src/emitters/factories.ts::childBuilderImports`
 
@@ -13547,6 +13623,18 @@ What a grammar's guards module (`portable/is.ts`) is emitted from: its paths, an
 ### `packages/codegen/src/emitters/inputs/portable-is.ts::GuardedPath`
 
 One path a guard is written for: the kinds that decide it, those of which only some nodes read there, and, where there are any of those, the name of its test, which the guards module declares and the query module imports. `texts` are the texts a claim reads there, which no kind spells (`guarded-paths.ts::textsClaimedAt`).
+
+### `packages/codegen/src/emitters/inputs/portable-structures.ts::PortableStructuresEmitInput`
+
+What a grammar's structures module (`portable/structures.ts`) is emitted from: the paths the language reads, and `unread`, the other paths of the contract's tree, each with the `$path`s its guard holds for, whether it is a namespace, and the read paths that state its facts (`readsStating`).
+
+### `packages/codegen/src/emitters/inputs/portable-structures.ts::StructuredPath`
+
+A path and the `$path`s of the structures its guard holds for.
+
+### `packages/codegen/src/emitters/pinned/portable-structures.ts::emitPortableStructures`
+
+Writes a grammar's structures module through the pinned builders: `portableStructures(is, kinds)`, the guards of the portable surface, which is the language's guard at each path wrapped so that it also holds for a structure with a `$path` of that path (`structureGuard`). A path's test is `pathsUnder` of the path, or, where an alias or facts in another order add to it, an arrow that tests each root and listed `$path`. A path of the contract's tree that the language has no spelling of gets, in place of a language guard, its guards at the read paths that state the path's facts, or `unreadGuard` where none does, and in the surface's `kinds` a `pathKind` or `namespaceKind`, so both trees of a contract are whole on every language. `kinds` rewrites only the branches that hold such a path and spreads the rest from the language's. It is a module of its own so that only a program that makes a portable surface loads it.
 
 ### `packages/codegen/src/emitters/inputs/portable-is.ts::GuardedKind`
 
@@ -14180,6 +14268,11 @@ of its kind (`renderFunctionsOf`, `renderTraitsOf`, `prepareFunctionOf`,
 piece starts after a blank line, before the comments it already leads with; size
 assertions that follow each other stay together.
 
+The generator models the 64-bit layout, so only 64-bit targets assert the exact
+size and that each boxed payload exceeds the inline ceiling. A payload can shrink
+on a narrower target and still be boxed. Every target checks that each inline
+payload fits under the ceiling or equals it.
+
 A macro's braces hold a token tree, not items, so the pieces inside `records_codec!`
 are built as items, rendered (`PinnedPrint`), and read back inside the macro with the
 pinned engine (`PinnedRead`). The builders' types then check them like any other item.
@@ -14336,6 +14429,10 @@ Builds attribute arguments (`RustArgumentInput`). `either` gives a single value 
 ### `packages/codegen/src/emitters/node-projection.ts::kindArg`
 
 A kind's constant as an attribute argument, `kind::X`.
+
+### `packages/codegen/src/emitters/node-projection.ts::listedTokens`
+
+The anonymous tokens a slot shows under a visible named kind, as regex's `-` under `class_character` at the ends of a range. The reader's `listed` argument and `client-utils.ts::namedUnitsAt` both take it.
 
 ### `packages/codegen/src/emitters/rust-arguments.ts::orderedKindIds`
 

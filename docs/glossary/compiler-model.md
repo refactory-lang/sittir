@@ -1047,6 +1047,10 @@ True when a slot's sole required value needs no input: a literal terminal, or a 
 
 The resolved subtype list: hidden names are expanded to their concrete kinds. This differs from `rule.subtypes`, which carries the raw names as the grammar declares them, so `subtypes` is not replaced with `rule.subtypes`. Each entry's `.node` starts as an `UnresolvedRef`, because a subtype's own node may not exist yet during the single forward-referencing pass in `assemble.ts`. `hydrateSlotRefs` hydrates it to the real node once the full node map exists, the same two-pass pattern branch and group slots use. `storageKindId` is read off each `SubtypeRef`; `assemble.ts` stamps it once, at discovery, and this constructor never re-derives it.
 
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledSupertype::holdAlso`
+
+Adds one more kind of a fold to the subtypes, after those already held under the fold's name (`alias-envelopes.ts::holdDifferingFoldKinds`).
+
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledSupertype::subtypeParseNames`
 
 ```text
@@ -5893,7 +5897,11 @@ A token that joins the token after it with some of its texts, by its model kind.
 
 ### `packages/codegen/src/compiler/model/join-seams/file.ts::TightSeamRecord`
 
-A seam that admits no space: a space inserted there lexes into a token beside it, or is a parse error (`reason`), shown on the witness's `previous` and `next` texts. Without `after` the record holds for the whole seam, and the render drops the seam's site. With `after` it holds only when the token before the seam comes from that member of the same owner (`owner:members.i`): the render makes the boundary between the two members tight (`JoinFacts.tightAfter`), and keeps the site where another member comes before. A seam with no spaced witness at all gets one record without `after`.
+A seam that admits no space: a space inserted there lexes into a token beside it, or is a parse error (`reason`), shown on the witness's `previous` and `next` texts. Without `after` the record holds for the whole seam, and the render drops the seam's site. With `after` it holds only when the token before the seam comes from that member of the same owner (`owner:members.i`): the render makes the boundary between the two members tight (`JoinFacts.tightAfter`), and keeps the site where another member comes before. A seam with no spaced witness at all gets one record without `after`, unless its comment trials differ: where no comment reads behind one member and some comment reads behind another, only the first is tight. A scanner can take a space into the next token at a place that still holds an extra, as C#'s does before the brace of an interpolation.
+
+### `packages/codegen/src/compiler/model/join-seams/file.ts::CommentTrialRecord`
+
+What a tight seam does with a comment: `reads` lists the comment kinds that, written at the seam, read back as a comment with the rest of the tree unchanged. A form that is missing there became text of a token, or broke the parse. `after` names the member before the seam that the trial was made behind, where the witness gave it. The kinds that were tried are the file's `commentKinds`.
 
 ### `packages/codegen/src/compiler/model/join-seams/file.ts::SpacedWitness`
 
@@ -5969,7 +5977,15 @@ The nearest ancestor of `next` whose grammar type is the owner the seam key name
 
 ### `packages/codegen/src/compiler/model/join-seams/oracle.ts::memberBefore`
 
-The member of the seam's owner that holds the token before the seam, as `owner:members.i`. It finds the owner node above `next` and walks its children against the owner rule's `SEQ` members in order: a field by name, a literal by text, a symbol or alias by type, passing over nullable members, a repeat taking a run of children. The result is the member holding `previous`, when `next` starts the member the seam key names and the previous member comes before it. A seam key that is not a member of a `SEQ` root, or children that do not align, give undefined: the witness then counts for the whole seam.
+The member of the seam's owner that holds the token before the seam, as `owner:members.i`. It finds the owner node above `next` and aligns its children with the owner rule's `SEQ` members (`membersBeside`). The result is the member holding `previous`, when `next` starts the member the seam key names and the previous member comes before it. A seam key that is not a member of a `SEQ` root, or children that do not align, give undefined: the witness then counts for the whole seam.
+
+### `packages/codegen/src/compiler/model/join-seams/oracle.ts::standsAtSeam`
+
+Whether two neighbouring leaves of a parsed text meet at the seam the key names: the lowest node that holds both is the seam's owner, and `next` begins the member of the owner's `SEQ` the key names (its first index, where the key goes on into that member). An owner higher up is not enough. In `a .. (.. ..)` the last two `..` stand under a bounded range, but they meet in the range nested in it, and say nothing about the bounded range's own operator. Where the tree can't show the place, the answer is no: an owner that is a hidden rule, a rule that is a choice at its top, and children that a hidden rule inside the owner spreads over several members. Such a check stays undecided, which costs a proof and never a wrong one: the seam keeps its space unless another state proves it can go.
+
+### `packages/codegen/src/compiler/model/join-seams/oracle.ts::membersBeside`
+
+The members of the owner's `SEQ` that hold `previous` and begin with `next`, found by walking the node's children against the members in order: a field by name, a literal by text, a symbol or alias by type, passing over nullable members, a repeat taking a run of children. Undefined when the rule is no `SEQ` or its children do not align.
 
 ### `packages/codegen/src/compiler/model/join-seams/oracle.ts::parsesAsBuilt`
 
@@ -5978,6 +5994,22 @@ Whether a built instance's tight text parsed as it was built: no error, and the 
 ### `packages/codegen/src/compiler/model/join-seams/oracle.ts::lexStatesOf`
 
 The parse states the log shows a token lexed in: those of the events ending at `end`, narrowed to the ones that began at `offset` and to `symbol` when either is given.
+
+### `packages/codegen/src/compiler/model/join-seams/oracle.ts::lookaheadsBefore`
+
+The `lookahead` externals the log shows read, with no width, where the token that ends at `end` begins.
+
+### `packages/codegen/src/compiler/model/join-seams/oracle.ts::TokenRead`
+
+What `statesReading` asks about one token of a built text: where it ends, its symbol, the state of the check that asks, the states in which the walk has that symbol at the check's seam (`seamStates`), whether the two tokens meet at that seam in the parsed text (`atSeam`), the grammar's `lookahead` externals, and whether one of them is valid in a state.
+
+### `packages/codegen/src/compiler/model/join-seams/oracle.ts::statesReading`
+
+The parse states that read a token of a built text: those the log shows lexing it, and the asking check's own state where a `lookahead` stood before the token. A scanner emits a `lookahead` from the text ahead alone, wherever the token is valid, so the same text gets it in every state that takes it, and the token is read right after it. Rust's `break || b` reads `_before_operand` in the state after `break` and the first `|` in the next one. The same holds for a state the parser only passes by reductions, which the log never shows lexing: after `if a {}` as a statement, `|| b` gets the `lookahead` in the block's last state, and the state after the `if` takes it as well.
+
+The check's state counts only where the token was read at the check's seam: in a state the walk gives the seam for that symbol, and with the two tokens meeting at the seam in the parsed text (`standsAtSeam`). A text with a parse error at the seam credits no state this way, since its tree can't show where the tokens meet. After `return`, the text `& &a` reads two borrows, and it says nothing about a binary `&` before a borrow, which the walk also has in the state after `return`. The text `return .. ..` reads `..` in a state the walk gives a lower-bounded range, but it parses as an upper-bounded range, so it says nothing about the lower-bounded one. Such a check stays unbuildable, and the seam keeps the mark its other states prove.
+
+Without the first rule, every check in a state where a `lookahead` is valid stays unbuildable, and a seam that no other state proves keeps an unproven arm.
 
 ### `packages/codegen/src/compiler/model/join-seams/oracle.ts::readsToken`
 
@@ -6000,6 +6032,24 @@ The reason a tight record gives when the text with `SEAM_SPACE` inserted at the 
 ### `packages/codegen/src/compiler/model/join-seams/oracle.ts::SPACE_IN_HIDDEN_TOKEN`
 
 The reason a tight record gives when the inserted space was neither skipped as layout nor taken into a visible leaf: the next token was not lexed from right after it (`spaceIsPadding`), so a hidden token took it.
+
+### `packages/codegen/src/compiler/model/join-seams/comment-trial.ts::CommentSample`
+
+One comment form of a grammar as the trials write it: the kind, and a text of it.
+
+### `packages/codegen/src/compiler/model/join-seams/comment-trial.ts::commentSamplesOf`
+
+A text for each named extra of the grammar, built from its token's pattern, else the first one the corpus holds. A form that ends its line gets a line break, since what follows would otherwise be part of it. A form with neither gets no sample and is not tried.
+
+### `packages/codegen/src/compiler/model/join-seams/comment-trial.ts::commentsReadAt`
+
+The comment kinds that can stand at a place of a source: each sample is written there and parsed, and counts when the parse has no error, holds an extra of that kind right there, and is otherwise the same tree.
+
+### `packages/codegen/src/compiler/model/join-seams/comment-sides.ts::commentSidesOf`
+
+For each kind, the comment kinds that cannot stand before and after it. It walks every rule the start rule reaches and asks of each gap between two members what the trials found (`CommentTrialRecord`). A gap that is not tight refuses nothing; a tight one refuses the forms that did not read there; a gap before an immediate token without a trial refuses all, as no extra can stand there. A trial counts for the member it was made behind. It refuses its forms there also where the seam is tight only behind another member. A gap that has trials only behind other members takes theirs, since the corpus may be unable to hold it: C#'s parser takes no empty interpolated string.
+
+A kind at the edge of a visible kind also stands where that kind stands. A side refuses a form only where every place the kind stands in refuses it, so a kind that stands both inside a string and outside takes the comment everywhere. Where no form that was tried can stand, the forms without a sample are refused too. An aliased node answers under its alias and under the rule it is made from.
 
 ### `packages/codegen/src/compiler/model/join-seams/corpus-witness.ts::SpacedVerdict`
 
@@ -6024,6 +6074,10 @@ Reads each error-free corpus source as a witness for seams the built instances c
 ### `packages/codegen/src/compiler/model/join-seams/corpus-witness.ts::spacedOutcome`
 
 Inserts `SEAM_SPACE` at `at` and reparses. `inseparable` when a leaf covers the space (`absorbedAt`), when the reparse has an error at the seam, or when the next token was not lexed from right after the space (a hidden token took it); no outcome when the only error lies elsewhere; otherwise `same` or `differs` by comparing the trees.
+
+### `packages/codegen/src/compiler/model/join-seams/corpus-witness.ts::witnessesBehindOthers`
+
+Tries each seam that some witness found inseparable behind every other member that stands before it in the corpus. What decides a gap can be the member before it: a space before the brace that closes an interpolation is text of a format specifier, and layout after an expression. The other witnesses reach only places whose tokens can take in a space, so a name before the brace is none of them. Here a place is found by its position in the tree (`memberBefore`), once for each member, and gets the space (`spacedOutcome`) and, where that is inseparable, the comments (`commentsReadAt`).
 
 ### `packages/codegen/src/compiler/model/join-seams/corpus-witness.ts::mergedOutcome`
 
@@ -8137,6 +8191,7 @@ The node kinds a slot takes besides those it holds, each with the one of the slo
 2. the only kind that takes it bare (`kindsTakenBare`), if it takes it by the text it writes around it (`takesNodeBare`); if not, no kind takes the node;
 3. the slot's declared default, when that takes it and holds no list;
 4. the kind an array builds at the slot (`arrayKindAt`), when the node can be one of its items (`kindsTakenAsItem`): the node alone is then a list of one.
+5. the slot's declared default again, when none of the slot's kinds takes the node itself and the default's own slot places it, at any depth (`kindsPlacedByDefault`): rust's `attributes: [x]` on a match arm is `#[x]`, a name inside a path inside an attribute.
 
 The chosen kind's own slot places the node again, so both steps are asked here: a node for which no kind can be chosen, or that the chosen kind can't place in turn, is left out. TypeScript's assignment target is the second case, since a unary expression could go into an object pattern or a non-null expression, both of which a target may be. Where the slot holds a kind only in a narrower form, the form decides what it takes (`narrowerFormsAt`).
 
@@ -8224,7 +8279,7 @@ Whether a kind writes nothing but what it holds: a compound with one content slo
 
 ### `packages/codegen/src/compiler/model/from.ts::kindsTakenByDefault`
 
-What a kind takes when it is a slot's declared default and nothing else decides: everything it takes bare, with or without text of its own. It is empty for a kind that holds a list, because such a default says which kind an array builds. A lone node goes there as the array's one item, by the step after this one (`kindsTakenAsItem`).
+What a kind takes when it is a slot's declared default and nothing else decides: everything it takes bare, with or without text of its own, and what the one kind it holds takes in turn: the text of a name goes through rust's `attribute_item` into its attribute's path. It is empty for a kind that holds a list, because such a default says which kind an array builds. A lone node goes there as the array's one item, by the step after this one (`kindsTakenAsItem`).
 
 ### `packages/codegen/src/compiler/model/from.ts::kindsTakenBare`
 
@@ -8984,7 +9039,11 @@ The member texts a bare string at this slot reaches a wrapper kind with, each ma
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::foldsWhole`
 
-Whether this copy, folded into its source, admits just the kinds its source does, so only its words may be fewer. `compiler/alias-envelopes.ts::linkCopyFolds` stamps it from `wholeCopiesOf`. A place that holds such a copy holds the whole source (`foldedKindOf`), so the copy has no narrowing: no type, structure row or placement is written for it.
+Whether this copy, folded into its source, admits just the kinds its source does, so only its words may be fewer. `compiler/alias-envelopes.ts::linkCopyFolds` stamps it from `wholeCopiesOf`, and on every copy that stands beside its source (`standsBesideSource`), whatever that copy admits. A place that holds such a copy holds the whole source (`foldedKindOf`), so the copy has no narrowing: no type, structure row or placement is written for it.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::standsBesideSource`
+
+Whether this copy, shown as its source, stands beside that source in every place that holds it: each slot, list or supertype listing that admits the copy admits the source too, directly or through a supertype. `compiler/alias-envelopes.ts::linkCopyFolds` stamps it. Such a copy exists for the parser alone, as rust's brace macro that ends a statement does (`m! { a } *c;` is a macro call and then `*c`). A node read as it is a node of its source: the copy folds whole and is no kind under its source. The fact is written into the node model, and the bindings model carries it (`bindings/facts.ts::ModelNode`), so that the copy is no form of its source and no kind a claim on its source matches (`bindings/routes.ts::formOfItsSource`, `shownKinds`): no path gets a guard, form or builder for it. The engine stamps its nodes with the source's kind id, so the tables a reader looks a kind up in (`querySlots`, the portable table's `slots`) have no row for it. Its slots are also no place a portable builder is chosen by (`emitters/overlays/portable/build.ts`): rust's copy holds a token group in braces alone, and counted as a place it would make braces the only form a bare `macro.group` builds. The grammar bindings still write its fields' names as its source's, since the parser's rule has fields of its own.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNodeBase::foldPlace`
 

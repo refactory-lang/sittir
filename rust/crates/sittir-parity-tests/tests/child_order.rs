@@ -11,7 +11,7 @@
 //! does.
 #![cfg(feature = "arena")]
 
-use sittir_core::arena::{header_of, slot_into, slots_into, Address, ArenaError, ArenaRead, BodySlot, Cell, HydrateNode, NodeSite, ReadShape, RecordCells, RecordGrammar, RecordSink, SlotNode, WriteCell};
+use sittir_core::arena::{header_of, slot_into, slots_into, Address, ArenaError, ArenaRead, BodySlot, Cell, HydrateNode, NodeSite, ReadShape, RecordCells, RecordGrammar, RecordShape, RecordSink, SlotNode, WriteCell};
 use sittir_core::engine::{Backing as _, Descendant, Engine, EngineGrammar as _};
 use sittir_core::query::Plan;
 use sittir_core::nodes::{Kid, Nodes as _};
@@ -65,13 +65,13 @@ fn a_java_creation_s_cells_name_its_children_in_source_order_and_its_template_wr
         let mut engine = Engine::new(sittir_java::JavaGrammar, sittir_java::render::options::defaults()).expect("an engine");
         let options = engine.options().clone();
         let (read, root) = sittir_parity_tests::rooted(&engine.parse_records::<AnyNode>(source).expect("a read")).expect("a root");
-        let built = engine.written().built();
-        let arena: &dyn ArenaRead = &*built;
+        let built = engine.built();
+        let arena: &dyn ArenaRead = built;
         for holder in records_under(arena, root, AnyNode::shape) {
             let starts: Vec<u32> = cell_children(arena, holder, AnyNode::shape).into_iter().map(|child| sittir_parity_tests::stood(arena, read, child).start).collect();
             assert!(starts.is_sorted(), "a record of {} names children starting at {starts:?} in its cells, in {source:?}", sittir_java::JavaGrammar::kind_name(header_of(arena.words(holder, 1).expect("a header")[0]).0));
         }
-        let written = engine.render_at(&built, root, ChangedEdges::default(), &options, true, |_| Ok(())).map(rendered_text).expect("a render from templates");
+        let written = engine.render_at(built, root, ChangedEdges::default(), &options, true, |_| Ok(())).map(rendered_text).expect("a render from templates");
         assert_eq!(tokens(&written), tokens(source), "the template writes {written:?}");
     }
 }
@@ -102,9 +102,9 @@ fn slot_walk_against_navigation<G: RecordGrammar + Copy, N: HydrateNode + Record
         let source = source.as_ref();
         let mut engine = Engine::new(grammar, options()).expect("an engine");
         let Some((read, root)) = engine.parse_records::<N>(source).ok().as_ref().and_then(sittir_parity_tests::rooted) else { continue };
-        let built = engine.written().built();
-        let arena: &dyn ArenaRead = &*built;
-        let over = sittir_parity_tests::records_of(&engine, &built, read, root).expect("a tree over the records");
+        let built = engine.built();
+        let arena: &dyn ArenaRead = built;
+        let over = sittir_parity_tests::records_of(&engine, built, read, root).expect("a tree over the records");
         let mut nodes = over.nodes();
         let mut pending = vec![NodeIndex::ROOT];
         while let Some(index) = pending.pop() {
@@ -217,10 +217,10 @@ fn descendants_against_slot_walk<G: RecordGrammar + Copy, N: HydrateNode + Recor
         let quoted = source.chars().take(60).collect::<String>();
         let mut engine = Engine::new(grammar, options()).expect("an engine");
         let Some((read, root)) = engine.parse_records::<N>(source).ok().as_ref().and_then(sittir_parity_tests::rooted) else { continue };
-        let built = engine.written().built();
-        let arena: &dyn ArenaRead = &*built;
+        let built = engine.built();
+        let arena: &dyn ArenaRead = built;
         compared += 1;
-        let over = sittir_parity_tests::records_of(&engine, &built, read, root).expect("a tree over the records");
+        let over = sittir_parity_tests::records_of(&engine, built, read, root).expect("a tree over the records");
         let mut nodes = over.nodes();
         let navigated_text = |item: &Descendant| match *item {
             Descendant::Node(kid) => descendant_text::<G>(kid.display, false),
@@ -324,20 +324,19 @@ fn read_and_built_walks<G: RecordGrammar + Copy, N: ReadNode + HydrateNode + Rec
     };
     let mut engine = Engine::new(grammar, options()).expect("an engine");
     let read = engine.parse_records::<N>(source).expect("a read").root.expect("a root");
-    let store = engine.written().clone();
     let built_root = {
-        let mut built = engine.written().built_mut();
+        let (built, store) = engine.writing();
         let mut link = |_: &NodeCoordinate| Err(ArenaError::Unwritable("a child with no record"));
-        let word = node.write_cell(&mut RecordSink::built(&mut built, &store, &mut link)).expect("a built record");
+        let word = node.write_cell(&mut RecordSink::built(built, store, &mut link)).expect("a built record");
         match Cell::decode(word, &*built) {
             Ok(Cell::Child { at, .. }) => at,
             other => panic!("a built root: {other:?}"),
         }
     };
-    let built = engine.written().built();
+    let built = engine.built();
     let (mut read_walk, mut built_walk) = (Vec::new(), Vec::new());
-    walk_down::<G>(&*built, G::read_shape(), read, 0, &mut read_walk);
-    walk_down::<G>(&*built, G::read_shape(), built_root, 0, &mut built_walk);
+    walk_down::<G>(built, G::read_shape(), read, 0, &mut read_walk);
+    walk_down::<G>(built, G::read_shape(), built_root, 0, &mut built_walk);
     (read_walk, built_walk)
 }
 
@@ -407,6 +406,24 @@ fn with_run_witnesses(name: &str, sources: Vec<String>) -> Vec<String> {
     sources.into_iter().chain(ALIASED_AND_COMMENTED.iter().filter(|(grammar, _)| *grammar == name).map(|(_, source)| (*source).to_owned())).collect()
 }
 
+/// `held`, the nodes a slot of the record at `at` holds, with `None` at each
+/// hole of a list, a cell of its run that holds nothing.
+fn with_holes(arena: &dyn ArenaRead, shape: RecordShape, at: Address, slot: BodySlot, held: Vec<SlotNode>) -> Vec<Option<SlotNode>> {
+    let words = arena.words(at, shape.words).expect("a record");
+    let run = match slot {
+        BodySlot::Cell(cell) => Some(shape.cells[usize::from(cell)]).filter(|cell| cell.run && words[cell.word as usize] != 0),
+        _ => None,
+    };
+    let Some(run) = run else { return held.into_iter().map(Some).collect() };
+    let mut held = held.into_iter();
+    let items: Vec<Option<SlotNode>> = sittir_parity_tests::slot_cells(arena, words, run)
+        .into_iter()
+        .filter_map(|cell| if matches!(Cell::decode(cell, arena).expect("a cell"), Cell::Absent) { Some(None) } else { held.next().map(Some) })
+        .collect();
+    assert!(held.next().is_none(), "a run has a cell for each node its slot holds");
+    items
+}
+
 /// The nodes one slot of the record at `at` holds, as `slot_into` reads it.
 fn one_slot(arena: &dyn ArenaRead, shape: ReadShape, at: Address, slot: BodySlot) -> Vec<SlotNode> {
     let mut held = Vec::new();
@@ -426,14 +443,15 @@ fn slot_plan(kinds: &[KindId], number: usize, mut spec: serde_json::Value) -> Pl
 }
 
 /// One record's read of one slot: its node, the kind it stamps, the slot as
-/// its shape keeps it, the nodes `slot_into` reads there, and for a keyword
+/// its shape keeps it, the nodes `slot_into` reads there with the holes
+/// between them (`with_holes`), and for a keyword
 /// slot shown as a display kind (`presence = display(…)`), that kind and
 /// the token the query sees it as.
 struct SlotRead {
     index: NodeIndex,
     kind: KindId,
     slot: String,
-    held: Vec<SlotNode>,
+    held: Vec<Option<SlotNode>>,
     shown: Option<(KindId, KindId)>,
 }
 
@@ -444,8 +462,8 @@ struct SlotRead {
 /// line per kind, slot and answer with how many nodes answered so and a
 /// source that has one. A slot is read for each record of each of
 /// `sources` read by the grammar `name`, by its number in its kind's shape:
-/// a count of at least as many nodes as it holds holds and one more does
-/// not, each kind it holds is one an `is` finds there, and a filtered walk
+/// a count of at least as many items as it holds, holes included, holds and
+/// one more does not, each kind it holds is one an `is` finds there, and a filtered walk
 /// lists a node of its kind when the slot holds a node, and whenever the
 /// filter asks for none. The counts: records read, plan answers compared,
 /// walk listings compared, nodes with no record, and nodes of the records
@@ -467,9 +485,9 @@ fn slot_answers_against_slot_hits<G: RecordGrammar + Copy, N: HydrateNode + Reco
         let quoted = source.chars().take(60).collect::<String>();
         let mut engine = Engine::new(grammar, options()).expect("an engine");
         let Some((read, root)) = engine.parse_records::<N>(source).ok().as_ref().and_then(sittir_parity_tests::rooted) else { continue };
-        let built = engine.written().built();
-        let arena: &dyn ArenaRead = &*built;
-        let over = sittir_parity_tests::records_of(&engine, &built, read, root).expect("a tree over the records");
+        let built = engine.built();
+        let arena: &dyn ArenaRead = built;
+        let over = sittir_parity_tests::records_of(&engine, built, read, root).expect("a tree over the records");
         let ctx = over.read_ctx();
         let mut rounds: Vec<Vec<SlotRead>> = Vec::new();
         let mut nodes = over.nodes();
@@ -504,7 +522,7 @@ fn slot_answers_against_slot_hits<G: RecordGrammar + Copy, N: HydrateNode + Reco
                     BodySlot::Count { kind, tokens, .. } => (format!("count {}", G::kind_name(kind)), tokens.first().filter(|&&token| token != kind).map(|&token| (kind, token))),
                     BodySlot::TextFlag { spelling, .. } => (format!("text flag {spelling}"), None),
                 };
-                rounds[number].push(SlotRead { index, kind, slot: described, held: one_slot(arena, G::read_shape(), at, slot), shown });
+                rounds[number].push(SlotRead { index, kind, slot: described, held: with_holes(arena, shape, at, slot, one_slot(arena, G::read_shape(), at, slot)), shown });
             }
         }
         let tree = parsed(grammar, options(), source);
@@ -518,7 +536,7 @@ fn slot_answers_against_slot_hits<G: RecordGrammar + Copy, N: HydrateNode + Reco
             let kinds: Vec<KindId> = reads.iter().map(|read| read.kind).collect::<BTreeSet<_>>().into_iter().collect();
             let of = |index: NodeIndex| reads.iter().find(|read| read.index == index).expect("a read");
             let line = |read: &SlotRead, storage: &str, answer: String| {
-                let held: Vec<String> = read.held.iter().map(|node| descendant_text::<G>(node.kind, matches!(node.site, NodeSite::Unit(_) | NodeSite::Flag { .. } | NodeSite::Count { .. }))).collect();
+                let held: Vec<String> = read.held.iter().map(|item| item.map_or_else(|| "a hole".to_owned(), |node| descendant_text::<G>(node.kind, matches!(node.site, NodeSite::Unit(_) | NodeSite::Flag { .. } | NodeSite::Count { .. })))).collect();
                 format!("{name} {storage}: {} slot {number} ({}), holding {held:?} by slot_into, {answer}", G::kind_name(read.kind), read.slot)
             };
             let mut checks: Vec<(String, Plan, Vec<NodeIndex>, bool)> = Vec::new();
@@ -526,7 +544,7 @@ fn slot_answers_against_slot_hits<G: RecordGrammar + Copy, N: HydrateNode + Reco
             let mut by_kind: BTreeMap<KindId, Vec<NodeIndex>> = BTreeMap::new();
             for read in reads {
                 by_count.entry(read.held.len()).or_default().push(read.index);
-                for kind in read.held.iter().map(|node| node.kind).collect::<BTreeSet<_>>() {
+                for kind in read.held.iter().flatten().map(|node| node.kind).collect::<BTreeSet<_>>() {
                     let seen = match read.shown {
                         Some((display, token)) if display == kind => {
                             counts[6] += 1;
@@ -546,7 +564,7 @@ fn slot_answers_against_slot_hits<G: RecordGrammar + Copy, N: HydrateNode + Reco
             }
             let mut by_end: BTreeMap<(&str, KindId), Vec<NodeIndex>> = BTreeMap::new();
             for read in reads {
-                for (anchor, end) in [("first", read.held.first()), ("last", read.held.last())] {
+                for (anchor, end) in [("first", read.held.first().copied().flatten()), ("last", read.held.last().copied().flatten())] {
                     match end {
                         Some(node) if matches!(node.site, NodeSite::Record(_) | NodeSite::Leaf(_)) => by_end.entry((anchor, node.kind)).or_default().push(read.index),
                         Some(_) => counts[7] += 1,
@@ -649,9 +667,9 @@ fn an_absent_slot_and_an_empty_list_hold_nothing_and_are_available() {
     let options = sittir_rust::render::options::defaults;
     let mut engine = Engine::new(sittir_rust::RustGrammar, options()).expect("an engine");
     let (read, root) = sittir_parity_tests::rooted(&engine.parse_records::<N>(source).expect("a read")).expect("a root");
-    let built = engine.written().built();
-    let arena: &dyn ArenaRead = &*built;
-    let over = sittir_parity_tests::records_of(&engine, &built, read, root).expect("a tree over the records");
+    let built = engine.built();
+    let arena: &dyn ArenaRead = built;
+    let over = sittir_parity_tests::records_of(&engine, built, read, root).expect("a tree over the records");
     let ctx = over.read_ctx();
     let mut nodes = over.nodes();
     let (mut pending, mut block) = (vec![NodeIndex::ROOT], None);

@@ -39,8 +39,8 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the engine modules through the
 		expect(text.startsWith(`${HEADER}\n/**\n * Backend selection. Loads the grammar-local \`sittir-rust\` native build\n`)).toBe(true);
 		for (const line of [
 			`const NATIVE_RENDER_NODE_ABI = ${input.renderNodeAbi};\n`,
-			'export interface NativeEngine extends NativeEngineInstance {\n',
-			'SittirEngine: new (options?: { options?: object }) => NativeEngine;',
+			'export interface NativeModule extends NativeModuleLike<unknown> {\n\trenderModuleHash(): string;\n\tnativeRenderNodeAbi(): number;\n',
+			'nativeHash = loaded.renderModuleHash();\n',
 			'let cached: BackendStatus | null = null;\n',
 			`const NATIVE_MODULE_PATH = fileURLToPath(new URL('../native/${input.loader}', import.meta.url));\n`,
 			"return Object.freeze({ name: 'js', reason, hashMatch: false });",
@@ -96,13 +96,15 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the engine modules through the
 		);
 		for (const line of [
 			"import { queryPaths, queryModifiers, querySlotModifiers } from './portable/query.js';\n",
-			"import type { PortableIs, PortableKinds } from './portable/index.js';\n",
+			"import type {\n\tPortableIds,\n\tPortableIs,\n\tPortableKinds,\n\tPortableStructurePaths,\n\tPortableTexts\n} from './portable/index.js';\n",
 			"import { buildBlockComment } from './factories/raw.js';\n",
 			"import { comment } from './factories/coerce.js';\n",
 			'build: (text: string) => buildBlockComment(text as `/*${string}/`, false)',
 			'rootKinds: Object.freeze([1, 2]),',
 			"build: () => import('./portable/build.js').then((m) => m.portableBuild),",
-			"project: () => import('./portable/project.js').then((m) => m.project)",
+			"project: () => import('./portable/project.js').then((m) => m.project),",
+			"structures: () => import('./portable/structures.js').then((m) => m.portableStructures)",
+			'readonly is: PortableSurfaceGuards<',
 			'readonly map: RustMap;',
 			'readonly build: typeof portableBuild;',
 			'queryPaths,\n\tqueryModifiers,\n\tquerySlotModifiers\n'

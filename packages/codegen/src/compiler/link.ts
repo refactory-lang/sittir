@@ -1,5 +1,5 @@
 import type { MergeEffect } from '../dsl/verbs/effects.ts';
-import { needsSentinel, sentinelNamesOf } from '../dsl/primitives/role.ts';
+import { isZeroWidthRole, needsSentinel, sentinelNamesOf, zeroWidthNamesOf } from '../dsl/primitives/role.ts';
 import { emitShapeFailure } from './diagnostics/emit-diagnostics.ts';
 import {
 	ALIAS,
@@ -162,8 +162,8 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 	const wordMatcherRegex = evaluated.wordMatcher;
 	const visible = stampParserVisibility(spliced, catalogCtx, wordMatcherRegex);
 	const externalRoles = buildExternalRolesMap(visible.externalRoles);
-	const sentinels = sentinelNamesOf(externalRoles);
-	const raw = withoutReferences(visible, sentinels);
+	const zeroWidth = zeroWidthNamesOf(externalRoles);
+	const raw = withoutReferences(visible, zeroWidth, sentinelNamesOf(externalRoles));
 	const supertypes = new Set(raw.supertypes);
 	const factoryInline = new Set(raw.factoryInline);
 	const references = [...raw.references];
@@ -198,7 +198,7 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 	stripResolvedRoleRules(rules);
 	createSyntheticExternalRules(
 		rules,
-		ruleListParts(raw.externals).names.filter((name) => !sentinels.has(name))
+		ruleListParts(raw.externals).names.filter((name) => !zeroWidth.has(name))
 	);
 	const inlineListCycle = inlineListCycleNames(rules, linkCtx);
 	if (inlineListCycle.length > 0) {
@@ -378,10 +378,10 @@ function stripResolvedRoleRules(rules: Record<string, Rule<'link'>>): void {
 	}
 }
 
-function withoutReferences(raw: RawGrammar, names: ReadonlySet<string>): RawGrammar {
-	if (names.size === 0) return raw;
+function withoutReferences(raw: RawGrammar, zeroWidth: ReadonlySet<string>, sentinels: ReadonlySet<string>): RawGrammar {
+	if (zeroWidth.size === 0) return raw;
 	const pruned = (rule: Rule<'evaluate'>): Rule<'evaluate'> | undefined => {
-		if (needsSentinel(rule, names)) return undefined;
+		if (needsSentinel(rule, sentinels) || (rule.type === SYMBOL && zeroWidth.has(rule.name))) return undefined;
 		const { content, members } = rule as { content?: Rule<'evaluate'>; members?: readonly Rule<'evaluate'>[] };
 		if (content !== undefined) {
 			const kept = pruned(content);
@@ -389,11 +389,18 @@ function withoutReferences(raw: RawGrammar, names: ReadonlySet<string>): RawGram
 			return kept === undefined ? undefined : ({ ...rule, content: kept } as Rule<'evaluate'>);
 		}
 		if (members === undefined) return rule;
-		const kept = members.flatMap((member) => pruned(member) ?? []);
+		const held = rule.type === CHOICE ? members.flatMap((member) => (member.type === SYMBOL ? [member.name] : [])) : [];
+		const kept = members.flatMap((member) => {
+			const as = pruned(member);
+			if (as === undefined) return [];
+			const alone = as.type === SEQ && as.members.length === 1 ? as.members[0]! : as;
+			const readBySupertype = as !== member && alone.type === SYMBOL && held.some((supertype) => supertypeHolds(alone.name, { raw, supertype, seen: new Set() }));
+			return readBySupertype ? [] : [as];
+		});
 		if (kept.length === members.length && kept.every((member, i) => member === members[i])) return rule;
 		if (kept.length === 0) return undefined;
 		const pruning = { ...rule, members: kept } as Rule<'evaluate'>;
-		const lostAnEmptyArm = rule.type === CHOICE && members.some((member) => (member.type === OPTIONAL || member.type === REPEAT) && pruned(member) === undefined);
+		const lostAnEmptyArm = rule.type === CHOICE && members.some((member) => pruned(member) === undefined && !needsSentinel(member, sentinels));
 		return lostAnEmptyArm ? ({ type: OPTIONAL, content: pruning } as Rule<'evaluate'>) : pruning;
 	};
 	const rules = Object.fromEntries(
@@ -404,6 +411,20 @@ function withoutReferences(raw: RawGrammar, names: ReadonlySet<string>): RawGram
 		})
 	);
 	return { ...raw, rules: rules as RawGrammar['rules'] };
+}
+
+interface SupertypeCtx {
+	readonly raw: RawGrammar;
+	readonly supertype: string;
+	readonly seen: Set<string>;
+}
+
+function supertypeHolds(name: string, ctx: SupertypeCtx): boolean {
+	const { raw, supertype, seen } = ctx;
+	if (seen.has(supertype) || !raw.supertypes.includes(supertype)) return false;
+	seen.add(supertype);
+	const rule = raw.rules[supertype] as { readonly members?: readonly Rule<'evaluate'>[] } | undefined;
+	return (rule?.members ?? []).some((member) => member.type === SYMBOL && (member.name === name || supertypeHolds(name, { ...ctx, supertype: member.name })));
 }
 
 function createSyntheticExternalRules(
@@ -1880,7 +1901,7 @@ const RULE_TYPE_TO_ROLE = {
 function resolveSymbolRoleOrPass(rule: SymbolRule<'link'>, ctx: LinkCtx): Rule<'link'> {
 	const { rules: allRules, externalRoles } = ctx;
 	const preBound = externalRoles.get(rule.name);
-	if (preBound && preBound.role !== 'sentinel') {
+	if (preBound && !isZeroWidthRole(preBound.role)) {
 		return { type: ROLE_TO_RULE_TYPE[preBound.role], inlinedFrom: rule.name } as Rule<'link'>;
 	}
 	const target = allRules[rule.name];

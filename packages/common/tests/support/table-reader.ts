@@ -1,7 +1,9 @@
-import { entriesHolding, readableEntries, type PlanItems } from '../../../codegen/src/bindings/read-entries.ts';
+import { entriesHolding, readableEntries } from '../../../codegen/src/bindings/read-entries.ts';
+import type { PlanItems } from '@sittir/model/plan-holds';
 import { hasKind } from '@sittir/common/portable';
-import { accessedValues, valueText } from '@sittir/common/portable/utils';
+import { valueText } from '@sittir/common/portable/utils';
 import { keywordsRead } from '../../src/portable/slot-values.ts';
+import { slotItems } from '../../src/record-view.ts';
 import type { PortableReadTable } from '@sittir/model/portable-read-table';
 import type { QuerySlots, SlotSubject } from '@sittir/types';
 
@@ -20,7 +22,8 @@ export function tableReader({ entries, fixedText }: PortableReadTable, querySlot
 		const slot = querySlots[node.$type]?.find(([, number]) => number === slots[node.$type]);
 		if (slot === undefined) return undefined;
 		const [accessor, , keyword, , kind] = slot;
-		const items = accessedValues(node, accessor).filter((item) => item !== null);
+		// A hole of a list is an item; a slot that holds null alone holds nothing.
+		const items = slotItems(node, accessor).filter((item, _, all) => item !== null || all.length > 1);
 		return keyword === undefined ? items : items.flatMap((item) => Array.from({ length: keywordsRead(item) }, () => new Keyword(keyword, kind)));
 	};
 	const typeOf = (item: unknown): readonly number[] => (typeof item === 'number' ? [item] : item instanceof Keyword ? (item.kind === undefined ? [] : [item.kind]) : hasKind(item) ? [item.$type] : []);

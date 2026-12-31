@@ -15,8 +15,8 @@ export const HELD_CEILINGS: Readonly<Record<string, ArenaCeilings>> = {
 };
 
 export const REBUILT_CEILINGS: Readonly<Partial<Record<WorkerKind, ArenaCeilings>>> = {
-	'rebuilt-flat': { arenaChunkBytes: 1_048_576 },
-	'rebuilt-nested': { arenaChunkBytes: 1_572_864 }
+	'rebuilt-flat': { arenaChunkBytes: 253_923 },
+	'rebuilt-nested': { arenaChunkBytes: 147_409 }
 };
 
 export const arenaValues = (memory: Readonly<Record<string, number>> | undefined): Record<string, number> =>
@@ -71,11 +71,11 @@ export function arenaReadings(measurements: readonly ArenaMeasurement[], held?: 
 	return [...readings.values()];
 }
 
-const verdictOf = ({ kind, bytes, ceiling, unread, overCeiling, judged }: ArenaReading): string => {
+const verdictOf = ({ bytes, ceiling, unread, overCeiling, judged }: ArenaReading): string => {
 	if (unread) return 'no figure read';
 	if (ceiling === null) return 'no ceiling';
 	if (overCeiling) return judged ? 'over its ceiling' : 'over its ceiling, not held to it';
-	return judged && KINDS[kind].held !== undefined && bytes! < ceiling ? 'below its ceiling: lower it' : 'within';
+	return judged && bytes! < ceiling ? 'below its ceiling: lower it' : 'within';
 };
 
 export function arenaSection(readings: readonly ArenaReading[]): string[] {

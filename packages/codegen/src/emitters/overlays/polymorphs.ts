@@ -4,15 +4,15 @@ import type { PortableMountCall } from '@sittir/model/portable-table';
 import { emitShapeFailure } from '../../compiler/diagnostics/emit-diagnostics.ts';
 import type { NodeMap } from '../../compiler/types.ts';
 import type { InnerSideCtx } from '../../compiler/model/trivia.ts';
-import { AbstractAssembledCompound, AssembledEnum, AssembledList, AssembledSupertype, delimiterPreferenceOf, isKindIdStored, isNodeRef, isRequired, slotFilledWhenOmitted, storageKindOfRef, storageNodeOf, type AssembledNode, type AssembledNonterminal } from '../../compiler/model/node-map.ts';
+import { AbstractAssembledCompound, AssembledEnum, AssembledList, AssembledSupertype, delimiterPreferenceOf, isAuthoredCompound, isKindIdStored, isNodeRef, isRequired, slotFilledWhenOmitted, storageKindOfRef, storageNodeOf, type AssembledNode, type AssembledNonterminal } from '../../compiler/model/node-map.ts';
 import { pascalCase } from '../../compiler/model/casing.ts';
 import type { KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
-import { arrayTypeOf, isOneOf, keyTest, coercerShadow, slotMinimum, leadingOptionsOf, functionTypeOf, plainParams, refusingParam, seatDeclaration, withTrailingParam, type LeadingOptions, type LooseRefusal, type Parameter, type RefusingParams } from '../shared.ts';
+import { arrayTypeOf, isOneOf, keyTest, coercerShadow, slotMinimum, leadingOptionsOf, declaredOverload, functionTypeOf, functionTypeText, plainParams, refusingParam, seatDeclaration, withTrailingParam, type LeadingOptions, type LooseRefusal, type Parameter, type RefusingParams } from '../shared.ts';
 import { quoteKey } from '../../util/identifier-shape.ts';
 import { classifyFactoryShape, ownTextLeaf, registeredSlots, resolveDirectFactorySlot } from '../../compiler/model/shared.ts';
 import { looseRefusal, numericSeatRefusal } from '../interior.ts';
-import { foldBuiltType, foldSlotsOf, heldArgumentsType, leadingOptionsSplit, omitRegistered, rowTuple, valueKindEntry, valueKindIdExpr, valueStorageExpr, type ArgumentRow, type BuiltTypeSurface, type FoldInput } from '../factories.ts';
-import { coOptionalBranchOfNode, formArgumentsOf, type FormArguments } from '../../compiler/model/factories.ts';
+import { builderArityOf, foldBuiltType, foldItemsBuiltType, foldSlotsOf, heldArgumentsType, leadingOptionsSplit, omitRegistered, rowTuple, valueKindEntry, valueKindIdExpr, valueStorageExpr, type ArgumentRow, type BuiltTypeSurface, type FoldInput } from '../factories.ts';
+import { coOptionalBranchOfNode, formArgumentsOf, listSpreadTarget, type FormArguments } from '../../compiler/model/factories.ts';
 import { defaultFormOf, pinnedPropertiesOf, type BuilderForm, type SlotPin } from '../../compiler/model/refine-forms.ts';
 import { kindDiscriminantExpr, kindDiscriminantType, kindIdRef } from '../kind-discriminant.ts';
 import type { TypeExpression } from '../inputs/type-expression.ts';
@@ -251,7 +251,7 @@ function composeAcrossSlots(
 	if (bySlot.size < 2) return;
 	for (const host of walkArms(armEntries)) {
 		const outer = host.sub;
-		const applied = emitSub(wireSet.node, wireSet.parentKey, outer, wires, nodeMap, paths, seated);
+		const applied = emitSub(wireSet.node, wireSet.parentKey, outer, wires, nodeMap, paths, [outer.name], seated);
 		if (applied === undefined || !applied.coercible) continue;
 		const appliedName = `${methodName(wireSet.parentKey, outer.name)}$applied`;
 		const appliedRef = localRef(appliedName);
@@ -265,6 +265,7 @@ function composeAcrossSlots(
 				wires,
 				nodeMap,
 				paths,
+				[outer.name, inner.name],
 				{ strict: appliedRef, coerce: appliedRef },
 				`${outer.name}${inner.name}`
 			);
@@ -338,18 +339,20 @@ function seatedDeclarationOf(
 	const branch = coOptionalBranchOfNode(node);
 	const shadow = coercerShadow(node, nodeMap, kindEntries, false);
 	const seatWords = (surface: 'strict' | 'loose'): { readonly words?: TypeExpression } => (surface === 'loose' && shadow !== undefined ? { words: shadow } : {});
-	return (surface, argsType, returnType, expr) =>
-		seatDeclaration(
-			ctx,
-			node.kind,
-			name,
-			functionTypeOf(
-				refusingParam('args', argsType, { rest: true, loose: looseRefusal(nodeMap), numeric: numericSeatRefusal(node, nodeMap, surface), ...seatWords(surface) }),
-				returnType,
-				branch === undefined ? undefined : branch.needed.map((name) => asciiJson(name)).join(' | ')
-			),
-			expr
-		);
+	const items = foldItemsNodeOf(node, nodeMap, kindEntries);
+	return (surface, argsType, returnType, expr) => {
+		const row = refusingParam('args', argsType, { rest: true, loose: looseRefusal(nodeMap), numeric: numericSeatRefusal(node, nodeMap, surface), ...seatWords(surface) });
+		const built = items === undefined ? undefined : foldItemsBuiltType(node, items, surface === 'loose', nodeMap, kindEntries);
+		const type = built === undefined ? functionTypeOf(row, returnType, branch === undefined ? undefined : branch.needed.map((name) => asciiJson(name)).join(' | ')) : declaredOverload(row, built).map(functionTypeText).join(' & ');
+		return seatDeclaration(ctx, node.kind, name, type, expr);
+	};
+}
+
+function foldItemsNodeOf(node: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): AssembledNode | undefined {
+	if (coOptionalBranchOfNode(node) !== undefined || foldSlotsOf(node, nodeMap).length === 0) return undefined;
+	if (storageNodeOf(node) instanceof AssembledList || classifyFactoryShape(node, nodeMap) === 'spread') return node;
+	const target = isAuthoredCompound(node) ? listSpreadTarget(node, nodeMap, kindEntries) : null;
+	return target === null ? undefined : nodeMap.nodes.get(target);
 }
 
 function composeBranch(wireSet: PolymorphWireSet, wires: PolymorphWires, ctx: InnerSideCtx, out: ChunkOut): SeatedParent {
@@ -365,7 +368,7 @@ function composeBranch(wireSet: PolymorphWireSet, wires: PolymorphWires, ctx: In
 	const m = methodName(wireSet.parentKey, 'branch');
 	out.combinators.push(
 		`export const ${m} = <PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>`,
-		'	(...args: readonly unknown[]): R => _s<R>(parent)(...args);'
+		...forwardingArrow('parent', ['	(...args: readonly unknown[]): R => _s<R>(parent)(...args);'])
 	);
 	const branched = seatedDeclarationOf(wireSet.node, name, ctx, wires.kindEntries);
 	out.seated.strict.push(branched('strict', `T.${wireSet.node.typeName}.BuildArgs`, returnTypeText(p.strict.type), printValueExpression(combinatorCall(m, p.strict.value))));
@@ -405,7 +408,7 @@ function bareFormOf(wireSet: PolymorphWireSet, wires: PolymorphWires): BareForm 
 	const target = given.shape === 'forwarded' ? given.target : undefined;
 	const child = target === undefined ? undefined : seatChildRefs(target, node, wires);
 	return {
-		method: formMethod(name, read, true, PARENT_RETURN),
+		method: formMethod(routeParentOf(node, wires), name, read, true, PARENT_RETURN),
 		apply: (parentExpr, surface) => combinatorCall(name, parentExpr, ...formMount(node, read, child?.[surface], wires)),
 		rowOf: (whole, config, surface) => formRowOf(node, read, config, whole, surface, wires),
 		...(child?.set === undefined ? {} : { set: child.set })
@@ -527,6 +530,28 @@ export const ERASED_HELPERS = [
 	''
 ];
 
+interface RouteParent {
+	readonly kind: string;
+	readonly options: 0 | 1;
+}
+
+function routeParentOf(parent: AssembledNode, wires: PolymorphWires): RouteParent {
+	const { nodeMap, kindEntries } = wires;
+	return { kind: parent.kind, options: builderArityOf(parent, nodeMap, kindEntries) === 1 ? 0 : 1 };
+}
+
+function wrappedArrow(helper: string, given: string, arrow: readonly [string, ...string[]]): string[] {
+	const lines: string[] = [...arrow];
+	const lead = /^\t(?:return )?/.exec(arrow[0])![0];
+	lines[0] = `${lead}${helper}(${arrow[0].slice(lead.length)}`;
+	lines[lines.length - 1] = `${lines.at(-1)!.slice(0, -1)}, ${given});`;
+	return lines;
+}
+
+const countedArrow = ({ options }: RouteParent, required: number, arrow: readonly [string, ...string[]]): string[] => wrappedArrow('counted', `${required + options}`, arrow);
+
+const forwardingArrow = (target: string, arrow: readonly [string, ...string[]]): string[] => wrappedArrow('countedLike', target, arrow);
+
 const optionsOf = (parentRef: string): Parameter => ({ label: 'options', optional: true, type: `OptionsArg<${parentRef}>` });
 
 const refusingConfig = (type: string, parentRef: string, loose: LooseRefusal, optional = false): RefusingParams =>
@@ -577,7 +602,8 @@ function shape(
 	call: PortableMountCall,
 	loose: LooseRefusal,
 	words: TypeExpression | undefined,
-	returned: MethodReturn
+	returned: MethodReturn,
+	owner: RouteParent
 ): WireShape {
 	const { generic, type } = returned;
 	const registered = sub.slot.registeredOption !== undefined;
@@ -588,16 +614,16 @@ function shape(
 				method: positional
 					? [
 							`export const ${m} = <${PFV}${generic}>(parent: PF, value: ArgsOf<PF>[0]) =>`,
-							`	(options?: OptionsArg<PF>): ${type} => _s<${type}>(parent)(value as never, options as never);`
+							...countedArrow(owner, 0, [`	(options?: OptionsArg<PF>): ${type} => _s<${type}>(parent)(value as never, options as never);`])
 						]
 					: registered
 						? [
 								`export const ${m} = <${PF}${generic}>(parent: PF, value: unknown) =>`,
-								`	(options?: OptionsArg<PF>): ${type} => _s<${type}>(parent)(undefined as never, _m(options, { ${k}: value }) as never);`
+								...countedArrow(owner, 0, [`	(options?: OptionsArg<PF>): ${type} => _s<${type}>(parent)(undefined as never, _m(options, { ${k}: value }) as never);`])
 							]
 						: [
 								`export const ${m} = <${PF}${generic}>(parent: PF, value: unknown) =>`,
-								`	(options?: OptionsArg<PF>): ${type} => _s<${type}>(parent)({ ${k}: value } as never, options as never);`
+								...countedArrow(owner, 0, [`	(options?: OptionsArg<PF>): ${type} => _s<${type}>(parent)({ ${k}: value } as never, options as never);`])
 							],
 				paramFor: (p) => plainParams([optionsOf(p)])
 			};
@@ -606,7 +632,7 @@ function shape(
 			return {
 				method: [
 					`export const ${m} = <${PFV}${generic}>(parent: PF, value: unknown) =>`,
-					`	(arg: ArgsOf<PF>[0], options?: OptionsArg<PF>): ${type} => _s<${type}>(parent)(arg as never, _m(options, { ${k}: value }) as never);`
+					...countedArrow(owner, 1, [`	(arg: ArgsOf<PF>[0], options?: OptionsArg<PF>): ${type} => _s<${type}>(parent)(arg as never, _m(options, { ${k}: value }) as never);`])
 				],
 				paramFor: (p) => withTrailingParam(refusingParam('arg', `ArgsOf<${p}>[0]`, { loose }), optionsOf(p))
 			};
@@ -618,11 +644,11 @@ function shape(
 			method: positional
 				? [
 						`export const ${m} = <${PFV}, ${CF}${generic}>(parent: PF, child: CF) =>`,
-						`	(...args: ArgsOf<CF>): ${type} => _p<${type}>(parent)(${CALL_C}(...args));`
+						...forwardingArrow('child', [`	(...args: ArgsOf<CF>): ${type} => _p<${type}>(parent)(${CALL_C}(...args));`])
 					]
 				: [
 						`export const ${m} = <${PF}, ${CF}${generic}>(parent: PF, child: CF) =>`,
-						`	(...args: ArgsOf<CF>): ${type} => _p<${type}>(parent)({ ${k}: ${CALL_C}(...args) });`
+						...forwardingArrow('child', [`	(...args: ArgsOf<CF>): ${type} => _p<${type}>(parent)({ ${k}: ${CALL_C}(...args) });`])
 					],
 			paramFor: (_p, c) => refusingParam('args', `ArgsOf<${c}>`, { rest: true, loose, ...(words === undefined ? {} : { words }) })
 		};
@@ -633,8 +659,10 @@ function shape(
 			return {
 				method: [
 					`export const ${m} = <${PF}, ${CF}${generic}>(parent: PF, child: CF) =>`,
-					`	(config: ${merged('PF', 'CF')}, options?: OptionsArg<PF>): ${type} =>`,
-					`		_s<${type}>(parent)(_m(config, { ${k}: ${CALL_C}({}) }) as never, options as never);`
+					...countedArrow(owner, 1, [
+						`	(config: ${merged('PF', 'CF')}, options?: OptionsArg<PF>): ${type} =>`,
+						`		_s<${type}>(parent)(_m(config, { ${k}: ${CALL_C}({}) }) as never, options as never);`
+					])
 				],
 				paramFor: (p, c) => refusingConfig(merged(p, c), p, loose)
 			};
@@ -643,6 +671,7 @@ function shape(
 		return {
 			method: [
 				`export const ${m} = <${PF}, ${CF}${generic}>(parent: PF, child: CF) =>`,
+				...countedArrow(owner, 1, [
 				`	(config: ${merged('PF', 'CF')}, options?: OptionsArg<PF>): ${type} => {`,
 				`		const rest: Record<string, unknown> = {};`,
 				`		const inner: Record<string, unknown> = {};`,
@@ -652,6 +681,7 @@ function shape(
 				`		}`,
 				`		return _s<${type}>(parent)({ ...rest, ${k}: ${CALL_C}(inner) } as never, options as never);`,
 				`	};`
+				])
 			],
 			paramFor: (p, c) => refusingConfig(merged(p, c), p, loose)
 		};
@@ -661,7 +691,7 @@ function shape(
 		return {
 			method: [
 				`export const ${m} = <${PF}, ${CF}${generic}>(parent: PF, child: CF) =>`,
-				`	(${config}: OmitEach<ArgsOf<PF>[0], '${k}'>, options?: OptionsArg<PF>): ${type} => _s<${type}>(parent)({ ...config, ${k}: ${CALL_C}() } as never, options as never);`
+				...countedArrow(owner, 1, [`	(${config}: OmitEach<ArgsOf<PF>[0], '${k}'>, options?: OptionsArg<PF>): ${type} => _s<${type}>(parent)({ ...config, ${k}: ${CALL_C}() } as never, options as never);`])
 			],
 			paramFor: (p) => refusingConfig(`OmitEach<ConfigObject<ArgsOf<${p}>[0]>, '${k}'>`, p, loose, config === 'config?')
 		};
@@ -670,10 +700,12 @@ function shape(
 		return {
 			method: [
 				`export const ${m} = <${PF}, ${CF}${generic}>(parent: PF, child: CF) =>`,
+				...countedArrow(owner, 1, [
 				`	(config: OmitEach<ArgsOf<PF>[0], '${k}'> & { ${k}: ArgsOf<CF>[0] }, options?: OptionsArg<PF>): ${type} => {`,
 				`		const { ${k}: seated, ...rest } = config;`,
 				`		return _s<${type}>(parent)({ ...rest, ${k}: ${CALL_C}(seated) } as never, options as never);`,
 				`	};`
+				])
 			],
 			paramFor: (p, c) => refusingConfig(`OmitEach<ArgsOf<${p}>[0], '${k}'> & { ${k}: ArgsOf<${c}>[0] }`, p, loose)
 		};
@@ -681,10 +713,12 @@ function shape(
 	return {
 		method: [
 			`export const ${m} = <${PF}, ${CF}${generic}>(parent: PF, child: CF) =>`,
+			...countedArrow(owner, 1, [
 			`	(config: OmitEach<ArgsOf<PF>[0], '${k}'> & { ${k}: ArgsOf<CF> }, options?: OptionsArg<PF>): ${type} => {`,
 			`		const { ${k}: seated, ...rest } = config;`,
 			`		return _s<${type}>(parent)({ ...rest, ${k}: ${CALL_C}(...seated) } as never, options as never);`,
 			`	};`
+			])
 		],
 		paramFor: (p, c) => refusingConfig(`OmitEach<ArgsOf<${p}>[0], '${k}'> & { ${k}: ArgsOf<${c}> }`, p, loose)
 	};
@@ -701,7 +735,7 @@ function renamedField(keys: readonly FlattenKey[]): string {
 }
 
 function flattenShape(
-	owner: string,
+	owner: RouteParent,
 	k: string,
 	keys: readonly FlattenKey[],
 	m: string,
@@ -715,8 +749,10 @@ function flattenShape(
 		return {
 			method: [
 				`export const ${m} = <${PFV}, ${CF}>(parent: PF, child: CF) =>`,
-				`	(config?: unknown, ${OPTS}): ReturnType<PF> =>`,
-				`		config === undefined || _built(config) || ${asciiJson(k)} in Object(config) ? ${CALL_PO('config')} : ${CALL_PO(`${CALL_C}(config)`)};`
+				...countedArrow(owner, 1, [
+					`	(config?: unknown, ${OPTS}): ReturnType<PF> =>`,
+					`		config === undefined || _built(config) || ${asciiJson(k)} in Object(config) ? ${CALL_PO('config')} : ${CALL_PO(`${CALL_C}(config)`)};`
+				])
 			],
 			typeFor
 		};
@@ -742,6 +778,7 @@ function flattenShape(
 	return {
 		method: [
 			`export const ${m} = <${PF}, ${CF}>(parent: PF, child: CF) =>`,
+			...countedArrow(owner, 1, [
 			`	(config?: unknown, ${OPTS}): ReturnType<PF> => {`,
 			`		if (typeof config !== 'object' || Array.isArray(config) || isNodeValue(config)) return ${CALL_PO('config')};`,
 			`		const rest: Record<string, unknown> = {};`,
@@ -755,18 +792,20 @@ function flattenShape(
 			`		}`,
 			`		return ${CALL_PO(`seated ? { ...rest, ${k}: ${buildGroup} } : rest`)};`,
 			`	};`
+			])
 		],
 		typeFor: flattened
 	};
 }
 
-function alwaysFlattenShape(owner: string, k: string, keys: readonly FlattenKey[], m: string, directKey: string | undefined, optional: boolean, preferred: string | undefined): SeatShape {
+function alwaysFlattenShape(owner: RouteParent, k: string, keys: readonly FlattenKey[], m: string, directKey: string | undefined, optional: boolean, preferred: string | undefined): SeatShape {
 	const groupOf = (config: string): string => (directKey === undefined ? config : `{ ${keys.find(({ field }) => field === directKey)?.key ?? directKey}${optional ? '?' : ''}: ${config} }`);
 	const childOptions = preferred === undefined ? '' : `, { ${preferred}: (options as { readonly ${preferred}?: unknown } | undefined)?.${preferred} }`;
 	const buildGroup = directKey === undefined ? `${CALL_C}(inner${childOptions})` : `${CALL_C}(inner[${asciiJson(directKey)}]${childOptions})`;
 	return {
 		method: [
 			`export const ${m} = <${PF}, ${CF}>(parent: PF, child: CF) =>`,
+			...countedArrow(owner, 1, [
 			`	(config?: unknown, ${OPTS}): ReturnType<PF> => {`,
 			`		if (isNodeValue(config) || ((typeof config !== 'object' || Array.isArray(config)) && config !== undefined && currentHandle()?.admit !== undefined)) return ${CALL_PO('config')};`,
 			`		const rest: Record<string, unknown> = {};`,
@@ -776,9 +815,10 @@ function alwaysFlattenShape(owner: string, k: string, keys: readonly FlattenKey[
 				? [`			rest[key] = value;`]
 				: [`			if (${isOneOf('key', keys.map(({ key }) => asciiJson(key)))}) inner[${renamedField(keys)}] = value;`, `			else rest[key] = value;`]),
 			`		}`,
-			`		if (rest[${asciiJson(k)}] !== undefined && currentHandle()?.admit !== undefined) throw new TypeError(${asciiJson(`${owner}: undeclared config key '${k}'`)});`,
+			`		if (rest[${asciiJson(k)}] !== undefined && currentHandle()?.admit !== undefined) throw new TypeError(${asciiJson(`${owner.kind}: undeclared config key '${k}'`)});`,
 			`		return ${CALL_PO(`{ ...rest, ${k}: ${buildGroup} }`)};`,
 			`	};`
+			])
 		],
 		typeFor: (p, c, config, surface) =>
 			keys.length === 0
@@ -794,20 +834,22 @@ function configTest(keys: readonly string[]): string {
 }
 
 function elementsShape(
+	owner: RouteParent,
 	k: string,
 	groupKeys: readonly string[],
 	m: string,
 	spread: boolean,
 	minimum: 0 | 1 | 2,
+	{ generic, type }: MethodReturn,
 	ownerTypeName?: string
 ): SeatShape {
 	if (spread) {
 		return {
 			method: [
-				`export const ${m} = <${PFS}, ${CF}>(parent: PF, child: CF) => {`,
+				`export const ${m} = <${PFS}, ${CF}${generic}>(parent: PF, child: CF) => {`,
 				`	const isConfig = ${configTest(groupKeys)};`,
-				`	return (...args: ${ownerTypeName === undefined ? 'ReadonlyArray<ArgsOf<PF>[number] | ArgsOf<CF>[0] | undefined>' : 'readonly unknown[]'}): ReturnType<PF> =>`,
-				`		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? ${CALL_C}(e) : e)));`,
+				`	return (...args: ${ownerTypeName === undefined ? 'ReadonlyArray<ArgsOf<PF>[number] | ArgsOf<CF>[0] | undefined>' : 'readonly unknown[]'}): ${type} =>`,
+				`		_s<${type}>(parent)(...args.map((e) => (isConfig(e) ? ${CALL_C}(e) : e)));`,
 				`};`
 			],
 			spread: true
@@ -821,30 +863,34 @@ function elementsShape(
 		method: [
 			`export const ${m} = <${PF}, ${CF}>(parent: PF, child: CF) => {`,
 			`	const isConfig = ${configTest(groupKeys)};`,
+			...countedArrow(owner, 1, [
 			`	return (config?: unknown, ${OPTS}): ReturnType<PF> => {`,
 			`		if (config === undefined) return ${CALL_PO('config')};`,
 			`		const seat = _o(config)[${asciiJson(k)}];`,
 			`		if (!Array.isArray(seat)) return ${CALL_PO('config')};`,
 			`		return ${CALL_PO(`{ ..._o(config), ${k}: seat.map((e) => (isConfig(e) ? ${CALL_C}(e) : e)) }`)};`,
-			`	};`,
+			`	};`
+			]),
 			`};`
 		],
 		typeFor: seated
 	};
 }
 
-function tupleShape(k: string, m: string, optional: boolean): SeatShape {
+function tupleShape(owner: RouteParent, k: string, m: string, optional: boolean): SeatShape {
 	const seated = (p: string, c: string): string =>
 		`${p} | (OmitEach<NonNullable<${p}>, '${k}'> & { ${k}: ${c}${optional ? ' | undefined' : ''} })`;
 	return {
 		method: [
 			`export const ${m} = <${PF}, ${CF}>(parent: PF, child: CF) => {`,
+			...countedArrow(owner, 1, [
 			`	return (config?: unknown, ${OPTS}): ReturnType<PF> => {`,
 			`		if (config === undefined) return ${CALL_PO('config')};`,
 			`		const seat = _o(config)[${asciiJson(k)}];`,
 			`		if (!Array.isArray(seat) || seat.length === 0) return ${CALL_PO('config')};`,
 			`		return ${CALL_PO(`{ ..._o(config), ${k}: ${CALL_C}(...seat) }`)};`,
-			`	};`,
+			`	};`
+			]),
 			`};`
 		],
 		typeFor: seated
@@ -892,10 +938,10 @@ function seatEmission(
 	const child: FlavorRefs<ValueExpression> = refs.coerce === undefined && 'always' in seat && seat.always ? { ...refs, coerce: refs.strict } : refs;
 	const s =
 		kind === 'tuple'
-			? tupleShape(seat.slot.propertyName, m, !isRequired(seat.slot))
+			? tupleShape(routeParentOf(parent, wires), seat.slot.propertyName, m, !isRequired(seat.slot))
 			: kind === 'flatten'
 			? flattenShape(
-					parent.kind,
+					routeParentOf(parent, wires),
 					seat.slot.propertyName,
 					flattenedKeysOf(seat),
 					m,
@@ -909,11 +955,13 @@ function seatEmission(
 						: undefined
 				)
 			: elementsShape(
+					routeParentOf(parent, wires),
 					seat.slot.propertyName,
 					configKeysOf(seat.group),
 					m,
 					forwardedTarget !== undefined || parentStorage instanceof AssembledList || classifyFactoryShape(parent, nodeMap) === 'spread',
 					isRequired(seat.slot) ? slotMinimum(seat.slot) : 0,
+					foldItemsNodeOf(parent, nodeMap, wires.kindEntries) === undefined ? PARENT_RETURN : DECLARED_RETURN,
 					forwardedTarget === undefined ? undefined : parent.typeName
 				);
 	return {
@@ -944,6 +992,7 @@ function emitSub(
 	wires: PolymorphWires,
 	nodeMap: NodeMap,
 	paths: PathRefs,
+	route: readonly string[],
 	parentOverride?: FlavorRefs,
 	methodKey?: string
 ): SubEmission | undefined {
@@ -967,7 +1016,7 @@ function emitSub(
 		const slotInfo = resolveFieldStorageInfo(sub.slot, nodeMap);
 		const val = valueStorageExpr(sub.arm.storage, slotInfo, wires.kindEntries);
 		const built = builtTypeHolding(valueKindIdExpr(sub.arm.storage, slotInfo, wires.kindEntries));
-		const s = shape(sub, k, positional, leading, undefined, m, mountCallOf(sub, nodeMap), looseRefusal(nodeMap), childShadow(sub, nodeMap, wires.kindEntries), returnOf(built));
+		const s = shape(sub, k, positional, leading, undefined, m, mountCallOf(sub, nodeMap), looseRefusal(nodeMap), childShadow(sub, nodeMap, wires.kindEntries), returnOf(built), routeParentOf(parent, wires));
 		const parentRef = p.coerce ?? p.strict;
 		const type = verbatimType(functionTypeOf(s.paramFor(printTypeExpression(parentRef.type), undefined), built ?? returnTypeText(parentRef.type)));
 		return { name: m, method: s.method, apply: combinatorCall(m, parentRef.value, verbatimValue(val)), type, refs: parentRef.refs, coercible: p.coerce !== undefined };
@@ -984,7 +1033,7 @@ function emitSub(
 	const parentRef = coercible ? wrap.coerce! : wrap.strict;
 	const childRef = coercible ? c.coerce! : c.strict;
 	const built = builtTypeHolding(returnTypeText(childRef.type));
-	const s = shape(sub, k, positional, leading, mergeKeys, m, mountCallOf(sub, nodeMap), looseRefusal(nodeMap), childShadow(sub, nodeMap, wires.kindEntries), returnOf(built));
+	const s = shape(sub, k, positional, leading, mergeKeys, m, mountCallOf(sub, nodeMap), looseRefusal(nodeMap), childShadow(sub, nodeMap, wires.kindEntries), returnOf(built), routeParentOf(parent, wires));
 	const type = verbatimType(functionTypeOf(s.paramFor(printTypeExpression(parentRef.type), printTypeExpression(childRef.type)), built ?? returnTypeText(parentRef.type)));
 	return { name: m, set: c.set, method: s.method, apply: combinatorCall(m, parentRef.value, childRef.value), type, refs: refsOf(parentRef.refs, childRef.refs), coercible };
 }
@@ -1042,17 +1091,17 @@ function formParams({ given, pins, optional }: ReadForm, parentType: string, chi
 	return refusingParam('args', `FormArgs<${config}, ${key}, ArgsOf<${childType}>, ${optional}>`, { rest: true, loose, ...(words === undefined ? {} : { words }) });
 }
 
-function formMethod(name: string, { given, pins, options: preset, optional, beside }: ReadForm, takesConfig: boolean, { generic, type }: MethodReturn): readonly string[] {
+function formMethod(owner: RouteParent, name: string, { given, pins, options: preset, optional, beside }: ReadForm, takesConfig: boolean, { generic, type }: MethodReturn): readonly string[] {
 	const pinned = pins.map(({ slot }) => `${quoteKey(slot.propertyName)}: pins${propertyRead(slot.propertyName)}`);
 	const mount = `kind: number, pins: Readonly<Record<string, unknown>>${preset.length === 0 ? '' : ', preset: Record<string, unknown>'}`;
-	const options = preset.length === 0 ? 'options' : '_m(options, preset)';
 	const record = (...fields: readonly string[]): string => (fields.length === 0 ? '{}' : `{ ${fields.join(', ')} }`);
 	const merged = (config: string): string => (pinned.length === 0 ? config : record(`...formConfig(${config}, kind, pins)`, ...pinned));
 	const build = (config: string, rest: string): string => `_s<${type}>(parent)(${config}${rest})`;
+	const options = preset.length === 0 ? 'options' : '_m(options, preset)';
 	if (given.shape === 'config') {
 		return [
 			`export const ${name} = <${PFS}${generic}>(parent: PF, ${mount}) =>`,
-			`	(config${optional ? '?' : ''}: unknown, options?: OptionsArg<PF>): ${type} => ${build(merged('config'), `, ${options}`)};`
+			...countedArrow(owner, 1, [`	(config${optional ? '?' : ''}: unknown, options?: OptionsArg<PF>): ${type} => ${build(merged('config'), `, ${options}`)};`])
 		];
 	}
 	const key = given.slot.propertyName;
@@ -1068,7 +1117,7 @@ function formMethod(name: string, { given, pins, options: preset, optional, besi
 		case 'direct':
 			return [
 				`export const ${name} = <${PFS}${generic}>(parent: PF, ${mounted}) =>`,
-				`	(value${optional ? '?' : ''}: unknown, options?: OptionsArg<PF>): ${type} => ${build(taken('value', 'value'), `, ${options}`)};`
+				...countedArrow(owner, 1, [`	(value${optional ? '?' : ''}: unknown, options?: OptionsArg<PF>): ${type} => ${build(taken('value', 'value'), `, ${options}`)};`])
 			];
 		case 'spread':
 			return [
@@ -1078,7 +1127,7 @@ function formMethod(name: string, { given, pins, options: preset, optional, besi
 		case 'forwarded':
 			return [
 				`export const ${name} = <${PFS}, ${CF}${generic}>(parent: PF, child: CF, held: number, ${mounted}) =>`,
-				`	(...args: readonly unknown[]): ${type} => ${build(`args.length === 1 && ${taken('args[0]', `formArgument(args, held, ${CALL_C})`)}`, '')};`
+				...forwardingArrow('child, 1', [`	(...args: readonly unknown[]): ${type} => ${build(`args.length === 1 && ${taken('args[0]', `formArgument(args, held, ${CALL_C})`)}`, '')};`])
 			];
 	}
 }
@@ -1124,7 +1173,7 @@ function emitForm(parent: AssembledNode, parentKey: string, form: BuilderForm, w
 	return {
 		name,
 		...(child?.set === undefined ? {} : { set: child.set }),
-		method: formMethod(name, read, false, built === undefined ? PARENT_RETURN : DECLARED_RETURN),
+		method: formMethod(routeParentOf(parent, wires), name, read, false, built === undefined ? PARENT_RETURN : DECLARED_RETURN),
 		apply: combinatorCall(name, on.value, ...formMount(parent, read, from?.value, wires), ...asks),
 		type: verbatimType(functionTypeOf(formParams(read, printTypeExpression(on.type), childType, looseRefusal(nodeMap), words), built ?? returnTypeText(on.type))),
 		refs: refsOf(on.refs, from?.refs ?? []),
@@ -1176,7 +1225,7 @@ function referencedDecls(decls: readonly Decl[], roots: readonly string[]): Decl
 	return decls.filter((decl) => kept.has(decl.name));
 }
 
-export const SITTIR_TYPES = ['ArgsOf', 'ArmRows', 'CoOptionalRows', 'ConfigObject', 'ConfigSeat', 'ElementsOf', 'EmptyForm', 'FoldBuilt', 'FormArgs', 'FormItems', 'FormValue', 'NoneOf', 'OmitEach', 'OmitLeadingOption', 'OptionalConfigSeat', 'OptionsArg', 'RefuseUndeclared', 'RenameKeys', 'Seat', 'ShadowedTextsAt', 'WithoutGroup'];
+export const SITTIR_TYPES = ['ArgsOf', 'ArmRows', 'CoOptionalRows', 'ConfigObject', 'ConfigSeat', 'ElementsOf', 'EmptyForm', 'FoldBuilt', 'FoldItems', 'FormArgs', 'FormItems', 'FormValue', 'NoneOf', 'OmitEach', 'OmitLeadingOption', 'OptionalConfigSeat', 'OptionsArg', 'RefuseUndeclared', 'RefusingInput', 'RenameKeys', 'Seat', 'ShadowedTextsAt', 'WithoutGroup'];
 
 function entryRowsByIrPath(
 	rowKindByPath: ReadonlyMap<string, string>,
@@ -1253,7 +1302,7 @@ export function emitPolymorphsOverlay(
 				continue;
 			}
 			if (isConstantLeafArm(sub, wires)) continue;
-			const emission = emitSub(wireSet.node, wireSet.parentKey, sub, wires, nodeMap, paths, presetOn);
+			const emission = emitSub(wireSet.node, wireSet.parentKey, sub, wires, nodeMap, paths, [sub.name], presetOn);
 			if (emission === undefined) continue;
 			out.combinators.push(...emission.method);
 			if (emission.set !== undefined) uses.add(emission.set);
@@ -1271,7 +1320,7 @@ export function emitPolymorphsOverlay(
 				if (sub.arm.via !== 'node') break;
 				const chainedName = `${sub.name}$${chain}`;
 				const chainedSub: SubFactory = { ...sub, name: chainedName, arm: { ...sub.arm, path: [...sub.arm.path, chain] } };
-				const emission = emitSub(wireSet.node, wireSet.parentKey, chainedSub, wires, nodeMap, paths, presetOn, chainedName);
+				const emission = emitSub(wireSet.node, wireSet.parentKey, chainedSub, wires, nodeMap, paths, chainedName.split('$'), presetOn, chainedName);
 				if (emission === undefined || !emission.coercible) continue;
 				out.combinators.push(...emission.method);
 				if (emission.set !== undefined) uses.add(emission.set);

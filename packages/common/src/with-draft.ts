@@ -9,7 +9,7 @@ import { draftArray, DraftList, isDraftArray, isKeptRun, ListChange, UNREAD, typ
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { flanksBeside, flanksOf, setFlanks } from './flanks.ts';
 import { admitEngines, editorOf, hydrateStored, inEngine, Part, type EngineHandle, type OpenDraft, type PartEdit, type TreeEngineHandle } from './engine-scope.ts';
-import { changeCount, currentStartOf, isBeingEdited, isChangedSince, isExpiredView, isLeafLiteral, LEAF_TEXT, noteChange, PLACED_WHILE_UPDATED, refuseExpired, resolveRoot, takeMembers, whileEditing, type RouteStep } from './handle.ts';
+import { changeCount, currentStartOf, isBeingEdited, isChangedSince, isExpiredView, isLeafLiteral, LEAF_TEXT, noteChange, PLACED_WHILE_UPDATED, refuseExpired, resolveRoot, whileEditing, type RouteStep } from './handle.ts';
 import { isPlaced, notePlace, placeOf, type LeafLiteral, type LeafPlace } from './leaf-literal.ts';
 import { holdsDecoration, type HoldsSlot, type ListViewWrapper } from './list-fills.ts';
 import { addRun, type ItemRun } from './list-runs.ts';
@@ -322,6 +322,7 @@ export class DraftEdit implements PartEdit {
 			if (item.kind === ERROR_KIND_ID && item !== this.#root) throw new Error(ENTRY_HOLDS_NO_SIDES);
 			if (this.#kinds.triviaInterior(item.kind)) throw new TypeError(`trivia: ${this.#kindName(item.kind)} holds no comments: a comment and the nodes it is made of hold none`);
 			if (side === 'inner') refuseInnerSide(this.#handle.current.trivia, this.#kindName(item.kind));
+			else this.#refuseComments(item.kind, side, items);
 			const entries = Object.freeze([...(items as readonly unknown[])]);
 			this.#givenSides.set(entries, changeCount());
 			staged[side] = entries;
@@ -330,6 +331,19 @@ export class DraftEdit implements PartEdit {
 		if (!given) return;
 		item.sides = staged;
 		this.#writes++;
+	}
+
+	#refuseComments(kind: number, side: 'leading' | 'trailing', entries: readonly unknown[]): void {
+		const refused = this.#kinds.refusedComments(kind, side);
+		if (refused.length === 0) return;
+		const { current } = this.#handle;
+		for (const given of entries) {
+			const entry = typeof given === 'string' ? inEngine(this.#handle, () => triviaEntryOf(given, current)) : given;
+			const comment = typeof entry === 'number' ? entry : isNode(entry) ? entry.$type : undefined;
+			if (typeof comment !== 'number' || !refused.includes(comment)) continue;
+			const place = side === 'leading' ? 'before' : 'after';
+			throw new TypeError(`trivia: ${this.#kindName(kind)} holds no comment of the kind ${this.#kindName(comment)} ${place} it: there the text would not be read as a comment. Set it beside a node further out instead`);
+		}
 	}
 
 	published(): unknown {
@@ -1356,7 +1370,10 @@ export class DraftEdit implements PartEdit {
 		const changes: SlotChange[] = [];
 		for (const [accessor, value] of stored) {
 			if (this.#kinds.settingKey(kind, accessor) === undefined) changes.push({ at: this.#row(kind, accessor)[1], key: this.#keyOf(kind, accessor), value, ends: () => this.#ends(item, accessor, value), known: () => this.#knownItems(item, accessor) });
-			else settings[accessor] = value;
+			else {
+				this.#kinds.checkSetting(kind, accessor, value);
+				settings[accessor] = value;
+			}
 		}
 		changes.sort((one, other) => one.at - other.at);
 		if (Object.keys(settings).length === 0) return setSlots(node, kind, changes);
@@ -1379,6 +1396,7 @@ interface TreeStorage {
 	rootOf(route: TreeRoute): object;
 	updating<T>(route: TreeRoute, publish: () => T): T;
 	replaceRoot(route: TreeRoute, made: object): void;
+	refreshRoot(root: object): void;
 	editing<T>(node: object, publish: () => T): T;
 	rewriting<T>(node: object, make: () => T, copied: boolean): T;
 	keepSides(holder: object, key: string, item: number, sides: readonly ('leading' | 'trailing')[]): void;
@@ -1446,17 +1464,17 @@ function routedTree(storage: TreeStorage, route: TreeRoute, check: () => void, w
 		root: whole ?? (storage.rootOf(route) as AnyUntypedNode | StoredNode),
 		steps: route.steps,
 		check,
-		publish: (make) =>
+		publish: (make) => {
 			storage.updating(route, () => {
 				const made = make();
 				check();
 				storage.replaceRoot(route, made);
-				if (whole !== undefined) {
-					resolveRoot(whole);
-					takeMembers(whole, made);
-				}
 				return made;
-			})
+			});
+			if (whole === undefined) return;
+			resolveRoot(whole);
+			storage.refreshRoot(whole);
+		}
 	};
 }
 

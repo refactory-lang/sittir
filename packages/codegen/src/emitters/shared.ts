@@ -107,7 +107,7 @@ import { forwardsTargetArguments, registeredSlots } from '../compiler/model/shar
 import { classifyKindsForResolver } from '../compiler/model/shared.ts';
 import { bareTextTables, isAffixedLeaf, textRoutesAt } from '../compiler/model/bare-text.ts';
 import { wordLeafKinds } from '../compiler/model/reserved-wordsets.ts';
-import { arrayKindAt, bareContentSlot, bareNodeKindsOf, holdsList, opensAndCloses, slotResolverKinds, soleKindOf, wrapsChildren } from '../compiler/model/from.ts';
+import { arrayKindAt, bareContentSlot, bareNodeKindsOf, holdsList, opensAndCloses, placedSlotOf, slotResolverKinds, soleKindOf, wrapsChildren } from '../compiler/model/from.ts';
 import { bareValueSlot, classifyChildFactorySurface, fromBareInput, isSlotBearingCompound, soleSlotFacts, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 
 export { isRequired, isMultiple, isNonEmpty, slotMinimum, slotMaximum, hasOptionalElements, deriveSlotCardinality, deriveChildrenCardinality };
@@ -319,7 +319,7 @@ function reservedTextEnds(slot: AssembledNonterminal, words: readonly string[], 
 		else ends.set(text, !route.via && wordLeaves.includes(route.kind) && slot.reservedWords?.includes(text) === true ? 'reserved' : 'built');
 	}
 	for (const [via, texts] of onward) {
-		const content = bareContentSlot(nodeMap.nodes.get(via)!, nodeMap);
+		const content = bareContentSlot(nodeMap.nodes.get(via)!, nodeMap) ?? placedSlotOf(via, nodeMap);
 		const held = content === undefined ? undefined : reservedTextEnds(content, texts, nodeMap, kindEntries, new Set([...seen, via]));
 		for (const text of texts) ends.set(text, held?.get(text) ?? 'built');
 	}
@@ -1106,6 +1106,26 @@ function tupleMember(member: Parameter): TypeExpression {
 	return tupleParameter(member.label, signatureParameter(withoutInitializer(member)).type, member);
 }
 
+function placesOf(params: readonly Parameter[]): number | undefined {
+	let places = 0;
+	for (const parameter of params) {
+		const held = parameter.rest !== true ? 1 : isParameterTuple(parameter.type) ? placesOf(parameter.type) : undefined;
+		if (held === undefined) return undefined;
+		places += held;
+	}
+	return places;
+}
+
+export function arityOf(signatures: readonly { readonly params: readonly Parameter[] }[]): number | undefined {
+	const places = signatures.map(({ params }) => placesOf(params));
+	return places.every((held) => held !== undefined) ? Math.max(...places) : undefined;
+}
+
+export interface BuilderStamp {
+	readonly builds: string;
+	readonly takes: number;
+}
+
 export function parameterListText(parameters: readonly Parameter[]): string {
 	return parameters
 		.map((parameter) => `${printParameter(signatureParameter(parameter))}${parameter.initializer === undefined ? '' : ` = ${parameter.initializer}`}`)
@@ -1191,17 +1211,21 @@ function seatOverloads(seat: ParamSeat, returnType: TypeText): Signature[] {
 	const taking = (typeParams: readonly TypeParameter[], parameter: Parameter): Signature => ({ typeParams, params: [parameter], returnType });
 	const bound = (name: string, constraint: TypeText): TypeParameter[] => [{ name, const: true, constraint: typeExpressionOf(constraint) }];
 	if (seat.generic === 'Seat') return [taking(bound('A', seat.declared), { label: 'args', rest: true, type: input('A') })];
-	if (seat.generic === 'ConfigSeat') return [taking(bound('I', seat.declared), { label: 'input', type: input('I') })];
-	const omittable = unionType([declared, predefinedType('undefined')]);
-	return [taking(bound('I', omittable), { label: 'input', type: input('I') }), taking([], { label: 'input', optional: true, type: predefinedType('undefined') })];
+	const argument = genericType('RefusingArgument', typeIdentifier('A'), admitted, ...seatRefusalArgs(seat, false));
+	const only: Parameter = seat.generic === 'ConfigSeat' ? { label: 'input', type: declared } : { label: 'input', optional: true, type: unionType([declared, predefinedType('undefined')]) };
+	return [taking(bound('A', tupleType([tupleMember(only)])), { label: 'input', rest: true, type: intersectionType(typeIdentifier('A'), argument) })];
 }
 
 export function declaredOverload(refusing: RefusingParams, returnType: TypeText): Signature[] {
 	return refusing.seat === undefined ? [{ typeParams: refusing.typeParams, params: refusing.params, returnType }] : seatOverloads(refusing.seat, returnType);
 }
 
+export function functionTypeText({ typeParams, params, returnType }: Signature): string {
+	return `${printTypeParameters(typeParams)}(${parameterListText(params)}) => ${typeText(returnType)}`;
+}
+
 export function functionTypeOf(refusing: RefusingParams, returnType: string, branch?: string): string {
-	if (refusing.seat === undefined) return `${printTypeParameters(refusing.typeParams)}(${parameterListText(refusing.params)}) => ${returnType}`;
+	if (refusing.seat === undefined) return functionTypeText({ ...refusing, returnType });
 	const seat = refusing.seat;
 	if (seat.words !== undefined) {
 		return seat.generic === 'Seat'

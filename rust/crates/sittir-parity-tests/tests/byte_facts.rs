@@ -157,7 +157,7 @@ fn found_by_both<G: RecordGrammar + Copy, N: HydrateNode>(name: &str, grammar: G
     let mut engine = Engine::new(grammar, options()).expect("an engine");
     let tree = engine.parse(source, claim_tree_id().expect("an id")).expect("a parse");
     let parsed = engine.parse_records::<N>(source).expect("a read");
-    let built = engine.written().built();
+    let built = engine.built();
     assert_eq!(built.byte_facts(parsed.source), tree.byte_facts(), "{name} {source:?}: the records' and the tree's");
     tree.byte_facts().clone()
 }

@@ -31,7 +31,6 @@
 (method_definition_plain accessor_kind: "*" @generator)
 (method_definition_plain "?" @optional)
 (method_definition_plain name: (private_property_identifier) @name) @declaration.member.method.private_name
-(method_definition_plain name: (computed_property_name) @name @computed)
 (method_definition_plain (accessibility_modifier "private")) @declaration.member.method.private
 (method_definition_plain (accessibility_modifier "protected")) @declaration.member.method.protected
 (method_definition_plain (accessibility_modifier "public")) @declaration.member.method.public
@@ -43,13 +42,11 @@
 (method_definition_getter) @declaration.member.accessor.getter
 (method_definition_getter return_type: (_)? @type)
 (method_definition_getter name: (private_property_identifier) @name) @declaration.member.accessor.getter.private_name
-(method_definition_getter name: (computed_property_name) @name @computed)
 (method_definition_getter (accessibility_modifier "private")) @declaration.member.accessor.getter.private
 (method_definition_getter (accessibility_modifier "protected")) @declaration.member.accessor.getter.protected
 (method_definition_getter (accessibility_modifier "public")) @declaration.member.accessor.getter.public
 (method_definition_setter) @declaration.member.accessor.setter
 (method_definition_setter name: (private_property_identifier) @name) @declaration.member.accessor.setter.private_name
-(method_definition_setter name: (computed_property_name) @name @computed)
 (method_definition_setter (accessibility_modifier "private")) @declaration.member.accessor.setter.private
 (method_definition_setter (accessibility_modifier "protected")) @declaration.member.accessor.setter.protected
 (method_definition_setter (accessibility_modifier "public")) @declaration.member.accessor.setter.public
@@ -64,7 +61,6 @@
 (method_signature_plain) @declaration.member.method.signature
 (method_signature_plain accessor_kind: "*" @generator)
 (method_signature_plain name: (private_property_identifier) @name) @declaration.member.method.signature.private_name
-(method_signature_plain name: (computed_property_name) @name @computed)
 (method_signature_plain (accessibility_modifier "private")) @declaration.member.method.signature.private
 (method_signature_plain (accessibility_modifier "protected")) @declaration.member.method.signature.protected
 (method_signature_plain (accessibility_modifier "public")) @declaration.member.method.signature.public
@@ -76,36 +72,30 @@
 (method_signature_getter) @declaration.member.accessor.getter.signature
 (method_signature_getter return_type: (_)? @type)
 (method_signature_getter name: (private_property_identifier) @name) @declaration.member.accessor.getter.signature.private_name
-(method_signature_getter name: (computed_property_name) @name @computed)
 (method_signature_getter (accessibility_modifier "private")) @declaration.member.accessor.getter.signature.private
 (method_signature_getter (accessibility_modifier "protected")) @declaration.member.accessor.getter.signature.protected
 (method_signature_getter (accessibility_modifier "public")) @declaration.member.accessor.getter.signature.public
 (method_signature_setter) @declaration.member.accessor.setter.signature
 (method_signature_setter name: (private_property_identifier) @name) @declaration.member.accessor.setter.signature.private_name
-(method_signature_setter name: (computed_property_name) @name @computed)
 (method_signature_setter (accessibility_modifier "private")) @declaration.member.accessor.setter.signature.private
 (method_signature_setter (accessibility_modifier "protected")) @declaration.member.accessor.setter.signature.protected
 (method_signature_setter (accessibility_modifier "public")) @declaration.member.accessor.setter.signature.public
 (abstract_method_signature_plain) @declaration.member.method.signature.abstract
 (abstract_method_signature_plain accessor_kind: "*" @generator)
-(abstract_method_signature_plain name: (computed_property_name) @name @computed)
 (abstract_method_signature_plain (accessibility_modifier "private")) @declaration.member.method.signature.abstract.private
 (abstract_method_signature_plain (accessibility_modifier "protected")) @declaration.member.method.signature.abstract.protected
 (abstract_method_signature_plain (accessibility_modifier "public")) @declaration.member.method.signature.abstract.public
 (abstract_method_signature_getter) @declaration.member.accessor.getter.signature.abstract
 (abstract_method_signature_getter return_type: (_)? @type)
-(abstract_method_signature_getter name: (computed_property_name) @name @computed)
 (abstract_method_signature_getter (accessibility_modifier "private")) @declaration.member.accessor.getter.signature.abstract.private
 (abstract_method_signature_getter (accessibility_modifier "protected")) @declaration.member.accessor.getter.signature.abstract.protected
 (abstract_method_signature_getter (accessibility_modifier "public")) @declaration.member.accessor.getter.signature.abstract.public
 (abstract_method_signature_setter) @declaration.member.accessor.setter.signature.abstract
-(abstract_method_signature_setter name: (computed_property_name) @name @computed)
 (abstract_method_signature_setter (accessibility_modifier "private")) @declaration.member.accessor.setter.signature.abstract.private
 (abstract_method_signature_setter (accessibility_modifier "protected")) @declaration.member.accessor.setter.signature.abstract.protected
 (abstract_method_signature_setter (accessibility_modifier "public")) @declaration.member.accessor.setter.signature.abstract.public
 (property_signature) @declaration.member.field.signature
 (property_signature name: (private_property_identifier) @name) @declaration.member.field.signature.private_name
-(property_signature name: (computed_property_name) @name @computed)
 (property_signature (accessibility_modifier "private")) @declaration.member.field.signature.private
 (property_signature (accessibility_modifier "protected")) @declaration.member.field.signature.protected
 (property_signature (accessibility_modifier "public")) @declaration.member.field.signature.public
@@ -116,7 +106,6 @@
 (public_field_definition_plain name: (private_property_identifier) @name) @declaration.member.field.private_name
 (public_field_definition_plain name: (private_property_identifier) @name "?") @declaration.member.field.optional.private_name
 (public_field_definition_plain name: (private_property_identifier) @name "!") @declaration.member.field.definite.private_name
-(public_field_definition_plain name: (computed_property_name) @name @computed)
 (public_field_definition_plain (accessibility_modifier "private")) @declaration.member.field.private
 (public_field_definition_plain (accessibility_modifier "protected")) @declaration.member.field.protected
 (public_field_definition_plain (accessibility_modifier "public")) @declaration.member.field.public
@@ -132,13 +121,11 @@
 (public_field_definition_accessor (accessibility_modifier "protected") "abstract") @declaration.member.property.signature.abstract.protected
 (public_field_definition_accessor (accessibility_modifier "public") "abstract") @declaration.member.property.signature.abstract.public
 (public_field_definition_accessor name: (private_property_identifier) @name) @declaration.member.property.private_name
-(public_field_definition_accessor name: (computed_property_name) @name @computed)
 (public_field_definition_accessor (accessibility_modifier "private")) @declaration.member.property.private
 (public_field_definition_accessor (accessibility_modifier "protected")) @declaration.member.property.protected
 (public_field_definition_accessor (accessibility_modifier "public")) @declaration.member.property.public
 (public_field_definition_accessor_definite) @declaration.member.property.definite
 (public_field_definition_accessor_definite name: (private_property_identifier) @name) @declaration.member.property.definite.private_name
-(public_field_definition_accessor_definite name: (computed_property_name) @name @computed)
 (public_field_definition_accessor_definite (accessibility_modifier "private")) @declaration.member.property.definite.private
 (public_field_definition_accessor_definite (accessibility_modifier "protected")) @declaration.member.property.definite.protected
 (public_field_definition_accessor_definite (accessibility_modifier "public")) @declaration.member.property.definite.public
@@ -352,7 +339,6 @@
 ; ── element (pieces of a composite expression that are not expressions) ────────
 (spread_element) @element.spread
 (pair) @element.pair
-(pair key: (computed_property_name) @key @computed)
 (tuple_parameter) @type.element.tuple.member
 (optional_tuple_parameter) @type.element.tuple.member.optional
 (template_type) @element.template.substitution
@@ -472,7 +458,6 @@
 (object_assignment_pattern) @pattern.expression.assignment
 (object_assignment_pattern left: (_) @name right: (_) @default)
 (pair_pattern) @pattern.element.pair
-(pair_pattern key: (computed_property_name) @key @computed)
 (array_pattern) @pattern.expression.collection.array
 (rest_pattern) @pattern.element.spread
 (rest_pattern (_) @pattern)
@@ -534,6 +519,7 @@
 (infer_type type: (_) @bounds)
 (type_query) @type.expression.unary.typeof
 (import_type) @type.expression.call.import
+(import_type source: (_) @module)
 (import_type_attributes) @clause.import.attributes
 (import_type_attributes (import_attribute_elements item: (_) @elements))
 ((import_type_attributes trailing_comma: _ @dropped) (#set! reason "a comma after the attributes is layout: tsc holds the same attributes without it"))
@@ -582,14 +568,15 @@
 (regex_flags) @literal.regex.flags
 
 ; ── identifier ─────────────────────────────────────────────────────────────────
-(identifier) @identifier
-(private_property_identifier) @identifier
+(identifier) @identifier.simple
+(private_property_identifier) @identifier.simple
+(computed_property_name) @identifier.computed
 (nested_identifier) @identifier.nested
 (nested_identifier object: (_) @qualifier property: (_) @name)
 (nested_type_identifier) @identifier.nested
 (nested_type_identifier module: (_) @qualifier)
 (this) @identifier.this
-"default" @identifier
+"default" @identifier.simple
 (super) @identifier.super
 
 
@@ -621,7 +608,7 @@
 (comment_block) @comment.block
 (comment_line) @comment.line
 (html_comment) @comment.html
-((comment_block) @comment.block.doc (#match? @comment.block.doc "^/\\*\\*"))
+((comment_block) @comment.block.doc (#match? @comment.block.doc "^/\\*\\*[^/]"))
 
 ; ── keyword / punctuation ──────────────────────────────────────────────────────
 ["function" "class" "interface" "type" "enum" "namespace" "let" "const" "var"] @keyword.declaration

@@ -8,7 +8,7 @@ Read this when a task touches generated packages, node data or the public API. W
 |---|---|
 | `@sittir/types` | types only: a node's surface, the engine's API, and the shared vocabulary |
 | `@sittir/model` | the facts the generator, the runtime and the tools share: grammar names and paths, rule types, render bodies |
-| `@sittir/common` | the runtime: engines, queries, both node storages, the portable engine, and the loading of a native addon |
+| `@sittir/common` | the runtime: engines, queries, both node storages, the portable surface, and the loading of a native addon |
 | `@sittir/<lang>` | one package per grammar. The hand-written parts are `grammar.sittir.ts` and `bindings.scm`; everything under `src/` is generated |
 | `@sittir/codegen` | the compiler and the emitters (private) |
 | `@sittir/tools`, `@sittir/cli` | validators, diagnostics and benchmarks, and the `sittir` command that runs them (private) |

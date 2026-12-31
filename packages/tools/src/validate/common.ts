@@ -58,7 +58,7 @@ import {
 import type * as TS from 'web-tree-sitter';
 import type { DisplayFamilies } from './display-families.ts';
 
-import type { AnyUntypedNode, CreateEngineOptions, Engine, EngineDiagnostics, Language, LanguageAPI, NativeLanguageEngine, NodeLayout, NodeStorage, NodeTrivia, ParseOptions, PortableEngine, PortableLanguageAPI, NodeCoordinate, QuerySlotEntry, QuerySlots, TriviaEntry } from '@sittir/types';
+import type { AnyUntypedNode, CreateEngineOptions, Engine, EngineDiagnostics, Language, LanguageAPI, NativeLanguageEngine, NodeLayout, NodeStorage, NodeTrivia, ParseOptions, PortableSurface, PortableLanguageAPI, NodeCoordinate, QuerySlotEntry, QuerySlots, TriviaEntry } from '@sittir/types';
 import type { TriviaSides } from '@sittir/common';
 import type { TreeHandle } from '@sittir/common/utils';
 import { invoke, load } from '../codegen-surface.ts';
@@ -220,7 +220,7 @@ export async function createStrictNativeEngine(grammar: string): Promise<Engine<
 	return releaseEngine(grammar, await createEngine(await languageByName(grammar), { api: 'strict', verifyStructure: 'runtime', nodeStorage: validationNodeStorage, render: validationRender }));
 }
 
-export async function createPortableNativeEngine(grammar: string): Promise<PortableEngine<PortableLanguageAPI>> {
+export async function createPortableNativeEngine(grammar: string): Promise<PortableSurface<PortableLanguageAPI>> {
 	const language = (await languageByName(grammar)) as Language<PortableLanguageAPI>;
 	return createEngine(language, { api: 'portable', verifyStructure: 'runtime', nodeStorage: validationNodeStorage, render: validationRender });
 }
@@ -513,6 +513,7 @@ export interface LoadedNodeModel {
 	readonly relaxes: (node: { readonly type: string; readonly text: string }) => boolean;
 	readonly folds: ReadonlyMap<string, readonly string[]>;
 	readonly foldedKindIds: ReadonlyMap<string, number>;
+	readonly besideSourceKindIds: ReadonlySet<number>;
 }
 
 export interface FlagTokens {
@@ -578,7 +579,8 @@ const EMPTY_NODE_MODEL: LoadedNodeModel = {
 	admitsOnlyWhitespace: new Set(),
 	relaxes: () => false,
 	folds: new Map(),
-	foldedKindIds: new Map()
+	foldedKindIds: new Map(),
+	besideSourceKindIds: new Set()
 };
 
 export function readNodeModelFile(grammar: string): string | undefined {
@@ -735,7 +737,9 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 	const factorySlots: Record<string, Record<string, FactorySlotMeta>> = {};
 	const folds = new Map<string, readonly string[]>();
 	const foldedKindIds = new Map<string, number>();
+	const besideSourceKindIds = new Set<number>();
 	for (const node of nodes) {
+		if (node.standsBesideSource === true && node.kindId !== undefined) besideSourceKindIds.add(node.kindId);
 		if (node.foldedKinds !== undefined) folds.set(node.kind, node.foldedKinds);
 		if (node.kindId !== undefined && folded.has(node.kind)) foldedKindIds.set(node.kind, node.kindId);
 		if (node.exported === true && node.irKey !== undefined) irKeys[node.kind] = node.irKey;
@@ -851,7 +855,8 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 		flagTokens,
 		relaxes: relaxesOf(model.relaxedKeywords),
 		folds,
-		foldedKindIds
+		foldedKindIds,
+		besideSourceKindIds
 	};
 }
 

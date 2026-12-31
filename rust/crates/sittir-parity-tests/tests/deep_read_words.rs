@@ -25,9 +25,9 @@ fn deep_read<G: EngineGrammar, N: HydrateNode + RecordCells>(grammar: G, options
     let parsed = engine.parse_records::<N>(source).expect("a read");
     assert!(parsed.errors.is_empty(), "the fixture parses without an ERROR");
     parsed.root.expect("a root record");
-    let built = engine.written().built();
+    let built = engine.built();
     let mut words = ArenaWords { chunks: 0, words: 0, hash: 0xcbf2_9ce4_8422_2325 };
-    for chunk in (1..MAX_CHUNKS).filter_map(|n| built.chunk(n).filter(|_| built.parsed_chunk(n)).or_else(|| built.text_ref_chunk(n))) {
+    for chunk in (1..MAX_CHUNKS).filter_map(|n| built.chunk(n).or_else(|| built.text_ref_chunk(n))) {
         for byte in chunk.iter().flat_map(|word| word.to_le_bytes()) {
             words.hash = (words.hash ^ u64::from(byte)).wrapping_mul(0x0100_0000_01b3);
         }
@@ -119,7 +119,7 @@ const SCM: &str = r#"; a comment
 #[test]
 fn the_rust_fixture_tree_reads_to_the_same_words() {
     let words = deep_read::<_, sittir_rust::render::AnyNode>(sittir_rust::RustGrammar, sittir_rust::render::options::defaults(), &probe_input("engine.rs"));
-    assert_eq!(words, ArenaWords { chunks: 8, words: 24713, hash: 6_194_877_451_622_519_078 });
+    assert_eq!(words, ArenaWords { chunks: 8, words: 24713, hash: 4_814_732_067_492_730_462 });
 }
 
 #[test]

@@ -4,7 +4,7 @@
 use std::collections::HashMap;
 
 use crate::nodes::{Nodes, SlotContent};
-use crate::read::{Kid, Route, Router};
+use crate::read::{Elided, Kid, Route, Router};
 use crate::slot::NodeCoordinate;
 use crate::types::Span;
 
@@ -20,6 +20,69 @@ pub struct DescendantBatch {
     pub origin: crate::types::TreeHandle,
     pub prefixes: Vec<i64>,
     pub routes: Vec<i64>,
+}
+
+/// One batch of a walk over several starts
+/// ([`crate::engine::ParsedTree::descendants_of_each`]): what each
+/// start gave, in the order of the starts, and where to go on. A start that
+/// gave nothing is left out.
+#[derive(serde::Serialize)]
+pub struct StartsBatch<Item = QueryItem> {
+    pub parts: Vec<StartHits<Item>>,
+    pub resume: Option<StartsResume>,
+}
+
+impl<Item> StartsBatch<Item> {
+    /// The batch of a walk over `starts`, each searched in turn by `search`:
+    /// told the start, the path to resume after inside it, none where the
+    /// start itself is still to be tested, and how many items are left, it
+    /// answers what the start gave and where it stopped. `resume` is where
+    /// the batch before stopped, and `limit` how many items this one takes.
+    ///
+    /// # Errors
+    ///
+    /// What `search` refuses.
+    pub fn over<Start: Copy>(
+        starts: &[Start],
+        resume: Option<(u32, &[crate::types::ChildPosition])>,
+        limit: u32,
+        mut search: impl FnMut(Start, Option<&[crate::types::ChildPosition]>, u32) -> Result<(StartHits<Item>, Option<Vec<crate::types::ChildPosition>>), String>,
+    ) -> Result<Self, String> {
+        let mut parts = Vec::new();
+        let mut left = limit;
+        for (start, &from) in (0u32..).zip(starts).skip(resume.map_or(0, |(start, _)| start as usize)) {
+            let inside = resume.filter(|&(stopped, _)| stopped == start).map(|(_, path)| path);
+            let (hits, stopped) = search(from, inside, left)?;
+            left = left.saturating_sub(crate::types::narrow(hits.items.len() + usize::from(hits.own)));
+            if hits.own || !hits.items.is_empty() {
+                parts.push(StartHits { start, ..hits });
+            }
+            if let Some(path) = stopped {
+                return Ok(Self { parts, resume: Some(StartsResume { start, path }) });
+            }
+        }
+        Ok(Self { parts, resume: None })
+    }
+}
+
+/// What the start at `start` among a batch's starts gave: whether it is a hit
+/// itself, and the items under it with the route from it to each
+/// ([`BatchRoutes`]).
+#[derive(serde::Serialize)]
+pub struct StartHits<Item = QueryItem> {
+    pub start: u32,
+    pub own: bool,
+    pub items: Vec<Item>,
+    pub prefixes: Vec<i64>,
+    pub routes: Vec<i64>,
+}
+
+/// Where a walk over several starts stopped: in the start at `start`, after
+/// the node `path` leads to, which is the start itself when it is empty.
+#[derive(serde::Serialize)]
+pub struct StartsResume {
+    pub start: u32,
+    pub path: Vec<crate::types::ChildPosition>,
 }
 
 /// The routes from a walk's start to the items of one batch, their common
@@ -316,12 +379,17 @@ pub struct QueryCtx<'a> {
 }
 
 /// One value a slot holds: its text, and the node that spells it, by its
-/// descendant index and kind, unless it is a group of a token's text. The
+/// descendant index and kind, unless it is a group of a token's text. A hole
+/// of a list is a value with neither. The
 /// kind is the id the slot's read stores for a node it stores as a unit
 /// (`Router`), and the node's stamped kind otherwise.
 struct Hit<'s> {
     node: Option<(crate::types::NodeIndex, crate::types::KindId)>,
-    text: &'s [u8],
+    text: Option<&'s [u8]>,
+}
+
+impl Hit<'_> {
+    const HOLE: Self = Hit { node: None, text: None };
 }
 
 impl Plan {
@@ -362,13 +430,14 @@ impl Plan {
     /// leaf when the read stamps one of its delimiters on the node, an `is`
     /// leaf when a node or unit the slot holds (or the node itself) has one of
     /// the types, and a child step when its condition holds on one of the
-    /// slot's nodes and units its place and anchor keep. The kind of a node its
+    /// slot's nodes and units its place and anchor keep. A hole of a list keeps
+    /// its place among them, on which no condition holds; an anchor skips it. The kind of a node its
     /// holder's read stores as a unit is that unit's id, which its coordinate
     /// doesn't carry.
     pub fn holds(&self, nodes: &mut dyn Nodes<'_>, at: &Kid, kind: crate::types::KindId, ctx: &QueryCtx<'_>) -> bool {
         match self {
-            Plan::Eq { slots, text, at: place } => hit_at(nodes, at, ctx, slots, *place, |hit| hit.text == text.as_bytes()),
-            Plan::Match { slots, pattern, at: place } => hit_at(nodes, at, ctx, slots, *place, |hit| pattern.is_match(hit.text)),
+            Plan::Eq { slots, text, at: place } => hit_at(nodes, at, ctx, slots, *place, |hit| hit.text == Some(text.as_bytes())),
+            Plan::Match { slots, pattern, at: place } => hit_at(nodes, at, ctx, slots, *place, |hit| hit.text.is_some_and(|text| pattern.is_match(text))),
             Plan::Present { slots } => any_hit(nodes, at, ctx, slots, |_| true),
             Plan::Absent { slots } => {
                 let mut empty = true;
@@ -380,7 +449,12 @@ impl Plan {
             Plan::Is { subject: Subject::Own, types } => types.contains(&kind),
             Plan::Child { slots, anchor, at: place, of } => {
                 let mut held = Vec::new();
-                if !slot_hits(nodes, at, ctx, slots, &mut |hit| held.extend(hit.node)) {
+                let mut take = |hit: Hit<'_>| {
+                    if hit.node.is_some() || (hit.text.is_none() && anchor.is_none()) {
+                        held.push(hit.node);
+                    }
+                };
+                if !slot_hits(nodes, at, ctx, slots, &mut take) {
                     return false;
                 }
                 let held = match place {
@@ -395,7 +469,7 @@ impl Plan {
                     Some(Anchor::Only) if held.len() == 1 => held,
                     Some(Anchor::Only) => &[],
                 };
-                let found = tested.iter().any(|&(index, kind)| {
+                let found = tested.iter().flatten().any(|&(index, kind)| {
                     let held = nodes.kid(index);
                     of.holds(nodes, &held, kind, ctx)
                 });
@@ -457,9 +531,10 @@ fn slot_hits(nodes: &mut dyn Nodes<'_>, at: &Kid, ctx: &QueryCtx<'_>, slots: &Sl
     let decoded = nodes.slot_values(at, slot, &mut |value| match value {
         SlotContent::Node { kid, kind, unit } => {
             let held = if unit { (ctx.unit_text)(kind) } else { None };
-            visit(Hit { node: Some((kid.index, kind)), text: held.as_deref().unwrap_or_else(|| text(&kid)) });
+            visit(Hit { node: Some((kid.index, kind)), text: Some(held.as_deref().unwrap_or_else(|| text(&kid))) });
         }
-        SlotContent::Text(text) => visit(Hit { node: None, text }),
+        SlotContent::Text(text) => visit(Hit { node: None, text: Some(text) }),
+        SlotContent::Hole => visit(Hit::HOLE),
     });
     if let Some(available) = decoded {
         return available;
@@ -470,17 +545,26 @@ fn slot_hits(nodes: &mut dyn Nodes<'_>, at: &Kid, ctx: &QueryCtx<'_>, slots: &Sl
             if slot.index() >= kind_slots.presences.len() {
                 return false;
             }
+            let mut visit_item = |nodes: &mut dyn Nodes<'_>, item: Option<&Kid>| {
+                let Some(child) = item else { return visit(Hit::HOLE) };
+                let kind = unit(slot, nodes, child).unwrap_or_else(|| (ctx.stamp)(child));
+                let held = own_text(nodes, child, kind, ctx);
+                visit(Hit { node: Some((child.index, kind)), text: Some(held.as_deref().unwrap_or_else(|| text(child))) });
+            };
+            let kids = nodes.kids(at.index);
             let mut routed = true;
-            for child in nodes.kids(at.index).iter() {
-                match route(child) {
-                    Ok(Route::Slot { slot: taken, .. }) if taken == slot => {
-                        let kind = unit(slot, nodes, child).unwrap_or_else(|| (ctx.stamp)(child));
-                        let held = own_text(nodes, child, kind, ctx);
-                        visit(Hit { node: Some((child.index, kind)), text: held.as_deref().unwrap_or_else(|| text(child)) });
-                    }
-                    Ok(_) => {}
-                    Err(_) => routed = false,
+            let mut elided = kind_slots.elided[slot.index()].then(Elided::default);
+            for child in kids.iter() {
+                match (route(child), &mut elided) {
+                    (Ok(Route::Slot { slot: taken, .. }), None) if taken == slot => visit_item(nodes, Some(child)),
+                    (Ok(Route::Slot { slot: taken, .. }), Some(list)) if taken == slot => list.push(child),
+                    (Ok(Route::Separator { slot: between, tagged }), Some(list)) if between == slot => list.separator(tagged),
+                    (Ok(_), _) => {}
+                    (Err(_), _) => routed = false,
                 }
+            }
+            for item in elided.map(Elided::positions).into_iter().flatten() {
+                visit_item(nodes, item);
             }
             routed
         }
@@ -488,7 +572,7 @@ fn slot_hits(nodes: &mut dyn Nodes<'_>, at: &Kid, ctx: &QueryCtx<'_>, slots: &Sl
             let Some(capture) = captures.get(slot.index()) else { return false };
             let Some(groups) = interior.captures(text(at)) else { return false };
             if let Some(group) = groups.name(capture) {
-                visit(Hit { node: None, text: group.text().as_bytes() });
+                visit(Hit { node: None, text: Some(group.text().as_bytes()) });
             }
             true
         }
@@ -499,7 +583,7 @@ fn slot_hits(nodes: &mut dyn Nodes<'_>, at: &Kid, ctx: &QueryCtx<'_>, slots: &Sl
             let Some(child) = nodes.kids(at.index).iter().find(|child| !child.entry()).copied() else { return false };
             let kind = unit(nodes, &child).unwrap_or_else(|| (ctx.stamp)(&child));
             let held = own_text(nodes, &child, kind, ctx);
-            visit(Hit { node: Some((child.index, kind)), text: held.as_deref().unwrap_or_else(|| text(&child)) });
+            visit(Hit { node: Some((child.index, kind)), text: Some(held.as_deref().unwrap_or_else(|| text(&child))) });
             true
         }
     }
@@ -524,11 +608,11 @@ fn own_text(nodes: &mut dyn Nodes<'_>, kid: &Kid, kind: crate::types::KindId, ct
 /// Visits each value the slot holds on the node `at`, found through
 /// `nodes`, as `slot_hits` visits them: the node that spells it, by its
 /// descendant index and kind, none for a group of a token's text, and its
-/// bytes. `false` where `slot_hits` answers that the node holds nothing
+/// bytes, a hole of a list having neither. `false` where `slot_hits` answers that the node holds nothing
 /// there.
 #[cfg(any(test, feature = "read-counts"))]
 #[must_use]
-pub fn slot_values(nodes: &mut dyn Nodes<'_>, at: &Kid, ctx: &QueryCtx<'_>, slots: &Slots, visit: &mut impl FnMut(Option<(crate::types::NodeIndex, crate::types::KindId)>, &[u8])) -> bool {
+pub fn slot_values(nodes: &mut dyn Nodes<'_>, at: &Kid, ctx: &QueryCtx<'_>, slots: &Slots, visit: &mut impl FnMut(Option<(crate::types::NodeIndex, crate::types::KindId)>, Option<&[u8]>)) -> bool {
     slot_hits(nodes, at, ctx, slots, &mut |hit| visit(hit.node, hit.text))
 }
 
@@ -592,10 +676,11 @@ mod tests {
 
     const UNITS: [crate::read::SlotUnit; 5] = [unit::<0>, unit::<1>, unit::<2>, unit::<3>, unit::<4>];
 
-    /// The slots of a test kind: none is a flag, so all it tells is their number.
+    /// The slots of a test kind: none is a flag or an elided list, so all it tells is their number.
     const fn slots_of<const T: usize>() -> crate::read::KindSlots {
         const UNFLAGGED: &[Option<crate::read::Presence>] = &[None, None, None];
-        crate::read::KindSlots { keys: &[], lists: &[], elided: &[], presences: UNFLAGGED.split_at(TABLES[T].1.len()).0 }
+        const UNELIDED: &[bool] = &[false, false, false];
+        crate::read::KindSlots { keys: &[], lists: &[], elided: UNELIDED.split_at(TABLES[T].1.len()).0, presences: UNFLAGGED.split_at(TABLES[T].1.len()).0 }
     }
 
     static SLOTS: [crate::read::KindSlots; 5] = [slots_of::<0>(), slots_of::<1>(), slots_of::<2>(), slots_of::<3>(), slots_of::<4>()];

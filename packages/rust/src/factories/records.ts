@@ -46,7 +46,7 @@ import {
 	handleEngine,
 	handleDispose
 } from '@sittir/common/utils';
-import type { BuiltText, BuiltViews, ChunkWords, LeafSite, Link, TreeHandle } from '@sittir/common/utils';
+import type { BuiltText, BuiltViews, LeafSite, Link, TreeHandle } from '@sittir/common/utils';
 import * as D from './data.js';
 
 import { _delimited_buildBlockComment } from './data.js';
@@ -80,8 +80,6 @@ export function buildExpressionStatement<
 	V extends Admit<
 		| T.ExpressionStatementTerminated
 		| T.UnsafeBlock
-		| T.AsyncBlock
-		| T.GenBlock
 		| T.TryBlock
 		| T.Block
 		| T.IfExpression
@@ -97,8 +95,6 @@ export function buildExpressionStatement(
 	value: Admit<
 		| T.ExpressionStatementTerminated
 		| T.UnsafeBlock
-		| T.AsyncBlock
-		| T.GenBlock
 		| T.TryBlock
 		| T.Block
 		| T.IfExpression
@@ -201,7 +197,7 @@ function leafTokenRepetitionPatternText(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -210,7 +206,7 @@ function leafTokenRepetitionPatternText(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -4557,7 +4553,7 @@ function leafStringOpen(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -4566,7 +4562,7 @@ function leafStringOpen(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -4681,7 +4677,7 @@ function leafIdentifier(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -4690,7 +4686,7 @@ function leafIdentifier(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -6234,7 +6230,7 @@ function leafCharLiteralEmpty(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -6243,7 +6239,7 @@ function leafCharLiteralEmpty(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -7149,7 +7145,7 @@ function leafLineCommentExtraSlashes(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -7158,7 +7154,7 @@ function leafLineCommentExtraSlashes(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -7220,7 +7216,7 @@ function leafLineCommentRegular(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -7229,7 +7225,7 @@ function leafLineCommentRegular(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -7291,7 +7287,7 @@ function leafBlockCommentRegular(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -7300,7 +7296,7 @@ function leafBlockCommentRegular(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -8277,7 +8273,7 @@ function leafStringContent(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -8286,7 +8282,7 @@ function leafStringContent(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -8315,7 +8311,7 @@ function leafRawStringLiteralContent(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -8324,7 +8320,7 @@ function leafRawStringLiteralContent(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -8396,7 +8392,7 @@ function leafDocComment(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -8405,7 +8401,7 @@ function leafDocComment(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -8433,7 +8429,7 @@ function leafBlockCommentContent(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -8442,7 +8438,7 @@ function leafBlockCommentContent(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -8719,7 +8715,7 @@ function leafErrorSentinel(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -8728,7 +8724,7 @@ function leafErrorSentinel(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -9754,24 +9750,24 @@ export const builtViews: BuiltViews = Object.freeze({
 		444: 4,
 		445: 3,
 		446: 3,
-		450: 4,
-		451: 3,
-		452: 7,
+		451: 4,
+		452: 3,
 		453: 7,
-		454: 6,
-		455: 4,
-		456: 3,
+		454: 7,
+		455: 6,
+		456: 4,
 		457: 3,
-		458: 4,
+		458: 3,
 		459: 4,
 		460: 4,
-		461: 3,
-		496: 3,
+		461: 4,
+		462: 3,
 		497: 3,
-		500: 4,
+		498: 3,
 		501: 4,
-		502: 11,
-		504: 10
+		502: 4,
+		503: 11,
+		505: 10
 	}),
 	places: Object.freeze({
 		127: [[2, false, '_content']],
@@ -10490,61 +10486,61 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, true, '_item'],
 			['side', true, false]
 		],
-		450: [
+		451: [
 			[2, false, '_element'],
 			[3, false, '_length']
 		],
-		451: [[2, false, '_elements']],
-		452: [
+		452: [[2, false, '_elements']],
+		453: [
 			[2, false, '_visibility_modifier'],
 			[3, false, '_name'],
 			[4, false, '_type_parameters'],
 			[5, false, '_where_clause'],
 			[6, false, '_body']
 		],
-		453: [
+		454: [
 			[2, false, '_visibility_modifier'],
 			[3, false, '_name'],
 			[4, false, '_type_parameters'],
 			[5, false, '_body'],
 			[6, false, '_where_clause']
 		],
-		454: [
+		455: [
 			[2, false, '_visibility_modifier'],
 			[3, false, '_name'],
 			[4, false, '_type_parameters'],
 			[5, false, '_where_clause']
 		],
-		455: [
+		456: [
 			[2, true, '_attribute_item'],
 			[3, false, '_content']
 		],
-		456: [[2, true, '_declarations']],
 		457: [[2, true, '_declarations']],
-		458: [
+		458: [[2, true, '_declarations']],
+		459: [
 			[2, 0, '_mutable'],
 			[3, false, '_type']
 		],
-		459: [
+		460: [
 			[2, true, '_attributes'],
 			[3, false, '_content']
 		],
-		460: [
+		461: [
 			[2, false, '_receiver'],
 			[3, false, '_parameters_elements_receiver_group']
 		],
-		461: [[2, false, '_elements']],
-		496: [[2, false, '_content']],
-		497: [[2, false, '_body']],
-		500: [
-			[2, false, '_callee'],
-			[3, false, '_arguments']
-		],
+		462: [[2, false, '_elements']],
+		497: [[2, false, '_content']],
+		498: [[2, false, '_body']],
 		501: [
 			[2, false, '_callee'],
 			[3, false, '_arguments']
 		],
 		502: [
+			[2, false, '_callee'],
+			[3, false, '_arguments']
+		],
+		503: [
 			[3, false, '_visibility_modifier'],
 			[2, 0, '_defaultness'],
 			[2, 1, '_const'],
@@ -10558,7 +10554,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[9, false, '_where_clause'],
 			[10, false, '_body']
 		],
-		504: [
+		505: [
 			[3, false, '_visibility_modifier'],
 			[2, 0, '_defaultness'],
 			[2, 1, '_const'],

@@ -24,7 +24,7 @@ The engine object and its `EngineIdentity` are frozen, so no member can be reass
 
 ### `packages/common/src/create-engine.ts::scopeBuilders`
 
-A builder namespace run through an engine's own build scope: the same `scopedBuild` proxy, handle, `settle` and build middleware the engine's `build` has. Tooling that holds builder namespaces `build` does not expose (a grammar's raw factory map, the `ir` module's entries) scopes them here, so there is one scope and a `'runtime'` engine checks what they build. It throws for an object `createEngine` did not make.
+A builder namespace run through an engine's own build scope: the same `scopedBuild` proxy, handle, `settle` and build middleware the engine's `build` has. Tooling that holds builder namespaces `build` does not expose (a grammar's raw factory map, the `ir` module's entries) scopes them here, so there is one scope and a `'runtime'` engine checks what they build. It throws for an object `createEngine` did not make. The call it scopes them with is the engine's own, the one closure `build` uses. A second closure of the same function at the wrapper's one call site keeps V8 from specialising that call on either, and every builder the engine hands out then costs more once both have run.
 
 ### `packages/common/src/testing.ts::portableOn`
 
@@ -70,11 +70,15 @@ The handle's `admit`, chosen once at assembly like `settle`: `undefined` in the 
 
 The handle's `admitOwn`, chosen once at assembly: `undefined` in the default mode, and in `'runtime'` mode a check that throws for a node of another kind, naming the builder's kind and the node's.
 
+### `packages/common/src/create-engine.ts::HeldMembers`
+
+The wrappers one holder keeps for the members read under it, each with the member it wraps, when `scopedBuild` keeps one per path.
+
 ### `packages/common/src/create-engine.ts::scopedBuild`
 
-The builder namespace with every call made through `call` (`BuilderCall`): for the engine's own `build` that runs it, including its build middleware, inside the engine's handle (`engineCall`), and for a callback's `build` inside the callback's own (`DraftSession.build`). Each function and namespace it reaches through an own property is wrapped once, so nested variant builders and their `strict` and `coerce` flavours are scoped like the top-level ones, and a builder that calls another builder keeps the same handle. The result of each call, after its middleware, passes through the handle's `settle`.
+The builder namespace with every call made through `call` (`BuilderCall`): for the engine's own `build` that runs it, including its build middleware, inside the engine's handle (`engineCall`), and for a callback's `build` inside the callback's own (`DraftSession.build`). Each function and namespace it reaches through an own property is wrapped, so nested variant builders and their `strict` and `coerce` flavours are scoped like the top-level ones, and a builder that calls another builder keeps the same handle. The result of each call, after its middleware, passes through the handle's `settle`.
 
-A wrapper is made once for each function or namespace and kept, so repeated access returns the same one and two names of one builder share it. It tells `call` the path it was first reached by, as the caller writes it (`build.string`), which a callback's session names when it refuses an option later. The path is made with the wrapper, so a call to a builder already reached costs nothing more.
+A wrapper is made when its path is first read and kept while that path holds the same member, so the same path returns the same one, and a member replaced in the table is wrapped anew. It tells `call` that path, as the caller writes it (`build.string`), which a callback's session names when it refuses an option later and a refusal of extra arguments names. Without `perPath` one wrapper is kept per value, so two names of one builder share it. With `checking`, which an engine under `verifyStructure: 'runtime'` gives, each holder keeps its own, so two paths to one builder are two functions and each knows its own path, and each makes its call through the `BuilderCall` that `checking` gives for its `NameRoot`. The first read of a path then also makes that call, its name root where the path starts a new one, and a map for the members read under it. Without it every wrapper calls `call`, so the check adds nothing to a call.
 
 ### `packages/common/src/create-engine.ts::Builder`
 
@@ -100,9 +104,9 @@ Captures the active hooks of one operation and composes them in registration ord
 
 A lazy output handle whose text is produced through render middleware. The hook receives the resolved node and engine render options overlaid by per-call options. The native output handle is created at the original render boundary, preserving the native node snapshot taken there; its text stays lazy. `next` materializes that handle through the supplied continuation, which also measures native rendering when metrics are enabled. Capture alone does not format text or record metrics; a short circuit bypasses both. Saving the output writes its materialized text through `writeText`, the native writer, so a save writes what `toString` returns. Disposing the outer handle disposes both handles, including an inner handle that was never materialized. The outer handle caches successful transformed text once, so `toString`, `print` and `save` share the same bytes; a short circuit never materializes the native output. Disposal retains the existing output refusal.
 
-### `packages/common/src/create-engine.ts::assemblePortableEngine`
+### `packages/common/src/create-engine.ts::assemblePortableSurface`
 
-The portable engine: the language's identity; its portable `kinds` and guards, the same objects as the descriptor's `kinds.portable` and `is.portable` (`guardsOf`, so an engine of a copied descriptor gets the copy's); the generated build functions and projection, loaded with it; and the parse, render and release of the strict engine it is built on. A language whose hooks carry no portable modules (its grammar has no bindings) is refused with its name.
+The portable surface: the language's identity; its portable `kinds` and guards, made by the language's structures module from the descriptor's `kinds.portable` and `is.portable` (`guardsOf`, so an engine of a copied descriptor gets the copy's). The module's guards also take structures, and it adds a guard and a kind for each vocabulary path the language never reads, so neither object is the descriptor's; the generated build functions and projection, loaded with it; and the parse, render and release of the strict engine it is built on. A language whose hooks carry no portable modules (its grammar has no bindings) is refused with its name.
 
 ### `packages/common/src/create-engine.ts::mergeRenderOptions`
 
@@ -110,7 +114,7 @@ The options a render interceptor sees: the engine's render options with the call
 
 ### `packages/common/src/create-engine.ts::createEngine`
 
-The entry point. `{ api: 'portable' }` loads the language and assembles a portable engine (`assemblePortableEngine`); otherwise it refuses unimplemented options, loads the language (once per descriptor), and assembles an engine. Engines share no state: each owns its native engine and its options. Its `render` option is inferred `const` and checked by `RenderOptionsCheck`, so an indent unit outside the language's indent characters, or a key the language's options do not declare, fails to compile.
+The entry point. `{ api: 'portable' }` loads the language and assembles a portable surface (`assemblePortableSurface`); otherwise it refuses unimplemented options, loads the language (once per descriptor), and assembles an engine. Engines share no state: each owns its native engine and its options. Its `render` option is inferred `const` and checked by `RenderOptionsCheck`, so an indent unit outside the language's indent characters, or a key the language's options do not declare, fails to compile.
 
 ### `packages/common/src/engine-scope.ts::LiveEngine`
 
@@ -318,11 +322,11 @@ The `where` step: the plan its callback records for each kind, kept with the ste
 
 ### `packages/common/src/query.ts::run`
 
-Iterates a view. It splits the plan, runs the early steps over entries (a kind, an address and a way to hydrate) from the source, and hydrates only what survives them. It then runs the late steps over nodes. Being a generator, it stops pulling as soon as the consumer stops.
+Iterates a view. It splits the plan, runs the early steps over entries (a kind, an address and a way to hydrate) from the source, and hydrates only what survives them. It then runs the late steps over nodes. An edit of the tree ends the view: each hit is refused once the tree the query began in was changed (`hydrated`), also one its batch had fetched. Being a generator, it stops pulling as soon as the consumer stops.
 
 ### `packages/common/src/query.ts::slotEntries`
 
-The entries of a slot source (`viewedItems`). A slot's items are already read with their node, so the early steps run over them in memory, and `where` runs as one native call per kind.
+The entries of a slot source (`viewedItems`). A slot's items are already read with their node, so the early steps run over them in memory, and `where` runs as one native call per kind. Refused, as a walk is, once the tree the query began in was changed.
 
 ### `packages/common/src/query.ts::viewedItems`
 
@@ -338,7 +342,7 @@ The leading run of `ofKinds` and `where` steps that can go into the native walk.
 
 ### `packages/common/src/query.ts::batches`
 
-Calls the native walk repeatedly, for one node and then for `BATCH_GROWTH` times as many at each call up to `LARGEST_BATCH`, resuming from the cursor each call returns. One batch of entries is yielded per call, so a terminal that has its answer makes no further calls. Each batch becomes entries through `entriesOf`. In arena storage a call is refused once the tree the query began in was changed (`refuseExpiredLink`), before any record of it is read; in object storage the walk goes on over the tree as it was, whose nodes no `$update` takes.
+Calls the native walk repeatedly, for one node and then for `BATCH_GROWTH` times as many at each call up to `LARGEST_BATCH`, resuming from the cursor each call returns. One batch of entries is yielded per call, so a terminal that has its answer makes no further calls. Each batch becomes entries through `entriesOf`. A call is refused once the tree the query began in was changed (`refuseEnded`), before any node of it is read. In arena storage a release refuses it too, since the records are gone.
 
 ### `packages/common/src/query.ts::entriesOf`
 
@@ -351,6 +355,8 @@ The entries of an object-storage batch. Each node is read by its coordinate and 
 ### `packages/common/src/query.ts::recordEntries`
 
 The entries of an arena batch. A node with a record of its own (`NamedRecord`) is made by its address (`Arena.node`) and takes the link of the record that holds it, with the word and item of its own cell; a leaf, named by its holder and site, is made through `Arena.named` and takes its holder's link. A leaf named by its `TextRef` (`NamedLeaf`) takes its kind from it. An entry keeps the address of its record, not the item the batch gave, so the batch's own objects die young.
+
+The entries of a part of a changed tree have no read to be asked in, so each is given to the JavaScript evaluator as its record (`StoredRecord`).
 
 ### `packages/common/src/query.ts::routeLinks`
 
@@ -376,9 +382,27 @@ The `forEach` terminal.
 
 The `at` terminal. A non-negative index stops at that item; a negative one must read the whole sequence to count from the end.
 
+### `packages/common/src/query.ts::StoredNode`
+
+A node as a condition reads it in object storage: the data it stores, its route from the root (none under a node that has none), the engine handle its texts are printed through, and the view of it, made only when a text has to be printed.
+
+### `packages/common/src/query.ts::storedNodeOf`
+
+A node object as the condition evaluator reads it (`StoredNode`).
+
+### `packages/common/src/query.ts::storedItems`
+
+How the JavaScript evaluator (`planSubjects`) reads the slots of a node in object storage, by the numbers of `querySlots`: a keyword's presence or count as that many keywords, the blank arm of an optional preference as no value, and any other value as it is stored, so a word the grammar spells more than one way is compared as written. A token whose parts were not read has no slots.
+
+A node that still stands as it was read is compared by the bytes its own coordinate spans, as Rust compares it. A changed or built one has no such bytes and is compared by its rendered text, without its own leading and trailing comments. A comment that a node inside it holds at its edge stays in that text.
+
+### `packages/common/src/query.ts::recordItems`
+
+`storedItems` for arena storage: how the JavaScript evaluator reads the slots of a built or changed tree's records (`valuesIn`). Both go through one reading of keywords, words and texts (`itemsOver`).
+
 ### `packages/common/src/query.ts::whereHolds`
 
-Keeps the entries of a batch whose slots satisfy a `where` condition: entries are grouped by kind and by the read their routes start at, the receiver's for a walk's and the node's own for a slot's item, the plan of each kind comes from the step (`whereStep`) and is evaluated natively over the group's addresses in one call. An entry that is not a parsed node has no slots to read and is refused.
+Keeps the entries of a batch whose slots satisfy a `where` condition. A node that was built or changed is asked here (`holds` over `storedItems` or `recordItems`). The other entries are grouped by kind, by the tree they were read in and by the read their routes start at, the receiver's for a walk's and the node's own for a slot's item, the plan of each kind comes from the step (`whereStep`) and is evaluated natively over the group's addresses in one call. An entry that is not a parsed node has no slots to read and is refused.
 
 ### `packages/common/src/query.ts::sharedPlan`
 
@@ -543,6 +567,30 @@ The level count a native read takes for a set of parse options: one by default, 
 ### `packages/common/src/engine.ts::nativeLanguageEngine`
 
 Adapts one grammar's native engine to the language hooks' native engine shape, the same for every grammar. `render` passes the call's flat options as the render options the native engine resolves over its own, and none when the call has none or an empty object. `parseAndRead` returns the native read untouched; the engine that owns the result binds its tree. `buildProfile` is the native build's compile profile.
+
+### `packages/common/src/engine.ts::NativeModuleLike::createEngine`
+
+Makes an engine and answers its handle, which owns it: nothing else holds the engine, and it goes with the handle. Every function of the module over an engine takes the handle first, and one such call runs on an engine at a time. The module has no engine class, because napi keeps every class instance it hands to Rust in one table behind a lock of the whole process.
+
+### `packages/common/src/engine.ts::NativeModuleLike::dispose`
+
+Frees the chunks of the engine a handle owns and detaches every buffer over them, without waiting for the handle to be collected. The trees the engine parsed stay in the module's table for whoever still names them.
+
+### `packages/common/src/engine.ts::NativeModuleLike::arenaDrain`
+
+One cleanup turn over the engine a handle owns: gives up the memory of at most `budget` freed chunks that no chunk took, detaches their buffers, and tries again each buffer an earlier call could not detach. `told` is the count `arenaRelease` takes. It answers `more`, whether work is left, and `freed`, the freed chunks JavaScript was not told of yet, so a chunk freed in a call that told nothing (a refused release, a read, a copy) reaches the arena's sweep within a turn. It throws the first refusal once every buffer was tried.
+
+### `packages/common/src/engine.ts::NativeModuleLike::arenaRelease`
+
+The crossing of a batch of releases to the engine a handle owns. Its last argument, `told`, is how many freed chunks the engine's answers have named so far (those of `arenaRelease`, `arenaWords`, `arenaBytes`, `arenaTextRefs` and `arenaDrain`). Native code keeps the memory and the number of a freed chunk until that count covers it, and only then lets another chunk take them: while JavaScript has not heard of a freed chunk its arrays still stand over that chunk's memory, and its arena still names the chunk. An answer that was lost, because the call threw, is named again by the next answer, since the count did not move. A caller that passes no count tells of none.
+
+### `packages/common/src/engine.ts::NativeModuleLike::arenaWords`
+
+`NativeEngineLike.arenaWords` on the engine a handle owns, with `told` as `NativeModuleLike.arenaRelease` takes it. A call that fails after native code made the chunk undoes the opening: the chunk the new one replaced is the open one again and none is freed, so the arena's own record of its open chunk stays true.
+
+### `packages/common/src/engine.ts::NativeModuleLike::arenaTextRefs`
+
+`NativeEngineLike.arenaTextRefs` on the engine a handle owns, with `told` and a failed call as `NativeModuleLike.arenaWords` has them.
 
 ### `packages/common/src/engine.ts::NativeEngineLike`
 
@@ -997,7 +1045,7 @@ The number a read node or a coordinate names itself by to its tree (`coordinateI
 
 ### `packages/common/src/node-data.ts::refuseReleasedCoordinate`
 
-Refuses a view a coordinate names, a parsed leaf or a parsed record view, whose holder record (the coordinate's `$node`) is released or whose chunk was freed, tested in the words view the node carries while the arena's engine lives (`Arena::refuseReleasedView`). A record view passes its slot cache as the memo, and a parsed leaf its coordinate, which keeps the release count its text or a resolver last passed at (`parsedLeaf`), so either is tested only once a release has happened since it last passed; a record view with no slot cache yet passes none and is tested on every call. Both of the coordinate's resolvers ask it, `indexOf` for the tree's reads and a render and `nodeAddressOf` for a query, so a parsed leaf kept past its holder reads nothing a reused address names. With no arena (object storage) it returns before it reads the node; a node with no words view or no `$node` (a bare coordinate) is not tested.
+Refuses a view a coordinate names, a parsed leaf or a parsed record view, whose holder record (the coordinate's `$node`) is released or whose chunk was freed, tested by the allocation identity the node carries while the arena's engine lives (`Arena::refuseReleasedView`). A record view passes its slot cache as the memo, and a parsed leaf its coordinate, which keeps the release count its text or a resolver last passed at (`parsedLeaf`), so either is tested only once a release has happened since it last passed; a record view with no slot cache yet passes none and is tested on every call. Both of the coordinate's resolvers ask it, `indexOf` for the tree's reads and a render and `nodeAddressOf` for a query, so a parsed leaf kept past its holder reads nothing a reused address names. With no arena (object storage) it returns before it reads the node; a node with no words view or no `$node` (a bare coordinate) is not tested.
 
 ### `packages/common/src/sides.ts::writeTrivia`
 
@@ -1356,7 +1404,11 @@ Reads the emitted presence word and bit directly after checking the word slice. 
 
 ### `packages/common/src/record-view.ts::parsedLeaf`
 
-A node a read left with no record of its own, as read data. It carries the words view of its holder's chunk (`$words`), which its caller passes: a record view's own `$words` (`positionWords`), or `Arena.liveWords` for an address. Its text comes from the arena, and it keeps its first answer for every later ask, as no write changes a read record's source or a parsed leaf's text. That answer holds none of its source (`spanText`), so a leaf held past its root's release or its chunk's free keeps only its own text. Every ask, the first and each later one, first refuses through `Arena.refuseReleasedRead` (a freed chunk's detached view, or the released bit in the holder's header) when the arena's release count (`Arena::releaseCount`) differs from the one the leaf last passed at, and a pass keeps the current count. The leaf keeps that count on its coordinate (`RELEASE_COUNT`), where the coordinate's resolvers (`refuseReleasedCoordinate`) read and stamp it too, so a text ask and a resolver share one memo. It starts at the count its caller passes: a record view's cell read passes the count it found its holder live at (`liveWords`), and a read with no such check passes `undefined`, which the coordinate keeps as −1, a count the arena never reaches, so its first ask checks. The first ask then takes the text of the leaf's own `TextRef` (`textOfFields`) by `text`, the fields a record view's leaf cell and a query's leaf name (`Arena.named`) pass, or else the text its span covers in its holder's source (`readText`), as a leaf read from a coordinate does; every later ask that passes the check answers the kept text, with no lookup and no new string. Its coordinate names it by holder and site, so a write to it finds it again, and `nodeEquals` compares its `$words` beside the coordinate, so a leaf kept past its holder chunk's free never equals the leaf a reused chunk number holds at that site. The content that shares its record's span has no site, and its coordinate takes the record's kind, its header's.
+A node a read left with no record of its own, as read data. It carries the allocation identity of its holder's chunk (`$allocation`), which its caller passes: a record view's own (`positionAllocation`), or `Arena.liveRead` for an address. Its text comes from the arena, and it keeps its first answer for every later ask, as no write changes a read record's source or a parsed leaf's text. That answer holds none of its source (`spanText`), so a leaf held past its root's release or its chunk's free keeps only its own text. Every ask, the first and each later one, first refuses through `Arena.refuseReleasedRead` (a freed chunk, whose number names another allocation or none, or the released bit in the holder's header) when the arena's release count (`Arena::releaseCount`) differs from the one the leaf last passed at, and a pass keeps the current count. The leaf keeps that count on its coordinate (`RELEASE_COUNT`), where the coordinate's resolvers (`refuseReleasedCoordinate`) read and stamp it too, so a text ask and a resolver share one memo. It starts at the count its caller passes: a record view's cell read passes the count it found its holder live at (`liveWords`), and a read with no such check passes `undefined`, which the coordinate keeps as −1, a count the arena never reaches, so its first ask checks. The first ask then takes the text of the leaf's own `TextRef` (`textOfFields`) by `text`, the fields a record view's leaf cell and a query's leaf name (`Arena.named`) pass, or else the text its span covers in its holder's source (`readText`), as a leaf read from a coordinate does; every later ask that passes the check answers the kept text, with no lookup and no new string. Its coordinate names it by holder and site, so a write to it finds it again, and `nodeEquals` compares its `$words` beside the coordinate, so a leaf kept past its holder chunk's free never equals the leaf a reused chunk number holds at that site. The content that shares its record's span has no site, and its coordinate takes the record's kind, its header's.
+
+### `packages/common/src/record-view.ts::positionAllocation`
+
+The allocation identity a record position's view keeps (`$allocation`): the one the position already carries, or its record's chunk's as the arena has it now (`Arena::allocationOf`). The generated view of a record takes it from its position.
 
 ### `packages/common/src/record-view.ts::parsedPosition`
 
@@ -1462,7 +1514,7 @@ Writes one slot's cell into a fresh record at the literal word offset a generate
 
 ### `packages/common/src/built-arena.ts::storeList`
 
-Writes a list slot's cell: a run of the items' cells, each `stride` words, and the run's address and length. An empty list writes nothing, the absent list cell. A leaf at an item a node's name cannot hold, whether a literal, a placed leaf's view or a read's node a `TextRef` would name there (`placesLeaf`), is refused before the list is written (`leafItemPastNames`).
+Writes a list slot's cell: a run of the items' cells, each `stride` words, and the run's address and length. An empty list writes nothing, the absent list cell. A leaf at an item a node's name cannot hold, whether a literal, a placed leaf's view or a read's node a `TextRef` would name there (`placesLeaf`), is refused before the list is written (`leafItemPastNames`). The records it copies are copied together (`Arena::copyingAhead`).
 
 ### `packages/common/src/built-arena.ts::storeListOptions`
 
@@ -1546,7 +1598,7 @@ Notes one more hold of the built entry at `address`, whose count byte has satura
 
 ### `packages/common/src/engine.ts::NativeEngineLike::arenaRelease`
 
-Queues one release of the built entry at `address` in form `held`, without crossing to native. `held` carries the format's `dropped` tag when the arena already dropped the entry's count to zero in its count view: native then releases what the entry holds without dropping its count again. Any other entry gives back one count natively. The queued releases cross in one addon call, a `Float64Array` of address and form pairs, after the holds `holdSaturated` gathered. They cross before the next engine function runs, at the end of the microtask, or when `crossReleases` asks, whichever comes first. The addon call answers the chunks native freed since JavaScript was last told, a read's or a builder's, and the crossing hands them to the function `onFreed` named, so the arena forgets each one whatever freed it; a refused batch answers none and leaves them to the next crossing or the next built chunk. A refusal the native release meets is thrown by the engine function that crossed it; one met at the end of the microtask is kept and thrown by the next engine function. Disposing the engine crosses the releases still waiting before it disposes, and throws a refusal that crossing met or that one at the end of the microtask kept; holds told by `holdSaturated` with no release behind them go with the engine. Present only when the addon carries `arenaRelease`.
+Queues one release of the built entry at `address` in form `held`, without crossing to native. `held` carries the format's `dropped` tag when the arena already dropped the entry's count to zero in its count view: native then releases what the entry holds without dropping its count again. Any other entry gives back one count natively. The queued releases cross in one addon call, a `Float64Array` of address and form pairs, after the holds `holdSaturated` gathered. They cross before the next engine function runs, at the end of the microtask, or when `crossReleases` asks, whichever comes first. The queue has room for 2,048 releases and grows for a turn that queues more; the crossing at the end of the microtask gives the extra room back. No other crossing does, since an `$update` reserves room before its commit (`ArenaRecords::reserve`). The addon call answers the chunks native freed since JavaScript was last told, a read's or a builder's, and the crossing hands them to the function `onFreed` named, so the arena forgets each one whatever freed it; a refused batch answers none and leaves them to the next crossing or the next built chunk. A refusal the native release meets is thrown by the engine function that crossed it; one met at the end of the microtask is kept and thrown by the next engine function. Disposing the engine crosses the releases still waiting before it disposes, and throws a refusal that crossing met or that one at the end of the microtask kept; holds told by `holdSaturated` with no release behind them go with the engine. Present only when the addon carries `arenaRelease`.
 
 ### `packages/common/src/engine.ts::NativeEngineLike::crossReleases`
 
@@ -1555,6 +1607,10 @@ Crosses the releases waiting in JavaScript to native now, after the holds that w
 ### `packages/common/src/engine.ts::NativeEngineLike::onFreed`
 
 Names the function each crossing of releases hands the chunks it freed to. The built arena names its sweep through `ArenaRecords.onFreed` when it is made, one per engine. A crossing that frees nothing calls nothing, and a release that waits calls nothing until it crosses, so a read pays nothing for it. Present only when the addon carries `arenaRelease`.
+
+### `packages/common/src/engine.ts::NativeEngineLike::drainLater`
+
+Asks for one cleanup turn of the event loop, after the call that asked has left the engine: the turn enters the engine once (`NativeModuleLike.arenaDrain`) and gives up freed chunk memory no chunk took, under one budget a turn. A turn names the freed chunks the arena was not told of, which it sweeps, and carries back how many it was told of, which lets native code reuse their memory. A turn that leaves work asks for the next. A turn the engine refuses, such as one in which a buffer would not detach, asks for the next too, eight times in a row at most, so what failed is tried again with no further call; past that it waits for the next freed chunk, the next call that settles the engine, or disposal. One turn waits at a time, it does not keep the process alive, and it holds the engine's handle weakly, so a collected or disposed engine has none. Absent when the addon has no `arenaDrain` and where the runtime has no `setImmediate`.
 
 ### `packages/common/src/engine.ts::NativeEngineLike::readEntryText`
 
@@ -1656,6 +1712,10 @@ Arena storage's parse. The native side writes the source's records into the buil
 
 A read node's text, from the entry of its read's source (`sourceOf`), the read its caller supplies from the node's route, through the source's `SourceText` (`sourceText`) and `spanText`, with the record's chunk checked live (`liveWords`) and no native call. A text cell and an `ERROR` placed on a side read their text through it each time they are asked; a node with no record of its own (`parsedLeaf`) keeps its first answer, and asks here only when nobody gave it its `TextRef`. The text is the source's one string, sliced through its `ByteIndexTable` when it is not ASCII. Its span lies on character boundaries, as every span a parse's records give does: a span that splits a character is not refused and reads a wrong slice. A span past the source's end or reversed is refused, and so is a read whose record's chunk or source's chunk is freed.
 
+### `packages/common/src/built-arena.ts::Arena::standingText`
+
+The text of the record at `at` as its read left it (`standsAsRead`); `undefined` for one an edit or a builder wrote, whose text is only known once it is printed.
+
 ### `packages/common/src/built-arena.ts::Arena::standsAsRead`
 
 Whether a record stands as its read left it, itself or in a copy native made: its side record names the bytes it was read from and no table of ranges replaced in them, and those bytes are not a text the record keeps in place of its slots. It is Rust's `stands_as_read`, read from the mask of the side record alone. No edit writes over such a record: it is changed in a copy, a side is never written on it, and where its comments and values stand is asked of native (`ArenaRecords::standing`), while a changed record keeps ranges of its own. A record that keeps its text, a directive's or an opaque token's, is not told apart by its mask, so what decides whether an `$update` may write over a record in place asks its route too: under a route that names a read, no record is.
@@ -1703,7 +1763,33 @@ Notes the cell a leaf literal of this engine is written to as the leaf's first p
 
 ### `packages/common/src/built-arena.ts::Arena::placeCopy`
 
-The address of a copy of the record at `at`, parsed or built, made with everything below it, for a cell or a root that is to own it.
+The address of a copy of the record at `at`, parsed or built, made with everything below it, for a cell or a root that is to own it: the next of those `copyingAhead` made, if it is that record's and nothing was released since, else one made now.
+
+### `packages/common/src/built-arena.ts::Arena::copyingAhead`
+
+Runs `place`, which puts `items` in a record one after another, with the copies it needs made already, in one native call. Each crossing to native code costs about as much as copying a small record, and an edit that adds one item to a parsed list copies all the others.
+
+The copies are of the records `place` is sure to copy: none that moves (a root at its first placement), none of the tree an `$update` changes, and no leaf. It is done for a list of 16 items or more whose first or last item is such a record, so a list of new nodes pays for two questions, and not at all for a list with a value that is no node of this arena and no primitive, since reading such a value can run a caller's code, which could edit or release what was copied. What `place` did not take, because it threw, is given back.
+
+### `packages/common/src/built-arena.ts::recordWordsOf`
+
+The reader of an arena's words, its `RecordWords`: the words of the chunk an address lies in, checked against what the chunk holds, and the words of a `TextRef` chunk. The arena has no member that answers a view of native memory, so nothing a node reaches can hand one out; the modules that decode records (`record-view.ts`, `record-cell.ts`, `side-next.ts`) and the tests take the reader through this function, which only code that imports the module can call. The arena's own reads go through the same reader.
+
+### `packages/common/src/built-arena.ts::standingWordsOf`
+
+The words of the chunk the record at `at` lies in, a read's or a builder's, with no check: for a record view whose slot cache holds the arena's current release count, which a check already passed since the last release (`liveWords`). Any other caller takes `recordWordsOf`.
+
+### `packages/common/src/built-arena.ts::writtenChunksOf`
+
+Every words chunk the arena's builders wrote, each cut to what is written of it. For tests that compare an arena's words before and after a write.
+
+### `packages/common/src/built-arena.ts::Arena::builderChunks`
+
+The words chunks the arena's builders hold, each by its number and its allocation identity, as the pairs the native memory diagnostic counts live entries over (`arenaMemory`). The native arena keeps no mark of which chunks a read wrote, so the count of what builders hold is taken over the chunks JavaScript says are theirs.
+
+### `packages/common/src/built-arena.ts::Arena::allocationOf`
+
+The allocation identity of the chunk the record at `at` lies in, refusing an address in no live chunk. A view keeps it from when it was made (`$allocation`), and a link keeps its record's: a chunk number handed out again takes a new identity, so the two differ once the chunk a view was made in is freed. It is a number, never a view of the chunk.
 
 ### `packages/common/src/built-arena.ts::Arena::allocationAt`
 
@@ -1724,10 +1810,6 @@ The text a TextRef names, its pool entry's whole text or its slice of it, read f
 ### `packages/common/src/built-arena.ts::Arena::textOfFields`
 
 The text a decoded `TextRef` names (`textOf`): for a caller that has its fields already, as a parsed leaf does (`parsedLeaf`). The address given beside them is only for a refusal's message.
-
-### `packages/common/src/built-arena.ts::Arena::textRefs`
-
-The words of the `TextRef` chunk an address lies in, a read's, native's or a builder's, and `undefined` for a chunk of any other kind; a freed `TextRef` chunk is refused as released. It is the arena's `RecordWords.textRefs`, so `decodeCell` tells a leaf's cell from a child's by it.
 
 ### `packages/common/src/built-arena.ts::Arena::textRefFields`
 
@@ -1839,9 +1921,9 @@ Writes a count into its word of a built record that an edit is patching. A count
 
 The arena keeps one of these per source entry, with its byte length. For a file, `native` holds the read count, at most one small window and a cache shared with the parse hook. The cache starts empty and holds no file handle. A parse of a JavaScript string keeps the caller’s string in `raw`. Its first text read normalizes unpaired surrogates as the UTF-8 conversion did. An ASCII string needs no byte index table. Other strings get a table when first sliced. Freeing the source chunk clears the cache.
 
-### `packages/common/src/built-arena.ts::Arena::liveWords`
+### `packages/common/src/built-arena.ts::Arena::liveRead`
 
-The words view of the chunk holding the read's record at `node`, refusing a record whose chunk was freed. A leaf made from an address takes it when it is made and keeps it (`parsedLeaf`): freeing the chunk detaches it, so its length falling to zero is how a later read learns its holder is gone (`refuseReleasedRead`), and a chunk number that comes back names a new view, never this one.
+The allocation identity of the chunk holding the read's record at `node`, refusing a record whose chunk was freed. A leaf made from an address takes it when it is made and keeps it (`parsedLeaf`): a chunk number that comes back is handed out under a new identity, so a later read learns from the difference that its holder is gone (`refuseReleasedRead`).
 
 ### `packages/common/src/built-arena.ts::Arena::sourceText`
 
@@ -1859,13 +1941,17 @@ A slice's own copy. A JavaScript engine keeps a long enough slice as a reference
 
 Names the arena's sweep as the function the engine hands each chunk a crossing of releases freed (`NativeEngineLike.onFreed`). A new built chunk hands its own freed chunks to the same sweep, so the arena forgets a chunk once, whichever call told it. The sweep drops the chunk's count table, its built views and leaf entries, and its sources' texts (each `SourceText` marked dead), and leaves a read chunk's slot holding an empty view of its kind, as `Chunks.forget` does for a built one: a record of a freed read still reads as a read's and refuses as released, and no view over the freed memory stays.
 
+### `packages/common/src/built-arena.ts::ArenaRecords::drainLater`
+
+Asks the engine for a cleanup turn (`NativeEngineLike.drainLater`). The arena's sweep calls it whenever a crossing freed a chunk, since that chunk's memory may wait for a chunk of its length that never comes.
+
 ### `packages/common/src/built-arena.ts::Arena::refuseOtherLanguage`
 
 Refuses a leaf literal another language's engine built, before a cell interns its text: kind ids are per language. A literal built outside any engine, or by another engine of this language whatever its storage, is taken as its text.
 
 ### `packages/common/src/built-arena.ts::Arena::liveAt`
 
-The address of the record a record view names, once the words view the view carries passes `refuseReleasedView`, with the view's slot cache as its memo, a root handle having caught up with its owner first (`resolveRoot`): not detached by its chunk's free, and, while the arena's engine lives, not released. Every record view carries its chunk's words (the generated view takes them from its position, `positionWords`, and `Arena::node` mints a built record's position with them), and a chunk's view is set once and detached when the chunk is freed, so this one test refuses a freed chunk, an address a later chunk reuses, and a released record. Every member that resolves a record view to its record through `arenaRefOf` (its trivia and unit sides, its render, a rebuild or an admission naming it) refuses through it.
+The address of the record a record view names, once the allocation identity the view carries passes `refuseReleasedView`, with the view's slot cache as its memo, a root handle having caught up with its owner first (`resolveRoot`): not in a chunk since freed, and, while the arena's engine lives, not released. Every record view carries its chunk's allocation identity (the generated view takes it from its position, `positionAllocation`, and `Arena::node` mints a built record's position with it), and a chunk number handed out again takes a new identity, so this one test refuses a freed chunk, an address a later chunk reuses, and a released record. Every member that resolves a record view to its record through `arenaRefOf` (its trivia and unit sides, its render, a rebuild or an admission naming it) refuses through it.
 
 ### `packages/common/src/built-arena.ts::Arena::refuseReleasedView`
 
@@ -1873,7 +1959,7 @@ The check the resolvers of a view make (`Arena::liveAt`, `refuseReleasedCoordina
 
 ### `packages/common/src/built-arena.ts::Arena::refuseReleasedRead`
 
-The check every arena read through a view makes before it reads: a record view's slot reads (`liveWords`), a leaf's text, side read and side write (`refuseReleasedLeaf`), and, while the arena's engine lives (`refuseReleasedView`), every member that resolves a record view to its record (`Arena::liveAt`) and a coordinate view's tree reads, render and query (`refuseReleasedCoordinate`). `words` is the words view of the chunk the record at `at` lies in, as the reading view carries it (a record view's `$words`, a leaf's holder's). The releases this job queued cross to native first (`#crossReleases`, the engine's `settled`, which crosses only when a release or a hold is pending and throws a crossing failure it stored), so a release that frees the chunk in the same job detaches the view before it is tested. A detached view (length zero: the chunk was freed) refuses with the freed message. Otherwise the record's header word is tested for the released bit (`CellFormat.released`), which the native release writes when the record's count reaches zero; a set bit refuses with the released message. On a live record it costs one flag test, one header load, a mask and a branch. A view that passed it keeps the arena's release count it passed at (`RELEASE_COUNT`; a parsed leaf keeps it on its coordinate), and while the count is unchanged its reads skip the check: a leaf's text (`leafText`) and side reads (`refuseReleasedLeaf`), a parsed leaf's text (`parsedLeaf`), a record view's slot reads (`liveWords`), and a record view's and a parsed leaf's resolvers (`refuseReleasedView`). `refuseReleased` asks the record's count instead, for callers that hold an address and no words view.
+The check every arena read through a view makes before it reads: a record view's slot reads (`liveWords`), a leaf's text, side read and side write (`refuseReleasedLeaf`), and, while the arena's engine lives (`refuseReleasedView`), every member that resolves a record view to its record (`Arena::liveAt`) and a coordinate view's tree reads, render and query (`refuseReleasedCoordinate`). `allocation` is the allocation identity of the chunk the record at `at` lay in when the reading view was made (a record view's `$allocation`, a leaf's holder's). The releases this job queued cross to native first (`#crossReleases`, the engine's `settled`, which crosses only when a release or a hold is pending and throws a crossing failure it stored), so a release that frees the chunk in the same job is seen before the test. A chunk whose identity is no longer the view's (the chunk was freed) refuses with the freed message. Otherwise the record's header word is tested for the released bit (`CellFormat.released`), which the native release writes when the record's count reaches zero; a set bit refuses with the released message. On a live record it costs one flag test, one header load, a mask and a branch. A view that passed it keeps the arena's release count it passed at (`RELEASE_COUNT`; a parsed leaf keeps it on its coordinate), and while the count is unchanged its reads skip the check: a leaf's text (`leafText`) and side reads (`refuseReleasedLeaf`), a parsed leaf's text (`parsedLeaf`), a record view's slot reads (`liveWords`), and a record view's and a parsed leaf's resolvers (`refuseReleasedView`). `refuseReleased` asks the record's count instead, for callers that hold an address and no view.
 
 ### `packages/common/src/built-arena.ts::Arena::releaseCount`
 
@@ -1971,7 +2057,7 @@ Whether a value placed in a built record is named there by a `TextRef`: a leaf l
 
 ### `packages/common/src/built-arena.ts::Arena::holdsView`
 
-Whether the record at `at`, in the chunk `words` is the words view of, is still held: false once the engine is disposed, the chunk freed (its words detached) or the record released. It crosses the releases waiting in JavaScript first, keeping a refusal for the next read to throw (`ArenaRecords::crossKeepingFailure`), so it never throws. Equality asks it (`liveView`, `leafIsLive`), so an arena view of an ended owner equals only itself; reads ask `refuseReleasedRead`.
+Whether the record at `at`, in the chunk the allocation identity `allocation` names, is still held: false once the engine is disposed, the chunk freed or the record released. It crosses the releases waiting in JavaScript first, keeping a refusal for the next read to throw (`ArenaRecords::crossKeepingFailure`), so it never throws. Equality asks it (`liveView`, `leafIsLive`), so an arena view of an ended owner equals only itself; reads ask `refuseReleasedRead`.
 
 ### `packages/common/src/built-arena.ts::ArenaRecords::crossKeepingFailure`
 
@@ -2028,6 +2114,10 @@ A view of the root a route starts at.
 Makes `made`, the root an edit rebuilt, what its owner holds: the owner takes its address and start, and the old root is released. A root that is an `ERROR` holds no record: the update wrote its sides where they are held, so only the change is noted. Every view of the old tree is thereby out of date, and the release count moves so that each finds out at its next read; no list of views is kept. A scope that would have released the old root releases the new one. What the new tree took from the old one is then its own (`updating`).
 
 When `made` stands for the live root (`BuiltDraft.live`), nothing is released yet: the start gets an owner if it has none, the placements still open settle, the cells the items left are found, the words the commit writes in the live side records are noted, and the release queue is reserved for every record the update writes over (`ArenaRecords::reserve`). The commit follows when the update's scope ends (`updating`).
+
+### `packages/common/src/built-arena.ts::Arena::refreshRoot`
+
+Gives `root`, the handle an update was called on, the members its record has once the update is committed: its cache is dropped and each member is read again from the record at its address. It runs after `updating` returns, because until then the record the draft built is a temporary one: a list that is its own root holds its items as members by index, and items taken from the temporary record would name a record the commit releases.
 
 ### `packages/common/src/built-arena.ts::Arena::refuseUpdateInBuild`
 
@@ -2091,11 +2181,11 @@ Whether two leaf sites name one place: the same holder, word and item, whether e
 
 ### `packages/common/src/built-ref.ts::refuseReleasedLeaf`
 
-Refuses a placed arena leaf whose holder record is released, or whose holder's chunk was freed: the holder is the record its site names, tested in the words view the leaf keeps (`Arena::refuseReleasedRead`), and before that whether an `$update` changed its tree (`refuseExpiredLink`). A placed leaf's side read (`sideEntries`, `writtenSides`) and its side write (`writeTrivia`) each ask it first, a built leaf's text read (`leafText`) asks it once its own count test misses, and placing a placed leaf under a built record (`cellOf`) or rendering it alone asks it before its `TextRef` is placed (`Arena::placeTextRef`), so a leaf kept past its holder never reads, writes or places what a reused address names. A leaf that names no site or no words view is not tested. It tests only when the arena's release count (`Arena::releaseCount`) differs from the leaf's (`RELEASE_COUNT`), which its maker stamps with the count its holder was read live at (`Arena::leafAt`) and each pass restamps: with no release since, the holder it last found live still is.
+Refuses a placed arena leaf whose holder record is released, or whose holder's chunk was freed: the holder is the record its site names, tested by the allocation identity the leaf keeps (`Arena::refuseReleasedRead`), and before that whether an `$update` changed its tree (`refuseExpiredLink`). A placed leaf's side read (`sideEntries`, `writtenSides`) and its side write (`writeTrivia`) each ask it first, a built leaf's text read (`leafText`) asks it once its own count test misses, and placing a placed leaf under a built record (`cellOf`) or rendering it alone asks it before its `TextRef` is placed (`Arena::placeTextRef`), so a leaf kept past its holder never reads, writes or places what a reused address names. A leaf that names no site or no allocation is not tested. It tests only when the arena's release count (`Arena::releaseCount`) differs from the leaf's (`RELEASE_COUNT`), which its maker stamps with the count its holder was read live at (`Arena::leafAt`) and each pass restamps: with no release since, the holder it last found live still is.
 
 ### `packages/common/src/built-ref.ts::leafIsLive`
 
-Whether a placed arena leaf's holder record is still held (`Arena::holdsView`): the holder is the record its site names, tested in the chunk `words` is the words view of. The never-throwing twin of `refuseReleasedLeaf`, for equality.
+Whether a placed arena leaf's holder record is still held (`Arena::holdsView`): the holder is the record its site names, tested in the chunk `allocation` names. The never-throwing twin of `refuseReleasedLeaf`, for equality.
 
 ### `packages/common/src/node-data.ts::SideEntries`
 
@@ -2233,9 +2323,89 @@ Admits a value against a spliced envelope, refusing with a message that names th
 
 Wraps a shared builder that also carries members, so the result keeps the builder's type.
 
+The result is a new function, so it takes over the builder's count (`countedLike`).
+
+### `packages/common/src/engine-scope.ts::BuilderCount`
+
+What a mark on a builder says: the number of arguments it takes, and, where it is that kind's own builder, the kind it is named by.
+
+### `packages/common/src/engine-scope.ts::counted`
+
+Marks a builder with its `BuilderCount` and returns it. Generated modules call it as they load, so the count sits with the builder and no table is looked up by name. The mark is a property under a symbol of this module, and a second for the kind, which no key listing of a builder namespace shows. A route is given no kind: its name is the path it is reached by.
+
+### `packages/common/src/engine-scope.ts::builderCountOf`
+
+What a builder takes: its own mark, or, for one that forwards (`countedLike`), the mark of the builder it forwards to, followed when asked. `undefined` for one that takes any number.
+
+### `packages/common/src/engine-scope.ts::countedLike`
+
+Records that `wrapper` passes every argument on to `builder` and so takes what it takes, at least `least`. It records the builder and not the count, because the wrapper is made when a namespace is built, which may be before `factories/counts.ts` has marked the builder.
+
+### `packages/common/src/engine-scope.ts::FORWARDS_TO`
+
+The builder a forwarding wrapper passes its arguments to.
+
+### `packages/common/src/engine-scope.ts::TAKES_AT_LEAST`
+
+The fewest a forwarding wrapper takes, where it has places of its own beside the builder's.
+
+### `packages/common/src/engine-scope.ts::rootKinds`
+
+The kind each namespace of a builder module stands for. A `WeakMap` and not a property, since a namespace is frozen when it is made.
+
+### `packages/common/src/engine-scope.ts::namedRoot`
+
+Records that `root`, a member of a builder table, is the builder of `kind`, and returns it. A refusal at a route under it names `kind` first.
+
+### `packages/common/src/engine-scope.ts::rootKindOf`
+
+The kind `namedRoot` recorded for `root`, or `undefined`.
+
+### `packages/common/src/create-engine.ts::kindNamerOf`
+
+How an engine under `verifyStructure: 'runtime'` names a kind in a refusal, and `undefined` in the default mode, which is how the rest of the engine knows whether to count arguments at all. It is chosen once at assembly and closes over the static structure and trivia tables only.
+
+### `packages/common/src/create-engine.ts::SetterCounts`
+
+The setters module's `setterTakes`: how many values the `$with` setter of a kind takes, or `undefined` where it takes any number.
+
+### `packages/common/src/create-engine.ts::KindNamer`
+
+The name of a kind given by id or already by name.
+
+### `packages/common/src/create-engine.ts::excessOf`
+
+The number of arguments `args` gives a builder that takes `takes`, when that is more, and `undefined` otherwise. Arguments are counted up to the last one that isn't `undefined`, so a caller that forwards an optional it didn't get, or names one the types accept, is not refused.
+
+### `packages/common/src/create-engine.ts::extraArguments`
+
+The refusal of extra arguments: the builder's name and both counts (`parameters: takes 1 argument, not 2`).
+
+### `packages/common/src/create-engine.ts::NameRoot`
+
+Where a refusal's name for a builder starts. It is taken when the builder's wrapper is made, only under `perPath`, so a refusal reads nothing from the table: a member replaced or computed by an accessor after that cannot rename the wrapper or raise its own error in place of the refusal. `from` is the table itself (`at` 0) where the table is a family, which `namedRoot` marked, and otherwise the member of the table the path goes through (`at` 1).
+
+### `packages/common/src/create-engine.ts::builderName`
+
+The name a refusal gives the builder at `path`: the kind of `NameRoot::from`, then the rest of the path as the caller took it (`global_statement.return`; `attribute_list.targeted` when the family alone is scoped). The kind is the one `namedRoot` recorded, else its mark's; a member of neither, such as a portable namespace, keeps its key. It runs only when a call is refused.
+
+### `packages/common/src/create-engine.ts::countingTrivia`
+
+The engine's `trivia` with its builders refusing a second argument, each type declaring one text. Under the default mode it is `trivia` itself. The names are the paths a caller takes (`trivia.comment`, `trivia.spelled`).
+
+### `packages/common/src/create-engine.ts::countingCall`
+
+The call an engine makes a handed-out builder with: under `'runtime'` it checks the builder's mark first and names it by `builderName`, and otherwise it is `call` itself, so the check adds nothing when off.
+
+### `packages/common/src/create-engine.ts::countingSetters`
+
+`withNode`, through which every `$with` setter is called: under `'runtime'` it asks the setters module's `setterTakes` and checks first, and otherwise it is the module's own function.
+
 ### `packages/common/src/runtime.ts::choiceBuilder`
 
 The builder a choice goes by, over its default form's. On the loose side a builder gives back a node of its own kind, and a node of any of a choice's forms is the choice's own: python's `build.float` takes the node of a scientific float, though it builds a plain one. The default form's own builder (`build.floatPoint`) still refuses it, which is why the choice needs a function of its own. `isOtherForm` is generated code, one `switch` on the kind id that holds for the other forms, so no list of kinds is kept and an argument that is none of them costs one test. On the strict side it is `delegate`.
+
+Either way the result takes over the default form's builder's count (`countedLike`).
 
 ### `packages/common/src/runtime.ts::withEmptyForm`
 
@@ -2260,6 +2430,8 @@ The refusal of a structure that no form of a path builds, in the one wording eve
 ### `packages/common/src/portable/structures.ts::refuseUnheld`
 
 Refuses a structure that states something its builder doesn't place: a slot, a modifier in `$modifiers`, or a fact in `$at`. A key that holds a `null` is refused too, a list's and a `$` key's alike (`unbuilt`). What this check doesn't look at, a list's items and a slot left out, the slot functions refuse: each asks for `null` and `undefined` once a value is neither text, number nor node. A generated build calls it first, with the three lists of what the function it stands in places, so a misspelled name is an error that names it and not a detail missing from the output. The lists are the function's and not the path's: a holder that writes a modifier itself (python's class, for `override`) takes it off the structure before it calls the function for what it holds. Every other key counts as a slot, `$value` and a misspelled `$modifers` too; only `$path` is left to the caller. A key whose value is `undefined` is not stated. `$modifiers` given as one text, which only untyped code can do, is read as a list of one. A text or a number has nothing to refuse.
+
+`lacked` answers for a key the form doesn't hold, and is asked for no other: `undefined` where the key is no list the path lacks, else why a list with items is refused there, or `null` where there is nothing to name. Such a list, empty, states nothing and passes. The generated build writes one per path, a `switch` on the slot, for the lists a surrounding node holds and the lists the language's build lacks.
 
 ### `packages/common/src/portable/structures.ts::refuseOtherPath`
 
@@ -2353,6 +2525,10 @@ Whether a value is an object with a numeric `$type`, the shape of a node. The po
 
 Whether a kind reads at or under one path, given the kind and, for a node, the node itself. A generated guards module (`portable/is.ts`) has one per path. A path the kind decides ignores the node; the others ask the kind's path function about it, and answer for a bare kind id by what the id alone reads as.
 
+### `packages/common/src/portable/guards.ts::StructureTest`
+
+Whether a structure with this `$path` reads as a path. The generator writes each from the `$path`s the guard holds for (`structurePathsAt`): a path and what lies under it by `liesUnder`, and the rest by equality.
+
 ### `packages/common/src/portable/guards.ts::TextTest`
 
 Whether a text reads at or under one path though no kind is fixed to it: the whole text of a node with slots that a claim reads there (python's `str` in an annotation is `type.primitive.string`). Only a path with such a text has one.
@@ -2361,13 +2537,37 @@ Whether a text reads at or under one path though no kind is fixed to it: the who
 
 A language's vocabulary paths nested by segment, as a function of what makes the entry of a kind's path and of a namespace's. The kinds and the guards are built from one such function, so they have the same paths at the same places, and the paths are written once.
 
+### `packages/common/src/portable/guards.ts::pathKind`
+
+The entry of a kind's path in a tree of kinds: its `$path`, over the entries beneath it. `pathKinds` and the generated structures module make every such entry with it.
+
+### `packages/common/src/portable/guards.ts::namespaceKind`
+
+The entry of a namespace's path in a tree of kinds: its `$namespace`, over the entries beneath it.
+
 ### `packages/common/src/portable/guards.ts::pathKinds`
 
 A language's portable kinds: at each path an object with its `$path`, or its `$namespace` for a namespace, holding the paths under it. The descriptor exposes it as `kinds.portable`.
 
+### `packages/common/src/portable/guards.ts::liesUnder`
+
+Whether a `$path` is a path or lies under it, by whole segments: `statement.returns` does not lie under `statement.return`.
+
+### `packages/common/src/portable/guards.ts::pathsUnder`
+
+The test of a `$path` that is one path or lies under it, which is what most guards of a portable surface hold for. One call each, since a surface has a guard at every path of the contract's tree.
+
+### `packages/common/src/portable/guards.ts::structureGuard`
+
+One guard of a portable surface: the language's guard, then, where that refuses, the test of a structure's `$path`. A node is answered by the language's guard alone, so it costs no more on the surface. The child guards are own properties of the result, as `pathGuards` makes them.
+
+### `packages/common/src/portable/guards.ts::unreadGuard`
+
+The guard of a contract path whose facts a language reads nowhere: no node, kind id or text answers it, and a structure answers by its `$path`, as on every language. The contract's `is` has a guard at every path of the tree, so a surface has to have one too; calling an absent one would throw.
+
 ### `packages/common/src/portable/guards.ts::pathGuards`
 
-A language's portable guards: at each path a function of one value, holding the guards under it. A kind id is tested by its kind, a text by each kind it spells and by the path's own test of texts where it has one (`TextTest`), and a node by its kind and itself, once it carries a kind and an engine of `language` stamped it (`inLanguage`). Any other value, and a node of another language, is refused. The guard's child paths are defined as own properties, so a segment such as `call` or `constructor` names its guard and not a member of `Function.prototype`. The descriptor calls it with itself, and `guardsOf` calls it again for a copied descriptor.
+A language's portable guards: at each path a function of one value, holding the guards under it. A kind id is tested by its kind, a text by each kind it spells and by the path's own test of texts where it has one (`TextTest`), and a node by its kind and itself, once it carries a kind and an engine of `language` stamped it (`inLanguage`). A value with no kind and a `$path` is a structure, tested by the path's `StructureTest`; a structure carries no language, so it is not checked for one. Any other value, and a node of another language, is refused. The guard's child paths are defined as own properties, so a segment such as `call` or `constructor` names its guard and not a member of `Function.prototype`. The descriptor calls it with itself, and `guardsOf` calls it again for a copied descriptor.
 
 ### `packages/common/src/portable/slot-values.ts::module`
 
@@ -2380,10 +2580,6 @@ What a grammar's generated guards and path modules import, at `@sittir/common/po
 ### `packages/common/src/portable/slot-values.ts::delimitersOf`
 
 The delimiter a list item is stamped with, as a one-item list, else none.
-
-### `packages/common/src/portable/slot-values.ts::anchoredValues`
-
-A slot's values as an anchored step reads them: the first, the last, every one after the first (`rest`), the one value when it holds exactly one (`only`, none otherwise), or all of them. A unit takes a place as a node does: the bare `/` of `def m(self, /)` is a second parameter, so `self` is not the only one. The portable read tests' `via` steps and the `child` step of `holds` both narrow by it, as the native child step does.
 
 ### `packages/common/src/blank-arm.ts::blankArmStored`
 
@@ -2631,6 +2827,14 @@ The data of the list an owner stores, read from its tree when the owner stores a
 
 How many items a list has, counted in its data under `count`, or asked of its view for a list of an arena.
 
+### `packages/common/src/utils.ts::refuseSeparator`
+
+`refuseSetting` for a separator, whose wrong value it also gives the kind's name, where the engine at work knows one.
+
+### `packages/common/src/utils.ts::refuseSetting`
+
+Throws the refusal of a separator or delimiter a list can't have, and names those it takes. Generated builders, setters and drafts call it behind their own test, in every engine mode, so a list that passes pays for no call.
+
 ### `packages/common/src/utils.ts::refuseLoneDelimiter`
 
 Throws the refusal of a `Delimiter.None` on a list of one item that always spells its separator, as python's `x,`, rust's `(x,)` and typescript's `| A` do: without the separator the text is another kind. Generated builders and setters call it behind their own test, so a list that passes pays for no call.
@@ -2701,7 +2905,7 @@ The node a view was made as: itself for a view, the original for a copy of one. 
 
 ### `packages/common/src/equals.ts::liveView`
 
-Whether an addressed view `nodeEquals` matched is still live in arena storage: the record at `at` in the chunk of `words`, asked of the view's arena (`Arena::holdsView`), found through its tree or, for a parsed leaf that keeps its place on a coordinate, through its tree token. A view with no arena, an object-storage view, is live: object-storage equality ignores expiry.
+Whether an addressed view `nodeEquals` matched is still live in arena storage: the record at `at` in the chunk `allocation` names, asked of the view's arena (`Arena::holdsView`), found through its tree or, for a parsed leaf that keeps its place on a coordinate, through its tree token. A view with no arena, an object-storage view, is live: object-storage equality ignores expiry.
 
 ### `packages/common/src/leaf-literal.ts::leafLiteral`
 
@@ -2805,7 +3009,7 @@ Runs one setter of a `$with` object: its receiving node (`receiverOf`, which ref
 
 ### `packages/common/src/handle.ts::LeafMaker`
 
-A grammar's maker of one kind's leaf views, which codegen emits per kind (`leafMakerLines`). Given the tree handle, the built text of the leaf's `TextRef`, the leaf's site in its holder, its holder's words, the arena's release count and its holder's link, it makes the view, whose `$textRef` is that built text. The arena calls it for a leaf a cell names (`Arena::leafAt`).
+A grammar's maker of one kind's leaf views, which codegen emits per kind (`leafMakerLines`). Given the tree handle, the built text of the leaf's `TextRef`, the leaf's site in its holder, its holder's chunk's allocation identity, the arena's release count and its holder's link, it makes the view, whose `$textRef` is that built text. The arena calls it for a leaf a cell names (`Arena::leafAt`).
 
 ### `packages/common/src/handle.ts::SELF`
 
@@ -2921,9 +3125,17 @@ The root of the tree a link belongs to: up from the link's own root through ever
 
 Whether the view a link reached was read before an edit changed its tree, or the tree of a holder its root was placed in since. It looks at no link while no root was replaced (`giveOwner`).
 
+### `packages/common/src/handle.ts::refuseEditedLink`
+
+Refuses a route of object storage once an edit replaced the root it leads to, and lets one through whose tree was only released: such a tree's nodes still hold their data, so a query over it goes on (`query.ts::refuseEnded`). The start of a released tree is marked by `born`, and one an edit replaced keeps the count it was made at.
+
 ### `packages/common/src/handle.ts::refuseExpiredLink`
 
 Refuses a view reached by `link` once its tree changed, or ended, in the words its owner has for that (`TreeOwner`). An arena read asks it where it already checks for a release, and only when the release count moved, which an update makes it do, so a read with nothing released since costs nothing more. An object-storage read never asks it: such a view reads on from the data it holds, and only an edit refuses it.
+
+### `packages/common/src/handle.ts::rootChanges`
+
+How many roots an edit has replaced and how many have ended since the process started, over all trees. It never falls. A walk that saw no change of it since its last check knows that its own tree has not been edited, so a hit costs one comparison (`query.ts::hydrated`).
 
 ### `packages/common/src/handle.ts::refuseExpired`
 
@@ -3465,6 +3677,10 @@ The slots of a kind's optional branch, which the builder takes together.
 
 The storage key of a list's option, or `undefined` for a slot.
 
+### `packages/common/src/draft-kinds.ts::DraftFunctions::checkSetting`
+
+Refuses a value a list's option can't have (`utils.ts::refuseSetting`). A draft calls it when it writes a changed option straight to the stored list; a draft that builds the list anew goes through the builder's own test.
+
 ### `packages/common/src/draft-kinds.ts::DraftFunctions::itemsSlot`
 
 The slot that holds the items of a kind read as an array.
@@ -3492,6 +3708,10 @@ The text a leaf of a kind gets, checked as its builder checks it. `undefined` fo
 ### `packages/common/src/draft-kinds.ts::DraftFunctions::triviaInterior`
 
 Whether a kind holds no comments: a comment, or a node it is made of. It comes from the same model fact that leaves those kinds' views without `$trivia`.
+
+### `packages/common/src/draft-kinds.ts::DraftFunctions::refusedComments`
+
+The kind ids of the comments that cannot stand before or after a kind, empty for nearly every kind. It comes from the trials of the build (`JoinFacts.commentSides`).
 
 ### `packages/common/src/with-draft.ts::withDraft`
 
@@ -3610,7 +3830,7 @@ The entries of one side of a view: the ones set in the callback, else the stored
 
 ### `packages/common/src/with-draft.ts::DraftEdit::setSides`
 
-Sets the sides it is given and leaves the others; an empty array clears one. A side that is absent or `undefined` is not given, and a call that gives none writes nothing, so `$trivia.with({})` leaves an edit without writes one without writes. A part of a kind that holds no comments, a comment and the nodes it is made of (`DraftSession.triviaInterior`), refuses every side it is given: put on the text of a doc comment, a comment would become part of that text. So does an `ERROR` below the node being edited (`ENTRY_HOLDS_NO_SIDES`). The entries become comments when the node is made. In arena storage the new node carries a copy of each comment of the old one. An old comment given back on an inner side stands for that copy (`#carriedInner`), so a document of comments alone keeps the blank beside it; given twice, it is a new comment the second time. On the other sides nothing depends on which comment it was, and it is copied as any comment put there is. An inner side is refused at once for a kind that has none, with the error a node's own `$trivia` gives.
+Sets the sides it is given and leaves the others; an empty array clears one. A side that is absent or `undefined` is not given, and a call that gives none writes nothing, so `$trivia.with({})` leaves an edit without writes one without writes. A part of a kind that holds no comments, a comment and the nodes it is made of (`DraftSession.triviaInterior`), refuses every side it is given: put on the text of a doc comment, a comment would become part of that text. So does an `ERROR` below the node being edited (`ENTRY_HOLDS_NO_SIDES`). A comment that would not be read as one beside the part is refused by name (`#refuseComments`): beside a piece of a string it would become part of the string's value. Only a kind that refuses some comment has its entries looked at. The entries become comments when the node is made. In arena storage the new node carries a copy of each comment of the old one. An old comment given back on an inner side stands for that copy (`#carriedInner`), so a document of comments alone keeps the blank beside it; given twice, it is a new comment the second time. On the other sides nothing depends on which comment it was, and it is copied as any comment put there is. An inner side is refused at once for a kind that has none, with the error a node's own `$trivia` gives.
 
 ### `packages/common/src/with-draft.ts::DraftEdit::published`
 
@@ -4148,6 +4368,10 @@ Refuses what `routeTo` refuses.
 
 The root of a route, as an edit reads it.
 
+### `packages/common/src/object-storage.ts::ObjectStorage::refreshRoot`
+
+Gives `root`, the handle an update was called on, the members a fresh view of its data has, so a list that is its own root reads its new items by index. The arena's `refreshRoot` does the same from its record.
+
 ### `packages/common/src/object-storage.ts::ObjectStorage::replaceRoot`
 
 Makes `made`, the root an edit rebuilt, what its owner holds. The new content is written into the root's own data object, so a holder the root stands in has it at once. The root's handle catches up when it is next used (`TreeOwner`), and every other view of the old tree is out of date.
@@ -4509,3 +4733,59 @@ The words a side record's link and its leading, trailing and inner row take, one
 ### `packages/common/src/record-cell.ts::wordsFrom`
 
 A copy of `length` words from word `at`, which a later write to the chunk does not change.
+
+### `packages/common/src/query.ts::StartsWalk`
+
+One call of the native walk under several nodes of one tree, the parts an edit left standing as read: the starts, the kinds and the plan every hit must meet, and where the call before stopped. Each start is a hit itself where it passes.
+
+### `packages/common/src/query.ts::StartsResume`
+
+Where a walk over several starts stopped: the start it was in, and the path under it to the last hit, empty when that was the start itself.
+
+### `packages/common/src/query.ts::StartHits`
+
+What one start gave: whether it is a hit itself (`own`), and the hits under it, with their routes from it.
+
+### `packages/common/src/query.ts::StartsBatch`
+
+What one call over several starts gave. A start with no hit is left out. `query.ts::partEntries` puts the hits between the changed nodes JavaScript walked, in the order of the walk.
+
+### `packages/common/src/record-walk.ts::StoredRecord`
+
+A node of a built or changed tree in arena storage as a query reads it: its kind and the address of its record, none for a leaf. Its text, the link its children hang under and its view are made only when asked for. `text` is `undefined` for a node that was changed and has parts, which has to be printed.
+
+### `packages/common/src/record-walk.ts::recordIn`
+
+The record at `at` as a query reads it (`StoredRecord`), held by the cell at `word` and `item` of the record `holder` leads to.
+
+### `packages/common/src/record-walk.ts::leafIn`
+
+The leaf whose `TextRef` is at `textRef` as a query reads it (`StoredRecord`), held by a cell of the record at `holder`, whose link is `link`.
+
+### `packages/common/src/record-walk.ts::storedRecordOf`
+
+An arena node in hand as a query reads it (`StoredRecord`), its view the node itself; `undefined` for a node no arena holds.
+
+### `packages/common/src/record-walk.ts::delimiterIn`
+
+The delimiters a list's record was given, for a condition on a trailing separator.
+
+### `packages/common/src/record-walk.ts::valuesIn`
+
+What a slot of a record holds, by the slot's number, as `storedItems` gives it in object storage: the values in order, a hole as `null`, and for a keyword how often it is there. The words of the record are read where the generated `visitPlaces` says. `undefined` for a leaf and for a token whose parts were not read, which have no slots.
+
+### `packages/common/src/record-walk.ts::RecordHit`
+
+A node the walk met, by numbers: the address of its record, of its `TextRef` or, for a word held as its kind, that kind, with the cell that holds it and the link of the holder. A `part` stands as it was read, and is searched by Rust in place of being entered.
+
+### `packages/common/src/record-walk.ts::RecordWalkOver`
+
+What a walk over records returns: the kinds wanted, whether it goes deeper than the children, and whether a part that stands as it was read is returned whole (`parts`).
+
+### `packages/common/src/record-walk.ts::RecordWalk`
+
+Walks the nodes under a record of a built or changed tree in arena storage, depth first and in the order of the slots, some hits at a time.
+
+Nothing is made for a cell. The cells still to visit are numbers on one stack, each record on the way down has its stretch of it, and the generated `visitPlaces` gives the places of a kind as constants. A link is made for a hit and the records above it only, and the records of one path share theirs.
+
+The words of a chunk are looked up once for each call of `next`. They are looked up again at the next call, because a release between two calls can free a chunk and give its number out again. Each call refuses a tree that was changed or released since.

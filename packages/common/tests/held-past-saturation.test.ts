@@ -10,11 +10,9 @@ function recording() {
 			calls.push([name, ...args]);
 		};
 	const native = {
-		SittirEngine: class {
-			readonly handle = handle;
-			parse = () => '';
-			dispose = () => {};
-		},
+		createEngine: () => handle,
+		parse: () => '',
+		dispose: () => {},
 		arenaBump: call('arenaBump'),
 		arenaRender: call('arenaRender')
 	} as unknown as NativeModuleLike;

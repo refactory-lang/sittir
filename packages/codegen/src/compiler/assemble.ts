@@ -3,7 +3,7 @@ import { emitShapeFailure, type EmitShapeFailure } from './diagnostics/emit-diag
 import { collapseRenamesOf, ownedVariants, variantChildrenOfGrammar, type VariantChild } from './model/variant-children.ts';
 import { copyBaseOf, type CopyBase } from '../dsl/automatic-variants.ts';
 import { storageNodeOf, AssembledAlias, isHiddenPunctuationLeaf, kindIdentityOf, ownedSlotsOf, unwrittenPassFacts } from './model/node-map.ts';
-import { linkFolds, refuseDroppedFoldKinds, type DroppedSubtype } from './alias-envelopes.ts';
+import { linkFolds, holdDifferingFoldKinds, type DroppedSubtype } from './alias-envelopes.ts';
 import { irKeyOfTypeName, lowerCamelCase } from './model/casing.ts';
 
 import {
@@ -89,6 +89,7 @@ import { BaseCtx, type BaseCtxInit } from './ctx.ts';
 import { computeFieldStorageInfo } from './model/field-storage.ts';
 import { compareOrdinal } from '../util/ordinal.ts';
 import { foldOf } from '../dsl/annotations.ts';
+import { isZeroWidthRole } from '../dsl/primitives/role.ts';
 
 export class AssembleCtx extends BaseCtx<'simplify'> {
 	readonly kindEntries: readonly GeneratedKindEntry[];
@@ -364,7 +365,7 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 		idFolds: normalized.generatedIdTables.folds,
 		foldPlaces: normalized.foldPlaces
 	});
-	refuseDroppedFoldKinds(nodes, droppedSubtypes);
+	holdDifferingFoldKinds(nodes, droppedSubtypes);
 	for (const node of nodes.values()) {
 		if (node.foldedInto !== undefined && node.kindId !== undefined) nodeByKindId.set(node.kindId, node.foldedInto);
 	}
@@ -426,7 +427,7 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 
 function stampExternalRoles(nodeMap: NodeMap, ctx: AssembleCtx): void {
 	for (const [kind, { role }] of ctx.grammar.externalRoles ?? []) {
-		if (role === 'sentinel') continue;
+		if (isZeroWidthRole(role)) continue;
 		const node = nodeMap.nodes.get(kind);
 		if (node === undefined) {
 			throw emitShapeFailure({

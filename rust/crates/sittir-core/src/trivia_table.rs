@@ -278,34 +278,39 @@ pub fn owner(before: &[Sibling], entry: Span, extra: KindId, after: &[Sibling], 
     }
 }
 
+/// Whether a node reads one of its children, named second, as a separator
+/// (`Router::separates`).
+pub type Separates<'a> = &'a dyn Fn(&Kid, &Kid) -> bool;
+
 /// The item `list` passes the extras and `ERROR`s of its `side` to: its
 /// first (leading) or last (trailing) holder child among `kids`, the
-/// list's children, when that child lies at the list's edge and is not a
-/// unit kind; none for a node the surface does not expose in its place
+/// list's children, when that child lies at the list's edge, is not a
+/// unit kind and is not a separator `separates` names, which the list stores
+/// nowhere (go's line breaks): the list keeps that side itself; none for a node the surface does not expose in its place
 /// (`SurfaceKinds::exposes_in_place`), and then `kids` is never asked, and
 /// none for a node with no children, which its listing at the edge finds.
 /// Where no child with a place in the source takes the side, the child the
 /// list keeps as its kind alone there (`Nodes::edge_unit`): a kind the parse
 /// passed the side to may be kept so, and one it passed nothing to holds no
 /// side.
-pub fn edge_item(nodes: &mut dyn Nodes<'_>, list: &Kid, kinds: SurfaceKinds, side: TriviaSide) -> Option<Kid> {
+pub fn edge_item(nodes: &mut dyn Nodes<'_>, list: &Kid, kinds: SurfaceKinds, side: TriviaSide, separates: Separates<'_>) -> Option<Kid> {
     if !passes_edges(list, kinds) {
         return None;
     }
     let edge = if side == TriviaSide::Leading { crate::options::Side::Before } else { crate::options::Side::After };
-    let item = nodes.spelled_edge(list, edge).filter(|item| item.holder() && takes_edge_of(item, list, kinds, side));
+    let item = nodes.spelled_edge(list, edge).filter(|item| item.holder() && takes_edge_of(item, list, kinds, side, separates));
     item.or_else(|| nodes.edge_unit(list, edge))
 }
 
 /// `edge_item`, the holder nearest the edge on `side` among `kids`, which a
 /// caller already holds listed.
-pub(crate) fn edge_item_of(kids: &[Kid], list: &Kid, kinds: SurfaceKinds, side: TriviaSide) -> Option<Kid> {
+pub(crate) fn edge_item_of(kids: &[Kid], list: &Kid, kinds: SurfaceKinds, side: TriviaSide, separates: Separates<'_>) -> Option<Kid> {
     if !passes_edges(list, kinds) {
         return None;
     }
     let mut holders = kids.iter().filter(|kid| kid.holder());
     let item = if side == TriviaSide::Leading { holders.next() } else { holders.next_back() };
-    item.filter(|item| takes_edge_of(item, list, kinds, side)).copied()
+    item.filter(|item| takes_edge_of(item, list, kinds, side, separates)).copied()
 }
 
 /// Whether `list` passes the extras and `ERROR`s of its sides to its items:
@@ -315,8 +320,8 @@ fn passes_edges(list: &Kid, kinds: SurfaceKinds) -> bool {
     !list.entry() && kinds.exposes_in_place(list.grammar)
 }
 
-fn takes_edge_of(item: &Kid, list: &Kid, kinds: SurfaceKinds, side: TriviaSide) -> bool {
-    kinds.takes_edge(item.grammar, item.span(), list.span(), side)
+fn takes_edge_of(item: &Kid, list: &Kid, kinds: SurfaceKinds, side: TriviaSide, separates: Separates<'_>) -> bool {
+    kinds.takes_edge(item.grammar, item.span(), list.span(), side) && !separates(list, item)
 }
 
 /// The kinds of a grammar the assignment reads from its surface: the list

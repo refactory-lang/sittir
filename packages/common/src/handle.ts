@@ -3,7 +3,7 @@ import type { BuiltText } from './built-arena.ts';
 import type { EngineHandle } from './engine-scope.ts';
 import type { LeafLiteral } from './leaf-literal.ts';
 import type { NodeData } from './object-storage.ts';
-import type { ChunkWords, ReadIdentity, TreeHandle } from './read.ts';
+import type { ReadIdentity, TreeHandle } from './read.ts';
 
 export interface RouteStep {
 	readonly key: string;
@@ -107,6 +107,10 @@ export function endRoot<S extends { owner?: TreeOwner<S> | undefined }>(last: S,
 	rootsEnded++;
 }
 
+export function rootChanges(): number {
+	return rootsReplaced + rootsEnded;
+}
+
 function isReplaced(root: AnyRoot): boolean {
 	const start = root.owner?.start;
 	return start !== undefined && start !== root;
@@ -204,6 +208,11 @@ export function refuseExpiredLink(link: AnyLink | null | undefined): void {
 	if (root !== undefined) throw new Error(root.owner!.refusal ?? EXPIRED_VIEW);
 }
 
+export function refuseEditedLink(link: ObjectLink | null): void {
+	const root = link === null ? undefined : (replacedRootOf(link) as ObjectRoot | undefined);
+	if (root !== undefined && root.born >= 0) throw new Error(EXPIRED_VIEW);
+}
+
 export function refuseExpired(view: object): void {
 	resolveRoot(view);
 	refuseExpiredLink((view as { readonly $link?: AnyLink | null }).$link);
@@ -239,7 +248,7 @@ export interface RecordPosition extends Routed {
 }
 
 export interface RecordHandle extends RecordPosition {
-	readonly $words: ChunkWords;
+	readonly $allocation: number;
 	$cache: { [slot: number]: unknown; $link?: Link | null; [RELEASE_COUNT]?: number } | undefined;
 }
 
@@ -251,13 +260,13 @@ export interface LeafHandle {
 	readonly $tree: TreeHandle;
 	readonly $textRef: BuiltText;
 	readonly $site: LeafSite | undefined;
-	readonly $words: ChunkWords | undefined;
+	readonly $allocation: number | undefined;
 	[RELEASE_COUNT]: number;
 }
 
 export const RELEASE_COUNT: unique symbol = Symbol('sittir.releaseCount');
 
-export type LeafMaker = (tree: TreeHandle, textRef: BuiltText, site: LeafSite | undefined, words: ChunkWords | undefined, releaseCount: number, link: Link | null) => object;
+export type LeafMaker = (tree: TreeHandle, textRef: BuiltText, site: LeafSite | undefined, allocation: number | undefined, releaseCount: number, link: Link | null) => object;
 
 export const RECEIVER: unique symbol = Symbol('receiver');
 
@@ -311,7 +320,7 @@ export function optionSetter(node: unknown, option: string): (value: unknown) =>
 	return (value) => set.call(setters, value);
 }
 
-export const HANDLE_FIELDS: ReadonlySet<string> = new Set(['$tree', '$at', '$words', '$cache', '$textRef', '$site', '$link', '$cellWord', '$item']);
+export const HANDLE_FIELDS: ReadonlySet<string> = new Set(['$tree', '$at', '$allocation', '$cache', '$textRef', '$site', '$link', '$cellWord', '$item']);
 
 const KEPT_MEMBERS: ReadonlySet<string> = new Set([...HANDLE_FIELDS, '$with', '$trivia', '$query', '$snapshot', '$errors']);
 

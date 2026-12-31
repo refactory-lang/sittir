@@ -49,6 +49,12 @@ export interface TightSeamRecord {
 	readonly after?: string;
 }
 
+export interface CommentTrialRecord {
+	readonly seam: string;
+	readonly after?: string;
+	readonly reads: readonly string[];
+}
+
 export interface SpacedWitness {
 	readonly previous: string;
 	readonly next: string;
@@ -70,6 +76,8 @@ export interface JoinSeamFacts {
 	readonly tokens: readonly JoinTokenRecord[];
 	readonly joinsNextKinds: readonly string[];
 	readonly blocked: readonly BlockedJoinCheck[];
+	readonly commentKinds: readonly string[];
+	readonly commentTrials: readonly CommentTrialRecord[];
 	readonly tight: readonly TightSeamRecord[];
 	readonly disagreeing: readonly DisagreeingSeamRecord[];
 }
@@ -106,6 +114,8 @@ export function joinSeamsFileOf(stamp: JoinStamp, facts: JoinSeamFacts): JoinSea
 		tokens: sortedBy(facts.tokens, (record) => record.token),
 		joinsNextKinds: sortedBy(facts.joinsNextKinds, (kind) => kind),
 		blocked: sortedBy(facts.blocked, (check) => JSON.stringify(check)),
+		commentKinds: sortedBy(facts.commentKinds, (kind) => kind),
+		commentTrials: sortedBy(facts.commentTrials, (record) => `${record.seam}|${record.after ?? ''}`),
 		tight: sortedBy(facts.tight, (record) => `${record.seam}|${record.after ?? ''}`),
 		disagreeing: sortedBy(facts.disagreeing, (record) => `${record.seam}|${record.tight.after ?? ''}`)
 	};
@@ -130,6 +140,7 @@ export function settleJoinSeams(
 		const stale = [
 			...STAMP_PARTS.filter(([, part]) => part(saved) !== part(stamp)).map(([name]) => name),
 			...(saved.tight === undefined || saved.disagreeing === undefined ? ['tight seams'] : []),
+			...(saved.commentTrials === undefined ? ['comment trials'] : []),
 			...(saved.seams.some((record) => record.next !== undefined && record.ends === undefined) ? ['token ends'] : []),
 			...(saved.tokens === undefined ? ['joining tokens'] : [])
 		];

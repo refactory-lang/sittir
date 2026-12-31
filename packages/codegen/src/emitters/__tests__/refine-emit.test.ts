@@ -439,7 +439,7 @@ describe('builder namespace — a refined kind carries its forms', () => {
 		expect(wiring).toContain(
 			"readonly ifaceBody: Builders[\"buildIfaceBody\"] & { readonly curly: Overlay.Routes<Builders>[\"ifaceBody$curly\"]; readonly flow: Overlay.Routes<Builders>[\"ifaceBody$flow\"] };"
 		);
-		expect(wiring).toContain('ifaceBody: ifaceBody');
+		expect(wiring).toContain("ifaceBody: namedRoot(ifaceBody, 'iface_body')");
 	});
 
 	it('emitAll keeps the forms in the real generation path', async () => {

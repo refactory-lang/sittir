@@ -34,6 +34,11 @@ const file = joinSeamsFileOf(stamp, {
 	],
 	joinsNextKinds: ['<', '!'],
 	blocked: [{ seam: 'b:members.1', pair: '<<', states: [7, 12], reasons: ['no sighting'] }],
+	commentKinds: ['line', 'block'],
+	commentTrials: [
+		{ seam: 'd:members.2', after: 'd:members.1', reads: ['block'] },
+		{ seam: 'c:members.1', reads: [] }
+	],
 	tight: [
 		{ seam: 'd:members.2', previous: '"', next: 'a', witness: 'corpus', reason: 'the space lexes into the next token' },
 		{ seam: 'c:members.1', previous: "'", next: "'", witness: 'built', reason: 'a space at the seam is a parse error' }
@@ -77,6 +82,14 @@ describe('the join seams file', () => {
 				'\t"blocked": [',
 				'\t\t{"seam":"b:members.1","pair":"<<","states":[7,12],"reasons":["no sighting"]}',
 				'\t],',
+				'\t"commentKinds": [',
+				'\t\t"block",',
+				'\t\t"line"',
+				'\t],',
+				'\t"commentTrials": [',
+				'\t\t{"seam":"c:members.1","reads":[]},',
+				'\t\t{"seam":"d:members.2","after":"d:members.1","reads":["block"]}',
+				'\t],',
 				'\t"tight": [',
 				'\t\t{"seam":"c:members.1","previous":"\'","next":"\'","witness":"built","reason":"a space at the seam is a parse error"},',
 				'\t\t{"seam":"d:members.2","previous":"\\"","next":"a","witness":"corpus","reason":"the space lexes into the next token"}',
@@ -104,7 +117,7 @@ describe('the join seams file', () => {
 
 describe('settleJoinSeams', () => {
 	const current: JoinStamp = { parser: { source: 's1', wasm: 'w2' }, inputs: 'i2' };
-	const derived = joinSeamsFileOf(current, { seams: [], pairs: [], tokens: [], joinsNextKinds: [], blocked: [], tight: [], disagreeing: [] });
+	const derived = joinSeamsFileOf(current, { seams: [], pairs: [], tokens: [], joinsNextKinds: [], blocked: [], commentKinds: [], commentTrials: [], tight: [], disagreeing: [] });
 	const derive = (): JoinSeamsFile => derived;
 	const refuse = (): JoinSeamsFile => {
 		throw new Error('derived');
@@ -121,6 +134,11 @@ describe('settleJoinSeams', () => {
 	it('counts a saved file that predates the tight seams as stale', () => {
 		const { tight: _, ...older } = file;
 		expect(settleJoinSeams(older as JoinSeamsFile, stamp, false, refuse)).toEqual({ stale: ['tight seams'] });
+	});
+
+	it('counts a saved file that predates the comment trials as stale', () => {
+		const { commentTrials: _, ...older } = file;
+		expect(settleJoinSeams(older as JoinSeamsFile, stamp, false, refuse)).toEqual({ stale: ['comment trials'] });
 	});
 
 	it('counts a saved file that predates the joining tokens as stale', () => {

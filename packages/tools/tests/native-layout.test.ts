@@ -81,12 +81,12 @@ it('keeps external regex render strings safe when only a worker loads the addon 
 	const worker = `
 		const { workerData, parentPort } = require('node:worker_threads');
 		const addon = require(workerData);
-		const engine = new addon.SittirEngine();
+		const engine = addon.createEngine();
 		const source = 'x'.repeat(8192);
-		const { treeId } = JSON.parse(engine.parse(source));
-		globalThis.held = Array.from({ length: 50 }, () => addon.renderAt(engine.handle, treeId, 0, false, false));
+		const { treeId } = JSON.parse(addon.parse(engine, source));
+		globalThis.held = Array.from({ length: 50 }, () => addon.renderAt(engine, treeId, 0, false, false));
 		addon.disposeTree(treeId);
-		engine.dispose();
+		addon.dispose(engine);
 		if (!globalThis.held.every(text => text === source)) throw new Error('unexpected worker render');
 		parentPort.postMessage(globalThis.held.length);
 	`;
@@ -207,14 +207,7 @@ describe('a grammar binding reports the profile build-native built it with', () 
 		const { nativeBuildStamp } = await load('nativeBinaryFreshness');
 		const recorded = nativeBuildStamp(REPO_ROOT, grammar)?.profile;
 		expect(recorded).toBeDefined();
-		const { SittirEngine } = createRequire(import.meta.url)(join(nativeBindingDir(grammar), NATIVE_LOADER)) as {
-			SittirEngine: new () => { readonly buildProfile: unknown; dispose(): void };
-		};
-		const engine = new SittirEngine();
-		try {
-			expect(engine.buildProfile).toBe(recorded);
-		} finally {
-			engine.dispose();
-		}
+		const { buildProfile } = createRequire(import.meta.url)(join(nativeBindingDir(grammar), NATIVE_LOADER)) as { buildProfile(): unknown };
+		expect(buildProfile()).toBe(recorded);
 	});
 });
