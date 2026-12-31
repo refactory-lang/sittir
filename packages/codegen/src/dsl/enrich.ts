@@ -1,5 +1,6 @@
-import { inOnlyReachableArm, needsSentinel, zeroWidthNamesOf } from './primitives/role.ts';
+import { inOnlyReachableArm, needsSentinel, sentinelNamesOf, zeroWidthNamesOf } from './primitives/role.ts';
 import { layerRecordOf } from './layer-record.ts';
+import type { ExternalRole } from '../types/ir.ts';
 import {
 	withContent,
 	pluralizeFieldName,
@@ -134,7 +135,7 @@ export interface AuthoredFieldSite {
 }
 
 export interface EnrichAuthoredConfig {
-	readonly sentinels?: ReadonlySet<string>;
+	readonly externalRoles?: ReadonlyMap<string, ExternalRole>;
 	readonly groupBodies?: readonly RuntimeRule[];
 	readonly extras?: (...args: never[]) => unknown;
 	readonly fieldSites?: ReadonlyMap<string, readonly AuthoredFieldSite[]>;
@@ -179,11 +180,13 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 	const supertypeNames = extractGrammarSymbolNames(base, hasWrapper, 'supertypes');
 	const inlineNames = extractGrammarSymbolNames(base, hasWrapper, 'inline');
 	const authoredExtras = authoredExtrasOf(base, hasWrapper, authored.extras);
+	const externalRoles = authored.externalRoles ?? layerRecordOf(baseInput)?.records.externalRoles;
 	const ctx = EnrichCtx.create({
 		rulesBag,
 		supertypeNames,
 		externals,
-		sentinels: authored.sentinels ?? zeroWidthNamesOf(layerRecordOf(baseInput)?.records.externalRoles),
+		sentinels: sentinelNamesOf(externalRoles),
+		zeroWidth: zeroWidthNamesOf(externalRoles),
 		inline: inlineNames,
 		extras: ruleListEntries(authoredExtras ?? grammarListOf(base, hasWrapper, 'extras'), 'extras'),
 		word: wordName,
@@ -2031,7 +2034,7 @@ function applyClauseHoist(
 ): Rule {
 	const { rulesBag } = ctx;
 	const seqBody = optionalSeqBodyOf(rule);
-	if (needsSentinel(seqBody ?? rule, ctx.sentinels)) return rule;
+	if (needsSentinel(seqBody ?? rule, ctx.zeroWidth)) return rule;
 	const hoistedArm = inOnlyReachableArm(rule, ctx.sentinels, (arm) => applyClauseHoist(parentKind, arm, ctx, counter, ambientPrecs, enclosingFieldName));
 	if (hoistedArm !== undefined) return hoistedArm;
 	if (seqBody !== undefined) {
@@ -2315,7 +2318,7 @@ function mintStructuredChoiceArm(
 ): Rule | null {
 	const { rulesBag, clauseGroupRules, ruleOrigins } = ctx;
 	const t = (arm as { type?: string }).type;
-	if (typeof t !== 'string' || needsSentinel(arm, ctx.sentinels)) return null;
+	if (typeof t !== 'string' || needsSentinel(arm, ctx.zeroWidth)) return null;
 	if (armStartsWithSymbol(arm, collidingLeadingNames, rulesBag)) return null;
 
 	if (isPrecWrapper(arm as { type: string })) {

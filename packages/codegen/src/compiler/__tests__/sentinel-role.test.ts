@@ -65,6 +65,20 @@ describe('the zero-width externals: a sentinel the scanner never emits, and a lo
 		expect(marked.rules.mark).toContain('"variantOf":"mark"');
 	}, 60_000);
 
+	it('counts an arm that needs a lookahead among the variants, and none where the other arms need a sentinel', async () => {
+		const ownersWith = async (role: string): Promise<(string | undefined)[]> => {
+			const raw = await evaluateTempGrammar(
+				{ extras: '/\\s/', externals: '$._mark', rules: "source: ($) => repeat($.group), other: ($) => seq('<', $.word, '>'), group: ($) => seq('(', $.word, ')')" },
+				`externals: ($, previous) => { role($._mark, '${role}'); return previous; }, rules: { group: ($) => choice(seq($.other, $._mark), $.word) }`
+			);
+			const group = raw.rules['group'] as { members: { annotations?: { variantOf?: string } }[] };
+			return group.members.map(({ annotations }) => annotations?.variantOf);
+		};
+
+		expect(await ownersWith('lookahead')).toEqual(['group', 'group']);
+		expect(await ownersWith('sentinel')).toEqual([undefined, undefined]);
+	}, 60_000);
+
 	it('counts no reference to a kind from an arm no parse reaches', async () => {
 		const raw = await evaluateTempGrammar(
 			{ extras: '/\\s/', externals: '$._never', rules: "source: ($) => repeat($.mark), mark: ($) => seq('!', $.word)" },

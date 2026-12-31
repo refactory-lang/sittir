@@ -18,39 +18,57 @@ const leavesOf = (node: TSNode): TSNode[] => (node.childCount === 0 ? (isLayout(
 const filled = ({ source, at }: Gap, text: string): string => source.slice(0, at) + text + source.slice(at);
 const shown = ({ source, at }: Gap): string => `${source.slice(Math.max(0, at - 16), at)}⏎${source.slice(at, at + 16)}`.replace(/\s+/g, ' ').trim();
 
-const TAKEN_THOUGH_TSC_REFUSES = [
-	'as any as Array⏎<number> bar sat',
-	'satisfies number⏎[] "foobar" as c',
-	'type t = [string⏎?, ...B] // lab',
-	'{} f(a < b, c >⏎ d); x as B<T> >',
-	', c > d); x as B⏎<T> > c;'
-];
-
-const REFUSED_THOUGH_TSC_TAKES = [
-	'ter { static⏎ findConfigurati',
-	'private static⏎ bar(); privat',
-	'private static⏎ async bar(): T;',
-	's Foo { static⏎ 2: string; pu',
-	'public static⏎ 2: string = \'st',
-	'public static⏎ readonly \'hello',
-	'tring\'; static⏎ readonly \'hello',
-	'{ @foo static⏎ 2: string; @b',
-	'e) public static⏎ 2: string = \'st',
-	'bar = 5; static⏎ one(a) { return',
-	'abstract get⏎ readonlyProp():',
-	'let foo: ({a}⏎: Foo) => number',
-	'any): asserts x⏎ is number { }',
-	'ny) => asserts x⏎ is number;',
-	'nds { x: infer X⏎ extends number',
-	'rt {}; export {}⏎ from "m"; expor',
-	'number; static⏎ #d = 1; acces',
-	'!: number; get⏎ #g() { retu',
-	'urn 1; } set⏎ #g(v) {} #h()',
-	'#h() {} static⏎ #i(): void; s',
-	': void; static⏎ #i() {} }',
-	'[m]() {} get⏎ x() { retur',
-	'urn 1; } set⏎ [g](v) {} } ab'
-];
+const UNLIKE_TSC = {
+	"the same code for tsc's refused": [
+		'type t = [string⏎?, ...B] // lab',
+		'{} f(a < b, c >⏎ d); x as B<T> >',
+		', c > d); x as B⏎<T> > c;'
+	],
+	"the same code for tsc's other code": [
+		'as any as Array⏎<number> bar sat',
+		'satisfies number⏎[] "foobar" as c'
+	],
+	"other code for tsc's the same code": [
+		'ter { static⏎ findConfigurati',
+		'private static⏎ bar(); privat',
+		'private static⏎ async bar(): T;',
+		's Foo { static⏎ 2: string; pu',
+		'public static⏎ 2: string = \'st',
+		'public static⏎ readonly \'hello',
+		'tring\'; static⏎ readonly \'hello',
+		'{ @foo static⏎ 2: string; @b',
+		'e) public static⏎ 2: string = \'st',
+		'bar = 5; static⏎ one(a) { return',
+		'abstract get⏎ readonlyProp():',
+		'number; static⏎ #d = 1; acces',
+		'!: number; get⏎ #g() { retu',
+		'urn 1; } set⏎ #g(v) {} #h()',
+		'#h() {} static⏎ #i(): void; s',
+		': void; static⏎ #i() {} }',
+		'[m]() {} get⏎ x() { retur',
+		'urn 1; } set⏎ [g](v) {} } ab'
+	],
+	"refused for tsc's the same code": [
+		'let foo: ({a}⏎: Foo) => number',
+		'any): asserts x⏎ is number { }',
+		'ny) => asserts x⏎ is number;',
+		'nds { x: infer X⏎ extends number',
+		'rt {}; export {}⏎ from "m"; expor'
+	],
+	"refused for tsc's other code": [
+		'declare module⏎ "example" decl',
+		'declare⏎ global { }',
+		'ts: ConflictInfo⏎[] } type Confl',
+		'ctInfo[] } type⏎ ConflictInfo =',
+		'any) => asserts⏎ x; declare cons',
+		'type⏎ A<B, C> = `${B}',
+		'type⏎ Foo = import(\'n',
+		'eak; } throw⏎ "hello"; try',
+		'U> {} interface⏎ I<out, T = out>',
+		'mber } } declare⏎ global { let x:',
+		'(a) => T; throw⏎ a .b( c'
+	]
+};
 
 async function gapsOf(grammar: string, judge: (gap: Gap, read: (text: string) => string | undefined) => string | undefined): Promise<{ gaps: number; wrong: { fault: string; gap: string }[] }> {
 	using parser = treeParser(await loadLanguageForGrammar(grammar));
@@ -88,7 +106,7 @@ describe('a line comment put into a gap of the corpus', () => {
 		expect(wrong.map(({ gap }) => gap)).toEqual(['n() { switch e⏎ { case 1, 2']);
 	}, 120_000);
 
-	it('is refused in typescript where tsc refuses it or reads other code', async () => {
+	it('reads in typescript as tsc reads it, or is refused as there, but for the gaps listed', async () => {
 		const compiled = (text: string): string | undefined => {
 			const file = ts.createSourceFile('x.ts', text, ts.ScriptTarget.Latest, false);
 			let refused = (file as unknown as { parseDiagnostics: readonly unknown[] }).parseDiagnostics.length > 0;
@@ -104,13 +122,14 @@ describe('a line comment put into a gap of the corpus', () => {
 		const { gaps, wrong } = await gapsOf('typescript', (gap, read) => {
 			const alone = compiled(gap.source);
 			if (alone === undefined) return undefined;
-			const keeps = read(filled(gap, COMMENT)) === read(gap.source);
-			const keepsCompiled = compiled(filled(gap, COMMENT)) === alone;
-			return keeps === keepsCompiled ? undefined : keeps ? 'taken' : 'refused';
+			const outcome = (shape: string | undefined, before: string | undefined): string => (shape === undefined ? 'refused' : shape === before ? 'the same code' : 'other code');
+			const ours = outcome(read(filled(gap, COMMENT)), read(gap.source));
+			const theirs = outcome(compiled(filled(gap, COMMENT)), alone);
+			return ours === theirs ? undefined : `${ours} for tsc's ${theirs}`;
 		});
 
 		expect(gaps).toBeGreaterThan(3900);
-		expect(wrong.filter(({ fault }) => fault === 'taken').map(({ gap }) => gap)).toEqual(TAKEN_THOUGH_TSC_REFUSES);
-		expect(wrong.filter(({ fault }) => fault === 'refused').map(({ gap }) => gap)).toEqual(REFUSED_THOUGH_TSC_TAKES);
+		expect(Object.fromEntries(Object.keys(UNLIKE_TSC).map((fault) => [fault, wrong.filter((found) => found.fault === fault).map(({ gap }) => gap)]))).toEqual(UNLIKE_TSC);
+		expect(wrong.filter(({ fault }) => !(fault in UNLIKE_TSC))).toEqual([]);
 	}, 240_000);
 });

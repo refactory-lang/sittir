@@ -168,11 +168,16 @@ static bool scan_template_chars(TSLexer *lexer) {
     }
 }
 
+// The line terminators of ECMAScript.
+static inline bool ends_line(int32_t c) { return c == '\n' || c == '\r' || c == 0x2028 || c == 0x2029; }
+
+static inline bool is_white_space(int32_t c) { return iswspace(c) || ends_line(c); }
+
 static bool pass_whitespace_and_comments(TSLexer *lexer, void (*pass)(TSLexer *), bool *scanned_comment,
                                          bool *line_break) {
     for (;;) {
-        while (iswspace(lexer->lookahead)) {
-            *line_break |= lexer->lookahead == '\n';
+        while (is_white_space(lexer->lookahead)) {
+            *line_break |= ends_line(lexer->lookahead);
             pass(lexer);
         }
 
@@ -181,7 +186,7 @@ static bool pass_whitespace_and_comments(TSLexer *lexer, void (*pass)(TSLexer *)
 
             if (lexer->lookahead == '/') {
                 pass(lexer);
-                while (lexer->lookahead != 0 && lexer->lookahead != '\n') {
+                while (lexer->lookahead != 0 && !ends_line(lexer->lookahead)) {
                     pass(lexer);
                 }
                 *scanned_comment = true;
@@ -189,7 +194,7 @@ static bool pass_whitespace_and_comments(TSLexer *lexer, void (*pass)(TSLexer *)
                 pass(lexer);
                 *scanned_comment = true;
                 while (lexer->lookahead != 0) {
-                    *line_break |= lexer->lookahead == '\n';
+                    *line_break |= ends_line(lexer->lookahead);
                     if (lexer->lookahead == '*') {
                         pass(lexer);
                         if (lexer->lookahead == '/') {
@@ -296,7 +301,7 @@ static bool scan_automatic_semicolon(TSLexer *lexer, const bool *valid_symbols, 
         if (lexer->lookahead == '/') {
             skip(lexer);
             if (lexer->lookahead == '/') {
-                while (lexer->lookahead != 0 && lexer->lookahead != '\n') {
+                while (lexer->lookahead != 0 && !ends_line(lexer->lookahead)) {
                     skip(lexer);
                 }
             } else if (lexer->lookahead == '*') {
@@ -305,7 +310,7 @@ static bool scan_automatic_semicolon(TSLexer *lexer, const bool *valid_symbols, 
                     if (lexer->lookahead == 0) {
                         return false;
                     }
-                    line_break |= lexer->lookahead == '\n';
+                    line_break |= ends_line(lexer->lookahead);
                     if (lexer->lookahead == '*') {
                         skip(lexer);
                         if (lexer->lookahead == '/') {
@@ -322,10 +327,10 @@ static bool scan_automatic_semicolon(TSLexer *lexer, const bool *valid_symbols, 
             *scanned_comment = true;
             continue;
         }
-        if (!iswspace(lexer->lookahead)) {
+        if (!is_white_space(lexer->lookahead)) {
             return false;
         }
-        line_break = lexer->lookahead == '\n';
+        line_break = ends_line(lexer->lookahead);
         skip(lexer);
     }
 

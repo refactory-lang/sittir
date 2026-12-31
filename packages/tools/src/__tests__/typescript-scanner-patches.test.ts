@@ -249,3 +249,19 @@ describe('a line break before a token that goes on with a type or an expression'
 		expect(read(ours, text).hasError).toBe(false);
 	});
 });
+
+describe.each([
+	['LF', '\n'],
+	['CRLF', '\r\n'],
+	['CR', '\r'],
+	['a line separator', '\u2028'],
+	['a paragraph separator', '\u2029']
+])('%s is a line break', (_, end) => {
+	it.each(['function f(a: number|[]) {}', 'const f = (a: number)|=> a;', 'export type |T = U;', 'f(i|++);'])('that %j refuses, in a comment too', (marked) => {
+		expect(['', end, ` // c${end}`, `/* c${end} */`].map((text) => read(ours, marked.replace('|', text)).hasError)).toEqual([false, true, true, true]);
+	});
+
+	it('that ends a statement', () => {
+		expect([`a${end}b`, `a // c${end}b`, `a /* c${end} */ b`].map((text) => read(ours, text).hasError)).toEqual([false, false, false]);
+	});
+});
