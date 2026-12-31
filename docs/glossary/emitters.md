@@ -13398,6 +13398,10 @@ The nodes a forwarding builder hands its arguments to: its `forwardedTargetKind`
 
 How a setter's body reads one option of the options object its arguments lead with: the expression for the option of the given key (`leadingOptionsSet`).
 
+### `packages/codegen/src/emitters/factories.ts::listSettings`
+
+A list's options with the key a node keeps each under and the statement that refuses a value it can't have: a comparison with each kind id of the separator, or each member of `Delimiter`, that the option's type names, and a call only where none matches. The builders' shared data step, the setters and the drafts' `checkSetting` all take the statement from here. The refusal writes a kind as `kinds.<member>`, as a caller does.
+
 ### `packages/codegen/src/emitters/factories.ts::loneItemDelimiter`
 
 How a list whose one item always spells its separator treats a `Delimiter.None`, or `undefined` for any other list. `dropped` writes the test that one item is left with `None`, over the items and the delimiter the caller names, and `refusal` the call that refuses it (`packages/common/src/utils.ts::refuseLoneDelimiter`). A builder and a `delimiter` setter refuse there. A setter that puts in new items stores no delimiter there instead, since the caller asked for the items and not for the delimiter. A setter given the items and the options refuses the `None` it is given and drops one the list already had. The builder and the setters (`emitSeparatedListFactory`) both write it from here, so the two hold the same rule.
