@@ -273,6 +273,21 @@ describe.each(['arena', 'object'] as const)('comments stay with the value they b
 		expect(rebuilt(other, source)).toBe(written);
 	});
 
+	it.each([
+		['if x:\n    break  # c\nelse:\n    g()\n', '# c\nif x:\n    break\nelse:\n    g()\n'],
+		['if x:\n    pass  # c\nelif y:\n    g()\n', '# c\nif x:\n    pass\nelif y:\n    g()\n'],
+		['if x:\n    a()\nelif y:\n    pass  # c\nelse:\n    g()\n', '# c'],
+		['try:\n    pass  # c\nexcept E:\n    g()\n', '# c\ntry:\n    pass\nexcept E:\n    g()\n'],
+		['try:\n    g()\nexcept E:\n    pass  # c\nfinally:\n    h()\n', 'try:\n    g()\nexcept E:\n    pass # c\nfinally:\n    h()\n'],
+		['for i in x:\n    pass  # c\nelse:\n    g()\n', '# c\nfor i in x:\n    pass\nelse:\n    g()\n'],
+		['while x:\n    continue  # c\nelse:\n    g()\n', '# c\nwhile x:\n    continue\nelse:\n    g()\n'],
+		['if x:\n    break  # c\ny = 1\n', 'if x:\n    break # c\ny = 1\n']
+	])('writes a comment on a bare word before no later statement, in %j', (source, written) => {
+		const out = rebuilt(other, source);
+		if (written === '# c') expect(out.indexOf('# c')).toBeLessThan(out.indexOf('g()'));
+		else expect(out).toBe(written);
+	});
+
 	it('carries no comment past a bare name that opens a block', () => {
 		expect(rebuilt(other, 'if a:\n  # one\n  b\n    # four\n  c\n')).toBe('# one\nif a:\n    b\n    # four\n    c\n');
 	});
@@ -438,7 +453,8 @@ describe('a comment carried into another language leaves the code meaning what i
 	it.fails.each([
 		['rust', 'python', 'fn f() -> u8 {\n    return /* n */ x;\n}\n'],
 		['typescript', 'python', 'function f() {\n  return /* n */ x;\n}\n'],
-		['rust', 'typescript', 'fn f() -> u8 {\n    return // n\n        x;\n}\n']
+		['rust', 'typescript', 'fn f() -> u8 {\n    return // n\n        x;\n}\n'],
+		['rust', 'typescript', 'fn f() -> u8 {\n    return /* a /* n */ */ x;\n}\n']
 	])('a returned value from %s to %s', (from, to, source) => {
 		const { out, bare } = carried(from, to, source);
 		expect(meaning(to, out)).toBe(bare);

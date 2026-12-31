@@ -6,6 +6,7 @@ import { InternedUnions } from '../interned-unions.ts';
 import { PinnedGap, Unfit, codeKit, pinnedGapsOf, regexOf, type B, type Built, type Expression, type Primary, type Argument, type Operand, type Statement, type Consequence, type TypeNode } from './code.ts';
 import type { PinnedKinds } from './engine.ts';
 import { modifierFormOf } from '@sittir/model/portable-forms';
+import { vocabularyPaths } from '@sittir/common/portable';
 import { buildsOnlyItem, holdsList, containersKey, kindsWithWrappers, modifierSeatsOf, mountHolderOf, readsWhole, seatsOfBuilt, setsOn } from '@sittir/model/portable-seats';
 import type { PortableEmitDiagnostic, PortableEmitInput, PortableEmitSlot, PortableOwnTextClaim } from '../inputs/portable-build.ts';
 import type { EmitBuilt } from './index.ts';
@@ -2448,6 +2449,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	if (carriesComments)
 		tracked('commentNodes', () => {
 			const comment = id('comment');
+			const unnamed = Object.entries(COMMENT_FORMS).flatMap(([form, chain]) => [form, ...chain]).find((path) => !(vocabularyPaths as readonly string[]).includes(path));
+			if (unnamed !== undefined) throw new Error(`portable build: the comment forms name ${unnamed}, which is no path of the vocabulary`);
 			const slashed = Object.values(table.commentTexts?.['comment.line'] ?? {}).some((text) => text.open?.endsWith('/') === true);
 			const cases = Object.entries(COMMENT_FORMS).flatMap(([form, chain]) => {
 				const targets = chain.filter((path) => roots.includes(identifierOf(path)));

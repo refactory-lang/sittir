@@ -355,11 +355,12 @@ const besideOf = (items: readonly unknown[], at: number, around: Beside): Beside
 	};
 };
 
-const takeConsumed = (node: { readonly $type: number }, holder: Structured, isComment: (kind: number) => boolean, read: ReadComment, around: Beside = {}): void => {
+const takeConsumed = (node: { readonly $type: number }, holder: Structured, isComment: (kind: number) => boolean, read: ReadComment, around: Beside = {}, ends = true): void => {
 	if (!holdsOwner(node)) return;
 	takeUnitComments(node, holder, isComment, read);
-	for (const row of rowsOf(node)) {
-		const items = itemsAt(node, row);
+	const rows = rowsOf(node).map((row) => itemsAt(node, row));
+	const tail = ends ? rows.flatMap((items) => items.filter(hasKind)).at(-1) : undefined;
+	for (const items of rows) {
 		for (const [at, item] of items.entries()) {
 			if (!hasKind(item) || shownAs.has(item) || whole.has(item)) continue;
 			const beside = items.length > 1 ? besideOf(items, at, around) : around;
@@ -373,11 +374,11 @@ const takeConsumed = (node: { readonly $type: number }, holder: Structured, isCo
 				if (comments.inner !== undefined) attach(holder, 'inner', comments.inner.map(read), false);
 				if (comments.trailing !== undefined) {
 					const last = edgeShown(item, -1);
-					const [to, side, outside] = last !== undefined ? ([last, 'trailing', false] as const) : beside.after !== undefined ? ([beside.after, 'leading', true] as const) : ([holder, 'trailing', false] as const);
+					const [to, side, outside] = last !== undefined ? ([last, 'trailing', false] as const) : beside.after !== undefined ? ([beside.after, 'leading', true] as const) : ([holder, item === tail ? 'trailing' : 'leading', false] as const);
 					attach(to, side, comments.trailing.map(read), outside);
 				}
 			}
-			takeConsumed(item, holder, isComment, read, beside);
+			takeConsumed(item, holder, isComment, read, beside, item === tail);
 		}
 	}
 };
