@@ -39,20 +39,101 @@ The same `getter({ … })` on a typescript engine writes `get x() {⏎  return 1
 | --- | --- |
 | `parse(source)` | reads a source and returns its structure ([section 2](#2-what-a-parse-returns)) |
 | `build.<path>(input)` | builds a node of the language from a structure |
-| `project(node, carried?)` | gives the structure of a node: one this engine built, or one that another engine of the same language parsed or built. `carried` is called for each node that stayed a node, with the reason |
+| `project(node, carried?)` | gives the structure of a node: one this engine built, or one that another engine of the same language parsed or built. `carried` reports each node that stayed a node and why. A move to another engine follows the [transfer rule](#moving-between-engines) |
 | `render(node)` | writes a built node |
 | `is.<path>(value)` | says whether a value reads as that path or one below it: a node, the id of a grammar kind, or a token's text |
 | `kinds.<path>` | names the path for a query |
 | `isNode(value)` | tells a node that stayed in a structure from the structures around it |
 | `release`, `scope`, `dispose` | as on every engine. A structure holds nothing to release |
 
-- **A structure and a node are two things.** A structure is plain data without a language, and can be stored as JSON as long as no node stayed in it. A build turns it into a node of one language. `render` takes nodes, and `build` takes structures and this engine's nodes. A node of another engine comes over as its structure: `project(node)`.
+- **A structure and a node are two things.** A structure is plain data without a language, and can be stored as JSON as long as no node stayed in it. A build turns it into a node of one language. `render` takes nodes, and `build` takes structures and this engine's nodes. When a node of another engine is imported or attached, [the transfer](#moving-between-engines) uses the source's public `project(node)` and rebuilds from the resulting structure.
 - **To print a parsed file as it stands,** use an ordinary engine. The portable one writes what it built.
 - **Editing and queries are the ordinary engine's.** Its queries take portable paths: `root.$query().$descendants.ofType(engine.kinds.portable.expression.call)`.
 - **Guards need no engine.** `python.is.portable.type.primitive.integer(x)` works once the language is imported.
 - **A guard asks for what its path names, and for nothing more:** `is.declaration.member.method.public(x)` holds for a public static method too.
 - **It sees the value alone,** not what stands around it, so a python method reads as if it had no decorators. That stays until queries run in Rust, where a test can ask the enclosing node (the user, 2026-12-23: "Accept for now").
 - **`is` and `kinds` hold the paths the language reads,** each language its own. Another path is a type error. Untyped code that asks a query for one gets nothing. At run time a portable surface also has a guard and a kind for the other paths of the vocabulary, for code written over `WithFeatures<C>` (section 6).
+
+### Non-structural formatting
+
+**Decision.** Format identifiers and literals at build time. Identifier casing is mechanical and binding-unaware. Literal preferences preserve the exact value and type. The destination grammar declares [scalar preferences in its existing options block](2026-12-25-formatting-design.md#non-structural-formatting). The engine switch, `coerceScalarFormatting`, defaults to off. It covers portable and default (loose) low-level builders. Strict construction preserves the spelling it receives.
+
+With a `snake_case` default, both portable calls below store `parse_http_response2`. A query sees that spelling before the first render.
+
+```ts
+using target = await createEngine(python, {
+  api: 'portable',
+  coerceScalarFormatting: true
+})
+target.build.identifier('parseHTTPResponse2')
+target.build.identifier({ $value: 'parseHTTPResponse2' })
+```
+
+For a Rust grammar with the same proposed default, the caller can also supply a plain string to a low-level builder.
+
+```ts
+using loose = await rust.createEngine({ coerceScalarFormatting: true })
+loose.build.identifier('parseHTTPResponse2') // parse_http_response2
+loose.build.statement.function({
+  name: 'parseHTTPResponse2', // parse_http_response2
+  parameters: [],
+  body: loose.build.block()
+})
+
+using strict = await rust.createEngine({ api: 'strict', coerceScalarFormatting: true })
+strict.build.identifier('parseHTTPResponse2') // parseHTTPResponse2
+```
+
+**Choose the identifier first.** Ordinary argument handling selects the kind and slot. Formatting never decides which arm a string selects or makes a new input shape legal. Where a loose builder already accepts text for an identifier, apply the same rule to positional, config and shorthand values. A standalone identifier takes the grammar default or engine override. A parent building a name from text can use its narrower slot preference. For example, with the [Python options](2026-12-25-formatting-design.md#non-structural-formatting), `http_client` in a class name becomes `HttpClient`. Placing a previously built local identifier in that slot preserves its stored spelling.
+
+**Format once.** Portable `build.identifier()` and loose identifier construction share one spelling function. It takes the original spelling and the resolved case, then the ordinary target builder validates and stores the result. The loose path works without loading portable bindings. A portable call that delegates to strict construction passes the already formatted spelling. Test invocation counts even where applying the same case twice would produce identical text.
+
+Portable parent builders and lowerings pass the original spelling through the public identifier builder. Bare text, the long form and `build.identifier.simple` converge there. A translation or foreign attachment uses the destination settings during its top-down rebuild. Never cache a formatted spelling on a path's callable or mutate the source. A qualified name formats its individual identifier parts. Identifier keys and member names qualify. Identifier casing never reaches literal content, including string keys. Leave comments and syntax markers alone.
+
+Parsing, reading, projection and rendering never apply this option. The setting lives on the engine. The node stores the result and carries no formatting policy.
+
+**Mechanical means binding-unaware.** The operation looks only at the identifier text and the syntactic position the builder already knows. Never look up a declaration, infer a role from a reference, follow an alias or reserve a fresh name. A use may receive a different convention from its declaration. Two names may converge. See [translation examples and limits](2026-12-29-portable-translation-design.md#applying-identifier-conventions).
+
+**Literal construction.** Use the same switch for [literal preferences](2026-12-25-formatting-design.md#literal-preferences). For an already accepted loose literal spelling, identify its form and value first. For a portable value, use the normal target form selection. Resolve preferences once in the target builder as it produces the final spelling, before storing the result. Explicit form choices win. For [string quotes](2026-12-25-formatting-design.md#string-quotes), apply the preference while selecting an eligible spelling. One grammar may select a concrete variant where another selects delimiter tokens. Encode a decoded value once and preserve explicit parts. Never parse an arbitrary string argument as a literal to discover a formatting opportunity.
+
+| Input | Switch off | Switch on |
+| --- | --- | --- |
+| Caller-supplied loose spelling | Existing behavior | Format eligible identifier or literal text |
+| Portable value without source spelling | Existing target defaults and choices | Resolve applicable scalar preferences during the same encoding |
+| Strict input or already built local node | Preserve supplied spelling | Preserve supplied spelling |
+
+Turning the switch off or choosing `preserve` skips the extra normalization. It cannot recover spelling discarded by projection. A direct build, a translated node and the final call of a nested lowering all use the same public destination builder. An unavailable literal form still requires the ordinary lowering decision.
+
+### Moving between engines
+
+**Decided 2026-12-31.** Fully materialize the requested input in the source engine before an engine move, [translation](2026-12-29-portable-translation-design.md) or [lowering](2026-12-30-lowerings-design.md#2-what-a-lowering-is). The rule applies to two instances of the same grammar even when storage and process match. Translation and lowering also require it within one engine. A direct mapping, a named preference or disabling structure verification cannot bypass it.
+
+**A transfer rebuilds the selected root top down in the destination.** Engine identity decides this, even for two engines of the same grammar, feature set and storage. A different surface over the same engine is not by itself a transfer. Cross-language translation uses the same rebuild and adds correspondence and verification. The source tree stays owned by its engine.
+
+**When to start.** Check ownership at the existing public operation that actually imports or attaches a node. Import here means bringing a node into the destination, never importing a module. Attachment includes supplying a child to a builder, assigning a slot or inserting list items in an edit. There is no separate caller-managed conversion step.
+
+| Incoming value | Action at placement |
+| --- | --- |
+| A node of this engine | Ordinary placement and its ownership checks. No projection, transfer or lowering just because a node is attached. |
+| A live node of a different engine | Use the source's public portable projection and rebuild only that incoming subtree, in the requested destination slot. |
+| A plain portable structure | Enter the normal public portable build directly. There is no owner to discover and no source projection to repeat. |
+| An already imported destination node | Ordinary local placement. Do not import it again. |
+| An expired node or an inaccessible source | Report the failing site. Never read a stale handle or reconstruct from printed text. |
+
+The boundary obtains the source's public projection while the source is live. Only prepared data reaches the destination builder. The caller need not know particular grammars. When the engines cannot share live values, prepare on the source side and send the data. Do not expose a raw foreign handle to the destination's native operations. Reading, selecting, inspecting or loading a grammar initiates no transfer.
+
+1. **Finish the structure.** Resolve every deferred field and list item, including modifiers, options, holes and trivia. Preserve the distinction between absent and explicitly empty. Each compound has all the children its binding declares. A whole source range, cached rendering, live handle or callback cannot stand in for them. Bare values allowed by the binding stay valid.
+2. **Finish the text.** Materialize every source-backed value, including leaves, escape contents and comments. Follow [TextRef ownership](2026-12-16-textref-rendered-text-design.md#textref-ownership-and-encoding). The original tree can keep its TextRefs. The prepared input must be independent of the source bytes, even for one leaf. Already independent text can be reused by value. Transfer text values across engines, never backing entries, descriptors, borrowed buffers or owner references. Ranges may remain as provenance only.
+3. **Warn and recover.** If a move encounters a carried node or unresolved source dependency, report its route and reason. While the source is available, finish materializing it and continue automatically. A warning alone never cancels a successful move. Apply this rule to preparation for translation and lowering too. Preparing a normal parsed input need not issue one warning per leaf.
+4. **Check before use.** Verify completeness at the source and on admission of externally supplied structures. A successfully prepared value remains usable after immediate source disposal. No later operation may fetch missing structure or text. Dispose of temporary holds on every exit.
+5. **Rebuild from the root.** Call the destination's public portable builder for the requested root on the prepared structure. It chooses its form or lowering, then calls the same public destination build surface for each child it needs in the actual slot and list position. A parent lowering may consume, group or rearrange source occurrences before choosing its child calls. Avoid building the original children eagerly. A direct parent can have a lowered child. Translation and lowering use only public calls. They must never implement a parallel grammar walk or call the helpers behind a builder. Check the returned kind against the slot before finishing the parent.
+6. **Commit once.** An attachment to a draft belongs to the existing edit. Keep the rebuilt value provisional until the enclosing operation commits. Do not open an independent edit or rebuild the host tree for the transfer. In a mixed list, prepare the foreign inputs only. If any required input fails, leave the entire assignment unchanged. Calls descend from root to children. Children can finish before their parent. Publish only the completed destination root with its own identity, ownership and routes. Never graft a foreign record, reuse a source handle or round-trip through source code as the transfer mechanism. If a child fails, unwind provisional placements and holds. Nothing is removed from the source. Diagnostics and source routes are evidence only.
+
+For a fully materialized portable file, the entire destination operation is `target.build.file(structure)`. There is no language-specific transfer loop. For a selection use its public path builder, subject to the usual placement rules.
+
+If a part still cannot be represented, mark the warning unresolved and return no moved value for that input. Preserve the source and destination unchanged. A preview can show the gap and independently prepared siblings. Never silently drop the part, insert its spelling as a substitute or publish a partial tree as complete.
+
+The warning belongs to the import, attachment or translation. Automatic preparation belongs at the public boundary. The underlying strict builder still refuses an unconverted foreign node. Ordinary same-engine projection and rebuilding can still carry nodes as described below. This leaves the public structure, local TextRef sharing, by-value placement of standalone built leaves and unrelated lazy reads unchanged.
 
 ## 2. What a parse returns
 
@@ -66,9 +147,9 @@ The same `getter({ … })` on a typescript engine writes `get x() {⏎  return 1
 **The whole file, at once, as plain data.** It isn't lazy: a lazy slot would have to be a getter, a proxy or a function, and then a structure would be no input for a build and no JSON.
 
 - **Every root reads as `file`,** whatever its grammar calls it. A grammar whose root has no such path isn't generated.
-- **What the vocabulary can't express stays in its slot as the node itself:** a kind no path claims, a node a syntax error sits on, a modifier no form builds. A build passes it through. In python's `x = = 1` the `1` stays a node. So does whatever holds a token that the parser only made up, such as a missing `)`: it is never read as if it stood there (the user, 2026-11-08).
+- **What the vocabulary can't express stays in its slot as the node itself:** a kind no path claims, a node a syntax error sits on, a modifier no form builds. An ordinary build in the same engine may pass it through. A [move between engines](#moving-between-engines) warns and attempts to finish its decomposition. In python's `x = = 1` the `1` stays a node. So does whatever holds a token that the parser only made up, such as a missing `)`: it is never read as if it stood there (the user, 2026-11-08).
 - **Nothing is lost silently, except comments.** A parse returns a structure that holds everything of the file but its comments, or it throws `ParseErrors` with the number of errors and the place of the first. It throws when an error sits on the file itself, as in python's `f(`. *Comments are to be carried in the structure (the user, 2026-12-28: "Carry them in the structure"), which ends the exception; not built. A structure carries its own comments in `$trivia`, with the sides `leading`, `trailing` and `inner` (the user, 2026-12-28), and a node without comments has no `$trivia`. The shape is the direct API's, exactly, an empty list's comments included (the user, 2026-12-28: "we can follow the exact shape used in the low-level api"). A comment beside a bare value reads through the value's long form (the user, 2026-12-28: "The value's long form"): in `f(a, /* two */ b)` only the value with a comment reads as `{ $path: 'identifier.simple', $value: 'b', $trivia: { leading: […] } }`. A name is typed as a string or that form in every read already; the few slots that hold only a string keep their type, and a comment beside one goes to the structure that holds it. A build in another language spells that language's marks and keeps the text; where the target lacks a form it takes the nearest one, by the table on [issue 1033](https://github.com/refactory-lang/sittir/issues/1033) (the user, 2026-12-28: "Approve the table"). A comment that can't be written where it stands is handled as the direct API handles it (the user, 2026-12-28: "same as we do in the low-level api - these problems aren't unique to the portable api"). A [translation](2026-12-25-projects-design.md#17-what-it-doesnt-do-and-what-comes-later) from one language to another needs them.* *A second exception, not built: in a language with conditional directives, a parse holds the one reading its symbols choose and nothing of the branches not read (the user, 2026-12-29: "Outside the tree, edits refused"); the [conditional directives design](2026-12-29-conditional-directives-design.md#5-the-portable-api) has the rule.*
-- **A read may change a spelling, never a value** (the user, 2026-11-23). `0X1F` reads as 31 and is built as `0x1f`. Python's `f"{a+b = }"` prints its own source text, so it stays a node.
+- **A read may change a spelling, never a value** (the user, 2026-11-23). `0X1F` reads as 31 and can build as `0x1f` under the target defaults. Python's `f"{a+b = }"` prints its own source text, so it stays a node.
 - **Afterwards the parse's memory is freed,** unless a node stayed. Then the engine keeps the tree until it is disposed.
 - **A node that is read by itself is read from itself:** what only its surroundings say, `project(node)` doesn't know. A wrapper without a path, such as python's line of statements, comes back as the node.
 
@@ -84,7 +165,7 @@ The same `getter({ … })` on a typescript engine writes `get x() {⏎  return 1
 
 **A path is defined by its slots and modifiers** (the user, 2026-11-20). Grammar kinds that agree in both read as one path, whichever rule made them: `let i = 0` in a `for` header and as a statement is `declaration.variable.reassignable` both times, and each is built as the kind its place takes.
 
-**The words** (the user, 2026-11-17 and 2026-12-09). A path holds *slots*, *options* and *modifiers*. An option is a slot bound to a preference: which of several equal forms is written. **Options aren't on the path.** The read doesn't mention them, and a portable build writes the default:
+**The words** (the user, 2026-11-17 and 2026-12-09). A path holds *slots*, *options* and *modifiers*. An option is a slot bound to a preference: which of several equal forms is written. **Options aren't on the path.** The read doesn't mention them, and a portable build uses the resolved option or its default:
 
 | option | read | built |
 | --- | --- | --- |
@@ -130,8 +211,8 @@ An `else` that holds one `if` is written as the language writes it, `else if (d)
 - **A text goes only where it reads back as the same text** (the user, 2026-11-29). An f-string's `elements: ['abc']` is refused, since it would become `f"{abc}"`.
 - **`null` is a hole** in a list that has holes, `[a,, b]`, and nowhere the null literal, which is `{ $path: 'literal.null' }` (the user, 2026-12-25). A value that is missing in JSON can so never become a `return null;`. Elsewhere it is refused by name, and so are an `undefined` item and a slot that is left out though the path needs it. *In typescript's calls it still writes a hole that no compiler takes, `f(, 1)` ([issue 1549](https://github.com/refactory-lang/sittir/issues/1549)).*
 - **A list of one item also fills a place that holds one value** (the user, 2026-11-16): `names: ['*']` writes python's `from a import *`.
-- **A node goes where its kind goes.** A node of another language, or of a kind the slot doesn't take, is refused by the type and by the build.
-- **What doesn't fit is refused by name, in every mode** (the user, 2026-12-25): a slot, a modifier, a `$at` fact or a `$` key the path doesn't hold, another `$path` than the builder's or than the slot takes, a path the language doesn't have. A path the language can't build is no input in the types. One case only the running program refuses: a `$at` fact whose modifier isn't given (the user, 2026-11-19).
+- **A node goes where its resulting kind goes.** At a public attachment, a transferable foreign input goes through [the transfer rule](#moving-between-engines) first. This supersedes blanket rejection by source language at that boundary. Type the input against the possible target results and require the actual rebuilt kind in that slot. Keep raw foreign handles out of strict builders.
+- **What doesn't fit is refused by name, in every mode** (the user, 2026-12-25): a slot, a modifier, a `$at` fact or a `$` key the path doesn't hold, another `$path` than the builder's or than the slot takes, a path the language doesn't have. A path the language cannot build directly or through an admitted lowering is no input in the types. This direct check applies to the resulting form after any [lowering](2026-12-30-lowerings-design.md#9-how-it-is-built). One case only the running program refuses: a `$at` fact whose modifier isn't given (the user, 2026-11-19).
 - **An empty list at a slot the language lacks is nothing** (the user, 2026-12-29: "Approve"). A structure that one language read may be built by another whose path has no such slot. Where no grammar tells an empty list from a missing one at that path and slot (the [list rule](#3-what-a-structure-holds) of section 3: `REPEAT(…)` and `OPTIONAL(REPEAT(…))` read alike), the build takes `[]` there as nothing, and it refuses a list with items by naming the feature the language lacks. Typescript reads `client.fetch(url)` with `typeArguments: []`, and python's `build.expression.call.member` builds `client.fetch(url)` from it; the read of `client.fetch<T>(url)` is still refused. Where some grammar has the two codes, as python's `@cache` and `@cache()`, `[]` stays refused, since there it says the part is written. A build in the language that read the structure doesn't change.
 - **A path that no kind reads as builds its value as the path under it that takes it.** `{ $path: 'literal.number', $value: 42 }` builds python's `literal.number.integer`, and `1.5` its float.
 - **A family builds its default form.** The vocabulary marks one path under a family's head as its default form (`DefaultForm`), and the head's path stands for it wherever a build takes a structure: `build.identifier('x')`, `build.identifier({ $value: 'x' })`, and `{ $path: 'identifier', $value: 'x' }` in any slot that takes a plain name, all build `identifier.simple`. A read says `$path: 'identifier.simple'` where it writes the long form. `identifier` is the one family with a default form; a family without one builds nothing by its head's path.
@@ -159,6 +240,8 @@ engine.build.declaration.member.method.static.private({ name: 'm', … })   // t
 - **A plain `build.<path>(…)` stays as it is.**
 
 ## 6. The types
+
+**Build inputs and read paths.** Generate build inputs from the paths the target can construct, including those admitted through [nested lowerings](2026-12-30-lowerings-design.md#nested-calls-and-cycles). A lowered input returns the target result type. If several results are possible, include only the alternatives valid in that position. A required runtime fact can still cause a located refusal. Do not widen readable paths, guards, queries or the feature set just because a builder accepts a lowered input. A callable parent retains its nested methods. Recheck a slot against the result even when the input path has no native kind there.
 
 **Two readers.** Code for one language sees exactly what each slot holds there: a hover lists the paths. Code for several languages is written against the vocabulary and runs wherever the language has what it uses.
 
@@ -236,7 +319,7 @@ Rust's grammar has three rules for `a::b`: in an expression, in a type, and in a
 
 | file | what it is |
 | --- | --- |
-| `build.ts` | one typed function per path, and one per slot that takes more than a text. They call the language's strict builders |
+| `build.ts` | typed entries per admitted path and helpers for slots. All nested paths use the [same target entries](2026-12-30-lowerings-design.md#first-invocation). Direct cases end in the language's strict builders |
 | `project.ts` | the read: a `switch` over the grammar's kinds, each case writing out its slots |
 | `paths.ts` | which path a node reads as, where its kind alone doesn't say |
 | `is.ts` | the guards, and the tree behind `kinds` |
@@ -245,7 +328,7 @@ Rust's grammar has three rules for `a::b`: in an expression, in a type, and in a
 | `map.ts` | the types' map `G` |
 | `index.ts` | the types of the language's guards and kinds |
 
-- **Nothing reads a table at run time.** What the generator knows of forms, routes and reads stays beside the grammar in `.sittir/`, as a record that isn't shipped.
+- **First invocation binds a function.** Use the existing public build surface for every call. Only the per-target callable is cached, never a structure, source route or call-specific choice. What the generator knows of forms, routes and reads stays beside the grammar in `.sittir/`, as a record that isn't shipped.
 - **A build function works in the engine it is called through:** in its storage, under its `verifyStructure`. Called without one it builds plain objects.
 - **The modules may be large as long as they can be left out** (the user, 2026-12-15: "I don't mind as long as we can tree shake"). Importing one does nothing. A program that never makes a portable engine loads none of them, and one that only builds, through `language.load()`, carries no reader. A bundle test holds both.
 - **The generator writes them with sittir's own typescript builders,** from the pinned release and never as text. What those can't express stops the generation (`portable-emit-pinned-gap`) and is repaired in `@sittir/typescript`.

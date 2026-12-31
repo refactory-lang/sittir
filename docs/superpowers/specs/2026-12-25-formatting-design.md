@@ -9,7 +9,7 @@ The aim: code from a builder looks as the language's own formatter would write i
 | section | state |
 | --- | --- |
 | [1. What a render copies and what it writes](#1-what-a-render-copies-and-what-it-writes) | built |
-| [2. Options](#2-options) | built, except that a spelling such as `0x` or `0X` is no render option yet, and that a choice isn't taken over through a token or a repetition |
+| [2. Options](#2-options) | build-time scalar formatting is proposed. Render options are built, except that a spelling such as `0x` or `0X` is no render option yet, and that a choice isn't taken over through a token or a repetition |
 | [3. Addresses](#3-addresses) | built. Some gaps in rust, typescript and scm still have two addresses, and some places in C#, Java, Go and Rust have none |
 | [4. What a gap holds by default](#4-what-a-gap-holds-by-default) | built |
 | [5. Where several marks meet](#5-where-several-marks-meet) | built |
@@ -41,7 +41,7 @@ engine.render(node);
 engine.render(node, { layout: { width: 80 } });
 ```
 
-Both objects have one type, the language's `Options`. Where several sources name the same thing, the first of these wins:
+Both objects use the language's `Options` for formatting at render time. The proposed [build-time spelling choices](#non-structural-formatting) extend only the engine options. Where several sources name the same thing, the first of these wins:
 
 1. the options of the `render` call;
 2. the options given to `createEngine`;
@@ -103,6 +103,73 @@ options: {
 `_labels` says which addresses belong together. The value is declared once, under the label. An address that belongs to a label can still declare a value of its own: that changes its default and leaves it in the group.
 
 **In TypeScript** an address is a nested object with camel-cased names, a token under its name: `block: { lbrace: { after } }`, `body: { before }`. The generator writes each kind's places once, on the kind's namespace (`T.Block.Hints`), and `Options` is mapped from those, so the types and the native reader come from one table. They stand on the namespace because a member on the node's own type made the type-check of the whole package slower.
+
+### Non-structural formatting
+
+**Proposed extension.** A grammar can use the same `options` block to choose a scalar spelling while preserving the requested portable path, supplied structure and any explicit low-level kind. The target can select among equivalent concrete spellings during construction. The first uses are identifier case and literal spelling. Identifier case can change which name the program refers to. Literal formatting must preserve the exact value and type. Both use one opt-in at construction. The [builder](2026-12-25-portable-api-design.md#non-structural-formatting) stores the resulting text. Reads, queries and rendering then see the same spelling.
+
+**Identifier preferences.** Add `case` as a choice on an identifier or an identifier slot. A Python grammar could declare these defaults.
+
+```ts
+options: {
+  identifier: { case: preference('snake_case') },
+  class_definition: { 'name:/case': preference('PascalCase') }
+}
+```
+
+The identifier rule supplies the default. The narrower `class_definition/name:/case` address applies when building that slot. Use the destination grammar address and its existing labels. Portable paths need no separate configuration. Generate the typed options from the same declarations. Reject unknown addresses, case values and attempts to apply `case` to non-identifier slots. An absent preference or an explicit `preserve` leaves the spelling alone. The other proposed choices are `camelCase`, `snake_case`, `SCREAMING_SNAKE_CASE` and `PascalCase`.
+
+The shared `coerceScalarFormatting` switch defaults to off. It controls whether portable and loose builders format caller-supplied scalars. The preference determines how. Resolve the choice at construction using the existing engine options and grammar defaults. For example, `render: { identifier: { case: 'camelCase' } }` at engine creation overrides the grammar's identifier default. A slot can still have a more specific preference. No style inference is proposed for scalars.
+
+Generate the engine options and per-render subset from the same declarations. Exclude new build-only choices from the per-render type and reject them at runtime on a render call. Keep existing render options compatible. A per-render override cannot change stored scalar text. Changing a spelling requires building from the original input again. [Section 7](#7-what-an-option-may-not-do) still governs rendering.
+
+#### Literal preferences
+
+Reuse each grammar's existing `preference(...)` addresses. [TypeScript](../../../packages/typescript/grammar.sittir.ts) already declares `number_hex/radix_prefix:`, `number_float_scientific/marker:` and `quotes/style`. [Python](../../../packages/python/grammar.sittir.ts) uses `integer_hex_plain/radix_prefix:`, `float_scientific/marker:` and `string_start/quote:`. Generate the applicable choices from the target grammar. Do not add a portable spelling table or a second toggle.
+
+| Preference | Example before | Example after | Scope |
+| --- | --- | --- | --- |
+| Radix prefix | `0Xff` | `0xff` | Same base, only where both prefixes are legal |
+| Hex digit case | `0xDeadBeef` | `0xDEADBEEF` | Hex digits alone, independent of prefix and suffix |
+| Digit grouping | `1234567` | `1_234_567` | Group integer digits from the right, using the separator admitted by the form |
+| Exponent marker | `15e2` | `15E2` | Keep the mantissa, exponent, sign and float form |
+| String quotes | `'userID'` | `"userID"` | Equivalent ordinary string delimiters, with identical decoded content |
+
+For example, these proposed additions extend existing TypeScript declarations. `digitCase` selects `upper`, `lower` or `preserve`. `digitGrouping` accepts a positive group width, `none` to remove optional separators or `preserve` to keep the builder's input. Omission adds no normalization.
+
+```ts
+options: {
+  number_hex: {
+    'radix_prefix:': preference('0x'),
+    digitCase: preference('upper'),
+    digitGrouping: preference(4)
+  },
+  number_float_scientific: { 'marker:': preference('e') },
+  quotes: { style: preference('double') }
+}
+```
+
+With those choices, an eligible `0Xdeadbeef` becomes `0xDEAD_BEEF`. Keep digits exact, including leading zeros. Group only the integer digit run, excluding signs, prefixes, fractions, exponents and suffixes. Never round through a host number. Validate declarations at generation and engine overrides at creation. Reject an unsupported choice such as grouping on a grammar without digit separators.
+
+**Limits.** Apply these choices only within the selected literal form. Preserve both the portable path and the target's type, precision, signed zero, suffix semantics and decoded content. Keep fixed tokens such as Booleans and null under the target builder's normal rules. A valid preference that cannot safely apply to one value leaves that build unchanged. Invalid input still takes the ordinary diagnostic. See the [literal controls](../probes/2026-12-31-literal-lowerings.md#scalar-formatting-controls).
+
+#### String quotes
+
+**Current state.** Ordinary strings already share `literal.string`. A quote preference has two different representations in the six target grammars. The option addresses, accepted values and selection mechanisms differ.
+
+| Target | How it represents a choice |
+| --- | --- |
+| [TypeScript](../../../packages/typescript/grammar.sittir.ts) | The label `quotes/style` addresses `string/variant`. The [generated option](../../../packages/typescript/src/options.ts) selects `StringSingle` or `StringDouble`. These are distinct concrete kinds. |
+| [Python](../../../packages/python/grammar.sittir.ts) | `string_start/quote:` selects an opening spelling. The closing delimiter must match. The [builder tests](../../../packages/python/tests/delimited-content.test.ts) show a single quote preference yielding double quotes for supplied content containing an apostrophe. |
+| Rust, Go, Java and C# | Ordinary strings use double quotes. A character, raw string, text block or verbatim string has its own rules. None is an alternative quote style for an ordinary string. |
+
+**Shared behavior for this proposal.** A preference orders legal spellings of an otherwise unconstrained ordinary string. Resolve it through the destination builder before committing to a concrete kind or delimiter pair. A TypeScript builder can choose between two kinds at that point. Python can choose a matching pair. Never change the kind of an existing node, override an explicitly requested variant or reinterpret a strict input. No quote option belongs on the portable structure.
+
+- For a decoded value, select a legal spelling and encode once. Reparse to the same string value, including quotes, backslashes and newlines.
+- For supplied parts, keep each text and escape child intact. Prefer a compatible delimiter over inserting escapes or silently changing the child sequence. If neither delimiter works, keep the builder's normal diagnostic.
+- Stay within the requested string form. Triple quotes, raw prefixes, templates, interpolation and character literals cannot be selected to satisfy a single or double quote preference.
+
+The [shared delimiter checks](../../../packages/common/src/delimited-check.ts) validate content. A common user-facing option would also have to map a style to the appropriate variant or delimiter spelling. A label alone does not translate these values. The public spelling of that option remains open.
 
 ## 4. What a gap holds by default
 
