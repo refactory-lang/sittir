@@ -1,6 +1,5 @@
 import type { Arena, BuiltText } from './built-arena.ts';
 import { isHandle, refuseExpiredLink, RELEASE_COUNT, type LeafHandle, type LeafSite } from './handle.ts';
-import type { ChunkWords } from './read.ts';
 import type { TreeHandle } from './read.ts';
 
 export interface ArenaRecordRef {
@@ -54,16 +53,16 @@ function holderAt(site: LeafSite): number {
 	return typeof site === 'number' ? site >>> 0 : site[0]!;
 }
 
-export function leafIsLive(site: LeafSite, words: ChunkWords, arena: Arena): boolean {
-	return arena.holdsView(holderAt(site), words);
+export function leafIsLive(site: LeafSite, allocation: number, arena: Arena): boolean {
+	return arena.holdsView(holderAt(site), allocation);
 }
 
 export function refuseReleasedLeaf(leaf: LeafHandle, arena: Arena): void {
 	const count = arena.releaseCount;
 	if (leaf[RELEASE_COUNT] === count) return;
-	const { $site: site, $words: words } = leaf;
+	const { $site: site, $allocation: allocation } = leaf;
 	refuseExpiredLink(leaf.$link);
-	if (site !== undefined && words !== undefined) arena.refuseReleasedRead(holderAt(site), words);
+	if (site !== undefined && allocation !== undefined) arena.refuseReleasedRead(holderAt(site), allocation);
 	leaf[RELEASE_COUNT] = count;
 }
 

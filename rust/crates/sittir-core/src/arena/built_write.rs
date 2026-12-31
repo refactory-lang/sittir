@@ -2,18 +2,17 @@
 //! builders place them, in the chunks the store holds, each with its count.
 //! The native record sink writes native nodes through it.
 
-use std::sync::Arc;
 
 use super::cell::{CellWord, ListCell};
 use super::count::OWNED;
-use super::memory::{ChunkMem, ChunkUnit};
+use super::memory::{ChunkUnit, MemAt};
 use super::{Address, ArenaError, ArenaChunks, CHUNK_WORDS, FIRST_CHUNK_WORDS, LONG_RUN_WORDS};
 use crate::types::{KindId, Span};
 
 /// The chunk entries of one form are appended to.
 struct Open<T: ChunkUnit> {
     chunk: u32,
-    mem: Arc<ChunkMem<T>>,
+    mem: MemAt<T>,
     used: u32,
 }
 
@@ -327,12 +326,8 @@ impl super::ArenaRead for ParsedWriter<'_> {
         super::ArenaRead::released(&*self.chunks, at)
     }
 
-    fn parsed_chunk(&self, n: u32) -> bool {
-        super::ArenaRead::parsed_chunk(&*self.chunks, n)
-    }
-
-    fn read_entry(&self, at: Address) -> bool {
-        super::ArenaRead::read_entry(&*self.chunks, at)
+    fn entry_at(&self, at: Address) -> bool {
+        super::ArenaRead::entry_at(&*self.chunks, at)
     }
 
     fn freed(&self, n: u32) -> bool {
@@ -402,12 +397,8 @@ impl super::ArenaRead for BuiltWriter<'_> {
         super::ArenaRead::released(&*self.chunks, at)
     }
 
-    fn parsed_chunk(&self, n: u32) -> bool {
-        super::ArenaRead::parsed_chunk(&*self.chunks, n)
-    }
-
-    fn read_entry(&self, at: Address) -> bool {
-        super::ArenaRead::read_entry(&*self.chunks, at)
+    fn entry_at(&self, at: Address) -> bool {
+        super::ArenaRead::entry_at(&*self.chunks, at)
     }
 
     fn freed(&self, n: u32) -> bool {
@@ -441,7 +432,7 @@ impl<'a> BuiltWriter<'a> {
         let at = if own || len > CHUNK_WORDS {
             self.chunks.refuse_native_open()?;
             let made = self.chunks.alloc_own_words(len)?;
-            // SAFETY: the writer holds the store's mutable borrow, so no
+            // SAFETY: the writer holds the arena's mutable borrow, so no
             // slice of the chunk is live, and a native call runs no
             // JavaScript.
             unsafe { made.mem.slice_mut() }.copy_from_slice(words);
@@ -494,15 +485,15 @@ impl<'a> BuiltWriter<'a> {
         ListCell::word(self.place_in(&words, 1, own)?)
     }
 
-    /// Holds the record at `at` once more, for a cell that names it, when a
-    /// read left it: a built record names it as it names a built child.
-    /// False, holding nothing, for any other address.
+    /// Holds the record at `at` once more, for a cell that names it, when an
+    /// entry not yet released starts there. False, holding nothing, for any
+    /// other address.
     ///
     /// # Errors
     ///
     /// What reaching the record's count refuses.
-    pub fn hold_read(&mut self, at: Address) -> Result<bool, ArenaError> {
-        if !super::ArenaRead::read_entry(&*self.chunks, at) {
+    pub fn hold_entry(&mut self, at: Address) -> Result<bool, ArenaError> {
+        if !super::ArenaRead::entry_at(&*self.chunks, at) {
             return Ok(false);
         }
         self.chunks.hold(at)?;

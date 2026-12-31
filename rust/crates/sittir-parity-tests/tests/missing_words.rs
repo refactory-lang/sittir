@@ -40,12 +40,12 @@ fn marked<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(name: &str, gra
                 ErrorRegionKind::Error => None,
             })
             .collect();
-        let built = engine.written().built();
+        let built = engine.built();
         let mut met = BTreeSet::new();
-        for at in records_under(&*built, root, N::shape) {
+        for at in records_under(built, root, N::shape) {
             let kind = sittir_core::arena::header_of(built.word(at).expect("a header")).0;
-            let Span { start, end } = stood(&*built, read, at);
-            let side = SideRecord::read(&*built, Address(built.words(at, 2).expect("a header")[1])).expect("a side record");
+            let Span { start, end } = stood(built, read, at);
+            let side = SideRecord::read(built, Address(built.words(at, 2).expect("a header")[1])).expect("a side record");
             let holds = holders.contains(&(start, end, kind.0));
             assert_eq!(side.holds_missing, holds, "{name}: a {} at {start}..{end} in {source:?}", G::kind_name(kind));
             if holds {

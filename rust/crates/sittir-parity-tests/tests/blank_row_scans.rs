@@ -15,9 +15,9 @@ fn rendered(source: &str, templates: bool) -> (String, u64) {
     let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
     let options = engine.options().clone();
     let root = engine.parse_records::<sittir_rust::render::node::AnyNode>(source).expect("a parse").root.expect("a root");
-    let built = engine.written().built();
+    let built = engine.built();
     let before = blank_row_scans();
-    let text = engine.render_at(&built, root, ChangedEdges::default(), &options, templates, |_| Ok(())).expect("a render");
+    let text = engine.render_at(built, root, ChangedEdges::default(), &options, templates, |_| Ok(())).expect("a render");
     (sittir_parity_tests::rendered_text(text), blank_row_scans() - before)
 }
 

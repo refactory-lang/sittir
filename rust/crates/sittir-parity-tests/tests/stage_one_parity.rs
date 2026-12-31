@@ -196,8 +196,8 @@ fn a_node_named_by_its_record_has_the_edge_seams_its_coordinate_has() {
             let tree = sittir_parity_tests::parsed(grammar, options(), &source);
             let mut engine = Engine::new(grammar, options()).expect("an engine");
             let Some((read, root)) = sittir_parity_tests::rooted(&engine.parse_records::<N>(&source).expect("a read")) else { continue };
-            let built = engine.written().built();
-            let Ok(records) = sittir_parity_tests::records_of(&engine, &built, read, root) else { continue };
+            let built = engine.built();
+            let Ok(records) = sittir_parity_tests::records_of(&engine, built, read, root) else { continue };
             let (in_tree, in_records) = (tree.seating(), records.seating());
             let mut nodes = tree.nodes();
             for (record, index) in sittir_parity_tests::tree_nodes(&tree, &records) {
@@ -272,8 +272,8 @@ fn an_edge_chain_at_a_root_after_leading_whitespace_is_read_from_the_whole_sourc
         tree.seating().for_each_edge_level((&coordinate).into(), side, &mut |level| object.push(level.grammar));
         let mut engine = Engine::new(Grammar, options::defaults()).expect("an engine");
         let (read, root) = sittir_parity_tests::rooted(&engine.parse_records::<AnyNode>(source).expect("a read")).expect("a root");
-        let built = engine.written().built();
-        let records = sittir_parity_tests::records_of(&engine, &built, read, root).expect("the records");
+        let built = engine.built();
+        let records = sittir_parity_tests::records_of(&engine, built, read, root).expect("the records");
         let name = records.node_names().and_then(|names| names.name(NodeIndex::ROOT)).expect("the root's name");
         let mut arena = Vec::new();
         records.seating().for_each_edge_level(NodeIdOrCoordinate::of(name), side, &mut |level| arena.push(level.grammar));
@@ -310,8 +310,8 @@ fn over_tree_and_records<G: RecordGrammar + Copy, N: HydrateNode>(grammar: G, op
     let tree = parsed(grammar, options(), source);
     let mut engine = Engine::new(grammar, options()).expect("an engine");
     let Some((read, root)) = sittir_parity_tests::rooted(&engine.parse_records::<N>(source).expect("a read")) else { return };
-    let built = engine.written().built();
-    let Ok(records) = sittir_parity_tests::records_of(&engine, &built, read, root) else { return };
+    let built = engine.built();
+    let Ok(records) = sittir_parity_tests::records_of(&engine, built, read, root) else { return };
     answer(&tree, &records);
 }
 
@@ -465,11 +465,11 @@ type PlacedSide = (KindId, Option<Span>, TriviaSide, KindId, Span);
 fn placed_sides<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, options: fn() -> ResolvedOptions, source: &str) -> (Vec<PlacedSide>, Vec<Placed>) {
     let mut engine = Engine::new(grammar, options()).expect("an engine");
     let (parsed, placed) = engine.parse_placed::<N>(source).expect("a read");
-    let built = engine.written().built();
+    let built = engine.built();
     let sides = placed
         .iter()
         .map(|one| {
-            let (kind, span) = holder_of::<N>(&*built, parsed.identity(), one.site);
+            let (kind, span) = holder_of::<N>(built, parsed.identity(), one.site);
             (kind, span, one.side, one.kind, one.span)
         })
         .collect();
@@ -479,8 +479,8 @@ fn placed_sides<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: 
 fn rendered<G: RecordGrammar + Copy, N: HydrateNode>(grammar: G, options: fn() -> ResolvedOptions, source: &str) -> String {
     let mut engine = Engine::new(grammar, options()).expect("an engine");
     let root = engine.parse_records::<N>(source).expect("a read").root.expect("a root record");
-    let (built, options) = (engine.written().built(), engine.options().clone());
-    sittir_parity_tests::rendered_text(engine.render_at(&built, root, ChangedEdges::default(), &options, false, |_| Ok(())).expect("a render"))
+    let (built, options) = (engine.built(), engine.options().clone());
+    sittir_parity_tests::rendered_text(engine.render_at(built, root, ChangedEdges::default(), &options, false, |_| Ok(())).expect("a render"))
 }
 
 #[test]

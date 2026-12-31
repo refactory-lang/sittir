@@ -6,6 +6,10 @@ on:
     tags: ["v*"]
   pull_request:
     branches-ignore: ["sub**"]
+  # By hand on any branch, for a head no pull request has: a test branch
+  # that turns on a switch master keeps off, for one. The jobs that compare
+  # with a pull request's base skip themselves.
+  workflow_dispatch:
 
 # No job here changes the repository.
 permissions:

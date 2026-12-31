@@ -45,7 +45,7 @@ import {
 	handleEngine,
 	handleDispose
 } from '@sittir/common/utils';
-import type { BuiltText, BuiltViews, ChunkWords, LeafSite, Link, TreeHandle } from '@sittir/common/utils';
+import type { BuiltText, BuiltViews, LeafSite, Link, TreeHandle } from '@sittir/common/utils';
 import * as D from './data.js';
 
 import {
@@ -4161,7 +4161,7 @@ function leafInterpolationFormatClauseText(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -4170,7 +4170,7 @@ function leafInterpolationFormatClauseText(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -5153,7 +5153,7 @@ function leafStringLiteralContent(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -5162,7 +5162,7 @@ function leafStringLiteralContent(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -5275,7 +5275,7 @@ function leafIdentifier(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -5284,7 +5284,7 @@ function leafIdentifier(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -5359,7 +5359,7 @@ function leafPreprocIfText2(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -5368,7 +5368,7 @@ function leafPreprocIfText2(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -5996,7 +5996,7 @@ function leafPreprocArg(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -6005,7 +6005,7 @@ function leafPreprocArg(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -9029,7 +9029,7 @@ function leafStringContent(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -9038,7 +9038,7 @@ function leafStringContent(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -9102,7 +9102,7 @@ function leafRawStringContent(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -9111,7 +9111,7 @@ function leafRawStringContent(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,

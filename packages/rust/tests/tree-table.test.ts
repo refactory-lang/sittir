@@ -40,9 +40,9 @@ describe('the live tree table of a language', () => {
 	it('keeps its trees when the engine that parsed them is disposed', () => {
 		const native = addon();
 		const before = native.liveTreeCount();
-		const a = new native.SittirEngine();
-		const id = treeIdOf(a.parse('fn kept() {}'));
-		a.dispose();
+		const a = native.createEngine();
+		const id = treeIdOf(native.parse(a, 'fn kept() {}'));
+		native.dispose(a);
 		expect(native.liveTreeCount()).toBe(before + 1);
 		expect(nativeEngineOf(native).read(id, 0)).toBeDefined();
 		native.disposeTree(id);
@@ -51,7 +51,7 @@ describe('the live tree table of a language', () => {
 
 	it('ignores a nonsense tree id and a repeated release', () => {
 		const native = addon();
-		const id = treeIdOf(new native.SittirEngine().parse('fn a() {}'));
+		const id = treeIdOf(native.parse(native.createEngine(), 'fn a() {}'));
 		const held = native.liveTreeCount();
 		// `as` saturates, so an unchecked cast would turn both of these into
 		// 0 — a tree id, and a live one when it is the thread's first parse.
@@ -197,7 +197,7 @@ describe('the tree table across threads and processes', () => {
 
 	it('gives each worker thread its own table, and ids unique across threads', async () => {
 		const native = addon();
-		const mine = treeIdOf(new native.SittirEngine().parse('fn main_thread() {}'));
+		const mine = treeIdOf(native.parse(native.createEngine(), 'fn main_thread() {}'));
 		const held = native.liveTreeCount();
 		const worker = new Worker(fixture('tree-worker.mjs'), {
 			workerData: { addon: fileURLToPath(new URL('../native/index.cjs', import.meta.url)) }

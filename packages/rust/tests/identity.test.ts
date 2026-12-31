@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { dataOf } from '../../common/src/handle.ts';
 import { isCoordinate } from '../../common/src/read.ts';
@@ -131,19 +131,12 @@ describe('an alias envelope and its content', () => {
 		const envelope = access.parameters()[0];
 		if (envelope === undefined || !engine.is.closureParameter(envelope)) throw new Error('expected a closure parameter');
 		const content = envelope.content();
-		const words: unknown = Reflect.get(envelope, '$words');
-		if (!(words instanceof Uint32Array)) throw new Error('expected record words');
-		Reflect.set(envelope, '$words', new Proxy(words, {
-			get(target, key) {
-				if (key === 'subarray') return () => { throw new Error('cached content decoded again'); };
-				const value: unknown = Reflect.get(target, key, target);
-				return typeof value === 'function' ? value.bind(target) : value;
-			}
-		}));
+		const decoded = vi.spyOn(Uint32Array.prototype, 'subarray');
 		try {
 			expect(envelope.content()).toBe(content);
+			expect(decoded).not.toHaveBeenCalled();
 		} finally {
-			Reflect.set(envelope, '$words', words);
+			decoded.mockRestore();
 		}
 	});
 	it('are two objects, each the same through every route', () => {
