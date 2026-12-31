@@ -34,6 +34,23 @@
 		"lbrace"
 	],
 	"blocked": [],
+	"commentKinds": [
+		"comment",
+		"line_continuation_newline",
+		"line_continuation_nul"
+	],
+	"commentTrials": [
+		{"seam":"format_specifier:members.1/content","reads":[]},
+		{"seam":"format_specifier:members.1","after":"format_specifier:members.0","reads":[]},
+		{"seam":"interpolation:members.5","after":"interpolation:members.4","reads":[]},
+		{"seam":"string:members.1/content","reads":["line_continuation_nul"]},
+		{"seam":"string:members.1","reads":["line_continuation_nul"]},
+		{"seam":"string:members.1","after":"string:members.0","reads":["line_continuation_nul"]},
+		{"seam":"string:members.2","reads":["line_continuation_nul"]},
+		{"seam":"string:members.2","after":"string:members.0","reads":["line_continuation_nul"]},
+		{"seam":"string:members.2","after":"string:members.1","reads":["line_continuation_nul"]},
+		{"seam":"string_content:content","reads":["line_continuation_nul"]}
+	],
 	"tight": [
 		{"seam":"format_specifier:members.1/content","previous":":","next":"2","witness":"corpus","reason":"the space lexes into the next token"},
 		{"seam":"format_specifier:members.1","previous":":","next":"2","witness":"corpus","reason":"the space lexes into the next token"},

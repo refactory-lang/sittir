@@ -17,6 +17,10 @@ describe('the seams the derivation proves tight', () => {
 		expect(record!.after).toBeUndefined();
 	});
 
+	it('csharp: a raw string is tight at its quotes too, whose token the parser names for the quote of the other strings', () => {
+		for (const [at, next] of [['1', '"""'], ['2', 'one'], ['3', '"""']]) expect(tightAt('csharp', `interpolated_string_expression_raw:members.${at}`)).toEqual([expect.objectContaining({ next })]);
+	});
+
 	it('python: an interpolation closes tight only after a format specifier', () => {
 		expect(tightAt('python', 'interpolation:members.5')).toEqual([expect.objectContaining({ next: '}', after: 'interpolation:members.4' })]);
 	});

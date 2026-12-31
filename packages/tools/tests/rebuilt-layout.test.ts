@@ -170,6 +170,7 @@ describe.each(['object', 'arena'] as const)('a parsed text block placed into a b
 describe('a C# directive inside an edited declaration', () => {
 	it.each([
 		['object', '#pragma warning disable CS0618'],
+		['arena', '#pragma warning disable CS0618'],
 		['object', '#if X'],
 		['arena', '#if X']
 	] as const)('stays first on its line (%s storage, %s)', async (nodeStorage, directive) => {

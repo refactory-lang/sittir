@@ -111,6 +111,20 @@
 		"plus"
 	],
 	"blocked": [],
+	"commentKinds": [
+		"block_comment",
+		"line_comment"
+	],
+	"commentTrials": [
+		{"seam":"_multiline_string_literal:members.1/members.0","reads":["block_comment"]},
+		{"seam":"_multiline_string_literal:members.1","reads":["block_comment"]},
+		{"seam":"_multiline_string_literal:members.2","reads":["block_comment"]},
+		{"seam":"_multiline_string_literal:members.3/content","reads":[]},
+		{"seam":"_multiline_string_literal:members.4","reads":[]},
+		{"seam":"_string_literal:members.1/content","reads":[]},
+		{"seam":"_string_literal:members.1","reads":[]},
+		{"seam":"_string_literal:members.2","reads":[]}
+	],
 	"tight": [
 		{"seam":"_multiline_string_literal:members.1/members.0","previous":"\"\"\"","next":"   ","witness":"corpus","reason":"the space lexes into the next token"},
 		{"seam":"_multiline_string_literal:members.1","previous":"\"\"\"","next":"   ","witness":"corpus","reason":"the space lexes into the next token"},

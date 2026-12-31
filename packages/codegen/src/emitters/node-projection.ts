@@ -483,11 +483,11 @@ export function presenceKeyword(
 	return { id: keyword.id, envelope: false };
 }
 
-function literalTokenOf(value: AssembledNonterminal['values'][number], ctx: ReadFactsCtx): number | undefined {
+function literalTokenOf(value: AssembledNonterminal['values'][number], ctx: Pick<ReadFactsCtx, 'kindEntries'>): number | undefined {
 	return 'value' in value ? ctx.kindEntries.find((entry) => entry.anon === true && entry.literalText === value.value)?.id : undefined;
 }
 
-function listedTokens(slot: AssembledNonterminal, ctx: ReadFactsCtx): number[] {
+export function listedTokens(slot: AssembledNonterminal, ctx: Pick<ReadFactsCtx, 'kindEntries'>): number[] {
 	const listed = slot.values.flatMap((value) => {
 		if (value.parseKindId === undefined || !presenceIsAliased(value, ctx)) return [];
 		const shown = ctx.kindEntries.find((entry) => entry.id === value.parseKindId);
@@ -498,7 +498,7 @@ function listedTokens(slot: AssembledNonterminal, ctx: ReadFactsCtx): number[] {
 	return [...new Set(listed)];
 }
 
-function presenceIsAliased(value: AssembledNonterminal['values'][number], ctx: ReadFactsCtx): boolean {
+function presenceIsAliased(value: AssembledNonterminal['values'][number], ctx: Pick<ReadFactsCtx, 'kindEntries'>): boolean {
 	if (isNodeRef(value)) return value.parseKind !== undefined && value.parseKind.name !== ctx.kindEntries.find((entry) => entry.id === value.storageKindId)?.kind;
 	const shown = ctx.kindEntries.find((entry) => entry.id === value.parseKindId);
 	return shown?.anon !== true || shown.literalText !== value.value;

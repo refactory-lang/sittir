@@ -62,6 +62,12 @@ fn loaded_from() -> Option<String> {
     image_path(std::ptr::addr_of!(LOADED).cast())
 }
 
+// A statically linked WASI reactor has a stamp but no mapped library path.
+#[cfg(all(target_os = "wasi", target_env = "p1"))]
+fn image_path(_address: *const core::ffi::c_void) -> Option<String> {
+    None
+}
+
 #[cfg(unix)]
 fn image_path(address: *const core::ffi::c_void) -> Option<String> {
     use core::ffi::{c_char, c_int, c_void};

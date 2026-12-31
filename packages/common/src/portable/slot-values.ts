@@ -1,5 +1,5 @@
+export { anchoredValues } from '@sittir/model/plan-holds';
 import { engineOf, isLive } from '../engine-scope.ts';
-import type { StepAnchor } from '@sittir/types';
 import { sourceTextOf } from '../node-data.ts';
 import { treeOf } from '../tree-token.ts';
 
@@ -60,12 +60,6 @@ export const delimitersOf = (item: unknown): readonly number[] => {
 	const stamped = hasKind(item) ? (item as { readonly delimiter?: unknown }).delimiter : undefined;
 	return typeof stamped === 'number' ? [stamped] : [];
 };
-
-export function anchoredValues<T>(items: readonly T[], anchor: StepAnchor | undefined): readonly T[];
-export function anchoredValues<T>(items: T, anchor: StepAnchor | undefined): T;
-export function anchoredValues(items: unknown, anchor: StepAnchor | undefined): unknown {
-	return !Array.isArray(items) || anchor === undefined ? items : anchor === 'first' ? items.slice(0, 1) : anchor === 'last' ? items.slice(-1) : anchor === 'rest' ? items.slice(1) : items.length === 1 ? items : [];
-}
 
 export const asList = (value: unknown): readonly unknown[] => (Array.isArray(value) ? value : value === undefined || value === null ? [] : [value]);
 
