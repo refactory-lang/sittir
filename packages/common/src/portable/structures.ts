@@ -173,7 +173,7 @@ export const docBlock = (text: string | undefined): string => {
 	return lines.length === 1 ? lines[0]! + ' ' : `\n${lines.map((line) => ` *${line}`).join('\n')}\n `;
 };
 
-export const spacedLine = <T>(text: T): T => (typeof text === 'string' && text.startsWith('/') ? ((' ' + text) as T) : text);
+export const spacedWhere = <T>(text: T, readsAsDoc: (text: string) => boolean): T => (typeof text === 'string' && readsAsDoc(text) ? ((' ' + text) as T) : text);
 
 export const unmarkedHtml = <T>(text: T): T => (typeof text === 'string' ? (text.replace(/^\s*(?:<!--|-->)/, '') as T) : text);
 

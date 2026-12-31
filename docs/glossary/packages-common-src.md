@@ -2521,9 +2521,9 @@ The content of a doc block that says what a line doc comment says, for a languag
 
 The text of an HTML comment without its `<!--` or `-->`: the path `comment.html` stands for both, so its text holds the mark, which a line comment doesn't take.
 
-### `packages/common/src/portable/structures.ts::spacedLine`
+### `packages/common/src/portable/structures.ts::spacedWhere`
 
-A line of text with a space before it where it starts with `/`, for a lowering into a line comment whose mark ends in `/`: `///` would read as a doc comment in Rust and C#. A line comment a structure gives is not changed.
+A plain comment's text with a space before it where the target's bindings would read it as a doc comment (`readsAsDoc`, which each generated build writes from its grammar's doc claims), as `/*! jquery */` in Rust. It applies to a comment a structure gives and to one a lowering writes.
 
 ### `packages/common/src/portable/structures.ts::firstWritten`
 

@@ -64027,13 +64027,25 @@
 	"commentTexts": {
 		"comment.line": {
 			"117": {
-				"lineEnd": true,
-				"open": "//"
+				"lineEnd": true
 			}
 		},
 		"comment.block.doc": {
 			"118": {
 				"mark": "*"
+			}
+		},
+		"comment.block": {
+			"118": {
+				"docStarts": [
+					{
+						"opens": "*",
+						"unless": [
+							"*/"
+						]
+					}
+				],
+				"close": "*/"
 			}
 		}
 	}

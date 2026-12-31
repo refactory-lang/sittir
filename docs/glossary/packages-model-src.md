@@ -3203,7 +3203,11 @@ The vocabulary path whose part a text seat's text reads as, stamped where the bi
 
 ### `packages/model/src/portable-table.ts::PortableCommentText`
 
-What a comment kind's content holds beside the comment's text, under one comment path: a doc path's `mark`, which a read strips and a build writes back, and `lineEnd` for a kind that ends at a line break, which a read strips, with `open`, what such a kind's comment starts with.
+What a comment kind's content holds beside the comment's text, under one comment path: a doc path's `mark`, which a read strips and a build writes back, `lineEnd` for a kind that ends at a line break, which a read strips, `docStarts`, where a plain comment's text would read as a doc comment of the same kind, and beside them `close`, the mark that ends the kind, which a doc rule reads with the text: `/***/` is no doc comment in Rust or C#, though its text `*` alone would start one.
+
+### `packages/model/src/portable-table.ts::DocOpening`
+
+One way a doc comment starts: with `opens`, and with none of `unless`. The openings of a kind are whole comments (`///`, not `////`); as `PortableCommentText.docStarts` they are what follows the kind's own mark (`/`, not `//`).
 
 ### `packages/model/src/plan-holds.ts::holds`
 

@@ -41135,8 +41135,7 @@
 	"commentTexts": {
 		"comment.line": {
 			"102": {
-				"lineEnd": true,
-				"open": "//"
+				"lineEnd": true
 			}
 		}
 	}

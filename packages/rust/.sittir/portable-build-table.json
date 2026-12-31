@@ -145828,7 +145828,19 @@
 	"commentTexts": {
 		"comment.line": {
 			"337": {
-				"lineEnd": true
+				"lineEnd": true,
+				"docStarts": [
+					{
+						"opens": "!",
+						"unless": []
+					},
+					{
+						"opens": "/",
+						"unless": [
+							"//"
+						]
+					}
+				]
 			}
 		},
 		"comment.line.doc": {
@@ -145839,6 +145851,17 @@
 		"comment.line.doc.inner": {
 			"337": {
 				"lineEnd": true
+			}
+		},
+		"comment.block": {
+			"340": {
+				"docStarts": [
+					{
+						"opens": "!",
+						"unless": []
+					}
+				],
+				"close": "*/"
 			}
 		},
 		"comment.text": {

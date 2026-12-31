@@ -234244,19 +234244,39 @@
 		"comment.line.doc": {
 			"167": {
 				"mark": "/",
-				"lineEnd": true,
-				"open": "//"
+				"lineEnd": true
 			}
 		},
 		"comment.line": {
 			"167": {
 				"lineEnd": true,
-				"open": "//"
+				"docStarts": [
+					{
+						"opens": "/",
+						"unless": [
+							"//"
+						]
+					}
+				]
 			}
 		},
 		"comment.block.doc": {
 			"168": {
 				"mark": "*"
+			}
+		},
+		"comment.block": {
+			"168": {
+				"docStarts": [
+					{
+						"opens": "*",
+						"unless": [
+							"**",
+							"*/"
+						]
+					}
+				],
+				"close": "*/"
 			}
 		}
 	}

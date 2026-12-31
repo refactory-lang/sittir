@@ -41,7 +41,7 @@ import {
 	refuseOtherPath,
 	refuseOtherValue,
 	refuseUnheld,
-	spacedLine,
+	spacedWhere,
 	spelledValueIs,
 	standsBeside,
 	statesOnly,
@@ -182975,6 +182975,10 @@ const literal_boolean = (input: PathInput<TypeScriptMap, 'literal.boolean'>) => 
 	throw noFormBuildsError('typescript', 'literal.boolean', input, []);
 };
 counted(literal_boolean, 1);
+const readsAsDoc_comment_block = (text: string) => {
+	const whole = text + '*/';
+	return whole.startsWith('*') && !whole.startsWith('*/');
+};
 const structureKinds = [
 	1, 7, 39, 58, 59, 60, 61, 62, 63, 72, 107, 108, 109, 114, 115, 117, 126, 127, 128, 134, 135, 136, 137, 138, 139, 140,
 	141, 142, 143, 144, 145, 171, 192, 194, 196, 199, 200, 201, 203, 205, 206, 209, 210, 211, 213, 215, 216, 217, 218,
@@ -182999,10 +183003,12 @@ const commentNodes = joiningRuns(
 				return [comment_line(comment)];
 			case 'comment.block':
 				return firstWritten(
-					() => [comment_block(comment)],
+					() => [
+						comment_block({ $path: 'comment.block', $value: spacedWhere(comment.$value, readsAsDoc_comment_block) })
+					],
 					() =>
 						blockLines(comment.$value).map((line: string) => {
-							return comment_line({ $path: 'comment.line', $value: spacedLine(line) });
+							return comment_line({ $path: 'comment.line', $value: line });
 						})
 				);
 			case 'comment.line.doc':
@@ -183010,7 +183016,7 @@ const commentNodes = joiningRuns(
 					() => [comment_block_doc({ $path: 'comment.block.doc', $value: docBlock(comment.$value) })],
 					() =>
 						commentLines(comment.$value).map((line: string) => {
-							return comment_line({ $path: 'comment.line', $value: spacedLine(line) });
+							return comment_line({ $path: 'comment.line', $value: line });
 						})
 				);
 			case 'comment.block.doc':
@@ -183018,7 +183024,7 @@ const commentNodes = joiningRuns(
 					() => [comment_block_doc(comment)],
 					() =>
 						blockLines(comment.$value).map((line: string) => {
-							return comment_line({ $path: 'comment.line', $value: spacedLine(line) });
+							return comment_line({ $path: 'comment.line', $value: line });
 						})
 				);
 			case 'comment.line.doc.inner':
@@ -183026,7 +183032,7 @@ const commentNodes = joiningRuns(
 					() => [comment_block_doc({ $path: 'comment.block.doc', $value: docBlock(comment.$value) })],
 					() =>
 						commentLines(comment.$value).map((line: string) => {
-							return comment_line({ $path: 'comment.line', $value: spacedLine(line) });
+							return comment_line({ $path: 'comment.line', $value: line });
 						})
 				);
 			case 'comment.block.doc.inner':
@@ -183034,13 +183040,13 @@ const commentNodes = joiningRuns(
 					() => [comment_block_doc({ $path: 'comment.block.doc', $value: comment.$value })],
 					() =>
 						blockLines(comment.$value).map((line: string) => {
-							return comment_line({ $path: 'comment.line', $value: spacedLine(line) });
+							return comment_line({ $path: 'comment.line', $value: line });
 						})
 				);
 			case 'comment.html':
 				return firstWritten(
 					() => [comment_html(comment)],
-					() => [comment_line({ $path: 'comment.line', $value: spacedLine(unmarkedHtml(comment.$value)) })]
+					() => [comment_line({ $path: 'comment.line', $value: unmarkedHtml(comment.$value) })]
 				);
 			default:
 				return unbuilt('$trivia', comment);

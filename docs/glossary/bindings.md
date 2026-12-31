@@ -2,6 +2,14 @@
 
 The bindings facts and the derivation over them. The facts are what a grammar's `bindings.scm` states, as the pinned `@sittir/scm` reads them (`read.ts`). The derivation turns them, with the grammar's slot model, into the vocabulary's kinds, members, refinements and routes.
 
+### `packages/codegen/src/bindings/doc-openings.ts::docOpeningsOf`
+
+How the doc comments of a grammar open, read off the `comment.…doc` claims of its bindings, for the kinds `ofKind` takes. A claim with a `#match?` pattern states its opening in the pattern: plain text after `^`, then optionally the characters that must not follow (`[^x]`, or `([^x]|$)`). A claim that names a kind inside the comment (`(line_comment (line_comment_doc_outer))`) opens with the comment's own fixed start and then that kind's, and is no doc comment where another kind of the same slot opens with more of it: `////` beside `///`. A claim that gives no fixed text either way fails the generation. The answer is used to write each language's test as code; nothing reads it at run time.
+
+### `packages/codegen/src/bindings/doc-openings.ts::plainDocStartsOf`
+
+Where the text of a plain comment of a kind would read as a doc comment: the kind's doc openings (`docOpeningsOf`) less the kind's own fixed mark. A language without doc comments of the kind has none. An opening whose last character repeats the one before it, and that refuses nothing after it, is left out: the grammar may read a further repeat as plain in its scanner alone, as Rust does with `/***`, and then a space would change a plain comment's text. Rust's `/**` is the one opening this leaves out, until the grammar states what may follow it.
+
 ### `packages/codegen/src/bindings/facts.ts::BindingFacts`
 
 What a bindings file says, before the slot model is consulted: the claims (`ClaimFact`, with the kinds enclosing a claim made below the top), the member captures (`SlotFact`: a `rename` of the slot its selector finds, the `presence` of a token, the presence of a `kind` in the slot another member names (a flag), or a `nested` member with the kinds it routes through and the selector of its slot), the containers (`ContainerFact`: the element's selector, every other capture, the selectors of the slots it drops on purpose with the pattern's reason, and the line and text of its pattern), the templates (`TemplateFact`) and the unclaimed kinds (`UnclaimedFact`, each with its reason). `flagsByPath`, stamped by `vocabulary.ts::resolveFlags`, maps each claimed vocabulary path to the names of its flag members, so the routes tell a flag without the vocabulary. Facts come in file order and, within a pattern, in pre-order, which the derivation's first-claim and rename rules rely on. A presence member keeps its token's text (`"async" @isAsync` has the name `isAsync` and the token `async`); codegen resolves the text to a kind id through the stamped public symbol, never by a text lookup of its own.

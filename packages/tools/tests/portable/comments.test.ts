@@ -431,8 +431,8 @@ describe("a doc comment's text stands between its marks", () => {
 		['go', 'comment.block', ' x /* y */\n z ', '// x /* y */\n// z'],
 		['typescript', 'comment.line.doc', ' see /*/x', '// see /*/x'],
 		['typescript', 'comment.html', ' n', '// n'],
-		['go', 'comment.line.doc', '/x', '// /x'],
-		['typescript', 'comment.block', '/ /* y */', '// / /* y */'],
+		['go', 'comment.line.doc', '/x', '///x'],
+		['typescript', 'comment.block', '/ /* y */', '/// /* y */'],
 		['python', 'comment.line.doc', '/x', '#/x']
 	])('writes in %s a %s of %j with the form that can hold it', async (grammar, path, value, written) => {
 		const engine = await engineOf(grammar);
@@ -468,12 +468,34 @@ describe("a doc comment's text stands between its marks", () => {
 		expect(await written(grammar, doc(' a'), doc(' b'), doc(' see */x'), doc(' c'), doc(' d'))).toBe('/**\n * a\n * b\n */\n// see */x\n/**\n * c\n * d\n */');
 	});
 
-	it.fails.each([
-		['rust', { $path: 'comment.html', $value: '<!--! n' }, '// ! n'],
-		['rust', { $path: 'comment.line', $value: '! n' }, '// ! n'],
-		['typescript', { $path: 'comment.block', $value: '* n ' }, '/* * n */']
-	])('keeps a plain comment plain in %s, for %j', async (grammar, comment, text) => {
-		expect(await written(grammar, comment)).toContain(text);
+	it.each([
+		['typescript', 'comment.block', '* x ', '/* * x */'],
+		['java', 'comment.block', '* x ', '/* * x */'],
+		['csharp', 'comment.block', '* x ', '/* * x */'],
+		['rust', 'comment.block', '! jquery ', '/* ! jquery */'],
+		['rust', 'comment.line', '/x', '// /x'],
+		['csharp', 'comment.line', '/x', '// /x'],
+		['rust', 'comment.line', '!x', '// !x'],
+		['rust', 'comment.html', '<!--! n', '// ! n']
+	])('puts a space in front of a plain comment %s would read as a doc comment: a %s of %j', async (grammar, path, value, text) => {
+		expect(await written(grammar, { $path: path, $value: value })).toBe(text);
+	});
+
+	it.fails('puts a space in front of a plain block comment rust would read as a doc comment: the grammar does not yet say that `/***` is plain, so no `/**` is spaced', async () => {
+		expect(await written('rust', { $path: 'comment.block', $value: '* x ' })).toBe('/* * x */');
+	});
+
+	it.each([
+		['rust', 'comment.line', '//x', '////x'],
+		['typescript', 'comment.line', '!x', '//!x'],
+		['typescript', 'comment.line', '/x', '///x'],
+		['go', 'comment.line', '/x', '///x'],
+		['java', 'comment.block', '! x ', '/*! x */'],
+		['rust', 'comment.block', '** x ', '/*** x */'],
+		['rust', 'comment.block', '*', '/***/'],
+		['csharp', 'comment.block', '*', '/***/']
+	])('leaves a plain comment %s reads as one as it is: a %s of %j', async (grammar, path, value, text) => {
+		expect(await written(grammar, { $path: path, $value: value })).toBe(text);
 	});
 
 	it.each(['typescript', 'rust'])('takes a doc comment with no $value in %s as one with no text', async (grammar) => {

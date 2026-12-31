@@ -246,10 +246,16 @@ export function foldedKindsOf(folds: PortableBuildTable['folds'] = {}): FoldedKi
 	};
 }
 
+export interface DocOpening {
+	readonly opens: string;
+	readonly unless: readonly string[];
+}
+
 export interface PortableCommentText {
 	readonly mark?: string;
 	readonly lineEnd?: true;
-	readonly open?: string;
+	readonly docStarts?: readonly DocOpening[];
+	readonly close?: string;
 }
 
 export interface PortableBuildTable {

@@ -3,13 +3,14 @@ import { patternRefusal } from '@sittir/common/engine';
 import type { PortableCondition } from '@sittir/model/portable-read-table';
 import type { PortableFact, PortableStep, QueryPlan, QuerySubject, SlotSubject } from '@sittir/types/query-plan';
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
-import { WILDCARD, type CaptureSite, type PredicateFact, type SlotModel } from '../../../bindings/facts.ts';
+import { WILDCARD, type CaptureSite, type ClaimFact, type PredicateFact, type SlotModel } from '../../../bindings/facts.ts';
+import { plainDocStartsOf } from '../../../bindings/doc-openings.ts';
 import { Delimiter } from '@sittir/model/delimiter';
 import { aliasContentSlot, guardedOf, heldSteps, heldStepsDown, listItems, slotAnchor, testedFactsOf, type ChildTest, type HeldStep, type ReadEntry } from '../../../bindings/routes.ts';
 import { camel } from '../../../bindings/names.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
 import type { AssembledNode } from '../../../compiler/model/node-map.ts';
-import { storageNodeOf } from '../../../compiler/model/node-map.ts';
+import { storageNodeOf, AbstractAssembledCompound } from '../../../compiler/model/node-map.ts';
 import { nodeSlotNumbers } from '../../render-module.ts';
 
 import { interiorTextForm } from '../../interior.ts';
@@ -250,7 +251,8 @@ export function ownTextClaimsOf(
 export function commentTextsOf(
 	readEntries: ReadonlyMap<string, readonly ReadEntry[]>,
 	readTest: (entry: ReadEntry) => readonly PortableCondition[],
-	nodeMap: NodeMap
+	nodeMap: NodeMap,
+	claims: readonly ClaimFact[]
 ): Readonly<Record<string, Readonly<Record<number, PortableCommentText>>>> {
 	const texts: Record<string, Record<number, PortableCommentText>> = {};
 	for (const [kind, entries] of readEntries) {
@@ -260,11 +262,19 @@ export function commentTextsOf(
 			if (path !== 'comment' && !path.startsWith('comment.')) continue;
 			const lineEnd = lineTerminated(nodeMap, kind) === true;
 			const mark = path.split('.').includes('doc') ? docMarkOf(kind, path, entries.filter((entry) => entry.vocab === path).flatMap(readTest), nodeMap) : undefined;
-			const open = lineEnd ? openOf(node) : undefined;
-			if (lineEnd || mark !== undefined) (texts[path] ??= {})[node.kindId] = { ...(mark !== undefined && { mark }), ...(lineEnd && { lineEnd }), ...(open !== undefined && { open }) };
+			const docStarts = path === 'comment.line' || path === 'comment.block' ? plainDocStartsOf(claims, nodeMap, kind) : [];
+			const close = docStarts.length > 0 ? closeOf(kind, node) : '';
+			if (lineEnd || mark !== undefined || docStarts.length > 0) (texts[path] ??= {})[node.kindId] = { ...(mark !== undefined && { mark }), ...(lineEnd && { lineEnd }), ...(docStarts.length > 0 && { docStarts }), ...(close !== '' && { close }) };
 		}
 	}
 	return texts;
+}
+
+function closeOf(kind: string, node: AssembledNode): string {
+	const storage = storageNodeOf(node);
+	const [close = '', ...others] = storage instanceof AbstractAssembledCompound ? (storage.fullForm?.close.texts ?? []) : [];
+	if (others.length > 0) throw emitShapeFailure({ code: 'trivia-doc-comment-untestable', message: `trivia: ${kind} closes with more than one mark, so a plain comment of it cannot be told from a doc comment` });
+	return close;
 }
 
 function openOf(node: AssembledNode): string | undefined {

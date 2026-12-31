@@ -104771,10 +104771,22 @@
 				"mark": "*"
 			}
 		},
+		"comment.block": {
+			"133": {
+				"docStarts": [
+					{
+						"opens": "*",
+						"unless": [
+							"*/"
+						]
+					}
+				],
+				"close": "*/"
+			}
+		},
 		"comment.line": {
 			"132": {
-				"lineEnd": true,
-				"open": "//"
+				"lineEnd": true
 			}
 		},
 		"comment.html": {

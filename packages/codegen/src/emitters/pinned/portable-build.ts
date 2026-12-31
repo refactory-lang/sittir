@@ -84,7 +84,7 @@ const COMMENT_FORMS: Readonly<Record<string, readonly string[]>> = {
 	'comment.html': ['comment.html', 'comment.line']
 };
 
-const VALUE_HELPERS = ['admittedStructure', 'admittedWord', 'atLeast', 'blockLines', 'commentLines', 'commentedAround', 'commentedBuild', 'counted', 'decimalSpelling', 'docBlock', 'firstWritten', 'holdsNone', 'joiningRuns', 'literalValueIs', 'marked', 'noFormBuildsError', 'partIs', 'refuseOtherPath', 'refuseOtherValue', 'refuseUnheld', 'respelled', 'spelledFrom', 'spacedLine', 'spelledValueIs', 'standsBeside', 'statedTextOf', 'statesOnly', 'textIsOneOf', 'textMatches', 'unbuilt', 'unmarkedHtml', 'unrouted', 'unset'];
+const VALUE_HELPERS = ['admittedStructure', 'admittedWord', 'atLeast', 'blockLines', 'commentLines', 'commentedAround', 'commentedBuild', 'counted', 'decimalSpelling', 'docBlock', 'firstWritten', 'holdsNone', 'joiningRuns', 'literalValueIs', 'marked', 'noFormBuildsError', 'partIs', 'refuseOtherPath', 'refuseOtherValue', 'refuseUnheld', 'respelled', 'spelledFrom', 'spacedWhere', 'spelledValueIs', 'standsBeside', 'statedTextOf', 'statesOnly', 'textIsOneOf', 'textMatches', 'unbuilt', 'unmarkedHtml', 'unrouted', 'unset'];
 
 export function emitPortableModule(builders: B, input: PortableEmitInput<PortableBuildTable>, pin: string, kinds: PinnedKinds): { readonly program: Built<B['program']>; readonly diagnostics: readonly PortableEmitDiagnostic[] } {
 	const t = pinnedGapsOf(builders, pin);
@@ -2450,24 +2450,37 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			const comment = id('comment');
 			const unnamed = Object.entries(COMMENT_FORMS).flatMap(([form, chain]) => [form, ...chain]).find((path) => !input.vocabularyPaths.includes(path));
 			if (unnamed !== undefined) throw new Error(`portable build: the comment forms name ${unnamed}, which is no path of the vocabulary`);
-			const slashed = Object.values(table.commentTexts?.['comment.line'] ?? {}).some((text) => text.open?.endsWith('/') === true);
+			const readsAsDoc = new Map<string, string>();
+			for (const path of ['comment.line', 'comment.block']) {
+				const read = Object.values(table.commentTexts?.[path] ?? {}).filter((text) => text.docStarts !== undefined);
+				const starts = new Map(read.flatMap((text) => text.docStarts!).map((start) => [JSON.stringify(start), start]));
+				if (starts.size === 0) continue;
+				const [close = '', ...others] = [...new Set(read.map((text) => text.close ?? ''))];
+				if (others.length > 0) throw new Error(`portable build: the kinds of ${path} close with different marks, so no one test reads them`);
+				const whole = id(close === '' ? 'text' : 'whole');
+				const startsWith = (prefix: string): Expression => call(dot(whole, 'startsWith'), str(prefix));
+				const tests = [...starts.values()].map(({ opens, unless }) => unless.reduce<Expression>((test, prefix) => binary(test, '&&', not(startsWith(prefix))), startsWith(opens)));
+				readsAsDoc.set(path, `readsAsDoc_${identifierOf(path)}`);
+				const answer = ret(tests.reduce((either, test) => binary(either, '||', test)));
+				commentNodes.push(constant(readsAsDoc.get(path)!, arrow('text', stringType, close === '' ? block(answer) : block(constant('whole', binary(id('text'), '+', str(close))), answer))));
+			}
+			const plainly = (path: string, value: Expression): Expression => (readsAsDoc.has(path) ? call(id(uses('spacedWhere')), value, id(readsAsDoc.get(path)!)) : value);
 			const joined: string[] = [];
 			const builtAt = (target: string, value: Expression) => call(id(uses(identifierOf(target))), obj([['$path', str(target)], ['$value', value]]));
 			const cases = Object.entries(COMMENT_FORMS).flatMap(([form, chain]) => {
 				const targets = chain.filter((path) => roots.includes(identifierOf(path)));
 				if (form.startsWith('comment.line.doc') && targets[0] === 'comment.block.doc') joined.push(form);
 				const nodesAs = (target: string): Expression => {
-					if (target === form) return t.array(call(id(uses(identifierOf(target))), comment));
+					if (target === form) return t.array(readsAsDoc.has(form) ? builtAt(target, plainly(form, dot(comment, '$value'))) : call(id(uses(identifierOf(target))), comment));
 					const built = (value: Expression) => builtAt(target, value);
 					const value = dot(comment, '$value');
 					if (target === 'comment.block.doc' && form.startsWith('comment.line')) return t.array(built(call(id(uses('docBlock')), value)));
 					if (target !== 'comment.line') return t.array(built(value));
 					if (form === 'comment.html') {
-						const unmarked = call(id(uses('unmarkedHtml')), value);
-						return t.array(built(slashed ? call(id(uses('spacedLine')), unmarked) : unmarked));
+						return t.array(built(plainly(target, call(id(uses('unmarkedHtml')), value))));
 					}
 					const lines = call(id(uses(form.startsWith('comment.block') ? 'blockLines' : 'commentLines')), value);
-					return call(dot(lines, 'map'), arrow('line', stringType, block(ret(built(slashed ? call(id(uses('spacedLine')), id('line')) : id('line'))))));
+					return call(dot(lines, 'map'), arrow('line', stringType, block(ret(built(plainly(target, id('line')))))));
 				};
 				if (targets.length === 0) return [];
 				const nodes = targets.length === 1 ? nodesAs(targets[0]!) : call(id(uses('firstWritten')), ...targets.map((target) => untyped([], nodesAs(target))));

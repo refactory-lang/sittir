@@ -21,7 +21,6 @@ import {
 	refuseOtherPath,
 	refuseOtherValue,
 	refuseUnheld,
-	spacedLine,
 	spelledValueIs,
 	statesOnly,
 	textMatches,
@@ -86673,27 +86672,27 @@ const commentNodes = (comment: any) => {
 				() => [comment_block(comment)],
 				() =>
 					blockLines(comment.$value).map((line: string) => {
-						return comment_line({ $path: 'comment.line', $value: spacedLine(line) });
+						return comment_line({ $path: 'comment.line', $value: line });
 					})
 			);
 		case 'comment.line.doc':
 			return commentLines(comment.$value).map((line: string) => {
-				return comment_line({ $path: 'comment.line', $value: spacedLine(line) });
+				return comment_line({ $path: 'comment.line', $value: line });
 			});
 		case 'comment.block.doc':
 			return blockLines(comment.$value).map((line: string) => {
-				return comment_line({ $path: 'comment.line', $value: spacedLine(line) });
+				return comment_line({ $path: 'comment.line', $value: line });
 			});
 		case 'comment.line.doc.inner':
 			return commentLines(comment.$value).map((line: string) => {
-				return comment_line({ $path: 'comment.line', $value: spacedLine(line) });
+				return comment_line({ $path: 'comment.line', $value: line });
 			});
 		case 'comment.block.doc.inner':
 			return blockLines(comment.$value).map((line: string) => {
-				return comment_line({ $path: 'comment.line', $value: spacedLine(line) });
+				return comment_line({ $path: 'comment.line', $value: line });
 			});
 		case 'comment.html':
-			return [comment_line({ $path: 'comment.line', $value: spacedLine(unmarkedHtml(comment.$value)) })];
+			return [comment_line({ $path: 'comment.line', $value: unmarkedHtml(comment.$value) })];
 		default:
 			return unbuilt('$trivia', comment);
 	}

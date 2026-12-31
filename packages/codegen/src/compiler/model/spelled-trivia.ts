@@ -111,7 +111,7 @@ export function siblingLeads(nodeMap: NodeMap, node: AssembledNode): TriviaSibli
 	});
 }
 
-function leadSources(nodeMap: NodeMap, kind: string, seen: ReadonlySet<string>): LeadAlternative[] {
+export function leadSources(nodeMap: NodeMap, kind: string, seen: ReadonlySet<string>): LeadAlternative[] {
 	const node = nodeMap.nodes.get(kind);
 	if (node === undefined || seen.has(kind)) throw emitShapeFailure({ code: 'trivia-start-unreadable', message: `trivia: cannot read how '${kind}' starts` });
 	const within = new Set([...seen, kind]);

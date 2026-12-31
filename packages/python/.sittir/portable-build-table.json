@@ -53823,8 +53823,7 @@
 	"commentTexts": {
 		"comment.line": {
 			"73": {
-				"lineEnd": true,
-				"open": "#"
+				"lineEnd": true
 			}
 		}
 	}
