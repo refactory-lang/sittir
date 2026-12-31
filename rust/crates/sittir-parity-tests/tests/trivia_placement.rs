@@ -34,10 +34,11 @@ fn differences<G: EngineGrammar>(grammar: G, options: sittir_core::options::Reso
     let tree = parsed.tree();
     let kinds = grammar.surface_kinds();
     let mut nodes = parsed.nodes();
+    let separates = |list: &sittir_core::nodes::Kid, child: &sittir_core::nodes::Kid| grammar.separates(list, child);
     let routes = |nodes: &mut dyn sittir_core::nodes::Nodes<'_>, at: &sittir_core::nodes::Kid| grammar.slot_routes(nodes, at);
     let count = sittir_core::read::descendant_count(&tree.root_node());
     let whole = Placement::new(kinds);
-    whole.place_all(Source { nodes: &mut nodes, routes: &routes });
+    whole.place_all(Source { nodes: &mut nodes, routes: &routes, separates: &separates });
     let (placed, twice) = published(&whole);
     let mut found = Vec::new();
     if !twice.is_empty() {
@@ -47,13 +48,13 @@ fn differences<G: EngineGrammar>(grammar: G, options: sittir_core::options::Reso
         let alone = Placement::new(kinds);
         for &index in &indices {
             for side in SIDES {
-                let got = entries(alone.cover(Source { nodes: &mut nodes, routes: &routes }, index, side), index, side);
-                let want = entries(whole.cover(Source { nodes: &mut nodes, routes: &routes }, index, side), index, side);
+                let got = entries(alone.cover(Source { nodes: &mut nodes, routes: &routes, separates: &separates }, index, side), index, side);
+                let want = entries(whole.cover(Source { nodes: &mut nodes, routes: &routes, separates: &separates }, index, side), index, side);
                 if got != want {
                     found.push(format!("side {index} {side:?} read alone {order}: {got:?}, placed with every owner: {want:?}"));
                 }
                 if side != TriviaSide::Inner {
-                    let (got, want) = (alone.edge_item(Source { nodes: &mut nodes, routes: &routes }, index, side), whole.edge_item(Source { nodes: &mut nodes, routes: &routes }, index, side));
+                    let (got, want) = (alone.edge_item(Source { nodes: &mut nodes, routes: &routes, separates: &separates }, index, side), whole.edge_item(Source { nodes: &mut nodes, routes: &routes, separates: &separates }, index, side));
                     if got != want {
                         found.push(format!("edge item {index} {side:?} read alone {order}: {got:?}, placed with every owner: {want:?}"));
                     }
@@ -116,11 +117,12 @@ fn routings<G: EngineGrammar>(grammar: G, options: sittir_core::options::Resolve
     let parsed = parsed(grammar, options, source);
     let mut nodes = parsed.nodes();
     let calls = std::cell::Cell::new(0);
+    let separates = |list: &sittir_core::nodes::Kid, child: &sittir_core::nodes::Kid| grammar.separates(list, child);
     let routes = |nodes: &mut dyn sittir_core::nodes::Nodes<'_>, at: &sittir_core::nodes::Kid| {
         calls.set(calls.get() + 1);
         grammar.slot_routes(nodes, at)
     };
-    Placement::new(grammar.surface_kinds()).place_all(Source { nodes: &mut nodes, routes: &routes });
+    Placement::new(grammar.surface_kinds()).place_all(Source { nodes: &mut nodes, routes: &routes, separates: &separates });
     calls.get()
 }
 
@@ -143,10 +145,11 @@ fn edge_rule<G: EngineGrammar>(grammar: G, options: sittir_core::options::Resolv
     let parsed = parsed(grammar, options, source);
     let kinds = grammar.surface_kinds();
     let mut nodes = parsed.nodes();
+    let separates = |list: &sittir_core::nodes::Kid, child: &sittir_core::nodes::Kid| grammar.separates(list, child);
     let routes = |nodes: &mut dyn sittir_core::nodes::Nodes<'_>, at: &sittir_core::nodes::Kid| grammar.slot_routes(nodes, at);
     let count = sittir_core::read::descendant_count(&parsed.tree().root_node());
     let whole = Placement::new(kinds);
-    whole.place_all(Source { nodes: &mut nodes, routes: &routes });
+    whole.place_all(Source { nodes: &mut nodes, routes: &routes, separates: &separates });
     let (mut edges, mut found) = (0, Vec::new());
     for index in (0..count).map(NodeIndex::new) {
         let mut reached = true;
@@ -159,9 +162,9 @@ fn edge_rule<G: EngineGrammar>(grammar: G, options: sittir_core::options::Resolv
             continue;
         }
         for side in [TriviaSide::Leading, TriviaSide::Trailing] {
-            let published = whole.edge_item(Source { nodes: &mut nodes, routes: &routes }, index, side);
+            let published = whole.edge_item(Source { nodes: &mut nodes, routes: &routes, separates: &separates }, index, side);
             let list = nodes.kid(index);
-            let rule = sittir_core::trivia_table::edge_item(&mut nodes, &list, kinds, side).map(|item| item.index);
+            let rule = sittir_core::trivia_table::edge_item(&mut nodes, &list, kinds, side, &separates).map(|item| item.index);
             edges += usize::from(published.is_some());
             if rule != published {
                 found.push(format!("edge item {index} {side:?}: the rule gives {rule:?}, the placement publishes {published:?}"));

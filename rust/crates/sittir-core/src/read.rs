@@ -1167,6 +1167,15 @@ pub enum Router {
     Envelope { unit: UnitId, inner: fn(KindId, KindId) -> Option<Router> },
 }
 
+impl Router {
+    /// Whether the read takes `child` for a separator of a list, which it
+    /// stores nowhere.
+    #[must_use]
+    pub fn separates(&self, child: &Kid) -> bool {
+        matches!(self, Self::Children(route, ..) if matches!(route(child), Ok(Route::Separator { .. })))
+    }
+}
+
 /// What a kind's read knows of its slots, each by its number: its wire key,
 /// whether its field is a list (`RecordCell::LIST`), whether that is an
 /// elided one (`ReadSlot::ELIDED`), and whether it is a presence slot and how
