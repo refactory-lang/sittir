@@ -43,3 +43,17 @@ export function coerceToComment(input: T.Comment.Loose): ReturnType<typeof F.bui
 		)
 	);
 }
+
+export function resolveCommentSlot(kind: number, slot: string, value: unknown): unknown {
+	let where: string;
+	switch (kind) {
+		case TSKindId.Comment:
+			where = 'Comment.' + slot;
+			switch (slot) {
+				case 'content':
+					return _resolve0(value, where);
+			}
+			break;
+	}
+	return value;
+}

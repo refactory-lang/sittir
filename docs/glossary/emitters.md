@@ -8802,7 +8802,7 @@ What `FromEmitter` hands over before the word lists have names: the module's dec
 
 ### `packages/codegen/src/emitters/from.ts::CoerceEmitDraft::comments`
 
-A second module, `factories/comments.ts`, holding the coercers a comment string is built by: `ir.comment`'s, each spelled form that has no strict builder of its own, and every coercer those name. Every engine needs them at its start, to take a comment given as text, and none of the other loose builders: the engine's hooks import them from here, and `factories/coerce.ts` imports and re-exports them, so each is declared once. A slot function or helper both modules need is written in both, private to each. Absent where the grammar has no comment coercer.
+A second module, `factories/comments.ts`, holding the coercers a comment string is built by: `ir.comment`'s, each spelled form that has no strict builder of its own, and every coercer those name. Every engine needs them at its start, to take a comment given as text, and none of the other loose builders: the engine's hooks import them from here, and `factories/coerce.ts` imports and re-exports them, so each is declared once. A draft's slots of a comment kind are resolved there too, by `resolveCommentSlot`, which `resolveSlot` hands every kind it has no case for, so no module builds a slot function its own builders don't call. A slot function or helper both modules need is written in both, private to each. Absent where the grammar has no comment coercer.
 
 ### `packages/codegen/src/emitters/shared.ts::slotStoredIds`
 

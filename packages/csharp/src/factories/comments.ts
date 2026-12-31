@@ -44,3 +44,17 @@ export function coerceToCommentArm1(input: T.CommentArm1.Loose): ReturnType<type
 		)
 	);
 }
+
+export function resolveCommentSlot(kind: number, slot: string, value: unknown): unknown {
+	let where: string;
+	switch (kind) {
+		case TSKindId.CommentArm1:
+			where = 'CommentArm1.' + slot;
+			switch (slot) {
+				case 'content':
+					return _resolve0(value, where);
+			}
+			break;
+	}
+	return value;
+}

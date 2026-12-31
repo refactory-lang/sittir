@@ -36,6 +36,7 @@ import {
 } from '@sittir/common/utils';
 import { coerceToComment } from './comments.js';
 export { coerceToComment } from './comments.js';
+import { resolveCommentSlot } from './comments.js';
 import { refusedWords0 } from '../refused-words.js';
 function _refuse(v: unknown, where: string, takes: string): never {
 	throw new Error(`${where}: takes ${takes}, not ${typeof v === 'string' ? JSON.stringify(v) : describeValue(v)}`);
@@ -3954,17 +3955,6 @@ function _resolve39(v: unknown, where: string): any {
 	return _refuse(v, where, 'format_specifier_text, format_expression');
 }
 
-function _resolve40(v: unknown, where: string): Admit<NonNullable<T.Comment['_content']>>;
-function _resolve40(v: unknown, where: string): any {
-	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return v;
-	switch (typeof v) {
-		case 'string':
-			return v;
-	}
-	return _refuse(v, where, 'text');
-}
-
 function _resolve_simple_statement(
 	v: unknown,
 	where: string
@@ -4068,8 +4058,8 @@ function _resolve_with_item(v: unknown, where: string): any {
 	return _refuse(v, where, 'with_item');
 }
 
-function _resolve41(v: unknown, where: string): Admit<NonNullable<T.ArgumentListElements['_item']>[number]>;
-function _resolve41(v: unknown, where: string): any {
+function _resolve40(v: unknown, where: string): Admit<NonNullable<T.ArgumentListElements['_item']>[number]>;
+function _resolve40(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
@@ -4124,8 +4114,8 @@ function _resolve41(v: unknown, where: string): any {
 	return _refuse(v, where, 'expression, list_splat, dictionary_splat, parenthesized_list_splat, keyword_argument');
 }
 
-function _resolve42(v: unknown, where: string): Admit<NonNullable<T.ListPatternCasePatterns['_item']>[number]>;
-function _resolve42(v: unknown, where: string): any {
+function _resolve41(v: unknown, where: string): Admit<NonNullable<T.ListPatternCasePatterns['_item']>[number]>;
+function _resolve41(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place47(v);
 	switch (typeof v) {
@@ -4178,8 +4168,8 @@ function _resolve42(v: unknown, where: string): any {
 	return _refuse(v, where, 'case_pattern, spread_pattern');
 }
 
-function _resolve43(v: unknown, where: string): Admit<NonNullable<T.DictPatternElements['_item']>[number]>;
-function _resolve43(v: unknown, where: string): any {
+function _resolve42(v: unknown, where: string): Admit<NonNullable<T.DictPatternElements['_item']>[number]>;
+function _resolve42(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
@@ -4194,8 +4184,8 @@ function _resolve43(v: unknown, where: string): any {
 	return _refuse(v, where, 'key_value_pattern, map_spread_pattern');
 }
 
-function _resolve44(v: unknown, where: string): Admit<NonNullable<T.Subscripts['_elements']>[number]>;
-function _resolve44(v: unknown, where: string): any {
+function _resolve43(v: unknown, where: string): Admit<NonNullable<T.Subscripts['_elements']>[number]>;
+function _resolve43(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
@@ -4400,8 +4390,8 @@ function _resolve_print_arguments(v: unknown, where: string): any {
 	return _refuse(v, where, 'print_arguments');
 }
 
-function _resolve45(v: unknown, where: string): Admit<NonNullable<T.ComprehensionClauses['_content']>[number]>;
-function _resolve45(v: unknown, where: string): any {
+function _resolve44(v: unknown, where: string): Admit<NonNullable<T.ComprehensionClauses['_content']>[number]>;
+function _resolve44(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
@@ -4414,6 +4404,17 @@ function _resolve45(v: unknown, where: string): any {
 			break;
 	}
 	return _refuse(v, where, 'for_in_clause, if_clause');
+}
+
+function _resolve45(v: unknown, where: string): Admit<NonNullable<T.IntegerHexLong['_content']>>;
+function _resolve45(v: unknown, where: string): any {
+	if (v === undefined || v === null) return v;
+	if (isNodeValue(v)) return v;
+	switch (typeof v) {
+		case 'string':
+			return v;
+	}
+	return _refuse(v, where, 'text');
 }
 
 function _resolve46(v: unknown, where: string): Admit<NonNullable<T.ExceptClauseException['_content']>>;
@@ -10066,7 +10067,7 @@ export function coerceToArgumentListElements(
 	const _elems = restItems(_rest);
 	return F.buildArgumentListElements(
 		options,
-		...(_each(_elems, _resolve41, 'ArgumentListElements.items', _takesList5) as Admit<
+		...(_each(_elems, _resolve40, 'ArgumentListElements.items', _takesList5) as Admit<
 			NonNullable<T.ArgumentListElements['_item']>
 		>)
 	);
@@ -10111,7 +10112,7 @@ export function coerceToListPatternCasePatterns(
 	const _elems = restItems(_rest);
 	return F.buildListPatternCasePatterns(
 		options,
-		...(_each(_elems, _resolve42, 'ListPatternCasePatterns.items', _takesList13) as Admit<
+		...(_each(_elems, _resolve41, 'ListPatternCasePatterns.items', _takesList13) as Admit<
 			NonNullable<T.ListPatternCasePatterns['_item']>
 		>)
 	);
@@ -10153,7 +10154,7 @@ export function coerceToDictPatternElements(
 	const _elems = restItems(_rest);
 	return F.buildDictPatternElements(
 		options,
-		...(_each(_elems, _resolve43, 'DictPatternElements.items') as Admit<NonNullable<T.DictPatternElements['_item']>>)
+		...(_each(_elems, _resolve42, 'DictPatternElements.items') as Admit<NonNullable<T.DictPatternElements['_item']>>)
 	);
 }
 
@@ -10189,7 +10190,7 @@ export function coerceToSubscripts(...input: T.Subscripts.LooseArgs): ReturnType
 	const _elems = restItems(_rest);
 	return F.buildSubscripts(
 		options,
-		...(_each(_elems, _resolve44, 'Subscripts.elements', _takesList5) as Admit<NonNullable<T.Subscripts['_elements']>>)
+		...(_each(_elems, _resolve43, 'Subscripts.elements', _takesList5) as Admit<NonNullable<T.Subscripts['_elements']>>)
 	);
 }
 
@@ -10436,7 +10437,7 @@ export function coerceToCaseTuplePatternElements(
 	const _elems = restItems(_rest);
 	return F.buildCaseTuplePatternElements(
 		options,
-		...(_each(_elems, _resolve42, 'CaseTuplePatternElements.items', _takesList13) as Admit<
+		...(_each(_elems, _resolve41, 'CaseTuplePatternElements.items', _takesList13) as Admit<
 			NonNullable<T.CaseTuplePatternElements['_item']>
 		>)
 	);
@@ -10643,7 +10644,7 @@ export function coerceToComprehensionClauses(
 		)(...configArguments(input[0], 'contents'));
 	const _elems = restItems(input);
 	return F.buildComprehensionClauses(
-		...(_each(_elems, _resolve45, 'ComprehensionClauses.contents') as Admit<
+		...(_each(_elems, _resolve44, 'ComprehensionClauses.contents') as Admit<
 			NonNullable<T.ComprehensionClauses['_content']>
 		>)
 	);
@@ -10788,7 +10789,7 @@ export function coerceToIntegerHexLong<
 	return F.buildIntegerHexLong(
 		typeof _value === 'number' || typeof _value === 'bigint'
 			? numberText(16, '', _value)
-			: _resolve40(_value, 'IntegerHexLong.content'),
+			: _resolve45(_value, 'IntegerHexLong.content'),
 		_spelled === undefined
 			? options
 			: ({
@@ -10915,7 +10916,7 @@ export function coerceToIntegerHexPlain<
 	return F.buildIntegerHexPlain(
 		typeof _value === 'number' || typeof _value === 'bigint'
 			? numberText(16, '', _value)
-			: _resolve40(_value, 'IntegerHexPlain.content'),
+			: _resolve45(_value, 'IntegerHexPlain.content'),
 		_spelled === undefined
 			? options
 			: ({ ...options, radixPrefix: options?.radixPrefix ?? _spelled.open } as typeof options)
@@ -11065,7 +11066,7 @@ export function coerceToIntegerOctalLong<
 	return F.buildIntegerOctalLong(
 		typeof _value === 'number' || typeof _value === 'bigint'
 			? numberText(8, '', _value)
-			: _resolve40(_value, 'IntegerOctalLong.content'),
+			: _resolve45(_value, 'IntegerOctalLong.content'),
 		_spelled === undefined
 			? options
 			: ({
@@ -11192,7 +11193,7 @@ export function coerceToIntegerOctalPlain<
 	return F.buildIntegerOctalPlain(
 		typeof _value === 'number' || typeof _value === 'bigint'
 			? numberText(8, '', _value)
-			: _resolve40(_value, 'IntegerOctalPlain.content'),
+			: _resolve45(_value, 'IntegerOctalPlain.content'),
 		_spelled === undefined
 			? options
 			: ({ ...options, radixPrefix: options?.radixPrefix ?? _spelled.open } as typeof options)
@@ -11342,7 +11343,7 @@ export function coerceToIntegerBinaryLong<
 	return F.buildIntegerBinaryLong(
 		typeof _value === 'number' || typeof _value === 'bigint'
 			? numberText(2, '', _value)
-			: _resolve40(_value, 'IntegerBinaryLong.content'),
+			: _resolve45(_value, 'IntegerBinaryLong.content'),
 		_spelled === undefined
 			? options
 			: ({
@@ -11469,7 +11470,7 @@ export function coerceToIntegerBinaryPlain<
 	return F.buildIntegerBinaryPlain(
 		typeof _value === 'number' || typeof _value === 'bigint'
 			? numberText(2, '', _value)
-			: _resolve40(_value, 'IntegerBinaryPlain.content'),
+			: _resolve45(_value, 'IntegerBinaryPlain.content'),
 		_spelled === undefined
 			? options
 			: ({ ...options, radixPrefix: options?.radixPrefix ?? _spelled.open } as typeof options)
@@ -11587,7 +11588,7 @@ export function coerceToIntegerLegacyOctalLong<
 	return F.buildIntegerLegacyOctalLong(
 		typeof _value === 'number' || typeof _value === 'bigint'
 			? numberText(8, '', _value)
-			: _resolve40(_value, 'IntegerLegacyOctalLong.content'),
+			: _resolve45(_value, 'IntegerLegacyOctalLong.content'),
 		_spelled === undefined ? options : ({ ...options, marker: options?.marker ?? _spelled.close } as typeof options)
 	) as WithSpelling<
 		ReturnType<typeof F.buildIntegerLegacyOctalLong>,
@@ -11629,7 +11630,7 @@ export function coerceToIntegerLegacyOctalPlain(
 	return F.buildIntegerLegacyOctalPlain(
 		typeof _value === 'number' || typeof _value === 'bigint'
 			? numberText(8, '', _value)
-			: _resolve40(_value, 'IntegerLegacyOctalPlain.content')
+			: _resolve45(_value, 'IntegerLegacyOctalPlain.content')
 	);
 }
 
@@ -11740,7 +11741,7 @@ export function coerceToIntegerDecimalLong<
 	return F.buildIntegerDecimalLong(
 		typeof _value === 'number' || typeof _value === 'bigint'
 			? numberText(10, '', _value)
-			: _resolve40(_value, 'IntegerDecimalLong.content'),
+			: _resolve45(_value, 'IntegerDecimalLong.content'),
 		_spelled === undefined ? options : ({ ...options, marker: options?.marker ?? _spelled.close } as typeof options)
 	) as WithSpelling<
 		ReturnType<typeof F.buildIntegerDecimalLong>,
@@ -11856,7 +11857,7 @@ export function coerceToIntegerDecimalImaginary<
 	return F.buildIntegerDecimalImaginary(
 		typeof _value === 'number' || typeof _value === 'bigint'
 			? numberText(10, '', _value)
-			: _resolve40(_value, 'IntegerDecimalImaginary.content'),
+			: _resolve45(_value, 'IntegerDecimalImaginary.content'),
 		_spelled === undefined ? options : ({ ...options, marker: options?.marker ?? _spelled.close } as typeof options)
 	) as WithSpelling<
 		ReturnType<typeof F.buildIntegerDecimalImaginary>,
@@ -11921,19 +11922,19 @@ export function coerceToFloatPoint(
 			integer:
 				typeof _cfg.integer === 'number' || typeof _cfg.integer === 'bigint'
 					? numberText(10, '', _cfg.integer)
-					: _resolve40(_cfg.integer, 'FloatPoint.integer'),
+					: _resolve45(_cfg.integer, 'FloatPoint.integer'),
 			fraction:
 				typeof _cfg.fraction === 'number' || typeof _cfg.fraction === 'bigint'
 					? numberText(10, '', _cfg.fraction)
-					: _resolve40(_cfg.fraction, 'FloatPoint.fraction'),
-			exponentSign: _resolve40(_cfg.exponentSign, 'FloatPoint.exponentSign') as Admit<
+					: _resolve45(_cfg.fraction, 'FloatPoint.fraction'),
+			exponentSign: _resolve45(_cfg.exponentSign, 'FloatPoint.exponentSign') as Admit<
 				NonNullable<T.FloatPoint['_exponent_sign']>
 			>,
 			exponent:
 				typeof _cfg.exponent === 'number' || typeof _cfg.exponent === 'bigint'
 					? numberText(10, '', _cfg.exponent)
-					: _resolve40(_cfg.exponent, 'FloatPoint.exponent'),
-			imaginary: _resolve40(_cfg.imaginary, 'FloatPoint.imaginary') as Admit<NonNullable<T.FloatPoint['_imaginary']>>
+					: _resolve45(_cfg.exponent, 'FloatPoint.exponent'),
+			imaginary: _resolve45(_cfg.imaginary, 'FloatPoint.imaginary') as Admit<NonNullable<T.FloatPoint['_imaginary']>>
 		},
 		options
 	);
@@ -11981,19 +11982,19 @@ export function coerceToFloatLeadingPoint(
 			integer:
 				typeof _cfg.integer === 'number' || typeof _cfg.integer === 'bigint'
 					? numberText(10, '', _cfg.integer)
-					: _resolve40(_cfg.integer, 'FloatLeadingPoint.integer'),
+					: _resolve45(_cfg.integer, 'FloatLeadingPoint.integer'),
 			fraction:
 				typeof _cfg.fraction === 'number' || typeof _cfg.fraction === 'bigint'
 					? numberText(10, '', _cfg.fraction)
-					: _resolve40(_cfg.fraction, 'FloatLeadingPoint.fraction'),
-			exponentSign: _resolve40(_cfg.exponentSign, 'FloatLeadingPoint.exponentSign') as Admit<
+					: _resolve45(_cfg.fraction, 'FloatLeadingPoint.fraction'),
+			exponentSign: _resolve45(_cfg.exponentSign, 'FloatLeadingPoint.exponentSign') as Admit<
 				NonNullable<T.FloatLeadingPoint['_exponent_sign']>
 			>,
 			exponent:
 				typeof _cfg.exponent === 'number' || typeof _cfg.exponent === 'bigint'
 					? numberText(10, '', _cfg.exponent)
-					: _resolve40(_cfg.exponent, 'FloatLeadingPoint.exponent'),
-			imaginary: _resolve40(_cfg.imaginary, 'FloatLeadingPoint.imaginary') as Admit<
+					: _resolve45(_cfg.exponent, 'FloatLeadingPoint.exponent'),
+			imaginary: _resolve45(_cfg.imaginary, 'FloatLeadingPoint.imaginary') as Admit<
 				NonNullable<T.FloatLeadingPoint['_imaginary']>
 			>
 		},
@@ -12042,15 +12043,15 @@ export function coerceToFloatScientific(
 			integer:
 				typeof _cfg.integer === 'number' || typeof _cfg.integer === 'bigint'
 					? numberText(10, '', _cfg.integer)
-					: _resolve40(_cfg.integer, 'FloatScientific.integer'),
-			exponentSign: _resolve40(_cfg.exponentSign, 'FloatScientific.exponentSign') as Admit<
+					: _resolve45(_cfg.integer, 'FloatScientific.integer'),
+			exponentSign: _resolve45(_cfg.exponentSign, 'FloatScientific.exponentSign') as Admit<
 				NonNullable<T.FloatScientific['_exponent_sign']>
 			>,
 			exponent:
 				typeof _cfg.exponent === 'number' || typeof _cfg.exponent === 'bigint'
 					? numberText(10, '', _cfg.exponent)
-					: _resolve40(_cfg.exponent, 'FloatScientific.exponent'),
-			imaginary: _resolve40(_cfg.imaginary, 'FloatScientific.imaginary') as Admit<
+					: _resolve45(_cfg.exponent, 'FloatScientific.exponent'),
+			imaginary: _resolve45(_cfg.imaginary, 'FloatScientific.imaginary') as Admit<
 				NonNullable<T.FloatScientific['_imaginary']>
 			>
 		},
@@ -12072,7 +12073,7 @@ export function coerceToEscapeSequenceUnicodeFixed(
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.EscapeSequenceUnicodeFixed))
 		currentHandle()?.admit?.(TSKindId.EscapeSequenceUnicodeFixed, [input], undefined, true);
 	return F.buildEscapeSequenceUnicodeFixed(
-		_resolve40(
+		_resolve45(
 			configFieldOr(
 				input,
 				'content',
@@ -12101,7 +12102,7 @@ export function coerceToEscapeSequenceUnicodeWide(
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.EscapeSequenceUnicodeWide))
 		currentHandle()?.admit?.(TSKindId.EscapeSequenceUnicodeWide, [input], undefined, true);
 	return F.buildEscapeSequenceUnicodeWide(
-		_resolve40(
+		_resolve45(
 			configFieldOr(
 				input,
 				'content',
@@ -12130,7 +12131,7 @@ export function coerceToEscapeSequenceHex(
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.EscapeSequenceHex))
 		currentHandle()?.admit?.(TSKindId.EscapeSequenceHex, [input], undefined, true);
 	return F.buildEscapeSequenceHex(
-		_resolve40(
+		_resolve45(
 			configFieldOr(
 				input,
 				'content',
@@ -12176,7 +12177,7 @@ export function coerceToEscapeSequenceOctal(
 	return F.buildEscapeSequenceOctal(
 		typeof _value === 'number' || typeof _value === 'bigint'
 			? numberText(10, '', _value)
-			: _resolve40(_value, 'EscapeSequenceOctal.content')
+			: _resolve45(_value, 'EscapeSequenceOctal.content')
 	);
 }
 
@@ -12194,7 +12195,7 @@ export function coerceToEscapeSequenceLineBreak(
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.EscapeSequenceLineBreak))
 		currentHandle()?.admit?.(TSKindId.EscapeSequenceLineBreak, [input], undefined, true);
 	return F.buildEscapeSequenceLineBreak(
-		_resolve40(
+		_resolve45(
 			configFieldOr(
 				input,
 				'content',
@@ -12223,7 +12224,7 @@ export function coerceToEscapeSequenceSimple(
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.EscapeSequenceSimple))
 		currentHandle()?.admit?.(TSKindId.EscapeSequenceSimple, [input], undefined, true);
 	return F.buildEscapeSequenceSimple(
-		_resolve40(
+		_resolve45(
 			configFieldOr(
 				input,
 				'content',
@@ -12252,7 +12253,7 @@ export function coerceToEscapeSequenceNamed(
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.EscapeSequenceNamed))
 		currentHandle()?.admit?.(TSKindId.EscapeSequenceNamed, [input], undefined, true);
 	return F.buildEscapeSequenceNamed(
-		_resolve40(
+		_resolve45(
 			configFieldOr(
 				input,
 				'content',
@@ -14224,13 +14225,6 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 					return _resolve_primary_expression(value, where);
 			}
 			break;
-		case TSKindId.Comment:
-			where = 'Comment.' + slot;
-			switch (slot) {
-				case 'content':
-					return _resolve40(value, where);
-			}
-			break;
 		case TSKindId.SimpleStatementsElements:
 			where = 'SimpleStatementsElements.' + slot;
 			switch (slot) {
@@ -14256,28 +14250,28 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 			where = 'ArgumentListElements.' + slot;
 			switch (slot) {
 				case 'items':
-					return _each(value, _resolve41, where, _takesList5);
+					return _each(value, _resolve40, where, _takesList5);
 			}
 			break;
 		case TSKindId.ListPatternCasePatterns:
 			where = 'ListPatternCasePatterns.' + slot;
 			switch (slot) {
 				case 'items':
-					return _each(value, _resolve42, where, _takesList13);
+					return _each(value, _resolve41, where, _takesList13);
 			}
 			break;
 		case TSKindId.DictPatternElements:
 			where = 'DictPatternElements.' + slot;
 			switch (slot) {
 				case 'items':
-					return _each(value, _resolve43, where);
+					return _each(value, _resolve42, where);
 			}
 			break;
 		case TSKindId.Subscripts:
 			where = 'Subscripts.' + slot;
 			switch (slot) {
 				case 'elements':
-					return _each(value, _resolve44, where, _takesList5);
+					return _each(value, _resolve43, where, _takesList5);
 			}
 			break;
 		case TSKindId.DictionaryElements:
@@ -14326,7 +14320,7 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 			where = 'CaseTuplePatternElements.' + slot;
 			switch (slot) {
 				case 'items':
-					return _each(value, _resolve42, where, _takesList13);
+					return _each(value, _resolve41, where, _takesList13);
 			}
 			break;
 		case TSKindId.PrintArguments:
@@ -14372,7 +14366,7 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 			where = 'ComprehensionClauses.' + slot;
 			switch (slot) {
 				case 'contents':
-					return _each(value, _resolve45, where);
+					return _each(value, _resolve44, where);
 			}
 			break;
 		case TSKindId.IntegerHexLong:
@@ -14381,7 +14375,7 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 				case 'content':
 					return typeof value === 'number' || typeof value === 'bigint'
 						? numberText(16, '', value)
-						: _resolve40(value, where);
+						: _resolve45(value, where);
 			}
 			break;
 		case TSKindId.IntegerHexPlain:
@@ -14390,7 +14384,7 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 				case 'content':
 					return typeof value === 'number' || typeof value === 'bigint'
 						? numberText(16, '', value)
-						: _resolve40(value, where);
+						: _resolve45(value, where);
 			}
 			break;
 		case TSKindId.IntegerOctalLong:
@@ -14399,7 +14393,7 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 				case 'content':
 					return typeof value === 'number' || typeof value === 'bigint'
 						? numberText(8, '', value)
-						: _resolve40(value, where);
+						: _resolve45(value, where);
 			}
 			break;
 		case TSKindId.IntegerOctalPlain:
@@ -14408,7 +14402,7 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 				case 'content':
 					return typeof value === 'number' || typeof value === 'bigint'
 						? numberText(8, '', value)
-						: _resolve40(value, where);
+						: _resolve45(value, where);
 			}
 			break;
 		case TSKindId.IntegerBinaryLong:
@@ -14417,7 +14411,7 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 				case 'content':
 					return typeof value === 'number' || typeof value === 'bigint'
 						? numberText(2, '', value)
-						: _resolve40(value, where);
+						: _resolve45(value, where);
 			}
 			break;
 		case TSKindId.IntegerBinaryPlain:
@@ -14426,7 +14420,7 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 				case 'content':
 					return typeof value === 'number' || typeof value === 'bigint'
 						? numberText(2, '', value)
-						: _resolve40(value, where);
+						: _resolve45(value, where);
 			}
 			break;
 		case TSKindId.IntegerLegacyOctalLong:
@@ -14435,7 +14429,7 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 				case 'content':
 					return typeof value === 'number' || typeof value === 'bigint'
 						? numberText(8, '', value)
-						: _resolve40(value, where);
+						: _resolve45(value, where);
 			}
 			break;
 		case TSKindId.IntegerLegacyOctalPlain:
@@ -14444,7 +14438,7 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 				case 'content':
 					return typeof value === 'number' || typeof value === 'bigint'
 						? numberText(8, '', value)
-						: _resolve40(value, where);
+						: _resolve45(value, where);
 			}
 			break;
 		case TSKindId.IntegerDecimalLong:
@@ -14453,7 +14447,7 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 				case 'content':
 					return typeof value === 'number' || typeof value === 'bigint'
 						? numberText(10, '', value)
-						: _resolve40(value, where);
+						: _resolve45(value, where);
 			}
 			break;
 		case TSKindId.IntegerDecimalImaginary:
@@ -14462,7 +14456,7 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 				case 'content':
 					return typeof value === 'number' || typeof value === 'bigint'
 						? numberText(10, '', value)
-						: _resolve40(value, where);
+						: _resolve45(value, where);
 			}
 			break;
 		case TSKindId.FloatPoint:
@@ -14473,10 +14467,10 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 				case 'exponent':
 					return typeof value === 'number' || typeof value === 'bigint'
 						? numberText(10, '', value)
-						: _resolve40(value, where);
+						: _resolve45(value, where);
 				case 'exponentSign':
 				case 'imaginary':
-					return _resolve40(value, where);
+					return _resolve45(value, where);
 			}
 			break;
 		case TSKindId.FloatLeadingPoint:
@@ -14487,10 +14481,10 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 				case 'exponent':
 					return typeof value === 'number' || typeof value === 'bigint'
 						? numberText(10, '', value)
-						: _resolve40(value, where);
+						: _resolve45(value, where);
 				case 'exponentSign':
 				case 'imaginary':
-					return _resolve40(value, where);
+					return _resolve45(value, where);
 			}
 			break;
 		case TSKindId.FloatScientific:
@@ -14500,31 +14494,31 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 				case 'exponent':
 					return typeof value === 'number' || typeof value === 'bigint'
 						? numberText(10, '', value)
-						: _resolve40(value, where);
+						: _resolve45(value, where);
 				case 'exponentSign':
 				case 'imaginary':
-					return _resolve40(value, where);
+					return _resolve45(value, where);
 			}
 			break;
 		case TSKindId.EscapeSequenceUnicodeFixed:
 			where = 'EscapeSequenceUnicodeFixed.' + slot;
 			switch (slot) {
 				case 'content':
-					return _resolve40(value, where);
+					return _resolve45(value, where);
 			}
 			break;
 		case TSKindId.EscapeSequenceUnicodeWide:
 			where = 'EscapeSequenceUnicodeWide.' + slot;
 			switch (slot) {
 				case 'content':
-					return _resolve40(value, where);
+					return _resolve45(value, where);
 			}
 			break;
 		case TSKindId.EscapeSequenceHex:
 			where = 'EscapeSequenceHex.' + slot;
 			switch (slot) {
 				case 'content':
-					return _resolve40(value, where);
+					return _resolve45(value, where);
 			}
 			break;
 		case TSKindId.EscapeSequenceOctal:
@@ -14533,28 +14527,28 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 				case 'content':
 					return typeof value === 'number' || typeof value === 'bigint'
 						? numberText(10, '', value)
-						: _resolve40(value, where);
+						: _resolve45(value, where);
 			}
 			break;
 		case TSKindId.EscapeSequenceLineBreak:
 			where = 'EscapeSequenceLineBreak.' + slot;
 			switch (slot) {
 				case 'content':
-					return _resolve40(value, where);
+					return _resolve45(value, where);
 			}
 			break;
 		case TSKindId.EscapeSequenceSimple:
 			where = 'EscapeSequenceSimple.' + slot;
 			switch (slot) {
 				case 'content':
-					return _resolve40(value, where);
+					return _resolve45(value, where);
 			}
 			break;
 		case TSKindId.EscapeSequenceNamed:
 			where = 'EscapeSequenceNamed.' + slot;
 			switch (slot) {
 				case 'content':
-					return _resolve40(value, where);
+					return _resolve45(value, where);
 			}
 			break;
 		case TSKindId.SimplePatternNegative:
@@ -14885,5 +14879,5 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 			}
 			break;
 	}
-	return value;
+	return resolveCommentSlot(kind, slot, value);
 }

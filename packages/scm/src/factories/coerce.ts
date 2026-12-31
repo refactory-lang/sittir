@@ -17,6 +17,7 @@ import {
 } from '@sittir/common/utils';
 import { coerceToComment } from './comments.js';
 export { coerceToComment } from './comments.js';
+import { resolveCommentSlot } from './comments.js';
 function _refuse(v: unknown, where: string, takes: string): never {
 	throw new Error(`${where}: takes ${takes}, not ${typeof v === 'string' ? JSON.stringify(v) : describeValue(v)}`);
 }
@@ -1273,13 +1274,6 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 					return _each(value, _resolve2, where);
 			}
 			break;
-		case TSKindId.Comment:
-			where = 'Comment.' + slot;
-			switch (slot) {
-				case 'content':
-					return _resolve0(value, where);
-			}
-			break;
 		case TSKindId.List:
 			where = 'List.' + slot;
 			switch (slot) {
@@ -1424,5 +1418,5 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 			}
 			break;
 	}
-	return value;
+	return resolveCommentSlot(kind, slot, value);
 }

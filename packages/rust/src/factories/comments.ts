@@ -336,3 +336,52 @@ export function coerceToBlockCommentDocInner(
 		)
 	);
 }
+
+export function resolveCommentSlot(kind: number, slot: string, value: unknown): unknown {
+	let where: string;
+	switch (kind) {
+		case TSKindId.LineComment:
+			where = 'LineComment.' + slot;
+			switch (slot) {
+				case 'content':
+					return _resolve0(value, where);
+			}
+			break;
+		case TSKindId.BlockComment:
+			where = 'BlockComment.' + slot;
+			switch (slot) {
+				case 'content':
+					return _resolve1(value, where);
+			}
+			break;
+		case TSKindId.LineCommentDocOuter:
+			where = 'LineCommentDocOuter.' + slot;
+			switch (slot) {
+				case 'doc':
+					return _resolve_doc_comment(value, where);
+			}
+			break;
+		case TSKindId.LineCommentDocInner:
+			where = 'LineCommentDocInner.' + slot;
+			switch (slot) {
+				case 'doc':
+					return _resolve_doc_comment(value, where);
+			}
+			break;
+		case TSKindId.BlockCommentDocOuter:
+			where = 'BlockCommentDocOuter.' + slot;
+			switch (slot) {
+				case 'doc':
+					return _resolve_block_comment_content(value, where);
+			}
+			break;
+		case TSKindId.BlockCommentDocInner:
+			where = 'BlockCommentDocInner.' + slot;
+			switch (slot) {
+				case 'doc':
+					return _resolve_block_comment_content(value, where);
+			}
+			break;
+	}
+	return value;
+}

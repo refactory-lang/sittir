@@ -36,6 +36,7 @@ import {
 } from '@sittir/common/utils';
 import { coerceToCommentLine } from './comments.js';
 export { coerceToCommentLine } from './comments.js';
+import { resolveCommentSlot } from './comments.js';
 import { refusedWords0, refusedWords1, refusedWords2 } from '../refused-words.js';
 function _refuse(v: unknown, where: string, takes: string): never {
 	throw new Error(`${where}: takes ${takes}, not ${typeof v === 'string' ? JSON.stringify(v) : describeValue(v)}`);
@@ -3302,7 +3303,7 @@ function _resolve_argument_list(v: unknown, where: string): any {
 	return _refuse(v, where, 'argument_list');
 }
 
-function _resolve29(v: unknown, where: string): Admit<NonNullable<T.CommentLine['_content']>>;
+function _resolve29(v: unknown, where: string): Admit<NonNullable<T.CommentBlock['_content']>>;
 function _resolve29(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -11331,13 +11332,6 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 					return _resolve_type(value, where);
 			}
 			break;
-		case TSKindId.CommentLine:
-			where = 'CommentLine.' + slot;
-			switch (slot) {
-				case 'content':
-					return _resolve29(value, where);
-			}
-			break;
 		case TSKindId.CommentBlock:
 			where = 'CommentBlock.' + slot;
 			switch (slot) {
@@ -11779,5 +11773,5 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 			}
 			break;
 	}
-	return value;
+	return resolveCommentSlot(kind, slot, value);
 }

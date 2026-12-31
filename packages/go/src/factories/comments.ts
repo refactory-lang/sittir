@@ -44,3 +44,17 @@ export function coerceToCommentLine(input: T.CommentLine.Loose): ReturnType<type
 		)
 	);
 }
+
+export function resolveCommentSlot(kind: number, slot: string, value: unknown): unknown {
+	let where: string;
+	switch (kind) {
+		case TSKindId.CommentLine:
+			where = 'CommentLine.' + slot;
+			switch (slot) {
+				case 'content':
+					return _resolve0(value, where);
+			}
+			break;
+	}
+	return value;
+}

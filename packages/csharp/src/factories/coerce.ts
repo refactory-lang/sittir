@@ -32,6 +32,7 @@ import {
 } from '@sittir/common/utils';
 import { coerceToCommentArm1 } from './comments.js';
 export { coerceToCommentArm1 } from './comments.js';
+import { resolveCommentSlot } from './comments.js';
 import {
 	refusedWords0,
 	refusedWords4,
@@ -18792,13 +18793,6 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 					return _resolve60(value, where);
 			}
 			break;
-		case TSKindId.CommentArm1:
-			where = 'CommentArm1.' + slot;
-			switch (slot) {
-				case 'content':
-					return _resolve60(value, where);
-			}
-			break;
 		case TSKindId.CommentArm2:
 			where = 'CommentArm2.' + slot;
 			switch (slot) {
@@ -19503,5 +19497,5 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 			}
 			break;
 	}
-	return value;
+	return resolveCommentSlot(kind, slot, value);
 }

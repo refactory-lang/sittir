@@ -70,26 +70,26 @@ describe('a bundle of one loose builder', () => {
 
 /** The files of a bundle that makes an engine: all of them, and those loaded before `createEngine` can build a node, which are the entry's and the hooks'. */
 async function engineFiles(grammar: string): Promise<{ readonly all: readonly string[]; readonly atStart: readonly string[] }> {
-		const source = join(REPO_ROOT, 'packages', grammar, 'src/index.ts');
-		const { metafile } = await build({
-			stdin: { contents: `import { createEngine } from '@sittir/common';\nimport language from ${JSON.stringify(source)};\nexport const engine = createEngine(language);`, resolveDir: join(REPO_ROOT, 'packages', grammar), loader: 'ts' },
-			bundle: true,
-			splitting: true,
-			write: false,
-			metafile: true,
-			outdir: join(REPO_ROOT, 'unwritten'),
-			format: 'esm',
-			platform: 'node',
-			target: 'node26',
-			logLevel: 'error',
-			external: ['*.node']
-		});
-		const { outputs } = metafile;
-		const inputsOf = (name: string): string[] => Object.keys(outputs[name]!.inputs);
-		const atStart = new Set(Object.keys(outputs).filter((name) => outputs[name]!.entryPoint === '<stdin>' || inputsOf(name).some((input) => input.endsWith('/src/api.ts'))));
-		for (const name of atStart) for (const { path, kind } of outputs[name]!.imports) if (kind === 'import-statement' && outputs[path] !== undefined) atStart.add(path);
-		expect(atStart.size).toBeGreaterThan(1);
-		return { all: Object.keys(outputs).flatMap(inputsOf), atStart: [...atStart].flatMap(inputsOf) };
+	const source = join(REPO_ROOT, 'packages', grammar, 'src/index.ts');
+	const { metafile } = await build({
+		stdin: { contents: `import { createEngine } from '@sittir/common';\nimport language from ${JSON.stringify(source)};\nexport const engine = createEngine(language);`, resolveDir: join(REPO_ROOT, 'packages', grammar), loader: 'ts' },
+		bundle: true,
+		splitting: true,
+		write: false,
+		metafile: true,
+		outdir: join(REPO_ROOT, 'unwritten'),
+		format: 'esm',
+		platform: 'node',
+		target: 'node26',
+		logLevel: 'error',
+		external: ['*.node']
+	});
+	const { outputs } = metafile;
+	const inputsOf = (name: string): string[] => Object.keys(outputs[name]!.inputs);
+	const atStart = new Set(Object.keys(outputs).filter((name) => outputs[name]!.entryPoint === '<stdin>' || inputsOf(name).some((input) => input.endsWith('/src/api.ts'))));
+	for (const name of atStart) for (const { path, kind } of outputs[name]!.imports) if (kind === 'import-statement' && outputs[path] !== undefined) atStart.add(path);
+	expect(atStart.size).toBeGreaterThan(1);
+	return { all: Object.keys(outputs).flatMap(inputsOf), atStart: [...atStart].flatMap(inputsOf) };
 }
 
 describe('a bundle of an engine without the runtime check', () => {

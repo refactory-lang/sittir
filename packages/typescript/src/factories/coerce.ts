@@ -37,6 +37,7 @@ import {
 } from '@sittir/common/utils';
 import { coerceToCommentLine } from './comments.js';
 export { coerceToCommentLine } from './comments.js';
+import { resolveCommentSlot } from './comments.js';
 import { refusedWords5, refusedWords0, refusedWords6, refusedWords7, refusedWords8 } from '../refused-words.js';
 function _refuse(v: unknown, where: string, takes: string): never {
 	throw new Error(`${where}: takes ${takes}, not ${typeof v === 'string' ? JSON.stringify(v) : describeValue(v)}`);
@@ -17849,13 +17850,6 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 					return _each(value, _resolve61, where);
 			}
 			break;
-		case TSKindId.CommentLine:
-			where = 'CommentLine.' + slot;
-			switch (slot) {
-				case 'content':
-					return _resolve0(value, where);
-			}
-			break;
 		case TSKindId.CommentBlock:
 			where = 'CommentBlock.' + slot;
 			switch (slot) {
@@ -18670,5 +18664,5 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 			}
 			break;
 	}
-	return value;
+	return resolveCommentSlot(kind, slot, value);
 }

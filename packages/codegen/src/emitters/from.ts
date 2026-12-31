@@ -1035,7 +1035,9 @@ function slotsFromInput(node: SlottedForFrom, value: string, where: string, kind
 	return child === null ? [] : answered(child.slot, childFromInput(node, child, value, functions, place));
 }
 
-function slotResolver(nodes: readonly SlottedForFrom[], kindEntries: readonly KindEnumEntry[], functions: SlotFunctions): FunctionItem {
+const COMMENT_RESOLVER = 'resolveCommentSlot';
+
+function slotResolver(nodes: readonly SlottedForFrom[], kindEntries: readonly KindEnumEntry[], functions: SlotFunctions, name = 'resolveSlot', rest = 'value'): FunctionItem {
 	const cases = nodes.flatMap((node) => {
 		const slots = findOwnKindEntry(kindEntries, node.kind) === undefined ? [] : slotsFromInput(node, 'value', 'where', kindEntries, functions);
 		if (slots.length === 0) return [];
@@ -1044,11 +1046,11 @@ function slotResolver(nodes: readonly SlottedForFrom[], kindEntries: readonly Ki
 	});
 	return {
 		kind: 'function',
-		name: 'resolveSlot',
+		name,
 		writer: 'slot resolver',
 		overloads: [],
 		implementation: signatureInput({ typeParams: [], params: [{ label: 'kind', type: predefinedType('number') }, { label: 'slot', type: predefinedType('string') }, { label: 'value', type: predefinedType('unknown') }], returnType: predefinedType('unknown') }),
-		body: [...(cases.length === 0 ? [] : ['  let where: string;', '  switch (kind) {', ...cases, '  }']), '  return value;']
+		body: [...(cases.length === 0 ? [] : ['  let where: string;', '  switch (kind) {', ...cases, '  }']), `  return ${rest};`]
 	};
 }
 
@@ -1110,7 +1112,8 @@ function wordsIn(value: unknown): readonly string[] {
 
 export class FromEmitter implements CodegenEmitter<CoerceEmitDraft> {
 	readonly #config: EmitFromConfig;
-	readonly #replays = new Map<string, (into: FromEmitter) => void>();
+	/** Each emission this emitter was asked for, in order, so that a module can be assembled from some of them alone. */
+	readonly #replays: (readonly [coercer: string | undefined, replay: (into: FromEmitter) => void])[] = [];
 	readonly #ctx: EmitFromConfig & CoercerCtx;
 	readonly #kindEntries: readonly KindEnumEntry[];
 	readonly #functions: SlotFunctions;
@@ -1170,32 +1173,39 @@ export class FromEmitter implements CodegenEmitter<CoerceEmitDraft> {
 	}
 
 	#replayable({ fromFunctionName }: { readonly fromFunctionName?: string }, replay: (into: FromEmitter) => void): void {
-		if (fromFunctionName !== undefined) this.#replays.set(fromFunctionName, replay);
+		this.#replays.push([fromFunctionName, replay]);
+	}
+
+	/** A new emitter asked for the emissions of the coercers `takes` accepts, so that it holds what they call and nothing else. */
+	#replayed(takes: (coercer: string | undefined) => boolean): FromEmitter {
+		const part = new FromEmitter(this.#config);
+		for (const [coercer, replay] of this.#replays) if (takes(coercer)) replay(part);
+		return part;
 	}
 
 	/** The comment coercers and every coercer they name, each replayed into a module of their own. */
 	#commentPart(): { readonly names: readonly [string, ...string[]]; readonly draft: CoerceEmitDraft } | undefined {
-		let [first, ...rest] = commentCoercerNames(this.#ctx.nodeMap).filter((name) => this.#replays.has(name));
+		const emitted = new Set(this.#replays.map(([coercer]) => coercer));
+		let [first, ...rest] = commentCoercerNames(this.#ctx.nodeMap).filter((name) => emitted.has(name));
 		if (first === undefined) return undefined;
 		for (;;) {
 			const names: readonly [string, ...string[]] = [first, ...rest];
-			const part = new FromEmitter(this.#config);
-			for (const name of names) this.#replays.get(name)!(part);
-			const draft = part.#assembled(part.#output, [], []);
-			const more = [...new Set(wordsIn(draft.items))].filter((word) => this.#replays.has(word) && !names.includes(word));
+			const part = this.#replayed((coercer) => coercer !== undefined && names.includes(coercer));
+			const draft = part.#assembled(part.#output, [slotResolver(part.#slotted, part.#kindEntries, part.#functions, COMMENT_RESOLVER)], []);
+			const more = [...new Set(wordsIn(draft.items))].filter((word) => emitted.has(word) && !names.includes(word));
 			if (more.length === 0) return { names, draft };
 			rest = [...rest, ...more];
 		}
 	}
 
 	finalize(): CoerceEmitDraft {
-		const resolver = slotResolver(this.#slotted, this.#kindEntries, this.#functions);
 		const comments = this.#commentPart();
-		if (comments === undefined) return this.#assembled(this.#output, [resolver], []);
-		const apart = new Set<string>(comments.names);
-		const own = this.#output.filter((block) => typeof block === 'string' || !apart.has(block.name));
+		if (comments === undefined) return this.#assembled(this.#output, [slotResolver(this.#slotted, this.#kindEntries, this.#functions)], []);
+		const own = this.#replayed((coercer) => coercer === undefined || !comments.names.includes(coercer));
+		const resolver = slotResolver(own.#slotted, own.#kindEntries, own.#functions, 'resolveSlot', `${COMMENT_RESOLVER}(kind, slot, value)`);
 		const [first, ...rest] = comments.names;
-		return { ...this.#assembled(own, [resolver], [{ ...importsOf('./comments.js', false, [first, ...rest]), reexport: true } as ModuleImport]), comments: comments.draft };
+		const imports = [{ ...importsOf('./comments.js', false, [first, ...rest]), reexport: true } as ModuleImport, importsOf('./comments.js', false, [COMMENT_RESOLVER])];
+		return { ...own.#assembled(own.#output, [resolver], imports), comments: comments.draft };
 	}
 
 	#assembled(output: readonly CoercerBlock[], after: readonly FunctionItem[], imports: readonly ModuleImport[]): CoerceEmitDraft {
