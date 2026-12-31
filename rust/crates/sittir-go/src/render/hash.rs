@@ -7,4 +7,4 @@
 // (packages/go/src/backend.ts) compares it against the TS-side copy to
 // detect a native binary built from older generated code.
 
-pub const RENDER_MODULE_HASH: &str = "8e64fadc0ffb5355662eb5d787900638be6e38577c8b1c8e837962ac8bd1b759";
+pub const RENDER_MODULE_HASH: &str = "7ed0905388463ea376f2d7995ee539938089eac2cead0e6b9f815e8cbb6ca11a";
