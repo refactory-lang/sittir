@@ -139,7 +139,12 @@ export default grammar(
 			_parameter_name: { '0/0': field('attributes'), '4': field('name') },
 			_parameter_name_without_receiver: { '0/0': field('attributes'), '4': field('name') },
 			_type_nested_identifier: { '0': field('qualifier'), '2': field('name') },
-			abstract_class_declaration: { '0/0': field('attributes'), '1': field('abstract') },
+			abstract_class_declaration: {
+				'0/0/0': field('attributes'),
+				'0/1': field('abstract'),
+				'1/0/0': field('attributes'),
+				'1/1': field('abstract')
+			},
 			abstract_method_signature_plain: { '3/0': field('generator') },
 			as_expression: { '2': field('type') },
 			assignment_pattern: { '0': field('name'), '2': field('default') },
@@ -148,7 +153,7 @@ export default grammar(
 			call_expression_template_call: { '0': field('callee') },
 			class: { '0/0': field('attributes') },
 			class_declaration: { '0/0': field('attributes') },
-			conditional_type: { '0': field('check_type'), '2': field('extends_type') },
+			conditional_type: { '0/0': field('check_type'), '0/2': field('extends_type') },
 			constructor_declaration: { '0/0': field('attributes') },
 			constructor_signature: { '0/0': field('attributes') },
 			export_assignment_default: { '0/0': field('attributes') },
@@ -170,7 +175,7 @@ export default grammar(
 			import_specifier: { '0/0': field('type_only') },
 			import_statement: { '1': field('type_only'), '3/0': field('attributes') },
 			import_type: { '2': field('module') },
-			infer_type: { '2/0/1': field('bounds') },
+			infer_type: { '0/2/0/1': field('bounds') },
 			instantiation_expression: { '0': field('function') },
 			intersection_type_list: [
 				{ '0': field('types'), '1/0/1': field('types') },

@@ -2,7 +2,7 @@ import type { GrammarRule } from '@sittir/model/grammar-json';
 import type { AnyRule, Rule } from '@sittir/model/rule';
 import { CHOICE, OPTIONAL, REPEAT, SEQ, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import type { ExternalRole } from '../../types/ir.ts';
-import { isSymbolLike } from '../../types/runtime-shapes.ts';
+import { isPrecWrapper, isSymbolLike } from '../../types/runtime-shapes.ts';
 
 let currentRoles: Map<string, ExternalRole> | null = null;
 
@@ -61,24 +61,20 @@ export function needsSentinel(rule: AnyRule | GrammarRule, sentinels: ReadonlySe
 	return needs(rule);
 }
 
-function holdsOnlySentinels(rule: AnyRule | GrammarRule, sentinels: ReadonlySet<string>): boolean {
-	switch (rule.type) {
-		case SYMBOL:
-			return sentinels.has(rule.name);
-		case CHOICE:
-			return rule.members.some((member) => member.type !== 'BLANK') && rule.members.every((member) => member.type === 'BLANK' || holdsOnlySentinels(member, sentinels));
-		case OPTIONAL:
-			return holdsOnlySentinels(rule.content as AnyRule | GrammarRule, sentinels);
-		default:
-			return false;
+export function inOnlyReachableArm<R extends AnyRule | GrammarRule>(rule: R, sentinels: ReadonlySet<string>, within: (arm: R) => R): R | undefined {
+	if (sentinels.size === 0) return undefined;
+	if (isPrecWrapper(rule) && 'content' in rule) {
+		const content = rule.content as R;
+		const changed = inOnlyReachableArm(content, sentinels, within);
+		return changed === undefined || changed === content ? changed && rule : { ...rule, content: changed };
 	}
-}
-
-export function besideSentinels<R extends AnyRule | GrammarRule>(rule: R, sentinels: ReadonlySet<string>): R {
-	if (sentinels.size === 0 || (rule.type !== SEQ && rule.type !== CHOICE)) return rule;
-	const members = (rule.members as R[]).filter((member) => rule.type !== SEQ || !holdsOnlySentinels(member, sentinels)).map((member) => besideSentinels(member, sentinels));
-	if (rule.type === SEQ && members.length === 1 && rule.members.length > 1) return members[0]!;
-	return members.length === rule.members.length && members.every((member, at) => member === rule.members[at]) ? rule : ({ ...rule, members } as R);
+	if (rule.type !== CHOICE || rule.members.length < 2) return undefined;
+	const members = rule.members as R[];
+	const reachable = members.filter((member) => !needsSentinel(member, sentinels));
+	if (reachable.length !== 1) return undefined;
+	const [arm] = reachable as [R];
+	const changed = within(arm);
+	return changed === arm ? rule : { ...rule, members: members.map((member) => (member === arm ? changed : member)) };
 }
 
 export function withRoleScope<T>(fn: () => T): {

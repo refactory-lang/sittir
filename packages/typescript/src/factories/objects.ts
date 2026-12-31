@@ -6708,26 +6708,17 @@ function objectInternalModule$view(data: NodeData, handle: EngineHandle | undefi
 }
 
 export function buildInterfaceDeclaration<
-	NameSlot extends T.InterfaceDeclaration.Config['name'] = T.InterfaceDeclaration.Config['name'],
-	TypeParametersSlot extends T.InterfaceDeclaration.Config['typeParameters'] = undefined,
-	ExtendsTypeClauseSlot extends T.InterfaceDeclaration.Config['extendsTypeClause'] = undefined,
-	BodySlot extends T.InterfaceDeclaration.Config['body'] = T.InterfaceDeclaration.Config['body']
+	NameSlot extends T.InterfaceDeclaration.Config['name'],
+	TypeParametersSlot extends T.InterfaceDeclaration.Config['typeParameters'],
+	ExtendsTypeClauseSlot extends T.InterfaceDeclaration.Config['extendsTypeClause'],
+	BodySlot extends T.InterfaceDeclaration.Config['body']
 >(
 	config: RefusingConfig<
 		T.InterfaceDeclaration.Config,
 		{ name: NameSlot; typeParameters: TypeParametersSlot; extendsTypeClause: ExtendsTypeClauseSlot; body: BodySlot },
 		T.InterfaceDeclaration
 	>
-): FoldBuilt<
-	{
-		readonly name: NameSlot;
-		readonly typeParameters: TypeParametersSlot;
-		readonly extendsTypeClause: ExtendsTypeClauseSlot;
-		readonly body: BodySlot;
-	},
-	TSKindId.InterfaceDeclaration,
-	T.FoldFacts
->;
+): T.InterfaceDeclaration.Bound;
 export function buildInterfaceDeclaration(config: T.InterfaceDeclaration.Config): T.InterfaceDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.InterfaceDeclaration, [config]);
 	const { _name, _type_parameters, _extends_type_clause, _body } = D.buildInterfaceDeclaration$data(
@@ -19729,496 +19720,495 @@ export function viewNode(
 	contents?: unknown
 ): object {
 	switch (data.$type) {
-		case 196 /* Program */:
+		case 195 /* Program */:
 			return objectProgram$view(data, handle, route);
 		case 2 /* HashBangLine */:
 			return objectHashBangLine$view(data, handle, route);
-		case 198 /* NamespaceExport */:
+		case 197 /* NamespaceExport */:
 			return objectNamespaceExport$view(data, handle, route);
-		case 199 /* ExportClause */:
+		case 198 /* ExportClause */:
 			return objectExportClause$view(data, handle, route, given);
-		case 200 /* ExportSpecifier */:
+		case 199 /* ExportSpecifier */:
 			return objectExportSpecifier$view(data, handle, route);
-		case 204 /* ImportStatement */:
+		case 203 /* ImportStatement */:
 			return objectImportStatement$view(data, handle, route);
-		case 205 /* ImportClause */:
+		case 204 /* ImportClause */:
 			return objectImportClause$view(data, handle, route);
-		case 207 /* NamespaceImport */:
+		case 206 /* NamespaceImport */:
 			return objectNamespaceImport$view(data, handle, route);
-		case 208 /* NamedImports */:
+		case 207 /* NamedImports */:
 			return objectNamedImports$view(data, handle, route, given);
-		case 209 /* ImportSpecifier */:
+		case 208 /* ImportSpecifier */:
 			return objectImportSpecifier$view(data, handle, route);
-		case 210 /* ImportAttribute */:
+		case 209 /* ImportAttribute */:
 			return objectImportAttribute$view(data, handle, route);
-		case 212 /* ExpressionStatement */:
+		case 211 /* ExpressionStatement */:
 			return objectExpressionStatement$view(data, handle, route);
-		case 213 /* VariableDeclaration */:
+		case 212 /* VariableDeclaration */:
 			return objectVariableDeclaration$view(data, handle, route);
-		case 214 /* LexicalDeclaration */:
+		case 213 /* LexicalDeclaration */:
 			return objectLexicalDeclaration$view(data, handle, route);
-		case 215 /* UsingDeclaration */:
+		case 214 /* UsingDeclaration */:
 			return objectUsingDeclaration$view(data, handle, route);
-		case 217 /* StatementBlock */:
+		case 216 /* StatementBlock */:
 			return objectStatementBlock$view(data, handle, route);
-		case 218 /* ElseClause */:
+		case 217 /* ElseClause */:
 			return objectElseClause$view(data, handle, route);
-		case 219 /* IfStatement */:
+		case 218 /* IfStatement */:
 			return objectIfStatement$view(data, handle, route);
-		case 220 /* SwitchStatement */:
+		case 219 /* SwitchStatement */:
 			return objectSwitchStatement$view(data, handle, route);
-		case 221 /* ForStatement */:
+		case 220 /* ForStatement */:
 			return objectForStatement$view(data, handle, route);
-		case 222 /* ForInStatement */:
+		case 221 /* ForInStatement */:
 			return objectForInStatement$view(data, handle, route);
-		case 224 /* WhileStatement */:
+		case 223 /* WhileStatement */:
 			return objectWhileStatement$view(data, handle, route);
-		case 225 /* DoStatement */:
+		case 224 /* DoStatement */:
 			return objectDoStatement$view(data, handle, route);
-		case 226 /* TryStatement */:
+		case 225 /* TryStatement */:
 			return objectTryStatement$view(data, handle, route);
-		case 227 /* WithStatement */:
+		case 226 /* WithStatement */:
 			return objectWithStatement$view(data, handle, route);
-		case 228 /* BreakStatement */:
+		case 227 /* BreakStatement */:
 			return objectBreakStatement$view(data, handle, route);
-		case 229 /* ContinueStatement */:
+		case 228 /* ContinueStatement */:
 			return objectContinueStatement$view(data, handle, route);
-		case 230 /* DebuggerStatement */:
+		case 229 /* DebuggerStatement */:
 			return objectDebuggerStatement$view(data, handle, route);
-		case 231 /* ReturnStatement */:
+		case 230 /* ReturnStatement */:
 			return objectReturnStatement$view(data, handle, route);
-		case 232 /* ThrowStatement */:
+		case 231 /* ThrowStatement */:
 			return objectThrowStatement$view(data, handle, route);
-		case 234 /* LabeledStatement */:
+		case 233 /* LabeledStatement */:
 			return objectLabeledStatement$view(data, handle, route);
-		case 235 /* SwitchBody */:
+		case 234 /* SwitchBody */:
 			return objectSwitchBody$view(data, handle, route);
-		case 236 /* SwitchCase */:
+		case 235 /* SwitchCase */:
 			return objectSwitchCase$view(data, handle, route);
-		case 237 /* SwitchDefault */:
+		case 236 /* SwitchDefault */:
 			return objectSwitchDefault$view(data, handle, route);
-		case 238 /* CatchClause */:
+		case 237 /* CatchClause */:
 			return objectCatchClause$view(data, handle, route);
-		case 239 /* FinallyClause */:
+		case 238 /* FinallyClause */:
 			return objectFinallyClause$view(data, handle, route);
-		case 240 /* ParenthesizedExpression */:
+		case 239 /* ParenthesizedExpression */:
 			return objectParenthesizedExpression$view(data, handle, route);
-		case 243 /* YieldExpression */:
+		case 242 /* YieldExpression */:
 			return objectYieldExpression$view(data, handle, route);
-		case 244 /* Object */:
+		case 243 /* Object */:
 			return objectObject$view(data, handle, route, given);
-		case 245 /* ObjectPattern */:
+		case 244 /* ObjectPattern */:
 			return objectObjectPattern$view(data, handle, route, given);
-		case 246 /* AssignmentPattern */:
+		case 245 /* AssignmentPattern */:
 			return objectAssignmentPattern$view(data, handle, route);
-		case 247 /* ObjectAssignmentPattern */:
+		case 246 /* ObjectAssignmentPattern */:
 			return objectObjectAssignmentPattern$view(data, handle, route);
-		case 248 /* Array */:
+		case 247 /* Array */:
 			return objectArray$view(data, handle, route);
-		case 249 /* ArrayPattern */:
+		case 248 /* ArrayPattern */:
 			return objectArrayPattern$view(data, handle, route);
-		case 251 /* Class */:
+		case 250 /* Class */:
 			return objectClass$view(data, handle, route);
-		case 252 /* ClassDeclaration */:
+		case 251 /* ClassDeclaration */:
 			return objectClassDeclaration$view(data, handle, route);
-		case 253 /* ClassHeritage */:
+		case 252 /* ClassHeritage */:
 			return objectClassHeritage$view(data, handle, route);
-		case 254 /* FunctionExpression */:
+		case 253 /* FunctionExpression */:
 			return objectFunctionExpression$view(data, handle, route);
-		case 255 /* FunctionDeclaration */:
+		case 254 /* FunctionDeclaration */:
 			return objectFunctionDeclaration$view(data, handle, route);
-		case 256 /* GeneratorFunction */:
+		case 255 /* GeneratorFunction */:
 			return objectGeneratorFunction$view(data, handle, route);
-		case 257 /* GeneratorFunctionDeclaration */:
+		case 256 /* GeneratorFunctionDeclaration */:
 			return objectGeneratorFunctionDeclaration$view(data, handle, route);
-		case 258 /* ArrowFunction */:
+		case 257 /* ArrowFunction */:
 			return objectArrowFunction$view(data, handle, route);
-		case 263 /* NewExpression */:
+		case 262 /* NewExpression */:
 			return objectNewExpression$view(data, handle, route);
-		case 264 /* AwaitExpression */:
+		case 263 /* AwaitExpression */:
 			return objectAwaitExpression$view(data, handle, route);
-		case 265 /* MemberExpression */:
+		case 264 /* MemberExpression */:
 			return objectMemberExpression$view(data, handle, route);
-		case 266 /* SubscriptExpression */:
+		case 265 /* SubscriptExpression */:
 			return objectSubscriptExpression$view(data, handle, route);
-		case 267 /* LhsExpression */:
+		case 266 /* LhsExpression */:
 			return objectLhsExpression$view(data, handle, route);
-		case 268 /* AssignmentExpression */:
+		case 267 /* AssignmentExpression */:
 			return objectAssignmentExpression$view(data, handle, route);
-		case 270 /* AugmentedAssignmentExpression */:
+		case 269 /* AugmentedAssignmentExpression */:
 			return objectAugmentedAssignmentExpression$view(data, handle, route);
-		case 273 /* SpreadElement */:
+		case 272 /* SpreadElement */:
 			return objectSpreadElement$view(data, handle, route);
-		case 274 /* TernaryExpression */:
+		case 273 /* TernaryExpression */:
 			return objectTernaryExpression$view(data, handle, route);
-		case 276 /* UnaryExpression */:
+		case 275 /* UnaryExpression */:
 			return objectUnaryExpression$view(data, handle, route);
-		case 278 /* SequenceExpression */:
+		case 277 /* SequenceExpression */:
 			return objectSequenceExpression$view(data, handle, route);
 		case 109 /* EscapeSequence */:
 			return objectEscapeSequence$view(data, handle, route);
-		case 280 /* TemplateString */:
+		case 279 /* TemplateString */:
 			return objectTemplateString$view(data, handle, route);
-		case 281 /* TemplateSubstitution */:
+		case 280 /* TemplateSubstitution */:
 			return objectTemplateSubstitution$view(data, handle, route);
-		case 282 /* Regex */:
+		case 281 /* Regex */:
 			return objectRegex$view(data, handle, route);
 		case 116 /* PrivatePropertyIdentifier */:
 			return objectPrivatePropertyIdentifier$view(data, handle, route);
-		case 290 /* Arguments */:
+		case 289 /* Arguments */:
 			return objectArguments$view(data, handle, route);
-		case 291 /* Decorator */:
+		case 290 /* Decorator */:
 			return objectDecorator$view(data, handle, route);
-		case 292 /* DecoratorCallExpression */:
+		case 291 /* DecoratorCallExpression */:
 			return objectDecoratorCallExpression$view(data, handle, route);
-		case 293 /* ClassBody */:
+		case 292 /* ClassBody */:
 			return objectClassBody$view(data, handle, route);
-		case 294 /* FormalParameters */:
-		case 481 /* FormalParameters */:
+		case 293 /* FormalParameters */:
+		case 479 /* FormalParameters */:
 			return objectFormalParameters$view(data, handle, route);
-		case 295 /* ClassStaticBlock */:
+		case 294 /* ClassStaticBlock */:
 			return objectClassStaticBlock$view(data, handle, route);
-		case 297 /* RestPattern */:
+		case 296 /* RestPattern */:
 			return objectRestPattern$view(data, handle, route);
-		case 299 /* Pair */:
-		case 478 /* Pair */:
+		case 298 /* Pair */:
+		case 476 /* Pair */:
 			return objectPair$view(data, handle, route);
-		case 300 /* PairPattern */:
+		case 299 /* PairPattern */:
 			return objectPairPattern$view(data, handle, route);
-		case 302 /* ComputedPropertyName */:
+		case 301 /* ComputedPropertyName */:
 			return objectComputedPropertyName$view(data, handle, route);
-		case 305 /* NonNullExpression */:
+		case 304 /* NonNullExpression */:
 			return objectNonNullExpression$view(data, handle, route);
-		case 308 /* FunctionSignature */:
+		case 307 /* FunctionSignature */:
 			return objectFunctionSignature$view(data, handle, route);
-		case 309 /* TypeAssertion */:
+		case 308 /* TypeAssertion */:
 			return objectTypeAssertion$view(data, handle, route);
-		case 310 /* AsExpression */:
+		case 309 /* AsExpression */:
 			return objectAsExpression$view(data, handle, route);
-		case 311 /* SatisfiesExpression */:
+		case 310 /* SatisfiesExpression */:
 			return objectSatisfiesExpression$view(data, handle, route);
-		case 312 /* InstantiationExpression */:
+		case 311 /* InstantiationExpression */:
 			return objectInstantiationExpression$view(data, handle, route);
-		case 313 /* ExtendsClause */:
+		case 312 /* ExtendsClause */:
 			return objectExtendsClause$view(data, handle, route);
-		case 314 /* ExtendsClauseSingle */:
+		case 313 /* ExtendsClauseSingle */:
 			return objectExtendsClauseSingle$view(data, handle, route);
-		case 315 /* ImplementsClause */:
+		case 314 /* ImplementsClause */:
 			return objectImplementsClause$view(data, handle, route);
-		case 316 /* AmbientDeclaration */:
+		case 315 /* AmbientDeclaration */:
 			return objectAmbientDeclaration$view(data, handle, route);
-		case 317 /* AbstractClassDeclaration */:
+		case 316 /* AbstractClassDeclaration */:
 			return objectAbstractClassDeclaration$view(data, handle, route);
-		case 318 /* Module */:
+		case 317 /* Module */:
 			return objectModule$view(data, handle, route);
-		case 319 /* InternalModule */:
+		case 318 /* InternalModule */:
 			return objectInternalModule$view(data, handle, route);
-		case 323 /* InterfaceDeclaration */:
-		case 472 /* InterfaceDeclaration */:
+		case 322 /* InterfaceDeclaration */:
 			return objectInterfaceDeclaration$view(data, handle, route);
-		case 324 /* ExtendsTypeClause */:
+		case 323 /* ExtendsTypeClause */:
 			return objectExtendsTypeClause$view(data, handle, route);
-		case 325 /* EnumDeclaration */:
+		case 324 /* EnumDeclaration */:
 			return objectEnumDeclaration$view(data, handle, route);
-		case 326 /* EnumBody */:
+		case 325 /* EnumBody */:
 			return objectEnumBody$view(data, handle, route, given);
-		case 327 /* EnumAssignment */:
+		case 326 /* EnumAssignment */:
 			return objectEnumAssignment$view(data, handle, route);
-		case 328 /* TypeAliasDeclaration */:
+		case 327 /* TypeAliasDeclaration */:
 			return objectTypeAliasDeclaration$view(data, handle, route);
-		case 331 /* RequiredParameter */:
-		case 483 /* RequiredParameter */:
+		case 330 /* RequiredParameter */:
+		case 481 /* RequiredParameter */:
 			return objectRequiredParameter$view(data, handle, route);
-		case 332 /* OptionalParameter */:
+		case 331 /* OptionalParameter */:
 			return objectOptionalParameter$view(data, handle, route);
-		case 334 /* TypeAnnotation */:
+		case 333 /* TypeAnnotation */:
 			return objectTypeAnnotation$view(data, handle, route);
-		case 335 /* Asserts */:
+		case 334 /* Asserts */:
 			return objectAsserts$view(data, handle, route);
-		case 336 /* AssertsAnnotation */:
+		case 335 /* AssertsAnnotation */:
 			return objectAssertsAnnotation$view(data, handle, route);
-		case 338 /* TupleParameter */:
+		case 337 /* TupleParameter */:
 			return objectTupleParameter$view(data, handle, route);
-		case 339 /* OptionalTupleParameter */:
+		case 338 /* OptionalTupleParameter */:
 			return objectOptionalTupleParameter$view(data, handle, route);
-		case 340 /* OptionalType */:
+		case 339 /* OptionalType */:
 			return objectOptionalType$view(data, handle, route);
-		case 341 /* RestType */:
+		case 340 /* RestType */:
 			return objectRestType$view(data, handle, route);
-		case 343 /* ConstructorType */:
+		case 342 /* ConstructorType */:
 			return objectConstructorType$view(data, handle, route);
-		case 345 /* TemplateType */:
+		case 344 /* TemplateType */:
 			return objectTemplateType$view(data, handle, route);
-		case 346 /* TemplateLiteralType */:
+		case 345 /* TemplateLiteralType */:
 			return objectTemplateLiteralType$view(data, handle, route);
-		case 347 /* InferType */:
+		case 346 /* InferType */:
 			return objectInferType$view(data, handle, route);
-		case 348 /* ConditionalType */:
+		case 347 /* ConditionalType */:
 			return objectConditionalType$view(data, handle, route);
-		case 349 /* GenericType */:
+		case 348 /* GenericType */:
 			return objectGenericType$view(data, handle, route);
-		case 350 /* TypePredicate */:
+		case 349 /* TypePredicate */:
 			return objectTypePredicate$view(data, handle, route);
-		case 351 /* TypePredicateAnnotation */:
+		case 350 /* TypePredicateAnnotation */:
 			return objectTypePredicateAnnotation$view(data, handle, route);
-		case 352 /* TypeQueryMemberExpression */:
+		case 351 /* TypeQueryMemberExpression */:
 			return objectTypeQueryMemberExpression$view(data, handle, route);
-		case 353 /* TypeQuerySubscriptExpression */:
+		case 352 /* TypeQuerySubscriptExpression */:
 			return objectTypeQuerySubscriptExpression$view(data, handle, route);
-		case 354 /* TypeQueryInstantiationExpression */:
+		case 353 /* TypeQueryInstantiationExpression */:
 			return objectTypeQueryInstantiationExpression$view(data, handle, route);
-		case 355 /* TypeQuery */:
+		case 354 /* TypeQuery */:
 			return objectTypeQuery$view(data, handle, route);
-		case 356 /* IndexTypeQuery */:
+		case 355 /* IndexTypeQuery */:
 			return objectIndexTypeQuery$view(data, handle, route);
-		case 357 /* LookupType */:
+		case 356 /* LookupType */:
 			return objectLookupType$view(data, handle, route);
-		case 358 /* LiteralType */:
+		case 357 /* LiteralType */:
 			return objectLiteralType$view(data, handle, route);
-		case 360 /* ParenthesizedType */:
+		case 359 /* ParenthesizedType */:
 			return objectParenthesizedType$view(data, handle, route);
-		case 362 /* TypeArguments */:
+		case 361 /* TypeArguments */:
 			return objectTypeArguments$view(data, handle, route, given);
-		case 363 /* ObjectType */:
+		case 362 /* ObjectType */:
 			return objectObjectType$view(data, handle, route, given);
-		case 364 /* CallSignature */:
-		case 485 /* CallSignature */:
+		case 363 /* CallSignature */:
+		case 483 /* CallSignature */:
 			return objectCallSignature$view(data, handle, route);
-		case 365 /* PropertySignature */:
+		case 364 /* PropertySignature */:
 			return objectPropertySignature$view(data, handle, route);
-		case 366 /* TypeParameters */:
+		case 365 /* TypeParameters */:
 			return objectTypeParameters$view(data, handle, route, given);
-		case 367 /* TypeParameter */:
+		case 366 /* TypeParameter */:
 			return objectTypeParameter$view(data, handle, route);
-		case 368 /* DefaultType */:
+		case 367 /* DefaultType */:
 			return objectDefaultType$view(data, handle, route);
-		case 369 /* Constraint */:
+		case 368 /* Constraint */:
 			return objectConstraint$view(data, handle, route);
-		case 370 /* ConstructSignature */:
+		case 369 /* ConstructSignature */:
 			return objectConstructSignature$view(data, handle, route);
-		case 371 /* IndexSignature */:
+		case 370 /* IndexSignature */:
 			return objectIndexSignature$view(data, handle, route);
-		case 372 /* ArrayType */:
+		case 371 /* ArrayType */:
 			return objectArrayType$view(data, handle, route);
-		case 373 /* TupleType */:
+		case 372 /* TupleType */:
 			return objectTupleType$view(data, handle, route, given);
-		case 374 /* ReadonlyType */:
+		case 373 /* ReadonlyType */:
 			return objectReadonlyType$view(data, handle, route);
-		case 377 /* FunctionType */:
+		case 376 /* FunctionType */:
 			return objectFunctionType$view(data, handle, route);
-		case 378 /* ExportSpecifiers */:
+		case 377 /* ExportSpecifiers */:
 			return objectExportSpecifiers$view(data, handle, route, given, contents);
-		case 379 /* ImportSpecifiers */:
+		case 378 /* ImportSpecifiers */:
 			return objectImportSpecifiers$view(data, handle, route, given, contents);
-		case 381 /* FormalParametersElements */:
-		case 482 /* FormalParametersElements */:
+		case 380 /* FormalParametersElements */:
+		case 480 /* FormalParametersElements */:
 			return objectFormalParametersElements$view(data, handle, route, given);
-		case 382 /* EnumBodyElementName */:
+		case 381 /* EnumBodyElementName */:
 			return objectEnumBodyElementName$view(data, handle, route);
-		case 384 /* EnumBodyElements */:
+		case 383 /* EnumBodyElements */:
 			return objectEnumBodyElements$view(data, handle, route, given);
-		case 385 /* Types */:
+		case 384 /* Types */:
 			return objectTypes$view(data, handle, route, given);
-		case 386 /* TypeParametersElements */:
+		case 385 /* TypeParametersElements */:
 			return objectTypeParametersElements$view(data, handle, route, given, contents);
-		case 387 /* TupleTypeMembers */:
+		case 386 /* TupleTypeMembers */:
 			return objectTupleTypeMembers$view(data, handle, route, given);
-		case 388 /* ImportClauseGroup */:
+		case 387 /* ImportClauseGroup */:
 			return objectImportClauseGroup$view(data, handle, route);
-		case 389 /* CatchClauseGroup */:
+		case 388 /* CatchClauseGroup */:
 			return objectCatchClauseGroup$view(data, handle, route);
-		case 390 /* GetAccessorSignature */:
+		case 389 /* GetAccessorSignature */:
 			return objectGetAccessorSignature$view(data, handle, route);
-		case 392 /* GlobalModuleDeclaration */:
+		case 391 /* GlobalModuleDeclaration */:
 			return objectGlobalModuleDeclaration$view(data, handle, route);
-		case 393 /* ModuleBlock */:
+		case 392 /* ModuleBlock */:
 			return objectModuleBlock$view(data, handle, route);
-		case 395 /* ImportAttributeElements */:
+		case 394 /* ImportAttributeElements */:
 			return objectImportAttributeElements$view(data, handle, route, given);
-		case 396 /* ReexportSpecifier */:
+		case 395 /* ReexportSpecifier */:
 			return objectReexportSpecifier$view(data, handle, route);
-		case 399 /* ReexportSpecifiers */:
+		case 398 /* ReexportSpecifiers */:
 			return objectReexportSpecifiers$view(data, handle, route, given, contents);
-		case 400 /* ReexportClause */:
+		case 399 /* ReexportClause */:
 			return objectReexportClause$view(data, handle, route, given);
-		case 403 /* ImportTypeAttributes */:
+		case 402 /* ImportTypeAttributes */:
 			return objectImportTypeAttributes$view(data, handle, route, given);
-		case 406 /* ImportType */:
+		case 405 /* ImportType */:
 			return objectImportType$view(data, handle, route);
-		case 407 /* MappedTypeTypeParameter */:
+		case 406 /* MappedTypeTypeParameter */:
 			return objectMappedTypeTypeParameter$view(data, handle, route);
-		case 409 /* MappedTypeReadonlyToken */:
+		case 408 /* MappedTypeReadonlyToken */:
 			return objectMappedTypeReadonlyToken$view(data, handle, route);
-		case 410 /* MappedTypeQuestionToken */:
+		case 409 /* MappedTypeQuestionToken */:
 			return objectMappedTypeQuestionToken$view(data, handle, route);
-		case 411 /* MappedType */:
+		case 410 /* MappedType */:
 			return objectMappedType$view(data, handle, route);
-		case 412 /* ConstructorDeclaration */:
+		case 411 /* ConstructorDeclaration */:
 			return objectConstructorDeclaration$view(data, handle, route);
-		case 413 /* ConstructorSignature */:
+		case 412 /* ConstructorSignature */:
 			return objectConstructorSignature$view(data, handle, route);
-		case 422 /* ForBinding */:
+		case 421 /* ForBinding */:
 			return objectForBinding$view(data, handle, route);
-		case 423 /* ObjectTypeContent */:
+		case 422 /* ObjectTypeContent */:
 			return objectObjectTypeContent$view(data, handle, route, given);
-		case 132 /* CommentLine */:
+		case 133 /* CommentLine */:
 			return objectCommentLine$view(data, handle, route);
-		case 133 /* CommentBlock */:
+		case 134 /* CommentBlock */:
 			return objectCommentBlock$view(data, handle, route);
-		case 424 /* LiteralTypeNegativeNumber */:
+		case 423 /* LiteralTypeNegativeNumber */:
 			return objectLiteralTypeNegativeNumber$view(data, handle, route);
-		case 134 /* NumberHex */:
+		case 135 /* NumberHex */:
 			return objectNumberHex$view(data, handle, route);
-		case 135 /* NumberFloatPoint */:
+		case 136 /* NumberFloatPoint */:
 			return objectNumberFloatPoint$view(data, handle, route);
-		case 136 /* NumberFloatLeadingPoint */:
+		case 137 /* NumberFloatLeadingPoint */:
 			return objectNumberFloatLeadingPoint$view(data, handle, route);
-		case 137 /* NumberFloatScientific */:
+		case 138 /* NumberFloatScientific */:
 			return objectNumberFloatScientific$view(data, handle, route);
-		case 138 /* NumberLegacyOctal */:
+		case 139 /* NumberLegacyOctal */:
 			return objectNumberLegacyOctal$view(data, handle, route);
-		case 140 /* NumberBinary */:
+		case 141 /* NumberBinary */:
 			return objectNumberBinary$view(data, handle, route);
-		case 141 /* NumberOctal */:
+		case 142 /* NumberOctal */:
 			return objectNumberOctal$view(data, handle, route);
-		case 142 /* NumberBigintHex */:
+		case 143 /* NumberBigintHex */:
 			return objectNumberBigintHex$view(data, handle, route);
-		case 143 /* NumberBigintBinary */:
+		case 144 /* NumberBigintBinary */:
 			return objectNumberBigintBinary$view(data, handle, route);
-		case 144 /* NumberBigintOctal */:
+		case 145 /* NumberBigintOctal */:
 			return objectNumberBigintOctal$view(data, handle, route);
-		case 145 /* NumberBigintDecimal */:
+		case 146 /* NumberBigintDecimal */:
 			return objectNumberBigintDecimal$view(data, handle, route);
-		case 426 /* BinaryExpressionIn */:
+		case 425 /* BinaryExpressionIn */:
 			return objectBinaryExpressionIn$view(data, handle, route);
-		case 427 /* BinaryExpressionDefault */:
+		case 426 /* BinaryExpressionDefault */:
 			return objectBinaryExpressionDefault$view(data, handle, route);
-		case 430 /* ClassBodyMemberMethod */:
+		case 429 /* ClassBodyMemberMethod */:
 			return objectClassBodyMemberMethod$view(data, handle, route);
-		case 431 /* ClassBodyMemberMethodSig */:
+		case 430 /* ClassBodyMemberMethodSig */:
 			return objectClassBodyMemberMethodSig$view(data, handle, route);
-		case 432 /* ClassBodyMemberDeclaration */:
+		case 431 /* ClassBodyMemberDeclaration */:
 			return objectClassBodyMemberDeclaration$view(data, handle, route);
-		case 433 /* ImportStatementClause */:
+		case 432 /* ImportStatementClause */:
 			return objectImportStatementClause$view(data, handle, route);
-		case 434 /* YieldExpressionDelegate */:
+		case 433 /* YieldExpressionDelegate */:
 			return objectYieldExpressionDelegate$view(data, handle, route);
-		case 436 /* ExportStatementNamespaceExport */:
+		case 435 /* ExportStatementNamespaceExport */:
 			return objectExportStatementNamespaceExport$view(data, handle, route);
-		case 437 /* CallExpressionCall */:
+		case 436 /* CallExpressionCall */:
 			return objectCallExpressionCall$view(data, handle, route);
-		case 438 /* CallExpressionTemplateCall */:
+		case 437 /* CallExpressionTemplateCall */:
 			return objectCallExpressionTemplateCall$view(data, handle, route);
-		case 439 /* CallExpressionMember */:
+		case 438 /* CallExpressionMember */:
 			return objectCallExpressionMember$view(data, handle, route);
-		case 440 /* StringDouble */:
+		case 439 /* StringDouble */:
 			return objectStringDouble$view(data, handle, route);
-		case 441 /* StringSingle */:
+		case 440 /* StringSingle */:
 			return objectStringSingle$view(data, handle, route);
-		case 442 /* UpdateExpressionPostfix */:
+		case 441 /* UpdateExpressionPostfix */:
 			return objectUpdateExpressionPostfix$view(data, handle, route);
-		case 443 /* UpdateExpressionPrefix */:
+		case 442 /* UpdateExpressionPrefix */:
 			return objectUpdateExpressionPrefix$view(data, handle, route);
-		case 444 /* ArrowFunctionParameter */:
+		case 443 /* ArrowFunctionParameter */:
 			return objectArrowFunctionParameter$view(data, handle, route);
-		case 445 /* ClassHeritageExtendsClause */:
+		case 444 /* ClassHeritageExtendsClause */:
 			return objectClassHeritageExtendsClause$view(data, handle, route);
-		case 446 /* ImportClauseDefaultImport */:
+		case 445 /* ImportClauseDefaultImport */:
 			return objectImportClauseDefaultImport$view(data, handle, route);
-		case 447 /* VariableDeclaratorPlain */:
+		case 446 /* VariableDeclaratorPlain */:
 			return objectVariableDeclaratorPlain$view(data, handle, route);
-		case 448 /* VariableDeclaratorDefinite */:
+		case 447 /* VariableDeclaratorDefinite */:
 			return objectVariableDeclaratorDefinite$view(data, handle, route);
-		case 451 /* ForDeclarationFunctionScoped */:
+		case 450 /* ForDeclarationFunctionScoped */:
 			return objectForDeclarationFunctionScoped$view(data, handle, route);
-		case 452 /* ForDeclarationBlockScoped */:
+		case 451 /* ForDeclarationBlockScoped */:
 			return objectForDeclarationBlockScoped$view(data, handle, route);
-		case 453 /* ForDeclarationDisposable */:
+		case 452 /* ForDeclarationDisposable */:
 			return objectForDeclarationDisposable$view(data, handle, route);
-		case 454 /* ForInitializerBlockScoped */:
+		case 453 /* ForInitializerBlockScoped */:
 			return objectForInitializerBlockScoped$view(data, handle, route);
-		case 455 /* ForInitializerFunctionScoped */:
+		case 454 /* ForInitializerFunctionScoped */:
 			return objectForInitializerFunctionScoped$view(data, handle, route);
-		case 456 /* ForInitializerDisposable */:
+		case 455 /* ForInitializerDisposable */:
 			return objectForInitializerDisposable$view(data, handle, route);
-		case 464 /* SetterParameters */:
+		case 463 /* SetterParameters */:
 			return objectSetterParameters$view(data, handle, route);
-		case 465 /* SetterParameter */:
+		case 464 /* SetterParameter */:
 			return objectSetterParameter$view(data, handle, route);
-		case 489 /* MethodDefinitionPlain */:
+		case 487 /* MethodDefinitionPlain */:
 			return objectMethodDefinitionPlain$view(data, handle, route);
-		case 490 /* MethodDefinitionGetter */:
+		case 488 /* MethodDefinitionGetter */:
 			return objectMethodDefinitionGetter$view(data, handle, route);
-		case 491 /* MethodDefinitionSetter */:
+		case 489 /* MethodDefinitionSetter */:
 			return objectMethodDefinitionSetter$view(data, handle, route);
-		case 492 /* MethodSignaturePlain */:
+		case 490 /* MethodSignaturePlain */:
 			return objectMethodSignaturePlain$view(data, handle, route);
-		case 493 /* MethodSignatureGetter */:
+		case 491 /* MethodSignatureGetter */:
 			return objectMethodSignatureGetter$view(data, handle, route);
-		case 494 /* MethodSignatureSetter */:
+		case 492 /* MethodSignatureSetter */:
 			return objectMethodSignatureSetter$view(data, handle, route);
-		case 496 /* ImportAliasEntityName */:
+		case 494 /* ImportAliasEntityName */:
 			return objectImportAliasEntityName$view(data, handle, route);
-		case 497 /* ImportAliasExternalModuleReference */:
+		case 495 /* ImportAliasExternalModuleReference */:
 			return objectImportAliasExternalModuleReference$view(data, handle, route);
-		case 498 /* AbstractMethodSignaturePlain */:
+		case 496 /* AbstractMethodSignaturePlain */:
 			return objectAbstractMethodSignaturePlain$view(data, handle, route);
-		case 499 /* AbstractMethodSignatureGetter */:
+		case 497 /* AbstractMethodSignatureGetter */:
 			return objectAbstractMethodSignatureGetter$view(data, handle, route);
-		case 500 /* AbstractMethodSignatureSetter */:
+		case 498 /* AbstractMethodSignatureSetter */:
 			return objectAbstractMethodSignatureSetter$view(data, handle, route);
-		case 501 /* PublicFieldDefinitionPlain */:
+		case 499 /* PublicFieldDefinitionPlain */:
 			return objectPublicFieldDefinitionPlain$view(data, handle, route);
-		case 502 /* PublicFieldDefinitionAccessor */:
+		case 500 /* PublicFieldDefinitionAccessor */:
 			return objectPublicFieldDefinitionAccessor$view(data, handle, route);
-		case 503 /* PublicFieldDefinitionAccessorDefinite */:
+		case 501 /* PublicFieldDefinitionAccessorDefinite */:
 			return objectPublicFieldDefinitionAccessorDefinite$view(data, handle, route);
-		case 504 /* ObjectProperties */:
+		case 502 /* ObjectProperties */:
 			return objectObjectProperties$view(data, handle, route, given);
-		case 505 /* ObjectPatternProperties */:
+		case 503 /* ObjectPatternProperties */:
 			return objectObjectPatternProperties$view(data, handle, route, given);
-		case 506 /* ExportDeclarationNamed */:
+		case 504 /* ExportDeclarationNamed */:
 			return objectExportDeclarationNamed$view(data, handle, route);
-		case 507 /* ExportDeclarationFrom */:
+		case 505 /* ExportDeclarationFrom */:
 			return objectExportDeclarationFrom$view(data, handle, route);
-		case 508 /* ExportDeclarationNamespace */:
+		case 506 /* ExportDeclarationNamespace */:
 			return objectExportDeclarationNamespace$view(data, handle, route);
-		case 509 /* ExportDeclarationAll */:
+		case 507 /* ExportDeclarationAll */:
 			return objectExportDeclarationAll$view(data, handle, route);
-		case 510 /* ExportAssignmentDefault */:
+		case 508 /* ExportAssignmentDefault */:
 			return objectExportAssignmentDefault$view(data, handle, route);
-		case 511 /* ExportAssignmentEquals */:
+		case 509 /* ExportAssignmentEquals */:
 			return objectExportAssignmentEquals$view(data, handle, route);
-		case 512 /* ExportedDeclarationPlain */:
+		case 510 /* ExportedDeclarationPlain */:
 			return objectExportedDeclarationPlain$view(data, handle, route);
-		case 513 /* ExportedDeclarationDefault */:
+		case 511 /* ExportedDeclarationDefault */:
 			return objectExportedDeclarationDefault$view(data, handle, route);
-		case 519 /* ReceiverParameterDeclaration */:
+		case 517 /* ReceiverParameterDeclaration */:
 			return objectReceiverParameterDeclaration$view(data, handle, route);
-		case 520 /* FormalParametersElementsReceiver */:
+		case 518 /* FormalParametersElementsReceiver */:
 			return objectFormalParametersElementsReceiver$view(data, handle, route);
-		case 521 /* FormalParametersElementsReceiverGroup */:
+		case 519 /* FormalParametersElementsReceiverGroup */:
 			return objectFormalParametersElementsReceiverGroup$view(data, handle, route, given);
-		case 250 /* QualifiedIdentifier */:
-		case 322 /* QualifiedIdentifier */:
-		case 487 /* QualifiedIdentifier */:
-		case 480 /* QualifiedIdentifier */:
-		case 488 /* QualifiedIdentifier */:
+		case 249 /* QualifiedIdentifier */:
+		case 321 /* QualifiedIdentifier */:
+		case 485 /* QualifiedIdentifier */:
+		case 478 /* QualifiedIdentifier */:
+		case 486 /* QualifiedIdentifier */:
 			return objectQualifiedIdentifier$view(data, handle, route);
-		case 555 /* InterfaceBody */:
+		case 553 /* InterfaceBody */:
 			return objectInterfaceBody$view(data, handle, route);
+		case 456 /* OrTypeExpression */:
 		case 457 /* OrTypeExpression */:
-		case 458 /* OrTypeExpression */:
 			return objectOrTypeExpression$view(data, handle, route, given);
+		case 458 /* AndTypeExpression */:
 		case 459 /* AndTypeExpression */:
-		case 460 /* AndTypeExpression */:
 			return objectAndTypeExpression$view(data, handle, route, given);
 		case 107 /* UnescapedDoubleStringFragment */:
 		case 108 /* UnescapedSingleStringFragment */:
 		case 114 /* RegexPattern */:
 		case 115 /* RegexFlags */:
 		case 1 /* Identifier */:
-		case 139 /* NumberDecimal */:
+		case 140 /* NumberDecimal */:
 		case 174 /* JsxText */:
 		case 171 /* TemplateChars */:
 			return leafView(data, handle, route);

@@ -74,15 +74,16 @@
  * 12. accepts-invalid-syntax, `f(a\nas T);` (an as_expression) and
  *     `function f(a: T\n[]) {}` (an array_type): no line break stands before
  *     `++`, `--`, `as`, `satisfies` and the `!` after an expression, nor
- *     before the `[`, `<`, `?` and `extends` after a type. Where a statement
+ *     before the `[`, `<` and `extends` after a type. Where a statement
  *     can end, the semicolon already ends it there. Elsewhere the same
  *     semicolon refuses the text. The grammar places the never-emitted
- *     `_type_suffix_on_line` and `_optional_mark_on_line` after a type; an
- *     expression is known by the binary operator that can follow, and where
- *     the parser can't tell the two apart yet, `[` and `<` go on. The grammar
- *     places `_on_any_line` where another reading of the same place takes the
- *     break: after a type of a heritage clause, the name `infer` declares, a
- *     tuple member's name and the type operator `readonly`.
+ *     `_type_suffix_on_line` after a type; an expression is known by the
+ *     binary operator that can follow, and where the parser can't tell the
+ *     two apart yet, `[` and `<` go on. The grammar places `_on_any_line`
+ *     where another reading of the same place takes the break: after a name
+ *     in a heritage clause, the name `infer` declares and the type operator
+ *     `readonly`. The `?` of an optional tuple member is still taken from the
+ *     next line: a marker for it alone would add 4% to the parser.
  */
 #include "tree_sitter/parser.h"
 
@@ -131,8 +132,6 @@ enum TokenType {
     // Never emitted: valid only after a type that `[`, `<` or `extends` can go
     // on with.
     TYPE_SUFFIX_ON_LINE,
-    // Never emitted: valid only after a type that `?` can make optional.
-    OPTIONAL_MARK_ON_LINE,
     // Never emitted: valid only where the next token may stand on any line,
     // although another reading of the same place forbids it.
     ON_ANY_LINE,
@@ -481,8 +480,6 @@ static bool scan_refused_line_break(TSLexer *lexer, const bool *valid_symbols, b
             return after_type;
         case '<':
             return after_type && !on_any_line;
-        case '?':
-            return valid_symbols[OPTIONAL_MARK_ON_LINE] && !after_expression && !on_any_line;
         case '=':
             if (!valid_symbols[LINE_BREAK_BEFORE_ARROW]) {
                 return false;
@@ -697,7 +694,7 @@ static inline bool external_scanner_scan(void *payload, TSLexer *lexer, const bo
 
     bool ends_statement = valid_symbols[AUTOMATIC_SEMICOLON] || valid_symbols[FUNCTION_SIGNATURE_AUTOMATIC_SEMICOLON] ||
                           valid_symbols[TYPE_MEMBER_AUTOMATIC_SEMICOLON];
-    if (!ends_statement && (valid_symbols[NAME_ON_LINE] || valid_symbols[TYPE_SUFFIX_ON_LINE] || valid_symbols[OPTIONAL_MARK_ON_LINE] ||
+    if (!ends_statement && (valid_symbols[NAME_ON_LINE] || valid_symbols[TYPE_SUFFIX_ON_LINE] ||
                             valid_symbols[LINE_BREAK_BEFORE_ARROW] || valid_symbols[LOGICAL_OR])) {
         bool read_on = false;
         if (scan_refused_line_break(lexer, valid_symbols, &read_on)) {

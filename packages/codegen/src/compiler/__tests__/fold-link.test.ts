@@ -1129,7 +1129,7 @@ describe('the copies the grammars show as their source', () => {
 		'leaves a copy given a name of its own unfolded',
 		async () => {
 			const { nodeMap } = await emitReadyModel('typescript');
-			expect([...nodeMap.nodes.values()].filter((node) => node.foldedKinds?.includes(node) === true).map((node) => node.kind).sort()).toEqual(['_automatic_semicolon', 'call_signature', 'formal_parameters', 'formal_parameters_elements', 'interface_declaration', 'pair', 'required_parameter']);
+			expect([...nodeMap.nodes.values()].filter((node) => node.foldedKinds?.includes(node) === true).map((node) => node.kind)).toEqual(['formal_parameters', 'pair', 'required_parameter', 'call_signature', 'formal_parameters_elements', '_automatic_semicolon']);
 			for (const named of ['setter_parameters', 'object_properties', 'object_pattern_properties']) {
 				expect(nodeMap.nodes.get(named), named).toBeDefined();
 				expect(nodeMap.nodes.get(named)!.foldedInto, named).toBeUndefined();

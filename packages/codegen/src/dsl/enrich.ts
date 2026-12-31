@@ -1,4 +1,4 @@
-import { besideSentinels, needsSentinel, zeroWidthNamesOf } from './primitives/role.ts';
+import { inOnlyReachableArm, needsSentinel, zeroWidthNamesOf } from './primitives/role.ts';
 import { layerRecordOf } from './layer-record.ts';
 import {
 	withContent,
@@ -302,6 +302,7 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 		inlineNames,
 		new Set(elementSupertypes),
 		ctx.sourceSymbols,
+		ctx.sentinels,
 		seedAutomaticVariants(baseInput)
 	);
 	const textTokens = mintInlineTextTokens(mergedRules, {
@@ -358,7 +359,7 @@ export function enrich<B = GrammarResult>(baseInput: B, authored: EnrichAuthored
 	return result as unknown as EnrichedGrammar<B>;
 }
 
-export function stampWiredVariants(wired: unknown, base: unknown, automatic: AutomaticVariants, elementChoices: ReadonlySet<string>, baseOf: CopyBase): void {
+export function stampWiredVariants(wired: unknown, base: unknown, automatic: AutomaticVariants, elementChoices: ReadonlySet<string>, sentinels: ReadonlySet<string>, baseOf: CopyBase): void {
 	const rules = baseRulesOf<Rule>(wired);
 	if (!rules) return;
 	const baseRules = baseRulesOf<Rule>(base) ?? {};
@@ -375,7 +376,7 @@ export function stampWiredVariants(wired: unknown, base: unknown, automatic: Aut
 		word: extractWordName(grammar.word)
 	});
 	const changed = new Set(Object.keys(rules).filter((name) => name !== LAYOUT_SUPERTYPE && JSON.stringify(rules[name]) !== JSON.stringify(baseRules[name])));
-	stampAutomaticVariants(rules, supertypeNames, inlineNames, elementChoices, symbols, automatic, changed, baseOf);
+	stampAutomaticVariants(rules, supertypeNames, inlineNames, elementChoices, symbols, sentinels, automatic, changed, baseOf);
 }
 
 export const ENRICH_RULE_ORIGINS_KEY = '__enrichedRuleOrigins__' as const;
@@ -491,6 +492,8 @@ function withoutOtherLabels(rule: Rule, holders: ReadonlySet<string>): Rule {
 }
 
 function applyFieldWrapPasses(ruleName: string, rule: Rule, ctx: EnrichCtx): Rule {
+	const wrappedArm = inOnlyReachableArm(rule, ctx.sentinels, (arm) => applyFieldWrapPasses(ruleName, arm, ctx));
+	if (wrappedArm !== undefined) return wrappedArm;
 	const MAX_ITERATIONS = 8;
 	let r = rule;
 	let converged = false;
@@ -2029,12 +2032,12 @@ function applyClauseHoist(
 	const { rulesBag } = ctx;
 	const seqBody = optionalSeqBodyOf(rule);
 	if (needsSentinel(seqBody ?? rule, ctx.sentinels)) return rule;
+	const hoistedArm = inOnlyReachableArm(rule, ctx.sentinels, (arm) => applyClauseHoist(parentKind, arm, ctx, counter, ambientPrecs, enclosingFieldName));
+	if (hoistedArm !== undefined) return hoistedArm;
 	if (seqBody !== undefined) {
 		const recursedSeqBody = applyClauseHoist(parentKind, seqBody, ctx, counter, ambientPrecs, enclosingFieldName);
 
-		if (!isSeqType(unwrapPrec(besideSentinels(recursedSeqBody, ctx.sentinels)).type)) {
-			return recursedSeqBody === seqBody ? rule : withOptionalContent(rule, recursedSeqBody);
-		} else if (matchesEmpty(recursedSeqBody)) {
+		if (matchesEmpty(recursedSeqBody)) {
 			counter.opt += 1;
 			if (recursedSeqBody === seqBody) return rule;
 			return withOptionalContent(rule, recursedSeqBody);
@@ -2125,7 +2128,7 @@ function applyClauseHoist(
 
 	if (isChoiceType(rule.type)) {
 		let choiceRule = rule;
-		const permutationChoice = isPermutationChoice(besideSentinels(rule, ctx.sentinels), rulesBag, ctx.kwRules, ctx.wordMatcher);
+		const permutationChoice = isPermutationChoice(rule, rulesBag, ctx.kwRules, ctx.wordMatcher);
 		const selfFold = selfReferentialFoldOf(parentKind, rule) !== undefined;
 		if (permutationChoice) {
 			choiceRule = ctx.shapes.noted('permutation-arm-keyword', parentKind, rule, promotePermutationArmKeywords(rule, ctx));

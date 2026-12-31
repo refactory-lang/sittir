@@ -210,6 +210,8 @@ describe('a line break before a token that goes on with a type or an expression'
 			['function f(a: T', '[]) {}'],
 			['function f(a: T', '[0]) {}'],
 			['function f(a: T', '<U>) {}'],
+			['type A = [T', '<U>];'],
+			['type A = [B', 'extends C ? D : E];'],
 			['function f(a: B', 'extends C ? D : E) {}'],
 			['f(i', '++);'],
 			['f(i', '--);'],
@@ -221,8 +223,8 @@ describe('a line break before a token that goes on with a type or an expression'
 		expect(read(ours, text).hasError).toBe(true);
 	});
 
-	it.each(['type A = [T\n?];', 'type A = [T // c\n?];'])('refuses %j, where a name could still stand', (text) => {
-		expect(read(ours, text).hasError).toBe(true);
+	it.each(broken([['type A = [T', '?];']]))('still takes %j, which tsc refuses', (text) => {
+		expect(read(ours, text).hasError).toBe(false);
 	});
 
 	it.each(

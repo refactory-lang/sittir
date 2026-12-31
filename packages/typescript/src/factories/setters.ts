@@ -24789,471 +24789,471 @@ export function withNode(node: object, setter: string, args: readonly unknown[])
 			return withEscapeSequence(node, setter, args);
 		case 116 /* PrivatePropertyIdentifier */:
 			return withPrivatePropertyIdentifier(node, setter, args);
-		case 132 /* CommentLine */:
+		case 133 /* CommentLine */:
 			return withCommentLine(node, setter, args);
-		case 133 /* CommentBlock */:
+		case 134 /* CommentBlock */:
 			return withCommentBlock(node, setter, args);
-		case 134 /* NumberHex */:
+		case 135 /* NumberHex */:
 			return withNumberHex(node, setter, args);
-		case 135 /* NumberFloatPoint */:
+		case 136 /* NumberFloatPoint */:
 			return withNumberFloatPoint(node, setter, args);
-		case 136 /* NumberFloatLeadingPoint */:
+		case 137 /* NumberFloatLeadingPoint */:
 			return withNumberFloatLeadingPoint(node, setter, args);
-		case 137 /* NumberFloatScientific */:
+		case 138 /* NumberFloatScientific */:
 			return withNumberFloatScientific(node, setter, args);
-		case 138 /* NumberLegacyOctal */:
+		case 139 /* NumberLegacyOctal */:
 			return withNumberLegacyOctal(node, setter, args);
-		case 140 /* NumberBinary */:
+		case 141 /* NumberBinary */:
 			return withNumberBinary(node, setter, args);
-		case 141 /* NumberOctal */:
+		case 142 /* NumberOctal */:
 			return withNumberOctal(node, setter, args);
-		case 142 /* NumberBigintHex */:
+		case 143 /* NumberBigintHex */:
 			return withNumberBigintHex(node, setter, args);
-		case 143 /* NumberBigintBinary */:
+		case 144 /* NumberBigintBinary */:
 			return withNumberBigintBinary(node, setter, args);
-		case 144 /* NumberBigintOctal */:
+		case 145 /* NumberBigintOctal */:
 			return withNumberBigintOctal(node, setter, args);
-		case 145 /* NumberBigintDecimal */:
+		case 146 /* NumberBigintDecimal */:
 			return withNumberBigintDecimal(node, setter, args);
-		case 196 /* Program */:
+		case 195 /* Program */:
 			return withProgram(node, setter, args);
-		case 198 /* NamespaceExport */:
+		case 197 /* NamespaceExport */:
 			return withNamespaceExport(node, setter, args);
-		case 199 /* ExportClause */:
+		case 198 /* ExportClause */:
 			return withExportClause(node, setter, args);
-		case 200 /* ExportSpecifier */:
+		case 199 /* ExportSpecifier */:
 			return withExportSpecifier(node, setter, args);
-		case 204 /* ImportStatement */:
+		case 203 /* ImportStatement */:
 			return withImportStatement(node, setter, args);
-		case 205 /* ImportClause */:
+		case 204 /* ImportClause */:
 			return withImportClause(node, setter, args);
-		case 207 /* NamespaceImport */:
+		case 206 /* NamespaceImport */:
 			return withNamespaceImport(node, setter, args);
-		case 208 /* NamedImports */:
+		case 207 /* NamedImports */:
 			return withNamedImports(node, setter, args);
-		case 209 /* ImportSpecifier */:
+		case 208 /* ImportSpecifier */:
 			return withImportSpecifier(node, setter, args);
-		case 210 /* ImportAttribute */:
+		case 209 /* ImportAttribute */:
 			return withImportAttribute(node, setter, args);
-		case 212 /* ExpressionStatement */:
+		case 211 /* ExpressionStatement */:
 			return withExpressionStatement(node, setter, args);
-		case 213 /* VariableDeclaration */:
+		case 212 /* VariableDeclaration */:
 			return withVariableDeclaration(node, setter, args);
-		case 214 /* LexicalDeclaration */:
+		case 213 /* LexicalDeclaration */:
 			return withLexicalDeclaration(node, setter, args);
-		case 215 /* UsingDeclaration */:
+		case 214 /* UsingDeclaration */:
 			return withUsingDeclaration(node, setter, args);
-		case 217 /* StatementBlock */:
+		case 216 /* StatementBlock */:
 			return withStatementBlock(node, setter, args);
-		case 218 /* ElseClause */:
+		case 217 /* ElseClause */:
 			return withElseClause(node, setter, args);
-		case 219 /* IfStatement */:
+		case 218 /* IfStatement */:
 			return withIfStatement(node, setter, args);
-		case 220 /* SwitchStatement */:
+		case 219 /* SwitchStatement */:
 			return withSwitchStatement(node, setter, args);
-		case 221 /* ForStatement */:
+		case 220 /* ForStatement */:
 			return withForStatement(node, setter, args);
-		case 222 /* ForInStatement */:
+		case 221 /* ForInStatement */:
 			return withForInStatement(node, setter, args);
-		case 224 /* WhileStatement */:
+		case 223 /* WhileStatement */:
 			return withWhileStatement(node, setter, args);
-		case 225 /* DoStatement */:
+		case 224 /* DoStatement */:
 			return withDoStatement(node, setter, args);
-		case 226 /* TryStatement */:
+		case 225 /* TryStatement */:
 			return withTryStatement(node, setter, args);
-		case 227 /* WithStatement */:
+		case 226 /* WithStatement */:
 			return withWithStatement(node, setter, args);
-		case 228 /* BreakStatement */:
+		case 227 /* BreakStatement */:
 			return withBreakStatement(node, setter, args);
-		case 229 /* ContinueStatement */:
+		case 228 /* ContinueStatement */:
 			return withContinueStatement(node, setter, args);
-		case 230 /* DebuggerStatement */:
+		case 229 /* DebuggerStatement */:
 			return withDebuggerStatement(node, setter, args);
-		case 231 /* ReturnStatement */:
+		case 230 /* ReturnStatement */:
 			return withReturnStatement(node, setter, args);
-		case 232 /* ThrowStatement */:
+		case 231 /* ThrowStatement */:
 			return withThrowStatement(node, setter, args);
-		case 234 /* LabeledStatement */:
+		case 233 /* LabeledStatement */:
 			return withLabeledStatement(node, setter, args);
-		case 235 /* SwitchBody */:
+		case 234 /* SwitchBody */:
 			return withSwitchBody(node, setter, args);
-		case 236 /* SwitchCase */:
+		case 235 /* SwitchCase */:
 			return withSwitchCase(node, setter, args);
-		case 237 /* SwitchDefault */:
+		case 236 /* SwitchDefault */:
 			return withSwitchDefault(node, setter, args);
-		case 238 /* CatchClause */:
+		case 237 /* CatchClause */:
 			return withCatchClause(node, setter, args);
-		case 239 /* FinallyClause */:
+		case 238 /* FinallyClause */:
 			return withFinallyClause(node, setter, args);
-		case 240 /* ParenthesizedExpression */:
+		case 239 /* ParenthesizedExpression */:
 			return withParenthesizedExpression(node, setter, args);
-		case 243 /* YieldExpression */:
+		case 242 /* YieldExpression */:
 			return withYieldExpression(node, setter, args);
-		case 244 /* Object */:
+		case 243 /* Object */:
 			return withObject(node, setter, args);
-		case 245 /* ObjectPattern */:
+		case 244 /* ObjectPattern */:
 			return withObjectPattern(node, setter, args);
-		case 246 /* AssignmentPattern */:
+		case 245 /* AssignmentPattern */:
 			return withAssignmentPattern(node, setter, args);
-		case 247 /* ObjectAssignmentPattern */:
+		case 246 /* ObjectAssignmentPattern */:
 			return withObjectAssignmentPattern(node, setter, args);
-		case 248 /* Array */:
+		case 247 /* Array */:
 			return withArray(node, setter, args);
-		case 249 /* ArrayPattern */:
+		case 248 /* ArrayPattern */:
 			return withArrayPattern(node, setter, args);
-		case 250 /* QualifiedIdentifier */:
+		case 249 /* QualifiedIdentifier */:
 			return withQualifiedIdentifier(node, setter, args);
-		case 251 /* Class */:
+		case 250 /* Class */:
 			return withClass(node, setter, args);
-		case 252 /* ClassDeclaration */:
+		case 251 /* ClassDeclaration */:
 			return withClassDeclaration(node, setter, args);
-		case 253 /* ClassHeritage */:
+		case 252 /* ClassHeritage */:
 			return withClassHeritage(node, setter, args);
-		case 254 /* FunctionExpression */:
+		case 253 /* FunctionExpression */:
 			return withFunctionExpression(node, setter, args);
-		case 255 /* FunctionDeclaration */:
+		case 254 /* FunctionDeclaration */:
 			return withFunctionDeclaration(node, setter, args);
-		case 256 /* GeneratorFunction */:
+		case 255 /* GeneratorFunction */:
 			return withGeneratorFunction(node, setter, args);
-		case 257 /* GeneratorFunctionDeclaration */:
+		case 256 /* GeneratorFunctionDeclaration */:
 			return withGeneratorFunctionDeclaration(node, setter, args);
-		case 258 /* ArrowFunction */:
+		case 257 /* ArrowFunction */:
 			return withArrowFunction(node, setter, args);
-		case 263 /* NewExpression */:
+		case 262 /* NewExpression */:
 			return withNewExpression(node, setter, args);
-		case 264 /* AwaitExpression */:
+		case 263 /* AwaitExpression */:
 			return withAwaitExpression(node, setter, args);
-		case 265 /* MemberExpression */:
+		case 264 /* MemberExpression */:
 			return withMemberExpression(node, setter, args);
-		case 266 /* SubscriptExpression */:
+		case 265 /* SubscriptExpression */:
 			return withSubscriptExpression(node, setter, args);
-		case 267 /* LhsExpression */:
+		case 266 /* LhsExpression */:
 			return withLhsExpression(node, setter, args);
-		case 268 /* AssignmentExpression */:
+		case 267 /* AssignmentExpression */:
 			return withAssignmentExpression(node, setter, args);
-		case 270 /* AugmentedAssignmentExpression */:
+		case 269 /* AugmentedAssignmentExpression */:
 			return withAugmentedAssignmentExpression(node, setter, args);
-		case 273 /* SpreadElement */:
+		case 272 /* SpreadElement */:
 			return withSpreadElement(node, setter, args);
-		case 274 /* TernaryExpression */:
+		case 273 /* TernaryExpression */:
 			return withTernaryExpression(node, setter, args);
-		case 276 /* UnaryExpression */:
+		case 275 /* UnaryExpression */:
 			return withUnaryExpression(node, setter, args);
-		case 278 /* SequenceExpression */:
+		case 277 /* SequenceExpression */:
 			return withSequenceExpression(node, setter, args);
-		case 280 /* TemplateString */:
+		case 279 /* TemplateString */:
 			return withTemplateString(node, setter, args);
-		case 281 /* TemplateSubstitution */:
+		case 280 /* TemplateSubstitution */:
 			return withTemplateSubstitution(node, setter, args);
-		case 282 /* Regex */:
+		case 281 /* Regex */:
 			return withRegex(node, setter, args);
-		case 290 /* Arguments */:
+		case 289 /* Arguments */:
 			return withArguments(node, setter, args);
-		case 291 /* Decorator */:
+		case 290 /* Decorator */:
 			return withDecorator(node, setter, args);
-		case 292 /* DecoratorCallExpression */:
+		case 291 /* DecoratorCallExpression */:
 			return withDecoratorCallExpression(node, setter, args);
-		case 293 /* ClassBody */:
+		case 292 /* ClassBody */:
 			return withClassBody(node, setter, args);
-		case 294 /* FormalParameters */:
+		case 293 /* FormalParameters */:
 			return withFormalParameters(node, setter, args);
-		case 295 /* ClassStaticBlock */:
+		case 294 /* ClassStaticBlock */:
 			return withClassStaticBlock(node, setter, args);
-		case 297 /* RestPattern */:
+		case 296 /* RestPattern */:
 			return withRestPattern(node, setter, args);
-		case 299 /* Pair */:
+		case 298 /* Pair */:
 			return withPair(node, setter, args);
-		case 300 /* PairPattern */:
+		case 299 /* PairPattern */:
 			return withPairPattern(node, setter, args);
-		case 302 /* ComputedPropertyName */:
+		case 301 /* ComputedPropertyName */:
 			return withComputedPropertyName(node, setter, args);
-		case 305 /* NonNullExpression */:
+		case 304 /* NonNullExpression */:
 			return withNonNullExpression(node, setter, args);
-		case 308 /* FunctionSignature */:
+		case 307 /* FunctionSignature */:
 			return withFunctionSignature(node, setter, args);
-		case 309 /* TypeAssertion */:
+		case 308 /* TypeAssertion */:
 			return withTypeAssertion(node, setter, args);
-		case 310 /* AsExpression */:
+		case 309 /* AsExpression */:
 			return withAsExpression(node, setter, args);
-		case 311 /* SatisfiesExpression */:
+		case 310 /* SatisfiesExpression */:
 			return withSatisfiesExpression(node, setter, args);
-		case 312 /* InstantiationExpression */:
+		case 311 /* InstantiationExpression */:
 			return withInstantiationExpression(node, setter, args);
-		case 313 /* ExtendsClause */:
+		case 312 /* ExtendsClause */:
 			return withExtendsClause(node, setter, args);
-		case 314 /* ExtendsClauseSingle */:
+		case 313 /* ExtendsClauseSingle */:
 			return withExtendsClauseSingle(node, setter, args);
-		case 315 /* ImplementsClause */:
+		case 314 /* ImplementsClause */:
 			return withImplementsClause(node, setter, args);
-		case 316 /* AmbientDeclaration */:
+		case 315 /* AmbientDeclaration */:
 			return withAmbientDeclaration(node, setter, args);
-		case 317 /* AbstractClassDeclaration */:
+		case 316 /* AbstractClassDeclaration */:
 			return withAbstractClassDeclaration(node, setter, args);
-		case 318 /* Module */:
+		case 317 /* Module */:
 			return withModule(node, setter, args);
-		case 319 /* InternalModule */:
+		case 318 /* InternalModule */:
 			return withInternalModule(node, setter, args);
-		case 323 /* InterfaceDeclaration */:
+		case 322 /* InterfaceDeclaration */:
 			return withInterfaceDeclaration(node, setter, args);
-		case 324 /* ExtendsTypeClause */:
+		case 323 /* ExtendsTypeClause */:
 			return withExtendsTypeClause(node, setter, args);
-		case 325 /* EnumDeclaration */:
+		case 324 /* EnumDeclaration */:
 			return withEnumDeclaration(node, setter, args);
-		case 326 /* EnumBody */:
+		case 325 /* EnumBody */:
 			return withEnumBody(node, setter, args);
-		case 327 /* EnumAssignment */:
+		case 326 /* EnumAssignment */:
 			return withEnumAssignment(node, setter, args);
-		case 328 /* TypeAliasDeclaration */:
+		case 327 /* TypeAliasDeclaration */:
 			return withTypeAliasDeclaration(node, setter, args);
-		case 331 /* RequiredParameter */:
+		case 330 /* RequiredParameter */:
 			return withRequiredParameter(node, setter, args);
-		case 332 /* OptionalParameter */:
+		case 331 /* OptionalParameter */:
 			return withOptionalParameter(node, setter, args);
-		case 334 /* TypeAnnotation */:
+		case 333 /* TypeAnnotation */:
 			return withTypeAnnotation(node, setter, args);
-		case 335 /* Asserts */:
+		case 334 /* Asserts */:
 			return withAsserts(node, setter, args);
-		case 336 /* AssertsAnnotation */:
+		case 335 /* AssertsAnnotation */:
 			return withAssertsAnnotation(node, setter, args);
-		case 338 /* TupleParameter */:
+		case 337 /* TupleParameter */:
 			return withTupleParameter(node, setter, args);
-		case 339 /* OptionalTupleParameter */:
+		case 338 /* OptionalTupleParameter */:
 			return withOptionalTupleParameter(node, setter, args);
-		case 340 /* OptionalType */:
+		case 339 /* OptionalType */:
 			return withOptionalType(node, setter, args);
-		case 341 /* RestType */:
+		case 340 /* RestType */:
 			return withRestType(node, setter, args);
-		case 343 /* ConstructorType */:
+		case 342 /* ConstructorType */:
 			return withConstructorType(node, setter, args);
-		case 345 /* TemplateType */:
+		case 344 /* TemplateType */:
 			return withTemplateType(node, setter, args);
-		case 346 /* TemplateLiteralType */:
+		case 345 /* TemplateLiteralType */:
 			return withTemplateLiteralType(node, setter, args);
-		case 347 /* InferType */:
+		case 346 /* InferType */:
 			return withInferType(node, setter, args);
-		case 348 /* ConditionalType */:
+		case 347 /* ConditionalType */:
 			return withConditionalType(node, setter, args);
-		case 349 /* GenericType */:
+		case 348 /* GenericType */:
 			return withGenericType(node, setter, args);
-		case 350 /* TypePredicate */:
+		case 349 /* TypePredicate */:
 			return withTypePredicate(node, setter, args);
-		case 351 /* TypePredicateAnnotation */:
+		case 350 /* TypePredicateAnnotation */:
 			return withTypePredicateAnnotation(node, setter, args);
-		case 352 /* TypeQueryMemberExpression */:
+		case 351 /* TypeQueryMemberExpression */:
 			return withTypeQueryMemberExpression(node, setter, args);
-		case 353 /* TypeQuerySubscriptExpression */:
+		case 352 /* TypeQuerySubscriptExpression */:
 			return withTypeQuerySubscriptExpression(node, setter, args);
-		case 354 /* TypeQueryInstantiationExpression */:
+		case 353 /* TypeQueryInstantiationExpression */:
 			return withTypeQueryInstantiationExpression(node, setter, args);
-		case 355 /* TypeQuery */:
+		case 354 /* TypeQuery */:
 			return withTypeQuery(node, setter, args);
-		case 356 /* IndexTypeQuery */:
+		case 355 /* IndexTypeQuery */:
 			return withIndexTypeQuery(node, setter, args);
-		case 357 /* LookupType */:
+		case 356 /* LookupType */:
 			return withLookupType(node, setter, args);
-		case 358 /* LiteralType */:
+		case 357 /* LiteralType */:
 			return withLiteralType(node, setter, args);
-		case 360 /* ParenthesizedType */:
+		case 359 /* ParenthesizedType */:
 			return withParenthesizedType(node, setter, args);
-		case 362 /* TypeArguments */:
+		case 361 /* TypeArguments */:
 			return withTypeArguments(node, setter, args);
-		case 363 /* ObjectType */:
+		case 362 /* ObjectType */:
 			return withObjectType(node, setter, args);
-		case 364 /* CallSignature */:
+		case 363 /* CallSignature */:
 			return withCallSignature(node, setter, args);
-		case 365 /* PropertySignature */:
+		case 364 /* PropertySignature */:
 			return withPropertySignature(node, setter, args);
-		case 366 /* TypeParameters */:
+		case 365 /* TypeParameters */:
 			return withTypeParameters(node, setter, args);
-		case 367 /* TypeParameter */:
+		case 366 /* TypeParameter */:
 			return withTypeParameter(node, setter, args);
-		case 368 /* DefaultType */:
+		case 367 /* DefaultType */:
 			return withDefaultType(node, setter, args);
-		case 369 /* Constraint */:
+		case 368 /* Constraint */:
 			return withConstraint(node, setter, args);
-		case 370 /* ConstructSignature */:
+		case 369 /* ConstructSignature */:
 			return withConstructSignature(node, setter, args);
-		case 371 /* IndexSignature */:
+		case 370 /* IndexSignature */:
 			return withIndexSignature(node, setter, args);
-		case 372 /* ArrayType */:
+		case 371 /* ArrayType */:
 			return withArrayType(node, setter, args);
-		case 373 /* TupleType */:
+		case 372 /* TupleType */:
 			return withTupleType(node, setter, args);
-		case 374 /* ReadonlyType */:
+		case 373 /* ReadonlyType */:
 			return withReadonlyType(node, setter, args);
-		case 377 /* FunctionType */:
+		case 376 /* FunctionType */:
 			return withFunctionType(node, setter, args);
-		case 378 /* ExportSpecifiers */:
+		case 377 /* ExportSpecifiers */:
 			return withExportSpecifiers(node, setter, args);
-		case 379 /* ImportSpecifiers */:
+		case 378 /* ImportSpecifiers */:
 			return withImportSpecifiers(node, setter, args);
-		case 381 /* FormalParametersElements */:
+		case 380 /* FormalParametersElements */:
 			return withFormalParametersElements(node, setter, args);
-		case 382 /* EnumBodyElementName */:
+		case 381 /* EnumBodyElementName */:
 			return withEnumBodyElementName(node, setter, args);
-		case 384 /* EnumBodyElements */:
+		case 383 /* EnumBodyElements */:
 			return withEnumBodyElements(node, setter, args);
-		case 385 /* Types */:
+		case 384 /* Types */:
 			return withTypes(node, setter, args);
-		case 386 /* TypeParametersElements */:
+		case 385 /* TypeParametersElements */:
 			return withTypeParametersElements(node, setter, args);
-		case 387 /* TupleTypeMembers */:
+		case 386 /* TupleTypeMembers */:
 			return withTupleTypeMembers(node, setter, args);
-		case 388 /* ImportClauseGroup */:
+		case 387 /* ImportClauseGroup */:
 			return withImportClauseGroup(node, setter, args);
-		case 389 /* CatchClauseGroup */:
+		case 388 /* CatchClauseGroup */:
 			return withCatchClauseGroup(node, setter, args);
-		case 390 /* GetAccessorSignature */:
+		case 389 /* GetAccessorSignature */:
 			return withGetAccessorSignature(node, setter, args);
-		case 392 /* GlobalModuleDeclaration */:
+		case 391 /* GlobalModuleDeclaration */:
 			return withGlobalModuleDeclaration(node, setter, args);
-		case 393 /* ModuleBlock */:
+		case 392 /* ModuleBlock */:
 			return withModuleBlock(node, setter, args);
-		case 395 /* ImportAttributeElements */:
+		case 394 /* ImportAttributeElements */:
 			return withImportAttributeElements(node, setter, args);
-		case 396 /* ReexportSpecifier */:
+		case 395 /* ReexportSpecifier */:
 			return withReexportSpecifier(node, setter, args);
-		case 399 /* ReexportSpecifiers */:
+		case 398 /* ReexportSpecifiers */:
 			return withReexportSpecifiers(node, setter, args);
-		case 400 /* ReexportClause */:
+		case 399 /* ReexportClause */:
 			return withReexportClause(node, setter, args);
-		case 403 /* ImportTypeAttributes */:
+		case 402 /* ImportTypeAttributes */:
 			return withImportTypeAttributes(node, setter, args);
-		case 406 /* ImportType */:
+		case 405 /* ImportType */:
 			return withImportType(node, setter, args);
-		case 407 /* MappedTypeTypeParameter */:
+		case 406 /* MappedTypeTypeParameter */:
 			return withMappedTypeTypeParameter(node, setter, args);
-		case 409 /* MappedTypeReadonlyToken */:
+		case 408 /* MappedTypeReadonlyToken */:
 			return withMappedTypeReadonlyToken(node, setter, args);
-		case 410 /* MappedTypeQuestionToken */:
+		case 409 /* MappedTypeQuestionToken */:
 			return withMappedTypeQuestionToken(node, setter, args);
-		case 411 /* MappedType */:
+		case 410 /* MappedType */:
 			return withMappedType(node, setter, args);
-		case 412 /* ConstructorDeclaration */:
+		case 411 /* ConstructorDeclaration */:
 			return withConstructorDeclaration(node, setter, args);
-		case 413 /* ConstructorSignature */:
+		case 412 /* ConstructorSignature */:
 			return withConstructorSignature(node, setter, args);
-		case 422 /* ForBinding */:
+		case 421 /* ForBinding */:
 			return withForBinding(node, setter, args);
-		case 423 /* ObjectTypeContent */:
+		case 422 /* ObjectTypeContent */:
 			return withObjectTypeContent(node, setter, args);
-		case 424 /* LiteralTypeNegativeNumber */:
+		case 423 /* LiteralTypeNegativeNumber */:
 			return withLiteralTypeNegativeNumber(node, setter, args);
-		case 426 /* BinaryExpressionIn */:
+		case 425 /* BinaryExpressionIn */:
 			return withBinaryExpressionIn(node, setter, args);
-		case 427 /* BinaryExpressionDefault */:
+		case 426 /* BinaryExpressionDefault */:
 			return withBinaryExpressionDefault(node, setter, args);
-		case 430 /* ClassBodyMemberMethod */:
+		case 429 /* ClassBodyMemberMethod */:
 			return withClassBodyMemberMethod(node, setter, args);
-		case 431 /* ClassBodyMemberMethodSig */:
+		case 430 /* ClassBodyMemberMethodSig */:
 			return withClassBodyMemberMethodSig(node, setter, args);
-		case 432 /* ClassBodyMemberDeclaration */:
+		case 431 /* ClassBodyMemberDeclaration */:
 			return withClassBodyMemberDeclaration(node, setter, args);
-		case 433 /* ImportStatementClause */:
+		case 432 /* ImportStatementClause */:
 			return withImportStatementClause(node, setter, args);
-		case 434 /* YieldExpressionDelegate */:
+		case 433 /* YieldExpressionDelegate */:
 			return withYieldExpressionDelegate(node, setter, args);
-		case 436 /* ExportStatementNamespaceExport */:
+		case 435 /* ExportStatementNamespaceExport */:
 			return withExportStatementNamespaceExport(node, setter, args);
-		case 437 /* CallExpressionCall */:
+		case 436 /* CallExpressionCall */:
 			return withCallExpressionCall(node, setter, args);
-		case 438 /* CallExpressionTemplateCall */:
+		case 437 /* CallExpressionTemplateCall */:
 			return withCallExpressionTemplateCall(node, setter, args);
-		case 439 /* CallExpressionMember */:
+		case 438 /* CallExpressionMember */:
 			return withCallExpressionMember(node, setter, args);
-		case 440 /* StringDouble */:
+		case 439 /* StringDouble */:
 			return withStringDouble(node, setter, args);
-		case 441 /* StringSingle */:
+		case 440 /* StringSingle */:
 			return withStringSingle(node, setter, args);
-		case 442 /* UpdateExpressionPostfix */:
+		case 441 /* UpdateExpressionPostfix */:
 			return withUpdateExpressionPostfix(node, setter, args);
-		case 443 /* UpdateExpressionPrefix */:
+		case 442 /* UpdateExpressionPrefix */:
 			return withUpdateExpressionPrefix(node, setter, args);
-		case 444 /* ArrowFunctionParameter */:
+		case 443 /* ArrowFunctionParameter */:
 			return withArrowFunctionParameter(node, setter, args);
-		case 445 /* ClassHeritageExtendsClause */:
+		case 444 /* ClassHeritageExtendsClause */:
 			return withClassHeritageExtendsClause(node, setter, args);
-		case 446 /* ImportClauseDefaultImport */:
+		case 445 /* ImportClauseDefaultImport */:
 			return withImportClauseDefaultImport(node, setter, args);
-		case 447 /* VariableDeclaratorPlain */:
+		case 446 /* VariableDeclaratorPlain */:
 			return withVariableDeclaratorPlain(node, setter, args);
-		case 448 /* VariableDeclaratorDefinite */:
+		case 447 /* VariableDeclaratorDefinite */:
 			return withVariableDeclaratorDefinite(node, setter, args);
-		case 451 /* ForDeclarationFunctionScoped */:
+		case 450 /* ForDeclarationFunctionScoped */:
 			return withForDeclarationFunctionScoped(node, setter, args);
-		case 452 /* ForDeclarationBlockScoped */:
+		case 451 /* ForDeclarationBlockScoped */:
 			return withForDeclarationBlockScoped(node, setter, args);
-		case 453 /* ForDeclarationDisposable */:
+		case 452 /* ForDeclarationDisposable */:
 			return withForDeclarationDisposable(node, setter, args);
-		case 454 /* ForInitializerBlockScoped */:
+		case 453 /* ForInitializerBlockScoped */:
 			return withForInitializerBlockScoped(node, setter, args);
-		case 455 /* ForInitializerFunctionScoped */:
+		case 454 /* ForInitializerFunctionScoped */:
 			return withForInitializerFunctionScoped(node, setter, args);
-		case 456 /* ForInitializerDisposable */:
+		case 455 /* ForInitializerDisposable */:
 			return withForInitializerDisposable(node, setter, args);
-		case 457 /* OrTypeExpression */:
+		case 456 /* OrTypeExpression */:
 			return withOrTypeExpression(node, setter, args);
-		case 459 /* AndTypeExpression */:
+		case 458 /* AndTypeExpression */:
 			return withAndTypeExpression(node, setter, args);
-		case 464 /* SetterParameters */:
+		case 463 /* SetterParameters */:
 			return withSetterParameters(node, setter, args);
-		case 465 /* SetterParameter */:
+		case 464 /* SetterParameter */:
 			return withSetterParameter(node, setter, args);
-		case 489 /* MethodDefinitionPlain */:
+		case 487 /* MethodDefinitionPlain */:
 			return withMethodDefinitionPlain(node, setter, args);
-		case 490 /* MethodDefinitionGetter */:
+		case 488 /* MethodDefinitionGetter */:
 			return withMethodDefinitionGetter(node, setter, args);
-		case 491 /* MethodDefinitionSetter */:
+		case 489 /* MethodDefinitionSetter */:
 			return withMethodDefinitionSetter(node, setter, args);
-		case 492 /* MethodSignaturePlain */:
+		case 490 /* MethodSignaturePlain */:
 			return withMethodSignaturePlain(node, setter, args);
-		case 493 /* MethodSignatureGetter */:
+		case 491 /* MethodSignatureGetter */:
 			return withMethodSignatureGetter(node, setter, args);
-		case 494 /* MethodSignatureSetter */:
+		case 492 /* MethodSignatureSetter */:
 			return withMethodSignatureSetter(node, setter, args);
-		case 496 /* ImportAliasEntityName */:
+		case 494 /* ImportAliasEntityName */:
 			return withImportAliasEntityName(node, setter, args);
-		case 497 /* ImportAliasExternalModuleReference */:
+		case 495 /* ImportAliasExternalModuleReference */:
 			return withImportAliasExternalModuleReference(node, setter, args);
-		case 498 /* AbstractMethodSignaturePlain */:
+		case 496 /* AbstractMethodSignaturePlain */:
 			return withAbstractMethodSignaturePlain(node, setter, args);
-		case 499 /* AbstractMethodSignatureGetter */:
+		case 497 /* AbstractMethodSignatureGetter */:
 			return withAbstractMethodSignatureGetter(node, setter, args);
-		case 500 /* AbstractMethodSignatureSetter */:
+		case 498 /* AbstractMethodSignatureSetter */:
 			return withAbstractMethodSignatureSetter(node, setter, args);
-		case 501 /* PublicFieldDefinitionPlain */:
+		case 499 /* PublicFieldDefinitionPlain */:
 			return withPublicFieldDefinitionPlain(node, setter, args);
-		case 502 /* PublicFieldDefinitionAccessor */:
+		case 500 /* PublicFieldDefinitionAccessor */:
 			return withPublicFieldDefinitionAccessor(node, setter, args);
-		case 503 /* PublicFieldDefinitionAccessorDefinite */:
+		case 501 /* PublicFieldDefinitionAccessorDefinite */:
 			return withPublicFieldDefinitionAccessorDefinite(node, setter, args);
-		case 504 /* ObjectProperties */:
+		case 502 /* ObjectProperties */:
 			return withObjectProperties(node, setter, args);
-		case 505 /* ObjectPatternProperties */:
+		case 503 /* ObjectPatternProperties */:
 			return withObjectPatternProperties(node, setter, args);
-		case 506 /* ExportDeclarationNamed */:
+		case 504 /* ExportDeclarationNamed */:
 			return withExportDeclarationNamed(node, setter, args);
-		case 507 /* ExportDeclarationFrom */:
+		case 505 /* ExportDeclarationFrom */:
 			return withExportDeclarationFrom(node, setter, args);
-		case 508 /* ExportDeclarationNamespace */:
+		case 506 /* ExportDeclarationNamespace */:
 			return withExportDeclarationNamespace(node, setter, args);
-		case 509 /* ExportDeclarationAll */:
+		case 507 /* ExportDeclarationAll */:
 			return withExportDeclarationAll(node, setter, args);
-		case 510 /* ExportAssignmentDefault */:
+		case 508 /* ExportAssignmentDefault */:
 			return withExportAssignmentDefault(node, setter, args);
-		case 511 /* ExportAssignmentEquals */:
+		case 509 /* ExportAssignmentEquals */:
 			return withExportAssignmentEquals(node, setter, args);
-		case 512 /* ExportedDeclarationPlain */:
+		case 510 /* ExportedDeclarationPlain */:
 			return withExportedDeclarationPlain(node, setter, args);
-		case 513 /* ExportedDeclarationDefault */:
+		case 511 /* ExportedDeclarationDefault */:
 			return withExportedDeclarationDefault(node, setter, args);
-		case 519 /* ReceiverParameterDeclaration */:
+		case 517 /* ReceiverParameterDeclaration */:
 			return withReceiverParameterDeclaration(node, setter, args);
-		case 520 /* FormalParametersElementsReceiver */:
+		case 518 /* FormalParametersElementsReceiver */:
 			return withFormalParametersElementsReceiver(node, setter, args);
-		case 521 /* FormalParametersElementsReceiverGroup */:
+		case 519 /* FormalParametersElementsReceiverGroup */:
 			return withFormalParametersElementsReceiverGroup(node, setter, args);
-		case 555 /* InterfaceBody */:
+		case 553 /* InterfaceBody */:
 			return withInterfaceBody(node, setter, args);
 	}
 	throw new Error(`no builder writes kind ${kind}, so a node of that kind has no $with`);

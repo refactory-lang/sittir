@@ -327,10 +327,13 @@ function layerResult(ctx: LayerCtx, bodies: ReadonlyMap<string, unknown>, lists:
 	});
 }
 
-function enrichFixpoint(result: GrammarResult, ctx: LayerCtx, effects: readonly Effect[], roles: ReadonlyMap<string, ExternalRole>): LayerFixpoint {
+function sentinelsOf(ctx: LayerCtx, roles: ReadonlyMap<string, ExternalRole>): ReadonlySet<string> {
+	return zeroWidthNamesOf(new Map([...(ctx.inherited?.records.externalRoles ?? []), ...roles]));
+}
+
+function enrichFixpoint(result: GrammarResult, ctx: LayerCtx, effects: readonly Effect[], sentinels: ReadonlySet<string>): LayerFixpoint {
 	const before = baseRulesOf<unknown>(result) ?? {};
 	const displayFamilies = displayFamiliesOf(effects, shownDisplaysOf(before as Record<string, AnyRule>));
-	const sentinels = zeroWidthNamesOf(new Map([...(ctx.inherited?.records.externalRoles ?? []), ...roles]));
 	const checked = enrich(withEnrichSidecarsOf(result, ctx.base, ctx.wire.liftCopies), { displayFamilies, sentinels }) as unknown as GrammarResult;
 	const after = baseRulesOf<unknown>(checked) ?? {};
 	const changed = [...new Set([...Object.keys(before), ...Object.keys(after)])]
@@ -595,7 +598,8 @@ function completeLayer(evaluated: Omit<LayerLists, 'conflicts'>, ctx: LayerCtx, 
 		ctx.inherited === undefined
 			? { splitFrom: provenanceHere.splitFrom, ...(provenanceHere.clones === undefined ? {} : { clones: provenanceHere.clones }), bindingEffects: [] }
 			: withoutDeadSources(appendProvenance(ctx.inherited.projections, provenanceHere), rules, reachable);
-	stampWiredVariants(view, ctx.base, wire.automaticVariants, new Set(wire.elementSupertypes.keys()), copyBaseOf(projections.splitFrom));
+	const sentinels = sentinelsOf(ctx, roles);
+	stampWiredVariants(view, ctx.base, wire.automaticVariants, new Set(wire.elementSupertypes.keys()), sentinels, copyBaseOf(projections.splitFrom));
 	const dead = deadEnrichMints(view.grammar, getEnrichMints(ctx.base), reachable);
 	const blank = nativeRuleFn<() => Rule<'evaluate'>>('blank');
 	const erased = blankedEmptyChoices(rules, dead);
@@ -619,7 +623,7 @@ function completeLayer(evaluated: Omit<LayerLists, 'conflicts'>, ctx: LayerCtx, 
 	const effects = [...(ctx.inherited?.effects ?? []), ...ctx.effects];
 	const result = layerResult(ctx, bodies, lists);
 	let fixpointResult: LayerFixpoint | undefined;
-	const fixpoint = (): LayerFixpoint => (fixpointResult ??= enrichFixpoint(result, ctx, effects, roles));
+	const fixpoint = (): LayerFixpoint => (fixpointResult ??= enrichFixpoint(result, ctx, effects, sentinels));
 	const generated = ctx.config.generated === true;
 	if (!generated) ctx.diagnostics.push(...fixpoint().diagnostics);
 	const own = ownRecordsOf(wire, { supertypes: [...symbolNamesOf(supertypes)], roles, unmatchedGroups: unmatchedGroupPatterns(rules, baseRules, wire, effects) });

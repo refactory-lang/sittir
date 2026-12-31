@@ -65,7 +65,6 @@ const withNames =
 		choice(...(names.type === 'CHOICE' ? names.members : [names]), ...words.map((word) => alias(word, $.identifier)));
 const withContextualKeywords = withNames(CONTEXTUAL_KEYWORDS);
 const withBuiltInTypeNames = withNames(['bigint']);
-const onAnyLine = ($: any, rule: any): any => seq(rule, optional($._on_any_line));
 const BIGINT_TYPE_WITNESSES = [{ text: 'let x: bigint;\n', form: ['bigint'], kind: 'predefined_type', read: 'type_identifier' }] as const;
 const MEMBER_NAMED_AS_MODIFIER_WITNESSES = [
 	{ text: 'class A { accessor() {} }\n', form: [{ symbol: 'identifier' }, { symbol: 'formal_parameters' }, { symbol: 'statement_block' }], kind: 'method_definition' },
@@ -538,13 +537,9 @@ const RETURN_LINE_BREAK_WITNESSES = [
 	{ text: 'function f() {\n  return\n  +x;\n}\n', form: ['return'], kind: 'return_statement', nodeText: 'return' }
 ] as const;
 const NAME_ON_THE_LINE = 'TypeScript isDeclaration: the name of a type alias, an interface, a namespace or a module stands on the line of the word before it (tsc TS1109, TS1128, TS1005)';
-const TYPE_ALIAS_LINE_BREAK_WITNESSES = [
-	{ text: 'export type\nT = U;\n', form: ['type', { symbol: '_type_identifier' }, '=', { symbol: 'type' }, ';'], kind: 'type_alias_declaration', production: NAME_ON_THE_LINE, counterpart: 'export type T\n= U;\n' }
-] as const;
-const INTERFACE_LINE_BREAK_WITNESSES = [
-	{ text: 'export interface\nI {}\n', form: ['interface', { symbol: '_type_identifier' }, { symbol: 'object_type' }], kind: 'interface_declaration', production: NAME_ON_THE_LINE, counterpart: 'export interface I\n{}\n' }
-] as const;
-const NAMESPACE_LINE_BREAK_WITNESSES = [
+const DECLARED_NAME_LINE_BREAK_WITNESSES = [
+	{ text: 'export type\nT = U;\n', form: ['type', { symbol: '_type_identifier' }, '=', { symbol: 'type' }, ';'], kind: 'type_alias_declaration', production: NAME_ON_THE_LINE, counterpart: 'export type T\n= U;\n' },
+	{ text: 'export interface\nI {}\n', form: ['interface', { symbol: '_type_identifier' }, { symbol: 'object_type' }], kind: 'interface_declaration', production: NAME_ON_THE_LINE, counterpart: 'export interface I\n{}\n' },
 	{ text: 'export namespace\nN {}\n', form: ['namespace', { symbol: '_module' }], kind: 'internal_module', production: NAME_ON_THE_LINE, counterpart: 'export namespace N\n{}\n' }
 ] as const;
 const MODIFIER_ON_THE_LINE = 'TypeScript nextTokenIsOnSameLineAndCanFollowModifier: a modifier stands on the line of what it modifies (tsc TS1005, TS1109)';
@@ -560,21 +555,14 @@ const ABSTRACT_CLASS_LINE_BREAK_WITNESSES = [
 const ASYNC_SIGNATURE_LINE_BREAK_WITNESSES = [
 	{ text: 'export async\nfunction f(): T;\n', form: ['async', 'function', { symbol: 'identifier' }, { symbol: '_call_signature' }, ';'], kind: 'function_signature', production: 'ECMAScript AsyncFunctionDeclaration: `async` [no LineTerminator here] `function` (tsc TS1128)', counterpart: 'export async function\nf(): T;\n' }
 ] as const;
-const TYPE_SUFFIX_ON_LINE = 'TypeScript parsePostfixTypeOrHigher, parseTypeReference and parseType: no line break before the `[`, `<`, `?` or `extends` that goes on with a type (tsc TS1005, TS1109)';
-const ARRAY_TYPE_LINE_BREAK_WITNESSES = [
-	{ text: 'function f(a: T\n[]) {}\n', form: [{ symbol: 'primary_type' }, '[', ']'], kind: 'array_type', production: TYPE_SUFFIX_ON_LINE, counterpart: 'function f(a: T[\n]) {}\n' }
-] as const;
-const LOOKUP_TYPE_LINE_BREAK_WITNESSES = [
-	{ text: 'function f(a: T\n[0]) {}\n', form: [{ symbol: 'primary_type' }, '[', { symbol: 'type' }, ']'], kind: 'lookup_type', production: TYPE_SUFFIX_ON_LINE, counterpart: 'function f(a: T[\n0]) {}\n' }
-] as const;
-const GENERIC_TYPE_LINE_BREAK_WITNESSES = [
+const TYPE_SUFFIX_ON_LINE = 'TypeScript parsePostfixTypeOrHigher, parseTypeReference and parseType: no line break before the `[`, `<` or `extends` that goes on with a type (tsc TS1005, TS1109)';
+const TYPE_SUFFIX_LINE_BREAK_WITNESSES = [
+	{ text: 'function f(a: T\n[]) {}\n', form: [{ symbol: 'primary_type' }, '[', ']'], kind: 'array_type', production: TYPE_SUFFIX_ON_LINE, counterpart: 'function f(a: T[\n]) {}\n' },
+	{ text: 'function f(a: T\n[0]) {}\n', form: [{ symbol: 'primary_type' }, '[', { symbol: 'type' }, ']'], kind: 'lookup_type', production: TYPE_SUFFIX_ON_LINE, counterpart: 'function f(a: T[\n0]) {}\n' },
 	{ text: 'function f(a: T\n<U>) {}\n', form: [{ symbol: '_type_identifier' }, { symbol: 'type_arguments' }], kind: 'generic_type', production: TYPE_SUFFIX_ON_LINE, counterpart: 'function f(a: T<\nU>) {}\n' }
 ] as const;
 const CONDITIONAL_TYPE_LINE_BREAK_WITNESSES = [
 	{ text: 'function f(a: B\nextends C ? D : E) {}\n', form: [{ symbol: 'type' }, 'extends', { symbol: 'type' }, '?', { symbol: 'type' }, ':', { symbol: 'type' }], kind: 'conditional_type', production: TYPE_SUFFIX_ON_LINE, counterpart: 'function f(a: B extends\nC ? D : E) {}\n' }
-] as const;
-const OPTIONAL_TYPE_LINE_BREAK_WITNESSES = [
-	{ text: 'type A = [T\n?];\n', form: [{ symbol: 'type' }, '?'], kind: 'optional_type', production: TYPE_SUFFIX_ON_LINE, counterpart: 'type A = [T?\n];\n' }
 ] as const;
 const RESERVED_NAMES = 'ECMAScript IdentifierReference, BindingIdentifier and LabelIdentifier: no ReservedWord, which `export` and `new` are (tsc TS1359, TS1109)';
 const reservedName = (kind: string, text: string, ...form: readonly WitnessFormItem[]) => ({ text, form, kind, production: RESERVED_NAMES });
@@ -601,8 +589,20 @@ const AWAIT_CALL_MISREAD = [{ text: 'await (f)(x);\n', form: ['await', operand],
 const ASSERTED_UPDATE_MISREAD = [{ text: 'x = <T>a++;\n', form: ['<', { symbol: 'type' }, '>', operand], kind: 'type_assertion', nodeText: '<T>a++' }] as const;
 const LABEL_MISREAD = [{ text: 'x = () => { k: 1 };\n', form: [{ symbol: 'identifier' }, ':', { symbol: 'statement' }], kind: 'labeled_statement', nodeText: 'k: 1' }] as const;
 
-const beforeNoLineBreak = ($: Readonly<Record<string, SymbolRule<string>>>, token: string) => seq(token, optional($._no_line_break));
-const beforeNameOnLine = ($: Readonly<Record<string, SymbolRule<string>>>, word: string | GrammarRule) => seq(word, optional($._name_on_line));
+// The end of an arm that no parse completes: it only makes the marker valid at
+// its place. Error recovery inserts one missing token and never two, so the
+// arm lacks two: the marker and `_refused`, or `_refused` twice where the
+// scanner does give the marker.
+const refusedAfter = ($: Readonly<Record<string, SymbolRule<string>>>, marker: GrammarRule) => seq(marker, $._refused);
+const typeName = ($: Readonly<Record<string, SymbolRule<string>>>) => choice($._type_identifier, $.nested_type_identifier);
+const parameterModifierOnLine = ($: Readonly<Record<string, SymbolRule<string>>>) =>
+	seq(
+		repeat(field('decorator', $.decorator)),
+		choice($.accessibility_modifier, seq(optional($.accessibility_modifier), $.override_modifier), seq(optional($.accessibility_modifier), optional($.override_modifier), 'readonly')),
+		refusedAfter($, $._name_on_line)
+	);
+const namedOnAnyLine = ($: Readonly<Record<string, SymbolRule<string>>>, original: any) =>
+	choice(original, seq(original.members[0], optional(seq(original.members[1].members[0], original.members[1].members[1], ',')), typeName($), refusedAfter($, $._on_any_line)));
 
 const uncomparedTypeArguments = ($: Readonly<Record<string, SymbolRule<string>>>) =>
 	choice($.type_arguments, prec('type_arguments', seq($.type_arguments, choice('<', '>', '>=', '>>', '>>>', '+', '-'), $._refused)));
@@ -667,7 +667,7 @@ export default grammar(enrich(base), wire({
 	resolutions,
 	name: 'typescript',
 	layout: { newline: 'lists' },
-	externals: ($, previous) => previous.concat([role($._after_let, 'sentinel'), $._type_member_automatic_semicolon, role($._after_member_name, 'sentinel'), $._out_modifier, role($._refused, 'sentinel'), role($._no_line_break, 'sentinel'), role($._line_break_before_arrow, 'sentinel'), role($._name_on_line, 'sentinel'), role($._type_suffix_on_line, 'sentinel'), role($._optional_mark_on_line, 'sentinel'), role($._on_any_line, 'sentinel')]),
+	externals: ($, previous) => previous.concat([role($._after_let, 'sentinel'), $._type_member_automatic_semicolon, role($._after_member_name, 'sentinel'), $._out_modifier, role($._refused, 'sentinel'), role($._no_line_break, 'sentinel'), role($._line_break_before_arrow, 'sentinel'), role($._name_on_line, 'sentinel'), role($._type_suffix_on_line, 'sentinel'), role($._on_any_line, 'sentinel')]),
 	options: {
 		indent: preference('  '),
 		body: { before: preference('indent'), after: preference('dedent') },
@@ -890,10 +890,10 @@ export default grammar(enrich(base), wire({
 		_augmented_assignment_lhs: { 0: withContextualKeywords },
 		arrow_function_parameter: { 'parameter:': withContextualKeywords },
 		tuple_parameter: { 'name:': withContextualKeywords },
-		optional_tuple_parameter: [{ 'name:': withContextualKeywords }, { 'name:': onAnyLine }],
-		asserts: { 1: withBuiltInTypeNames },
-		extends_type_clause: [{ 'type:': withBuiltInTypeNames }, { 'type:': onAnyLine }],
-		implements_clause: { 'type:': onAnyLine },
+		optional_tuple_parameter: { 'name:': withContextualKeywords },
+		asserts: { '0/1': withBuiltInTypeNames },
+		extends_type_clause: [{ 'type:': withBuiltInTypeNames }, { '.': namedOnAnyLine }],
+		implements_clause: { '.': namedOnAnyLine },
 		switch_body: {
 			1: field('cases')
 		},
@@ -964,11 +964,11 @@ export default grammar(enrich(base), wire({
 			// then disagree and the clause never renders. The enrich-supplied
 			// inner field('type') is the single naming source.
 			1: field('name')
-		}, { 'name:': onAnyLine }],
+		}, { '.': ($, original) => choice(original as GrammarRule, seq('infer', $._type_identifier, refusedAfter($, $._on_any_line))) }],
 
 		lexical_declaration: {
-			1: field('declarators'),
-			2: field('terminator')
+			'0/1': field('declarators'),
+			'0/2': field('terminator')
 		},
 
 		lookup_type: {
@@ -1020,20 +1020,20 @@ export default grammar(enrich(base), wire({
 		},
 
 		type_alias_declaration: {
-			5: field('terminator')
+			'0/5': field('terminator')
 		},
 
 		// `_expressions` is one expression or a sequence_expression; the
 		// slot holds one value, so it is named for that, not for the
 		// hidden rule's plural.
 		return_statement: {
-			1: field('expression'),
-			2: field('terminator')
+			'0/1': field('expression'),
+			'0/2': field('terminator')
 		},
 
 		throw_statement: {
-			1: field('expression'),
-			2: field('terminator')
+			'0/1': field('expression'),
+			'0/2': field('terminator')
 		},
 
 		break_statement: {
@@ -1053,10 +1053,12 @@ export default grammar(enrich(base), wire({
 		},
 
 		function_signature: {
-			4: field('terminator')
+			'0/4': field('terminator')
 		},
 
 
+
+		_parameter_name: { '2/0': field('override') },
 
 		export_statement: { 3: variant('namespace_export') },
 
@@ -1077,7 +1079,16 @@ export default grammar(enrich(base), wire({
 			1: variant('prefix')
 		},
 
-		arrow_function: { '1/0': variant('parameter') },
+		arrow_function: [
+			{ '1/0': variant('parameter') },
+			{
+				'.': ($, original) =>
+					choice(
+						original as GrammarRule,
+						seq(optional('async'), choice($.arrow_function_parameter, alias($._call_signature_without_receiver, $.call_signature)), refusedAfter($, seq($._line_break_before_arrow, $._refused)))
+					)
+			}
+		],
 
 		class_heritage: { '0': variant('extends_clause') },
 
@@ -1097,9 +1108,9 @@ export default grammar(enrich(base), wire({
 		namespace_import: { 2: field('name') },
 		jsx_element: { 1: field('children') },
 		class: { '4/0': field('heritage') },
-		abstract_class_declaration: { '5/0': field('heritage') },
-		array_type: { 0: field('element') },
-		type_parameter: { 3: field('default') },
+		abstract_class_declaration: { '0/5/0': field('heritage') },
+		array_type: { '0/0': field('element') },
+		type_parameter: { '0/3': field('default') },
 		export_statement_namespace_export: { 3: field('name'), 4: field('terminator') },
 
 
@@ -1156,7 +1167,7 @@ export default grammar(enrich(base), wire({
 			)
 		),
 		index_type_query: reauthored('rejects-valid-syntax', KEYOF_OPERAND_WITNESSES, ($) => seq('keyof', field('type', $._intersection_type_member))),
-		readonly_type: reauthored('accepts-invalid-syntax', READONLY_OPERAND_WITNESSES, ($) => seq('readonly', optional($._on_any_line), field('type', $._intersection_type_member))),
+		readonly_type: reauthored('accepts-invalid-syntax', READONLY_OPERAND_WITNESSES, ($) => choice(seq('readonly', field('type', $._intersection_type_member)), seq('readonly', refusedAfter($, $._on_any_line)))),
 		template_type: reauthored('rejects-valid-syntax', TEMPLATE_TYPE_WITNESSES, ($) => seq('${', field('type', $.type), '}')),
 		union_type: reauthored('semantic-gap', UNION_TYPES_GAP, ($) => typeList($._union_type_member, '|', 'union')),
 		intersection_type: reauthored('semantic-gap', INTERSECTION_TYPES_GAP, ($) => typeList($._intersection_type_member, '&', 'intersection')),
@@ -1211,14 +1222,12 @@ export default grammar(enrich(base), wire({
 			edit(original, { '1/0': $._declaration_after_declare, '1/1': $.global_module_declaration, 1: narrow.except(match('ambient_declaration_arm')) })
 		),
 		global_module_declaration: vocabulary(($) => seq('global', field('body', $.statement_block))),
-		module: reauthored('rejects-valid-syntax', GLOBAL_AUGMENTATION_WITNESSES, ($, original) => edit(original, { 0: beforeNameOnLine($, 'module'), 1: edit(copy('_module'), { 'body:/0': $.module_block }) })),
+		module: reauthored('rejects-valid-syntax', GLOBAL_AUGMENTATION_WITNESSES, ($, original) => edit(original, { 1: edit(copy('_module'), { 'body:/0': $.module_block }) })),
 		module_block: vocabulary(($) => prec.right(seq('{', field('statements', repeat(choice($.statement, $.global_module_declaration))), '}', field('terminator', optional($._automatic_semicolon))))),
 		_declaration_without_using: vocabulary(() => edit(copy('declaration', { name: '_declaration_without_using' }), { '.': narrow.except(match('using_declaration')) })),
 		_declaration_after_declare: vocabulary(() => edit(copy('declaration', { name: '_declaration_after_declare' }), { '.': narrow.except(match('ambient_declaration'), match('using_declaration')) })),
-		_interface_declaration_after_default: vocabulary(() => edit(copy('interface_declaration', { name: '_interface_declaration_after_default' }), { 0: 'interface' })),
-		_declaration_after_default: vocabulary(($) =>
+		_declaration_after_default: vocabulary(() =>
 			edit(copy('declaration', { name: '_declaration_after_default' }), {
-				7: alias($._interface_declaration_after_default, $.interface_declaration),
 				'.': narrow.except(match('lexical_declaration'), match('variable_declaration'), match('using_declaration'), match('enum_declaration'), match('type_alias_declaration'), match('internal_module'), match('module'), match('import_alias'), match('ambient_declaration'))
 			})
 		),
@@ -1483,7 +1492,7 @@ export default grammar(enrich(base), wire({
 			edit(copy('formal_parameters_elements', { name: '_formal_parameters_elements_without_receiver' }), { 'item:': $._formal_parameter_without_receiver })
 		),
 		_formal_parameter_without_receiver: vocabulary(($) =>
-			choice(alias($._required_parameter_without_receiver, $.required_parameter), $.optional_parameter)
+			choice(alias($._required_parameter_without_receiver, $.required_parameter), $.optional_parameter, parameterModifierOnLine($))
 		),
 		_required_parameter_without_receiver: vocabulary(($) => edit(copy('required_parameter', { name: '_required_parameter_without_receiver' }), { 0: $._parameter_name_without_receiver })),
 		optional_parameter: reauthored('accepts-invalid-syntax', OPTIONAL_RECEIVER_WITNESSES, ($, original) => edit(original, { 0: $._parameter_name_without_receiver })),
@@ -1505,38 +1514,37 @@ export default grammar(enrich(base), wire({
 		// body that has a name of its own. Positions are unchanged, so the
 		// `parameter` polymorph path above stays valid.
 		arrow_function: reauthored('accepts-invalid-syntax', [...ARROW_RECEIVER_WITNESSES, ...ARROW_LINE_BREAK_WITNESSES, reservedName('arrow_function', 'x = export => 1;\n', 'export', '=>', { symbol: 'expression' })], ($, original) =>
-			edit(withoutExportAndNewArms(original), {
-				'1/1': alias($._call_signature_without_receiver, $.call_signature),
-				2: seq(optional(seq($._line_break_before_arrow, $._refused)), '=>')
-			})
+			edit(withoutExportAndNewArms(original), { '1/1': alias($._call_signature_without_receiver, $.call_signature) })
 		),
 		throw_statement: reauthored('accepts-invalid-syntax', THROW_LINE_BREAK_WITNESSES, ($, original) =>
-			edit(original, { 0: seq(beforeNoLineBreak($, 'throw'), optional(seq($._automatic_semicolon, $._refused))) })
+			choice(original, seq('throw', refusedAfter($, choice($._no_line_break, seq($._automatic_semicolon, $._refused)))))
 		),
-		return_statement: reauthored('misreads-valid-syntax', RETURN_LINE_BREAK_WITNESSES, ($, original) => edit(original, { 0: beforeNoLineBreak($, 'return') })),
+		return_statement: reauthored('misreads-valid-syntax', RETURN_LINE_BREAK_WITNESSES, ($, original) => choice(original, seq('return', refusedAfter($, $._no_line_break)))),
 
-		type_alias_declaration: reauthored('accepts-invalid-syntax', TYPE_ALIAS_LINE_BREAK_WITNESSES, ($, original) => edit(original, { 0: beforeNameOnLine($, 'type') })),
-		interface_declaration: reauthored('accepts-invalid-syntax', INTERFACE_LINE_BREAK_WITNESSES, ($, original) => edit(original, { 0: beforeNameOnLine($, 'interface') })),
-		internal_module: reauthored('accepts-invalid-syntax', NAMESPACE_LINE_BREAK_WITNESSES, ($, original) => edit(original, { 0: beforeNameOnLine($, 'namespace') })),
-		asserts: reauthored('accepts-invalid-syntax', ASSERTS_LINE_BREAK_WITNESSES, ($, original) => edit(original, { 0: beforeNameOnLine($, field('asserts', 'asserts')) })),
-		function_signature: reauthored('accepts-invalid-syntax', ASYNC_SIGNATURE_LINE_BREAK_WITNESSES, ($, original) => edit(original, { '0/0': beforeNameOnLine($, field('async', 'async')) })),
-		array_type: reauthored('accepts-invalid-syntax', ARRAY_TYPE_LINE_BREAK_WITNESSES, ($, original) => edit(original, { 1: seq(optional($._type_suffix_on_line), '[') })),
-		lookup_type: reauthored('accepts-invalid-syntax', LOOKUP_TYPE_LINE_BREAK_WITNESSES, ($, original) => edit(original, { 1: seq(optional($._type_suffix_on_line), '[') })),
-		generic_type: reauthored('accepts-invalid-syntax', GENERIC_TYPE_LINE_BREAK_WITNESSES, ($, original) => edit(original, { 1: seq(optional($._type_suffix_on_line), field('type_arguments', $.type_arguments)) })),
-		conditional_type: reauthored('accepts-invalid-syntax', CONDITIONAL_TYPE_LINE_BREAK_WITNESSES, ($, original) => edit(original, { 1: seq(optional($._type_suffix_on_line), 'extends') })),
-		optional_type: reauthored('accepts-invalid-syntax', OPTIONAL_TYPE_LINE_BREAK_WITNESSES, ($, original) => edit(original, { 0: seq(field('type', $.type), optional($._optional_mark_on_line)) })),
-		abstract_class_declaration: reauthored('accepts-invalid-syntax', ABSTRACT_CLASS_LINE_BREAK_WITNESSES, ($, original) => edit(original, { 2: seq(optional($._name_on_line), 'class') })),
-		_parameter_name: reauthored('accepts-invalid-syntax', PARAMETER_MODIFIER_LINE_BREAK_WITNESSES, ($, original) =>
-			edit(original, { '1/0': beforeNameOnLine($, $.accessibility_modifier), '2/0': beforeNameOnLine($, field('override', $.override_modifier)), '3/0': beforeNameOnLine($, field('readonly', 'readonly')) })
-		),
-
+		type_alias_declaration: reauthored('accepts-invalid-syntax', DECLARED_NAME_LINE_BREAK_WITNESSES, ($, original) => choice(original, seq(choice('type', 'interface', 'namespace', 'module'), refusedAfter($, $._name_on_line)))),
+		asserts: reauthored('accepts-invalid-syntax', ASSERTS_LINE_BREAK_WITNESSES, ($, original) => choice(edit(original, { 0: field('asserts', 'asserts') }), seq('asserts', refusedAfter($, $._name_on_line)))),
+		function_signature: reauthored('accepts-invalid-syntax', ASYNC_SIGNATURE_LINE_BREAK_WITNESSES, ($, original) => choice(original, seq('async', refusedAfter($, $._name_on_line)))),
+		array_type: reauthored('accepts-invalid-syntax', TYPE_SUFFIX_LINE_BREAK_WITNESSES, ($, original) => choice(original, seq($.primary_type, refusedAfter($, $._type_suffix_on_line)))),
+		conditional_type: reauthored('accepts-invalid-syntax', CONDITIONAL_TYPE_LINE_BREAK_WITNESSES, ($, original) => choice(original, seq($.type, refusedAfter($, $._type_suffix_on_line)))),
+		abstract_class_declaration: reauthored('accepts-invalid-syntax', ABSTRACT_CLASS_LINE_BREAK_WITNESSES, ($, original) => choice(original, seq(repeat(field('decorator', $.decorator)), 'abstract', refusedAfter($, $._name_on_line)))),
+		_formal_parameter: reauthored('accepts-invalid-syntax', PARAMETER_MODIFIER_LINE_BREAK_WITNESSES, ($, original) => choice(original, parameterModifierOnLine($))),
 		type_parameter: reauthored('rejects-valid-syntax', VARIANCE_WITNESSES, ($, original) => {
-			const contravariant = beforeNameOnLine($, field('contravariant', 'in'));
-			const covariant = beforeNameOnLine($, field('covariant', $._out_modifier));
-			const constant = beforeNameOnLine($, field('const', 'const'));
-			return seq(
-				choice(seq(optional(constant), optional(contravariant), optional(covariant)), seq(contravariant, constant, optional(covariant)), seq(optional(contravariant), covariant, constant)),
-				...original.members.slice(1)
+			const contravariant = field('contravariant', 'in');
+			const covariant = field('covariant', $._out_modifier);
+			const constant = field('const', 'const');
+			return choice(
+				seq(
+					choice(seq(original.members[0], optional(contravariant), optional(covariant)), seq(contravariant, constant, optional(covariant)), seq(optional(contravariant), covariant, constant)),
+					...original.members.slice(1)
+				),
+				seq(
+					choice(
+						seq('const', optional('in'), optional($._out_modifier)),
+						seq('in', optional(choice($._out_modifier, seq('const', optional($._out_modifier)), seq($._out_modifier, 'const')))),
+						seq($._out_modifier, optional('const'))
+					),
+					refusedAfter($, $._name_on_line)
+				)
 			);
 		}),
 		_property_name: reauthored('rejects-valid-syntax', MEMBER_NAMED_AS_MODIFIER_WITNESSES, (_$, original) => edit(original, { '.': withContextualKeywords })),
@@ -1584,7 +1592,7 @@ export default grammar(enrich(base), wire({
 		decorator_call_expression: reauthored('misreads-valid-syntax', DECORATOR_CALL_NAME_WITNESSES, ($, original) => edit(original, { 'function:': choice($.identifier, $.nested_identifier) })),
 		parenthesized_expression: reauthored('accepts-invalid-syntax', FLOW_CAST_WITNESSES, ($) => seq('(', field('expression', $._expressions), ')')),
 
-		lexical_declaration: reauthored('misreads-valid-syntax', LET_LINE_BREAK_WITNESSES, ($, original) => edit(original, { 0: (_$: unknown, kind: GrammarRule) => seq(kind, optional($._after_let)) })),
+		lexical_declaration: reauthored('misreads-valid-syntax', LET_LINE_BREAK_WITNESSES, ($, original) => choice(original, seq($._kind, refusedAfter($, $._after_let)))),
 
 		object_properties: vocabulary(() => edit(copy.base('object', { path: PROPERTY_LIST, name: 'object_properties' }), { '.': withoutHoles })),
 		object: reauthored('accepts-invalid-syntax', [...OBJECT_SHORTHAND_WITNESSES, ...OBJECT_HOLE_WITNESSES], ($, original) => edit(original, { 1: optional(field('properties', $.object_properties)) })),

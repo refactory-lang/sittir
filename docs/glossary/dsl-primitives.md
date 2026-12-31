@@ -571,13 +571,11 @@ The externals of a layer with a zero-width role (`isZeroWidthRole`). Enrich, lin
 
 Whether no parse can reach this content, because it needs a token the scanner never emits. By structure: a symbol needs one when it is a sentinel, a sequence when one member does, a choice when every arm does; an optional or repeat never does; any other wrapper does what its content does. Enrich leaves such content as written, link drops it whole, and the walk that finds the join seams passes by a choice's arm that needs one beside other content, so all three read this one answer.
 
-### `packages/codegen/src/dsl/primitives/role.ts::holdsOnlySentinels`
+### `packages/codegen/src/dsl/primitives/role.ts::inOnlyReachableArm`
 
-Whether a sequence's member is nothing but a sentinel, bare or optional: a mark for the scanner that adds no content.
+A rewrite of a choice whose arms all need a sentinel (`needsSentinel`) but one. Such a choice offers nothing to choose: the other arms only tell the scanner which place the parser is in. So the one arm is rewritten as if it were the whole rule, and the others stay as written. It returns the rule itself where the rewrite changes nothing, and `undefined` for any other rule. A precedence around the choice is looked through. The two enrich passes that shape a rule by its position (`enrich.ts::applyFieldWrapPasses`, `enrich.ts::applyClauseHoist`) start with it, so a rule with such an arm beside it is enriched as the rule alone.
 
-### `packages/codegen/src/dsl/primitives/role.ts::besideSentinels`
-
-A rule as it reads without its sentinels: a sequence leaves out the members that are nothing but one (`holdsOnlySentinels`), and a sequence left with one member is that member. Enrich judges an optional group and a choice of permutations in this form, so a word marked with an optional sentinel is still one word and is not lifted into a group of its own. The rule itself keeps its marks, which the parser needs. Link drops them later in its own way (`withoutReferences`). A rule without a sentinel comes back as the same object.
+A marker is written as an arm of this kind, the start of the rule and then the marker: `choice(original, seq('return', $._no_line_break, $._refused))`. The second sentinel is there for text with errors: error recovery inserts one missing token and never two, so an arm that lacks two tokens is never completed into a node without its content. An optional marker inside the rule makes it valid in the same places, but gives the parser two productions, and with them a second set of states for everything after the marker.
 
 ### `packages/codegen/src/dsl/primitives/arm.ts::arm`
 

@@ -2610,7 +2610,9 @@ names (`annotateTokenFormArms`).
 
 ### `packages/codegen/src/dsl/automatic-variants.ts::stampRuleVariants`
 
-Labels one rule's choice arms. `visit` walks the rule; at a CHOICE with two
+Labels one rule's choice arms. An arm that needs a sentinel is no arm to
+choose (`dsl/primitives/role.ts::needsSentinel`), so it counts as blank here and
+is left as written. `visit` walks the rule; at a CHOICE with two
 or more non-blank members, each non-blank member goes through `stamp`: it is
 labelled on its core under any `PREC` wrappers (`throughPrec`), unless it
 already carries a `variantOf` or is a displayed literal, or its core is

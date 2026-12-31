@@ -5132,10 +5132,6 @@
                       "value": "<-"
                     }
                   ]
-                },
-                "annotations": {
-                  "variantOf": "unary_expression",
-                  "definedBy": "enrich"
                 }
               },
               {
@@ -5166,11 +5162,7 @@
                     "type": "SYMBOL",
                     "name": "_longest_token"
                   }
-                ],
-                "annotations": {
-                  "variantOf": "unary_expression",
-                  "definedBy": "enrich"
-                }
+                ]
               }
             ]
           },
