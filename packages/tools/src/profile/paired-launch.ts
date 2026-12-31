@@ -2,6 +2,7 @@ import { execFileSync, spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { totalmem } from 'node:os';
+import { KINDS, type WorkerKind } from './paired-kinds.ts';
 
 export interface Host {
 	readonly platform: NodeJS.Platform;
@@ -125,6 +126,11 @@ export function pinnedCpus(named: string | undefined, host: Host = thisHost): st
 	if (named === undefined) return host.isolated().trim() || null;
 	if (!CPU_LIST.test(named)) throw new Error(`--cpus takes a CPU list such as 2-3,6, not ${named}`);
 	return named;
+}
+
+export function workerFlags(kind: WorkerKind | undefined, bun = process.versions['bun'] !== undefined): string[] {
+	if (bun) return [];
+	return kind !== undefined && KINDS[kind].unit === 'bytes' ? ['--expose-gc', '--no-flush-bytecode'] : ['--expose-gc'];
 }
 
 export function workerCommand(node: string, args: readonly string[], launch: Pick<Launch, 'cpus'> & Partial<Launch>): Command {

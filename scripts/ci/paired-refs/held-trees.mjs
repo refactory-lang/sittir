@@ -1,10 +1,15 @@
 // The held-tree measure: every corpus entry parsed once, read or not, kept or
-// dropped, between two readings of process.memoryUsage(), each taken after two
+// dropped, between two readings of process.memoryUsage(), each taken after three
 // forced GCs. The paired runner's held kinds run it.
 
-/** Two forced GCs, each followed by a 50 ms yield for finalizers. */
-export async function settle() {
-  for (let n = 0; n < 2; n++) { globalThis.gc(); await new Promise((resolve) => setTimeout(resolve, 50)); }
+/** Give finalizers a turn after each collection. A later GC can account for buffers released on a prior turn. */
+export async function settle(rounds = 3) {
+  for (let n = 0; n < rounds; n++) {
+    if (globalThis.Bun) globalThis.Bun.gc(true);
+    else if (typeof globalThis.gc === 'function') globalThis.gc();
+    else throw new Error('a worker that forces collection needs --expose-gc');
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
 }
 
 /** `entries` parsed with `engine` and held as `mode` says: what was read and the memory it holds. `release` disposes the trees still held. */

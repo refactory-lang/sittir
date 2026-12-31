@@ -25,7 +25,7 @@ import { PAIRS_START, effectiveDelta, morePairs, noiseFloor, settles, type Decis
 import { appendNoiseHistory, noiseHistoryPath, readNoiseHistory, type NoiseEntry } from './paired-history.ts';
 import { PairTally, floorOf, ratioOf, rechecked, rowSummaries, valueTable, valuesOf, type RowValues } from './paired-rows.ts';
 import { judgeIdentity, type IdentityRun, type IdentityVerdict } from './paired-identity.ts';
-import { parsePerf, pinnedCpus, runCapped, thisHost, workerCommand, type Counters, type Host, type Launch } from './paired-launch.ts';
+import { parsePerf, pinnedCpus, runCapped, thisHost, workerCommand, workerFlags, type Counters, type Host, type Launch } from './paired-launch.ts';
 import { hostAddonStamp, hostInstallSize } from '../native-pack.ts';
 import { arenaReadings, arenaSection, type ArenaMeasurement, type ArenaReading } from './paired-memory.ts';
 import { KINDS, grammarsOf, minimumBatches, rowName, selectedKinds, type WorkerKind } from './paired-kinds.ts';
@@ -185,8 +185,9 @@ const CALLS_WORKER = fileURLToPath(new URL('./paired-calls.js', import.meta.url)
 
 const MiB = 2 ** 20;
 
-async function runWorker<T>(script: string, request: { readonly tree: string; readonly out: string }, launch: Launch): Promise<T> {
-	const ran = await runCapped(workerCommand(process.execPath, ['--expose-gc', script, JSON.stringify(request)], launch), { cwd: request.tree, env: { ...process.env, NODE_ENV: 'production' } }, launch.rssCap);
+async function runWorker<T>(script: string, request: WorkerRequest | CallsRequest, launch: Launch): Promise<T> {
+	const args = [...workerFlags('kind' in request ? request.kind : undefined), script, JSON.stringify(request)];
+	const ran = await runCapped(workerCommand(process.execPath, args, launch), { cwd: request.tree, env: { ...process.env, NODE_ENV: 'production' } }, launch.rssCap);
 	if (ran.killedAt !== null) throw new Error(`its resident set reached ${Math.round(ran.killedAt / MiB)} MiB, past the cap of ${Math.round(launch.rssCap / MiB)} MiB, half the machine's memory; killed`);
 	if (ran.code !== 0) throw new Error(`it exited ${ran.code ?? ran.signal}: ${ran.stderr.trim()}`);
 	return JSON.parse(readFileSync(request.out, 'utf8')) as T;

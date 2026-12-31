@@ -18,6 +18,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { performance } from 'node:perf_hooks';
+import { settle } from './held-trees.mjs';
 
 export const CASES = [2000, 8000].flatMap((n) => [
   { n, reuse: false, many: false, commented: false },
@@ -128,13 +129,12 @@ export function parsedList({ listEdit }) {
   };
 }
 
-/** The retained population over `cases`: 32000 function roots built after a forced GC and kept past two more, with the process memory before and after. The roots are returned so the caller holds them while it needs them. */
-export function retainedPopulation({ build, rendered }) {
-  assert.equal(typeof global.gc, 'function');
-  global.gc(); global.gc();
+/** The retained population over `cases`: 32000 function roots held across the settled reading, with the process memory before and after. The roots are returned so the caller holds them while it needs them. */
+export async function retainedPopulation({ build, rendered }) {
+  await settle();
   const baseline = process.memoryUsage();
   const retained = Array.from({ length: RETAINED_BATCHES }, (_, i) => build(RETAINED_ROOTS, Boolean(i % 2)));
-  global.gc(); global.gc();
+  await settle();
   const after = process.memoryUsage();
   let sink = 0;
   for (const tree of retained) sink += rendered(tree.roots).length;

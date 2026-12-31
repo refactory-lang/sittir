@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { workerFlags } from '../src/profile/paired-launch.ts';
 import { arenaReadings } from '../src/profile/paired-memory.ts';
 import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -13,7 +14,7 @@ const WORKER = join(ROOT, 'packages/tools/dist/profile/paired-worker.js');
 
 function run(request: Omit<WorkerRequest, 'out' | 'tree' | 'gc'> & { readonly gc?: boolean }, env: NodeJS.ProcessEnv = {}): WorkerResult {
 	const out = join(mkdtempSync(join(tmpdir(), 'paired-worker-')), 'result.json');
-	execFileSync(process.execPath, ['--expose-gc', WORKER, JSON.stringify({ gc: false, ...request, tree: ROOT, out })], {
+	execFileSync(process.execPath, [...workerFlags(request.kind), WORKER, JSON.stringify({ gc: false, ...request, tree: ROOT, out })], {
 		env: { ...process.env, NODE_ENV: 'production', ...env },
 		stdio: ['ignore', 'ignore', 'inherit']
 	});
@@ -130,7 +131,7 @@ describe('the paired worker', { timeout: 120_000 }, () => {
 		const calls = (mode: 'joint' | 'split' | 'noedit') => {
 			const out = join(mkdtempSync(join(tmpdir(), 'paired-calls-')), 'calls.json');
 			const request = { tree: ROOT, grammar: 'regex', storage: 'arena', mode, warmupMs: 50, windowMs: 200, out };
-			execFileSync(process.execPath, ['--expose-gc', join(ROOT, 'packages/tools/dist/profile/paired-calls.js'), JSON.stringify(request)], {
+			execFileSync(process.execPath, [...workerFlags(undefined), join(ROOT, 'packages/tools/dist/profile/paired-calls.js'), JSON.stringify(request)], {
 				env: { ...process.env, NODE_ENV: 'production' },
 				stdio: ['ignore', 'ignore', 'inherit']
 			});
