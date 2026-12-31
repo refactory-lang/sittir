@@ -12,7 +12,7 @@ import { classifyFactoryShape, registeredSlots, soleSlotFacts } from '../compile
 import { findKindEntry, hasCatalogEntry, kindNamesById, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { onlyNodeKind } from '../compiler/model/wrapper-chain.ts';
 import { slotKindNames } from '../compiler/model/slot-kinds.ts';
-import { nameTextOf } from '../compiler/model/name-text.ts';
+import { nameChangeAt, nameTextOf } from '../compiler/model/name-text.ts';
 import { builtFromText, type BuiltFromText } from './built-from-text.ts';
 import { kindIdRef, kindRefOf } from './kind-discriminant.ts';
 import { groupedTextGuard, numericLeafFacts } from './interior.ts';
@@ -140,11 +140,13 @@ export class SlotFunctions {
 		const number: ScalarResult = branch !== undefined || this.#numbers.length === 0 ? elsewhere : this.#numbers.some(([kind]) => taken.has(kind)) ? 'literal' : 'refused';
 		const boolean: ScalarResult = branch !== undefined || this.#booleans === undefined ? elsewhere : this.#booleanIds.some((id) => ids.includes(id)) ? 'kindId' : 'refused';
 		const { fixed, patterns, text } = this.#textsOf(slot, arms, { spelled, refusedMembers, words, enumOnly });
+		const change = enumOnly ? undefined : nameChangeAt(kinds, nodeMap);
 		return this.#shared(slot, owner, {
 			absent: enumerated === undefined || (isMultiple(slot) && hasOptionalElements(slot)) ? 'given' : 'undefined',
 			emptyIsAbsent: emptyArrayIsAbsent(slot, this.#ctx, this.#kindEntries),
 			nodes: !enumOnly,
 			...(place === undefined ? {} : { place }),
+			...(change === undefined ? {} : { renames: { member: kindRefOf(findKindEntry(this.#kindEntries, change.from.kind)!), coercer: this.#coercerOf(change.to.kind)! } }),
 			...(wrapsLone && branch !== undefined && this.#hasCoercer(branch) ? { lone: { member: kindRefOf(findKindEntry(this.#kindEntries, branch)!), coercer: this.#coercerOf(branch)! } } : {}),
 			ids: enumOnly ? [] : ids.map((id) => this.#ref(id)),
 			idsPlaced: placedIds.length > 0,
@@ -155,7 +157,7 @@ export class SlotFunctions {
 			fixed,
 			patterns,
 			text,
-			...this.#taggedOf(taken, words),
+			...this.#taggedOf(taken, words, change),
 			...(onlyBranch === undefined || this.#coercerOf(onlyBranch) === undefined ? {} : { config: this.#taggedResult(onlyBranch, undefined) }),
 			...this.#listOf(target, slot),
 			takes: kinds.length > 0 && !enumOnly ? [...new Set(slotKindNames(slot).map((kind) => this.#sourceOf(kind)))].join(', ') : members.length > 0 ? `one of ${[...new Set(members.map((member) => (spelled.length > 0 ? asciiJson(member.text) : member.discriminant.replace(/^TSKindId\b/, 'kinds'))))].join(', ')}` : 'text'
@@ -521,8 +523,9 @@ export class SlotFunctions {
 		}
 	}
 
-	#taggedOf(taken: ReadonlySet<string>, words: ReadonlyMap<string, string> | undefined): { readonly tagged?: TaggedCall } {
+	#taggedOf(taken: ReadonlySet<string>, words: ReadonlyMap<string, string> | undefined, change: ReturnType<typeof nameChangeAt>): { readonly tagged?: TaggedCall } {
 		const cases = kindNamesById(this.#kindEntries).flatMap(([id, name]) => (taken.has(name) && this.#coercerOf(name) !== undefined ? [{ member: this.#ref(id), becomes: this.#taggedResult(name, words) }] : []));
+		if (change !== undefined) cases.push({ member: kindRefOf(findKindEntry(this.#kindEntries, change.from.kind)!), becomes: { result: 'coerced', coercer: this.#coercerOf(change.from.kind)!, renames: this.#coercerOf(change.to.kind)! } });
 		if (cases.length === 0) return {};
 		const key = asciiJson(cases);
 		const held = this.#tagged.get(key);

@@ -19,8 +19,14 @@ import type {
 	FoldItems,
 	FoldGiven,
 	FoldBuilt,
-	NameGiven,
-	NamesInParts
+	NameTextHeld,
+	NamesHeld,
+	NamesInParts,
+	LeafLiteral,
+	NamesFromText,
+	NoMoreNames,
+	SeveralNames,
+	SpreadNames
 } from '@sittir/types';
 import {
 	configArguments,
@@ -32,10 +38,12 @@ import {
 	isNodeValue,
 	isWrapperConfig,
 	listStorage,
+	nameOfParts,
 	numberRefusal,
 	restItems,
 	taggedContent,
-	withOptions
+	withOptions,
+	withSidesOf
 } from '@sittir/common/utils';
 import { refusedWords5, refusedWords0, refusedWords6, refusedWords7, refusedWords8 } from '../refused-words.js';
 function _refuse(v: unknown, where: string, takes: string): never {
@@ -3832,7 +3840,10 @@ function _resolve_type_predicate(v: unknown, where: string): any {
 function _resolve47(v: unknown, where: string): Admit<NonNullable<T.TypeQueryMemberExpression['_object']>>;
 function _resolve47(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
+	if (isNodeValue(v)) {
+		if (v.$type === TSKindId.QualifiedIdentifier) return coerceToTypeQueryMemberExpression(v as never);
+		return v;
+	}
 	switch (typeof v) {
 		case 'number':
 			switch (v) {
@@ -3953,7 +3964,10 @@ function _resolve49(v: unknown, where: string): any {
 function _resolve50(v: unknown, where: string): Admit<NonNullable<T.TypeQueryInstantiationExpression['_function']>>;
 function _resolve50(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return v;
+	if (isNodeValue(v)) {
+		if (v.$type === TSKindId.QualifiedIdentifier) return coerceToTypeQueryMemberExpression(v as never);
+		return v;
+	}
 	switch (typeof v) {
 		case 'string':
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords0, where) as never);
@@ -3972,7 +3986,10 @@ function _resolve50(v: unknown, where: string): any {
 function _resolve51(v: unknown, where: string): Admit<NonNullable<T.TypeQuery['_expression']>>;
 function _resolve51(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
+	if (isNodeValue(v)) {
+		if (v.$type === TSKindId.QualifiedIdentifier) return coerceToTypeQueryMemberExpression(v as never);
+		return v;
+	}
 	switch (typeof v) {
 		case 'number':
 			switch (v) {
@@ -7979,6 +7996,8 @@ function _tagged79(
 			return coerceToTypeQueryMemberExpression(v as never);
 		case TSKindId.TypeQuerySubscriptExpression:
 			return coerceToTypeQuerySubscriptExpression(v as never);
+		case TSKindId.QualifiedIdentifier:
+			return coerceToTypeQueryMemberExpression(coerceToQualifiedIdentifier(v as never) as never);
 	}
 }
 
@@ -8017,6 +8036,8 @@ function _tagged81(
 			return coerceToTypeQueryMemberExpression(v as never);
 		case TSKindId.TypeQuerySubscriptExpression:
 			return coerceToTypeQuerySubscriptExpression(v as never);
+		case TSKindId.QualifiedIdentifier:
+			return coerceToTypeQueryMemberExpression(coerceToQualifiedIdentifier(v as never) as never);
 	}
 }
 
@@ -11176,6 +11197,33 @@ export function coerceToIdentifier(input: T.Identifier.Loose): ReturnType<typeof
 	return F.buildIdentifier(input as Parameters<typeof F.buildIdentifier>[0]);
 }
 
+export function coerceNamesToIdentifier<A extends SeveralNames<T.Identifier.Loose>>(
+	...names: A
+): FoldBuilt<
+	NamesHeld<A, 'qualifier', 'name', TSKindId.QualifiedIdentifier, T.FoldFacts>,
+	TSKindId.QualifiedIdentifier,
+	T.FoldFacts
+>;
+
+export function coerceNamesToIdentifier<A extends NamesFromText<T.Identifier.Loose>>(
+	...names: A & SpreadNames<A>
+): ReturnType<typeof F.buildIdentifier> | T.QualifiedIdentifier.Bound;
+
+export function coerceNamesToIdentifier<const W extends string>(
+	text: W,
+	...none: NoMoreNames<never>[]
+): LeafLiteral<T.Identifier.Bound['$type'], W>;
+
+export function coerceNamesToIdentifier(
+	text: T.Identifier.Loose
+): ReturnType<typeof F.buildIdentifier> | T.QualifiedIdentifier.Bound {
+	if (arguments.length > 1)
+		return nameOfParts('Identifier', arguments, [TSKindId.Identifier], (qualifier, name) =>
+			coerceToQualifiedIdentifier({ qualifier: qualifier, name: name } as never)
+		);
+	return F.buildIdentifier(text as string);
+}
+
 export function coerceToPrivatePropertyIdentifier<const A extends [input: T.PrivatePropertyIdentifier.Loose]>(
 	...input: A & RefusingArgument<A, T.PrivatePropertyIdentifier.Loose>
 ): ReturnType<typeof F.buildPrivatePropertyIdentifier>;
@@ -12247,6 +12295,13 @@ export function coerceToTypeQueryMemberExpression<const A extends [input: T.Type
 export function coerceToTypeQueryMemberExpression(
 	input: T.TypeQueryMemberExpression.Loose
 ): ReturnType<typeof F.buildTypeQueryMemberExpression> {
+	if (isNodeValue(input) && input.$type === TSKindId.QualifiedIdentifier) {
+		const _name = input as unknown as T.QualifiedIdentifier.Bound;
+		return withSidesOf(
+			coerceToTypeQueryMemberExpression({ object: _name.qualifier(), operator: '.', property: _name.name() } as never),
+			_name
+		);
+	}
 	if (typeof input === 'string') {
 		const _at = input.lastIndexOf('.');
 		if (_at === -1) return _refuse(input, 'TypeQueryMemberExpression', "a name with '.' in it");
@@ -16098,7 +16153,11 @@ export function coerceToFormalParametersElementsReceiverGroup(
 
 export function coerceToQualifiedIdentifier<const I extends T.QualifiedIdentifier.Loose>(
 	input: I & RefuseUndeclared<I, T.QualifiedIdentifier.Loose | NamesInParts<'.', 2, number>>
-): FoldBuilt<NameGiven<I, '.'>, TSKindId.QualifiedIdentifier, T.FoldFacts>;
+): FoldBuilt<
+	NameTextHeld<I, '.', 'qualifier', 'name', TSKindId.QualifiedIdentifier, T.FoldFacts>,
+	TSKindId.QualifiedIdentifier,
+	T.FoldFacts
+>;
 
 export function coerceToQualifiedIdentifier(input: T.QualifiedIdentifier.Loose): T.QualifiedIdentifier.Bound {
 	if (typeof input === 'string') {

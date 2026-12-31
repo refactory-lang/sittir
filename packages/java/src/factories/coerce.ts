@@ -16,7 +16,12 @@ import type {
 	RefusingInput,
 	FoldGiven,
 	FoldBuilt,
-	NamesInParts
+	NamesInParts,
+	LeafLiteral,
+	NamesFromText,
+	NoMoreNames,
+	SeveralNames,
+	SpreadNames
 } from '@sittir/types';
 import {
 	configArguments,
@@ -28,10 +33,12 @@ import {
 	isNodeValue,
 	isWrapperConfig,
 	listStorage,
+	nameOfParts,
 	numberRefusal,
 	restItems,
 	taggedContent,
-	withOptions
+	withOptions,
+	withSidesOf
 } from '@sittir/common/utils';
 import { refusedWords0, refusedWords4, refusedWords5 } from '../refused-words.js';
 function _refuse(v: unknown, where: string, takes: string): never {
@@ -417,7 +424,10 @@ function _resolve_expression(v: unknown, where: string): any {
 function _resolve2(v: unknown, where: string): Admit<NonNullable<T.CastExpression['_type']>>;
 function _resolve2(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
+	if (isNodeValue(v)) {
+		if (v.$type === TSKindId.ScopedIdentifier) return coerceToScopedTypeIdentifier(v as never);
+		return v;
+	}
 	switch (typeof v) {
 		case 'number':
 			switch (v) {
@@ -652,7 +662,10 @@ function _resolve6(v: unknown, where: string): any {
 function _resolve7(v: unknown, where: string): Admit<NonNullable<T.InstanceofExpression['_right']>>;
 function _resolve7(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
+	if (isNodeValue(v)) {
+		if (v.$type === TSKindId.ScopedIdentifier) return coerceToScopedTypeIdentifier(v as never);
+		return v;
+	}
 	switch (typeof v) {
 		case 'number':
 			switch (v) {
@@ -835,7 +848,10 @@ function _resolve11(v: unknown, where: string): any {
 function _resolve12(v: unknown, where: string): Admit<NonNullable<T.ClassLiteral['_type']>>;
 function _resolve12(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
+	if (isNodeValue(v)) {
+		if (v.$type === TSKindId.ScopedIdentifier) return coerceToScopedTypeIdentifier(v as never);
+		return v;
+	}
 	switch (typeof v) {
 		case 'number':
 			switch (v) {
@@ -949,7 +965,10 @@ function _resolve_simple_type(
 ): Admit<NonNullable<T.UnqualifiedObjectCreationExpression['_callee']>>;
 function _resolve_simple_type(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
+	if (isNodeValue(v)) {
+		if (v.$type === TSKindId.ScopedIdentifier) return coerceToScopedTypeIdentifier(v as never);
+		return v;
+	}
 	switch (typeof v) {
 		case 'number':
 			switch (v) {
@@ -1279,7 +1298,10 @@ function _resolve_argument_list1(v: unknown, where: string): any {
 function _resolve16(v: unknown, where: string): Admit<NonNullable<T.MethodReference['_object']>>;
 function _resolve16(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return F.place10(v);
+	if (isNodeValue(v)) {
+		if (v.$type === TSKindId.ScopedIdentifier) return F.place10(coerceToScopedTypeIdentifier(v as never));
+		return F.place10(v);
+	}
 	switch (typeof v) {
 		case 'number':
 			switch (v) {
@@ -1387,7 +1409,10 @@ function _resolve17(v: unknown, where: string): any {
 function _resolve18(v: unknown, where: string): Admit<NonNullable<T.TypeArguments['_element']>[number]>;
 function _resolve18(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
+	if (isNodeValue(v)) {
+		if (v.$type === TSKindId.ScopedIdentifier) return coerceToScopedTypeIdentifier(v as never);
+		return v;
+	}
 	switch (typeof v) {
 		case 'number':
 			switch (v) {
@@ -1634,7 +1659,10 @@ function _resolve19(v: unknown, where: string): any {
 function _resolve_type(v: unknown, where: string): Admit<NonNullable<T.TypePattern['_type']>>;
 function _resolve_type(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
+	if (isNodeValue(v)) {
+		if (v.$type === TSKindId.ScopedIdentifier) return coerceToScopedTypeIdentifier(v as never);
+		return v;
+	}
 	switch (typeof v) {
 		case 'number':
 			switch (v) {
@@ -1910,7 +1938,10 @@ function _resolve_modifiers(v: unknown, where: string): any {
 function _resolve_catch_type(v: unknown, where: string): Admit<NonNullable<T.CatchFormalParameter['_type']>>;
 function _resolve_catch_type(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
+	if (isNodeValue(v)) {
+		if (v.$type === TSKindId.ScopedIdentifier) return coerceToScopedTypeIdentifier(v as never);
+		return v;
+	}
 	switch (typeof v) {
 		case 'number':
 			switch (v) {
@@ -3106,7 +3137,10 @@ function _resolve32(v: unknown, where: string): any {
 function _resolve_unannotated_type(v: unknown, where: string): Admit<NonNullable<T.FieldDeclaration['_type']>>;
 function _resolve_unannotated_type(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
+	if (isNodeValue(v)) {
+		if (v.$type === TSKindId.ScopedIdentifier) return coerceToScopedTypeIdentifier(v as never);
+		return v;
+	}
 	switch (typeof v) {
 		case 'number':
 			switch (v) {
@@ -3474,7 +3508,10 @@ function _resolve_variable_initializers(v: unknown, where: string): any {
 function _resolve36(v: unknown, where: string): Admit<NonNullable<T.ScopedTypeIdentifier['_qualifier']>>;
 function _resolve36(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return v;
+	if (isNodeValue(v)) {
+		if (v.$type === TSKindId.ScopedIdentifier) return coerceToScopedTypeIdentifier(v as never);
+		return v;
+	}
 	switch (typeof v) {
 		case 'string':
 			if (F._leafRe_buildIdentifier.test(v))
@@ -3515,7 +3552,10 @@ function _resolve37(v: unknown, where: string): any {
 function _resolve38(v: unknown, where: string): Admit<NonNullable<T.GenericType['_type']>>;
 function _resolve38(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return v;
+	if (isNodeValue(v)) {
+		if (v.$type === TSKindId.ScopedIdentifier) return coerceToScopedTypeIdentifier(v as never);
+		return v;
+	}
 	switch (typeof v) {
 		case 'string':
 			if (F._leafRe_buildIdentifier.test(v))
@@ -4674,6 +4714,8 @@ function _tagged18(
 			return coerceToGenericType(v as never);
 		case TSKindId.ArrayType:
 			return coerceToArrayType(v as never);
+		case TSKindId.ScopedIdentifier:
+			return coerceToScopedTypeIdentifier(coerceToScopedIdentifier(v as never) as never);
 		default:
 			return _tagged15(v, where);
 	}
@@ -5805,6 +5847,8 @@ function _tagged81(
 			return F.buildIdentifier_unguarded(_word(_text(v, where), refusedWords0, where) as never);
 		case TSKindId.ScopedTypeIdentifier:
 			return coerceToScopedTypeIdentifier(v as never);
+		case TSKindId.ScopedIdentifier:
+			return coerceToScopedTypeIdentifier(coerceToScopedIdentifier(v as never) as never);
 	}
 }
 
@@ -8381,6 +8425,13 @@ export function coerceToScopedTypeIdentifier<const A extends [input: T.ScopedTyp
 export function coerceToScopedTypeIdentifier(
 	input: T.ScopedTypeIdentifier.Loose
 ): ReturnType<typeof F.buildScopedTypeIdentifier> {
+	if (isNodeValue(input) && input.$type === TSKindId.ScopedIdentifier) {
+		const _name = input as unknown as T.ScopedIdentifier.Bound;
+		return withSidesOf(
+			coerceToScopedTypeIdentifier({ qualifier: _name.qualifier(), name: _name.name() } as never),
+			_name
+		);
+	}
 	if (typeof input === 'string') {
 		const _at = input.lastIndexOf('.');
 		if (_at === -1) return _refuse(input, 'ScopedTypeIdentifier', "a name with '.' in it");
@@ -8641,6 +8692,27 @@ export function coerceToIdentifier(input: T.Identifier.Loose): ReturnType<typeof
 		return input as unknown as ReturnType<typeof F.buildIdentifier>;
 	}
 	return F.buildIdentifier(input as Parameters<typeof F.buildIdentifier>[0]);
+}
+
+export function coerceNamesToIdentifier(...names: SeveralNames<T.Identifier.Loose>): T.ScopedIdentifier.Bound;
+
+export function coerceNamesToIdentifier<A extends NamesFromText<T.Identifier.Loose>>(
+	...names: A & SpreadNames<A>
+): ReturnType<typeof F.buildIdentifier> | T.ScopedIdentifier.Bound;
+
+export function coerceNamesToIdentifier<const W extends string>(
+	text: Exclude<W, F._ReservedWord_buildIdentifier>,
+	...none: NoMoreNames<F._ReservedWord_buildIdentifier>[]
+): LeafLiteral<T.Identifier.Bound['$type'], W>;
+
+export function coerceNamesToIdentifier(
+	text: T.Identifier.Loose
+): ReturnType<typeof F.buildIdentifier> | T.ScopedIdentifier.Bound {
+	if (arguments.length > 1)
+		return nameOfParts('Identifier', arguments, [TSKindId.Identifier], (qualifier, name) =>
+			coerceToScopedIdentifier({ qualifier: qualifier, name: name } as never)
+		);
+	return F.buildIdentifier(text as string);
 }
 
 export function coerceToLineComment<const A extends [input: T.LineComment.Loose]>(

@@ -7869,6 +7869,38 @@ How a kind that claims a qualified name is written as one text: its slots of the
 
 The `NameText` of a kind that claims a path under `identifier.qualified`, and `undefined` for any other: vocabulary-driven coercion for names, as `interior.ts::takesNumber` is for numbers. The path says that the kind's default builder takes a whole name; the grammar says how the name is written. The slots are the ones the bindings capture as `@qualifier` and `@name`, or the slots of those names. A kind whose qualifier or name holds no `identifier.simple` has none, since no text of plain names spells it: python's `member_type`, whose left end has type arguments. A kind the grammar gives no single mark, no such slot, or a further required slot stops the generation (`qualified-name-unwritten`).
 
+### `packages/codegen/src/compiler/model/name-text.ts::QUALIFIED`
+
+The vocabulary path of a qualified name. The kinds that claim it take a whole name as one text (`nameTextOf`), and the one marked as its default is what several plain names build (`namePartsAt`).
+
+### `packages/codegen/src/compiler/model/name-text.ts::SIMPLE`
+
+The vocabulary path of a plain name, the default form of `identifier`.
+
+### `packages/codegen/src/compiler/model/name-text.ts::QUALIFIED_SLOTS`
+
+The two members the vocabulary gives a qualified name, by their roles: what stands on the left, and the last name.
+
+### `packages/codegen/src/compiler/model/name-text.ts::NameParts`
+
+How several plain names build a qualified one: the default kind of the path with its `NameText`, the kinds of a plain name its slots hold (`plain`), and `most`, the number of names that fit where the qualifier can't hold a qualified name itself (go).
+
+### `packages/codegen/src/compiler/model/name-text.ts::namePartsAt`
+
+The `NameParts` of the grammar's plain name, and `undefined` for any other kind. The plain name is the kind of free text that claims `identifier.simple` and that the default qualified name holds as its last name, so typescript's `#x` and rust's `super` are none. Its default builder is the one that takes several names (`from.ts::namesFunctionOf`).
+
+### `packages/codegen/src/compiler/model/name-text.ts::defaultNameOf`
+
+The kind that claims the qualified name's path as its default (`VocabularyClaim.default`), and `undefined` where the grammar has none. It is kept for each `NodeMap`, since every slot asks for it.
+
+### `packages/codegen/src/compiler/model/name-text.ts::plainNameTakenBy`
+
+The default qualified name, where `node` is another kind of the same path whose parts can be the same plain names; its coercer takes a node of the default kind and builds its own from the parts. Python's `member_type` takes none, since its left end has type arguments.
+
+### `packages/codegen/src/compiler/model/name-text.ts::nameChangeAt`
+
+Which kind a name of plain parts becomes at a slot: `from` is the default qualified name, which the slot doesn't hold, and `to` the one kind of the path it does hold. `undefined` where the slot holds the default kind, holds no name, or holds two kinds that could take it. Kinds that share a builder count as one, since they share their stored form (`node-map.ts::surfaceNodeOf`).
+
 ### `packages/codegen/src/compiler/model/name-text.ts::namesHeldLeft`
 
 The kinds in a name's qualifier that take a whole name as one text themselves, each with its mark, the kind's own first. A left part with one of the marks in it goes to that kind's coercer: C#'s `global::B.C` is `global::B` with the name `C`. Two of them with one mark stop the generation, since the text would not say which is meant.
@@ -8474,7 +8506,7 @@ The record's facts the surface pass writes on a node, apart from its surface. `b
 
 ### `packages/codegen/src/compiler/model/node-map.ts::VocabularyClaim`
 
-One path of the vocabulary a kind claims in its language's bindings, under the vocabulary's own name for it. `text` is the text of the kind the claim holds for, where it holds for one alone (rust's `boolean_literal` that reads `true`), and `value` the value the bindings set. `tokens` are the tokens the claim's pattern names, and `slots` the grammar's names of the slots the bindings capture under another name: typescript's `object` as `qualifier`.
+One path of the vocabulary a kind claims in its language's bindings, under the vocabulary's own name for it. `text` is the text of the kind the claim holds for, where it holds for one alone (rust's `boolean_literal` that reads `true`), and `value` the value the bindings set. `tokens` are the tokens the claim's pattern names, and `slots` the grammar's names of the slots the bindings capture under another name: typescript's `object` as `qualifier`. `default` is set on the one kind a structure of the path builds on its own: the kind the bindings mark (`facts.ts::ClaimFact::default`), or the only one that claims the path. A kind that takes the claims of another, such as a folded copy, never has it.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::stampClaims`
 

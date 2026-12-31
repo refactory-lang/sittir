@@ -12,7 +12,7 @@ import type {
 	WrappedBuild
 } from '@sittir/types/vocabulary';
 import type { TypeScriptMap, Pair$473 } from './map.js';
-import type { NarrowingMember, SupertypeSurface } from '@sittir/types';
+import type { NarrowingMember, NamesFromText, SeveralNames, SpreadNames, SupertypeSurface } from '@sittir/types';
 import type { BoundByKindId } from '../types.js';
 import type {
 	AndTypeExpression as Built$AndTypeExpression,
@@ -29,6 +29,7 @@ import {
 	counted,
 	decimalSpelling,
 	holdsNone,
+	nameOfParts,
 	noFormBuildsError,
 	refuseOtherPath,
 	refuseOtherValue,
@@ -40,7 +41,7 @@ import {
 } from '@sittir/common/portable/utils';
 import { refusedWords0, refusedWords1, refusedWords2, refusedWords3, refusedWords4 } from '../refused-words.js';
 import type { TypescriptNode } from '../types.js';
-import { isNode as isAnyNode } from '@sittir/common/utils';
+import { isNode as isAnyNode, withSidesOf } from '@sittir/common/utils';
 const isNode = (value: unknown): value is TypescriptNode => isAnyNode(value);
 const missing = (owner: string): never => {
 	throw new Error(owner + ' is required');
@@ -13513,6 +13514,7 @@ const attribute$287_typeArguments$item = (value: attribute$Slots['typeArguments'
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('attribute.typeArguments', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('attribute.typeArguments', value);
@@ -15965,6 +15967,7 @@ const clause_catch$234_type = (value: clause_catch$Slots['type']) => {
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('clause.catch.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('clause.catch.type', value);
@@ -16153,6 +16156,7 @@ const clause_extends_type$320_types = (value: clause_extends_type$Slots['types']
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 318, 345])) return value;
+		if (seated(value, [246])) return value;
 		return unseated('clause.extends.type.types', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('clause.extends.type.types', value);
@@ -16244,6 +16248,7 @@ const clause_implements$311_types = (value: clause_implements$Slots['types']) =>
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('clause.implements.types', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('clause.implements.types', value);
@@ -16929,6 +16934,7 @@ const declaration_function$251_returnType = (value: declaration_function$Slots['
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.function.returnType', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.returnType', value);
@@ -18005,6 +18011,7 @@ const declaration_function$253_returnType = (value: declaration_function$Slots['
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.function.returnType', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.returnType', value);
@@ -19081,6 +19088,7 @@ const declaration_function_signature$304_returnType = (value: declaration_functi
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.function.signature.returnType', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.signature.returnType', value);
@@ -19314,6 +19322,7 @@ const declaration_import_alias$491_path = (value: declaration_import_alias$491_p
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 483])) return value;
+		if (seated(value, [246])) return value;
 		return unseated('declaration.import.alias.path', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.import.alias.path', value);
@@ -20460,6 +20469,7 @@ const declaration_member_accessor_getter$485_type = (value: declaration_member_a
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.accessor.getter.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.accessor.getter.type', value);
@@ -21484,6 +21494,7 @@ const declaration_member_accessor_getter_private$485_type = (
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.accessor.getter.private.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -22437,6 +22448,7 @@ const declaration_member_accessor_getter_private_name$485_type = (
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.accessor.getter.private_name.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -23462,6 +23474,7 @@ const declaration_member_accessor_getter_protected$485_type = (
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.accessor.getter.protected.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -24487,6 +24500,7 @@ const declaration_member_accessor_getter_public$485_type = (
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.accessor.getter.public.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -24821,6 +24835,7 @@ const declaration_member_accessor_getter_signature$488_type = (
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.accessor.getter.signature.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -25155,6 +25170,7 @@ const declaration_member_accessor_getter_signature_abstract$494_type = (
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.accessor.getter.signature.abstract.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -25489,6 +25505,7 @@ const declaration_member_accessor_getter_signature_abstract_private$494_type = (
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.accessor.getter.signature.abstract.private.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -25823,6 +25840,7 @@ const declaration_member_accessor_getter_signature_abstract_protected$494_type =
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.accessor.getter.signature.abstract.protected.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -26157,6 +26175,7 @@ const declaration_member_accessor_getter_signature_abstract_public$494_type = (
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.accessor.getter.signature.abstract.public.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -26493,6 +26512,7 @@ const declaration_member_accessor_getter_signature_private$488_type = (
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.accessor.getter.signature.private.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -26757,6 +26777,7 @@ const declaration_member_accessor_getter_signature_private_name$488_type = (
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.accessor.getter.signature.private_name.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -27093,6 +27114,7 @@ const declaration_member_accessor_getter_signature_protected$488_type = (
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.accessor.getter.signature.protected.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -27429,6 +27451,7 @@ const declaration_member_accessor_getter_signature_public$488_type = (
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.accessor.getter.signature.public.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -36944,6 +36967,7 @@ const declaration_member_field$496_type = (value: declaration_member_field$Slots
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.field.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.type', value);
@@ -37648,6 +37672,7 @@ const declaration_member_field_definite$496_type = (value: declaration_member_fi
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.field.definite.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.definite.type', value);
@@ -38357,6 +38382,7 @@ const declaration_member_field_definite_private$496_type = (
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.field.definite.private.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -38998,6 +39024,7 @@ const declaration_member_field_definite_private_name$496_type = (
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.field.definite.private_name.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -39711,6 +39738,7 @@ const declaration_member_field_definite_protected$496_type = (
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.field.definite.protected.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -40424,6 +40452,7 @@ const declaration_member_field_definite_public$496_type = (
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.field.definite.public.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -41132,6 +41161,7 @@ const declaration_member_field_optional$496_type = (value: declaration_member_fi
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.field.optional.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.optional.type', value);
@@ -41841,6 +41871,7 @@ const declaration_member_field_optional_private$496_type = (
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.field.optional.private.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -42482,6 +42513,7 @@ const declaration_member_field_optional_private_name$496_type = (
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.field.optional.private_name.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -43195,6 +43227,7 @@ const declaration_member_field_optional_protected$496_type = (
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.field.optional.protected.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -43908,6 +43941,7 @@ const declaration_member_field_optional_public$496_type = (
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.field.optional.public.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -44612,6 +44646,7 @@ const declaration_member_field_private$496_type = (value: declaration_member_fie
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.field.private.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.private.type', value);
@@ -45241,6 +45276,7 @@ const declaration_member_field_private_name$496_type = (value: declaration_membe
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.field.private_name.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.private_name.type', value);
@@ -45947,6 +45983,7 @@ const declaration_member_field_protected$496_type = (value: declaration_member_f
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.field.protected.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.protected.type', value);
@@ -46645,6 +46682,7 @@ const declaration_member_field_public$496_type = (value: declaration_member_fiel
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.field.public.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.public.type', value);
@@ -47319,6 +47357,7 @@ const declaration_member_field_signature$361_type = (value: declaration_member_f
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.field.signature.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.signature.type', value);
@@ -47647,6 +47686,7 @@ const declaration_member_field_signature_private$361_type = (
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.field.signature.private.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -47904,6 +47944,7 @@ const declaration_member_field_signature_private_name$361_type = (
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.field.signature.private_name.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -48233,6 +48274,7 @@ const declaration_member_field_signature_protected$361_type = (
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.field.signature.protected.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -48562,6 +48604,7 @@ const declaration_member_field_signature_public$361_type = (
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.field.signature.public.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -49038,6 +49081,7 @@ const declaration_member_method$484_returnType = (value: declaration_member_meth
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.method.returnType', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.returnType', value);
@@ -50222,6 +50266,7 @@ const declaration_member_method_private$484_returnType = (
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.method.private.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -51347,6 +51392,7 @@ const declaration_member_method_private_name$484_returnType = (
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.method.private_name.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -52545,6 +52591,7 @@ const declaration_member_method_protected$484_returnType = (
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.method.protected.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -53725,6 +53772,7 @@ const declaration_member_method_public$484_returnType = (
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.method.public.returnType', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.public.returnType', value);
@@ -54891,6 +54939,7 @@ const declaration_member_method_signature$487_returnType = (
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.method.signature.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -55401,6 +55450,7 @@ const declaration_member_method_signature_abstract$493_returnType = (
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.method.signature.abstract.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -55911,6 +55961,7 @@ const declaration_member_method_signature_abstract_private$493_returnType = (
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.method.signature.abstract.private.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -56423,6 +56474,7 @@ const declaration_member_method_signature_abstract_protected$493_returnType = (
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.method.signature.abstract.protected.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -56934,6 +56986,7 @@ const declaration_member_method_signature_abstract_public$493_returnType = (
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.method.signature.abstract.public.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -57447,6 +57500,7 @@ const declaration_member_method_signature_private$487_returnType = (
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.method.signature.private.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -57887,6 +57941,7 @@ const declaration_member_method_signature_private_name$487_returnType = (
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.method.signature.private_name.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -58400,6 +58455,7 @@ const declaration_member_method_signature_protected$487_returnType = (
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.method.signature.protected.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -58912,6 +58968,7 @@ const declaration_member_method_signature_public$487_returnType = (
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.method.signature.public.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -59422,6 +59479,7 @@ const declaration_member_method_signature_static$487_returnType = (
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.method.signature.static.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -59934,6 +59992,7 @@ const declaration_member_method_signature_static_private$487_returnType = (
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.method.signature.static.private.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -60376,6 +60435,7 @@ const declaration_member_method_signature_static_private_name$487_returnType = (
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.method.signature.static.private_name.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -60889,6 +60949,7 @@ const declaration_member_method_signature_static_protected$487_returnType = (
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.method.signature.static.protected.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -61402,6 +61463,7 @@ const declaration_member_method_signature_static_public$487_returnType = (
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.method.signature.static.public.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -61920,6 +61982,7 @@ const declaration_member_method_static$484_returnType = (
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.method.static.returnType', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.static.returnType', value);
@@ -63119,6 +63182,7 @@ const declaration_member_method_static_private$484_returnType = (
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.method.static.private.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -64248,6 +64312,7 @@ const declaration_member_method_static_private_name$484_returnType = (
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.method.static.private_name.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -65449,6 +65514,7 @@ const declaration_member_method_static_protected$484_returnType = (
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.method.static.protected.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -66650,6 +66716,7 @@ const declaration_member_method_static_public$484_returnType = (
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.method.static.public.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -67688,6 +67755,7 @@ const declaration_member_property$497_type = (value: declaration_member_property
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.property.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.property.type', value);
@@ -68390,6 +68458,7 @@ const declaration_member_property_definite$498_type = (value: declaration_member
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.property.definite.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.property.definite.type', value);
@@ -68746,6 +68815,7 @@ const declaration_member_property_definite_private$498_type = (
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.property.definite.private.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -69031,6 +69101,7 @@ const declaration_member_property_definite_private_name$498_type = (
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.property.definite.private_name.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -69388,6 +69459,7 @@ const declaration_member_property_definite_protected$498_type = (
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.property.definite.protected.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -69745,6 +69817,7 @@ const declaration_member_property_definite_public$498_type = (
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.property.definite.public.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -70097,6 +70170,7 @@ const declaration_member_property_private$497_type = (value: declaration_member_
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.property.private.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.property.private.type', value);
@@ -70734,6 +70808,7 @@ const declaration_member_property_private_name$497_type = (
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.property.private_name.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -71442,6 +71517,7 @@ const declaration_member_property_protected$497_type = (value: declaration_membe
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.property.protected.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.property.protected.type', value);
@@ -72148,6 +72224,7 @@ const declaration_member_property_public$497_type = (value: declaration_member_p
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.property.public.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.property.public.type', value);
@@ -72857,6 +72934,7 @@ const declaration_member_property_signature_abstract$497_type = (
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.property.signature.abstract.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -73571,6 +73649,7 @@ const declaration_member_property_signature_abstract_private$497_type = (
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.property.signature.abstract.private.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -74285,6 +74364,7 @@ const declaration_member_property_signature_abstract_protected$497_type = (
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.property.signature.abstract.protected.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -74999,6 +75079,7 @@ const declaration_member_property_signature_abstract_public$497_type = (
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.property.signature.abstract.public.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -75736,6 +75817,7 @@ const declaration_member_signature_call$360_returnType = (
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.signature.call.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -76066,6 +76148,7 @@ const declaration_member_signature_construct$366_type = (
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.signature.construct.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.signature.construct.type', value);
@@ -76326,6 +76409,7 @@ const declaration_member_signature_index$367_indexType = (
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('declaration.member.signature.index.indexType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -76588,6 +76672,7 @@ const declaration_member_signature_index$367_type = (value: declaration_member_s
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.member.signature.index.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.signature.index.type', value);
@@ -79956,6 +80041,7 @@ const declaration_parameter$327_type = (value: declaration_parameter$328_327_478
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.parameter.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.type', value);
@@ -80622,6 +80708,7 @@ const declaration_parameter$328_type = (value: declaration_parameter$328_327_478
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.parameter.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.type', value);
@@ -80937,6 +81024,7 @@ const declaration_parameter$461_type = (value: declaration_parameter$461$Slots['
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.parameter.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.type', value);
@@ -81603,6 +81691,7 @@ const declaration_parameter$478_type = (value: declaration_parameter$328_327_478
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.parameter.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.type', value);
@@ -82273,6 +82362,7 @@ const declaration_parameter_private$327_type = (value: declaration_parameter_pri
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.parameter.private.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.private.type', value);
@@ -82943,6 +83033,7 @@ const declaration_parameter_private$328_type = (value: declaration_parameter_pri
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.parameter.private.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.private.type', value);
@@ -83258,6 +83349,7 @@ const declaration_parameter_private$461_type = (value: declaration_parameter_pri
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.parameter.private.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.private.type', value);
@@ -83928,6 +84020,7 @@ const declaration_parameter_private$478_type = (value: declaration_parameter_pri
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.parameter.private.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.private.type', value);
@@ -84598,6 +84691,7 @@ const declaration_parameter_protected$327_type = (value: declaration_parameter_p
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.parameter.protected.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.protected.type', value);
@@ -85268,6 +85362,7 @@ const declaration_parameter_protected$328_type = (value: declaration_parameter_p
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.parameter.protected.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.protected.type', value);
@@ -85585,6 +85680,7 @@ const declaration_parameter_protected$461_type = (value: declaration_parameter_p
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.parameter.protected.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.protected.type', value);
@@ -86255,6 +86351,7 @@ const declaration_parameter_protected$478_type = (value: declaration_parameter_p
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.parameter.protected.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.protected.type', value);
@@ -86923,6 +87020,7 @@ const declaration_parameter_public$327_type = (value: declaration_parameter_publ
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.parameter.public.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.public.type', value);
@@ -87591,6 +87689,7 @@ const declaration_parameter_public$328_type = (value: declaration_parameter_publ
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.parameter.public.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.public.type', value);
@@ -87906,6 +88005,7 @@ const declaration_parameter_public$461_type = (value: declaration_parameter_publ
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.parameter.public.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.public.type', value);
@@ -88574,6 +88674,7 @@ const declaration_parameter_public$478_type = (value: declaration_parameter_publ
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.parameter.public.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.public.type', value);
@@ -89183,6 +89284,7 @@ const declaration_parameter_receiver$514_type = (value: declaration_parameter_re
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.parameter.receiver.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.receiver.type', value);
@@ -89457,6 +89559,7 @@ const declaration_type_class$248_implements = (value: declaration_type_class$Slo
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('declaration.type.class.implements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.implements', value);
@@ -89687,6 +89790,7 @@ const declaration_type_class$248_implements$1 = (value: declaration_type_class$S
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('declaration.type.class.implements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.implements', value);
@@ -90371,6 +90475,7 @@ const declaration_type_class$313_implements = (value: declaration_type_class$Slo
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('declaration.type.class.implements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.implements', value);
@@ -90601,6 +90706,7 @@ const declaration_type_class$313_implements$1 = (value: declaration_type_class$S
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('declaration.type.class.implements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.implements', value);
@@ -91234,6 +91340,7 @@ const declaration_type_interface$319_extends = (value: declaration_type_interfac
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 318, 345])) return value;
+		if (seated(value, [246])) return value;
 		return unseated('declaration.type.interface.extends', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.interface.extends', value);
@@ -91478,6 +91585,7 @@ const declaration_type_parameter$363_bounds = (value: declaration_type_parameter
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('declaration.type_parameter.bounds', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type_parameter.bounds', value);
@@ -91716,6 +91824,7 @@ const declaration_type_parameter$363_default = (value: declaration_type_paramete
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('declaration.type_parameter.default', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type_parameter.default', value);
@@ -92024,6 +92133,7 @@ const declaration_type_type_alias$324_value = (value: declaration_type_type_alia
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('declaration.type.type_alias.value', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.value', value);
@@ -92372,6 +92482,7 @@ const declaration_variable$443_type = (value: declaration_variable$444_443$Slots
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.variable.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.type', value);
@@ -92986,6 +93097,7 @@ const declaration_variable$444_type = (value: declaration_variable$444_443$Slots
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.variable.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.type', value);
@@ -93486,6 +93598,7 @@ const declaration_variable_pattern$443_type = (value: declaration_variable_patte
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('declaration.variable.pattern.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.pattern.type', value);
@@ -95487,6 +95600,7 @@ const element_template_substitution$341_type = (value: element_template_substitu
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('element.template.substitution.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('element.template.substitution.type', value);
@@ -121057,6 +121171,7 @@ const expression_call$433_typeArguments$item = (value: expression_call$Slots['ty
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('expression.call.typeArguments', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.typeArguments', value);
@@ -122166,6 +122281,7 @@ const expression_call$435_typeArguments$item = (value: expression_call$Slots['ty
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('expression.call.typeArguments', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.typeArguments', value);
@@ -122924,6 +123040,7 @@ const expression_call_construct$259_typeArguments$item = (value: expression_call
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('expression.call.construct.typeArguments', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.construct.typeArguments', value);
@@ -123327,6 +123444,7 @@ const expression_call_construct_bare$259_typeArguments$item = (
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('expression.call.construct.bare.typeArguments', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -124295,6 +124413,7 @@ const expression_call_member$433_typeArguments$item = (value: expression_call_me
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('expression.call.member.typeArguments', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.member.typeArguments', value);
@@ -125074,6 +125193,7 @@ const expression_cast_assertion$306_type = (value: expression_cast_assertion$Slo
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('expression.cast.assertion.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.cast.assertion.type', value);
@@ -125664,6 +125784,7 @@ const expression_cast_assertion_angle_bracket$305_type = (
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('expression.cast.assertion.angle_bracket.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -126423,6 +126544,7 @@ const expression_cast_satisfies$307_type = (value: expression_cast_satisfies$Slo
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('expression.cast.satisfies.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.cast.satisfies.type', value);
@@ -126697,6 +126819,7 @@ const expression_class$247_implements = (value: expression_class$Slots['implemen
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('expression.class.implements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.class.implements', value);
@@ -126927,6 +127050,7 @@ const expression_class$247_implements$1 = (value: expression_class$Slots['implem
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('expression.class.implements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.class.implements', value);
@@ -129298,6 +129422,7 @@ const expression_function$250_returnType = (value: expression_function$Slots['re
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('expression.function.returnType', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.function.returnType', value);
@@ -130374,6 +130499,7 @@ const expression_function$252_returnType = (value: expression_function$Slots['re
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('expression.function.returnType', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.function.returnType', value);
@@ -131458,6 +131584,7 @@ const expression_instantiation$308_typeArguments$item = (value: expression_insta
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('expression.instantiation.typeArguments', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.instantiation.typeArguments', value);
@@ -131637,6 +131764,8 @@ const expression_instantiation$350_function = (value: expression_instantiation$3
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 348, 349])) return value;
+		if (seated(value, [246]))
+			return withSidesOf(identifier_qualified$348({ qualifier: value.qualifier(), name: value.name() }), value);
 		return unseated('expression.instantiation.function', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.instantiation.function', value);
@@ -131727,6 +131856,7 @@ const expression_instantiation$350_typeArguments$item = (
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('expression.instantiation.typeArguments', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.instantiation.typeArguments', value);
@@ -132770,6 +132900,7 @@ const expression_lambda$254_returnType = (value: expression_lambda$Slots['return
 			return b.typeAnnotation(b.literalType(value));
 		if (seated(value, [331])) return b.assertsAnnotation(value);
 		if (seated(value, [346])) return b.typePredicateAnnotation(value);
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('expression.lambda.returnType', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.lambda.returnType', value);
@@ -140767,6 +140898,7 @@ const identifier_qualified$318_qualifier = (value: identifier_qualified$318_qual
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 482])) return value;
+		if (seated(value, [246])) return value;
 		return unseated('identifier.qualified.qualifier', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.qualifier', value);
@@ -140835,6 +140967,8 @@ const identifier_qualified$348_qualifier = (value: identifier_qualified$348_qual
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 281, 348, 349])) return value;
+		if (seated(value, [246]))
+			return withSidesOf(identifier_qualified$348({ qualifier: value.qualifier(), name: value.name() }), value);
 		return unseated('identifier.qualified.qualifier', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.qualifier', value);
@@ -140897,6 +141031,7 @@ const identifier_qualified$475_qualifier = (value: identifier_qualified$475_qual
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 475])) return value;
+		if (seated(value, [246])) return value;
 		return unseated('identifier.qualified.qualifier', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.qualifier', value);
@@ -140957,6 +141092,7 @@ const identifier_qualified$482_qualifier = (value: identifier_qualified$482_qual
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 482])) return value;
+		if (seated(value, [246])) return value;
 		return unseated('identifier.qualified.qualifier', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.qualifier', value);
@@ -141017,6 +141153,7 @@ const identifier_qualified$483_qualifier = (value: identifier_qualified$483_qual
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 483])) return value;
+		if (seated(value, [246])) return value;
 		return unseated('identifier.qualified.qualifier', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.qualifier', value);
@@ -154270,6 +154407,7 @@ const type_declaration_type_parameter$343_bounds = (value: type_declaration_type
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.declaration.type_parameter.bounds', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.declaration.type_parameter.bounds', value);
@@ -154527,6 +154665,7 @@ const type_declaration_type_parameter$403_bounds = (value: type_declaration_type
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.declaration.type_parameter.bounds', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.declaration.type_parameter.bounds', value);
@@ -154784,6 +154923,7 @@ const type_element_spread$337_type = (value: type_element_spread$Slots['type']) 
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.element.spread.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.element.spread.type', value);
@@ -155051,6 +155191,7 @@ const type_element_tuple_member$334_type = (value: type_element_tuple_member$Slo
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('type.element.tuple.member.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.element.tuple.member.type', value);
@@ -155312,6 +155453,7 @@ const type_element_tuple_member_optional$335_type = (value: type_element_tuple_m
 			)
 		)
 			return b.typeAnnotation(b.literalType(value));
+		if (seated(value, [246])) return b.typeAnnotation(value);
 		return unseated('type.element.tuple.member.optional.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.element.tuple.member.optional.type', value);
@@ -155542,6 +155684,7 @@ const type_element_tuple_member_optional$336_type = (value: type_element_tuple_m
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.element.tuple.member.optional.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.element.tuple.member.optional.type', value);
@@ -155772,6 +155915,7 @@ const type_expression_binary_logical_and$455_types = (value: type_expression_bin
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.expression.binary.logical.and.types', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.binary.logical.and.types', value);
@@ -155987,6 +156131,7 @@ const type_expression_binary_logical_or$453_types = (value: type_expression_bina
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.expression.binary.logical.or.types', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.binary.logical.or.types', value);
@@ -156194,6 +156339,7 @@ const type_expression_call_import$402_qualifier = (value: type_expression_call_i
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 475])) return value;
+		if (seated(value, [246])) return value;
 		return unseated('type.expression.call.import.qualifier', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.call.import.qualifier', value);
@@ -156286,6 +156432,7 @@ const type_expression_call_import$402_typeArguments$item = (
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.expression.call.import.typeArguments', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.call.import.typeArguments', value);
@@ -156516,6 +156663,7 @@ const type_expression_collection_list$368_element = (value: type_expression_coll
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.expression.collection.list.element', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.collection.list.element', value);
@@ -156829,6 +156977,7 @@ const type_expression_collection_tuple$369_elements = (value: type_expression_co
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.expression.collection.tuple.elements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.collection.tuple.elements', value);
@@ -157069,6 +157218,7 @@ const type_expression_comprehension_map$407_nameType = (value: type_expression_c
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.expression.comprehension.map.nameType', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.comprehension.map.nameType', value);
@@ -157299,6 +157449,7 @@ const type_expression_comprehension_map$407_type = (value: type_expression_compr
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.expression.comprehension.map.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.comprehension.map.type', value);
@@ -157559,6 +157710,7 @@ const type_expression_comprehension_map_mutable$407_nameType = (
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.expression.comprehension.map.mutable.nameType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -157792,6 +157944,7 @@ const type_expression_comprehension_map_mutable$407_type = (
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.expression.comprehension.map.mutable.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -158053,6 +158206,7 @@ const type_expression_comprehension_map_mutable_optional$407_nameType = (
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.expression.comprehension.map.mutable.optional.nameType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -158286,6 +158440,7 @@ const type_expression_comprehension_map_mutable_optional$407_type = (
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.expression.comprehension.map.mutable.optional.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -158548,6 +158703,7 @@ const type_expression_comprehension_map_mutable_required$407_nameType = (
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.expression.comprehension.map.mutable.required.nameType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -158781,6 +158937,7 @@ const type_expression_comprehension_map_mutable_required$407_type = (
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.expression.comprehension.map.mutable.required.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -159043,6 +159200,7 @@ const type_expression_comprehension_map_optional$407_nameType = (
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.expression.comprehension.map.optional.nameType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -159276,6 +159434,7 @@ const type_expression_comprehension_map_optional$407_type = (
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.expression.comprehension.map.optional.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -159537,6 +159696,7 @@ const type_expression_comprehension_map_readonly$407_nameType = (
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.expression.comprehension.map.readonly.nameType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -159770,6 +159930,7 @@ const type_expression_comprehension_map_readonly$407_type = (
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.expression.comprehension.map.readonly.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -160031,6 +160192,7 @@ const type_expression_comprehension_map_readonly_optional$407_nameType = (
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.expression.comprehension.map.readonly.optional.nameType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -160264,6 +160426,7 @@ const type_expression_comprehension_map_readonly_optional$407_type = (
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.expression.comprehension.map.readonly.optional.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -160526,6 +160689,7 @@ const type_expression_comprehension_map_readonly_required$407_nameType = (
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.expression.comprehension.map.readonly.required.nameType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -160759,6 +160923,7 @@ const type_expression_comprehension_map_readonly_required$407_type = (
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.expression.comprehension.map.readonly.required.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -161021,6 +161186,7 @@ const type_expression_comprehension_map_required$407_nameType = (
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.expression.comprehension.map.required.nameType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -161254,6 +161420,7 @@ const type_expression_comprehension_map_required$407_type = (
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.expression.comprehension.map.required.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -161513,6 +161680,7 @@ const type_expression_conditional$344_alternative = (value: type_expression_cond
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.expression.conditional.alternative', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.conditional.alternative', value);
@@ -161743,6 +161911,7 @@ const type_expression_conditional$344_checkType = (value: type_expression_condit
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.expression.conditional.checkType', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.conditional.checkType', value);
@@ -161973,6 +162142,7 @@ const type_expression_conditional$344_consequence = (value: type_expression_cond
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.expression.conditional.consequence', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.conditional.consequence', value);
@@ -162203,6 +162373,7 @@ const type_expression_conditional$344_extendsType = (value: type_expression_cond
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.expression.conditional.extendsType', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.conditional.extendsType', value);
@@ -162563,6 +162734,7 @@ const type_expression_function$373_returnType = (value: type_expression_function
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.expression.function.returnType', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.function.returnType', value);
@@ -162880,6 +163052,7 @@ const type_expression_function_constructor$339_type = (value: type_expression_fu
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.expression.function.constructor.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.function.constructor.type', value);
@@ -163081,6 +163254,7 @@ const type_expression_instantiation$345_type = (value: type_expression_instantia
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 318])) return value;
+		if (seated(value, [246])) return value;
 		return unseated('type.expression.instantiation.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.instantiation.type', value);
@@ -163173,6 +163347,7 @@ const type_expression_instantiation$345_typeArguments$item = (
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.expression.instantiation.typeArguments', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.instantiation.typeArguments', value);
@@ -163403,6 +163578,7 @@ const type_expression_parenthesized$356_type = (value: type_expression_parenthes
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.expression.parenthesized.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.parenthesized.type', value);
@@ -163633,6 +163809,7 @@ const type_expression_subscript$353_indexType = (value: type_expression_subscrip
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.expression.subscript.indexType', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.subscript.indexType', value);
@@ -163863,6 +164040,7 @@ const type_expression_subscript$353_objectType = (value: type_expression_subscri
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.expression.subscript.objectType', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.subscript.objectType', value);
@@ -164072,6 +164250,7 @@ const type_expression_unary_keyof$352_type = (value: type_expression_unary_keyof
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.expression.unary.keyof.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.unary.keyof.type', value);
@@ -164287,6 +164466,7 @@ const type_expression_unary_readonly$370_type = (value: type_expression_unary_re
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.expression.unary.readonly.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.unary.readonly.type', value);
@@ -164453,6 +164633,8 @@ const type_expression_unary_typeof$351_expression = (value: type_expression_unar
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 281, 348, 349, 350, 402])) return value;
+		if (seated(value, [246]))
+			return withSidesOf(identifier_qualified$348({ qualifier: value.qualifier(), name: value.name() }), value);
 		return unseated('type.expression.unary.typeof.expression', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.unary.typeof.expression', value);
@@ -164687,6 +164869,7 @@ const type_predicate$331_type = (value: type_predicate$Slots['type']) => {
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.predicate.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.predicate.type', value);
@@ -165017,6 +165200,7 @@ const type_predicate$346_type = (value: type_predicate$Slots['type']) => {
 			)
 		)
 			return b.literalType(value);
+		if (seated(value, [246])) return value;
 		return unseated('type.predicate.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.predicate.type', value);
@@ -178917,6 +179101,13 @@ const identifier_computed = (
 	return identifier_computed$298(input);
 };
 counted(identifier_computed, 1);
+const identifier_qualified = (
+	input: PathInput<TypeScriptMap, 'identifier.qualified'>
+): Built$QualifiedIdentifier.Bound => {
+	refuseOtherPath('identifier.qualified', input);
+	return identifier_qualified$246(input);
+};
+counted(identifier_qualified, 1);
 const identifier_receiver = (input: PathInput<TypeScriptMap, 'identifier.receiver'>) => {
 	refuseOtherPath('identifier.receiver', input, ['this']);
 	return identifier_receiver$281(input);
@@ -179757,14 +179948,36 @@ const type_template = (
 	return type_template$342(input);
 };
 counted(type_template, 1);
-const identifier = (input: PathInput<TypeScriptMap, 'identifier'>) => {
-	refuseOtherPath('identifier', input, true);
-	refuseUnheld('identifier', input, ['$value']);
-	if (typeof input === 'string') return identifier_simple(input);
-	if (typeof input.$value === 'string') return identifier_simple({ $path: 'identifier.simple', $value: input.$value });
-	throw noFormBuildsError('typescript', 'identifier', input, []);
-};
-counted(identifier, 1);
+type identifier$Name =
+	| string
+	| Extract<
+			TypeScriptMap['nodes']['identifier.simple'],
+			{
+				readonly $type: unknown;
+			}
+	  >
+	| ReturnType<typeof identifier_simple>;
+function identifier(...names: SeveralNames<identifier$Name>): ReturnType<typeof identifier_qualified>;
+function identifier<A extends NamesFromText<identifier$Name>>(
+	...names: A & SpreadNames<A>
+): ReturnType<typeof identifier_simple> | ReturnType<typeof identifier_qualified>;
+function identifier(
+	input: PathInput<TypeScriptMap, 'identifier'>,
+	...none: never[]
+): ReturnType<typeof identifier_simple>;
+function identifier(input: PathInput<TypeScriptMap, 'identifier'> | identifier$Name) {
+	if (arguments.length > 1)
+		return nameOfParts('identifier', arguments, [1, 7], (qualifier, name) =>
+			identifier_qualified({ qualifier: qualifier, name: name })
+		);
+	const one = input as PathInput<TypeScriptMap, 'identifier'>;
+	refuseOtherPath('identifier', one, true);
+	refuseUnheld('identifier', one, ['$value']);
+	if (typeof one === 'string') return identifier_simple(one);
+	if (typeof one.$value === 'string') return identifier_simple({ $path: 'identifier.simple', $value: one.$value });
+	throw noFormBuildsError('typescript', 'identifier', one, []);
+}
+
 const literal_boolean = (input: PathInput<TypeScriptMap, 'literal.boolean'>) => {
 	refuseOtherPath('literal.boolean', input);
 	refuseUnheld('literal.boolean', input, ['$value']);
@@ -180032,6 +180245,7 @@ export const portableBuild = {
 	file: file,
 	identifier: Object.assign(identifier, {
 		computed: identifier_computed,
+		qualified: identifier_qualified,
 		receiver: identifier_receiver,
 		simple: identifier_simple,
 		super: identifier_super

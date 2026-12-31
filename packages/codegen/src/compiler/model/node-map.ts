@@ -1338,6 +1338,7 @@ export interface VocabularyClaim {
 	readonly value?: boolean | number;
 	readonly tokens?: readonly string[];
 	readonly slots?: Readonly<Record<string, string>>;
+	readonly default?: true;
 }
 
 export abstract class SurfacedNode {

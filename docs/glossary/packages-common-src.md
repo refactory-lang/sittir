@@ -3019,6 +3019,14 @@ Runs one setter of a `$with` object: its receiving node (`receiverOf`, which ref
 
 `node.$trivia.with(sides)` on every node with slots: a `withDraft` whose callback hands `sides` to the edit (`DraftEdit::setSides`), so a side that is absent or `undefined` writes nothing, `$trivia.with({})` returns the node itself, and an empty array clears a side as an edit. A leaf has no such member: a copy of a leaf holds no comment, so its sides change through `$update`. It copies its receiver, so code that builds a tree and then comments it uses `$update`, or comments the small node before it is placed.
 
+### `packages/common/src/utils.ts::withSidesOf`
+
+`built` with the comments of `from`, for a slot that turns a node into another kind: java's `scoped_identifier` at a type slot becomes a `scoped_type_identifier`, and a comment on the name stays. Without comments it returns `built` itself. The comments of the parts need nothing, since the parts are placed as they are.
+
+### `packages/common/src/name-parts.ts::nameOfParts`
+
+Builds a qualified name from two names or more, the left end first, for `build.identifier('A', 'B', 'C')` in the portable API and in the direct one. `joined` is the language's builder of a qualified name. Each name is a text or a node of one of `kinds`; any other argument is refused by its position, so the index that `names.map(build.identifier)` passes is never read as a name. `most` is the number of names that fit, and `wrapsFirst` says that the first name is a qualified name of one part (python's `dotted_name`).
+
 ### `packages/common/src/handle.ts::LeafMaker`
 
 A grammar's maker of one kind's leaf views, which codegen emits per kind (`leafMakerLines`). Given the tree handle, the built text of the leaf's `TextRef`, the leaf's site in its holder, its holder's chunk's allocation identity, the arena's release count and its holder's link, it makes the view, whose `$textRef` is that built text. The arena calls it for a leaf a cell names (`Arena::leafAt`).

@@ -219165,7 +219165,16 @@
 	},
 	"values": {
 		"identifier": {
-			"text": "identifier.simple"
+			"text": "identifier.simple",
+			"names": {
+				"path": "identifier.qualified",
+				"qualifier": "qualifier",
+				"name": "name",
+				"plain": "identifier.simple",
+				"kinds": [
+					1
+				]
+			}
 		},
 		"literal": {
 			"integer": "literal.number.integer",

@@ -191,6 +191,7 @@ counted(C.coerceToUnaryExpression, 1, TSKindId.UnaryExpression);
 counted(C.coerceToBinaryExpression, 1, TSKindId.BinaryExpression);
 counted(C.coerceToQualifiedType, 1, TSKindId.QualifiedType);
 counted(C.coerceToIdentifier, 1, TSKindId.Identifier);
+counted(C.coerceNamesToIdentifier, Infinity, TSKindId.Identifier);
 counted(C.coerceToRawStringLiteral, 1, TSKindId.RawStringLiteral);
 counted(C.coerceToNil, 1, TSKindId.Nil);
 counted(C.coerceToTrue, 1, TSKindId.True);

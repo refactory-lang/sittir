@@ -2,7 +2,7 @@
 import { ir as b } from '../ir-strict.js';
 import type { ArmInput, BuildInput, PathInput, TailInput, Text } from '@sittir/types/vocabulary';
 import type { GoMap, ParameterDeclaration$297, PointerType$303 } from './map.js';
-import type { NarrowingMember, SupertypeSurface } from '@sittir/types';
+import type { NarrowingMember, NamesFromText, SeveralNames, SpreadNames, SupertypeSurface } from '@sittir/types';
 import type { BoundByKindId } from '../types.js';
 import type { ParameterDeclaration as Built$ParameterDeclaration, PointerType as Built$PointerType } from '../types.js';
 import {
@@ -12,6 +12,7 @@ import {
 	counted,
 	decimalSpelling,
 	holdsNone,
+	nameOfParts,
 	noFormBuildsError,
 	partIs,
 	refuseOtherPath,
@@ -85362,14 +85363,37 @@ const type_primitive_string = (input: PathInput<GoMap, 'type.primitive.string'>)
 	return type_primitive_string$16(input);
 };
 counted(type_primitive_string, 1);
-const identifier = (input: PathInput<GoMap, 'identifier'>) => {
-	refuseOtherPath('identifier', input, true);
-	refuseUnheld('identifier', input, ['$value']);
-	if (typeof input === 'string') return identifier_simple(input);
-	if (typeof input.$value === 'string') return identifier_simple({ $path: 'identifier.simple', $value: input.$value });
-	throw noFormBuildsError('go', 'identifier', input, []);
-};
-counted(identifier, 1);
+type identifier$Name =
+	| string
+	| Extract<
+			GoMap['nodes']['identifier.simple'],
+			{
+				readonly $type: unknown;
+			}
+	  >
+	| ReturnType<typeof identifier_simple>;
+function identifier(...names: SeveralNames<identifier$Name, 2>): ReturnType<typeof identifier_qualified>;
+function identifier<A extends NamesFromText<identifier$Name, 2>>(
+	...names: A & SpreadNames<A>
+): ReturnType<typeof identifier_simple> | ReturnType<typeof identifier_qualified>;
+function identifier(input: PathInput<GoMap, 'identifier'>, ...none: never[]): ReturnType<typeof identifier_simple>;
+function identifier(input: PathInput<GoMap, 'identifier'> | identifier$Name) {
+	if (arguments.length > 1)
+		return nameOfParts(
+			'identifier',
+			arguments,
+			[1, 249],
+			(qualifier, name) => identifier_qualified({ qualifier: qualifier, name: name }),
+			{ most: 2 }
+		);
+	const one = input as PathInput<GoMap, 'identifier'>;
+	refuseOtherPath('identifier', one, true);
+	refuseUnheld('identifier', one, ['$value']);
+	if (typeof one === 'string') return identifier_simple(one);
+	if (typeof one.$value === 'string') return identifier_simple({ $path: 'identifier.simple', $value: one.$value });
+	throw noFormBuildsError('go', 'identifier', one, []);
+}
+
 const literal_boolean = (input: PathInput<GoMap, 'literal.boolean'>) => {
 	refuseOtherPath('literal.boolean', input);
 	refuseUnheld('literal.boolean', input, ['$value']);

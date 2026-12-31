@@ -88,7 +88,7 @@ export function emitCoerce(builders: B, input: CoerceEmitInput, pin: string, kin
 		const spelled = () => call(id('_text' satisfies CoerceHelper), v, where);
 		switch (becomes.result) {
 			case 'coerced':
-				return coerced(becomes, given);
+				return becomes.renames === undefined ? coerced(becomes, given) : coerced({ coercer: becomes.renames }, coerced(becomes, given));
 			case 'text': {
 				const checked = becomes.words === undefined ? spelled() : call(id('_word' satisfies CoerceHelper), spelled(), id(wordsOf(becomes.words)), where);
 				return call(builder(becomes.builder), never(checked) as never);
@@ -138,6 +138,7 @@ export function emitCoerce(builders: B, input: CoerceEmitInput, pin: string, kin
 			return [constant(name, rest.reduce((left, right) => binary(left as never, '??', right as never), first!)), when(isDefined(id(name)), ret(id(name)))];
 		});
 		const isArray = call(dot(id('Array'), 'isArray'), v);
+		const renames = item.renames === undefined ? [] : [when(binary(dot(v, '$type'), '===', refOf(item.renames.member) as never), ret(placedBy(place, coerced({ coercer: item.renames.coercer }, v))))];
 		const own =
 			item.lone === undefined
 				? [ret(placedBy(place, v))]
@@ -176,7 +177,7 @@ export function emitCoerce(builders: B, input: CoerceEmitInput, pin: string, kin
 			item.fills,
 			[['v', unknownType], ['where', stringType]],
 			when(binary(binary(v, '===', id('undefined')), '||', binary(v, '===', t.null)), ret(item.absent === 'given' ? v : id('undefined'))),
-			...(item.nodes ? [when(call(id('isNodeValue'), v), asItems.length + own.length === 1 ? (own[0] as Consequence) : (block(...asItems, ...own) as Consequence))] : []),
+			...(item.nodes ? [when(call(id('isNodeValue'), v), asItems.length + renames.length + own.length === 1 ? (own[0] as Consequence) : (block(...asItems, ...renames, ...own) as Consequence))] : []),
 			...(cases.length === 0 ? [] : [chosen(t.unaryExpression({ operator: 'typeof', argument: v }), cases)]),
 			ret(refuse)
 		);

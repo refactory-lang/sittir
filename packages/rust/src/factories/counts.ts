@@ -309,6 +309,7 @@ counted(C.coerceToInnerLineDocCommentMarker, 1, TSKindId.InnerLineDocCommentMark
 counted(C.coerceToOuterLineDocCommentMarker, 1, TSKindId.OuterLineDocCommentMarker);
 counted(C.coerceToBlockComment, 1, TSKindId.BlockComment);
 counted(C.coerceToIdentifier, 1, TSKindId.Identifier);
+counted(C.coerceNamesToIdentifier, Infinity, TSKindId.Identifier);
 counted(C.coerceToShebang, 1, TSKindId.Shebang);
 counted(C.coerceToSelf, 1, TSKindId.Self);
 counted(C.coerceToSuper, 1, TSKindId.Super);

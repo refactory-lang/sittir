@@ -12,6 +12,7 @@ import type {
 	KeywordNs,
 	LayoutNs,
 	LeafNs,
+	NameArgs,
 	Terminal,
 	NonEmptyArray,
 	TwoOrMoreArray,
@@ -61,6 +62,7 @@ export { TSKindId } from './kinds.js';
 import type * as T from './types-internal.js';
 import type { KindMembers } from './is.js';
 import type { ir } from './ir.js';
+import type * as F$ from './factories/raw.js';
 export type LeafScalarMap = {
 	[TSKindId.True]: true;
 	[TSKindId.False]: false;
@@ -2442,6 +2444,9 @@ export interface CastExpression {
 			| SwitchExpression
 			| LambdaExpression;
 	};
+	readonly __looseHints__?: {
+		readonly type: ScopedIdentifier;
+	};
 	readonly __bareNodes__?: {
 		readonly type: never;
 		readonly expression: _N3;
@@ -2718,6 +2723,9 @@ export interface InstanceofExpression {
 			| Type
 			| TypePattern
 			| RecordPattern;
+	};
+	readonly __looseHints__?: {
+		readonly right: ScopedIdentifier;
 	};
 	readonly __bareNodes__?: {
 		readonly left: _N2;
@@ -3018,6 +3026,9 @@ export interface ClassLiteral {
 			  >
 			| UnannotatedType;
 	};
+	readonly __looseHints__?: {
+		readonly type: ScopedIdentifier;
+	};
 	readonly __bareNodes__?: {
 		readonly type: never;
 	};
@@ -3100,6 +3111,7 @@ export interface UnqualifiedObjectCreationExpression {
 			| Type
 			| Wildcard
 		>;
+		readonly callee: ScopedIdentifier;
 		readonly arguments: readonly (
 			| KindEnum<
 					'true' | 'false' | 'null' | 'this',
@@ -3458,6 +3470,7 @@ export interface MethodReference {
 		readonly method: KindEnum<'new', TSKindId.NewKeyword> | Identifier;
 	};
 	readonly __looseHints__?: {
+		readonly object: ScopedIdentifier;
 		readonly type_arguments?: NonEmptyArray<
 			| KindEnum<
 					'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
@@ -3543,6 +3556,9 @@ export interface TypeArguments {
 			| Type
 			| Wildcard
 		)[];
+	};
+	readonly __looseHints__?: {
+		readonly element?: readonly (Type | Wildcard | ScopedIdentifier)[];
 	};
 	readonly __bareNodes__?: {
 		readonly element: never;
@@ -3723,6 +3739,9 @@ export interface TypePattern {
 					| TSKindId.BooleanType
 			  >
 			| Type;
+	};
+	readonly __looseHints__?: {
+		readonly type: ScopedIdentifier;
 	};
 	readonly __bareNodes__?: {
 		readonly type: never;
@@ -4311,6 +4330,7 @@ export interface CatchFormalParameter {
 			| MarkerAnnotation
 			| Annotation
 		>;
+		readonly type: ScopedIdentifier;
 		readonly dimensions?: NonEmptyArray<Dimension>;
 	};
 	readonly __bareNodes__?: {
@@ -6002,6 +6022,9 @@ export interface TypeBound {
 			| Type
 		>;
 	};
+	readonly __looseHints__?: {
+		readonly type: NonEmptyArray<Type | ScopedIdentifier>;
+	};
 	readonly __bareNodes__?: {
 		readonly type: never;
 	};
@@ -6038,6 +6061,9 @@ export interface Superclass {
 					| TSKindId.BooleanType
 			  >
 			| Type;
+	};
+	readonly __looseHints__?: {
+		readonly type: ScopedIdentifier;
 	};
 	readonly __bareNodes__?: {
 		readonly type: never;
@@ -6126,6 +6152,9 @@ export interface TypeList {
 			  >
 			| Type
 		>;
+	};
+	readonly __looseHints__?: {
+		readonly type: NonEmptyArray<Type | ScopedIdentifier>;
 	};
 	readonly __bareNodes__?: {
 		readonly type: never;
@@ -6548,6 +6577,7 @@ export interface FieldDeclaration {
 			| MarkerAnnotation
 			| Annotation
 		>;
+		readonly type: ScopedIdentifier;
 	};
 	readonly __bareNodes__?: {
 		readonly modifiers: _N20;
@@ -7008,6 +7038,7 @@ export interface AnnotationTypeElementDeclaration {
 			| MarkerAnnotation
 			| Annotation
 		>;
+		readonly return_type: ScopedIdentifier;
 		readonly dimensions?: NonEmptyArray<Dimension>;
 		readonly default_value?: BareArray<ElementValueArrayInitializer, 'element_values'> | readonly [];
 	};
@@ -7399,6 +7430,7 @@ export interface ConstantDeclaration {
 			| MarkerAnnotation
 			| Annotation
 		>;
+		readonly type: ScopedIdentifier;
 	};
 	readonly __bareNodes__?: {
 		readonly modifiers: _N20;
@@ -7571,6 +7603,9 @@ export interface AnnotatedType {
 			  >
 			| UnannotatedType;
 	};
+	readonly __looseHints__?: {
+		readonly type: ScopedIdentifier;
+	};
 	readonly __bareNodes__?: {
 		readonly attributes: _N0;
 		readonly type: never;
@@ -7608,6 +7643,9 @@ export interface ScopedTypeIdentifier {
 	readonly __slotNames__?: {
 		readonly _qualifier: 'qualifier';
 		readonly _name: 'name';
+	};
+	readonly __looseHints__?: {
+		readonly qualifier: ScopedIdentifier;
 	};
 	readonly __bareNodes__?: {
 		readonly qualifier: never;
@@ -7654,6 +7692,7 @@ export interface GenericType {
 		readonly type_arguments: TypeArguments;
 	};
 	readonly __looseHints__?: {
+		readonly type: ScopedIdentifier;
 		readonly type_arguments: readonly (
 			| KindEnum<
 					'byte' | 'short' | 'int' | 'long' | 'char' | 'float' | 'double' | 'boolean',
@@ -7721,6 +7760,9 @@ export interface ArrayType {
 					| TSKindId.BooleanType
 			  >
 			| UnannotatedType;
+	};
+	readonly __looseHints__?: {
+		readonly element: ScopedIdentifier;
 	};
 	readonly __bareNodes__?: {
 		readonly element: never;
@@ -7837,6 +7879,7 @@ export interface FormalParameter {
 			| MarkerAnnotation
 			| Annotation
 		>;
+		readonly type: ScopedIdentifier;
 		readonly dimensions?: NonEmptyArray<Dimension>;
 	};
 	readonly __bareNodes__?: {
@@ -7902,6 +7945,9 @@ export interface ReceiverParameter {
 					| TSKindId.BooleanType
 			  >
 			| UnannotatedType;
+	};
+	readonly __looseHints__?: {
+		readonly type: ScopedIdentifier;
 	};
 	readonly __bareNodes__?: {
 		readonly attributes: _N0;
@@ -7993,6 +8039,7 @@ export interface SpreadParameter {
 			| MarkerAnnotation
 			| Annotation
 		>;
+		readonly type: ScopedIdentifier;
 	};
 	readonly __bareNodes__?: {
 		readonly modifiers: _N20;
@@ -8053,6 +8100,9 @@ export interface Throws {
 			  >
 			| Type
 		>;
+	};
+	readonly __looseHints__?: {
+		readonly type: NonEmptyArray<Type | ScopedIdentifier>;
 	};
 	readonly __bareNodes__?: {
 		readonly type: never;
@@ -8130,6 +8180,7 @@ export interface LocalVariableDeclaration {
 			| MarkerAnnotation
 			| Annotation
 		>;
+		readonly type: ScopedIdentifier;
 	};
 	readonly __bareNodes__?: {
 		readonly modifiers: _N20;
@@ -8250,6 +8301,7 @@ export interface MethodDeclaration {
 			| Annotation
 		>;
 		readonly type_parameters?: NonEmptyArray<TypeParameter>;
+		readonly return_type: ScopedIdentifier;
 		readonly parameters: BareArray<FormalParametersElements, 'item'> | readonly [];
 		readonly dimensions?: NonEmptyArray<Dimension>;
 		readonly thrown?: NonEmptyArray<
@@ -8724,6 +8776,10 @@ export interface WildcardBound {
 			  >
 			| Type;
 	};
+	readonly __looseHints__?: {
+		readonly upper_bound?: ScopedIdentifier;
+		readonly lower_bound?: ScopedIdentifier;
+	};
 	readonly __bareNodes__?: {
 		readonly upper_bound: never;
 		readonly lower_bound: never;
@@ -8935,6 +8991,7 @@ export interface EnhancedForVariable {
 			| MarkerAnnotation
 			| Annotation
 		>;
+		readonly type: ScopedIdentifier;
 		readonly dimensions?: NonEmptyArray<Dimension>;
 	};
 	readonly __bareNodes__?: {
@@ -8998,6 +9055,9 @@ export interface IntersectionType {
 			| Type
 		>;
 	};
+	readonly __looseHints__?: {
+		readonly types: TwoOrMoreArray<Type | ScopedIdentifier>;
+	};
 	readonly __bareNodes__?: {
 		readonly types: never;
 	};
@@ -9035,6 +9095,9 @@ export interface UnionType {
 			  >
 			| UnannotatedType
 		>;
+	};
+	readonly __looseHints__?: {
+		readonly types: TwoOrMoreArray<UnannotatedType | ScopedIdentifier>;
 	};
 	readonly __bareNodes__?: {
 		readonly types: never;
@@ -9128,6 +9191,7 @@ export interface ArrayCreationExpressionSized {
 		readonly dimensions: Dimensions;
 	};
 	readonly __looseHints__?: {
+		readonly type: ScopedIdentifier;
 		readonly dimensions?: NonEmptyArray<Dimension>;
 	};
 	readonly __bareNodes__?: {
@@ -9198,6 +9262,7 @@ export interface ArrayCreationExpressionInitialized {
 		readonly value: ArrayInitializer;
 	};
 	readonly __looseHints__?: {
+		readonly type: ScopedIdentifier;
 		readonly dimensions: NonEmptyArray<Dimension>;
 		readonly value:
 			| NonEmptyArray<
@@ -9880,6 +9945,7 @@ export interface ObjectCreationExpressionQualified {
 			| Type
 			| Wildcard
 		>;
+		readonly callee: ScopedIdentifier;
 		readonly arguments: readonly (
 			| KindEnum<
 					'true' | 'false' | 'null' | 'this',
@@ -10043,6 +10109,7 @@ export interface ResourceDeclaration {
 			| MarkerAnnotation
 			| Annotation
 		>;
+		readonly type: ScopedIdentifier;
 		readonly dimensions?: NonEmptyArray<Dimension>;
 	};
 	readonly __bareNodes__?: {
@@ -18053,7 +18120,13 @@ export interface MultilineStringFragmentNs extends LeafNs<
 	TSKindId.MultilineStringFragment
 > {}
 
-export interface IdentifierNs extends LeafNs<Identifier, string, Identifier.Bound, TSKindId.Identifier> {}
+export interface IdentifierNs extends LeafNs<
+	Identifier,
+	string,
+	Identifier.Bound,
+	TSKindId.Identifier,
+	NameArgs<Identifier | string, number, F$._ReservedWord_buildIdentifier>
+> {}
 
 export interface TextBlockWhiteSpaceNs extends LeafNs<
 	TextBlockWhiteSpace,
@@ -21884,7 +21957,7 @@ export namespace ScopedTypeIdentifier {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ScopedTypeIdentifier['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.ScopedTypeIdentifier> | string;
+	export type Loose = LooseFor<TSKindId.ScopedTypeIdentifier> | string | ScopedIdentifier;
 	export type LooseConfig = LooseConfigFor<TSKindId.ScopedTypeIdentifier>;
 	export type BuildArgs = [config: ConfigOf<T.ScopedTypeIdentifier>];
 	export type LooseArgs = [config: T.ScopedTypeIdentifier.Loose];

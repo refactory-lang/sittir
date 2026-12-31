@@ -385,7 +385,7 @@
 
 ; ── identifier ─────────────────────────────────────────────────────────────────
 (identifier) @identifier.simple
-(dotted_name) @identifier.dotted
+((dotted_name) @identifier.dotted (#set! default))
 
 ; none: Python's modifiers are `async` and `lazy` (members) and decorators (attributes)
 

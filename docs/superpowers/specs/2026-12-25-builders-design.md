@@ -174,26 +174,26 @@ Regex has one binding, for its digits, so `decimalDigits(3)` and with it `countQ
 
 #### A name from its parts
 
-*Direction by the user, 2026-12-31: "build.identifier (at the namespace level) would take one or more identifier.simple, and then route the output to identifier.simple or identifier.qualified as needed". Not built. That the direct API gets the call too and that `map(build.identifier)` is refused is the user's decision as well. The rest below is proposed.*
+*Direction by the user, 2026-12-31: "build.identifier (at the namespace level) would take one or more identifier.simple, and then route the output to identifier.simple or identifier.qualified as needed". That the direct API gets the call too and that `map(build.identifier)` is refused is the user's decision as well.*
 
 `build.identifier` stands for the family of names. One plain name gives `identifier.simple`, several give `identifier.qualified`:
 
-| call | today | then |
-| --- | --- | --- |
-| `build.identifier('a')` | `a` | the same |
-| `build.identifier('A', 'B', 'C')` | builds `A`; the others are lost without a word | `A.B.C`, in rust `A::B::C` |
-| `build.identifier('crate', 'a')` in rust | `crate` | `crate::a` |
-| `build.identifier('A.B')` | refused | refused: no mark is read from a text here |
-| `build.identifier()` | refused | refused |
-| `build.identifier.qualified({ qualifier: 'A', name: 'B' })` | c# and go only | all six languages |
+| call | builds |
+| --- | --- |
+| `build.identifier('a')` | `a` |
+| `build.identifier('A', 'B', 'C')` | `A.B.C`, in rust `A::B::C` |
+| `build.identifier('crate', 'a')` in rust | `crate::a` |
+| `build.identifier('A.B')` | refused: no mark is read from a text here |
+| `build.identifier()` | refused |
+| `build.identifier.qualified({ qualifier: 'A', name: 'B' })` | `A.B`, in all six languages |
 
 Each name is a text or a node of `identifier.simple`. The language writes its own mark, so one call works in every language. What a plain name can't say is said by the kind's own builder: a leading `::`, type arguments, c#'s `A::B`.
 
-**The number of names decides the type.** One name gives `Identifier.Simple`, as today, and still goes where only a plain name fits. Two or more give `Identifier.Qualified`. A spread `...parts` needs a type that has at least one name in it, and gives the union of the two; a `string[]` doesn't compile.
+**The number of names decides the type.** One name gives `Identifier.Simple`, as today, and still goes where only a plain name fits. Two or more give `Identifier.Qualified`. A spread `...parts` needs a type that has at least one name in it, the first of them a text, and gives the union of the two; a `string[]` doesn't compile. One node on its own is refused, as a leaf's builder takes text only.
 
 **A third name where two fit** is refused by the types and by the build: go's `build.identifier('a', 'b', 'c')`. C# isn't concerned, since its name of two parts, `A::B`, is a path of its own (`identifier.qualified.alias`), and this call never builds it.
 
-**Which kind it becomes, the slot decides.** The four languages without the builder today have several kinds on the path, and nothing says which one a name built on its own is:
+**Which kind it becomes, the slot decides.** Four languages have several kinds on the path:
 
 | language | the kinds, with the slots that hold each today |
 | --- | --- |
@@ -202,9 +202,8 @@ Each name is a text or a node of `identifier.simple`. The language writes its ow
 | rust | a path: 280; a type: 181; the type of a struct literal: 2 |
 | python | a dotted name: 19 and 2 more, by the place; a type after type arguments: 26, which no plain names can build |
 
-- **On its own** it is the kind whose binding says so, one for each language: typescript's `nested_identifier`, java's `scoped_identifier`, rust's `scoped_identifier`, python's `dotted_name`. The vocabulary marks the default form of a family with `DefaultForm`; this is the same mark for a path of several kinds, in the bindings.
-- **At a slot that holds another kind of the same path,** it becomes that kind, with the same parts, on both surfaces that take a name this way. The slot's own code does it, by one more `case` for the kind id, so a slot that fits pays nothing. Only a name of plain parts changes its kind. One with type arguments that the slot's kind has no place for is refused, as now.
-- *Today* the direct API lets such a node in, and the render throws: java's `fieldDeclaration({ type: scopedIdentifier(…) })` says `unknown kind id 265 (scoped_identifier) in UnannotatedTypeNode`.
+- **On its own** it is the kind whose binding says so, one for each language: typescript's `nested_identifier`, java's `scoped_identifier`, rust's `scoped_identifier`, python's `dotted_name`. The bindings mark it, `((scoped_identifier) @identifier.scoped.Path (#set! default))`.
+- **At a slot that holds another kind of the same path,** it becomes that kind, with the same parts, on both surfaces that take a name this way. The slot's own code does it, by one comparison of the kind id, and only a slot that holds another kind has it. Kinds that share a builder share their stored form and need none: typescript's copies in types, rust's three, python's dotted names. So it is java's type names and typescript's name after `typeof` that change. The comments of the name stay. Only a name of plain parts changes its kind. One with type arguments that the slot's kind has no place for is refused, as now.
 - **In an expression** `a.b` is no qualified name in typescript, python, go, java and c#, but a member access, `build.expression.member`. There the slot refuses the name, as today: `expression.binary.arithmetic.add.left takes no identifier.qualified`. Rust's slots take it.
 
 **`names.map(build.identifier)`** builds each name today, because the index is ignored. With several names allowed, the index would arrive as a second one. So it is refused (the user, 2026-12-31: "Yes"):

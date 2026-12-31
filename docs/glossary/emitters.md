@@ -8634,6 +8634,38 @@ Every function asked for so far, in the order the module declares them. A tagged
 
 The kinds a slot takes as a tagged config although they have no public loose builder, each with the name of the internal one the module has to declare.
 
+### `packages/codegen/src/emitters/from.ts::renamedFrom`
+
+The lines a coercer of another qualified name starts with (`name-text.ts::plainNameTakenBy`): a node of the default kind is built again from its parts as this kind, by the coercer itself, so a left end of the default kind changes too. The comments of the name stay (`withSidesOf`). The coercer of the default kind has no such lines.
+
+### `packages/codegen/src/emitters/from.ts::emitNamesFrom`
+
+The function `namesFunctionOf` names. The signature for one name stands last, because `ReturnType` and `ArgsOf` read the last one, and its type is the raw builder's. For one text the function adds one check, of the number of arguments.
+
+### `packages/codegen/src/emitters/from.ts::nameOfPartsCall`
+
+The call of `nameOfParts` in the builder of names, with the coercer of the qualified name as the one that joins two parts.
+
+### `packages/codegen/src/emitters/types.ts::nameArgsOf`
+
+The argument list of a grammar's plain name in its `LooseArgs` row (`NameArgs`), and nothing for any other leaf, whose row is its text.
+
+### `packages/codegen/src/emitters/overlays/portable/build.ts::namePartsOf`
+
+The `PortableNameParts` of a language: how the root builder of `identifier.qualified` takes the names. `undefined` where the path has no builder of its own. The kinds of a plain name come from `identifier.simple`, and whether the left end takes a plain name, a qualified one or both comes from the kinds its slot holds.
+
+### `packages/codegen/src/emitters/from.ts::namesFunctionOf`
+
+The name of the default builder of a grammar's plain name, `coerceNamesToIdentifier`, which `loose.ts` exports as `buildIdentifier`. It takes one text, as the raw builder does and with the same type, or several names (`name-text.ts::namePartsAt`). The kind's coercer stays a function of its own: a slot hands it a node as well, which the public builder refuses.
+
+### `packages/codegen/src/emitters/factories.ts::reservedWordTypeOf`
+
+The name of the type that lists the words a grammar's plain name refuses, for a kind whose raw builder refuses them, and `undefined` for any other kind. `raw.ts` exports the type, so the builder of names refuses the same words.
+
+### `packages/codegen/src/emitters/overlays/polymorphs.ts::leafRefOf`
+
+The builder a namespace seats for a leaf: the raw one, which the strict and the default surface share, except for the grammar's plain name, whose default builder takes several names too (`from.ts::namesFunctionOf`).
+
 ### `packages/codegen/src/emitters/slot-functions.ts::SlotFunctions::slot`
 
 The function for one slot. `ids` are the ids a parse stores there (`slotStoredIds`) and those of the leaves that go inside a kind it holds; any other number is a number. A text goes to the first rule that takes it: a member's text, a leaf's text in lexical order, a keyword branch, then the branch that takes any text, and last the branches that take the text's leaf alone, by default or as a list's item. Where the only such branch takes a whole name as one text and one name alone is such a name (`nameTextOf`), every text goes to it, so python's `import` takes `os.path` as it takes `sys`. Where no rule takes a value, the function refuses it and names what the slot takes; a hidden copy of a kind goes by the name of the kind it was split from. `wrapsLone` asks for `lone`, the wrapping of one node given where a list goes.

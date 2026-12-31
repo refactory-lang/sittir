@@ -12,7 +12,7 @@ import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import { assertNever } from '../polymorph-variant.ts';
 import { NUMBER_BESIDE_KINDS, numberInputTypeOf, numericLeaves } from './interior.ts';
 import { bareInteriorText, kindNumberShape, leafNumberShape, takesNumber } from '../compiler/model/interior.ts';
-import { nameTextOf } from '../compiler/model/name-text.ts';
+import { nameChangeAt, namePartsAt, nameTextOf, plainNameTakenBy } from '../compiler/model/name-text.ts';
 import { kindDiscriminantExpr, kindDiscriminantType, kindRefOf, errorKindEntry, findKindEntryForLiteral, fixedTextKinds, hasKindId, kindIdRef, kindIdType } from './kind-discriminant.ts';
 import { aliasIdsOf, collectKindEntries, findKindEntry, kindNamesById, isUncarriedCopyEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { kindTypeName } from '../compiler/model/casing.ts';
@@ -64,7 +64,7 @@ import { isAffixedLeaf, rankedTextChecks, slotTextKinds, stringConstructibleText
 import { slotLiteralValues, isSlotBearingCompound, isListStorage, classifyFromEmission } from '../compiler/model/shared.ts';
 import { chainReadsAsList } from '../compiler/model/held-lists.ts';
 import { alwaysHeld, chainHeldBy, heldListItems, heldSlotsOf, wrapperChainFor, type WrapperChain } from '../compiler/model/wrapper-chain.ts';
-import { armClearsOfNode, builtTypeSurfaceOf, heldArgumentsType, listViewHint, elementConfigsOf, hoistedItemRead, listSlotHints, type ListSlotHintFacts, groupSeatHints, omitRegisteredType, spellingTypeExpression, widenSlotInputsType, splicedEnvelopeTypeExpression, separatedListSurface, listOptionStorageSignatures, slotSetter, holedType, type BuiltTypeSurface, wordSiteOf, foldKeywordEntries, foldSlotsOf } from './factories.ts';
+import { armClearsOfNode, builtTypeSurfaceOf, heldArgumentsType, listViewHint, elementConfigsOf, hoistedItemRead, listSlotHints, type ListSlotHintFacts, groupSeatHints, omitRegisteredType, spellingTypeExpression, widenSlotInputsType, splicedEnvelopeTypeExpression, separatedListSurface, listOptionStorageSignatures, slotSetter, holedType, type BuiltTypeSurface, wordSiteOf, foldKeywordEntries, foldSlotsOf, reservedWordTypeOf } from './factories.ts';
 import { coOptionalBranchOfNode } from '../compiler/model/factories.ts';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
@@ -260,7 +260,7 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 		lines.item(
 			namespaceInterface(
 				node.typeName,
-				genericType('LeafNs', typeIdentifier(node.typeName), leafConstructionType(node), qualifiedIdentifier(node.typeName, 'Bound'), kindIdOrNeverType(kind, nodeMap, kindEntries)),
+				genericType('LeafNs', typeIdentifier(node.typeName), leafConstructionType(node), qualifiedIdentifier(node.typeName, 'Bound'), kindIdOrNeverType(kind, nodeMap, kindEntries), ...nameArgsOf(node, nodeMap)),
 				[]
 			)
 		);
@@ -401,6 +401,7 @@ const VOCABULARY_IMPORTS: readonly (string | ImportSpecifierInput)[] = [
 	'KeywordNs',
 	'LayoutNs',
 	'LeafNs',
+	'NameArgs',
 	'Terminal',
 	'TriviaFlanks',
 	'NonEmptyArray',
@@ -685,6 +686,14 @@ interface EmittedSupertype {
 	readonly kind: string;
 	readonly typeName: string;
 	readonly internal: boolean;
+}
+
+function nameArgsOf(node: AssembledNode, nodeMap: NodeMap): readonly TypeExpression[] {
+	const names = namePartsAt(node, nodeMap);
+	if (names === undefined) return [];
+	const reserved = reservedWordTypeOf(node, nodeMap);
+	const most = names.most === undefined ? predefinedType('number') : literalType(names.most);
+	return [genericType('NameArgs', unionType([typeIdentifier(node.typeName), predefinedType('string')]), ...(reserved === undefined ? (names.most === undefined ? [] : [most]) : [most, qualifiedIdentifier('F$', reserved)]))];
 }
 
 function supertypeTypeName(kind: string, nodeMap: NodeMap): string {
@@ -1616,7 +1625,9 @@ function fieldLooseHintType(
 	if (wrappers.length > 0) arms.push(unionType([fieldType(f, nodeMap, narrowing, kindEntries), ...wrappers]));
 	const listHint = wrapChildrenListHint(f, nodeMap, kindEntries, narrowing);
 	if (listHint !== undefined) arms.push(listHint);
-	const arrays = bareArrayArms(f, nodeMap, kindEntries, narrowing);
+	const { leafKinds, branchKinds } = slotResolverKinds(f, nodeMap);
+	const named = nameChangeAt([...leafKinds, ...branchKinds], nodeMap);
+	const arrays = [...bareArrayArms(f, nodeMap, kindEntries, narrowing), ...(named === undefined ? [] : [typeIdentifier(named.from.typeName)])];
 	if (arrays.length > 0 && isListStorage(f, nodeMap))
 		arms.push(slotListType(f, (slot) => unionType([storageElementType(slot), ...arrays]), 'readonly'));
 	else arms.push(...arrays);
@@ -1718,6 +1729,7 @@ function namespaceSugarOf(
 	const bareShape = takesNumber(node) && lexedContentSlot(node) === bareTextSlot(node) ? kindNumberShape(kind, node) : undefined;
 	const bareSlot = fromBareInput(node, nodeMap) === 'value' ? bareValueSlot(node, nodeMap) : undefined;
 	const directSlot = directSlotOf(node, nodeMap);
+	const plainName = plainNameTakenBy(node, nodeMap);
 	const bareEnvelope = bareSlot === undefined ? undefined : splicedEnvelopeTypeExpression(bareSlot, nodeMap, kindEntries);
 	members.push(
 		alias(
@@ -1726,6 +1738,7 @@ function namespaceSugarOf(
 				genericType('LooseFor', nsKey),
 				...(widenedLooseConfig === heldConfig ? [] : [widenedLooseConfig]),
 				...(bareInteriorText(kind, node) !== undefined || (directSlot === undefined && nameTextOf(node, nodeMap) !== undefined) ? [predefinedType('string')] : []),
+				...(plainName === undefined ? [] : [typeIdentifier(plainName.typeName)]),
 				...(bareShape === undefined ? [] : [numberInputTypeOf(bareShape)]),
 				...(bareEnvelope === undefined ? [] : [bareEnvelope]),
 				...(directSlot === undefined ? [] : [genericType('DirectValue', lookupType(typeIdentifier('LooseConfig'), literalType(directSlot.propertyName)))])

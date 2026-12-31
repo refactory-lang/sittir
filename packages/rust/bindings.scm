@@ -574,7 +574,7 @@
 (gen_block body: (block statements: (_) @statements))
 (gen_block body: (block trailing_expression: (_) @trailingExpression))
 (generic_function) @expression.instantiation
-(scoped_identifier) @identifier.scoped.Path
+((scoped_identifier) @identifier.scoped.Path (#set! default))
 (scoped_identifier path: (_) @qualifier)
 
 ; ── pattern ────────────────────────────────────────────────────────────────────

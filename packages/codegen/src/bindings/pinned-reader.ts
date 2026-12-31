@@ -680,7 +680,7 @@ function containerFact(
 	};
 }
 
-const DIRECTIVES: ReadonlySet<string> = new Set(['claim', 'empty', 'part', 'reason', 'value']);
+const DIRECTIVES: ReadonlySet<string> = new Set(['claim', 'default', 'empty', 'part', 'reason', 'value']);
 
 function directivesOf(predicates: readonly Predicate.Parsed[]): ReadonlyMap<string, string | true> {
 	const out = new Map<string, string | true>();
@@ -708,6 +708,12 @@ function valueOf(declared: string | true | undefined, origin: PatternOrigin): bo
 function partOf(declared: string | true | undefined, origin: PatternOrigin): string | undefined {
 	if (declared === undefined) return undefined;
 	return declared === true ? refuse(origin, '#set! part names the path whose part the capture reads as') : declared;
+}
+
+function defaultOf(declared: string | true | undefined, marksKind: boolean, origin: PatternOrigin): boolean {
+	if (declared === undefined) return false;
+	if (declared !== true) refuse(origin, `#set! default takes no value, not ${declared}`);
+	return marksKind || refuse(origin, '#set! default stands on a top-level claim of a kind');
 }
 
 function claimName(capture: string): Pick<ClaimFact, 'vocab' | 'place'> {
@@ -792,11 +798,13 @@ function patternFacts(pattern: Pattern, whole: PatternNode | undefined, facts: F
 			const claim = claimFact(v, vocab, top, nodes, carried, claimPredicates, origin);
 			if (place !== undefined && (claim.kind === null || !claim.toplevel)) refuse(origin, 'a narrowing names a top-level claim of a kind');
 			const value = atTop(v, top) ? valueOf(directivesOf(predicates).get('value'), origin) : undefined;
+			const isDefault = defaultOf(directivesOf(predicates).get('default'), claim.kind !== null && claim.kind !== WILDCARD && claim.toplevel, origin);
 			const part = atTop(v, top) ? partOf(directivesOf(predicates).get('part'), origin) : undefined;
 			facts.claims.push({
 				...claim,
 				...(value === undefined ? {} : value === EXACT_VALUE ? { exact: true as const } : { value }),
 				...(part === undefined ? {} : { part }),
+				...(isDefault ? { default: true as const } : {}),
 				...(place === undefined ? {} : { place }),
 				...(templates[0] === undefined ? {} : { template: templates[0] })
 			});

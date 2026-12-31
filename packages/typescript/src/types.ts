@@ -12,6 +12,7 @@ import type {
 	KeywordNs,
 	LayoutNs,
 	LeafNs,
+	NameArgs,
 	Terminal,
 	NonEmptyArray,
 	BooleanKeyword as BaseBooleanKeyword,
@@ -9330,6 +9331,9 @@ export interface TypeQueryMemberExpression {
 			| TypeQueryMemberExpression;
 		readonly operator: KindEnum<'.' | '?.', TSKindId.Dot | TSKindId.QmarkDot>;
 	};
+	readonly __looseHints__?: {
+		readonly object: QualifiedIdentifier;
+	};
 	readonly __bareNodes__?: {
 		readonly object: never;
 		readonly property: never;
@@ -9410,6 +9414,7 @@ export interface TypeQuerySubscriptExpression {
 			| Number;
 	};
 	readonly __looseHints__?: {
+		readonly object: QualifiedIdentifier;
 		readonly index: BareArray<StringDouble, 'elements'>;
 	};
 	readonly __bareNodes__?: {
@@ -9468,6 +9473,7 @@ export interface TypeQueryInstantiationExpression {
 		readonly type_arguments: TypeArguments;
 	};
 	readonly __looseHints__?: {
+		readonly function: QualifiedIdentifier;
 		readonly type_arguments:
 			| NonEmptyArray<
 					| KindEnum<
@@ -9551,6 +9557,9 @@ export interface TypeQuery {
 			| ImportType
 			| TypeQueryInstantiationExpression
 			| Identifier;
+	};
+	readonly __looseHints__?: {
+		readonly expression: QualifiedIdentifier;
 	};
 	readonly __bareNodes__?: {
 		readonly expression: never;
@@ -27140,7 +27149,13 @@ export interface RegexPatternNs extends LeafNs<RegexPattern, string, RegexPatter
 
 export interface RegexFlagsNs extends LeafNs<RegexFlags, string, RegexFlags.Bound, TSKindId.RegexFlags> {}
 
-export interface IdentifierNs extends LeafNs<Identifier, string, Identifier.Bound, TSKindId.Identifier> {}
+export interface IdentifierNs extends LeafNs<
+	Identifier,
+	string,
+	Identifier.Bound,
+	TSKindId.Identifier,
+	NameArgs<Identifier | string>
+> {}
 
 export interface NumberDecimalNs extends LeafNs<
 	NumberDecimal,
@@ -31403,7 +31418,7 @@ export namespace TypeQueryMemberExpression {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.TypeQueryMemberExpression['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.TypeQueryMemberExpression> | string;
+	export type Loose = LooseFor<TSKindId.TypeQueryMemberExpression> | string | QualifiedIdentifier;
 	export type LooseConfig = LooseConfigFor<TSKindId.TypeQueryMemberExpression>;
 	export type BuildArgs = [config: ConfigOf<T.TypeQueryMemberExpression>];
 	export type LooseArgs = [config: T.TypeQueryMemberExpression.Loose];

@@ -43,17 +43,18 @@ describe.each(storages)('a builder given more arguments than it takes, in %s sto
 
 	it('is refused by the default and the strict builders, naming the builder and its count', () => {
 		for (const engine of [checked, strict]) {
-			expect(() => engine.build.identifier('a', 'b')).toThrow(refusal('identifier', 1, 2));
-			expect(() => engine.build.identifier('a', undefined, 'b')).toThrow(refusal('identifier', 1, 3));
+			expect(() => engine.build.lifetime('a', 'b')).toThrow(refusal('lifetime', 1, 2));
+			expect(() => engine.build.lifetime('a', undefined, 'b')).toThrow(refusal('lifetime', 1, 3));
 			const config = { name: engine.build.identifier('x'), type: engine.build.identifier('T') };
 			expect(() => engine.build.parameter(config, engine.build.identifier('y'))).toThrow(refusal('parameter', 1, 2));
-			expect(() => ['a'].map(engine.build.identifier)).toThrow(refusal('identifier', 1, 3));
+			expect(() => ['a'].map(engine.build.lifetime)).toThrow(refusal('lifetime', 1, 3));
 		}
+		expect(() => strict.build.identifier('a', 'b')).toThrow(refusal('identifier', 1, 2));
 	});
 
 	it('counts up to the last argument that is not undefined', () => {
 		for (const engine of [checked, strict]) {
-			expect(String(engine.render(engine.build.identifier('a', undefined, undefined)))).toBe('a');
+			expect(String(engine.render(engine.build.lifetime(engine.build.identifier('a'), undefined, undefined)))).toBe("'a");
 			expect(String(engine.render(engine.build.visibilityModifier.public.scope.self(undefined)))).toBe('pub(self)');
 		}
 		const fn = checked.build.functionItem({ name: checked.build.identifier('f'), parameters: checked.build.parameters(), body: checked.build.block() });
@@ -101,7 +102,7 @@ describe.each(storages)('a builder given more arguments than it takes, in %s sto
 
 	it('is refused by a draft builder', () => {
 		const fn = checked.build.functionItem({ name: checked.build.identifier('f'), parameters: checked.build.parameters(), body: checked.build.block() });
-		expect(() => fn.$withEdits((draft: any, build: any) => void (draft.name = build.identifier('g', 'h')))).toThrow(refusal('identifier', 1, 2));
+		expect(() => fn.$withEdits((draft: any, build: any) => void (draft.name = build.lifetime('g', 'h')))).toThrow(refusal('lifetime', 1, 2));
 	});
 
 	it('is refused by a portable builder, by its path', () => {
@@ -111,7 +112,7 @@ describe.each(storages)('a builder given more arguments than it takes, in %s sto
 	});
 
 	it('is dropped as before with the check off', () => {
-		expect(String(unchecked.render(unchecked.build.identifier('a', 'b')))).toBe('a');
+		expect(String(unchecked.render(unchecked.build.lifetime('a', 'b')))).toBe("'a");
 		const fn = unchecked.build.functionItem({ name: unchecked.build.identifier('f'), parameters: unchecked.build.parameters(), body: unchecked.build.block() });
 		expect(String(unchecked.render(fn.$with.name(unchecked.build.identifier('g'), unchecked.build.identifier('h'))))).toBe('fn g() {}');
 	});

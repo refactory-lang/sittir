@@ -11,14 +11,14 @@ export interface Groups<Builders extends AnyBuilders> {
 	};
 	readonly unannotatedType: {
 		readonly boolean: typeof F.buildBooleanType;
-		readonly identifier: typeof F.buildIdentifier;
+		readonly identifier: Builders['buildIdentifier'];
 		readonly scopedIdentifier: Builders['buildScopedTypeIdentifier'];
 		readonly generic: Builders['buildGenericType'];
 		readonly array: Builders['buildArrayType'];
 	};
 	readonly simpleType: {
 		readonly boolean: typeof F.buildBooleanType;
-		readonly identifier: typeof F.buildIdentifier;
+		readonly identifier: Builders['buildIdentifier'];
 		readonly scopedIdentifier: Builders['buildScopedTypeIdentifier'];
 		readonly generic: Builders['buildGenericType'];
 	};

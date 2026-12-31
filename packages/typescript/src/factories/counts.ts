@@ -268,6 +268,7 @@ counted(C.coerceToRegex, 1, TSKindId.Regex);
 counted(C.coerceToRegexPattern, 1, TSKindId.RegexPattern);
 counted(C.coerceToRegexFlags, 1, TSKindId.RegexFlags);
 counted(C.coerceToIdentifier, 1, TSKindId.Identifier);
+counted(C.coerceNamesToIdentifier, Infinity, TSKindId.Identifier);
 counted(C.coerceToPrivatePropertyIdentifier, 1, TSKindId.PrivatePropertyIdentifier);
 counted(C.coerceToThis, 1, TSKindId.This);
 counted(C.coerceToSuper, 1, TSKindId.Super);
