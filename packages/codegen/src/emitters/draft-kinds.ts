@@ -3,6 +3,7 @@ import type { KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import type { CommentSides } from '@sittir/model/join-seams';
 import type { InnerSideCtx } from '../compiler/model/trivia.ts';
 import { kindIdRef } from './kind-discriminant.ts';
+import { answerByName, answering, isOneOf, KIND, kindFunctionLines, kindIdLiteral, type KindFunction, type KindSource } from './kind-functions.ts';
 import { triviaPositionsOf } from './node-members.ts';
 import type { ViewedKinds } from './viewed-kinds.ts';
 
@@ -39,39 +40,21 @@ export interface DraftHop {
 	readonly content: string;
 }
 
-export interface DraftKindSource {
-	readonly kind: string;
+export interface DraftKindSource extends KindSource {
 	readonly build: string;
 	readonly facts: DraftFacts;
 }
 
-interface DraftFunction {
-	readonly name: string;
-	readonly params: readonly (readonly [name: string, type: string])[];
-	readonly returns: string;
-	readonly answer: (source: DraftKindSource) => string | undefined;
-	readonly otherwise?: string;
-}
-
-const kindIdLiteral = ({ id, member }: KindEnumEntry): string => `${id} /* ${member} */`;
-
-const KIND = ['kind', 'number'] as const;
 const SLOT = ['slot', 'string'] as const;
 const ON_SLOT = '(slot: string) => void';
 
-const answering = (value: string | undefined): string | undefined => (value === undefined ? undefined : `return ${value};`);
+const answerBySlot = (entries: readonly (readonly [slot: string, value: string])[], otherwise: string): string | undefined => answerByName(SLOT[0], entries, otherwise);
 
-function answerBySlot(entries: readonly (readonly [slot: string, value: string])[], otherwise: string): string | undefined {
-	const byValue = Map.groupBy(entries, ([, value]) => value);
-	const arms = [...byValue].map(([value, held]) => `${[...new Set(held.map(([slot]) => slot))].map((slot) => `slot === ${asciiJson(slot)}`).join(' || ')} ? ${value} : `);
-	return arms.length === 0 ? undefined : `return ${arms.join('')}${otherwise};`;
-}
-
-const answerIfOneOf = (slots: readonly string[]): string | undefined => (slots.length === 0 ? undefined : `return ${[...new Set(slots)].map((slot) => `slot === ${asciiJson(slot)}`).join(' || ')};`);
+const answerIfOneOf = (slots: readonly string[]): string | undefined => answering(slots.length === 0 ? undefined : isOneOf(SLOT[0], slots));
 
 const callingEach = (fn: string, slots: readonly string[]): string => slots.map((slot) => `${fn}(${asciiJson(slot)});`).join(' ');
 
-const DRAFT_FUNCTIONS: readonly DraftFunction[] = [
+const DRAFT_FUNCTIONS: readonly KindFunction<DraftKindSource>[] = [
 	{ name: 'fromSlots', params: [KIND, ['slots', 'Readonly<Record<string, unknown>>'], ['options', 'object']], returns: 'unknown', answer: ({ build }) => answering(build), otherwise: 'undefined' },
 	{ name: 'hasDraft', params: [KIND], returns: 'boolean', answer: () => answering('true'), otherwise: 'false' },
 	{ name: 'isRepeated', params: [KIND, SLOT], returns: 'boolean', answer: ({ facts }) => answerIfOneOf(facts.many), otherwise: 'false' },
@@ -83,7 +66,7 @@ const DRAFT_FUNCTIONS: readonly DraftFunction[] = [
 	{ name: 'listAt', params: [KIND, SLOT], returns: 'number | undefined', answer: ({ facts }) => answerBySlot(facts.lists, 'undefined'), otherwise: 'undefined' },
 	{ name: 'readsAsList', params: [KIND, SLOT], returns: 'boolean', answer: ({ facts }) => answerIfOneOf(facts.listed), otherwise: 'false' },
 	{ name: 'clearCrossed', params: [KIND, SLOT, ['clear', ON_SLOT]], returns: 'void', answer: ({ facts: { crosses } }) => (crosses.length === 0 ? undefined : `${crosses.map(([slot, others]) => `if (slot === ${asciiJson(slot)}) { ${callingEach('clear', others)} }`).join(' ')} return;`) },
-	{ name: 'clearBranch', params: [KIND, SLOT, ['clear', ON_SLOT]], returns: 'void', answer: ({ facts: { branch } }) => (branch === undefined ? undefined : `if (${branch.required.map((slot) => `slot === ${asciiJson(slot)}`).join(' || ')}) { ${callingEach('clear', branch.slots)} } return;`) },
+	{ name: 'clearBranch', params: [KIND, SLOT, ['clear', ON_SLOT]], returns: 'void', answer: ({ facts: { branch } }) => (branch === undefined ? undefined : `if (${isOneOf(SLOT[0], branch.required)}) { ${callingEach('clear', branch.slots)} } return;`) },
 	{ name: 'branchSlots', params: [KIND], returns: 'readonly string[]', answer: ({ facts: { branch } }) => answering(branch === undefined ? undefined : asciiJson(branch.slots)), otherwise: '[]' },
 	{ name: 'settingKey', params: [KIND, SLOT], returns: 'string | undefined', answer: ({ facts }) => answerBySlot(facts.settings.map(({ option, storageKey }) => [option, asciiJson(storageKey)]), 'undefined'), otherwise: 'undefined' },
 	{ name: 'checkSetting', params: [KIND, SLOT, ['value', 'unknown']], returns: 'void', answer: ({ facts: { settings } }) => (settings.length === 0 ? undefined : `${settings.map(({ option, check }) => `if (slot === ${asciiJson(option)}) { ${check('value')} }`).join(' ')} return;`) },
@@ -94,29 +77,25 @@ const DRAFT_FUNCTIONS: readonly DraftFunction[] = [
 	{ name: 'checkDraft', params: [KIND, ['node', 'Readonly<Record<string, () => unknown>>'], ['handle', 'EngineHandle']], returns: 'void', answer: ({ facts: { check } }) => (check === undefined ? undefined : `${check}; return;`) }
 ];
 
-function functionLines({ name, params, returns, answer, otherwise }: DraftFunction, kinds: readonly DraftKindSource[]): string[] {
-	const answers = Map.groupBy(kinds.flatMap((source) => {
-		const text = answer(source);
-		return text === undefined ? [] : [{ kind: source.kind, text }];
-	}), ({ text }) => text);
-	const texts = [...answers.keys()].join('\n');
-	const read = (parameter: string): boolean => (parameter === KIND[0] ? answers.size > 0 : new RegExp(`\\b${parameter}\\b`).test(texts));
-	const signature = params.map(([parameter, type]) => `${read(parameter) ? '' : '_'}${parameter}: ${type}`).join(', ');
-	const cases = [...answers].flatMap(([text, sources]) => [...sources.map(({ kind }) => `    case ${kind}:`), `      ${text}`]);
-	return [
-		`export function ${name}(${signature}): ${returns} {`,
-		...(cases.length === 0 ? [] : ['  switch (kind) {', ...cases, '  }']),
-		...(otherwise === undefined ? [] : [`  return ${otherwise};`]),
-		'}',
-		''
-	];
-}
+const CONTENT_SLOT: KindFunction<KindSource & { readonly content: string }> = { name: 'contentSlot', params: [KIND], returns: 'string | undefined', answer: ({ content }) => answering(asciiJson(content)), otherwise: 'undefined' };
+
+const LEAF_TEXT: KindFunction<KindSource & { readonly text: string }> = { name: 'leafText', params: [KIND, ['text', 'string']], returns: 'string | undefined', answer: ({ text }) => answering(text), otherwise: 'undefined' };
+
+const TRIVIA_INTERIOR: KindFunction<KindSource> = { name: 'triviaInterior', params: [KIND], returns: 'boolean', answer: () => answering('true'), otherwise: 'false' };
+
+const REFUSED_COMMENTS: KindFunction<KindSource & Record<keyof CommentSides, string>> = {
+	name: 'refusedComments',
+	params: [KIND, ['side', "'leading' | 'trailing'"]],
+	returns: 'readonly number[]',
+	answer: ({ leading, trailing }) => answering(leading === trailing ? leading : `side === 'leading' ? ${leading} : ${trailing}`),
+	otherwise: '[]'
+};
 
 export class DraftKindTable {
 	readonly #kinds = new Map<string, DraftKindSource>();
 	readonly #contents = new Map<string, string>();
 	readonly #chains: (readonly [slot: string, hops: readonly DraftHop[]])[] = [];
-	readonly #texts = new Map<number, string>();
+	readonly #texts = new Map<number, KindSource & { readonly text: string }>();
 
 	add({ kind, build, facts }: DraftKindSource): void {
 		const key = kind.replace(/ as const$/, '');
@@ -135,7 +114,7 @@ export class DraftKindTable {
 
 	addLeaf(entry: KindEnumEntry, text: string): void {
 		if (this.#texts.has(entry.id)) throw new Error(`two builders make a leaf of ${entry.member}, so its text has no one check`);
-		this.#texts.set(entry.id, `    case ${kindIdLiteral(entry)}:\n      return ${text};`);
+		this.#texts.set(entry.id, { kind: kindIdLiteral(entry), text });
 	}
 
 	lines(kindEntries: readonly KindEnumEntry[]): string[] {
@@ -147,7 +126,8 @@ export class DraftKindTable {
 				const entry = ids.get(ref);
 				return entry === undefined ? ref : kindIdLiteral(entry);
 			});
-		return [...[...DRAFT_FUNCTIONS.flatMap((fn) => functionLines(fn, kinds)), ...this.#contentLines()].map(spelled), ...this.#leafTextLines()];
+		const contents = [...this.#contents].map(([kind, content]) => ({ kind, content }));
+		return [...[...DRAFT_FUNCTIONS.flatMap((fn) => kindFunctionLines(fn, kinds)), ...kindFunctionLines(CONTENT_SLOT, contents)].map(spelled), ...kindFunctionLines(LEAF_TEXT, this.#texts.values())];
 	}
 
 	#refuseBrokenChains(): void {
@@ -160,57 +140,18 @@ export class DraftKindTable {
 			}
 		}
 	}
-
-	#contentLines(): string[] {
-		const wrappers = Map.groupBy(this.#contents, ([, content]) => content);
-		return [
-			`export function contentSlot(${wrappers.size === 0 ? '_' : ''}kind: number): string | undefined {`,
-			...(wrappers.size === 0 ? [] : ['  switch (kind) {', ...[...wrappers].flatMap(([content, held]) => [...held.map(([kind]) => `    case ${kind}:`), `      return ${asciiJson(content)};`]), '  }']),
-			'  return undefined;',
-			'}',
-			''
-		];
-	}
-
-	#leafTextLines(): string[] {
-		if (this.#texts.size === 0) return ['export function leafText(_kind: number, _text: string): string | undefined {', '  return undefined;', '}'];
-		return ['export function leafText(kind: number, text: string): string | undefined {', '  switch (kind) {', ...this.#texts.values(), '  }', '  return undefined;', '}'];
-	}
 }
 
 export function triviaInteriorLines({ nodes, leaves }: ViewedKinds, ctx: InnerSideCtx): string[] {
 	const interior = [...nodes.filter(({ node }) => triviaPositionsOf(node.kind, ctx) === undefined), ...leaves.filter((leaf) => leaf.interior)].map(({ entry }) => entry);
-	if (interior.length === 0) return ['export function triviaInterior(_kind: number): boolean {', '  return false;', '}'];
-	return [
-		'export function triviaInterior(kind: number): boolean {',
-		'  switch (kind) {',
-		...interior.map((entry) => `    case ${kindIdLiteral(entry)}:`),
-		'      return true;',
-		'  }',
-		'  return false;',
-		'}'
-	];
+	return kindFunctionLines(TRIVIA_INTERIOR, interior.map((entry) => ({ kind: kindIdLiteral(entry) })));
 }
 
 export function refusedCommentsLines(commentSides: ReadonlyMap<string, CommentSides>, unprinted: ReadonlySet<string>, kindEntries: readonly KindEnumEntry[]): string[] {
-	const answers = new Map<string, Record<keyof CommentSides, string>>();
 	const listOf = (kinds: ReadonlySet<string>): string => `[${kindEntries.filter(({ kind }) => kinds.has(kind) && !unprinted.has(kind)).toSorted((a, b) => a.id - b.id).map(kindIdLiteral).join(', ')}]`;
-	for (const entry of kindEntries) {
+	const answers = kindEntries.flatMap((entry) => {
 		const sides = commentSides.get(entry.kind) ?? commentSides.get(entry.symbolName ?? entry.kind);
-		if (sides !== undefined && sides.leading.size + sides.trailing.size > 0) answers.set(kindIdLiteral(entry), { leading: listOf(sides.leading), trailing: listOf(sides.trailing) });
-	}
-	if (answers.size === 0) return ["export function refusedComments(_kind: number, _side: 'leading' | 'trailing'): readonly number[] {", '  return [];', '}'];
-	const alike = Map.groupBy(answers, ([, { leading, trailing }]) => `${leading}|${trailing}`);
-	const sided = [...answers.values()].some(({ leading, trailing }) => leading !== trailing);
-	return [
-		`export function refusedComments(kind: number, ${sided ? 'side' : '_side'}: 'leading' | 'trailing'): readonly number[] {`,
-		'  switch (kind) {',
-		...[...alike.values()].flatMap((held) => {
-			const { leading, trailing } = held[0]![1];
-			return [...held.map(([kind]) => `    case ${kind}:`), `      return ${leading === trailing ? leading : `side === 'leading' ? ${leading} : ${trailing}`};`];
-		}),
-		'  }',
-		'  return [];',
-		'}'
-	];
+		return sides === undefined || sides.leading.size + sides.trailing.size === 0 ? [] : [{ kind: kindIdLiteral(entry), leading: listOf(sides.leading), trailing: listOf(sides.trailing) }];
+	});
+	return kindFunctionLines(REFUSED_COMMENTS, answers);
 }

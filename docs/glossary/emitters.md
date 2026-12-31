@@ -11595,6 +11595,38 @@ Whether a slot of a node reads as a list through its wrappers (`chainReadsAsList
 
 What a draft needs to edit a node of a kind, beside its builder: which slots repeat, can store a node as its kind id, hold text or must count at least one, which arms a slot clears, the slots of an optional branch, list settings, the wrapper of a slot's content, the keys of a seated group, the slots that hold one list kind, the slots that read as a list through a wrapper, the kind's own items, and the check a delimited kind runs on its finished node.
 
+### `packages/codegen/src/emitters/kind-functions.ts::KindSource`
+
+One kind as an answer is written for it: its kind id as source text, the text after `case`.
+
+### `packages/codegen/src/emitters/kind-functions.ts::KindFunction`
+
+One generated function that answers a question about a kind. `answer` gives the statements of a kind's case, or `undefined` for a kind that takes the answer every other kind gets, `otherwise`. A function without `otherwise` returns nothing.
+
+### `packages/codegen/src/emitters/kind-functions.ts::KIND`
+
+The first parameter of every kind function, the one its `switch` reads.
+
+### `packages/codegen/src/emitters/kind-functions.ts::kindIdLiteral`
+
+A kind id as generated source: the number with the member's name beside it.
+
+### `packages/codegen/src/emitters/kind-functions.ts::answering`
+
+The statement that returns a value, or `undefined` where there is no value to return.
+
+### `packages/codegen/src/emitters/kind-functions.ts::isOneOf`
+
+The condition that a parameter is one of some names.
+
+### `packages/codegen/src/emitters/kind-functions.ts::answerByName`
+
+The statement that returns a value by a parameter's name: names with the same value share a condition.
+
+### `packages/codegen/src/emitters/kind-functions.ts::kindFunctionLines`
+
+Writes a `KindFunction` over its kinds: a `switch` on the kind id in which kinds with the same answer share a case. A parameter no case reads is written with an underscore, and a function without cases as its answer for every other kind alone.
+
 ### `packages/codegen/src/emitters/draft-kinds.ts::DraftKindSource`
 
 One kind's draft facts: its kind discriminant and the call of its builder as source text, and what `draftFactsOf` found.
@@ -11633,7 +11665,7 @@ Adds a leaf kind with the call that checks its text (`DataConstructors.text`). `
 
 ### `packages/codegen/src/emitters/draft-kinds.ts::DraftKindTable::lines`
 
-The source of the functions `factories/draft.ts` answers a draft with (`DraftFunctions`), `triviaInterior` apart. A kind is written as its id with the member's name beside it. A parameter no case reads is written with an underscore, and a function without cases as its answer for every other kind alone.
+The source of the functions `factories/draft.ts` answers a draft with (`DraftFunctions`), `triviaInterior` apart. `kindFunctionLines` writes each of them.
 
 ### `packages/codegen/src/emitters/draft-kinds.ts::triviaInteriorLines`
 
