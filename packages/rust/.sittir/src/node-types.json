@@ -2005,6 +2005,16 @@
     "type": "break_expression",
     "named": true,
     "fields": {
+      "expression": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "_expression",
+            "named": true
+          }
+        ]
+      },
       "label": {
         "multiple": false,
         "required": false,
@@ -2015,16 +2025,6 @@
           }
         ]
       }
-    },
-    "children": {
-      "multiple": false,
-      "required": false,
-      "types": [
-        {
-          "type": "_expression",
-          "named": true
-        }
-      ]
     }
   },
   {
@@ -3034,10 +3034,6 @@
       "required": true,
       "types": [
         {
-          "type": "async_block",
-          "named": true
-        },
-        {
           "type": "block",
           "named": true
         },
@@ -3051,10 +3047,6 @@
         },
         {
           "type": "for_expression",
-          "named": true
-        },
-        {
-          "type": "gen_block",
           "named": true
         },
         {
@@ -4990,10 +4982,6 @@
         "required": true,
         "types": [
           {
-            "type": "async_block",
-            "named": true
-          },
-          {
             "type": "block",
             "named": true
           },
@@ -5003,10 +4991,6 @@
           },
           {
             "type": "for_expression",
-            "named": true
-          },
-          {
-            "type": "gen_block",
             "named": true
           },
           {
@@ -6477,7 +6461,7 @@
     "named": true,
     "fields": {
       "expression": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
@@ -8577,7 +8561,7 @@
     "named": true,
     "fields": {
       "expression": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {

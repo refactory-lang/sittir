@@ -584,12 +584,37 @@ expression, except `{` where a struct literal can't stand. Two parts of the
 rule say so. Before an operand that starts like an operator (`*n`, `-1`, `&n`,
 `|x| x`, `<T>::X`), or like a call or an index (`(`, `[`), or another range
 (`..a`), the scanner emits
-`_range_before_operand`, an optional token of no width that only the arms with
+`_before_operand`, an optional token of no width that only the arms with
 an end hold, so the dots can't end the range there. The scanner gives no such
 token before `{`. The arm that starts with the dots stands below the bare one
 (`prec(-1)`) instead: where a block can follow, the bare arm wins, and
 everywhere else the block is the end. `sittir`'s readings are compared with
 rustc's in `packages/tools/tests/rust-ranges.test.ts`.
+
+### Statement lists (`packages/rust/grammar.sittir.ts`, `listedStatement`)
+
+rustc ends a statement at a block that begins it (`{}`, `if`, `match`,
+`unsafe {}`, a loop) and at a macro call in braces, unless a `.` or a `?` goes
+on with it. What follows begins the next statement, also where the parser could
+take it as an operator: `{} || b;`, `m! { a } *c;`. The statement list of
+`block` and of `source_file` therefore holds two arms that end with
+`_before_operand`, the token the scanner gives before such text. They stand in
+the list and not in `_statement` or `expression_statement`, because a supertype
+holds one symbol an arm. The token has the role `lookahead`, so the model
+reads both arms without it, and the nodes they make are the ones `_statement`
+makes. `_macro_statement` is a narrower copy of `macro_invocation`, shown as it.
+
+A macro call in parentheses or brackets does not end its statement, so
+`matches!(x, A) || y` stays one expression. `async` and `gen` blocks don't
+either: they are operands, and `_expression_ending_with_block` leaves them out.
+
+### `return_expression`, `yield_expression`, `break_expression` (`packages/rust/grammar.sittir.ts`, `operand`)
+
+What these words take begins right after them. The scanner's `_before_operand`
+says so where the text starts like an operator, so `return || b` returns a
+closure. The token always brings the operand with it. Were it optional before an
+optional operand, the parser could stop between the two and read `||` as the
+operator.
 
 ### `reference_pattern` (`packages/rust/grammar.sittir.ts:681`)
 

@@ -398,17 +398,23 @@ export type CoOptionalRows<
 	Needed extends PropertyKey,
 	BranchOptions extends PropertyKey
 > = Row extends readonly [(infer C)?, (infer O)?]
-	?
-			| [config: BranchPresent<C, Needed>, options?: O]
-			| (Row extends readonly [unknown, ...unknown[]]
-					? [
-							config: BranchPresent<C, Needed> | BranchAbsent<C, Branch>,
-							options?: OmitEach<O, BranchOptions> & { readonly [K in BranchOptions]?: never }
-					  ]
-					: [
-							config?: BranchPresent<C, Needed> | BranchAbsent<C, Branch>,
-							options?: OmitEach<O, BranchOptions> & { readonly [K in BranchOptions]?: never }
-					  ])
+	? 2 extends Row['length']
+		?
+				| [config: BranchPresent<C, Needed>, options?: O]
+				| (Row extends readonly [unknown, ...unknown[]]
+						? [
+								config: BranchPresent<C, Needed> | BranchAbsent<C, Branch>,
+								options?: OmitEach<O, BranchOptions> & { readonly [K in BranchOptions]?: never }
+						  ]
+						: [
+								config?: BranchPresent<C, Needed> | BranchAbsent<C, Branch>,
+								options?: OmitEach<O, BranchOptions> & { readonly [K in BranchOptions]?: never }
+						  ])
+		:
+				| [config: BranchPresent<C, Needed>]
+				| (Row extends readonly [unknown, ...unknown[]]
+						? [config: BranchPresent<C, Needed> | BranchAbsent<C, Branch>]
+						: [config?: BranchPresent<C, Needed> | BranchAbsent<C, Branch>])
 	: never;
 type ArmConfig<C, All extends PropertyKey, Keys extends PropertyKey, Needed extends PropertyKey> = C extends { readonly $type: number }
 	? C

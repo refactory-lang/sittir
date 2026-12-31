@@ -22,6 +22,7 @@ export interface SetterEntry {
 	readonly body: string;
 	readonly reads?: readonly string[];
 	readonly hoist?: HoistSet;
+	readonly forwards?: { readonly kind: string; readonly field: string };
 }
 
 export interface HoistSet {
@@ -161,6 +162,10 @@ export function appliedSetter(entry: SetterEntry, settled: (body: string) => str
 	const placedApplied = (list: string) => `applySetter(${list}, (${placed!.params}) => ${settled(placed!.body)})`;
 	const place = placed === undefined ? '' : `, (value) => ${placedApplied('[value]')}`;
 	return `hoistedWith(node, ${asciiJson(entry.name)}, ${asciiJson(entry.hoist.storage)}, ${asciiJson(entry.hoist.slot)}, ${entry.hoist.optional}, ${entry.hoist.multiple}, ${entry.hoist.list === undefined ? 'undefined' : `{ ${entry.hoist.list} }`}, handle, args, (args) => ${placed === undefined ? applied('args') : `args.length === 0 ? ${placedApplied('args')} : ${entry.hoist.listPlaced === undefined ? applied('args') : `applySetter(args, (${entry.hoist.listPlaced.params}) => ${settled(entry.hoist.listPlaced.body)})`}`}${place === '' ? ', undefined' : place}, ${entry.hoist.list === undefined ? entry.hoist.wrap : 'undefined'}, ${oneOfTest('kind', entry.hoist.whole)}${entry.hoist.alone.length > 0 ? `, ${oneOfTest('kind', entry.hoist.alone)}` : inner !== undefined || entry.hoist.nests ? ', undefined' : ''}${inner !== undefined ? `, ${inner}` : entry.hoist.nests ? ', undefined' : ''}${entry.hoist.nests ? ', true' : ''})`;
+}
+
+export function oneValueSetters(setters: readonly SetterEntry[]): string[] {
+	return setters.filter(({ params, hoist }) => (hoist === undefined ? !params.startsWith('...') : !hoist.multiple && hoist.list === undefined)).map(({ name }) => name);
 }
 
 export function withLines(name: string, kind: string, inputs: readonly HeldRead[], readers: readonly string[], setters: readonly SetterEntry[]): string[] {
@@ -316,7 +321,8 @@ export function seatedSetters(setters: readonly SetterEntry[], plan: SeatPlan): 
 				name: key.name,
 				params: '...args: unknown[]',
 				body: `seatWith(${specs[index]!}, args, ${base}, () => ${readGroupName(hint.slot)}.call(node)${value === undefined ? '' : `, ${value}`})`,
-				reads: seat.reads
+				reads: seat.reads,
+				forwards: { kind: hint.kind, field: key.field }
 			});
 		}
 	}

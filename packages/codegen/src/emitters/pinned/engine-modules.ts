@@ -228,7 +228,6 @@ export function emitBackend(builders: B, input: BackendEmitInput, pin: string, k
 				'@sittir/common/engine',
 				'JsBackendStatusLike',
 				'NativeBackendStatusLike',
-				'NativeEngineInstance',
 				'NativeModuleLike'
 			),
 			values('./hash.js', 'RENDER_MODULE_HASH'),
@@ -259,16 +258,16 @@ export function emitBackend(builders: B, input: BackendEmitInput, pin: string, k
 			),
 			exported(
 				t.interfaceDeclaration({
-					name: 'NativeEngine',
-					extendsTypeClause: t.extendsTypeClause('NativeEngineInstance'),
+					name: 'NativeModule',
+					extendsTypeClause: t.extendsTypeClause(t.genericType({ type: 'NativeModuleLike', typeArguments: t.typeArguments(kinds.UnknownKeyword) })),
 					body: t.interfaceBody.curly({
 						members: [
-							member('renderModuleHash', 'string'),
-							member('nativeRenderNodeAbi', 'number'),
+							t.methodSignaturePlain({ name: 'renderModuleHash', parameters: t.formalParameters(), returnType: t.typeAnnotation(kinds.StringKeyword) }),
+							t.methodSignaturePlain({ name: 'nativeRenderNodeAbi', parameters: t.formalParameters(), returnType: t.typeAnnotation(kinds.NumberKeyword) }),
 							t.methodSignaturePlain({
 								name: 'findAndRead',
 								parameters: t.formalParameters(
-									t.formalParametersElements(param('source', 'string'), param('pattern', 'string'))
+									t.formalParametersElements(param('engine', kinds.ObjectKeyword), param('source', 'string'), param('pattern', 'string'))
 								),
 								returnType: t.typeAnnotation(kinds.StringKeyword)
 							})
@@ -278,49 +277,11 @@ export function emitBackend(builders: B, input: BackendEmitInput, pin: string, k
 			).$trivia.leading(
 				doc(
 					`Structural shape of the grammar-local \`sittir-${grammar}\` native module: its`,
-					'`SittirEngine` class and its functions. Declared locally',
+					'functions. Declared locally',
 					'(not imported) so the package type-checks even when the native package is',
 					'not installed.'
 				),
 				'\n'
-			),
-			exported(
-				t.interfaceDeclaration({
-					name: 'NativeModule',
-					extendsTypeClause: t.extendsTypeClause(
-						t.genericType({ type: 'NativeModuleLike', typeArguments: t.typeArguments(kinds.UnknownKeyword, 'NativeEngine') })
-					),
-					body: t.interfaceBody.curly({
-						members: [
-							t.propertySignature({
-								name: 'SittirEngine',
-								type: t.typeAnnotation(
-									t.constructorType({
-										parameters: t.formalParameters(
-											t.formalParametersElements(
-												t.optionalParameter({
-													name: 'options',
-													type: t.typeAnnotation(
-														t.objectType.curly({
-															members: [
-																t.propertySignature({
-																	optional: true,
-																	name: 'options',
-																	type: t.typeAnnotation(kinds.ObjectKeyword)
-																})
-															]
-														})
-													)
-												})
-											)
-										),
-										type: 'NativeEngine'
-									})
-								)
-							})
-						]
-					})
-				})
 			),
 			variable('let', 'cached', nil, union(['BackendStatus', t.literalType(t.null)])).$trivia.leading(
 				doc(
@@ -526,13 +487,8 @@ export function emitBackend(builders: B, input: BackendEmitInput, pin: string, k
 				}),
 				caught(
 					[
-						variable(
-							'const',
-							'engine',
-							t.newExpression({ callee: dot(id('loaded'), 'SittirEngine'), arguments: t.arguments() })
-						),
-						set('nativeHash', dot(id('engine'), 'renderModuleHash')),
-						set('nativeRenderNodeAbi', dot(id('engine'), 'nativeRenderNodeAbi')),
+						set('nativeHash', call(dot(id('loaded'), 'renderModuleHash'))),
+						set('nativeRenderNodeAbi', call(dot(id('loaded'), 'nativeRenderNodeAbi'))),
 						set(
 							'hashMatch',
 							binary(
@@ -645,6 +601,7 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: Pi
 		dot,
 		call,
 		str,
+		doc,
 		num,
 		typeRef,
 		header,
@@ -783,6 +740,7 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: Pi
 		pair('records', lambda([], call(t.import, str('./factories/records.js')))),
 		pair('draftBuilders', lambda([], call(t.import, str('./factories/draft.js')))),
 		pair('setters', lambda([], call(t.import, str('./factories/setters.js')))),
+			pair('counts', lambda([], call(t.import, str('./factories/counts.js')))),
 		pair('resolveSlot', lambda([], loaded('./factories/coerce.js', dot(id('m'), 'resolveSlot')))),
 		pair('trivia', trivia),
 		pair('rootKinds', freeze(t.array(...input.rootKinds.map(num)))),
@@ -886,7 +844,13 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: Pi
 						})
 					]
 				})
-			})
+			}).$trivia.leading(
+				doc(
+					'The hooks `createEngine` loads this language by. A builder taken from `namespaces` directly runs outside an engine,',
+					'so nothing it is given is checked at run time.'
+				),
+				'\n'
+			)
 		]
 	});
 	return { root, diagnostics: [] };

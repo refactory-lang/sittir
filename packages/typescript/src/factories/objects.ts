@@ -12328,19 +12328,19 @@ function objectImportTypeAttributes$view(
 }
 
 export function buildImportType<
-	SourceSlot extends T.ImportType.Config['source'],
+	ModuleSlot extends T.ImportType.Config['module'],
 	AttributesSlot extends T.ImportType.Config['attributes'],
 	QualifierSlot extends T.ImportType.Config['qualifier'],
 	TypeArgumentsSlot extends T.ImportType.Config['typeArguments']
 >(
 	config: RefusingConfig<
 		T.ImportType.Config,
-		{ source: SourceSlot; attributes: AttributesSlot; qualifier: QualifierSlot; typeArguments: TypeArgumentsSlot }
+		{ module: ModuleSlot; attributes: AttributesSlot; qualifier: QualifierSlot; typeArguments: TypeArgumentsSlot }
 	>
 ): T.ImportType.Bound;
 export function buildImportType(config: T.ImportType.Config): T.ImportType.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportType, [config]);
-	const { _source, _attributes, _qualifier, _type_arguments } = D.buildImportType$data(
+	const { _module, _attributes, _qualifier, _type_arguments } = D.buildImportType$data(
 		config,
 		buildTypeArguments,
 		buildTypes
@@ -12350,7 +12350,7 @@ export function buildImportType(config: T.ImportType.Config): T.ImportType.Bound
 	return objectImportType$view(
 		{
 			$type: TSKindId.ImportType as const,
-			_source: placeSlot(handle, 'import_type', 'source', start, '_source', _source),
+			_module: placeSlot(handle, 'import_type', 'module', start, '_module', _module),
 			_attributes: placeSlot(handle, 'import_type', 'attributes', start, '_attributes', _attributes),
 			_qualifier: placeSlot(handle, 'import_type', 'qualifier', start, '_qualifier', _qualifier),
 			_type_arguments: placeSlot(handle, 'import_type', 'typeArguments', start, '_type_arguments', _type_arguments),
@@ -12361,8 +12361,8 @@ export function buildImportType(config: T.ImportType.Config): T.ImportType.Bound
 	) as unknown as T.ImportType.Bound;
 }
 
-function objectImportType$source(this: Held): unknown {
-	return objectSlot(this, '_source', viewNode);
+function objectImportType$module(this: Held): unknown {
+	return objectSlot(this, '_module', viewNode);
 }
 function objectImportType$attributes(this: Held): unknown {
 	return objectSlot(this, '_attributes', viewNode);
@@ -12384,7 +12384,7 @@ function objectImportType$view(data: NodeData, handle: EngineHandle | undefined,
 		$type: TSKindId.ImportType as const,
 		$link: route,
 		$with: undefined as unknown as object,
-		source: objectImportType$source,
+		module: objectImportType$module,
 		attributes: objectImportType$attributes,
 		qualifier: objectImportType$qualifier,
 		typeArguments: objectImportType$typeArguments,
@@ -12402,7 +12402,7 @@ function objectImportType$view(data: NodeData, handle: EngineHandle | undefined,
 		[Symbol.dispose]: objectDispose
 	};
 	node.$with = {
-		source: $with$source,
+		module: $with$module,
 		attributes: $with$attributes,
 		qualifier: $with$qualifier,
 		typeArguments: $with$typeArguments,

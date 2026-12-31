@@ -2,7 +2,7 @@ import { asciiJson } from '../util/generated-source.ts';
 import { storageNodeOf } from '../compiler/model/node-map.ts';
 import type { AssembledAlias, AssembledList, AssembledNonterminal, AuthoredCompound } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
-import { triviaMembers, UPDATE_MEMBER_LINE, withLines, type HeldRead, type SetterEntry, type TriviaPositions } from './node-members.ts';
+import { oneValueSetters, triviaMembers, UPDATE_MEMBER_LINE, withLines, type HeldRead, type SetterEntry, type TriviaPositions } from './node-members.ts';
 
 import type { RecordLayout, RecordPlace } from './record-layout.ts';
 import { nodeRecordLayout } from './render-module.ts';
@@ -30,7 +30,7 @@ export const RECORD_CONSTRUCTION_IMPORTS = [
 	'SELF'
 ] as const;
 
-export const RECORD_VIEW_TYPES = ['BuiltText', 'BuiltViews', 'ChunkWords', 'LeafSite', 'Link', 'RecordHandle', 'TreeHandle'] as const;
+export const RECORD_VIEW_TYPES = ['BuiltText', 'BuiltViews', 'LeafSite', 'Link', 'RecordHandle', 'TreeHandle'] as const;
 
 export function recordPlacesOf(
 	node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>,
@@ -166,13 +166,13 @@ export function recordRefusalLines(node: { readonly kind: string }): string[] {
 
 function leafMakerLines(name: string, typeExpr: string, trivia: TriviaPositions | undefined): string[] {
 	return [
-		`function ${name}(tree: TreeHandle, textRef: BuiltText, site: LeafSite | undefined, words: ChunkWords | undefined, releaseCount: number, link: Link | null): object {`,
+		`function ${name}(tree: TreeHandle, textRef: BuiltText, site: LeafSite | undefined, allocation: number | undefined, releaseCount: number, link: Link | null): object {`,
 		'  const node = {',
 		`    $type: ${typeExpr},`,
 		'    $tree: tree,',
 		'    $textRef: textRef,',
 		'    $site: site,',
-		'    $words: words,',
+		'    $allocation: allocation,',
 		'    $link: link,',
 		'    [RELEASE_COUNT]: releaseCount,',
 		'    $_layout: undefined,',
@@ -199,7 +199,7 @@ interface ViewKind {
 }
 
 export class BuiltViewTable {
-	readonly #withs = new Map<number, { readonly name: string; readonly kind: string }>();
+	readonly #withs = new Map<number, { readonly name: string; readonly kind: string; readonly grammarKind: string; readonly takesOne: readonly string[]; readonly forwarding: readonly SetterEntry[] }>();
 	readonly #leaves = new Map<number, { readonly name: string; readonly body: string }>();
 	readonly #required = new Map<number, string>();
 	readonly #widths = new Map<number, number>();
@@ -209,12 +209,27 @@ export class BuiltViewTable {
 		const kindId = viewKindId(node);
 		if (this.#withs.has(kindId)) throw new Error(`record views: ${node.kind} has two record builders that each write its setters`);
 		const name = `with${node.typeName}`;
-		this.#withs.set(kindId, { name, kind: node.typeName });
+		this.#withs.set(kindId, { name, kind: node.typeName, grammarKind: node.kind, takesOne: oneValueSetters(setters), forwarding: setters.filter((setter) => setter.forwards !== undefined) });
 		this.#places.set(kindId, `[${places.join(', ')}]`);
 		return withLines(name, node.kind, inputs, readers, setters);
 	}
 
+	#takingOne(): ReadonlyMap<number, readonly string[]> {
+		const own = new Map([...this.#withs.values()].map(({ grammarKind, takesOne }) => [grammarKind, takesOne]));
+		return new Map(
+			[...this.#withs].map(([kindId, { grammarKind, takesOne, forwarding }]) => {
+				const forwarded = forwarding.filter(({ name, forwards }) => {
+					const group = own.get(forwards!.kind);
+					if (group === undefined) throw new Error(`record views: ${grammarKind}.$with.${name} writes through ${forwards!.kind}, which has no record builder`);
+					return group.includes(forwards!.field);
+				});
+				return [kindId, [...takesOne, ...forwarded.map(({ name }) => name)]];
+			})
+		);
+	}
+
 	withNodeLines(): string[] {
+		const takingOne = this.#takingOne();
 		return [
 			'export function withNode(node: object, setter: string, args: readonly unknown[]): unknown {',
 			'  const kind = (node as { readonly $type: number }).$type;',
@@ -222,6 +237,16 @@ export class BuiltViewTable {
 			...[...this.#withs].sort(([a], [b]) => a - b).flatMap(([kindId, { name, kind }]) => [`    case ${kindId} /* ${kind} */:`, `      return ${name}(node, setter, args);`]),
 			'  }',
 			'  throw new Error(`no builder writes kind ${kind}, so a node of that kind has no $with`);',
+			'}',
+			'',
+			'export function setterTakes(kind: number, setter: string): number | undefined {',
+			'  switch (kind) {',
+			...[...this.#withs]
+				.filter(([kindId]) => takingOne.get(kindId)!.length > 0)
+				.sort(([a], [b]) => a - b)
+				.flatMap(([kindId, { kind }]) => [`    case ${kindId} /* ${kind} */:`, `      return ${takingOne.get(kindId)!.map((setter) => `setter === ${asciiJson(setter)}`).join(' || ')} ? 1 : undefined;`]),
+			'  }',
+			'  return undefined;',
 			'}'
 		];
 	}

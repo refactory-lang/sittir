@@ -3,8 +3,8 @@
 //
 // The SHA-256 digest of this render module's generated sources at codegen
 // time. The grammar-owned `sittir-csharp` native module exports it as
-// `SittirEngine.renderModuleHash`; the backend shim
+// `renderModuleHash`; the backend shim
 // (packages/csharp/src/backend.ts) compares it against the TS-side copy to
 // detect a native binary built from older generated code.
 
-pub const RENDER_MODULE_HASH: &str = "1ca0a1df2c35834adc3d65ece43b94bdc4a51b6df637343d909f0e136b792e45";
+pub const RENDER_MODULE_HASH: &str = "9c7922bf833db2f63e9ab365684806d972e068be693cff0618b6667f4a9f1e17";

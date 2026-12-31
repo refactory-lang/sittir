@@ -45,7 +45,7 @@ import {
 	handleEngine,
 	handleDispose
 } from '@sittir/common/utils';
-import type { BuiltText, BuiltViews, ChunkWords, LeafSite, Link, TreeHandle } from '@sittir/common/utils';
+import type { BuiltText, BuiltViews, LeafSite, Link, TreeHandle } from '@sittir/common/utils';
 import * as D from './data.js';
 
 import { type _ReservedWord_buildIdentifier } from './data.js';
@@ -3294,7 +3294,7 @@ function leafFormatSpecifierText(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -3303,7 +3303,7 @@ function leafFormatSpecifierText(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -3331,7 +3331,7 @@ function leafTypeConversion(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -3340,7 +3340,7 @@ function leafTypeConversion(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -3371,7 +3371,7 @@ function leafIdentifier(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -3380,7 +3380,7 @@ function leafIdentifier(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -4627,7 +4627,7 @@ function leafIntegerDecimalPlain(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -4636,7 +4636,7 @@ function leafIntegerDecimalPlain(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -5045,7 +5045,7 @@ function leafLineContinuationNewline(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -5054,7 +5054,7 @@ function leafLineContinuationNewline(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -6076,7 +6076,7 @@ function leafStringFragment(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -6085,7 +6085,7 @@ function leafStringFragment(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -6114,7 +6114,7 @@ function leafEscapeInterpolation(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -6123,7 +6123,7 @@ function leafEscapeInterpolation(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,

@@ -141,16 +141,9 @@ pub trait ArenaRead {
         false
     }
 
-    /// Whether chunk `n` is one a read took for its records, which it alone
-    /// writes. An arena no read writes into answers false.
-    fn parsed_chunk(&self, n: u32) -> bool {
-        let _ = n;
-        false
-    }
-
-    /// Whether `at` is where a read wrote an entry of its records
-    /// (`parsed_chunk`).
-    fn read_entry(&self, at: Address) -> bool {
+    /// Whether an entry not yet released starts at `at` in a words chunk. An
+    /// arena that counts no entry answers false.
+    fn entry_at(&self, at: Address) -> bool {
         let _ = at;
         false
     }

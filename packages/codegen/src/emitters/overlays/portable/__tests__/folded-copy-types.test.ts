@@ -70,6 +70,18 @@ describe('a claimed kind one slot holds by a copy that narrows it', () => {
 		expect(emit.copies).toEqual([name]);
 	});
 
+	it("imports the array type a copy's list needs, where the copy holds at least one item", async () => {
+		const { map } = await portableOf({
+			kinds: ['names', 'names'],
+			rules: ["names: ($) => seq('<', field('item', repeat($.word)), '>')"],
+			edits: "pair: { 'key:': ($) => edit(copy('names'), { 'item:': repeat1($.word) }) }",
+			claims: ['(names) @element.names', '(names item: (_) @items)'],
+			slots: { 'element.names': ['items'] }
+		});
+		expect(map.source).toContain('NonEmptyArray<T.Word>');
+		expect(map.source).toContain("import type { NonEmptyArray } from '@sittir/types';");
+	});
+
 	const taggedIn = (placed: readonly string[], slots: Slots) => {
 		const tagged = (kind: string, item: string) => `${kind}: ($) => seq(optional(field('tag', $.tag)), field('item', $.${item}))`;
 		return portableOf({

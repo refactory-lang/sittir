@@ -312,7 +312,7 @@ The path whose claims write a path: the kind that takes the value for a derived 
 
 ### `packages/codegen/src/bindings/vocabulary.ts::leavesOut`
 
-Whether a path has no member of a name because the nearest kind that declares it says `never`. A value leaves a modifier of its kind out this way (`PrivateName` and `computed`), and the bindings then give the path no route for it.
+Whether a path has no member of a name because the nearest kind that declares it says `never`. A value leaves a modifier of its kind out this way (`PrivateName` and `abstract`), and the bindings then give the path no route for it.
 
 ### `packages/codegen/src/bindings/path-facts.ts::pathFacts`
 
@@ -2141,9 +2141,21 @@ Whether a vocabulary path carries a text-valued `$value`: the path is a kind tha
 
 The flags a path declares in the vocabulary: its slots typed as a flag, or none when the vocabulary has no such kind. It is the one derivation of a path's declared flags: the flag paths, the portable emitter's input, the build table's `PortableBuildPath.flags` and the feature guard all read it. The build table carries it whether or not an arm builds the flag, so a refused key can say it is a flag of the path.
 
+### `packages/codegen/src/bindings/vocabulary.ts::declaresDefaultForm`
+
+Whether a declared kind is marked as its family's default form: its heritage names `DefaultForm`. The vocabulary's kinds and the vocabulary generator's plan both read the marker here.
+
+### `packages/codegen/src/bindings/vocabulary.ts::headOf`
+
+The path above a family's default form, or undefined for any other path. The vocabulary declares the default form by the marker `DefaultForm` in the kind's heritage. A build takes the head's path for the form, at the root (`PortableValueBuild::text`) and in a slot (`mapTailsOf`).
+
+### `packages/codegen/src/bindings/vocabulary.ts::VocabularyKind::defaultForm`
+
+Whether the kind is its family's default form: its declaration extends `DefaultForm`.
+
 ### `packages/codegen/src/bindings/vocabulary.ts::textKind`
 
-Whether the vocabulary declares a path a text kind: its type is `Text<G, P>`, so it has no slots, no forms and no structure input, only its text. The grammar map gives such a path no slot overrides or forms, and the generated build gives it no structure case. `textValued` excludes it.
+Whether the vocabulary declares a path a text kind: its type is `Text<G, P>`, so it has no slots, no forms and no structure input, only its text. In a family whose default form holds a text (`identifier`), a text kind takes its text as its `$value` too, as the plain name does: `{ $path: 'identifier.receiver', $value: 'self' }`. The grammar map gives such a path no slot overrides or forms, and the generated build gives it no structure case. `textValued` excludes it.
 
 ### `packages/codegen/src/bindings/vocabulary.ts::takesLists`
 
@@ -2631,7 +2643,7 @@ The fixed texts each enum slot of a token's interior admits, keyed by the holder
 
 ### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitInput::valueBuilds`
 
-The paths no kind reads as, which build by their `$value` alone: for an integer, a float, `true` and `false`, the path under it that takes the value (python's `literal.number` builds `42` as `literal.number.integer`). Only the paths whose vocabulary declares a `$value` are here, so each one's function is typed. A path whose arms pick by the value has a build row of its own instead, as typescript's `literal.number` does.
+The paths no kind reads as, which build by their `$value` alone: for an integer, a float, `true` and `false`, the path under it that takes the value (python's `literal.number` builds `42` as `literal.number.integer`). Of those only the paths whose vocabulary declares a `$value` are here, so each one's function is typed. A family with a default form is here with its `text`: that form's path, which its function builds from a bare text or from a structure with `$value` (`identifier` builds `'x'` as `identifier.simple`), typed by `HeadInput`. A path whose arms pick by the value has a build row of its own instead, as typescript's `literal.number` does.
 
 ### `packages/codegen/src/emitters/inputs/portable-build.ts::PortableEmitInput::readsEmptyWhenAbsent`
 

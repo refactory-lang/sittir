@@ -206,6 +206,7 @@ export interface PortableValueBuild {
 	readonly float?: string;
 	readonly true?: string;
 	readonly false?: string;
+	readonly text?: string;
 }
 
 export interface PortableDelimiterToken {

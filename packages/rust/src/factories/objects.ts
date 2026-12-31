@@ -225,8 +225,6 @@ export function buildExpressionStatement<
 	V extends Admit<
 		| T.ExpressionStatementTerminated
 		| T.UnsafeBlock
-		| T.AsyncBlock
-		| T.GenBlock
 		| T.TryBlock
 		| T.Block
 		| T.IfExpression
@@ -242,8 +240,6 @@ export function buildExpressionStatement(
 	value: Admit<
 		| T.ExpressionStatementTerminated
 		| T.UnsafeBlock
-		| T.AsyncBlock
-		| T.GenBlock
 		| T.TryBlock
 		| T.Block
 		| T.IfExpression
@@ -21137,17 +21133,17 @@ export function viewNode(
 			return objectOrPatternPrefix$view(data, handle, route);
 		case 446 /* TuplePatternElements */:
 			return objectTuplePatternElements$view(data, handle, route, given);
-		case 450 /* ArrayExpressionRepeat */:
+		case 451 /* ArrayExpressionRepeat */:
 			return objectArrayExpressionRepeat$view(data, handle, route);
-		case 451 /* ArrayExpressionList */:
+		case 452 /* ArrayExpressionList */:
 			return objectArrayExpressionList$view(data, handle, route, given);
-		case 452 /* StructItemNamed */:
+		case 453 /* StructItemNamed */:
 			return objectStructItemNamed$view(data, handle, route);
-		case 453 /* StructItemTuple */:
+		case 454 /* StructItemTuple */:
 			return objectStructItemTuple$view(data, handle, route);
-		case 454 /* StructItemUnit */:
+		case 455 /* StructItemUnit */:
 			return objectStructItemUnit$view(data, handle, route);
-		case 455 /* AttributedTypeParameter */:
+		case 456 /* AttributedTypeParameter */:
 			return objectAttributedTypeParameter$view(data, handle, route);
 		case 164 /* FloatLiteral */:
 			return objectFloatLiteral$view(data, handle, route);
@@ -21155,17 +21151,17 @@ export function viewNode(
 			return objectRawStringLiteralStart$view(data, handle, route);
 		case 163 /* RawStringLiteralEnd */:
 			return objectRawStringLiteralEnd$view(data, handle, route);
-		case 456 /* TraitInterfaceDeclarationBody */:
+		case 457 /* TraitInterfaceDeclarationBody */:
 			return objectTraitInterfaceDeclarationBody$view(data, handle, route);
-		case 457 /* ExtensionDeclarationBody */:
+		case 458 /* ExtensionDeclarationBody */:
 			return objectExtensionDeclarationBody$view(data, handle, route);
-		case 458 /* ReceiverParameterDeclaration */:
+		case 459 /* ReceiverParameterDeclaration */:
 			return objectReceiverParameterDeclaration$view(data, handle, route);
-		case 459 /* AttributedParameterReceiver */:
+		case 460 /* AttributedParameterReceiver */:
 			return objectAttributedParameterReceiver$view(data, handle, route);
-		case 460 /* ParametersElementsReceiver */:
+		case 461 /* ParametersElementsReceiver */:
 			return objectParametersElementsReceiver$view(data, handle, route);
-		case 461 /* ParametersElementsReceiverGroup */:
+		case 462 /* ParametersElementsReceiverGroup */:
 			return objectParametersElementsReceiverGroup$view(data, handle, route, given);
 		case 414 /* ParenTokenTreeMacro */:
 		case 417 /* ParenTokenTreeMacro */:
@@ -21180,17 +21176,17 @@ export function viewNode(
 		case 265 /* QualifiedIdentifier */:
 		case 264 /* QualifiedIdentifier */:
 			return objectQualifiedIdentifier$view(data, handle, route);
-		case 501 /* MacroType */:
+		case 502 /* MacroType */:
 			return objectMacroType$view(data, handle, route);
-		case 496 /* ClosureParameter */:
+		case 497 /* ClosureParameter */:
 			return objectClosureParameter$view(data, handle, route);
-		case 497 /* ConstPattern */:
+		case 498 /* ConstPattern */:
 			return objectConstPattern$view(data, handle, route);
-		case 500 /* MacroPattern */:
+		case 501 /* MacroPattern */:
 			return objectMacroPattern$view(data, handle, route);
-		case 502 /* MethodDeclaration */:
+		case 503 /* MethodDeclaration */:
 			return objectMethodDeclaration$view(data, handle, route);
-		case 504 /* SignatureMethodDeclaration */:
+		case 505 /* SignatureMethodDeclaration */:
 			return objectSignatureMethodDeclaration$view(data, handle, route);
 		case 11 /* TokenRepetitionPatternText */:
 		case 117 /* StringOpen */:

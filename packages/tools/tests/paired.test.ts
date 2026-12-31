@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { Conditions } from '../src/profile/paired-conditions.ts';
 import { run, type PairedSeams, type PairedSummary, type Receipt } from '../src/profile/paired.ts';
 import { redecide } from '../src/profile/paired-redecide.ts';
+import { REBUILT_CEILINGS } from '../src/profile/paired-memory.ts';
 import { appendNoiseHistory, readNoiseHistory } from '../src/profile/paired-history.ts';
 import type { BuildPath, TreeFingerprint } from '../src/profile/paired-gate.ts';
 import type { CallsRequest, CallsResult } from '../src/profile/paired-calls.ts';
@@ -889,6 +890,7 @@ describe("a paired run's batch counts", () => {
 
 describe("a paired run's rebuilt rows", () => {
 	const rebuiltOptions = (out: string, storage: 'arena' | 'object') => options(out, { versions: [`master=/t/master@${storage}`, `feature=/t/feature@${storage}`], grammars: ['rust'], kinds: ['rebuilt-flat' as const] });
+	const ceiling = REBUILT_CEILINGS['rebuilt-flat']!.arenaChunkBytes!;
 	const exitOf = async (h: ReturnType<typeof harness>, storage: 'arena' | 'object') => {
 		const spy = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
 		try {
@@ -899,15 +901,15 @@ describe("a paired run's rebuilt rows", () => {
 	};
 
 	it('pass within the ceiling, and fail over it', async () => {
-		const within = harness({ time: () => 100, rows: () => ['rebuilt-flat.arenaChunkBytes'], rowTime: () => 1_031_132 });
+		const within = harness({ time: () => 100, rows: () => ['rebuilt-flat.arenaChunkBytes'], rowTime: () => ceiling });
 		expect(await exitOf(within, 'arena')).toBe(0);
 		expect(within.summary().arena).toMatchObject([{ kind: 'rebuilt-flat', version: 'master', overCeiling: false }, { kind: 'rebuilt-flat', version: 'feature', overCeiling: false }]);
-		const over = harness({ time: () => 100, rows: () => ['rebuilt-flat.arenaChunkBytes'], rowTime: (request) => (isFeature(request) ? 1_048_577 : 1_031_132) });
+		const over = harness({ time: () => 100, rows: () => ['rebuilt-flat.arenaChunkBytes'], rowTime: (request) => (isFeature(request) ? ceiling + 1 : ceiling) });
 		expect(await exitOf(over, 'arena')).toBe(1);
 	});
 
 	it('hold only the versions --ceilings names, so a base measured before a ceiling came down does not fail the run', async () => {
-		const lowered = { time: () => 100, rows: () => ['rebuilt-flat.arenaChunkBytes'], rowTime: (request: WorkerRequest) => (isFeature(request) ? 1_048_576 : 1_048_577) };
+		const lowered = { time: () => 100, rows: () => ['rebuilt-flat.arenaChunkBytes'], rowTime: (request: WorkerRequest) => (isFeature(request) ? ceiling : ceiling + 1) };
 		expect(await exitOf(harness(lowered), 'arena')).toBe(1);
 		const h = harness(lowered);
 		expect(await run({ ...rebuiltOptions(h.out, 'arena'), ceilings: ['feature'] }, h.seams)).toBe(0);
@@ -919,7 +921,7 @@ describe("a paired run's rebuilt rows", () => {
 	});
 
 	it('fail a reference that reads no figure, though no ceiling holds it', async () => {
-		const h = harness({ time: () => 100, rows: (request) => (isFeature(request) ? ['rebuilt-flat.heapUsedBytes', 'rebuilt-flat.arenaChunkBytes'] : ['rebuilt-flat.heapUsedBytes']), rowTime: () => 1_031_132 });
+		const h = harness({ time: () => 100, rows: (request) => (isFeature(request) ? ['rebuilt-flat.heapUsedBytes', 'rebuilt-flat.arenaChunkBytes'] : ['rebuilt-flat.heapUsedBytes']), rowTime: () => ceiling });
 		const spy = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
 		try {
 			expect(await run({ ...rebuiltOptions(h.out, 'arena'), ceilings: ['feature'] }, h.seams)).toBe(1);
@@ -947,7 +949,7 @@ describe("a paired run's rebuilt rows", () => {
 		['with no memory readings', { arena: [], rebuilt: [] }, false],
 		['with memory readings it cannot show', { arena: [], rebuilt: [{ kind: 'rebuilt-flat', bytes: 9, ceiling: 1, overCeiling: true }] }, true]
 	])('are decided again from a summary an earlier runner wrote %s', async (_, earlier, noted) => {
-		const h = harness({ time: () => 100, rows: () => ['rebuilt-flat.arenaChunkBytes'], rowTime: () => 1_031_132 });
+		const h = harness({ time: () => 100, rows: () => ['rebuilt-flat.arenaChunkBytes'], rowTime: () => ceiling });
 		expect(await exitOf(h, 'arena')).toBe(0);
 		writeFileSync(join(h.out, 'summary.json'), JSON.stringify({ ...h.summary(), ...earlier }));
 		const into = mkdtempSync(join(tmpdir(), 'paired-redecided-'));

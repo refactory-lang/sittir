@@ -19,6 +19,14 @@ describe('an empty list at a slot the language lacks', () => {
 		expect(String(py.render(build(call) as never))).toBe('client.fetch(url)');
 	});
 
+	it("is taken as nothing on a plain call, whose empty type arguments no language's parser reads", async () => {
+		using ts = await createEngine(typescript, { api: 'portable' });
+		using py = await createEngine(python, { api: 'portable' });
+		const call = firstStatement('f(x);', ts);
+		expect(call).toMatchObject({ $path: 'expression.call', typeArguments: [] });
+		expect(String(py.render((py.build.expression.call as unknown as Build)(call) as never))).toBe('f(x)');
+	});
+
 	it('refuses a list with items, naming the feature the language lacks', async () => {
 		using ts = await createEngine(typescript, { api: 'portable' });
 		using py = await createEngine(python, { api: 'portable' });

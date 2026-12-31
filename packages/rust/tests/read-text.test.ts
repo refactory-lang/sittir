@@ -9,7 +9,7 @@ import rust from '../src/index.ts';
 const addon = createRequire(import.meta.url)('../native/index.cjs') as Record<string, unknown>;
 let calls = 0;
 for (const [name, value] of Object.entries(addon)) {
-	if (typeof value !== 'function' || name === 'SittirEngine' || /^[A-Z]/.test(name)) continue;
+	if (typeof value !== 'function' || /^[A-Z]/.test(name)) continue;
 	addon[name] = function (this: unknown, ...args: unknown[]) {
 		calls++;
 		return (value as (...args: unknown[]) => unknown).apply(this, args);

@@ -98,7 +98,7 @@ export function querySlotRows(nodeMap: NodeMap, kindEntries: readonly KindEnumEn
 	const collector = new EmitCollector('');
 	for (const node of nodeMap.nodes.values()) {
 		const nodeStorage = storageNodeOf(node);
-		if (node.kindId === undefined || nodeStorage.slots.length === 0) continue;
+		if (node.kindId === undefined || node.standsBesideSource === true || nodeStorage.slots.length === 0) continue;
 		const kindId = node.kindId;
 		collector.guard(() => {
 			const numbers = nodeSlotNumbers(node, nodeMap);

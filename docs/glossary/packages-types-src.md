@@ -564,7 +564,7 @@ The facts a path keeps rather than a slot or a modifier, in the order the path w
 
 ### `packages/types/src/vocabulary/utils.ts::RefinedBy`
 
-A kind that takes one value of a fact its path keeps: the kind's own members, and the value's in place of those the value declares. A value adds a member (`Restricted` adds `path`), or leaves one out by declaring it `never` (`PrivateName` leaves `computed` out). Only the generated augmentation writes it.
+A kind that takes one value of a fact its path keeps: the kind's own members, and the value's in place of those the value declares. A value adds a member (`Restricted` adds `path`), or leaves one out by declaring it `never` (`PrivateName` leaves `abstract` out). Only the generated augmentation writes it.
 
 ### `packages/types/src/keyword-presence.ts::BooleanKeyword`
 
@@ -2726,7 +2726,7 @@ The block unsafe-code adds beneath `statement.block`.
 
 ### `packages/types/src/vocabulary/input.ts::BuildInput`
 
-The input type of the build for path `P` in grammar `G`: its structure (`StructureInput`), or its text where it takes one. `A` names the arms of the path a place holds, as `Read`'s third argument does; without it the input is the whole path's. Each member's input adds to the member's read what a build also takes, so a read fits the input of its own path and arms.
+The input type of the build for path `P` in grammar `G`: its structure (`StructureInput`), or its text where it takes one. `A` names the arms of the path a place holds, as `Read`'s third argument does; without it the input is the whole path's. Each member's input adds to the member's read what a build also takes, so a read fits the input of its own path and arms. A family's path has the input of its default form, spelled with the family's path: `BuildInput<G, 'identifier'>` takes `'x'` and `{ $path: 'identifier', $value: 'x' }`, and refuses `identifier.simple`, as a path's build refuses every path but its own.
 
 ### `packages/types/src/vocabulary/input.ts::StructureInput`
 
@@ -2766,11 +2766,19 @@ Whether a list of an input type is an `AtMostOneInput`: it declares the member `
 
 ### `packages/types/src/vocabulary/input.ts::PathInput`
 
-A path function's input: the path's build input, or its form without `$path`, with its named flags. A path's own `$path` is optional because the function already names the path. A path whose structure has no members other than `$path` takes the weak type `{ readonly $path?: P }` alone, so a number or a text is refused: an intersection with the empty member set would not be weak, and TypeScript would admit every non-nullish value. A path its override reads as text also takes that text, and no other (`TextRead`), so its root function builds from what the read gives: typescript's `expression.meta` takes `'import.meta'` or `'new.target'`. `S` adds the tails the input may spell `$path` with (`TailInput`): an arm function takes the tails every slot that seats it admits, and a root function takes none. `A` names the arms of the path a place holds, as in `BuildInput`.
+A path function's input: the path's build input, or its form without `$path`, with its named flags. A path's own `$path` is optional because the function already names the path. A path whose structure has no members other than `$path` takes the weak type `{ readonly $path?: P }` alone, so a number or a text is refused: an intersection with the empty member set would not be weak, and TypeScript would admit every non-nullish value. A path its override reads as text also takes that text, and no other (`TextRead`), so its root function builds from what the read gives: typescript's `expression.meta` takes `'import.meta'` or `'new.target'`. `S` adds the tails the input may spell `$path` with (`TailInput`): an arm function takes the tails every slot that seats it admits, and a root function takes none. `A` names the arms of the path a place holds, as in `BuildInput`. A family's path takes its default form's members with `$path` left out or set to the family's (`Headed`).
 
 ### `packages/types/src/vocabulary/input.ts::TailInput`
 
 Path `P`'s input spelled with `$path` set to one of its tails `S` instead of its full name: what a slot that admits `P` under the tail `S` takes. A root build takes no tail, so `BuildInput` and `PathInput` without `S` never admit one.
+
+### `packages/types/src/vocabulary/input.ts::Headed`
+
+A read type's members as inputs with `$path` left out or set to `H`, the path above it whose function builds it.
+
+### `packages/types/src/vocabulary/input.ts::DefaultFormOf`
+
+The path of the form the family's path `P` builds (`DefaultForms`), as a path of `G`'s map. The family is looked up in the vocabulary and not in `G`, so TypeScript settles it for a path it knows while the grammar is still open.
 
 ### `packages/types/src/vocabulary/input.ts::Tails`
 
@@ -2863,6 +2871,10 @@ What `build` holds at a path some language with the contract's features does not
 ### `packages/types/src/vocabulary/contract.ts::TakesText`
 
 Per vocabulary path, the languages whose guard answers true for some bare text there; augmented by the generated `augment.ts`.
+
+### `packages/types/src/vocabulary/contract.ts::DefaultForms`
+
+Per path above a family's default form, that form's path: `identifier` builds as `identifier.simple`. Augmented by the generated `augment.ts` from the kinds marked `DefaultForm`. It is a fact of the vocabulary, so no grammar's map repeats it.
 
 ### `packages/types/src/vocabulary/contract.ts::TextArm`
 
@@ -3084,7 +3096,7 @@ The access levels every language with visibility has: `Public` and `Private`. A 
 
 ### `packages/types/src/vocabulary/features/encapsulation/access-level.ts::AccessLevel`
 
-The `AccessLevel` namespace of encapsulation: the value `PrivateName`, a member whose name itself hides it from code outside the class. TypeScript writes `#x` and Python `__x`, and the member reads as `declaration.member.field.private_name` with the name `x`. Its `K` leaves the abstract members out, which no language lets have such a name, and its members `abstract`, `ambient` and `computed` are `never`, so its paths have none of the three.
+The `AccessLevel` namespace of encapsulation: the value `PrivateName`, a member whose name itself hides it from code outside the class. TypeScript writes `#x` and Python `__x`, and the member reads as `declaration.member.field.private_name` with the name `x`. Its `K` leaves the abstract members out, which no language lets have such a name, and its members `abstract` and `ambient` are `never`, so its paths have neither.
 
 ### `packages/types/src/vocabulary/features/foreign-function-interface/extern.ts::Extern`
 

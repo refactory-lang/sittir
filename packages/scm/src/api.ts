@@ -32,6 +32,10 @@ export interface ScmAPI extends LanguageAPI {
 	readonly empty: ScmTypeMap['empty'];
 }
 
+/**
+ * The hooks `createEngine` loads this language by. A builder taken from `namespaces` directly runs outside an engine,
+ * so nothing it is given is checked at run time.
+ */
 export const hooks: LanguageHooks<ScmAPI> = Object.freeze<LanguageHooks<ScmAPI>>({
 	name: 'scm',
 	renderModuleHash: RENDER_MODULE_HASH,
@@ -42,6 +46,7 @@ export const hooks: LanguageHooks<ScmAPI> = Object.freeze<LanguageHooks<ScmAPI>>
 	records: () => import('./factories/records.js'),
 	draftBuilders: () => import('./factories/draft.js'),
 	setters: () => import('./factories/setters.js'),
+	counts: () => import('./factories/counts.js'),
 	resolveSlot: () => import('./factories/coerce.js').then((m) => m.resolveSlot),
 	trivia: Object.freeze({ ...triviaFacts, comment: coerceToComment }),
 	rootKinds: Object.freeze([33]),

@@ -481,7 +481,7 @@
 (class_literal type: (_) @type)
 
 ; ── identifier ─────────────────────────────────────────────────────────────────
-(identifier) @identifier
+(identifier) @identifier.simple
 (scoped_identifier) @identifier.qualified
 (scoped_identifier scope: (_) @qualifier)
 (scoped_type_identifier) @identifier.qualified
@@ -502,7 +502,7 @@
 ; ── comment ────────────────────────────────────────────────────────────────────
 (line_comment) @comment.line
 (block_comment) @comment.block
-((block_comment) @comment.block.doc (#match? @comment.block.doc "^/\\*\\*"))
+((block_comment) @comment.block.doc (#match? @comment.block.doc "^/\\*\\*[^/]"))
 
 ; ── unclaimed (parser artefacts) ───────────────────────────────────────────────
 ((text_block_white_space) @unclaimed (#set! reason "layout token"))

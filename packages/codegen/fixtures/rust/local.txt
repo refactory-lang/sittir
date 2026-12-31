@@ -1613,3 +1613,136 @@ trait T {
             (attributed_parameter_receiver
               (self_parameter
                 (self)))))))))
+
+================================================================================
+Async blocks as statements
+================================================================================
+
+async {};
+async { let x = 10; };
+async move {};
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (expression_statement_terminated
+      (async_block
+        (block))))
+  (expression_statement
+    (expression_statement_terminated
+      (async_block
+        (block
+          (let_declaration
+            (identifier)
+            (integer_literal_decimal))))))
+  (expression_statement
+    (expression_statement_terminated
+      (async_block
+        (block)))))
+
+================================================================================
+Generator blocks as statements
+================================================================================
+
+gen {};
+gen { let x = 10; };
+gen { yield (); };
+gen move {};
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (expression_statement_terminated
+      (gen_block
+        (block))))
+  (expression_statement
+    (expression_statement_terminated
+      (gen_block
+        (block
+          (let_declaration
+            (identifier)
+            (integer_literal_decimal))))))
+  (expression_statement
+    (expression_statement_terminated
+      (gen_block
+        (block
+          (expression_statement
+            (expression_statement_terminated
+              (yield_expression
+                (unit_expression))))))))
+  (expression_statement
+    (expression_statement_terminated
+      (gen_block
+        (block)))))
+
+================================================================================
+A statement that ends at its block, before an operator
+================================================================================
+
+fn f() {
+    {} || 1;
+    if a {} || 1;
+    u! { a } *c;
+    unsafe {} *c;
+    m! { a }.abs();
+    return || b;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_item
+    (identifier)
+    (parameters)
+    (block
+      (expression_statement
+        (block))
+      (expression_statement
+        (expression_statement_terminated
+          (closure_expression_expr
+            (closure_parameters)
+            (integer_literal_decimal))))
+      (expression_statement
+        (if_expression
+          (identifier)
+          (block)))
+      (expression_statement
+        (expression_statement_terminated
+          (closure_expression_expr
+            (closure_parameters)
+            (integer_literal_decimal))))
+      (macro_invocation
+        (identifier)
+        (delim_token_tree_brace
+          (non_special_token
+            (identifier))))
+      (expression_statement
+        (expression_statement_terminated
+          (unary_expression
+            (identifier))))
+      (expression_statement
+        (unsafe_block
+          (block)))
+      (expression_statement
+        (expression_statement_terminated
+          (unary_expression
+            (identifier))))
+      (expression_statement
+        (expression_statement_terminated
+          (call_expression
+            (field_expression
+              (macro_invocation
+                (identifier)
+                (delim_token_tree_brace
+                  (non_special_token
+                    (identifier))))
+              (identifier))
+            (arguments))))
+      (expression_statement
+        (expression_statement_terminated
+          (return_expression
+            (closure_expression_expr
+              (closure_parameters)
+              (identifier))))))))

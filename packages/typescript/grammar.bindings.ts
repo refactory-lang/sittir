@@ -2,7 +2,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
 import { enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = '5bf7af0c1fda4063da560d5e85b55ddce2a12fa3a268ea3908277457b42b09fa';
+export const hash = '097c5586a39cccaec1a9fe9aab5b4ff8f0704db6733f8cef6b1b59f68c9382cb';
 
 export const renames = {
 	program: 'file',
@@ -110,6 +110,8 @@ export const renames = {
 	undefined: 'undefined_null_literal',
 	regex_pattern: 'pattern_regex_literal',
 	regex_flags: 'flags_regex_literal',
+	identifier: 'simple_identifier',
+	computed_property_name: 'computed_identifier',
 	this: 'receiver_identifier',
 	super: 'super_identifier',
 	decorator: 'attribute',
@@ -168,6 +170,7 @@ export default grammar(
 			import_alias_external_module_reference: { '1/0': field('type_only'), '6': field('module') },
 			import_specifier: { '0/0': field('type_only') },
 			import_statement: { '1': field('type_only'), '3/0': field('attributes') },
+			import_type: { '2': field('module') },
 			infer_type: { '2/0/1': field('bounds') },
 			instantiation_expression: { '0': field('function') },
 			intersection_type_list: [

@@ -3,7 +3,7 @@ import type { BuiltText } from './built-arena.ts';
 import type { EngineHandle } from './engine-scope.ts';
 import type { LeafLiteral } from './leaf-literal.ts';
 import type { NodeData } from './object-storage.ts';
-import type { ChunkWords, ReadIdentity, TreeHandle } from './read.ts';
+import type { ReadIdentity, TreeHandle } from './read.ts';
 
 export interface RouteStep {
 	readonly key: string;
@@ -248,7 +248,7 @@ export interface RecordPosition extends Routed {
 }
 
 export interface RecordHandle extends RecordPosition {
-	readonly $words: ChunkWords;
+	readonly $allocation: number;
 	$cache: { [slot: number]: unknown; $link?: Link | null; [RELEASE_COUNT]?: number } | undefined;
 }
 
@@ -260,13 +260,13 @@ export interface LeafHandle {
 	readonly $tree: TreeHandle;
 	readonly $textRef: BuiltText;
 	readonly $site: LeafSite | undefined;
-	readonly $words: ChunkWords | undefined;
+	readonly $allocation: number | undefined;
 	[RELEASE_COUNT]: number;
 }
 
 export const RELEASE_COUNT: unique symbol = Symbol('sittir.releaseCount');
 
-export type LeafMaker = (tree: TreeHandle, textRef: BuiltText, site: LeafSite | undefined, words: ChunkWords | undefined, releaseCount: number, link: Link | null) => object;
+export type LeafMaker = (tree: TreeHandle, textRef: BuiltText, site: LeafSite | undefined, allocation: number | undefined, releaseCount: number, link: Link | null) => object;
 
 export const RECEIVER: unique symbol = Symbol('receiver');
 
@@ -320,7 +320,7 @@ export function optionSetter(node: unknown, option: string): (value: unknown) =>
 	return (value) => set.call(setters, value);
 }
 
-export const HANDLE_FIELDS: ReadonlySet<string> = new Set(['$tree', '$at', '$words', '$cache', '$textRef', '$site', '$link', '$cellWord', '$item']);
+export const HANDLE_FIELDS: ReadonlySet<string> = new Set(['$tree', '$at', '$allocation', '$cache', '$textRef', '$site', '$link', '$cellWord', '$item']);
 
 const KEPT_MEMBERS: ReadonlySet<string> = new Set([...HANDLE_FIELDS, '$with', '$trivia', '$query', '$snapshot', '$errors']);
 

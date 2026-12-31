@@ -45,7 +45,7 @@ import {
 	handleEngine,
 	handleDispose
 } from '@sittir/common/utils';
-import type { BuiltText, BuiltViews, ChunkWords, LeafSite, Link, TreeHandle } from '@sittir/common/utils';
+import type { BuiltText, BuiltViews, LeafSite, Link, TreeHandle } from '@sittir/common/utils';
 import * as D from './data.js';
 
 import {
@@ -1879,15 +1879,19 @@ export function buildQualifiedName(config: T.QualifiedName.Config): T.QualifiedN
 }
 
 export function buildGenericName<
-	TypeSlot extends T.GenericName.Config['type'],
-	TypeArgumentListSlot extends T.GenericName.Config['typeArgumentList']
+	TypeSlot extends T.GenericName.Config['type'] = T.GenericName.Config['type'],
+	TypeArgumentListSlot extends T.GenericName.Config['typeArgumentList'] = T.GenericName.Config['typeArgumentList']
 >(
 	config: RefusingConfig<
 		T.GenericName.Config,
 		{ type: TypeSlot; typeArgumentList: TypeArgumentListSlot },
 		T.GenericName
 	>
-): T.GenericName.Bound;
+): FoldBuilt<
+	{ readonly type: TypeSlot; readonly typeArgumentList: TypeArgumentListSlot },
+	TSKindId.GenericName,
+	T.FoldFacts
+>;
 export function buildGenericName(config: T.GenericName.Config): T.GenericName.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericName, [config]);
 	const { _type, _type_argument_list } = D.buildGenericName$data(config, buildTypeArgumentList);
@@ -1908,10 +1912,10 @@ export function buildGenericName(config: T.GenericName.Config): T.GenericName.Bo
 export function buildTypeArgumentList(): T.EmptyTypeArgumentList;
 export function buildTypeArgumentList<A extends Admit<(T.Type | null)[]>>(
 	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.TypeArgumentList, 'types'>>
-): T.TypeArgumentList.Bound;
+): FoldBuilt<{ readonly types: A }, TSKindId.TypeArgumentList, T.FoldFacts>;
 export function buildTypeArgumentList<V extends ListItems<Admit<(T.Type | null)[]>>>(
 	children: V & RefuseUndeclared<V, RefusedWordsAt<T.TypeArgumentList, 'types'>>
-): T.TypeArgumentList.Bound;
+): FoldBuilt<{ readonly types: V }, TSKindId.TypeArgumentList, T.FoldFacts>;
 export function buildTypeArgumentList(...args: unknown[]): T.TypeArgumentList.Bound {
 	const children = restItems(args) as unknown as Admit<(T.Type | null)[]>;
 	currentHandle()?.admit?.(TSKindId.TypeArgumentList, children);
@@ -4157,7 +4161,7 @@ function leafInterpolationFormatClauseText(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -4166,7 +4170,7 @@ function leafInterpolationFormatClauseText(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -5149,7 +5153,7 @@ function leafStringLiteralContent(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -5158,7 +5162,7 @@ function leafStringLiteralContent(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -5271,7 +5275,7 @@ function leafIdentifier(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -5280,7 +5284,7 @@ function leafIdentifier(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -5355,7 +5359,7 @@ function leafPreprocIfText2(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -5364,7 +5368,7 @@ function leafPreprocIfText2(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -5992,7 +5996,7 @@ function leafPreprocArg(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -6001,7 +6005,7 @@ function leafPreprocArg(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -6367,7 +6371,7 @@ export function buildCommentArm1(input: string, affix: boolean = true): T.Commen
 }
 
 export function buildCommentArm2(content: string, affix?: true): T.CommentArm2.Bound;
-export function buildCommentArm2(text: `/*${string}/`, affix: false): T.CommentArm2.Bound;
+export function buildCommentArm2(text: `/*${string}*/`, affix: false): T.CommentArm2.Bound;
 export function buildCommentArm2(input: string, affix: boolean = true): T.CommentArm2.Bound {
 	const { _content } = D.buildCommentArm2$data(input, affix);
 	const handle = currentHandle();
@@ -9025,7 +9029,7 @@ function leafStringContent(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -9034,7 +9038,7 @@ function leafStringContent(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -9098,7 +9102,7 @@ function leafRawStringContent(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -9107,7 +9111,7 @@ function leafRawStringContent(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -9793,44 +9797,44 @@ export const builtViews: BuiltViews = Object.freeze({
 		527: 4,
 		528: 3,
 		529: 4,
-		536: 3,
-		539: 4,
+		537: 3,
 		540: 4,
 		541: 4,
 		542: 4,
-		544: 3,
-		545: 5,
-		546: 4,
+		543: 4,
+		545: 3,
+		546: 5,
 		547: 4,
-		548: 3,
-		550: 4,
+		548: 4,
+		549: 3,
 		551: 4,
 		552: 4,
-		553: 3,
-		557: 3,
+		553: 4,
+		554: 3,
 		558: 3,
-		559: 4,
-		560: 6,
-		561: 4,
-		562: 3,
-		563: 4,
+		559: 3,
+		560: 4,
+		561: 6,
+		562: 4,
+		563: 3,
 		564: 4,
-		565: 3,
-		566: 4,
-		568: 3,
-		571: 8,
-		572: 6,
-		573: 4,
-		575: 11,
-		576: 10,
-		577: 4,
+		565: 4,
+		566: 3,
+		567: 4,
+		569: 3,
+		572: 8,
+		573: 6,
+		574: 4,
+		576: 11,
+		577: 10,
 		578: 4,
-		579: 5,
-		580: 3,
+		579: 4,
+		580: 5,
 		581: 3,
 		582: 3,
-		633: 3,
-		634: 3
+		583: 3,
+		637: 3,
+		638: 3
 	}),
 	places: Object.freeze({
 		138: [[2, false, '_suffix']],
@@ -10638,83 +10642,83 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, false, '_key'],
 			[3, false, '_value']
 		],
-		536: [[2, false, '_pattern']],
-		539: [
-			[2, false, '_parameter'],
-			[3, false, '_value']
-		],
+		537: [[2, false, '_pattern']],
 		540: [
-			[2, false, '_mode'],
+			[2, false, '_parameter'],
 			[3, false, '_value']
 		],
 		541: [
-			[2, false, '_parameter'],
+			[2, false, '_mode'],
 			[3, false, '_value']
 		],
 		542: [
 			[2, false, '_parameter'],
 			[3, false, '_value']
 		],
-		544: [[2, true, '_elements']],
-		545: [
+		543: [
+			[2, false, '_parameter'],
+			[3, false, '_value']
+		],
+		545: [[2, true, '_elements']],
+		546: [
 			[2, false, '_target'],
 			[3, true, '_clauses'],
 			[4, false, '_body']
 		],
-		546: [
+		547: [
 			[2, false, '_type'],
 			[3, false, '_name']
 		],
-		547: [
+		548: [
 			[2, false, '_name'],
 			[3, false, '_path']
 		],
-		548: [[2, false, '_path']],
-		550: [
+		549: [[2, false, '_path']],
+		551: [
 			[2, false, '_expression'],
 			[3, false, '_direction']
-		],
-		551: [
-			[2, false, '_value'],
-			[3, false, '_body']
 		],
 		552: [
 			[2, false, '_value'],
 			[3, false, '_body']
 		],
-		553: [[2, 0, '_nullable']],
-		557: [[2, false, '_content']],
-		558: [[2, true, '_elements']],
-		559: [
+		553: [
+			[2, false, '_value'],
+			[3, false, '_body']
+		],
+		554: [[2, 0, '_nullable']],
+		558: [[2, false, '_content']],
+		559: [[2, true, '_elements']],
+		560: [
 			[2, false, '_interpolation_verbatim_start'],
 			[3, true, '_elements']
 		],
-		560: [
+		561: [
 			[2, false, '_interpolation_raw_start'],
 			[3, false, '_interpolation_start_quote'],
 			[4, true, '_elements'],
 			[5, false, '_interpolation_end_quote']
 		],
-		561: [
+		562: [
 			[2, false, '_argument'],
 			[3, false, '_operator']
 		],
-		562: [[2, false, '_expression']],
-		563: [
-			[2, false, '_operator'],
-			[3, false, '_argument']
-		],
+		563: [[2, false, '_expression']],
 		564: [
 			[2, false, '_operator'],
 			[3, false, '_argument']
 		],
-		565: [[2, false, '_argument']],
-		566: [
+		565: [
+			[2, false, '_operator'],
+			[3, false, '_argument']
+		],
+		566: [[2, false, '_argument']],
+		567: [
 			[2, true, '_attributes'],
 			[3, false, '_trailing_comma']
 		],
-		568: [[2, false, '_expression']],
-		571: [
+		569: [[2, false, '_expression']],
+		572: [
 			[2, true, '_attributes'],
 			[3, false, '_modifiers'],
 			[4, false, '_name'],
@@ -10722,17 +10726,17 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_body'],
 			[7, false, '_terminator']
 		],
-		572: [
+		573: [
 			[2, true, '_attributes'],
 			[3, false, '_modifiers'],
 			[4, false, '_name'],
 			[5, false, '_base_list']
 		],
-		573: [
+		574: [
 			[2, false, '_body'],
 			[3, false, '_terminator']
 		],
-		575: [
+		576: [
 			[3, true, '_attributes'],
 			[4, false, '_modifiers'],
 			[2, 0, '_class'],
@@ -10743,7 +10747,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[9, true, '_bounds'],
 			[10, false, '_members']
 		],
-		576: [
+		577: [
 			[2, true, '_attributes'],
 			[3, false, '_modifiers'],
 			[4, false, '_name'],
@@ -10753,24 +10757,24 @@ export const builtViews: BuiltViews = Object.freeze({
 			[8, true, '_bounds'],
 			[9, false, '_members']
 		],
-		577: [
+		578: [
 			[2, false, '_object'],
 			[3, false, '_member_binding_expression']
 		],
-		578: [
+		579: [
 			[2, false, '_object'],
 			[3, false, '_element_binding_expression']
 		],
-		579: [
+		580: [
 			[2, false, '_pattern'],
 			[3, false, '_when_clause'],
 			[4, true, '_statements']
 		],
-		580: [[2, true, '_statements']],
-		581: [[2, false, '_label']],
-		582: [[2, false, '_expression']],
-		633: [[2, false, '_arguments']],
-		634: [[2, false, '_content']]
+		581: [[2, true, '_statements']],
+		582: [[2, false, '_label']],
+		583: [[2, false, '_expression']],
+		637: [[2, false, '_arguments']],
+		638: [[2, false, '_content']]
 	} as const),
 	leaves: Object.freeze({
 		1: leafIdentifier,

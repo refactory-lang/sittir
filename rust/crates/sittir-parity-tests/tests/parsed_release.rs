@@ -17,7 +17,7 @@ use sittir_parity_tests::fixture_sources;
 /// Grows the `TextRef` chunk native writers append to to its largest size,
 /// as sources that write that many `TextRef`s do, and frees what it wrote.
 fn grow_text_refs<G: EngineGrammar>(engine: &mut Engine<G>) {
-    let mut built = engine.written().built_mut();
+    let built = engine.built_mut();
     let written: Vec<Address> = (0..CHUNK_WORDS).map(|_| built.built_text_ref(sittir_core::types::KindId(1), "grown").expect("a TextRef")).collect();
     for at in written {
         built.release(Held::Text(at), false).expect("freed");
@@ -31,12 +31,12 @@ fn every_parse_is_released_whole<G: EngineGrammar + Copy, N: HydrateNode>(name: 
     grow_text_refs(&mut engine);
     let mut kept = Vec::new();
     for source in &sources {
-        let before = engine.written().built().allocated_bytes();
+        let before = engine.built().allocated_bytes();
         let parse = engine.parse_records::<N>(source).unwrap_or_else(|refusal| panic!("{name} {source:?}: {refusal}"));
         let Some(root) = parse.root else { continue };
-        sittir_parity_tests::release_parsed(&engine, &parse);
-        engine.written().release(Held::Record(root), true).unwrap_or_else(|refusal| panic!("{name} {source:?}: releasing its root again: {refusal}"));
-        let after = engine.written().built().allocated_bytes();
+        sittir_parity_tests::release_parsed(&mut engine, &parse);
+        engine.built_mut().release(Held::Record(root), true).unwrap_or_else(|refusal| panic!("{name} {source:?}: releasing its root again: {refusal}"));
+        let after = engine.built().allocated_bytes();
         if after != before {
             kept.push(format!("{source:?}: {before} bytes before the parse, {after} after its root's release"));
         }

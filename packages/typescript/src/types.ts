@@ -11450,12 +11450,12 @@ export interface ImportTypeAttributes {
 
 export interface ImportType {
 	readonly $type: TSKindId.ImportType;
-	readonly _source: String;
+	readonly _module: String;
 	readonly _attributes?: ImportTypeAttributes;
 	readonly _qualifier?: Identifier | QualifiedIdentifier;
 	readonly _type_arguments?: TypeArguments;
 	readonly __slotNames__?: {
-		readonly _source: 'source';
+		readonly _module: 'module';
 		readonly _attributes: 'attributes';
 		readonly _qualifier: 'qualifier';
 		readonly _type_arguments: 'typeArguments';
@@ -11467,7 +11467,7 @@ export interface ImportType {
 		readonly type_arguments: TypeArguments;
 	};
 	readonly __looseHints__?: {
-		readonly source: BareArray<StringDouble, 'elements'>;
+		readonly module: BareArray<StringDouble, 'elements'>;
 		readonly attributes?: NonEmptyArray<{
 			readonly $type: TSKindId.Pair;
 			readonly __slotHints__?: Pair['__slotHints__'];
@@ -11509,7 +11509,7 @@ export interface ImportType {
 			| Types;
 	};
 	readonly __bareNodes__?: {
-		readonly source: _N2;
+		readonly module: _N2;
 		readonly qualifier: never;
 		readonly type_arguments: _N27;
 	};
@@ -11520,23 +11520,23 @@ export interface ImportType {
 		readonly typeArguments: _W4;
 	};
 	readonly __slotHints__?: {
-		readonly source: SlotHint<T.String>;
+		readonly module: SlotHint<T.String>;
 		readonly attributes: SlotHint<T.ImportTypeAttributes, true>;
 		readonly qualifier: SlotHint<T.Identifier | T.QualifiedIdentifier, true>;
 		readonly typeArguments: SlotHint<NonNullable<T.ImportType.Config>['typeArguments'], true>;
 		readonly $placed: {
-			readonly source: PlacedHint<T.ImportType.LooseConfig['source'], never, never>;
+			readonly module: PlacedHint<T.ImportType.LooseConfig['module'], never, never>;
 			readonly attributes: PlacedHint<T.ImportType.LooseConfig['attributes'], never, never>;
 			readonly typeArguments: PlacedHint<T.ImportType.LooseConfig['typeArguments'], _N25, _N25>;
 		};
 		readonly $listSlots: {
-			readonly source: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
+			readonly module: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
 			readonly attributes: ListSlotHint<ArrayArgs<T.ImportAttributeElements.BuildArgs> | [readonly []]>;
 			readonly typeArguments: ListSlotHint<T.TypeArguments.BuildArgs, true>;
 		};
 	};
 	readonly __draftSlots__?: DraftSlots<ImportType>;
-	readonly source: () => String;
+	readonly module: () => String;
 	readonly attributes: () => ImportTypeAttributes | undefined;
 	readonly qualifier: () => Identifier | QualifiedIdentifier | undefined;
 	readonly typeArguments: () => readonly Type[];
@@ -32895,7 +32895,7 @@ export namespace ImportType {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ImportType['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.ImportType> | DirectValue<LooseConfig['source']>;
+	export type Loose = LooseFor<TSKindId.ImportType> | DirectValue<LooseConfig['module']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ImportType>;
 	export type BuildArgs = [config: ConfigOf<T.ImportType>];
 	export type LooseArgs = [config: T.ImportType.Loose];

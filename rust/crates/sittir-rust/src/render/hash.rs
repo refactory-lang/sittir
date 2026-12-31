@@ -3,8 +3,8 @@
 //
 // The SHA-256 digest of this render module's generated sources at codegen
 // time. The grammar-owned `sittir-rust` native module exports it as
-// `SittirEngine.renderModuleHash`; the backend shim
+// `renderModuleHash`; the backend shim
 // (packages/rust/src/backend.ts) compares it against the TS-side copy to
 // detect a native binary built from older generated code.
 
-pub const RENDER_MODULE_HASH: &str = "d8cb0dbf049392b54239402c3fb9707dae768ca13a166fa9f35d75348aa365ed";
+pub const RENDER_MODULE_HASH: &str = "528b8a5e4fd918bb941ffc15bccd97e643e8a5fdd91e8974bc42ca300a59d009";

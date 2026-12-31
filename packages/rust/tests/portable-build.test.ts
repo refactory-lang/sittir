@@ -123,7 +123,7 @@ describe('the portable build through the strict table', () => {
 	it("builds a restricted level's `super` without `in`, and any other path through the path form", () => {
 		const restricted = { ...fn, $path: 'declaration.function.public.restricted' };
 		expect(render(runtime.build({ ...restricted, path: 'super' }))).toBe('pub(super) fn f() {}');
-		expect(render(runtime.build({ ...restricted, path: { $path: 'identifier', $value: 'super' } }))).toBe('pub(super) fn f() {}');
+		expect(render(runtime.build({ ...restricted, path: { $path: 'identifier.simple', $value: 'super' } }))).toBe('pub(super) fn f() {}');
 		expect(render(runtime.build({ ...restricted, path: 'a' }))).toBe('pub(in a) fn f() {}');
 		expect(render(runtime.build({ ...restricted, path: { $path: 'identifier.qualified', qualifier: 'super', name: 'a' } }))).toBe('pub(in super::a) fn f() {}');
 	});
@@ -181,6 +181,10 @@ describe('the portable build through the strict table', () => {
 		expect(render(runtime.build({ $path: 'expression.call.member', callee: field, arguments: [] }))).toBe('a.b()');
 		const variant = { $path: 'declaration.member.enum_member.tuple', name: 'B', fields: [{ $path: 'declaration.member.field', type: 'T' }] };
 		expect(render(runtime.build({ $path: 'declaration.type.enum', name: 'O', members: [variant] }))).toBe('enum O {\n    B(T),\n}');
+	});
+
+	it('builds a token group that names no brackets in parentheses, although a macro call that stands as a statement is read with braces alone', () => {
+		expect(render(runtime.build({ $path: 'macro.group', tokens: ['a'] }))).toBe('(a)');
 	});
 
 	it('builds a macro call that ends in a semicolon by itself as its statement, and a file and a function take that node', () => {

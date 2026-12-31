@@ -16,6 +16,7 @@ pub mod classify;
 pub mod codec;
 pub mod delimiters;
 pub mod engine;
+pub mod engine_hold;
 pub mod error_read;
 pub mod file_io;
 pub mod heap;
