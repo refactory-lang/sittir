@@ -25,15 +25,17 @@ def addon(tree, grammar):
     [found] = (tree / f'packages/{grammar}/native').glob(f'sittir-{grammar}.*.node')
     return found
 
-def swapped(names, run):
-    dist = feature / 'packages/common/dist'
-    kept = {name: (dist / name).read_text() for name in names}
-    for name in names:
-        old = (base / 'packages/common/dist' / name).read_text()
-        (dist / name).write_text(old + ('\nexport { objectQuery };\n' if name == 'utils.js' and 'export function objectQuery' not in old and 'export { objectQuery }' not in old else ''))
+# Every built package of the two trees trades places, the two that run from their sources whole, so each folder runs the other's JavaScript.
+def traded(run):
+    whole = [Path('packages/model'), Path('packages/types')]
+    dists = whole + [path.relative_to(base) for path in sorted((base / 'packages').glob('*/dist')) if path.parent.relative_to(base) not in whole and (feature / path.relative_to(base)).is_dir()]
+    def trade():
+        for dist in dists:
+            a, b, held = feature / dist, base / dist, (base / dist).with_name(dist.name + '-held')
+            a.rename(held); b.rename(a); held.rename(b)
+    trade()
     try: return run()
-    finally:
-        for name, held in kept.items(): (dist / name).write_text(held)
+    finally: trade()
 
 def timed(js, native, grammar, **more):
     env = dict(os.environ, **more, NODE_ENV='production', NAPI_RS_NATIVE_LIBRARY_PATH=str(addon(native, grammar)))
@@ -41,18 +43,15 @@ def timed(js, native, grammar, **more):
     if done.returncode: return done.stderr[-1500:]
     return json.loads(done.stdout.strip().splitlines()[-1])['build']['alone']['median']
 
-def without(*names):
-    return lambda g: swapped(names, lambda: timed(feature, feature, g))
-
 variants = {
     '1 base': lambda g: timed(base, base, g),
     '2 feature': lambda g: timed(feature, feature, g),
-    '3 base query.js': without('query.js'),
-    '4 base engine.js, create-engine.js': without('engine.js', 'create-engine.js'),
-    '5 base built-arena.js': without('built-arena.js'),
-    '6 base utils.js': without('utils.js'),
-    '7 base, no query before': lambda g: timed(base, base, g, FRESH='1'),
-    '8 feature, no query before': lambda g: timed(feature, feature, g, FRESH='1'),
+    '3 base js in the feature folder': lambda g: traded(lambda: timed(feature, base, g)),
+    '4 feature js in the base folder': lambda g: traded(lambda: timed(base, feature, g)),
+    '5 base, no query before': lambda g: timed(base, base, g, FRESH='1'),
+    '6 feature, no query before': lambda g: timed(feature, feature, g, FRESH='1'),
+    '7 base js in the feature folder, no query before': lambda g: traded(lambda: timed(feature, base, g, FRESH='1')),
+    '8 feature js in the base folder, no query before': lambda g: traded(lambda: timed(base, feature, g, FRESH='1')),
 }
 times = {}
 for turn in range(TURNS):
