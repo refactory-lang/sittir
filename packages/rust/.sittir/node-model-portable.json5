@@ -5129,10 +5129,10 @@
       }
     },
     "crate": {
-      "vocab": "identifier",
+      "vocab": "identifier.simple",
       "read": [
         {
-          "vocab": "identifier",
+          "vocab": "identifier.simple",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -16185,10 +16185,10 @@
       "slots": []
     },
     "identifier": {
-      "vocab": "identifier",
+      "vocab": "identifier.simple",
       "read": [
         {
-          "vocab": "identifier",
+          "vocab": "identifier.simple",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -25336,10 +25336,10 @@
       "slots": []
     },
     "self_module": {
-      "vocab": "identifier",
+      "vocab": "identifier.simple",
       "read": [
         {
-          "vocab": "identifier",
+          "vocab": "identifier.simple",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -33712,10 +33712,10 @@
       }
     },
     "super": {
-      "vocab": "identifier",
+      "vocab": "identifier.simple",
       "read": [
         {
-          "vocab": "identifier",
+          "vocab": "identifier.simple",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -39868,14 +39868,14 @@
       {
         "depth": 1,
         "paths": 14,
-        "kinds": 7,
+        "kinds": 3,
         "refinements": 0
       },
       {
         "depth": 2,
-        "paths": 71,
-        "kinds": 104,
-        "refinements": 4
+        "paths": 72,
+        "kinds": 108,
+        "refinements": 0
       },
       {
         "depth": 3,

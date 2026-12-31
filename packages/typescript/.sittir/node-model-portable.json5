@@ -806,18 +806,6 @@
               "slot": "type"
             }
           ]
-        },
-        {
-          "name": "computed",
-          "route": "kind",
-          "kind": "computed_property_name",
-          "path": [
-            {
-              "owner": "abstract_method_signature_getter",
-              "slot": "name"
-            }
-          ],
-          "modifier": true
         }
       ]
     },
@@ -1004,18 +992,6 @@
             {
               "owner": "abstract_method_signature_plain",
               "slot": "generator"
-            }
-          ],
-          "modifier": true
-        },
-        {
-          "name": "computed",
-          "route": "kind",
-          "kind": "computed_property_name",
-          "path": [
-            {
-              "owner": "abstract_method_signature_plain",
-              "slot": "name"
             }
           ],
           "modifier": true
@@ -1286,18 +1262,6 @@
               "slot": "name"
             }
           ]
-        },
-        {
-          "name": "computed",
-          "route": "kind",
-          "kind": "computed_property_name",
-          "path": [
-            {
-              "owner": "abstract_method_signature_setter",
-              "slot": "name"
-            }
-          ],
-          "modifier": true
         },
         {
           "name": "parameter",
@@ -4048,7 +4012,7 @@
               "via": [],
               "plan": {
                 "op": "match",
-                "pattern": "^/\\*\\*",
+                "pattern": "^/\\*\\*[^/]",
                 "self": true
               }
             }
@@ -4078,6 +4042,29 @@
       "slots": []
     },
     "computed_property_name": {
+      "vocab": "identifier.computed",
+      "read": [
+        {
+          "vocab": "identifier.computed",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "expression",
+          "route": "slot",
+          "slot": "expression",
+          "path": [
+            {
+              "owner": "computed_property_name",
+              "slot": "expression"
+            }
+          ]
+        }
+      ],
       "container": {
         "slot": "expression",
         "kinds": [
@@ -4858,10 +4845,10 @@
       "slots": []
     },
     "default_keyword": {
-      "vocab": "identifier",
+      "vocab": "identifier.simple",
       "read": [
         {
-          "vocab": "identifier",
+          "vocab": "identifier.simple",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -7587,10 +7574,10 @@
       "slots": []
     },
     "identifier": {
-      "vocab": "identifier",
+      "vocab": "identifier.simple",
       "read": [
         {
-          "vocab": "identifier",
+          "vocab": "identifier.simple",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -8254,13 +8241,13 @@
       ],
       "slots": [
         {
-          "name": "source",
+          "name": "module",
           "route": "slot",
-          "slot": "source",
+          "slot": "module",
           "path": [
             {
               "owner": "import_type",
-              "slot": "source"
+              "slot": "module"
             }
           ]
         },
@@ -9801,18 +9788,6 @@
           ]
         },
         {
-          "name": "computed",
-          "route": "kind",
-          "kind": "computed_property_name",
-          "path": [
-            {
-              "owner": "method_definition_getter",
-              "slot": "name"
-            }
-          ],
-          "modifier": true
-        },
-        {
           "name": "statements",
           "route": "nested",
           "via": [
@@ -10302,18 +10277,6 @@
           "modifier": true
         },
         {
-          "name": "computed",
-          "route": "kind",
-          "kind": "computed_property_name",
-          "path": [
-            {
-              "owner": "method_definition_plain",
-              "slot": "name"
-            }
-          ],
-          "modifier": true
-        },
-        {
           "name": "parameters",
           "route": "nested",
           "via": [
@@ -10654,18 +10617,6 @@
           ]
         },
         {
-          "name": "computed",
-          "route": "kind",
-          "kind": "computed_property_name",
-          "path": [
-            {
-              "owner": "method_definition_setter",
-              "slot": "name"
-            }
-          ],
-          "modifier": true
-        },
-        {
           "name": "parameter",
           "route": "nested",
           "via": [
@@ -10915,18 +10866,6 @@
               "slot": "type"
             }
           ]
-        },
-        {
-          "name": "computed",
-          "route": "kind",
-          "kind": "computed_property_name",
-          "path": [
-            {
-              "owner": "method_signature_getter",
-              "slot": "name"
-            }
-          ],
-          "modifier": true
         }
       ]
     },
@@ -11392,18 +11331,6 @@
           "modifier": true
         },
         {
-          "name": "computed",
-          "route": "kind",
-          "kind": "computed_property_name",
-          "path": [
-            {
-              "owner": "method_signature_plain",
-              "slot": "name"
-            }
-          ],
-          "modifier": true
-        },
-        {
           "name": "parameters",
           "route": "nested",
           "via": [
@@ -11717,18 +11644,6 @@
               "slot": "name"
             }
           ]
-        },
-        {
-          "name": "computed",
-          "route": "kind",
-          "kind": "computed_property_name",
-          "path": [
-            {
-              "owner": "method_signature_setter",
-              "slot": "name"
-            }
-          ],
-          "modifier": true
         },
         {
           "name": "parameter",
@@ -12875,18 +12790,6 @@
               "slot": "value"
             }
           ]
-        },
-        {
-          "name": "computed",
-          "route": "kind",
-          "kind": "computed_property_name",
-          "path": [
-            {
-              "owner": "pair",
-              "slot": "key"
-            }
-          ],
-          "modifier": true
         }
       ]
     },
@@ -12923,18 +12826,6 @@
               "slot": "value"
             }
           ]
-        },
-        {
-          "name": "computed",
-          "route": "kind",
-          "kind": "computed_property_name",
-          "path": [
-            {
-              "owner": "pair_pattern",
-              "slot": "key"
-            }
-          ],
-          "modifier": true
         }
       ]
     },
@@ -12997,10 +12888,10 @@
       }
     },
     "private_property_identifier": {
-      "vocab": "identifier",
+      "vocab": "identifier.simple",
       "read": [
         {
-          "vocab": "identifier",
+          "vocab": "identifier.simple",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -13271,18 +13162,6 @@
               "slot": "type"
             }
           ]
-        },
-        {
-          "name": "computed",
-          "route": "kind",
-          "kind": "computed_property_name",
-          "path": [
-            {
-              "owner": "property_signature",
-              "slot": "name"
-            }
-          ],
-          "modifier": true
         }
       ]
     },
@@ -13683,18 +13562,6 @@
               "slot": "value"
             }
           ]
-        },
-        {
-          "name": "computed",
-          "route": "kind",
-          "kind": "computed_property_name",
-          "path": [
-            {
-              "owner": "public_field_definition_accessor",
-              "slot": "name"
-            }
-          ],
-          "modifier": true
         }
       ]
     },
@@ -13895,18 +13762,6 @@
               "slot": "type"
             }
           ]
-        },
-        {
-          "name": "computed",
-          "route": "kind",
-          "kind": "computed_property_name",
-          "path": [
-            {
-              "owner": "public_field_definition_accessor_definite",
-              "slot": "name"
-            }
-          ],
-          "modifier": true
         }
       ]
     },
@@ -14602,18 +14457,6 @@
             {
               "owner": "public_field_definition_plain",
               "slot": "ambient"
-            }
-          ],
-          "modifier": true
-        },
-        {
-          "name": "computed",
-          "route": "kind",
-          "kind": "computed_property_name",
-          "path": [
-            {
-              "owner": "public_field_definition_plain",
-              "slot": "name"
             }
           ],
           "modifier": true
@@ -17621,14 +17464,14 @@
       {
         "depth": 1,
         "paths": 12,
-        "kinds": 5,
+        "kinds": 2,
         "refinements": 0
       },
       {
         "depth": 2,
-        "paths": 72,
-        "kinds": 109,
-        "refinements": 3
+        "paths": 74,
+        "kinds": 113,
+        "refinements": 0
       },
       {
         "depth": 3,

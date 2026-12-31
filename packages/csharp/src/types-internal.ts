@@ -235,6 +235,37 @@ export type UnaryOperand =
 	| AwaitExpression
 	| PointerIndirectionExpression;
 
+export type CalledExpression =
+	| BaseKeyword
+	| ThisKeyword
+	| Identifier
+	| Literal
+	| InterpolatedStringExpression
+	| ParenthesizedExpression
+	| ParenthesizedLvalueExpression
+	| TupleExpression
+	| MemberAccessExpression
+	| ConditionalAccessExpression
+	| InvocationExpression
+	| ElementAccessExpression
+	| PostfixUnaryExpression
+	| ObjectCreationExpression
+	| ImplicitObjectCreationExpression
+	| AnonymousObjectCreationExpression
+	| ArrayCreationExpression
+	| ImplicitArrayCreationExpression
+	| StackallocExpression
+	| ImplicitStackallocExpression
+	| CollectionExpression
+	| AnonymousMethodExpression
+	| CheckedExpression
+	| DefaultExpression
+	| SizeofExpression
+	| TypeofExpression
+	| MakerefExpression
+	| ReftypeExpression
+	| RefvalueExpression;
+
 export type PatternType =
 	| ImplicitType
 	| ArrayType
@@ -326,6 +357,10 @@ export namespace UnaryOperand {
 	export type Kind = '_unary_operand';
 }
 
+export namespace CalledExpression {
+	export type Kind = '_called_expression';
+}
+
 export namespace PatternType {
 	export type Kind = '_pattern_type';
 }
@@ -334,6 +369,65 @@ export interface FoldFacts {
 	readonly nodes: BoundByKindId;
 	readonly scalars: LeafScalarMap;
 	readonly slots: {
+		readonly [TSKindId.GenericName]: {
+			readonly type: {
+				readonly texts: {};
+				readonly leaf: Identifier;
+			};
+			readonly typeArgumentList: {
+				readonly texts: {
+					readonly var: TSKindId.ImplicitType;
+					readonly bool: TSKindId.BoolKeyword;
+					readonly byte: TSKindId.ByteKeyword;
+					readonly char: TSKindId.CharKeyword;
+					readonly decimal: TSKindId.DecimalKeyword;
+					readonly double: TSKindId.DoubleKeyword;
+					readonly float: TSKindId.FloatKeyword;
+					readonly int: TSKindId.IntKeyword;
+					readonly long: TSKindId.LongKeyword;
+					readonly object: TSKindId.ObjectKeyword;
+					readonly sbyte: TSKindId.SbyteKeyword;
+					readonly short: TSKindId.ShortKeyword;
+					readonly string: TSKindId.StringKeyword;
+					readonly uint: TSKindId.UintKeyword;
+					readonly ulong: TSKindId.UlongKeyword;
+					readonly ushort: TSKindId.UshortKeyword;
+					readonly nint: TSKindId.NintKeyword;
+					readonly nuint: TSKindId.NuintKeyword;
+					readonly void: TSKindId.VoidKeyword;
+				};
+				readonly leaf: Identifier;
+				readonly through: {
+					readonly [TSKindId.TypeArgumentList]: 'types';
+				};
+			};
+		};
+		readonly [TSKindId.TypeArgumentList]: {
+			readonly types: {
+				readonly texts: {
+					readonly var: TSKindId.ImplicitType;
+					readonly bool: TSKindId.BoolKeyword;
+					readonly byte: TSKindId.ByteKeyword;
+					readonly char: TSKindId.CharKeyword;
+					readonly decimal: TSKindId.DecimalKeyword;
+					readonly double: TSKindId.DoubleKeyword;
+					readonly float: TSKindId.FloatKeyword;
+					readonly int: TSKindId.IntKeyword;
+					readonly long: TSKindId.LongKeyword;
+					readonly object: TSKindId.ObjectKeyword;
+					readonly sbyte: TSKindId.SbyteKeyword;
+					readonly short: TSKindId.ShortKeyword;
+					readonly string: TSKindId.StringKeyword;
+					readonly uint: TSKindId.UintKeyword;
+					readonly ulong: TSKindId.UlongKeyword;
+					readonly ushort: TSKindId.UshortKeyword;
+					readonly nint: TSKindId.NintKeyword;
+					readonly nuint: TSKindId.NuintKeyword;
+					readonly void: TSKindId.VoidKeyword;
+				};
+				readonly leaf: Identifier;
+			};
+		};
 		readonly [TSKindId.ListAttribute]: {
 			readonly target: {
 				readonly texts: {

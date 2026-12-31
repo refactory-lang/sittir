@@ -68,6 +68,7 @@ export interface GeneratedFiles {
 	factories: string;
 	factoriesRecords: string;
 	factoriesSetters: string;
+	factoriesCounts: string;
 	factoriesData: string;
 	factoriesDrafts: string;
 	factoriesDispatch: string;
@@ -334,6 +335,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			factories: emitted.factories,
 			factoriesRecords: emitted.factoriesRecords,
 			factoriesSetters: emitted.factoriesSetters,
+			factoriesCounts: emitted.factoriesCounts,
 			factoriesData: emitted.factoriesData,
 			factoriesDrafts: emitted.factoriesDrafts,
 			factoriesDispatch: emitted.factoriesDispatch,

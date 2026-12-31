@@ -3784,6 +3784,20 @@
 				"also": []
 			}
 		},
+		"identifier.simple": {
+			"ids": [
+				130,
+				1,
+				504,
+				129
+			],
+			"structurePaths": {
+				"under": [
+					"identifier.simple"
+				],
+				"also": []
+			}
+		},
 		"literal": {
 			"ids": [
 				148,
@@ -6092,7 +6106,7 @@
 	"entries": {
 		"1": [
 			{
-				"path": "identifier",
+				"path": "identifier.simple",
 				"within": [],
 				"test": []
 			}
@@ -6391,14 +6405,14 @@
 		],
 		"129": [
 			{
-				"path": "identifier",
+				"path": "identifier.simple",
 				"within": [],
 				"test": []
 			}
 		],
 		"130": [
 			{
-				"path": "identifier",
+				"path": "identifier.simple",
 				"within": [],
 				"test": []
 			}
@@ -29523,7 +29537,7 @@
 		],
 		"504": [
 			{
-				"path": "identifier",
+				"path": "identifier.simple",
 				"within": [],
 				"test": []
 			}

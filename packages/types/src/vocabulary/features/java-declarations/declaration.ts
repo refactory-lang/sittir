@@ -4,7 +4,7 @@ import type * as V from '../../index.ts';
 export namespace Declaration {
 	export namespace Parameter {
 		export interface Receiver<G extends GrammarMap, K extends Under<'declaration.parameter.receiver'> = 'declaration.parameter.receiver'> {
-			readonly qualifier?: Slot<G, K, 'qualifier', V.Identifier<G> | V.Identifier.Qualified<G>>;
+			readonly qualifier?: Slot<G, K, 'qualifier', V.Identifier.Simple<G> | V.Identifier.Qualified<G>>;
 		}
 		export interface Variadic<G extends GrammarMap, K extends Under<'declaration.parameter.variadic'> = 'declaration.parameter.variadic'> {
 			readonly split?: number;

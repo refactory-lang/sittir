@@ -39761,7 +39761,7 @@
                 "leading": [
                   {
                     "$type": 103,
-                    "_content": " a *"
+                    "_content": " a "
                   },
                   139
                 ],
@@ -39787,7 +39787,7 @@
                 "leading": [
                   {
                     "$type": 103,
-                    "_content": " b **"
+                    "_content": " b *"
                   },
                   139
                 ],
@@ -39813,7 +39813,7 @@
                 "leading": [
                   {
                     "$type": 103,
-                    "_content": " c ***"
+                    "_content": " c **"
                   },
                   139
                 ],
@@ -39839,7 +39839,7 @@
                 "leading": [
                   {
                     "$type": 103,
-                    "_content": " d\n\n***"
+                    "_content": " d\n\n**"
                   },
                   139
                 ]
@@ -39916,7 +39916,7 @@
               "leading": [
                 {
                   "$type": 103,
-                  "_content": " a *"
+                  "_content": " a "
                 },
                 139
               ],
@@ -39942,7 +39942,7 @@
               "leading": [
                 {
                   "$type": 103,
-                  "_content": " b **"
+                  "_content": " b *"
                 },
                 139
               ],
@@ -39968,7 +39968,7 @@
               "leading": [
                 {
                   "$type": 103,
-                  "_content": " c ***"
+                  "_content": " c **"
                 },
                 139
               ],
@@ -39994,7 +39994,7 @@
               "leading": [
                 {
                   "$type": 103,
-                  "_content": " d\n\n***"
+                  "_content": " d\n\n**"
                 },
                 139
               ]

@@ -69,7 +69,7 @@ export const twoHandlers: Own<'statement.try'> = { statements: [], handlers: [{ 
 
 export const privateField: Own<'declaration.member.field.private_name'> = { name: 'x', $modifiers: ['readonly'] };
 // @ts-expect-error a private name is never computed
-export const computedPrivate: Own<'declaration.member.field.private_name'> = { name: 'x', $modifiers: ['computed'] };
+export const computedPrivate: Own<'declaration.member.field.private_name'> = { name: { $path: 'identifier.computed', expression: 'x' } };
 // @ts-expect-error a private name is stated in the path, never as a flag of the member
 export const flaggedPrivate: Own<'declaration.member.field'> = { name: 'x', $modifiers: ['privateName'] };
 export const privateMethods: readonly Path[] = ['declaration.member.method.private_name', 'declaration.member.method.static.private_name'];

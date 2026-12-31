@@ -692,14 +692,14 @@
 ((boolean_literal) @literal.boolean.false (#eq? @literal.boolean.false "false") (#set! value false))
 
 ; ── identifier ─────────────────────────────────────────────────────────────────
-(identifier) @identifier
+(identifier) @identifier.simple
 (metavariable) @macro.identifier.metavariable
 (lifetime) @identifier.lifetime
 (label) @identifier.label
 (self) @identifier.self
-(super) @identifier
-(crate) @identifier
-(self_module) @identifier
+(super) @identifier.simple
+(crate) @identifier.simple
+(self_module) @identifier.simple
 
 ; a keyword modifier is a member of what it modifies (`async`, `const`, `unsafe`, `mutable`), never a kind;
 ; an access level is a step of its holder's path

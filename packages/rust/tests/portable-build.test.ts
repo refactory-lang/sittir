@@ -123,7 +123,7 @@ describe('the portable build through the strict table', () => {
 	it("builds a restricted level's `super` without `in`, and any other path through the path form", () => {
 		const restricted = { ...fn, $path: 'declaration.function.public.restricted' };
 		expect(render(runtime.build({ ...restricted, path: 'super' }))).toBe('pub(super) fn f() {}');
-		expect(render(runtime.build({ ...restricted, path: { $path: 'identifier', $value: 'super' } }))).toBe('pub(super) fn f() {}');
+		expect(render(runtime.build({ ...restricted, path: { $path: 'identifier.simple', $value: 'super' } }))).toBe('pub(super) fn f() {}');
 		expect(render(runtime.build({ ...restricted, path: 'a' }))).toBe('pub(in a) fn f() {}');
 		expect(render(runtime.build({ ...restricted, path: { $path: 'identifier.qualified', qualifier: 'super', name: 'a' } }))).toBe('pub(in super::a) fn f() {}');
 	});

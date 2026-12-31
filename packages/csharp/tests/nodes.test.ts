@@ -4085,12 +4085,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('comment_arm2', () => {
 		it('factory produces correct type', () => {
-			const node = ir.commentArm2('a*aa*');
+			const node = ir.commentArm2('test');
 			expect(node.$type).toBe(TSKindId.CommentArm2);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.commentArm2('a*aa*');
+			const node = ir.commentArm2('test');
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
