@@ -970,8 +970,9 @@ function recordEntries({ items, prefixes, routes }: Pick<DescendantBatch, 'items
 		const link = linkOf(prefixes[from]!);
 		const word = prefixes[from + 2]!;
 		const place = prefixes[from + 3]!;
+		if (isRead) return { kind: named.$type, address, node: undefined, hydrate: () => inTreeEngine(tree, () => arena.node(node, link, word, place)) };
 		const stored = recordIn(arena, node, named.$type, link, word, place);
-		return { kind: named.$type, address: isRead ? address : undefined, node: undefined, stored: isRead ? undefined : stored, hydrate: () => inTreeEngine(tree, stored.view) };
+		return { kind: named.$type, address: undefined, node: undefined, stored, hydrate: () => inTreeEngine(tree, stored.view) };
 	});
 }
 
