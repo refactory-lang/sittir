@@ -68,7 +68,7 @@ class CommentPlaces {
 					changed = true;
 				}
 		}
-		const widened = (refused: Kinds): Kinds => (refused.size === this.#forms.size ? refused.union(this.#extras) : refused);
+		const widened = (refused: Kinds): Kinds => (refused.size > 0 && refused.size === this.#forms.size ? refused.union(this.#extras) : refused);
 		return new Map([...solved].map(([name, { leading, trailing }]) => [name, { leading: widened(leading), trailing: widened(trailing) }]));
 	}
 

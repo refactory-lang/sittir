@@ -664,7 +664,7 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 		joinsNextKinds: [...kindsJoiningNext(view, new Set(kept.map((check) => check.symbol)), input.kindEntries)],
 		blocked,
 		commentKinds: samples.map(({ kind }) => kind),
-		commentTrials: commentTrialsOf(witnesses, tight),
+		commentTrials: samples.length === 0 ? [] : commentTrialsOf(witnesses, tight),
 		tight,
 		disagreeing
 	});

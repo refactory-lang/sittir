@@ -10,10 +10,10 @@ const optional = (rule: GrammarRule): GrammarRule => ({ type: 'CHOICE', members:
 
 const EXTRAS = ['line', 'block', 'directive'];
 
-function sidesOf(rules: Record<string, GrammarRule>, trials: readonly CommentTrialRecord[], tightAfter: Readonly<Record<string, string>> = {}) {
+function sidesOf(rules: Record<string, GrammarRule>, trials: readonly CommentTrialRecord[], tightAfter: Readonly<Record<string, string>> = {}, commentKinds: readonly string[] = ['line', 'block']) {
 	const grammar = { name: 'synth', rules, extras: EXTRAS.map(symbol), inline: [], supertypes: [] } as unknown as GrammarJson;
 	const tight = [...new Set(trials.map(({ seam }) => seam))].map((seam) => ({ seam, previous: 'a', next: 'b', witness: 'corpus' as const, reason: 'r', ...(tightAfter[seam] === undefined ? {} : { after: tightAfter[seam] }) }));
-	const sides = commentSidesOf(grammar, { commentKinds: ['line', 'block'], commentTrials: trials, tight });
+	const sides = commentSidesOf(grammar, { commentKinds, commentTrials: trials, tight });
 	return Object.fromEntries([...sides].filter(([, { leading, trailing }]) => leading.size + trailing.size > 0).map(([kind, { leading, trailing }]) => [kind, { leading: [...leading].sort(), trailing: [...trailing].sort() }]));
 }
 
@@ -22,6 +22,11 @@ const piece = { root: symbol('string'), string: seq(text('"'), symbol('piece'), 
 describe('commentSidesOf', () => {
 	it('refuses every comment on a side whose one place no comment is read in, forms the corpus has no sample of too', () => {
 		expect(sidesOf(piece, [{ seam: 'string:members.1', reads: [] }, { seam: 'string:members.2', reads: [] }])).toEqual({ piece: { leading: [...EXTRAS].sort(), trailing: [...EXTRAS].sort() } });
+	});
+
+	it('refuses nothing where no comment form was tried', () => {
+		expect(sidesOf(piece, [], {}, [])).toEqual({});
+		expect(sidesOf(piece, [{ seam: 'string:members.1', reads: [] }], {}, [])).toEqual({});
 	});
 
 	it('refuses only the form that is not read there', () => {
