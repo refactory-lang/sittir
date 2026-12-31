@@ -1193,6 +1193,22 @@ The `bindings.scm` of a grammar by name, in its package directory.
 
 The grammars that ship a `bindings.scm`, in `allGrammars` order.
 
+### `packages/codegen/src/bindings/module.ts::hasPortableApi`
+
+Whether the package in a directory has a portable API: its `bindings.scm` claims the root (`facts.ts::claimsRoot`). Only that written source decides. Whether the generated `grammar.bindings.ts` is there says nothing, so a package whose layer isn't written yet is still one of them.
+
+### `packages/codegen/src/bindings/module.ts::portableAmong`
+
+The grammars of a list whose packages have a portable API (`hasPortableApi`), in the list's order.
+
+### `packages/codegen/src/bindings/module.ts::portableGrammars`
+
+The stable grammars with bindings that have a portable API. A tool that reads the portable output, or the vocabulary's use across languages, walks these; `bindingGrammars` also names regex, whose bindings only say what its digits are.
+
+### `packages/codegen/src/bindings/facts.ts::claimsRoot`
+
+Whether bindings claim the grammar's root, which is the path `file`. Bindings that don't only say what some kinds mean: they are stamped on the model (`stamp-claims.ts::stampClaims`), and nothing is renamed and no portable API is made.
+
 ### `packages/codegen/src/bindings/names.ts::module`
 
 The naming rules the bindings share: `snake` and `camel` between a grammar's field and slot spellings and member names, and `tsname` for a vocabulary path segment as a type name.
@@ -1864,9 +1880,13 @@ The entry stored at `file`, or nothing when there is none or its bytes are not a
 ### `packages/codegen/src/bindings/pinned-memo.ts::pinnedMemo`
 
 The store under `dir` for code whose digest is `reader`. A read's entry is `<dir>/<mode>/<sha256 of input>.json`. It answers when its `reader` is this digest and it holds a value; otherwise `run` answers and its value replaces the entry (`writeFileAtomic`), so each mode and input has one entry, the latest code's answer. A rejected `run` stores nothing, so a failure is never memoized. Two checkouts whose reader code differs replace each other's entry for the same input, each paying one child start.
+### `packages/codegen/src/bindings/stamp-claims.ts::stampClaims`
+
+The start of vocabulary-driven coercion: a kind's path decides which JavaScript value its default builder takes. Puts on each kind of the model the paths its bindings claim (`SurfacedNode::claims`), so the emitters of the direct API know what a kind means without reading the bindings or guessing from its name, its text or its pattern. A kind that claims nothing takes what the supertypes that hold it claim: go's two octal forms are claimed through `int_literal_octal`. The kind that several kinds are folded into takes what they claim, as rust's `qualified_identifier` does. The slots of a kind that takes a number are marked with it (`AssembledNonterminal::spellsNumber`). A model takes the claims of one run: what the emitters work out from it is kept per model, so a second stamp throws, and a run with other bindings gets a model of its own (`compile.ts::withOwnModel`).
+
 ### `packages/codegen/src/bindings/module.ts::assertPackageBindingsFresh`
 
-`assertBindingsFresh` for a grammar package: the hash its generated layer exports (`loadBindingsHash`) against its `bindings.scm` (`facts.ts::bindingsPathIn`). `generate.ts::compileForGeneration` runs it before it evaluates the package's top layer (`dsl/evaluate-package.ts::readsGrammarBindings`); `compileGrammar` and `evaluatePackage` do not, so the tools that read a package while its grammar bindings are stale still evaluate it.
+`assertBindingsFresh` for a grammar package: the hash its generated layer exports (`loadBindingsHash`) against its `bindings.scm` (`facts.ts::bindingsPathIn`). `generate.ts::compileForGeneration` runs it before it evaluates the package's top layer (`dsl/evaluate-package.ts::readsGrammarBindings`); `compileGrammar` and `evaluatePackage` do not, so the tools that read a package while its grammar bindings are stale still evaluate it. Whether there has to be a layer is decided by `bindings.scm` alone (`hasPortableApi`): where it claims the root, a missing layer is refused as a stale one is; where it doesn't, the package has no layer, and one left over is refused.
 
 ### `packages/codegen/src/bindings/lead-facts.ts::headSite`
 

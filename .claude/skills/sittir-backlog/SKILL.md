@@ -43,7 +43,10 @@ are its sub-issues, so GitHub shows how many are done.
 - **New work** goes into the epic it fits. A new epic is for a theme that none of them has, and the
   user decides on it.
 - **It closes** when its spec has nothing left to build. The spec stays: it says how sittir works.
-- **Small work that fits no theme** needs no epic and stands alone.
+- **Every issue has an epic** (the user, 2026-12-31). An enhancement goes into the epic of its theme.
+  A bug that belongs to no theme goes into the bug epic of its area: parsing, printing, comments,
+  builders, portable reads and queries, speed and memory, the generator, or tools and CI
+  (`overview` lists them as "Bugs: …"). A bug epic has no spec and stays open.
 - **A pull request** can't be a sub-issue. It belongs to the epic whose spec or plan its `--spec`
   names, and it closes a piece with `Closes #N`.
 

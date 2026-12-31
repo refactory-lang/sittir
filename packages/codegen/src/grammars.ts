@@ -152,9 +152,10 @@ export function parserNameOf(pkg: Pick<GrammarPackage, 'dir' | 'name'>): string 
 }
 
 export function topLayerPath(pkg: Pick<GrammarPackage, 'dir'>): string {
-	const generated = join(pkg.dir, BINDINGS_MODULE);
-	return existsSync(generated) ? generated : join(pkg.dir, GRAMMAR_ENTRY);
+	return join(pkg.dir, hasGrammarBindings(pkg) ? BINDINGS_MODULE : GRAMMAR_ENTRY);
 }
+
+export const hasGrammarBindings = (pkg: Pick<GrammarPackage, 'dir'>): boolean => existsSync(join(pkg.dir, BINDINGS_MODULE));
 
 export function layerPath(pkg: Pick<GrammarPackage, 'dir'>, layer: GrammarLayer): string {
 	return layer === 'top' ? topLayerPath(pkg) : join(pkg.dir, GRAMMAR_ENTRY);
