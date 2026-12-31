@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sittir · Wasm runtime comparison</title>
+<style>
+  body { max-width: 55rem; margin: 2rem auto; padding: 0 1rem; font: 1rem/1.5 system-ui; color: #1f3434 }
+  h1 { margin-bottom: .5rem }
+  section { padding: 1rem; background: #f1f6f5; border-radius: .6rem; overflow: auto }
+  input { width: 100%; accent-color: #006852 }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
+  th, td { text-align: right; padding: .5rem; border-bottom: 1px solid #d4dfdc }
+  th:first-child { text-align: left }
+  button { font: inherit; color: white; background: #006852; padding: .4rem 1rem; border: none; border-radius: .25rem }
+  pre { max-height: 26rem; overflow: auto; padding: 1rem; background: #f6f7f8 }
+  [data-status=failed] { color: #9c2417 }
+</style>
+<h1>TypeScript → Python</h1>
+<section>
+  <strong>Estimated transfer per visit</strong>
+  <p>Every visit starts with TypeScript. How many then load Python?</p>
+  <label for="rate">Hypothetical share · <output id="share" for="rate">25%</output></label>
+  <input id="rate" type="range" min="0" max="100" value="25">
+  <table>
+    <thead><tr><th>Layout</th><th>TypeScript</th><th>Both</th><th>Mean vs static</th></tr></thead>
+    <tbody id="estimates"></tbody>
+  </table>
+  <small>Gzip bytes from this build. One download per Wasm file, excluding JavaScript and headers.</small>
+</section>
+<h2 id="status">Checking native fixtures…</h2>
+<button hidden id="save">Save JSON</button>
+<pre id="report">Running…</pre>
+<script type="module" src="./compare.mjs"></script>
+</html>
