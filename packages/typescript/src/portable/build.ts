@@ -182987,60 +182987,66 @@ const structureKinds = [
 	475, 478, 480, 482, 483, 484, 485, 486, 487, 488, 489, 491, 492, 493, 494, 495, 496, 497, 498, 501, 502, 503, 504,
 	505, 506, 507, 508, 514, 552
 ];
-const commentNodes = joiningRuns(['comment.line.doc', 'comment.line.doc.inner'], (comment: any) => {
-	if (comment.$path === undefined) return [comment];
-	switch (comment.$path) {
-		case 'comment.line':
-			return [comment_line(comment)];
-		case 'comment.block':
-			return firstWritten(
-				() => [comment_block(comment)],
-				() =>
-					blockLines(comment.$value).map((line: string) => {
-						return comment_line({ $path: 'comment.line', $value: spacedLine(line) });
-					})
-			);
-		case 'comment.line.doc':
-			return firstWritten(
-				() => [comment_block_doc({ $path: 'comment.block.doc', $value: docBlock(comment.$value) })],
-				() =>
-					commentLines(comment.$value).map((line: string) => {
-						return comment_line({ $path: 'comment.line', $value: spacedLine(line) });
-					})
-			);
-		case 'comment.block.doc':
-			return firstWritten(
-				() => [comment_block_doc(comment)],
-				() =>
-					blockLines(comment.$value).map((line: string) => {
-						return comment_line({ $path: 'comment.line', $value: spacedLine(line) });
-					})
-			);
-		case 'comment.line.doc.inner':
-			return firstWritten(
-				() => [comment_block_doc({ $path: 'comment.block.doc', $value: docBlock(comment.$value) })],
-				() =>
-					commentLines(comment.$value).map((line: string) => {
-						return comment_line({ $path: 'comment.line', $value: spacedLine(line) });
-					})
-			);
-		case 'comment.block.doc.inner':
-			return firstWritten(
-				() => [comment_block_doc({ $path: 'comment.block.doc', $value: comment.$value })],
-				() =>
-					blockLines(comment.$value).map((line: string) => {
-						return comment_line({ $path: 'comment.line', $value: spacedLine(line) });
-					})
-			);
-		case 'comment.html':
-			return firstWritten(
-				() => [comment_html(comment)],
-				() => [comment_line({ $path: 'comment.line', $value: spacedLine(unmarkedHtml(comment.$value)) })]
-			);
-		default:
-			return unbuilt('$trivia', comment);
+const commentNodes = joiningRuns(
+	['comment.line.doc', 'comment.line.doc.inner'],
+	(value: string) => {
+		return comment_block_doc({ $path: 'comment.block.doc', $value: docBlock(value) });
+	},
+	(comment: any) => {
+		if (comment.$path === undefined) return [comment];
+		switch (comment.$path) {
+			case 'comment.line':
+				return [comment_line(comment)];
+			case 'comment.block':
+				return firstWritten(
+					() => [comment_block(comment)],
+					() =>
+						blockLines(comment.$value).map((line: string) => {
+							return comment_line({ $path: 'comment.line', $value: spacedLine(line) });
+						})
+				);
+			case 'comment.line.doc':
+				return firstWritten(
+					() => [comment_block_doc({ $path: 'comment.block.doc', $value: docBlock(comment.$value) })],
+					() =>
+						commentLines(comment.$value).map((line: string) => {
+							return comment_line({ $path: 'comment.line', $value: spacedLine(line) });
+						})
+				);
+			case 'comment.block.doc':
+				return firstWritten(
+					() => [comment_block_doc(comment)],
+					() =>
+						blockLines(comment.$value).map((line: string) => {
+							return comment_line({ $path: 'comment.line', $value: spacedLine(line) });
+						})
+				);
+			case 'comment.line.doc.inner':
+				return firstWritten(
+					() => [comment_block_doc({ $path: 'comment.block.doc', $value: docBlock(comment.$value) })],
+					() =>
+						commentLines(comment.$value).map((line: string) => {
+							return comment_line({ $path: 'comment.line', $value: spacedLine(line) });
+						})
+				);
+			case 'comment.block.doc.inner':
+				return firstWritten(
+					() => [comment_block_doc({ $path: 'comment.block.doc', $value: comment.$value })],
+					() =>
+						blockLines(comment.$value).map((line: string) => {
+							return comment_line({ $path: 'comment.line', $value: spacedLine(line) });
+						})
+				);
+			case 'comment.html':
+				return firstWritten(
+					() => [comment_html(comment)],
+					() => [comment_line({ $path: 'comment.line', $value: spacedLine(unmarkedHtml(comment.$value)) })]
+				);
+			default:
+				return unbuilt('$trivia', comment);
+		}
 	}
-});
+);
 export const portableBuild = {
 	attribute: attribute,
 	clause: {

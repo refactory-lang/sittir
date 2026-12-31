@@ -2487,7 +2487,7 @@ Builds a structure through a seat that can wrap it in a node with its own termin
 
 ### `packages/common/src/portable/structures.ts::joiningRuns`
 
-Marks the comment builder of a language without line doc comments with the paths it lowers to a doc block, so `commentedBuild` joins each run of one such path on one side into one comment before building it. Such a language takes only the last block before a declaration as its documentation, so one block for each line would lose the others.
+Marks the comment builder of a language without line doc comments with the paths it lowers to a doc block, so `commentedBuild` joins each run of one such path on one side into one comment before building it. A line joins only where the block builder (`block`) takes its text: one it refuses is lowered alone and ends the run, as the lowerings spec counts the doc form as lacking for that comment only. Such a language takes only the last block before a declaration as its documentation, so one block for each line would lose the others.
 
 ### `packages/common/src/portable/structures.ts::commentedBuild`
 

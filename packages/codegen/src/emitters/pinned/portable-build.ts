@@ -2452,12 +2452,13 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			if (unnamed !== undefined) throw new Error(`portable build: the comment forms name ${unnamed}, which is no path of the vocabulary`);
 			const slashed = Object.values(table.commentTexts?.['comment.line'] ?? {}).some((text) => text.open?.endsWith('/') === true);
 			const joined: string[] = [];
+			const builtAt = (target: string, value: Expression) => call(id(uses(identifierOf(target))), obj([['$path', str(target)], ['$value', value]]));
 			const cases = Object.entries(COMMENT_FORMS).flatMap(([form, chain]) => {
 				const targets = chain.filter((path) => roots.includes(identifierOf(path)));
 				if (form.startsWith('comment.line.doc') && targets[0] === 'comment.block.doc') joined.push(form);
 				const nodesAs = (target: string): Expression => {
 					if (target === form) return t.array(call(id(uses(identifierOf(target))), comment));
-					const built = (value: Expression) => call(id(uses(identifierOf(target))), obj([['$path', str(target)], ['$value', value]]));
+					const built = (value: Expression) => builtAt(target, value);
 					const value = dot(comment, '$value');
 					if (target === 'comment.block.doc' && form.startsWith('comment.line')) return t.array(built(call(id(uses('docBlock')), value)));
 					if (target !== 'comment.line') return t.array(built(value));
@@ -2476,7 +2477,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			const built = [...new Set([...armsByKind].flatMap(([kind, arms]) => arms.flatMap(([path, arm]) => (path.startsWith('comment') ? [] : [kind, ...(arm.mounted === undefined ? [] : [arm.mounted.holder])]))))];
 			commentNodes.push(constant('structureKinds', t.array(...built.sort((a, b) => a - b).map((kind) => num(kind)))));
 			const nodesOf = arrow('comment', kinds.AnyKeyword as never, block(when(binary(dot(comment, '$path'), '===', id('undefined')), ret(t.array(comment))), choice));
-			commentNodes.push(constant('commentNodes', joined.length === 0 ? nodesOf : call(id(uses('joiningRuns')), t.array(...joined.map((form) => str(form))), nodesOf)));
+			const blockOf = () => arrow('value', stringType, block(ret(builtAt('comment.block.doc', call(id(uses('docBlock')), id('value'))))));
+			commentNodes.push(constant('commentNodes', joined.length === 0 ? nodesOf : call(id(uses('joiningRuns')), t.array(...joined.map((form) => str(form))), blockOf(), nodesOf)));
 		});
 	for (const [key, slots] of settled) deps.set(`${key}$Slots`, new Set([...slots].flatMap((slot) => [...(slotItems.get(key)?.get(slot) ?? []), ...[unheld.get(key)?.get(slot) ?? []].flat().map((group) => `${group}$Slots`)])));
 	const live = new Set(pathFunctions.length === 0 ? roots : [...roots, 'counted']);

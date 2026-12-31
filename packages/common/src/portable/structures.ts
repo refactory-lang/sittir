@@ -123,7 +123,7 @@ export function refuseUnheld(
 
 type Sides = Partial<Record<TriviaSideName, readonly unknown[]>>;
 type Built = { readonly $type: number };
-type CommentNodes = ((comment: unknown) => readonly unknown[]) & { readonly joined?: readonly string[] };
+type CommentNodes = ((comment: unknown) => readonly unknown[]) & { readonly joins?: (path: string, value: string) => boolean };
 
 const childrenOf = (node: Built): readonly Built[] => rowsOf(node).flatMap((row) => itemsAt(node, row).filter(hasKind));
 
@@ -222,16 +222,33 @@ const sidesGiven = (trivia: unknown): Sides => {
 	return trivia as Sides;
 };
 
-export const joiningRuns = (joined: readonly string[], nodes: (comment: any) => readonly unknown[]): CommentNodes => Object.assign(nodes, { joined });
+export const joiningRuns = (joined: readonly string[], block: (value: string) => unknown, nodes: (comment: any) => readonly unknown[]): CommentNodes =>
+	Object.assign(nodes, {
+		joins: (path: string, value: string): boolean => {
+			if (!joined.includes(path)) return false;
+			try {
+				block(value);
+				return true;
+			} catch {
+				return false;
+			}
+		}
+	});
 
-const runsOf = (entries: readonly unknown[], joined: readonly string[] | undefined): readonly unknown[] => {
-	if (joined === undefined) return entries;
+const runsOf = (entries: readonly unknown[], joins: CommentNodes['joins']): readonly unknown[] => {
+	if (joins === undefined) return entries;
 	const runs: unknown[] = [];
+	let run: { readonly $path: string; readonly $value: string } | undefined;
 	for (const entry of entries) {
 		const { $path, $value = '' } = entry as { readonly $path?: string; readonly $value?: string };
-		const last = runs.at(-1) as { readonly $path?: string; readonly $value?: string } | undefined;
-		if ($path !== undefined && joined.includes($path) && last?.$path === $path) runs[runs.length - 1] = { $path, $value: `${last.$value ?? ''}\n${$value}` };
-		else runs.push(entry);
+		const joining = $path !== undefined && joins($path, $value) ? { $path, $value } : undefined;
+		if (joining !== undefined && run?.$path === $path) {
+			run = { $path: joining.$path, $value: `${run!.$value}\n${$value}` };
+			runs[runs.length - 1] = run;
+		} else {
+			run = joining;
+			runs.push(entry);
+		}
 	}
 	return runs;
 };
@@ -240,7 +257,7 @@ export const commentedBuild = <N>(node: N, input: unknown, comment: CommentNodes
 	const given = typeof input === 'object' && input !== null ? (input as { readonly $trivia?: unknown }).$trivia : undefined;
 	if (given === undefined) return node;
 	const trivia = sidesGiven(given);
-	const nodesOf = (side: TriviaSideName): unknown[] => runsOf(trivia[side] ?? [], comment.joined).flatMap((entry) => written(comment, entry));
+	const nodesOf = (side: TriviaSideName): unknown[] => runsOf(trivia[side] ?? [], comment.joins).flatMap((entry) => written(comment, entry));
 	if (isLeafLiteral(node)) {
 		const leading = [...nodesOf('leading'), ...nodesOf('inner')];
 		const trailing = nodesOf('trailing');

@@ -463,6 +463,19 @@ describe("a doc comment's text stands between its marks", () => {
 		for (const part of ['/** a */', '// x', '/** b */']) expect(broken).toContain(part);
 	});
 
+	it.each(['typescript', 'java'])('lowers alone, in %s, the line of a run that no doc block takes', async (grammar) => {
+		const doc = (value: string) => ({ $path: 'comment.line.doc', $value: value });
+		expect(await written(grammar, doc(' a'), doc(' b'), doc(' see */x'), doc(' c'), doc(' d'))).toBe('/**\n * a\n * b\n */\n// see */x\n/**\n * c\n * d\n */');
+	});
+
+	it.fails.each([
+		['rust', { $path: 'comment.html', $value: '<!--! n' }, '// ! n'],
+		['rust', { $path: 'comment.line', $value: '! n' }, '// ! n'],
+		['typescript', { $path: 'comment.block', $value: '* n ' }, '/* * n */']
+	])('keeps a plain comment plain in %s, for %j', async (grammar, comment, text) => {
+		expect(await written(grammar, comment)).toContain(text);
+	});
+
 	it.each(['typescript', 'rust'])('takes a doc comment with no $value in %s as one with no text', async (grammar) => {
 		const engine = await engineOf(grammar);
 		const outcome = (comment: object): string => {
