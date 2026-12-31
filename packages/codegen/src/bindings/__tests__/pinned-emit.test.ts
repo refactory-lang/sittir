@@ -43,6 +43,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
+			vocabularyPaths: [],
 			holes: [],
 				decided: {},
 			narrowings: {}
@@ -74,6 +75,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
+			vocabularyPaths: [],
 			holes: [],
 			decided: {},
 			narrowings: {},
@@ -101,6 +103,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
+			vocabularyPaths: [],
 			holes: [],
 			decided: {},
 			narrowings: {},
@@ -137,6 +140,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
+			vocabularyPaths: [],
 			holes: [],
 				decided: {},
 			narrowings: {}
@@ -190,6 +194,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
+			vocabularyPaths: [],
 			holes: [],
 			decided: {},
 			narrowings: {}
@@ -214,6 +219,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
+			vocabularyPaths: [],
 			holes: [],
 				decided: {},
 			narrowings: {}
@@ -243,6 +249,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
+			vocabularyPaths: [],
 			holes: [],
 				decided: {},
 			narrowings: {}
@@ -281,6 +288,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
+			vocabularyPaths: [],
 			holes: [],
 				decided: {},
 			narrowings: {}
@@ -319,6 +327,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
+			vocabularyPaths: [],
 			holes: [],
 				decided: {},
 			narrowings: {}
@@ -348,6 +357,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
+			vocabularyPaths: [],
 			holes,
 			decided: {},
 			narrowings: {}
@@ -402,6 +412,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
+			vocabularyPaths: [],
 			holes: [],
 				decided: {},
 			narrowings: {}
@@ -461,6 +472,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
+			vocabularyPaths: [],
 			holes: [],
 			decided: {},
 			narrowings: {}
@@ -516,6 +528,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
+			vocabularyPaths: [],
 			holes: [],
 			decided: {},
 			narrowings: {}
@@ -561,6 +574,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
+			vocabularyPaths: [],
 			holes: [],
 			decided: {},
 			narrowings: {}
@@ -596,6 +610,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
+			vocabularyPaths: [],
 			holes: [],
 				decided: {},
 			narrowings: {}
@@ -622,6 +637,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
+			vocabularyPaths: [],
 			modifiers: {},
 			facts: {},
 			holes: [],
@@ -662,6 +678,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
+			vocabularyPaths: [],
 			modifiers: {},
 			facts: {},
 			holes: [],
@@ -718,6 +735,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
+			vocabularyPaths: [],
 			holes: [],
 			decided: {},
 			narrowings: {}
@@ -763,6 +781,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
+			vocabularyPaths: [],
 			holes: [],
 			decided: {},
 			narrowings: {}
@@ -813,6 +832,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
+			vocabularyPaths: [],
 			holes: [],
 			decided: {},
 			narrowings: {}
@@ -840,6 +860,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
+			vocabularyPaths: [],
 			holes: [],
 			decided: {},
 			narrowings
@@ -887,6 +908,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
+			vocabularyPaths: [],
 			holes: [],
 			decided: {},
 			narrowings: {}
@@ -918,6 +940,7 @@ describe('the pinned child emits a portable build module', () => {
 				textInputs: [],
 				textValues: [],
 				textKinds: [],
+				vocabularyPaths: [],
 				holes: [],
 				decided: {},
 			narrowings: {}
@@ -953,6 +976,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: ['literal.string.text'],
 			textValues,
 			textKinds: [],
+			vocabularyPaths: [],
 			holes: [],
 				decided: {},
 			narrowings: {}
@@ -984,6 +1008,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
+			vocabularyPaths: [],
 			holes: [],
 			narrowings: {},
 		decided: { 'declaration.function': { body: 'statement.block' } }
@@ -1018,6 +1043,7 @@ describe('the pinned child emits a portable build module', () => {
 		textInputs: [],
 		textValues: [],
 		textKinds: [],
+		vocabularyPaths: [],
 		holes: [],
 		narrowings: {},
 		decided: { 'declaration.function': { body: 'statement.block' } }
@@ -1072,6 +1098,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
+			vocabularyPaths: [],
 			holes: [],
 			narrowings: {},
 			decided: { 'declaration.function': { body: 'statement.block', doc: 'literal.string', typeParameters: 'declaration.type_parameter', parameters: 'declaration.parameter' } }
@@ -1129,6 +1156,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
+			vocabularyPaths: [],
 			holes: [],
 			decided: {},
 			narrowings: {}
@@ -1191,6 +1219,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
+			vocabularyPaths: [],
 			holes: [],
 			narrowings: {},
 			decided: { 'declaration.owner': Object.fromEntries(ownerSlots.map((slot) => [slot, 'expression.held'])) }
@@ -1287,6 +1316,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
+			vocabularyPaths: [],
 			holes: [],
 			decided: {},
 			narrowings: {}
@@ -1337,6 +1367,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
+			vocabularyPaths: [],
 			holes: [],
 			decided: {},
 			narrowings: {}
@@ -1382,6 +1413,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
+			vocabularyPaths: [],
 			holes: [],
 			decided: {},
 			narrowings: {}
@@ -1427,6 +1459,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
+			vocabularyPaths: [],
 			holes: [],
 			decided: {},
 			narrowings: {}
@@ -1469,6 +1502,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: [],
+			vocabularyPaths: [],
 			holes: [],
 			decided: {},
 			narrowings: {}
@@ -1509,6 +1543,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: [],
 			textKinds: ['type.primitive.boolean'],
+			vocabularyPaths: [],
 			holes: [],
 			decided: {},
 			narrowings: {}
@@ -1587,6 +1622,7 @@ describe('the pinned child emits a portable build module', () => {
 			textInputs: [],
 			textValues: ['identifier'],
 			textKinds: [],
+			vocabularyPaths: [],
 			holes: [],
 			decided: {},
 			narrowings: {}
@@ -1667,6 +1703,7 @@ describe('the generated build of an arm whose slot a merge mount fills', () => {
 		textInputs: [],
 		textValues: ['identifier'],
 		textKinds: [],
+		vocabularyPaths: [],
 		holes: [],
 		decided: {},
 		narrowings: {}
@@ -1746,6 +1783,7 @@ describe('the generated build of arms picked by the texts of a slot', () => {
 		textInputs: [],
 		textValues: ['identifier'],
 		textKinds: [],
+		vocabularyPaths: [],
 		holes: [],
 		decided: {},
 		narrowings: {}
@@ -1783,6 +1821,7 @@ describe('the generated build of a route to the items after a first one', () => 
 		textInputs: [],
 		textValues: ['identifier'],
 		textKinds: [],
+		vocabularyPaths: [],
 		holes: [],
 		decided: {},
 		narrowings: {}
@@ -1846,6 +1885,7 @@ describe('the generated build of a slot spelled from holes', () => {
 		textInputs: [],
 		textValues: ['identifier'],
 		textKinds: [],
+		vocabularyPaths: [],
 		holes: [],
 		decided: {},
 		narrowings: {}
@@ -1949,6 +1989,7 @@ describe('the generated build of a form built through the container that sets it
 		textInputs: [],
 		textValues: [],
 		textKinds: [],
+		vocabularyPaths: [],
 		holes: [],
 		decided: {},
 		narrowings: {}
