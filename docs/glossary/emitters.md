@@ -11711,6 +11711,44 @@ The text of `factories/data.ts`: the pass's data constructors (`DataConstructors
 
 The text of `factories/raw.ts`, the module every other module imports builders from. It re-exports `objects.ts` and replaces each exported builder function with one that runs the same builder of the backend of the engine in scope (`dispatched`, `recordBuilders`): the record builders in an engine that builds records, the object builders otherwise. The storage is chosen on each call, since an engine can be created after the module is imported. Each dispatching builder names its own object builder, never the object module as a value, and its call is marked pure, so a bundler keeps only the builders a program reaches. A builder that `records.ts` lacks is refused here, at generation: at run time it would build an object node inside an engine that builds records. A builder constant (a kind id) is re-exported as it is. Every builder it exports dispatches, so a validator that scopes them to an engine (`loadScopedBuilders`) builds in that engine's backend. The record module is typed by the object module's types: both are generated from the same signatures, and TypeScript cannot prove two copies of a generic overload set assignable to each other.
 
+After the exports it marks each builder that takes a fixed number of arguments (`counted`), with the count the objects module recorded for it as it was written (`Backend`'s `counts`). The exports themselves are unchanged by the marks.
+
+### `packages/codegen/src/emitters/factories.ts::builderArityOf`
+
+How many arguments the public builder of `node` takes, or `undefined` when it takes any number (items, leading options) or the kind is not a compound with a builder of its own. A builder that forwards to another takes the most any of its declared signatures takes, and an affixed text builder takes its input and the affix flag. The route emitter reads it to know whether a parent has an options place.
+
+### `packages/codegen/src/emitters/factories.ts::arityOfConstruction`
+
+`builderArityOf` from a surface and a forwarded construction the caller already holds. Resolving a forwarded construction walks every kind it forwards to, so the builder emitter, which has both in hand, does not resolve them a second time.
+
+### `packages/codegen/src/emitters/shared.ts::placesOf`
+
+How many arguments a parameter list takes, or `undefined` for any number. A rest parameter typed by a parameter tuple is not open: a refusal wraps fixed places that way (`optionalRefusing`), so it counts as the places of its tuple. A rest of any other type takes any number.
+
+### `packages/codegen/src/emitters/shared.ts::arityOf`
+
+The most arguments any of `signatures` takes, or `undefined` when one of them takes any number (`placesOf`).
+
+### `packages/codegen/src/emitters/shared.ts::BuilderStamp`
+
+What `factories/counts.ts` marks one builder with: the expression for the kind it is, and the number of arguments it takes.
+
+### `packages/codegen/src/emitters/from.ts::countingCoercer`
+
+`declaration` unchanged, its count recorded when its implementation takes a fixed number. A coercer is what the default engine hands out, and it passes a fixed number of arguments on to the builder, so it needs a mark of its own.
+
+### `packages/codegen/src/emitters/from.ts::countCoercer`
+
+Records one coercer's mark on the context. `factories/counts.ts` prints the marks, so `factories/coerce.ts` holds no statement and a bundle of one coercer keeps no other.
+
+### `packages/codegen/src/emitters/from.ts::FromEmitter::counted`
+
+The coercers' marks, recorded as they are emitted, for `factories/counts.ts`.
+
+### `packages/codegen/src/emitters/node-members.ts::oneValueSetters`
+
+The names of the `$with` setters among `setters` that take exactly one value, so that a second argument is refused: not a rest setter, and not a hoisted slot that holds many values or a list. A seated key's setter takes rest arguments to forward them, so it isn't among these; `BuiltViewTable` takes its count from the group setter it writes through.
+
 ### `packages/codegen/src/emitters/factories.ts::utilsImportLine`
 
 The builder modules' import from `@sittir/common/utils`; the record module adds the record stores to the names the others share, and `pruneUnusedImports` leaves each module the ones it uses.
@@ -11738,6 +11776,8 @@ The shared helpers a setter calls, imported into `setters.ts` and pruned where n
 ### `packages/codegen/src/emitters/record-construction.ts::BuiltViewTable::withNodeLines`
 
 `withNode`, through which every `$with` reaches the setters of a node's kind (`setterOf`): a `switch` over the kind ids that have setters. A kind no builder writes is refused.
+
+Beside it the module exports `setterTakes(kind, setter)`, a `switch` over the same kind ids that answers 1 for a setter of one value and `undefined` otherwise. A kind's own setters are read by `oneValueSetters`; a setter that writes through a group takes what the group's setter takes, so the count has one source. A group with no record builder fails generation. Only an engine under `verifyStructure: 'runtime'` asks it, so no setter contains a check.
 
 ### `packages/codegen/src/emitters/factories.ts::sharedNames`
 
@@ -12343,6 +12383,8 @@ The sides on which the grammar root meets its neighbours tight (its entry in `ti
 ### `packages/codegen/src/emitters/ir.ts::builderNamespaceOf`
 
 The namespace reference the IR module exposes for a node map, given how each member is referenced, and the group namespaces it holds. A group entry's type is named through the overlay (`groupTypeOf`); its value stays spelled in `builderNamespace`.
+
+A root that is a namespace of the module's own (a family with routes, or a group) is wrapped in `namedRoot` with its kind, since a refusal at a route names the kind first and the value's own mark, if it has one, may be another kind's: a choice copies the mark of the form it builds by default.
 
 ### `packages/codegen/src/emitters/ir.ts::BuilderNamespace`
 
@@ -13347,6 +13389,10 @@ How a list whose one item always spells its separator treats a `Delimiter.None`,
 ### `packages/codegen/src/emitters/factories.ts::FactoryEmitter::finalizeSetters`
 
 The text of `factories/setters.ts`: for each kind the function that makes a node's `$with` members, and the functions they build through. A setter reads its node's other values, runs the kind's data constructor over them with the new one, and ends in `setSlot`, `setSlots` or `setListOptions`, so its text names no storage. Call it after every node is dispatched.
+
+### `packages/codegen/src/emitters/factories.ts::FactoryEmitter::finalizeCounts`
+
+The text of `factories/counts.ts`: one `counted` statement for each raw builder and each coercer that takes a fixed number of arguments. It is the only module that marks them, and importing it is what marks them, so an ES module's single evaluation marks a language once. An engine imports it under `verifyStructure: 'runtime'` and no other module does, which keeps the builder modules free of statements that would hold every builder in a bundle.
 
 ### `packages/codegen/src/emitters/factories.ts::childBuilderImports`
 

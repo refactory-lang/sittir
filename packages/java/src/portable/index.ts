@@ -375,6 +375,7 @@ export interface PortableIds {
 		| TSKindId.This;
 	'identifier.qualified': TSKindId.ScopedIdentifier | TSKindId.ScopedTypeIdentifier;
 	'identifier.receiver': TSKindId.This;
+	'identifier.simple': TSKindId.Identifier;
 	'identifier.super': TSKindId.Super;
 	literal:
 		| TSKindId.BinaryIntegerLiteral
@@ -1046,6 +1047,7 @@ export interface PortableTexts {
 	identifier: 'super' | 'this';
 	'identifier.qualified': never;
 	'identifier.receiver': 'this';
+	'identifier.simple': never;
 	'identifier.super': 'super';
 	literal: never;
 	'literal.boolean': never;
@@ -1799,6 +1801,7 @@ export interface PortableStructurePaths {
 	identifier: 'identifier' | `identifier.${string}`;
 	'identifier.qualified': 'identifier.qualified' | `identifier.qualified.${string}`;
 	'identifier.receiver': 'identifier.receiver' | `identifier.receiver.${string}`;
+	'identifier.simple': 'identifier.simple' | `identifier.simple.${string}`;
 	'identifier.super': 'identifier.super' | `identifier.super.${string}`;
 	literal: 'literal' | `literal.${string}`;
 	'literal.boolean': 'literal.boolean' | `literal.boolean.${string}`;
@@ -2454,10 +2457,12 @@ export interface PortableKindsAt {
 		readonly $path: 'identifier';
 		readonly qualified: PortableKindsAt['identifier.qualified'];
 		readonly receiver: PortableKindsAt['identifier.receiver'];
+		readonly simple: PortableKindsAt['identifier.simple'];
 		readonly super: PortableKindsAt['identifier.super'];
 	};
 	'identifier.qualified': { readonly $path: 'identifier.qualified' };
 	'identifier.receiver': { readonly $path: 'identifier.receiver' };
+	'identifier.simple': { readonly $path: 'identifier.simple' };
 	'identifier.super': { readonly $path: 'identifier.super' };
 	literal: {
 		readonly $path: 'literal';
@@ -3882,6 +3887,7 @@ export interface PortableIsAt {
 	identifier: PortableGuard<PortableIds['identifier'], JavaNode, TSKindId, PortableTexts['identifier']> & {
 		readonly qualified: PortableIsAt['identifier.qualified'];
 		readonly receiver: PortableIsAt['identifier.receiver'];
+		readonly simple: PortableIsAt['identifier.simple'];
 		readonly super: PortableIsAt['identifier.super'];
 	};
 	'identifier.qualified': PortableGuard<
@@ -3895,6 +3901,12 @@ export interface PortableIsAt {
 		JavaNode,
 		TSKindId,
 		PortableTexts['identifier.receiver']
+	> & {};
+	'identifier.simple': PortableGuard<
+		PortableIds['identifier.simple'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['identifier.simple']
 	> & {};
 	'identifier.super': PortableGuard<
 		PortableIds['identifier.super'],

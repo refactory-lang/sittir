@@ -481,7 +481,7 @@
 (class_literal type: (_) @type)
 
 ; ── identifier ─────────────────────────────────────────────────────────────────
-(identifier) @identifier
+(identifier) @identifier.simple
 (scoped_identifier) @identifier.qualified
 (scoped_identifier scope: (_) @qualifier)
 (scoped_type_identifier) @identifier.qualified

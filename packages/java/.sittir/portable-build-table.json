@@ -50171,26 +50171,6 @@
 				}
 			]
 		},
-		"identifier": {
-			"root": true,
-			"arms": [
-				{
-					"kind": 1,
-					"builder": "identifier",
-					"slots": [],
-					"presets": [],
-					"modifiers": {},
-					"when": [
-						{
-							"absent": [],
-							"required": [
-								"$value"
-							]
-						}
-					]
-				}
-			]
-		},
 		"identifier.qualified": {
 			"root": false,
 			"arms": [
@@ -50582,6 +50562,26 @@
 					"modifiers": {},
 					"when": [],
 					"fixedText": "this"
+				}
+			]
+		},
+		"identifier.simple": {
+			"root": true,
+			"arms": [
+				{
+					"kind": 1,
+					"builder": "identifier",
+					"slots": [],
+					"presets": [],
+					"modifiers": {},
+					"when": [
+						{
+							"absent": [],
+							"required": [
+								"$value"
+							]
+						}
+					]
 				}
 			]
 		},
@@ -58003,6 +58003,9 @@
 		}
 	},
 	"values": {
+		"identifier": {
+			"text": "identifier.simple"
+		},
 		"literal": {
 			"integer": "literal.number.integer",
 			"float": "literal.number.float",

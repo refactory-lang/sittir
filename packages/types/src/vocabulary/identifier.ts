@@ -1,12 +1,10 @@
 import type { GrammarMap, Slot } from './map.ts';
-import type { SubKindOf, Under } from './utils.ts';
+import type { DefaultForm, SubKindOf, Under } from './utils.ts';
 import type * as V from './index.ts';
 import type * as gate from './utils.ts';
 import type * as features from './features/index.ts';
 export interface Identifier<G extends GrammarMap, K extends Under<'identifier'> = 'identifier'> {
-	// claimed by prt
 	readonly $path: K;
-	readonly $value: string;
 }
 
 export interface IdentifierSynonyms {
@@ -16,10 +14,14 @@ export interface IdentifierSynonyms {
 }
 
 export namespace Identifier {
-	export interface Qualified<G extends GrammarMap, K extends Under<'identifier.qualified'> = 'identifier.qualified'> extends SubKindOf<V.Identifier<G, K>, '$value'> {
+	export interface Simple<G extends GrammarMap, K extends Under<'identifier.simple'> = 'identifier.simple'> extends SubKindOf<V.Identifier<G, K>>, DefaultForm {
 		// claimed by prt
 		readonly $path: K;
-		readonly $value?: never;
+		readonly $value: string;
+	}
+	export interface Qualified<G extends GrammarMap, K extends Under<'identifier.qualified'> = 'identifier.qualified'> extends SubKindOf<V.Identifier<G, K>> {
+		// claimed by prt
+		readonly $path: K;
 		readonly name: Slot<G, K, 'name', V.Identifier.Any<G> | gate.In<G, features.AttributedTypes, V.Type.Element.Attributed<G>>>;
 		readonly qualifier?: Slot<
 			G,

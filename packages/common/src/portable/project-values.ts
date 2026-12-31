@@ -338,20 +338,42 @@ const takeUnitComments = (node: object, holder: Structured, isComment: (kind: nu
 	}
 };
 
-const takeConsumed = (node: { readonly $type: number }, holder: Structured, isComment: (kind: number) => boolean, read: ReadComment): void => {
+interface Beside {
+	readonly before?: Structured | undefined;
+	readonly after?: Structured | undefined;
+}
+
+const besideOf = (items: readonly unknown[], at: number, around: Beside): Beside => {
+	const previous = items[at - 1];
+	const next = items[at + 1];
+	return {
+		before: at === 0 ? around.before : hasKind(previous) ? shownUnder(previous).at(-1) : undefined,
+		after: at === items.length - 1 ? around.after : hasKind(next) ? shownUnder(next)[0] : undefined
+	};
+};
+
+const takeConsumed = (node: { readonly $type: number }, holder: Structured, isComment: (kind: number) => boolean, read: ReadComment, around: Beside = {}): void => {
 	if (!holdsOwner(node)) return;
 	takeUnitComments(node, holder, isComment, read);
 	for (const row of rowsOf(node)) {
-		for (const item of itemsAt(node, row)) {
+		const items = itemsAt(node, row);
+		for (const [at, item] of items.entries()) {
 			if (!hasKind(item) || shownAs.has(item) || whole.has(item)) continue;
+			const beside = items.length > 1 ? besideOf(items, at, around) : around;
 			const comments = unlent(item, ownCommentsOn(item, isComment));
 			if (comments !== undefined) {
 				const shown = shownUnder(item);
-				if (comments.leading !== undefined) attach(shown[0] ?? holder, 'leading', comments.leading.map(read), shown.length > 0);
+				if (comments.leading !== undefined) {
+					const [to, side, outside] = shown.length > 0 ? ([shown[0]!, 'leading', true] as const) : beside.before !== undefined ? ([beside.before, 'trailing', false] as const) : ([holder, 'leading', false] as const);
+					attach(to, side, comments.leading.map(read), outside);
+				}
 				if (comments.inner !== undefined) attach(holder, 'inner', comments.inner.map(read), false);
-				if (comments.trailing !== undefined) attach(shown.at(-1) ?? holder, 'trailing', comments.trailing.map(read), false);
+				if (comments.trailing !== undefined) {
+					const [to, side, outside] = shown.length > 0 ? ([shown.at(-1)!, 'trailing', false] as const) : beside.after !== undefined ? ([beside.after, 'leading', true] as const) : ([holder, 'trailing', false] as const);
+					attach(to, side, comments.trailing.map(read), outside);
+				}
 			}
-			takeConsumed(item, holder, isComment, read);
+			takeConsumed(item, holder, isComment, read, beside);
 		}
 	}
 };

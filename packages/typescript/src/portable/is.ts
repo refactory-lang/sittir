@@ -106,6 +106,7 @@ const kinds1 = (kind: number): any => {
 		case 283:
 		case 284:
 		case 285:
+		case 298:
 		case 301:
 		case 305:
 		case 306:
@@ -141,6 +142,7 @@ const kinds2 = (kind: number): any => {
 		case 246:
 		case 281:
 		case 282:
+		case 298:
 		case 318:
 		case 475:
 		case 482:
@@ -200,6 +202,7 @@ const kinds4 = (kind: number): any => {
 		case 285:
 		case 293:
 		case 296:
+		case 298:
 		case 318:
 		case 420:
 		case 436:
@@ -291,6 +294,7 @@ const kinds5 = (kind: number): any => {
 		case 284:
 		case 285:
 		case 291:
+		case 298:
 		case 301:
 		case 304:
 		case 305:
@@ -417,6 +421,7 @@ const kinds6 = (kind: number): any => {
 		case 283:
 		case 284:
 		case 285:
+		case 298:
 		case 318:
 		case 331:
 		case 334:
@@ -2229,8 +2234,10 @@ const tree = (path: any, namespace: any) => ({
 	}),
 	file: path('file', (kind: number) => kind === 192),
 	identifier: path('identifier', reads138, {
+		computed: path('identifier.computed', (kind: number) => kind === 298),
 		qualified: path('identifier.qualified', reads149),
 		receiver: path('identifier.receiver', (kind: number) => kind === 281),
+		simple: path('identifier.simple', (kind: number) => kind === 1 || kind === 7 || kind === 116),
 		super: path('identifier.super', (kind: number) => kind === 282)
 	}),
 	literal: path('literal', kinds19, {

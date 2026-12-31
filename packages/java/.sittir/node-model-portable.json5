@@ -5476,10 +5476,10 @@
       ]
     },
     "identifier": {
-      "vocab": "identifier",
+      "vocab": "identifier.simple",
       "read": [
         {
-          "vocab": "identifier",
+          "vocab": "identifier.simple",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -11937,14 +11937,14 @@
       {
         "depth": 1,
         "paths": 12,
-        "kinds": 4,
+        "kinds": 3,
         "refinements": 0
       },
       {
         "depth": 2,
-        "paths": 60,
-        "kinds": 62,
-        "refinements": 3
+        "paths": 61,
+        "kinds": 63,
+        "refinements": 0
       },
       {
         "depth": 3,

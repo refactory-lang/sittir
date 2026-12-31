@@ -17,6 +17,5 @@ export namespace AccessLevel {
 	> {
 		readonly abstract?: never;
 		readonly ambient?: never;
-		readonly computed?: never;
 	}
 }

@@ -84,7 +84,7 @@ const COMMENT_FORMS: Readonly<Record<string, readonly string[]>> = {
 	'comment.html': ['comment.html', 'comment.line']
 };
 
-const VALUE_HELPERS = ['admittedStructure', 'admittedWord', 'atLeast', 'commentLines', 'commentedAround', 'commentedBuild', 'decimalSpelling', 'holdsNone', 'literalValueIs', 'marked', 'noFormBuildsError', 'partIs', 'refuseOtherPath', 'refuseOtherValue', 'refuseUnheld', 'respelled', 'spelledFrom', 'spelledValueIs', 'standsBeside', 'statedTextOf', 'statesOnly', 'textIsOneOf', 'textMatches', 'unbuilt', 'unrouted', 'unset'];
+const VALUE_HELPERS = ['admittedStructure', 'admittedWord', 'atLeast', 'commentLines', 'commentedAround', 'commentedBuild', 'counted', 'decimalSpelling', 'holdsNone', 'literalValueIs', 'marked', 'noFormBuildsError', 'partIs', 'refuseOtherPath', 'refuseOtherValue', 'refuseUnheld', 'respelled', 'spelledFrom', 'spelledValueIs', 'standsBeside', 'statedTextOf', 'statesOnly', 'textIsOneOf', 'textMatches', 'unbuilt', 'unrouted', 'unset'];
 
 export function emitPortableModule(builders: B, input: PortableEmitInput<PortableBuildTable>, pin: string, kinds: PinnedKinds): { readonly program: Built<B['program']>; readonly diagnostics: readonly PortableEmitDiagnostic[] } {
 	const t = pinnedGapsOf(builders, pin);
@@ -127,10 +127,10 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		tails.length === 0 && arms.length === 0
 			? typeRef(uses('PathInput'), input.map, t.literalType(str(path)))
 			: typeRef(uses('PathInput'), input.map, t.literalType(str(path)), tails.length === 0 ? neverType : union(tails.map((tail) => t.literalType(str(tail)))), ...armTypes(arms));
-	const tailInputType = (path: string, tail: string, arms: readonly string[] = []) => typeRef(uses('TailInput'), input.map, t.literalType(str(path)), t.literalType(str(tail)), ...armTypes(arms));
+	const tailInputType = (path: string, tails: readonly string[], arms: readonly string[] = []) => typeRef(uses('TailInput'), input.map, t.literalType(str(path)), union(tails.map((tail) => t.literalType(str(tail)))), ...armTypes(arms));
 	const tailsOfPath = new Map<string, Set<string>>();
 	for (const slots of Object.values(input.tails ?? {}))
-		for (const tails of Object.values(slots)) for (const [path, tail] of Object.entries(tails)) (tailsOfPath.get(path) ?? tailsOfPath.set(path, new Set()).get(path)!).add(tail);
+		for (const tails of Object.values(slots)) for (const [path, spellings] of Object.entries(tails)) for (const spelling of spellings) (tailsOfPath.get(path) ?? tailsOfPath.set(path, new Set()).get(path)!).add(spelling);
 	const armInputType = (path: string) => pathInputType(path, [...(tailsOfPath.get(path) ?? [])].sort());
 	let settled: NarrowedSlots = new Map();
 	let asked: AskedSlot[] = [];
@@ -1268,10 +1268,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 
 	const structureCases = (name: string, { structures, decided, tails, takerPaths }: ExactSlot, value: Primary, placed: (path: string) => Statement[], taken: (path: string) => Statement[], otherwise: () => Consequence, nothing: () => Statement): Statement[] => {
 		if (structures.length === 0 && takerPaths.length === 0) return [nothing()];
-		const tailCase = (path: string) => {
-			const tail = tails[path];
-			return tail === undefined ? [] : [t.switchCase({ labels: str(tail), statements: [] })];
-		};
+		const tailCase = (path: string) => (tails[path] ?? []).map((tail) => t.switchCase({ labels: str(tail), statements: [] }));
 		const cases = [
 			...structures.flatMap((path) => keptCases(`${name} ${path}`, () => [...(path === decided ? [t.switchCase({ labels: id('undefined'), statements: [when(call(dot(id('Array'), 'isArray'), value), otherwise())] })] : []), ...tailCase(path), t.switchCase({ labels: str(path), statements: placed(path) })])),
 			...takerPaths.flatMap((path) => [...tailCase(path), t.switchCase({ labels: str(path), statements: taken(path) })])
@@ -1305,16 +1302,12 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 				];
 			}),
 			...valuedPaths.flatMap((path) =>
-				[path, tails[path]].flatMap((spelling) =>
-					spelling === undefined
-						? []
-						: [
-								objectTypeOf([
-									['$path', t.literalType(str(spelling))],
-									['$value', valueOf(path)],
-									...[...new Set((rowOf(path)?.arms ?? []).flatMap((arm) => [...neededBeside(arm), ...(flagsBeside(arm).length === 0 ? [] : ['$modifiers'])]))].map((name) => [name, undefinedType, true] as const)
-								])
-							]
+				[path, ...(tails[path] ?? [])].map((spelling) =>
+					objectTypeOf([
+						['$path', t.literalType(str(spelling))],
+						['$value', valueOf(path)],
+						...[...new Set((rowOf(path)?.arms ?? []).flatMap((arm) => [...neededBeside(arm), ...(flagsBeside(arm).length === 0 ? [] : ['$modifiers'])]))].map((name) => [name, undefinedType, true] as const)
+					])
 				)
 			),
 			...exact.unmapped.map((unmapped) => typeRef(uses('Unmapped'), t.literalType(str(unmapped))))
@@ -1726,7 +1719,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		};
 		const alone = and(through.map((route) => absent(arm, route, input())));
 		const at = exactSlotOf(path, arm, whole);
-		const spelled = [inner, ...(at.tails[inner] === undefined ? [] : [at.tails[inner]])].map((name) => binary(dot(given(), '$path'), '===', str(name)));
+		const spelled = [inner, ...(at.tails[inner] ?? [])].map((name) => binary(dot(given(), '$path'), '===', str(name)));
 		const named = at.structures.length === 1 && at.decided === inner ? [] : [paren(or([...spelled, ...(at.decided === inner ? [binary(dot(given(), '$path'), '===', id('undefined'))] : [])])!)];
 		return [
 			constant(name, dot(input(), whole.name)),
@@ -2169,7 +2162,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	};
 
 	const otherPathGuard = (path: string, value: Primary): Statement => {
-		const texts = textInputs.has(path) ? [t.true] : input.fixedTexts?.[path] === undefined ? [] : [t.array(...input.fixedTexts[path].map(str))];
+		const texts = textInputs.has(path) || input.valueBuilds?.[path]?.text !== undefined ? [t.true] : input.fixedTexts?.[path] === undefined ? [] : [t.array(...input.fixedTexts[path].map(str))];
 		return t.expressionStatement(call(id(uses('refuseOtherPath')), str(path), value, ...texts));
 	};
 	const lackedOf = (path: string): string | undefined => {
@@ -2344,6 +2337,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 				t.functionDeclaration({ name: identifierOf(path), parameters: taking(type), body: block(...statements) })
 			);
 		}
+		pathFunctions.push(t.expressionStatement(call(id('counted'), id(identifierOf(path)), num(1))));
 		roots.push(identifierOf(path));
 		let node = root;
 		for (const segment of path.split('.')) {
@@ -2360,6 +2354,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		return [
 			otherPathGuard(path, value),
 			unheldGuard(path, value, ['$value']),
+			...(build.text === undefined ? [] : [when(typeIs(value, 'string'), ret(call(id(uses(identifierOf(build.text))), value))), when(typeIs(given, 'string'), built(build.text))]),
 			...(build.integer === undefined ? [] : [when(whole, built(build.integer))]),
 			...(build.float === undefined ? [] : [when(typeIs(given, 'number'), built(build.float))]),
 			...BOOLEANS.flatMap((scalar) => (build[scalar] === undefined ? [] : [when(binary(given, '===', scalar === 'true' ? t.true : t.false), built(build[scalar]))])),
@@ -2468,7 +2463,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			commentNodes.push(constant('commentNodes', arrow('comment', kinds.AnyKeyword as never, block(when(binary(dot(comment, '$path'), '===', id('undefined')), ret(t.array(comment))), choice))));
 		});
 	for (const [key, slots] of settled) deps.set(`${key}$Slots`, new Set([...slots].flatMap((slot) => [...(slotItems.get(key)?.get(slot) ?? []), ...[unheld.get(key)?.get(slot) ?? []].flat().map((group) => `${group}$Slots`)])));
-	const live = new Set(roots);
+	const live = new Set(pathFunctions.length === 0 ? roots : [...roots, 'counted']);
 	for (const name of live) for (const next of deps.get(name) ?? []) live.add(next);
 	const slotsDeclarations = sorted([...settled].filter(([key]) => live.has(`${key}$Slots`)), ([key]) => key).map(([key, slots]) => slotsDeclaration(key, slots));
 	const unions = new InternedUnions<TypeNode>('_I', String);

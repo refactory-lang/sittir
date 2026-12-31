@@ -48943,18 +48943,6 @@ const file$256 = (
 	};
 	return structure0;
 };
-const identifier$1 = (
-	node: any,
-	_held: any,
-	_placed: any,
-	carried: ((node: any, carry: any) => unknown) | undefined,
-	mode: number,
-	_extra?: any
-): any => {
-	const own = nodeText(node);
-	if (own !== undefined) return spelledText(node, own, mode, true, 'identifier', carried, isComment);
-	return spelledText(node, valueText(node, fixedText), mode, true, 'identifier', carried, isComment);
-};
 const identifier_qualified$327 = (
 	node: any,
 	_held: any,
@@ -49005,6 +48993,18 @@ const identifier_receiver$37 = (
 	if (own !== undefined) return spelledText(node, own, mode, false, 'identifier.receiver', carried, isComment);
 	const structure0 = { $path: 'identifier.receiver' };
 	return structure0;
+};
+const identifier_simple$1 = (
+	node: any,
+	_held: any,
+	_placed: any,
+	carried: ((node: any, carry: any) => unknown) | undefined,
+	mode: number,
+	_extra?: any
+): any => {
+	const own = nodeText(node);
+	if (own !== undefined) return spelledText(node, own, mode, true, 'identifier.simple', carried, isComment);
+	return spelledText(node, valueText(node, fixedText), mode, true, 'identifier.simple', carried, isComment);
 };
 const identifier_super$44 = (
 	node: any,
@@ -51052,7 +51052,7 @@ const read1 = (
 		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
-	return identifier$1(node, held, placed, carried, mode, extra);
+	return identifier_simple$1(node, held, placed, carried, mode, extra);
 };
 const read37 = (
 	node: any,

@@ -645,6 +645,7 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: Pi
 		dot,
 		call,
 		str,
+		doc,
 		num,
 		typeRef,
 		header,
@@ -783,6 +784,7 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: Pi
 		pair('records', lambda([], call(t.import, str('./factories/records.js')))),
 		pair('draftBuilders', lambda([], call(t.import, str('./factories/draft.js')))),
 		pair('setters', lambda([], call(t.import, str('./factories/setters.js')))),
+			pair('counts', lambda([], call(t.import, str('./factories/counts.js')))),
 		pair('resolveSlot', lambda([], loaded('./factories/coerce.js', dot(id('m'), 'resolveSlot')))),
 		pair('trivia', trivia),
 		pair('rootKinds', freeze(t.array(...input.rootKinds.map(num)))),
@@ -885,7 +887,13 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: Pi
 						})
 					]
 				})
-			})
+			}).$trivia.leading(
+				doc(
+					'The hooks `createEngine` loads this language by. A builder taken from `namespaces` directly runs outside an engine,',
+					'so nothing it is given is checked at run time.'
+				),
+				'\n'
+			)
 		]
 	});
 	return { root, diagnostics: [] };

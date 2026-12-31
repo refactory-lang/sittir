@@ -42,7 +42,7 @@ describe('a portable read of TypeScript carries comments in $trivia', () => {
 
 	it('reads a bare value that has a comment in its long form, and leaves the others bare', () => {
 		expect(statement('f(a, /* two */ b);\n')).toMatchObject({
-			arguments: ['a', { $path: 'identifier', $value: 'b', $trivia: { leading: [{ $path: 'comment.block', $value: ' two ' }] } }]
+			arguments: ['a', { $path: 'identifier.simple', $value: 'b', $trivia: { leading: [{ $path: 'comment.block', $value: ' two ' }] } }]
 		});
 	});
 
@@ -163,7 +163,7 @@ describe.each(['arena', 'object'] as const)('a portable read of a parsed node ed
 	it('keeps the comment of a statement projected alone, over a call or over a bare name', () => {
 		const file = direct.parse('// lead\na();\nfoo; // tail\n');
 		expect(portable.project(file.statements()[0] as unknown as Built)).toMatchObject({ $path: 'expression.call', $trivia: { leading: [{ $path: 'comment.line', $value: ' lead' }] } });
-		expect(portable.project(file.statements()[1] as unknown as Built)).toEqual({ $path: 'identifier', $value: 'foo', $trivia: { trailing: [{ $path: 'comment.line', $value: ' tail' }] } });
+		expect(portable.project(file.statements()[1] as unknown as Built)).toEqual({ $path: 'identifier.simple', $value: 'foo', $trivia: { trailing: [{ $path: 'comment.line', $value: ' tail' }] } });
 	});
 
 	it('reads each part of it with its own comments, before and after an edit of another part', () => {
@@ -265,6 +265,14 @@ describe.each(['arena', 'object'] as const)('comments stay with the value they b
 		expect(rebuilt(rust, 'fn f() { g(); // c\n }\n')).toBe('fn f() {\n    g(); // c\n}\n');
 	});
 
+	it.each([
+		['x = 1\npass  # c\ny = 2\n', 'x = 1\npass\n# c\ny = 2\n'],
+		['def f():\n    pass  # c\n    x = 1\n', 'def f():\n    pass\n    # c\n    x = 1\n'],
+		['x = 1\n# c\nbreak\ny = 2\n', 'x = 1 # c\nbreak\ny = 2\n']
+	])('gives a comment on a word that cannot hold it to the neighbour on its side, in %j', (source, written) => {
+		expect(rebuilt(other, source)).toBe(written);
+	});
+
 	it("keeps a comment through a build another engine's build interrupts", () => {
 		const call = {
 			$path: 'expression.call',
@@ -280,8 +288,8 @@ describe.each(['arena', 'object'] as const)('comments stay with the value they b
 	});
 
 	it.each([
-		['m!(a /* c */ b);\n', ['identifier a', 'b']],
-		['m!(x => /* c */ y);\n', ['x', '=>', 'identifier y']]
+		['m!(a /* c */ b);\n', ['identifier.simple a', 'b']],
+		['m!(x => /* c */ y);\n', ['x', '=>', 'identifier.simple y']]
 	])('reads the commented token of %j in its long form, and writes the comment back inside the group', (source, tokens) => {
 		const read = rust.parse(source) as unknown as { statements: [{ arguments: { tokens: unknown[]; $trivia?: unknown } }] };
 		const group = read.statements[0].arguments;

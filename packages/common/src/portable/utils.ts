@@ -5,3 +5,4 @@ export { betweenMarks, blockedBy, commented, heldItems, contentText, carry, lost
 export { Carrying, anchoredValues, asList, delimitersOf, isNode, keywordItems, PresentKeyword, presentItems, valueKind, valueText } from './slot-values.ts';
 export { storedSlotRead } from '../stored-slot.ts';
 export type { SeatAgain } from './structures.ts';
+export { counted } from '../engine-scope.ts';

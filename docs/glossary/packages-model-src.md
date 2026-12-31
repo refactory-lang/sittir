@@ -2931,7 +2931,7 @@ The value entry of the structure.
 
 ### `packages/model/src/portable-table.ts::PortableValueBuild`
 
-How a value is built: its integer, float, true and false texts.
+The paths a path no kind reads as builds its value as: one for an integer, a float, `true` and `false`, and one for a text.
 
 ### `packages/model/src/portable-table.ts::PortableValueBuild::integer`
 
@@ -2948,6 +2948,10 @@ The text of `true`.
 ### `packages/model/src/portable-table.ts::PortableValueBuild::false`
 
 The text of `false`.
+
+### `packages/model/src/portable-table.ts::PortableValueBuild::text`
+
+The path that builds a text: the default form the vocabulary declares directly under this one (`VocabularyKind::defaultForm`), where it builds at the root. `identifier` builds `'x'` as `identifier.simple`. Two default forms under one path fail generation with `portable-default-form-twice`.
 
 ### `packages/model/src/portable-table.ts::FoldedKinds`
 
