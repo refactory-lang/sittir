@@ -11,7 +11,7 @@ import type { FullForm } from '@sittir/model/node-model-members';
 import type { NodeMap } from '../compiler/types.ts';
 import { isNonEmpty, isBuilderTextLeaf } from '../compiler/model/node-map.ts';
 import { bareNumberShape, interiorSlotGuards, numberInputTest, numberInputType, numberTextArgs, looseRefusal, numericInputRefusal } from './interior.ts';
-import { bareInteriorText, numericLeafShape, numericSlotShape, type NumberShape } from '../compiler/model/interior.ts';
+import { bareInteriorText, bareNumberText, leafNumberShape, slotNumberShape, type NumberShape } from '../compiler/model/interior.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { kindDiscriminantExpr } from './kind-discriminant.ts';
 import { collectKindEntries, hasCatalogEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
@@ -169,7 +169,7 @@ export namespace from {
 	): void {
 		if (!node.rawFactoryName || !node.fromFunctionName) return;
 		const form = leafFromForm(node);
-		if (form === 'string') output.push(emitStringLikeFrom(node, numericLeafShape(node.kind, node), ctx, kindEntries));
+		if (form === 'string') output.push(emitStringLikeFrom(node, leafNumberShape(node), ctx, kindEntries));
 		else if (form === 'keyword') output.push(emitKeywordFrom(node, ctx));
 	}
 
@@ -504,11 +504,11 @@ function emitBranchFrom(
 					? (bareInterior.number ?? 'text')
 					: bareContent === undefined
 						? false
-						: (numericSlotShape(bareContent) ?? 'text');
+						: (slotNumberShape(bareContent) ?? 'text');
 			emitBranchUntypedNodePassthrough(body, inputOptional, typeName, returnOwnNode(node, returnType, kindEntries, nodeMap), bareKind);
 		}
 		if (bareInterior !== undefined) {
-			const shape = bareInterior.number;
+			const shape = bareNumberText(node);
 			const text = shape === undefined ? 'input' : `numberText(${numberTextArgs(shape)}, input)`;
 			body.push(
 				`  if (typeof input === 'string'${shape === undefined ? '' : ` || ${numberInputTest('input')}`}) return ${functions.lexed(node.kind)}(${text}${optionsArg}) ?? _refuse(input, ${asciiJson(typeName)}, 'the text of its kind');`,
@@ -516,7 +516,7 @@ function emitBranchFrom(
 			);
 		}
 		if (bareContent !== undefined) {
-			const bareShape = numericSlotShape(bareContent);
+			const bareShape = slotNumberShape(bareContent);
 			body.push(
 				`  const _cfg = (typeof input === 'string'${bareShape === undefined ? '' : ` || ${numberInputTest('input')}`} ? { ${bareContent.propertyName}: input } : input) as T.${typeName}.LooseConfig;`
 			);
@@ -539,7 +539,7 @@ function emitBranchFrom(
 			const wrapperGuard = readsOwnKeys ? '_wraps' : `isWrapperConfig(input, ${asciiJson(soleField.propertyName)}, ${own})`;
 			body.push(...admitStatement(node.kind, nodeMap, kindEntries, '[input]', 'wrapper').map((line) => `  if (currentHandle()?.admit !== undefined && ${wrapperGuard}) ${line.trimStart()}`));
 			const inputExpr = readsOwnKeys ? `(_wraps ? _content : ${bare})` : `configFieldOr(input, ${asciiJson(soleField.propertyName)}, () => ${bare}, ${own})`;
-			const soleShape = numericSlotShape(soleField);
+			const soleShape = slotNumberShape(soleField);
 			const numeric = soleShape !== undefined;
 			if (numeric) body.push(`  const _value = ${inputExpr};`);
 			if (forwardedTarget !== undefined) {
@@ -999,7 +999,7 @@ export function slotFromInput(owner: FormChildForFrom | AssembledAlias<FormChild
 		const stored = !asserts || functions.storedText(slot) === (listed.wrappers[0] ?? listed.kind).typeName ? items : `(${items} as Admit<${storedSlotType(slot, owner.typeName)}>)`;
 		return orDefault(`(_hasItems(${value}) ? ${stored} : ${body})`);
 	}
-	const shape = needsNonEmptyHoist(slot, nodeMap) ? undefined : numericSlotShape(slot);
+	const shape = needsNonEmptyHoist(slot, nodeMap) ? undefined : slotNumberShape(slot);
 	return orDefault(shape === undefined ? body : `(${numberInputTest(value)} ? numberText(${numberTextArgs(shape)}, ${value}) : ${body})`);
 }
 

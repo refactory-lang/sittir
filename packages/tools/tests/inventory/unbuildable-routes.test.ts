@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { PortableNodeModel } from '@sittir/model/node-model-portable';
-import { bindingGrammars } from '@sittir/codegen/bindings';
+import { portableGrammars } from '@sittir/codegen/bindings';
 import { nodeModelPath } from '@sittir/codegen/grammars';
 import { PORTABLE_NODE_MODEL_FILE } from '@sittir/model/grammars';
 
@@ -19,7 +19,7 @@ const unbuildable = (grammar: string): string[] => {
 };
 
 describe('slots a portable build cannot reach', () => {
-	for (const grammar of bindingGrammars()) {
+	for (const grammar of portableGrammars()) {
 		it(`are exactly ${grammar}'s recorded ones: a new one is a regression, a fixed one leaves the list`, () => {
 			expect(unbuildable(grammar)).toEqual(CEILING[grammar] ?? []);
 		});

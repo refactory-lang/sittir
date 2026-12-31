@@ -1332,8 +1332,25 @@ export interface RecordFacts {
 	readonly admitsOnlyWhitespace: boolean;
 }
 
+export interface VocabularyClaim {
+	readonly path: string;
+	readonly text?: string;
+	readonly value?: boolean | number;
+}
+
 export abstract class SurfacedNode {
 	abstract readonly kind: string;
+	private claimed: readonly VocabularyClaim[] | undefined;
+
+	stampClaims(claims: readonly VocabularyClaim[]): void {
+		if (this.claimed !== undefined) throw new Error(`bindings: '${this.kind}' already has its claims; the bindings are read once`);
+		this.claimed = claims;
+	}
+
+	get claims(): readonly VocabularyClaim[] {
+		return this.claimed ?? [];
+	}
+
 	private surface: NodeSurface | undefined;
 
 	stampSurface(surface: NodeSurface): void {
@@ -1657,6 +1674,16 @@ export class AssembledNonterminal implements SlotShape {
 
 	get registered(): boolean {
 		return this.factoryFacted().registered;
+	}
+
+	private inNumber = false;
+
+	stampInNumber(): void {
+		this.inNumber = true;
+	}
+
+	get spellsNumber(): boolean {
+		return this.inNumber;
 	}
 
 	private bareRoutesDerive: (() => ReadonlyMap<string, string>) | undefined;

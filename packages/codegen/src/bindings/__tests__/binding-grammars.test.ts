@@ -11,17 +11,21 @@ vi.mock('../../grammars.ts', async (original) => {
 	return {
 		...actual,
 		allGrammars: () => ['python', 'probe'],
-		stableGrammars: () => ['python'],
+		stableGrammars: () => ['python', 'regex'],
 		grammarPackageDir: (grammar: string) => (grammar === 'probe' ? probeDir : actual.grammarPackageDir(grammar as never))
 	};
 });
 
-const { bindingGrammars } = await import('../facts.ts');
+const { bindingGrammars, portableGrammars } = await import('../facts.ts');
 
 afterAll(() => rmSync(probeDir, { recursive: true, force: true }));
 
 describe('bindingGrammars', () => {
 	it('names only the stable grammars that ship bindings, so an unstable grammar with bindings stays outside every gate', () => {
-		expect(bindingGrammars()).toEqual(['python']);
+		expect(bindingGrammars()).toEqual(['python', 'regex']);
+	});
+
+	it('leaves out of the portable ones a grammar whose bindings only say what its kinds mean', () => {
+		expect(portableGrammars()).toEqual(['python']);
 	});
 });

@@ -10,7 +10,7 @@ import { renderModuleSrcDir } from './emitters/render-module-paths.ts';
 import { kindIdsEmitInput } from './emitters/kind-id-rust.ts';
 import { fieldIdsEmitInput } from './emitters/field-id-rust.ts';
 import { configEmitInput } from './emitters/config.ts';
-import { grammarPackage, isStableGrammar, nativeCrateDir, parserNameOf, REPO_ROOT, type GrammarPackage } from './grammars.ts';
+import { grammarPackage, hasGrammarBindings, isStableGrammar, nativeCrateDir, parserNameOf, REPO_ROOT, type GrammarPackage } from './grammars.ts';
 import { emitEnrichedShapeSource } from './grammar-shapes/emit-grammar-shape.ts';
 import { descriptorEmitInput, indexEmitInput } from './emitters/index-file.ts';
 import { buildNodeModel, printNodeModel } from './emitters/node-model.ts';
@@ -19,6 +19,7 @@ import { leadEffectsOf } from './dsl/verbs/effects.ts';
 import { bindingsPathIn, VOCABULARY_DIR } from './bindings/facts.ts';
 import { readVocabulary } from './bindings/vocabulary.ts';
 import { grammarInput } from './bindings/input.ts';
+import { stampClaims } from './bindings/stamp-claims.ts';
 import { vocabularyDiagnostics } from './bindings/derive.ts';
 import { uncapturedKindsText, undeclaredSlotText, unreadClaimText, unreadSlotText, unwrittenModifierText } from './bindings/routes.ts';
 import { emitPortable } from './emitters/overlays/portable/index.ts';
@@ -182,6 +183,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 		const routesInput = await grammarInput(cfg.grammar, raw, nodeModelData, bindingsPathIn(pkg.dir), vocabulary);
 		const vocabularyRecords = routesInput === undefined ? [] : vocabularyDiagnostics(routesInput);
 		assertGatePasses(vocabularyRecords, undefined, cfg.allowDiagnostics);
+		if (routesInput !== undefined) stampClaims(nodeMap, routesInput.bindings);
 
 		const emitted = emitAll({
 			grammar: cfg.grammar,
@@ -207,7 +209,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 
 		const misplaced = foldPlaceDiagnostics(nodeMap, cfg.grammar, emitted.kindEntries);
 		if (misplaced.length > 0) throw new GrammarDiagnosticError(misplaced, misplaced);
-		const portable = routesInput === undefined ? undefined : emitPortable(routesInput, nodeMap, emitted.kindEntries, emitted.templates.bodies);
+		const portable = routesInput === undefined || !hasGrammarBindings(pkg) ? undefined : emitPortable(routesInput, nodeMap, emitted.kindEntries, emitted.templates.bodies);
 		const portableModule =
 			portable === undefined
 				? undefined

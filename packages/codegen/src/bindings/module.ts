@@ -1,13 +1,13 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { grammarPackageDir, type GrammarPackage } from '../grammars.ts';
+import { grammarPackageDir, hasGrammarBindings, type GrammarPackage } from '../grammars.ts';
 import { BINDINGS_MODULE, GRAMMAR_ENTRY, type GrammarName } from '@sittir/model/grammars';
-import { bindingsPathIn } from './facts.ts';
+import { bindingsPathIn, claimsRoot } from './facts.ts';
 import { assertBindingsFresh } from './hash.ts';
 import { REGENERATE_BINDINGS_COMMAND } from '@sittir/model/hash';
 import type { AbsentField, Split, SplitStep } from '../dsl/bind.ts';
 import type { GrammarBindings, GrammarBindingsEdit, GrammarBindingsPatch } from './grammar-bindings.ts';
-import { runPinned } from './read.ts';
+import { readBindings, runPinned } from './read.ts';
 import { emitFormatted } from '../emit-generated.ts';
 import type { BindingsEditInput, BindingsEditSetInput, BindingsRuleEditsInput, BindingsRuleInput, GrammarBindingsEmitInput } from '../emitters/inputs/grammar-bindings.ts';
 
@@ -20,7 +20,9 @@ export async function loadBindingsHash(dir: string): Promise<string | undefined>
 }
 
 export async function assertPackageBindingsFresh(pkg: GrammarPackage): Promise<void> {
-	assertBindingsFresh(pkg.name, await loadBindingsHash(pkg.dir), bindingsPathIn(pkg.dir));
+	const scmPath = bindingsPathIn(pkg.dir);
+	if (!hasGrammarBindings(pkg) && existsSync(scmPath) && !claimsRoot(await readBindings(readFileSync(scmPath, 'utf8')))) return;
+	assertBindingsFresh(pkg.name, await loadBindingsHash(pkg.dir), scmPath);
 }
 
 const fieldOf = ({ field: name }: GrammarBindingsEdit): BindingsEditInput => ({ form: 'field', name });

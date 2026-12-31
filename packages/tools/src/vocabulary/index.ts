@@ -10,7 +10,7 @@ import {
 	EMPTY_LISTS_KEPT_APART,
 	VOCABULARY_DIR,
 	type VocabularySource,
-	bindingGrammars,
+	portableGrammars,
 	compositionOf,
 	composedFeatures,
 	readVocabularySource,
@@ -83,7 +83,7 @@ function restatedTests(dir: string, source: VocabularySource, p: Plan): Map<stri
 	const featuresOf = composedFeatures(source);
 	const checked = new Set<string>();
 	const out = new Map<string, string>();
-	for (const grammar of bindingGrammars()) {
+	for (const grammar of portableGrammars()) {
 		const composition = compositionOf(grammar);
 		if (!source.compositions.has(composition)) continue;
 		const composed = featuresOf(composition);

@@ -714,6 +714,10 @@ diagnostics.
 
 One of `GRAMMAR_LAYERS`.
 
+### `packages/codegen/src/grammars.ts::hasGrammarBindings`
+
+Whether a package has a generated layer, `grammar.bindings.ts`: its bindings rename its kinds and give it a portable API.
+
 ### `packages/codegen/src/grammars.ts::topLayerPath`
 
 A package's top layer: its generated `grammar.bindings.ts` where it commits one, and its `grammar.sittir.ts` otherwise. `.sittir/grammar.js` re-exports it (`transpile/transpile-overrides.ts::transpileOverrides`), and codegen evaluates it unless the caller asks for layer 1.

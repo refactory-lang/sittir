@@ -1,0 +1,41 @@
+import { describe, expect, it } from 'vitest';
+import { compileGrammar } from '../../compiler/compile.ts';
+import { loadPackageIdTables } from '../../compiler/generated-metadata.ts';
+import { takesNumber, wholeTextShape, numericSlotShape } from '../../compiler/model/interior.ts';
+import { storageNodeOf } from '../../compiler/model/node-map.ts';
+import { buildNodeModel } from '../../emitters/node-model.ts';
+import { scalarLeafKinds } from '../../emitters/shared.ts';
+import { allGrammars, grammarPackage } from '../../grammars.ts';
+import { grammarInput } from '../input.ts';
+import { stampClaims } from '../stamp-claims.ts';
+
+const stampedModel = async (grammar: string) => {
+	const pkg = grammarPackage(grammar);
+	const { raw, nodeMap, generatedIdTables } = await compileGrammar({ package: pkg, generatedIdTables: await loadPackageIdTables(pkg) });
+	const input = await grammarInput(grammar, raw, buildNodeModel(nodeMap, generatedIdTables));
+	if (input !== undefined) stampClaims(nodeMap, input.bindings);
+	return nodeMap;
+};
+
+/** The kinds that spell a character by its octal digits, and take them as a number although they claim none. */
+const OCTAL_CHARACTERS: Readonly<Record<string, readonly string[]>> = {
+	typescript: ['escape_sequence'],
+	python: ['escape_sequence_octal'],
+	go: ['escape_sequence_octal', 'rune_literal_escaped_octal'],
+	java: ['character_literal_escaped_octal', 'escape_sequence_octal']
+};
+
+describe.each(allGrammars())("the numbers and booleans %s's bindings claim", (grammar) => {
+	it('are every kind whose own text is one, so a default builder takes a value the vocabulary names and no other', async () => {
+		const nodeMap = await stampedModel(grammar);
+		const spells = [...nodeMap.nodes].filter(([kind, node]) => wholeTextShape(kind, node) !== undefined || storageNodeOf(node).slots.some((slot) => numericSlotShape(slot) !== undefined));
+		const claimsNumber = (claims: readonly { readonly path: string }[]): boolean => claims.some(({ path }) => path.startsWith('literal.number'));
+		expect(spells.filter(([, node]) => !takesNumber(node)).map(([kind]) => kind)).toEqual([]);
+		expect(spells.filter(([, { claims }]) => !claimsNumber(claims)).map(([kind]) => kind).sort()).toEqual(OCTAL_CHARACTERS[grammar] ?? []);
+	});
+
+	it('hold both booleans or none', async () => {
+		const booleans = scalarLeafKinds(await stampedModel(grammar)).boolean;
+		expect(booleans === undefined).toBe(['regex', 'scm'].includes(grammar));
+	});
+});

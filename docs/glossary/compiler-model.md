@@ -7861,6 +7861,28 @@ What `numberShape` finds of a guard pattern. `base` says how a value is written:
 
 The shape of a text slot whose values are one pattern; a slot of any other kind has none.
 
+### `packages/codegen/src/compiler/model/interior.ts::takesNumber`
+
+Whether a kind's builder takes a number: the kind claims a path under `literal.number`, or holds one that does as its parent. `literal.number.negative` is left out, whose number is a node of its own. That says *whether*; the kind's pattern says *how* the number is written (`numberShape`).
+
+An escape or a character spelled by its octal digits (`OCTAL_CHARACTERS`) takes one as well, though its path names no number. Whether it should is undecided, and this list is the one place that lets it.
+
+### `packages/codegen/src/compiler/model/interior.ts::slotNumberShape`
+
+`numericSlotShape` for a slot of a kind that takes a number, else none.
+
+### `packages/codegen/src/compiler/model/interior.ts::leafNumberShape`
+
+`numericLeafShape` for a kind that takes a number, else none.
+
+### `packages/codegen/src/compiler/model/interior.ts::bareNumberText`
+
+The number shape of the text a kind with an interior is given as (`bareInteriorText`), for a kind that takes a number, else none.
+
+### `packages/codegen/src/compiler/model/interior.ts::wholeNumberShape`
+
+`wholeTextShape` for a kind that takes a number, else none.
+
 ### `packages/codegen/src/compiler/model/interior.ts::numericLeafShape`
 
 The shape of a pattern leaf's own text pattern.
@@ -8437,6 +8459,18 @@ The kinds a list admits at its content slot: the slot's own kinds and, when ther
 ### `packages/codegen/src/compiler/model/node-map.ts::RecordFacts`
 
 The record's facts the surface pass writes on a node, apart from its surface. `bareAccepts`: the kind names the kind's `from` takes bare, undefined when its `from` takes no bare input (an empty set is a kind that takes one and names none). `textLeavesThrough`: the leaf kinds a text reaches through a transparent envelope, empty for every other kind. `interiorPart`: the name of a compound's one interior part when it has exactly one and that part is not a flag.
+
+### `packages/codegen/src/compiler/model/node-map.ts::VocabularyClaim`
+
+One path of the vocabulary a kind claims in its language's bindings, under the vocabulary's own name for it. `text` is the text of the kind the claim holds for, where it holds for one alone (rust's `boolean_literal` that reads `true`), and `value` the value the bindings set.
+
+### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::stampClaims`
+
+Writes the paths a kind claims, once (`bindings/stamp-claims.ts::stampClaims`). A second write throws.
+
+### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::claims`
+
+The paths the kind claims, so what it means. Empty for a kind that claims none, in a grammar without bindings, and before the generator has read them, which it does before it writes the direct API.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::stampRecordFacts`
 
@@ -9020,6 +9054,14 @@ Stamps the bare routes of each slot it is given once, at the end of the surface 
 ### `packages/codegen/src/compiler/model/bare-text.ts::itemsSlotOf`
 
 The slot a kind's items stand in, and the kind that has that slot: a list's element slot, the element slot of the list a list owner forwards to (`listViewTarget`), or the one slot of a kind whose sole slot repeats, such as a block's statements. `undefined` for a kind that is not made of items. The name of a list's own items setter, its element config and the kinds its items can be all come from here.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::stampInNumber`
+
+Marks a slot of a kind that takes a number (`interior.ts::takesNumber`).
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::spellsNumber`
+
+Whether the slot belongs to a kind that takes a number. A reader that holds the slot alone asks it.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::stampBareRoutes`
 
