@@ -204,8 +204,8 @@ const TYPE_ARGUMENTS_LINE_WITNESSES = [
 	{ text: 'g(f[int]\n(y))\n', form: [{ symbol: '_expression' }, { symbol: 'type_arguments' }, { symbol: 'argument_list' }], kind: 'call_expression', production: SEMICOLONS, counterpart: 'g(f[int](y))\n' }
 ] as const;
 const UPDATE_LINE_WITNESSES = [
-	{ text: 'func f() { for ;; i++\n{} }\n', form: [{ symbol: '_expression' }, '++'], kind: 'inc_statement', production: SEMICOLONS, counterpart: 'func f() { for ;; i++ {} }\n' },
-	{ text: 'func f() { for ;; i--\n{} }\n', form: [{ symbol: '_expression' }, '--'], kind: 'dec_statement', production: SEMICOLONS, counterpart: 'func f() { for ;; i-- {} }\n' }
+	{ text: 'func f() { for ;; i++\n{}\n}\n', form: [{ symbol: '_expression' }, '++'], kind: 'inc_statement', production: SEMICOLONS, counterpart: 'func f() { for ;; i++ {}\n}\n' },
+	{ text: 'func f() { for ;; i--\n{}\n}\n', form: [{ symbol: '_expression' }, '--'], kind: 'dec_statement', production: SEMICOLONS, counterpart: 'func f() { for ;; i-- {}\n}\n' }
 ] as const;
 const TYPE_SWITCH_LINE_WITNESSES = [
 	{ text: 'func f() { switch x.(type)\n{} }\n', form: ['switch', { symbol: '_type_switch_header' }, '{', '}'], kind: 'type_switch_statement', production: SEMICOLONS, counterpart: 'func f() { switch x.(type) {} }\n' }
@@ -274,7 +274,7 @@ const withResults = ($: Symbols, holder: GrammarRule) =>
 
 export default grammar(enrich(base), wire({
 	resolutions,
-	externals: ($, previous) => previous.concat([role($._longest_token, 'sentinel'), role($._ends_line, 'sentinel'), role($._refused, 'sentinel'), $.source_file_text, '==', ':=', '*=']),
+	externals: ($, previous) => [...previous, role($._longest_token, 'sentinel'), role($._ends_line, 'sentinel'), role($._refused, 'sentinel'), $.source_file_text, '==', ':=', '*='],
 	options: {
 		indent: preference('\t'),
 		body: { before: preference('indent'), after: preference('dedent') },
