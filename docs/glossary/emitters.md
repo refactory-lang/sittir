@@ -7197,6 +7197,10 @@ One slot of a kind's row of `querySlots`: the accessor a node reads it through, 
 
 Writes the grammar's `utils.ts` through the pinned builders: `triviaFacts` frozen and checked with `satisfies`, `querySlots` and `structure` as frozen objects keyed by kind id, `querySlotPaths` and `querySlotKinds` as a `switch` on the kind and the slot over one constant per distinct answer, and the runtime bound to the type map and destructured as `isNode`. The language hooks carry the structure table to the engine, where `verifyStructure: 'runtime'` checks each built node against its kind's row.
 
+### `packages/codegen/src/emitters/inputs/utils.ts::QueryPlaceInput`
+
+Where a record of the kind holds the slot in arena storage (`recordPlacesOf`): the word of its cell, with whether that names a list, or the word of its keyword, with its bit or as a count. The utils module writes it into `visitPlaces` as constants.
+
 ### `packages/codegen/src/emitters/inputs/utils.ts::WhitespaceFactsInput`
 
 The whitespace facts of a grammar with lexical extras: the run's source and flags, and the kind id of the whitespace kind spelled by each text.

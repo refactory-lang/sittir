@@ -164,6 +164,17 @@ export declare function arenaCopy(engine: object, batch: Uint32Array): number
 export declare function arenaDescendants(engine: object, from: string, kinds: Array<import('../src/types.ts').TSKindId> | undefined | null, resume: Array<ChildPosition> | undefined | null, limit: number, plan: string | undefined | null, depth: number | undefined | null, read: readonly [number, number] | undefined): string
 
 /**
+ * r" `descendantsOfEach` for parts of a built or changed tree in
+ * r" the built arena that stand as they were read: `starts` (a
+ * r" JSON array of `query::NamedAddress`) names each by its record,
+ * r" of one read or several, and the batch names what it finds as
+ * r" `arenaDescendants` does. Refuses an engine already disposed,
+ * r" a record that is no such part, and a plan whose pattern the
+ * r" native matcher cannot compile.
+ */
+export declare function arenaDescendantsOfEach(engine: object, starts: string, kinds: Array<import('../src/types.ts').TSKindId> | undefined | null, resumeStart: number | undefined | null, resumePath: Array<ChildPosition> | undefined | null, limit: number, plan?: string | undefined | null): string
+
+/**
  * r" One turn of the engine's cleanup, which the binding runs
  * r" from the event loop once chunks were freed: the memory of
  * r" freed chunks no chunk took since is given up, at most

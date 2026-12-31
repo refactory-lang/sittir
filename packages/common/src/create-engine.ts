@@ -548,6 +548,7 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 		querySlotPaths: hooks.querySlotPaths,
 		querySlotKinds: hooks.querySlotKinds,
 		visitStored: hooks.visitStored,
+		visitPlaces: hooks.visitPlaces,
 		queryPaths: hooks.queryPaths,
 		queryModifiers: hooks.queryModifiers,
 		querySlotModifiers: hooks.querySlotModifiers,

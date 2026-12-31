@@ -418,7 +418,7 @@ function emitRecordHandle(node: AuthoredCompound | AssembledList | AssembledAlia
 		'    toJSON: refuseJSON,',
 		'    $equals: nodeEquals,',
 		...(trivia === undefined ? [] : ['    $trivia: undefined as unknown as object,']),
-		'    $query: data.$_layout === undefined ? undefined : handleQuery,',
+		'    $query: handleQuery,',
 		'    $snapshot: data.$_layout === undefined ? undefined : handleSnapshot,',
 		'    $engine: handleEngine,',
 		UPDATE_MEMBER_LINE,

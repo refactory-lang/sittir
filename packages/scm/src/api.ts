@@ -8,7 +8,15 @@ import { isMember, membersOf, type is } from './is.js';
 import type { TSKindId } from './kinds.js';
 import type { FixedTextKindId, TypeKeyOf, NamespaceMap, ScmNode, ScmTypeMap } from './types.js';
 import type { IndentChar, Options } from './options.js';
-import { querySlots, querySlotPaths, querySlotKinds, visitStored, structure, triviaFacts } from './utils.js';
+import {
+	querySlots,
+	querySlotPaths,
+	querySlotKinds,
+	visitStored,
+	visitPlaces,
+	structure,
+	triviaFacts
+} from './utils.js';
 import { coerceToComment } from './factories/coerce.js';
 import { viewNode } from './factories/objects.js';
 import { RENDER_MODULE_HASH } from './hash.js';
@@ -54,6 +62,7 @@ export const hooks: LanguageHooks<ScmAPI> = Object.freeze<LanguageHooks<ScmAPI>>
 	querySlotPaths,
 	querySlotKinds,
 	visitStored,
+	visitPlaces,
 	nativeSlots,
 	structure,
 	membership: Object.freeze({ isMember, membersOf }),

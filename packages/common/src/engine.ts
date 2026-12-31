@@ -233,6 +233,8 @@ export interface NativeEngineLike<TNode = unknown> {
 	arenaRenderAt?(node: number, leading: boolean, trailing: boolean, options: object | undefined, templates: boolean | undefined, read: ReadIdentity | undefined): string;
 	/** `descendants` for a node the read `read` left records of in the built arena: `from` and the batch name nodes as `{ $node, $site? }`, and the batch answers the route from `from` to each. Present when the addon carries the record codec. */
 	arenaDescendants?(from: string, kinds: number[] | undefined | null, resume: number[] | undefined | null, limit: number, plan: string | undefined, depth: number | undefined, read: ReadIdentity | undefined): string;
+	/** `descendantsOfEach` for parts of a built or changed tree in the built arena that stand as they were read, each named by its record. Present when the addon carries the record codec. */
+	arenaDescendantsOfEach?: NativeEngineLike['descendantsOfEach'];
 	/** `planHolds` for nodes the read `read` left records of in the built arena, named as `{ $node, $site? }`. Present when the addon carries the record codec. */
 	arenaPlanHolds?(addresses: string, plan: string, read: ReadIdentity | undefined): boolean[];
 	/** `snapshotLayouts` for the node the key `node` names in the read `read`, `[address of its own side record, allocation identity]`, each pair's node by its key. Present when the addon carries the record codec. */
@@ -374,6 +376,7 @@ const ENGINE_FUNCTIONS = [
 	'readEntryText',
 	'arenaRenderAt',
 	'arenaDescendants',
+	'arenaDescendantsOfEach',
 	'arenaPlanHolds',
 	'arenaSnapshotLayouts',
 	'arenaSlotLayouts',
@@ -979,7 +982,7 @@ export function nativeArenaRecords(native: object): ArenaRecords | undefined {
 }
 
 function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: KindView): ArenaRecords {
-	const { arenaWords, arenaTextRefs, arenaCopy, arenaCopiedChanged, arenaStanding, holdSaturated, arenaRelease, crossReleases, crossKeepingFailure, onFreed, drainLater: drain, parseRecords, readWords, readEntryText, arenaDescendants, arenaPlanHolds, arenaSnapshotLayouts, arenaSlotLayouts, arenaSlotSeparator } = engine;
+	const { arenaWords, arenaTextRefs, arenaCopy, arenaCopiedChanged, arenaStanding, holdSaturated, arenaRelease, crossReleases, crossKeepingFailure, onFreed, drainLater: drain, parseRecords, readWords, readEntryText, arenaDescendants, arenaDescendantsOfEach, arenaPlanHolds, arenaSnapshotLayouts, arenaSlotLayouts, arenaSlotSeparator } = engine;
 	const arenaBytes = builderBytes.get(engine);
 	const reserve = releaseRoom.get(engine);
 	if (
@@ -999,6 +1002,7 @@ function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: Kin
 		readWords === undefined ||
 		readEntryText === undefined ||
 		arenaDescendants === undefined ||
+		arenaDescendantsOfEach === undefined ||
 		arenaPlanHolds === undefined ||
 		arenaSnapshotLayouts === undefined ||
 		arenaSlotLayouts === undefined ||
@@ -1031,7 +1035,7 @@ function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: Kin
 			read: (chunk) => readWords.call(engine, chunk) ?? undefined,
 			entryText: readEntryText.bind(engine),
 			parse: (source, options) => parseResult(parseRecords.call(engine, source, options), options, discardRead),
-			query: queryOver(arenaDescendants.bind(engine), arenaPlanHolds.bind(engine)),
+			query: { ...queryOver(arenaDescendants.bind(engine), arenaPlanHolds.bind(engine)), descendantsOfEach: walkOver(arenaDescendantsOfEach.bind(engine)) },
 			snapshotLayouts: (node, read, holderByte) => arenaSnapshotLayouts.call(engine, node, holderByte, read),
 			slotLayouts: (node, read) => arenaSlotLayouts.call(engine, node, read),
 			slotSeparator: (node, read) => arenaSlotSeparator.call(engine, node, read) ?? undefined

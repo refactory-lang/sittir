@@ -7,6 +7,7 @@ import type {
 	QuerySlots,
 	StructureTable,
 	TriviaFacts,
+	VisitPlaces,
 	VisitStored
 } from '@sittir/types';
 import { bindRuntime } from '@sittir/common/utils';
@@ -2812,6 +2813,292 @@ export const visitStored: VisitStored = (kind, stored, slot, word) => {
 				slot('_receiver', stored._receiver, NO_WORDS) &&
 				slot('_formal_parameters_elements_receiver_group', stored._formal_parameters_elements_receiver_group, NO_WORDS)
 			);
+		default:
+			return true;
+	}
+};
+
+export const visitPlaces: VisitPlaces = (kind, cell, list, flag) => {
+	switch (kind) {
+		case 2:
+		case 4:
+		case 6:
+		case 141:
+		case 187:
+		case 193:
+		case 198:
+		case 212:
+		case 215:
+		case 228:
+		case 247:
+		case 265:
+		case 283:
+		case 284:
+		case 330:
+		case 342:
+		case 347:
+			return cell(0, 2, NO_WORDS) && cell(1, 3, NO_WORDS);
+		case 3:
+		case 5:
+		case 268:
+		case 297:
+			return cell(0, 2, NO_WORDS) && cell(1, 3, NO_WORDS) && cell(2, 4, NO_WORDS);
+		case 117:
+		case 118:
+		case 134:
+		case 135:
+		case 136:
+		case 137:
+		case 142:
+		case 143:
+		case 144:
+		case 145:
+		case 182:
+		case 196:
+		case 204:
+		case 208:
+		case 209:
+		case 218:
+		case 220:
+		case 221:
+		case 227:
+		case 232:
+		case 241:
+		case 245:
+		case 256:
+		case 258:
+		case 260:
+		case 273:
+		case 279:
+		case 290:
+		case 311:
+		case 320:
+		case 321:
+		case 345:
+		case 348:
+			return cell(0, 2, NO_WORDS);
+		case 138:
+		case 261:
+		case 267:
+		case 272:
+			return (
+				cell(0, 2, NO_WORDS) &&
+				cell(1, 3, NO_WORDS) &&
+				cell(2, 4, NO_WORDS) &&
+				cell(3, 5, NO_WORDS) &&
+				cell(4, 6, NO_WORDS) &&
+				cell(5, 7, NO_WORDS)
+			);
+		case 139:
+		case 140:
+			return (
+				cell(0, 2, NO_WORDS) &&
+				cell(1, 3, NO_WORDS) &&
+				cell(2, 4, NO_WORDS) &&
+				cell(3, 5, NO_WORDS) &&
+				cell(4, 6, NO_WORDS)
+			);
+		case 156:
+			return cell(0, 2, NO_WORDS) && list(1, 3, words0);
+		case 165:
+		case 180:
+		case 201:
+		case 210:
+		case 211:
+		case 213:
+			return cell(0, 2, words1);
+		case 168:
+			return cell(0, 2, words2) && cell(1, 3, words1);
+		case 169:
+			return cell(0, 2, NO_WORDS) && cell(1, 3, NO_WORDS) && cell(2, 4, words1);
+		case 170:
+			return cell(0, 2, words1) && cell(1, 3, NO_WORDS) && cell(2, 4, words1);
+		case 171:
+			return cell(0, 2, words1) && cell(1, 3, words2);
+		case 172:
+		case 175:
+		case 230:
+		case 339:
+			return cell(0, 2, NO_WORDS) && cell(1, 3, words1);
+		case 173:
+		case 192:
+		case 199:
+		case 235:
+		case 251:
+		case 252:
+		case 300:
+		case 302:
+		case 314:
+		case 316:
+		case 331:
+		case 334:
+		case 343:
+		case 344:
+		case 346:
+			return list(0, 2, NO_WORDS);
+		case 174:
+			return cell(0, 2, words1) && cell(1, 3, words1) && cell(2, 4, words1);
+		case 179:
+			return list(0, 2, NO_WORDS) && cell(1, 3, words1);
+		case 181:
+			return cell(0, 2, words3);
+		case 183:
+			return (
+				cell(0, 2, NO_WORDS) &&
+				list(1, 3, NO_WORDS) &&
+				cell(2, 4, words2) &&
+				cell(3, 5, NO_WORDS) &&
+				cell(4, 6, NO_WORDS)
+			);
+		case 184:
+			return cell(0, 2, words4) && cell(1, 3, NO_WORDS);
+		case 185:
+		case 313:
+		case 338:
+			return cell(0, 2, words1) && cell(1, 3, NO_WORDS);
+		case 186:
+		case 206:
+			return cell(0, 2, words1) && cell(1, 3, words1);
+		case 188:
+		case 229:
+		case 301:
+		case 303:
+			return list(0, 2, words1);
+		case 189:
+			return cell(0, 2, words5) && cell(1, 3, NO_WORDS) && cell(2, 4, NO_WORDS);
+		case 190:
+		case 254:
+		case 257:
+		case 294:
+		case 318:
+		case 319:
+		case 341:
+			return list(0, 2, words2);
+		case 191:
+		case 243:
+		case 326:
+		case 340:
+			return list(0, 2, NO_WORDS) && cell(1, 3, NO_WORDS);
+		case 194:
+			return cell(0, 2, words6) && list(1, 3, words0);
+		case 197:
+			return flag(0, 2, 0) && cell(1, 3, words2) && cell(2, 4, NO_WORDS);
+		case 200:
+			return cell(0, 2, words7);
+		case 203:
+		case 248:
+		case 259:
+		case 263:
+		case 269:
+		case 274:
+			return list(0, 2, words0);
+		case 205:
+		case 223:
+			return cell(0, 2, NO_WORDS) && cell(1, 3, words0);
+		case 207:
+			return cell(0, 2, words0) && cell(1, 3, NO_WORDS);
+		case 216:
+		case 291:
+		case 317:
+			return cell(0, 2, NO_WORDS) && cell(1, 3, words2) && cell(2, 4, words7) && cell(3, 5, NO_WORDS);
+		case 219:
+			return cell(0, 2, NO_WORDS) && cell(1, 3, NO_WORDS) && list(2, 4, NO_WORDS) && cell(3, 5, NO_WORDS);
+		case 222:
+			return cell(0, 2, NO_WORDS) && cell(1, 3, words0) && cell(2, 4, words0);
+		case 224:
+			return cell(0, 2, NO_WORDS) && cell(1, 3, words1) && list(2, 4, NO_WORDS) && cell(3, 5, words0);
+		case 225:
+			return cell(0, 2, NO_WORDS) && cell(1, 3, words1) && cell(2, 4, words0);
+		case 234:
+			return list(0, 3, NO_WORDS) && flag(1, 2, 0) && cell(2, 4, NO_WORDS) && cell(3, 5, NO_WORDS);
+		case 237:
+			return list(0, 2, words8) && cell(1, 3, NO_WORDS);
+		case 239:
+		case 240:
+		case 242:
+		case 335:
+		case 336:
+			return cell(0, 2, NO_WORDS) && list(1, 3, NO_WORDS);
+		case 244:
+			return flag(0, 2, 0) && cell(1, 3, NO_WORDS);
+		case 246:
+		case 249:
+			return cell(0, 2, NO_WORDS) && cell(1, 3, NO_WORDS) && cell(2, 4, NO_WORDS) && cell(3, 5, NO_WORDS);
+		case 250:
+			return (
+				cell(0, 2, NO_WORDS) &&
+				cell(1, 3, NO_WORDS) &&
+				cell(2, 4, NO_WORDS) &&
+				cell(3, 5, NO_WORDS) &&
+				cell(4, 6, NO_WORDS) &&
+				cell(5, 7, NO_WORDS) &&
+				cell(6, 8, NO_WORDS)
+			);
+		case 253:
+			return list(0, 2, NO_WORDS) && cell(1, 3, NO_WORDS) && cell(2, 4, NO_WORDS);
+		case 255:
+			return cell(0, 2, words2);
+		case 266:
+		case 275:
+		case 295:
+			return cell(0, 2, NO_WORDS) && cell(1, 3, words2) && list(2, 4, NO_WORDS);
+		case 270:
+			return (
+				cell(0, 2, NO_WORDS) && cell(1, 3, words2) && cell(2, 4, NO_WORDS) && cell(3, 5, NO_WORDS) && cell(4, 6, words1)
+			);
+		case 277:
+			return cell(0, 2, words7) && cell(1, 3, NO_WORDS) && cell(2, 4, words1);
+		case 282:
+			return list(0, 2, NO_WORDS) && cell(1, 3, words2);
+		case 285:
+			return cell(0, 2, words2) && list(1, 3, NO_WORDS);
+		case 292:
+			return list(0, 2, NO_WORDS) && cell(1, 3, words2) && cell(2, 4, NO_WORDS);
+		case 293:
+			return cell(0, 2, NO_WORDS) && cell(1, 3, words2) && list(2, 4, NO_WORDS) && cell(3, 5, NO_WORDS);
+		case 296:
+			return (
+				cell(0, 2, NO_WORDS) &&
+				cell(1, 3, NO_WORDS) &&
+				list(2, 4, NO_WORDS) &&
+				cell(3, 5, words3) &&
+				cell(4, 6, NO_WORDS) &&
+				cell(5, 7, NO_WORDS) &&
+				cell(6, 8, NO_WORDS) &&
+				cell(7, 9, NO_WORDS) &&
+				cell(8, 10, NO_WORDS)
+			);
+		case 306:
+			return cell(0, 2, words6) && cell(1, 3, words1);
+		case 307:
+			return cell(0, 2, words6) && cell(1, 3, NO_WORDS);
+		case 312:
+			return cell(0, 2, words2) && cell(1, 3, words2);
+		case 323:
+			return list(0, 2, NO_WORDS) && cell(1, 3, words2) && list(2, 4, NO_WORDS) && cell(3, 5, NO_WORDS);
+		case 324:
+			return list(0, 2, NO_WORDS) && cell(1, 3, words2) && cell(2, 4, NO_WORDS) && cell(3, 5, NO_WORDS);
+		case 325:
+			return list(0, 3, words1) && flag(1, 2, 0, 310);
+		case 328:
+			return cell(0, 2, words4) && cell(1, 3, NO_WORDS) && cell(2, 4, NO_WORDS);
+		case 329:
+			return cell(0, 2, NO_WORDS) && cell(1, 3, words9) && cell(2, 4, NO_WORDS);
+		case 332:
+			return (
+				cell(0, 2, words1) &&
+				cell(1, 3, NO_WORDS) &&
+				list(2, 4, NO_WORDS) &&
+				cell(3, 5, words2) &&
+				cell(4, 6, NO_WORDS) &&
+				cell(5, 7, NO_WORDS)
+			);
+		case 333:
+			return (
+				cell(0, 2, NO_WORDS) && cell(1, 3, words2) && cell(2, 4, words7) && cell(3, 5, NO_WORDS) && cell(4, 6, words1)
+			);
+		case 337:
+			return cell(0, 2, NO_WORDS) && list(1, 3, NO_WORDS) && cell(2, 4, NO_WORDS);
 		default:
 			return true;
 	}

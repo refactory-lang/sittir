@@ -1,8 +1,10 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import python from '@sittir/python';
 import typescript from '@sittir/typescript';
 import { sharedEngine } from '@sittir/common/testing';
 import { createEngine } from '../src/create-engine.ts';
+import { treeOf } from '../src/tree-token.ts';
+import { handleOf } from '../src/engine-scope.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -248,6 +250,78 @@ describe.each(['object', 'arena'] as const)('a query on code that was built or c
 			expect(callees((c) => c.callee.match(/^self\./))).toEqual(['self.go', 'self.stop']);
 			expect(callees((c) => c.callee.eq('self.go'))).toEqual(['self.go']);
 			expect(callees((c) => c.callee.eq('self.run'))).toEqual([]);
+		});
+	});
+
+	describe('a tree with one changed function', () => {
+		const changed = () => {
+			const root = py.parse(`${FUNCTIONS}k(x)\nm(1, k(y))\n`);
+			nth(py, root, 'FunctionDefinition').$update((draft: any) => void (draft.name = 'h'));
+			return root;
+		};
+		const callsOf = (root: any): any => root.$query().$descendants.ofType(py.kinds.Call);
+		const isK = (c: any): unknown => c.callee.eq('k');
+
+		it('is asked a condition after a step that is not handed to the native search', () => {
+			expect(Array.from(callsOf(changed()).slice(0).where(isK), String)).toEqual(['k(x)', 'k(y)']);
+			expect(Array.from(changed().$query().$descendants.slice(1).ofType(py.kinds.Call).where(isK), String)).toEqual(['k(x)', 'k(y)']);
+			expect(Array.from(callsOf(changed()).filter(() => true).where(isK), String)).toEqual(['k(x)', 'k(y)']);
+		});
+
+		it('changes at a hit alone, in a part that stood as it was read and in one a builder made', () => {
+			const root = changed();
+			callsOf(root).where(isK).at(1).$update((draft: any) => void (draft.callee = 'q'));
+			expect(String(root)).toBe(`${FUNCTIONS.replace('def f', 'def h')}k(x)\nm(1, q(y))\n`);
+			const built = py.build.call({ callee: 'f', arguments: ['a', 'b'] });
+			[...built.$query().$descendants.ofType(py.kinds.Identifier)][1].$update((draft: any) => void (draft.text = 'z'));
+			expect(String(built)).toBe('f(z, b)');
+		});
+
+		it('ends a query when it is updated, and not when a copy is made or an edit fails', () => {
+			const root = changed();
+			const names = root.$query().$descendants.ofType(py.kinds.Identifier)[Symbol.iterator]();
+			expect(names.next().value.$text()).toBe('h');
+			root.$with.statements();
+			root.$withEdits((draft: any) => void draft.statements.pop());
+			expect(() => root.$update(() => { throw new Error('no'); })).toThrow('no');
+			expect(names.next().value.$text()).toBe('a');
+			root.$update((draft: any) => void draft.statements.pop());
+			expect(() => names.next()).toThrow('before an edit changed its tree');
+		});
+
+		it('prints a node to test its text only where it was changed and has parts', () => {
+			const root = changed();
+			nth(py, root, 'Call').$update((draft: any) => void (draft.arguments = ['z']));
+			const handle = handleOf(root) as { current: any };
+			const engine = handle.current;
+			const print = vi.fn((node: unknown) => engine.render(node));
+			const printsOf = (kind: string, where: (c: any) => unknown): number => {
+				print.mockClear();
+				const view = root.$query().$descendants.ofType(py.kinds[kind]).where(where);
+				handle.current = Object.create(engine, { render: { value: print } });
+				try {
+					Array.from(view);
+				} finally {
+					handle.current = engine;
+				}
+				return print.mock.calls.length;
+			};
+			expect(printsOf('FunctionDefinition', (f) => f.name.eq('h').and(f.async.eq(true)).and(f.parameters.count().eq(2)))).toBe(0);
+			expect(printsOf('ExpressionStatement', (e) => e.content.match(/^k/))).toBe(1);
+		});
+
+		it('stops at the first hit without searching the parts after it', () => {
+			const root = changed();
+			const { query } = (nodeStorage === 'arena' ? root.$tree : treeOf(root.statements()[1]))!;
+			const search = vi.spyOn(query, 'descendantsOfEach');
+			try {
+				expect(root.$query().$descendants.ofType(py.kinds.FunctionDefinition).find().name().$text()).toBe('h');
+				expect(search).not.toHaveBeenCalled();
+				expect(Array.from(root.$query().$descendants.ofType(py.kinds.FunctionDefinition))).toHaveLength(3);
+				expect(search).toHaveBeenCalled();
+			} finally {
+				search.mockRestore();
+			}
 		});
 	});
 });

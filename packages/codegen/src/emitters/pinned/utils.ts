@@ -5,6 +5,14 @@ import { alike, codeKit, pinnedGapsOf, regexOf, type B, type Expression } from '
 import type { EmitBuilt } from './index.ts';
 import { typeNodeOf } from './type-expression.ts';
 
+const PLACE_VISITORS = ['cell', 'list', 'flag', 'count'] as const;
+
+interface PlaceVisit {
+	readonly visitor: (typeof PLACE_VISITORS)[number];
+	readonly at: readonly number[];
+	readonly words?: string;
+}
+
 export function emitUtils(builders: B, input: UtilsEmitInput, pin: string, kinds: PinnedKinds): EmitBuilt {
 	const t = pinnedGapsOf(builders, pin);
 	const { id, dot, call, num, str, obj, objectOf, key, header, imported, typeImported, specifier, typeSpecifier, freeze, and, ternary, typeIs, paren, typeRef, lambda, block, ret, switched } = codeKit(t, kinds);
@@ -62,6 +70,22 @@ export function emitUtils(builders: B, input: UtilsEmitInput, pin: string, kinds
 			? t.true
 			: block(switched('kind', alike(visits).map(([labels, parts]) => [labels, ret(and(parts.map(([storageKey, shown]) => call(id(typeof shown === 'number' ? 'word' : 'slot'), str(storageKey), dot(id('stored'), storageKey), typeof shown === 'number' ? num(shown) : id(shown))))!)]), num, t.true))
 	);
+	const placed = input.querySlots.flatMap(([kindId, slots]) => {
+		const parts = slots.flatMap(({ slot, place, keywordKind, named }): PlaceVisit[] => {
+			if (place === undefined) return [];
+			if ('run' in place) return [{ visitor: place.run ? 'list' : 'cell', at: [slot, place.word], words: named === undefined ? 'NO_WORDS' : wordLists.get(JSON.stringify(named))!.name }];
+			const shown = keywordKind !== undefined && named?.includes(keywordKind) === true ? [keywordKind] : [];
+			return ['bit' in place ? { visitor: 'flag', at: [slot, place.word, place.bit, ...shown] } : { visitor: 'count', at: [slot, place.word, ...shown] }];
+		});
+		return parts.length === 0 ? [] : [[kindId, parts] as const];
+	});
+	const visitorsUsed = PLACE_VISITORS.map((visitor) => placed.some(([, parts]) => parts.some((part) => part.visitor === visitor)));
+	const visitPlaces = lambda(
+		placed.length === 0 ? [] : ['kind', ...PLACE_VISITORS.slice(0, visitorsUsed.lastIndexOf(true) + 1).map((visitor, i) => (visitorsUsed[i] ? visitor : `_${visitor}`))],
+		placed.length === 0
+			? t.true
+			: block(switched('kind', alike(placed).map(([labels, parts]) => [labels, ret(and(parts.map(({ visitor, at, words }) => call(id(visitor), ...at.map(num), ...(words === undefined ? [] : [id(words)]))))!)]), num, t.true))
+	);
 	const { trivia } = input;
 	const kindName = t.arrowFunction.callSignature({
 		parameters: t.formalParameters(
@@ -100,7 +124,7 @@ export function emitUtils(builders: B, input: UtilsEmitInput, pin: string, kinds
 	]);
 	const root = t.program({
 		statements: [
-			typeImported('@sittir/types', ...['AnyUntypedNode', ...(paths.named.length === 0 ? [] : ['QuerySlotPath']), 'QuerySlotPaths', 'QuerySlotKinds', 'QuerySlots', 'StructureTable', 'TriviaFacts', 'VisitStored'].map(specifier)).$trivia.leading(header()),
+			typeImported('@sittir/types', ...['AnyUntypedNode', ...(paths.named.length === 0 ? [] : ['QuerySlotPath']), 'QuerySlotPaths', 'QuerySlotKinds', 'QuerySlots', 'StructureTable', 'TriviaFacts', 'VisitPlaces', 'VisitStored'].map(specifier)).$trivia.leading(header()),
 			imported('@sittir/common/utils', specifier('bindRuntime')),
 			imported('./types.js', specifier('KIND_NAMES'), typeSpecifier(input.typeMap)),
 			imported('./consts.js', specifier('INNER_SITES')),
@@ -111,9 +135,10 @@ export function emitUtils(builders: B, input: UtilsEmitInput, pin: string, kinds
 			exported('querySlotPaths', paths.answer, 'QuerySlotPaths'),
 			...held.named.map(({ name, fact }) => declared(name, numbers(fact), typeNodeOf(t, kinds, readonlyType(arrayType(predefinedType('number')))) as never)),
 			exported('querySlotKinds', held.answer, 'QuerySlotKinds'),
-			...(visits.some(([, parts]) => parts.some(([, shown]) => shown === 'NO_WORDS')) ? [declared('NO_WORDS', numbers([]), typeNodeOf(t, kinds, readonlyType(arrayType(predefinedType('number')))) as never)] : []),
+			...(visits.some(([, parts]) => parts.some(([, shown]) => shown === 'NO_WORDS')) || placed.some(([, parts]) => parts.some(({ words }) => words === 'NO_WORDS')) ? [declared('NO_WORDS', numbers([]), typeNodeOf(t, kinds, readonlyType(arrayType(predefinedType('number')))) as never)] : []),
 			...[...wordLists.values()].map(({ name, named }) => declared(name, numbers(named), typeNodeOf(t, kinds, readonlyType(arrayType(predefinedType('number')))) as never)),
 			exported('visitStored', visitStored, 'VisitStored'),
+			exported('visitPlaces', visitPlaces, 'VisitPlaces'),
 			exported('structure', tableOf(input.structure.map(([kindId, row]) => [kindId, jsonOf(row)] as const)), 'StructureTable'),
 			t.exportStatementDefaultDeclaration({
 				content: t.lexicalDeclaration({

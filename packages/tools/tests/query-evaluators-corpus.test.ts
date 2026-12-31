@@ -14,7 +14,9 @@ import type { QueryPlan, QuerySlotEntry, SlotSubject } from '@sittir/types';
 import { createEngine } from '@sittir/common';
 import { allGrammars } from '@sittir/codegen/grammars';
 import { holds, planSubjects, type PlanSubjects } from '@sittir/model/plan-holds';
-import { storedItems, storedNodeOf } from '../../common/src/query.ts';
+import { recordItems, storedItems, storedNodeOf } from '../../common/src/query.ts';
+import { storedRecordOf } from '../../common/src/record-walk.ts';
+import { handleArenaOf } from '../../common/src/built-ref.ts';
 import { HANDLE } from '../../common/src/handle.ts';
 import { routeReadOf } from '../../common/src/record-view.ts';
 import { treeOf } from '../../common/src/tree-token.ts';
@@ -65,14 +67,17 @@ type Node = any;
 const isHolder = (node: Node): boolean => typeof node === 'object' && typeof node.$query === 'function';
 const holdersOf = (root: Node): readonly Node[] => [root, ...root.$query().$descendants].filter(isHolder);
 
-async function askingOf(grammar: string) {
-	const engine: any = await createEngine(await languageByName(grammar), { nodeStorage: 'object' });
+type Storage = 'object' | 'arena';
+const CASES = allGrammars().flatMap((grammar) => (['object', 'arena'] as const).map((nodeStorage) => [grammar, nodeStorage] as const));
+
+async function askingOf(grammar: string, nodeStorage: Storage) {
+	const engine: any = await createEngine(await languageByName(grammar), { nodeStorage });
 	const { hooks } = await import(`../../${grammar}/src/api.ts`);
 	const kindNames = new Map(Object.entries(engine.kinds).map(([name, kind]) => [kind, name]));
 	const slotsOf = (kind: number): readonly SlotSubject[] => (hooks.querySlots[kind] ?? []).map(([, slot]: QuerySlotEntry) => ({ slots: { [kind]: slot } }));
 	const differing = new Map<string, string>();
 	let asked = 0;
-	const subjectsOf = (nodes: readonly Node[]): readonly PlanSubjects[] => nodes.map((node) => planSubjects([storedNodeOf(node)], storedItems(hooks, node[HANDLE])));
+	const subjectsOf = (nodes: readonly Node[]): readonly PlanSubjects[] => nodes.map((node) => (nodeStorage === 'object' ? planSubjects([storedNodeOf(node)], storedItems(hooks, node[HANDLE])) : planSubjects([storedRecordOf(node)], recordItems(hooks, handleArenaOf(node)!))));
 	/** Every condition on every slot, asked in JavaScript of `here` and in Rust of `there`, the same nodes in the same order. */
 	const ask = (name: string, here: readonly Node[], there: readonly Node[], textCompared: (text: string) => boolean = () => true): void => {
 		const tree = treeOf(there[0])!.query!;
@@ -98,8 +103,8 @@ async function askingOf(grammar: string) {
 	return { engine, ask, differing, askedOf: () => asked };
 }
 
-it.each(allGrammars())('%s: Rust and JavaScript answer every condition on every slot alike', async (grammar) => {
-	const { ask, differing, askedOf, ...asking } = await askingOf(grammar);
+it.each(CASES)('%s, %s storage: Rust and JavaScript answer every condition on every slot alike', async (grammar, nodeStorage) => {
+	const { ask, differing, askedOf, ...asking } = await askingOf(grammar, nodeStorage);
 	using engine = asking.engine;
 	for (const { name, source } of loadCorpusEntries(grammar)) {
 		const root = engine.parse(source);
@@ -111,8 +116,8 @@ it.each(allGrammars())('%s: Rust and JavaScript answer every condition on every 
 	expect(askedOf()).toBeGreaterThan(0);
 }, 120_000);
 
-it.each(allGrammars())('%s: an edited tree answers every condition as its print does once parsed', async (grammar) => {
-	const { ask, differing, askedOf, ...asking } = await askingOf(grammar);
+it.each(CASES)('%s, %s storage: an edited tree answers every condition as its print does once parsed', async (grammar, nodeStorage) => {
+	const { ask, differing, askedOf, ...asking } = await askingOf(grammar, nodeStorage);
 	using engine = asking.engine;
 	const apart: string[] = [];
 	for (const { name, source } of loadCorpusEntries(grammar)) {

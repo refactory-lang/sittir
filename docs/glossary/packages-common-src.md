@@ -356,6 +356,8 @@ The entries of an object-storage batch. Each node is read by its coordinate and 
 
 The entries of an arena batch. A node with a record of its own (`NamedRecord`) is made by its address (`Arena.node`) and takes the link of the record that holds it, with the word and item of its own cell; a leaf, named by its holder and site, is made through `Arena.named` and takes its holder's link. A leaf named by its `TextRef` (`NamedLeaf`) takes its kind from it. An entry keeps the address of its record, not the item the batch gave, so the batch's own objects die young.
 
+The entries of a part of a changed tree have no read to be asked in, so each is given to the JavaScript evaluator as its record (`StoredRecord`).
+
 ### `packages/common/src/query.ts::routeLinks`
 
 The link of each entry of a batch's `prefixes`, made by `next` when first asked for and shared by every hit under that step, from the link of the entry before it up to `start`, the receiver's.
@@ -394,9 +396,13 @@ How the JavaScript evaluator (`planSubjects`) reads the slots of a node in objec
 
 A node that still stands as it was read is compared by the bytes its own coordinate spans, as Rust compares it. A changed or built one has no such bytes and is compared by its rendered text, without its own leading and trailing comments. A comment that a node inside it holds at its edge stays in that text.
 
+### `packages/common/src/query.ts::recordItems`
+
+`storedItems` for arena storage: how the JavaScript evaluator reads the slots of a built or changed tree's records (`valuesIn`). Both go through one reading of keywords, words and texts (`itemsOver`).
+
 ### `packages/common/src/query.ts::whereHolds`
 
-Keeps the entries of a batch whose slots satisfy a `where` condition. A node that was built or changed is asked here (`holds` over `storedItems`). The other entries are grouped by kind and by the read their routes start at, the receiver's for a walk's and the node's own for a slot's item, the plan of each kind comes from the step (`whereStep`) and is evaluated natively over the group's addresses in one call. An entry that is not a parsed node has no slots to read and is refused.
+Keeps the entries of a batch whose slots satisfy a `where` condition. A node that was built or changed is asked here (`holds` over `storedItems` or `recordItems`). The other entries are grouped by kind, by the tree they were read in and by the read their routes start at, the receiver's for a walk's and the node's own for a slot's item, the plan of each kind comes from the step (`whereStep`) and is evaluated natively over the group's addresses in one call. An entry that is not a parsed node has no slots to read and is refused.
 
 ### `packages/common/src/query.ts::sharedPlan`
 
@@ -1705,6 +1711,10 @@ Arena storage's parse. The native side writes the source's records into the buil
 ### `packages/common/src/built-arena.ts::Arena::readText`
 
 A read node's text, from the entry of its read's source (`sourceOf`), the read its caller supplies from the node's route, through the source's `SourceText` (`sourceText`) and `spanText`, with the record's chunk checked live (`liveWords`) and no native call. A text cell and an `ERROR` placed on a side read their text through it each time they are asked; a node with no record of its own (`parsedLeaf`) keeps its first answer, and asks here only when nobody gave it its `TextRef`. The text is the source's one string, sliced through its `ByteIndexTable` when it is not ASCII. Its span lies on character boundaries, as every span a parse's records give does: a span that splits a character is not refused and reads a wrong slice. A span past the source's end or reversed is refused, and so is a read whose record's chunk or source's chunk is freed.
+
+### `packages/common/src/built-arena.ts::Arena::standingText`
+
+The text of the record at `at` as its read left it (`standsAsRead`); `undefined` for one an edit or a builder wrote, whose text is only known once it is printed.
 
 ### `packages/common/src/built-arena.ts::Arena::standsAsRead`
 
@@ -4723,3 +4733,43 @@ What one start gave: whether it is a hit itself (`own`), and the hits under it, 
 ### `packages/common/src/query.ts::StartsBatch`
 
 What one call over several starts gave. A start with no hit is left out. `query.ts::partEntries` puts the hits between the changed nodes JavaScript walked, in the order of the walk.
+
+### `packages/common/src/record-walk.ts::StoredRecord`
+
+A node of a built or changed tree in arena storage as a query reads it: its kind and the address of its record, none for a leaf. Its text, the link its children hang under and its view are made only when asked for. `text` is `undefined` for a node that was changed and has parts, which has to be printed.
+
+### `packages/common/src/record-walk.ts::recordIn`
+
+The record at `at` as a query reads it (`StoredRecord`), held by the cell at `word` and `item` of the record `holder` leads to.
+
+### `packages/common/src/record-walk.ts::leafIn`
+
+The leaf whose `TextRef` is at `textRef` as a query reads it (`StoredRecord`), held by a cell of the record at `holder`, whose link is `link`.
+
+### `packages/common/src/record-walk.ts::storedRecordOf`
+
+An arena node in hand as a query reads it (`StoredRecord`), its view the node itself; `undefined` for a node no arena holds.
+
+### `packages/common/src/record-walk.ts::delimiterIn`
+
+The delimiters a list's record was given, for a condition on a trailing separator.
+
+### `packages/common/src/record-walk.ts::valuesIn`
+
+What a slot of a record holds, by the slot's number, as `storedItems` gives it in object storage: the values in order, a hole as `null`, and for a keyword how often it is there. The words of the record are read where the generated `visitPlaces` says. `undefined` for a leaf and for a token whose parts were not read, which have no slots.
+
+### `packages/common/src/record-walk.ts::RecordHit`
+
+A node the walk met, by numbers: the address of its record, of its `TextRef` or, for a word held as its kind, that kind, with the cell that holds it and the link of the holder. A `part` stands as it was read, and is searched by Rust in place of being entered.
+
+### `packages/common/src/record-walk.ts::RecordWalkOver`
+
+What a walk over records returns: the kinds wanted, whether it goes deeper than the children, and whether a part that stands as it was read is returned whole (`parts`).
+
+### `packages/common/src/record-walk.ts::RecordWalk`
+
+Walks the nodes under a record of a built or changed tree in arena storage, depth first and in the order of the slots, some hits at a time.
+
+Nothing is made for a cell. The cells still to visit are numbers on one stack, each record on the way down has its stretch of it, and the generated `visitPlaces` gives the places of a kind as constants. A link is made for a hit and the records above it only, and the records of one path share theirs.
+
+The words of a chunk are looked up once for each call of `next`. They are looked up again at the next call, because a release between two calls can free a chunk and give its number out again. Each call refuses a tree that was changed or released since.

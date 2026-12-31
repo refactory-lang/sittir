@@ -7,6 +7,7 @@ import type {
 	QuerySlots,
 	StructureTable,
 	TriviaFacts,
+	VisitPlaces,
 	VisitStored
 } from '@sittir/types';
 import { bindRuntime } from '@sittir/common/utils';
@@ -409,6 +410,51 @@ export const visitStored: VisitStored = (kind, stored, slot, word) => {
 			);
 		case 86:
 			return slot('_disabled', stored._disabled, NO_WORDS) && slot('_pattern', stored._pattern, NO_WORDS);
+		default:
+			return true;
+	}
+};
+
+export const visitPlaces: VisitPlaces = (kind, cell, list, flag) => {
+	switch (kind) {
+		case 43:
+		case 51:
+		case 55:
+		case 59:
+		case 62:
+		case 64:
+		case 71:
+		case 72:
+		case 73:
+		case 79:
+		case 82:
+			return cell(0, 2, NO_WORDS);
+		case 52:
+		case 53:
+			return list(0, 2, NO_WORDS);
+		case 56:
+		case 57:
+		case 75:
+		case 80:
+		case 81:
+		case 84:
+		case 86:
+			return cell(0, 2, NO_WORDS) && cell(1, 3, NO_WORDS);
+		case 58:
+			return flag(0, 2, 0, 83) && flag(1, 2, 1, 14) && list(2, 3, NO_WORDS) && flag(3, 2, 2, 14);
+		case 61:
+			return cell(0, 2, words0) && cell(1, 3, words0);
+		case 63:
+		case 85:
+			return cell(0, 2, NO_WORDS) && cell(1, 3, NO_WORDS) && cell(2, 4, NO_WORDS);
+		case 67:
+		case 68:
+		case 69:
+			return flag(0, 2, 0, 77);
+		case 70:
+			return cell(0, 3, NO_WORDS) && flag(1, 2, 0, 77);
+		case 78:
+			return cell(0, 2, words1) && cell(1, 3, NO_WORDS);
 		default:
 			return true;
 	}

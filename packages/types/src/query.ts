@@ -67,6 +67,18 @@ export type VisitStored = (
 	word: (key: string, held: unknown, kind: number) => boolean
 ) => boolean;
 
+/**
+ * Hands over the places a record of `kind` holds its slots at in arena storage, in the order of its slots, until a visitor returns false; returns whether none did.
+ * `slot` is the slot's number and `word` the word its record holds it at. `cell` gets the place of one value and `list` that of a list, each with the words, by kind number, that the slot shows as named; `flag` gets the bit that says whether a keyword is there and `count` the word that says how often it is, each with the keyword's kind where the grammar names it.
+ */
+export type VisitPlaces = (
+	kind: number,
+	cell: (slot: number, word: number, words: readonly number[]) => boolean,
+	list: (slot: number, word: number, words: readonly number[]) => boolean,
+	flag: (slot: number, word: number, bit: number, kind?: number) => boolean,
+	count: (slot: number, word: number, kind?: number) => boolean
+) => boolean;
+
 /** What a language reads at or under a vocabulary path. */
 export interface QueryPath {
 	/** The kinds of the nodes read there. */

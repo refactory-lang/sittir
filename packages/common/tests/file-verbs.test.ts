@@ -557,7 +557,7 @@ describe.each(['object', 'arena'] as const)('a root built for a create or a rend
 		changed: node.$with?.name && String(node.$with.name(node.name())),
 		beside: node.$trivia?.leading?.().map(String)
 	});
-	const askedOfAParse = (node: any): readonly string[] => ['$query', '$snapshot'].filter((member) => node[member] !== undefined);
+	const askedOfAParse = (node: any): readonly string[] => ['$snapshot'].filter((member) => node[member] !== undefined);
 
 	it.each<[title: string, verbs: readonly ('create' | 'render')[], pick: (root: any, build: any) => unknown]>([
 		['a root it built', ['create', 'render'], (root, build) => build.sourceFile({ statements: root.statements().map((statement: any) => statement.$with.name(build.identifier('z'))) })],

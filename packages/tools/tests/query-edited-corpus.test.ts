@@ -15,8 +15,10 @@ type Way = 'native parts' | 'every node here';
 const lineOf = (hit: any): string => (typeof hit === 'number' ? String(hit) : `${hit.$type} ${typeof hit.$text === 'function' ? hit.$text() : ''}`);
 const linesOf = (root: any): readonly string[] => Array.from(root.$query().$descendants, lineOf);
 
-it.each(allGrammars())('%s: a query over an edited tree returns the hits of the tree as read, the edited leaf apart', async (grammar) => {
-	using engine: any = await createEngine(await languageByName(grammar), { nodeStorage: 'object' });
+const CASES = allGrammars().flatMap((grammar) => (['object', 'arena'] as const).map((nodeStorage) => [grammar, nodeStorage] as const));
+
+it.each(CASES)('%s, %s storage: a query over an edited tree returns the hits of the tree as read, the edited leaf apart', async (grammar, nodeStorage) => {
+	using engine: any = await createEngine(await languageByName(grammar), { nodeStorage });
 	const differing: string[] = [];
 	let edited = 0;
 	for (const { name, source } of loadCorpusEntries(grammar)) {
@@ -28,7 +30,9 @@ it.each(allGrammars())('%s: a query over an edited tree returns the hits of the 
 			if (at === undefined) continue;
 			for (const way of ['native parts', 'every node here'] as const satisfies readonly Way[]) {
 				const root = engine.parse(source);
-				if (way === 'every node here') Object.assign(treeOf(root)!.query!, { descendantsOfEach: undefined });
+				const { query } = treeOf(root)!;
+				const { descendantsOfEach } = query!;
+				Object.assign(query!, { descendantsOfEach: way === 'every node here' ? undefined : descendantsOfEach });
 				const leaf = [...root.$query().$descendants][at] as any;
 				const text = `${leaf.$text()}x`;
 				try {
@@ -39,6 +43,7 @@ it.each(allGrammars())('%s: a query over an edited tree returns the hits of the 
 				edited++;
 				const expected = lines.with(at, `${leaf.$type} ${text}`);
 				const found = linesOf(root);
+				Object.assign(query!, { descendantsOfEach });
 				const apart = found.findIndex((line, i) => line !== expected[i]);
 				if (apart >= 0 || found.length !== expected.length) differing.push(`${name}, ${way}, leaf ${at}: ${found.length} hits for ${expected.length}, first apart at ${apart}: ${found[apart]} for ${expected[apart]}`);
 			}

@@ -1144,6 +1144,35 @@ macro_rules! napi_engine {
                 ::serde_json::to_string(&batch).map_err(|e| ::napi::Error::from_reason(e.to_string()))
             }
 
+            /// `descendantsOfEach` for parts of a built or changed tree in
+            /// the built arena that stand as they were read: `starts` (a
+            /// JSON array of `query::NamedAddress`) names each by its record,
+            /// of one read or several, and the batch names what it finds as
+            /// `arenaDescendants` does. Refuses an engine already disposed,
+            /// a record that is no such part, and a plan whose pattern the
+            /// native matcher cannot compile.
+            #[::napi_derive::napi]
+            #[allow(clippy::too_many_arguments, reason = "each parameter is one of the JavaScript call's arguments")]
+            pub fn arena_descendants_of_each(
+                #[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineHandle>,
+                starts: String,
+                #[napi(ts_arg_type = "Array<import('../src/types.ts').TSKindId> | undefined | null")] kinds: Option<Vec<$crate::types::KindId>>,
+                resume_start: Option<u32>,
+                resume_path: Option<Vec<$crate::types::ChildPosition>>,
+                limit: f64,
+                plan: Option<String>,
+            ) -> ::napi::Result<String> {
+                let engine = engine.enter("arenaDescendantsOfEach")?;
+                let limit: u32 = $crate::napi_engine::checked_whole(limit, "limit")?;
+                let plan = plan.map(|json| $crate::napi_engine::compile_plan(&json)).transpose()?;
+                let starts: Vec<$crate::query::NamedAddress> = ::serde_json::from_str(&starts).map_err(|e| ::napi::Error::from_reason(e.to_string()))?;
+                let starts: Vec<$crate::arena::Address> = starts.iter().map(|start| $crate::arena::Address(start.name().address())).collect();
+                let batch = engine
+                    .descendants_of_each(&starts, &kinds.unwrap_or_default(), plan.as_ref(), resume_start.zip(resume_path.as_deref()), limit.max(1))
+                    .map_err(::napi::Error::from_reason)?;
+                ::serde_json::to_string(&batch).map_err(|e| ::napi::Error::from_reason(e.to_string()))
+            }
+
             /// `planHolds` for nodes a read left records of in the built
             /// arena: `addresses` (a JSON array of `query::NamedAddress`)
             /// names each past the call, all in `read`, the read their

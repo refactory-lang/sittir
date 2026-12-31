@@ -1400,6 +1400,23 @@ impl<'a, G: crate::arena::RecordGrammar> Records<'a, G> {
         Ok(Some(records))
     }
 
+    /// The records of the source the record at `record` was read from, as one
+    /// call reads them through `engine`, that record's node the first the
+    /// call names (`NodeIndex::ROOT`): a part an edit left as its read made
+    /// it, or a copy of one (`stands_as_read`). `None` for any other record.
+    ///
+    /// # Errors
+    ///
+    /// What reading the record and its source's entry refuses.
+    pub fn of_part(engine: &'a Engine<G>, built: &'a crate::arena::ArenaChunks, record: crate::arena::Address) -> Result<Option<Self>, crate::arena::ArenaError> {
+        if !crate::arena::ArenaRead::entry_at(built, record) || !crate::arena::stands_as_read(built, record)? {
+            return Ok(None);
+        }
+        let records = Self::of_bytes(engine, built, crate::arena::record_bytes(built, record)?.entry, None)?;
+        crate::arena::RunNodes::holding(built, records.bytes, record, &records.table, records.shape)?;
+        Ok(Some(records))
+    }
+
     /// The records the read whose own side record is at `read` left in
     /// `built`, as one call reads them through `engine`, no node named yet.
     ///
@@ -1676,21 +1693,10 @@ impl<G: EngineGrammar> ParsedTree<G> {
     /// leaves it.
     pub fn descendants_of_each(&self, starts: &[Address], kinds: &[KindId], plan: Option<&Plan>, resume: Option<(u32, &[ChildPosition])>, limit: u32) -> Result<crate::query::StartsBatch, String> {
         let mut nodes = Backing::nodes(self);
-        let mut parts = Vec::new();
-        let mut left = limit;
-        for (start, &from) in (0u32..).zip(starts).skip(resume.map_or(0, |(start, _)| start as usize)) {
+        crate::query::StartsBatch::over(starts, resume, limit, |from, inside, left| {
             let index = self.index_in(&mut nodes, from)?;
-            let inside = resume.filter(|&(stopped, _)| stopped == start).map(|(_, path)| path);
-            let (hits, stopped) = self.hits_under(&mut nodes, index, inside.is_none(), kinds, plan, inside, left, None)?;
-            left = left.saturating_sub(crate::types::narrow(hits.items.len() + usize::from(hits.own)));
-            if hits.own || !hits.items.is_empty() {
-                parts.push(crate::query::StartHits { start, ..hits });
-            }
-            if let Some(path) = stopped {
-                return Ok(crate::query::StartsBatch { parts, resume: Some(crate::query::StartsResume { start, path }) });
-            }
-        }
-        Ok(crate::query::StartsBatch { parts, resume: None })
+            self.hits_under(&mut nodes, index, inside.is_none(), kinds, plan, inside, left, None)
+        })
     }
 
     #[allow(clippy::too_many_arguments, reason = "the walk's own arguments")]

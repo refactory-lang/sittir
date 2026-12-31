@@ -6,11 +6,11 @@
 //! whichever batch found it and whichever node the walk starts at.
 #![cfg(feature = "arena")]
 
-use sittir_core::arena::{header_of, Address, ArenaRead, Cell, HydrateNode, ReadIdentity, RecordCells, RecordGrammar};
+use sittir_core::arena::{header_of, stands_as_read, Address, ArenaRead, Cell, HydrateNode, ReadIdentity, RecordCells, RecordGrammar};
 use sittir_core::engine::{Engine, EngineGrammar};
 use sittir_core::options::ResolvedOptions;
-use sittir_core::query::{BatchRoutes, NamedAddress, NamedBatch, NamedItem};
-use sittir_core::types::NodeId;
+use sittir_core::query::{BatchRoutes, NamedAddress, NamedBatch, NamedItem, StartHits, StartsResume};
+use sittir_core::types::{KindId, NodeId};
 use sittir_parity_tests::{edge_and_malformed_sources, fixture_sources, slot_cells};
 
 /// The record the cell at word `word` and item `item` of the record at
@@ -96,6 +96,71 @@ fn routes_lead_to_their_nodes<G: RecordGrammar + EngineGrammar + Copy, N: Hydrat
         }
     }
     found
+}
+
+/// The names of `items`, and the kinds of the units among them.
+fn names_in(items: &[NamedItem]) -> Vec<Result<NodeId, KindId>> {
+    items
+        .iter()
+        .map(|item| match item {
+            NamedItem::Record(record) => Ok(record.name),
+            NamedItem::Node(node) => Ok(node.name),
+            NamedItem::Leaf(leaf) => Ok(leaf.name),
+            NamedItem::Unit(kind) => Err(*kind),
+        })
+        .collect()
+}
+
+/// What a walk over `starts` finds in batches of `limit`: each start, and
+/// what is under it, every batch's routes checked.
+fn walked_each<G: RecordGrammar + EngineGrammar, N: RecordCells>(engine: &Engine<G>, starts: &[Address], limit: u32, source: &str) -> Vec<Result<NodeId, KindId>> {
+    let mut found = Vec::new();
+    let mut resume: Option<StartsResume> = None;
+    loop {
+        let at = resume.as_ref().map(|resume| (resume.start, resume.path.as_slice()));
+        let batch = engine.descendants_of_each(starts, &[], None, at, limit).unwrap_or_else(|refusal| panic!("a walk over {} starts of {source:?}: {refusal}", starts.len()));
+        assert!(batch.parts.iter().map(|part| part.items.len() + usize::from(part.own)).sum::<usize>() <= limit as usize, "a batch of {source:?} holds at most {limit} items");
+        for StartHits { start, own, items, prefixes, routes } in batch.parts {
+            let start = starts[start as usize];
+            if own {
+                found.push(Ok(NodeId::record(start.0)));
+            }
+            found.extend(names_in(&items));
+            check::<N>(engine.built(), &NamedBatch { items, resume: None, origin: NodeId::record(start.0), prefixes, routes }, start, source);
+        }
+        resume = batch.resume;
+        if resume.is_none() {
+            return found;
+        }
+    }
+}
+
+fn several_starts_find_what_each_finds<G: RecordGrammar + EngineGrammar + Copy, N: HydrateNode + RecordCells>(name: &str, grammar: G, options: fn() -> ResolvedOptions) -> usize {
+    let mut found = 0;
+    for source in fixture_sources(name) {
+        let mut engine = Engine::new(grammar, options()).expect("an engine");
+        let parsed = engine.parse_records::<N>(&source).unwrap_or_else(|refusal| panic!("{name} {source:?}: a read: {refusal}"));
+        let Some(root) = parsed.root else { continue };
+        let under = |from: NodeId, depth| engine.descendants_of(parsed.identity(), NamedAddress::Own(from), &[], None, None, u32::MAX, depth).unwrap_or_else(|refusal| panic!("a walk of {source:?}: {refusal}")).items;
+        let starts: Vec<Address> = names_in(&under(NodeId::record(root.0), Some(1)))
+            .into_iter()
+            .filter_map(|name| name.ok().filter(|name| name.site().is_none()).map(|name| Address(name.address())))
+            .filter(|&at| stands_as_read(engine.built(), at).expect("a record"))
+            .collect();
+        let expected: Vec<_> = starts.iter().flat_map(|start| std::iter::once(Ok(NodeId::record(start.0))).chain(names_in(&under(NodeId::record(start.0), None)))).collect();
+        for limit in [1, 4, u32::MAX] {
+            assert_eq!(walked_each::<G, N>(&engine, &starts, limit, &source), expected, "{name}: {} starts in batches of {limit} of {source:?}", starts.len());
+        }
+        found += expected.len();
+    }
+    found
+}
+
+#[test]
+fn a_walk_over_several_starts_finds_what_a_walk_from_each_finds() {
+    for (name, found) in sittir_parity_tests::each_grammar_read!(several_starts_find_what_each_finds) {
+        assert!(found > 20, "{name}'s fixtures give starts: {found} nodes");
+    }
 }
 
 #[test]
