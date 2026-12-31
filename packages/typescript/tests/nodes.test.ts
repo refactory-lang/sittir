@@ -3364,12 +3364,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('import_type', () => {
 		it('factory produces correct type', () => {
-			const node = ir.importType({ source: { $type: TSKindId.StringDouble, elements: [] } as never });
+			const node = ir.importType({ module: { $type: TSKindId.StringDouble, elements: [] } as never });
 			expect(node.$type).toBe(TSKindId.ImportType);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.importType({ source: { $type: TSKindId.StringDouble, elements: [] } as never });
+			const node = ir.importType({ module: { $type: TSKindId.StringDouble, elements: [] } as never });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});

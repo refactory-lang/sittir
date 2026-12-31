@@ -71092,7 +71092,7 @@
             "$type": 351,
             "_expression": {
               "$type": 402,
-              "_source": {
+              "_module": {
                 "$type": 437,
                 "_elements": [
                   {
@@ -71210,7 +71210,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (type_alias_declaration name: (identifier) value: (index_type_query type: (identifier))) statements: (type_alias_declaration name: (identifier) value: (index_type_query type: (qualified_identifier qualifier: (identifier) name: (identifier)))) statements: (type_alias_declaration name: (identifier) value: (index_type_query type: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier)))))) statements: (type_alias_declaration name: (identifier) value: (index_type_query type: (parenthesized_type type: (identifier)))) statements: (type_alias_declaration name: (identifier) value: (type_query expression: (identifier))) statements: (type_alias_declaration name: (identifier) value: (type_query expression: (type_query_member_expression object: (identifier) property: (identifier)))) statements: (type_alias_declaration name: (identifier) value: (type_query expression: (import_type source: (string_single elements: (string_fragment))))) statements: (type_alias_declaration name: (identifier) value: (index_type_query type: (type_query expression: (identifier)))) statements: (type_alias_declaration name: (identifier) value: (index_type_query type: (lookup_type object_type: (identifier) index_type: (predefined_type)))) statements: (type_alias_declaration name: (identifier) value: (and_type_expression types: (index_type_query type: (identifier)) types: (identifier))) statements: (type_alias_declaration name: (identifier) value: (lookup_type object_type: (type_query expression: (identifier)) index_type: (predefined_type))))",
+    "expectedReparseTree": "(program statements: (type_alias_declaration name: (identifier) value: (index_type_query type: (identifier))) statements: (type_alias_declaration name: (identifier) value: (index_type_query type: (qualified_identifier qualifier: (identifier) name: (identifier)))) statements: (type_alias_declaration name: (identifier) value: (index_type_query type: (generic_type type: (identifier) type_arguments: (type_arguments (types item: (identifier)))))) statements: (type_alias_declaration name: (identifier) value: (index_type_query type: (parenthesized_type type: (identifier)))) statements: (type_alias_declaration name: (identifier) value: (type_query expression: (identifier))) statements: (type_alias_declaration name: (identifier) value: (type_query expression: (type_query_member_expression object: (identifier) property: (identifier)))) statements: (type_alias_declaration name: (identifier) value: (type_query expression: (import_type module: (string_single elements: (string_fragment))))) statements: (type_alias_declaration name: (identifier) value: (index_type_query type: (type_query expression: (identifier)))) statements: (type_alias_declaration name: (identifier) value: (index_type_query type: (lookup_type object_type: (identifier) index_type: (predefined_type)))) statements: (type_alias_declaration name: (identifier) value: (and_type_expression types: (index_type_query type: (identifier)) types: (identifier))) statements: (type_alias_declaration name: (identifier) value: (lookup_type object_type: (type_query expression: (identifier)) index_type: (predefined_type))))",
     "expectedSourceOut": "\ntype T = keyof Person;\ntype T = keyof Person.P;\ntype T = keyof Person<P>;\ntype T = keyof (Person);\n\ntype T = typeof Person;\ntype T = typeof Person.P;\ntype T = typeof import('person');\n\ntype T = keyof typeof Person;\n\ntype T = keyof U[number];\ntype T = keyof U & V;\n\ntype T = typeof array[number];\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -71468,7 +71468,7 @@
         "$type": 351,
         "_expression": {
           "$type": 402,
-          "_source": {
+          "_module": {
             "$type": 437,
             "_elements": [
               {
@@ -71486,7 +71486,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (type_query expression: (import_type source: (string_single elements: (string_fragment)))))",
+    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (type_query expression: (import_type module: (string_single elements: (string_fragment)))))",
     "expectedSourceOut": "type T = typeof import('person');",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -72087,7 +72087,7 @@
       "$type": 351,
       "_expression": {
         "$type": 402,
-        "_source": {
+        "_module": {
           "$type": 437,
           "_elements": [
             {
@@ -72104,7 +72104,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_query expression: (import_type source: (string_single elements: (string_fragment))))",
+    "expectedReparseTree": "(type_query expression: (import_type module: (string_single elements: (string_fragment))))",
     "expectedSourceOut": "typeof import('person')",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -72198,7 +72198,7 @@
     "grammar": "typescript",
     "input": {
       "$type": 402,
-      "_source": {
+      "_module": {
         "$type": 437,
         "_elements": [
           {
@@ -72214,7 +72214,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_type source: (string_single elements: (string_fragment)))",
+    "expectedReparseTree": "(import_type module: (string_single elements: (string_fragment)))",
     "expectedSourceOut": "import('person')",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -91560,11 +91560,7 @@
             "_types": [
               {
                 "$type": 402,
-                "_qualifier": {
-                  "$text": "ReadStream",
-                  "$type": 1
-                },
-                "_source": {
+                "_module": {
                   "$type": 437,
                   "_elements": [
                     {
@@ -91572,6 +91568,10 @@
                       "$type": 108
                     }
                   ]
+                },
+                "_qualifier": {
+                  "$text": "ReadStream",
+                  "$type": 1
                 }
               },
               {
@@ -91613,7 +91613,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (type_alias_declaration name: (identifier) value: (and_type_expression types: (import_type source: (string_single elements: (string_fragment)) qualifier: (identifier)) types: (object_type members: (object_type_content item: (method_signature_plain name: (identifier) parameters: (formal_parameters)))))))",
+    "expectedReparseTree": "(program statements: (type_alias_declaration name: (identifier) value: (and_type_expression types: (import_type module: (string_single elements: (string_fragment)) qualifier: (identifier)) types: (object_type members: (object_type_content item: (method_signature_plain name: (identifier) parameters: (formal_parameters)))))))",
     "expectedSourceOut": "\ntype Foo = import('node:fs').ReadStream & {\n  bar();\n};\n",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -91641,11 +91641,7 @@
         "_types": [
           {
             "$type": 402,
-            "_qualifier": {
-              "$text": "ReadStream",
-              "$type": 1
-            },
-            "_source": {
+            "_module": {
               "$type": 437,
               "_elements": [
                 {
@@ -91653,6 +91649,10 @@
                   "$type": 108
                 }
               ]
+            },
+            "_qualifier": {
+              "$text": "ReadStream",
+              "$type": 1
             }
           },
           {
@@ -91692,7 +91692,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (and_type_expression types: (import_type source: (string_single elements: (string_fragment)) qualifier: (identifier)) types: (object_type members: (object_type_content item: (method_signature_plain name: (identifier) parameters: (formal_parameters))))))",
+    "expectedReparseTree": "(type_alias_declaration name: (identifier) value: (and_type_expression types: (import_type module: (string_single elements: (string_fragment)) qualifier: (identifier)) types: (object_type members: (object_type_content item: (method_signature_plain name: (identifier) parameters: (formal_parameters))))))",
     "expectedSourceOut": "type Foo = import('node:fs').ReadStream & {\n  bar();\n};",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -91713,11 +91713,7 @@
       "_types": [
         {
           "$type": 402,
-          "_qualifier": {
-            "$text": "ReadStream",
-            "$type": 1
-          },
-          "_source": {
+          "_module": {
             "$type": 437,
             "_elements": [
               {
@@ -91725,6 +91721,10 @@
                 "$type": 108
               }
             ]
+          },
+          "_qualifier": {
+            "$text": "ReadStream",
+            "$type": 1
           }
         },
         {
@@ -91763,7 +91763,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(and_type_expression types: (import_type source: (string_single elements: (string_fragment)) qualifier: (identifier)) types: (object_type members: (object_type_content item: (method_signature_plain name: (identifier) parameters: (formal_parameters)))))",
+    "expectedReparseTree": "(and_type_expression types: (import_type module: (string_single elements: (string_fragment)) qualifier: (identifier)) types: (object_type members: (object_type_content item: (method_signature_plain name: (identifier) parameters: (formal_parameters)))))",
     "expectedSourceOut": "import('node:fs').ReadStream & {\n  bar();\n}",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -91777,11 +91777,7 @@
     "grammar": "typescript",
     "input": {
       "$type": 402,
-      "_qualifier": {
-        "$text": "ReadStream",
-        "$type": 1
-      },
-      "_source": {
+      "_module": {
         "$type": 437,
         "_elements": [
           {
@@ -91789,6 +91785,10 @@
             "$type": 108
           }
         ]
+      },
+      "_qualifier": {
+        "$text": "ReadStream",
+        "$type": 1
       }
     },
     "kind": "render",
@@ -91797,7 +91797,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(import_type source: (string_single elements: (string_fragment)) qualifier: (identifier))",
+    "expectedReparseTree": "(import_type module: (string_single elements: (string_fragment)) qualifier: (identifier))",
     "expectedSourceOut": "import('node:fs').ReadStream",
     "grammar": "typescript",
     "kind": "roundtrip",
@@ -152479,5 +152479,3067 @@
     "sourceIn": ": number",
     "wrappedOffset": 5,
     "wrappedText": "let _: number;"
+  },
+  {
+    "expectedOutput": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n",
+    "grammar": "typescript",
+    "input": {
+      "$_layout": {},
+      "$errors": [],
+      "$type": 192,
+      "_statements": [
+        {
+          "$type": 210,
+          "_declarators": [
+            {
+              "$type": 443,
+              "_name": {
+                "$text": "o",
+                "$type": 1
+              },
+              "_value": {
+                "$type": 240,
+                "_properties": {
+                  "$_layout": {
+                    "trailing": false
+                  },
+                  "$type": 499,
+                  "_delimiter": 0,
+                  "_item": [
+                    {
+                      "$type": 295,
+                      "_key": {
+                        "$type": 298,
+                        "_expression": {
+                          "$text": "k",
+                          "$type": 1
+                        }
+                      },
+                      "_value": {
+                        "$text": "1",
+                        "$type": 139
+                      }
+                    },
+                    {
+                      "$type": 295,
+                      "_key": {
+                        "$type": 298,
+                        "_expression": {
+                          "$type": 433,
+                          "_arguments": {
+                            "$type": 286,
+                            "_elements": [
+                              {
+                                "$text": "a",
+                                "$type": 1
+                              }
+                            ]
+                          },
+                          "_callee": {
+                            "$text": "f",
+                            "$type": 1
+                          }
+                        }
+                      },
+                      "_value": {
+                        "$text": "2",
+                        "$type": 139
+                      }
+                    },
+                    {
+                      "$type": 295,
+                      "_key": {
+                        "$type": 298,
+                        "_expression": {
+                          "$type": 436,
+                          "_elements": [
+                            {
+                              "$text": "b",
+                              "$type": 107
+                            }
+                          ]
+                        }
+                      },
+                      "_value": {
+                        "$text": "3",
+                        "$type": 139
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "_kind": 12,
+          "_terminator": 48
+        },
+        {
+          "$type": 210,
+          "_declarators": [
+            {
+              "$type": 443,
+              "_name": {
+                "$type": 241,
+                "_properties": {
+                  "$_layout": {
+                    "trailing": false
+                  },
+                  "$type": 500,
+                  "_delimiter": 0,
+                  "_item": [
+                    {
+                      "$type": 296,
+                      "_key": {
+                        "$type": 298,
+                        "_expression": {
+                          "$text": "k",
+                          "$type": 1
+                        }
+                      },
+                      "_value": {
+                        "$type": 263,
+                        "_content": {
+                          "$text": "v",
+                          "$type": 1
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "_value": {
+                "$text": "o",
+                "$type": 1
+              }
+            }
+          ],
+          "_kind": 12,
+          "_terminator": 48
+        },
+        {
+          "$_layout": {
+            "trivia": {
+              "trailing": [
+                181
+              ]
+            }
+          },
+          "$type": 248,
+          "_attributes": [],
+          "_body": {
+            "$type": 289,
+            "_members": [
+              {
+                "$type": 428,
+                "_member": {
+                  "$type": 496,
+                  "_abstract": false,
+                  "_ambient": false,
+                  "_attributes": [],
+                  "_name": {
+                    "$type": 298,
+                    "_expression": {
+                      "$text": "k",
+                      "$type": 1
+                    }
+                  },
+                  "_override": false,
+                  "_readonly": false,
+                  "_static": false,
+                  "_value": {
+                    "$text": "1",
+                    "$type": 139
+                  }
+                },
+                "_terminator": 48
+              },
+              {
+                "$type": 426,
+                "_decorator": [],
+                "_method_definition": {
+                  "$type": 484,
+                  "_async": false,
+                  "_body": {
+                    "$type": 213,
+                    "_statements": [],
+                    "_terminator": 170
+                  },
+                  "_generator": false,
+                  "_name": {
+                    "$type": 298,
+                    "_expression": {
+                      "$text": "m",
+                      "$type": 1
+                    }
+                  },
+                  "_optional": false,
+                  "_override": false,
+                  "_parameters": {
+                    "$type": 290
+                  },
+                  "_readonly": false,
+                  "_static": false
+                },
+                "_terminator": 170
+              },
+              {
+                "$type": 426,
+                "_decorator": [],
+                "_method_definition": {
+                  "$type": 485,
+                  "_body": {
+                    "$type": 213,
+                    "_statements": [
+                      {
+                        "$type": 227,
+                        "_expression": {
+                          "$text": "1",
+                          "$type": 139
+                        },
+                        "_terminator": 48
+                      }
+                    ],
+                    "_terminator": 170
+                  },
+                  "_name": {
+                    "$text": "x",
+                    "$type": 1
+                  },
+                  "_override": false,
+                  "_static": false
+                },
+                "_terminator": 170
+              },
+              {
+                "$type": 426,
+                "_decorator": [],
+                "_method_definition": {
+                  "$type": 486,
+                  "_body": {
+                    "$type": 213,
+                    "_statements": [],
+                    "_terminator": 170
+                  },
+                  "_name": {
+                    "$type": 298,
+                    "_expression": {
+                      "$text": "g",
+                      "$type": 1
+                    }
+                  },
+                  "_override": false,
+                  "_parameter": {
+                    "$type": 460,
+                    "_parameter": {
+                      "$type": 461,
+                      "_decorator": [],
+                      "_override": false,
+                      "_pattern": {
+                        "$type": 263,
+                        "_content": {
+                          "$text": "v",
+                          "$type": 1
+                        }
+                      },
+                      "_readonly": false
+                    },
+                    "_trailing_comma": 0
+                  },
+                  "_static": false
+                },
+                "_terminator": 170
+              }
+            ]
+          },
+          "_name": {
+            "$text": "C",
+            "$type": 1
+          },
+          "_terminator": 170
+        },
+        {
+          "$_layout": {
+            "trivia": {
+              "trailing": [
+                181
+              ]
+            }
+          },
+          "$type": 313,
+          "_attributes": [],
+          "_body": {
+            "$type": 289,
+            "_members": [
+              {
+                "$type": 428,
+                "_member": {
+                  "$type": 493,
+                  "_generator": false,
+                  "_name": {
+                    "$type": 298,
+                    "_expression": {
+                      "$text": "m",
+                      "$type": 1
+                    }
+                  },
+                  "_optional": false,
+                  "_override": false,
+                  "_parameters": {
+                    "$type": 290
+                  },
+                  "_return_type": {
+                    "$type": 330,
+                    "_type": 39
+                  }
+                },
+                "_terminator": 48
+              }
+            ]
+          },
+          "_name": {
+            "$text": "A",
+            "$type": 1
+          }
+        },
+        {
+          "$type": 319,
+          "_body": {
+            "$type": 550,
+            "_members": {
+              "$_layout": {
+                "trailing": true
+              },
+              "$type": 419,
+              "_delimiter": 2,
+              "_item": [
+                {
+                  "$type": 487,
+                  "_async": false,
+                  "_generator": false,
+                  "_name": {
+                    "$type": 298,
+                    "_expression": {
+                      "$type": 261,
+                      "_object": {
+                        "$text": "Symbol",
+                        "$type": 1
+                      },
+                      "_operator": 79,
+                      "_property": {
+                        "$text": "iterator",
+                        "$type": 1
+                      }
+                    }
+                  },
+                  "_optional": false,
+                  "_override": false,
+                  "_parameters": {
+                    "$type": 290
+                  },
+                  "_readonly": false,
+                  "_return_type": {
+                    "$type": 330,
+                    "_type": {
+                      "$text": "T",
+                      "$type": 1
+                    }
+                  },
+                  "_static": false
+                },
+                {
+                  "$type": 361,
+                  "_name": {
+                    "$type": 298,
+                    "_expression": {
+                      "$text": "k",
+                      "$type": 1
+                    }
+                  },
+                  "_optional": false,
+                  "_override": false,
+                  "_readonly": false,
+                  "_static": false,
+                  "_type": {
+                    "$type": 330,
+                    "_type": 59
+                  }
+                }
+              ]
+            }
+          },
+          "_name": {
+            "$text": "I",
+            "$type": 1
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "program",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(program statements: (lexical_declaration declarators: (variable_declarator_plain name: (identifier) value: (object properties: (object_properties item: (pair key: (computed_property_name expression: (identifier)) value: (number_decimal)) item: (pair key: (computed_property_name expression: (call_expression_call callee: (identifier) arguments: (arguments elements: (identifier)))) value: (number_decimal)) item: (pair key: (computed_property_name expression: (string_double elements: (string_fragment))) value: (number_decimal)))))) statements: (lexical_declaration declarators: (variable_declarator_plain name: (object_pattern properties: (object_pattern_properties item: (pair_pattern key: (computed_property_name expression: (identifier)) value: (lhs_expression (identifier))))) value: (identifier))) statements: (class_declaration name: (identifier) body: (class_body members: (class_body_member_declaration member: (public_field_definition_plain name: (computed_property_name expression: (identifier)) value: (number_decimal))) members: (class_body_member_method (method_definition_plain name: (computed_property_name expression: (identifier)) parameters: (formal_parameters) body: (statement_block terminator: (automatic_semicolon))) terminator: (automatic_semicolon)) members: (class_body_member_method (method_definition_getter name: (identifier) parameters: (formal_parameters) body: (statement_block statements: (return_statement expression: (number_decimal)) terminator: (automatic_semicolon))) terminator: (automatic_semicolon)) members: (class_body_member_method (method_definition_setter name: (computed_property_name expression: (identifier)) parameter: (setter_parameters parameter: (setter_parameter pattern: (lhs_expression (identifier)))) body: (statement_block terminator: (automatic_semicolon))) terminator: (automatic_semicolon))) terminator: (automatic_semicolon)) statements: (abstract_class_declaration name: (identifier) body: (class_body members: (class_body_member_declaration member: (abstract_method_signature_plain name: (computed_property_name expression: (identifier)) parameters: (formal_parameters) return_type: (type_annotation type: (predefined_type)))))) statements: (interface_declaration name: (identifier) body: (interface_body members: (object_type_content item: (method_signature_plain name: (computed_property_name expression: (member_expression object: (identifier) property: (identifier))) parameters: (formal_parameters) return_type: (type_annotation type: (identifier))) item: (property_signature name: (computed_property_name expression: (identifier)) type: (type_annotation type: (predefined_type)))))))",
+    "expectedSourceOut": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "program",
+    "sourceIn": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n",
+    "wrappedOffset": 0,
+    "wrappedText": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "expectedOutput": "const o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };",
+    "grammar": "typescript",
+    "input": {
+      "$type": 210,
+      "_declarators": [
+        {
+          "$type": 443,
+          "_name": {
+            "$text": "o",
+            "$type": 1
+          },
+          "_value": {
+            "$type": 240,
+            "_properties": {
+              "$_layout": {
+                "trailing": false
+              },
+              "$type": 499,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$type": 295,
+                  "_key": {
+                    "$type": 298,
+                    "_expression": {
+                      "$text": "k",
+                      "$type": 1
+                    }
+                  },
+                  "_value": {
+                    "$text": "1",
+                    "$type": 139
+                  }
+                },
+                {
+                  "$type": 295,
+                  "_key": {
+                    "$type": 298,
+                    "_expression": {
+                      "$type": 433,
+                      "_arguments": {
+                        "$type": 286,
+                        "_elements": [
+                          {
+                            "$text": "a",
+                            "$type": 1
+                          }
+                        ]
+                      },
+                      "_callee": {
+                        "$text": "f",
+                        "$type": 1
+                      }
+                    }
+                  },
+                  "_value": {
+                    "$text": "2",
+                    "$type": 139
+                  }
+                },
+                {
+                  "$type": 295,
+                  "_key": {
+                    "$type": 298,
+                    "_expression": {
+                      "$type": 436,
+                      "_elements": [
+                        {
+                          "$text": "b",
+                          "$type": 107
+                        }
+                      ]
+                    }
+                  },
+                  "_value": {
+                    "$text": "3",
+                    "$type": 139
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "_kind": 12,
+      "_terminator": 48
+    },
+    "kind": "render",
+    "pattern": "lexical_declaration",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(lexical_declaration declarators: (variable_declarator_plain name: (identifier) value: (object properties: (object_properties item: (pair key: (computed_property_name expression: (identifier)) value: (number_decimal)) item: (pair key: (computed_property_name expression: (call_expression_call callee: (identifier) arguments: (arguments elements: (identifier)))) value: (number_decimal)) item: (pair key: (computed_property_name expression: (string_double elements: (string_fragment))) value: (number_decimal))))))",
+    "expectedSourceOut": "const o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "lexical_declaration",
+    "sourceIn": "const o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };",
+    "wrappedOffset": 0,
+    "wrappedText": "const o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };"
+  },
+  {
+    "expectedOutput": "const { [k]: v } = o;",
+    "grammar": "typescript",
+    "input": {
+      "$type": 210,
+      "_declarators": [
+        {
+          "$type": 443,
+          "_name": {
+            "$type": 241,
+            "_properties": {
+              "$_layout": {
+                "trailing": false
+              },
+              "$type": 500,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$type": 296,
+                  "_key": {
+                    "$type": 298,
+                    "_expression": {
+                      "$text": "k",
+                      "$type": 1
+                    }
+                  },
+                  "_value": {
+                    "$type": 263,
+                    "_content": {
+                      "$text": "v",
+                      "$type": 1
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "_value": {
+            "$text": "o",
+            "$type": 1
+          }
+        }
+      ],
+      "_kind": 12,
+      "_terminator": 48
+    },
+    "kind": "render",
+    "pattern": "lexical_declaration",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(lexical_declaration declarators: (variable_declarator_plain name: (object_pattern properties: (object_pattern_properties item: (pair_pattern key: (computed_property_name expression: (identifier)) value: (lhs_expression (identifier))))) value: (identifier)))",
+    "expectedSourceOut": "const { [k]: v } = o;",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "lexical_declaration",
+    "sourceIn": "const { [k]: v } = o;",
+    "wrappedOffset": 0,
+    "wrappedText": "const { [k]: v } = o;"
+  },
+  {
+    "expectedOutput": "o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 }",
+    "grammar": "typescript",
+    "input": {
+      "$type": 443,
+      "_name": {
+        "$text": "o",
+        "$type": 1
+      },
+      "_value": {
+        "$type": 240,
+        "_properties": {
+          "$_layout": {
+            "trailing": false
+          },
+          "$type": 499,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$type": 295,
+              "_key": {
+                "$type": 298,
+                "_expression": {
+                  "$text": "k",
+                  "$type": 1
+                }
+              },
+              "_value": {
+                "$text": "1",
+                "$type": 139
+              }
+            },
+            {
+              "$type": 295,
+              "_key": {
+                "$type": 298,
+                "_expression": {
+                  "$type": 433,
+                  "_arguments": {
+                    "$type": 286,
+                    "_elements": [
+                      {
+                        "$text": "a",
+                        "$type": 1
+                      }
+                    ]
+                  },
+                  "_callee": {
+                    "$text": "f",
+                    "$type": 1
+                  }
+                }
+              },
+              "_value": {
+                "$text": "2",
+                "$type": 139
+              }
+            },
+            {
+              "$type": 295,
+              "_key": {
+                "$type": 298,
+                "_expression": {
+                  "$type": 436,
+                  "_elements": [
+                    {
+                      "$text": "b",
+                      "$type": 107
+                    }
+                  ]
+                }
+              },
+              "_value": {
+                "$text": "3",
+                "$type": 139
+              }
+            }
+          ]
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "variable_declarator_plain",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(variable_declarator_plain name: (identifier) value: (object properties: (object_properties item: (pair key: (computed_property_name expression: (identifier)) value: (number_decimal)) item: (pair key: (computed_property_name expression: (call_expression_call callee: (identifier) arguments: (arguments elements: (identifier)))) value: (number_decimal)) item: (pair key: (computed_property_name expression: (string_double elements: (string_fragment))) value: (number_decimal)))))",
+    "expectedSourceOut": "o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 }",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "variable_declarator_plain",
+    "sourceIn": "o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 }",
+    "wrappedOffset": 4,
+    "wrappedText": "let o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };"
+  },
+  {
+    "expectedOutput": "{ [k]: v } = o",
+    "grammar": "typescript",
+    "input": {
+      "$type": 443,
+      "_name": {
+        "$type": 241,
+        "_properties": {
+          "$_layout": {
+            "trailing": false
+          },
+          "$type": 500,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$type": 296,
+              "_key": {
+                "$type": 298,
+                "_expression": {
+                  "$text": "k",
+                  "$type": 1
+                }
+              },
+              "_value": {
+                "$type": 263,
+                "_content": {
+                  "$text": "v",
+                  "$type": 1
+                }
+              }
+            }
+          ]
+        }
+      },
+      "_value": {
+        "$text": "o",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "variable_declarator_plain",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(variable_declarator_plain name: (object_pattern properties: (object_pattern_properties item: (pair_pattern key: (computed_property_name expression: (identifier)) value: (lhs_expression (identifier))))) value: (identifier))",
+    "expectedSourceOut": "{ [k]: v } = o",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "variable_declarator_plain",
+    "sourceIn": "{ [k]: v } = o",
+    "wrappedOffset": 4,
+    "wrappedText": "let { [k]: v } = o;"
+  },
+  {
+    "expectedOutput": "{ [k]: 1, [f(a)]: 2, [\"b\"]: 3 }",
+    "grammar": "typescript",
+    "input": {
+      "$type": 240,
+      "_properties": {
+        "$_layout": {
+          "trailing": false
+        },
+        "$type": 499,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$type": 295,
+            "_key": {
+              "$type": 298,
+              "_expression": {
+                "$text": "k",
+                "$type": 1
+              }
+            },
+            "_value": {
+              "$text": "1",
+              "$type": 139
+            }
+          },
+          {
+            "$type": 295,
+            "_key": {
+              "$type": 298,
+              "_expression": {
+                "$type": 433,
+                "_arguments": {
+                  "$type": 286,
+                  "_elements": [
+                    {
+                      "$text": "a",
+                      "$type": 1
+                    }
+                  ]
+                },
+                "_callee": {
+                  "$text": "f",
+                  "$type": 1
+                }
+              }
+            },
+            "_value": {
+              "$text": "2",
+              "$type": 139
+            }
+          },
+          {
+            "$type": 295,
+            "_key": {
+              "$type": 298,
+              "_expression": {
+                "$type": 436,
+                "_elements": [
+                  {
+                    "$text": "b",
+                    "$type": 107
+                  }
+                ]
+              }
+            },
+            "_value": {
+              "$text": "3",
+              "$type": 139
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "object",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(object properties: (object_properties item: (pair key: (computed_property_name expression: (identifier)) value: (number_decimal)) item: (pair key: (computed_property_name expression: (call_expression_call callee: (identifier) arguments: (arguments elements: (identifier)))) value: (number_decimal)) item: (pair key: (computed_property_name expression: (string_double elements: (string_fragment))) value: (number_decimal))))",
+    "expectedSourceOut": "{ [k]: 1, [f(a)]: 2, [\"b\"]: 3 }",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "object",
+    "sourceIn": "{ [k]: 1, [f(a)]: 2, [\"b\"]: 3 }",
+    "wrappedOffset": 8,
+    "wrappedText": "let _ = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };"
+  },
+  {
+    "expectedOutput": "[k]: 1, [f(a)]: 2, [\"b\"]: 3",
+    "grammar": "typescript",
+    "input": {
+      "$_layout": {
+        "trailing": false
+      },
+      "$type": 499,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$type": 295,
+          "_key": {
+            "$type": 298,
+            "_expression": {
+              "$text": "k",
+              "$type": 1
+            }
+          },
+          "_value": {
+            "$text": "1",
+            "$type": 139
+          }
+        },
+        {
+          "$type": 295,
+          "_key": {
+            "$type": 298,
+            "_expression": {
+              "$type": 433,
+              "_arguments": {
+                "$type": 286,
+                "_elements": [
+                  {
+                    "$text": "a",
+                    "$type": 1
+                  }
+                ]
+              },
+              "_callee": {
+                "$text": "f",
+                "$type": 1
+              }
+            }
+          },
+          "_value": {
+            "$text": "2",
+            "$type": 139
+          }
+        },
+        {
+          "$type": 295,
+          "_key": {
+            "$type": 298,
+            "_expression": {
+              "$type": 436,
+              "_elements": [
+                {
+                  "$text": "b",
+                  "$type": 107
+                }
+              ]
+            }
+          },
+          "_value": {
+            "$text": "3",
+            "$type": 139
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "object_properties",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(object_properties item: (pair key: (computed_property_name expression: (identifier)) value: (number_decimal)) item: (pair key: (computed_property_name expression: (call_expression_call callee: (identifier) arguments: (arguments elements: (identifier)))) value: (number_decimal)) item: (pair key: (computed_property_name expression: (string_double elements: (string_fragment))) value: (number_decimal)))",
+    "expectedSourceOut": "[k]: 1, [f(a)]: 2, [\"b\"]: 3",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "object_properties",
+    "sourceIn": "[k]: 1, [f(a)]: 2, [\"b\"]: 3",
+    "wrappedOffset": 10,
+    "wrappedText": "let _ = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };"
+  },
+  {
+    "expectedOutput": "[k]: 1",
+    "grammar": "typescript",
+    "input": {
+      "$type": 295,
+      "_key": {
+        "$type": 298,
+        "_expression": {
+          "$text": "k",
+          "$type": 1
+        }
+      },
+      "_value": {
+        "$text": "1",
+        "$type": 139
+      }
+    },
+    "kind": "render",
+    "pattern": "pair",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(pair key: (computed_property_name expression: (identifier)) value: (number_decimal))",
+    "expectedSourceOut": "[k]: 1",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "pair",
+    "sourceIn": "[k]: 1",
+    "wrappedOffset": 10,
+    "wrappedText": "let _ = { [k]: 1 };"
+  },
+  {
+    "expectedOutput": "[f(a)]: 2",
+    "grammar": "typescript",
+    "input": {
+      "$type": 295,
+      "_key": {
+        "$type": 298,
+        "_expression": {
+          "$type": 433,
+          "_arguments": {
+            "$type": 286,
+            "_elements": [
+              {
+                "$text": "a",
+                "$type": 1
+              }
+            ]
+          },
+          "_callee": {
+            "$text": "f",
+            "$type": 1
+          }
+        }
+      },
+      "_value": {
+        "$text": "2",
+        "$type": 139
+      }
+    },
+    "kind": "render",
+    "pattern": "pair",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(pair key: (computed_property_name expression: (call_expression_call callee: (identifier) arguments: (arguments elements: (identifier)))) value: (number_decimal))",
+    "expectedSourceOut": "[f(a)]: 2",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "pair",
+    "sourceIn": "[f(a)]: 2",
+    "wrappedOffset": 10,
+    "wrappedText": "let _ = { [f(a)]: 2 };"
+  },
+  {
+    "expectedOutput": "[\"b\"]: 3",
+    "grammar": "typescript",
+    "input": {
+      "$type": 295,
+      "_key": {
+        "$type": 298,
+        "_expression": {
+          "$type": 436,
+          "_elements": [
+            {
+              "$text": "b",
+              "$type": 107
+            }
+          ]
+        }
+      },
+      "_value": {
+        "$text": "3",
+        "$type": 139
+      }
+    },
+    "kind": "render",
+    "pattern": "pair",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(pair key: (computed_property_name expression: (string_double elements: (string_fragment))) value: (number_decimal))",
+    "expectedSourceOut": "[\"b\"]: 3",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "pair",
+    "sourceIn": "[\"b\"]: 3",
+    "wrappedOffset": 10,
+    "wrappedText": "let _ = { [\"b\"]: 3 };"
+  },
+  {
+    "expectedOutput": "[k]",
+    "grammar": "typescript",
+    "input": {
+      "$type": 298,
+      "_expression": {
+        "$text": "k",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "computed_property_name",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(computed_property_name expression: (identifier))",
+    "expectedSourceOut": "[k]",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "computed_property_name",
+    "sourceIn": "[k]",
+    "wrappedOffset": 15,
+    "wrappedText": "interface _I { [k]: number }"
+  },
+  {
+    "expectedOutput": "[f(a)]",
+    "grammar": "typescript",
+    "input": {
+      "$type": 298,
+      "_expression": {
+        "$type": 433,
+        "_arguments": {
+          "$type": 286,
+          "_elements": [
+            {
+              "$text": "a",
+              "$type": 1
+            }
+          ]
+        },
+        "_callee": {
+          "$text": "f",
+          "$type": 1
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "computed_property_name",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(computed_property_name expression: (call_expression_call callee: (identifier) arguments: (arguments elements: (identifier))))",
+    "expectedSourceOut": "[f(a)]",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "computed_property_name",
+    "sourceIn": "[f(a)]",
+    "wrappedOffset": 15,
+    "wrappedText": "interface _I { [f(a)]: number }"
+  },
+  {
+    "expectedOutput": "[\"b\"]",
+    "grammar": "typescript",
+    "input": {
+      "$type": 298,
+      "_expression": {
+        "$type": 436,
+        "_elements": [
+          {
+            "$text": "b",
+            "$type": 107
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "computed_property_name",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(computed_property_name expression: (string_double elements: (string_fragment)))",
+    "expectedSourceOut": "[\"b\"]",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "computed_property_name",
+    "sourceIn": "[\"b\"]",
+    "wrappedOffset": 15,
+    "wrappedText": "interface _I { [\"b\"]: number }"
+  },
+  {
+    "expectedOutput": "[k]",
+    "grammar": "typescript",
+    "input": {
+      "$type": 298,
+      "_expression": {
+        "$text": "k",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "computed_property_name",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(computed_property_name expression: (identifier))",
+    "expectedSourceOut": "[k]",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "computed_property_name",
+    "sourceIn": "[k]",
+    "wrappedOffset": 15,
+    "wrappedText": "interface _I { [k]: number }"
+  },
+  {
+    "expectedOutput": "[k]",
+    "grammar": "typescript",
+    "input": {
+      "$type": 298,
+      "_expression": {
+        "$text": "k",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "computed_property_name",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(computed_property_name expression: (identifier))",
+    "expectedSourceOut": "[k]",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "computed_property_name",
+    "sourceIn": "[k]",
+    "wrappedOffset": 15,
+    "wrappedText": "interface _I { [k]: number }"
+  },
+  {
+    "expectedOutput": "[m]",
+    "grammar": "typescript",
+    "input": {
+      "$type": 298,
+      "_expression": {
+        "$text": "m",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "computed_property_name",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(computed_property_name expression: (identifier))",
+    "expectedSourceOut": "[m]",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "computed_property_name",
+    "sourceIn": "[m]",
+    "wrappedOffset": 15,
+    "wrappedText": "interface _I { [m]: number }"
+  },
+  {
+    "expectedOutput": "[g]",
+    "grammar": "typescript",
+    "input": {
+      "$type": 298,
+      "_expression": {
+        "$text": "g",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "computed_property_name",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(computed_property_name expression: (identifier))",
+    "expectedSourceOut": "[g]",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "computed_property_name",
+    "sourceIn": "[g]",
+    "wrappedOffset": 15,
+    "wrappedText": "interface _I { [g]: number }"
+  },
+  {
+    "expectedOutput": "[m]",
+    "grammar": "typescript",
+    "input": {
+      "$type": 298,
+      "_expression": {
+        "$text": "m",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "computed_property_name",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(computed_property_name expression: (identifier))",
+    "expectedSourceOut": "[m]",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "computed_property_name",
+    "sourceIn": "[m]",
+    "wrappedOffset": 15,
+    "wrappedText": "interface _I { [m]: number }"
+  },
+  {
+    "expectedOutput": "[Symbol.iterator]",
+    "grammar": "typescript",
+    "input": {
+      "$type": 298,
+      "_expression": {
+        "$type": 261,
+        "_object": {
+          "$text": "Symbol",
+          "$type": 1
+        },
+        "_operator": 79,
+        "_property": {
+          "$text": "iterator",
+          "$type": 1
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "computed_property_name",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(computed_property_name expression: (member_expression object: (identifier) property: (identifier)))",
+    "expectedSourceOut": "[Symbol.iterator]",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "computed_property_name",
+    "sourceIn": "[Symbol.iterator]",
+    "wrappedOffset": 15,
+    "wrappedText": "interface _I { [Symbol.iterator]: number }"
+  },
+  {
+    "expectedOutput": "[k]",
+    "grammar": "typescript",
+    "input": {
+      "$type": 298,
+      "_expression": {
+        "$text": "k",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "computed_property_name",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(computed_property_name expression: (identifier))",
+    "expectedSourceOut": "[k]",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "computed_property_name",
+    "sourceIn": "[k]",
+    "wrappedOffset": 15,
+    "wrappedText": "interface _I { [k]: number }"
+  },
+  {
+    "expectedOutput": "f(a)",
+    "grammar": "typescript",
+    "input": {
+      "$type": 433,
+      "_arguments": {
+        "$type": 286,
+        "_elements": [
+          {
+            "$text": "a",
+            "$type": 1
+          }
+        ]
+      },
+      "_callee": {
+        "$text": "f",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "call_expression_call",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(call_expression_call callee: (identifier) arguments: (arguments elements: (identifier)))",
+    "expectedSourceOut": "f(a)",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "call_expression_call",
+    "sourceIn": "f(a)",
+    "wrappedOffset": 8,
+    "wrappedText": "let _ = f(a);"
+  },
+  {
+    "expectedOutput": "(a)",
+    "grammar": "typescript",
+    "input": {
+      "$type": 286,
+      "_elements": [
+        {
+          "$text": "a",
+          "$type": 1
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "arguments",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(arguments elements: (identifier))",
+    "expectedSourceOut": "(a)",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "arguments",
+    "sourceIn": "(a)",
+    "wrappedOffset": 2,
+    "wrappedText": "_f(a);"
+  },
+  {
+    "expectedOutput": "\"b\"",
+    "grammar": "typescript",
+    "input": {
+      "$type": 436,
+      "_elements": [
+        {
+          "$text": "b",
+          "$type": 107
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "string_double",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(string_double elements: (string_fragment))",
+    "expectedSourceOut": "\"b\"",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "string_double",
+    "sourceIn": "\"b\"",
+    "wrappedOffset": 8,
+    "wrappedText": "let _ = \"b\";"
+  },
+  {
+    "expectedOutput": "{ [k]: v }",
+    "grammar": "typescript",
+    "input": {
+      "$type": 241,
+      "_properties": {
+        "$_layout": {
+          "trailing": false
+        },
+        "$type": 500,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$type": 296,
+            "_key": {
+              "$type": 298,
+              "_expression": {
+                "$text": "k",
+                "$type": 1
+              }
+            },
+            "_value": {
+              "$type": 263,
+              "_content": {
+                "$text": "v",
+                "$type": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "object_pattern",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(object_pattern properties: (object_pattern_properties item: (pair_pattern key: (computed_property_name expression: (identifier)) value: (lhs_expression (identifier)))))",
+    "expectedSourceOut": "{ [k]: v }",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "object_pattern",
+    "sourceIn": "{ [k]: v }",
+    "wrappedOffset": 1,
+    "wrappedText": "({ [k]: v } = null);"
+  },
+  {
+    "expectedOutput": "[k]: v",
+    "grammar": "typescript",
+    "input": {
+      "$_layout": {
+        "trailing": false
+      },
+      "$type": 500,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$type": 296,
+          "_key": {
+            "$type": 298,
+            "_expression": {
+              "$text": "k",
+              "$type": 1
+            }
+          },
+          "_value": {
+            "$type": 263,
+            "_content": {
+              "$text": "v",
+              "$type": 1
+            }
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "object_pattern_properties",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(object_pattern_properties item: (pair_pattern key: (computed_property_name expression: (identifier)) value: (lhs_expression (identifier))))",
+    "expectedSourceOut": "[k]: v",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "object_pattern_properties",
+    "sourceIn": "[k]: v",
+    "wrappedOffset": 2,
+    "wrappedText": "({[k]: v} = null);"
+  },
+  {
+    "expectedOutput": "[k]: v",
+    "grammar": "typescript",
+    "input": {
+      "$type": 296,
+      "_key": {
+        "$type": 298,
+        "_expression": {
+          "$text": "k",
+          "$type": 1
+        }
+      },
+      "_value": {
+        "$type": 263,
+        "_content": {
+          "$text": "v",
+          "$type": 1
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "pair_pattern",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(pair_pattern key: (computed_property_name expression: (identifier)) value: (lhs_expression (identifier)))",
+    "expectedSourceOut": "[k]: v",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "pair_pattern",
+    "sourceIn": "[k]: v",
+    "wrappedOffset": 2,
+    "wrappedText": "({[k]: v} = null);"
+  },
+  {
+    "expectedOutput": "v",
+    "grammar": "typescript",
+    "input": {
+      "$type": 263,
+      "_content": {
+        "$text": "v",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "_lhs_expression",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(lhs_expression (identifier))",
+    "expectedSourceOut": "v",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "_lhs_expression",
+    "sourceIn": "v",
+    "wrappedOffset": 1,
+    "wrappedText": "(v = null);"
+  },
+  {
+    "expectedOutput": "v",
+    "grammar": "typescript",
+    "input": {
+      "$type": 263,
+      "_content": {
+        "$text": "v",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "_lhs_expression",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(lhs_expression (identifier))",
+    "expectedSourceOut": "v",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "_lhs_expression",
+    "sourceIn": "v",
+    "wrappedOffset": 1,
+    "wrappedText": "(v = null);"
+  },
+  {
+    "expectedOutput": "class C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n",
+    "grammar": "typescript",
+    "input": {
+      "$type": 248,
+      "_attributes": [],
+      "_body": {
+        "$type": 289,
+        "_members": [
+          {
+            "$type": 428,
+            "_member": {
+              "$type": 496,
+              "_abstract": false,
+              "_ambient": false,
+              "_attributes": [],
+              "_name": {
+                "$type": 298,
+                "_expression": {
+                  "$text": "k",
+                  "$type": 1
+                }
+              },
+              "_override": false,
+              "_readonly": false,
+              "_static": false,
+              "_value": {
+                "$text": "1",
+                "$type": 139
+              }
+            },
+            "_terminator": 48
+          },
+          {
+            "$type": 426,
+            "_decorator": [],
+            "_method_definition": {
+              "$type": 484,
+              "_async": false,
+              "_body": {
+                "$type": 213,
+                "_statements": [],
+                "_terminator": 170
+              },
+              "_generator": false,
+              "_name": {
+                "$type": 298,
+                "_expression": {
+                  "$text": "m",
+                  "$type": 1
+                }
+              },
+              "_optional": false,
+              "_override": false,
+              "_parameters": {
+                "$type": 290
+              },
+              "_readonly": false,
+              "_static": false
+            },
+            "_terminator": 170
+          },
+          {
+            "$type": 426,
+            "_decorator": [],
+            "_method_definition": {
+              "$type": 485,
+              "_body": {
+                "$type": 213,
+                "_statements": [
+                  {
+                    "$type": 227,
+                    "_expression": {
+                      "$text": "1",
+                      "$type": 139
+                    },
+                    "_terminator": 48
+                  }
+                ],
+                "_terminator": 170
+              },
+              "_name": {
+                "$text": "x",
+                "$type": 1
+              },
+              "_override": false,
+              "_static": false
+            },
+            "_terminator": 170
+          },
+          {
+            "$type": 426,
+            "_decorator": [],
+            "_method_definition": {
+              "$type": 486,
+              "_body": {
+                "$type": 213,
+                "_statements": [],
+                "_terminator": 170
+              },
+              "_name": {
+                "$type": 298,
+                "_expression": {
+                  "$text": "g",
+                  "$type": 1
+                }
+              },
+              "_override": false,
+              "_parameter": {
+                "$type": 460,
+                "_parameter": {
+                  "$type": 461,
+                  "_decorator": [],
+                  "_override": false,
+                  "_pattern": {
+                    "$type": 263,
+                    "_content": {
+                      "$text": "v",
+                      "$type": 1
+                    }
+                  },
+                  "_readonly": false
+                },
+                "_trailing_comma": 0
+              },
+              "_static": false
+            },
+            "_terminator": 170
+          }
+        ]
+      },
+      "_name": {
+        "$text": "C",
+        "$type": 1
+      },
+      "_terminator": 170
+    },
+    "kind": "render",
+    "pattern": "class_declaration",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(class_declaration name: (identifier) body: (class_body members: (class_body_member_declaration member: (public_field_definition_plain name: (computed_property_name expression: (identifier)) value: (number_decimal))) members: (class_body_member_method (method_definition_plain name: (computed_property_name expression: (identifier)) parameters: (formal_parameters) body: (statement_block terminator: (automatic_semicolon))) terminator: (automatic_semicolon)) members: (class_body_member_method (method_definition_getter name: (identifier) parameters: (formal_parameters) body: (statement_block statements: (return_statement expression: (number_decimal)) terminator: (automatic_semicolon))) terminator: (automatic_semicolon)) members: (class_body_member_method (method_definition_setter name: (computed_property_name expression: (identifier)) parameter: (setter_parameters parameter: (setter_parameter pattern: (lhs_expression (identifier)))) body: (statement_block terminator: (automatic_semicolon))) terminator: (automatic_semicolon))) terminator: (automatic_semicolon))",
+    "expectedSourceOut": "class C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "class_declaration",
+    "sourceIn": "class C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}",
+    "wrappedOffset": 0,
+    "wrappedText": "class C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n"
+  },
+  {
+    "expectedOutput": "{\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}",
+    "grammar": "typescript",
+    "input": {
+      "$type": 289,
+      "_members": [
+        {
+          "$type": 428,
+          "_member": {
+            "$type": 496,
+            "_abstract": false,
+            "_ambient": false,
+            "_attributes": [],
+            "_name": {
+              "$type": 298,
+              "_expression": {
+                "$text": "k",
+                "$type": 1
+              }
+            },
+            "_override": false,
+            "_readonly": false,
+            "_static": false,
+            "_value": {
+              "$text": "1",
+              "$type": 139
+            }
+          },
+          "_terminator": 48
+        },
+        {
+          "$type": 426,
+          "_decorator": [],
+          "_method_definition": {
+            "$type": 484,
+            "_async": false,
+            "_body": {
+              "$type": 213,
+              "_statements": [],
+              "_terminator": 170
+            },
+            "_generator": false,
+            "_name": {
+              "$type": 298,
+              "_expression": {
+                "$text": "m",
+                "$type": 1
+              }
+            },
+            "_optional": false,
+            "_override": false,
+            "_parameters": {
+              "$type": 290
+            },
+            "_readonly": false,
+            "_static": false
+          },
+          "_terminator": 170
+        },
+        {
+          "$type": 426,
+          "_decorator": [],
+          "_method_definition": {
+            "$type": 485,
+            "_body": {
+              "$type": 213,
+              "_statements": [
+                {
+                  "$type": 227,
+                  "_expression": {
+                    "$text": "1",
+                    "$type": 139
+                  },
+                  "_terminator": 48
+                }
+              ],
+              "_terminator": 170
+            },
+            "_name": {
+              "$text": "x",
+              "$type": 1
+            },
+            "_override": false,
+            "_static": false
+          },
+          "_terminator": 170
+        },
+        {
+          "$type": 426,
+          "_decorator": [],
+          "_method_definition": {
+            "$type": 486,
+            "_body": {
+              "$type": 213,
+              "_statements": [],
+              "_terminator": 170
+            },
+            "_name": {
+              "$type": 298,
+              "_expression": {
+                "$text": "g",
+                "$type": 1
+              }
+            },
+            "_override": false,
+            "_parameter": {
+              "$type": 460,
+              "_parameter": {
+                "$type": 461,
+                "_decorator": [],
+                "_override": false,
+                "_pattern": {
+                  "$type": 263,
+                  "_content": {
+                    "$text": "v",
+                    "$type": 1
+                  }
+                },
+                "_readonly": false
+              },
+              "_trailing_comma": 0
+            },
+            "_static": false
+          },
+          "_terminator": 170
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "class_body",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(class_body members: (class_body_member_declaration member: (public_field_definition_plain name: (computed_property_name expression: (identifier)) value: (number_decimal))) members: (class_body_member_method (method_definition_plain name: (computed_property_name expression: (identifier)) parameters: (formal_parameters) body: (statement_block terminator: (automatic_semicolon))) terminator: (automatic_semicolon)) members: (class_body_member_method (method_definition_getter name: (identifier) parameters: (formal_parameters) body: (statement_block statements: (return_statement expression: (number_decimal)) terminator: (automatic_semicolon))) terminator: (automatic_semicolon)) members: (class_body_member_method (method_definition_setter name: (computed_property_name expression: (identifier)) parameter: (setter_parameters parameter: (setter_parameter pattern: (lhs_expression (identifier)))) body: (statement_block terminator: (automatic_semicolon))) terminator: (automatic_semicolon)))",
+    "expectedSourceOut": "{\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "class_body",
+    "sourceIn": "{\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}",
+    "wrappedOffset": 9,
+    "wrappedText": "class _C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}"
+  },
+  {
+    "expectedOutput": "{\n  abstract [m](): void;\n}",
+    "grammar": "typescript",
+    "input": {
+      "$type": 289,
+      "_members": [
+        {
+          "$type": 428,
+          "_member": {
+            "$type": 493,
+            "_generator": false,
+            "_name": {
+              "$type": 298,
+              "_expression": {
+                "$text": "m",
+                "$type": 1
+              }
+            },
+            "_optional": false,
+            "_override": false,
+            "_parameters": {
+              "$type": 290
+            },
+            "_return_type": {
+              "$type": 330,
+              "_type": 39
+            }
+          },
+          "_terminator": 48
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "class_body",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(class_body members: (class_body_member_declaration member: (abstract_method_signature_plain name: (computed_property_name expression: (identifier)) parameters: (formal_parameters) return_type: (type_annotation type: (predefined_type)))))",
+    "expectedSourceOut": "{\n  abstract [m](): void;\n}",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "class_body",
+    "sourceIn": "{\n  abstract [m](): void;\n}",
+    "wrappedOffset": 9,
+    "wrappedText": "class _C {\n  abstract [m](): void;\n}"
+  },
+  {
+    "expectedOutput": "[k] = 1;",
+    "grammar": "typescript",
+    "input": {
+      "$type": 428,
+      "_member": {
+        "$type": 496,
+        "_abstract": false,
+        "_ambient": false,
+        "_attributes": [],
+        "_name": {
+          "$type": 298,
+          "_expression": {
+            "$text": "k",
+            "$type": 1
+          }
+        },
+        "_override": false,
+        "_readonly": false,
+        "_static": false,
+        "_value": {
+          "$text": "1",
+          "$type": 139
+        }
+      },
+      "_terminator": 48
+    },
+    "kind": "render",
+    "pattern": "class_body_member_declaration",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(class_body_member_declaration member: (public_field_definition_plain name: (computed_property_name expression: (identifier)) value: (number_decimal)))",
+    "expectedSourceOut": "[k] = 1;",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "class_body_member_declaration",
+    "sourceIn": "[k] = 1;",
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  [k] = 1;\n}"
+  },
+  {
+    "expectedOutput": "abstract [m](): void;",
+    "grammar": "typescript",
+    "input": {
+      "$type": 428,
+      "_member": {
+        "$type": 493,
+        "_generator": false,
+        "_name": {
+          "$type": 298,
+          "_expression": {
+            "$text": "m",
+            "$type": 1
+          }
+        },
+        "_optional": false,
+        "_override": false,
+        "_parameters": {
+          "$type": 290
+        },
+        "_return_type": {
+          "$type": 330,
+          "_type": 39
+        }
+      },
+      "_terminator": 48
+    },
+    "kind": "render",
+    "pattern": "class_body_member_declaration",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(class_body_member_declaration member: (abstract_method_signature_plain name: (computed_property_name expression: (identifier)) parameters: (formal_parameters) return_type: (type_annotation type: (predefined_type))))",
+    "expectedSourceOut": "abstract [m](): void;",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "class_body_member_declaration",
+    "sourceIn": "abstract [m](): void;",
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  abstract [m](): void;\n}"
+  },
+  {
+    "expectedOutput": "[k] = 1",
+    "grammar": "typescript",
+    "input": {
+      "$type": 496,
+      "_abstract": false,
+      "_ambient": false,
+      "_attributes": [],
+      "_name": {
+        "$type": 298,
+        "_expression": {
+          "$text": "k",
+          "$type": 1
+        }
+      },
+      "_override": false,
+      "_readonly": false,
+      "_static": false,
+      "_value": {
+        "$text": "1",
+        "$type": 139
+      }
+    },
+    "kind": "render",
+    "pattern": "public_field_definition_plain",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(public_field_definition_plain name: (computed_property_name expression: (identifier)) value: (number_decimal))",
+    "expectedSourceOut": "[k] = 1",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "public_field_definition_plain",
+    "sourceIn": "[k] = 1",
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  [k] = 1\n}"
+  },
+  {
+    "expectedOutput": "[m]() {}\n",
+    "grammar": "typescript",
+    "input": {
+      "$type": 426,
+      "_decorator": [],
+      "_method_definition": {
+        "$type": 484,
+        "_async": false,
+        "_body": {
+          "$type": 213,
+          "_statements": [],
+          "_terminator": 170
+        },
+        "_generator": false,
+        "_name": {
+          "$type": 298,
+          "_expression": {
+            "$text": "m",
+            "$type": 1
+          }
+        },
+        "_optional": false,
+        "_override": false,
+        "_parameters": {
+          "$type": 290
+        },
+        "_readonly": false,
+        "_static": false
+      },
+      "_terminator": 170
+    },
+    "kind": "render",
+    "pattern": "class_body_member_method",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(class_body_member_method (method_definition_plain name: (computed_property_name expression: (identifier)) parameters: (formal_parameters) body: (statement_block terminator: (automatic_semicolon))) terminator: (automatic_semicolon))",
+    "expectedSourceOut": "[m]() {}\n",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "class_body_member_method",
+    "sourceIn": "[m]() {}",
+    "wrappedOffset": 11,
+    "wrappedText": "class _C { [m]() {}\n }"
+  },
+  {
+    "expectedOutput": "get x() {\n  return 1;\n}\n",
+    "grammar": "typescript",
+    "input": {
+      "$type": 426,
+      "_decorator": [],
+      "_method_definition": {
+        "$type": 485,
+        "_body": {
+          "$type": 213,
+          "_statements": [
+            {
+              "$type": 227,
+              "_expression": {
+                "$text": "1",
+                "$type": 139
+              },
+              "_terminator": 48
+            }
+          ],
+          "_terminator": 170
+        },
+        "_name": {
+          "$text": "x",
+          "$type": 1
+        },
+        "_override": false,
+        "_static": false
+      },
+      "_terminator": 170
+    },
+    "kind": "render",
+    "pattern": "class_body_member_method",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(class_body_member_method (method_definition_getter name: (identifier) parameters: (formal_parameters) body: (statement_block statements: (return_statement expression: (number_decimal)) terminator: (automatic_semicolon))) terminator: (automatic_semicolon))",
+    "expectedSourceOut": "get x() {\n  return 1;\n}\n",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "class_body_member_method",
+    "sourceIn": "get x() {\n    return 1;\n  }",
+    "wrappedOffset": 11,
+    "wrappedText": "class _C { get x() {\n  return 1;\n}\n }"
+  },
+  {
+    "expectedOutput": "set [g](v) {}\n",
+    "grammar": "typescript",
+    "input": {
+      "$type": 426,
+      "_decorator": [],
+      "_method_definition": {
+        "$type": 486,
+        "_body": {
+          "$type": 213,
+          "_statements": [],
+          "_terminator": 170
+        },
+        "_name": {
+          "$type": 298,
+          "_expression": {
+            "$text": "g",
+            "$type": 1
+          }
+        },
+        "_override": false,
+        "_parameter": {
+          "$type": 460,
+          "_parameter": {
+            "$type": 461,
+            "_decorator": [],
+            "_override": false,
+            "_pattern": {
+              "$type": 263,
+              "_content": {
+                "$text": "v",
+                "$type": 1
+              }
+            },
+            "_readonly": false
+          },
+          "_trailing_comma": 0
+        },
+        "_static": false
+      },
+      "_terminator": 170
+    },
+    "kind": "render",
+    "pattern": "class_body_member_method",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(class_body_member_method (method_definition_setter name: (computed_property_name expression: (identifier)) parameter: (setter_parameters parameter: (setter_parameter pattern: (lhs_expression (identifier)))) body: (statement_block terminator: (automatic_semicolon))) terminator: (automatic_semicolon))",
+    "expectedSourceOut": "set [g](v) {}\n",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "class_body_member_method",
+    "sourceIn": "set [g](v) {}",
+    "wrappedOffset": 11,
+    "wrappedText": "class _C { set [g](v) {}\n }"
+  },
+  {
+    "expectedOutput": "[m]() {}\n",
+    "grammar": "typescript",
+    "input": {
+      "$type": 484,
+      "_async": false,
+      "_body": {
+        "$type": 213,
+        "_statements": [],
+        "_terminator": 170
+      },
+      "_generator": false,
+      "_name": {
+        "$type": 298,
+        "_expression": {
+          "$text": "m",
+          "$type": 1
+        }
+      },
+      "_optional": false,
+      "_override": false,
+      "_parameters": {
+        "$type": 290
+      },
+      "_readonly": false,
+      "_static": false
+    },
+    "kind": "render",
+    "pattern": "method_definition_plain",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(method_definition_plain name: (computed_property_name expression: (identifier)) parameters: (formal_parameters) body: (statement_block terminator: (automatic_semicolon)))",
+    "expectedSourceOut": "[m]() {}\n",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "method_definition_plain",
+    "sourceIn": "[m]() {}",
+    "wrappedOffset": 30,
+    "wrappedText": "let _ = { m(this: string) {}, [m]() {}\n };"
+  },
+  {
+    "expectedOutput": "()",
+    "grammar": "typescript",
+    "input": {
+      "$type": 290
+    },
+    "kind": "render",
+    "pattern": "formal_parameters",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(formal_parameters)",
+    "expectedSourceOut": "()",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "formal_parameters",
+    "sourceIn": "()",
+    "wrappedOffset": 11,
+    "wrappedText": "function _f() {}"
+  },
+  {
+    "expectedOutput": "()",
+    "grammar": "typescript",
+    "input": {
+      "$type": 290
+    },
+    "kind": "render",
+    "pattern": "formal_parameters",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(formal_parameters)",
+    "expectedSourceOut": "()",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "formal_parameters",
+    "sourceIn": "()",
+    "wrappedOffset": 11,
+    "wrappedText": "function _f() {}"
+  },
+  {
+    "expectedOutput": "()",
+    "grammar": "typescript",
+    "input": {
+      "$type": 290
+    },
+    "kind": "render",
+    "pattern": "formal_parameters",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(formal_parameters)",
+    "expectedSourceOut": "()",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "formal_parameters",
+    "sourceIn": "()",
+    "wrappedOffset": 11,
+    "wrappedText": "function _f() {}"
+  },
+  {
+    "expectedOutput": "{}\n",
+    "grammar": "typescript",
+    "input": {
+      "$type": 213,
+      "_statements": [],
+      "_terminator": 170
+    },
+    "kind": "render",
+    "pattern": "statement_block",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(statement_block terminator: (automatic_semicolon))",
+    "expectedSourceOut": "{}\n",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "statement_block",
+    "sourceIn": "{}",
+    "wrappedOffset": 0,
+    "wrappedText": "{}\n"
+  },
+  {
+    "expectedOutput": "{\n  return 1;\n}\n",
+    "grammar": "typescript",
+    "input": {
+      "$type": 213,
+      "_statements": [
+        {
+          "$type": 227,
+          "_expression": {
+            "$text": "1",
+            "$type": 139
+          },
+          "_terminator": 48
+        }
+      ],
+      "_terminator": 170
+    },
+    "kind": "render",
+    "pattern": "statement_block",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(statement_block statements: (return_statement expression: (number_decimal)) terminator: (automatic_semicolon))",
+    "expectedSourceOut": "{\n  return 1;\n}\n",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "statement_block",
+    "sourceIn": "{\n    return 1;\n  }",
+    "wrappedOffset": 0,
+    "wrappedText": "{\n  return 1;\n}\n"
+  },
+  {
+    "expectedOutput": "{}\n",
+    "grammar": "typescript",
+    "input": {
+      "$type": 213,
+      "_statements": [],
+      "_terminator": 170
+    },
+    "kind": "render",
+    "pattern": "statement_block",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(statement_block terminator: (automatic_semicolon))",
+    "expectedSourceOut": "{}\n",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "statement_block",
+    "sourceIn": "{}",
+    "wrappedOffset": 0,
+    "wrappedText": "{}\n"
+  },
+  {
+    "expectedOutput": "get x() {\n  return 1;\n}\n",
+    "grammar": "typescript",
+    "input": {
+      "$type": 485,
+      "_body": {
+        "$type": 213,
+        "_statements": [
+          {
+            "$type": 227,
+            "_expression": {
+              "$text": "1",
+              "$type": 139
+            },
+            "_terminator": 48
+          }
+        ],
+        "_terminator": 170
+      },
+      "_name": {
+        "$text": "x",
+        "$type": 1
+      },
+      "_override": false,
+      "_static": false
+    },
+    "kind": "render",
+    "pattern": "method_definition_getter",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(method_definition_getter name: (identifier) parameters: (formal_parameters) body: (statement_block statements: (return_statement expression: (number_decimal)) terminator: (automatic_semicolon)))",
+    "expectedSourceOut": "get x() {\n  return 1;\n}\n",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "method_definition_getter",
+    "sourceIn": "get x() {\n    return 1;\n  }",
+    "wrappedOffset": 11,
+    "wrappedText": "class _C { get x() {\n  return 1;\n}\n }"
+  },
+  {
+    "expectedOutput": "return 1;",
+    "grammar": "typescript",
+    "input": {
+      "$type": 227,
+      "_expression": {
+        "$text": "1",
+        "$type": 139
+      },
+      "_terminator": 48
+    },
+    "kind": "render",
+    "pattern": "return_statement",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(return_statement expression: (number_decimal))",
+    "expectedSourceOut": "return 1;",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "return_statement",
+    "sourceIn": "return 1;",
+    "wrappedOffset": 0,
+    "wrappedText": "return 1;"
+  },
+  {
+    "expectedOutput": "set [g](v) {}\n",
+    "grammar": "typescript",
+    "input": {
+      "$type": 486,
+      "_body": {
+        "$type": 213,
+        "_statements": [],
+        "_terminator": 170
+      },
+      "_name": {
+        "$type": 298,
+        "_expression": {
+          "$text": "g",
+          "$type": 1
+        }
+      },
+      "_override": false,
+      "_parameter": {
+        "$type": 460,
+        "_parameter": {
+          "$type": 461,
+          "_decorator": [],
+          "_override": false,
+          "_pattern": {
+            "$type": 263,
+            "_content": {
+              "$text": "v",
+              "$type": 1
+            }
+          },
+          "_readonly": false
+        },
+        "_trailing_comma": 0
+      },
+      "_static": false
+    },
+    "kind": "render",
+    "pattern": "method_definition_setter",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(method_definition_setter name: (computed_property_name expression: (identifier)) parameter: (setter_parameters parameter: (setter_parameter pattern: (lhs_expression (identifier)))) body: (statement_block terminator: (automatic_semicolon)))",
+    "expectedSourceOut": "set [g](v) {}\n",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "method_definition_setter",
+    "sourceIn": "set [g](v) {}",
+    "wrappedOffset": 11,
+    "wrappedText": "class _C { set [g](v) {}\n }"
+  },
+  {
+    "expectedOutput": "(v)",
+    "grammar": "typescript",
+    "input": {
+      "$type": 460,
+      "_parameter": {
+        "$type": 461,
+        "_decorator": [],
+        "_override": false,
+        "_pattern": {
+          "$type": 263,
+          "_content": {
+            "$text": "v",
+            "$type": 1
+          }
+        },
+        "_readonly": false
+      },
+      "_trailing_comma": 0
+    },
+    "kind": "render",
+    "pattern": "setter_parameters",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(setter_parameters parameter: (setter_parameter pattern: (lhs_expression (identifier))))",
+    "expectedSourceOut": "(v)",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "setter_parameters",
+    "sourceIn": "(v)",
+    "wrappedOffset": 17,
+    "wrappedText": "class _C { set #g(v) {} }"
+  },
+  {
+    "expectedOutput": "v",
+    "grammar": "typescript",
+    "input": {
+      "$type": 461,
+      "_decorator": [],
+      "_override": false,
+      "_pattern": {
+        "$type": 263,
+        "_content": {
+          "$text": "v",
+          "$type": 1
+        }
+      },
+      "_readonly": false
+    },
+    "kind": "render",
+    "pattern": "setter_parameter",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(setter_parameter pattern: (lhs_expression (identifier)))",
+    "expectedSourceOut": "v",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "setter_parameter",
+    "sourceIn": "v",
+    "wrappedOffset": 18,
+    "wrappedText": "class _C { set #g(v) {} }"
+  },
+  {
+    "expectedOutput": "abstract class A {\n  abstract [m](): void;\n}",
+    "grammar": "typescript",
+    "input": {
+      "$type": 313,
+      "_attributes": [],
+      "_body": {
+        "$type": 289,
+        "_members": [
+          {
+            "$type": 428,
+            "_member": {
+              "$type": 493,
+              "_generator": false,
+              "_name": {
+                "$type": 298,
+                "_expression": {
+                  "$text": "m",
+                  "$type": 1
+                }
+              },
+              "_optional": false,
+              "_override": false,
+              "_parameters": {
+                "$type": 290
+              },
+              "_return_type": {
+                "$type": 330,
+                "_type": 39
+              }
+            },
+            "_terminator": 48
+          }
+        ]
+      },
+      "_name": {
+        "$text": "A",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "abstract_class_declaration",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(abstract_class_declaration name: (identifier) body: (class_body members: (class_body_member_declaration member: (abstract_method_signature_plain name: (computed_property_name expression: (identifier)) parameters: (formal_parameters) return_type: (type_annotation type: (predefined_type))))))",
+    "expectedSourceOut": "abstract class A {\n  abstract [m](): void;\n}",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "abstract_class_declaration",
+    "sourceIn": "abstract class A {\n  abstract [m](): void;\n}",
+    "wrappedOffset": 0,
+    "wrappedText": "abstract class A {\n  abstract [m](): void;\n}"
+  },
+  {
+    "expectedOutput": "abstract [m](): void",
+    "grammar": "typescript",
+    "input": {
+      "$type": 493,
+      "_generator": false,
+      "_name": {
+        "$type": 298,
+        "_expression": {
+          "$text": "m",
+          "$type": 1
+        }
+      },
+      "_optional": false,
+      "_override": false,
+      "_parameters": {
+        "$type": 290
+      },
+      "_return_type": {
+        "$type": 330,
+        "_type": 39
+      }
+    },
+    "kind": "render",
+    "pattern": "abstract_method_signature_plain",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(abstract_method_signature_plain name: (computed_property_name expression: (identifier)) parameters: (formal_parameters) return_type: (type_annotation type: (predefined_type)))",
+    "expectedSourceOut": "abstract [m](): void",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "abstract_method_signature_plain",
+    "sourceIn": "abstract [m](): void",
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  abstract [m](): void;\n}"
+  },
+  {
+    "expectedOutput": ": void",
+    "grammar": "typescript",
+    "input": {
+      "$type": 330,
+      "_type": 39
+    },
+    "kind": "render",
+    "pattern": "type_annotation",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_annotation type: (predefined_type))",
+    "expectedSourceOut": ": void",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_annotation",
+    "sourceIn": ": void",
+    "wrappedOffset": 5,
+    "wrappedText": "let _: void;"
+  },
+  {
+    "expectedOutput": ": T",
+    "grammar": "typescript",
+    "input": {
+      "$type": 330,
+      "_type": {
+        "$text": "T",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_annotation",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_annotation type: (identifier))",
+    "expectedSourceOut": ": T",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_annotation",
+    "sourceIn": ": T",
+    "wrappedOffset": 5,
+    "wrappedText": "let _: T;"
+  },
+  {
+    "expectedOutput": ": number",
+    "grammar": "typescript",
+    "input": {
+      "$type": 330,
+      "_type": 59
+    },
+    "kind": "render",
+    "pattern": "type_annotation",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_annotation type: (predefined_type))",
+    "expectedSourceOut": ": number",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_annotation",
+    "sourceIn": ": number",
+    "wrappedOffset": 5,
+    "wrappedText": "let _: number;"
+  },
+  {
+    "expectedOutput": "interface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}",
+    "grammar": "typescript",
+    "input": {
+      "$type": 319,
+      "_body": {
+        "$type": 550,
+        "_members": {
+          "$_layout": {
+            "trailing": true
+          },
+          "$type": 419,
+          "_delimiter": 2,
+          "_item": [
+            {
+              "$type": 487,
+              "_async": false,
+              "_generator": false,
+              "_name": {
+                "$type": 298,
+                "_expression": {
+                  "$type": 261,
+                  "_object": {
+                    "$text": "Symbol",
+                    "$type": 1
+                  },
+                  "_operator": 79,
+                  "_property": {
+                    "$text": "iterator",
+                    "$type": 1
+                  }
+                }
+              },
+              "_optional": false,
+              "_override": false,
+              "_parameters": {
+                "$type": 290
+              },
+              "_readonly": false,
+              "_return_type": {
+                "$type": 330,
+                "_type": {
+                  "$text": "T",
+                  "$type": 1
+                }
+              },
+              "_static": false
+            },
+            {
+              "$type": 361,
+              "_name": {
+                "$type": 298,
+                "_expression": {
+                  "$text": "k",
+                  "$type": 1
+                }
+              },
+              "_optional": false,
+              "_override": false,
+              "_readonly": false,
+              "_static": false,
+              "_type": {
+                "$type": 330,
+                "_type": 59
+              }
+            }
+          ]
+        }
+      },
+      "_name": {
+        "$text": "I",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "interface_declaration",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(interface_declaration name: (identifier) body: (interface_body members: (object_type_content item: (method_signature_plain name: (computed_property_name expression: (member_expression object: (identifier) property: (identifier))) parameters: (formal_parameters) return_type: (type_annotation type: (identifier))) item: (property_signature name: (computed_property_name expression: (identifier)) type: (type_annotation type: (predefined_type))))))",
+    "expectedSourceOut": "interface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "interface_declaration",
+    "sourceIn": "interface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}",
+    "wrappedOffset": 0,
+    "wrappedText": "interface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}"
+  },
+  {
+    "expectedOutput": "{\n  [Symbol.iterator](): T;\n  [k]: number;\n}",
+    "grammar": "typescript",
+    "input": {
+      "$type": 550,
+      "_members": {
+        "$_layout": {
+          "trailing": true
+        },
+        "$type": 419,
+        "_delimiter": 2,
+        "_item": [
+          {
+            "$type": 487,
+            "_async": false,
+            "_generator": false,
+            "_name": {
+              "$type": 298,
+              "_expression": {
+                "$type": 261,
+                "_object": {
+                  "$text": "Symbol",
+                  "$type": 1
+                },
+                "_operator": 79,
+                "_property": {
+                  "$text": "iterator",
+                  "$type": 1
+                }
+              }
+            },
+            "_optional": false,
+            "_override": false,
+            "_parameters": {
+              "$type": 290
+            },
+            "_readonly": false,
+            "_return_type": {
+              "$type": 330,
+              "_type": {
+                "$text": "T",
+                "$type": 1
+              }
+            },
+            "_static": false
+          },
+          {
+            "$type": 361,
+            "_name": {
+              "$type": 298,
+              "_expression": {
+                "$text": "k",
+                "$type": 1
+              }
+            },
+            "_optional": false,
+            "_override": false,
+            "_readonly": false,
+            "_static": false,
+            "_type": {
+              "$type": 330,
+              "_type": 59
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "interface_body",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(interface_body members: (object_type_content item: (method_signature_plain name: (computed_property_name expression: (member_expression object: (identifier) property: (identifier))) parameters: (formal_parameters) return_type: (type_annotation type: (identifier))) item: (property_signature name: (computed_property_name expression: (identifier)) type: (type_annotation type: (predefined_type)))))",
+    "expectedSourceOut": "{\n  [Symbol.iterator](): T;\n  [k]: number;\n}",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "interface_body",
+    "sourceIn": "{\n  [Symbol.iterator](): T;\n  [k]: number;\n}",
+    "wrappedOffset": 13,
+    "wrappedText": "interface _I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}"
+  },
+  {
+    "expectedOutput": "[Symbol.iterator](): T;\n[k]: number;",
+    "grammar": "typescript",
+    "input": {
+      "$_layout": {
+        "trailing": true
+      },
+      "$type": 419,
+      "_delimiter": 2,
+      "_item": [
+        {
+          "$type": 487,
+          "_async": false,
+          "_generator": false,
+          "_name": {
+            "$type": 298,
+            "_expression": {
+              "$type": 261,
+              "_object": {
+                "$text": "Symbol",
+                "$type": 1
+              },
+              "_operator": 79,
+              "_property": {
+                "$text": "iterator",
+                "$type": 1
+              }
+            }
+          },
+          "_optional": false,
+          "_override": false,
+          "_parameters": {
+            "$type": 290
+          },
+          "_readonly": false,
+          "_return_type": {
+            "$type": 330,
+            "_type": {
+              "$text": "T",
+              "$type": 1
+            }
+          },
+          "_static": false
+        },
+        {
+          "$type": 361,
+          "_name": {
+            "$type": 298,
+            "_expression": {
+              "$text": "k",
+              "$type": 1
+            }
+          },
+          "_optional": false,
+          "_override": false,
+          "_readonly": false,
+          "_static": false,
+          "_type": {
+            "$type": 330,
+            "_type": 59
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "object_type_content",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(object_type_content item: (method_signature_plain name: (computed_property_name expression: (member_expression object: (identifier) property: (identifier))) parameters: (formal_parameters) return_type: (type_annotation type: (identifier))) item: (property_signature name: (computed_property_name expression: (identifier)) type: (type_annotation type: (predefined_type))))",
+    "expectedSourceOut": "[Symbol.iterator](): T;\n[k]: number;",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "object_type_content",
+    "sourceIn": "[Symbol.iterator](): T;\n  [k]: number;",
+    "wrappedOffset": 11,
+    "wrappedText": "type _X = {[Symbol.iterator](): T;\n[k]: number;};"
+  },
+  {
+    "expectedOutput": "[Symbol.iterator](): T",
+    "grammar": "typescript",
+    "input": {
+      "$type": 487,
+      "_async": false,
+      "_generator": false,
+      "_name": {
+        "$type": 298,
+        "_expression": {
+          "$type": 261,
+          "_object": {
+            "$text": "Symbol",
+            "$type": 1
+          },
+          "_operator": 79,
+          "_property": {
+            "$text": "iterator",
+            "$type": 1
+          }
+        }
+      },
+      "_optional": false,
+      "_override": false,
+      "_parameters": {
+        "$type": 290
+      },
+      "_readonly": false,
+      "_return_type": {
+        "$type": 330,
+        "_type": {
+          "$text": "T",
+          "$type": 1
+        }
+      },
+      "_static": false
+    },
+    "kind": "render",
+    "pattern": "method_signature_plain",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(method_signature_plain name: (computed_property_name expression: (member_expression object: (identifier) property: (identifier))) parameters: (formal_parameters) return_type: (type_annotation type: (identifier)))",
+    "expectedSourceOut": "[Symbol.iterator](): T",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "method_signature_plain",
+    "sourceIn": "[Symbol.iterator](): T",
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  [Symbol.iterator](): T\n}"
+  },
+  {
+    "expectedOutput": "Symbol.iterator",
+    "grammar": "typescript",
+    "input": {
+      "$type": 261,
+      "_object": {
+        "$text": "Symbol",
+        "$type": 1
+      },
+      "_operator": 79,
+      "_property": {
+        "$text": "iterator",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "member_expression",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(member_expression object: (identifier) property: (identifier))",
+    "expectedSourceOut": "Symbol.iterator",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "member_expression",
+    "sourceIn": "Symbol.iterator",
+    "wrappedOffset": 8,
+    "wrappedText": "let _ = Symbol.iterator;"
+  },
+  {
+    "expectedOutput": "[k]: number",
+    "grammar": "typescript",
+    "input": {
+      "$type": 361,
+      "_name": {
+        "$type": 298,
+        "_expression": {
+          "$text": "k",
+          "$type": 1
+        }
+      },
+      "_optional": false,
+      "_override": false,
+      "_readonly": false,
+      "_static": false,
+      "_type": {
+        "$type": 330,
+        "_type": 59
+      }
+    },
+    "kind": "render",
+    "pattern": "property_signature",
+    "source": "\nconst o = { [k]: 1, [f(a)]: 2, [\"b\"]: 3 };\nconst { [k]: v } = o;\nclass C {\n  [k] = 1;\n  [m]() {}\n  get x() {\n    return 1;\n  }\n  set [g](v) {}\n}\n\nabstract class A {\n  abstract [m](): void;\n}\n\ninterface I {\n  [Symbol.iterator](): T;\n  [k]: number;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(property_signature name: (computed_property_name expression: (identifier)) type: (type_annotation type: (predefined_type)))",
+    "expectedSourceOut": "[k]: number",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "property_signature",
+    "sourceIn": "[k]: number",
+    "wrappedOffset": 15,
+    "wrappedText": "interface _I { [k]: number }"
   }
 ]

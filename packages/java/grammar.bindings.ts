@@ -2,7 +2,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
 import { enrich, field, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = '4b4d6ae09e9168890321615c2f83d3fc41c6dd39f39a3541bba784387a83d7f1';
+export const hash = '20e62b3ff5c3ef5a75514048e095ae115875f3a804cf60b044848a34b724471b';
 
 export const renames = {
 	program: 'file',
@@ -71,6 +71,7 @@ export const renames = {
 	string_interpolation: 'interpolation_expression',
 	true: 'true_boolean_literal',
 	false: 'false_boolean_literal',
+	identifier: 'simple_identifier',
 	this: 'receiver_identifier',
 	super: 'super_identifier',
 	annotation: 'attribute',

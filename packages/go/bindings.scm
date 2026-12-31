@@ -365,8 +365,8 @@
 (nil) @literal.null
 
 ; ── identifier ─────────────────────────────────────────────────────────────────
-(identifier) @identifier
-(iota) @identifier
+(identifier) @identifier.simple
+(iota) @identifier.simple
 (qualified_type) @identifier.qualified
 (qualified_type package: (_) @qualifier)
 

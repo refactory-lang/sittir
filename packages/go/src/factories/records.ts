@@ -3875,7 +3875,7 @@ export function buildCommentLine(input: string, affix: boolean = true): T.Commen
 }
 
 export function buildCommentBlock(content: string, affix?: true): T.CommentBlock.Bound;
-export function buildCommentBlock(text: `/*${string}/`, affix: false): T.CommentBlock.Bound;
+export function buildCommentBlock(text: `/*${string}*/`, affix: false): T.CommentBlock.Bound;
 export function buildCommentBlock(input: string, affix: boolean = true): T.CommentBlock.Bound {
 	const { _content } = D.buildCommentBlock$data(input, affix);
 	const handle = currentHandle();

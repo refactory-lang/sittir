@@ -52,7 +52,7 @@ enum TokenType {
     LAYOUT_DOUBLE_BLANKLINE,
     LAYOUT_INDENT,
     LAYOUT_DEDENT,
-    RANGE_BEFORE_OPERAND
+    BEFORE_OPERAND
 };
 
 typedef struct {
@@ -122,6 +122,7 @@ static inline bool scan_raw_string_start(Scanner *scanner, TSLexer *lexer) {
     advance(lexer);
     scanner->opening_hash_count = opening_hash_count;
 
+    lexer->mark_end(lexer);
     lexer->result_symbol = RAW_STRING_LITERAL_START;
     return true;
 }
@@ -398,10 +399,10 @@ static inline bool step_over_comment(TSLexer *lexer) {
     return depth == 0;
 }
 
-// After a range's dots: whether what follows can both begin an expression and
-// continue one, so that it is the range's end. Only looks ahead; the token has
-// no width.
-static inline bool scan_range_before_operand(TSLexer *lexer) {
+// Where an operand can begin: whether what follows can both begin an expression
+// and continue one, so that it begins the operand. Only looks ahead; the token
+// has no width.
+static inline bool scan_before_operand(TSLexer *lexer) {
     while (lexer->lookahead == '/') {
         if (!step_over_comment(lexer)) {
             return false;
@@ -429,12 +430,11 @@ static inline bool scan_range_before_operand(TSLexer *lexer) {
             break;
         case '(':
         case '[':
-        case '\'':
             break;
         default:
             return false;
     }
-    lexer->result_symbol = RANGE_BEFORE_OPERAND;
+    lexer->result_symbol = BEFORE_OPERAND;
     return true;
 }
 
@@ -488,7 +488,7 @@ bool tree_sitter_rust_external_scanner_scan(void *payload, TSLexer *lexer, const
         return scan_raw_string_content(scanner, lexer);
     }
 
-    if (valid_symbols[RANGE_BEFORE_OPERAND]) {
+    if (valid_symbols[BEFORE_OPERAND]) {
         lexer->mark_end(lexer);
     }
 
@@ -496,9 +496,9 @@ bool tree_sitter_rust_external_scanner_scan(void *payload, TSLexer *lexer, const
         skip(lexer);
     }
 
-    if (valid_symbols[RANGE_BEFORE_OPERAND]) {
+    if (valid_symbols[BEFORE_OPERAND]) {
         bool past_comment = lexer->lookahead == '/';
-        if (scan_range_before_operand(lexer)) {
+        if (scan_before_operand(lexer)) {
             return true;
         }
         if (past_comment) {

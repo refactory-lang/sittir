@@ -3786,7 +3786,7 @@ export function buildLineComment(input: string, affix: boolean = true): T.LineCo
 }
 
 export function buildBlockComment(content: string, affix?: true): T.BlockComment.Bound;
-export function buildBlockComment(text: `/*${string}/`, affix: false): T.BlockComment.Bound;
+export function buildBlockComment(text: `/*${string}*/`, affix: false): T.BlockComment.Bound;
 export function buildBlockComment(input: string, affix: boolean = true): T.BlockComment.Bound {
 	const { _content } = D.buildBlockComment$data(input, affix);
 	const handle = currentHandle();

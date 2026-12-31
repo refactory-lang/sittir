@@ -15,6 +15,7 @@ import type { IsEmitInput } from './guards.ts';
 import type { ApiEmitInput, BackendEmitInput, RenderEngineEmitInput } from './engine-modules.ts';
 import type { PortableEmitCode, PortableEmitInput } from './portable-build.ts';
 import type { PortableIsEmitInput } from './portable-is.ts';
+import type { PortableStructuresEmitInput } from './portable-structures.ts';
 import type { PathsEmitInput, ProjectionEmitInput } from './portable-project.ts';
 import type { PortableQueryEmitInput } from './portable-query.ts';
 import type { RebuildEmitInput } from './rebuild.ts';
@@ -25,6 +26,7 @@ export interface EmitInputs {
 	'src/portable/build.ts': PortableEmitInput<PortableBuildTable>;
 	'src/portable/paths.ts': PathsEmitInput;
 	'src/portable/is.ts': PortableIsEmitInput;
+	'src/portable/structures.ts': PortableStructuresEmitInput;
 	'src/portable/query.ts': PortableQueryEmitInput;
 	'src/portable/project.ts': ProjectionEmitInput;
 	'src/refused-words.ts': RefusedWordsEmitInput;

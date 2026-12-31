@@ -662,7 +662,7 @@ function registerIfPureVariantChoice(rule: RuntimeRule): void {
 function isMintedVariantArm(arm: RuntimeRule, parentKind: string): boolean {
 	const node = unwrapPrec(arm);
 	const symbol = node as { type?: string; name?: string; annotations?: { variantOf?: string } };
-	if (symbol.type !== 'SYMBOL' || typeof symbol.name !== 'string' || symbol.annotations?.variantOf !== parentKind) return false;
+	if (symbol.type !== 'SYMBOL' || typeof symbol.name !== 'string' || isParserHiddenName(symbol.name) || symbol.annotations?.variantOf !== parentKind) return false;
 	return wireHasDeposit(symbol.name) || wireHasAuthoredRule(symbol.name);
 }
 

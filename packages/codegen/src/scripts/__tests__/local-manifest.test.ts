@@ -419,6 +419,19 @@ describe('the vocabulary as a source', () => {
 		expect(verify()).toMatchObject({ ok: false, sourceChanged: true });
 	});
 
+	it('changes the source of a grammar with bindings when the lists some grammar keeps apart are edited', async () => {
+		const keptApart = 'packages/types/src/vocabulary/empty-lists-kept-apart.json';
+		write('packages/python/bindings.scm', '(module) @file');
+		write(VOCABULARY, 'vocabulary one');
+		write(keptApart, '{}');
+		regenerate();
+		commitAll('bound');
+		write(keptApart, '{ "attribute": ["arguments"] }');
+		expect(verify()).toMatchObject({ ok: false, sourceChanged: true });
+		git('add', '-A');
+		expect(await verifyStaged()).toMatchObject({ ok: false, sourceChanged: true });
+	});
+
 	it('leaves the source of a grammar without bindings alone', () => {
 		write(VOCABULARY, 'vocabulary two');
 		expect(verify().ok).toBe(true);

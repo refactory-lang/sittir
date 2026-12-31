@@ -51,7 +51,7 @@ import {
 } from '../compiler/model/node-map.ts';
 import { anchoredLeafRegex, regexLiteral } from '../compiler/model/leaf-pattern.ts';
 import type { BuilderSurface } from './overlays/module.ts';
-import { keyTest, oneOfTest, storedIdsOf, arrayTypeOf, openItemsOver, type OpenItems, bareNodesType, DELIMITER_IMPORT, finalSeatOf, itemsTypeOf, slotItemsTypeOf, slotListTypeOf, isRequired, isMultiple, isNonEmpty, standsEmpty, narrowedTypeText, nodeTypeText, forwardedOptionsTarget, reportSkippedParserSymbol, needsNonEmptyHoist, emptyDefaultOf, assertOmittedSlotsFilled, kindEnumTextEntries, kindEnumSpelledEntries, type KindEnumTextEntry, canonicalSeparatedListField, escForSource, emitsPlainBuiltAlias, isAuthoredCompound, enumMemberDiscriminant, optionKeysOf, emptyOverloads, listOptionsParam, listRestParamType, resolvesLooseInput, looseElementType, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, leadingOptionsOf, slotAliases, type LeadingOptions, declaredOverload, signatureText, type Signature, optionalRefusing, plainParams, refuseUndeclared, typeText, refusingParam, refusingTypeParam, declaredParameters, parameterListText, type Parameter, withTrailingParam, type RefusingParams, spelledReadImports, importLocalName, optionsTypeOf, LIST_ROW_TYPES, slotMaximum } from './shared.ts';
+import { keyTest, oneOfTest, storedIdsOf, arrayTypeOf, openItemsOver, type OpenItems, bareNodesType, DELIMITER_IMPORT, finalSeatOf, itemsTypeOf, slotItemsTypeOf, slotListTypeOf, isRequired, isMultiple, isNonEmpty, standsEmpty, narrowedTypeText, nodeTypeText, forwardedOptionsTarget, reportSkippedParserSymbol, needsNonEmptyHoist, emptyDefaultOf, assertOmittedSlotsFilled, kindEnumTextEntries, kindEnumSpelledEntries, type KindEnumTextEntry, canonicalSeparatedListField, escForSource, emitsPlainBuiltAlias, isAuthoredCompound, enumMemberDiscriminant, optionKeysOf, emptyOverloads, listOptionsParam, listRestParamType, resolvesLooseInput, looseElementType, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, leadingOptionsOf, slotAliases, type LeadingOptions, declaredOverload, signatureText, type Signature, optionalRefusing, plainParams, refuseUndeclared, typeText, refusingParam, refusingTypeParam, declaredParameters, arityOf, type BuilderStamp, parameterListText, type Parameter, withTrailingParam, type RefusingParams, spelledReadImports, importLocalName, optionsTypeOf, LIST_ROW_TYPES, slotMaximum } from './shared.ts';
 import { quoteKey } from '../util/identifier-shape.ts';
 import { parenthesizeUnion } from './type-expression.ts';
 import type { TypeParameter } from './inputs/types.ts';
@@ -78,7 +78,7 @@ import { optionSlotFunction, optionSlotNames } from './option-slots.ts';
 import { coOptionalBranchOf, coOptionalBranchOfNode, constructorHolderOf, exclusiveArmsOf, factoryArgumentsOf, forwardedChildTarget, forwardedConstructorTarget, forwardedDirectKind, listSpreadTarget, restForwardTarget, type ExclusiveArms, type FieldCarryingNode } from '../compiler/model/factories.ts';
 
 export type Backend =
-	| { readonly name: 'objects'; readonly data: DataConstructors; readonly views: ObjectViewTable }
+	| { readonly name: 'objects'; readonly data: DataConstructors; readonly views: ObjectViewTable; readonly counts: Map<string, BuilderStamp> }
 	| { readonly name: 'records'; readonly data: DataConstructors; readonly views: BuiltViewTable; readonly setters: string[] }
 	| { readonly name: 'drafts'; readonly data: DataConstructors; readonly kinds: DraftKindTable };
 
@@ -1406,7 +1406,7 @@ export type FoldInput =
 	| { readonly shape: 'slots'; readonly reads: readonly { readonly slot: AssembledNonterminal; readonly param: string }[] }
 	| { readonly shape: 'config'; readonly param: string; readonly direct?: AssembledNonterminal }
 	| { readonly shape: 'value'; readonly param: string }
-	| { readonly shape: 'items'; readonly param: string; readonly options: boolean; readonly keyed: boolean };
+	| { readonly shape: 'items'; readonly param: string; readonly options: readonly string[]; readonly keyed: boolean };
 
 export function foldBuiltType(node: AssembledNode, input: FoldInput, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string | undefined {
 	const [first] = foldSlotsOf(node, nodeMap);
@@ -1423,8 +1423,10 @@ export function foldBuiltType(node: AssembledNode, input: FoldInput, nodeMap: No
 				return input.direct === undefined ? input.param : valueAt(input.param, asciiJson(input.direct.propertyName));
 			case 'value':
 				return valueAt(input.param, slot);
-			case 'items':
-				return `FoldItems<${input.param}, ${id}, ${slot}, ${input.options}, ${input.keyed}${selfHeld ? ', true' : ''}>`;
+			case 'items': {
+				const options = input.options.length === 0 ? 'false' : input.options.map((key) => asciiJson(key)).join(' | ');
+				return `FoldItems<${input.param}, ${id}, ${slot}, ${options}, ${input.keyed}${selfHeld ? ', true' : ''}>`;
+			}
 		}
 	})();
 	return `FoldBuilt<${given}, ${id}, T.FoldFacts>`;
@@ -1432,7 +1434,7 @@ export function foldBuiltType(node: AssembledNode, input: FoldInput, nodeMap: No
 
 export function foldItemsBuiltType(node: AssembledNode, items: AssembledNode, keyed: boolean, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string | undefined {
 	const storage = storageNodeOf(items);
-	const options = storage instanceof AssembledList ? listHasOptions(storage) : leadingOptionsOf(items, nodeMap) !== undefined;
+	const options = storage instanceof AssembledList ? listOptionKeys(separatedListSurface(storage, nodeMap, kindEntries)) : (leadingOptionsOf(items, nodeMap)?.keys ?? []);
 	return foldBuiltType(node, { shape: 'items', param: refusingTypeParam(true), options, keyed }, nodeMap, kindEntries);
 }
 
@@ -2507,6 +2509,19 @@ function objectTailLines({ type, members, fields, given, check, result }: Object
 	return ['  const handle = currentHandle();', '  const start = startOf(handle);', ...(check === undefined ? [`  return ${made};`] : [`  const node = ${made};`, `  ${check};`, '  return node;'])];
 }
 
+export function builderArityOf(node: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): number | undefined {
+	if (!isAuthoredCompound(node)) return undefined;
+	const surface = resolveFactorySurface(node, nodeMap, kindEntries);
+	return arityOfConstruction(node, surface, forwardedConstruction(node, surface, nodeMap, kindEntries), nodeMap, kindEntries);
+}
+
+function arityOfConstruction(node: FieldCarryingNode | AssembledAlias<FieldCarryingNode>, surface: FactorySurface, forwarded: ForwardedConstruction | null, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): number | undefined {
+	if (forwarded !== null) return arityOf(forwarded.overloads);
+	if (surface.leadingOptions !== undefined || surface.spreadFacts?.multiple === true) return undefined;
+	if (ownTextLeaf(node) !== undefined) return 2;
+	return arityOf([{ params: forwardedOptionsTarget(node, nodeMap) === undefined ? surface.params : resolveConfigFactorySurface(node, nodeMap, kindEntries).params }]);
+}
+
 function emitFieldCarryingFactory(
 	backend: Backend,
 	node: FieldCarryingNode | AssembledAlias<FieldCarryingNode>,
@@ -2702,6 +2717,10 @@ function fieldCarryingFactoryText(
 					`${exportKw}function ${fn}(input: ${ownTextContentType(ownText)}, affix: boolean = true): ${builtName} {`
 				];
 	if (backend.name === 'drafts') lines.splice(0, lines.length - 1);
+	if (backend.name === 'objects') {
+		const takes = arityOfConstruction(node, surface, forwarded, nodeMap, kindEntries);
+		if (takes !== undefined) backend.counts.set(fn, { builds: kindDiscriminantExpr(node.kind, nodeMap, kindEntries), takes });
+	}
 	const dataHead: string[] =
 		ownText === undefined
 			? []
@@ -4103,6 +4122,7 @@ function textFactoryFunction(
 	const typeExpr = factoryTypeDiscriminant(node.kind, ctx.nodeMap, kindEntries);
 	const literal = leafLiteralTypeOf(node.typeName, typeParams === WORD_TEXT_PARAMS ? 'W' : undefined);
 	const body = [`export function ${fn}${typeParams}(${params}): ${literal} {`];
+	if (backend.name === 'objects') backend.counts.set(fn, { builds: kindDiscriminantExpr(node.kind, ctx.nodeMap, kindEntries), takes: 1 });
 	const textExpr = backend.data.text(backend.name, fn, textType, guard);
 	if (backend.name === 'drafts' && fn === node.rawFactoryName) backend.kinds.addLeaf(kindEnumEntryOf(node.kindEntry!, kindEntries), textExpr);
 	body.push(`  return ${backend.name === 'drafts' ? 'stageLeaf' : 'leafLiteral'}(${typeExpr}, ${textExpr}) as unknown as ${literal};`, '}');
@@ -4138,6 +4158,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 	readonly #data: DataConstructors;
 	readonly #views = new BuiltViewTable();
 	readonly #objectViews = new ObjectViewTable();
+	readonly #counts = new Map<string, BuilderStamp>();
 	readonly #draftKinds = new DraftKindTable();
 	readonly #backends: readonly { readonly backend: Backend; readonly output: string[] }[];
 	readonly #structure = new Map<number, StructureRow>();
@@ -4173,7 +4194,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 
 		this.#data = new DataConstructors(new Map([...nodeMap.nodes.values()].flatMap((node) => (node.rawFactoryName === undefined ? [] : [[node.rawFactoryName, node.typeName] as const]))));
 		this.#backends = [
-			{ backend: { name: 'objects', data: this.#data, views: this.#objectViews }, output: this.#output },
+			{ backend: { name: 'objects', data: this.#data, views: this.#objectViews, counts: this.#counts }, output: this.#output },
 			{ backend: { name: 'records', data: this.#data, views: this.#views, setters: this.#setters }, output: this.#records },
 			{ backend: { name: 'drafts', data: this.#data, kinds: this.#draftKinds }, output: this.#drafts }
 		];
@@ -4322,6 +4343,22 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 			...placers.flatMap((placer) => [placer, ''])
 		];
 		return lines.join('\n');
+	}
+
+	finalizeCounts(coercers: ReadonlyMap<string, BuilderStamp>): string {
+		const marks = (module: string, stamps: ReadonlyMap<string, BuilderStamp>): string[] => [...stamps].map(([name, { builds, takes }]) => `counted(${module}.${name}, ${takes}, ${builds});`);
+		const lines = [...marks('F', this.#counts), ...marks('C', coercers)];
+		return [
+			GENERATED_HEADER,
+			'',
+			"import * as C from './coerce.js';",
+			"import * as F from './raw.js';",
+			"import { counted } from '@sittir/common/utils';",
+			...(lines.some((line) => line.includes('TSKindId.')) ? ["import { TSKindId } from '../kinds.js';"] : []),
+			'',
+			...lines,
+			''
+		].join('\n');
 	}
 
 	#placers(): ReadonlyMap<string, string> {

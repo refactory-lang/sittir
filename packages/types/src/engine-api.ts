@@ -1,12 +1,15 @@
+import type { Missing } from './vocabulary/utils.ts';
 import type { AnyUntypedNode, ErrorNode, ErrorRegion, GrammarTriviaEntry, TriviaItem, TriviaSetter } from './core-types.ts';
 import type { IndentOption } from './options.ts';
 import type { Admit, HoldsTree, NodeMarker, Snapshot } from './node-surface.ts';
 import type { DraftBuilders, DraftCallback } from './draft-surface.ts';
 import type { IsExactly } from './type-utils.ts';
 import type { KindMembership, QueryFacet, QueryModifiers, NativeSlots, QueryPaths, QuerySlotKinds, QuerySlotModifiers, QuerySlotPaths, QuerySlots } from './query.ts';
-import type { PortableCarried, PortableModules, PortableSurface } from './portable.ts';
+import type { PortableCarried, PortableModules, PortableTypes } from './portable.ts';
 import type { ReadOf } from './vocabulary/input.ts';
 import type { Read } from './vocabulary/index.ts';
+import type { FeatureContract, Offered, PathTree } from './vocabulary/contract.ts';
+import type { AnyOutside, Paths, Unmapped } from './vocabulary/map.ts';
 
 export interface TriviaFacts<Kind extends number = number> {
 	kindName(type: Kind): string | undefined;
@@ -206,7 +209,7 @@ export interface LanguageAPI {
 	readonly options: object & CommonRenderOptions;
 	readonly indentChar: string;
 	readonly empty: GrammarTypeMap['empty'];
-	readonly portable?: PortableSurface;
+	readonly portable?: PortableTypes;
 }
 
 /** What names a language and what an engine records of it: a `Language` without its engine constructor. Unlike `Language`, it is assignable across `LanguageAPI`s. */
@@ -249,7 +252,7 @@ export interface Language<API extends LanguageAPI> {
 	): Promise<Engine<API, M>>;
 }
 
-/** A descriptor of a language whose grammar has bindings: a `Language` whose `createEngine` also makes the portable engine. */
+/** A descriptor of a language whose grammar has bindings: a `Language` whose `createEngine` also makes the portable surface. */
 export interface PortableLanguage<API extends PortableLanguageAPI> extends Language<API> {
 	createEngine<const R extends API['options'] = API['options'], const M extends BuilderMode = 'default'>(options?: CreateEngineOptions<API, R, M>): Promise<Engine<API, M>>;
 	/**
@@ -257,10 +260,10 @@ export interface PortableLanguage<API extends PortableLanguageAPI> extends Langu
 	 * nodes from them.
 	 *
 	 * @param options - `api: 'portable'`, and the engine options every engine takes, with `render` checked against this language's options.
-	 * @returns The portable engine, once the language and its portable modules have loaded.
+	 * @returns The portable surface, once the language and its portable modules have loaded.
 	 * @throws When the language or its portable modules fail to load.
 	 */
-	createEngine<const R extends API['options'] = API['options']>(options: PortableEngineOptions<API, R>): Promise<PortableEngine<API>>;
+	createEngine<const R extends API['options'] = API['options']>(options: PortableSurfaceOptions<API, R>): Promise<PortableSurface<API>>;
 }
 
 /** An engine's node backend: record views of parsed nodes and records for built ones, or objects for both (`EngineOptions.nodeStorage`). */
@@ -329,6 +332,8 @@ export interface LanguageHooks<API extends LanguageAPI> {
 	readonly draftBuilders: () => Promise<object>;
 	/** Loads the setters, which a node's `$with` calls. */
 	readonly setters: () => Promise<object>;
+	/** Loads the module that marks the raw and coerce builders with the number of arguments each takes. Only an engine under `verifyStructure: 'runtime'` loads it, and importing it is what marks them. */
+	readonly counts: () => Promise<object>;
 	/** Loads what a slot of a draft calls with a value no slot of its kind holds as it is: the value the default builder's config makes of it for that slot, and the value itself for a slot whose config takes it as it is. Only an engine with the default builders loads it. */
 	readonly resolveSlot: () => Promise<(kind: number, slot: string, value: unknown) => unknown>;
 	readonly trivia: TriviaFacts<API['kindId']>;
@@ -349,7 +354,7 @@ export interface LanguageHooks<API extends LanguageAPI> {
 	hydrate(node: unknown, tree: unknown): unknown;
 	/** The node an engine's object storage shows for `data`, reached by `route` from its tree's root; `given` and `contents` are what a builder was given for a list it shows. */
 	view(data: object, handle: unknown, route: unknown, given?: unknown, contents?: unknown): object;
-	/** Loads the language's portable build functions and projection, which only a portable engine uses; a language with no bindings has none. */
+	/** Loads the language's portable build functions and projection, which only a portable surface uses; a language with no bindings has none. */
 	readonly portableModules?: PortableModules;
 }
 
@@ -446,7 +451,7 @@ export type ApiSurface = 'default' | 'strict' | 'portable';
 /** The engine modes that build: the default engine's loose builders, and the strict engine's. */
 export type BuilderMode = Exclude<ApiSurface, 'portable'>;
 
-/** The builder namespace an engine of mode `M` builds with; a portable engine has none. */
+/** The builder namespace an engine of mode `M` builds with; a portable surface has none. */
 export type BuildSurface<API extends LanguageAPI, M extends ApiSurface> = M extends BuilderMode ? API['build'][M] : never;
 
 type QueriedFacet<N> = N extends { readonly $query: () => infer F } ? F : never;
@@ -672,16 +677,16 @@ type LayoutKeysCheck<API extends LanguageAPI, R> = R extends { readonly layout?:
 	: unknown;
 
 /** A language whose grammar has bindings, so it has a portable surface. */
-export type PortableLanguageAPI = LanguageAPI & { readonly is: { readonly portable: object }; readonly kinds: { readonly portable: object }; readonly portable: PortableSurface };
+export type PortableLanguageAPI = LanguageAPI & { readonly is: { readonly portable: object }; readonly kinds: { readonly portable: object }; readonly portable: PortableTypes };
 
-/** The options of a portable engine: `api: 'portable'`, and the options every engine takes, with the `render` block checked against the language's render options. */
-export type PortableEngineOptions<API extends LanguageAPI = LanguageAPI, R = API['options']> = { readonly api: 'portable'; readonly render?: R & RenderOptionsCheck<API, R> } & EngineSettings<API> & NodeStorageOptions;
+/** The options of a portable surface: `api: 'portable'`, and the options every engine takes, with the `render` block checked against the language's render options. */
+export type PortableSurfaceOptions<API extends LanguageAPI = LanguageAPI, R = API['options']> = { readonly api: 'portable'; readonly render?: R & RenderOptionsCheck<API, R> } & EngineSettings<API> & NodeStorageOptions;
 
 /**
- * An engine over a language's portable vocabulary. It parses source into plain structures named by vocabulary path, the same in every
+ * A language's portable surface: an engine over its portable vocabulary. It parses source into plain structures named by vocabulary path, the same in every
  * language that has the path, builds nodes from structures, and renders the nodes it built.
  */
-export interface PortableEngine<API extends PortableLanguageAPI> extends EngineIdentity<API>, Disposable {
+export interface PortableSurface<API extends PortableLanguageAPI> extends EngineIdentity<API>, Disposable {
 	/**
 	 * Per vocabulary path, the function that builds it: `engine.build.statement.return({ expression: 1 })`. Each takes the path's structure, as
 	 * {@link parse} and {@link project} give it, and returns a node of this language, built as a strict engine builds it. A path the language has
@@ -719,7 +724,7 @@ export interface PortableEngine<API extends PortableLanguageAPI> extends EngineI
 	readonly scope: Engine<API>['scope'];
 	/** Frees the engine: a node it built is not rendered or read after it. */
 	readonly dispose: () => void;
-	/** Per vocabulary path, the grammar kind ids that read as it or a path under it (`$ids`), and the paths under it. */
+	/** Per vocabulary path, its `$path` and the paths under it; a namespace that is no path has `$namespace`. */
 	readonly kinds: API['portable']['kinds'];
 	/**
 	 * Per vocabulary path, a guard that holds for a node of this language reading as it or a path under it, and the guards of
@@ -727,6 +732,51 @@ export interface PortableEngine<API extends PortableLanguageAPI> extends EngineI
 	 * never through `call`, `apply` or `bind`.
 	 */
 	readonly is: API['portable']['is'];
+	/**
+	 * This same engine typed over the features `C` alone, for code that works on the engine of any language that has them:
+	 * `python.withFeatures<{ classes: true }>()`. It changes no value, only the type. A feature this language lacks, or a misspelled
+	 * one, is refused when the code compiles. A build still throws, naming the slot, where this language takes less than `C` allows.
+	 */
+	readonly withFeatures: <C extends Offered<C, API['portable']['map']['features']>>() => WithFeatures<C>;
+}
+
+/**
+ * The portable surface of any language that has the features `C`, which a language's surface becomes by {@link PortableSurface.withFeatures}.
+ * A flag stands for its feature and every feature that one builds on: `{ classes: true }` includes methods.
+ */
+export interface WithFeatures<C extends object = {}> extends EngineIdentity, Disposable {
+	/**
+	 * Per vocabulary path, the function that builds it from a structure of `C`. A path `C` lacks is refused, naming the feature,
+	 * and so is one that some language with `C` does not build, naming the languages.
+	 */
+	readonly build: PathTree<FeatureContract<C>, 'build'>;
+	/** Parses `source` into one structure, as {@link PortableSurface.parse} does. A value outside `C` keeps its own `$path`. */
+	readonly parse: (source: string | Uint8Array, options?: ParseOptions) => Read<FeatureContract<C>, 'file'>;
+	/**
+	 * The structure of a node, as {@link PortableSurface.project} gives it, or the node itself.
+	 *
+	 * @typeParam P - The paths the caller expects the structure to be of. It is taken at its word: nothing checks the node against it.
+	 */
+	readonly project: <P extends keyof Paths<FeatureContract<C>> = keyof Paths<FeatureContract<C>>>(node: Unmapped, carried?: PortableCarried) => Exclude<Read<FeatureContract<C>, P>, Missing<unknown>> | AnyOutside | Unmapped;
+	/** Renders a node of this engine's language as source text. */
+	readonly render: (node: Unmapped, options?: CommonRenderOptions) => Rendered;
+	/** Whether `value` is a node of this engine's language. */
+	readonly isNode: (value: unknown) => value is Unmapped;
+	/** Releases what a node this engine built holds. */
+	readonly release: Engine<LanguageAPI>['release'];
+	/** Opens a commit scope, whose close releases the nodes built in it. */
+	readonly scope: Engine<LanguageAPI>['scope'];
+	/** Frees the engine. */
+	readonly dispose: () => void;
+	/** Per vocabulary path, its `$path` and the paths under it. */
+	readonly kinds: PathTree<FeatureContract<C>, 'kinds'>;
+	/**
+	 * Per vocabulary path, a guard that holds for a node or a structure reading as it, and narrows a structure to the path's
+	 * members. A value outside `C` is looked into only through these: its `$path` alone does not say which members it has.
+	 * A node, a text or a kind id in the value's type stays in the narrowed type, since it may read as the path and is not
+	 * the structure: rule it out, with {@link WithFeatures.isNode} or `typeof`, before reading a member of a value that may be one.
+	 */
+	readonly is: PathTree<FeatureContract<C>, 'is'>;
 }
 
 /** How options name an engine's mode: the default engine may leave `api` out, and every other mode names itself. */

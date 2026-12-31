@@ -45,9 +45,10 @@ export type {
 	PortableCarry,
 	PortableModules,
 	PortableGuard,
+	PortableSurfaceGuards,
 	PortableKind,
 	PortableNamespace,
-	PortableSurface
+	PortableTypes
 } from './portable.ts';
 export type { PortableDecimalParts, StepAnchor } from './query-plan.ts';
 import type { Admit, ListItems, NodeMarker, WithRefusedWords } from './node-surface.ts';
@@ -396,17 +397,23 @@ export type CoOptionalRows<
 	Needed extends PropertyKey,
 	BranchOptions extends PropertyKey
 > = Row extends readonly [(infer C)?, (infer O)?]
-	?
-			| [config: BranchPresent<C, Needed>, options?: O]
-			| (Row extends readonly [unknown, ...unknown[]]
-					? [
-							config: BranchPresent<C, Needed> | BranchAbsent<C, Branch>,
-							options?: OmitEach<O, BranchOptions> & { readonly [K in BranchOptions]?: never }
-					  ]
-					: [
-							config?: BranchPresent<C, Needed> | BranchAbsent<C, Branch>,
-							options?: OmitEach<O, BranchOptions> & { readonly [K in BranchOptions]?: never }
-					  ])
+	? 2 extends Row['length']
+		?
+				| [config: BranchPresent<C, Needed>, options?: O]
+				| (Row extends readonly [unknown, ...unknown[]]
+						? [
+								config: BranchPresent<C, Needed> | BranchAbsent<C, Branch>,
+								options?: OmitEach<O, BranchOptions> & { readonly [K in BranchOptions]?: never }
+						  ]
+						: [
+								config?: BranchPresent<C, Needed> | BranchAbsent<C, Branch>,
+								options?: OmitEach<O, BranchOptions> & { readonly [K in BranchOptions]?: never }
+						  ])
+		:
+				| [config: BranchPresent<C, Needed>]
+				| (Row extends readonly [unknown, ...unknown[]]
+						? [config: BranchPresent<C, Needed> | BranchAbsent<C, Branch>]
+						: [config?: BranchPresent<C, Needed> | BranchAbsent<C, Branch>])
 	: never;
 type ArmConfig<C, All extends PropertyKey, Keys extends PropertyKey, Needed extends PropertyKey> = C extends { readonly $type: number }
 	? C
@@ -1662,8 +1669,9 @@ export type {
 	FacetOf,
 	EngineIdentity,
 	CreateEngineOptions,
-	PortableEngine,
-	PortableEngineOptions,
+	PortableSurface,
+	PortableSurfaceOptions,
+	WithFeatures,
 	PortableLanguage,
 	PortableLanguageAPI,
 	EngineOptions,
@@ -1744,3 +1752,4 @@ type NumericRefusals<I, Bare extends boolean | undefined, W extends Readonly<Rec
 export type RefuseNumeric<I, Bare extends boolean | undefined, W extends Readonly<Record<string, boolean>>> = [NumericRefusals<I, Bare, W>] extends [never]
 	? unknown
 	: { readonly refused: NumericRefusals<I, Bare, W> };
+export type { FeatureContract, NotBuiltBy, PathGuard, PathTree, Unnarrowed } from './vocabulary/contract.ts';

@@ -12,12 +12,12 @@ export namespace Clause {
 		export interface Exports<G extends GrammarMap, K extends Under<'clause.module.exports'> = 'clause.module.exports'> extends SubKindOf<V.Clause<G, K>> {
 			readonly $path: K;
 			readonly package: Slot<G, K, 'package', V.Identifier.Any<G>>;
-			readonly modules?: Slot<G, K, 'modules', V.Identifier<G> | V.Identifier.Qualified<G>>[];
+			readonly modules?: Slot<G, K, 'modules', V.Identifier.Simple<G> | V.Identifier.Qualified<G>>[];
 		}
 		export interface Opens<G extends GrammarMap, K extends Under<'clause.module.opens'> = 'clause.module.opens'> extends SubKindOf<V.Clause<G, K>> {
 			readonly $path: K;
 			readonly package: Slot<G, K, 'package', V.Identifier.Any<G>>;
-			readonly modules?: Slot<G, K, 'modules', V.Identifier<G> | V.Identifier.Qualified<G>>[];
+			readonly modules?: Slot<G, K, 'modules', V.Identifier.Simple<G> | V.Identifier.Qualified<G>>[];
 		}
 		export interface Uses<G extends GrammarMap, K extends Under<'clause.module.uses'> = 'clause.module.uses'> extends SubKindOf<V.Clause<G, K>> {
 			readonly $path: K;

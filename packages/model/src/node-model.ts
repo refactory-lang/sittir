@@ -151,6 +151,7 @@ export interface NodeShape {
 	readonly renamedFrom?: string;
 	readonly splitFrom?: string;
 	readonly clone?: boolean;
+	readonly standsBesideSource?: boolean;
 	readonly foldedKinds?: readonly NodeReference[];
 	readonly kindId?: number;
 	readonly variantOf?: string;
@@ -325,6 +326,7 @@ export const NODE_KEYS = keysOf<NodeShape>()({
 		'renamedFrom',
 		'splitFrom',
 		'clone',
+		'standsBesideSource',
 		'foldedKinds',
 		'kindId',
 		'variantOf',

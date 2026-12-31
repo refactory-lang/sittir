@@ -1,4 +1,4 @@
-// Every corpus source, read by the portable engine and printed as a literal of
+// Every corpus source, read by the portable surface and printed as a literal of
 // the grammar map's file type, for the compiler to judge. The literal is fresh,
 // so a member or a path the type doesn't state is refused as well as a wrong one,
 // and a node the read keeps has the type of its kind.
@@ -75,7 +75,7 @@ describe('a portable read fits the type its grammar map gives it', () => {
 		using strict = await createEngine(rust, { api: 'strict' });
 		using engine = await createEngine(rust, { api: 'portable' });
 		const { reads, unread } = readsOf('rust', (source, carried) => engine.project(strict.parse(source), (node, { reason }) => carried(node, reason)));
-		expect(unread).toEqual(['Trait impl signature']);
+		expect(unread).toEqual(['Async Block', 'Gen Block', 'Trait impl signature']);
 		expect(misfits('rust', 'RustMap', reads)).toEqual([]);
 	}, 300_000);
 

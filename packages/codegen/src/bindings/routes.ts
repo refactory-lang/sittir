@@ -157,7 +157,7 @@ export function slotByField(slots: readonly ModelSlot[], field: string): ModelSl
 	return slots.find((s) => s.name === field || snake(s.propertyName) === field);
 }
 
-const shownKinds = (model: SlotModel, kind: string): readonly string[] => [kind, ...[...model.values()].filter((node) => node.shownAs.includes(kind)).map((node) => node.kind)];
+const shownKinds = (model: SlotModel, kind: string): readonly string[] => [kind, ...[...model.values()].filter((node) => node.standsBesideSource !== true && node.shownAs.includes(kind)).map((node) => node.kind)];
 
 const showsName = (model: SlotModel, kind: string, name: string): boolean => kind === name || model.get(kind)?.shownAs.includes(name) === true;
 
@@ -1838,7 +1838,7 @@ function copyOfAVariantAmong(model: SlotModel, kind: string, forms: readonly str
 }
 
 function formOfItsSource(copy: ModelNode): boolean {
-	return copy.clone || noDisplayOfItsOwn(copy);
+	return copy.standsBesideSource !== true && (copy.clone || noDisplayOfItsOwn(copy));
 }
 
 function noDisplayOfItsOwn(copy: ModelNode): boolean {

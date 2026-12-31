@@ -13174,7 +13174,11 @@ export function coerceToDecoratedDefinitionClassDeclaration(
 
 export function coerceToBareTuplePattern<const A extends T.BareTuplePattern.LooseArgs>(
 	...input: A & RefuseUndeclared<A, T.BareTuplePattern.LooseArgs>
-): FoldBuilt<FoldItems<A, TSKindId.BareTuplePattern, 'elements', true, true>, TSKindId.BareTuplePattern, T.FoldFacts>;
+): FoldBuilt<
+	FoldItems<A, TSKindId.BareTuplePattern, 'elements', 'delimiter', true>,
+	TSKindId.BareTuplePattern,
+	T.FoldFacts
+>;
 
 export function coerceToBareTuplePattern(...input: T.BareTuplePattern.LooseArgs): T.BareTuplePattern.Bound {
 	currentHandle()?.admit?.(TSKindId.BareTuplePattern, input, undefined, true);

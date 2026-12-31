@@ -13112,7 +13112,7 @@
           },
           {
             "type": "FIELD",
-            "name": "source",
+            "name": "module",
             "content": {
               "type": "SYMBOL",
               "name": "string"
@@ -14368,7 +14368,7 @@
           },
           {
             "type": "PATTERN",
-            "value": "([^*]|\\*+[^*\\/])*\\**"
+            "value": "([^*]|\\*+[^*/])*\\**"
           },
           {
             "type": "STRING",

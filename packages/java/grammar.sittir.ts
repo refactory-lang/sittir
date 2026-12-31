@@ -3,6 +3,7 @@ import base from './base.ts';
 import resolutions from './.sittir/resolutions.json' with { type: 'json' };
 import type { ReplacingFn } from '@sittir/model/transform';
 import type { ChoiceRule, FieldRule, GrammarRule, SymbolRule } from '@sittir/model/grammar-json';
+import { blockCommentEnd, blockCommentText } from '../codegen/src/dsl/shared-comments.ts';
 import { decimalExponent } from '../codegen/src/dsl/shared-numbers.ts';
 import { sharedPunctuation } from '../codegen/src/dsl/shared-punctuation.ts';
 import { alias, arm, copy, edit, enrich, field, match, narrow, prec, preference, reauthored, token, variant, vocabulary, wire } from '../codegen/src/dsl/dsl-authoring.ts';
@@ -666,6 +667,7 @@ export default grammar(enrich(base), wire({
 		}
 	},
 	edits: {
+		block_comment: { '0/1': blockCommentText, '0/2': blockCommentEnd },
 		_element_value: { '(element_value_array_initializer)': arm.default },
 		_method_header: { '1/0': orVoid, '3/0': field('thrown') },
 		_class_body_declaration: { '";"': ($) => $.empty_statement },

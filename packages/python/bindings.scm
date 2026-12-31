@@ -384,7 +384,7 @@
 (none) @literal.none
 
 ; ── identifier ─────────────────────────────────────────────────────────────────
-(identifier) @identifier
+(identifier) @identifier.simple
 (dotted_name) @identifier.dotted
 
 ; none: Python's modifiers are `async` and `lazy` (members) and decorators (attributes)

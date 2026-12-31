@@ -1,0 +1,624 @@
+{
+	"attribute": [
+		"arguments"
+	],
+	"declaration.function": [
+		"statements"
+	],
+	"declaration.member.accessor.adder": [
+		"statements"
+	],
+	"declaration.member.accessor.adder.private": [
+		"statements"
+	],
+	"declaration.member.accessor.adder.private.protected": [
+		"statements"
+	],
+	"declaration.member.accessor.adder.protected": [
+		"statements"
+	],
+	"declaration.member.accessor.adder.protected.internal": [
+		"statements"
+	],
+	"declaration.member.accessor.adder.public.internal": [
+		"statements"
+	],
+	"declaration.member.accessor.getter": [
+		"statements"
+	],
+	"declaration.member.accessor.getter.private": [
+		"statements"
+	],
+	"declaration.member.accessor.getter.private.protected": [
+		"statements"
+	],
+	"declaration.member.accessor.getter.protected": [
+		"statements"
+	],
+	"declaration.member.accessor.getter.protected.internal": [
+		"statements"
+	],
+	"declaration.member.accessor.getter.public.internal": [
+		"statements"
+	],
+	"declaration.member.accessor.remover": [
+		"statements"
+	],
+	"declaration.member.accessor.remover.private": [
+		"statements"
+	],
+	"declaration.member.accessor.remover.private.protected": [
+		"statements"
+	],
+	"declaration.member.accessor.remover.protected": [
+		"statements"
+	],
+	"declaration.member.accessor.remover.protected.internal": [
+		"statements"
+	],
+	"declaration.member.accessor.remover.public.internal": [
+		"statements"
+	],
+	"declaration.member.accessor.setter": [
+		"statements"
+	],
+	"declaration.member.accessor.setter.init": [
+		"statements"
+	],
+	"declaration.member.accessor.setter.init.private": [
+		"statements"
+	],
+	"declaration.member.accessor.setter.init.private.protected": [
+		"statements"
+	],
+	"declaration.member.accessor.setter.init.protected": [
+		"statements"
+	],
+	"declaration.member.accessor.setter.init.protected.internal": [
+		"statements"
+	],
+	"declaration.member.accessor.setter.init.public.internal": [
+		"statements"
+	],
+	"declaration.member.accessor.setter.private": [
+		"statements"
+	],
+	"declaration.member.accessor.setter.private.protected": [
+		"statements"
+	],
+	"declaration.member.accessor.setter.protected": [
+		"statements"
+	],
+	"declaration.member.accessor.setter.protected.internal": [
+		"statements"
+	],
+	"declaration.member.accessor.setter.public.internal": [
+		"statements"
+	],
+	"declaration.member.constructor": [
+		"statements"
+	],
+	"declaration.member.constructor.private": [
+		"statements"
+	],
+	"declaration.member.constructor.private.protected": [
+		"statements"
+	],
+	"declaration.member.constructor.protected": [
+		"statements"
+	],
+	"declaration.member.constructor.protected.internal": [
+		"statements"
+	],
+	"declaration.member.constructor.public": [
+		"statements"
+	],
+	"declaration.member.constructor.public.internal": [
+		"statements"
+	],
+	"declaration.member.destructor": [
+		"statements"
+	],
+	"declaration.member.destructor.extern": [
+		"statements"
+	],
+	"declaration.member.enum_member": [
+		"arguments",
+		"members"
+	],
+	"declaration.member.index": [
+		"accessors"
+	],
+	"declaration.member.index.extern": [
+		"accessors"
+	],
+	"declaration.member.index.extern.private": [
+		"accessors"
+	],
+	"declaration.member.index.extern.private.protected": [
+		"accessors"
+	],
+	"declaration.member.index.extern.protected": [
+		"accessors"
+	],
+	"declaration.member.index.extern.protected.internal": [
+		"accessors"
+	],
+	"declaration.member.index.extern.public": [
+		"accessors"
+	],
+	"declaration.member.index.extern.public.internal": [
+		"accessors"
+	],
+	"declaration.member.index.private": [
+		"accessors"
+	],
+	"declaration.member.index.private.protected": [
+		"accessors"
+	],
+	"declaration.member.index.protected": [
+		"accessors"
+	],
+	"declaration.member.index.protected.internal": [
+		"accessors"
+	],
+	"declaration.member.index.public": [
+		"accessors"
+	],
+	"declaration.member.index.public.internal": [
+		"accessors"
+	],
+	"declaration.member.index.signature.abstract": [
+		"accessors"
+	],
+	"declaration.member.index.signature.abstract.private": [
+		"accessors"
+	],
+	"declaration.member.index.signature.abstract.private.protected": [
+		"accessors"
+	],
+	"declaration.member.index.signature.abstract.protected": [
+		"accessors"
+	],
+	"declaration.member.index.signature.abstract.protected.internal": [
+		"accessors"
+	],
+	"declaration.member.index.signature.abstract.public": [
+		"accessors"
+	],
+	"declaration.member.index.signature.abstract.public.internal": [
+		"accessors"
+	],
+	"declaration.member.method": [
+		"statements"
+	],
+	"declaration.member.method.private": [
+		"statements"
+	],
+	"declaration.member.method.private.protected": [
+		"statements"
+	],
+	"declaration.member.method.protected": [
+		"statements"
+	],
+	"declaration.member.method.protected.internal": [
+		"statements"
+	],
+	"declaration.member.method.public": [
+		"statements"
+	],
+	"declaration.member.method.public.internal": [
+		"statements"
+	],
+	"declaration.member.method.static": [
+		"statements"
+	],
+	"declaration.member.method.static.private": [
+		"statements"
+	],
+	"declaration.member.method.static.private.protected": [
+		"statements"
+	],
+	"declaration.member.method.static.protected": [
+		"statements"
+	],
+	"declaration.member.method.static.protected.internal": [
+		"statements"
+	],
+	"declaration.member.method.static.public": [
+		"statements"
+	],
+	"declaration.member.method.static.public.internal": [
+		"statements"
+	],
+	"declaration.member.operator.arithmetic.add": [
+		"statements"
+	],
+	"declaration.member.operator.arithmetic.add.public": [
+		"statements"
+	],
+	"declaration.member.operator.arithmetic.divide": [
+		"statements"
+	],
+	"declaration.member.operator.arithmetic.divide.public": [
+		"statements"
+	],
+	"declaration.member.operator.arithmetic.modulo": [
+		"statements"
+	],
+	"declaration.member.operator.arithmetic.modulo.public": [
+		"statements"
+	],
+	"declaration.member.operator.arithmetic.multiply": [
+		"statements"
+	],
+	"declaration.member.operator.arithmetic.multiply.public": [
+		"statements"
+	],
+	"declaration.member.operator.arithmetic.subtract": [
+		"statements"
+	],
+	"declaration.member.operator.arithmetic.subtract.public": [
+		"statements"
+	],
+	"declaration.member.operator.bitwise.and": [
+		"statements"
+	],
+	"declaration.member.operator.bitwise.and.public": [
+		"statements"
+	],
+	"declaration.member.operator.bitwise.or": [
+		"statements"
+	],
+	"declaration.member.operator.bitwise.or.public": [
+		"statements"
+	],
+	"declaration.member.operator.bitwise.xor": [
+		"statements"
+	],
+	"declaration.member.operator.bitwise.xor.public": [
+		"statements"
+	],
+	"declaration.member.operator.boolean.false": [
+		"statements"
+	],
+	"declaration.member.operator.boolean.false.public": [
+		"statements"
+	],
+	"declaration.member.operator.boolean.true": [
+		"statements"
+	],
+	"declaration.member.operator.boolean.true.public": [
+		"statements"
+	],
+	"declaration.member.operator.comparison.equal": [
+		"statements"
+	],
+	"declaration.member.operator.comparison.equal.public": [
+		"statements"
+	],
+	"declaration.member.operator.comparison.greater": [
+		"statements"
+	],
+	"declaration.member.operator.comparison.greater.public": [
+		"statements"
+	],
+	"declaration.member.operator.comparison.greater_equal": [
+		"statements"
+	],
+	"declaration.member.operator.comparison.greater_equal.public": [
+		"statements"
+	],
+	"declaration.member.operator.comparison.less": [
+		"statements"
+	],
+	"declaration.member.operator.comparison.less.public": [
+		"statements"
+	],
+	"declaration.member.operator.comparison.less_equal": [
+		"statements"
+	],
+	"declaration.member.operator.comparison.less_equal.public": [
+		"statements"
+	],
+	"declaration.member.operator.comparison.not_equal": [
+		"statements"
+	],
+	"declaration.member.operator.comparison.not_equal.public": [
+		"statements"
+	],
+	"declaration.member.operator.conversion.explicit": [
+		"statements"
+	],
+	"declaration.member.operator.conversion.explicit.public": [
+		"statements"
+	],
+	"declaration.member.operator.conversion.implicit": [
+		"statements"
+	],
+	"declaration.member.operator.conversion.implicit.public": [
+		"statements"
+	],
+	"declaration.member.operator.shift.left": [
+		"statements"
+	],
+	"declaration.member.operator.shift.left.public": [
+		"statements"
+	],
+	"declaration.member.operator.shift.right": [
+		"statements"
+	],
+	"declaration.member.operator.shift.right.public": [
+		"statements"
+	],
+	"declaration.member.operator.shift.right_unsigned": [
+		"statements"
+	],
+	"declaration.member.operator.shift.right_unsigned.public": [
+		"statements"
+	],
+	"declaration.member.operator.unary.bitwise_not": [
+		"statements"
+	],
+	"declaration.member.operator.unary.bitwise_not.public": [
+		"statements"
+	],
+	"declaration.member.operator.unary.not": [
+		"statements"
+	],
+	"declaration.member.operator.unary.not.public": [
+		"statements"
+	],
+	"declaration.member.operator.update.decrement": [
+		"statements"
+	],
+	"declaration.member.operator.update.decrement.public": [
+		"statements"
+	],
+	"declaration.member.operator.update.increment": [
+		"statements"
+	],
+	"declaration.member.operator.update.increment.public": [
+		"statements"
+	],
+	"declaration.member.property": [
+		"accessors"
+	],
+	"declaration.member.property.extern": [
+		"accessors"
+	],
+	"declaration.member.property.extern.private": [
+		"accessors"
+	],
+	"declaration.member.property.extern.private.protected": [
+		"accessors"
+	],
+	"declaration.member.property.extern.protected": [
+		"accessors"
+	],
+	"declaration.member.property.extern.protected.internal": [
+		"accessors"
+	],
+	"declaration.member.property.extern.public": [
+		"accessors"
+	],
+	"declaration.member.property.extern.public.internal": [
+		"accessors"
+	],
+	"declaration.member.property.private": [
+		"accessors"
+	],
+	"declaration.member.property.private.protected": [
+		"accessors"
+	],
+	"declaration.member.property.protected": [
+		"accessors"
+	],
+	"declaration.member.property.protected.internal": [
+		"accessors"
+	],
+	"declaration.member.property.public": [
+		"accessors"
+	],
+	"declaration.member.property.public.internal": [
+		"accessors"
+	],
+	"declaration.member.property.signature.abstract": [
+		"accessors"
+	],
+	"declaration.member.property.signature.abstract.private": [
+		"accessors"
+	],
+	"declaration.member.property.signature.abstract.private.protected": [
+		"accessors"
+	],
+	"declaration.member.property.signature.abstract.protected": [
+		"accessors"
+	],
+	"declaration.member.property.signature.abstract.protected.internal": [
+		"accessors"
+	],
+	"declaration.member.property.signature.abstract.public": [
+		"accessors"
+	],
+	"declaration.member.property.signature.abstract.public.internal": [
+		"accessors"
+	],
+	"declaration.module": [
+		"statements"
+	],
+	"declaration.module.external": [
+		"statements"
+	],
+	"declaration.module.private": [
+		"statements"
+	],
+	"declaration.module.public": [
+		"statements"
+	],
+	"declaration.module.public.internal": [
+		"statements"
+	],
+	"declaration.module.public.restricted": [
+		"statements"
+	],
+	"declaration.type.class": [
+		"parameters"
+	],
+	"declaration.type.class.private": [
+		"parameters"
+	],
+	"declaration.type.class.private.file": [
+		"parameters"
+	],
+	"declaration.type.class.private.protected": [
+		"parameters"
+	],
+	"declaration.type.class.protected": [
+		"parameters"
+	],
+	"declaration.type.class.protected.internal": [
+		"parameters"
+	],
+	"declaration.type.class.public": [
+		"parameters"
+	],
+	"declaration.type.class.public.internal": [
+		"parameters"
+	],
+	"declaration.type.class.record": [
+		"parameters"
+	],
+	"declaration.type.class.record.private": [
+		"parameters"
+	],
+	"declaration.type.class.record.private.file": [
+		"parameters"
+	],
+	"declaration.type.class.record.private.protected": [
+		"parameters"
+	],
+	"declaration.type.class.record.protected": [
+		"parameters"
+	],
+	"declaration.type.class.record.protected.internal": [
+		"parameters"
+	],
+	"declaration.type.class.record.public": [
+		"parameters"
+	],
+	"declaration.type.class.record.public.internal": [
+		"parameters"
+	],
+	"declaration.type.enum": [
+		"members"
+	],
+	"declaration.type.enum.private": [
+		"members"
+	],
+	"declaration.type.enum.private.file": [
+		"members"
+	],
+	"declaration.type.enum.private.protected": [
+		"members"
+	],
+	"declaration.type.enum.protected": [
+		"members"
+	],
+	"declaration.type.enum.protected.internal": [
+		"members"
+	],
+	"declaration.type.enum.public": [
+		"members"
+	],
+	"declaration.type.enum.public.internal": [
+		"members"
+	],
+	"declaration.type.struct": [
+		"fields",
+		"parameters"
+	],
+	"declaration.type.struct.private": [
+		"parameters"
+	],
+	"declaration.type.struct.private.file": [
+		"parameters"
+	],
+	"declaration.type.struct.private.protected": [
+		"parameters"
+	],
+	"declaration.type.struct.protected": [
+		"parameters"
+	],
+	"declaration.type.struct.protected.internal": [
+		"parameters"
+	],
+	"declaration.type.struct.public": [
+		"parameters"
+	],
+	"declaration.type.struct.public.internal": [
+		"parameters"
+	],
+	"declaration.type.struct.record": [
+		"parameters"
+	],
+	"declaration.type.struct.record.private": [
+		"parameters"
+	],
+	"declaration.type.struct.record.private.file": [
+		"parameters"
+	],
+	"declaration.type.struct.record.private.protected": [
+		"parameters"
+	],
+	"declaration.type.struct.record.protected": [
+		"parameters"
+	],
+	"declaration.type.struct.record.protected.internal": [
+		"parameters"
+	],
+	"declaration.type.struct.record.public": [
+		"parameters"
+	],
+	"declaration.type.struct.record.public.internal": [
+		"parameters"
+	],
+	"expression.call.construct": [
+		"arguments",
+		"initializers",
+		"members"
+	],
+	"expression.call.construct.inferred": [
+		"initializers"
+	],
+	"expression.collection.list": [
+		"elements"
+	],
+	"expression.collection.list.stack_allocated": [
+		"elements"
+	],
+	"expression.function": [
+		"parameters"
+	],
+	"expression.lambda": [
+		"statements"
+	],
+	"file": [
+		"attributes"
+	],
+	"pattern.expression.call.construct": [
+		"arguments"
+	],
+	"statement.export": [
+		"names"
+	],
+	"statement.if": [
+		"alternative"
+	],
+	"statement.resource": [
+		"finalizer"
+	],
+	"statement.try": [
+		"finalizer"
+	]
+}

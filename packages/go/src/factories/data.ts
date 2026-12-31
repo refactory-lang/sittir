@@ -95,7 +95,7 @@ export const _leafRe_buildImaginaryLiteralFloatPoint =
 export const _leafRe_buildImaginaryLiteralFloatLeadingPoint =
 	/^\.(?<fraction>(?:[0-9](?:_?[0-9])*))(?:(?<marker>e|E)(?<exponent_sign>-|\+)?(?<exponent>(?:[0-9](?:_?[0-9])*)))?i$/su;
 export const _slotRe_buildCommentLine_content = /^(?:(?:[^\x0A]*))$/u;
-export const _slotRe_buildCommentBlock_content = /^(?:(?:[^*]*\*+([^/*][^*]*\*+)*))$/u;
+export const _slotRe_buildCommentBlock_content = /^(?:(?:([^*]|\*+[^*/])*\**))$/u;
 export const _slotRe_buildEscapeSequenceSimple_content = /^(?:(?:[abfnrtv\\"]))$/u;
 export const _slotRe_buildEscapeSequenceOctal_content = /^(?:(?:[0-7]{3}))$/u;
 export const _slotRe_buildEscapeSequenceHex_content = /^(?:(?:x[0-9a-fA-F]{2}))$/u;
@@ -152,9 +152,9 @@ export const _slotRe_buildRuneLiteralEscapedSimple_content = /^(?:a|b|f|n|r|t|v|
 export const _delimited_buildCommentBlock: DelimitedSpec = {
 	kind: 'comment_block',
 	id: TSKindId.CommentBlock as const,
-	excluded: /[\u{a}\u{d}\u{2f}]/u,
+	excluded: /[\u{a}\u{d}\u{2a}]/u,
 	open: '/*',
-	close: '/',
+	close: '*/',
 	host: '$r'
 };
 
@@ -1368,7 +1368,7 @@ export function buildCommentBlock$data(input: string, affix: boolean): Pick<T.Co
 	if (!affix) {
 		if (typeof input !== 'string')
 			throw new Error(`comment_block.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '/*', '/', 'comment_block');
+		value = unaffixed(input, '/*', '*/', 'comment_block');
 	}
 	const _content = value;
 	if (typeof _content !== 'string')

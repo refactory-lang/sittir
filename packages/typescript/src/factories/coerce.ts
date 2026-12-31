@@ -4857,7 +4857,7 @@ function _resolve_import_attribute_elements1(v: unknown, where: string): any {
 	return _refuse(v, where, 'import_attribute_elements');
 }
 
-function _resolve_string(v: unknown, where: string): Admit<NonNullable<T.ImportType['_source']>>;
+function _resolve_string(v: unknown, where: string): Admit<NonNullable<T.ImportType['_module']>>;
 function _resolve_string(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -12840,7 +12840,7 @@ export function coerceToImportSpecifiers(
 export function coerceToFormalParametersElements<const A extends T.FormalParametersElements.LooseArgs>(
 	...input: A & RefuseUndeclared<A, T.FormalParametersElements.LooseArgs>
 ): FoldBuilt<
-	FoldItems<A, TSKindId.FormalParametersElements, 'items', true, true>,
+	FoldItems<A, TSKindId.FormalParametersElements, 'items', 'delimiter', true>,
 	TSKindId.FormalParametersElements,
 	T.FoldFacts
 >;
@@ -13363,11 +13363,11 @@ export function coerceToImportType(input: T.ImportType.Loose): ReturnType<typeof
 	let _cfg = input as T.ImportType.LooseConfig;
 	if (!_isConfig(input)) {
 		if (isNodeOfKind(input, TSKindId.ImportType)) return input as unknown as ReturnType<typeof F.buildImportType>;
-		_cfg = { source: input } as T.ImportType.LooseConfig;
+		_cfg = { module: input } as T.ImportType.LooseConfig;
 	}
 	currentHandle()?.admit?.(TSKindId.ImportType, [_cfg], undefined, true);
 	return F.buildImportType({
-		source: _resolve_string(_cfg.source, 'ImportType.source'),
+		module: _resolve_string(_cfg.module, 'ImportType.module'),
 		attributes: _resolve_import_type_attributes(_cfg.attributes, 'ImportType.attributes'),
 		qualifier: _resolve59(_cfg.qualifier, 'ImportType.qualifier'),
 		typeArguments: _hasItems(_cfg.typeArguments)
@@ -16147,7 +16147,11 @@ export function coerceToThisType(_input?: T.ThisType.Loose): typeof F.buildThisT
 
 export function coerceToOrTypeExpression<const A extends T.OrTypeExpression.LooseArgs>(
 	...input: A & RefuseUndeclared<A, T.OrTypeExpression.LooseArgs>
-): FoldBuilt<FoldItems<A, TSKindId.OrTypeExpression, 'types', true, true>, TSKindId.OrTypeExpression, T.FoldFacts>;
+): FoldBuilt<
+	FoldItems<A, TSKindId.OrTypeExpression, 'types', 'delimiter', true>,
+	TSKindId.OrTypeExpression,
+	T.FoldFacts
+>;
 
 export function coerceToOrTypeExpression(...input: T.OrTypeExpression.LooseArgs): T.OrTypeExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.OrTypeExpression, input, undefined, true);
@@ -16185,7 +16189,11 @@ export function coerceToOrTypeExpression(...input: T.OrTypeExpression.LooseArgs)
 
 export function coerceToAndTypeExpression<const A extends T.AndTypeExpression.LooseArgs>(
 	...input: A & RefuseUndeclared<A, T.AndTypeExpression.LooseArgs>
-): FoldBuilt<FoldItems<A, TSKindId.AndTypeExpression, 'types', true, true>, TSKindId.AndTypeExpression, T.FoldFacts>;
+): FoldBuilt<
+	FoldItems<A, TSKindId.AndTypeExpression, 'types', 'delimiter', true>,
+	TSKindId.AndTypeExpression,
+	T.FoldFacts
+>;
 
 export function coerceToAndTypeExpression(...input: T.AndTypeExpression.LooseArgs): T.AndTypeExpression.Bound {
 	currentHandle()?.admit?.(TSKindId.AndTypeExpression, input, undefined, true);
@@ -17769,7 +17777,7 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 		case TSKindId.ImportType:
 			where = 'ImportType.' + slot;
 			switch (slot) {
-				case 'source':
+				case 'module':
 					return _resolve_string(value, where);
 				case 'attributes':
 					return _resolve_import_type_attributes(value, where);

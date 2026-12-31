@@ -507,7 +507,7 @@ The options object of a refine form. `default` names the refine form the emitted
  *
  * Sittir-specific DSL addition. Indent-sensitive grammars annotate
  * external tokens with their structural role (`indent` / `dedent` /
- * `newline` / `sentinel`) inline in the externals callback:
+ * `newline` / `sentinel` / `lookahead`) inline in the externals callback:
  *
  *     externals: ($, prev) => [
  *         ...prev,
@@ -523,12 +523,15 @@ The options object of a refine form. `default` names the refine form the emitted
  * `externalRoles`. Link reads them from `raw.externalRoles` to drive
  * its symbol-resolution behavior.
  *
- * `sentinel` marks a zero-width external that stands for nothing in the
- * tree. Either the scanner never emits it: it is placed in a rule so that the
- * scanner can see, from whether the token is valid, where the parser is. Or
- * the scanner emits it, always optional in its rule, to tell the parser what
- * stands next (rust's `_range_before_operand`). Link drops every reference to
- * it and mints no kind for it, so it reaches tree-sitter's grammar only.
+ * `sentinel` and `lookahead` mark zero-width externals that stand for
+ * nothing in the tree. The scanner never emits a `sentinel`: it is placed in
+ * a rule so that the scanner can see, from whether the token is valid, where
+ * the parser is, and what needs it is content no parse reaches. It does emit
+ * a `lookahead`, to tell the parser what stands next (rust's
+ * `_before_operand`), and what holds one is read as any other content. Link
+ * drops every reference to either and mints no kind for them, so they reach
+ * tree-sitter's grammar only. Enrich leaves a sequence that needs either as
+ * its author wrote it.
  *
  * The accumulator is scoped to one layer pass via a save/restore
  * pattern (see `withRoleScope`), so nested layer passes don't leak
@@ -542,7 +545,7 @@ The options object of a refine form. `default` names the refine form the emitted
 
 ### `packages/codegen/src/dsl/primitives/role.ts::role`
 
-Declares what an external is for. A `sentinel` is a token of no width that no node holds: one the scanner never emits, read only for where it is valid, or an optional one it emits to tell the parser what stands next. An arm that needs a sentinel is for the parser only: it makes the lexer take a token there and the parse fail, and the model never has it.
+Declares what an external is for. A `sentinel` is a token of no width that no node holds and the scanner never emits, read only for where it is valid. An arm that needs one is for the parser only: it makes the lexer take a token there and the parse fail, and the model never has it. A `lookahead` is a token of no width that no node holds and the scanner emits, to tell the parser what stands next. The model has what holds it, without the token. The scanner decides it from the text ahead alone: wherever the token is valid, the same text gets it. The join seams rest on that (`compiler/model/join-seams/oracle.ts::statesReading`).
 
 #### body
 
@@ -555,6 +558,14 @@ Declares what an external is for. A `sentinel` is a token of no width that no no
 ### `packages/codegen/src/dsl/primitives/role.ts::sentinelNamesOf`
 
 The externals declared `sentinel` among the given roles.
+
+### `packages/codegen/src/dsl/primitives/role.ts::isZeroWidthRole`
+
+Whether an external of this role has no width and no kind: `sentinel` or `lookahead`.
+
+### `packages/codegen/src/dsl/primitives/role.ts::zeroWidthNamesOf`
+
+The externals of a layer with a zero-width role (`isZeroWidthRole`). Enrich, link's list of external kinds and the judge of narrowing witnesses take both kinds; `sentinelNamesOf` is for the one question where they differ, whether a parse can reach what needs the token.
 
 ### `packages/codegen/src/dsl/primitives/role.ts::needsSentinel`
 
