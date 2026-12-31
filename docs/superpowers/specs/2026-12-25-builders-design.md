@@ -167,8 +167,59 @@ Neither can stand in for the other. A path can't say that go writes `0x` before 
 | the slot | takes `'A.B'` |
 | --- | --- |
 | sends every text to that builder already: python's `import` | yes: `importStatement('os.path')` |
-| holds a plain name as well: the name of typescript's generic type | no. The caller names the kind: `genericType({ name: t.qualifiedIdentifier('A.B'), … })` |
+| holds a plain name as well: the name of typescript's generic type | no. The caller names the kind: `genericType({ type: t.qualifiedIdentifier('A.B'), … })` |
 | holds many kinds: python's case pattern | no, and a plain `'a'` is refused there too, as today |
+
+#### A name from its parts
+
+*Direction by the user, 2026-12-31: "build.identifier (at the namespace level) would take one or more identifier.simple, and then route the output to identifier.simple or identifier.qualified as needed". Not built. The answers below it are proposed.*
+
+`build.identifier` stands for the family of names. One plain name gives `identifier.simple`, several give `identifier.qualified`:
+
+| call | today | then |
+| --- | --- | --- |
+| `build.identifier('a')` | `a` | the same |
+| `build.identifier('A', 'B', 'C')` | builds `A`; the others are lost without a word | `A.B.C`, in rust `A::B::C` |
+| `build.identifier('crate', 'a')` in rust | `crate` | `crate::a` |
+| `build.identifier('A.B')` | refused | refused: no mark is read from a text here |
+| `build.identifier()` | refused | refused |
+| `build.identifier.qualified({ qualifier: 'A', name: 'B' })` | c# and go only | all six languages |
+
+Each name is a text or a node of `identifier.simple`. The language writes its own mark, so one call works in every language. What a plain name can't say is said by the kind's own builder: a leading `::`, type arguments, c#'s `A::B`.
+
+**The number of names decides the type.** One name gives `Identifier.Simple`, as today, and still goes where only a plain name fits. Two or more give `Identifier.Qualified`. A spread `...parts` needs a type that has at least one name in it, and gives the union of the two; a `string[]` doesn't compile.
+
+**A third name where two fit** is refused by the types and by the build: go's `build.identifier('a', 'b', 'c')`. C# isn't concerned, since its name of two parts, `A::B`, is a path of its own (`identifier.qualified.alias`), and this call never builds it.
+
+**Which kind it becomes, the slot decides.** The four languages without the builder today have several kinds on the path, and nothing says which one a name built on its own is:
+
+| language | the kinds, with the slots that hold each today |
+| --- | --- |
+| typescript | in a type: 147 slots; the name of a module or a decorator: 4; after `typeof`: 3; parts of an import type or an alias: 4 |
+| java | a type: 123; the name of a package, a module or an annotation: 17 |
+| rust | a path: 280; a type: 181; the type of a struct literal: 2 |
+| python | a dotted name: 19 and 2 more, by the place; a type after type arguments: 26, which no plain names can build |
+
+- **On its own** it is the kind whose binding says so, one for each language: typescript's `nested_identifier`, java's `scoped_identifier`, rust's `scoped_identifier`, python's `dotted_name`. The vocabulary marks the default form of a family with `DefaultForm`; this is the same mark for a path of several kinds, in the bindings.
+- **At a slot that holds another kind of the same path,** it becomes that kind, with the same parts, on both surfaces that take a name this way. The slot's own code does it, by one more `case` for the kind id, so a slot that fits pays nothing. Only a name of plain parts changes its kind. One with type arguments that the slot's kind has no place for is refused, as now.
+- *Today* the direct API lets such a node in, and the render throws: java's `fieldDeclaration({ type: scopedIdentifier(…) })` says `unknown kind id 265 (scoped_identifier) in UnannotatedTypeNode`.
+- **In an expression** `a.b` is no qualified name in typescript, python, go and java, but a member access, `build.expression.member`. There the slot refuses the name, and the error says so. Rust's and c#'s slots take it.
+
+**`names.map(build.identifier)`** builds each name today, because the index is ignored. With several names allowed, the index would arrive as a second one:
+
+| | today | then |
+| --- | --- | --- |
+| `['a', 'b'].map(build.identifier)` | `a` and `b`; refused under `'runtime'` | refused by the types, and at the call in every mode |
+| `['a', 'b'].map((name) => build.identifier(name))` | `a` and `b` | the same |
+
+The signature for one name ends in `...none: never[]`. Tried on a small declaration: `map` is refused, and `identifier('a')`, `identifier('A', 'B', 'C')` and a spread are typed as above. At run time an argument that is neither a text nor a plain name is refused by its position; for one text that costs the check of the number of arguments.
+
+**No array form.** A list's builder takes `args(a, b)` and `args([a, b])`, because its value is the array. A name isn't a list, and an array of names already means several names at a slot.
+
+**The direct API** gets the same call, `t.identifier('A', 'B')`, in the default builders (open: the user is asked). `t.identifier('a')` stays the grammar's plain name.
+
+- *For it:* the number of arguments decides, so no text is read for its shape, and one spelling serves both surfaces.
+- *Against it:* there `identifier` is one kind of the grammar, and this makes it build another one. In go the result is a `qualifiedType`, which the call doesn't say.
 
 ### Which kind a node goes into
 
