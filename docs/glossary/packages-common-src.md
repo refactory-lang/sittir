@@ -3531,6 +3531,10 @@ The text a leaf of a kind gets, checked as its builder checks it. `undefined` fo
 
 Whether a kind holds no comments: a comment, or a node it is made of. It comes from the same model fact that leaves those kinds' views without `$trivia`.
 
+### `packages/common/src/draft-kinds.ts::DraftFunctions::refusedComments`
+
+The kind ids of the comments that cannot stand before or after a kind, empty for nearly every kind. It comes from the trials of the build (`JoinFacts.commentSides`).
+
 ### `packages/common/src/with-draft.ts::withDraft`
 
 The editor's copy entry for code inside common and for tests: the engine's `withDraft` (`editorOf`), which `node.$withEdits(callback)` reaches the same way. It edits a copy of `node` in a callback and returns the copy, or `node` itself when the callback wrote nothing. The callback gets a draft of the node and the builders of its language, whose constructions stay in the callback. It must be synchronous, and what it returns is ignored. When it throws, or when the result is refused, nothing is made. A node released in the callback is refused in both storages, even when nothing was written. In arena storage a node released before it is refused too, while object storage reads on from a released root as its reads and setters do. While the callback runs, `$update` refuses the node's tree.
@@ -3648,7 +3652,7 @@ The entries of one side of a view: the ones set in the callback, else the stored
 
 ### `packages/common/src/with-draft.ts::DraftEdit::setSides`
 
-Sets the sides it is given and leaves the others; an empty array clears one. A side that is absent or `undefined` is not given, and a call that gives none writes nothing, so `$trivia.with({})` leaves an edit without writes one without writes. A part of a kind that holds no comments, a comment and the nodes it is made of (`DraftSession.triviaInterior`), refuses every side it is given: put on the text of a doc comment, a comment would become part of that text. So does an `ERROR` below the node being edited (`ENTRY_HOLDS_NO_SIDES`). The entries become comments when the node is made. In arena storage the new node carries a copy of each comment of the old one. An old comment given back on an inner side stands for that copy (`#carriedInner`), so a document of comments alone keeps the blank beside it; given twice, it is a new comment the second time. On the other sides nothing depends on which comment it was, and it is copied as any comment put there is. An inner side is refused at once for a kind that has none, with the error a node's own `$trivia` gives.
+Sets the sides it is given and leaves the others; an empty array clears one. A side that is absent or `undefined` is not given, and a call that gives none writes nothing, so `$trivia.with({})` leaves an edit without writes one without writes. A part of a kind that holds no comments, a comment and the nodes it is made of (`DraftSession.triviaInterior`), refuses every side it is given: put on the text of a doc comment, a comment would become part of that text. So does an `ERROR` below the node being edited (`ENTRY_HOLDS_NO_SIDES`). A comment that would not be read as one beside the part is refused by name (`#refuseComments`): beside a piece of a string it would become part of the string's value. Only a kind that refuses some comment has its entries looked at. The entries become comments when the node is made. In arena storage the new node carries a copy of each comment of the old one. An old comment given back on an inner side stands for that copy (`#carriedInner`), so a document of comments alone keeps the blank beside it; given twice, it is a new comment the second time. On the other sides nothing depends on which comment it was, and it is copied as any comment put there is. An inner side is refused at once for a kind that has none, with the error a node's own `$trivia` gives.
 
 ### `packages/common/src/with-draft.ts::DraftEdit::published`
 

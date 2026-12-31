@@ -20603,12 +20603,18 @@ impl ::sittir_core::view::KindOf for InterpolatedStringExpressionVerbatimElement
 impl ::sittir_core::render::Render for InterpolatedStringExpressionVerbatimElementsNodeSlot {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            InterpolatedStringExpressionVerbatimElementsNodeSlot::StringContent(inner) => inner.render(w),
+            InterpolatedStringExpressionVerbatimElementsNodeSlot::StringContent(inner) => {
+                w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
+                inner.render(w)
+            },
             InterpolatedStringExpressionVerbatimElementsNodeSlot::Interpolation(inner) => {
                 w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
                 inner.as_ref().render(w)
             },
-            InterpolatedStringExpressionVerbatimElementsNodeSlot::Verbatim(inner) => inner.render(w),
+            InterpolatedStringExpressionVerbatimElementsNodeSlot::Verbatim(inner) => {
+                w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
+                inner.render(w)
+            },
         }
     }
 }
@@ -20627,12 +20633,18 @@ impl ::sittir_core::view::KindOf for InterpolatedStringExpressionVerbatimElement
 impl ::sittir_core::render::Render for InterpolatedStringExpressionVerbatimElementsNodeSlotRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            InterpolatedStringExpressionVerbatimElementsNodeSlotRecord::StringContent(inner) => inner.render(w),
+            InterpolatedStringExpressionVerbatimElementsNodeSlotRecord::StringContent(inner) => {
+                w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
+                inner.render(w)
+            },
             InterpolatedStringExpressionVerbatimElementsNodeSlotRecord::Interpolation(inner) => {
                 w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
                 inner.render(w)
             },
-            InterpolatedStringExpressionVerbatimElementsNodeSlotRecord::Verbatim(inner) => inner.render(w),
+            InterpolatedStringExpressionVerbatimElementsNodeSlotRecord::Verbatim(inner) => {
+                w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
+                inner.render(w)
+            },
         }
     }
 }
@@ -58913,9 +58925,6 @@ fn render_interpolation<N: InterpolationFields + ?Sized>(node: &N, w: &mut dyn :
     w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_interpolation_alignment_clause", ::sittir_core::types::ItemIndex(0), w, |w| interpolation_alignment_clause.render(w))?;
-    if format_spec.is_present() {
-        w.join_arm(::sittir_core::render::JoinArm::NEXT.ending(":"));
-    }
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_format_spec", ::sittir_core::types::ItemIndex(0), w, |w| format_spec.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_interpolation_close_brace", ::sittir_core::types::ItemIndex(0), w, |w| interpolation_close_brace.render(w))?;
     Ok(())
@@ -58936,10 +58945,8 @@ fn render_interpolation_format_clause<N: InterpolationFormatClauseFields + ?Size
     let elements = node.elements();
     w.edge(::sittir_core::types::KindId(441), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text(":")?;
-    w.site_at(options::SITE_INTERPOLATION_FORMAT_CLAUSE_COLON_AFTER);
-    w.join_arm(::sittir_core::render::JoinArm::PREVIOUS);
+    w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_elements", ::sittir_core::types::ItemIndex(0), w, |w| elements.render(w))?;
-    w.edge(::sittir_core::types::KindId(441), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -59474,6 +59481,7 @@ fn render_raw_string_literal<N: RawStringLiteralFields + ?Sized>(node: &N, w: &m
     let raw_string_start = node.raw_string_start();
     w.edge(::sittir_core::types::KindId(483), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_raw_string_start", ::sittir_core::types::ItemIndex(0), w, |w| raw_string_start.render(w))?;
+    w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_raw_string_content", ::sittir_core::types::ItemIndex(0), w, |w| raw_string_content.render(w))?;
     w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_raw_string_end", ::sittir_core::types::ItemIndex(0), w, |w| raw_string_end.render(w))?;
@@ -63210,7 +63218,7 @@ static GRAMMAR_WORD_MATCHER: ::sittir_core::spacing::WordMatcher = ::sittir_core
         false,
     ],
     char::is_alphanumeric,
-).with_join_pairs(&[(33, 61), (38, 38), (42, 61), (43, 43), (45, 45), (58, 58), (63, 63)]); // "!=" "&&" "*=" "++" "--" "::" "??"
+).with_join_pairs(&[(33, 61), (38, 38), (42, 61), (43, 43), (45, 45), (63, 63)]); // "!=" "&&" "*=" "++" "--" "??"
 
 /// Render a node tree to text. Takes the root's own `SlotValue`
 /// carrier, so the root renders through the SAME single `SpacingWriter`

@@ -271,6 +271,37 @@
 		"yield_expression_delegate"
 	],
 	"blocked": [],
+	"commentKinds": [
+		"comment_block",
+		"comment_line",
+		"html_comment"
+	],
+	"commentTrials": [
+		{"seam":"regex:members.1","after":"regex:members.0","reads":[]},
+		{"seam":"regex:members.2","after":"regex:members.1","reads":[]},
+		{"seam":"string_double:members.1/content","reads":[]},
+		{"seam":"string_double:members.1","reads":[]},
+		{"seam":"string_double:members.1","after":"string_double:members.0","reads":[]},
+		{"seam":"string_double:members.2","reads":[]},
+		{"seam":"string_double:members.2","after":"string_double:members.0","reads":[]},
+		{"seam":"string_double:members.2","after":"string_double:members.1","reads":[]},
+		{"seam":"string_single:members.1/content","reads":[]},
+		{"seam":"string_single:members.1","reads":[]},
+		{"seam":"string_single:members.1","after":"string_single:members.0","reads":[]},
+		{"seam":"string_single:members.2","reads":[]},
+		{"seam":"string_single:members.2","after":"string_single:members.0","reads":[]},
+		{"seam":"string_single:members.2","after":"string_single:members.1","reads":[]},
+		{"seam":"template_literal_type:members.1/content","reads":[]},
+		{"seam":"template_literal_type:members.1","reads":[]},
+		{"seam":"template_literal_type:members.1","after":"template_literal_type:members.0","reads":[]},
+		{"seam":"template_literal_type:members.2","reads":[]},
+		{"seam":"template_literal_type:members.2","after":"template_literal_type:members.1","reads":[]},
+		{"seam":"template_string:members.1/content","reads":[]},
+		{"seam":"template_string:members.1","reads":[]},
+		{"seam":"template_string:members.1","after":"template_string:members.0","reads":[]},
+		{"seam":"template_string:members.2","reads":[]},
+		{"seam":"template_string:members.2","after":"template_string:members.1","reads":[]}
+	],
 	"tight": [
 		{"seam":"regex:members.1","previous":"/","next":"x","witness":"corpus","reason":"the space lexes into the next token"},
 		{"seam":"regex:members.2","previous":"x","next":"/","witness":"corpus","reason":"the space lexes into the previous token"},

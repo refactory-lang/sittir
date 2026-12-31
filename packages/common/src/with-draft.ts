@@ -322,6 +322,7 @@ export class DraftEdit implements PartEdit {
 			if (item.kind === ERROR_KIND_ID && item !== this.#root) throw new Error(ENTRY_HOLDS_NO_SIDES);
 			if (this.#kinds.triviaInterior(item.kind)) throw new TypeError(`trivia: ${this.#kindName(item.kind)} holds no comments: a comment and the nodes it is made of hold none`);
 			if (side === 'inner') refuseInnerSide(this.#handle.current.trivia, this.#kindName(item.kind));
+			else this.#refuseComments(item.kind, side, items);
 			const entries = Object.freeze([...(items as readonly unknown[])]);
 			this.#givenSides.set(entries, changeCount());
 			staged[side] = entries;
@@ -330,6 +331,19 @@ export class DraftEdit implements PartEdit {
 		if (!given) return;
 		item.sides = staged;
 		this.#writes++;
+	}
+
+	#refuseComments(kind: number, side: 'leading' | 'trailing', entries: readonly unknown[]): void {
+		const refused = this.#kinds.refusedComments(kind, side);
+		if (refused.length === 0) return;
+		const { current } = this.#handle;
+		for (const given of entries) {
+			const entry = typeof given === 'string' ? inEngine(this.#handle, () => triviaEntryOf(given, current)) : given;
+			const comment = typeof entry === 'number' ? entry : isNode(entry) ? entry.$type : undefined;
+			if (typeof comment !== 'number' || !refused.includes(comment)) continue;
+			const place = side === 'leading' ? 'before' : 'after';
+			throw new TypeError(`trivia: ${this.#kindName(kind)} holds no comment of the kind ${this.#kindName(comment)} ${place} it: there the text would not be read as a comment. Set it beside a node further out instead`);
+		}
 	}
 
 	published(): unknown {

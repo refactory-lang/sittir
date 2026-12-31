@@ -144,7 +144,8 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 		generatedIdTables,
 		inlineKinds,
 		synthesizedKinds,
-		triviaKinds
+		triviaKinds,
+		commentSides: joins.commentSides
 	});
 
 	const fromEmitter = new FromEmitter({

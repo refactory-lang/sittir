@@ -14,7 +14,8 @@ import type { NodeMap } from '../compiler/types.ts';
 import { buildableMembersOf, delimiterPreferenceOf, holdsFixedText, isBuilderTextLeaf, isPatternValue, separatorRequired, slotFilledWhenOmitted, storesNodes, spelledReadOf, storageNodeOf, nodeOfRef, isFoldedCopy, surfaceNodeOf } from '../compiler/model/node-map.ts';
 import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
-import type { InnerSideCtx } from '../compiler/model/trivia.ts';
+import type { JoinFacts } from '@sittir/model/join-seams';
+import { depthTriviaKinds, whitespaceTriviaKinds, type InnerSideCtx } from '../compiler/model/trivia.ts';
 import { relaxedKeywordsOf, wordLeafKinds } from '../compiler/model/reserved-wordsets.ts';
 import { bareArrayType, foldMemberType, foldMemberTypeText, foldNarrowingsOf, foldPositionsOf, foldPositionTypes, type FoldNarrowing } from './types.ts';
 import { interiorSlotGuards, numberInputType, numberTextArgs, numericLiteralArgument, numericLiteralSignature, numericConfigSlots, numericSlotKeys, optionalGroupPeers, numericSlotInputs, groupedTextGuard, storedTextExpression } from './interior.ts';
@@ -60,7 +61,7 @@ import { transparentWrapperContentSlot, transparentContentKindNames } from '../c
 import { forwardsTargetArguments, registeredSlots } from '../compiler/model/shared.ts';
 import { slotLiteralValues, classifyFactoryShape, isSlotBearingCompound, classifyFactoryEmission, forwardedTargetKind, ownTextLeaf, type OwnTextLeaf, isListStorage } from '../compiler/model/shared.ts';
 import { childBuildersIn, DataConstructors, type DataParam } from './data-constructors.ts';
-import { DraftKindTable, triviaInteriorLines, type DraftFacts, type DraftGroupKey, type DraftItems } from './draft-kinds.ts';
+import { DraftKindTable, refusedCommentsLines, triviaInteriorLines, type DraftFacts, type DraftGroupKey, type DraftItems } from './draft-kinds.ts';
 import { defaultFormOf, formDefinedProperties, pinnedPropertiesOf, type BuilderForm } from '../compiler/model/refine-forms.ts';
 import { omittableWithDefault } from './refine-emit.ts';
 import { BuiltViewTable, patchTwinLines, RECORD_CONSTRUCTION_IMPORTS, RECORD_VIEW_TYPES, recordParts, recordRefusalLines, SETTER_IMPORTS } from './record-construction.ts';
@@ -123,6 +124,7 @@ export interface EmitFactoriesConfig extends InnerSideCtx {
 	inlineKinds?: readonly string[];
 	synthesizedKinds?: ReadonlySet<string>;
 	triviaKinds?: readonly string[];
+	commentSides?: JoinFacts['commentSides'];
 }
 
 function collectStorageCoercionImports(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string[] {
@@ -4350,7 +4352,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		if (module === 'objects') lines.push(...this.#objectViews.lines(viewedKinds(this.#ctx, this.#kindEntries, this.#objectViews)), '');
 		if (module === 'records') lines.push(...this.#views.tableLines(), '');
 		if (module === 'setters') lines.push(...this.#views.withNodeLines(), '');
-		if (module === 'drafts') lines.push(...this.#draftKinds.lines(this.#kindEntries), '', ...triviaInteriorLines(viewedKinds(this.#ctx, this.#kindEntries, this.#objectViews), this.#ctx), '');
+		if (module === 'drafts') lines.push(...this.#draftKinds.lines(this.#kindEntries), '', ...triviaInteriorLines(viewedKinds(this.#ctx, this.#kindEntries, this.#objectViews), this.#ctx), '', ...refusedCommentsLines(this.#ctx.commentSides ?? new Map(), new Set([...whitespaceTriviaKinds(this.#ctx.nodeMap), ...depthTriviaKinds(this.#ctx.nodeMap)]), this.#kindEntries), '');
 		return pruneUnusedImports(lines, ['T', 'TSKindId', 'kindIdFromName', 'Delimiter', 'DelimitedSpec', 'D', 'R', 'stageLeaf', 'stageNode', ...SITTIR_TYPES_IMPORT_CANDIDATES, ...OBJECT_MEMBER_TYPES, ...RECORD_VIEW_TYPES, ...utils, ...optionSlotNames(this.#ctx.nodeMap, this.#kindEntries), ...this.#shared.names.map(importLocalName)]).join('\n');
 	}
 

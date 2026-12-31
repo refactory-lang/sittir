@@ -3192,3 +3192,7 @@ The holder slot whose count divides this route's list slot, decided when the tab
 ### `packages/model/src/portable-table.ts::PortableSeat::part`
 
 The vocabulary path whose part a text seat's text reads as, stamped where the bindings say so of the captured kind (`#set! part`). The read gives the seat's text as `{ $path: part, $value: text }`. The build takes only that structure there, its `$value` spelled by the seat's pattern, and refuses bare text. So an arm with a part seat and an arm with a plain text seat of one slot never take each other's values, even where their patterns overlap.
+
+### `packages/model/src/join-seams.ts::CommentSides`
+
+The comment kinds that cannot stand before a kind (`leading`) and after it (`trailing`), by symbol name. Both are empty for a kind that takes every comment.
