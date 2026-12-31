@@ -40,7 +40,7 @@ describe('hash_bang_line', () => {
 			using engine = await createEngine(typescript, { nodeStorage, render: { layout: { newline } } });
 			const program = engine.parse(['#!/usr/bin/env node', 'let x = 1;', ''].join(newline));
 			program.shebang()!.$update((draft) => {
-				draft.$trivia.with({ trailing: [comment] });
+				draft.$trivia.trailing = [comment];
 			});
 			const text = String(engine.render(program));
 			expect(text).toBe(['#!/usr/bin/env node', comment, 'let x = 1;', ''].join(newline));

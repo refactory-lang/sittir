@@ -63,7 +63,7 @@ exec.$withEdits((draft, build) => {
 	same<Same<typeof build, PythonBuild>>();
 	void draft.$type;
 });
-exec.$update((draft) => void draft.$trivia.leading());
+exec.$update((draft) => void draft.$trivia.leading);
 
 const renamed = fn.$with.name(rust.build.identifier('g'));
 renamed.$withEdits((draft) => void (draft.name = 'h'));
@@ -77,7 +77,7 @@ fn.$with(() => undefined);
 name.$update((draft) => {
 	const spelled: string = draft.text;
 	draft.text = `${spelled}1`;
-	draft.$trivia.with({ leading: ['/* c */'] });
+	draft.$trivia.leading = ['/* c */'];
 	return spelled;
 });
 // @ts-expect-error a leaf has no slot to set, so no $with
@@ -92,7 +92,7 @@ const lone = rust.build.identifier('x');
 const relabelled = lone.$update((draft) => {
 	const kind: typeof rust.kinds.Identifier = draft.$type;
 	draft.text += '1';
-	draft.$trivia.with({ leading: ['/* c */'] });
+	draft.$trivia.leading = ['/* c */'];
 	// @ts-expect-error a leaf's text is a string
 	draft.text = kind;
 	// @ts-expect-error the kind of a part does not change

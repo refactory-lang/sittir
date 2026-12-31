@@ -27,7 +27,7 @@ describe.each(constructions)("a unit's sides through a rebuild (%s)", (_, rs) =>
 
 	it('takes a write over the sides a rebuild carries, before its first render', () => {
 		const block = rebuilt(parsed());
-		block.$update((draft) => void draft.statements[0].$trivia.with({ leading: [] }));
+		block.$update((draft) => void (draft.statements[0].$trivia.leading = []));
 		expect(rendered(block)).toBe(dropped);
 	});
 
@@ -50,7 +50,7 @@ describe.each(constructions)("a built node's sites once it takes the place of a 
 		if (!rs.is.identifier(start)) throw new Error('expected an identifier');
 		writeUnitSides(range, [{ slot: '_operator', item: 0, trailing: [comment(' u ')] }]);
 		start.$update((draft) => {
-			draft.$trivia.with({ leading: [comment(' l ')] });
+			draft.$trivia.leading = [comment(' l ')];
 		});
 		const edited = declaration.$with.value(range);
 		const value = edited.value() as typeof range;
@@ -62,7 +62,7 @@ describe.each(constructions)("a built node's sites once it takes the place of a 
 	});
 });
 
-type Item = { name(): { $update(edit: (draft: { $trivia: { with(sides: object): void } }) => void): void }; readonly $with: { body(body: unknown): unknown } };
+type Item = { name(): { $update(edit: (draft: { $trivia: { leading: readonly unknown[]; trailing: readonly unknown[] } }) => void): void }; readonly $with: { body(body: unknown): unknown } };
 
 describe.each(constructions)("a read leaf's sides through a placement (%s)", (_storage, rs) => {
 	const comment = (text: string) => rs.build.blockComment(rs.build.blockCommentRegular(text));
@@ -82,7 +82,7 @@ describe.each(constructions)("a read leaf's sides through a placement (%s)", (_s
 	it('writes a side of the placed leaf at its site in the built holder alone', () => {
 		const { root, fn } = placed();
 		fn.name().$update((draft) => {
-			draft.$trivia.with({ trailing: [comment(' t ')] });
+			draft.$trivia.trailing = [comment(' t ')];
 		});
 		expect([rendered(fn), root.$render()]).toEqual(['fn /* n */ f /* t */() {}', 'fn /* n */ f() {}\n']);
 	});
@@ -90,7 +90,7 @@ describe.each(constructions)("a read leaf's sides through a placement (%s)", (_s
 	it("keeps a write on the read's leaf out of an earlier placement", () => {
 		const { root, name, fn } = placed();
 		name.$update((draft) => {
-			draft.$trivia.with({ leading: [comment(' late ')] });
+			draft.$trivia.leading = [comment(' late ')];
 		});
 		expect([rendered(fn), root.$render()]).toEqual(['fn /* n */ f() {}', 'fn /* late */ f() {}\n']);
 	});
@@ -99,7 +99,7 @@ describe.each(constructions)("a read leaf's sides through a placement (%s)", (_s
 		const { root, read, name } = placed();
 		const carried = read.$with.body(rs.build.block());
 		name.$update((draft) => {
-			draft.$trivia.with({ leading: [comment(' late ')] });
+			draft.$trivia.leading = [comment(' late ')];
 		});
 		expect([rendered(carried), rendered((root.statements()[0] as unknown as Item).$with.body(rs.build.block()))]).toEqual(['fn /* n */ f() {}', 'fn /* late */ f() {}']);
 	});

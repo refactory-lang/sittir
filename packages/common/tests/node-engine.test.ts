@@ -83,6 +83,6 @@ describe('a node and its engine', () => {
 		const node = engine.build.expressionStatement(engine.build.identifier('x'));
 		engine.dispose();
 		expect(() => node.$trivia.with({ leading: ['// x'] })).toThrow(/engine disposed/);
-		expect(() => node.$update((draft) => void draft.$trivia.with({ leading: ['// x'] }))).toThrow(/engine disposed/);
+		expect(() => node.$update((draft) => void (draft.$trivia.leading = ['// x']))).toThrow(/engine disposed/);
 	});
 });

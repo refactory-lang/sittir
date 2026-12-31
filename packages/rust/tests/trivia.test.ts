@@ -36,7 +36,7 @@ describe('$trivia integration', () => {
 		const comment = makeComment('// end');
 		const fn = makeFn('main');
 		fn.$update((draft) => {
-			draft.$trivia.with({ trailing: [comment] });
+			draft.$trivia.trailing = [comment];
 		});
 		expect(fn.$trivia.trailing()).toHaveLength(1);
 	});
@@ -46,10 +46,10 @@ describe('$trivia integration', () => {
 		const c2 = makeComment('// second');
 		const fn = makeFn('main');
 		fn.$update((draft) => {
-			draft.$trivia.with({ leading: [c1] });
+			draft.$trivia.leading = [c1];
 		});
 		fn.$update((draft) => {
-			draft.$trivia.with({ leading: [c2] });
+			draft.$trivia.leading = [c2];
 		});
 		expect(fn.$trivia.leading()).toHaveLength(1);
 	});
@@ -58,7 +58,7 @@ describe('$trivia integration', () => {
 		const comment = makeComment('// hello');
 		const fn = makeFn('main');
 		fn.$update((draft) => {
-			draft.$trivia.with({ leading: [comment] });
+			draft.$trivia.leading = [comment];
 		});
 		const rebuilt = fn.$with.name(rs.build.identifier('other'));
 		expect(rebuilt).not.toBe(fn);
@@ -70,7 +70,7 @@ describe('$trivia integration', () => {
 	it('builds loose text into line comments', () => {
 		const fn = makeFn('main');
 		fn.$update((draft) => {
-			draft.$trivia.with({ leading: ['// hello', '// a'] });
+			draft.$trivia.leading = ['// hello', '// a'];
 		});
 		expect(fn.$trivia.leading().map((entry) => (entry as { readonly $type: unknown }).$type)).toEqual([
 			rs.kinds.LineComment,
@@ -92,7 +92,7 @@ describe('$trivia integration', () => {
 	it('leading trivia renders before the node', () => {
 		const fn = makeFn('main');
 		fn.$update((draft) => {
-			draft.$trivia.with({ leading: [buildLineComment(' hello')] });
+			draft.$trivia.leading = [buildLineComment(' hello')];
 		});
 		expect(fn.$render()).toBe('// hello\nfn main() {}');
 	});
@@ -100,7 +100,7 @@ describe('$trivia integration', () => {
 	it('trailing trivia renders after the node', () => {
 		const fn = makeFn('main');
 		fn.$update((draft) => {
-			draft.$trivia.with({ trailing: [buildLineComment(' bye')] });
+			draft.$trivia.trailing = [buildLineComment(' bye')];
 		});
 		// Written with no whitespace, it renders on its owner's line, and a
 		// line comment ends with the break it holds.
@@ -110,7 +110,8 @@ describe('$trivia integration', () => {
 	it('loose text renders as the comment it spells, before and after the node', () => {
 		const fn = makeFn('main');
 		fn.$update((draft) => {
-			draft.$trivia.with({ leading: ['// top'], trailing: ['// bottom'] });
+			draft.$trivia.leading = ['// top'];
+			draft.$trivia.trailing = ['// bottom'];
 		});
 		const out = fn.$render();
 		expect(out.startsWith('// top\n')).toBe(true);
@@ -120,7 +121,7 @@ describe('$trivia integration', () => {
 	it('a rebuilt node renders the trivia it inherited', () => {
 		const fn = makeFn('main');
 		fn.$update((draft) => {
-			draft.$trivia.with({ leading: ['// kept'] });
+			draft.$trivia.leading = ['// kept'];
 		});
 		const rebuilt = fn.$with.name(rs.build.identifier('other'));
 		expect(rebuilt.$render().startsWith('// kept\n')).toBe(true);
@@ -130,7 +131,8 @@ describe('$trivia integration', () => {
 	it('multiple leading and trailing entries render in order', () => {
 		const fn = makeFn('main');
 		fn.$update((draft) => {
-			draft.$trivia.with({ leading: [buildLineComment(' top1'), buildLineComment(' top2')], trailing: [buildLineComment(' bottom')] });
+			draft.$trivia.leading = [buildLineComment(' top1'), buildLineComment(' top2')];
+			draft.$trivia.trailing = [buildLineComment(' bottom')];
 		});
 		expect(fn.$render()).toBe('// top1\n// top2\nfn main() {} // bottom\n');
 	});

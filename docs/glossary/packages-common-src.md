@@ -154,6 +154,10 @@ Throws: a part reached something that is no builder of its own callback (`GIVEN_
 
 What the slot of `part` that `accessor` names holds itself, not going on through a wrapper.
 
+### `packages/common/src/engine-scope.ts::PartEdit::setSides`
+
+Replaces sides of a part in one call, for a node's own `$trivia.with` (`DraftEdit::setSides`). A callback has no way to it: in a draft each side is assigned.
+
 ### `packages/common/src/engine-scope.ts::Part`
 
 The base class of the editor's views, declared where a guard can reach it. A list of a draft is no instance of it but an array; `isPart` covers both.
@@ -1047,6 +1051,10 @@ The sides a built leaf holds as its own data (`writtenSides`), as wires of `aren
 
 Gives the units of a node a builder made the sides `units` lists, all of them at once: a built record's in its arena (`Arena::writeUnitSides`), any other's in its data (`ObjectStorage::writeUnitSides`, or a raw object's `$_layout`). A draft calls it on the node it has just made, with the sides that stood and the ones it was given.
 
+### `packages/common/src/trivia.ts::isTriviaSide`
+
+Whether a name is that of a side (`TRIVIA_SIDES`).
+
 ### `packages/common/src/trivia-entry.ts::refuseInnerSide`
 
 Refuses inner entries for a kind with no inner site. A node's `$trivia` and a draft's both ask it, so both give the same error.
@@ -1054,6 +1062,10 @@ Refuses inner entries for a kind with no inner site. A node's `$trivia` and a dr
 ### `packages/common/src/trivia-entry.ts::triviaEntryOf`
 
 What a caller gives as a comment, as the entry a side stores: a trivia node, a parsed ERROR node or a whitespace kind id as it is, and a string by `textEntryOf`. A node of another language or storage is refused, and so is anything else.
+
+### `packages/common/src/trivia-entry.ts::refuseNoExtra`
+
+Refuses a kind that is no extra of the grammar, an `ERROR` excepted. A draft asks it alone for a comment of its own, which has no engine to compare yet.
 
 ### `packages/common/src/trivia-entry.ts::textEntryOf`
 
@@ -2977,7 +2989,7 @@ Runs one setter of a `$with` object: its receiving node (`receiverOf`, which ref
 
 ### `packages/common/src/utils.ts::triviaWith`
 
-`node.$trivia.with(sides)` on every node with slots: a `withDraft` whose callback hands `sides` to the draft's `$trivia.with`, so a side that is absent or `undefined` writes nothing, `$trivia.with({})` returns the node itself, and an empty array clears a side as an edit. A leaf has no such member: a copy of a leaf holds no comment, so its sides change through `$update`. It copies its receiver, so code that builds a tree and then comments it uses `$update`, or comments the small node before it is placed.
+`node.$trivia.with(sides)` on every node with slots: a `withDraft` whose callback hands `sides` to the edit (`DraftEdit::setSides`), so a side that is absent or `undefined` writes nothing, `$trivia.with({})` returns the node itself, and an empty array clears a side as an edit. A leaf has no such member: a copy of a leaf holds no comment, so its sides change through `$update`. It copies its receiver, so code that builds a tree and then comments it uses `$update`, or comments the small node before it is placed.
 
 ### `packages/common/src/handle.ts::LeafMaker`
 
@@ -3790,15 +3802,23 @@ Assigns a public name. The value is checked for its engine and shape at once. Wr
 
 ### `packages/common/src/with-draft.ts::DraftEdit::side`
 
-The entries of one side of a view: the ones set in the callback, else the stored ones.
+One side of a view, as an array of the draft (`draftArray`) over the entries it holds: what the callback put there, else the stored ones. A comment read from it is a part of the draft, as an item of a slot's list is, and a layout entry stays its kind id, since nothing can stand beside it. A part with options set on another shows that part's side until it is given one of its own, as it shows its slots. An inner side is refused for a kind that has none, with the error a node's own `$trivia` gives, so `push` says what is wrong and not that `undefined` has no such method.
+
+### `packages/common/src/with-draft.ts::DraftEdit::setSide`
+
+Replaces one side and leaves the others; an empty array clears it. Each entry is checked and made as it is put in, here and by the array's own methods (`#entryTaken`): a text becomes the comment the callback's `build` makes of it, a node must be a comment, an `ERROR` or a layout entry of the same language, and a comment of the draft is placed there too, so one put in twice becomes two. A refused entry leaves the side as it was. A part of a kind that holds no comments, a comment and the nodes it is made of (`DraftFunctions::triviaInterior`), refuses every entry and every array it is given: put on the text of a doc comment, a comment would become part of that text. So does an `ERROR` below the node being edited (`ENTRY_HOLDS_NO_SIDES`). In arena storage the new node carries a copy of each comment of the old one. An old comment given back on an inner side stands for that copy (`#carriedInner`), so a document of comments alone keeps the blank beside it; given twice, it is a new comment the second time. On the other sides nothing depends on which comment it was, and it is copied as any comment put there is.
 
 ### `packages/common/src/with-draft.ts::DraftEdit::setSides`
 
-Sets the sides it is given and leaves the others; an empty array clears one. A side that is absent or `undefined` is not given, and a call that gives none writes nothing, so `$trivia.with({})` leaves an edit without writes one without writes. A part of a kind that holds no comments, a comment and the nodes it is made of (`DraftSession.triviaInterior`), refuses every side it is given: put on the text of a doc comment, a comment would become part of that text. So does an `ERROR` below the node being edited (`ENTRY_HOLDS_NO_SIDES`). The entries become comments when the node is made. In arena storage the new node carries a copy of each comment of the old one. An old comment given back on an inner side stands for that copy (`#carriedInner`), so a document of comments alone keeps the blank beside it; given twice, it is a new comment the second time. On the other sides nothing depends on which comment it was, and it is copied as any comment put there is. An inner side is refused at once for a kind that has none, with the error a node's own `$trivia` gives.
+Replaces the sides a node's own `$trivia.with` is given and leaves the others. A side that is absent or `undefined` is not given, and a call that gives none writes nothing. A name that is no side is refused here, since a draft has no such call. The call is the whole edit, so a text is checked as its comment is built and not a second time before that.
+
+### `packages/common/src/with-draft.ts::SideEntry`
+
+A comment or `ERROR` in a side's list that is no part of the draft yet: a node, stored or given, a text or a construction. It is written as it is unless the callback read it, which makes it a part (`part`), so a comment nobody looks at costs no part. `staged` is the construction a text was checked by, which becomes its part. `given` marks when a node was put in, as for a slot (`refuseChanged`).
 
 ### `packages/common/src/with-draft.ts::DraftEdit::published`
 
-Makes the edited node, the whole tree's root when the edit was opened on one. Where the callback placed a part of the draft, the parts that stand in more than one place are found first, since each place needs a node of its own; that search goes through what each list touched (`DraftList::parts`), since an item nothing read can stand in no second place. An edited comment first takes its place in its holder's side. A leaf that is itself the node being edited can hold no comments, since a leaf's comments are kept at its place in the node that holds it.
+Makes the edited node, the whole tree's root when the edit was opened on one. Where the callback placed a part of the draft, the parts that stand in more than one place are found first, since each place needs a node of its own; that search goes through what each list touched (`DraftList::parts`), since an item nothing read can stand in no second place. An edited comment is an entry of its holder's side, which counts as changed with it. A leaf that is itself the node being edited can hold no comments, since a leaf's comments are kept at its place in the node that holds it.
 
 A list an `$update` changed in a stored node goes to storage as a `ListChange` where it holds at least `KEPT_RUNS_FROM` items and nothing asks for each: not in a copy, nor where an item is given or placed twice, nor under `verifyStructure: 'runtime'`, which reads the whole node, nor where comments stand beside the units of that list. The holder's builder is then given only the values put in, and its other slots as before; the lengths it checks are the final ones. A builder that refuses those values alone, or makes a different number of them, is run again on the whole list, so a refusal and its message are the ones the whole list gets. Where a delimiter or separator is given with the list, the builder gets the whole list, since its refusal of one element reads the length beside the delimiter.
 
@@ -3812,7 +3832,7 @@ Where a kind id was read: the item that holds it, the slot and its position ther
 
 ### `packages/common/src/with-draft.ts::DraftItem`
 
-One thing in a draft: its kind, what it started from (a stored node, a construction, a part of the draft with options set on it, or a kind id in a slot of nodes), the slots read and written since, and the sides the callback set. `envelope` is the wrapper a list shows it without. `opened` is the place it was made for, when the callback filled something under a slot that was absent. `hopped` marks an item the callback reaches only through another's name, which goes away when it is left without content.
+One thing in a draft: its kind, what it started from (a stored node, a construction, a part of the draft with options set on it, or a kind id in a slot of nodes), the slots read and written since, and the sides read or written, each a `DraftList` as a repeated slot is. A side counts as changed when its list or an entry read from it is. `envelope` is the wrapper a list shows it without. `opened` is the place it was made for, when the callback filled something under a slot that was absent. `hopped` marks an item the callback reaches only through another's name, which goes away when it is left without content.
 
 ### `packages/common/src/with-draft.ts::DraftItem::constructor`
 
@@ -3950,9 +3970,13 @@ Sets the length.
 
 An array's `splice` over checked positions: returns the removed items, with a hole where there was one.
 
+### `packages/common/src/draft-list.ts::DraftList::items`
+
+Every item in order, read where it wasn't yet; a hole gives `undefined`.
+
 ### `packages/common/src/draft-list.ts::DraftList::assign`
 
-Replaces the whole list.
+Replaces the whole list. It never asks how long the list was, so a side that is replaced isn't read first.
 
 ### `packages/common/src/draft-list.ts::DraftList::reverse`
 

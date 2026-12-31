@@ -84,7 +84,7 @@ describe.each(['object', 'arena'] as const)('engine.write and engine.create (%s)
 		const root = engine.parse('fn a() {}\n');
 		const written = engine.write(at('a.rs'), root);
 		root.$update((draft) => {
-			draft.$trivia.with({ leading: ['// note'] });
+			draft.$trivia.leading = ['// note'];
 		});
 		await written;
 		const text = engine.render(root).toString();

@@ -57,27 +57,32 @@ export type DraftBuilders<B> = B extends (...args: never[]) => unknown
 		? { readonly [K in keyof B]: DraftBuilders<B[K]> }
 		: B;
 
-type SideInput<Trivia> = readonly (GrammarTriviaEntry<Trivia> | DraftNode)[];
+type SideItem<Trivia> = DraftItem<TriviaItem<Trivia>>;
+type SideEntry<Trivia> = SideItem<Trivia> | GrammarTriviaEntry<Trivia> | DraftNodeOf<Trivia>;
+type DraftSide<Trivia> = ArrayTaking<SideItem<Trivia>, SideEntry<Trivia>>;
 
 /**
- * The comments beside a part of a draft: those set in the callback, or else the ones the part had.
+ * The comments beside a part of a draft, one array for each side. Each works as a list of the draft does
+ * ({@link DraftArray}): a comment read from it is a part of the draft, the array methods change the side, and assigning
+ * an array replaces it, so an empty one clears it. An entry is a comment's text, a comment node, a comment of the same
+ * draft or what the callback's `build` returns for one, and is refused when it is put in if it is none of these.
  *
  * @typeParam Trivia - the grammar's comment nodes.
  */
 export interface DraftTrivia<Trivia = any> {
 	/** The entries before the part. */
-	leading(): readonly TriviaItem<Trivia>[];
+	get leading(): DraftSide<Trivia>;
+	set leading(entries: readonly SideEntry<Trivia>[]);
 	/** The entries after the part. */
-	trailing(): readonly TriviaItem<Trivia>[];
-	/** The entries inside the part where it holds nothing else. */
-	inner(): readonly TriviaItem<Trivia>[];
+	get trailing(): DraftSide<Trivia>;
+	set trailing(entries: readonly SideEntry<Trivia>[]);
 	/**
-	 * Replaces the sides named and leaves the others. An empty array clears a side. An entry is a comment's text, a
-	 * comment node or what the callback's `build` returns for one.
+	 * The entries inside the part where it holds nothing else.
 	 *
-	 * @throws When `inner` is given and the part's kind has no such side.
+	 * @throws When the part's kind has no such side.
 	 */
-	with(sides: { readonly leading?: SideInput<Trivia>; readonly trailing?: SideInput<Trivia>; readonly inner?: SideInput<Trivia> }): void;
+	get inner(): DraftSide<Trivia>;
+	set inner(entries: readonly SideEntry<Trivia>[]);
 }
 
 type SlotsHint<N> = N extends { readonly __draftSlots__?: infer S } ? (unknown extends S ? never : NonNullable<S>) : never;
@@ -127,7 +132,7 @@ type DraftOfKind<N> = N extends number
  * from. Wherever a node goes, so does a part of the same draft or what the callback's `build` returns. What the config
  * refuses is refused with the same message, and the slot keeps what it held. An engine with the strict builders takes in a
  * draft what their configs take, and refuses a text for a node when it is assigned. `$type` narrows a union of parts as it
- * narrows a union of nodes, and `$trivia` reads and sets the comments beside the part.
+ * narrows a union of nodes, and `$trivia` holds the comments beside the part, as lists too.
  *
  * A part belongs to the callback that got it: every read or write of it is refused once that callback has ended, and the
  * engine's own builders, `render` and `query` refuse it at all times. The guards of `is` answer about a part as about a
@@ -146,6 +151,14 @@ export type Draft<N> = DraftView<N> & DraftOfKind<N>;
 export type DraftItem<E> = [Extract<E, object>] extends [never] ? E : Draft<Extract<E, object | number>> | Exclude<E, object | number>;
 
 type ValueInput<V> = WithDrafts<Admit<V>>;
+interface ArrayTaking<Item, Input> extends Array<Item> {
+	push(...items: (Item | Input)[]): number;
+	unshift(...items: (Item | Input)[]): number;
+	splice(start: number, deleteCount?: number): Item[];
+	splice(start: number, deleteCount: number, ...items: (Item | Input)[]): Item[];
+	fill(value: Item | Input, start?: number, end?: number): this;
+}
+
 type ItemInput<E, Given> = DraftItem<E> | ValueInput<E> | WithDrafts<Given>;
 
 /**
@@ -157,13 +170,7 @@ type ItemInput<E, Given> = DraftItem<E> | ValueInput<E> | WithDrafts<Given>;
  * @typeParam E - the list's item type, as the node's accessor gives it.
  * @typeParam Given - what the list's config takes as an item besides the items themselves.
  */
-export interface DraftArray<E, Given = never> extends Array<DraftItem<E>> {
-	push(...items: ItemInput<E, Given>[]): number;
-	unshift(...items: ItemInput<E, Given>[]): number;
-	splice(start: number, deleteCount?: number): DraftItem<E>[];
-	splice(start: number, deleteCount: number, ...items: ItemInput<E, Given>[]): DraftItem<E>[];
-	fill(value: ItemInput<E, Given>, start?: number, end?: number): this;
-}
+export interface DraftArray<E, Given = never> extends ArrayTaking<DraftItem<E>, ItemInput<E, Given>> {}
 
 type Lists<V> = V extends readonly unknown[] ? V : never;
 type Singles<V> = V extends readonly unknown[] ? never : Extract<V, object | number>;

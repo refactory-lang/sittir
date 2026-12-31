@@ -47,6 +47,8 @@ export function valueNodeOf(t: B, kinds: PinnedKinds, value: ValueExpression, ve
 			const [first, second, ...rest] = value.expressions.map(again);
 			return second === undefined ? paren(first!) : t.parenthesizedExpression.sequence(t.sequenceExpression(first!, second, ...rest));
 		}
+		case 'assignmentValue':
+			return t.assignmentExpression({ left: again(value.target) as never, right: again(value.value) as never });
 		case 'subscriptValue':
 			return t.subscriptExpression({ object: receiver(value.object) as never, index: again(value.index) as never });
 		case 'nullValue':

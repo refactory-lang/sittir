@@ -835,26 +835,26 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 			let seen: unknown;
 			const edited = edit(node, (draft) => {
 				const side = draft.parameters[0].$trivia;
-				const returned = side.with({ leading: ['/* new */'] });
-				seen = [returned, comments(side.trailing()), side.leading()];
+				side.leading = ['/* new */'];
+				seen = [side.trailing, side.leading].map((entries) => entries.map((entry: any) => entry.content.text));
 			});
-			expect(seen).toEqual([undefined, ['/* z */'], ['/* new */']]);
+			expect(seen).toEqual([[' z '], [' new ']]);
 			expect(text(edited)).toBe('fn foo(/* new */ a: A /* z */, b: B) {}');
-			expect(text(edit(read(source), (draft) => draft.parameters[0].$trivia.with({ leading: [], trailing: [] })))).toBe('fn foo(a: A, b: B) {}');
+			expect(text(edit(read(source), (draft) => void Object.assign(draft.parameters[0].$trivia, { leading: [], trailing: [] })))).toBe('fn foo(a: A, b: B) {}');
 			if (editor === '$with') expect(text(node)).toBe(source);
 		});
 
 		it('of a word, of a node made in the callback and of the receiver itself', () => {
-			expect(text(edit(read(source), (draft) => draft.parameters[1].name.$trivia.with({ leading: ['/* n */'] })))).toBe('fn foo(/* a */ a: A /* z */, /* n */ b: B) {}');
+			expect(text(edit(read(source), (draft) => void (draft.parameters[1].name.$trivia.leading = ['/* n */'])))).toBe('fn foo(/* a */ a: A /* z */, /* n */ b: B) {}');
 			const made = edit(read(source), (draft, build) => {
 				draft.parameters.push(x(build));
-				draft.parameters[2].$trivia.with({ leading: [build.blockComment('made')] });
-				draft.parameters[2].name.$trivia.with({ trailing: ['/* word */'] });
+				draft.parameters[2].$trivia.leading = [build.blockComment('made')];
+				draft.parameters[2].name.$trivia.trailing = ['/* word */'];
 			});
 			expect(text(made)).toMatch(/, \/\*\s*made\s*\*\/ x \/\* word \*\/: X\) {}$/);
 			const node = read(source);
 			const before = node.$trivia.leading().length;
-			const topped = edit(node, (draft) => draft.$trivia.with({ leading: ['// top'] }));
+			const topped = edit(node, (draft) => void (draft.$trivia.leading = ['// top']));
 			expect([before, comments(topped.$trivia.leading())]).toEqual([0, ['// top\n']]);
 			if (editor === '$with') expect(node.$trivia.leading()).toEqual([]);
 		});
@@ -863,7 +863,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 			const index = read('fn f() { a[..]; }', (fn) => fn.body().statements()[0].content().expression());
 			const edited = edit(index, (draft) => {
 				expect([draft.index.$type, 'text' in draft.index]).toEqual([rust.kinds.RangeExpressionUnbounded, false]);
-				draft.index.$trivia.with({ leading: ['/* all */'] });
+				draft.index.$trivia.leading = ['/* all */'];
 			});
 			expect(text(edited)).toBe('a[/* all */ ..]');
 		});
@@ -871,7 +871,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 		it('of an item wherever it is placed again', () => {
 			const edited = edit(read(source), (draft) => {
 				const [first] = draft.parameters.splice(0, 1);
-				first.$trivia.with({ leading: ['/* moved */'] });
+				first.$trivia.leading = ['/* moved */'];
 				draft.parameters.push(first);
 			});
 			expect(text(edited)).toBe('fn foo(b: B, /* moved */ a: A /* z */) {}');
@@ -894,12 +894,12 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 			}
 		});
 
-		it('refuses a side no node has, entries that are no array, and an inner side of a node that is not empty', () => {
+		it('refuses a side no node has and an inner side of a node that is not empty', () => {
 			const node = read(source);
-			expect(() => edit(node, (draft) => draft.$trivia.with({ above: [] }))).toThrow('function_item has no side above');
-			expect(() => edit(node, (draft) => draft.$trivia.with({ leading: '// one' }))).toThrow('function_item: a side takes an array of its entries');
-			expect(() => edit(node, (draft) => draft.parameters[0].$trivia.with({ inner: ['// in'] }))).toThrow(/inner site/);
-			expect(text(edit(read('fn foo() {}'), (draft) => draft.body.$trivia.with({ inner: ['// in'] })))).toMatch(/\{\s*\/\/ in\s*\}/);
+			expect(() => edit(node, (draft) => void (draft.$trivia.above = []))).toThrow(TypeError);
+			expect(() => edit(node, (draft) => void draft.parameters[0].$trivia.inner)).toThrow(/inner site/);
+			expect(() => edit(node, (draft) => void (draft.parameters[0].$trivia.inner = ['// in']))).toThrow(/inner site/);
+			expect(text(edit(read('fn foo() {}'), (draft) => void (draft.body.$trivia.inner = ['// in'])))).toMatch(/\{\s*\/\/ in\s*\}/);
 		});
 	});
 
@@ -952,6 +952,13 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 				draft.parameters[1].$trivia.trailing.push(draft.parameters[0].$trivia.trailing[0]);
 			});
 			expect(text(copied)).toBe('fn foo(/* a */ a: A /* z */, /* a */ b: B /* z */) {}');
+			const changed = edit(read(source), (draft) => {
+				const [first, second] = draft.parameters.map((item: any) => item.$trivia);
+				second.leading = first.leading;
+				first.leading[0].content = ' n ';
+				first.leading.push(second.leading[0], '/* m */');
+			});
+			expect(text(changed)).toBe('fn foo(/* n */ /* n */ /* m */ a: A /* z */, /* n */ b: B) {}');
 		});
 
 		it('makes a text a comment as it is put in, and refuses there what is none, so the side keeps what it held', () => {
@@ -968,6 +975,11 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 			expect(text(edited)).toBe('fn foo(/* a */ /* b */ a: A /* z */, b: B) {}');
 		});
 
+		it('makes a text a comment on an engine with the strict builders too', () => {
+			const node = readIn(strictRust, source);
+			expect(String(strictRust.render(edit(node, (draft) => void draft.parameters[1].$trivia.leading.push('/* b */', '// c')) as never))).toBe('fn foo(/* a */ a: A /* z */, /* b */ // c\nb: B) {}');
+		});
+
 		it('refuses a hole when the callback ends, and any use of one after that', () => {
 			let kept: any;
 			expect(() => edit(read(source), (draft) => void ((kept = draft.parameters[0].$trivia.leading).length = 3))).toThrow('parameter: its leading side has no entry at 1');
@@ -979,7 +991,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 		const { kinds } = typescript;
 		const array = (items: string): any => readIn(ts, `x = [${items}];\n`, (statement) => statement.expression().right());
 		const shown = (node: unknown): string => String(ts.render(node as never)).replace(/\s+/g, '');
-		const beside = (word: any): string[][] => [word.$trivia.leading(), word.$trivia.trailing()].map((entries) => entries.filter((entry: unknown) => typeof entry === 'object').map(String));
+		const beside = (word: any): string[][] => [word.$trivia.leading, word.$trivia.trailing].map((entries) => entries.filter((entry: unknown) => typeof entry === 'object').map(({ content }: any) => `/*${content.text ?? content}*/`));
 
 		it('shows each as an object with its kind and its comments, whether or not it has any, where an accessor gives its kind id', () => {
 			const node = array('/* a */ true, null, this /* c */');
@@ -998,15 +1010,15 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 				'changes the comment of one and replaces another by its kind id',
 				'/* old */ true, null',
 				(draft) => {
-					draft.elements[0].$trivia.with({ leading: ['/* new */'] });
+					draft.elements[0].$trivia.leading = ['/* new */'];
 					draft.elements[1] = kinds.False;
 					expect([draft.elements[1].$type, beside(draft.elements[1])]).toEqual([kinds.False, [[], []]]);
 				},
 				'/* new */ true, false'
 			],
-			['gives one its first comment', 'true, null', (draft) => draft.elements[1].$trivia.with({ leading: ['/* n */'] }), 'true, /* n */ null'],
-			['takes a comment away', '/* a */ true, null', (draft) => draft.elements[0].$trivia.with({ leading: [] }), 'true, null'],
-			['keeps the side a change leaves out', '/* a */ true /* b */, null', (draft) => draft.elements[0].$trivia.with({ leading: ['/* n */'] }), '/* n */ true /* b */, null'],
+			['gives one its first comment', 'true, null', (draft) => void (draft.elements[1].$trivia.leading = ['/* n */']), 'true, /* n */ null'],
+			['takes a comment away', '/* a */ true, null', (draft) => void (draft.elements[0].$trivia.leading = []), 'true, null'],
+			['keeps the side a change leaves out', '/* a */ true /* b */, null', (draft) => void (draft.elements[0].$trivia.leading = ['/* n */']), '/* n */ true /* b */, null'],
 			['moves one of two equal words with its comment', '/* a */ true, /* b */ true', (draft) => draft.elements.reverse(), '/* b */ true, /* a */ true'],
 			['leaves a comment with its word when an equal one is put before it', '/* a */ true, null', (draft) => draft.elements.unshift(kinds.True), 'true, /* a */ true, null'],
 			[
@@ -1014,7 +1026,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 				'/* a */ true, null',
 				(draft) => {
 					draft.elements.unshift(kinds.True);
-					draft.elements[1].$trivia.with({ leading: ['/* n */'] });
+					draft.elements[1].$trivia.leading = ['/* n */'];
 				},
 				'true, /* n */ true, null'
 			],
@@ -1040,7 +1052,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 			expect(node.expression()).toBe(rust.kinds.UnitExpression);
 			const edited = edit(node, (draft) => {
 				expect([draft.expression.$type, beside(draft.expression)]).toEqual([rust.kinds.UnitExpression, [['/* u */'], []]]);
-				draft.expression.$trivia.with({ leading: ['/* n */'] });
+				draft.expression.$trivia.leading = ['/* n */'];
 			});
 			expect(text(edited)).toBe('return /* n */ ()');
 		});
@@ -1081,7 +1093,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 				draft.typeArguments.push(rust.kinds.BoolKeyword);
 				const { content } = draft.typeArguments[1];
 				expect(content.$type).toBe(rust.kinds.BoolKeyword);
-				content.$trivia.with({ leading: ['/* b */'] });
+				content.$trivia.leading = ['/* b */'];
 			});
 			expect(text(edited)).toBe('Vec<u8, /* b */ bool>');
 		});
@@ -1094,7 +1106,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 		});
 
 		it('refuses a comment inside one, and inside a word a slot stores as a node', () => {
-			for (const items of ['true', 'a']) expect(() => edit(array(items), (draft) => draft.elements[0].$trivia.with({ inner: ['/* i */'] }))).toThrow(/has no inner site; attach to a child with leading\/trailing/);
+			for (const items of ['true', 'a']) expect(() => edit(array(items), (draft) => void (draft.elements[0].$trivia.inner = ['/* i */']))).toThrow(/has no inner site; attach to a child with leading\/trailing/);
 		});
 	});
 
@@ -1163,17 +1175,17 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 				draft.body[1].parameters = build.parametersElements({ delimiter: Delimiter.None }, draft.body[0].parameters);
 				draft.body[0].parameters[0].name = 'z';
 				draft.body[0].parameters.push(build.parameter({ name: 'w', type: 'W' }));
-				draft.body[0].parameters.$trivia.with({ leading: ['/* l */'] });
+				draft.body[0].parameters.$trivia.leading = ['/* l */'];
 			});
 			expect(text(edited).replace(/\s+/g, ' ')).toBe('impl S { fn a(/* l */ z: X, w: W,) {} fn b(/* l */ z: X, w: W) {} }');
 		});
 
 		it('keeps the comments of one given with an option, of its words too, and shows them', () => {
-			const comments = (part: any): string[] => part.$trivia.leading().flatMap((entry: unknown) => (typeof entry === 'number' ? [] : [String(entry)]));
+			const comments = (part: any): string[] => part.$trivia.leading.flatMap((entry: any) => (typeof entry === 'number' ? [] : [`/*${entry.content}*/`]));
 			const root = cs.parse('b = x is [1, /* t */ _]; b = y is [2];') as any;
 			const edited = edit(placed(() => root), (draft, build) => {
 				const [first, second] = draft.statements.map((item: any) => item.statement.expressionStatementExpression.right.right);
-				first.elements.$trivia.with({ leading: ['/* l */'] });
+				first.elements.$trivia.leading = ['/* l */'];
 				second.elements = build.listPatternElements({ delimiter: Delimiter.Trailing }, first.elements);
 				expect([second.elements, second.elements[1]].map(comments)).toEqual([['/* l */'], ['/* t */']]);
 				first.elements.shift();
@@ -1198,9 +1210,9 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 			expect(() => union(pattern().content().$trivia.with({ leading: [(py.build as any).comment('# c')] }), py.build)).toThrow(lost);
 			edit(pattern(), (draft, build) => {
 				expect(union(draft.content, build)).toBeDefined();
-				draft.content.$trivia.with({ leading: ['# c'] });
+				draft.content.$trivia.leading = ['# c'];
 				expect(() => union(draft.content, build)).toThrow(lost);
-				draft.content.$trivia.with({ leading: [] });
+				draft.content.$trivia.leading = [];
 				expect(union(draft.content, build)).toBeDefined();
 			});
 		});
@@ -1420,7 +1432,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 		const node = read('fn f(a: A) {}');
 		const refused = 'block_comment: content "a */ b" cannot sit between "/*" and "*/": it does not parse';
 		expect(() => (engine.build as any).blockComment({ content: 'a */ b' })).toThrow(refused);
-		expect(() => edit(node, (draft, build) => draft.parameters[0].$trivia.with({ leading: [build.blockComment({ content: 'a */ b' })] }))).toThrow(refused);
+		expect(() => edit(node, (draft, build) => void (draft.parameters[0].$trivia.leading = [build.blockComment({ content: 'a */ b' })]))).toThrow(refused);
 	});
 
 	it.each(['read from source', 'built'] as const)('reverses a list %s with the comments of its items', (origin) => {

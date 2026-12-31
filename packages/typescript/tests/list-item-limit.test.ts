@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import typescript from '../src/index.ts';
 
-type Leaf = { $render(): string; readonly $trivia: { leading(): unknown }; $update(callback: (draft: { readonly $trivia: { with(sides: object): unknown } }) => void): void };
+type Leaf = { $render(): string; readonly $trivia: { leading(): unknown }; $update(callback: (draft: { readonly $trivia: { leading: readonly unknown[] } }) => void): void };
 type Declarator = { value(): { elements(): readonly Leaf[] } };
 type Root = {
 	$render(): string;
@@ -38,7 +38,7 @@ describe('a list slot names its leaf items by their item, 262,144 of them in are
 			const last = () => itemsOf(root)[69_999]!;
 			expect(last().$render()).toBe('69999');
 			last().$update((draft) => {
-				draft.$trivia.with({ leading: ['/* c */'] });
+				draft.$trivia.leading = ['/* c */'];
 			});
 			expect((last().$trivia.leading() as readonly { $render(): string }[]).map((entry) => entry.$render())).toEqual(['/* c */']);
 			expect(root.$render().endsWith(' 69998, /* c */ 69999];\n')).toBe(true);

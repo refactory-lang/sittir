@@ -16,7 +16,8 @@ describe('$trivia on the typescript surface', () => {
 	it('takes comment builders, and reads loose text as a line comment, leading and trailing', () => {
 		const fn = makeFn('f');
 		fn.$update((draft) => {
-			draft.$trivia.with({ leading: [ts.build.comment.block('* doc '), ts.build.comment.line(' second')], trailing: ['// tail'] });
+			draft.$trivia.leading = [ts.build.comment.block('* doc '), ts.build.comment.line(' second')];
+			draft.$trivia.trailing = ['// tail'];
 		});
 		expect(fn.$render()).toBe('/** doc */ // second\nfunction f() {} // tail\n');
 	});

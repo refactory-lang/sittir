@@ -42,10 +42,10 @@ describe("a read's identity is its own side record, apart from its source entry"
 		expect(one.$errors.map((region: { span: unknown }) => region.span)).toEqual(regions);
 		expect(other.$errors.map((region: { span: unknown }) => region.span)).toEqual(regions);
 		one.statements()[0].$update((draft: any) => {
-			draft.$trivia.with({ leading: [rs.build.lineComment(' one')] });
+			draft.$trivia.leading = [rs.build.lineComment(' one')];
 		});
 		other.statements()[1].$update((draft: any) => {
-			draft.$trivia.with({ leading: [rs.build.lineComment(' other')] });
+			draft.$trivia.leading = [rs.build.lineComment(' other')];
 		});
 		expect(one.$render().toString()).toBe('// one\nfn f() {} @@\n\nfn g() {}\n');
 		expect(other.$render().toString()).toBe('fn f() {} @@\n\n// other\nfn g() {}\n');

@@ -355,8 +355,8 @@ describe.each(['object', 'arena'] as const)('items of an edited list, in %s stor
 				return String(root).split('\n')[0]!;
 			};
 			expect(update((item) => void (item.function = engine.build.identifier('c')))).toBe('for ( /* 1 */; /* 2 */; /* 3 */ c(1), /* 4 */ b) { }');
-			expect(update((item) => item.$trivia.with({ leading: ['/* n */'] }))).toBe('for ( ; ; /* n */ c(1), /* 4 */ b) { }');
-			expect(update((item) => item.$trivia.with({ leading: [] }))).toBe('for ( ; ; c(1), /* 4 */ b) { }');
+			expect(update((item) => void (item.$trivia.leading = ['/* n */']))).toBe('for ( ; ; /* n */ c(1), /* 4 */ b) { }');
+			expect(update((item) => void (item.$trivia.leading = []))).toBe('for ( ; ; c(1), /* 4 */ b) { }');
 		});
 
 		it('end the line of a line comment no node holds before one that brings its own', async () => {

@@ -64,7 +64,7 @@ describe.each([
 	it('keeps a deeper-indented comment in the block, in the adopted style', () => {
 		const root = adopting.parse('if a:\n  b\n    # four\n  c\n', { adoptStyle: true });
 		reach(root).$update((draft) => {
-			draft.$trivia.with({ leading: ['# lead'] });
+			draft.$trivia.leading = ['# lead'];
 		});
 		rendersAs(root, 'if a:\n  # lead\n  b\n    # four\n  c\n');
 	});
@@ -72,7 +72,7 @@ describe.each([
 	it('is accepted on a statement in it, and renders in the whole tree', () => {
 		const root = engine.parse('if a:\n    b\n');
 		statementOf(reach(root), 0).$update((draft) => {
-			draft.$trivia.with({ leading: ['# lead'] });
+			draft.$trivia.leading = ['# lead'];
 		});
 		rendersAs(root, 'if a:\n    # lead\n    b\n');
 	});
@@ -82,7 +82,7 @@ describe('the sides of a parsed node come from its tree', () => {
 	it('keeps a comment between two untouched children of an edited parent', () => {
 		const root = engine.parse('def f():\n    a()\n    # mid\n    b()\n    c()\n');
 		statementOf(bodyAt(root, 0), 2).$update((draft) => {
-			draft.$trivia.with({ leading: ['# c'] });
+			draft.$trivia.leading = ['# c'];
 		});
 		rendersAs(root, 'def f():\n    a()\n    # mid\n    b()\n    # c\n    c()\n');
 	});
@@ -95,7 +95,7 @@ describe('the sides of a parsed node come from its tree', () => {
 		if (element === undefined || typeof element === 'number') throw new Error('expected a statement element');
 		expect(texts(element.$trivia.trailing())).toEqual(['# t']);
 		statement.$update((draft) => {
-			draft.$trivia.with({ leading: ['# l'] });
+			draft.$trivia.leading = ['# l'];
 		});
 		expect(texts(suiteOf(root)[0]!.$trivia.leading())).toEqual(['# l']);
 		rendersAs(root, 'def f():\n    # l\n    a() # t\n');
@@ -104,7 +104,7 @@ describe('the sides of a parsed node come from its tree', () => {
 	it('renders a write through a parsed holder in a draft that stores its range unread', () => {
 		const root = engine.parse('def g():\n    a()\n');
 		statementOf(bodyAt(root, 0), 0).$update((draft) => {
-			draft.$trivia.with({ leading: ['# w'] });
+			draft.$trivia.leading = ['# w'];
 		});
 		const g = root.statements()[0];
 		if (g === undefined || !engine.is.functionDefinition(g)) throw new Error('expected a function');
@@ -143,7 +143,7 @@ describe('a node renders the layout its entries hold', () => {
 		const last = root.statements()[1];
 		if (last === undefined) throw new Error('expected a statement');
 		last.$update((draft) => {
-			draft.$trivia.with({ leading: ['# d'] });
+			draft.$trivia.leading = ['# d'];
 		});
 		rendersAs(root, 'if a: b; c\n# d\nd\n');
 	});
@@ -177,7 +177,7 @@ describe('a snapshot of an edited tree', () => {
 	it('takes its sides from the table, with no stamps in its data, and spells an in-line gap with its seam default', () => {
 		const root = engine.parse('def f():\n    # keep\n    x = 1  # same\n');
 		statementOf(bodyAt(root, 0), 0).$update((draft) => {
-			draft.$trivia.with({ leading: ['# new'] });
+			draft.$trivia.leading = ['# new'];
 		});
 		const snapshot = snapshotOf(root);
 		const data = JSON.stringify(snapshot);
@@ -190,7 +190,7 @@ describe('the owner a side belongs to', () => {
 	it("leaves a comment on its line's statement when the next statement's leading is written", () => {
 		const root = engine.parse('def f():\n    s1()  # x\n    s2()\n');
 		statementOf(bodyAt(root, 0), 1).$update((draft) => {
-			draft.$trivia.with({ leading: ['# c'] });
+			draft.$trivia.leading = ['# c'];
 		});
 		rendersAs(root, 'def f():\n    s1()  # x\n    # c\n    s2()\n');
 	});
@@ -199,7 +199,8 @@ describe('the owner a side belongs to', () => {
 		const root = engine.parse('def f():\n    a()\n');
 		const statement = statementOf(bodyAt(root, 0), 0);
 		statement.$update((draft) => {
-			draft.$trivia.with({ leading: ['# l'], trailing: ['# t'] });
+			draft.$trivia.leading = ['# l'];
+			draft.$trivia.trailing = ['# t'];
 		});
 		rendersAs(root, 'def f():\n    # l\n    a() # t\n');
 	});
@@ -214,7 +215,7 @@ describe('the owner a side belongs to', () => {
 	it('renders a write through a query', () => {
 		const root = engine.parse('if a:\n    b\n');
 		viaQuery(root).$update((draft) => {
-			draft.$trivia.with({ leading: ['# q'] });
+			draft.$trivia.leading = ['# q'];
 		});
 		rendersAs(root, 'if a:\n    # q\n    b\n');
 	});

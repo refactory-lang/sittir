@@ -38,7 +38,7 @@ describe.each(['object', 'arena'] as const)("the blank space at a file's ends, i
 		['its first item changed in place', update((draft) => (draft.statements[0].name = 'z')), both],
 		['its last item changed in place', update((draft) => (draft.statements.at(-1).name = 'z')), both],
 		['its first item updated by itself', (root) => (root.statements()[0].$update((draft: any) => (draft.name = 'z')), root), both],
-		["its first item's comment replaced", (root, { build }) => (root.statements()[0].$update((draft: any) => draft.$trivia.with({ leading: [build.lineComment(' new')] })), root), both],
+		["its first item's comment replaced", (root, { build }) => (root.statements()[0].$update((draft: any) => void (draft.$trivia.leading = [build.lineComment(' new')])), root), both],
 		['its first item changed and set to the end', copy((draft) => { draft.statements[0].name = 'z'; draft.statements.push(draft.statements.shift()); }), neither],
 		['its first item changed and given where it stood', copy((draft) => { draft.statements[0].name = 'z'; draft.statements = [...draft.statements]; }), both],
 		['a changed copy put in the place of its first item, by a setter', set(([head, ...rest], engine) => [renamed(head, engine), ...rest]), last],

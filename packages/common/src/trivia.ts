@@ -1,6 +1,8 @@
 
 export const TRIVIA_SIDES = ['leading', 'trailing', 'inner'] as const;
 
+export const isTriviaSide = (name: string): name is (typeof TRIVIA_SIDES)[number] => (TRIVIA_SIDES as readonly string[]).includes(name);
+
 /** The trivia a node owns, by position: before it, after it, and, with no child, inside it. */
 export interface TriviaSides<Entry> {
 	readonly leading?: readonly Entry[];
