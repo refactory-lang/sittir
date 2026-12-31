@@ -1600,14 +1600,25 @@ impl Bytes {
 /// What reading its side record refuses, and `ArenaError::Malformed` for a
 /// record a builder made of values alone, which has none.
 pub fn record_bytes(arena: &dyn ArenaRead, at: Address) -> Result<Bytes, ArenaError> {
+    bytes_and_kept(arena, at).map(|(bytes, _)| bytes)
+}
+
+/// `record_bytes`, with whether they are the text the record keeps
+/// (`kept_text`), from one read of its side record.
+///
+/// # Errors
+///
+/// As `record_bytes`.
+pub(super) fn bytes_and_kept(arena: &dyn ArenaRead, at: Address) -> Result<(Bytes, bool), ArenaError> {
     let side = super::side_of(arena, at)?;
     let (text, flags) = SideFacts::marked_text_at(arena, side)?.ok_or(malformed("a record with no bytes", at.0))?;
     let entry = text.entry();
     let span = super::text_span(text).ok_or(malformed("parsed record span", at.0))?;
+    let kept = flags & mask::KEEPS_TEXT != 0;
     if flags & (mask::TABLE | mask::FLANKS) != mask::TABLE | mask::FLANKS {
-        return Ok(Bytes { entry, span });
+        return Ok((Bytes { entry, span }, kept));
     }
-    Ok(Bytes { entry, span: SideFacts::flanks_at(arena, side)?.within(super::source::text(arena, entry)?, span) })
+    Ok((Bytes { entry, span: SideFacts::flanks_at(arena, side)?.within(super::source::text(arena, entry)?, span) }, kept))
 }
 
 /// The text the record at `at` of a kind that keeps one

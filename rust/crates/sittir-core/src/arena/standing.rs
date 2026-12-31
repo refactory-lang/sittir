@@ -7,7 +7,7 @@
 
 use super::cell::ListCell;
 use super::run_nodes::{from_edge, next_from};
-use super::side::{kept_text, leaf_bytes, record_bytes, Bytes, RowFields, SideFacts};
+use super::side::{bytes_and_kept, leaf_bytes, record_bytes, Bytes, RowFields, SideFacts};
 use super::site::CellSite;
 use super::{Address, ArenaError, ArenaRead, Cell, CellWord, ReadShape};
 use crate::layout::stretches;
@@ -52,9 +52,10 @@ pub struct Standing {
 /// What reading the record refuses, and `ArenaError::Malformed` for one a
 /// side of which holds an entry its text does not spell beside its value.
 pub fn standing(arena: &dyn ArenaRead, shape: ReadShape, at: Address, values: bool) -> Result<Standing, ArenaError> {
-    let own = record_bytes(arena, at)?;
+    let (own, keeps_text) = bytes_and_kept(arena, at)?;
     let text = Text { arena, shape, entry: own.entry, bytes: arena.entry_text(own.entry)? };
-    let written = Span { start: text.edge(at, own.span, Side::Before)?, end: text.edge(at, own.span, Side::After)? };
+    let held = Held { at, keeps_text };
+    let written = Span { start: text.edge(held, own.span, Side::Before)?, end: text.edge(held, own.span, Side::After)? };
     let (_, _, rows) = RowFields::of_record(arena, at)?;
     let rows = rows.unwrap_or_default();
     let mut parts = if values || !rows.sites.is_empty() { text.body(at, own.span)? } else { Vec::new() };
@@ -69,9 +70,16 @@ pub fn standing(arena: &dyn ArenaRead, shape: ReadShape, at: Address, values: bo
 /// a text of its `Own`; or, for a unit or a keyword, no more than its kind.
 #[derive(Clone, Copy)]
 enum Says {
-    Of(Span, Option<Address>),
+    Of(Span, Option<Held>),
     Own(Bytes),
     Kind,
+}
+
+/// A record, and whether it keeps a text (`side::kept_text`).
+#[derive(Clone, Copy)]
+struct Held {
+    at: Address,
+    keeps_text: bool,
 }
 
 /// A value of a record in the order its render body writes them, with the
@@ -181,7 +189,7 @@ impl Text<'_> {
     /// the cell that names the record's own node, whose sides are the
     /// record's; none for an absent slot.
     fn value(&self, rows: &RowFields, own: Option<CellSite>, site: CellSite, held: Option<Cell>) -> Result<Option<Value>, ArenaError> {
-        let says = |bytes: Bytes, record: Option<Address>| if bytes.entry == self.entry { Says::Of(bytes.span, record) } else { Says::Own(bytes) };
+        let says = |bytes: Bytes, record: Option<Held>| if bytes.entry == self.entry { Says::Of(bytes.span, record) } else { Says::Own(bytes) };
         let on = |side| rows.at_site(site.word, site.item, side);
         let (leading, trailing) = (on(crate::trivia_table::TriviaSide::Leading), on(crate::trivia_table::TriviaSide::Trailing));
         Ok(Some(match held {
@@ -192,7 +200,8 @@ impl Text<'_> {
             Some(Cell::Child { at, .. }) => {
                 let (_, _, rows) = RowFields::of_record(self.arena, at)?;
                 let (leading, trailing) = rows.map_or((None, None), |rows| (rows.leading, rows.trailing));
-                Value { site, says: says(record_bytes(self.arena, at)?, Some(at)), leading, trailing }
+                let (bytes, keeps_text) = bytes_and_kept(self.arena, at)?;
+                Value { site, says: says(bytes, Some(Held { at, keeps_text })), leading, trailing }
             }
             Some(Cell::Absent | Cell::NamedLeaf { .. }) => return Ok(None),
         }))
@@ -209,15 +218,13 @@ impl Text<'_> {
         from_edge(self.arena, at, shape, side, |site, held| self.value(&rows, own, site, held.map(|(_, cell)| cell))?.map_or(Ok(None), &mut visit))
     }
 
-    /// Where the bytes that the template of the record at `at`, over `span`,
+    /// Where the bytes that the template of the record `held`, over `span`,
     /// writes end on `side`: past the entries the items at that edge hold. A
     /// record that keeps a text is written as that text alone, which its
     /// items need not lie in.
-    fn edge(&self, at: Address, span: Span, side: Side) -> Result<u32, ArenaError> {
+    fn edge(&self, held: Held, span: Span, side: Side) -> Result<u32, ArenaError> {
         let edge = edge_of(span, side);
-        if kept_text(self.arena, at)?.is_some() {
-            return Ok(edge);
-        }
+        let Held { at, keeps_text: false } = held else { return Ok(edge) };
         let found = self.values(at, side, |value| {
             Ok(match value.says {
                 Says::Of(of, _) if of.start == of.end => None,
@@ -241,8 +248,8 @@ impl Text<'_> {
     /// Where all that `value` holds ends on `side`: past what its record
     /// `record`, over `of`, writes there and past the entries of its own
     /// side.
-    fn outer(&self, value: &Value, of: Span, record: Option<Address>, side: Side) -> Result<u32, ArenaError> {
-        let inner = record.map_or(Ok(edge_of(of, side)), |at| self.edge(at, of, side))?;
+    fn outer(&self, value: &Value, of: Span, record: Option<Held>, side: Side) -> Result<u32, ArenaError> {
+        let inner = record.map_or(Ok(edge_of(of, side)), |held| self.edge(held, of, side))?;
         Ok(far_of(&self.beside(value.row(side), inner, side)?, inner, side))
     }
 

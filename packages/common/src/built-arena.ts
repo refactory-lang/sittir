@@ -1218,10 +1218,8 @@ export class Arena {
 	copyingAhead<T>(items: readonly unknown[], place: (items: readonly unknown[]) => T): T {
 		const copies = this.#copiesOf(items);
 		if (copies === undefined) return place(items);
-		const { read, copied } = copies;
-		if (this.#moving.size > 0) this.#finishMovesOf(copied);
-		const { record } = this.format.held;
-		const asked = copied.flatMap(({ $at: at }) => [builtCell(at), record]);
+		const { read, asked, moving } = copies;
+		if (moving !== undefined) this.#finishMovesOf(moving);
 		const outer = this.#ahead;
 		const ahead = (this.#ahead = { asked, made: this.#ownCells(asked).slice(COPIED_AT), next: 0, releases: this.#releaseCount });
 		try {
@@ -1232,19 +1230,23 @@ export class Arena {
 		}
 	}
 
-	/** `items`, each read once by its place, and the records among them that `place` copies, in order; `undefined` for a list too short to gain from it, one whose ends are no such record, and one with a value whose reading can run a caller's code. */
-	#copiesOf(items: readonly unknown[]): { readonly read: readonly unknown[]; readonly copied: readonly RecordHandle[] } | undefined {
+	/** `items`, each read once by its place, and the cell and the form of each record among them that `place` copies, in order, with the records themselves while a tree waits for moves; `undefined` for a list too short to gain from it, one whose ends are no such record, and one with a value whose reading can run a caller's code. */
+	#copiesOf(items: readonly unknown[]): { readonly read: readonly unknown[]; readonly asked: readonly number[]; readonly moving: readonly RecordHandle[] | undefined } | undefined {
 		const { length } = items;
 		if (length < COPIES_AHEAD || !(this.#isCopied(items[0]) || this.#isCopied(items[length - 1]))) return undefined;
 		const read: unknown[] = [];
 		for (let n = 0; n < length; n++) read.push(items[n]);
-		const copied: RecordHandle[] = [];
+		const { record } = this.format.held;
+		const asked: number[] = [];
+		const moving: RecordHandle[] | undefined = this.#moving.size > 0 ? [] : undefined;
 		for (let n = 0; n < length; n++) {
 			const item = read[n];
 			if (typeof item === 'object' && item !== null && arenaRefOf(item)?.arena !== this) return undefined;
-			if (this.#isCopied(item)) copied.push(item as RecordHandle);
+			if (!this.#isCopied(item)) continue;
+			asked.push(builtCell((item as RecordHandle).$at), record);
+			moving?.push(item as RecordHandle);
 		}
-		return { read, copied };
+		return { read, asked, moving };
 	}
 
 	#isCopied(item: unknown): boolean {
