@@ -1,0 +1,13 @@
+{
+  "name": "sittir-wasm-witness",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@emnapi/core": "2.0.0-rc.1",
+    "@emnapi/runtime": "2.0.0-rc.1",
+    "@napi-rs/wasm-runtime": "1.3.1",
+    "@tybys/wasm-util": "0.11.3",
+    "emnapi": "2.0.0-rc.1",
+    "esbuild": "0.28.2"
+  }
+}
