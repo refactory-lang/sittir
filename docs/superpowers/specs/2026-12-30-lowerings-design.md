@@ -121,8 +121,37 @@ What comes out for each language:
 | `comment.html` | `<!--` | `//` | `#` | `//` | `//` | `//` |
 
 - **The text is kept as it is,** a doc comment's markup too.
-- **A line whose text starts with `/`** gets a space after `//`, or it would read as a doc comment in Rust and C#.
 - **What is lost with `inner`:** Rust's `//! n` documents what it stands in. As `/// n` or `/** n */` it documents what comes after it, so at the top of a file it speaks of the first declaration.
+
+### The text of a comment
+
+*Proposed, not decided by the user.* The table can't be built as approved without the first of these.
+
+**A comment's text never holds the mark its path stands for.** Today it does in three languages, so the same text doesn't fit another language's builder:
+
+| source | `$value` today | proposed |
+| --- | --- | --- |
+| Rust `/** n */` | ` n ` | ` n ` |
+| TypeScript, Java, C# `/** n */` | `* n ` | ` n ` |
+| C# `/// n` | `/ n` | ` n` |
+
+**A text that would read as another path gets a space in front.** This happens without any lowering, since source and target both have the path. The builder of the plain comment takes the text today and prints a doc comment:
+
+| source | target | printed today | proposed |
+| --- | --- | --- | --- |
+| TypeScript `/*! jquery */` | Rust | `/*! jquery */`, which documents the file | `/* ! jquery */` |
+| Python `#!x` | Rust | `//!x`, the same | `// !x` |
+| Go `///x`, a plain comment there | Rust, C# | `///x`, a doc comment | `// /x` |
+
+The target's own bindings say what a text reads as, so there is no list of characters.
+
+**Several `///` in a row become one block.** TypeScript and Java count only the last `/** */` before a declaration, so one block for each line would lose all the others:
+
+| source | one block for each | proposed |
+| --- | --- | --- |
+| `/// a⏎/// b` | `/** a */⏎/** b */`, of which only `b` counts | `/**⏎ * a⏎ * b⏎ */` |
+
+**Not settled:** the other direction. `/**⏎ * a⏎ * b⏎ */` as line comments, one for each line of text, gives `# * a` in Python. Whether the column of `*` is dropped is open.
 
 ## 8. Lowerings for code
 
@@ -166,6 +195,7 @@ What comes out for each language:
 ## 11. What must hold
 
 - Every cell of the table in [section 7](#7-the-lowerings-for-comments) is a test, built in the target and read back by its own parser.
+- So is every text named there and in [section 5](#5-when-the-target-has-the-form-but-refuses-the-text), and each reads back under the path it was built with.
 - Every lowering has a source that needs it, the result in each target it fits, and one refusal.
 - For lowerings of code, the source and the result are run and compared, the early stops and the number of calls included.
 - A target that has every feature of the source gets exactly the structure it was given.
