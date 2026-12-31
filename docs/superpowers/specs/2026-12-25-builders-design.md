@@ -7,7 +7,7 @@ What a builder takes, what a node gives back, and what neither lets you write.
 | section | state |
 | --- | --- |
 | [1. A builder never writes wrong code](#1-a-builder-never-writes-wrong-code) | the principle. Keys, slots and texts are checked today |
-| [2. What a builder is given](#2-what-a-builder-is-given) | built, except most of [what a kind may write around a node](#what-a-kind-may-write-around-it), and the slots of a draft, which still take what a setter takes ([issue 1726](https://github.com/refactory-lang/sittir/issues/1726)) |
+| [2. What a builder is given](#2-what-a-builder-is-given) | built, except most of [what a kind may write around a node](#what-a-kind-may-write-around-it), [what the vocabulary gives a builder](#what-the-vocabulary-gives-a-builder), and the slots of a draft, which still take what a setter takes ([issue 1726](https://github.com/refactory-lang/sittir/issues/1726)) |
 | [3. Groups sit on their parent](#3-groups-sit-on-their-parent) | built |
 | [4. Optional branches and arms](#4-optional-branches-and-arms) | built, except [a node's type knows its arm](#a-nodes-type-knows-its-arm) ([plan](../plans/2026-12-02-arm-shapes.md)) |
 | [5. A parent that is only a choice](#5-a-parent-that-is-only-a-choice) | built |
@@ -94,6 +94,81 @@ A builder that needs one slot takes that slot's value itself, beside its config.
 - **A member's text that gets past the types** goes through rule 1 like any other: it becomes the leaf it matches, which prints the same text. If no leaf of the slot matches, it is refused in every mode, and the error names the slot and the member's kind id. Under `verifyStructure: 'runtime'` it is always refused.
 - **A number that isn't a kind id the slot holds is a number.** Where the slot takes one it builds the literal, so typescript's `arguments(75)` is `(75)`, although 75 is also the id of `super`. Only the types can refuse a kind id there. A member of the caller's own enum is a number.
 - **Where the slot takes no number,** a loose builder refuses it at the call and names the slot. A strict one builds the node, which fails when it is printed, or at the call under `'runtime'`.
+
+### What the vocabulary gives a builder
+
+*Approved as the direction (the user, 2026-12-31: "we need to formalize the concept of vocabulary-driven projection down to the low-level api (i.e. whatever is mapped to qualified identifier gains this builder, much like Boolean literals, number literals get special behavior)"). The parts that change what a builder takes are marked "Proposed".*
+
+A grammar's bindings say which kind is which path of the vocabulary. The path says what the kind means, so it also says which JavaScript value stands for the kind. The kind's default builder takes that value. A slot that holds the kind takes a boolean or a number as well; for a name see [below](#a-qualified-name-as-one-text).
+
+| path | what the vocabulary declares there | the builder takes |
+| --- | --- | --- |
+| `literal.boolean` and what lies beneath it | `$value: boolean` | `true`, `false` |
+| `literal.number` and what lies beneath it, except `literal.number.negative` | `$value: number \| bigint`, narrowed to `number` for a float and to `bigint` for a big integer | a number, a bigint |
+| `identifier.qualified` under each of its names (`dotted`, `nested`, `scoped`) | a `name` and a `qualifier` | the [whole name as one text](#a-qualified-name-as-one-text) |
+
+`literal.number.negative` declares no `$value`: its number is a node of its own.
+
+**Two facts, each with one source:**
+
+| fact | source |
+| --- | --- |
+| *which* kinds take the value | the path that the kind's binding claims |
+| *how* the value is written | the grammar: a number's base, prefix and parts from its pattern, a boolean's word from its token, a name's mark (`.` or `::`) and its two slots from its rule |
+
+Neither can stand in for the other. A path can't say that go writes `0x` before a hex number. And a pattern can't say that its digits are a number.
+
+**What is so today.** Both facts are read from the grammar, so the first is guessed:
+
+- **Numbers:** a kind takes a number if its pattern looks like one (`numberShape`, `numericLeafKinds`).
+- **Booleans:** the two kinds whose texts are `true` and `false` in any case (`booleanLeafKinds`).
+- **Qualified names:** nothing.
+
+**What changes when the path decides:**
+
+| | today | then |
+| --- | --- | --- |
+| the numbers and booleans of rust, typescript, python, go, java and c# | taken | the same kinds, the same output |
+| an escape or a character by its octal digits (`\12`) in typescript, python, go and java | takes a number, because its digits look like one | takes text: its path is `literal.string.escape` or `literal.character`. *Proposed* |
+| regex's `decimalDigits` | takes a number | takes text, until regex has bindings. *Proposed* |
+
+**Which kind a bare number at a slot becomes** goes on as now. Of the slot's kinds that take a number, it is the first whose pattern accepts the number as JavaScript prints it, the grammar's default first. So `1` is the decimal integer, never a hex one, and c#'s `1.5f` stays a kind the caller names.
+
+**Where it is stamped.** The generator reads the bindings before it writes the direct API, and puts on each kind of the model the path it claims, under the vocabulary's own name for it (`identifier.scoped` is stamped as `identifier.qualified`), with the slots that hold the path's members. Today the bindings are read only afterwards, for the portable API. The emitters of the direct API read the stamp. They never open the bindings and never compare a kind's name or its text.
+
+- **A claim that holds for one text of a kind** is stamped with that text: rust's `boolean_literal` is `literal.boolean.true` where it reads `true`.
+- **A kind that claims such a path but whose grammar doesn't say how to write the value** stops the generation and is named.
+- **A grammar without bindings** has no such path, so its builders take text and nodes only.
+
+#### A qualified name as one text
+
+`t.qualifiedIdentifier('A.B.C')` builds what the nested config builds, `{ qualifier: { … }, name: 'C' }` with `A.B` on the left (the user, 2026-12-31: "the name's builder takes it"). *Not built. Today every one of these builders throws at a text with a mark, and the types of python's `dottedName` and rust's `qualifiedIdentifier` let it through.*
+
+| builder | mark | parts |
+| --- | --- | --- |
+| typescript `qualifiedIdentifier`, java `scopedIdentifier` and `scopedTypeIdentifier`, c# `qualifiedName` | `.` | two or more |
+| typescript's qualified name after `typeof` | `.` | two or more |
+| python `dottedName` | `.` | one or more |
+| rust `qualifiedIdentifier` | `::` | two or more, or a mark in front |
+| go `qualifiedType` | `.` | two |
+| c# `aliasQualifiedName` | `::` | two |
+
+- **The text is split at the builder's last mark.** What follows goes to the slot of `name`, what comes before to the slot of `qualifier`. There, a text without a mark goes in as it does today, and one with a mark goes to the kind of that slot that this section gives a text. So c#'s `global::B.C` is `global::B` with the name `C`.
+- **Each part is what its slot makes of a text.** Rust's `crate`, `self` and `super` need no rule: the left slot already takes them as kinds, so `crate::a` and `super::super::a` hold what the parser reads.
+- **A mark in front** means that nothing stands on the left, where the grammar allows that: rust's `::a::b` is `::a` with the name `b`, as parsed.
+- **Every part is a plain name.** `A<B>.C`, a part with a space and an empty part are refused, and the error names the part. A part with type arguments is built from nodes.
+- **A text without a mark** is refused where the grammar needs one. That changes one builder: rust's `qualifiedIdentifier('a')` writes `::a` today, which nobody reads from the call. It would refuse `'a'` and take `'::a'`. *Proposed.*
+- **A third part where two fit** is refused at run time, and by the types in a text written at the call: go's `qualifiedType('a.b.C')`.
+- **A kind that no such text can spell** gets nothing: python's `memberType`, whose left end has type arguments.
+- **Default builders only.** The strict ones take nodes and the portable ones structures, as before.
+
+**At a slot** nothing is chosen by a text's shape, as before:
+
+| the slot | takes `'A.B'` |
+| --- | --- |
+| sends every text to that builder already: python's `import` | yes: `importStatement('os.path')` |
+| holds a plain name as well: the name of typescript's generic type | no. The caller names the kind: `genericType({ name: t.qualifiedIdentifier('A.B'), … })` |
+| holds many kinds: python's case pattern | no, and a plain `'a'` is refused there too, as today |
 
 ### Which kind a node goes into
 
