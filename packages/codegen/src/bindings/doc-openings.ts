@@ -28,7 +28,7 @@ export function docOpeningsOf(claims: readonly ClaimFact[], nodeMap: NodeMap, of
 	return [...distinct.values()].sort((a, b) => (a.opens < b.opens ? -1 : a.opens > b.opens ? 1 : 0));
 }
 
-function openingOfPattern(pattern: string): DocOpening | undefined {
+export function openingOfPattern(pattern: string): DocOpening | undefined {
 	if (!pattern.startsWith('^')) return undefined;
 	const prefix = PLAIN.exec(pattern.slice(1))![0];
 	const rest = pattern.slice(1 + prefix.length);

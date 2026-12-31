@@ -164,30 +164,11 @@ export function inEngine<T>(handle: EngineHandle, fn: () => T): T {
 	}
 }
 
-type PendingLeaf = readonly [leaf: object, sides: TriviaSides<unknown>];
-
-let frame: PendingLeaf[] | undefined;
+export type PendingLeaf = readonly [leaf: object, sides: TriviaSides<unknown>];
 
 export function commentOncePlaced(leaf: object, sides: TriviaSides<unknown>): void {
-	(frame ??= []).push([leaf, sides]);
-}
-
-export function inBuildFrame<T>(build: () => T, stillBuilding: () => boolean, place: (pending: readonly PendingLeaf[]) => void): T {
-	const outer = frame;
-	frame = undefined;
-	let built: T;
-	let made: PendingLeaf[] | undefined;
-	try {
-		built = build();
-		made = frame as PendingLeaf[] | undefined;
-	} finally {
-		frame = outer;
-	}
-	if (made !== undefined) {
-		if (stillBuilding()) (frame ??= []).push(...made);
-		else place(made);
-	}
-	return built;
+	const storage = (active!.arena ?? active!.objects)!;
+	(storage.commented ??= []).push([leaf, sides]);
 }
 
 export function currentHandle(): EngineHandle | undefined {

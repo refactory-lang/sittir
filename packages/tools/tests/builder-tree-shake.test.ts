@@ -69,7 +69,7 @@ describe('a bundle of one loose builder', () => {
 });
 
 describe('a bundle of an engine without the runtime check', () => {
-	it.each(Object.keys(BUILDERS))('%s: loads no argument count at its start', async (grammar) => {
+	it.each(Object.keys(BUILDERS))('%s: loads no argument count and, of the portable API, only the kind guards at its start', async (grammar) => {
 		const source = join(REPO_ROOT, 'packages', grammar, 'src/index.ts');
 		const { metafile } = await build({
 			stdin: { contents: `import { createEngine } from '@sittir/common';\nimport language from ${JSON.stringify(source)};\nexport const engine = createEngine(language);`, resolveDir: join(REPO_ROOT, 'packages', grammar), loader: 'ts' },
@@ -91,5 +91,7 @@ describe('a bundle of an engine without the runtime check', () => {
 		expect(atStart.size).toBeGreaterThan(0);
 		expect(counts(Object.keys(outputs))).toHaveLength(1);
 		expect(counts(atStart)).toEqual([]);
+		const portable = [...atStart].flatMap((name) => Object.keys(outputs[name]!.inputs)).filter((input) => /(^|\/)common\/(src|dist)\/portable\//.test(input));
+		expect(portable.filter((input) => !/\/(guards|slot-values)\.(ts|js)$/.test(input))).toEqual([]);
 	});
 });

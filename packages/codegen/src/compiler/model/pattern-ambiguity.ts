@@ -1,5 +1,5 @@
 import { closingParen, pieceAt } from '../../util/pattern-pieces.ts';
-import { parsePattern, UnsupportedPattern, type PatternNode } from './pattern-automaton.ts';
+import { parsePattern, type PatternNode } from './pattern-automaton.ts';
 import type { CharSet } from '@sittir/model/pattern-automaton';
 
 interface Move {
@@ -36,8 +36,6 @@ function machineOf(root: PatternNode): { readonly machine: Machine; readonly sta
 	};
 	const build = (node: PatternNode, from: number): number => {
 		switch (node.type) {
-			case 'end':
-				throw new UnsupportedPattern('anchor');
 			case 'set': {
 				const to = state();
 				machine.edges[from]!.push({ set: node.set, to });
@@ -282,7 +280,7 @@ export function backtracksExponentially(pattern: string): boolean | undefined {
 	try {
 		built = machineOf(root);
 	} catch (error) {
-		if (error instanceof BudgetExceeded || error instanceof UnsupportedPattern) return undefined;
+		if (error instanceof BudgetExceeded) return undefined;
 		throw error;
 	}
 	const { machine, start, end } = built;

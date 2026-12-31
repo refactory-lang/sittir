@@ -88,7 +88,7 @@ const VALUE_HELPERS = ['admittedStructure', 'admittedWord', 'atLeast', 'blockLin
 
 export function emitPortableModule(builders: B, input: PortableEmitInput<PortableBuildTable>, pin: string, kinds: PinnedKinds): { readonly program: Built<B['program']>; readonly diagnostics: readonly PortableEmitDiagnostic[] } {
 	const t = pinnedGapsOf(builders, pin);
-	const { lambda: untyped, id, dot, call, builderRef, str, num, obj, binary, and, paren, typeIs, ternary, ret, block, when, constant, key, typeRef, builtType, union, arrow, listOf, flagged, shaped, raise, kindOf, objectOf } = codeKit(t, kinds);
+	const { lambda: untyped, id, dot, call, builderRef, str, num, obj, binary, and, paren, typeIs, ternary, ret, block, when, constant, key, typeRef, builtType, union, arrow, kindSwitch, listOf, flagged, shaped, raise, kindOf, objectOf } = codeKit(t, kinds);
 	const stringType = kinds.StringKeyword;
 	const numberType = kinds.NumberKeyword;
 	const booleanType = kinds.BooleanKeyword;
@@ -1338,7 +1338,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		statements.push(when(call(id(uses('isNode')), value), block(...placedByKind(owner, slot, skip, value))), when(isNoStructure(value), refused()));
 		const reseats = carriesComments && !owner.startsWith('comment.') && at.structures.length + at.takerPaths.length > 0 && slot.seats.some((seat) => seat.within?.[skip]?.terminated === true);
 		if (reseats) {
-			statements.push(when(call(id(uses('standsBeside')), value), ret(call(id(uses('commentedAround')), value, id(again), id(uses('commentNodes')), id('structureKinds')))));
+			statements.push(when(call(id(uses('standsBeside')), value), ret(call(id(uses('commentedAround')), value, id(again), id(uses('commentNodes')), id('isStructure')))));
 		}
 		statements.push(
 			...structureCases(
@@ -2236,7 +2236,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const body = `${name}$body`;
 		armFunctions.set(name, [
 			constant(body, arrow(parameter, type, block(...statements), returns)),
-			constant(name, arrow('input', type, block(ret(call(id('commentedBuild'), call(id(body), id('input')), id('input'), id('commentNodes'), id('structureKinds'), ...(arm.builder === undefined ? [str(path)] : [])))), returns))
+			constant(name, arrow('input', type, block(ret(call(id('commentedBuild'), call(id(body), id('input')), id('input'), id('commentNodes'), id('isStructure'), ...(arm.builder === undefined ? [str(path)] : [])))), returns))
 		]);
 	};
 
@@ -2488,10 +2488,11 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			});
 			const choice = t.switchStatement({ value: paren(dot(comment, '$path')), body: t.switchBody(...cases, t.switchDefault({ statements: [unbuilt('$trivia', comment)] })) });
 			const built = [...new Set([...armsByKind].flatMap(([kind, arms]) => arms.flatMap(([path, arm]) => (path.startsWith('comment') ? [] : [kind, ...(arm.mounted === undefined ? [] : [arm.mounted.holder])]))))];
-			commentNodes.push(constant('structureKinds', t.array(...built.sort((a, b) => a - b).map((kind) => num(kind)))));
+			commentNodes.push(constant('isStructure', arrow('kind', numberType, block(kindSwitch(id('kind'), built.sort((a, b) => a - b))))));
 			const nodesOf = arrow('comment', kinds.AnyKeyword as never, block(when(binary(dot(comment, '$path'), '===', id('undefined')), ret(t.array(comment))), choice));
+			const joinsOf = (forms: readonly string[]) => arrow('path', stringType, block(ret(forms.map((form) => binary(id('path'), '===', str(form)) as Expression).reduce((either, test) => binary(either, '||', test) as Expression))));
 			const blockOf = () => arrow('value', stringType, block(ret(builtAt('comment.block.doc', call(id(uses('docBlock')), id('value'))))));
-			commentNodes.push(constant('commentNodes', joined.length === 0 ? nodesOf : call(id(uses('joiningRuns')), t.array(...joined.map((form) => str(form))), blockOf(), nodesOf)));
+			commentNodes.push(constant('commentNodes', joined.length === 0 ? nodesOf : call(id(uses('joiningRuns')), joinsOf(joined), blockOf(), nodesOf)));
 		});
 	for (const [key, slots] of settled) deps.set(`${key}$Slots`, new Set([...slots].flatMap((slot) => [...(slotItems.get(key)?.get(slot) ?? []), ...[unheld.get(key)?.get(slot) ?? []].flat().map((group) => `${group}$Slots`)])));
 	const live = new Set(pathFunctions.length === 0 ? roots : [...roots, 'counted']);

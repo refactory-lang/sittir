@@ -129,9 +129,11 @@ type Sides = Partial<Record<TriviaSideName, readonly unknown[]>>;
 type Built = { readonly $type: number };
 type CommentNodes = ((comment: unknown) => readonly unknown[]) & { readonly joins?: (path: string, value: string) => boolean };
 
+type StructureKinds = (kind: number) => boolean;
+
 const childrenOf = (node: Built): readonly Built[] => rowsOf(node).flatMap((row) => itemsAt(node, row).filter(hasKind));
 
-const innerHolder = (node: Built, takes: (kind: number) => boolean, structures: readonly number[]): Built | undefined => {
+const innerHolder = (node: Built, takes: (kind: number) => boolean, isStructure: StructureKinds): Built | undefined => {
 	if (takes(node.$type)) return node;
 	let level: readonly Built[] = [node];
 	while (level.length > 0) {
@@ -141,7 +143,7 @@ const innerHolder = (node: Built, takes: (kind: number) => boolean, structures: 
 			const children = childrenOf(each);
 			if (takes(each.$type)) {
 				if (children.length === 0 && sidesOf(each)?.inner === undefined) holder = each;
-			} else if (each === node || !structures.includes(each.$type)) below.push(...children);
+			} else if (each === node || !isStructure(each.$type)) below.push(...children);
 		}
 		if (holder !== undefined) return holder;
 		level = below;
@@ -226,10 +228,10 @@ const sidesGiven = (trivia: unknown): Sides => {
 	return trivia as Sides;
 };
 
-export const joiningRuns = (joined: readonly string[], block: (value: string) => unknown, nodes: (comment: any) => readonly unknown[]): CommentNodes =>
+export const joiningRuns = (joinsAt: (path: string) => boolean, block: (value: string) => unknown, nodes: (comment: any) => readonly unknown[]): CommentNodes =>
 	Object.assign(nodes, {
 		joins: (path: string, value: string): boolean => {
-			if (!joined.includes(path)) return false;
+			if (!joinsAt(path)) return false;
 			try {
 				block(value);
 				return true;
@@ -257,7 +259,7 @@ const runsOf = (entries: readonly unknown[], joins: CommentNodes['joins']): read
 	return runs;
 };
 
-export const commentedBuild = <N>(node: N, input: unknown, comment: CommentNodes, structures: readonly number[], path?: string): N => {
+export const commentedBuild = <N>(node: N, input: unknown, comment: CommentNodes, isStructure: StructureKinds, path?: string): N => {
 	const given = typeof input === 'object' && input !== null ? (input as { readonly $trivia?: unknown }).$trivia : undefined;
 	if (given === undefined) return node;
 	const trivia = sidesGiven(given);
@@ -277,7 +279,7 @@ export const commentedBuild = <N>(node: N, input: unknown, comment: CommentNodes
 	const handle = handleOf(built)!;
 	const { innerKinds, kindName } = handle.current.trivia;
 	const inner = nodesOf('inner');
-	const holder = inner.length === 0 ? undefined : innerHolder(built, (kind) => innerKinds.has(kindName(kind)!), structures);
+	const holder = inner.length === 0 ? undefined : innerHolder(built, (kind) => innerKinds.has(kindName(kind)!), isStructure);
 	const leading = [...nodesOf('leading'), ...(holder === undefined ? inner : [])];
 	const trailing = nodesOf('trailing');
 	if (holder !== undefined) setSides(holder, handle, { inner });
@@ -292,11 +294,11 @@ export const standsBeside = (structure: unknown): boolean => {
 	return sides?.leading !== undefined || sides?.trailing !== undefined;
 };
 
-export const commentedAround = (value: unknown, seat: SeatAgain, comment: CommentNodes, structures: readonly number[]): never => {
+export const commentedAround = (value: unknown, seat: SeatAgain, comment: CommentNodes, isStructure: StructureKinds): never => {
 	const structure = value as { readonly $trivia: Sides };
 	const { leading, trailing, ...rest } = structure.$trivia;
 	const built = seat({ ...structure, $trivia: Object.keys(rest).length === 0 ? undefined : rest } as never);
-	return commentedBuild(built, { $trivia: { leading, trailing } }, comment, structures, (value as { readonly $path?: string }).$path) as never;
+	return commentedBuild(built, { $trivia: { leading, trailing } }, comment, isStructure, (value as { readonly $path?: string }).$path) as never;
 };
 
 export function refuseOtherValue(path: string, structure: string | { readonly $value?: unknown }, own: boolean | number | string): void {

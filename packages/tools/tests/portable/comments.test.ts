@@ -362,6 +362,12 @@ describe.each(['arena', 'object'] as const)('comments stay with the value they b
 		expect(rebuilt(rust, source)).toBe(source);
 	});
 
+	it('places no comment of a build that failed in the build after it', () => {
+		const commented = { $path: 'identifier', $value: 'x', $trivia: { leading: [{ $path: 'comment.block', $value: ' lost ' }] } };
+		expect(() => typescript.build.file({ $path: 'file', statements: [{ $path: 'expression.call', callee: 'f', arguments: [commented, { $path: 'statement.none' }] }] })).toThrow();
+		expect(String(typescript.render(typescript.build.file({ $path: 'file', statements: ['g'] })))).toBe('g;\n');
+	});
+
 	it.each([
 		[{ $path: 'comment.block', $value: null }, 'comment.block.$value takes text, not null'],
 		[{ $path: 'comment.line', $value: 7 }, 'comment.line.$value takes text, not 7'],

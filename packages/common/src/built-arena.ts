@@ -10,7 +10,7 @@ import type {
 	WireNode
 } from '@sittir/types';
 import { closes, runWithin, type OpenScope } from './commit-scope.ts';
-import { bindTree, engineOf, isLive, sameLanguage, type TreeEngineHandle } from './engine-scope.ts';
+import { bindTree, engineOf, isLive, sameLanguage, type PendingLeaf, type TreeEngineHandle } from './engine-scope.ts';
 import { asReadOutput, cellNameOf, coordinateIndex, coordinateOf, holdParsedTree, type KindView, keyName, namesIn, refuseReleasedCoordinate, isUnitItem, itemRuns, toDetachedNodeData, unitPlaces, type HeldItems, type ItemNames, type KnownOrigins } from './node-data.ts';
 import { isCoordinate } from './read.ts';
 import { mintTreeToken, registerTree, treeOf, treeTokenOf, type TreeToken } from './tree-token.ts';
@@ -833,6 +833,8 @@ export class Arena {
 		this.#mintedWords[this.#mintedCount++] = words;
 	}
 
+	commented: PendingLeaf[] | undefined;
+
 	call<T>(build: () => T): T {
 		return this.#run(build, true);
 	}
@@ -850,6 +852,7 @@ export class Arena {
 		const left = this.#left.length;
 		const survivors = this.#survivors.length;
 		const notedLeaves = this.#notedLeafCount;
+		const commented = this.commented?.length ?? 0;
 		if (this.#scopes === 0) this.#scopeStart = minted;
 		this.#scopes++;
 		try {
@@ -861,6 +864,7 @@ export class Arena {
 			}
 			return built;
 		} catch (error) {
+			if (this.commented !== undefined) this.commented.length = commented;
 			this.#claims.length = claims;
 			this.#sharedAt.length = shared;
 			this.#settleNotedLeaves(notedLeaves, false);

@@ -90,7 +90,7 @@ How a scoped builder namespace makes one call: the builder it reached, the `this
 
 ### `packages/common/src/create-engine.ts::engineCall`
 
-The call the engine's own `build` makes: the builder runs with the engine's handle in scope and its result passes through `settle`, as one `call` of the engine's storage, so a builder that throws leaves the nodes it was given as they were.
+The call the engine's own `build` makes: the builder runs with the engine's handle in scope and its result passes through `settle`, as one `call` of the engine's storage, so a builder that throws leaves the nodes it was given as they were. When that leaves the storage with no build open, it places the comments the build held for its leaves (`commentOncePlaced`).
 
 ### `packages/common/src/create-engine.ts::draftCall`
 
@@ -2501,11 +2501,11 @@ Builds a structure through a seat that can wrap it in a node with its own termin
 
 ### `packages/common/src/portable/structures.ts::joiningRuns`
 
-Marks the comment builder of a language without line doc comments with the paths it lowers to a doc block, so `commentedBuild` joins each run of one such path on one side into one comment before building it. A line joins only where the block builder (`block`) takes its text: one it refuses is lowered alone and ends the run, as the lowerings spec counts the doc form as lacking for that comment only. Such a language takes only the last block before a declaration as its documentation, so one block for each line would lose the others.
+Marks the comment builder of a language without line doc comments with a test of the paths it lowers to a doc block (`joinsAt`, which each generated build writes), so `commentedBuild` joins each run of one such path on one side into one comment before building it. A line joins only where the block builder (`block`) takes its text: one it refuses is lowered alone and ends the run, as the lowerings spec counts the doc form as lacking for that comment only. Such a language takes only the last block before a declaration as its documentation, so one block for each line would lose the others.
 
 ### `packages/common/src/portable/structures.ts::commentedBuild`
 
-Writes the comments a structure carries in `$trivia` onto the node a build arm made from it, and returns that node. A comment structure is checked first: its path is a comment's, its `$value`, where it has one, is text, and it states nothing else, so no form fallback accepts what its own form would refuse. A missing `$value` is the empty text. `comment` builds each comment in the node's language, which may take several comments for one, or one for a run of them (`joiningRuns`). `leading` and `trailing` go on the node itself. `inner` goes on the node itself where it has an inner site, so a file that holds statements refuses it as the direct API does. Else it goes on the shallowest node under it that has nothing under it, an inner site and no inner comment yet, the last of that depth, so a body's comments come back into the body a function's structure holds. The search never passes a node with an inner site, nor enters a node another structure could have built (`structures`, the kinds the build's arms make), so it writes into no call or block the caller gave; where no node takes it, it is written before the node. A structure without `$trivia` costs one property read. A built leaf holds no comments until it is placed, so a leaf's are written after the outermost build returns (`commentOncePlaced`), `inner` before the leaf as `leading`; a commented leaf that no build places is refused then, as the direct API refuses it. A build that returns a bare kind id, a word the holder writes, has no node to hold a comment, so a comment on it is refused by its path; `path` is given where the input may state none.
+Writes the comments a structure carries in `$trivia` onto the node a build arm made from it, and returns that node. A comment structure is checked first: its path is a comment's, its `$value`, where it has one, is text, and it states nothing else, so no form fallback accepts what its own form would refuse. A missing `$value` is the empty text. `comment` builds each comment in the node's language, which may take several comments for one, or one for a run of them (`joiningRuns`). `leading` and `trailing` go on the node itself. `inner` goes on the node itself where it has an inner site, so a file that holds statements refuses it as the direct API does. Else it goes on the shallowest node under it that has nothing under it, an inner site and no inner comment yet, the last of that depth, so a body's comments come back into the body a function's structure holds. The search never passes a node with an inner site, nor enters a node another structure could have built (`isStructure`, which each generated build writes as a `switch` over the kinds its arms make), so it writes into no call or block the caller gave; where no node takes it, it is written before the node. A structure without `$trivia` costs one property read. A built leaf holds no comments until it is placed, so a leaf's are written after the outermost build of its engine returns (`commentOncePlaced`), `inner` before the leaf as `leading`; a commented leaf that no build places is refused then, as the direct API refuses it. A build that returns a bare kind id, a word the holder writes, has no node to hold a comment, so a comment on it is refused by its path; `path` is given where the input may state none.
 
 ### `packages/common/src/portable/structures.ts::commentLines`
 
@@ -2801,13 +2801,9 @@ The engine check of one slot's value. A child of another language's engine, or o
 
 The kind a refusal message names: a name as given, or an id resolved through the engine's kind names (its digits when the engine has no name for it).
 
-### `packages/common/src/engine-scope.ts::inBuildFrame`
-
-Runs one build call in a frame of its own, which holds the leaves it commented (`commentOncePlaced`). A call made inside a build of the same engine hands its leaves to the frame around it, since that build places them; the outermost call gives them to `place`. A frame is each call's alone, so a build another engine makes meanwhile neither places nor drops them, and a build that throws drops only its own. A build that comments no leaf does nothing here but swap the frame.
-
 ### `packages/common/src/engine-scope.ts::commentOncePlaced`
 
-Records, in the running build's frame, the comment `sides` that `leaf` takes once the build has placed it. A leaf literal holds no trivia of its own: its comments are held where it stands.
+Holds a built leaf's comments until the leaf is placed: they go on the list of the current engine's storage (`commented`), and the engine places them when that storage's outermost build ends (`engineCall`). A build that throws drops what it added. Each storage has its own list, so another engine's build, also one a getter starts meanwhile, neither places nor drops them.
 
 ### `packages/common/src/utils.ts::hoistedWith`
 
@@ -3495,7 +3491,11 @@ It also takes the comments of the nodes under it that neither read as a structur
 
 A wrapper a reader opens to one node lends that node its comments (`openedOr`), so a commented name reads in its long form and keeps them. A wrapper opened by its parent and a wrapper read as itself (`project` on a statement) lend the same way; one that has lent then gives only its `inner`, so nothing is taken twice. A wrapper around a mark, such as `=>`, lends both its sides as `leading` to the next node in the same list. A lender's comments are taken once: by the node that read them, else by the walk above.
 
-### `packages/common/src/portable/project-values.ts::readOwned`
+### `packages/common/src/side-owners.ts::owners`
+
+The nodes that own comments, as the running projection was told them (`readOwned`); `undefined` where it was told none. It stands apart from the portable reader, so an engine that only hands the list in loads nothing else of the portable API.
+
+### `packages/common/src/side-owners.ts::readOwned`
 
 Runs a projection told which nodes own comments (`sideOwnersOf`). With a list, a node's sides are asked for only where the list holds its span, and the walk over consumed nodes skips any node with no listed start inside it, so the work follows the number of comments rather than of nodes; an empty list asks nothing. Without one, every node is asked.
 

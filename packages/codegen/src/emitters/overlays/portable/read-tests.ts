@@ -4,7 +4,7 @@ import type { PortableCondition } from '@sittir/model/portable-read-table';
 import type { PortableFact, PortableStep, QueryPlan, QuerySubject, SlotSubject } from '@sittir/types/query-plan';
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
 import { WILDCARD, type CaptureSite, type ClaimFact, type PredicateFact, type SlotModel } from '../../../bindings/facts.ts';
-import { plainDocStartsOf } from '../../../bindings/doc-openings.ts';
+import { openingOfPattern, plainDocStartsOf } from '../../../bindings/doc-openings.ts';
 import { Delimiter } from '@sittir/model/delimiter';
 import { aliasContentSlot, guardedOf, heldSteps, heldStepsDown, listItems, slotAnchor, testedFactsOf, type ChildTest, type HeldStep, type ReadEntry } from '../../../bindings/routes.ts';
 import { camel } from '../../../bindings/names.ts';
@@ -17,7 +17,6 @@ import { interiorTextForm } from '../../interior.ts';
 import type { PortableOwnTextClaim } from '../../inputs/portable-build.ts';
 import type { PortableCommentText } from '@sittir/model/portable-table';
 import { lineTerminated } from '../../../compiler/model/trivia.ts';
-import { literalPrefixOf } from '../../../compiler/model/leaf-pattern.ts';
 import { keywordPresenceValue } from '../../../compiler/model/field-storage.ts';
 
 export type SlotSubjectOf = (kind: string, slot: string) => SlotSubject | undefined;
@@ -287,11 +286,11 @@ function docMarkOf(kind: string, path: string, tests: readonly PortableCondition
 	if (patterns.length === 0) return undefined;
 	const node = nodeMap.nodes.get(kind)!;
 	const open = openOf(node);
-	const literal = literalPrefixOf(patterns[0]!);
-	if (open === undefined || !literal.startsWith(open) || literal.length === open.length) {
+	const opens = openingOfPattern(patterns[0]!)?.opens;
+	if (open === undefined || opens === undefined || !opens.startsWith(open) || opens.length === open.length) {
 		throw emitShapeFailure({ code: 'portable-read-untestable', ownerKind: kind, message: `${kind} as ${path}: its doc claim ${JSON.stringify(patterns[0])} states no mark after ${JSON.stringify(open)}, so the comment's text cannot be told from its mark`, details: { vocab: path } });
 	}
-	return literal.slice(open.length);
+	return opens.slice(open.length);
 }
 
 export type PortableFactRecord = Omit<PortableFact, 'container'> & { readonly container: string };

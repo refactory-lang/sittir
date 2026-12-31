@@ -6,6 +6,10 @@ The bindings facts and the derivation over them. The facts are what a grammar's 
 
 How the doc comments of a grammar open, read off the `comment.…doc` claims of its bindings, for the kinds `ofKind` takes. A claim with a `#match?` pattern states its opening in the pattern: plain text after `^`, then optionally the characters that must not follow (`[^x]`, or `([^x]|$)`). A claim that names a kind inside the comment (`(line_comment (line_comment_doc_outer))`) opens with the comment's own fixed start and then that kind's, and is no doc comment where another kind of the same slot opens with more of it: `////` beside `///`. A claim that gives no fixed text either way fails the generation. The answer is used to write each language's test as code; nothing reads it at run time.
 
+### `packages/codegen/src/bindings/doc-openings.ts::openingOfPattern`
+
+The opening a `#match?` pattern states: the plain text after `^`, and what may not follow it. `undefined` for a pattern of any other shape. It is the one reading of such a pattern, for the doc openings and for the doc mark a read strips and a build writes back.
+
 ### `packages/codegen/src/bindings/doc-openings.ts::plainDocStartsOf`
 
 Where the text of a plain comment of a kind would read as a doc comment: the kind's doc openings (`docOpeningsOf`) less the kind's own fixed mark. A language without doc comments of the kind has none. An opening whose last character repeats the one before it, and that refuses nothing after it, is left out: the grammar may read a further repeat as plain in its scanner alone, as Rust does with `/***`, and then a space would change a plain comment's text. Rust's `/**` is the one opening this leaves out, until the grammar states what may follow it.

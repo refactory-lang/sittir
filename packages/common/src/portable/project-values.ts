@@ -5,6 +5,7 @@ import { coordinateOf, nodeText, parseErrorsOf, sidesOf, unitSidesOf } from '../
 import { sideRead, unitSideRead } from '../sides.ts';
 import { arenaRefOf } from '../built-ref.ts';
 import { TRIVIA_SIDES } from '../trivia.ts';
+import { owners } from '../side-owners.ts';
 import { handleOf, isErrorNode } from '../utils.ts';
 import { slotTablesOf, storedSlotRead } from '../stored-slot.ts';
 import { isRecordPosition } from '../handle.ts';
@@ -171,18 +172,6 @@ export const erred = (node: { readonly $type: number }): boolean => {
 	if (errors?.length === 0) return false;
 	const holdsError = (sides: NodeTrivia | UnitSidesWire): boolean => TRIVIA_SIDES.some((side) => sides[side]?.some(isErrorNode) === true);
 	return holdsError(sidesOf(node) ?? {}) || (unitSidesOf(node) ?? []).some(holdsError) || holdsMissing(node, errors);
-};
-
-let owners: SideOwners | undefined;
-
-export const readOwned = <T>(sideOwners: SideOwners | undefined, read: () => T): T => {
-	const outer = owners;
-	owners = sideOwners;
-	try {
-		return read();
-	} finally {
-		owners = outer;
-	}
 };
 
 const firstFrom = (spans: SideOwners, start: number): number => {
