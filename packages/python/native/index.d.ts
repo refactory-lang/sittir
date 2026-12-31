@@ -806,6 +806,12 @@ export declare const SIDE_FIELD_EDGES: number
 export declare const SIDE_FIELD_FLANKS: number
 
 /**
+ * r" Whether a built record lies under a record, a bit of the mask
+ * r" that takes no words (`arena::side::field::HOLDS_BUILT`).
+ */
+export declare const SIDE_FIELD_HOLDS_BUILT: number
+
+/**
  * r" Whether the parser added a word to a record, a bit of the
  * r" mask that takes no words (`arena::side::field::HOLDS_MISSING`).
  */

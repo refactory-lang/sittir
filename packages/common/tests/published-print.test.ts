@@ -254,4 +254,90 @@ describe('a tree whose print was published', () => {
 		fn().$update((draft: any) => void draft.parameters.shift());
 		expect(String(root)).toBe('fn f(a: A) {}\n');
 	});
+
+	it.each([
+		['of the tree', (root: any): any => root.statements()[0].name()],
+		['a builder made', (_root: any, built: any): any => built]
+	])('has a leaf %s, held over the print, edited through it', async (_which, leafOf) => {
+		using engine = await opened('rust');
+		const root = engine.parse('fn f(a: A) {}\nfn g() {}\n');
+		const built = engine.build.identifier('h');
+		root.$update((draft: any) => void (draft.statements[0].name = built));
+		const leaf = leafOf(root, built);
+		expect(String(root)).toBe('fn h(a: A) {}\nfn g() {}\n');
+		leaf.$update((draft: any) => void (draft.text = 'm'));
+		expect(String(root)).toBe('fn m(a: A) {}\nfn g() {}\n');
+	});
+
+	it.each(['leading', 'trailing'])('prints an ERROR of another file as the %s side of a copy, again and after an edit', async (side) => {
+		using engine = await opened('python');
+		const stray = engine.parse('a = 1\n( x try:\n  a\nelse:\n  b # c').statements()[0].$trivia.trailing();
+		expect(stray.some((entry: any) => engine.isErrorNode(entry))).toBe(true);
+		const copy = engine.parse('z = 3').statements()[0].$trivia.with({ [side]: stray });
+		const printed = String(copy);
+		expect(printed).toContain('( x try:');
+		expect(String(copy)).toBe(printed);
+		const other = side === 'leading' ? 'trailing' : 'leading';
+		copy.$update((draft: any) => void draft.$trivia.with({ [other]: ['# n'] }));
+		expect(String(copy)).toContain('( x try:');
+		expect(String(copy)).toContain('# n');
+	});
+
+	it.each([
+		['line comment', '// c'],
+		['doc comment', '/// c'],
+		['block comment', '/* c */']
+	])('takes an edit of a copy whose %s was read with other line breaks than it is printed with', async (_what, comment) => {
+		using engine = await opened('rust');
+		const read = engine.parse(`${comment}\r\nfn f(a: A) {}\r\n`).statements()[0];
+		const copy = read.$withEdits((draft: any) => void (draft.parameters = [...read.parameters()]));
+		expect(String(copy)).toBe(`${comment}\nfn f(a: A) {}`);
+		copy.$update((draft: any) => void (draft.name = 'g'));
+		expect(String(copy)).toBe(`${comment}\nfn g(a: A) {}`);
+	});
+
+	it('is not published by the print an edit reads a string back with', async () => {
+		using engine = await opened('java');
+		const root = engine.parse('x = """\n a \\""" b\n""";\n');
+		const string = (): any => root.statements()[0].expression().right();
+		string().$update((draft: any) => void (draft.elements[0].text += 'q'));
+		const text = string();
+		text.$update((draft: any) => void (draft.elements = [...text.elements()]));
+		engine.parse('y = 1;\n');
+		expect(String(root)).toBe('x = """\n a q\\""" b\n""";\n');
+		expect(standsAsRead(root)).toBe(true);
+	});
+
+	describe.each(['$update', '$withEdits'])('changed by %s, is searched as before the print', (editor) => {
+		const texts = (root: any): string[] => [...root.$query().$descendants].map(String);
+		const edited = (root: any, edit: (draft: any, build: any) => void): any => root[editor](edit) ?? root;
+
+		it.each([
+			['a change of a name', 'fn k(a: A) { m(); }\nfn g() {}\n', (draft: any) => void (draft.statements[0].name = 'k')],
+			['a built parameter', 'fn f(a: A, q: Q) { m(); }\nfn g() {}\n', (draft: any, build: any) => void draft.statements[0].parameters.push(build.parameter({ name: 'q', type: 'Q' }))],
+			['a built function around an unchanged body', 'fn k() { m(); }\nfn g() {}\n', (draft: any, build: any) => void (draft.statements[0] = build.functionItem({ name: 'k', parameters: [], body: draft.statements[0].body }))]
+		])('with %s', async (_what, printed, edit) => {
+			using engine = await opened('rust');
+			const root = edited(engine.parse('fn f(a: A) { m(); }\nfn g() {}\n'), edit);
+			const before = texts(root);
+			expect(String(root)).toBe(printed);
+			expect(standsAsRead(root)).toBe(true);
+			expect(texts(root)).toEqual(before);
+			expect(before).toEqual(texts(engine.parse(printed)));
+		});
+
+		it('by the text of a part whose bytes are still to move', async () => {
+			using engine = await opened('python');
+			const { kinds } = python;
+			const root = edited(engine.parse('def f(a):\n    k(1)\n\ndef g(b):\n    k(2)\n'), (draft) => void (draft.statements[0].name = 'h'));
+			const found = (): string[] => [...root.$query().$descendants.ofType(kinds.Call).where((call: any) => call.callee.eq('k'))].map(String);
+			const query = root.$query().$descendants.ofType(kinds.Call).where((call: any) => call.callee.eq('k'))[Symbol.iterator]();
+			String(root);
+			expect(found()).toEqual(['k(1)', 'k(2)']);
+			expect(String(query.next().value)).toBe('k(1)');
+			root.statements()[1].$update((draft: any) => void (draft.name = 'j'));
+			String(root);
+			expect(found()).toEqual(['k(1)', 'k(2)']);
+		});
+	});
 });

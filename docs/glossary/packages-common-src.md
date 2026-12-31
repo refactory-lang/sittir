@@ -1720,6 +1720,10 @@ The text of the record at `at` as its read left it (`standsAsRead`); `undefined`
 
 Whether a record stands as its read left it, itself or in a copy native made: its side record names the bytes it was read from and no table of ranges replaced in them, and those bytes are not a text the record keeps in place of its slots. It is Rust's `stands_as_read`, read from the mask of the side record alone. No edit writes over such a record: it is changed in a copy, a side is never written on it, and where its comments and values stand is asked of native (`ArenaRecords::standing`), while a changed record keeps ranges of its own. A record that keeps its text, a directive's or an opaque token's, is not told apart by its mask, so what decides whether an `$update` may write over a record in place asks its route too: under a route that names a read, no record is.
 
+### `packages/common/src/built-arena.ts::Arena::readsInOneText`
+
+Whether the record at `at` stands as its read left it (`standsAsRead`) and all that its slots hold, however deep, is read in the text its own bytes lie in, so that native code can search it whole. It is Rust's `reads_in_one_text`. A changed record whose tree was published stands as read too, but a built one under it has texts of its own, and those of the records and leaves in it are nowhere in the output. The publication marks each changed record from the one that holds the built record up to the root of its part (`BuiltSide.holdsBuilt`), and `RecordWalk` enters a marked one in place of handing it over. An edit writes the record's side anew, without the mark.
+
 ### `packages/common/src/built-arena.ts::ArenaRecords::parse`
 
 The native parse that leaves a source's records in the built arena and keeps no tree (`NativeEngineLike.parseRecords`), its JSON answer decoded as `ParsedRecords`. `Arena.parse` is its caller.
@@ -4728,9 +4732,9 @@ Whether a print publishes (`Arena.publish`, `Arena.publishToFile`), and whether 
 
 ### `packages/common/src/built-arena.ts::Arena::publish`
 
-Prints the root `node`, whose record is at `at`, through the native call that also keeps the output as a text of the pool, and has the tree stand in that text, so that it no longer needs the text it was read from: the text printed, or `undefined` where nothing is published and the caller prints as before. That is so during an edit, for a node that is not the root of its tree, for a root no edit changed, and for a file that holds a comment of its own, whose output holds more than the file's own bytes.
+Prints the root `node`, whose record is at `at`, through the native call that also keeps the output as a text of the pool, and has the tree stand in that text, so that it no longer needs the text it was read from: the text printed, or `undefined` where nothing is published and the caller prints as before. That is so while an edit or a build is under way, which also prints a string it wrote to read it back while the records it changes still share their side records with the tree, for a node that is not the root of its tree, for a root no edit changed, and for a file that holds a comment of its own, whose output holds more than the file's own bytes.
 
-A publication is all or nothing. What it needs is made first: the new side record of each changed record and of each built one a changed one holds, then, in the native call, the TextRefs of the leaves written anew. A failure up to there gives back what was made and leaves the tree as it was. After it only words are written. Each changed record, one a built node holds too, then stands as a read left it, over its own bytes in the output (each of those is told by its own place there; one that holds something the output gives no place, or two within its bytes, is left out with what lies under it and keeps its text, and the rest is published); a built record one of them holds keeps its bytes there as the text it keeps, so its holder finds it and it is still written from its slots.
+A publication is all or nothing. What it needs is made first: the new side record of each changed record and of each built one a changed one holds, then, in the native call, the TextRefs of the leaves written anew. A failure up to there gives back what was made and leaves the tree as it was. After it only words are written. Each changed record, one a built node holds too, then stands as a read left it, over its own bytes in the output (each of those is told by its own place there; one that holds something the output gives no place, or two within its bytes, is left out with what lies under it and keeps its text, and the rest is published); a built record one of them holds keeps its bytes there as the text it keeps, so its holder finds it and it is still written from its slots, and each record above it is marked (`readsInOneText`). The views that share a leaf the print wrote anew name its new TextRef, so a leaf held over the print still takes an edit.
 
 The subtrees no edit touched are not moved here but in later turns of the engine's cleanup (`drainLater`), each by the displacement of the copy that holds it. Until then they read the same bytes where they were. Whatever builds from the tree's records finishes those moves first (`finishMoves`). The caller asks `publication` before anything else, so a print costs nothing more while it is off.
 
@@ -4743,6 +4747,14 @@ The tree stays as it is when the print can't say where one of its parts stands: 
 ### `packages/common/src/built-arena.ts::Arena::finishMoves`
 
 Finishes the moves that `node` waits for since the print of its tree was published: those of what it holds and of the unchanged subtree it lies in. The rest of the tree goes on waiting, a subtree some of whose cells were visited too. The records that hold `node`, along its route, tell the subtree it lies in; its bytes would not, since an equal node can stand beside it. Native code walks what `node` holds. Called before a copy of `node` (`placeCopy`) and a print of it with options of its own; `copyingAhead` asks for all the nodes of a list at once; an edit of a tree and its placement in a holder finish those of the whole tree. Each of them finds a part by the bytes its holder names, so without this what they give would depend on whether the event loop had turned. A failure is thrown before the caller changes anything, and the moves left wait for the next call or turn. Costs a look-up when no tree waits.
+
+### `packages/common/src/built-arena.ts::Arena::finishMovesUnder`
+
+`finishMoves` for `parts`, the addresses of records that a query met under the one the route `link` ends at. A native search reads a part in the text its own bytes lie in, so what is still to move, or has moved ahead of its holder, would have no text there: a condition on it would hold for none.
+
+### `packages/common/src/built-arena.ts::Arena::publications`
+
+How many trees of the arena were published so far. A query finishes the moves of its parts once and again only after this has changed, since a print between two of its batches can publish the tree anew.
 
 ### `packages/common/src/built-arena.ts::ArenaRecords::publish`
 
@@ -4790,7 +4802,7 @@ The bytes of a record that stands as a read left it: a span with neither a table
 
 ### `packages/common/src/built-arena.ts::Publication`
 
-What a publication changes, found before any word is written (`Arena.publish`): `sides`, each changed record with its bytes in the output, and each built record one of them holds, in a slot or as a comment, with the built comments beside that one (`kept`), and the flanks its side is to hold; `unchanged`, what no edit touched (`Unchanged`); `written`, four words for each leaf written anew: the record or the run its cell is in, how many words past that one's first the cell is, and where its bytes start and end; `changed`, the changed records still to be planned, each with its part; `parts`, the part of each record of `Unchanged.holders`. A part is the tree's root, or a changed record that a built one holds, with the changed records that lie under it but in no other part: one that can't stand in the output joins `staying`, and the tree is planned again without it. `frames` and `values` are the places the print named, of the records it wrote through a frame of their own and of the values it wrote anew.
+What a publication changes, found before any word is written (`Arena.publish`): `sides`, each changed record with its bytes in the output, and each built record one of them holds, in a slot or as a comment, with the built comments beside that one (`kept`), and the flanks its side is to hold, and whether a built record lies under it (`holdsBuilt`), which is noted on every changed record above the built one; `unchanged`, what no edit touched (`Unchanged`); `written`, four words for each leaf written anew: the record or the run its cell is in, how many words past that one's first the cell is, and where its bytes start and end; `former`, for each of those the TextRef its cell named before; `changed`, the changed records still to be planned, each with its part and what is planned for the changed record that holds it; `parts`, the part of each record of `Unchanged.holders`. A part is the tree's root, or a changed record that a built one holds, with the changed records that lie under it but in no other part: one that can't stand in the output joins `staying`, and the tree is planned again without it. `frames` and `values` are the places the print named, of the records it wrote through a frame of their own and of the values it wrote anew.
 
 ### `packages/common/src/query.ts::StartsWalk`
 
@@ -4834,11 +4846,11 @@ What a slot of a record holds, by the slot's number, as `storedItems` gives it i
 
 ### `packages/common/src/record-walk.ts::RecordHit`
 
-A node the walk met, by numbers: the address of its record, of its `TextRef` or, for a word held as its kind, that kind, with the cell that holds it and the link of the holder. A `part` stands as it was read, and is searched by Rust in place of being entered.
+A node the walk met, by numbers: the address of its record, of its `TextRef` or, for a word held as its kind, that kind, with the cell that holds it and the link of the holder. A `part` stands as it was read, all of it in one text (`Arena::readsInOneText`), and is searched by Rust in place of being entered.
 
 ### `packages/common/src/record-walk.ts::RecordWalkOver`
 
-What a walk over records returns: the kinds wanted, whether it goes deeper than the children, and whether a part that stands as it was read is returned whole (`parts`).
+What a walk over records returns: the kinds wanted, whether it goes deeper than the children, and whether a part that is read in one text is returned whole (`parts`).
 
 ### `packages/common/src/record-walk.ts::RecordWalk`
 

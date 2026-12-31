@@ -568,6 +568,7 @@ function* storedEntries(context: Context, from: Held): Iterable<readonly Entry[]
 
 interface ReadPart {
 	readonly tree: TreeHandle;
+	readonly record: number | undefined;
 	readonly address: NodeAddress;
 	readonly entry: Entry;
 	readonly under: (hits: StartHits) => readonly Entry[];
@@ -585,6 +586,7 @@ function recordPart(context: Context, start: ArenaStart, hit: RecordHit): ReadPa
 	const { arena } = start;
 	return {
 		tree: arena.tree,
+		record: hit.at,
 		address: { $node: hit.at },
 		entry: recordEntry(start, hit),
 		under: (hits) => recordEntries(hits, { arena, link: arena.linkTo(hit.link, hit.word, hit.item, hit.at) }, arena.tree, context.hooks)
@@ -613,7 +615,7 @@ function readPartOf({ hooks }: Context, from: Held, { held, key, item, link }: S
 	if (tree?.query?.descendantsOfEach === undefined) return undefined;
 	const route = linked(link, key, item);
 	const address = coordinateAddress(held);
-	return { tree, address, entry: { kind: held.$type, address, node: undefined, tree, hydrate: () => childView(held, from[HANDLE], route, hooks.view) }, under: (hits) => treeEntries(hits, route, tree, hooks) };
+	return { tree, record: undefined, address, entry: { kind: held.$type, address, node: undefined, tree, hydrate: () => childView(held, from[HANDLE], route, hooks.view) }, under: (hits) => treeEntries(hits, route, tree, hooks) };
 }
 
 type Pushed = { readonly kinds: readonly number[]; readonly plan: QueryPlan | undefined };
@@ -671,10 +673,16 @@ function* inOrder(context: Context, met: readonly (Entry | ReadPart)[], steps: r
 function* partEntries(context: Context, parts: readonly { readonly part: ReadPart; readonly before: readonly Entry[] }[], { kinds, plan }: Pushed, from: number): Iterable<readonly Entry[]> {
 	const { tree } = parts[0]!.part;
 	const starts = parts.map(({ part }) => part.address);
+	const { start } = context;
+	let settled: number | undefined;
 	let shown = 0;
 	let resume: StartsResume | undefined;
 	for (let limit = from; ; limit = Math.min(limit * BATCH_GROWTH, LARGEST_BATCH)) {
-		refuseEnded(context.start);
+		refuseEnded(start);
+		if (start.arena !== undefined && settled !== start.arena.publications) {
+			start.arena.finishMovesUnder(start.link!, parts.flatMap(({ part }) => part.record ?? []));
+			settled = start.arena.publications;
+		}
 		const batch = tree.query!.descendantsOfEach!({ starts, kinds: kinds.length > 0 ? kinds : undefined, plan, resume, limit });
 		const entries: Entry[] = [];
 		const showTo = (start: number): void => {

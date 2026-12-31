@@ -581,6 +581,18 @@ impl<'t> Navigation<'t> {
         }
     }
 
+    /// What a read of the records refused, when one did (`RunNodes::refused`):
+    /// the nodes it was answering for read as leaves. Navigation over a tree
+    /// refuses none.
+    #[must_use]
+    pub fn refused(&self) -> Option<String> {
+        match self {
+            Self::Tree(_) => None,
+            #[cfg(feature = "arena")]
+            Self::Runs(runs) => runs.refused().map(|refusal| refusal.to_string()),
+        }
+    }
+
     fn nodes(&mut self) -> &mut dyn Nodes<'t> {
         match self {
             Self::Tree(tree) => tree,

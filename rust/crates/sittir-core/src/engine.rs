@@ -831,16 +831,17 @@ pub trait Backing<G: EngineGrammar>: Sized {
             }
             levels.push((kids, at));
         }
+        let stopped = |nodes: &Navigation<'_>, resume| nodes.refused().map_or(Ok(resume), Err);
         let path = |levels: &[Level]| levels.iter().map(|&(_, at)| ChildPosition(crate::types::narrow(at))).collect();
         if own && (kinds.is_empty() || kinds.contains(&stamp(&start))) && plan.is_none_or(|plan| plan.holds(nodes, &start, stamp(&start), &query)) {
             found(nodes, &levels, Descendant::Node(start));
             items += 1;
             if items >= limit {
-                return Ok(Some(path(&levels)));
+                return stopped(nodes, Some(path(&levels)));
             }
         }
         if start.error() {
-            return Ok(None);
+            return stopped(nodes, None);
         }
         while let Some(kid) = Self::advance(nodes, start, &mut levels, depth, own_text) {
             if !kid.named || kid.extra || surface.is_depth_member(kid.grammar) || !(Self::OVER_RECORDS || kid.error() || self.grammar().admits(kid.grammar, kid.display)) {
@@ -859,11 +860,11 @@ pub trait Backing<G: EngineGrammar>: Sized {
                 found(nodes, &levels, unit.map_or(Descendant::Node(kid), Descendant::Unit));
                 items += 1;
                 if items >= limit {
-                    return Ok(Some(path(&levels)));
+                    return stopped(nodes, Some(path(&levels)));
                 }
             }
         }
-        Ok(None)
+        stopped(nodes, None)
     }
 
     /// The node after the walk's last in pre-order below `start`, at most
@@ -875,9 +876,10 @@ pub trait Backing<G: EngineGrammar>: Sized {
         let current = levels.last().map_or(start, |(kids, at)| kids[*at]);
         if levels.len() < depth && !current.extra && nodes.has_children(current.index) && !own_text(&current) {
             let kids = nodes.kids(current.index);
-            let first = kids[0];
-            levels.push((kids, 0));
-            return Some(first);
+            if let Some(&first) = kids.first() {
+                levels.push((kids, 0));
+                return Some(first);
+            }
         }
         loop {
             let (kids, at) = levels.last_mut()?;
@@ -1403,13 +1405,14 @@ impl<'a, G: crate::arena::RecordGrammar> Records<'a, G> {
     /// The records of the source the record at `record` was read from, as one
     /// call reads them through `engine`, that record's node the first the
     /// call names (`NodeIndex::ROOT`): a part an edit left as its read made
-    /// it, or a copy of one (`stands_as_read`). `None` for any other record.
+    /// it, or a copy of one, all of it in one text (`reads_in_one_text`).
+    /// `None` for any other record.
     ///
     /// # Errors
     ///
     /// What reading the record and its source's entry refuses.
     pub fn of_part(engine: &'a Engine<G>, built: &'a crate::arena::ArenaChunks, record: crate::arena::Address) -> Result<Option<Self>, crate::arena::ArenaError> {
-        if !crate::arena::ArenaRead::entry_at(built, record) || !crate::arena::stands_as_read(built, record)? {
+        if !crate::arena::ArenaRead::entry_at(built, record) || !crate::arena::reads_in_one_text(built, record)? {
             return Ok(None);
         }
         let records = Self::of_bytes(engine, built, crate::arena::record_bytes(built, record)?.entry, None)?;

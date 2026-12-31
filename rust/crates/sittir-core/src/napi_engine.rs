@@ -902,6 +902,10 @@ macro_rules! napi_engine {
             /// mask that takes no words (`arena::side::field::HOLDS_MISSING`).
             #[::napi_derive::napi]
             pub const SIDE_FIELD_HOLDS_MISSING: u32 = $crate::arena::side::field::HOLDS_MISSING;
+            /// Whether a built record lies under a record, a bit of the mask
+            /// that takes no words (`arena::side::field::HOLDS_BUILT`).
+            #[::napi_derive::napi]
+            pub const SIDE_FIELD_HOLDS_BUILT: u32 = $crate::arena::side::field::HOLDS_BUILT;
             /// The replacement table a changed record's side record names
             /// (`arena::side::field::TABLE`), in one word.
             #[::napi_derive::napi]

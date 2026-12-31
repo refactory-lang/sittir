@@ -130,21 +130,31 @@ struct Text<'a> {
 impl Text<'_> {
     /// The bytes `own` as they lie next to byte `from`, before it for
     /// `Side::Before` and after it for `Side::After`: where they are, for
-    /// bytes of this text; else the nearest place that spells them.
+    /// bytes of this text; else the nearest place that spells them, with
+    /// whichever line breaks it does (`line_endings::spelled_at_start`), since
+    /// a print writes those outside its tokens as its own. A text that ends in
+    /// the `\r` of such a break is found without it too
+    /// (`line_endings::without_swallowed_cr`).
     fn next(&self, own: Bytes, from: u32, side: Side) -> Result<Option<Span>, ArenaError> {
         if own.entry == self.entry {
             return Ok(Some(own.span));
         }
-        let text = own.text(self.arena)?;
+        let spelled = own.text(self.arena)?;
+        let text = crate::line_endings::without_swallowed_cr(spelled);
         let from = from as usize;
         let beside = if side == Side::Before { self.bytes.get(..from) } else { self.bytes.get(from..) };
         let beside = beside.ok_or(malformed("a place past a text", self.entry))?;
         if text.is_empty() {
             return Ok(Some(Span { start: narrow(from), end: narrow(from) }));
         }
-        let mut places = beside.windows(text.len());
-        let start = if side == Side::Before { places.rposition(|bytes| bytes == text) } else { places.position(|bytes| bytes == text).map(|at| from + at) };
-        Ok(start.map(|start| Span { start: narrow(start), end: narrow(start + text.len()) }))
+        let swallowed = &spelled[text.len()..];
+        let there = |start: usize| {
+            let end = start + crate::line_endings::spelled_at_start(&beside[start..], text)?;
+            Some((start, if beside[end..].starts_with(swallowed) { end + swallowed.len() } else { end }))
+        };
+        let mut starts = 0..beside.len();
+        let (found, first) = if side == Side::Before { (starts.rev().find_map(there), 0) } else { (starts.find_map(there), from) };
+        Ok(found.map(|(start, end)| Span { start: narrow(first + start), end: narrow(first + end) }))
     }
 
     /// The bytes of the entries `row` holds, met from the one next to byte

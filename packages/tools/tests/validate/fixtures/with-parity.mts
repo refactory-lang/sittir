@@ -1,6 +1,7 @@
 // Run with `node --import tsx with-parity.mts <grammar> <default|runtime>`,
 // then optionally the occurrences per kind and, as JSON, the steps not to make,
-// each with the refusal to print for it:
+// each with the refusal to print for it, for which it begins an edit and gives
+// it up, since an edit that is refused has let go what waited for it:
 // runs one sequence of `$with` edits over the grammar's corpus in an arena
 // engine of the given structure checking, and prints one JSON line per step
 // with a digest of the built arena after it (the words and bytes of every
@@ -86,9 +87,10 @@ const held: object[] = [];
 
 const unmade = new Map(Object.entries(JSON.parse(unmadeSteps) as Record<string, string>));
 
-function step(label: string, op: () => unknown): Node | undefined {
+function step(label: string, node: Node, op: () => unknown): Node | undefined {
 	const refused = unmade.get(label);
 	if (refused !== undefined) {
+		giveUpEdit(node);
 		steps.push({ step: label, refused, arena: arenaDigest() });
 		return undefined;
 	}
@@ -109,6 +111,17 @@ function step(label: string, op: () => unknown): Node | undefined {
 function set(node: Node, key: string, value: unknown): unknown {
 	const setter = node.$with![key]!;
 	return Array.isArray(value) && setter.length === 0 ? setter.call(node.$with, ...value) : setter.call(node.$with, value);
+}
+
+function giveUpEdit(node: Node): void {
+	const given = new Error('given up');
+	try {
+		(node.$withEdits as (edit: () => void) => unknown)(() => {
+			throw given;
+		});
+	} catch (error) {
+		if (error !== given) throw error;
+	}
 }
 
 const isEmpty = (slot: unknown): boolean => slot === undefined || (Array.isArray(slot) && slot.length === 0);
@@ -160,14 +173,14 @@ for (const kind of [...byKind.keys()].sort((a, b) => a - b)) {
 			const ownTaken = takes(() => read(node, key));
 			const otherTaken = other !== node && takes(() => read(other, key));
 			const emptiable = empty.has(key) && takes(() => empty.get(key));
-			const parsed = ownTaken ? step(`${at} parsed same`, () => set(node, key, read(node, key))) : undefined;
-			if (otherTaken) step(`${at} parsed changed`, () => set(node, key, read(other, key)));
-			const cleared = emptiable ? step(`${at} parsed emptied`, () => set(node, key, empty.get(key))) : undefined;
-			if (cleared !== undefined && ownTaken) step(`${at} built filled`, () => set(cleared, key, read(node, key)));
+			const parsed = ownTaken ? step(`${at} parsed same`, node, () => set(node, key, read(node, key))) : undefined;
+			if (otherTaken) step(`${at} parsed changed`, node, () => set(node, key, read(other, key)));
+			const cleared = emptiable ? step(`${at} parsed emptied`, node, () => set(node, key, empty.get(key))) : undefined;
+			if (cleared !== undefined && ownTaken) step(`${at} built filled`, cleared, () => set(cleared, key, read(node, key)));
 			if (parsed === undefined) continue;
-			step(`${at} built same`, () => set(parsed, key, read(parsed, key)));
-			if (otherTaken) step(`${at} built changed`, () => set(parsed, key, read(other, key)));
-			if (emptiable) step(`${at} built emptied`, () => set(parsed, key, empty.get(key)));
+			step(`${at} built same`, parsed, () => set(parsed, key, read(parsed, key)));
+			if (otherTaken) step(`${at} built changed`, parsed, () => set(parsed, key, read(other, key)));
+			if (emptiable) step(`${at} built emptied`, parsed, () => set(parsed, key, empty.get(key)));
 		}
 	}
 	for (const node of held.splice(0)) engine.release(node as never);

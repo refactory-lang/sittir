@@ -75,6 +75,7 @@ pub use run_nodes::{slot_into, slots_into, NamedBytes, NodeSite, RunNodes, RunTa
 #[cfg(any(test, feature = "read-counts"))]
 pub use run_nodes::slot_values_into;
 pub use text_ref::TextRef;
+pub(crate) use side::reads_in_one_text;
 pub use side::{leaf_bytes, read_positions, read_source, record_bytes, read_spans, stands_as_read, Bytes, RowFields, SideRecord, SideSlot};
 
 /// A native node type's view over its records: a struct's is its

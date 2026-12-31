@@ -49,6 +49,9 @@ pub mod field {
     /// Whether the parser added a word to the record (`SideRecord::holds_missing`),
     /// a bit that takes no words.
     pub const HOLDS_MISSING: u32 = super::mask::HOLDS_MISSING;
+    /// Whether a built record lies under the record (`SideRecord::holds_built`),
+    /// a bit that takes no words.
+    pub const HOLDS_BUILT: u32 = super::mask::HOLDS_BUILT;
     pub const TRAILING_CHOICE_VALUE: u32 = super::mask::TRAILING_CHOICE_VALUE;
     pub const LEADING: u32 = super::mask::LEADING;
     pub const TRAILING: u32 = super::mask::TRAILING;
@@ -102,6 +105,9 @@ pub(crate) mod mask {
     pub const FLANKS: u32 = 1 << 9;
     /// Set only beside `AT`, and never beside `TABLE` (`super::read_mask`).
     pub const HOLDS_MISSING: u32 = 1 << 10;
+    /// Set only beside `AT`, and never beside `TABLE` or `KEEPS_TEXT`
+    /// (`super::read_mask`).
+    pub const HOLDS_BUILT: u32 = 1 << 11;
     pub const SOURCE: u32 = 1 << 12;
     pub const DEPTH: u32 = 1 << 13;
     pub const SPANS: u32 = 1 << 15;
@@ -124,9 +130,9 @@ pub(crate) mod mask {
     /// The fields of a side record of rows (`RowFields`), which holds no
     /// other field.
     pub const ROWS: u32 = LEADING | TRAILING | INNER | SITES | NEXT;
-    /// Every field a side record holds: bits 11, 14, 17, 18, 24 and 31 name
+    /// Every field a side record holds: bits 14, 17, 18, 24 and 31 name
     /// none.
-    pub const ALL: u32 = (1 << 31) - 1 - (1 << 11 | 1 << 14 | 1 << 17 | 1 << 18 | 1 << 24);
+    pub const ALL: u32 = (1 << 31) - 1 - (1 << 14 | 1 << 17 | 1 << 18 | 1 << 24);
 }
 
 /// A side record of rows: the side record it was written over, which holds
@@ -594,6 +600,10 @@ pub struct SideRecord {
     /// (`MISSING`), which its print leaves out as its source did. A copy of the
     /// record has it too, and a record an edit changed doesn't.
     pub holds_missing: bool,
+    /// Whether a slot of the record, or of one it holds, holds a built
+    /// record, whose own texts are not in the bytes `at` names: a changed
+    /// record a print was published for has it (`ArenaChunks::move_to_output`).
+    pub holds_built: bool,
     /// For a changed record, `at` is its base slice, the bytes the record it
     /// was changed from had, and this the table that holds the ranges of them
     /// its edits replaced (`replacement`). None for a record no edit made, and
@@ -831,6 +841,9 @@ impl SideRecord {
         if self.holds_missing {
             flags |= mask::HOLDS_MISSING;
         }
+        if self.holds_built {
+            flags |= mask::HOLDS_BUILT;
+        }
         if let Some(delimiter) = self.delimiter {
             flags |= mask::DELIMITER;
             words(&[u32::from(delimiter.0)]);
@@ -1015,6 +1028,7 @@ impl SideRecord {
         record.opaque_token = has(mask::OPAQUE_TOKEN);
         record.keeps_text = has(mask::KEEPS_TEXT);
         record.holds_missing = has(mask::HOLDS_MISSING);
+        record.holds_built = has(mask::HOLDS_BUILT);
         record.trailing_choice = has(mask::TRAILING_CHOICE).then_some(has(mask::TRAILING_CHOICE_VALUE));
         each_field(&mut fields, at, flags, #[inline(always)] |field| {
             match field {
@@ -1241,8 +1255,9 @@ fn checked_mask(flags: u32) -> Result<u32, ArenaError> {
     let kept_alone = flags & mask::KEEPS_TEXT != 0 && flags & mask::AT == 0;
     let table_alone = flags & mask::TABLE != 0 && flags & (mask::AT | mask::KEEPS_TEXT) != mask::AT;
     let missing_alone = flags & mask::HOLDS_MISSING != 0 && flags & (mask::AT | mask::TABLE) != mask::AT;
+    let built_alone = flags & mask::HOLDS_BUILT != 0 && !names_text_alone(flags);
     let opaque_alone = flags & mask::OPAQUE_TOKEN != 0 && flags & (mask::KEEPS_TEXT | mask::AT_SITE) != mask::KEEPS_TEXT;
-    if flags & !mask::ALL != 0 || flags == 0 || value_alone || kept_alone || opaque_alone || missing_alone || table_alone {
+    if flags & !mask::ALL != 0 || flags == 0 || value_alone || kept_alone || opaque_alone || missing_alone || built_alone || table_alone {
         return Err(malformed("side record mask", flags));
     }
     Ok(flags)
@@ -1390,6 +1405,19 @@ pub(super) fn side_stands_as_read(arena: &dyn ArenaRead, side: Address, mask: Op
         Some(flags) if flags & mask::ROWS == 0 => Ok(names_text_alone(checked_mask(flags)?)),
         _ => SideFacts::stands_as_read(arena, side),
     }
+}
+
+/// Whether the record at `at` and all it holds in its slots are read in the
+/// one text its bytes lie in: it stands as its read left it
+/// (`stands_as_read`), and no built record lies under it
+/// (`SideRecord::holds_built`).
+///
+/// # Errors
+///
+/// What reading the record's side record refuses.
+pub(crate) fn reads_in_one_text(arena: &dyn ArenaRead, at: Address) -> Result<bool, ArenaError> {
+    let side = super::side_of(arena, at)?;
+    Ok(SideFacts::fields_at(arena, side)?.is_some_and(|(_, _, flags)| names_text_alone(flags) && flags & mask::HOLDS_BUILT == 0))
 }
 
 /// Whether a side record of the mask `flags` names its record's bytes in a
@@ -1726,6 +1754,7 @@ mod tests {
             keeps_text: true,
             opaque_token: false,
             holds_missing: true,
+            holds_built: false,
             table: None,
             source: Some(3),
             depth: -2,
@@ -1791,6 +1820,19 @@ mod tests {
             assert_eq!([under, over].map(|side| SideFacts::stands_as_read(&arena, side)), [Ok(stands), Ok(stands)], "{record:?}");
         }
         assert_eq!(SideFacts::stands_as_read(&arena, Address::NONE), Ok(false));
+    }
+
+    #[test]
+    fn a_record_that_holds_a_built_one_stands_as_its_read_left_it_and_is_not_read_in_one_text() {
+        let mut arena = Arena::new();
+        let at = Some(TextRef::Slice { kind: KindId::BLANK, entry: Address(12), offset: 3, len: 90 });
+        for holds_built in [false, true] {
+            let record = SideRecord { at, holds_built, ..SideRecord::default() };
+            let side = record.write_in(&mut arena).expect("written");
+            assert_eq!(SideRecord::read(&arena, side), Ok(record));
+            let holder = arena.push(&[u32::from(KindId(7).0), side.0]).expect("room");
+            assert_eq!((stands_as_read(&arena, holder), reads_in_one_text(&arena, holder)), (Ok(true), Ok(!holds_built)));
+        }
     }
 
     #[test]
@@ -2120,7 +2162,7 @@ mod tests {
             vec![0],
             vec![1 << 3],
             vec![1 << 10],
-            vec![1 << 11],
+            vec![1 << 14],
             vec![1 << 14],
             vec![1 << 18],
             vec![1 << 25],
@@ -2145,6 +2187,9 @@ mod tests {
             vec![mask::HOLDS_MISSING],
             vec![mask::HOLDS_MISSING | mask::DELIMITER, 1],
             vec![mask::HOLDS_MISSING | mask::AT | mask::TABLE, 9, 12, 501],
+            vec![mask::HOLDS_BUILT],
+            vec![mask::HOLDS_BUILT | mask::AT | mask::TABLE, 9, 12, 501],
+            vec![mask::HOLDS_BUILT | mask::AT | mask::KEEPS_TEXT, 9, 12],
             vec![mask::TABLE, 501],
             vec![mask::TABLE | mask::AT | mask::KEEPS_TEXT, 9, 12, 501],
             vec![mask::TABLE | mask::AT, 9, 12, 0],

@@ -191,7 +191,7 @@ export class RecordWalk {
 			const words = this.#wordsAt(at);
 			const base = at & this.#mask;
 			const kind = kindField(words[base]!, this.#kindBits);
-			if (parts && words[base + 1] !== 0 && this.#arena.standsAsRead(at)) {
+			if (parts && words[base + 1] !== 0 && this.#arena.readsInOneText(at)) {
 				hits.push(this.#hit('part', kind, at, n));
 				continue;
 			}
