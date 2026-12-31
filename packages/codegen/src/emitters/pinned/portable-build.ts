@@ -2236,7 +2236,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const body = `${name}$body`;
 		armFunctions.set(name, [
 			constant(body, arrow(parameter, type, block(...statements), returns)),
-			constant(name, arrow('input', type, block(ret(call(id('commentedBuild'), call(id(body), id('input')), id('input'), id('commentNodes'), id('structureKinds')))), returns))
+			constant(name, arrow('input', type, block(ret(call(id('commentedBuild'), call(id(body), id('input')), id('input'), id('commentNodes'), id('structureKinds'), ...(arm.builder === undefined ? [str(path)] : [])))), returns))
 		]);
 	};
 

@@ -91285,7 +91285,13 @@ const clause_import_wildcard$144$body = (input: PathInput<PythonMap, 'clause.imp
 	return 144;
 };
 const clause_import_wildcard$144 = (input: PathInput<PythonMap, 'clause.import.wildcard'>) => {
-	return commentedBuild(clause_import_wildcard$144$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		clause_import_wildcard$144$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'clause.import.wildcard'
+	);
 };
 const comment_line$73 = (input: PathInput<PythonMap, 'comment.line'>): ReturnType<typeof b.comment> => {
 	refuseUnheld('comment.line', input, ['$value']);
@@ -92774,7 +92780,13 @@ const element_comparator_comparison_equal$312 = (
 		element_comparator_comparison_equal$Slots
 	>
 ) => {
-	return commentedBuild(element_comparator_comparison_equal$312$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		element_comparator_comparison_equal$312$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'element.comparator.comparison.equal'
+	);
 };
 const element_comparator_comparison_greater$312$body = (
 	input: ArmInput<
@@ -92791,7 +92803,13 @@ const element_comparator_comparison_greater$312 = (
 		element_comparator_comparison_greater$Slots
 	>
 ) => {
-	return commentedBuild(element_comparator_comparison_greater$312$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		element_comparator_comparison_greater$312$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'element.comparator.comparison.greater'
+	);
 };
 const element_comparator_comparison_greater_equal$312$body = (
 	input: ArmInput<
@@ -92812,7 +92830,8 @@ const element_comparator_comparison_greater_equal$312 = (
 		element_comparator_comparison_greater_equal$312$body(input),
 		input,
 		commentNodes,
-		structureKinds
+		structureKinds,
+		'element.comparator.comparison.greater_equal'
 	);
 };
 const element_comparator_comparison_less$312$body = (
@@ -92830,7 +92849,13 @@ const element_comparator_comparison_less$312 = (
 		element_comparator_comparison_less$Slots
 	>
 ) => {
-	return commentedBuild(element_comparator_comparison_less$312$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		element_comparator_comparison_less$312$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'element.comparator.comparison.less'
+	);
 };
 const element_comparator_comparison_less_equal$312$body = (
 	input: ArmInput<
@@ -92847,7 +92872,13 @@ const element_comparator_comparison_less_equal$312 = (
 		element_comparator_comparison_less_equal$Slots
 	>
 ) => {
-	return commentedBuild(element_comparator_comparison_less_equal$312$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		element_comparator_comparison_less_equal$312$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'element.comparator.comparison.less_equal'
+	);
 };
 const element_comparator_comparison_not_equal$312$body = (
 	input: ArmInput<
@@ -92864,7 +92895,13 @@ const element_comparator_comparison_not_equal$312 = (
 		element_comparator_comparison_not_equal$Slots
 	>
 ) => {
-	return commentedBuild(element_comparator_comparison_not_equal$312$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		element_comparator_comparison_not_equal$312$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'element.comparator.comparison.not_equal'
+	);
 };
 const element_comparator_comparison_not_equal_legacy$312$body = (
 	input: ArmInput<
@@ -92885,7 +92922,8 @@ const element_comparator_comparison_not_equal_legacy$312 = (
 		element_comparator_comparison_not_equal_legacy$312$body(input),
 		input,
 		commentNodes,
-		structureKinds
+		structureKinds,
+		'element.comparator.comparison.not_equal.legacy'
 	);
 };
 const element_comparator_identity_is$312$body = (
@@ -92897,7 +92935,13 @@ const element_comparator_identity_is$312$body = (
 const element_comparator_identity_is$312 = (
 	input: ArmInput<PathInput<PythonMap, 'element.comparator.identity.is', 'is'>, element_comparator_identity_is$Slots>
 ) => {
-	return commentedBuild(element_comparator_identity_is$312$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		element_comparator_identity_is$312$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'element.comparator.identity.is'
+	);
 };
 const element_comparator_identity_is_not$312$body = (
 	input: ArmInput<
@@ -92914,7 +92958,13 @@ const element_comparator_identity_is_not$312 = (
 		element_comparator_identity_is_not$Slots
 	>
 ) => {
-	return commentedBuild(element_comparator_identity_is_not$312$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		element_comparator_identity_is_not$312$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'element.comparator.identity.is_not'
+	);
 };
 const element_comparator_membership_in$312$body = (
 	input: ArmInput<
@@ -92931,7 +92981,13 @@ const element_comparator_membership_in$312 = (
 		element_comparator_membership_in$Slots
 	>
 ) => {
-	return commentedBuild(element_comparator_membership_in$312$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		element_comparator_membership_in$312$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'element.comparator.membership.in'
+	);
 };
 const element_comparator_membership_not_in$312$body = (
 	input: ArmInput<
@@ -92948,7 +93004,13 @@ const element_comparator_membership_not_in$312 = (
 		element_comparator_membership_not_in$Slots
 	>
 ) => {
-	return commentedBuild(element_comparator_membership_not_in$312$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		element_comparator_membership_not_in$312$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'element.comparator.membership.not_in'
+	);
 };
 const element_pair$240$body = (
 	input: ArmInput<PathInput<PythonMap, 'element.pair', 'pair'>, element_pair$Slots>
@@ -94889,7 +94951,13 @@ const literal_boolean_false$70$body = (input: PathInput<PythonMap, 'literal.bool
 	return 70;
 };
 const literal_boolean_false$70 = (input: PathInput<PythonMap, 'literal.boolean.false', 'false'>) => {
-	return commentedBuild(literal_boolean_false$70$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		literal_boolean_false$70$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'literal.boolean.false'
+	);
 };
 const literal_boolean_true$69$body = (input: PathInput<PythonMap, 'literal.boolean.true', 'true'>) => {
 	refuseUnheld('literal.boolean.true', input, ['$value']);
@@ -94897,21 +94965,27 @@ const literal_boolean_true$69$body = (input: PathInput<PythonMap, 'literal.boole
 	return 69;
 };
 const literal_boolean_true$69 = (input: PathInput<PythonMap, 'literal.boolean.true', 'true'>) => {
-	return commentedBuild(literal_boolean_true$69$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		literal_boolean_true$69$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'literal.boolean.true'
+	);
 };
 const literal_ellipsis$63$body = (input: PathInput<PythonMap, 'literal.ellipsis', 'ellipsis'>) => {
 	refuseUnheld('literal.ellipsis', input);
 	return 63;
 };
 const literal_ellipsis$63 = (input: PathInput<PythonMap, 'literal.ellipsis', 'ellipsis'>) => {
-	return commentedBuild(literal_ellipsis$63$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(literal_ellipsis$63$body(input), input, commentNodes, structureKinds, 'literal.ellipsis');
 };
 const literal_null$71$body = (input: PathInput<PythonMap, 'literal.null', 'null'>) => {
 	refuseUnheld('literal.null', input);
 	return 71;
 };
 const literal_null$71 = (input: PathInput<PythonMap, 'literal.null', 'null'>) => {
-	return commentedBuild(literal_null$71$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(literal_null$71$body(input), input, commentNodes, structureKinds, 'literal.null');
 };
 const literal_number_float$102$body = (
 	input: PathInput<PythonMap, 'literal.number.float', 'float'>
@@ -96002,7 +96076,7 @@ const pattern_wildcard$287$body = (input: PathInput<PythonMap, 'pattern.wildcard
 	return 287;
 };
 const pattern_wildcard$287 = (input: PathInput<PythonMap, 'pattern.wildcard'>) => {
-	return commentedBuild(pattern_wildcard$287$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(pattern_wildcard$287$body(input), input, commentNodes, structureKinds, 'pattern.wildcard');
 };
 const statement_assert$147$body = (
 	input: ArmInput<PathInput<PythonMap, 'statement.assert', 'assert'>, statement_assert$Slots>
@@ -96023,14 +96097,14 @@ const statement_break$155$body = (input: PathInput<PythonMap, 'statement.break'>
 	return 155;
 };
 const statement_break$155 = (input: PathInput<PythonMap, 'statement.break'>) => {
-	return commentedBuild(statement_break$155$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(statement_break$155$body(input), input, commentNodes, structureKinds, 'statement.break');
 };
 const statement_continue$156$body = (input: PathInput<PythonMap, 'statement.continue'>) => {
 	refuseUnheld('statement.continue', input);
 	return 156;
 };
 const statement_continue$156 = (input: PathInput<PythonMap, 'statement.continue'>) => {
-	return commentedBuild(statement_continue$156$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(statement_continue$156$body(input), input, commentNodes, structureKinds, 'statement.continue');
 };
 const statement_delete$152$body = (
 	input: ArmInput<PathInput<PythonMap, 'statement.delete', 'delete'>, statement_delete$Slots>
@@ -96048,7 +96122,7 @@ const statement_empty$154$body = (input: PathInput<PythonMap, 'statement.empty'>
 	return 154;
 };
 const statement_empty$154 = (input: PathInput<PythonMap, 'statement.empty'>) => {
-	return commentedBuild(statement_empty$154$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(statement_empty$154$body(input), input, commentNodes, structureKinds, 'statement.empty');
 };
 const statement_exec$178$body = (
 	input: ArmInput<PathInput<PythonMap, 'statement.exec', 'exec'>, statement_exec$Slots>

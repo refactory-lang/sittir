@@ -80362,7 +80362,13 @@ const clause_case_label_default$310$body = (input: PathInput<JavaMap, 'clause.ca
 	return 310;
 };
 const clause_case_label_default$310 = (input: PathInput<JavaMap, 'clause.case.label.default'>) => {
-	return commentedBuild(clause_case_label_default$310$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		clause_case_label_default$310$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'clause.case.label.default'
+	);
 };
 const clause_case_switch$194$body = (
 	input: ArmInput<PathInput<JavaMap, 'clause.case.switch', 'switch'>, clause_case_switch$Slots>
@@ -91303,7 +91309,13 @@ const identifier_receiver$115$body = (input: PathInput<JavaMap, 'identifier.rece
 	return 115;
 };
 const identifier_receiver$115 = (input: PathInput<JavaMap, 'identifier.receiver'>) => {
-	return commentedBuild(identifier_receiver$115$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		identifier_receiver$115$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'identifier.receiver'
+	);
 };
 const identifier_simple$1$body = (
 	input: PathInput<JavaMap, 'identifier.simple', 'identifier' | 'simple'>
@@ -91322,7 +91334,7 @@ const identifier_super$299$body = (input: PathInput<JavaMap, 'identifier.super'>
 	return 299;
 };
 const identifier_super$299 = (input: PathInput<JavaMap, 'identifier.super'>) => {
-	return commentedBuild(identifier_super$299$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(identifier_super$299$body(input), input, commentNodes, structureKinds, 'identifier.super');
 };
 const literal_boolean_false$8$body = (input: PathInput<JavaMap, 'literal.boolean.false', 'false'>) => {
 	refuseUnheld('literal.boolean.false', input, ['$value']);
@@ -91330,7 +91342,13 @@ const literal_boolean_false$8$body = (input: PathInput<JavaMap, 'literal.boolean
 	return 8;
 };
 const literal_boolean_false$8 = (input: PathInput<JavaMap, 'literal.boolean.false', 'false'>) => {
-	return commentedBuild(literal_boolean_false$8$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		literal_boolean_false$8$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'literal.boolean.false'
+	);
 };
 const literal_boolean_true$7$body = (input: PathInput<JavaMap, 'literal.boolean.true', 'true'>) => {
 	refuseUnheld('literal.boolean.true', input, ['$value']);
@@ -91338,7 +91356,13 @@ const literal_boolean_true$7$body = (input: PathInput<JavaMap, 'literal.boolean.
 	return 7;
 };
 const literal_boolean_true$7 = (input: PathInput<JavaMap, 'literal.boolean.true', 'true'>) => {
-	return commentedBuild(literal_boolean_true$7$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		literal_boolean_true$7$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'literal.boolean.true'
+	);
 };
 const literal_character$134$body = (
 	input: PathInput<JavaMap, 'literal.character', 'character'>
@@ -91408,7 +91432,7 @@ const literal_null$16$body = (input: PathInput<JavaMap, 'literal.null', 'null'>)
 	return 16;
 };
 const literal_null$16 = (input: PathInput<JavaMap, 'literal.null', 'null'>) => {
-	return commentedBuild(literal_null$16$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(literal_null$16$body(input), input, commentNodes, structureKinds, 'literal.null');
 };
 const literal_number_float$138$body = (
 	input: PathInput<JavaMap, 'literal.number.float', 'float'>
@@ -91771,7 +91795,7 @@ const pattern_wildcard$64$body = (input: PathInput<JavaMap, 'pattern.wildcard'>)
 	return 64;
 };
 const pattern_wildcard$64 = (input: PathInput<JavaMap, 'pattern.wildcard'>) => {
-	return commentedBuild(pattern_wildcard$64$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(pattern_wildcard$64$body(input), input, commentNodes, structureKinds, 'pattern.wildcard');
 };
 const statement_assert$206$body = (
 	input: ArmInput<PathInput<JavaMap, 'statement.assert', 'assert'>, statement_assert$Slots>
@@ -91840,7 +91864,7 @@ const statement_empty$305$body = (input: PathInput<JavaMap, 'statement.empty'>) 
 	return 305;
 };
 const statement_empty$305 = (input: PathInput<JavaMap, 'statement.empty'>) => {
-	return commentedBuild(statement_empty$305$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(statement_empty$305$body(input), input, commentNodes, structureKinds, 'statement.empty');
 };
 const statement_if$222$body = (
 	input: ArmInput<PathInput<JavaMap, 'statement.if', 'if'>, statement_if$Slots>
@@ -92388,112 +92412,208 @@ const type_primitive_boolean$109$body = (input: PathInput<JavaMap, 'type.primiti
 	return 109;
 };
 const type_primitive_boolean$109 = (input: PathInput<JavaMap, 'type.primitive.boolean'>) => {
-	return commentedBuild(type_primitive_boolean$109$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_boolean$109$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.boolean'
+	);
 };
 const type_primitive_character$106$body = (input: PathInput<JavaMap, 'type.primitive.character'>) => {
 	refuseUnheld('type.primitive.character', input);
 	return 106;
 };
 const type_primitive_character$106 = (input: PathInput<JavaMap, 'type.primitive.character'>) => {
-	return commentedBuild(type_primitive_character$106$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_character$106$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.character'
+	);
 };
 const type_primitive_floating$107$body = (input: PathInput<JavaMap, 'type.primitive.floating'>) => {
 	refuseUnheld('type.primitive.floating', input, ['$value']);
 	return 107;
 };
 const type_primitive_floating$107 = (input: PathInput<JavaMap, 'type.primitive.floating'>) => {
-	return commentedBuild(type_primitive_floating$107$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_floating$107$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.floating'
+	);
 };
 const type_primitive_floating$108$body = (input: PathInput<JavaMap, 'type.primitive.floating'>) => {
 	refuseUnheld('type.primitive.floating', input, ['$value']);
 	return 108;
 };
 const type_primitive_floating$108 = (input: PathInput<JavaMap, 'type.primitive.floating'>) => {
-	return commentedBuild(type_primitive_floating$108$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_floating$108$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.floating'
+	);
 };
 const type_primitive_floating_float32$107$body = (input: PathInput<JavaMap, 'type.primitive.floating.float32'>) => {
 	refuseUnheld('type.primitive.floating.float32', input);
 	return 107;
 };
 const type_primitive_floating_float32$107 = (input: PathInput<JavaMap, 'type.primitive.floating.float32'>) => {
-	return commentedBuild(type_primitive_floating_float32$107$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_floating_float32$107$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.floating.float32'
+	);
 };
 const type_primitive_floating_float64$108$body = (input: PathInput<JavaMap, 'type.primitive.floating.float64'>) => {
 	refuseUnheld('type.primitive.floating.float64', input);
 	return 108;
 };
 const type_primitive_floating_float64$108 = (input: PathInput<JavaMap, 'type.primitive.floating.float64'>) => {
-	return commentedBuild(type_primitive_floating_float64$108$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_floating_float64$108$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.floating.float64'
+	);
 };
 const type_primitive_integral$102$body = (input: PathInput<JavaMap, 'type.primitive.integral'>) => {
 	refuseUnheld('type.primitive.integral', input, ['$value']);
 	return 102;
 };
 const type_primitive_integral$102 = (input: PathInput<JavaMap, 'type.primitive.integral'>) => {
-	return commentedBuild(type_primitive_integral$102$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral$102$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral'
+	);
 };
 const type_primitive_integral$103$body = (input: PathInput<JavaMap, 'type.primitive.integral'>) => {
 	refuseUnheld('type.primitive.integral', input, ['$value']);
 	return 103;
 };
 const type_primitive_integral$103 = (input: PathInput<JavaMap, 'type.primitive.integral'>) => {
-	return commentedBuild(type_primitive_integral$103$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral$103$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral'
+	);
 };
 const type_primitive_integral$104$body = (input: PathInput<JavaMap, 'type.primitive.integral'>) => {
 	refuseUnheld('type.primitive.integral', input, ['$value']);
 	return 104;
 };
 const type_primitive_integral$104 = (input: PathInput<JavaMap, 'type.primitive.integral'>) => {
-	return commentedBuild(type_primitive_integral$104$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral$104$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral'
+	);
 };
 const type_primitive_integral$105$body = (input: PathInput<JavaMap, 'type.primitive.integral'>) => {
 	refuseUnheld('type.primitive.integral', input, ['$value']);
 	return 105;
 };
 const type_primitive_integral$105 = (input: PathInput<JavaMap, 'type.primitive.integral'>) => {
-	return commentedBuild(type_primitive_integral$105$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral$105$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral'
+	);
 };
 const type_primitive_integral$106$body = (input: PathInput<JavaMap, 'type.primitive.integral'>) => {
 	refuseUnheld('type.primitive.integral', input, ['$value']);
 	return 106;
 };
 const type_primitive_integral$106 = (input: PathInput<JavaMap, 'type.primitive.integral'>) => {
-	return commentedBuild(type_primitive_integral$106$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral$106$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral'
+	);
 };
 const type_primitive_integral_int16$103$body = (input: PathInput<JavaMap, 'type.primitive.integral.int16'>) => {
 	refuseUnheld('type.primitive.integral.int16', input);
 	return 103;
 };
 const type_primitive_integral_int16$103 = (input: PathInput<JavaMap, 'type.primitive.integral.int16'>) => {
-	return commentedBuild(type_primitive_integral_int16$103$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral_int16$103$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral.int16'
+	);
 };
 const type_primitive_integral_int32$104$body = (input: PathInput<JavaMap, 'type.primitive.integral.int32'>) => {
 	refuseUnheld('type.primitive.integral.int32', input);
 	return 104;
 };
 const type_primitive_integral_int32$104 = (input: PathInput<JavaMap, 'type.primitive.integral.int32'>) => {
-	return commentedBuild(type_primitive_integral_int32$104$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral_int32$104$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral.int32'
+	);
 };
 const type_primitive_integral_int64$105$body = (input: PathInput<JavaMap, 'type.primitive.integral.int64'>) => {
 	refuseUnheld('type.primitive.integral.int64', input);
 	return 105;
 };
 const type_primitive_integral_int64$105 = (input: PathInput<JavaMap, 'type.primitive.integral.int64'>) => {
-	return commentedBuild(type_primitive_integral_int64$105$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral_int64$105$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral.int64'
+	);
 };
 const type_primitive_integral_int8$102$body = (input: PathInput<JavaMap, 'type.primitive.integral.int8'>) => {
 	refuseUnheld('type.primitive.integral.int8', input);
 	return 102;
 };
 const type_primitive_integral_int8$102 = (input: PathInput<JavaMap, 'type.primitive.integral.int8'>) => {
-	return commentedBuild(type_primitive_integral_int8$102$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral_int8$102$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral.int8'
+	);
 };
 const type_primitive_void$110$body = (input: PathInput<JavaMap, 'type.primitive.void'>) => {
 	refuseUnheld('type.primitive.void', input);
 	return 110;
 };
 const type_primitive_void$110 = (input: PathInput<JavaMap, 'type.primitive.void'>) => {
-	return commentedBuild(type_primitive_void$110$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_void$110$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.void'
+	);
 };
 const type_wildcard$191$body = (
 	input: ArmInput<PathInput<JavaMap, 'type.wildcard', 'wildcard'>, type_wildcard$Slots>

@@ -107,7 +107,11 @@ export function refuseUnheld(
 	if (typeof structure !== 'object' || structure === null) return;
 	for (const key in structure) {
 		const value = (structure as Readonly<Record<string, unknown>>)[key];
-		if (value === undefined || key === '$path' || key === '$trivia') continue;
+		if (value === undefined || key === '$path') continue;
+		if (key === '$trivia') {
+			if (owner === 'comment' || owner.startsWith('comment.')) throw new Error(`${owner} takes no $trivia`);
+			continue;
+		}
 		if (value === null) unbuilt(`${owner}.${key}`, value);
 		if (key === '$modifiers') {
 			const modifier = [value as string | readonly string[]].flat().find((name) => !modifiers.includes(name));
@@ -253,10 +257,14 @@ const runsOf = (entries: readonly unknown[], joins: CommentNodes['joins']): read
 	return runs;
 };
 
-export const commentedBuild = <N>(node: N, input: unknown, comment: CommentNodes, structures: readonly number[]): N => {
+export const commentedBuild = <N>(node: N, input: unknown, comment: CommentNodes, structures: readonly number[], path?: string): N => {
 	const given = typeof input === 'object' && input !== null ? (input as { readonly $trivia?: unknown }).$trivia : undefined;
 	if (given === undefined) return node;
 	const trivia = sidesGiven(given);
+	if (typeof node === 'number') {
+		if (Object.values(trivia).every((entries) => entries === undefined || entries.length === 0)) return node;
+		throw new Error(`${path ?? (input as { readonly $path?: string }).$path} holds no comments: it is written as a bare word, so put the comment on the statement that holds it`);
+	}
 	const nodesOf = (side: TriviaSideName): unknown[] => runsOf(trivia[side] ?? [], comment.joins).flatMap((entry) => written(comment, entry));
 	if (isLeafLiteral(node)) {
 		const leading = [...nodesOf('leading'), ...nodesOf('inner')];
@@ -288,7 +296,7 @@ export const commentedAround = (value: unknown, seat: SeatAgain, comment: Commen
 	const structure = value as { readonly $trivia: Sides };
 	const { leading, trailing, ...rest } = structure.$trivia;
 	const built = seat({ ...structure, $trivia: Object.keys(rest).length === 0 ? undefined : rest } as never);
-	return commentedBuild(built, { $trivia: { leading, trailing } }, comment, structures) as never;
+	return commentedBuild(built, { $trivia: { leading, trailing } }, comment, structures, (value as { readonly $path?: string }).$path) as never;
 };
 
 export function refuseOtherValue(path: string, structure: string | { readonly $value?: unknown }, own: boolean | number | string): void {

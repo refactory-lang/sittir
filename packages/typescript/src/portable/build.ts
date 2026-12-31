@@ -167148,7 +167148,13 @@ const clause_case_label_default$424$body = (input: PathInput<TypeScriptMap, 'cla
 	return 424;
 };
 const clause_case_label_default$424 = (input: PathInput<TypeScriptMap, 'clause.case.label.default'>) => {
-	return commentedBuild(clause_case_label_default$424$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		clause_case_label_default$424$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'clause.case.label.default'
+	);
 };
 const clause_case_switch$232$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'clause.case.switch'>, clause_case_switch$Slots>
@@ -176542,7 +176548,13 @@ const expression_call_import$199$body = (input: PathInput<TypeScriptMap, 'expres
 	return 199;
 };
 const expression_call_import$199 = (input: PathInput<TypeScriptMap, 'expression.call.import'>) => {
-	return commentedBuild(expression_call_import$199$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		expression_call_import$199$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'expression.call.import'
+	);
 };
 const expression_call_member$433$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
@@ -177186,14 +177198,14 @@ const expression_meta$445$body = (input: PathInput<TypeScriptMap, 'expression.me
 	return 445;
 };
 const expression_meta$445 = (input: PathInput<TypeScriptMap, 'expression.meta'>) => {
-	return commentedBuild(expression_meta$445$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(expression_meta$445$body(input), input, commentNodes, structureKinds, 'expression.meta');
 };
 const expression_meta$446$body = (input: PathInput<TypeScriptMap, 'expression.meta'>) => {
 	refuseUnheld('expression.meta', input, ['$value']);
 	return 446;
 };
 const expression_meta$446 = (input: PathInput<TypeScriptMap, 'expression.meta'>) => {
-	return commentedBuild(expression_meta$446$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(expression_meta$446$body(input), input, commentNodes, structureKinds, 'expression.meta');
 };
 const expression_parenthesized$236$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
@@ -177553,7 +177565,13 @@ const identifier_receiver$281$body = (input: PathInput<TypeScriptMap, 'identifie
 	return 281;
 };
 const identifier_receiver$281 = (input: PathInput<TypeScriptMap, 'identifier.receiver'>) => {
-	return commentedBuild(identifier_receiver$281$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		identifier_receiver$281$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'identifier.receiver'
+	);
 };
 const identifier_simple$1$body = (
 	input: PathInput<TypeScriptMap, 'identifier.simple', 'identifier' | 'simple'>
@@ -177571,7 +177589,7 @@ const identifier_simple$7$body = (input: PathInput<TypeScriptMap, 'identifier.si
 	return 7;
 };
 const identifier_simple$7 = (input: PathInput<TypeScriptMap, 'identifier.simple', 'identifier' | 'simple'>) => {
-	return commentedBuild(identifier_simple$7$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(identifier_simple$7$body(input), input, commentNodes, structureKinds, 'identifier.simple');
 };
 const identifier_super$282$body = (input: PathInput<TypeScriptMap, 'identifier.super'>) => {
 	refuseUnheld('identifier.super', input, ['$value']);
@@ -177579,7 +177597,7 @@ const identifier_super$282$body = (input: PathInput<TypeScriptMap, 'identifier.s
 	return 282;
 };
 const identifier_super$282 = (input: PathInput<TypeScriptMap, 'identifier.super'>) => {
-	return commentedBuild(identifier_super$282$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(identifier_super$282$body(input), input, commentNodes, structureKinds, 'identifier.super');
 };
 const literal_boolean_false$284$body = (input: PathInput<TypeScriptMap, 'literal.boolean.false', 'false'>) => {
 	refuseUnheld('literal.boolean.false', input, ['$value']);
@@ -177587,7 +177605,13 @@ const literal_boolean_false$284$body = (input: PathInput<TypeScriptMap, 'literal
 	return 284;
 };
 const literal_boolean_false$284 = (input: PathInput<TypeScriptMap, 'literal.boolean.false', 'false'>) => {
-	return commentedBuild(literal_boolean_false$284$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		literal_boolean_false$284$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'literal.boolean.false'
+	);
 };
 const literal_boolean_true$283$body = (input: PathInput<TypeScriptMap, 'literal.boolean.true', 'true'>) => {
 	refuseUnheld('literal.boolean.true', input, ['$value']);
@@ -177595,21 +177619,33 @@ const literal_boolean_true$283$body = (input: PathInput<TypeScriptMap, 'literal.
 	return 283;
 };
 const literal_boolean_true$283 = (input: PathInput<TypeScriptMap, 'literal.boolean.true', 'true'>) => {
-	return commentedBuild(literal_boolean_true$283$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		literal_boolean_true$283$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'literal.boolean.true'
+	);
 };
 const literal_null$285$body = (input: PathInput<TypeScriptMap, 'literal.null', 'null'>) => {
 	refuseUnheld('literal.null', input);
 	return 285;
 };
 const literal_null$285 = (input: PathInput<TypeScriptMap, 'literal.null', 'null'>) => {
-	return commentedBuild(literal_null$285$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(literal_null$285$body(input), input, commentNodes, structureKinds, 'literal.null');
 };
 const literal_null_undefined$117$body = (input: PathInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>) => {
 	refuseUnheld('literal.null.undefined', input);
 	return 117;
 };
 const literal_null_undefined$117 = (input: PathInput<TypeScriptMap, 'literal.null.undefined', 'undefined'>) => {
-	return commentedBuild(literal_null_undefined$117$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		literal_null_undefined$117$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'literal.null.undefined'
+	);
 };
 const literal_number$135$body = (
 	input: PathInput<TypeScriptMap, 'literal.number'>
@@ -178118,7 +178154,7 @@ const statement_empty$229$body = (input: PathInput<TypeScriptMap, 'statement.emp
 	return 229;
 };
 const statement_empty$229 = (input: PathInput<TypeScriptMap, 'statement.empty'>) => {
-	return commentedBuild(statement_empty$229$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(statement_empty$229$body(input), input, commentNodes, structureKinds, 'statement.empty');
 };
 const statement_export$432$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.export', 'export'>, statement_export$Slots>
@@ -179464,7 +179500,13 @@ const type_expression_unary_unique$126$body = (input: PathInput<TypeScriptMap, '
 	return 126;
 };
 const type_expression_unary_unique$126 = (input: PathInput<TypeScriptMap, 'type.expression.unary.unique'>) => {
-	return commentedBuild(type_expression_unary_unique$126$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_expression_unary_unique$126$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.expression.unary.unique'
+	);
 };
 const type_predicate$331$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.predicate', 'predicate'>, type_predicate$Slots>
@@ -179518,84 +179560,90 @@ const type_primitive$126$body = (input: PathInput<TypeScriptMap, 'type.primitive
 	return 126;
 };
 const type_primitive$126 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$126$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$126$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$127$body = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 127;
 };
 const type_primitive$127 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$127$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$127$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$128$body = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 128;
 };
 const type_primitive$128 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$128$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$128$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$39$body = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 39;
 };
 const type_primitive$39 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$39$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$39$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$58$body = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 58;
 };
 const type_primitive$58 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$58$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$58$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$59$body = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 59;
 };
 const type_primitive$59 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$59$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$59$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$60$body = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 60;
 };
 const type_primitive$60 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$60$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$60$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$61$body = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 61;
 };
 const type_primitive$61 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$61$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$61$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$62$body = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 62;
 };
 const type_primitive$62 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$62$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$62$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$63$body = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 63;
 };
 const type_primitive$63 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$63$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$63$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$72$body = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 72;
 };
 const type_primitive$72 = (input: PathInput<TypeScriptMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$72$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$72$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive_boolean$60$body = (input: PathInput<TypeScriptMap, 'type.primitive.boolean'>) => {
 	refuseUnheld('type.primitive.boolean', input);
 	return 60;
 };
 const type_primitive_boolean$60 = (input: PathInput<TypeScriptMap, 'type.primitive.boolean'>) => {
-	return commentedBuild(type_primitive_boolean$60$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_boolean$60$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.boolean'
+	);
 };
 const type_primitive_floating_float64$59$body = (
 	input: PathInput<TypeScriptMap, 'type.primitive.floating.float64'>
@@ -179604,70 +179652,118 @@ const type_primitive_floating_float64$59$body = (
 	return 59;
 };
 const type_primitive_floating_float64$59 = (input: PathInput<TypeScriptMap, 'type.primitive.floating.float64'>) => {
-	return commentedBuild(type_primitive_floating_float64$59$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_floating_float64$59$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.floating.float64'
+	);
 };
 const type_primitive_integral_big$72$body = (input: PathInput<TypeScriptMap, 'type.primitive.integral.big'>) => {
 	refuseUnheld('type.primitive.integral.big', input);
 	return 72;
 };
 const type_primitive_integral_big$72 = (input: PathInput<TypeScriptMap, 'type.primitive.integral.big'>) => {
-	return commentedBuild(type_primitive_integral_big$72$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral_big$72$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral.big'
+	);
 };
 const type_primitive_never$128$body = (input: PathInput<TypeScriptMap, 'type.primitive.never'>) => {
 	refuseUnheld('type.primitive.never', input);
 	return 128;
 };
 const type_primitive_never$128 = (input: PathInput<TypeScriptMap, 'type.primitive.never'>) => {
-	return commentedBuild(type_primitive_never$128$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_never$128$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.never'
+	);
 };
 const type_primitive_object$63$body = (input: PathInput<TypeScriptMap, 'type.primitive.object'>) => {
 	refuseUnheld('type.primitive.object', input);
 	return 63;
 };
 const type_primitive_object$63 = (input: PathInput<TypeScriptMap, 'type.primitive.object'>) => {
-	return commentedBuild(type_primitive_object$63$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_object$63$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.object'
+	);
 };
 const type_primitive_string$61$body = (input: PathInput<TypeScriptMap, 'type.primitive.string'>) => {
 	refuseUnheld('type.primitive.string', input);
 	return 61;
 };
 const type_primitive_string$61 = (input: PathInput<TypeScriptMap, 'type.primitive.string'>) => {
-	return commentedBuild(type_primitive_string$61$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_string$61$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.string'
+	);
 };
 const type_primitive_symbol$62$body = (input: PathInput<TypeScriptMap, 'type.primitive.symbol'>) => {
 	refuseUnheld('type.primitive.symbol', input);
 	return 62;
 };
 const type_primitive_symbol$62 = (input: PathInput<TypeScriptMap, 'type.primitive.symbol'>) => {
-	return commentedBuild(type_primitive_symbol$62$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_symbol$62$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.symbol'
+	);
 };
 const type_primitive_unchecked$58$body = (input: PathInput<TypeScriptMap, 'type.primitive.unchecked'>) => {
 	refuseUnheld('type.primitive.unchecked', input);
 	return 58;
 };
 const type_primitive_unchecked$58 = (input: PathInput<TypeScriptMap, 'type.primitive.unchecked'>) => {
-	return commentedBuild(type_primitive_unchecked$58$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_unchecked$58$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.unchecked'
+	);
 };
 const type_primitive_unknown$127$body = (input: PathInput<TypeScriptMap, 'type.primitive.unknown'>) => {
 	refuseUnheld('type.primitive.unknown', input);
 	return 127;
 };
 const type_primitive_unknown$127 = (input: PathInput<TypeScriptMap, 'type.primitive.unknown'>) => {
-	return commentedBuild(type_primitive_unknown$127$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_unknown$127$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.unknown'
+	);
 };
 const type_primitive_void$39$body = (input: PathInput<TypeScriptMap, 'type.primitive.void'>) => {
 	refuseUnheld('type.primitive.void', input);
 	return 39;
 };
 const type_primitive_void$39 = (input: PathInput<TypeScriptMap, 'type.primitive.void'>) => {
-	return commentedBuild(type_primitive_void$39$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive_void$39$body(input), input, commentNodes, structureKinds, 'type.primitive.void');
 };
 const type_receiver$552$body = (input: PathInput<TypeScriptMap, 'type.receiver'>) => {
 	refuseUnheld('type.receiver', input);
 	return 552;
 };
 const type_receiver$552 = (input: PathInput<TypeScriptMap, 'type.receiver'>) => {
-	return commentedBuild(type_receiver$552$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_receiver$552$body(input), input, commentNodes, structureKinds, 'type.receiver');
 };
 const type_template$342$body = (
 	input: ArmInput<PathInput<TypeScriptMap, 'type.template', 'template'>, type_template$Slots>

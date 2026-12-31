@@ -79234,7 +79234,13 @@ const clause_case_label_default$279$body = (input: PathInput<GoMap, 'clause.case
 	return 279;
 };
 const clause_case_label_default$279 = (input: PathInput<GoMap, 'clause.case.label.default'>) => {
-	return commentedBuild(clause_case_label_default$279$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		clause_case_label_default$279$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'clause.case.label.default'
+	);
 };
 const clause_case_select$218$body = (
 	input: ArmInput<PathInput<GoMap, 'clause.case.select'>, clause_case_select$Slots>
@@ -83625,7 +83631,7 @@ const identifier_simple$249$body = (input: PathInput<GoMap, 'identifier.simple',
 	return 249;
 };
 const identifier_simple$249 = (input: PathInput<GoMap, 'identifier.simple', 'identifier' | 'simple'>) => {
-	return commentedBuild(identifier_simple$249$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(identifier_simple$249$body(input), input, commentNodes, structureKinds, 'identifier.simple');
 };
 const literal_boolean_false$248$body = (input: PathInput<GoMap, 'literal.boolean.false', 'false'>) => {
 	refuseUnheld('literal.boolean.false', input, ['$value']);
@@ -83633,7 +83639,13 @@ const literal_boolean_false$248$body = (input: PathInput<GoMap, 'literal.boolean
 	return 248;
 };
 const literal_boolean_false$248 = (input: PathInput<GoMap, 'literal.boolean.false', 'false'>) => {
-	return commentedBuild(literal_boolean_false$248$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		literal_boolean_false$248$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'literal.boolean.false'
+	);
 };
 const literal_boolean_true$247$body = (input: PathInput<GoMap, 'literal.boolean.true', 'true'>) => {
 	refuseUnheld('literal.boolean.true', input, ['$value']);
@@ -83641,7 +83653,13 @@ const literal_boolean_true$247$body = (input: PathInput<GoMap, 'literal.boolean.
 	return 247;
 };
 const literal_boolean_true$247 = (input: PathInput<GoMap, 'literal.boolean.true', 'true'>) => {
-	return commentedBuild(literal_boolean_true$247$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		literal_boolean_true$247$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'literal.boolean.true'
+	);
 };
 const literal_character$129$body = (
 	input: PathInput<GoMap, 'literal.character', 'character'>
@@ -83726,7 +83744,7 @@ const literal_null$246$body = (input: PathInput<GoMap, 'literal.null', 'null'>) 
 	return 246;
 };
 const literal_null$246 = (input: PathInput<GoMap, 'literal.null', 'null'>) => {
-	return commentedBuild(literal_null$246$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(literal_null$246$body(input), input, commentNodes, structureKinds, 'literal.null');
 };
 const literal_number_float$110$body = (
 	input: PathInput<GoMap, 'literal.number.float', 'float'>
@@ -84104,7 +84122,7 @@ const pattern_wildcard$7$body = (input: PathInput<GoMap, 'pattern.wildcard'>) =>
 	return 7;
 };
 const pattern_wildcard$7 = (input: PathInput<GoMap, 'pattern.wildcard'>) => {
-	return commentedBuild(pattern_wildcard$7$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(pattern_wildcard$7$body(input), input, commentNodes, structureKinds, 'pattern.wildcard');
 };
 const statement_block$186$body = (
 	input: ArmInput<PathInput<GoMap, 'statement.block', 'block'>, statement_block$Slots>
@@ -84164,14 +84182,20 @@ const statement_empty$189$body = (input: PathInput<GoMap, 'statement.empty'>) =>
 	return 189;
 };
 const statement_empty$189 = (input: PathInput<GoMap, 'statement.empty'>) => {
-	return commentedBuild(statement_empty$189$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(statement_empty$189$body(input), input, commentNodes, structureKinds, 'statement.empty');
 };
 const statement_fallthrough$200$body = (input: PathInput<GoMap, 'statement.fallthrough'>) => {
 	refuseUnheld('statement.fallthrough', input);
 	return 200;
 };
 const statement_fallthrough$200 = (input: PathInput<GoMap, 'statement.fallthrough'>) => {
-	return commentedBuild(statement_fallthrough$200$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		statement_fallthrough$200$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'statement.fallthrough'
+	);
 };
 const statement_go$205$body = (
 	input: ArmInput<PathInput<GoMap, 'statement.go', 'go'>, statement_go$Slots>
@@ -84918,224 +84942,320 @@ const type_primitive$15$body = (input: PathInput<GoMap, 'type.primitive'>) => {
 	return 15;
 };
 const type_primitive$15 = (input: PathInput<GoMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$15$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$15$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$16$body = (input: PathInput<GoMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 16;
 };
 const type_primitive$16 = (input: PathInput<GoMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$16$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$16$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$17$body = (input: PathInput<GoMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 17;
 };
 const type_primitive$17 = (input: PathInput<GoMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$17$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$17$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$18$body = (input: PathInput<GoMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 18;
 };
 const type_primitive$18 = (input: PathInput<GoMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$18$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$18$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$19$body = (input: PathInput<GoMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 19;
 };
 const type_primitive$19 = (input: PathInput<GoMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$19$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$19$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$20$body = (input: PathInput<GoMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 20;
 };
 const type_primitive$20 = (input: PathInput<GoMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$20$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$20$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$21$body = (input: PathInput<GoMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 21;
 };
 const type_primitive$21 = (input: PathInput<GoMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$21$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$21$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$22$body = (input: PathInput<GoMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 22;
 };
 const type_primitive$22 = (input: PathInput<GoMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$22$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$22$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$23$body = (input: PathInput<GoMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 23;
 };
 const type_primitive$23 = (input: PathInput<GoMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$23$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$23$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$24$body = (input: PathInput<GoMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 24;
 };
 const type_primitive$24 = (input: PathInput<GoMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$24$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$24$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$25$body = (input: PathInput<GoMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 25;
 };
 const type_primitive$25 = (input: PathInput<GoMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$25$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$25$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$26$body = (input: PathInput<GoMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 26;
 };
 const type_primitive$26 = (input: PathInput<GoMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$26$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$26$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$27$body = (input: PathInput<GoMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 27;
 };
 const type_primitive$27 = (input: PathInput<GoMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$27$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$27$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$28$body = (input: PathInput<GoMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 28;
 };
 const type_primitive$28 = (input: PathInput<GoMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$28$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$28$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$29$body = (input: PathInput<GoMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 29;
 };
 const type_primitive$29 = (input: PathInput<GoMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$29$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$29$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$30$body = (input: PathInput<GoMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 30;
 };
 const type_primitive$30 = (input: PathInput<GoMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$30$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$30$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive_boolean$15$body = (input: PathInput<GoMap, 'type.primitive.boolean'>) => {
 	refuseUnheld('type.primitive.boolean', input);
 	return 15;
 };
 const type_primitive_boolean$15 = (input: PathInput<GoMap, 'type.primitive.boolean'>) => {
-	return commentedBuild(type_primitive_boolean$15$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_boolean$15$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.boolean'
+	);
 };
 const type_primitive_character$30$body = (input: PathInput<GoMap, 'type.primitive.character'>) => {
 	refuseUnheld('type.primitive.character', input);
 	return 30;
 };
 const type_primitive_character$30 = (input: PathInput<GoMap, 'type.primitive.character'>) => {
-	return commentedBuild(type_primitive_character$30$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_character$30$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.character'
+	);
 };
 const type_primitive_floating_float32$28$body = (input: PathInput<GoMap, 'type.primitive.floating.float32'>) => {
 	refuseUnheld('type.primitive.floating.float32', input);
 	return 28;
 };
 const type_primitive_floating_float32$28 = (input: PathInput<GoMap, 'type.primitive.floating.float32'>) => {
-	return commentedBuild(type_primitive_floating_float32$28$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_floating_float32$28$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.floating.float32'
+	);
 };
 const type_primitive_floating_float64$29$body = (input: PathInput<GoMap, 'type.primitive.floating.float64'>) => {
 	refuseUnheld('type.primitive.floating.float64', input);
 	return 29;
 };
 const type_primitive_floating_float64$29 = (input: PathInput<GoMap, 'type.primitive.floating.float64'>) => {
-	return commentedBuild(type_primitive_floating_float64$29$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_floating_float64$29$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.floating.float64'
+	);
 };
 const type_primitive_integral$17$body = (input: PathInput<GoMap, 'type.primitive.integral'>) => {
 	refuseUnheld('type.primitive.integral', input, ['$value']);
 	return 17;
 };
 const type_primitive_integral$17 = (input: PathInput<GoMap, 'type.primitive.integral'>) => {
-	return commentedBuild(type_primitive_integral$17$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral$17$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral'
+	);
 };
 const type_primitive_integral$22$body = (input: PathInput<GoMap, 'type.primitive.integral'>) => {
 	refuseUnheld('type.primitive.integral', input, ['$value']);
 	return 22;
 };
 const type_primitive_integral$22 = (input: PathInput<GoMap, 'type.primitive.integral'>) => {
-	return commentedBuild(type_primitive_integral$22$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral$22$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral'
+	);
 };
 const type_primitive_integral_int16$19$body = (input: PathInput<GoMap, 'type.primitive.integral.int16'>) => {
 	refuseUnheld('type.primitive.integral.int16', input, ['$value']);
 	return 19;
 };
 const type_primitive_integral_int16$19 = (input: PathInput<GoMap, 'type.primitive.integral.int16'>) => {
-	return commentedBuild(type_primitive_integral_int16$19$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral_int16$19$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral.int16'
+	);
 };
 const type_primitive_integral_int16$24$body = (input: PathInput<GoMap, 'type.primitive.integral.int16'>) => {
 	refuseUnheld('type.primitive.integral.int16', input, ['$value']);
 	return 24;
 };
 const type_primitive_integral_int16$24 = (input: PathInput<GoMap, 'type.primitive.integral.int16'>) => {
-	return commentedBuild(type_primitive_integral_int16$24$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral_int16$24$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral.int16'
+	);
 };
 const type_primitive_integral_int32$20$body = (input: PathInput<GoMap, 'type.primitive.integral.int32'>) => {
 	refuseUnheld('type.primitive.integral.int32', input, ['$value']);
 	return 20;
 };
 const type_primitive_integral_int32$20 = (input: PathInput<GoMap, 'type.primitive.integral.int32'>) => {
-	return commentedBuild(type_primitive_integral_int32$20$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral_int32$20$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral.int32'
+	);
 };
 const type_primitive_integral_int32$25$body = (input: PathInput<GoMap, 'type.primitive.integral.int32'>) => {
 	refuseUnheld('type.primitive.integral.int32', input, ['$value']);
 	return 25;
 };
 const type_primitive_integral_int32$25 = (input: PathInput<GoMap, 'type.primitive.integral.int32'>) => {
-	return commentedBuild(type_primitive_integral_int32$25$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral_int32$25$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral.int32'
+	);
 };
 const type_primitive_integral_int64$21$body = (input: PathInput<GoMap, 'type.primitive.integral.int64'>) => {
 	refuseUnheld('type.primitive.integral.int64', input, ['$value']);
 	return 21;
 };
 const type_primitive_integral_int64$21 = (input: PathInput<GoMap, 'type.primitive.integral.int64'>) => {
-	return commentedBuild(type_primitive_integral_int64$21$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral_int64$21$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral.int64'
+	);
 };
 const type_primitive_integral_int64$26$body = (input: PathInput<GoMap, 'type.primitive.integral.int64'>) => {
 	refuseUnheld('type.primitive.integral.int64', input, ['$value']);
 	return 26;
 };
 const type_primitive_integral_int64$26 = (input: PathInput<GoMap, 'type.primitive.integral.int64'>) => {
-	return commentedBuild(type_primitive_integral_int64$26$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral_int64$26$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral.int64'
+	);
 };
 const type_primitive_integral_int8$18$body = (input: PathInput<GoMap, 'type.primitive.integral.int8'>) => {
 	refuseUnheld('type.primitive.integral.int8', input, ['$value']);
 	return 18;
 };
 const type_primitive_integral_int8$18 = (input: PathInput<GoMap, 'type.primitive.integral.int8'>) => {
-	return commentedBuild(type_primitive_integral_int8$18$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral_int8$18$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral.int8'
+	);
 };
 const type_primitive_integral_int8$23$body = (input: PathInput<GoMap, 'type.primitive.integral.int8'>) => {
 	refuseUnheld('type.primitive.integral.int8', input, ['$value']);
 	return 23;
 };
 const type_primitive_integral_int8$23 = (input: PathInput<GoMap, 'type.primitive.integral.int8'>) => {
-	return commentedBuild(type_primitive_integral_int8$23$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral_int8$23$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral.int8'
+	);
 };
 const type_primitive_integral_size$27$body = (input: PathInput<GoMap, 'type.primitive.integral.size'>) => {
 	refuseUnheld('type.primitive.integral.size', input);
 	return 27;
 };
 const type_primitive_integral_size$27 = (input: PathInput<GoMap, 'type.primitive.integral.size'>) => {
-	return commentedBuild(type_primitive_integral_size$27$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral_size$27$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral.size'
+	);
 };
 const type_primitive_string$16$body = (input: PathInput<GoMap, 'type.primitive.string'>) => {
 	refuseUnheld('type.primitive.string', input);
 	return 16;
 };
 const type_primitive_string$16 = (input: PathInput<GoMap, 'type.primitive.string'>) => {
-	return commentedBuild(type_primitive_string$16$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_string$16$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.string'
+	);
 };
 const clause_case_label_default = (input: PathInput<GoMap, 'clause.case.label.default'>) => {
 	refuseOtherPath('clause.case.label.default', input, ['default']);

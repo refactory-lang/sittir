@@ -192562,7 +192562,7 @@ const argument$433$body = (input: ArmInput<PathInput<RustMap, 'argument'>, argum
 	};
 };
 const argument$433 = (input: ArmInput<PathInput<RustMap, 'argument'>, argument$Slots>) => {
-	return commentedBuild(argument$433$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(argument$433$body(input), input, commentNodes, structureKinds, 'argument');
 };
 const attribute$195$body = (
 	input: ArmInput<PathInput<RustMap, 'attribute'>, attribute$Slots>
@@ -197697,7 +197697,13 @@ const declaration_member_field$434$body = (
 const declaration_member_field$434 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.member.field', 'field'>, declaration_member_field$205_434$Slots>
 ) => {
-	return commentedBuild(declaration_member_field$434$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		declaration_member_field$434$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'declaration.member.field'
+	);
 };
 const declaration_member_field_private$205$body = (
 	input: ArmInput<
@@ -197762,7 +197768,13 @@ const declaration_member_field_private$434 = (
 		declaration_member_field_private$205_434$Slots
 	>
 ) => {
-	return commentedBuild(declaration_member_field_private$434$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		declaration_member_field_private$434$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'declaration.member.field.private'
+	);
 };
 const declaration_member_field_public$205$body = (
 	input: ArmInput<
@@ -197827,7 +197839,13 @@ const declaration_member_field_public$434 = (
 		declaration_member_field_public$205_434$Slots
 	>
 ) => {
-	return commentedBuild(declaration_member_field_public$434$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		declaration_member_field_public$434$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'declaration.member.field.public'
+	);
 };
 const declaration_member_field_public_internal$205$body = (
 	input: ArmInput<
@@ -197892,7 +197910,13 @@ const declaration_member_field_public_internal$434 = (
 		declaration_member_field_public_internal$205_434$Slots
 	>
 ) => {
-	return commentedBuild(declaration_member_field_public_internal$434$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		declaration_member_field_public_internal$434$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'declaration.member.field.public.internal'
+	);
 };
 const declaration_member_field_public_restricted$205$body = (
 	input: ArmInput<
@@ -198033,7 +198057,8 @@ const declaration_member_field_public_restricted$434 = (
 		declaration_member_field_public_restricted$434$body(input),
 		input,
 		commentNodes,
-		structureKinds
+		structureKinds,
+		'declaration.member.field.public.restricted'
 	);
 };
 const declaration_member_method$503$body = (
@@ -206205,7 +206230,13 @@ const declaration_parameter$377$body = (
 const declaration_parameter$377 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.parameter', 'parameter'>, declaration_parameter$497_235_377_449$Slots>
 ) => {
-	return commentedBuild(declaration_parameter$377$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		declaration_parameter$377$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'declaration.parameter'
+	);
 };
 const declaration_parameter$449$body = (
 	input: ArmInput<PathInput<RustMap, 'declaration.parameter', 'parameter'>, declaration_parameter$497_235_377_449$Slots>
@@ -206221,7 +206252,13 @@ const declaration_parameter$449$body = (
 const declaration_parameter$449 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.parameter', 'parameter'>, declaration_parameter$497_235_377_449$Slots>
 ) => {
-	return commentedBuild(declaration_parameter$449$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		declaration_parameter$449$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'declaration.parameter'
+	);
 };
 const declaration_parameter$497$body = (
 	input: ArmInput<PathInput<RustMap, 'declaration.parameter', 'parameter'>, declaration_parameter$497_235_377_449$Slots>
@@ -206232,7 +206269,13 @@ const declaration_parameter$497$body = (
 const declaration_parameter$497 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.parameter', 'parameter'>, declaration_parameter$497_235_377_449$Slots>
 ) => {
-	return commentedBuild(declaration_parameter$497$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		declaration_parameter$497$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'declaration.parameter'
+	);
 };
 const declaration_parameter_receiver$233$body = (
 	input: ArmInput<PathInput<RustMap, 'declaration.parameter.receiver'>, declaration_parameter_receiver$Slots>
@@ -209560,7 +209603,13 @@ const element_type_argument$435$body = (
 const element_type_argument$435 = (
 	input: ArmInput<PathInput<RustMap, 'element.type_argument'>, element_type_argument$Slots>
 ) => {
-	return commentedBuild(element_type_argument$435$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		element_type_argument$435$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'element.type_argument'
+	);
 };
 const element_type_binding$251$body = (
 	input: ArmInput<PathInput<RustMap, 'element.type_binding', 'type_binding'>, element_type_binding$Slots>
@@ -211134,7 +211183,7 @@ const expression_unit$281$body = (input: PathInput<RustMap, 'expression.unit'>) 
 	return 281;
 };
 const expression_unit$281 = (input: PathInput<RustMap, 'expression.unit'>) => {
-	return commentedBuild(expression_unit$281$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(expression_unit$281$body(input), input, commentNodes, structureKinds, 'expression.unit');
 };
 const expression_yield$275$body = (
 	input: ArmInput<PathInput<RustMap, 'expression.yield', 'yield'>, expression_yield$Slots>
@@ -211225,7 +211274,13 @@ const identifier_receiver$128$body = (input: PathInput<RustMap, 'identifier.rece
 	return 128;
 };
 const identifier_receiver$128 = (input: PathInput<RustMap, 'identifier.receiver'>) => {
-	return commentedBuild(identifier_receiver$128$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		identifier_receiver$128$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'identifier.receiver'
+	);
 };
 const identifier_simple$1$body = (
 	input: PathInput<RustMap, 'identifier.simple', 'identifier' | 'simple'>
@@ -211243,35 +211298,35 @@ const identifier_simple$129$body = (input: PathInput<RustMap, 'identifier.simple
 	return 129;
 };
 const identifier_simple$129 = (input: PathInput<RustMap, 'identifier.simple', 'identifier' | 'simple'>) => {
-	return commentedBuild(identifier_simple$129$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(identifier_simple$129$body(input), input, commentNodes, structureKinds, 'identifier.simple');
 };
 const identifier_simple$130$body = (input: PathInput<RustMap, 'identifier.simple', 'identifier' | 'simple'>) => {
 	refuseUnheld('identifier.simple', input, ['$value']);
 	return 130;
 };
 const identifier_simple$130 = (input: PathInput<RustMap, 'identifier.simple', 'identifier' | 'simple'>) => {
-	return commentedBuild(identifier_simple$130$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(identifier_simple$130$body(input), input, commentNodes, structureKinds, 'identifier.simple');
 };
 const identifier_simple$504$body = (input: PathInput<RustMap, 'identifier.simple', 'identifier' | 'simple'>) => {
 	refuseUnheld('identifier.simple', input, ['$value']);
 	return 504;
 };
 const identifier_simple$504 = (input: PathInput<RustMap, 'identifier.simple', 'identifier' | 'simple'>) => {
-	return commentedBuild(identifier_simple$504$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(identifier_simple$504$body(input), input, commentNodes, structureKinds, 'identifier.simple');
 };
 const literal_boolean$118$body = (input: PathInput<RustMap, 'literal.boolean'>) => {
 	refuseUnheld('literal.boolean', input, ['$value']);
 	return 118;
 };
 const literal_boolean$118 = (input: PathInput<RustMap, 'literal.boolean'>) => {
-	return commentedBuild(literal_boolean$118$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(literal_boolean$118$body(input), input, commentNodes, structureKinds, 'literal.boolean');
 };
 const literal_boolean$119$body = (input: PathInput<RustMap, 'literal.boolean'>) => {
 	refuseUnheld('literal.boolean', input, ['$value']);
 	return 119;
 };
 const literal_boolean$119 = (input: PathInput<RustMap, 'literal.boolean'>) => {
-	return commentedBuild(literal_boolean$119$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(literal_boolean$119$body(input), input, commentNodes, structureKinds, 'literal.boolean');
 };
 const literal_boolean_false$119$body = (input: PathInput<RustMap, 'literal.boolean.false', 'false'>) => {
 	refuseUnheld('literal.boolean.false', input, ['$value']);
@@ -211279,7 +211334,13 @@ const literal_boolean_false$119$body = (input: PathInput<RustMap, 'literal.boole
 	return 119;
 };
 const literal_boolean_false$119 = (input: PathInput<RustMap, 'literal.boolean.false', 'false'>) => {
-	return commentedBuild(literal_boolean_false$119$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		literal_boolean_false$119$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'literal.boolean.false'
+	);
 };
 const literal_boolean_true$118$body = (input: PathInput<RustMap, 'literal.boolean.true', 'true'>) => {
 	refuseUnheld('literal.boolean.true', input, ['$value']);
@@ -211287,7 +211348,13 @@ const literal_boolean_true$118$body = (input: PathInput<RustMap, 'literal.boolea
 	return 118;
 };
 const literal_boolean_true$118 = (input: PathInput<RustMap, 'literal.boolean.true', 'true'>) => {
-	return commentedBuild(literal_boolean_true$118$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		literal_boolean_true$118$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'literal.boolean.true'
+	);
 };
 const literal_character$147$body = (
 	input: PathInput<RustMap, 'literal.character', 'character'>
@@ -212082,7 +212149,13 @@ const pattern_element_struct_base$321$body = (input: PathInput<RustMap, 'pattern
 	return 321;
 };
 const pattern_element_struct_base$321 = (input: PathInput<RustMap, 'pattern.element.struct.base'>) => {
-	return commentedBuild(pattern_element_struct_base$321$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		pattern_element_struct_base$321$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'pattern.element.struct.base'
+	);
 };
 const pattern_element_struct_field$423$body = (
 	input: ArmInput<PathInput<RustMap, 'pattern.element.struct.field', 'field'>, pattern_element_struct_field$Slots>
@@ -212529,7 +212602,7 @@ const pattern_wildcard$440$body = (input: PathInput<RustMap, 'pattern.wildcard'>
 	return 440;
 };
 const pattern_wildcard$440 = (input: PathInput<RustMap, 'pattern.wildcard'>) => {
-	return commentedBuild(pattern_wildcard$440$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(pattern_wildcard$440$body(input), input, commentNodes, structureKinds, 'pattern.wildcard');
 };
 const statement_block$313$body = (
 	input: ArmInput<PathInput<RustMap, 'statement.block', 'block'>, statement_block$Slots>
@@ -212734,7 +212807,7 @@ const statement_empty$181$body = (input: PathInput<RustMap, 'statement.empty'>) 
 	return 181;
 };
 const statement_empty$181 = (input: PathInput<RustMap, 'statement.empty'>) => {
-	return commentedBuild(statement_empty$181$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(statement_empty$181$body(input), input, commentNodes, structureKinds, 'statement.empty');
 };
 const statement_if$287$body = (
 	input: ArmInput<PathInput<RustMap, 'statement.if', 'if'>, statement_if$Slots>
@@ -213471,252 +213544,366 @@ const type_expression_unit$244$body = (input: PathInput<RustMap, 'type.expressio
 	return 244;
 };
 const type_expression_unit$244 = (input: PathInput<RustMap, 'type.expression.unit'>) => {
-	return commentedBuild(type_expression_unit$244$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_expression_unit$244$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.expression.unit'
+	);
 };
 const type_primitive$61$body = (input: PathInput<RustMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 61;
 };
 const type_primitive$61 = (input: PathInput<RustMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$61$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$61$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$62$body = (input: PathInput<RustMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 62;
 };
 const type_primitive$62 = (input: PathInput<RustMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$62$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$62$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$63$body = (input: PathInput<RustMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 63;
 };
 const type_primitive$63 = (input: PathInput<RustMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$63$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$63$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$64$body = (input: PathInput<RustMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 64;
 };
 const type_primitive$64 = (input: PathInput<RustMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$64$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$64$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$65$body = (input: PathInput<RustMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 65;
 };
 const type_primitive$65 = (input: PathInput<RustMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$65$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$65$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$66$body = (input: PathInput<RustMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 66;
 };
 const type_primitive$66 = (input: PathInput<RustMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$66$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$66$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$67$body = (input: PathInput<RustMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 67;
 };
 const type_primitive$67 = (input: PathInput<RustMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$67$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$67$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$68$body = (input: PathInput<RustMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 68;
 };
 const type_primitive$68 = (input: PathInput<RustMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$68$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$68$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$69$body = (input: PathInput<RustMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 69;
 };
 const type_primitive$69 = (input: PathInput<RustMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$69$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$69$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$70$body = (input: PathInput<RustMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 70;
 };
 const type_primitive$70 = (input: PathInput<RustMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$70$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$70$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$71$body = (input: PathInput<RustMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 71;
 };
 const type_primitive$71 = (input: PathInput<RustMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$71$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$71$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$72$body = (input: PathInput<RustMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 72;
 };
 const type_primitive$72 = (input: PathInput<RustMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$72$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$72$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$73$body = (input: PathInput<RustMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 73;
 };
 const type_primitive$73 = (input: PathInput<RustMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$73$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$73$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$74$body = (input: PathInput<RustMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 74;
 };
 const type_primitive$74 = (input: PathInput<RustMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$74$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$74$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$75$body = (input: PathInput<RustMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 75;
 };
 const type_primitive$75 = (input: PathInput<RustMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$75$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$75$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$76$body = (input: PathInput<RustMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 76;
 };
 const type_primitive$76 = (input: PathInput<RustMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$76$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$76$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$77$body = (input: PathInput<RustMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 77;
 };
 const type_primitive$77 = (input: PathInput<RustMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$77$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$77$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive_boolean$75$body = (input: PathInput<RustMap, 'type.primitive.boolean'>) => {
 	refuseUnheld('type.primitive.boolean', input);
 	return 75;
 };
 const type_primitive_boolean$75 = (input: PathInput<RustMap, 'type.primitive.boolean'>) => {
-	return commentedBuild(type_primitive_boolean$75$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_boolean$75$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.boolean'
+	);
 };
 const type_primitive_character$77$body = (input: PathInput<RustMap, 'type.primitive.character'>) => {
 	refuseUnheld('type.primitive.character', input);
 	return 77;
 };
 const type_primitive_character$77 = (input: PathInput<RustMap, 'type.primitive.character'>) => {
-	return commentedBuild(type_primitive_character$77$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_character$77$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.character'
+	);
 };
 const type_primitive_floating_float32$73$body = (input: PathInput<RustMap, 'type.primitive.floating.float32'>) => {
 	refuseUnheld('type.primitive.floating.float32', input);
 	return 73;
 };
 const type_primitive_floating_float32$73 = (input: PathInput<RustMap, 'type.primitive.floating.float32'>) => {
-	return commentedBuild(type_primitive_floating_float32$73$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_floating_float32$73$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.floating.float32'
+	);
 };
 const type_primitive_floating_float64$74$body = (input: PathInput<RustMap, 'type.primitive.floating.float64'>) => {
 	refuseUnheld('type.primitive.floating.float64', input);
 	return 74;
 };
 const type_primitive_floating_float64$74 = (input: PathInput<RustMap, 'type.primitive.floating.float64'>) => {
-	return commentedBuild(type_primitive_floating_float64$74$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_floating_float64$74$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.floating.float64'
+	);
 };
 const type_primitive_integral_int128$69$body = (input: PathInput<RustMap, 'type.primitive.integral.int128'>) => {
 	refuseUnheld('type.primitive.integral.int128', input, ['$value']);
 	return 69;
 };
 const type_primitive_integral_int128$69 = (input: PathInput<RustMap, 'type.primitive.integral.int128'>) => {
-	return commentedBuild(type_primitive_integral_int128$69$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral_int128$69$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral.int128'
+	);
 };
 const type_primitive_integral_int128$70$body = (input: PathInput<RustMap, 'type.primitive.integral.int128'>) => {
 	refuseUnheld('type.primitive.integral.int128', input, ['$value']);
 	return 70;
 };
 const type_primitive_integral_int128$70 = (input: PathInput<RustMap, 'type.primitive.integral.int128'>) => {
-	return commentedBuild(type_primitive_integral_int128$70$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral_int128$70$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral.int128'
+	);
 };
 const type_primitive_integral_int16$63$body = (input: PathInput<RustMap, 'type.primitive.integral.int16'>) => {
 	refuseUnheld('type.primitive.integral.int16', input, ['$value']);
 	return 63;
 };
 const type_primitive_integral_int16$63 = (input: PathInput<RustMap, 'type.primitive.integral.int16'>) => {
-	return commentedBuild(type_primitive_integral_int16$63$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral_int16$63$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral.int16'
+	);
 };
 const type_primitive_integral_int16$64$body = (input: PathInput<RustMap, 'type.primitive.integral.int16'>) => {
 	refuseUnheld('type.primitive.integral.int16', input, ['$value']);
 	return 64;
 };
 const type_primitive_integral_int16$64 = (input: PathInput<RustMap, 'type.primitive.integral.int16'>) => {
-	return commentedBuild(type_primitive_integral_int16$64$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral_int16$64$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral.int16'
+	);
 };
 const type_primitive_integral_int32$65$body = (input: PathInput<RustMap, 'type.primitive.integral.int32'>) => {
 	refuseUnheld('type.primitive.integral.int32', input, ['$value']);
 	return 65;
 };
 const type_primitive_integral_int32$65 = (input: PathInput<RustMap, 'type.primitive.integral.int32'>) => {
-	return commentedBuild(type_primitive_integral_int32$65$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral_int32$65$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral.int32'
+	);
 };
 const type_primitive_integral_int32$66$body = (input: PathInput<RustMap, 'type.primitive.integral.int32'>) => {
 	refuseUnheld('type.primitive.integral.int32', input, ['$value']);
 	return 66;
 };
 const type_primitive_integral_int32$66 = (input: PathInput<RustMap, 'type.primitive.integral.int32'>) => {
-	return commentedBuild(type_primitive_integral_int32$66$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral_int32$66$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral.int32'
+	);
 };
 const type_primitive_integral_int64$67$body = (input: PathInput<RustMap, 'type.primitive.integral.int64'>) => {
 	refuseUnheld('type.primitive.integral.int64', input, ['$value']);
 	return 67;
 };
 const type_primitive_integral_int64$67 = (input: PathInput<RustMap, 'type.primitive.integral.int64'>) => {
-	return commentedBuild(type_primitive_integral_int64$67$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral_int64$67$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral.int64'
+	);
 };
 const type_primitive_integral_int64$68$body = (input: PathInput<RustMap, 'type.primitive.integral.int64'>) => {
 	refuseUnheld('type.primitive.integral.int64', input, ['$value']);
 	return 68;
 };
 const type_primitive_integral_int64$68 = (input: PathInput<RustMap, 'type.primitive.integral.int64'>) => {
-	return commentedBuild(type_primitive_integral_int64$68$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral_int64$68$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral.int64'
+	);
 };
 const type_primitive_integral_int8$61$body = (input: PathInput<RustMap, 'type.primitive.integral.int8'>) => {
 	refuseUnheld('type.primitive.integral.int8', input, ['$value']);
 	return 61;
 };
 const type_primitive_integral_int8$61 = (input: PathInput<RustMap, 'type.primitive.integral.int8'>) => {
-	return commentedBuild(type_primitive_integral_int8$61$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral_int8$61$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral.int8'
+	);
 };
 const type_primitive_integral_int8$62$body = (input: PathInput<RustMap, 'type.primitive.integral.int8'>) => {
 	refuseUnheld('type.primitive.integral.int8', input, ['$value']);
 	return 62;
 };
 const type_primitive_integral_int8$62 = (input: PathInput<RustMap, 'type.primitive.integral.int8'>) => {
-	return commentedBuild(type_primitive_integral_int8$62$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral_int8$62$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral.int8'
+	);
 };
 const type_primitive_integral_size$71$body = (input: PathInput<RustMap, 'type.primitive.integral.size'>) => {
 	refuseUnheld('type.primitive.integral.size', input, ['$value']);
 	return 71;
 };
 const type_primitive_integral_size$71 = (input: PathInput<RustMap, 'type.primitive.integral.size'>) => {
-	return commentedBuild(type_primitive_integral_size$71$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral_size$71$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral.size'
+	);
 };
 const type_primitive_integral_size$72$body = (input: PathInput<RustMap, 'type.primitive.integral.size'>) => {
 	refuseUnheld('type.primitive.integral.size', input, ['$value']);
 	return 72;
 };
 const type_primitive_integral_size$72 = (input: PathInput<RustMap, 'type.primitive.integral.size'>) => {
-	return commentedBuild(type_primitive_integral_size$72$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral_size$72$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral.size'
+	);
 };
 const type_primitive_never$254$body = (input: PathInput<RustMap, 'type.primitive.never'>) => {
 	refuseUnheld('type.primitive.never', input);
 	return 254;
 };
 const type_primitive_never$254 = (input: PathInput<RustMap, 'type.primitive.never'>) => {
-	return commentedBuild(type_primitive_never$254$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_never$254$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.never'
+	);
 };
 const type_primitive_string$76$body = (input: PathInput<RustMap, 'type.primitive.string'>) => {
 	refuseUnheld('type.primitive.string', input);
 	return 76;
 };
 const type_primitive_string$76 = (input: PathInput<RustMap, 'type.primitive.string'>) => {
-	return commentedBuild(type_primitive_string$76$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_string$76$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.string'
+	);
 };
 function attribute<const I>(
 	input: StatedInput<I, ArmInput<PathInput<RustMap, 'attribute'>, attribute$Slots>>

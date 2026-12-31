@@ -2106,6 +2106,14 @@ The places where a grammar map does not fit the vocabulary: each `fitsNoDefault`
 
 A grammar's misfits (`misfitsOf`) under its package tsconfig, read from its committed portable map without regenerating. The misfit ratchet (`packages/tools/tests/portable-misfit-ratchet.test.ts`) holds each count exactly at its ceiling in `portable-misfits.ceiling.json` beside it: a rise fails, and a fall asks for the ceiling to be lowered. Every grammar with a portable map has a ceiling.
 
+### `packages/tools/src/portable/input-census.ts::readsByPath`
+
+The structures the reads of a grammar's corpus hold, by path: every `$path` structure with no node in it, one for each shape a path reads in (which slots it has and what kind of value each holds), the shortest of each shape, shortest first. It is where the inputs of a census over build functions come from, so that they are inputs a caller could have.
+
+### `packages/tools/src/portable/input-census.ts::functionsByPath`
+
+The build functions of a portable engine by dotted path, families and their members alike.
+
 ### `packages/tools/src/portable/input-census.ts::inputCensus`
 
 What a language's portable build functions build, compared with what their types take, over inputs made from the language's own corpus. The corpus is read node by node, and each path keeps its shortest read of each shape. A build function gets each of those reads, only its path, its path with a `$value` of each type, a bare value of each type in place of the structure, and the read again with one thing changed: a slot left out, a text, a number or a boolean in a slot, a list emptied, doubled or given for one value, and one value given as a list of none, one and two, a structure without its `$path`, the bare value of one that has it. With `everyRead` it also gets one read of every path in every slot. A read its function can't build is tried as it is and not changed, since every change would fail for the same reason.

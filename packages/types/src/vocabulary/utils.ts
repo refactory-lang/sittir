@@ -92,6 +92,8 @@ type Named<T, D extends string, N extends string, F> = [D | N | keyof F] extends
 
 export type NamedModifiers<G extends GrammarMap, T> = T extends readonly unknown[]
 	? { readonly [I in keyof T]: NamedModifiers<G, T[I]> }
-	: T extends { readonly $path: infer P }
-		? Commented<Named<T, FeatureModifiersAt<G, P>, ModifiersAt<G, P>, FactsAt<G, P>>>
-		: T;
+	: T extends CommentStructure
+		? T
+		: T extends { readonly $path: infer P }
+			? Commented<Named<T, FeatureModifiersAt<G, P>, ModifiersAt<G, P>, FactsAt<G, P>>>
+			: T;

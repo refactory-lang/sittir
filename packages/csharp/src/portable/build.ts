@@ -330933,14 +330933,26 @@ const clause_bounds_constructor$291$body = (input: PathInput<CsharpMap, 'clause.
 	return 291;
 };
 const clause_bounds_constructor$291 = (input: PathInput<CsharpMap, 'clause.bounds.constructor'>) => {
-	return commentedBuild(clause_bounds_constructor$291$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		clause_bounds_constructor$291$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'clause.bounds.constructor'
+	);
 };
 const clause_bounds_non_null$556$body = (input: PathInput<CsharpMap, 'clause.bounds.non_null'>) => {
 	refuseUnheld('clause.bounds.non_null', input);
 	return 556;
 };
 const clause_bounds_non_null$556 = (input: PathInput<CsharpMap, 'clause.bounds.non_null'>) => {
-	return commentedBuild(clause_bounds_non_null$556$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		clause_bounds_non_null$556$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'clause.bounds.non_null'
+	);
 };
 const clause_bounds_reference_type$554$body = (
 	input: PathInput<CsharpMap, 'clause.bounds.reference_type', 'reference_type'>
@@ -330958,21 +330970,39 @@ const clause_bounds_unmanaged$557$body = (input: PathInput<CsharpMap, 'clause.bo
 	return 557;
 };
 const clause_bounds_unmanaged$557 = (input: PathInput<CsharpMap, 'clause.bounds.unmanaged'>) => {
-	return commentedBuild(clause_bounds_unmanaged$557$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		clause_bounds_unmanaged$557$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'clause.bounds.unmanaged'
+	);
 };
 const clause_bounds_value_type$555$body = (input: PathInput<CsharpMap, 'clause.bounds.value_type'>) => {
 	refuseUnheld('clause.bounds.value_type', input);
 	return 555;
 };
 const clause_bounds_value_type$555 = (input: PathInput<CsharpMap, 'clause.bounds.value_type'>) => {
-	return commentedBuild(clause_bounds_value_type$555$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		clause_bounds_value_type$555$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'clause.bounds.value_type'
+	);
 };
 const clause_case_label_default$532$body = (input: PathInput<CsharpMap, 'clause.case.label.default'>) => {
 	refuseUnheld('clause.case.label.default', input);
 	return 532;
 };
 const clause_case_label_default$532 = (input: PathInput<CsharpMap, 'clause.case.label.default'>) => {
-	return commentedBuild(clause_case_label_default$532$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		clause_case_label_default$532$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'clause.case.label.default'
+	);
 };
 const clause_case_match$430$body = (
 	input: ArmInput<PathInput<CsharpMap, 'clause.case.match'>, clause_case_match$Slots>
@@ -360559,7 +360589,7 @@ const identifier_receiver$37$body = (input: PathInput<CsharpMap, 'identifier.rec
 	return 37;
 };
 const identifier_receiver$37 = (input: PathInput<CsharpMap, 'identifier.receiver'>) => {
-	return commentedBuild(identifier_receiver$37$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(identifier_receiver$37$body(input), input, commentNodes, structureKinds, 'identifier.receiver');
 };
 const identifier_simple$1$body = (
 	input: PathInput<CsharpMap, 'identifier.simple', 'identifier' | 'simple'>
@@ -360578,7 +360608,7 @@ const identifier_super$44$body = (input: PathInput<CsharpMap, 'identifier.super'
 	return 44;
 };
 const identifier_super$44 = (input: PathInput<CsharpMap, 'identifier.super'>) => {
-	return commentedBuild(identifier_super$44$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(identifier_super$44$body(input), input, commentNodes, structureKinds, 'identifier.super');
 };
 const literal_boolean_false$141$body = (input: PathInput<CsharpMap, 'literal.boolean.false', 'false'>) => {
 	refuseUnheld('literal.boolean.false', input, ['$value']);
@@ -360586,7 +360616,13 @@ const literal_boolean_false$141$body = (input: PathInput<CsharpMap, 'literal.boo
 	return 141;
 };
 const literal_boolean_false$141 = (input: PathInput<CsharpMap, 'literal.boolean.false', 'false'>) => {
-	return commentedBuild(literal_boolean_false$141$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		literal_boolean_false$141$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'literal.boolean.false'
+	);
 };
 const literal_boolean_true$140$body = (input: PathInput<CsharpMap, 'literal.boolean.true', 'true'>) => {
 	refuseUnheld('literal.boolean.true', input, ['$value']);
@@ -360594,7 +360630,13 @@ const literal_boolean_true$140$body = (input: PathInput<CsharpMap, 'literal.bool
 	return 140;
 };
 const literal_boolean_true$140 = (input: PathInput<CsharpMap, 'literal.boolean.true', 'true'>) => {
-	return commentedBuild(literal_boolean_true$140$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		literal_boolean_true$140$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'literal.boolean.true'
+	);
 };
 const literal_character$223$body = (
 	input: PathInput<CsharpMap, 'literal.character', 'character'>
@@ -360688,7 +360730,7 @@ const literal_null$135$body = (input: PathInput<CsharpMap, 'literal.null', 'null
 	return 135;
 };
 const literal_null$135 = (input: PathInput<CsharpMap, 'literal.null', 'null'>) => {
-	return commentedBuild(literal_null$135$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(literal_null$135$body(input), input, commentNodes, structureKinds, 'literal.null');
 };
 const literal_number_float$213$body = (
 	input: PathInput<CsharpMap, 'literal.number.float', 'float'>
@@ -361415,7 +361457,7 @@ const pattern_wildcard$87$body = (input: PathInput<CsharpMap, 'pattern.wildcard'
 	return 87;
 };
 const pattern_wildcard$87 = (input: PathInput<CsharpMap, 'pattern.wildcard'>) => {
-	return commentedBuild(pattern_wildcard$87$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(pattern_wildcard$87$body(input), input, commentNodes, structureKinds, 'pattern.wildcard');
 };
 const statement_block$316$body = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.block', 'block'>, statement_block$Slots>
@@ -361495,21 +361537,21 @@ const statement_break$349$body = (input: PathInput<CsharpMap, 'statement.break'>
 	return 349;
 };
 const statement_break$349 = (input: PathInput<CsharpMap, 'statement.break'>) => {
-	return commentedBuild(statement_break$349$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(statement_break$349$body(input), input, commentNodes, structureKinds, 'statement.break');
 };
 const statement_continue$351$body = (input: PathInput<CsharpMap, 'statement.continue'>) => {
 	refuseUnheld('statement.continue', input);
 	return 351;
 };
 const statement_continue$351 = (input: PathInput<CsharpMap, 'statement.continue'>) => {
-	return commentedBuild(statement_continue$351$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(statement_continue$351$body(input), input, commentNodes, structureKinds, 'statement.continue');
 };
 const statement_empty$353$body = (input: PathInput<CsharpMap, 'statement.empty'>) => {
 	refuseUnheld('statement.empty', input);
 	return 353;
 };
 const statement_empty$353 = (input: PathInput<CsharpMap, 'statement.empty'>) => {
-	return commentedBuild(statement_empty$353$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(statement_empty$353$body(input), input, commentNodes, structureKinds, 'statement.empty');
 };
 const statement_fixed$355$body = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.fixed', 'fixed'>, statement_fixed$Slots>
@@ -361560,7 +361602,13 @@ const statement_goto_default$584$body = (input: PathInput<CsharpMap, 'statement.
 	return 584;
 };
 const statement_goto_default$584 = (input: PathInput<CsharpMap, 'statement.goto.default'>) => {
-	return commentedBuild(statement_goto_default$584$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		statement_goto_default$584$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'statement.goto.default'
+	);
 };
 const statement_if$376$body = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.if', 'if'>, statement_if$Slots>
@@ -361822,7 +361870,13 @@ const statement_return_generator$570$body = (input: PathInput<CsharpMap, 'statem
 	return 570;
 };
 const statement_return_generator$570 = (input: PathInput<CsharpMap, 'statement.return.generator'>) => {
-	return commentedBuild(statement_return_generator$570$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		statement_return_generator$570$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'statement.return.generator'
+	);
 };
 const statement_switch$552$body = (
 	input: ArmInput<PathInput<CsharpMap, 'statement.switch', 'switch'>, statement_switch$Slots>
@@ -362114,259 +362168,361 @@ const type_inferred$331$body = (input: PathInput<CsharpMap, 'type.inferred'>) =>
 	return 331;
 };
 const type_inferred$331 = (input: PathInput<CsharpMap, 'type.inferred'>) => {
-	return commentedBuild(type_inferred$331$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_inferred$331$body(input), input, commentNodes, structureKinds, 'type.inferred');
 };
 const type_primitive$51$body = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 51;
 };
 const type_primitive$51 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$51$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$51$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$52$body = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 52;
 };
 const type_primitive$52 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$52$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$52$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$53$body = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 53;
 };
 const type_primitive$53 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$53$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$53$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$54$body = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 54;
 };
 const type_primitive$54 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$54$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$54$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$55$body = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 55;
 };
 const type_primitive$55 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$55$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$55$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$56$body = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 56;
 };
 const type_primitive$56 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$56$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$56$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$57$body = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 57;
 };
 const type_primitive$57 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$57$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$57$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$58$body = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 58;
 };
 const type_primitive$58 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$58$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$58$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$59$body = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 59;
 };
 const type_primitive$59 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$59$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$59$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$60$body = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 60;
 };
 const type_primitive$60 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$60$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$60$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$61$body = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 61;
 };
 const type_primitive$61 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$61$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$61$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$62$body = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 62;
 };
 const type_primitive$62 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$62$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$62$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$63$body = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 63;
 };
 const type_primitive$63 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$63$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$63$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$64$body = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 64;
 };
 const type_primitive$64 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$64$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$64$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$65$body = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 65;
 };
 const type_primitive$65 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$65$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$65$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$66$body = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 66;
 };
 const type_primitive$66 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$66$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$66$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$67$body = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 67;
 };
 const type_primitive$67 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$67$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$67$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive$68$body = (input: PathInput<CsharpMap, 'type.primitive'>) => {
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 68;
 };
 const type_primitive$68 = (input: PathInput<CsharpMap, 'type.primitive'>) => {
-	return commentedBuild(type_primitive$68$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive$68$body(input), input, commentNodes, structureKinds, 'type.primitive');
 };
 const type_primitive_boolean$51$body = (input: PathInput<CsharpMap, 'type.primitive.boolean'>) => {
 	refuseUnheld('type.primitive.boolean', input);
 	return 51;
 };
 const type_primitive_boolean$51 = (input: PathInput<CsharpMap, 'type.primitive.boolean'>) => {
-	return commentedBuild(type_primitive_boolean$51$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_boolean$51$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.boolean'
+	);
 };
 const type_primitive_character$53$body = (input: PathInput<CsharpMap, 'type.primitive.character'>) => {
 	refuseUnheld('type.primitive.character', input);
 	return 53;
 };
 const type_primitive_character$53 = (input: PathInput<CsharpMap, 'type.primitive.character'>) => {
-	return commentedBuild(type_primitive_character$53$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_character$53$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.character'
+	);
 };
 const type_primitive_decimal$54$body = (input: PathInput<CsharpMap, 'type.primitive.decimal'>) => {
 	refuseUnheld('type.primitive.decimal', input);
 	return 54;
 };
 const type_primitive_decimal$54 = (input: PathInput<CsharpMap, 'type.primitive.decimal'>) => {
-	return commentedBuild(type_primitive_decimal$54$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_decimal$54$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.decimal'
+	);
 };
 const type_primitive_floating_float32$56$body = (input: PathInput<CsharpMap, 'type.primitive.floating.float32'>) => {
 	refuseUnheld('type.primitive.floating.float32', input);
 	return 56;
 };
 const type_primitive_floating_float32$56 = (input: PathInput<CsharpMap, 'type.primitive.floating.float32'>) => {
-	return commentedBuild(type_primitive_floating_float32$56$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_floating_float32$56$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.floating.float32'
+	);
 };
 const type_primitive_floating_float64$55$body = (input: PathInput<CsharpMap, 'type.primitive.floating.float64'>) => {
 	refuseUnheld('type.primitive.floating.float64', input);
 	return 55;
 };
 const type_primitive_floating_float64$55 = (input: PathInput<CsharpMap, 'type.primitive.floating.float64'>) => {
-	return commentedBuild(type_primitive_floating_float64$55$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_floating_float64$55$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.floating.float64'
+	);
 };
 const type_primitive_integral_int16$61$body = (input: PathInput<CsharpMap, 'type.primitive.integral.int16'>) => {
 	refuseUnheld('type.primitive.integral.int16', input, ['$value']);
 	return 61;
 };
 const type_primitive_integral_int16$61 = (input: PathInput<CsharpMap, 'type.primitive.integral.int16'>) => {
-	return commentedBuild(type_primitive_integral_int16$61$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral_int16$61$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral.int16'
+	);
 };
 const type_primitive_integral_int16$65$body = (input: PathInput<CsharpMap, 'type.primitive.integral.int16'>) => {
 	refuseUnheld('type.primitive.integral.int16', input, ['$value']);
 	return 65;
 };
 const type_primitive_integral_int16$65 = (input: PathInput<CsharpMap, 'type.primitive.integral.int16'>) => {
-	return commentedBuild(type_primitive_integral_int16$65$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral_int16$65$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral.int16'
+	);
 };
 const type_primitive_integral_int32$57$body = (input: PathInput<CsharpMap, 'type.primitive.integral.int32'>) => {
 	refuseUnheld('type.primitive.integral.int32', input, ['$value']);
 	return 57;
 };
 const type_primitive_integral_int32$57 = (input: PathInput<CsharpMap, 'type.primitive.integral.int32'>) => {
-	return commentedBuild(type_primitive_integral_int32$57$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral_int32$57$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral.int32'
+	);
 };
 const type_primitive_integral_int32$63$body = (input: PathInput<CsharpMap, 'type.primitive.integral.int32'>) => {
 	refuseUnheld('type.primitive.integral.int32', input, ['$value']);
 	return 63;
 };
 const type_primitive_integral_int32$63 = (input: PathInput<CsharpMap, 'type.primitive.integral.int32'>) => {
-	return commentedBuild(type_primitive_integral_int32$63$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral_int32$63$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral.int32'
+	);
 };
 const type_primitive_integral_int64$58$body = (input: PathInput<CsharpMap, 'type.primitive.integral.int64'>) => {
 	refuseUnheld('type.primitive.integral.int64', input, ['$value']);
 	return 58;
 };
 const type_primitive_integral_int64$58 = (input: PathInput<CsharpMap, 'type.primitive.integral.int64'>) => {
-	return commentedBuild(type_primitive_integral_int64$58$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral_int64$58$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral.int64'
+	);
 };
 const type_primitive_integral_int64$64$body = (input: PathInput<CsharpMap, 'type.primitive.integral.int64'>) => {
 	refuseUnheld('type.primitive.integral.int64', input, ['$value']);
 	return 64;
 };
 const type_primitive_integral_int64$64 = (input: PathInput<CsharpMap, 'type.primitive.integral.int64'>) => {
-	return commentedBuild(type_primitive_integral_int64$64$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral_int64$64$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral.int64'
+	);
 };
 const type_primitive_integral_int8$52$body = (input: PathInput<CsharpMap, 'type.primitive.integral.int8'>) => {
 	refuseUnheld('type.primitive.integral.int8', input, ['$value']);
 	return 52;
 };
 const type_primitive_integral_int8$52 = (input: PathInput<CsharpMap, 'type.primitive.integral.int8'>) => {
-	return commentedBuild(type_primitive_integral_int8$52$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral_int8$52$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral.int8'
+	);
 };
 const type_primitive_integral_int8$60$body = (input: PathInput<CsharpMap, 'type.primitive.integral.int8'>) => {
 	refuseUnheld('type.primitive.integral.int8', input, ['$value']);
 	return 60;
 };
 const type_primitive_integral_int8$60 = (input: PathInput<CsharpMap, 'type.primitive.integral.int8'>) => {
-	return commentedBuild(type_primitive_integral_int8$60$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral_int8$60$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral.int8'
+	);
 };
 const type_primitive_integral_size$66$body = (input: PathInput<CsharpMap, 'type.primitive.integral.size'>) => {
 	refuseUnheld('type.primitive.integral.size', input, ['$value']);
 	return 66;
 };
 const type_primitive_integral_size$66 = (input: PathInput<CsharpMap, 'type.primitive.integral.size'>) => {
-	return commentedBuild(type_primitive_integral_size$66$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral_size$66$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral.size'
+	);
 };
 const type_primitive_integral_size$67$body = (input: PathInput<CsharpMap, 'type.primitive.integral.size'>) => {
 	refuseUnheld('type.primitive.integral.size', input, ['$value']);
 	return 67;
 };
 const type_primitive_integral_size$67 = (input: PathInput<CsharpMap, 'type.primitive.integral.size'>) => {
-	return commentedBuild(type_primitive_integral_size$67$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_integral_size$67$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.integral.size'
+	);
 };
 const type_primitive_object$59$body = (input: PathInput<CsharpMap, 'type.primitive.object'>) => {
 	refuseUnheld('type.primitive.object', input);
 	return 59;
 };
 const type_primitive_object$59 = (input: PathInput<CsharpMap, 'type.primitive.object'>) => {
-	return commentedBuild(type_primitive_object$59$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_object$59$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.object'
+	);
 };
 const type_primitive_string$62$body = (input: PathInput<CsharpMap, 'type.primitive.string'>) => {
 	refuseUnheld('type.primitive.string', input);
 	return 62;
 };
 const type_primitive_string$62 = (input: PathInput<CsharpMap, 'type.primitive.string'>) => {
-	return commentedBuild(type_primitive_string$62$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(
+		type_primitive_string$62$body(input),
+		input,
+		commentNodes,
+		structureKinds,
+		'type.primitive.string'
+	);
 };
 const type_primitive_void$68$body = (input: PathInput<CsharpMap, 'type.primitive.void'>) => {
 	refuseUnheld('type.primitive.void', input);
 	return 68;
 };
 const type_primitive_void$68 = (input: PathInput<CsharpMap, 'type.primitive.void'>) => {
-	return commentedBuild(type_primitive_void$68$body(input), input, commentNodes, structureKinds);
+	return commentedBuild(type_primitive_void$68$body(input), input, commentNodes, structureKinds, 'type.primitive.void');
 };
 const type_scoped$344$body = (
 	input: ArmInput<PathInput<CsharpMap, 'type.scoped', 'scoped'>, type_scoped$Slots>

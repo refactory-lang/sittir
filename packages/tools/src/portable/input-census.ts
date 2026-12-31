@@ -70,7 +70,7 @@ const without = (structure: Structure, key: string): Structure => {
 
 const byLength = (a: Structure, b: Structure): number => sourceOf(a).length - sourceOf(b).length;
 
-function readsByPath(roots: readonly unknown[]): ReadonlyMap<string, readonly Structure[]> {
+export function readsByPath(roots: readonly unknown[]): ReadonlyMap<string, readonly Structure[]> {
 	const found = new Map<string, Map<string, Structure>>();
 	const collect = (value: unknown): void => {
 		if (Array.isArray(value)) return value.forEach(collect);
@@ -88,7 +88,7 @@ function readsByPath(roots: readonly unknown[]): ReadonlyMap<string, readonly St
 	return new Map([...found].map(([path, shapes]) => [path, [...shapes.values()].sort(byLength)]));
 }
 
-function functionsByPath(functions: object): ReadonlyMap<string, BuildFunction> {
+export function functionsByPath(functions: object): ReadonlyMap<string, BuildFunction> {
 	const found = new Map<string, BuildFunction>();
 	const walk = (at: object, path: readonly string[]): void => {
 		for (const [name, held] of Object.entries(at)) {
