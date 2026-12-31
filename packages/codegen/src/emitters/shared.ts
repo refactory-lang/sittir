@@ -1212,8 +1212,8 @@ function seatOverloads(seat: ParamSeat, returnType: TypeText): Signature[] {
 	const bound = (name: string, constraint: TypeText): TypeParameter[] => [{ name, const: true, constraint: typeExpressionOf(constraint) }];
 	if (seat.generic === 'Seat') return [taking(bound('A', seat.declared), { label: 'args', rest: true, type: input('A') })];
 	const argument = genericType('RefusingArgument', typeIdentifier('A'), admitted, ...seatRefusalArgs(seat, false));
-	const listed = seat.generic === 'ConfigSeat' ? `[input: ${typeText(seat.declared)}]` : `[input?: ${typeText(seat.declared)} | undefined]`;
-	return [taking(bound('A', listed), { label: 'input', rest: true, type: intersectionType(typeIdentifier('A'), argument) })];
+	const only: Parameter = seat.generic === 'ConfigSeat' ? { label: 'input', type: declared } : { label: 'input', optional: true, type: unionType([declared, predefinedType('undefined')]) };
+	return [taking(bound('A', tupleType([tupleMember(only)])), { label: 'input', rest: true, type: intersectionType(typeIdentifier('A'), argument) })];
 }
 
 export function declaredOverload(refusing: RefusingParams, returnType: TypeText): Signature[] {
