@@ -54,6 +54,42 @@ The same `getter({ … })` on a typescript engine writes `get x() {⏎  return 1
 - **It sees the value alone,** not what stands around it, so a python method reads as if it had no decorators. That stays until queries run in Rust, where a test can ask the enclosing node (the user, 2026-12-23: "Accept for now").
 - **`is` and `kinds` hold the paths the language reads,** each language its own. Another path is a type error. Untyped code that asks a query for one gets nothing. At run time a portable surface also has a guard and a kind for the other paths of the vocabulary, for code written over `WithFeatures<C>` (section 6).
 
+### Identifier conventions
+
+**Decision.** The portable `build.identifier()` function alone applies identifier conventions, mechanically and without resolving bindings. The destination grammar declares the spelling conventions. The portable caller switches them on. The following option names, off-by-default behavior and syntactic overrides are proposed.
+
+```ts
+using target = await createEngine(python, {
+  api: 'portable',
+  applyConventions: true
+})
+target.build.identifier('parseHTTPResponse2')
+target.build.identifier({ $value: 'parseHTTPResponse2' })
+```
+
+A grammar can declare conventions alongside its other options. This example illustrates the proposed option shape. It does not prescribe defaults for a particular language.
+
+```ts
+options: {
+  conventions: {
+    identifiers: {
+      default: 'snake_case',
+      'declaration.function.name': 'snake_case',
+      'declaration.type.name': 'PascalCase',
+      'declaration.constant.name': 'SCREAMING_SNAKE_CASE'
+    }
+  }
+}
+```
+
+Use existing portable paths and identifier slots. In the example, `declaration.type.name` means the `name` slot of `declaration.type` and its descendants. Resolve a selector against the vocabulary at generation. Prefer the most specific matching path for that slot, then the grammar's default. A missing convention preserves spelling. Allow an explicit `preserve` exception. Diagnose malformed selectors, unknown cases and non-identifier slots. Keep these declarations separate from [render options](2026-12-25-formatting-design.md#7-what-an-option-may-not-do). Rendering a finished node never recases it.
+
+**One implementation.** Inside portable `build.identifier()`, obtain the spelling, apply the selected case if enabled, then validate and construct the target identifier. With the default above, both calls build an identifier spelled `parse_http_response2`. With the switch off, both retain `parseHTTPResponse2`. A standalone call has no parent and uses the default. When a public parent builder constructs a name, the existing destination slot can select an override. The parent delegates the unmodified name to `build.identifier()` and performs no conversion itself. Bare text in an identifier slot, the long form and `build.identifier.simple` use the same identifier implementation exactly once. The family and its default form must not call each other recursively. A qualified name uses its individual identifier parts. Leave separators, syntax markers, comments, literal strings and string keys alone. An identifier key or member name is still an identifier. An identifier supplied as text to a string slot is still just text. There is no casing pass over arbitrary strings.
+
+The switch applies to portable construction, including the destination rebuild for translation and foreign attachment. Lowerings call the same public builders. Apply the convention once at the final identifier site. Do not change input structures, recase intermediate values, or revisit an already built local node at placement. Reads, projection, ordinary direct construction and rendering remain unchanged. Keep the option out of the structure and never cache a converted spelling on a path's callable.
+
+**Mechanical means binding-unaware.** The operation looks only at the identifier text and the syntactic position the builder already knows. Never look up a declaration, infer a role from a reference, follow an alias or reserve a fresh name. A use may receive a different convention from its declaration. Two names may converge. See [translation examples and limits](2026-12-29-portable-translation-design.md#applying-identifier-conventions).
+
 ### Moving between engines
 
 **Decided 2026-12-31.** Fully materialize the requested input in the source engine before an engine move, [translation](2026-12-29-portable-translation-design.md) or [lowering](2026-12-30-lowerings-design.md#2-what-a-lowering-is). The rule applies to two instances of the same grammar even when storage and process match. Translation and lowering also require it within one engine. A direct mapping, a named preference or disabling structure verification cannot bypass it.

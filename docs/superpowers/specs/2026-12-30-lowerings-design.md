@@ -258,6 +258,8 @@ Before adopting an expression row, list its exact prerequisite features and the 
 
 **The target's `build[x]` is the entry point, including when its implementation is a lowering.** Here `x` denotes a canonical portable path. `build[x]` is shorthand for the existing nested API, such as `build.literal.string.raw`. No public flat dictionary or extra lowering call is required.
 
+For identifier output, supply the original spelling to the public [portable `build.identifier()`](2026-12-25-portable-api-design.md#identifier-conventions), either directly or through an enclosing portable builder. Only that function applies naming conventions. A lowering that creates a string key must preserve its intended text independently of identifier casing.
+
 ### First invocation
 
 **Public calls only.** Translation and every lowering use the public portable surface available to application code. A lowering is written once against portable values and the public builders its replacement needs. It cannot import grammar modules, call generated helpers or raw factories, inspect an engine handle, dispatch on a language name, replay slot selection or pass a hidden argument to a builder. Work that the public surface cannot express is a gap to report. Never fill it with a grammar-specific copy of the build path.

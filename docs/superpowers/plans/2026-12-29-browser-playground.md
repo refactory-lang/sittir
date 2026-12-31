@@ -55,6 +55,9 @@ The HTML prototype is frozen. Do not extend its mock parsers. Remove one-off scr
 **Status** — Open. Depends on target build decisions and source routes. Complete semantic results require project and trivia support.
 
 - [ ] Implement the portable traversal and per-slot decisions. Separate warnings from successful mappings. Preserve evidence after source disposal. Exercise the paired fixtures and compare candidate, rendered and reprojected target. Distinguish an unresolved source warning from unsupported target forms in a complete input. Verify a sibling can be previewed independently after an unresolved warning.
+- [ ] Add the proposed [identifier conventions](../specs/2026-12-25-portable-api-design.md#identifier-conventions) to the grammar options and the portable target toggle. Check selectors against the vocabulary. Implement the conversion once inside portable `build.identifier()`. Trace unmodified names from public parent builders and lowerings into it. Check one conversion for the family and default form, including the warm path. No dependency on a project or bindings between declarations and uses.
+- [ ] Check all four styles, preserve, omitted conventions, toggle off, acronyms, digits, underscores, unsupported characters and reserved results. Compare standalone names, bare and long forms, qualified names, keys, nested lowerings, cross-engine attachment and string literals. Prove no source mutation, recasing on render or repeat conversion at placement.
+- [ ] Pin the [intentional limits](../specs/2026-12-29-portable-translation-design.md#what-the-toggle-can-change) with converging spellings, a declaration and use that differ, shorthand and an external member. Confirm the mechanical result without a resolver. Verify semantic checks can independently block a complete translation.
 - [ ] Verify declaration correspondences, fresh names, short-circuit effects and trivia coverage. Require an explicit assumption for any conditional preview. Block complete output for missing evidence, a failed reparse, unresolved mapping or stale revision.
 - [ ] Compare translation decisions, warnings and bytes between native and worker for both storages. A different display API must never alter a target.
 
@@ -64,6 +67,7 @@ The HTML prototype is frozen. Do not extend its mock parsers. Remove one-off scr
 
 - [ ] Start with a whole file, selection, portable and low-level tree/JSON, generated query and hit spans. Test paste detection, ambiguity, manual override, UTF-16 to byte conversion, slow old responses and worker restart.
 - [ ] Add aligned examples, constrained generalization, exclusion checks, separate example/preview revisions and verified edit batches. Test the fixed versus shorthand property, overlapping hits, rollback and manual changes while an operation runs. Exercise Build against whole files and selected nodes.
+- [ ] Exercise the identifier toggle from the original source in both inspector modes. Replay the option and show per-route spelling changes.
 - [ ] Add translation report, target preferences, named overrides, separate inputs for caller facts and navigation to every warning. Finish Explore, Compare, Validate and Extract using the same engine and example data. Replay saved fixtures and emitted snippets independently on native and Wasm.
 - [ ] Test keyboard navigation, narrow layouts and focus restoration. Check that user input never leaves the browser and no sample code is evaluated by the editor. Serve from a static non-root path on Chromium, Firefox and WebKit.
 

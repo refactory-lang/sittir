@@ -44,9 +44,36 @@ flowchart TD
 5. **Verify the result.** Use the public target engine to render the completed root, parse the result and compare the new projection against the intended target including paths, slots, order, multiplicity, modifiers, literal values and references. Normalize only registered representation choices. Tie navigation to actual printed ranges with the printer's correspondence data. Never locate a target by searching for the same spelling.
 6. **Show a preview.** A complete preview requires total coverage, no unresolved assumptions, a successful target round trip and the required resolution checks. Incomplete output may show an explicitly marked gap at the nearest independently printable statement. Preserve source text beside the gap. Any placeholder exists only in the display. Never substitute an identifier, a null value, an empty block or a comment in a purportedly complete target.
 
+## Applying identifier conventions
+
+The [portable toggle](2026-12-25-portable-api-design.md#identifier-conventions) enables mechanical spelling changes inside the destination's public `build.identifier()` alone. Translation passes the original identifier spelling through unchanged. Conventions can run on an isolated identifier, before any project exists. A supported target path can still apply a convention. This step never selects a lowering or invokes a rename. There is no second traversal.
+
+### Word boundaries
+
+Proposed starting rules for all targets use `_` between words, a lowercase letter or digit followed by uppercase, and the last capital of an acronym before a lowercase run. Keep trailing digits with the preceding word. For example, `parseHTTPResponse2` splits into `parse`, `HTTP` and `Response2`. Preserve leading and trailing underscores. Use the target's existing identifier validation for the result. For the first implementation preserve a name unchanged if its body contains characters outside ASCII letters, digits and underscore, if it consists only of underscores or if the grammar declares `preserve`. The sets of supported cases and their spellings are proposed.
+
+| Target convention | Result for `parseHTTPResponse2` |
+| --- | --- |
+| `camelCase` | `parseHttpResponse2` |
+| `snake_case` | `parse_http_response2` |
+| `SCREAMING_SNAKE_CASE` | `PARSE_HTTP_RESPONSE2` |
+| `PascalCase` | `ParseHttpResponse2` |
+
+Normalize words to lowercase before joining, capitalizing the initial of each required word. Join with one underscore for either snake case and no separator for either joined case. Uppercase all words for `SCREAMING_SNAKE_CASE`. For an invalid result, including a reserved word the target cannot represent, use the existing located build diagnostic. Do not invent a suffix or silently retry with different casing.
+
+### What the toggle can change
+
+With a `snake_case` default, `getUserID(userID)` becomes `get_user_id(user_id)`. The string argument in `log("userID", userID)` stays `"userID"`. In a shorthand property, a single identifier is one occurrence. Recasing it can also change the resulting property key. If a lowering creates a text key and an identifier value instead, only the latter is eligible.
+
+- `userID` and `user_id` both become `user_id`. Do not deduplicate, disambiguate or claim the absence of a collision.
+- A declaration slot configured for `SCREAMING_SNAKE_CASE` can turn `maxRetries` into `MAX_RETRIES` while a use in a default slot becomes `max_retries`. Only a syntactic rule at the use site can change that selection.
+- `client.getUserID` can become `client.get_user_id` even for an external API. The switch cannot tell which API the name denotes.
+
+Record the original spelling, chosen convention, final spelling and route for changed identifiers when translation evidence is requested. A structural round trip compares against the convention-applied target. It proves no reference correspondence. Existing checks for a semantically verified translation remain independent and must still pass. An unresolved reference can block that claim without blocking mechanical conversion.
+
 ## Evidence carried with a result
 
-Each revision keeps an ordered list of decisions. A route is relative to a revision and a file. Changing either contract, the target, preferences, available lowerings, supplied facts or the project revision invalidates the result. The browser receives data by value.
+Each revision keeps an ordered list of decisions. A route is relative to a revision and a file. Changing either contract, the target, the convention toggle or its grammar defaults, preferences, available lowerings, supplied facts or the project revision invalidates the result. The browser receives data by value.
 
 | Information | What to retain |
 | --- | --- |
