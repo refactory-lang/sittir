@@ -651,6 +651,7 @@ export class Arena {
 	readonly #moveToOutput: ArenaRecords['moveToOutput'];
 	readonly #finish: ArenaRecords['finishMoves'];
 	readonly #moving = new Set<number>();
+	readonly #entered = new Set<number>();
 	#publications = 0;
 	/** What native code found of each record as its read left it that the open edit asked about (`#standing`). */
 	readonly #found = new Map<number, readonly number[]>();
@@ -1149,7 +1150,7 @@ export class Arena {
 
 	#placeSurvivor(node: RecordHandle, record: BuiltDraft, word: number, item: number): number {
 		const stands = record.live !== undefined && node.$link!.at === record.live && node.$cellWord === word && node.$item === item;
-		const own = stands ? node.$at : this.placeCopy(node.$at);
+		const own = stands ? node.$at : this.placeCopy(node.$at, node);
 		this.#survivors.push({ node, place: this.#placeOf(own, this.#startIn(record), word, item), made: undefined });
 		return own;
 	}
@@ -1885,10 +1886,11 @@ export class Arena {
 		if (found !== kind) throw new Error(`a $with of a kind ${kind} record was handed a record of kind ${found}`);
 		const { at } = ref;
 		const node = source as RecordHandle;
-		this.finishMoves(node);
 		const rewrites = node === this.#rewritten;
 		const survives = rewrites && !this.#repeated && this.#isGiven(node);
 		const over = survives && !this.#isKept(at, node.$link) ? node : undefined;
+		if (over === undefined) this.finishMoves(node);
+		else this.#enter(node);
 		const record = this.#copyOf(at, kind, cacheOf(node), over);
 		const under = over === undefined ? 0 : this.#sideUnder(at);
 		const base = this.#baseFor(record, at);
@@ -2961,6 +2963,14 @@ export class Arena {
 		return this.#publications;
 	}
 
+	#enter(node: RecordHandle): void {
+		const root = this.#updated!.at;
+		if (!this.#moving.has(root) || node.$at === root || this.#entered.has(node.$at)) return;
+		const holders = [...holdersUnder(node.$link ?? null, root, new Set([node.$at]))];
+		for (const at of holders) this.#entered.add(at);
+		this.#finishMovesAt(root, [], holders);
+	}
+
 	finishMovesUnder(link: Link, parts: readonly number[]): void {
 		const root = heldRootOf(link).at;
 		if (this.#moving.has(root)) this.#finishMovesAt(root, [...parts], [...holdersUnder(link, root, new Set())]);
@@ -3649,6 +3659,7 @@ export class Arena {
 		const next = this.#ownStart(made, made.$link as RouteRoot);
 		const pair = this.#pairOf.get(made.$at);
 		if (pair !== undefined && this.#pairs[pair]!.live === at) return this.#prepare(start, (this.#pairs[pair]!.start = next));
+		this.#finishMovesAt(at);
 		this.#replaceStart(start, next);
 		noteChange(next);
 		if (start.layout !== undefined) start.layout.at = undefined;
@@ -3678,7 +3689,8 @@ export class Arena {
 
 	updating<T>({ start }: OwnerRoute, build: () => T): T {
 		this.#crossReleases();
-		this.#finishMovesAt(start.at);
+		if (this.#isKept(start.at, start)) this.#finishMovesAt(start.at);
+		this.#entered.clear();
 		const unread = this.#unread;
 		if (unread.scope !== start.scope) this.#unread = unreadIn(start.scope);
 		this.#updated = start;
@@ -3783,7 +3795,7 @@ export class Arena {
 			const away = this.#leaves(holder, word, item) || under.has(at);
 			const stands = placed.find(({ place }) => place.at === at);
 			if (stands !== undefined) {
-				if (away) this.#copyInto(stands.place, at);
+				if (away) this.#copyInto(stands.place, placed[0]!.node);
 				continue;
 			}
 			if (away || !this.#stagedWithout(holder, word, item, at)) continue;
@@ -3814,9 +3826,9 @@ export class Arena {
 		return cells[cellAt]! >>> 2 !== at;
 	}
 
-	#copyInto(place: RouteRoot, at: number): void {
+	#copyInto(place: RouteRoot, node: RecordHandle): void {
 		const [cells, cellAt] = this.#cellOf(place.link!.at, place.word, place.item);
-		cells[cellAt] = builtCell(this.placeCopy(at), cells[cellAt]! & 3);
+		cells[cellAt] = builtCell(this.placeCopy(node.$at, node), cells[cellAt]! & 3);
 	}
 
 	#unborrow(minted: number, pairs: number, left: number, survivors: number): void {

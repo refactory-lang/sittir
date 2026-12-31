@@ -4,8 +4,9 @@
 // storage: a second edit made after such a print writes what the same edit of
 // a fresh read of the output does, or, where the two differ because a read
 // tells less than the edited tree knows, what it writes with publication off;
-// and printing again changes nothing, for a tree and for a copy of a part of
-// one.
+// a run of edits, each printed, writes and leaves the same whether what a print
+// left unchanged moved onto its output at once or still waits to; and printing
+// again changes nothing, for a tree and for a copy of a part of one.
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { allGrammars } from '@sittir/codegen/grammars';
@@ -42,6 +43,7 @@ interface Edit {
 const SEED = 7;
 const ATTEMPTS = 700;
 const LONGEST = 1500;
+const RUN = 8;
 
 const isNode = (value: unknown): value is Node => typeof value === 'object' && value !== null && typeof (value as { $type?: unknown }).$type === 'number';
 const itemsOf = (value: unknown): readonly unknown[] | undefined => (typeof value === 'object' && value !== null && !isNode(value) && Symbol.iterator in value ? [...(value as Iterable<unknown>)] : undefined);
@@ -96,6 +98,45 @@ const withoutPublication = (run: () => string): string => {
 	}
 };
 
+/** Edits of trees of one grammar: `anEditOf` a tree, drawn by `random`, and `apply`, which makes one and prints the tree. */
+function editsOf(build: unknown, kindName: (kind: number) => string | undefined, random: (below: number) => number): { readonly apply: (root: Node, edit: Edit) => string; readonly anEditOf: (root: Node) => Edit | undefined } {
+	const builders = build as Readonly<Record<string, ((config: unknown) => unknown) | undefined>>;
+	const rebuilt = (node: Node): unknown => {
+		const name = (kindName(node.$type) ?? '').replace(/^_+/, '').replace(/_+(.)/g, (_, letter: string) => letter.toUpperCase());
+		const slots = slotsOf(node);
+		if (typeof builders[name] !== 'function') throw new Error(`no builder ${name}`);
+		if (slots.length === 0) return builders[name](String(node).trim());
+		return builders[name](Object.fromEntries(slots.map((slot) => [slot, heldIn(node, slot)] as const).filter(([, held]) => held !== undefined).map(([slot, held]) => [slot, itemsOf(held) ?? held])));
+	};
+	const apply = (root: Node, { path, slot, what, at, to }: Edit): string => {
+		const node = nodeAt(root, path);
+		const held = heldIn(node, slot);
+		const items = itemsOf(held);
+		if (what !== REBUILD) node.$update((draft) => LIST_EDITS[what](draft[slot] as unknown[], at, to));
+		else {
+			const made = rebuilt((items === undefined ? held : items[at]) as Node);
+			node.$update((draft) => {
+				if (items === undefined) draft[slot] = made;
+				else (draft[slot] as unknown[])[at] = made;
+			});
+		}
+		return String(root);
+	};
+	const anEditOf = (root: Node): Edit | undefined => {
+		const nodes = [...nodesOf(root)];
+		for (let n = 0; n < 12; n++) {
+			const [node, path] = nodes[random(nodes.length)]!;
+			const slots = slotsOf(node).filter((slot) => isNode(heldIn(node, slot)) || (itemsOf(heldIn(node, slot))?.length ?? 0) > 0);
+			if (slots.length === 0) continue;
+			const slot = slots[random(slots.length)]!;
+			const length = itemsOf(heldIn(node, slot))?.length;
+			return length === undefined ? { path, slot, what: REBUILD, at: 0, to: 0 } : { path, slot, what: EDITS[random(EDITS.length)]!, at: random(length), to: random(length + 1) };
+		}
+		return undefined;
+	};
+	return { apply, anEditOf };
+}
+
 beforeAll(() => void (publication.on = true));
 afterAll(() => void (publication.on = false));
 
@@ -104,44 +145,9 @@ describe.each(allGrammars())('the %s corpus', (grammar) => {
 		'takes an edit after a published print as a fresh read of that print does',
 		async () => {
 			using engine = await createEngine(await languageByName(grammar), { nodeStorage: 'arena' });
-			const kindName = await loadStorageKindNameFromId(grammar);
-			const builders = engine.build as unknown as Readonly<Record<string, ((config: unknown) => unknown) | undefined>>;
 			const random = numbers(SEED);
 			const parse = (text: string): Node => engine.parse(text) as unknown as Node;
-
-			const rebuilt = (node: Node): unknown => {
-				const name = (kindName(node.$type) ?? '').replace(/^_+/, '').replace(/_+(.)/g, (_, letter: string) => letter.toUpperCase());
-				const slots = slotsOf(node);
-				if (typeof builders[name] !== 'function') throw new Error(`no builder ${name}`);
-				if (slots.length === 0) return builders[name](String(node).trim());
-				return builders[name](Object.fromEntries(slots.map((slot) => [slot, heldIn(node, slot)] as const).filter(([, held]) => held !== undefined).map(([slot, held]) => [slot, itemsOf(held) ?? held])));
-			};
-			const apply = (root: Node, { path, slot, what, at, to }: Edit): string => {
-				const node = nodeAt(root, path);
-				const held = heldIn(node, slot);
-				const items = itemsOf(held);
-				if (what !== REBUILD) node.$update((draft) => LIST_EDITS[what](draft[slot] as unknown[], at, to));
-				else {
-					const made = rebuilt((items === undefined ? held : items[at]) as Node);
-					node.$update((draft) => {
-						if (items === undefined) draft[slot] = made;
-						else (draft[slot] as unknown[])[at] = made;
-					});
-				}
-				return String(root);
-			};
-			const anEditOf = (root: Node): Edit | undefined => {
-				const nodes = [...nodesOf(root)];
-				for (let n = 0; n < 12; n++) {
-					const [node, path] = nodes[random(nodes.length)]!;
-					const slots = slotsOf(node).filter((slot) => isNode(heldIn(node, slot)) || (itemsOf(heldIn(node, slot))?.length ?? 0) > 0);
-					if (slots.length === 0) continue;
-					const slot = slots[random(slots.length)]!;
-					const length = itemsOf(heldIn(node, slot))?.length;
-					return length === undefined ? { path, slot, what: REBUILD, at: 0, to: 0 } : { path, slot, what: EDITS[random(EDITS.length)]!, at: random(length), to: random(length + 1) };
-				}
-				return undefined;
-			};
+			const { apply, anEditOf } = editsOf(engine.build, await loadStorageKindNameFromId(grammar), random);
 			const edited = (source: string, edits: readonly Edit[]): string => {
 				const root = parse(source);
 				return edits.reduce((_, edit) => apply(root, edit), '');
@@ -171,6 +177,46 @@ describe.each(allGrammars())('the %s corpus', (grammar) => {
 			}
 			expect(Object.fromEntries(differ)).toEqual({});
 			expect(compared).toBeGreaterThan(ATTEMPTS / 20);
+		},
+		FULL_PIPELINE_TIMEOUT
+	);
+
+	it(
+		'takes one edit after another alike, whether what each print left waits to move or has moved',
+		async () => {
+			using engine = await createEngine(await languageByName(grammar), { nodeStorage: 'arena' });
+			const random = numbers(SEED);
+			const { apply, anEditOf } = editsOf(engine.build, await loadStorageKindNameFromId(grammar), random);
+			const entries = loadCorpusEntries(grammar).filter(({ source }) => source.length < LONGEST);
+			const textsOf = (root: Node): readonly string[] => [...nodesOf(root)].map(([node]) => (node.$text as Read).call(node) as string);
+			const differ = new Map<string, unknown>();
+			let printed = 0;
+			for (let attempt = 0; attempt < ATTEMPTS / 4; attempt++) {
+				const { name, source } = entries[random(entries.length)]!;
+				const trees = tried(() => [engine.parse(source), engine.parse(source)] as unknown as readonly [Node, Node]);
+				if (trees === undefined) continue;
+				const [waiting, moved] = trees;
+				const edits: Edit[] = [];
+				for (let n = 0; n < RUN; n++) {
+					const edit = anEditOf(waiting);
+					if (edit === undefined) break;
+					edits.push(edit);
+					const [got, wanted] = trees.map((tree) => answer(() => apply(tree, edit)));
+					const { arena } = arenaRefOf(moved)!;
+					arena.finishMoves(moved);
+					const [left, stands] = trees.map((tree) => answer(() => JSON.stringify([textsOf(tree), shapeOf(tree)])));
+					if (got !== wanted || left !== stands) {
+						differ.set(`${name}: ${JSON.stringify(edits)}`, { source, got, wanted, left, stands });
+						break;
+					}
+					if (got!.startsWith('refused: ')) break;
+					if (n > 1) printed++;
+					if (random(4) === 0) await new Promise<void>((done) => void setImmediate(done));
+				}
+				for (const tree of trees) tried(() => engine.release(tree as never));
+			}
+			expect(Object.fromEntries(differ)).toEqual({});
+			expect(printed).toBeGreaterThan(ATTEMPTS / 20);
 		},
 		FULL_PIPELINE_TIMEOUT
 	);

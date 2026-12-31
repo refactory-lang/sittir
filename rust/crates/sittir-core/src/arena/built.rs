@@ -3,7 +3,7 @@
 //! parsed trees its cells link are held for the render.
 
 
-use super::standing::{standing, Stands};
+use super::standing::Stands;
 use super::{admit, Address, ArenaError, ArenaRead, Cell, CellAt, CellWord, RecordGrammar};
 use crate::engine::{Engine, ReadSources};
 use crate::prepare::RenderContext;
@@ -22,11 +22,11 @@ impl<G: RecordGrammar> Engine<G> {
     ///
     /// # Errors
     ///
-    /// What `standing` refuses.
-    pub fn standing_words(&self, at: Address, values: bool) -> Result<Vec<u32>, ArenaError> {
-        let built = self.built();
+    /// What `settled_standing` refuses.
+    pub fn standing_words(&mut self, at: Address, values: bool) -> Result<Vec<u32>, ArenaError> {
+        let built = self.built_mut();
         built.readable()?;
-        let found = standing(built, G::read_shape(), at, values)?;
+        let found = built.settled_standing(G::read_shape(), at, values)?;
         let mut words = Vec::with_capacity(2 + 5 * found.parts.len());
         words.extend([found.written.start, found.written.end]);
         for Stands { site, part, span } in found.parts {

@@ -5,6 +5,8 @@
 //! from the value whose side it is and in the order the render body writes
 //! the values: no other bytes between the two spell it.
 
+use std::cell::RefCell;
+
 use super::cell::ListCell;
 use super::run_nodes::{from_edge, next_from};
 use super::side::{bytes_and_kept, leaf_bytes, record_bytes, Bytes, RowFields, SideFacts};
@@ -52,8 +54,15 @@ pub struct Standing {
 /// What reading the record refuses, and `ArenaError::Malformed` for one a
 /// side of which holds an entry its text does not spell beside its value.
 pub fn standing(arena: &dyn ArenaRead, shape: ReadShape, at: Address, values: bool) -> Result<Standing, ArenaError> {
+    standing_through(arena, shape, at, values, None)
+}
+
+/// `standing`, which adds to `entered` each record whose own values it reads
+/// to tell where that one ends: it takes them to lie in the text the record
+/// does.
+pub(super) fn standing_through(arena: &dyn ArenaRead, shape: ReadShape, at: Address, values: bool, entered: Option<&RefCell<Vec<Address>>>) -> Result<Standing, ArenaError> {
     let (own, keeps_text) = bytes_and_kept(arena, at)?;
-    let text = Text { arena, shape, entry: own.entry, bytes: arena.entry_text(own.entry)? };
+    let text = Text { arena, shape, entry: own.entry, bytes: arena.entry_text(own.entry)?, entered };
     let held = Held { at, keeps_text };
     let written = Span { start: text.edge(held, own.span, Side::Before)?, end: text.edge(held, own.span, Side::After)? };
     let (_, _, rows) = RowFields::of_record(arena, at)?;
@@ -118,13 +127,15 @@ fn far_of(spans: &[Span], edge: u32, side: Side) -> u32 {
     if side == Side::Before { spans.first() } else { spans.last() }.map_or(edge, |&span| edge_of(span, side))
 }
 
-/// The text a record's bytes are of, by its entry.
+/// The text a record's bytes are of, by its entry, and the records entered
+/// (`standing_through`).
 #[derive(Clone, Copy)]
 struct Text<'a> {
     arena: &'a dyn ArenaRead,
     shape: ReadShape,
     entry: Address,
     bytes: &'a [u8],
+    entered: Option<&'a RefCell<Vec<Address>>>,
 }
 
 impl Text<'_> {
@@ -235,6 +246,9 @@ impl Text<'_> {
     fn edge(&self, held: Held, span: Span, side: Side) -> Result<u32, ArenaError> {
         let edge = edge_of(span, side);
         let Held { at, keeps_text: false } = held else { return Ok(edge) };
+        if let Some(entered) = self.entered {
+            entered.borrow_mut().push(at);
+        }
         let found = self.values(at, side, |value| {
             Ok(match value.says {
                 Says::Of(of, _) if of.start == of.end => None,

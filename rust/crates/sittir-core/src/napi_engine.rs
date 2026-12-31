@@ -1077,9 +1077,9 @@ macro_rules! napi_engine {
             /// changed record where its bytes in the output start and end and
             /// how many of the three are its), and those of `builtRecords` and
             /// `builtLeaves`, what its built records hold, move onto the
-            /// output at `to`, the one the last `arenaPublish` kept: the
-            /// subtrees a part each turn of `arenaDrain` or all when
-            /// `arenaFinishMoves` asks, the rest now. Gives each leaf that
+            /// output at `to`, the one the last `arenaPublish` kept: what
+            /// lies inside the subtrees a part each turn of `arenaDrain`, or
+            /// when `arenaFinishMoves` asks, the rest now. Gives each leaf that
             /// print wrote anew a `TextRef` of its bytes there:
             /// `written` holds four words for each, the address of the record
             /// or the run its cell is in, how many words past that address
@@ -1102,7 +1102,8 @@ macro_rules! napi_engine {
             /// for since `arenaMoveToOutput`, or with `parts`, the addresses
             /// of records of it, and `holders`, those of the records that
             /// hold them, up to its root, those of what the first hold and of
-            /// the subtrees they lie in, and no other, and answers whether
+            /// the subtrees they lie in, and no other, with no `parts` those
+            /// of the subtrees among `holders`, and answers whether
             /// the tree waits for none any more
             /// (`ArenaChunks::finish_moves`).
             #[cfg(feature = "arena")]
@@ -1563,7 +1564,8 @@ macro_rules! napi_engine {
             #[::napi_derive::napi]
             pub fn arena_standing(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineHandle>, at: f64, values: bool) -> ::napi::Result<Vec<u32>> {
                 let at = $crate::arena::Address($crate::napi_engine::checked_whole(at, "record")?);
-                engine.enter("arenaStanding")?.standing_words(at, values).map_err(|e| ::napi::Error::from_reason(e.to_string()))
+                let mut engine = engine.enter("arenaStanding")?;
+                engine.standing_words(at, values).map_err(|e| ::napi::Error::from_reason(e.to_string()))
             }
 
             /// The bytes the built arena's chunks take, of them the bytes

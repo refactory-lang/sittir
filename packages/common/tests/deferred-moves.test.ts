@@ -93,15 +93,18 @@ describe('what a published print left unchanged', () => {
 			return { root, source, fresh: engine.parse(RENAMED) };
 		};
 
-		it.each<[string, (root: any, engine: any) => unknown]>([
-			['an $update of an item', (root) => rename(root, 7, 'again')],
-			['an $update of its list', (root) => root.$update((draft: any) => void draft.statements.reverse())],
-			['an $update through a statement', (root) => fn(root, 9).body().statements()[0].$update((draft: any) => void (draft.$trivia.trailing = []))]
-		])('takes %s as a read of the print does', async (_edit, edit) => {
+		it.each<[string, (root: any, engine: any) => unknown, number | undefined]>([
+			['an $update of an item', (root) => rename(root, 7, 'again'), 7],
+			['an $update of its list', (root) => root.$update((draft: any) => void draft.statements.reverse()), undefined],
+			['an $update through a statement', (root) => fn(root, 9).body().statements()[0].$update((draft: any) => void (draft.$trivia.trailing = [])), 9]
+		])('takes %s as a read of the print does, and an item it goes into moves alone', async (_edit, edit, into) => {
 			using engine = await opened();
 			const { root, source, fresh } = await readied(engine);
+			const waiting = (): number[] => [...root.statements()].flatMap((item: any, n) => (textEntriesOf(item).has(source) ? [n] : []));
+			const before = waiting();
+			expect(before.length > COUNT / 2).toBe(turns === 0);
 			for (const tree of [root, fresh]) edit(tree, engine);
-			expect(textEntriesOf(root).has(source)).toBe(false);
+			if (into !== undefined) expect(waiting()).toEqual(before.filter((n) => n !== into));
 			expect(String(root)).toBe(String(fresh));
 		});
 

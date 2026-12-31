@@ -191,7 +191,8 @@ export declare function arenaDrain(engine: object, budget: number, told?: number
  * r" for since `arenaMoveToOutput`, or with `parts`, the addresses
  * r" of records of it, and `holders`, those of the records that
  * r" hold them, up to its root, those of what the first hold and of
- * r" the subtrees they lie in, and no other, and answers whether
+ * r" the subtrees they lie in, and no other, with no `parts` those
+ * r" of the subtrees among `holders`, and answers whether
  * r" the tree waits for none any more
  * r" (`ArenaChunks::finish_moves`).
  */
@@ -214,9 +215,9 @@ export declare function arenaMemory(engine: object, builders: Float64Array): { c
  * r" changed record where its bytes in the output start and end and
  * r" how many of the three are its), and those of `builtRecords` and
  * r" `builtLeaves`, what its built records hold, move onto the
- * r" output at `to`, the one the last `arenaPublish` kept: the
- * r" subtrees a part each turn of `arenaDrain` or all when
- * r" `arenaFinishMoves` asks, the rest now. Gives each leaf that
+ * r" output at `to`, the one the last `arenaPublish` kept: what
+ * r" lies inside the subtrees a part each turn of `arenaDrain`, or
+ * r" when `arenaFinishMoves` asks, the rest now. Gives each leaf that
  * r" print wrote anew a `TextRef` of its bytes there:
  * r" `written` holds four words for each, the address of the record
  * r" or the run its cell is in, how many words past that address
