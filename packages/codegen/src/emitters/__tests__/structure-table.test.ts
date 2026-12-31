@@ -107,7 +107,8 @@ describe('the structure table: what a built node of each kind must hold', () => 
 			kind: 'expression_list',
 			nonEmpty: [['_elements', 'expression_list.elements']],
 			nodeOnly: [['_elements', 'ExpressionList.elements', 'a built Expression / ListSplat', [node('list_splat').kindId!, node('expression').kindId!]]],
-			lists: [['elements', false, 0]]
+			lists: [['elements', false, 0]],
+			options: ['delimiter']
 		});
 	});
 

@@ -5861,13 +5861,15 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'export_specifiers',
 		nonEmpty: [['_item', 'export_specifiers.elements']],
 		nodeOnly: [['_item', 'ExportSpecifiers.items', 'a built ExportSpecifier', [1, 196, 275]]],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	375: {
 		kind: 'import_specifiers',
 		nonEmpty: [['_item', 'import_specifiers.elements']],
 		nodeOnly: [['_item', 'ImportSpecifiers.items', 'a built ImportSpecifier', [1, 205]]],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	377: {
 		kind: 'formal_parameters_elements',
@@ -5875,7 +5877,8 @@ export const structure: StructureTable = Object.freeze({
 		nodeOnly: [
 			['_item', 'FormalParametersElements.items', 'a built RequiredParameter / OptionalParameter', [327, 328]]
 		],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	378: {
 		kind: 'enum_body_element_name',
@@ -5888,19 +5891,22 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'enum_body_elements',
 		nonEmpty: [['_item', 'enum_body_elements.elements']],
 		nodeOnly: [['_item', 'EnumBodyElements.items', 'a built EnumBodyElement', [379]]],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	381: {
 		kind: 'types',
 		nonEmpty: [['_item', 'types.elements']],
 		nodeOnly: [['_item', 'Types.items', 'a built Type', [333]]],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	382: {
 		kind: 'type_parameters_elements',
 		nonEmpty: [['_item', 'type_parameters_elements.elements']],
 		nodeOnly: [['_item', 'TypeParametersElements.items', 'a built TypeParameter', [1, 363]]],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	383: {
 		kind: 'tuple_type_members',
@@ -5913,7 +5919,8 @@ export const structure: StructureTable = Object.freeze({
 				[333, 334, 335, 336, 337]
 			]
 		],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	384: {
 		kind: 'import_clause_group',
@@ -5976,7 +5983,8 @@ export const structure: StructureTable = Object.freeze({
 		nonEmpty: [['_item', 'import_attribute_elements.elements']],
 		nodeOnly: [['_item', 'ImportAttributeElements.items', 'a built Pair', [295]]],
 		folds: [['_item', 'import_attribute_elements.elements', 295, ['a pair whose key is identifier / string']]],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	392: {
 		kind: 'reexport_specifier',
@@ -5997,7 +6005,8 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'reexport_specifiers',
 		nonEmpty: [['_item', 'reexport_specifiers.elements']],
 		nodeOnly: [['_item', 'ReexportSpecifiers.items', 'a built ReexportSpecifier', [1, 275, 392]]],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	396: {
 		kind: 'reexport_clause',
@@ -6229,7 +6238,8 @@ export const structure: StructureTable = Object.freeze({
 				[302, 360, 361, 366, 367]
 			]
 		],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['separator', 'delimiter']
 	},
 	420: {
 		kind: 'literal_type_negative_number',
@@ -6702,7 +6712,8 @@ export const structure: StructureTable = Object.freeze({
 				[340, 343, 370, 372]
 			]
 		],
-		lists: [['types', false, 0]]
+		lists: [['types', false, 0]],
+		options: ['delimiter']
 	},
 	455: {
 		kind: 'and_type_expression',
@@ -6710,7 +6721,8 @@ export const structure: StructureTable = Object.freeze({
 		nodeOnly: [
 			['_types', 'AndTypeExpression.types', 'a built PrimaryType / ReadonlyType / InferType', [340, 343, 370]]
 		],
-		lists: [['types', false, 0]]
+		lists: [['types', false, 0]],
+		options: ['delimiter']
 	},
 	460: {
 		kind: 'setter_parameters',
@@ -7314,13 +7326,15 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'object_properties',
 		nonEmpty: [['_item', 'object_properties.elements']],
 		nodeOnly: [['_item', 'ObjectProperties.items', 'buildIdentifier(\u2026)', [1, 269, 294, 295]]],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	500: {
 		kind: 'object_pattern_properties',
 		nonEmpty: [['_item', 'object_pattern_properties.elements']],
 		nodeOnly: [['_item', 'ObjectPatternProperties.items', 'buildIdentifier(\u2026)', [1, 243, 293, 296]]],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	501: {
 		kind: 'export_declaration_named',

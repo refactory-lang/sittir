@@ -21,7 +21,7 @@ import { interiorSlotGuards, numberInputType, numberTextArgs, numericLiteralArgu
 import { interiorOf, numericLeafShape, numericSlotShape } from '../compiler/model/interior.ts';
 import type { GeneratedIdTables, GeneratedKindEntry } from '../dsl/symbol-table.ts';
 import type { PropertySignature, TypeExpression } from './inputs/type-expression.ts';
-import { genericType, literalType, objectType, predefinedType, printTypeExpression, propertyName, qualifiedIdentifier, stringPropertyName, typeIdentifier, unionType, verbatimType } from './type-expression.ts';
+import { genericType, literalType, objectType, predefinedType, printTypeExpression, propertyName, qualifiedIdentifier, stringPropertyName, unionType, verbatimType } from './type-expression.ts';
 import { kindEnumEntryOf, kindIdRef, kindIdType, kindDiscriminantExpr, kindDiscriminantType as kindDiscriminantTypeExpression, findKindEntryForLiteral } from './kind-discriminant.ts';
 import { stringValue, valueOfKindType } from './value-expression.ts';
 import type { ValueExpression } from './inputs/value-expression.ts';
@@ -2340,7 +2340,8 @@ export function listStructureRow(node: AssembledList | AssembledAlias<AssembledL
 		...slotStorageChecks([[elements, listContentStorageKey(nodeStorage)]], node.typeName, nodeMap),
 		folds: foldPlacementsOf(elements, listContentStorageKey(nodeStorage), `${node.kind}.elements`, nodeMap, kindEntries),
 		narrowings: foldNarrowingRows(node, nodeMap, kindEntries),
-		lists: [[elements.propertyName, hasOptionalElements(elements), 0]]
+		lists: [[elements.propertyName, hasOptionalElements(elements), 0]],
+		options: listOptionKeys(listOptionParts(nodeStorage, nodeMap, kindEntries))
 	});
 }
 
@@ -3091,10 +3092,8 @@ function loneItemDelimiter(list: AssembledList): { readonly dropped: (items: str
 	return { dropped: (items, delimiter) => `${items}.length === 1 && ${delimiter} === Delimiter.None`, refusal: `refuseLoneDelimiter(${asciiJson(list.kind)}, ${asciiJson(side)})` };
 }
 
-const LIST_OPTION_STORAGE_TYPE: Readonly<Record<string, string>> = { separator: 'number', delimiter: 'Delimiter' };
-
-export function listOptionStorageSignatures(surface: Parameters<typeof listOptionKeys>[0]): readonly PropertySignature[] {
-	return listOptionKeys(surface).map((key) => ({ name: `_${key}`, readonly: true, optional: true, type: typeIdentifier(LIST_OPTION_STORAGE_TYPE[key]!) }));
+export function listOptionStorageSignatures({ optionMembers }: { readonly optionMembers: readonly PropertySignature[] }): readonly PropertySignature[] {
+	return optionMembers.map(({ name, type }) => ({ name: `_${name}`, readonly: true, optional: true, type }));
 }
 
 export function listOptionDefaults(
@@ -3140,6 +3139,7 @@ function listOptionParts(
 		hasSeparatorKindOption,
 		separatorRequired: required,
 		hasDelimiterOption,
+		optionMembers,
 		optionsShape,
 		optionsType: optionsShape === undefined ? undefined : printTypeExpression(optionsShape)
 	};
@@ -3709,6 +3709,7 @@ export function separatedListSurface(
 	readonly hasSeparatorKindOption: boolean;
 	readonly separatorRequired: boolean;
 	readonly hasDelimiterOption: boolean;
+	readonly optionMembers: readonly PropertySignature[];
 	readonly optionsShape: TypeExpression | undefined;
 	readonly optionsType: string | undefined;
 	readonly wrapper?: {

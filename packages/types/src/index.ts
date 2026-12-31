@@ -873,6 +873,12 @@ export type LooseConfigOf<
  *  numeric `length` of its own, so one would pass for the bag wherever that slot takes a number. */
 type RefusesArrays<T> = 'length' extends SlotNamesOf<T>[keyof SlotNamesOf<T>] ? { readonly [Symbol.iterator]?: never } : {};
 
+/** @internal — the settings of a list, which its bag takes beside its items as the options argument does. A node keeps
+ *  them under these two keys, which name no slot of it; a kind with a slot of such a name has it among its slots. */
+type ListSettings<T> = {
+	readonly [K in Exclude<keyof T & ('_separator' | '_delimiter'), keyof SlotNamesOf<T>> as K extends `_${infer Name}` ? Name : never]?: T[K];
+};
+
 /** @internal — body of `LooseConfigOf`: the field and children
  *  projections, each one config level deeper. */
 type LooseConfigBody<
@@ -887,7 +893,8 @@ type LooseConfigBody<
 }
 	? { readonly $type?: K }
 	: {}) &
-	RefusesArrays<T> & {
+	RefusesArrays<T> &
+	ListSettings<T> & {
 	readonly [K in keyof FieldsOf<T> as K extends Exclude<RequiredKeys<FieldsOf<T>>, OmittableKeys<T> | DefaultFormKeys<T>>
 		? SlotKey<T, K & string>
 		: never]: ArraysOfItems<WithRefusedWords<Exclude<WidenLooseFieldValue<T, K, Scalars, Strings, [...Depth, 0], NsMap, Hops>, undefined>, T, SlotKey<T, K & string>>>;

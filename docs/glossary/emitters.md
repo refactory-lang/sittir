@@ -722,7 +722,7 @@ The generated line that hands a call's input to the current engine handle: `curr
 
 ### `packages/codegen/src/emitters/factories.ts::listStructureRow`
 
-A separated list's structure row: a non-empty list's elements, under its content key, must hold an item (`<kind>.elements`). Its elements are also the row's one list, taken from index 0, with holes where the element slot admits them. A list whose last element takes a kind of its own rows that final seat (`finalRowsOf`), as a compound slot does. Its elements' fold positions (`foldPlacementsOf`) and, for a list fold, its narrowings (`foldNarrowingRows`) are recorded as a compound row's are.
+A separated list's structure row: a non-empty list's elements, under its content key, must hold an item (`<kind>.elements`). Its elements are also the row's one list, taken from index 0, with holes where the element slot admits them. `options` names the list's own settings (`listOptionKeys`), which its config takes beside the items. A list whose last element takes a kind of its own rows that final seat (`finalRowsOf`), as a compound slot does. Its elements' fold positions (`foldPlacementsOf`) and, for a list fold, its narrowings (`foldNarrowingRows`) are recorded as a compound row's are.
 
 ### `packages/codegen/src/emitters/factories.ts::structureRow`
 
@@ -11337,7 +11337,7 @@ The one place a text guard's type refusal is worded: `<label>: text must be a st
 
 ### `packages/codegen/src/emitters/factories.ts::listOptionStorageSignatures`
 
-The storage signatures a separated list's interface declares for its options, one optional `_<key>` per `listOptionKeys` key: `_separator` holds the separator's kind id, `_delimiter` the `Delimiter` flags. The key list is the one the builder's options and the `$with` option setters read, so a list stores exactly the options it takes.
+The members under which a separated list's interface stores its settings, `_separator` and `_delimiter`: the options argument's own members (`listOptionParts`), each optional. So the interface names only the separators and delimiters the list can have, and the config takes the same (`ListSettings` in the types package).
 
 ### `packages/codegen/src/emitters/test.ts::delimiterSamples`
 

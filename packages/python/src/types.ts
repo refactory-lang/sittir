@@ -2324,7 +2324,7 @@ export interface ImportFromStatement {
 export interface ImportList {
 	readonly $type: TSKindId.ImportList;
 	readonly _name: NonEmptyArray<DottedName | AliasedImport>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _name: 'names';
 	};
@@ -3890,7 +3890,7 @@ export interface Block {
 export interface ExpressionList {
 	readonly $type: TSKindId.ExpressionList;
 	readonly _elements: NonEmptyArray<Expression | ListSplat>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _elements: 'elements';
 	};
@@ -4500,7 +4500,7 @@ export interface ComplexPattern {
 export interface ParametersElements {
 	readonly $type: TSKindId.ParametersElements;
 	readonly _item: NonEmptyArray<Parameter>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -4533,7 +4533,7 @@ export interface ParametersElements {
 export interface Patterns {
 	readonly $type: TSKindId.Patterns;
 	readonly _item: NonEmptyArray<Pattern>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -6100,7 +6100,7 @@ export interface ParenthesizedExpression {
 export interface CollectionElements {
 	readonly $type: TSKindId.CollectionElements;
 	readonly _item: NonEmptyArray<Expression | Yield | ListSplat | ParenthesizedListSplat>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -6431,7 +6431,7 @@ export interface Comment {
 export interface SimpleStatementsElements {
 	readonly $type: TSKindId.SimpleStatementsElements;
 	readonly _item: NonEmptyArray<SimpleStatement>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -6464,7 +6464,7 @@ export interface SimpleStatementsElements {
 export interface WithClauseWithItems {
 	readonly $type: TSKindId.WithClauseWithItems;
 	readonly _item: NonEmptyArray<WithItem>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -6511,7 +6511,7 @@ export interface WithClauseWithItems {
 export interface Types {
 	readonly $type: TSKindId.Types;
 	readonly _item: NonEmptyArray<Type>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -6555,7 +6555,7 @@ export interface Types {
 export interface ArgumentListElements {
 	readonly $type: TSKindId.ArgumentListElements;
 	readonly _item: NonEmptyArray<Expression | ListSplat | DictionarySplat | ParenthesizedListSplat | KeywordArgument>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -6591,7 +6591,7 @@ export interface ArgumentListElements {
 export interface ListPatternCasePatterns {
 	readonly $type: TSKindId.ListPatternCasePatterns;
 	readonly _item: NonEmptyArray<CasePattern | SpreadPattern.Case>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -6626,7 +6626,7 @@ export interface DictPatternElements {
 	readonly _item:
 		| NonEmptyArray<KeyValuePattern>
 		| readonly [...KeyValuePattern[], KeyValuePattern | MapSpreadPattern.Case];
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -6657,7 +6657,7 @@ export interface DictPatternElements {
 export interface Subscripts {
 	readonly $type: TSKindId.Subscripts;
 	readonly _elements: NonEmptyArray<Expression | Slice | ListSplat>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _elements: 'elements';
 	};
@@ -6687,7 +6687,7 @@ export interface Subscripts {
 export interface DictionaryElements {
 	readonly $type: TSKindId.DictionaryElements;
 	readonly _item: NonEmptyArray<Pair | DictionarySplat>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -6778,7 +6778,7 @@ export interface TypeParams {
 export interface TypeParamsItems {
 	readonly $type: TSKindId.TypeParamsItems;
 	readonly _item: NonEmptyArray<TypeParam>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -6808,7 +6808,7 @@ export interface TypeParamsItems {
 export interface TuplePatternElements {
 	readonly $type: TSKindId.TuplePatternElements;
 	readonly _item: NonEmptyArray<Pattern>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -6838,7 +6838,7 @@ export interface TuplePatternElements {
 export interface TupleElements {
 	readonly $type: TSKindId.TupleElements;
 	readonly _item: NonEmptyArray<Expression | Yield | ListSplat | ParenthesizedListSplat>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -6872,7 +6872,7 @@ export interface TupleElements {
 export interface CaseTuplePatternElements {
 	readonly $type: TSKindId.CaseTuplePatternElements;
 	readonly _item: NonEmptyArray<CasePattern | SpreadPattern.Case>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -6905,7 +6905,7 @@ export interface CaseTuplePatternElements {
 export interface PrintArguments {
 	readonly $type: TSKindId.PrintArguments;
 	readonly _item: NonEmptyArray<Expression>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -6935,7 +6935,7 @@ export interface PrintArguments {
 export interface PrintChevronArguments {
 	readonly $type: TSKindId.PrintChevronArguments;
 	readonly _item: NonEmptyArray<Expression>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -7071,7 +7071,7 @@ export interface PrintStatementPlain {
 export interface ClassPatternArguments {
 	readonly $type: TSKindId.ClassPatternArguments;
 	readonly _item: NonEmptyArray<CasePattern>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -7820,7 +7820,7 @@ export interface AssignmentTyped {
 export interface ExpressionStatementTuple {
 	readonly $type: TSKindId.ExpressionStatementTuple;
 	readonly _elements: NonEmptyArray<Expression | ListSplat>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _elements: 'elements';
 	};
@@ -7850,7 +7850,7 @@ export interface ExpressionStatementTuple {
 export interface WithClauseBare {
 	readonly $type: TSKindId.WithClauseBare;
 	readonly _item: NonEmptyArray<WithItem>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -8416,7 +8416,7 @@ export interface DecoratorExpression {
 export interface Names {
 	readonly $type: TSKindId.Names;
 	readonly _name: NonEmptyArray<DottedName | NamespaceImportDeclaration>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _name: 'names';
 	};
@@ -8882,7 +8882,7 @@ export interface DecoratedDefinitionClassDeclaration {
 export interface BareTuplePattern {
 	readonly $type: TSKindId.BareTuplePattern;
 	readonly _elements: NonEmptyArray<Pattern | CasePattern | SpreadPattern.Case>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _elements: 'elements';
 	};

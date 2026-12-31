@@ -16200,7 +16200,7 @@ export interface CommentArm2 {
 export interface EnumMemberDeclarationListElements {
 	readonly $type: TSKindId.EnumMemberDeclarationListElements;
 	readonly _item: NonEmptyArray<EnumMemberDeclaration | PreprocIfInEnumMemberDeclaration>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -16230,7 +16230,7 @@ export interface EnumMemberDeclarationListElements {
 export interface Arguments {
 	readonly $type: TSKindId.Arguments;
 	readonly _item: NonEmptyArray<Argument>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -16260,7 +16260,7 @@ export interface Arguments {
 export interface ListPatternElements {
 	readonly $type: TSKindId.ListPatternElements;
 	readonly _item: NonEmptyArray<Pattern | SlicePattern | TSKindId.DotDot>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -16293,7 +16293,7 @@ export interface ListPatternElements {
 export interface Subpatterns {
 	readonly $type: TSKindId.Subpatterns;
 	readonly _item: NonEmptyArray<Subpattern>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -16329,7 +16329,7 @@ export interface Subpatterns {
 export interface SwitchExpressionArms {
 	readonly $type: TSKindId.SwitchExpressionArms;
 	readonly _item: NonEmptyArray<SwitchExpressionArm>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -16350,7 +16350,7 @@ export interface SwitchExpressionArms {
 export interface AnonymousObjectMemberDeclarators {
 	readonly $type: TSKindId.AnonymousObjectMemberDeclarators;
 	readonly _item: NonEmptyArray<AnonymousObjectMemberDeclaratorArm | Expression>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -16385,7 +16385,7 @@ export interface AnonymousObjectMemberDeclarators {
 export interface CollectionElements {
 	readonly $type: TSKindId.CollectionElements;
 	readonly _item: NonEmptyArray<CollectionElement>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -16432,7 +16432,7 @@ export interface CollectionElements {
 export interface Expressions {
 	readonly $type: TSKindId.Expressions;
 	readonly _item: NonEmptyArray<Expression>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -16462,7 +16462,7 @@ export interface Expressions {
 export interface WithInitializers {
 	readonly $type: TSKindId.WithInitializers;
 	readonly _item: NonEmptyArray<WithInitializer>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};

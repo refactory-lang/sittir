@@ -2701,7 +2701,8 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'import_list',
 		nonEmpty: [['_name', 'import_list.elements']],
 		nodeOnly: [['_name', 'ImportList.names', 'a built DottedName / AliasedImport', [143, 188]]],
-		lists: [['names', false, 0]]
+		lists: [['names', false, 0]],
+		options: ['delimiter']
 	},
 	143: {
 		kind: 'aliased_import',
@@ -3201,7 +3202,8 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'expression_list',
 		nonEmpty: [['_elements', 'expression_list.elements']],
 		nodeOnly: [['_elements', 'ExpressionList.elements', 'a built Expression / ListSplat', [174, 209]]],
-		lists: [['elements', false, 0]]
+		lists: [['elements', false, 0]],
+		options: ['delimiter']
 	},
 	188: {
 		kind: 'dotted_name',
@@ -3408,14 +3410,16 @@ export const structure: StructureTable = Object.freeze({
 		nonEmpty: [['_item', 'parameters_elements.elements']],
 		nodeOnly: [['_item', 'ParametersElements.items', 'a built Parameter', [200]]],
 		folds: [['_item', 'parameters_elements.elements', 206, ['list_splat_pattern']]],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	199: {
 		kind: 'patterns',
 		nonEmpty: [['_item', 'patterns.elements']],
 		nodeOnly: [['_item', 'Patterns.items', 'a built Pattern', [201]]],
 		folds: [['_item', 'patterns.elements', 206, ['list_splat_pattern']]],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	202: {
 		kind: 'tuple_pattern',
@@ -3626,7 +3630,8 @@ export const structure: StructureTable = Object.freeze({
 			['pattern_list', [['elements', [201], true, [[206, ['list_splat_pattern']]]]]],
 			['case_pattern_list', [['elements', [189, 206], true, [[206, ['splat_pattern_list']]]]]]
 		],
-		lists: [['elements', false, 0]]
+		lists: [['elements', false, 0]],
+		options: ['delimiter']
 	},
 	223: {
 		kind: 'yield',
@@ -3964,7 +3969,8 @@ export const structure: StructureTable = Object.freeze({
 				[174, 182, 209, 223]
 			]
 		],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	247: {
 		kind: 'for_in_clause',
@@ -4102,19 +4108,22 @@ export const structure: StructureTable = Object.freeze({
 				[137, 140, 141, 145, 147, 148, 151, 152, 153, 154, 155, 156, 176, 177, 178, 179]
 			]
 		],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	264: {
 		kind: 'with_clause_with_items',
 		nonEmpty: [['_item', 'with_clause_with_items.elements']],
 		nodeOnly: [['_item', 'WithClauseWithItems.items', 'a built WithItem', [170]]],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	265: {
 		kind: 'types',
 		nonEmpty: [['_item', 'types.elements']],
 		nodeOnly: [['_item', 'Types.items', 'a built Type', [229]]],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	266: {
 		kind: 'argument_list_elements',
@@ -4127,14 +4136,16 @@ export const structure: StructureTable = Object.freeze({
 				[174, 175, 182, 209, 235]
 			]
 		],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	267: {
 		kind: 'list_pattern_case_patterns',
 		nonEmpty: [['_item', 'list_pattern_case_patterns.elements']],
 		nodeOnly: [['_item', 'ListPatternCasePatterns.items', 'a built CasePattern / SpreadPattern', [189, 206]]],
 		folds: [['_item', 'list_pattern_case_patterns.elements', 206, ['splat_pattern_list']]],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	268: {
 		kind: 'dict_pattern_elements',
@@ -4142,19 +4153,22 @@ export const structure: StructureTable = Object.freeze({
 		final: [['_item', 'dict_pattern_elements.elements', [194], [194, 207]]],
 		nodeOnly: [['_item', 'DictPatternElements.items', 'a built KeyValuePattern / MapSpreadPattern', [194, 207]]],
 		folds: [['_item', 'dict_pattern_elements.elements', 207, ['splat_pattern_dictionary']]],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	269: {
 		kind: 'subscripts',
 		nonEmpty: [['_elements', 'subscripts.elements']],
 		nodeOnly: [['_elements', 'Subscripts.elements', 'a built Expression / Slice / ListSplat', [174, 209, 226]]],
-		lists: [['elements', false, 0]]
+		lists: [['elements', false, 0]],
+		options: ['delimiter']
 	},
 	270: {
 		kind: 'dictionary_elements',
 		nonEmpty: [['_item', 'dictionary_elements.elements']],
 		nodeOnly: [['_item', 'DictionaryElements.items', 'a built Pair / DictionarySplat', [175, 240]]],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	271: {
 		kind: 'slice_group',
@@ -4174,14 +4188,16 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'type_params_items',
 		nonEmpty: [['_item', 'type_params_items.elements']],
 		nodeOnly: [['_item', 'TypeParamsItems.items', 'a built TypeParam', [274]]],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	279: {
 		kind: 'tuple_pattern_elements',
 		nonEmpty: [['_item', 'tuple_pattern_elements.elements']],
 		nodeOnly: [['_item', 'TuplePatternElements.items', 'a built Pattern', [201]]],
 		folds: [['_item', 'tuple_pattern_elements.elements', 206, ['list_splat_pattern']]],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	281: {
 		kind: 'tuple_elements',
@@ -4194,26 +4210,30 @@ export const structure: StructureTable = Object.freeze({
 				[174, 182, 209, 223]
 			]
 		],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	282: {
 		kind: 'case_tuple_pattern_elements',
 		nonEmpty: [['_item', 'case_tuple_pattern_elements.elements']],
 		nodeOnly: [['_item', 'CaseTuplePatternElements.items', 'a built CasePattern / SpreadPattern', [189, 206]]],
 		folds: [['_item', 'case_tuple_pattern_elements.elements', 206, ['splat_pattern_list']]],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	283: {
 		kind: 'print_arguments',
 		nonEmpty: [['_item', 'print_arguments.elements']],
 		nodeOnly: [['_item', 'PrintArguments.items', 'a built Expression', [209]]],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	284: {
 		kind: 'print_chevron_arguments',
 		nonEmpty: [['_item', 'print_chevron_arguments.elements']],
 		nodeOnly: [['_item', 'PrintChevronArguments.items', 'a built Expression', [209]]],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	285: {
 		kind: 'print_statement_chevron',
@@ -4244,7 +4264,8 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'class_pattern_arguments',
 		nonEmpty: [['_item', 'class_pattern_arguments.elements']],
 		nodeOnly: [['_item', 'ClassPatternArguments.items', 'a built CasePattern', [189]]],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	289: {
 		kind: 'comprehension_clauses',
@@ -4381,13 +4402,15 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'expression_statement_tuple',
 		nonEmpty: [['_elements', 'expression_statement_tuple.elements']],
 		nodeOnly: [['_elements', 'ExpressionStatementTuple.elements', 'a built Expression / ListSplat', [174, 209]]],
-		lists: [['elements', false, 0]]
+		lists: [['elements', false, 0]],
+		options: ['delimiter']
 	},
 	306: {
 		kind: 'with_clause_bare',
 		nonEmpty: [['_item', 'with_clause_bare.elements']],
 		nodeOnly: [['_item', 'WithClauseBare.items', 'a built WithItem', [170]]],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	307: {
 		kind: 'with_clause_parenthesized',
@@ -4555,7 +4578,8 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'names',
 		nonEmpty: [['_name', 'names.elements']],
 		nodeOnly: [['_name', 'Names.names', 'a built DottedName / NamespaceImportDeclaration', [188, 311]]],
-		lists: [['names', false, 0]]
+		lists: [['names', false, 0]],
+		options: ['delimiter']
 	},
 	331: {
 		kind: 'type_param_type_var',
