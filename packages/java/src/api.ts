@@ -18,6 +18,7 @@ import type { JavaMap } from './portable/map.js';
 import type { TSKindId } from './kinds.js';
 import type { FixedTextKindId, TypeKeyOf, NamespaceMap, JavaNode, JavaTypeMap } from './types.js';
 import type { IndentChar, Options } from './options.js';
+import * as slots from './slots.js';
 import {
 	querySlots,
 	querySlotPaths,
@@ -85,6 +86,7 @@ export const hooks: LanguageHooks<JavaAPI> = Object.freeze<LanguageHooks<JavaAPI
 	trivia: triviaFacts,
 	rootKinds: Object.freeze([156]),
 	querySlots,
+	slots,
 	querySlotPaths,
 	querySlotKinds,
 	visitStored,

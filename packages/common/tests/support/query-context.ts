@@ -1,6 +1,7 @@
 import type { QueryPlan, QuerySlots, SlotModifierRefusal, SlotModifierTest } from '@sittir/types';
 import { queryFacet, type DescendantWalk, type QueryHooks } from '../../src/query.ts';
 import { holdTreeOn, mintTreeToken, registerTree } from '../../src/tree-token.ts';
+import { languageSlotsOf } from './language-slots.ts';
 import { holdsKinds } from '../../src/language.ts';
 
 export const IDENTITY: QueryHooks['membership'] = { isMember: (kind, type) => kind === type, membersOf: (kind) => [kind] };
@@ -37,7 +38,7 @@ export function queryContext<View>(querySlots: QuerySlots, membership = IDENTITY
 	});
 	holdTreeOn(node, token);
 	const hooks: QueryHooks = {
-		querySlots,
+		slots: languageSlotsOf(querySlots),
 		querySlotPaths: () => undefined,
 		querySlotKinds: () => [],
 		visitStored: () => true,

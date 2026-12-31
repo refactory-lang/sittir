@@ -1,10 +1,11 @@
 import { afterAll, describe, expect, it } from 'vitest';
 import { materializeDetached, slotAccessorOf, type TypedNode, disposeNativeEngines } from '../../src/validate/common.ts';
 import { probeTrace, resolveNativeTraceUntypedNode } from '../../src/probe/kind.ts';
+import { languageSlotsOf } from '../../../common/tests/support/language-slots.ts';
 
 afterAll(disposeNativeEngines);
 
-const accessorOf = slotAccessorOf({ 1: [['value', 0, undefined, '_value'], ['items', 1, undefined, '_items'], ['statements', 2, undefined, '_statements']] }, { factoryShapes: {}, listSeparators: {} }, (id) => (id === 1 ? 'node' : 'leaf'));
+const accessorOf = slotAccessorOf(languageSlotsOf({ 1: [['value', 0, undefined, '_value'], ['items', 1, undefined, '_items'], ['statements', 2, undefined, '_statements']] }), { factoryShapes: {}, listSeparators: {} }, (id) => (id === 1 ? 'node' : 'leaf'));
 
 function leaf(kind: number, text: string): TypedNode {
 	return { $type: kind, $text: text };

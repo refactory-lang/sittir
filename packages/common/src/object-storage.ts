@@ -61,7 +61,8 @@ import { standingRuns } from './list-runs.ts';
 import { baseCoordinate, isOneTree, rowsOf, standingRows, type NodeBase } from './node-base.ts';
 import { ReplacementTable } from './replacement-table.ts';
 import { isCoordinate, type TriviaSideName } from './read.ts';
-import { memberIn } from './spelled.ts';
+import { slotStoredAs } from './language-slots.ts';
+import { memberOf } from './spelled.ts';
 import { ObjectNode } from './stored-node.ts';
 import { linked, readChild } from './stored-slot.ts';
 import { isCopyToken, TREE, treeTokenOf } from './tree-token.ts';
@@ -602,7 +603,7 @@ export class ObjectStorage {
 				made[key] = value.assembled(items, (given, item) => this.#standingUnit(items[item], placeItem(handle, kind, key, start, key, item, given), tokens));
 				continue;
 			}
-			if (typeof value === 'string' && typeof held === 'string' && memberIn(handle.querySlots[kind], key, held) === value) continue;
+			if (typeof value === 'string' && typeof held === 'string' && memberOf(handle.slots, kind, slotStoredAs(handle.slots, kind, key), held) === value) continue;
 			if (isObject(value) && isObject(held) && isSameData(held, dataOf(value))) made[key] = keeps && !isRouted(value) ? held : this.#ownCopy(held, tokens);
 			else {
 				const placed = placeSlot(handle, kind, key, start, key, value);
@@ -628,7 +629,11 @@ export class ObjectStorage {
 	}
 
 	#slotKeysOf(kind: number): readonly string[] {
-		return (this.#slotKeys[kind] ??= this.#handle?.querySlots[kind]?.map((row) => row[3]) ?? []);
+		const known = this.#slotKeys[kind];
+		if (known !== undefined) return known;
+		const keys: string[] = [];
+		this.#handle?.slots.visitSlots(kind, (_accessor, key) => keys.push(key) > 0);
+		return (this.#slotKeys[kind] = keys);
 	}
 
 	#openTable(): ReplacementTable<object> {
@@ -957,7 +962,7 @@ export class ObjectStorage {
 	}
 
 	#slotOf(kind: number, key: string): number {
-		return this.#handle!.querySlots[kind]?.find((row) => row[3] === key)?.[1] ?? SIDES_AFTER_SLOTS;
+		return slotStoredAs(this.#handle!.slots, kind, key) ?? SIDES_AFTER_SLOTS;
 	}
 
 	#exchange({ node, place, data }: Claim, topData: (start: ObjectRoot) => NodeData | undefined): boolean {

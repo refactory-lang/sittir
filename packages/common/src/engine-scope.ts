@@ -6,6 +6,7 @@ import type {
 	KindMembership,
 	LanguageAPI,
 	LanguageHooks,
+	LanguageSlots,
 	NativeSlots,
 	NodeCoordinate,
 	NodeStorage,
@@ -65,6 +66,7 @@ export interface TreeEngineHandle extends EngineHandle {
 	hydrate: LanguageHooks<LanguageAPI>['hydrate'];
 	readonly view: ViewNode;
 	readonly querySlots: QuerySlots;
+	readonly slots: LanguageSlots;
 	readonly nativeSlots?: NativeSlots;
 	readonly structure: StructureTable;
 	readonly membership: KindMembership;
@@ -299,8 +301,8 @@ export function hydrateStored(value: unknown): unknown {
 	return handle.hydrate(value, tree);
 }
 
-export function treeSlotTable(tree: object): QuerySlots | undefined {
-	return treeHandles.get(tree)?.querySlots;
+export function treeSlots(tree: object): LanguageSlots | undefined {
+	return treeHandles.get(tree)?.slots;
 }
 
 export function treeNativeSlots(tree: object): NativeSlots | undefined {

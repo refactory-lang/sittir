@@ -17,6 +17,7 @@ import { arenaRefOf, packSite, siteOf } from '../../common/src/built-ref.ts';
 import { nameEdit, namesIn, PLAIN_KINDS } from '../../common/src/node-data.ts';
 import { decodeBuiltSide, sideUnderRows } from '../../common/src/record-cell.ts';
 import { decodeTextRef } from '../../common/src/text-ref.ts';
+import { languageSlotsOf } from '../../common/tests/support/language-slots.ts';
 import { getActiveBackend } from '../src/backend.ts';
 import rust from '../src/index.ts';
 import { recordWordsOf, writtenChunksOf } from '../../common/src/built-arena.ts';
@@ -102,7 +103,7 @@ function granted(records: Builder): Records {
 }
 
 const engineHandle = (current: object = {}): never =>
-	({ current, settle: <T>(node: T): T => node, hydrate: () => undefined, querySlots: {}, structure: {} }) as never;
+	({ current, settle: <T>(node: T): T => node, hydrate: () => undefined, querySlots: {}, slots: languageSlotsOf({}), structure: {} }) as never;
 
 const arenaOf = (
 	views: Views = NO_VIEWS,

@@ -18,6 +18,7 @@ import type { TypeScriptMap } from './portable/map.js';
 import type { TSKindId } from './kinds.js';
 import type { FixedTextKindId, TypeKeyOf, NamespaceMap, TypescriptNode, TypescriptTypeMap } from './types.js';
 import type { IndentChar, Options } from './options.js';
+import * as slots from './slots.js';
 import {
 	querySlots,
 	querySlotPaths,
@@ -94,6 +95,7 @@ export const hooks: LanguageHooks<TypescriptAPI> = Object.freeze<LanguageHooks<T
 	}),
 	rootKinds: Object.freeze([192]),
 	querySlots,
+	slots,
 	querySlotPaths,
 	querySlotKinds,
 	visitStored,

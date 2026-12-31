@@ -329,6 +329,7 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 	for (const [path, text] of Object.entries(result.builderNamespaceFiles)) await writeFile(join(outDir, path), text);
 	await writeFile(join(outDir, 'wrap.ts'), result.wrap);
 	await writeFile(join(outDir, 'utils.ts'), result.utils);
+	await writeFile(join(outDir, 'slots.ts'), result.slots);
 	await writeFile(join(outDir, 'consts.ts'), result.consts);
 	await writeFile(join(outDir, 'options.ts'), result.options);
 	await writeFile(join(outDir, 'is.ts'), result.is);

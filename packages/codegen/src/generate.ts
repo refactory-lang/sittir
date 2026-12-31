@@ -75,6 +75,7 @@ export interface GeneratedFiles {
 	builderNamespaceFiles: Readonly<Record<string, string>>;
 	wrap: string;
 	utils: string;
+	slots: string;
 	from: string;
 	consts: string;
 	options: string;
@@ -342,6 +343,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			builderNamespaceFiles: Object.fromEntries(overlayModules),
 			wrap: emitted.wrap,
 			utils,
+			slots: emitted.slots,
 			from: await moduleText('src/factories/coerce.ts', 'factories/coerce.ts', { ...emitted.from, words: refusedWords.named }),
 			consts,
 			options,

@@ -151,8 +151,7 @@ function attempt(read: () => unknown): string {
 }
 
 function listSetterOf({ slotsOf, kindNameOf }: FactLookups, node: WalkedNode): string {
-	const setters = slotsOf(node.$type)
-		.slots.map(([accessor]) => accessor)
+	const setters = Object.values(slotsOf(node.$type).accessors)
 		.filter((accessor) => typeof node.$with?.[accessor] === 'function');
 	const [setter] = setters;
 	if (setter === undefined || setters.length !== 1)

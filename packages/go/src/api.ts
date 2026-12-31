@@ -18,6 +18,7 @@ import type { GoMap } from './portable/map.js';
 import type { TSKindId } from './kinds.js';
 import type { FixedTextKindId, TypeKeyOf, NamespaceMap, GoNode, GoTypeMap } from './types.js';
 import type { IndentChar, Options } from './options.js';
+import * as slots from './slots.js';
 import {
 	querySlots,
 	querySlotPaths,
@@ -94,6 +95,7 @@ export const hooks: LanguageHooks<GoAPI> = Object.freeze<LanguageHooks<GoAPI>>({
 	}),
 	rootKinds: Object.freeze([145]),
 	querySlots,
+	slots,
 	querySlotPaths,
 	querySlotKinds,
 	visitStored,

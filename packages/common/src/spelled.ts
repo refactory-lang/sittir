@@ -1,4 +1,4 @@
-import type { QuerySlotEntry } from '@sittir/types';
+import type { LanguageSlots } from '@sittir/types';
 
 let stored = false;
 
@@ -6,8 +6,8 @@ export function spelledMember<T>(text: T, spellings: Readonly<Record<string, str
 	return (!stored && typeof text === 'string' && spellings !== undefined && Object.hasOwn(spellings, text) ? spellings[text] : text) as T;
 }
 
-export function memberIn(rows: readonly QuerySlotEntry[] | undefined, storageKey: string, text: string): string {
-	return spelledMember(text, rows?.find((row) => row[3] === storageKey)?.[6]);
+export function memberOf(slots: LanguageSlots, kind: number, slot: number | undefined, text: string): string {
+	return stored || slot === undefined ? text : slots.slotMember(kind, slot, text);
 }
 
 export function readStored<T>(read: () => T): T {

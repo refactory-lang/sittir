@@ -392,7 +392,7 @@ A node object as the condition evaluator reads it (`StoredNode`).
 
 ### `packages/common/src/query.ts::storedItems`
 
-How the JavaScript evaluator (`planSubjects`) reads the slots of a node in object storage, by the numbers of `querySlots`: a keyword's presence or count as that many keywords, the blank arm of an optional preference as no value, and any other value as it is stored, so a word the grammar spells more than one way is compared as written. A token whose parts were not read has no slots.
+How the JavaScript evaluator (`planSubjects`) reads the slots of a node in object storage, by the numbers a condition names them by: a keyword's presence or count as that many keywords, the blank arm of an optional preference as no value, and any other value as it is stored, so a word the grammar spells more than one way is compared as written. A token whose parts were not read has no slots.
 
 A node that still stands as it was read is compared by the bytes its own coordinate spans, as Rust compares it. A changed or built one has no such bytes and is compared by its rendered text, without its own leading and trailing comments. A comment that a node inside it holds at its edge stays in that text.
 
@@ -422,7 +422,7 @@ What `mergedAt` answers for plans that differ in more than their slot numbers.
 
 ### `packages/common/src/query.ts::recorder`
 
-What a `where` callback receives: a Proxy whose members are the accessors of a kind, each recording the slot's number in the kind's `querySlots` row, keyed by the kind (`SlotSubject`): a slot whose row names a keyword gets a presence member (`presenceRef`), any other slot a text member with `eq`, `match` and `is` (`slotFlagRef`, reading the kind's row of `querySlotFlags` for the slot). Each member of a known kind is named `<kind>.<slot>`, so a slot compared in the wrong form (a text on a boolean slot, a boolean on a text slot) is refused naming both, whether at the `where` call or when a view whose kinds were not known runs. The key `is` is the flag test (`flagRef`). Any other key, an assignment and a call are refused. A view whose element kinds are not yet known checks the callback at the `where` call against every accessor of the grammar (`everyAccessor`, each an `shapeRef`), recording no slot (`NO_SLOT`), so its shape is refused early and each kind's slots, and whether each takes a text or a boolean, when it runs. A pattern crosses as its source; a flag has no native equivalent and is refused rather than dropped. The callback of a slot's `some` gets the recorder of one kind its item can be, with the names of every kind the item can be (`among`): a name another of them has gives a condition that is not about this kind (`SKIPPED_REF`), and a name none has is refused, naming the slot that holds them.
+What a `where` callback receives: a Proxy whose members are the accessors of a kind, each recording the slot's number, keyed by the kind (`SlotSubject`): a slot that holds a keyword's presence gets a presence member (`presenceRef`), any other slot a text member with `eq`, `match` and `is` (`slotFlagRef`, reading the kind's row of `querySlotFlags` for the slot). Each member of a known kind is named `<kind>.<slot>`, so a slot compared in the wrong form (a text on a boolean slot, a boolean on a text slot) is refused naming both, whether at the `where` call or when a view whose kinds were not known runs. The key `is` is the flag test (`flagRef`). Any other key, an assignment and a call are refused. A view whose element kinds are not yet known checks the callback at the `where` call against every accessor of the grammar (`everyAccessor`, each an `shapeRef`), recording no slot (`NO_SLOT`), so its shape is refused early and each kind's slots, and whether each takes a text or a boolean, when it runs. A pattern crosses as its source; a flag has no native equivalent and is refused rather than dropped. The callback of a slot's `some` gets the recorder of one kind its item can be, with the names of every kind the item can be (`among`): a name another of them has gives a condition that is not about this kind (`SKIPPED_REF`), and a name none has is refused, naming the slot that holds them.
 
 ### `packages/common/src/query.ts::itemsMeeting`
 
@@ -463,10 +463,6 @@ A slot's path: its own number, keyed by its kind, and the steps `querySlotPaths`
 ### `packages/common/src/query.ts::heldAt`
 
 A test asked of the values a slot's accessor returns: a `child` step for every level but the last, and the test over the last one. A place goes to the level that holds the list, which is a step when each item of the list is itself read through.
-
-### `packages/common/src/query.ts::everyAccessor`
-
-Every accessor of the grammar, for the check a `where` runs before its view's kinds are known.
 
 ### `packages/common/src/query.ts::flagRef`
 
@@ -1384,7 +1380,7 @@ The unit a cell naming a chunk-0 address holds: the address's word is the unit's
 
 ### `packages/common/src/record-view.ts::engineSlotsOf`
 
-The query slot rows of each kind, from the slot table of the engine that parsed a node; none for a node with no tree.
+The slot functions (`LanguageSlots`) of the language of the engine that parsed a node; none for a node with no tree.
 
 ### `packages/common/src/record-view.ts::recordSlot`
 
@@ -1494,7 +1490,7 @@ A table's rows go into the entry they had when their number is the same, else in
 
 ### `packages/common/src/built-arena.ts::Arena::memberAt`
 
-What the slot whose cell is at `word` of a record of `kind` reads a text as: the member the text is a spelling of, else the text itself (`memberIn`). A setter given the member its slot already reads leaves the slot as it is spelled (`patchCell`): `B"a"` given the prefix `b` stays `B"a"`.
+What the slot whose cell is at `word` of a record of `kind` reads a text as: the member the text is a spelling of, else the text itself (`memberOf`). A setter given the member its slot already reads leaves the slot as it is spelled (`patchCell`): `B"a"` given the prefix `b` stays `B"a"`.
 
 ### `packages/common/src/built-arena.ts::Arena::setListOptions`
 
@@ -2593,9 +2589,13 @@ Reads a stored slot value back. The `BLANK_KIND_ID` marker becomes `null`, and a
 
 The text in its spelled form: the spelling the text is declared under, or the text itself when no spelling is declared or a `readStored` read is running.
 
-### `packages/common/src/spelled.ts::memberIn`
+### `packages/common/src/language-slots.ts::slotStoredAs`
 
-What the slot stored under `storageKey` reads a text as: the member the text is a spelling of (`spelledMember`), by that slot's row among `rows`, the slot rows of its kind. Both storages ask it before they store a text (`Arena.memberAt`, `ObjectStorage.setSlots`), so a slot given the member it reads already keeps the source's spelling.
+The number of the slot of `kind` stored under a key, found by visiting the kind's slots. Generated code has no function of its own for it: it would write every kind's keys a second time, and only a write to a slot asks, once for each slot it changes.
+
+### `packages/common/src/spelled.ts::memberOf`
+
+What a slot of `kind`, by its number, reads a text as: the member the text is a spelling of (`LanguageSlots::slotMember`), and the text itself under `readStored`. Both storages ask it before they store a text (`Arena.memberAt`, `ObjectStorage.setSlots`), so a slot given the member it reads already keeps the source's spelling.
 
 ### `packages/common/src/spelled.ts::readStored`
 
@@ -4330,7 +4330,7 @@ Runs `publish`, which makes what an `$update` puts in the place of the tree of `
 
 `utils.ts::setSlots` in object storage: new data with the changed slots placed and the rest carried from `source`. A `$with` copies what it carries, parsed or built, so the two nodes share nothing; an `$update`, and a draft that changes a node it was given, keep it. An opaque token's text is carried as long as no slot changes. A node made from a file's root takes over its flanks where the item that stood at that end stands there still (`flanksLeft`).
 
-A value that is what the slot holds already counts as unchanged, and so does the member its text reads as (`memberIn`): a prefix spelled `UR` given `ur` stays `UR`. What is put into a slot brings its own comments and layout, and none of those of the node that stood there. A list whose items alone change stays the same list, so it keeps what stands beside it and between its brackets, its last separator too. The sides beside a list's units move with the items they stand next to.
+A value that is what the slot holds already counts as unchanged, and so does the member its text reads as (`memberOf`): a prefix spelled `UR` given `ur` stays `UR`. What is put into a slot brings its own comments and layout, and none of those of the node that stood there. A list whose items alone change stays the same list, so it keeps what stands beside it and between its brackets, its last separator too. The sides beside a list's units move with the items they stand next to.
 
 ### `packages/common/src/object-storage.ts::ObjectStorage::keepSides`
 

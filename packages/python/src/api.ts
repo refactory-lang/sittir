@@ -18,6 +18,7 @@ import type { PythonMap } from './portable/map.js';
 import type { TSKindId } from './kinds.js';
 import type { FixedTextKindId, TypeKeyOf, NamespaceMap, PythonNode, PythonTypeMap } from './types.js';
 import type { IndentChar, Options } from './options.js';
+import * as slots from './slots.js';
 import {
 	querySlots,
 	querySlotPaths,
@@ -86,6 +87,7 @@ export const hooks: LanguageHooks<PythonAPI> = Object.freeze<LanguageHooks<Pytho
 	trivia: Object.freeze({ ...triviaFacts, comment: coerceToComment }),
 	rootKinds: Object.freeze([134]),
 	querySlots,
+	slots,
 	querySlotPaths,
 	querySlotKinds,
 	visitStored,

@@ -149,12 +149,15 @@ export const handed = <T extends { readonly $type: number }>(node: T): T => {
 
 type ReadThrough = (kind: number, accessor: string) => boolean;
 
-const usedUpErred = (node: { readonly $type: number }, readThrough: ReadThrough | undefined): boolean =>
-	(slotTablesOf(node)?.querySlots[node.$type] ?? []).some(([accessor, , keyword, storage, , blank, spellings]) => {
-		const items = keyword !== undefined || blank !== undefined || spellings !== undefined ? accessedValues(node, accessor) : storedValues(node, accessor, storage);
+const usedUpErred = (node: { readonly $type: number }, readThrough: ReadThrough | undefined): boolean => {
+	const slots = slotTablesOf(node)?.slots;
+	if (slots === undefined) return false;
+	return !slots.visitSlots(node.$type, (accessor, key, slot, blank) => {
+		const items = blank || slots.slotKeyword(node.$type, slot) !== undefined ? accessedValues(node, accessor) : storedValues(node, accessor, key);
 		const through = items.length === 1 && readThrough?.(node.$type, accessor) === true;
-		return items.some((item) => hasKind(item) && (through || !handedOn.has(item)) && (erred(item) || usedUpErred(item, readThrough)));
+		return !items.some((item) => hasKind(item) && (through || !handedOn.has(item)) && (erred(item) || usedUpErred(item, readThrough)));
 	});
+};
 
 export const settled = (node: { readonly $type: number }, result: unknown, carried: PortableCarried | undefined, readThrough?: ReadThrough): unknown =>
 	result === node || parseErrorsOf(node)?.length === 0 || !usedUpErred(node, readThrough) ? result : kept(node, { reason: 'error' }, carried);

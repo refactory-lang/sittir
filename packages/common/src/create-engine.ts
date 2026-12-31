@@ -409,6 +409,7 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 		view,
 		withNode: countingSetters(setterModule.withNode, setterModule.setterTakes, kindName),
 		querySlots: hooks.querySlots,
+		slots: hooks.slots,
 		nativeSlots: hooks.nativeSlots,
 		structure: hooks.structure,
 		membership: hooks.membership,
@@ -544,7 +545,7 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 			fileHooks
 		);
 	const queryHooks: QueryHooks = {
-		querySlots: hooks.querySlots,
+		slots: hooks.slots,
 		querySlotPaths: hooks.querySlotPaths,
 		querySlotKinds: hooks.querySlotKinds,
 		visitStored: hooks.visitStored,

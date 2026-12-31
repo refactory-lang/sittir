@@ -8,6 +8,7 @@ import { isMember, membersOf, type is } from './is.js';
 import type { TSKindId } from './kinds.js';
 import type { FixedTextKindId, TypeKeyOf, NamespaceMap, RegexNode, RegexTypeMap } from './types.js';
 import type { IndentChar, Options } from './options.js';
+import * as slots from './slots.js';
 import {
 	querySlots,
 	querySlotPaths,
@@ -58,6 +59,7 @@ export const hooks: LanguageHooks<RegexAPI> = Object.freeze<LanguageHooks<RegexA
 	trivia: triviaFacts,
 	rootKinds: Object.freeze([51]),
 	querySlots,
+	slots,
 	querySlotPaths,
 	querySlotKinds,
 	visitStored,

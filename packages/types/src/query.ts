@@ -79,6 +79,28 @@ export type VisitPlaces = (
 	count: (slot: number, word: number, kind?: number) => boolean
 ) => boolean;
 
+/** What a language answers about the slots of its kinds. A slot has the number a condition names it by (`SlotSubject`), the accessor a node reads it through and the key the node stores it under. */
+export interface LanguageSlots {
+	/** Hands over the slots of `kind` in their order, until the visitor returns false; returns whether it never did. `blank` says that the slot is an optional preference whose blank arm its accessor reads as `null`. */
+	visitSlots(kind: number, visit: (accessor: string, key: string, slot: number, blank: boolean) => boolean): boolean;
+	/** The number of the slot that `accessor` reads. */
+	slotNamed(kind: number, accessor: string): number | undefined;
+	/** The key the slot is stored under. */
+	slotKey(kind: number, slot: number): string | undefined;
+	/** The keyword whose presence the slot holds. */
+	slotKeyword(kind: number, slot: number): string | undefined;
+	/** The kind id of that keyword, where its storage stamps one. */
+	slotKeywordKind(kind: number, slot: number): number | undefined;
+	/** Whether the slot is an optional preference whose blank arm its accessor reads as `null`. */
+	slotHasBlank(kind: number, slot: number): boolean;
+	/** The member the slot's accessor reads for `text`, where the grammar spells a member more than one way; any other text as it is. */
+	slotMember(kind: number, slot: number, text: string): string;
+	/** Whether a slot of any kind has this accessor. */
+	isSlotName(name: string): boolean;
+	/** The accessors of every kind's slots. */
+	slotNames(): readonly string[];
+}
+
 /** What a language reads at or under a vocabulary path. */
 export interface QueryPath {
 	/** The kinds of the nodes read there. */

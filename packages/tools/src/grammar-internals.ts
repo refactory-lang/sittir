@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { grammarPackageDir, isGrammar } from '@sittir/codegen/grammars';
 import type { BackendStatusLike } from '@sittir/common/engine';
 import type { TreeHandle } from '@sittir/common/utils';
-import type { QuerySlots, TriviaFacts } from '@sittir/types';
+import type { LanguageSlots, QuerySlots, TriviaFacts } from '@sittir/types';
 import { runsBuilt } from './built.ts';
 
 export type FactoryEntry = ((...args: any[]) => unknown) | number | object;
@@ -26,6 +26,7 @@ export interface GrammarModules {
 	};
 	'ir-strict.ts': { readonly ir: Record<string, unknown> };
 	'utils.ts': { readonly triviaFacts: TriviaFacts; readonly querySlots: QuerySlots };
+	'slots.ts': LanguageSlots;
 	'backend.ts': { getActiveBackend(): BackendStatusLike };
 	'portable/paths.ts': Readonly<Record<string, (node: unknown) => string | undefined>>;
 }
@@ -38,6 +39,7 @@ const DECLARED_EXPORTS = {
 	'wrap.ts': ['wrapNode', 'hydrate'],
 	'ir-strict.ts': ['ir'],
 	'utils.ts': ['triviaFacts', 'querySlots'],
+	'slots.ts': ['visitSlots', 'slotNamed', 'slotKey', 'slotKeyword', 'slotKeywordKind', 'slotHasBlank', 'slotMember', 'isSlotName', 'slotNames'],
 	'backend.ts': ['getActiveBackend'],
 	'portable/paths.ts': ['fixedText']
 } as const satisfies { readonly [K in keyof GrammarModules]: readonly (keyof GrammarModules[K] & string)[] };

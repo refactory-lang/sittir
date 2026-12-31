@@ -30,7 +30,7 @@ import { byteIndexTable, indexAt, type ByteIndexTable } from './span.ts';
 import { builtLeafOf, arenaRefOf, handleArenaOf, liveRecordAt, packSite, refuseReleasedLeaf, siteOf, type ArenaRecordRef } from './built-ref.ts';
 import { isPlaced, leafLiteral, notePlace, type LeafLiteral, type LeafPlace } from './leaf-literal.ts';
 import { cacheOf, freedRecord, linkUnder, parsedLeaf, parsedPosition } from './record-view.ts';
-import { memberIn } from './spelled.ts';
+import { memberOf } from './spelled.ts';
 import { BUILT_OWNER, CALLBACK_IN_BUILD, endRoot, HANDLE, heldRootOf, isBeingUpdated, isExpired, isInCallback, isLeafHandle, isLeafLiteral, isRecordPosition, LEAF_TEXT, LINK, NO_STEP, noteChange, OWN_LINK, ownStartOf, PLACED_WHILE_UPDATED, readOfLink, refuseExpiredLink, RELEASE_COUNT, replaceStart, resolveRoot, RETURNED_ROOT, SCOPE_IN_BUILD, takeMembers, UPDATE_IN_BUILD, type LeafHandle, type LeafMaker, type LeafSite, type Link, type RecordHandle, type RecordPosition, type RouteRoot, type RouteStep, type Routed, type RoutedCoordinate, type TreeOwner } from './handle.ts';
 import { keepExemplar } from './exemplars.ts';
 import { forEachTriviaList, mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
@@ -3128,8 +3128,8 @@ export class Arena {
 	}
 
 	memberAt(kind: number, word: number, text: string): string {
-		const [, , storageKey] = this.#cellPlace(kind, word);
-		return memberIn(this.#handle.querySlots[kind], storageKey, text);
+		const slot = this.placesOf(kind).findIndex((place) => isCellPlace(place) && place[0] === word);
+		return memberOf(this.#handle.slots, kind, slot, text);
 	}
 
 	setListOptions(record: BuiltDraft, delimiter: number | undefined, separator: number | undefined): void {

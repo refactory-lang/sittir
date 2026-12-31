@@ -11627,6 +11627,10 @@ The statement that returns a value by a parameter's name: names with the same va
 
 Writes a `KindFunction` over its kinds: a `switch` on the kind id in which kinds with the same answer share a case. A parameter no case reads is written with an underscore, and a function without cases as its answer for every other kind alone.
 
+### `packages/codegen/src/emitters/slots-module.ts::slotsModule`
+
+The grammar's `slots.ts`: the functions that answer for the slots of a kind (`LanguageSlots`), from the rows `querySlotRows` finds. Each is a `switch` on the kind id (`kindFunctionLines`), so the engine looks nothing up in a table. A slot is named by its number, as conditions name it; the functions that say what a slot is take that number.
+
 ### `packages/codegen/src/emitters/draft-kinds.ts::DraftKindSource`
 
 One kind's draft facts: its kind discriminant and the call of its builder as source text, and what `draftFactsOf` found.
