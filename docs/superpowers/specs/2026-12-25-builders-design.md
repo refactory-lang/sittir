@@ -172,7 +172,7 @@ Neither can stand in for the other. A path can't say that go writes `0x` before 
 
 #### A name from its parts
 
-*Direction by the user, 2026-12-31: "build.identifier (at the namespace level) would take one or more identifier.simple, and then route the output to identifier.simple or identifier.qualified as needed". Not built. The answers below it are proposed.*
+*Direction by the user, 2026-12-31: "build.identifier (at the namespace level) would take one or more identifier.simple, and then route the output to identifier.simple or identifier.qualified as needed". Not built. That the direct API gets the call too and that `map(build.identifier)` is refused is the user's decision as well. The rest below is proposed.*
 
 `build.identifier` stands for the family of names. One plain name gives `identifier.simple`, several give `identifier.qualified`:
 
@@ -205,7 +205,7 @@ Each name is a text or a node of `identifier.simple`. The language writes its ow
 - *Today* the direct API lets such a node in, and the render throws: java's `fieldDeclaration({ type: scopedIdentifier(…) })` says `unknown kind id 265 (scoped_identifier) in UnannotatedTypeNode`.
 - **In an expression** `a.b` is no qualified name in typescript, python, go, java and c#, but a member access, `build.expression.member`. There the slot refuses the name, as today: `expression.binary.arithmetic.add.left takes no identifier.qualified`. Rust's slots take it.
 
-**`names.map(build.identifier)`** builds each name today, because the index is ignored. With several names allowed, the index would arrive as a second one:
+**`names.map(build.identifier)`** builds each name today, because the index is ignored. With several names allowed, the index would arrive as a second one. So it is refused (the user, 2026-12-31: "Yes"):
 
 | | today | then |
 | --- | --- | --- |
@@ -216,7 +216,7 @@ The signature for one name ends in `...none: never[]`. Tried on a small declarat
 
 **No array form.** A list's builder takes `args(a, b)` and `args([a, b])`, because its value is the array. A name isn't a list, and an array of names already means several names at a slot.
 
-**The direct API** gets the same call, `t.identifier('A', 'B')`, in the default builders (open: the user is asked). `t.identifier('a')` stays the grammar's plain name.
+**The direct API** gets the same call, `t.identifier('A', 'B')`, in the default builders (the user, 2026-12-31: "Yes"). `t.identifier('a')` stays the grammar's plain name.
 
 - *For it:* the number of arguments decides, so no text is read for its shape, and one spelling serves both surfaces.
 - *Against it:* there `identifier` is one kind of the grammar, and this makes it build another one. In go the result is a `qualifiedType`, which the call doesn't say.
