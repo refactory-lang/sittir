@@ -40,6 +40,6 @@ declare const tagged: T.StatementBlock.Bound & { readonly reviewTag: 'tracked' }
 if (engine.isEmptyNode(tagged)) {
 	tagged.reviewTag satisfies 'tracked';
 	tagged.$update((draft) => {
-		draft.$trivia.with({ inner: [engine.build.commentLine(' TODO')] });
+		draft.$trivia.inner = [engine.build.commentLine(' TODO')];
 	});
 }

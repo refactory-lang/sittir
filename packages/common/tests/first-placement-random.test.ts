@@ -112,7 +112,7 @@ describe.each(['object', 'arena'] as const)('random drafts that place built node
 		const inner = call(engine.build.identifier(name));
 		const node = kind === 'call' ? call(inner) : engine.build.arrayExpression.list([inner]);
 		if (commented) node.$update((draft: any) => {
-			draft.$trivia.with({ leading: [comment(`own ${name}`)] });
+			draft.$trivia.leading = [comment(`own ${name}`)];
 		});
 		return node;
 	};
@@ -130,7 +130,7 @@ describe.each(['object', 'arena'] as const)('random drafts that place built node
 			for (const { does, at, root, other, from, change, side } of steps) {
 				const [node, member] = PLACES[at]!(draft);
 				const { kind } = roots[root]!;
-				if (kind === 'comment') heldAt(draft, at).$trivia.with({ [side]: [use(root)] });
+				if (kind === 'comment') heldAt(draft, at).$trivia[side] = [use(root)];
 				else if (does === 'clear') node[member] = builders.identifier('n');
 				else if (does === 'move') node[member] = heldAt(draft, from);
 				else if (does === 'nest') node[member] = builders.callExpression({ function: use(root), arguments: [roots[other]!.kind === 'comment' ? builders.identifier('o') : use(other)] });
@@ -232,7 +232,7 @@ describe.each(['object', 'arena'] as const)('random drafts that place built node
 				}
 				const holder = own(call(engine.build.identifier('h')));
 				holder.$update((draft: any) => {
-					draft.$trivia.with({ leading: [given[root]] });
+					draft.$trivia.leading = [given[root]];
 				});
 				return () => commentOf(holder);
 			};

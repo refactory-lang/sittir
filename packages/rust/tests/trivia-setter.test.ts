@@ -11,7 +11,7 @@ const placed = (name: string) => rs.build.functionItem({ name: rs.build.identifi
 const sided = (name: string, sides: object) => {
 	const holder = rs.build.functionItem({ name: rs.build.identifier(name), parameters: rs.build.parameters(), body: rs.build.block() });
 	holder.name().$update((draft: any) => {
-		draft.$trivia.with(sides);
+		Object.assign(draft.$trivia, sides);
 	});
 	return holder.name();
 };

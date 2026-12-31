@@ -150,7 +150,7 @@ describe.each(constructions)('a commit scope of an engine building %s', (constru
 		}
 		const holder = holderOf();
 		const printed = rendered(engine, holder);
-		expect(() => update(holder, (draft) => draft.$trivia.with({ leading: [comment] }))).toThrow(/was released/);
+		expect(() => update(holder, (draft) => void (draft.$trivia.leading = [comment]))).toThrow(/was released/);
 		expect(rendered(engine, holder)).toBe(printed);
 	});
 
@@ -159,7 +159,7 @@ describe.each(constructions)('a commit scope of an engine building %s', (constru
 		{
 			using _scope = engine.scope();
 			fnOf(engine, 'x').name().$update((draft) => {
-				draft.$trivia.with({ trailing: [engine.build.blockComment('/* c */')] });
+				draft.$trivia.trailing = [engine.build.blockComment('/* c */')];
 			});
 		}
 		expect(live(engine)).toBe(before);
@@ -315,7 +315,7 @@ describe('a node that can only be read, in object storage', () => {
 		'a draft of a child': (file) => (file as any).$withEdits((draft: any) => void (draft.statements[0].name = 'z')),
 		'a draft of a child of a child': (file) => (file as any).$withEdits((draft: any) => void draft.statements[0].body.statements.pop()),
 		'a draft that takes one out': (file) => (file as any).$withEdits((draft: any) => void draft.statements.shift()),
-		"a draft of a child's side": (file, engine) => (file as any).$withEdits((draft: any) => draft.statements[1].$trivia.with({ leading: [engine.build.blockComment(engine.build.blockCommentRegular(' c '))] }))
+		"a draft of a child's side": (file, engine) => (file as any).$withEdits((draft: any) => void (draft.statements[1].$trivia.leading = [engine.build.blockComment(engine.build.blockCommentRegular(' c '))]))
 	};
 
 	it.each(Object.entries(pasts))('gives a changed copy of itself like any other, when it %s', async (_, pastOf) => {

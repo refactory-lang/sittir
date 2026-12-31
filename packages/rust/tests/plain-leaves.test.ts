@@ -44,7 +44,7 @@ describe.each(Object.entries(engines) as [string, Engine][])('a built leaf, %s s
 		const one = b.functionItem({ name: id, parameters: b.parameters(), body: b.block() });
 		const two = b.functionItem({ name: id, parameters: b.parameters(), body: b.block() });
 		one.name().$update((draft) => {
-			draft.$trivia.with({ leading: [comment(rs, 'one')] });
+			draft.$trivia.leading = [comment(rs, 'one')];
 		});
 		expect(rs.render(one).toString()).toBe('fn /* one */ f() {}');
 		expect(rs.render(two).toString()).toBe('fn f() {}');
@@ -55,7 +55,7 @@ describe.each(Object.entries(engines) as [string, Engine][])('a built leaf, %s s
 		const one = b.awaitExpression(b.identifier('x'));
 		const two = b.awaitExpression(one.expression());
 		identifier(rs, two.expression()).$update((draft) => {
-			draft.$trivia.with({ leading: [comment(rs, 'two')] });
+			draft.$trivia.leading = [comment(rs, 'two')];
 		});
 		expect(rs.render(one).toString()).toBe('x.await');
 		expect(rs.render(two).toString()).toBe('/* two */ x.await');
@@ -65,10 +65,10 @@ describe.each(Object.entries(engines) as [string, Engine][])('a built leaf, %s s
 		const b = rs.build;
 		const assignment = b.assignmentExpression({ left: b.identifier('a'), right: b.identifier('b') });
 		identifier(rs, assignment.left()).$update((draft) => {
-			draft.$trivia.with({ leading: [comment(rs, 'l')] });
+			draft.$trivia.leading = [comment(rs, 'l')];
 		});
 		identifier(rs, assignment.right()).$update((draft) => {
-			draft.$trivia.with({ leading: [comment(rs, 'r')] });
+			draft.$trivia.leading = [comment(rs, 'r')];
 		});
 		expect(rs.render(assignment.$with.right(b.identifier('c'))).toString()).toBe('/* l */ a = c');
 	});
@@ -102,7 +102,7 @@ describe('a leaf literal placed in an object node by another engine of its langu
 		const name = identifier(rs, fn.name());
 		expect(typeof name.$equals).toBe('function');
 		name.$update((draft) => {
-			draft.$trivia.with({ leading: [comment(rs, 'c')] });
+			draft.$trivia.leading = [comment(rs, 'c')];
 		});
 		expect(rs.render(fn).toString()).toBe('fn /* c */ f() {}');
 	});

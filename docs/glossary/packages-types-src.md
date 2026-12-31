@@ -4826,21 +4826,25 @@ One value a draft gives, by what the accessor gives: a part for a node, and for 
 
 ### `packages/types/src/draft-surface.ts::DraftArray`
 
-A list of a draft. It is JavaScript's own array type with the methods that add items widened to what a builder takes for an item, since an array gives parts and takes nodes and constructions as well. `Given` carries what one item of the config's array may be, such as a text or what a wrapper holds.
+A list of a draft. Its methods that add items take what a builder takes for an item (`ArrayTaking`). `Given` carries what one item of the config's array may be, such as a text or what a wrapper holds.
 
-### `packages/types/src/draft-surface.ts::DraftArray::push`
+### `packages/types/src/draft-surface.ts::ArrayTaking`
 
-Takes what the list's builder takes for an item. An overriding method may take more than the one it overrides, so a list of a draft still passes for an `Array` of its items.
+JavaScript's own array type with the methods that add items widened to another type, since an array of a draft gives parts and takes nodes and constructions as well. A slot's list and a side are both one.
 
-### `packages/types/src/draft-surface.ts::DraftArray::unshift`
+### `packages/types/src/draft-surface.ts::ArrayTaking::push`
+
+Takes what may be put in besides an item itself. An overriding method may take more than the one it overrides, so a list of a draft still passes for an `Array` of its items.
+
+### `packages/types/src/draft-surface.ts::ArrayTaking::unshift`
 
 Widened as `push` is.
 
-### `packages/types/src/draft-surface.ts::DraftArray::splice`
+### `packages/types/src/draft-surface.ts::ArrayTaking::splice`
 
 Widened as `push` is, in the two signatures the library declares, so that a call without new items keeps its optional count.
 
-### `packages/types/src/draft-surface.ts::DraftArray::fill`
+### `packages/types/src/draft-surface.ts::ArrayTaking::fill`
 
 Widened as `push` is. The value stands at every place filled, and each place gets its own node.
 
@@ -4854,11 +4858,11 @@ What a draft's property takes: what the default builder's config takes for the s
 
 ### `packages/types/src/draft-surface.ts::DraftTrivia`
 
-The comments beside a part. `with` returns nothing, since a draft is changed where it stands, where a node's own `$trivia.with` returns the edited node.
+The comments beside a part, as data: comments are read and written in a draft as every other content of it is, so there is no call for them. A node's own `$trivia` keeps its readers and `with`, since a node is never changed by assignment.
 
 ### `packages/types/src/draft-surface.ts::DraftTrivia::leading`
 
-Reads as a node's own `$trivia.leading()` does, so code that looks at a node's comments looks at a part's unchanged.
+Reads as an array of parts and takes an array of what makes a comment, so its two types differ. Reading it again gives the same array.
 
 ### `packages/types/src/draft-surface.ts::DraftTrivia::trailing`
 
@@ -4868,9 +4872,9 @@ As `leading`, for the entries after the part.
 
 As `leading`, for a part that holds nothing else.
 
-### `packages/types/src/draft-surface.ts::DraftTrivia::with`
+### `packages/types/src/draft-surface.ts::SideEntry`
 
-Names sides and gives each its whole content, as a node's `$trivia.with` does: there is one way to change comments, and it says by omission which sides stay.
+What a side of a draft takes. The grammar's comment types are plain, without the mark builders put on their nodes, so they are named as they are, where a slot's list maps its config's types (`ItemInput`).
 
 ### `packages/types/src/draft-surface.ts::DraftCallback`
 

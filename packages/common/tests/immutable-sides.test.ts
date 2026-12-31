@@ -21,7 +21,7 @@ describe.each(['object', 'arena'] as const)('the comments of an edited node in %
 	const g = (): any => engine.build.identifier('g');
 	const nine = (): any => engine.build.integerLiteral(9);
 	const comment = (body: string): any => engine.build.blockComment(body);
-	const cleared = (node: any, side: Side): any => node.$withEdits((draft: any) => draft.$trivia.with({ [side]: [] }));
+	const cleared = (node: any, side: Side): any => node.$withEdits((draft: any) => void (draft.$trivia[side] = []));
 	const byBoth = (edit: (node: any) => unknown, draftEdit: (draft: any) => void): readonly (readonly [string, (node: any) => any])[] => [
 		['a setter', edit],
 		['a draft', (node) => node.$withEdits(draftEdit)]
@@ -67,11 +67,11 @@ describe.each(['object', 'arena'] as const)('the comments of an edited node in %
 			const made = input().$with.elements(nine());
 			const before = [comments(made, side), String(made)];
 			input().$update((draft: any) => {
-				draft.$trivia.with({ [side]: [comment(' input ')] });
+				draft.$trivia[side] = [comment(' input ')];
 			});
 			expect([comments(made, side), String(made)]).toEqual(before);
 			made.$update((draft: any) => {
-				draft.$trivia.with({ [side]: [comment(' made ')] });
+				draft.$trivia[side] = [comment(' made ')];
 			});
 			expect([comments(input(), side), comments(made, side)]).toEqual([['/* input */'], ['/* made */']]);
 		}
@@ -97,8 +97,8 @@ describe.each(['object', 'arena'] as const)('the comments of an edited node in %
 		['built', () => {
 			const made = engine.build.arrayExpression.list(...['a', 'b', 'c'].map((name) => engine.build.identifier(name) as never)) as any;
 			made.$update(({ elements: [a, b] }: any) => {
-				a.$trivia.with({ trailing: [comment(' x ')] });
-				b.$trivia.with({ leading: [comment(' y ')] });
+				a.$trivia.trailing = [comment(' x ')];
+				b.$trivia.leading = [comment(' y ')];
 			});
 			return made;
 		}]
@@ -111,7 +111,7 @@ describe.each(['object', 'arena'] as const)('the comments of an edited node in %
 	it('go with a leaf placed in another node, once for each place', () => {
 		const { build } = engine as any;
 		const call = build.callExpression({ function: build.identifier('x'), arguments: build.arguments() });
-		call.$update((draft: any) => void draft.function.$trivia.with({ leading: [comment(' c ')] }));
+		call.$update((draft: any) => void (draft.function.$trivia.leading = [comment(' c ')]));
 		const leaf = call.function();
 		expect(String(build.callExpression({ function: g(), arguments: build.arguments(leaf, leaf) }))).toBe('g(/* c */ x, /* c */ x)');
 	});
@@ -190,7 +190,7 @@ describe('a comment of a read that is placed on another node or carried by an ed
 	const placed = (engine: any, comment: unknown): any => {
 		const host = engine.build.expressionStatement.terminated(engine.build.identifier('y'));
 		host.$update((draft: any) => {
-			draft.$trivia.with({ leading: [comment] });
+			draft.$trivia.leading = [comment];
 		});
 		return host;
 	};
@@ -249,7 +249,7 @@ describe('a comment of a read that is placed on another node or carried by an ed
 				using engine: any = await rust.createEngine({ nodeStorage });
 				const node = make(engine);
 				const was = comments(node()).map(read);
-				node().$update((draft: any) => void draft.$trivia.with({ leading: [engine.build.blockComment(' new '), ...node().$trivia.leading()] }));
+				node().$update((draft: any) => void (draft.$trivia.leading = [engine.build.blockComment(' new '), ...node().$trivia.leading()]));
 				const now = comments(node());
 				expect([was.length, String(now[0]), now.slice(1).map(read)]).toEqual([held, '/* new */', was]);
 			});
@@ -263,7 +263,7 @@ describe('a comment of a read that is placed on another node or carried by an ed
 			const before = live();
 			const added = engine.build.blockComment(' new ');
 			const made = live() - before;
-			node.$update((draft: any) => void draft.$trivia.with({ leading: [added, ...given] }));
+			node.$update((draft: any) => void (draft.$trivia.leading = [added, ...given]));
 			expect([made > 0, live() - before]).toEqual([true, made]);
 		});
 	});
@@ -307,7 +307,7 @@ describe.each(['object', 'arena'] as const)('a directive of a C# file, whose spa
 		const was = read(body);
 		const edited = body.$with.statements();
 		const into = engine.parse(file(''));
-		bodyOf(into).$update((draft: any) => void draft.$trivia.with({ inner: body.$trivia.inner() }));
+		bodyOf(into).$update((draft: any) => void (draft.$trivia.inner = body.$trivia.inner()));
 		const made = [edited, edited.$with.statements(), bodyOf(into)];
 		engine.release(root);
 		const [standing, printed] = [`{\n${directives}\n}`, `{\n${directives.replace(/^/gm, '    ')}\n}`];
@@ -346,7 +346,7 @@ describe.each(['object', 'arena'] as const)('the blank start and the last line b
 
 	it.each(picks)('stay at an end whose comment still stands there in a draft: %s', async (_, pick, printed) => {
 		using engine: any = await rust.createEngine({ nodeStorage });
-		const give = (draft: any): void => draft.$trivia.with({ inner: pick(draft.$trivia.inner(), engine) });
+		const give = (draft: any): void => void (draft.$trivia.inner = pick(draft.$trivia.inner, engine));
 		const [read, edited, updated] = [engine.parse(source), edit(engine.parse(source)), engine.parse(source)];
 		updated.$update(give);
 		expect([read.$withEdits(give), edited.$withEdits(give), updated, read, edited].map(String)).toEqual([printed, printed, printed, source, source]);
@@ -356,7 +356,7 @@ describe.each(['object', 'arena'] as const)('the blank start and the last line b
 		using engine: any = await rust.createEngine({ nodeStorage });
 		const made = engine.build.sourceFile({ statements: [] });
 		made.$update((draft: any) => {
-			draft.$trivia.with({ inner: [...engine.parse('\n\n/* a */').$trivia.inner()] });
+			draft.$trivia.inner = [...engine.parse('\n\n/* a */').$trivia.inner()];
 		});
 		expect(String(made)).toBe('/* a */\n');
 	});

@@ -30,10 +30,10 @@ describe('two reads of one text share its pool entry and nothing else', () => {
 		using rs: any = await createEngine(rust, { nodeStorage: 'arena' });
 		const reads = [rs.parse(MALFORMED), rs.parse(MALFORMED)];
 		reads[0].statements()[0].$update((draft: any) => {
-			draft.$trivia.with({ leading: [rs.build.lineComment(' one')] });
+			draft.$trivia.leading = [rs.build.lineComment(' one')];
 		});
 		reads[1].statements()[1].$update((draft: any) => {
-			draft.$trivia.with({ leading: [rs.build.lineComment(' other')] });
+			draft.$trivia.leading = [rs.build.lineComment(' other')];
 		});
 		const rendered = ['// one\nfn f() {} @@\n\nfn g() {}\n', 'fn f() {} @@\n\n// other\nfn g() {}\n'];
 		expect(reads.map((read) => read.$render().toString()), 'an edit on one read never shows in the other').toEqual(rendered);

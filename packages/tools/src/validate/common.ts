@@ -1387,7 +1387,7 @@ function carryGroupTrivia(group: ReadNodeLike, seat: string, container: Record<s
 			seatedTriviaEdges.push({ seat, group: String(group.$type), children: at === undefined ? 'none' : isLeafLiteral(child) ? 'leaf' : typeof child });
 			return;
 		}
-		(child as BuiltSided).$update((draft) => void draft.$trivia.with({ [side]: side === 'leading' ? [...entries, ...draft.$trivia.leading()] : [...draft.$trivia.trailing(), ...entries] }));
+		(child as BuiltSided).$update((draft) => void (draft.$trivia[side] = side === 'leading' ? [...entries, ...draft.$trivia.leading] : [...draft.$trivia.trailing, ...entries]));
 	};
 	const nodes = (entries: readonly unknown[] | undefined) => entries?.filter((entry) => typeof entry !== 'number');
 	move(holders[0], 'leading', nodes(resolved.leading));
@@ -1632,7 +1632,7 @@ const leafSources = new WeakMap<object, ReadNodeLike>();
 
 const builtNodes = new WeakSet<object>();
 
-export type SidedDraft = { readonly $trivia: { leading(): readonly unknown[]; trailing(): readonly unknown[]; with(sides: object): unknown } };
+export type SidedDraft = { readonly $trivia: { leading: readonly unknown[]; trailing: readonly unknown[]; inner?: readonly unknown[] } };
 export type BuiltSided = { $update(callback: (draft: SidedDraft) => void): void };
 type LeafSides = { readonly path: readonly (string | number)[]; readonly sides: NodeTrivia };
 
@@ -1695,8 +1695,8 @@ function writeSides(source: ReadNodeLike, built: unknown, opts: NodeToConfigOpts
 	const own = groupSides(source, opts);
 	if (own === undefined && leaves.length === 0) return;
 	(built as BuiltSided).$update((draft) => {
-		for (const { path, sides } of leaves) (path.reduce<unknown>((part, step) => (part as Readonly<Record<string | number, unknown>>)[step], draft) as SidedDraft).$trivia.with(sides);
-		if (own !== undefined) draft.$trivia.with(own);
+		for (const { path, sides } of leaves) Object.assign((path.reduce<unknown>((part, step) => (part as Readonly<Record<string | number, unknown>>)[step], draft) as SidedDraft).$trivia, sides);
+		if (own !== undefined) Object.assign(draft.$trivia, own);
 	});
 }
 

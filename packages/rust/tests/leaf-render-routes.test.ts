@@ -17,7 +17,7 @@ async function written(nodeStorage: 'arena' | 'object', source: string, side: 'l
 	const root = rs.parse(source);
 	const holder = () => root.statements()[0].body().statements()[0];
 	holder().name().$update((draft: any) => {
-		draft.$trivia.with({ [side]: [rs.build.blockComment(rs.build.blockCommentRegular('w'))] });
+		draft.$trivia[side] = [rs.build.blockComment(rs.build.blockCommentRegular('w'))];
 	});
 	return [String(holder().name().$render()), String(holder().$render())];
 }
@@ -39,7 +39,8 @@ describe.each(['arena', 'object'] as const)(
 				const leading = parsed.$trivia.leading() ?? [];
 				const trailing = parsed.$trivia.trailing() ?? [];
 				holder.name().$update((draft: any) => {
-					draft.$trivia.with({ leading, trailing });
+					draft.$trivia.leading = leading;
+					draft.$trivia.trailing = trailing;
 				});
 				expect(String(holder.name().$render())).toBe(String(parsed.$render()));
 			}
