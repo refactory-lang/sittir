@@ -349,16 +349,17 @@ export declare function arenaSnapshotLayouts(engine: object, node: number, holde
 /**
  * r" Where what the sides of the record at `at` hold stands in the
  * r" text its own bytes are of, each found by its text: the first and
- * r" last byte its template writes; for the leading and the
- * r" trailing side, 1 where a read leaves out of its bytes what its
- * r" first or last value holds there, else 0; then for each part the word and
+ * r" last byte its template writes, then for each part the word and
  * r" item of its site, both 0 for the record's own side, 0 for the
  * r" leading side, 1 for a value and 2 for the trailing side, and its
  * r" first and last byte. A side that a token of the value's holder
  * r" divides is one part for each stretch of it, in the order they
  * r" stand in. A value is there with `values` alone, one
- * r" that has a text of its own. Refuses an engine already disposed,
- * r" and a record that names no bytes.
+ * r" that has a text of its own. Last, only where there is such a
+ * r" side, one word for the sides on which a read leaves out of the
+ * r" record's bytes what its first or last value holds there: 1 for
+ * r" the leading and 2 for the trailing side. Refuses an engine
+ * r" already disposed, and a record that names no bytes.
  */
 export declare function arenaStanding(engine: object, at: number, values: boolean): Array<number>
 

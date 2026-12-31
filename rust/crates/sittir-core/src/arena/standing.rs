@@ -5,8 +5,6 @@
 //! from the value whose side it is and in the order the render body writes
 //! the values: no other bytes between the two spell it.
 
-use std::cell::RefCell;
-
 use super::cell::ListCell;
 use super::run_nodes::{from_edge, next_from};
 use super::side::{bytes_and_kept, leaf_bytes, record_bytes, Bytes, RowFields, SideFacts};
@@ -37,13 +35,10 @@ pub struct Stands {
 
 /// What stands where in the bytes of a record: the bytes its template
 /// writes, which are its own and those of the entries that the items at its
-/// edges hold past them; the sides, the leading one first, on which its own
-/// bytes end where its values do (`value_reach`); and each of `parts`
-/// (`standing`).
+/// edges hold past them; and each of `parts` (`standing`).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Standing {
     pub written: Span,
-    pub value_ends: [bool; 2],
     pub parts: Vec<Stands>,
 }
 
@@ -57,24 +52,22 @@ pub struct Standing {
 /// What reading the record refuses, and `ArenaError::Malformed` for one a
 /// side of which holds an entry its text does not spell beside its value.
 pub fn standing(arena: &dyn ArenaRead, shape: ReadShape, at: Address, values: bool) -> Result<Standing, ArenaError> {
-    standing_through(arena, shape, at, values, None)
+    standing_through(arena, shape, at, values, &mut Vec::new())
 }
 
-/// `standing`, which adds to `entered` each record whose own values it reads
-/// to tell where that one ends: it takes them to lie in the text the record
-/// does.
-pub(super) fn standing_through(arena: &dyn ArenaRead, shape: ReadShape, at: Address, values: bool, entered: Option<&RefCell<Vec<Address>>>) -> Result<Standing, ArenaError> {
-    let (text, held, own) = text_of(arena, shape, at, entered)?;
-    let reach = text.reach(held, own.span)?;
-    let value_ends = [reach.start == own.span.start, reach.end == own.span.end];
-    let written = Span { start: text.edge(held, own.span, Side::Before)?, end: text.edge(held, own.span, Side::After)? };
+/// `standing`, which adds to `entered` each record whose values tell where
+/// that one ends by an entry they hold: it takes them to lie in the text the
+/// record does.
+pub(super) fn standing_through(arena: &dyn ArenaRead, shape: ReadShape, at: Address, values: bool, entered: &mut Vec<Address>) -> Result<Standing, ArenaError> {
+    let (text, held, own) = text_of(arena, shape, at)?;
+    let written = Span { start: text.edge(held, own.span, Side::Before, entered)?, end: text.edge(held, own.span, Side::After, entered)? };
     let (_, _, rows) = RowFields::of_record(arena, at)?;
     let rows = rows.unwrap_or_default();
-    let mut parts = if values || !rows.sites.is_empty() { text.body(at, own.span)? } else { Vec::new() };
+    let mut parts = if values || !rows.sites.is_empty() { text.body(at, own.span, entered)? } else { Vec::new() };
     for (part, side, row) in [(Part::Leading, Side::Before, rows.leading), (Part::Trailing, Side::After, rows.trailing)] {
         parts.extend(text.beside(row, edge_of(written, side), side)?.into_iter().map(|span| Stands { site: None, part, span }));
     }
-    Ok(Standing { written, value_ends, parts })
+    Ok(Standing { written, parts })
 }
 
 /// The bytes of the record at `at` from where its first value starts to where
@@ -86,16 +79,16 @@ pub(super) fn standing_through(arena: &dyn ArenaRead, shape: ReadShape, at: Addr
 /// # Errors
 ///
 /// What reading the record refuses.
-pub(super) fn value_reach(arena: &dyn ArenaRead, shape: ReadShape, at: Address, entered: Option<&RefCell<Vec<Address>>>) -> Result<Span, ArenaError> {
-    let (text, held, own) = text_of(arena, shape, at, entered)?;
-    text.reach(held, own.span)
+pub(super) fn value_reach(arena: &dyn ArenaRead, shape: ReadShape, at: Address, entered: &mut Vec<Address>) -> Result<Span, ArenaError> {
+    let (text, held, own) = text_of(arena, shape, at)?;
+    text.reach(held, own.span, entered)
 }
 
 /// The text the bytes of the record at `at` are of, the record, and those
 /// bytes.
-fn text_of<'a>(arena: &'a dyn ArenaRead, shape: ReadShape, at: Address, entered: Option<&'a RefCell<Vec<Address>>>) -> Result<(Text<'a>, Held, Bytes), ArenaError> {
+fn text_of(arena: &dyn ArenaRead, shape: ReadShape, at: Address) -> Result<(Text<'_>, Held, Bytes), ArenaError> {
     let (own, keeps_text) = bytes_and_kept(arena, at)?;
-    Ok((Text { arena, shape, entry: own.entry, bytes: arena.entry_text(own.entry)?, entered }, Held { at, keeps_text }, own))
+    Ok((Text { arena, shape, entry: own.entry, bytes: arena.entry_text(own.entry)? }, Held { at, keeps_text }, own))
 }
 
 /// What a value of a record says of its bytes: that they are `Of` the text
@@ -151,15 +144,13 @@ fn far_of(spans: &[Span], edge: u32, side: Side) -> u32 {
     if side == Side::Before { spans.first() } else { spans.last() }.map_or(edge, |&span| edge_of(span, side))
 }
 
-/// The text a record's bytes are of, by its entry, and the records entered
-/// (`standing_through`).
+/// The text a record's bytes are of, by its entry.
 #[derive(Clone, Copy)]
 struct Text<'a> {
     arena: &'a dyn ArenaRead,
     shape: ReadShape,
     entry: Address,
     bytes: &'a [u8],
-    entered: Option<&'a RefCell<Vec<Address>>>,
 }
 
 impl Text<'_> {
@@ -309,38 +300,40 @@ impl Text<'_> {
     /// writes end on `side`: past the entries the items at that edge hold. A
     /// record that keeps a text is written as that text alone, which its
     /// items need not lie in.
-    fn edge(&self, held: Held, span: Span, side: Side) -> Result<u32, ArenaError> {
+    fn edge(&self, held: Held, span: Span, side: Side, entered: &mut Vec<Address>) -> Result<u32, ArenaError> {
         let edge = edge_of(span, side);
         let Held { at, keeps_text: false } = held else { return Ok(edge) };
-        if !self.holds_past(at, side)? {
-            return Ok(edge);
-        }
-        if let Some(entered) = self.entered {
-            entered.borrow_mut().push(at);
-        }
+        let (known, mut tells) = (entered.len(), false);
         let found = self.values(at, side, |value| {
+            let holds = value.row(side).is_some_and(|row| row.0 != 0);
+            tells |= holds;
             Ok(match value.says {
                 Says::Of(of, _) if of.start == of.end => None,
-                Says::Of(of, record) => Some(if edge_of(of, side) == edge { self.outer(&value, of, record, side)? } else { edge }),
+                Says::Of(of, record) => Some(if edge_of(of, side) == edge { self.outer(&value, of, record, side, entered)? } else { edge }),
+                Says::Own(_) if !self.holds_past(at, side)? => Some(edge),
                 Says::Own(own) => {
+                    tells = true;
                     let inward = if side == Side::Before { Side::After } else { Side::Before };
                     let there = self.next(own, edge, inward)?.is_some_and(|there| edge_of(there, side) == edge);
                     Some(if there { far_of(&self.beside(value.row(side), edge, side)?, edge, side) } else { edge })
                 }
-                Says::Kind if value.row(side).is_none_or(|row| row.0 == 0) => None,
+                Says::Kind if !holds => None,
                 Says::Kind => {
                     let part = if side == Side::Before { Part::Leading } else { Part::Trailing };
-                    let there: Vec<Span> = self.body(at, span)?.into_iter().filter(|stands| stands.site == Some(value.site) && stands.part == part).map(|stands| stands.span).collect();
+                    let there: Vec<Span> = self.body(at, span, entered)?.into_iter().filter(|stands| stands.site == Some(value.site) && stands.part == part).map(|stands| stands.span).collect();
                     Some(far_of(&there, edge, side)).filter(|&there| if side == Side::Before { there < edge } else { there > edge })
                 }
             })
         })?;
+        if tells || entered.len() > known {
+            entered.push(at);
+        }
         Ok(found.unwrap_or(edge))
     }
 
     /// `value_reach` for the record `held`, over `span`.
-    fn reach(&self, held: Held, span: Span) -> Result<Span, ArenaError> {
-        let end = |side: Side| {
+    fn reach(&self, held: Held, span: Span, entered: &mut Vec<Address>) -> Result<Span, ArenaError> {
+        let mut end = |side: Side| {
             let edge = edge_of(span, side);
             let Held { at, keeps_text: false } = held else { return Ok(edge) };
             let found = self.values(at, side, |value| {
@@ -348,7 +341,7 @@ impl Text<'_> {
                     Says::Of(of, _) if of.start == of.end => None,
                     Says::Of(of, record) => {
                         let own = edge_of(of, side);
-                        Some(if own == edge || self.outer(&value, of, record, side).is_ok_and(|outer| outer == edge) { own } else { edge })
+                        Some(if own == edge || self.outer(&value, of, record, side, entered).is_ok_and(|outer| outer == edge) { own } else { edge })
                     }
                     Says::Kind if value.row(side).is_none_or(|row| row.0 == 0) => None,
                     Says::Kind | Says::Own(_) => Some(edge),
@@ -362,15 +355,15 @@ impl Text<'_> {
     /// Where all that `value` holds ends on `side`: past what its record
     /// `record`, over `of`, writes there and past the entries of its own
     /// side.
-    fn outer(&self, value: &Value, of: Span, record: Option<Held>, side: Side) -> Result<u32, ArenaError> {
-        let inner = record.map_or(Ok(edge_of(of, side)), |held| self.edge(held, of, side))?;
+    fn outer(&self, value: &Value, of: Span, record: Option<Held>, side: Side, entered: &mut Vec<Address>) -> Result<u32, ArenaError> {
+        let inner = record.map_or(Ok(edge_of(of, side)), |held| self.edge(held, of, side, entered))?;
         Ok(far_of(&self.beside(value.row(side), inner, side)?, inner, side))
     }
 
     /// Where the sides of each leaf, unit and keyword of the record at `at`,
     /// over `span`, stand, and each value with a text of its own, with its
     /// sides.
-    fn body(&self, at: Address, span: Span) -> Result<Vec<Stands>, ArenaError> {
+    fn body(&self, at: Address, span: Span, entered: &mut Vec<Address>) -> Result<Vec<Stands>, ArenaError> {
         let mut values = Vec::new();
         self.values(at, Side::Before, |value| {
             values.push(value);
@@ -381,7 +374,7 @@ impl Text<'_> {
         while let Some(value) = values.get(from) {
             let Says::Of(of, record) = value.says else {
                 let to = values[from..].iter().position(|value| matches!(value.says, Says::Of(..))).map_or(values.len(), |many| from + many);
-                self.between(&values, from..to, span, &mut parts)?;
+                self.between(&values, from..to, span, &mut parts, entered)?;
                 from = to;
                 continue;
             };
@@ -399,9 +392,9 @@ impl Text<'_> {
     /// the one after, or, with neither, on from where the record's own bytes
     /// `span` start. What the first or the last value of a record holds on
     /// its far side can stand past those.
-    fn between(&self, values: &[Value], run: std::ops::Range<usize>, span: Span, parts: &mut Vec<Stands>) -> Result<(), ArenaError> {
-        let of = |value: Option<&Value>, side: Side| match value {
-            Some(&Value { says: Says::Of(of, record), .. }) => self.outer(value.ok_or(malformed("a value", self.entry))?, of, record, side).map(Some),
+    fn between(&self, values: &[Value], run: std::ops::Range<usize>, span: Span, parts: &mut Vec<Stands>, entered: &mut Vec<Address>) -> Result<(), ArenaError> {
+        let mut of = |value: Option<&Value>, side: Side| match value {
+            Some(&Value { says: Says::Of(of, record), .. }) => self.outer(value.ok_or(malformed("a value", self.entry))?, of, record, side, entered).map(Some),
             _ => Ok(None),
         };
         let here = &values[run.clone()];

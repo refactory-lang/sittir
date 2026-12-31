@@ -607,10 +607,8 @@ fn the_values_of_a_record_reach_as_far_as_the_first_and_last_do_where_only_what_
         let mut arena = Builder::new().arena;
         let under = vec![Comment(node(5..9, vec![])), Item(node(10..14, vec![])), Item(node(15..18, vec![])), Comment(node(19..20, vec![]))];
         let tree = parse_with(&mut arena, TEXT, &node(bytes.clone(), under), sides);
-        let found = super::standing::value_reach(&arena, shape_of(&arena), tree.records[0], None);
+        let found = super::standing::value_reach(&arena, shape_of(&arena), tree.records[0], &mut Vec::new());
         assert_eq!(found, Ok(Span { start: reach.start, end: reach.end }), "{bytes:?}");
-        let ends = [bytes.start == reach.start, bytes.end == reach.end];
-        assert_eq!(super::standing::standing(&arena, shape_of(&arena), tree.records[0], false).map(|found| found.value_ends), Ok(ends));
     }
 }
 

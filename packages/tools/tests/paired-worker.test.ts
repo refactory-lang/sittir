@@ -95,7 +95,7 @@ describe('the paired worker', { timeout: 120_000 }, () => {
 	it('times each edit in place of each updated list, the same prints in both node storages', () => {
 		const object = run({ kind: 'update', grammar: 'rust', storage: 'object', warmupMs: 0, count: 1 });
 		const arena = run({ kind: 'update', grammar: 'rust', storage: 'arena', warmupMs: 0, count: 2 });
-		const steps = ['firstRenameMs', 'secondRenameMs', 'repeatRenameMs', 'reverseMs', 'printMs', 'printAgainMs', 'renameAfterPrintMs', 'printAfterRenameMs', 'reverseAfterPrintMs', 'firstReverseMs', 'onlyRenameMs', 'printOnlyRenameMs', 'copyAfterPrintMs', 'copyChangedAfterPrintMs', 'roundsMs', 'settledRoundsMs', 'settlingTurnsMs', 'fileRoundsMs'];
+		const steps = ['firstRenameMs', 'secondRenameMs', 'repeatRenameMs', 'reverseMs', 'printMs', 'printAgainMs', 'renameAfterPrintMs', 'printAfterRenameMs', 'reverseAfterPrintMs', 'firstReverseMs', 'onlyRenameMs', 'printOnlyRenameMs', 'printOnlyRenameAgainMs', 'copyAfterPrintMs', 'copyChangedAfterPrintMs', 'roundsMs', 'settledRoundsMs', 'settlingTurnsMs', 'fileRoundsMs', 'sameItemRoundsMs', 'oneBlockRoundsMs', 'twoBlocksRoundsMs'];
 		expect(Object.keys(arena.rows).sort()).toEqual([800, 6400].flatMap((n) => steps.map((step) => `update.${n} updated items.${step}`)).sort());
 		for (const times of Object.values(arena.rows)) expect(times).toHaveLength(2);
 		expect(arena.byEntry?.map((entry) => entry.name)).toEqual(['800 updated items', '6400 updated items']);

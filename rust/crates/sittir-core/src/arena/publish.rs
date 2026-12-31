@@ -13,7 +13,6 @@
 //! at its own output. An `ERROR` is written only beside a node that names the
 //! text the `ERROR` is of, so the two move at once.
 
-use std::cell::RefCell;
 
 use super::cell::{record_cells, ListCell, Lists};
 use super::count::Held;
@@ -736,17 +735,16 @@ impl ArenaChunks {
 
     /// What `read` answers for the record at `at` once no subtree whose inside
     /// it reads waits, those it adds to the list it is given.
-    fn settled<T>(&mut self, at: Address, read: impl Fn(&Self, Option<&RefCell<Vec<Address>>>) -> Result<T, ArenaError>) -> Result<T, ArenaError> {
-        while self.moves_wait() {
-            let entered = RefCell::new(vec![at]);
-            let found = read(self, Some(&entered));
-            let waiting: Vec<Address> = entered.into_inner().into_iter().filter(|&at| self.moves.iter().any(|moves| moves.waits(at))).collect();
+    fn settled<T>(&mut self, at: Address, read: impl Fn(&Self, &mut Vec<Address>) -> Result<T, ArenaError>) -> Result<T, ArenaError> {
+        loop {
+            let mut entered = Vec::new();
+            let found = read(self, &mut entered);
+            let waiting: Vec<Address> = std::iter::once(at).chain(entered).filter(|&at| self.moves.iter().any(|moves| moves.waits(at))).collect();
             if waiting.is_empty() {
                 return found;
             }
             waiting.into_iter().try_for_each(|at| self.finish_inside(at))?;
         }
-        read(self, None)
     }
 
     /// Takes the subtree at `at`, which is released, out of what waits.

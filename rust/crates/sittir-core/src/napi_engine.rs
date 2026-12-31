@@ -1553,16 +1553,17 @@ macro_rules! napi_engine {
 
             /// Where what the sides of the record at `at` hold stands in the
             /// text its own bytes are of, each found by its text: the first and
-            /// last byte its template writes; for the leading and the
-            /// trailing side, 1 where a read leaves out of its bytes what its
-            /// first or last value holds there, else 0; then for each part the word and
+            /// last byte its template writes, then for each part the word and
             /// item of its site, both 0 for the record's own side, 0 for the
             /// leading side, 1 for a value and 2 for the trailing side, and its
             /// first and last byte. A side that a token of the value's holder
             /// divides is one part for each stretch of it, in the order they
             /// stand in. A value is there with `values` alone, one
-            /// that has a text of its own. Refuses an engine already disposed,
-            /// and a record that names no bytes.
+            /// that has a text of its own. Last, only where there is such a
+            /// side, one word for the sides on which a read leaves out of the
+            /// record's bytes what its first or last value holds there: 1 for
+            /// the leading and 2 for the trailing side. Refuses an engine
+            /// already disposed, and a record that names no bytes.
             #[::napi_derive::napi]
             pub fn arena_standing(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineHandle>, at: f64, values: bool) -> ::napi::Result<Vec<u32>> {
                 let at = $crate::arena::Address($crate::napi_engine::checked_whole(at, "record")?);

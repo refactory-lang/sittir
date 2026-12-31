@@ -201,7 +201,7 @@ export interface ParsedRecords {
 const FEWEST_ROWS_SWEPT = 1024;
 const NO_PLACES: readonly BuiltPlaceRow[] = [];
 const STANDING = ['leading', 'node', 'trailing'] as const;
-const STANDING_AT = 4;
+const STANDING_AT = 2;
 const STANDING_WORDS = 5;
 const LIVE_WORD = 0;
 const STRINGS_WRITTEN_WORD = 1;
@@ -3140,8 +3140,9 @@ export class Arena {
 	/** Where the sides of the record at `at`, which stands as its read left it, stand in its text, its own and those of its leaves, units and keywords, and with `values` each value with a text of its own; and the bytes its template writes, its own with the comments past them that the items at its edges hold. */
 	#standing(at: number, values = false): { readonly written: ByteSpan; readonly rows: BaseRows } {
 		const found = values ? this.#standingWords(at, true) : this.#foundOf(at);
-		const rows = new BaseRows(OUTER_SIDES.filter((_, n) => found[2 + n] !== 0));
-		for (let n = STANDING_AT; n < found.length; n += STANDING_WORDS) rows.stand(found[n]!, found[n + 1]!, STANDING[found[n + 2]!]!, { start: found[n + 3]!, end: found[n + 4]! });
+		const ends = found.length % STANDING_WORDS === STANDING_AT ? 0 : found[found.length - 1]!;
+		const rows = new BaseRows(ends === 0 ? undefined : OUTER_SIDES.filter((_, n) => (ends & (1 << n)) !== 0));
+		for (let n = STANDING_AT; n + STANDING_WORDS <= found.length; n += STANDING_WORDS) rows.stand(found[n]!, found[n + 1]!, STANDING[found[n + 2]!]!, { start: found[n + 3]!, end: found[n + 4]! });
 		return { written: { start: found[0]!, end: found[1]! }, rows };
 	}
 

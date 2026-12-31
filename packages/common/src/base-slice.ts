@@ -6,6 +6,7 @@ export const REPLACED_PARTS = { all: 0, leading: 1, node: 2, trailing: 3, otherK
 export const STANDING_PARTS = { leading: 8, node: 9, trailing: 10 } as const;
 
 export const OUTER_SIDES = ['leading', 'trailing'] as const;
+const NO_SIDES: readonly OuterSide[] = [];
 
 export type OuterSide = (typeof OUTER_SIDES)[number];
 
@@ -89,7 +90,7 @@ export class BaseRows {
 	#lists = new Map<number, KeptList | undefined>();
 	readonly valueEnds: readonly OuterSide[];
 
-	constructor(valueEnds: readonly OuterSide[] = []) {
+	constructor(valueEnds: readonly OuterSide[] = NO_SIDES) {
 		this.valueEnds = valueEnds;
 	}
 
