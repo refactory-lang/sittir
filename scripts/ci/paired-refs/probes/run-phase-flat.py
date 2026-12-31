@@ -5,7 +5,7 @@
 import argparse, json, os, statistics, subprocess, sys
 from pathlib import Path
 
-TURNS = int(os.environ.get('TURNS') or 15)
+TURNS = int(os.environ.get('TURNS') or 20)
 out = Path(sys.argv[1]).resolve()
 out.mkdir(parents=True, exist_ok=True)
 trees = {name: Path(tree.partition('@')[0]).resolve() for name, tree in (arg.split('=', 1) for arg in sys.argv[3:])}
@@ -25,24 +25,34 @@ def addon(tree, grammar):
     [found] = (tree / f'packages/{grammar}/native').glob(f'sittir-{grammar}.*.node')
     return found
 
-def swapped(grammar, run):
-    a, b, held = (tree / f'packages/{grammar}/dist' for tree in (feature, base, base)); held = held.with_name('dist-held')
-    a.rename(held); b.rename(a)
+def swapped(names, run):
+    dist = feature / 'packages/common/dist'
+    kept = {name: (dist / name).read_text() for name in names}
+    for name in names:
+        old = (base / 'packages/common/dist' / name).read_text()
+        (dist / name).write_text(old + ('\nexport { objectQuery };\n' if name == 'utils.js' and 'export function objectQuery' not in old and 'export { objectQuery }' not in old else ''))
     try: return run()
-    finally: a.rename(b); held.rename(a)
+    finally:
+        for name, held in kept.items(): (dist / name).write_text(held)
 
-def timed(js, native, grammar):
-    env = dict(os.environ, NODE_ENV='production', NAPI_RS_NATIVE_LIBRARY_PATH=str(addon(native, grammar)))
+def timed(js, native, grammar, **more):
+    env = dict(os.environ, **more, NODE_ENV='production', NAPI_RS_NATIVE_LIBRARY_PATH=str(addon(native, grammar)))
     done = subprocess.run(['node', str(probe), str(js), grammar, 'arena', str(sources[grammar])], cwd=js, env=env, capture_output=True, text=True)
     if done.returncode: return done.stderr[-1500:]
     return json.loads(done.stdout.strip().splitlines()[-1])['build']['alone']['median']
 
+def without(*names):
+    return lambda g: swapped(names, lambda: timed(feature, feature, g))
+
 variants = {
     '1 base': lambda g: timed(base, base, g),
     '2 feature': lambda g: timed(feature, feature, g),
-    '3 feature js, base native': lambda g: timed(feature, base, g),
-    '4 base js, feature native': lambda g: timed(base, feature, g),
-    '5 feature, base generated files': lambda g: swapped(g, lambda: timed(feature, feature, g)),
+    '3 base query.js': without('query.js'),
+    '4 base engine.js, create-engine.js': without('engine.js', 'create-engine.js'),
+    '5 base built-arena.js': without('built-arena.js'),
+    '6 base utils.js': without('utils.js'),
+    '7 base, no query before': lambda g: timed(base, base, g, FRESH='1'),
+    '8 feature, no query before': lambda g: timed(feature, feature, g, FRESH='1'),
 }
 times = {}
 for turn in range(TURNS):

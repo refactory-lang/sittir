@@ -32,11 +32,13 @@ const asks = {
 	first: (node) => (under(node).ofType(cases.call).find() === undefined ? 0 : 1),
 	condition: (node) => count(under(node).ofType(cases.call).where(cases.where))
 };
-const read = engine.parse(source);
-const edited = engine.parse(source);
-const functions = [...under(edited).ofType(cases.edited)];
-functions[functions.length >> 1].$update((draft) => void (draft.name = 'renamed'));
-const trees = { read, edited, built: cases.made() };
+if (process.env.FRESH === undefined) {
+	const read = engine.parse(source);
+	const edited = engine.parse(source);
+	const functions = [...under(edited).ofType(cases.edited)];
+	functions[functions.length >> 1].$update((draft) => void (draft.name = 'renamed'));
+	globalThis.trees = { read, edited, built: cases.made() };
+}
 
 const PASSES = 160;
 const WARMUP = 40;
