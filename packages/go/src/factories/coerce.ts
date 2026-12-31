@@ -18,7 +18,8 @@ import type {
 	WithSpelling,
 	FoldItems,
 	FoldGiven,
-	FoldBuilt
+	FoldBuilt,
+	NamesInParts
 } from '@sittir/types';
 import {
 	configArguments,
@@ -7393,10 +7394,16 @@ export function coerceToBinaryExpression(input: T.BinaryExpression.Loose): Retur
 }
 
 export function coerceToQualifiedType<const A extends [input: T.QualifiedType.Loose]>(
-	...input: A & RefusingArgument<A, T.QualifiedType.Loose>
+	...input: A & RefusingArgument<A, T.QualifiedType.Loose | NamesInParts<'.', 2, 2>>
 ): ReturnType<typeof F.buildQualifiedType>;
 
 export function coerceToQualifiedType(input: T.QualifiedType.Loose): ReturnType<typeof F.buildQualifiedType> {
+	if (typeof input === 'string') {
+		const _at = input.lastIndexOf('.');
+		if (_at === -1) return _refuse(input, 'QualifiedType', "a name with '.' in it");
+		const _left = input.slice(0, _at);
+		input = { qualifier: _left, name: input.slice(_at + 1) } as never;
+	}
 	if (!_isLooseConfig<T.QualifiedType.LooseConfig>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.QualifiedType, input);
 		return input as unknown as ReturnType<typeof F.buildQualifiedType>;

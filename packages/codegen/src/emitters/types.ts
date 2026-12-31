@@ -12,6 +12,7 @@ import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import { assertNever } from '../polymorph-variant.ts';
 import { NUMBER_BESIDE_KINDS, numberInputTypeOf, numericLeaves } from './interior.ts';
 import { bareInteriorText, kindNumberShape, leafNumberShape, takesNumber } from '../compiler/model/interior.ts';
+import { nameTextOf } from '../compiler/model/name-text.ts';
 import { kindDiscriminantExpr, kindDiscriminantType, kindRefOf, errorKindEntry, findKindEntryForLiteral, fixedTextKinds, hasKindId, kindIdRef, kindIdType } from './kind-discriminant.ts';
 import { aliasIdsOf, collectKindEntries, findKindEntry, kindNamesById, isUncarriedCopyEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { kindTypeName } from '../compiler/model/casing.ts';
@@ -1724,7 +1725,7 @@ function namespaceSugarOf(
 			unionOf([
 				genericType('LooseFor', nsKey),
 				...(widenedLooseConfig === heldConfig ? [] : [widenedLooseConfig]),
-				...(bareInteriorText(kind, node) === undefined ? [] : [predefinedType('string')]),
+				...(bareInteriorText(kind, node) !== undefined || (directSlot === undefined && nameTextOf(node, nodeMap) !== undefined) ? [predefinedType('string')] : []),
 				...(bareShape === undefined ? [] : [numberInputTypeOf(bareShape)]),
 				...(bareEnvelope === undefined ? [] : [bareEnvelope]),
 				...(directSlot === undefined ? [] : [genericType('DirectValue', lookupType(typeIdentifier('LooseConfig'), literalType(directSlot.propertyName)))])

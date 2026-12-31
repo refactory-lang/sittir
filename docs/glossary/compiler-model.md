@@ -6626,7 +6626,7 @@ The kind's template as `InteriorMember`s, recorded when the node is built. It ho
 
 ### `packages/codegen/src/compiler/model/node-map.ts::TemplateToken`
 
-One string or terminal symbol of a compound's template, with its grammar id when link stamped one. `within` names the fields it sits under, so a reader that gives a slot those fields can leave the token out.
+One string or terminal symbol of a compound's template, with its grammar id when link stamped one. `within` names the fields it sits under, so a reader that gives a slot those fields can leave the token out. `optional` marks a token the template writes only beside something that may be left out, as the `.` of python's `dotted_name`.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::collectTemplateTokens`
 
@@ -7861,9 +7861,21 @@ What `numberShape` finds of a guard pattern. `base` says how a value is written:
 
 The shape of a text slot whose values are one pattern; a slot of any other kind has none.
 
+### `packages/codegen/src/compiler/model/name-text.ts::NameText`
+
+How a kind that claims a qualified name is written as one text: its slots of the name and of the qualifier, the mark between them, the slot the mark stands in where it is one of several (typescript's `.` or `?.` after `typeof`), and what a text without a qualifier is. `alone` is `the name` where the mark is written only beside a qualifier (python's `a`), `behind the mark` where the mark is always written and the qualifier may be missing (rust's `::a`), and `refused` where the qualifier is required.
+
+### `packages/codegen/src/compiler/model/name-text.ts::nameTextOf`
+
+The `NameText` of a kind that claims a path under `identifier.qualified`, and `undefined` for any other: vocabulary-driven coercion for names, as `interior.ts::takesNumber` is for numbers. The path says that the kind's default builder takes a whole name; the grammar says how the name is written. The slots are the ones the bindings capture as `@qualifier` and `@name`, or the slots of those names. A kind whose qualifier or name holds no `identifier.simple` has none, since no text of plain names spells it: python's `member_type`, whose left end has type arguments. A kind the grammar gives no single mark, no such slot, or a further required slot stops the generation (`qualified-name-unwritten`).
+
+### `packages/codegen/src/compiler/model/name-text.ts::namesHeldLeft`
+
+The kinds in a name's qualifier that take a whole name as one text themselves, each with its mark, the kind's own first. A left part with one of the marks in it goes to that kind's coercer: C#'s `global::B.C` is `global::B` with the name `C`. Two of them with one mark stop the generation, since the text would not say which is meant.
+
 ### `packages/codegen/src/compiler/model/interior.ts::takesNumber`
 
-Whether a kind's builder takes a number: the kind claims a path under `literal.number`, or holds one that does as its parent. `literal.number.negative` is left out, whose number is a node of its own. That says *whether*; the kind's pattern says *how* the number is written (`numberShape`).
+Whether a kind's builder takes a number, by vocabulary-driven coercion: the kind claims a path under `literal.number`, or holds one that does as its parent. `literal.number.negative` is left out, whose number is a node of its own. That says *whether*; the kind's pattern says *how* the number is written (`numberShape`).
 
 An escape or a character spelled by its octal digits (`OCTAL_CHARACTERS`) takes one as well, though its path names no number. Whether it should is undecided, and this list is the one place that lets it.
 
@@ -8462,7 +8474,7 @@ The record's facts the surface pass writes on a node, apart from its surface. `b
 
 ### `packages/codegen/src/compiler/model/node-map.ts::VocabularyClaim`
 
-One path of the vocabulary a kind claims in its language's bindings, under the vocabulary's own name for it. `text` is the text of the kind the claim holds for, where it holds for one alone (rust's `boolean_literal` that reads `true`), and `value` the value the bindings set.
+One path of the vocabulary a kind claims in its language's bindings, under the vocabulary's own name for it. `text` is the text of the kind the claim holds for, where it holds for one alone (rust's `boolean_literal` that reads `true`), and `value` the value the bindings set. `tokens` are the tokens the claim's pattern names, and `slots` the grammar's names of the slots the bindings capture under another name: typescript's `object` as `qualifier`.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::stampClaims`
 

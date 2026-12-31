@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { compileGrammar } from '../../compiler/compile.ts';
 import { loadPackageIdTables } from '../../compiler/generated-metadata.ts';
 import { takesNumber, wholeTextShape, numericSlotShape } from '../../compiler/model/interior.ts';
+import { nameTextOf } from '../../compiler/model/name-text.ts';
 import { storageNodeOf } from '../../compiler/model/node-map.ts';
 import { buildNodeModel } from '../../emitters/node-model.ts';
 import { scalarLeafKinds } from '../../emitters/shared.ts';
@@ -38,4 +39,23 @@ describe.each(allGrammars())("the numbers and booleans %s's bindings claim", (gr
 		const booleans = scalarLeafKinds(await stampedModel(grammar)).boolean;
 		expect(booleans === undefined).toBe(['regex', 'scm'].includes(grammar));
 	});
+});
+
+/** The builders that take a whole qualified name as one text, each with its mark and what one name alone is. */
+const NAME_BUILDERS: Readonly<Record<string, readonly string[]>> = {
+	typescript: ['qualifiedIdentifier . refused', 'typeQueryMemberExpression . refused'],
+	java: ['scopedIdentifier . refused', 'scopedTypeIdentifier . refused'],
+	csharp: ['aliasQualifiedName :: refused', 'qualifiedName . refused'],
+	python: ['dottedName . the name'],
+	rust: ['qualifiedIdentifier :: behind the mark'],
+	go: ['qualifiedType . refused']
+};
+
+it.each(allGrammars())("the qualified names %s's bindings claim are taken as one text by every builder of such a kind", async (grammar) => {
+	const nodeMap = await stampedModel(grammar);
+	const taking = [...nodeMap.nodes.values()].flatMap((node) => {
+		const text = node.foldedInto === undefined && node.irKey !== undefined ? nameTextOf(node, nodeMap) : undefined;
+		return text === undefined ? [] : [`${node.irKey} ${text.mark} ${text.alone}`];
+	});
+	expect(taking.sort()).toEqual(NAME_BUILDERS[grammar] ?? []);
 });

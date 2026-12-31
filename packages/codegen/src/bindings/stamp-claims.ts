@@ -10,9 +10,20 @@ function claimedText({ predicates }: ClaimFact): string | undefined {
 	return argument !== undefined && more.length === 0 && 'text' in argument ? argument.text : undefined;
 }
 
-function claimOf(claim: ClaimFact): VocabularyClaim {
+function slotsNamedIn(slots: BindingFacts['slots']): ReadonlyMap<string, Readonly<Record<string, string>>> {
+	const renamed = slots.flatMap((slot) => (slot.route === 'rename' && slot.field !== null && slot.field !== slot.name ? [{ owner: slot.owner, name: slot.name, field: slot.field }] : []));
+	return new Map([...Map.groupBy(renamed, ({ owner }) => owner)].map(([owner, named]) => [owner, Object.fromEntries(named.map(({ name, field }) => [name, field]))]));
+}
+
+function claimOf(claim: ClaimFact, slots: Readonly<Record<string, string>> | undefined): VocabularyClaim {
 	const text = claimedText(claim);
-	return { path: claim.vocab, ...(text === undefined ? {} : { text }), ...(claim.value === undefined ? {} : { value: claim.value }) };
+	return {
+		path: claim.vocab,
+		...(text === undefined ? {} : { text }),
+		...(claim.value === undefined ? {} : { value: claim.value }),
+		...(claim.tokens.length === 0 ? {} : { tokens: claim.tokens }),
+		...(slots === undefined ? {} : { slots })
+	};
 }
 
 function heldBy(nodeMap: NodeMap): ReadonlyMap<string, readonly string[]> {
@@ -25,13 +36,16 @@ function heldBy(nodeMap: NodeMap): ReadonlyMap<string, readonly string[]> {
 	return holders;
 }
 
-export function stampClaims(nodeMap: NodeMap, { claims }: Pick<BindingFacts, 'claims'>): void {
-	const own = Map.groupBy(claims.flatMap((claim) => (claim.kind === null ? [] : [{ kind: claim.kind, claim: claimOf(claim) }])), ({ kind }) => kind);
+export function stampClaims(nodeMap: NodeMap, { claims, slots }: Pick<BindingFacts, 'claims' | 'slots'>): void {
+	const named = slotsNamedIn(slots);
+	const own = Map.groupBy(claims.flatMap((claim) => (claim.kind === null ? [] : [{ kind: claim.kind, claim: claimOf(claim, named.get(claim.kind)) }])), ({ kind }) => kind);
 	const holders = heldBy(nodeMap);
 	const claimsOf = (kind: string, entered: ReadonlySet<string> = new Set()): readonly VocabularyClaim[] => {
 		const held = own.get(kind);
 		if (held !== undefined) return held.map(({ claim }) => claim);
-		return (holders.get(kind) ?? []).flatMap((holder) => (entered.has(holder) ? [] : claimsOf(holder, new Set([...entered, kind]))));
+		const within = new Set([...entered, kind]);
+		const folded = nodeMap.nodes.get(kind)?.foldedKinds ?? [];
+		return [...(holders.get(kind) ?? []), ...folded.map((held) => held.kind)].flatMap((other) => (within.has(other) ? [] : claimsOf(other, within)));
 	};
 	for (const [kind, node] of nodeMap.nodes) {
 		node.stampClaims(claimsOf(kind));

@@ -77,7 +77,8 @@ export function claiming(nodeMap: NodeMap, claims: readonly (readonly [kind: str
 			children: [],
 			line,
 			...(vocab.startsWith('literal.boolean.') ? { value: vocab.endsWith('.true') } : {})
-		}))
+		})),
+		slots: []
 	});
 	return nodeMap;
 }

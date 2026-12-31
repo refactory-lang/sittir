@@ -1336,6 +1336,8 @@ export interface VocabularyClaim {
 	readonly path: string;
 	readonly text?: string;
 	readonly value?: boolean | number;
+	readonly tokens?: readonly string[];
+	readonly slots?: Readonly<Record<string, string>>;
 }
 
 export abstract class SurfacedNode {
@@ -2438,35 +2440,37 @@ function interiorTreeOf(rule: RenderRule): InteriorTree {
 }
 
 export type TemplateToken =
-	| { readonly type: typeof STRING; readonly within: readonly string[]; readonly value: string; readonly resolvedKindId?: number }
+	| { readonly type: typeof STRING; readonly within: readonly string[]; readonly value: string; readonly resolvedKindId?: number; readonly optional?: true }
 	| { readonly type: typeof SYMBOL; readonly within: readonly string[]; readonly field?: string; readonly name: string; readonly literal?: string; readonly kindId?: number };
 
 interface TemplateWalkCtx {
 	readonly within: readonly string[];
+	readonly optional: boolean;
 	readonly out: TemplateToken[];
 }
 
 function collectTemplateTokens(rule: RenderRule, ctx: TemplateWalkCtx): void {
 	const field = (rule as { readonly fieldName?: string }).fieldName;
 	const within = field === undefined ? ctx.within : [...ctx.within, field];
+	const optional = ctx.optional || rule.multiplicity === 'optional' || rule.multiplicity === 'array';
 	switch (rule.type) {
 		case STRING:
-			ctx.out.push({ type: STRING, within, value: rule.value, resolvedKindId: rule.resolvedKindId });
+			ctx.out.push({ type: STRING, within, value: rule.value, resolvedKindId: rule.resolvedKindId, ...(optional ? { optional } : {}) });
 			return;
 		case SYMBOL:
 			if (rule.nonterminal === false) ctx.out.push({ type: SYMBOL, within, field, name: rule.name, literal: rule.literal, kindId: rule.kindId });
 			return;
 		default: {
 			const inner = rule as { readonly members?: readonly RenderRule[]; readonly content?: RenderRule };
-			for (const member of inner.members ?? []) collectTemplateTokens(member, { within, out: ctx.out });
-			if (inner.content !== undefined) collectTemplateTokens(inner.content, { within, out: ctx.out });
+			for (const member of inner.members ?? []) collectTemplateTokens(member, { within, optional, out: ctx.out });
+			if (inner.content !== undefined) collectTemplateTokens(inner.content, { within, optional, out: ctx.out });
 		}
 	}
 }
 
 function templateTokensOf(rule: RenderRule): readonly TemplateToken[] {
 	const out: TemplateToken[] = [];
-	collectTemplateTokens(rule, { within: [], out });
+	collectTemplateTokens(rule, { within: [], optional: false, out });
 	return out;
 }
 

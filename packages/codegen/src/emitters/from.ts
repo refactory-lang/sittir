@@ -41,6 +41,7 @@ import { keywordPresenceKind } from '../compiler/model/field-storage.ts';
 import { siblingLeads } from '../compiler/model/spelled-trivia.ts';
 import type { TriviaSibling } from '../compiler/model/spelled-trivia.ts';
 import { directSlotOf, slotResolverKinds } from '../compiler/model/from.ts';
+import { nameTextOf, namesHeldLeft, type NameText } from '../compiler/model/name-text.ts';
 import { SlotFunctions, storedSlotOf, type Words } from './slot-functions.ts';
 import { quoteKey } from '../util/identifier-shape.ts';
 import type { CoerceEmitInput } from './inputs/coerce.ts';
@@ -95,7 +96,7 @@ const ARGS_HELPER = [
 ].join('\n');
 
 const TYPES_IMPORT_ALWAYS = 'AnyUntypedNode';
-const TYPES_IMPORT_OPTIONAL = ['Admit', 'BareArray', 'BareNodesAt', 'LooseValue', ...LIST_ROW_TYPES, 'RefusedWordsAt', 'ShadowedTextsAt', 'NonEmptyArray', 'NumberBeside', 'NumericInput', 'PlainBuilders', 'RefuseUndeclared', 'RefusingArgument', 'RefusingInput', 'WidenSlots', 'SiblingLeadRefusal', 'CoercedSpelling', 'WithSpelling', 'SupertypeSurface', 'FoldItems', 'FoldGiven', 'FoldBuilt'] as const;
+const TYPES_IMPORT_OPTIONAL = ['Admit', 'BareArray', 'BareNodesAt', 'LooseValue', ...LIST_ROW_TYPES, 'RefusedWordsAt', 'ShadowedTextsAt', 'NonEmptyArray', 'NumberBeside', 'NumericInput', 'PlainBuilders', 'RefuseUndeclared', 'RefusingArgument', 'RefusingInput', 'WidenSlots', 'SiblingLeadRefusal', 'CoercedSpelling', 'WithSpelling', 'SupertypeSurface', 'FoldItems', 'FoldGiven', 'FoldBuilt', 'NameGiven', 'NamesInParts'] as const;
 
 export function importsOf(source: string, typeOnly: boolean, names: readonly [string, ...string[]]): ModuleImport {
 	const [first, ...rest] = names;
@@ -299,6 +300,31 @@ function hoistedListAt(owner: FormChildForFrom | AssembledAlias<FormChildForFrom
 	return wrapperChainOfSlot(nodeMap, slot) === undefined ? undefined : hoistedListKind(owner, slot, nodeMap);
 }
 
+function namePartsType({ mark, alone }: NameText, longer: boolean): TypeExpression | undefined {
+	const least = alone === 'the name' ? 1 : 2;
+	return least === 1 && longer ? undefined : genericType('NamesInParts', literalType(mark), literalType(least), longer ? predefinedType('number') : literalType(2));
+}
+
+function nameTextReads(node: AssembledNode, text: NameText, nodeMap: NodeMap): string[] {
+	const { name, qualifier, mark, markSlot, alone } = text;
+	const given = asciiJson(mark);
+	const left = namesHeldLeft(text, node, nodeMap).reduceRight((otherwise, held) => `_left.includes(${asciiJson(held.mark)}) ? ${held.node.fromFunctionName!}(_left) : ${otherwise}`, '_left');
+	const parts = [
+		`${quoteKey(qualifier.propertyName)}: ${alone === 'behind the mark' ? `_at === 0 ? undefined : ${left}` : left}`,
+		...(markSlot === undefined ? [] : [`${quoteKey(markSlot.propertyName)}: ${given}`]),
+		`${quoteKey(name.propertyName)}: input.slice(_at + ${mark.length})`
+	];
+	const read = [`const _left = input.slice(0, _at);`, `input = { ${parts.join(', ')} } as never;`];
+	return [
+		"  if (typeof input === 'string') {",
+		`    const _at = input.lastIndexOf(${given});`,
+		...(alone === 'the name'
+			? ['    if (_at !== -1) {', ...read.map((line) => `      ${line}`), '    }']
+			: [`    if (_at === -1) return _refuse(input, ${asciiJson(node.typeName)}, ${asciiJson(`a name with '${mark}' in it`)});`, ...read.map((line) => `    ${line}`)]),
+		'  }'
+	];
+}
+
 function givenWhereOnlyTheListStands(value: string, listed: ReturnType<typeof hoistedListKind>, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
 	if (listed === undefined || listed.forms?.length !== 0 || listed.wrappers.length !== 1) return value;
 	const { wrappers, holder, kind } = listed;
@@ -354,6 +380,7 @@ function emitBranchFrom(
 	const soleField = soleInputSlot(node, nodeMap);
 	const canDirectFactoryCall = soleField !== undefined;
 	const directSlot = directSlotOf(node, nodeMap);
+	const nameText = nameTextOf(node, nodeMap);
 	const { inputType, inputOptional } = buildBranchSignatureParts(node, factory, opt);
 	const fullForm = canDirectFactoryCall ? nodeStorage.fullForm : undefined;
 	const spelled = fullForm === undefined ? [] : spelledOptionSlots(node, fullForm);
@@ -389,13 +416,16 @@ function emitBranchFrom(
 			: refusal !== undefined
 				? { typeParams: [inputGeneric], params: [inputParam(refused(refusal, numericRefusal)), ...optionsParams], returnType: widest }
 				: { typeParams: [], params: [inputParam(looseType(node.typeName)), ...optionsParams], returnType: widest };
-	const foldBuilt = spelledType === undefined ? foldBuiltType(node, canDirectFactoryCall ? { shape: 'value', param: 'I' } : { shape: 'config', param: 'I', direct: directSlot }, nodeMap, kindEntries) : undefined;
+	const foldBuilt = spelledType === undefined ? foldBuiltType(node, canDirectFactoryCall ? { shape: 'value', param: 'I' } : { shape: 'config', param: nameText === undefined ? 'I' : `NameGiven<I, ${asciiJson(nameText.mark)}>`, direct: directSlot }, nodeMap, kindEntries) : undefined;
 	const spreadTarget = canDirectFactoryCall ? listSpreadTarget(node, nodeMap, kindEntries) : null;
 	const bound = printTypeExpression(qualifiedIdentifier(`T.${typeName}`, 'Bound'));
 	const asBound = foldBuilt === undefined || spreadTarget === null ? '' : ` as unknown as ${bound}`;
 	const spreadShadow = spreadTarget === null ? undefined : coercerShadow(nodeMap.nodes.get(spreadTarget)!, nodeMap, kindEntries, false);
-	const shadowed = coercerShadow(node, nodeMap, kindEntries, true);
-	const shadowOnly = coercerShadow(node, nodeMap, kindEntries, false);
+	const nameParts = nameText === undefined ? undefined : namePartsType(nameText, namesHeldLeft(nameText, node, nodeMap).length > 0);
+	const withNameParts = (shadow: TypeExpression | undefined): TypeExpression | undefined =>
+		nameParts === undefined ? shadow : shadow === undefined ? nameParts : unionType([shadow, nameParts]);
+	const shadowed = withNameParts(coercerShadow(node, nodeMap, kindEntries, true));
+	const shadowOnly = withNameParts(coercerShadow(node, nodeMap, kindEntries, false));
 	const declaredInput = shadowOnly === undefined ? looseType(node.typeName) : unionType([looseType(node.typeName), shadowOnly]);
 	const undeclared = refuseUndeclared('I', declaredInput, loose);
 	const inputParams = (input: TypeExpression, options: readonly Parameter[]): readonly Parameter[] =>
@@ -463,7 +493,7 @@ function emitBranchFrom(
 							body: [...prelude, ...body]
 						}));
 	}
-	const body: string[] = [];
+	const body: string[] = nameText === undefined ? [] : nameTextReads(node, nameText, nodeMap);
 	const ownKeys = spellingKeysOf(nodeStorage);
 	const own = kindDiscriminantCheck(node.kind, kindEntries, nodeMap);
 	const readsOwnKeys = canDirectFactoryCall && spellingType !== undefined && ownKeys.length > 0;
