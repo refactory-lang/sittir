@@ -20,7 +20,7 @@ const partOf = (engine: any, root: any, kind: string, index = 0): any => {
 	return found;
 };
 const other = (engine: any, source: string, kind: string, index = 0): any => partOf(engine, engine.parse(source), kind, index);
-const sides = (node: any, written: Record<string, readonly unknown[]>): void => void node.$update((draft: any) => void draft.$trivia.with(written));
+const sides = (node: any, written: Record<string, readonly unknown[]>): void => void node.$update((draft: any) => void Object.assign(draft.$trivia, written));
 
 const around: readonly Case[] = [
 	['the blanks around a name', 'python', 'x  +=  1\n', (at, { build }) => at('AugmentedAssignment').$update((d: any) => { d.left = build.identifier('long'); }), 'long  +=  1\n'],
@@ -50,7 +50,7 @@ const ends: readonly Case[] = [
 
 const comments: readonly Case[] = [
 	['after the last statement of the block a file ends in', 'python', 'def f():\n    a()\n', (at) => sides(at('SimpleStatements'), { trailing: ['# t'] }), 'def f():\n    a() # t\n'],
-	['after a line comment, on a line of its own', 'typescript', 'a(); // one\nb();\n', (at) => at('ExpressionStatement').$update((d: any) => void d.$trivia.with({ trailing: [...d.$trivia.trailing(), '// two'] })), 'a(); // one\n// two\nb();\n'],
+	['after a line comment, on a line of its own', 'typescript', 'a(); // one\nb();\n', (at) => at('ExpressionStatement').$update((d: any) => void (d.$trivia.trailing = [...d.$trivia.trailing, '// two'])), 'a(); // one\n// two\nb();\n'],
 	['after the last statement before a brace on its own line', 'typescript', 'function g() {\n  a();\n}\n', (at) => sides(at('ExpressionStatement'), { trailing: ['// t'] }), 'function g() {\n  a(); // t\n}\n']
 ];
 

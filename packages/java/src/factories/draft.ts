@@ -13,7 +13,7 @@ import type {
 	WidenSlots
 } from '@sittir/types';
 import type { EngineHandle, ListViewWrapper } from '@sittir/common/utils';
-import { checkDelimited, restItems, isNodeValue } from '@sittir/common/utils';
+import { checkDelimited, refuseSetting, restItems, isNodeValue } from '@sittir/common/utils';
 import { stageLeaf, stageNode } from '@sittir/common/utils';
 import * as D from './data.js';
 import * as R from './raw.js';
@@ -3256,6 +3256,67 @@ export function settingKey(kind: number, slot: string): string | undefined {
 			return slot === 'delimiter' ? '_delimiter' : undefined;
 	}
 	return undefined;
+}
+
+export function checkSetting(kind: number, slot: string, value: unknown): void {
+	switch (kind) {
+		case 300 /* Resources */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting('Resources.delimiter', 'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken', value);
+			}
+			return;
+		case 301 /* ElementValues */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'ElementValues.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 302 /* EnumConstants */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'EnumConstants.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 303 /* VariableInitializers */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'VariableInitializers.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+	}
 }
 
 export function itemsSlot(kind: number): string | undefined {

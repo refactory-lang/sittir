@@ -86,7 +86,7 @@ describe("a template line break at a parsed node's seam obeys the options", () =
 		const [statement] = bodyOf().statements();
 		if (statement === undefined || !rs.is.expressionStatement(statement)) throw new Error('expected an expression statement');
 		statement.$update((draft) => {
-			draft.$trivia.with({ leading: [rs.kinds.Tight] });
+			draft.$trivia.leading = [rs.kinds.Tight];
 		});
 		const body = bodyOf();
 		expect(body.$with.statements(...body.statements()).$render()).toBe('{x;\n}');

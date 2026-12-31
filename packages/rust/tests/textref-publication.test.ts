@@ -92,7 +92,7 @@ describe('a tree whose print was published', () => {
 	])('stands in its output with %s that an edit wrote before an item, and takes edits as a fresh read of its print does', async (_what, comment) => {
 		using engine = await opened();
 		const root = engine.parse(SOURCE);
-		fn(root, 1).$update((d: any) => void d.$trivia.with({ leading: [comment(engine.build)] }));
+		fn(root, 1).$update((d: any) => void (d.$trivia.leading = [comment(engine.build)]));
 		const printed = String(root);
 		expect(standsAsRead(root)).toBe(true);
 		expect(String(root)).toBe(printed);

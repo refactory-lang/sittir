@@ -45,7 +45,7 @@ function commentOf(engine: Engine): object {
 // A frame of its own: a collector that scans the stack (Bun's) would keep a comment left in the frame that waits.
 function write(item: Target['item'], engine: Engine): void {
 	item.$update((draft) => {
-		draft.$trivia.with({ leading: [commentOf(engine) as never] });
+		draft.$trivia.leading = [commentOf(engine) as never];
 	});
 }
 

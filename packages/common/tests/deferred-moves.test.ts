@@ -96,7 +96,7 @@ describe('what a published print left unchanged', () => {
 		it.each<[string, (root: any, engine: any) => unknown]>([
 			['an $update of an item', (root) => rename(root, 7, 'again')],
 			['an $update of its list', (root) => root.$update((draft: any) => void draft.statements.reverse())],
-			['an $update through a statement', (root) => fn(root, 9).body().statements()[0].$update((draft: any) => void draft.$trivia.with({ trailing: [] }))]
+			['an $update through a statement', (root) => fn(root, 9).body().statements()[0].$update((draft: any) => void (draft.$trivia.trailing = []))]
 		])('takes %s as a read of the print does', async (_edit, edit) => {
 			using engine = await opened();
 			const { root, source, fresh } = await readied(engine);
@@ -391,7 +391,7 @@ describe('a publication that fails', () => {
 		using engine = await opened();
 		const root = engine.parse(SOURCE);
 		rename(root, 3, 'renamed');
-		fn(root, 4).body().$update((draft: any) => void draft.$trivia.with({ leading: [engine.build.blockComment(engine.build.blockCommentRegular(' n '))] }));
+		fn(root, 4).body().$update((draft: any) => void (draft.$trivia.leading = [engine.build.blockComment(engine.build.blockCommentRegular(' n '))]));
 		const before = state(root);
 		const push = Arena.prototype.push;
 		let calls = 0;

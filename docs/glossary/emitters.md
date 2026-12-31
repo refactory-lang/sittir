@@ -198,7 +198,7 @@ The function that builds a grammar's builder namespace over a builder module: it
 
 ### `packages/codegen/src/emitters/inputs/value-expression.ts::ValueExpression`
 
-The value a builder module computes, as data: a name, a member of a value, a call, a construction, an array, an arrow function, a subscript, a string, a non-negative integer, `null`, a boolean, an object (its `as const` assertion a flag) or, for text a factory emitter still writes, verbatim text. It holds the forms the grammar packages' builder namespaces and the coercer tables use, so the module's imports follow from what it names.
+The value a builder module computes, as data: a name, a member of a value, a call, a construction, an array, an arrow function, an assignment, a subscript, a string, a non-negative integer, `null`, a boolean, an object (its `as const` assertion a flag) or, for text a factory emitter still writes, verbatim text. It holds the forms the grammar packages' builder namespaces and the coercer tables use, so the module's imports follow from what it names.
 
 ### `packages/codegen/src/emitters/inputs/value-expression.ts::ObjectValueMember`
 
@@ -255,6 +255,10 @@ The values one member of an object value holds: its spread, or its value, after 
 ### `packages/codegen/src/emitters/value-expression.ts::sequenceValue`
 
 Several values in order, of which the last is the result, in parentheses: `(node.name(), node)`.
+
+### `packages/codegen/src/emitters/value-expression.ts::assignmentValue`
+
+A value assigned to a member, as an expression: `draft.text = 'x'`. It binds looser than a member or an assertion, which put it in parentheses.
 
 ### `packages/codegen/src/emitters/value-expression.ts::subscriptValue`
 
@@ -12992,7 +12996,7 @@ The arguments a seat's alias and its `RefusingInput` share after the declared in
 
 ### `packages/codegen/src/emitters/shared.ts::seatOverloads`
 
-A seat's overload signatures, the same signatures in the same order as the seat's alias: `Seat` is one row call `<const A extends Args>(...args: RefusingInput<A, Args, …>)`, `ConfigSeat` one config call `<const I extends Loose>(input: RefusingInput<I, Loose, …>)`, and `OptionalConfigSeat` that call over `Loose | undefined` followed by `(input?: undefined)`. A coercer declared this way has its alias's type, which each grammar's `coercer-is-its-seat` type test pins by identity. No coercer seat names the branch `Needed` a `Seat` may take, so every declaration returns the coercer's result as it is.
+A seat's overload signatures, the same signatures in the same order as the seat's alias: `Seat` is one row call `<const A extends Args>(...args: RefusingInput<A, Args, …>)`, `ConfigSeat` one config call `<const A extends [input: Loose]>(...input: A & RefusingArgument<A, Loose, …>)`, and `OptionalConfigSeat` that call with `[input?: Loose | undefined]`. A call of one argument is declared over its argument list so that a value typed `any` can be refused. A coercer declared this way has its alias's type, which each grammar's `coercer-is-its-seat` type test pins by identity. No coercer seat names the branch `Needed` a `Seat` may take, so every declaration returns the coercer's result as it is.
 
 ### `packages/codegen/src/emitters/shared.ts::TypeText`
 
@@ -13397,6 +13401,10 @@ The nodes a forwarding builder hands its arguments to: its `forwardedTargetKind`
 ### `packages/codegen/src/emitters/factories.ts::GivenOption`
 
 How a setter's body reads one option of the options object its arguments lead with: the expression for the option of the given key (`leadingOptionsSet`).
+
+### `packages/codegen/src/emitters/factories.ts::listSettings`
+
+A list's options with the key a node keeps each under and the statement that refuses a value it can't have: a comparison with each kind id of the separator, or each member of `Delimiter`, that the option's type names, and a call only where none matches. The builders' shared data step, the setters and the drafts' `checkSetting` all take the statement from here. The refusal writes a kind as `kinds.<member>`, as a caller does.
 
 ### `packages/codegen/src/emitters/factories.ts::loneItemDelimiter`
 

@@ -34,7 +34,7 @@ describe('a parsed comment written into another tree is held there as data of it
 		const [a, b] = root.statements();
 		if (a === undefined || b === undefined || typeof a === 'number' || typeof b === 'number') throw new Error('expected two items');
 		b.$update((draft) => {
-			draft.$trivia.with({ leading: [commentOf(a) as never] });
+			draft.$trivia.leading = [commentOf(a) as never];
 		});
 		expect(root.$render()).toBe('// c\nfn a() {}\n\n// c\nfn b() {}\n');
 		const snapshot = snapshotOf(root);

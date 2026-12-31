@@ -8,7 +8,7 @@ import { parseErrorsOf } from '../src/node-data.ts';
 type Callback = (draft: any, build: any) => unknown;
 const update = (node: any, callback: Callback): void => node.$update(callback);
 const edited = (node: any, callback: Callback): any => node.$withEdits(callback);
-const lead = (node: any, ...entries: readonly unknown[]): void => update(node, (draft) => void draft.$trivia.with({ leading: entries }));
+const lead = (node: any, ...entries: readonly unknown[]): void => update(node, (draft) => void (draft.$trivia.leading = entries));
 
 const givenBack: readonly (readonly [title: string, give: (draft: any, functions: readonly any[], bodyOf?: (fn: any) => any) => void])[] = [
 	['in its slot', ({ statements }, functions, bodyOf = (fn) => fn.body()) => functions.forEach((fn, at) => (statements[at].body = bodyOf(fn)))],

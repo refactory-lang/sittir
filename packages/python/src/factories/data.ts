@@ -10,6 +10,7 @@ import {
 	isNodeOfKind,
 	hydrateStored,
 	refuseLoneDelimiter,
+	refuseSetting,
 	describeValue,
 	admitAliasContent,
 	admitSplicedEnvelope,
@@ -226,6 +227,13 @@ export function buildImportList$data(
 ): Pick<T.ImportList, '_name' | '_delimiter'> {
 	const _name = rejectBareText(elements, 'ImportList.names', 'a built DottedName / AliasedImport');
 	const _delimiter = options.delimiter;
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting('ImportList.delimiter', 'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken', _delimiter);
 	return { _name, _delimiter } as unknown as Pick<T.ImportList, '_name' | '_delimiter'>;
 }
 
@@ -625,6 +633,17 @@ export function buildExpressionList$data(
 ): Pick<T.ExpressionList, '_elements' | '_delimiter'> {
 	const _elements = rejectBareText(elements, 'ExpressionList.elements', 'a built Expression / ListSplat');
 	const _delimiter = options.delimiter;
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting(
+			'ExpressionList.delimiter',
+			'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+			_delimiter
+		);
 	if (elements.length === 1 && _delimiter === Delimiter.None) refuseLoneDelimiter('expression_list', 'trailing');
 	return { _elements, _delimiter } as unknown as Pick<T.ExpressionList, '_elements' | '_delimiter'>;
 }
@@ -802,6 +821,17 @@ export function buildParametersElements$data(
 ): Pick<T.ParametersElements, '_item' | '_delimiter'> {
 	const _item = rejectBareText(elements, 'ParametersElements.items', 'a built Parameter');
 	const _delimiter = options.delimiter;
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting(
+			'ParametersElements.delimiter',
+			'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+			_delimiter
+		);
 	return { _item, _delimiter } as unknown as Pick<T.ParametersElements, '_item' | '_delimiter'>;
 }
 
@@ -811,6 +841,13 @@ export function buildPatterns$data(
 ): Pick<T.Patterns, '_item' | '_delimiter'> {
 	const _item = rejectBareText(elements, 'Patterns.items', 'a built Pattern');
 	const _delimiter = options.delimiter;
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting('Patterns.delimiter', 'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken', _delimiter);
 	return { _item, _delimiter } as unknown as Pick<T.Patterns, '_item' | '_delimiter'>;
 }
 
@@ -1181,6 +1218,17 @@ export function buildCollectionElements$data(
 		'a built Expression / Yield / ListSplat / ParenthesizedListSplat'
 	);
 	const _delimiter = options.delimiter;
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting(
+			'CollectionElements.delimiter',
+			'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+			_delimiter
+		);
 	return { _item, _delimiter } as unknown as Pick<T.CollectionElements, '_item' | '_delimiter'>;
 }
 
@@ -1326,6 +1374,17 @@ export function buildSimpleStatementsElements$data(
 ): Pick<T.SimpleStatementsElements, '_item' | '_delimiter'> {
 	const _item = rejectBareText(elements, 'SimpleStatementsElements.items', 'a built SimpleStatement');
 	const _delimiter = options.delimiter;
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting(
+			'SimpleStatementsElements.delimiter',
+			'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+			_delimiter
+		);
 	return { _item, _delimiter } as unknown as Pick<T.SimpleStatementsElements, '_item' | '_delimiter'>;
 }
 
@@ -1335,6 +1394,17 @@ export function buildWithClauseWithItems$data(
 ): Pick<T.WithClauseWithItems, '_item' | '_delimiter'> {
 	const _item = rejectBareText(elements, 'WithClauseWithItems.items', 'a built WithItem');
 	const _delimiter = options.delimiter;
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting(
+			'WithClauseWithItems.delimiter',
+			'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+			_delimiter
+		);
 	return { _item, _delimiter } as unknown as Pick<T.WithClauseWithItems, '_item' | '_delimiter'>;
 }
 
@@ -1344,6 +1414,13 @@ export function buildTypes$data(
 ): Pick<T.Types, '_item' | '_delimiter'> {
 	const _item = rejectBareText(elements, 'Types.items', 'a built Type');
 	const _delimiter = options.delimiter;
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting('Types.delimiter', 'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken', _delimiter);
 	return { _item, _delimiter } as unknown as Pick<T.Types, '_item' | '_delimiter'>;
 }
 
@@ -1359,6 +1436,17 @@ export function buildArgumentListElements$data(
 		'a built Expression / ListSplat / DictionarySplat / ParenthesizedListSplat / KeywordArgument'
 	);
 	const _delimiter = options.delimiter;
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting(
+			'ArgumentListElements.delimiter',
+			'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+			_delimiter
+		);
 	return { _item, _delimiter } as unknown as Pick<T.ArgumentListElements, '_item' | '_delimiter'>;
 }
 
@@ -1368,6 +1456,17 @@ export function buildListPatternCasePatterns$data(
 ): Pick<T.ListPatternCasePatterns, '_item' | '_delimiter'> {
 	const _item = rejectBareText(elements, 'ListPatternCasePatterns.items', 'a built CasePattern / SpreadPattern');
 	const _delimiter = options.delimiter;
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting(
+			'ListPatternCasePatterns.delimiter',
+			'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+			_delimiter
+		);
 	return { _item, _delimiter } as unknown as Pick<T.ListPatternCasePatterns, '_item' | '_delimiter'>;
 }
 
@@ -1379,6 +1478,17 @@ export function buildDictPatternElements$data(
 ): Pick<T.DictPatternElements, '_item' | '_delimiter'> {
 	const _item = rejectBareText(elements, 'DictPatternElements.items', 'a built KeyValuePattern / MapSpreadPattern');
 	const _delimiter = options.delimiter;
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting(
+			'DictPatternElements.delimiter',
+			'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+			_delimiter
+		);
 	return { _item, _delimiter } as unknown as Pick<T.DictPatternElements, '_item' | '_delimiter'>;
 }
 
@@ -1388,6 +1498,13 @@ export function buildSubscripts$data(
 ): Pick<T.Subscripts, '_elements' | '_delimiter'> {
 	const _elements = rejectBareText(elements, 'Subscripts.elements', 'a built Expression / Slice / ListSplat');
 	const _delimiter = options.delimiter;
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting('Subscripts.delimiter', 'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken', _delimiter);
 	return { _elements, _delimiter } as unknown as Pick<T.Subscripts, '_elements' | '_delimiter'>;
 }
 
@@ -1397,6 +1514,17 @@ export function buildDictionaryElements$data(
 ): Pick<T.DictionaryElements, '_item' | '_delimiter'> {
 	const _item = rejectBareText(elements, 'DictionaryElements.items', 'a built Pair / DictionarySplat');
 	const _delimiter = options.delimiter;
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting(
+			'DictionaryElements.delimiter',
+			'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+			_delimiter
+		);
 	return { _item, _delimiter } as unknown as Pick<T.DictionaryElements, '_item' | '_delimiter'>;
 }
 
@@ -1416,6 +1544,17 @@ export function buildTypeParamsItems$data(
 ): Pick<T.TypeParamsItems, '_item' | '_delimiter'> {
 	const _item = rejectBareText(elements, 'TypeParamsItems.items', 'a built TypeParam');
 	const _delimiter = options.delimiter;
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting(
+			'TypeParamsItems.delimiter',
+			'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+			_delimiter
+		);
 	return { _item, _delimiter } as unknown as Pick<T.TypeParamsItems, '_item' | '_delimiter'>;
 }
 
@@ -1425,6 +1564,17 @@ export function buildTuplePatternElements$data(
 ): Pick<T.TuplePatternElements, '_item' | '_delimiter'> {
 	const _item = rejectBareText(elements, 'TuplePatternElements.items', 'a built Pattern');
 	const _delimiter = options.delimiter;
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting(
+			'TuplePatternElements.delimiter',
+			'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+			_delimiter
+		);
 	if (elements.length === 1 && _delimiter === Delimiter.None) refuseLoneDelimiter('tuple_pattern_elements', 'trailing');
 	return { _item, _delimiter } as unknown as Pick<T.TuplePatternElements, '_item' | '_delimiter'>;
 }
@@ -1439,6 +1589,17 @@ export function buildTupleElements$data(
 		'a built Expression / Yield / ListSplat / ParenthesizedListSplat'
 	);
 	const _delimiter = options.delimiter;
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting(
+			'TupleElements.delimiter',
+			'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+			_delimiter
+		);
 	if (elements.length === 1 && _delimiter === Delimiter.None) refuseLoneDelimiter('tuple_elements', 'trailing');
 	return { _item, _delimiter } as unknown as Pick<T.TupleElements, '_item' | '_delimiter'>;
 }
@@ -1449,6 +1610,17 @@ export function buildCaseTuplePatternElements$data(
 ): Pick<T.CaseTuplePatternElements, '_item' | '_delimiter'> {
 	const _item = rejectBareText(elements, 'CaseTuplePatternElements.items', 'a built CasePattern / SpreadPattern');
 	const _delimiter = options.delimiter;
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting(
+			'CaseTuplePatternElements.delimiter',
+			'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+			_delimiter
+		);
 	if (elements.length === 1 && _delimiter === Delimiter.None)
 		refuseLoneDelimiter('case_tuple_pattern_elements', 'trailing');
 	return { _item, _delimiter } as unknown as Pick<T.CaseTuplePatternElements, '_item' | '_delimiter'>;
@@ -1460,6 +1632,17 @@ export function buildPrintArguments$data(
 ): Pick<T.PrintArguments, '_item' | '_delimiter'> {
 	const _item = rejectBareText(elements, 'PrintArguments.items', 'a built Expression');
 	const _delimiter = options.delimiter;
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting(
+			'PrintArguments.delimiter',
+			'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+			_delimiter
+		);
 	return { _item, _delimiter } as unknown as Pick<T.PrintArguments, '_item' | '_delimiter'>;
 }
 
@@ -1469,6 +1652,17 @@ export function buildPrintChevronArguments$data(
 ): Pick<T.PrintChevronArguments, '_item' | '_delimiter'> {
 	const _item = rejectBareText(elements, 'PrintChevronArguments.items', 'a built Expression');
 	const _delimiter = options.delimiter;
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting(
+			'PrintChevronArguments.delimiter',
+			'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+			_delimiter
+		);
 	return { _item, _delimiter } as unknown as Pick<T.PrintChevronArguments, '_item' | '_delimiter'>;
 }
 
@@ -1502,6 +1696,17 @@ export function buildClassPatternArguments$data(
 ): Pick<T.ClassPatternArguments, '_item' | '_delimiter'> {
 	const _item = rejectBareText(elements, 'ClassPatternArguments.items', 'a built CasePattern');
 	const _delimiter = options.delimiter;
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting(
+			'ClassPatternArguments.delimiter',
+			'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+			_delimiter
+		);
 	return { _item, _delimiter } as unknown as Pick<T.ClassPatternArguments, '_item' | '_delimiter'>;
 }
 
@@ -2062,6 +2267,17 @@ export function buildExpressionStatementTuple$data(
 ): Pick<T.ExpressionStatementTuple, '_elements' | '_delimiter'> {
 	const _elements = rejectBareText(elements, 'ExpressionStatementTuple.elements', 'a built Expression / ListSplat');
 	const _delimiter = options.delimiter;
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting(
+			'ExpressionStatementTuple.delimiter',
+			'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+			_delimiter
+		);
 	return { _elements, _delimiter } as unknown as Pick<T.ExpressionStatementTuple, '_elements' | '_delimiter'>;
 }
 
@@ -2071,6 +2287,17 @@ export function buildWithClauseBare$data(
 ): Pick<T.WithClauseBare, '_item' | '_delimiter'> {
 	const _item = rejectBareText(elements, 'WithClauseBare.items', 'a built WithItem');
 	const _delimiter = options.delimiter;
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting(
+			'WithClauseBare.delimiter',
+			'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+			_delimiter
+		);
 	return { _item, _delimiter } as unknown as Pick<T.WithClauseBare, '_item' | '_delimiter'>;
 }
 
@@ -2188,6 +2415,13 @@ export function buildNames$data(
 ): Pick<T.Names, '_name' | '_delimiter'> {
 	const _name = rejectBareText(elements, 'Names.names', 'a built DottedName / NamespaceImportDeclaration');
 	const _delimiter = options.delimiter;
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting('Names.delimiter', 'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken', _delimiter);
 	return { _name, _delimiter } as unknown as Pick<T.Names, '_name' | '_delimiter'>;
 }
 
@@ -2365,6 +2599,17 @@ export function buildBareTuplePattern$data(
 		'a built Pattern / CasePattern / SpreadPattern'
 	);
 	const _delimiter = options.delimiter;
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting(
+			'BareTuplePattern.delimiter',
+			'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+			_delimiter
+		);
 	if (elements.length === 1 && _delimiter === Delimiter.None) refuseLoneDelimiter('bare_tuple_pattern', 'trailing');
 	return { _elements, _delimiter } as unknown as Pick<T.BareTuplePattern, '_elements' | '_delimiter'>;
 }

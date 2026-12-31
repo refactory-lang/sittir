@@ -603,7 +603,7 @@ describe('record construction', () => {
 			return node.$trivia;
 		};
 		const write = (node: object, given: { readonly leading?: readonly unknown[]; readonly trailing?: readonly unknown[] }): void => {
-			(node as { $update(edit: (draft: any) => void): void }).$update((draft) => void draft.$trivia.with(given));
+			(node as { $update(edit: (draft: any) => void): void }).$update((draft) => void Object.assign(draft.$trivia, given));
 		};
 		const call = (engine: typeof objects, name: string) => {
 			const b = engine.build;

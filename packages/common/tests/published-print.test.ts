@@ -40,7 +40,7 @@ describe('a tree whose print was published', () => {
 		const block = (): any => root.statements()[0].body();
 		block().$update((draft: any) => void (draft.statements[0] = build.expressionStatement.terminated(build.identifier('w'))));
 		expect(String(root)).toBe('fn f() {\n    w;\n    y;\n}\n');
-		block().statements()[0].$update((draft: any) => void draft.$trivia.with({ leading: [build.lineComment(' note')] }));
+		block().statements()[0].$update((draft: any) => void (draft.$trivia.leading = [build.lineComment(' note')]));
 		expect(String(root)).toBe('fn f() {\n    // note\n    w;\n    y;\n}\n');
 	});
 
@@ -53,7 +53,7 @@ describe('a tree whose print was published', () => {
 		expect(String(root)).toBe('fn f() {}\nfn g() {}\n');
 		fn()
 			.body()
-			.$update((draft: any) => void draft.$trivia.with({ inner: [build.blockComment(build.blockCommentRegular(' n '))] }));
+			.$update((draft: any) => void (draft.$trivia.inner = [build.blockComment(build.blockCommentRegular(' n '))]));
 		expect(String(root)).toBe('fn f() {\n    /* n */\n}\nfn g() {}\n');
 		expect([root, fn()].map(standsAsRead)).toEqual([true, true]);
 	});
@@ -64,7 +64,7 @@ describe('a tree whose print was published', () => {
 	])('with a %s comment on a built node', (side, spelled) => {
 		const commented = ({ build }: any): any => {
 			const made = build.callExpression({ function: build.identifier('g'), arguments: [] });
-			made.$update((draft: any) => void draft.$trivia.with({ [side]: [build.blockComment(build.blockCommentRegular(' c '))] }));
+			made.$update((draft: any) => void (draft.$trivia[side] = [build.blockComment(build.blockCommentRegular(' c '))]));
 			return made;
 		};
 
@@ -106,7 +106,7 @@ describe('a tree whose print was published', () => {
 	it('that is a file prints a comment of its own once', async () => {
 		using engine = await opened('rust');
 		const root = engine.parse('\nfn f() {}\n');
-		root.$update((draft: any) => void draft.$trivia.with({ leading: [engine.build.lineComment(' head')] }));
+		root.$update((draft: any) => void (draft.$trivia.leading = [engine.build.lineComment(' head')]));
 		const printed = String(root);
 		expect(printed.match(/head/g)).toEqual(['head']);
 		expect(String(root)).toBe(printed);
@@ -123,7 +123,7 @@ describe('a tree whose print was published', () => {
 		const printed = String(root);
 		expect(standsAsRead(root)).toBe(true);
 		const [published, fresh] = [root, engine.parse(printed)];
-		for (const file of [published, fresh]) file.$update((draft: any) => void draft.$trivia.with({ trailing: [engine.build.lineComment(' end')] }));
+		for (const file of [published, fresh]) file.$update((draft: any) => void (draft.$trivia.trailing = [engine.build.lineComment(' end')]));
 		expect(String(published)).toBe(String(fresh));
 	});
 
@@ -131,7 +131,7 @@ describe('a tree whose print was published', () => {
 		using engine = await opened('rust');
 		const { build, kinds } = engine;
 		const root = engine.parse('fn k(a: T) {}\n');
-		root.statements()[0].parameters()[0].$update((draft: any) => void draft.$trivia.with({ leading: [build.blockComment(build.blockCommentRegular(' c '))] }));
+		root.statements()[0].parameters()[0].$update((draft: any) => void (draft.$trivia.leading = [build.blockComment(build.blockCommentRegular(' c '))]));
 		const print = (node: object): string => String(engine.render(node, { blockComment: { after: kinds.Newline } }));
 		expect(print(root)).toBe('fn k(/* c */\na: T) {}\n');
 		const printed = String(root);
@@ -278,7 +278,7 @@ describe('a tree whose print was published', () => {
 		expect(printed).toContain('( x try:');
 		expect(String(copy)).toBe(printed);
 		const other = side === 'leading' ? 'trailing' : 'leading';
-		copy.$update((draft: any) => void draft.$trivia.with({ [other]: ['# n'] }));
+		copy.$update((draft: any) => void (draft.$trivia[other] = ['# n']));
 		expect(String(copy)).toContain('( x try:');
 		expect(String(copy)).toContain('# n');
 	});

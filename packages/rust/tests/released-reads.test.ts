@@ -82,7 +82,7 @@ describe('a view after its file is released, arena storage, a copy of one of the
 		root[Symbol.dispose]();
 		await nextTurn();
 		expect(() => name.$trivia.leading()).toThrow(RELEASED);
-		expect(() => name.$update((draft: Node) => void draft.$trivia.with({ trailing: ['// c'] }))).toThrow(RELEASED);
+		expect(() => name.$update((draft: Node) => void (draft.$trivia.trailing = ['// c']))).toThrow(RELEASED);
 		expect(() => String(name.$render())).toThrow(RELEASED);
 		expect(() => rs.query(name)).toThrow(RELEASED);
 	});
@@ -136,7 +136,7 @@ describe('a view after its chunk is freed, arena storage', () => {
 		await nextTurn();
 		expect(() => name.$text()).toThrow(RELEASED);
 		expect(() => name.$trivia.leading()).toThrow(RELEASED);
-		expect(() => name.$update((draft: Node) => void draft.$trivia.with({ leading: ['// c'] }))).toThrow(RELEASED);
+		expect(() => name.$update((draft: Node) => void (draft.$trivia.leading = ['// c']))).toThrow(RELEASED);
 	});
 
 	it.each([

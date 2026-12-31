@@ -3,7 +3,7 @@ import type { AnyUntypedNode, ErrorNode, NodeMarker, NodeCoordinate, Pending, Tr
 import { mapTriviaEntries } from './trivia.ts';
 import { arenaOf, coordinateOf, couldHold, inOwnWrappers, isSameItem, nameEdit, nodeText, PLAIN_KINDS, refuseReleasedCoordinate, sideOf, slotOf, slotSeparatorOf, textOf, toDetachedNodeData, toNodeData, treeHandleOf, writtenSides } from './node-data.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
-import { engineArenaOf as handleArena, currentHandle, editorOf, engineOf, handleOf, inEngine, isLive, NO_ENGINE, renderText, type EngineHandle, type ViewNode, admitEngines } from './engine-scope.ts';
+import { engineArenaOf as handleArena, currentHandle, editorOf, engineOf, handleOf, inEngine, isLive, NO_ENGINE, renderText, type EngineHandle, type Part, type ViewNode, admitEngines } from './engine-scope.ts';
 import { Delimiter } from './delimiter.ts';
 import { isCoordinate, readNode, type TreeHandle, type TriviaSideName } from './read.ts';
 import { undoIfFillFails } from './list-fills.ts';
@@ -103,7 +103,7 @@ export function handleWithEdits(this: object | undefined, callback: unknown): ob
 
 export function triviaWith(this: Received<object> | undefined, sides: unknown): object {
 	const node = receiverOf(this, '$trivia.with');
-	return editorOf(node).withDraft(node, (draft: { readonly $trivia: { with(sides: unknown): void } }) => draft.$trivia.with(sides));
+	return editorOf(node).withDraft(node, (draft: Part) => draft.$engine().setSides(draft, sides));
 }
 
 function readerOf(side: TriviaSideName): (this: Received<object> | undefined, ...given: unknown[]) => readonly TriviaEntry[] {
@@ -111,7 +111,7 @@ function readerOf(side: TriviaSideName): (this: Received<object> | undefined, ..
 		const node = receiverOf(this, `$trivia.${side}`);
 		if (given.length > 0) {
 			const copy = 'with' in this! ? `node.$trivia.with({ ${side}: […] }) returns a changed copy, and ` : '';
-			throw new TypeError(`$trivia.${side}() reads the comments of a node and takes none: ${copy}node.$update((draft) => draft.$trivia.with({ ${side}: […] })) changes the node`);
+			throw new TypeError(`$trivia.${side}() reads the comments of a node and takes none: ${copy}node.$update((draft) => { draft.$trivia.${side} = […]; }) changes the node`);
 		}
 		return sideRead(node, handleOf(node), side);
 	};
@@ -694,6 +694,15 @@ export function withOptions<N>(node: N, options: object): N {
 	let out: unknown = node;
 	for (const [key, value] of Object.entries(options)) if (value !== undefined) out = optionSetter(out, key)(value);
 	return out as N;
+}
+
+export function refuseSeparator(where: string, takes: string, value: unknown): never {
+	const name = typeof value === 'number' ? currentHandle()?.current.trivia.kindName(value) : undefined;
+	refuseSetting(where, takes, name === undefined ? value : `${value} (${name})`);
+}
+
+export function refuseSetting(where: string, takes: string, value: unknown): never {
+	throw new Error(`${where}: takes one of ${takes}, not ${describeValue(value)}`);
 }
 
 /** Refuses a list delimiter of `None` on one item, which always spells its separator. */

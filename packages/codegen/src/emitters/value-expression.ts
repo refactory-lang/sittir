@@ -30,6 +30,8 @@ export const kindTestValue = (kinds: readonly ValueExpression[]): ValueExpressio
 
 export const sequenceValue = (expressions: readonly ValueExpression[]): ValueExpression => ({ kind: 'sequenceValue', expressions });
 
+export const assignmentValue = (target: ValueExpression, value: ValueExpression): ValueExpression => ({ kind: 'assignmentValue', target, value });
+
 export const memberValuesOf = (member: ObjectValueMember): readonly ValueExpression[] => ('spread' in member ? [member.spread] : 'computed' in member ? [member.computed, member.value] : [member.value]);
 
 export const subscriptValue = (object: ValueExpression, index: ValueExpression): ValueExpression => ({ kind: 'subscriptValue', object, index });
@@ -83,6 +85,8 @@ export function verbatimValueTexts(value: ValueExpression): string[] {
 			return value.expressions.flatMap(verbatimValueTexts);
 		case 'arrowValue':
 			return verbatimValueTexts(value.body);
+		case 'assignmentValue':
+			return [...verbatimValueTexts(value.target), ...verbatimValueTexts(value.value)];
 		case 'subscriptValue':
 			return [...verbatimValueTexts(value.object), ...verbatimValueTexts(value.index)];
 		case 'objectValue':
@@ -117,6 +121,8 @@ export function referencedValueNames(value: ValueExpression): string[] {
 			return value.kinds.flatMap(referencedValueNames);
 		case 'sequenceValue':
 			return value.expressions.flatMap(referencedValueNames);
+		case 'assignmentValue':
+			return [...referencedValueNames(value.target), ...referencedValueNames(value.value)];
 		case 'subscriptValue':
 			return [...referencedValueNames(value.object), ...referencedValueNames(value.index)];
 		case 'arrowValue':
@@ -142,7 +148,7 @@ export function needsReceiverParentheses(receiver: ValueExpression): boolean {
 }
 
 export function needsAssertedParentheses(asserted: ValueExpression): boolean {
-	return asserted.kind === 'nullishValue' || asserted.kind === 'arrowValue' || asserted.kind === 'kindTestValue';
+	return asserted.kind === 'nullishValue' || asserted.kind === 'arrowValue' || asserted.kind === 'assignmentValue' || asserted.kind === 'kindTestValue';
 }
 
 const grouped = (value: ValueExpression, needs: (value: ValueExpression) => boolean): string => (needs(value) ? `(${printValueExpression(value)})` : printValueExpression(value));
@@ -171,6 +177,8 @@ export function printValueExpression(value: ValueExpression): string {
 			return `[${value.elements.map(printValueExpression).join(', ')}]`;
 		case 'sequenceValue':
 			return `(${value.expressions.map(printValueExpression).join(', ')})`;
+		case 'assignmentValue':
+			return `${printValueExpression(value.target)} = ${printValueExpression(value.value)}`;
 		case 'subscriptValue':
 			return `${printObject(value.object)}[${printValueExpression(value.index)}]`;
 		case 'nullValue':
