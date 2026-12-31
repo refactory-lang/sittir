@@ -1,3 +1,4 @@
+import { Delimiter } from '@sittir/model/delimiter';
 import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
 import { isListKind, itemsSlotOf, listViewTarget } from '../compiler/model/bare-text.ts';
 import type { StructureRow } from '@sittir/types';
@@ -22,7 +23,7 @@ import { interiorOf, numericLeafShape, numericSlotShape } from '../compiler/mode
 import type { GeneratedIdTables, GeneratedKindEntry } from '../dsl/symbol-table.ts';
 import type { PropertySignature, TypeExpression } from './inputs/type-expression.ts';
 import { genericType, literalType, objectType, predefinedType, printTypeExpression, propertyName, qualifiedIdentifier, stringPropertyName, unionType, verbatimType } from './type-expression.ts';
-import { kindEnumEntryOf, kindIdRef, kindIdType, kindDiscriminantExpr, kindDiscriminantType as kindDiscriminantTypeExpression, findKindEntryForLiteral } from './kind-discriminant.ts';
+import { kindDiscriminantEntry, kindEnumEntryOf, kindIdRef, kindIdType, kindDiscriminantExpr, kindDiscriminantType as kindDiscriminantTypeExpression, findKindEntryForLiteral } from './kind-discriminant.ts';
 import { stringValue, valueOfKindType } from './value-expression.ts';
 import type { ValueExpression } from './inputs/value-expression.ts';
 import { collectKindEntries, findKindEntry, hasCatalogEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
@@ -1265,6 +1266,11 @@ function delimiterType(list: {
 	);
 }
 
+function delimiterValuesFor(list: Parameters<typeof delimiterType>[0]): readonly number[] {
+	const members = delimiterMembersFor(list);
+	return Object.entries(Delimiter).flatMap(([name, value]) => (members.includes(`Delimiter.${name}`) ? [value] : []));
+}
+
 const delimiterUnionFor = (list: Parameters<typeof delimiterType>[0]): string => printTypeExpression(delimiterType(list));
 
 interface FactoryParam {
@@ -2334,14 +2340,18 @@ function finalRowsOf(slot: AssembledNonterminal, storageKey: string, label: stri
 export function listStructureRow(node: AssembledList | AssembledAlias<AssembledList>, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): StructureRow | undefined {
 	const nodeStorage = storageNodeOf(node);
 	const elements = canonicalSeparatedListField(nodeStorage);
+	const options = listOptionParts(nodeStorage, nodeMap, kindEntries);
+	const checks = slotStorageChecks([[elements, listContentStorageKey(nodeStorage)]], node.typeName, nodeMap);
 	return structureRow(node.kind, {
 		nonEmpty: nodeStorage.nonEmpty ? [[listContentStorageKey(nodeStorage), `${node.kind}.elements`]] : [],
 		final: finalRowsOf(elements, listContentStorageKey(nodeStorage), `${node.kind}.elements`, nodeMap),
-		...slotStorageChecks([[elements, listContentStorageKey(nodeStorage)]], node.typeName, nodeMap),
+		...checks,
+		kindIds: [...checks.kindIds, ...(options.hasSeparatorKindOption ? [['_separator', `${node.typeName}.separator`, options.candidateKindNames.map((kind) => kindDiscriminantEntry(kind, kindEntries).id)] as const] : [])],
+		delimiters: options.hasDelimiterOption ? [['_delimiter', `${node.typeName}.delimiter`, delimiterValuesFor(nodeStorage)]] : [],
 		folds: foldPlacementsOf(elements, listContentStorageKey(nodeStorage), `${node.kind}.elements`, nodeMap, kindEntries),
 		narrowings: foldNarrowingRows(node, nodeMap, kindEntries),
 		lists: [[elements.propertyName, hasOptionalElements(elements), 0]],
-		options: listOptionKeys(listOptionParts(nodeStorage, nodeMap, kindEntries))
+		options: listOptionKeys(options)
 	});
 }
 

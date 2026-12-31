@@ -12778,7 +12778,7 @@ function _buildExportSpecifiers$patch(
 	const { _item, _delimiter } = D.buildExportSpecifiers$data(elements, options, buildExportSpecifier);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'export_specifiers', { items: _item });
-	handle?.verifyStored?.(TSKindId.ExportSpecifiers as const, { _item });
+	handle?.verifyStored?.(TSKindId.ExportSpecifiers as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.ExportSpecifiers as const,
@@ -12909,7 +12909,7 @@ function _buildImportSpecifiers$patch(
 	const { _item, _delimiter } = D.buildImportSpecifiers$data(elements, options, buildImportSpecifier);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'import_specifiers', { items: _item });
-	handle?.verifyStored?.(TSKindId.ImportSpecifiers as const, { _item });
+	handle?.verifyStored?.(TSKindId.ImportSpecifiers as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.ImportSpecifiers as const,
@@ -13034,7 +13034,7 @@ function _buildFormalParametersElements$patch(
 	const { _item, _delimiter } = D.buildFormalParametersElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'formal_parameters_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.FormalParametersElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.FormalParametersElements as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.FormalParametersElements as const,
@@ -13188,7 +13188,7 @@ function _buildEnumBodyElements$patch(
 	const { _item, _delimiter } = D.buildEnumBodyElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'enum_body_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.EnumBodyElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.EnumBodyElements as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.EnumBodyElements as const,
@@ -13296,7 +13296,7 @@ function _buildTypes$patch(
 	const { _item, _delimiter } = D.buildTypes$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'types', { items: _item });
-	handle?.verifyStored?.(TSKindId.Types as const, { _item });
+	handle?.verifyStored?.(TSKindId.Types as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.Types as const,
@@ -13384,7 +13384,7 @@ function _buildTypeParametersElements$patch(
 	const { _item, _delimiter } = D.buildTypeParametersElements$data(elements, options, buildTypeParameter);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_parameters_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.TypeParametersElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.TypeParametersElements as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.TypeParametersElements as const,
@@ -13509,7 +13509,7 @@ function _buildTupleTypeMembers$patch(
 	const { _item, _delimiter } = D.buildTupleTypeMembers$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_type_members', { items: _item });
-	handle?.verifyStored?.(TSKindId.TupleTypeMembers as const, { _item });
+	handle?.verifyStored?.(TSKindId.TupleTypeMembers as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.TupleTypeMembers as const,
@@ -13953,7 +13953,7 @@ function _buildImportAttributeElements$patch(
 	const { _item, _delimiter } = D.buildImportAttributeElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'import_attribute_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.ImportAttributeElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.ImportAttributeElements as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.ImportAttributeElements as const,
@@ -14193,7 +14193,7 @@ function _buildReexportSpecifiers$patch(
 	const { _item, _delimiter } = D.buildReexportSpecifiers$data(elements, options, buildReexportSpecifier);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'reexport_specifiers', { items: _item });
-	handle?.verifyStored?.(TSKindId.ReexportSpecifiers as const, { _item });
+	handle?.verifyStored?.(TSKindId.ReexportSpecifiers as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.ReexportSpecifiers as const,
@@ -15521,7 +15521,7 @@ function _buildObjectTypeContent$patch(
 	const { _item, _separator, _delimiter } = D.buildObjectTypeContent$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'object_type_content', { items: _item });
-	handle?.verifyStored?.(TSKindId.ObjectTypeContent as const, { _item });
+	handle?.verifyStored?.(TSKindId.ObjectTypeContent as const, { _item, _separator, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.ObjectTypeContent as const,
@@ -22792,7 +22792,7 @@ function _buildObjectProperties$patch(
 	const { _item, _delimiter } = D.buildObjectProperties$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'object_properties', { items: _item });
-	handle?.verifyStored?.(TSKindId.ObjectProperties as const, { _item });
+	handle?.verifyStored?.(TSKindId.ObjectProperties as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.ObjectProperties as const,
@@ -22906,7 +22906,7 @@ function _buildObjectPatternProperties$patch(
 	const { _item, _delimiter } = D.buildObjectPatternProperties$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'object_pattern_properties', { items: _item });
-	handle?.verifyStored?.(TSKindId.ObjectPatternProperties as const, { _item });
+	handle?.verifyStored?.(TSKindId.ObjectPatternProperties as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.ObjectPatternProperties as const,
@@ -24664,7 +24664,7 @@ function _buildOrTypeExpression$patch(
 	const { _types, _delimiter } = D.buildOrTypeExpression$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'or_type_expression', { types: _types });
-	handle?.verifyStored?.(TSKindId.OrTypeExpression as const, { _types });
+	handle?.verifyStored?.(TSKindId.OrTypeExpression as const, { _types, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.OrTypeExpression as const,
@@ -24729,7 +24729,7 @@ function _buildAndTypeExpression$patch(
 	const { _types, _delimiter } = D.buildAndTypeExpression$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'and_type_expression', { types: _types });
-	handle?.verifyStored?.(TSKindId.AndTypeExpression as const, { _types });
+	handle?.verifyStored?.(TSKindId.AndTypeExpression as const, { _types, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.AndTypeExpression as const,

@@ -3839,7 +3839,7 @@ function _buildResources(
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'resources', { items: _item });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.Resources as const, { _item });
+	handle?.verifyStored?.(TSKindId.Resources as const, { _item, _delimiter });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Resources as const);
 		storeList(arena, record, 2, _item);
@@ -3898,7 +3898,7 @@ function _buildElementValues(
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'element_values', { items: _item });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ElementValues as const, { _item });
+	handle?.verifyStored?.(TSKindId.ElementValues as const, { _item, _delimiter });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ElementValues as const);
 		storeList(arena, record, 2, _item);
@@ -3945,7 +3945,7 @@ function _buildEnumConstants(
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'enum_constants', { items: _item });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.EnumConstants as const, { _item });
+	handle?.verifyStored?.(TSKindId.EnumConstants as const, { _item, _delimiter });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.EnumConstants as const);
 		storeList(arena, record, 2, _item);
@@ -3992,7 +3992,7 @@ function _buildVariableInitializers(
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'variable_initializers', { items: _item });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.VariableInitializers as const, { _item });
+	handle?.verifyStored?.(TSKindId.VariableInitializers as const, { _item, _delimiter });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.VariableInitializers as const);
 		storeList(arena, record, 2, _item);

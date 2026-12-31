@@ -574,7 +574,7 @@ function _buildImportList$patch(
 	const { _name, _delimiter } = D.buildImportList$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'import_list', { names: _name });
-	handle?.verifyStored?.(TSKindId.ImportList as const, { _name });
+	handle?.verifyStored?.(TSKindId.ImportList as const, { _name, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.ImportList as const,
@@ -3809,7 +3809,7 @@ function _buildExpressionList$patch(
 	const { _elements, _delimiter } = D.buildExpressionList$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'expression_list', { elements: _elements });
-	handle?.verifyStored?.(TSKindId.ExpressionList as const, { _elements });
+	handle?.verifyStored?.(TSKindId.ExpressionList as const, { _elements, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.ExpressionList as const,
@@ -4667,7 +4667,7 @@ function _buildParametersElements$patch(
 	const { _item, _delimiter } = D.buildParametersElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'parameters_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.ParametersElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.ParametersElements as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.ParametersElements as const,
@@ -4775,7 +4775,7 @@ function _buildPatterns$patch(
 	const { _item, _delimiter } = D.buildPatterns$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'patterns', { items: _item });
-	handle?.verifyStored?.(TSKindId.Patterns as const, { _item });
+	handle?.verifyStored?.(TSKindId.Patterns as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.Patterns as const,
@@ -7525,7 +7525,7 @@ function _buildCollectionElements$patch(
 	const { _item, _delimiter } = D.buildCollectionElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'collection_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.CollectionElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.CollectionElements as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.CollectionElements as const,
@@ -8198,7 +8198,7 @@ function _buildSimpleStatementsElements$patch(
 	const { _item, _delimiter } = D.buildSimpleStatementsElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'simple_statements_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.SimpleStatementsElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.SimpleStatementsElements as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.SimpleStatementsElements as const,
@@ -8310,7 +8310,7 @@ function _buildWithClauseWithItems$patch(
 	const { _item, _delimiter } = D.buildWithClauseWithItems$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'with_clause_with_items', { items: _item });
-	handle?.verifyStored?.(TSKindId.WithClauseWithItems as const, { _item });
+	handle?.verifyStored?.(TSKindId.WithClauseWithItems as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.WithClauseWithItems as const,
@@ -8433,7 +8433,7 @@ function _buildTypes$patch(
 	const { _item, _delimiter } = D.buildTypes$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'types', { items: _item });
-	handle?.verifyStored?.(TSKindId.Types as const, { _item });
+	handle?.verifyStored?.(TSKindId.Types as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.Types as const,
@@ -8545,7 +8545,7 @@ function _buildArgumentListElements$patch(
 	const { _item, _delimiter } = D.buildArgumentListElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'argument_list_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.ArgumentListElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.ArgumentListElements as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.ArgumentListElements as const,
@@ -8674,7 +8674,7 @@ function _buildListPatternCasePatterns$patch(
 	const { _item, _delimiter } = D.buildListPatternCasePatterns$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'list_pattern_case_patterns', { items: _item });
-	handle?.verifyStored?.(TSKindId.ListPatternCasePatterns as const, { _item });
+	handle?.verifyStored?.(TSKindId.ListPatternCasePatterns as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.ListPatternCasePatterns as const,
@@ -8788,7 +8788,7 @@ function _buildDictPatternElements$patch(
 	const { _item, _delimiter } = D.buildDictPatternElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'dict_pattern_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.DictPatternElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.DictPatternElements as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.DictPatternElements as const,
@@ -8914,7 +8914,7 @@ function _buildSubscripts$patch(
 	const { _elements, _delimiter } = D.buildSubscripts$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'subscripts', { elements: _elements });
-	handle?.verifyStored?.(TSKindId.Subscripts as const, { _elements });
+	handle?.verifyStored?.(TSKindId.Subscripts as const, { _elements, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.Subscripts as const,
@@ -9026,7 +9026,7 @@ function _buildDictionaryElements$patch(
 	const { _item, _delimiter } = D.buildDictionaryElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'dictionary_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.DictionaryElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.DictionaryElements as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.DictionaryElements as const,
@@ -9217,7 +9217,7 @@ function _buildTypeParamsItems$patch(
 	const { _item, _delimiter } = D.buildTypeParamsItems$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_params_items', { items: _item });
-	handle?.verifyStored?.(TSKindId.TypeParamsItems as const, { _item });
+	handle?.verifyStored?.(TSKindId.TypeParamsItems as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.TypeParamsItems as const,
@@ -9325,7 +9325,7 @@ function _buildTuplePatternElements$patch(
 	const { _item, _delimiter } = D.buildTuplePatternElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_pattern_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.TuplePatternElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.TuplePatternElements as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.TuplePatternElements as const,
@@ -9398,7 +9398,7 @@ function _buildTupleElements$patch(
 	const { _item, _delimiter } = D.buildTupleElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.TupleElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.TupleElements as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.TupleElements as const,
@@ -9475,7 +9475,7 @@ function _buildCaseTuplePatternElements$patch(
 	const { _item, _delimiter } = D.buildCaseTuplePatternElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'case_tuple_pattern_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.CaseTuplePatternElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.CaseTuplePatternElements as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.CaseTuplePatternElements as const,
@@ -9548,7 +9548,7 @@ function _buildPrintArguments$patch(
 	const { _item, _delimiter } = D.buildPrintArguments$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'print_arguments', { items: _item });
-	handle?.verifyStored?.(TSKindId.PrintArguments as const, { _item });
+	handle?.verifyStored?.(TSKindId.PrintArguments as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.PrintArguments as const,
@@ -9656,7 +9656,7 @@ function _buildPrintChevronArguments$patch(
 	const { _item, _delimiter } = D.buildPrintChevronArguments$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'print_chevron_arguments', { items: _item });
-	handle?.verifyStored?.(TSKindId.PrintChevronArguments as const, { _item });
+	handle?.verifyStored?.(TSKindId.PrintChevronArguments as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.PrintChevronArguments as const,
@@ -9955,7 +9955,7 @@ function _buildClassPatternArguments$patch(
 	const { _item, _delimiter } = D.buildClassPatternArguments$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'class_pattern_arguments', { items: _item });
-	handle?.verifyStored?.(TSKindId.ClassPatternArguments as const, { _item });
+	handle?.verifyStored?.(TSKindId.ClassPatternArguments as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.ClassPatternArguments as const,
@@ -12134,7 +12134,7 @@ function _buildExpressionStatementTuple$patch(
 	const { _elements, _delimiter } = D.buildExpressionStatementTuple$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'expression_statement_tuple', { elements: _elements });
-	handle?.verifyStored?.(TSKindId.ExpressionStatementTuple as const, { _elements });
+	handle?.verifyStored?.(TSKindId.ExpressionStatementTuple as const, { _elements, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.ExpressionStatementTuple as const,
@@ -12246,7 +12246,7 @@ function _buildWithClauseBare$patch(
 	const { _item, _delimiter } = D.buildWithClauseBare$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'with_clause_bare', { items: _item });
-	handle?.verifyStored?.(TSKindId.WithClauseBare as const, { _item });
+	handle?.verifyStored?.(TSKindId.WithClauseBare as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.WithClauseBare as const,
@@ -13091,7 +13091,7 @@ function _buildNames$patch(
 	const { _name, _delimiter } = D.buildNames$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'names', { names: _name });
-	handle?.verifyStored?.(TSKindId.Names as const, { _name });
+	handle?.verifyStored?.(TSKindId.Names as const, { _name, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.Names as const,
@@ -14162,7 +14162,7 @@ function _buildBareTuplePattern$patch(
 	const { _elements, _delimiter } = D.buildBareTuplePattern$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'bare_tuple_pattern', { elements: _elements });
-	handle?.verifyStored?.(TSKindId.BareTuplePattern as const, { _elements });
+	handle?.verifyStored?.(TSKindId.BareTuplePattern as const, { _elements, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.BareTuplePattern as const,

@@ -5344,6 +5344,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'macro_rules',
 		nonEmpty: [['_item', 'macro_rules.elements']],
 		nodeOnly: [['_item', 'MacroRules.items', 'a built MacroRule', [184]]],
+		delimiters: [['_delimiter', 'MacroRules.delimiter', [0, 2, 4]]],
 		lists: [['items', false, 0]],
 		options: ['delimiter']
 	},
@@ -5351,6 +5352,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'enum_variant_list_elements',
 		nonEmpty: [['_item', 'enum_variant_list_elements.elements']],
 		nodeOnly: [['_item', 'EnumVariantListElements.items', 'a built AttributedEnumVariant', [203, 432]]],
+		delimiters: [['_delimiter', 'EnumVariantListElements.delimiter', [0, 2, 4]]],
 		lists: [['items', false, 0]],
 		options: ['delimiter']
 	},
@@ -5358,6 +5360,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'field_declaration_list_elements',
 		nonEmpty: [['_item', 'field_declaration_list_elements.elements']],
 		nodeOnly: [['_item', 'FieldDeclarationListElements.items', 'a built AttributedFieldDeclaration', [205, 431]]],
+		delimiters: [['_delimiter', 'FieldDeclarationListElements.delimiter', [0, 2, 4]]],
 		lists: [['items', false, 0]],
 		options: ['delimiter']
 	},
@@ -5365,6 +5368,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'ordered_field_declaration_list_elements',
 		nonEmpty: [['_item', 'ordered_field_declaration_list_elements.elements']],
 		nodeOnly: [['_item', 'OrderedFieldDeclarationListElements.items', 'a built AttributedOrderedField', [238, 434]]],
+		delimiters: [['_delimiter', 'OrderedFieldDeclarationListElements.delimiter', [0, 2, 4]]],
 		lists: [['items', false, 0]],
 		options: ['delimiter']
 	},
@@ -5372,6 +5376,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'where_predicates',
 		nonEmpty: [['_item', 'where_predicates.elements']],
 		nodeOnly: [['_item', 'WherePredicates.items', 'a built WherePredicate', [214]]],
+		delimiters: [['_delimiter', 'WherePredicates.delimiter', [0, 2, 4]]],
 		lists: [['items', false, 0]],
 		options: ['delimiter']
 	},
@@ -5379,6 +5384,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'type_parameters_elements',
 		nonEmpty: [['_item', 'type_parameters_elements.elements']],
 		nodeOnly: [['_item', 'TypeParametersElements.items', 'a built AttributedTypeParameter', [222, 223, 224, 456]]],
+		delimiters: [['_delimiter', 'TypeParametersElements.delimiter', [0, 2, 4]]],
 		lists: [['items', false, 0]],
 		options: ['delimiter']
 	},
@@ -5386,6 +5392,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'use_clauses',
 		nonEmpty: [['_item', 'use_clauses.elements']],
 		nodeOnly: [['_item', 'UseClauses.items', 'buildIdentifier(\u2026)', [1, 129, 130, 228, 229, 230, 231, 263, 504]]],
+		delimiters: [['_delimiter', 'UseClauses.delimiter', [0, 2, 4]]],
 		folds: [['_item', 'use_clauses.elements', 263, ['scoped_identifier']]],
 		lists: [['items', false, 0]],
 		options: ['delimiter']
@@ -5394,6 +5401,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'parameters_elements',
 		nonEmpty: [['_item', 'parameters_elements.elements']],
 		nodeOnly: [['_item', 'ParametersElements.items', 'a built AttributedParameter', [234, 235, 238, 377]]],
+		delimiters: [['_delimiter', 'ParametersElements.delimiter', [0, 2, 4]]],
 		lists: [['items', false, 0]],
 		options: ['delimiter']
 	},
@@ -5401,6 +5409,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'use_bounds_elements',
 		nonEmpty: [['_item', 'use_bounds_elements.elements']],
 		nodeOnly: [['_item', 'UseBoundsElements.items', 'buildIdentifier(\u2026)', [1, 240]]],
+		delimiters: [['_delimiter', 'UseBoundsElements.delimiter', [0, 2, 4]]],
 		lists: [['items', false, 0]],
 		options: ['delimiter']
 	},
@@ -5408,6 +5417,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'type_arguments_elements',
 		nonEmpty: [['_item', 'type_arguments_elements.elements']],
 		nodeOnly: [['_item', 'TypeArgumentsElements.items', 'a built TypeArgument', [238, 240, 251, 313, 328, 435]]],
+		delimiters: [['_delimiter', 'TypeArgumentsElements.delimiter', [0, 2, 4]]],
 		lists: [['items', false, 0]],
 		options: ['delimiter']
 	},
@@ -5415,6 +5425,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'arguments_elements',
 		nonEmpty: [['_item', 'arguments_elements.elements']],
 		nodeOnly: [['_item', 'ArgumentsElements.items', 'a built Argument', [258, 433]]],
+		delimiters: [['_delimiter', 'ArgumentsElements.delimiter', [0, 2, 4]]],
 		lists: [['items', false, 0]],
 		options: ['delimiter']
 	},
@@ -5429,6 +5440,7 @@ export const structure: StructureTable = Object.freeze({
 				[284, 285, 286]
 			]
 		],
+		delimiters: [['_delimiter', 'FieldInitializerListElements.delimiter', [0, 2, 4]]],
 		lists: [['items', false, 0]],
 		options: ['delimiter']
 	},
@@ -5436,6 +5448,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'patterns',
 		nonEmpty: [['_item', 'patterns.elements']],
 		nodeOnly: [['_item', 'Patterns.items', 'a built Pattern', [314]]],
+		delimiters: [['_delimiter', 'Patterns.delimiter', [0, 2, 4]]],
 		folds: [['_item', 'patterns.elements', 263, ['scoped_identifier']]],
 		lists: [['items', false, 0]],
 		options: ['delimiter']
@@ -5444,6 +5457,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'struct_pattern_elements',
 		nonEmpty: [['_item', 'struct_pattern_elements.elements']],
 		nodeOnly: [['_item', 'StructPatternElements.items', 'a built FieldPattern', [320, 321]]],
+		delimiters: [['_delimiter', 'StructPatternElements.delimiter', [0, 2, 4]]],
 		lists: [['items', false, 0]],
 		options: ['delimiter']
 	},
@@ -5500,6 +5514,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'tuple_type_elements',
 		nonEmpty: [['_item', 'tuple_type_elements.elements']],
 		nodeOnly: [['_item', 'TupleTypeElements.items', 'a built Type', [238]]],
+		delimiters: [['_delimiter', 'TupleTypeElements.delimiter', [0, 2, 4]]],
 		folds: [['_item', 'tuple_type_elements.elements', 263, ['scoped_type_identifier']]],
 		lists: [['items', false, 0]],
 		options: ['delimiter']
@@ -5516,6 +5531,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'closure_parameters_elements',
 		nonEmpty: [['_item', 'closure_parameters_elements.elements']],
 		nodeOnly: [['_item', 'ClosureParametersElements.items', 'a built ClosureParameter / Parameter', [235, 497]]],
+		delimiters: [['_delimiter', 'ClosureParametersElements.delimiter', [0, 2, 4]]],
 		lists: [['items', false, 0]],
 		options: ['delimiter']
 	},
@@ -5555,6 +5571,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'array_expression_list_elements',
 		nonEmpty: [['_item', 'array_expression_list_elements.elements']],
 		nodeOnly: [['_item', 'ArrayExpressionListElements.items', 'a built AttributedElement / Expression', [258, 374]]],
+		delimiters: [['_delimiter', 'ArrayExpressionListElements.delimiter', [0, 2, 4]]],
 		folds: [['_item', 'array_expression_list_elements.elements', 263, ['scoped_identifier']]],
 		lists: [['items', false, 0]],
 		options: ['delimiter']
@@ -5563,6 +5580,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'tuple_expression_elements',
 		nonEmpty: [['_item', 'tuple_expression_elements.elements']],
 		nodeOnly: [['_item', 'TupleExpressionElements.items', 'a built AttributedElement / Expression', [258, 374]]],
+		delimiters: [['_delimiter', 'TupleExpressionElements.delimiter', [0, 2, 4]]],
 		folds: [['_item', 'tuple_expression_elements.elements', 263, ['scoped_identifier']]],
 		lists: [['items', false, 0]],
 		options: ['delimiter']
@@ -6503,6 +6521,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'tuple_pattern_elements',
 		nonEmpty: [['_item', 'tuple_pattern_elements.elements']],
 		nodeOnly: [['_item', 'TuplePatternElements.items', 'a built Pattern', [314]]],
+		delimiters: [['_delimiter', 'TuplePatternElements.delimiter', [0, 2, 4]]],
 		folds: [['_item', 'tuple_pattern_elements.elements', 263, ['scoped_identifier']]],
 		lists: [['items', false, 0]],
 		options: ['delimiter']

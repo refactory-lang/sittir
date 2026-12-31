@@ -4133,6 +4133,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'resources',
 		nonEmpty: [['_item', 'resources.elements']],
 		nodeOnly: [['_item', 'Resources.items', 'a built Resource', [221]]],
+		delimiters: [['_delimiter', 'Resources.delimiter', [0, 2, 4]]],
 		lists: [['items', false, 0]],
 		options: ['delimiter']
 	},
@@ -4147,6 +4148,7 @@ export const structure: StructureTable = Object.freeze({
 				[167, 227, 228, 232]
 			]
 		],
+		delimiters: [['_delimiter', 'ElementValues.delimiter', [0, 2, 4]]],
 		lists: [['items', false, 0]],
 		options: ['delimiter']
 	},
@@ -4154,6 +4156,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'enum_constants',
 		nonEmpty: [['_item', 'enum_constants.elements']],
 		nodeOnly: [['_item', 'EnumConstants.items', 'a built EnumConstant', [1, 249]]],
+		delimiters: [['_delimiter', 'EnumConstants.delimiter', [0, 2, 4]]],
 		lists: [['items', false, 0]],
 		options: ['delimiter']
 	},
@@ -4161,6 +4164,7 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'variable_initializers',
 		nonEmpty: [['_item', 'variable_initializers.elements']],
 		nodeOnly: [['_item', 'VariableInitializers.items', 'a built Expression / ArrayInitializer', [167, 279]]],
+		delimiters: [['_delimiter', 'VariableInitializers.delimiter', [0, 2, 4]]],
 		lists: [['items', false, 0]],
 		options: ['delimiter']
 	},

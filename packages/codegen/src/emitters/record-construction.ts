@@ -104,7 +104,8 @@ export function recordParts(spec: RecordConstruction, nodeMap: NodeMap, views: B
 	const options = spec.listOptions;
 	const listOptions = options === undefined ? undefined : `${options.delimiter ? '_delimiter' : 'undefined'}, ${options.separator ? '_separator' : 'undefined'}`;
 	const owned = ownedListSlot(spec.node, placed, spec.ownerStorage);
-	const verified = `  handle?.verifyStored?.(${spec.kind}, { ${spec.slots.map((slot) => slot.storageKey).join(', ')} });`;
+	const given = [...spec.slots.map((slot) => slot.storageKey), ...(options?.separator ? ['_separator'] : []), ...(options?.delimiter ? ['_delimiter'] : [])];
+	const verified = `  handle?.verifyStored?.(${spec.kind}, { ${given.join(', ')} });`;
 	const checked = spec.check === undefined ? [] : [`  ${spec.check};`];
 	const tail = [
 		'  const arena = engineArenaOf(handle);',

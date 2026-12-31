@@ -1,3 +1,4 @@
+import { Delimiter } from '@sittir/model/delimiter';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { compileGrammar } from '../../compiler/compile.ts';
@@ -107,6 +108,7 @@ describe('the structure table: what a built node of each kind must hold', () => 
 			kind: 'expression_list',
 			nonEmpty: [['_elements', 'expression_list.elements']],
 			nodeOnly: [['_elements', 'ExpressionList.elements', 'a built Expression / ListSplat', [node('list_splat').kindId!, node('expression').kindId!]]],
+			delimiters: [['_delimiter', 'ExpressionList.delimiter', [Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken]]],
 			lists: [['elements', false, 0]],
 			options: ['delimiter']
 		});

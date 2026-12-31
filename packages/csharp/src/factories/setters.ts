@@ -17012,7 +17012,7 @@ function _buildEnumMemberDeclarationListElements$patch(
 	const { _item, _delimiter } = D.buildEnumMemberDeclarationListElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'enum_member_declaration_list_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.EnumMemberDeclarationListElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.EnumMemberDeclarationListElements as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.EnumMemberDeclarationListElements as const,
@@ -17130,7 +17130,7 @@ function _buildArguments$patch(
 	const { _item, _delimiter } = D.buildArguments$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'arguments', { items: _item });
-	handle?.verifyStored?.(TSKindId.Arguments as const, { _item });
+	handle?.verifyStored?.(TSKindId.Arguments as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.Arguments as const,
@@ -17233,7 +17233,7 @@ function _buildListPatternElements$patch(
 	const { _item, _delimiter } = D.buildListPatternElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'list_pattern_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.ListPatternElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.ListPatternElements as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.ListPatternElements as const,
@@ -17345,7 +17345,7 @@ function _buildSubpatterns$patch(
 	const { _item, _delimiter } = D.buildSubpatterns$data(elements, options, buildSubpattern);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'subpatterns', { items: _item });
-	handle?.verifyStored?.(TSKindId.Subpatterns as const, { _item });
+	handle?.verifyStored?.(TSKindId.Subpatterns as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.Subpatterns as const,
@@ -17466,7 +17466,7 @@ function _buildSwitchExpressionArms$patch(
 	const { _item, _delimiter } = D.buildSwitchExpressionArms$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'switch_expression_arms', { items: _item });
-	handle?.verifyStored?.(TSKindId.SwitchExpressionArms as const, { _item });
+	handle?.verifyStored?.(TSKindId.SwitchExpressionArms as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.SwitchExpressionArms as const,
@@ -17578,7 +17578,7 @@ function _buildAnonymousObjectMemberDeclarators$patch(
 	const { _item, _delimiter } = D.buildAnonymousObjectMemberDeclarators$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'anonymous_object_member_declarators', { items: _item });
-	handle?.verifyStored?.(TSKindId.AnonymousObjectMemberDeclarators as const, { _item });
+	handle?.verifyStored?.(TSKindId.AnonymousObjectMemberDeclarators as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.AnonymousObjectMemberDeclarators as const,
@@ -17704,7 +17704,7 @@ function _buildCollectionElements$patch(
 	const { _item, _delimiter } = D.buildCollectionElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'collection_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.CollectionElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.CollectionElements as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.CollectionElements as const,
@@ -17828,7 +17828,7 @@ function _buildExpressions$patch(
 	const { _item, _delimiter } = D.buildExpressions$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'expressions', { items: _item });
-	handle?.verifyStored?.(TSKindId.Expressions as const, { _item });
+	handle?.verifyStored?.(TSKindId.Expressions as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.Expressions as const,
@@ -17936,7 +17936,7 @@ function _buildWithInitializers$patch(
 	const { _item, _delimiter } = D.buildWithInitializers$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'with_initializers', { items: _item });
-	handle?.verifyStored?.(TSKindId.WithInitializers as const, { _item });
+	handle?.verifyStored?.(TSKindId.WithInitializers as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.WithInitializers as const,

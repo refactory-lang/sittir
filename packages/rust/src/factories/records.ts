@@ -4779,7 +4779,7 @@ function _buildMacroRules(
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'macro_rules', { items: _item });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.MacroRules as const, { _item });
+	handle?.verifyStored?.(TSKindId.MacroRules as const, { _item, _delimiter });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MacroRules as const);
 		storeList(arena, record, 2, _item);
@@ -4828,7 +4828,7 @@ function _buildEnumVariantListElements(
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'enum_variant_list_elements', { items: _item });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.EnumVariantListElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.EnumVariantListElements as const, { _item, _delimiter });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.EnumVariantListElements as const);
 		storeList(arena, record, 2, _item);
@@ -4885,7 +4885,7 @@ function _buildFieldDeclarationListElements(
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'field_declaration_list_elements', { items: _item });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.FieldDeclarationListElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.FieldDeclarationListElements as const, { _item, _delimiter });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.FieldDeclarationListElements as const);
 		storeList(arena, record, 2, _item);
@@ -4940,7 +4940,7 @@ function _buildOrderedFieldDeclarationListElements(
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'ordered_field_declaration_list_elements', { items: _item });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.OrderedFieldDeclarationListElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.OrderedFieldDeclarationListElements as const, { _item, _delimiter });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.OrderedFieldDeclarationListElements as const);
 		storeList(arena, record, 2, _item);
@@ -4987,7 +4987,7 @@ function _buildWherePredicates(
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'where_predicates', { items: _item });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.WherePredicates as const, { _item });
+	handle?.verifyStored?.(TSKindId.WherePredicates as const, { _item, _delimiter });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.WherePredicates as const);
 		storeList(arena, record, 2, _item);
@@ -5044,7 +5044,7 @@ function _buildTypeParametersElements(
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_parameters_elements', { items: _item });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TypeParametersElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.TypeParametersElements as const, { _item, _delimiter });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeParametersElements as const);
 		storeList(arena, record, 2, _item);
@@ -5171,7 +5171,7 @@ function _buildUseClauses(
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'use_clauses', { items: _item });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.UseClauses as const, { _item });
+	handle?.verifyStored?.(TSKindId.UseClauses as const, { _item, _delimiter });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.UseClauses as const);
 		storeList(arena, record, 2, _item);
@@ -5234,7 +5234,7 @@ function _buildParametersElements(
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'parameters_elements', { items: _item });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ParametersElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.ParametersElements as const, { _item, _delimiter });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ParametersElements as const);
 		storeList(arena, record, 2, _item);
@@ -5281,7 +5281,7 @@ function _buildUseBoundsElements(
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'use_bounds_elements', { items: _item });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.UseBoundsElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.UseBoundsElements as const, { _item, _delimiter });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.UseBoundsElements as const);
 		storeList(arena, record, 2, _item);
@@ -5334,7 +5334,7 @@ function _buildTypeArgumentsElements(
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_arguments_elements', { items: _item });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TypeArgumentsElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.TypeArgumentsElements as const, { _item, _delimiter });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TypeArgumentsElements as const);
 		storeList(arena, record, 2, _item);
@@ -5381,7 +5381,7 @@ function _buildArgumentsElements(
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'arguments_elements', { items: _item });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ArgumentsElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.ArgumentsElements as const, { _item, _delimiter });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ArgumentsElements as const);
 		storeList(arena, record, 2, _item);
@@ -5434,7 +5434,7 @@ function _buildFieldInitializerListElements(
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'field_initializer_list_elements', { items: _item });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.FieldInitializerListElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.FieldInitializerListElements as const, { _item, _delimiter });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.FieldInitializerListElements as const);
 		storeList(arena, record, 2, _item);
@@ -5481,7 +5481,7 @@ function _buildPatterns(
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'patterns', { items: _item });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.Patterns as const, { _item });
+	handle?.verifyStored?.(TSKindId.Patterns as const, { _item, _delimiter });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.Patterns as const);
 		storeList(arena, record, 2, _item);
@@ -5532,7 +5532,7 @@ function _buildStructPatternElements(
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'struct_pattern_elements', { items: _item });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.StructPatternElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.StructPatternElements as const, { _item, _delimiter });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.StructPatternElements as const);
 		storeList(arena, record, 2, _item);
@@ -5817,7 +5817,7 @@ function _buildTupleTypeElements(
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_type_elements', { items: _item });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TupleTypeElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.TupleTypeElements as const, { _item, _delimiter });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TupleTypeElements as const);
 		storeList(arena, record, 2, _item);
@@ -5887,7 +5887,7 @@ function _buildClosureParametersElements(
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'closure_parameters_elements', { items: _item });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ClosureParametersElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.ClosureParametersElements as const, { _item, _delimiter });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ClosureParametersElements as const);
 		storeList(arena, record, 2, _item);
@@ -5985,7 +5985,7 @@ function _buildArrayExpressionListElements(
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'array_expression_list_elements', { items: _item });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ArrayExpressionListElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.ArrayExpressionListElements as const, { _item, _delimiter });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ArrayExpressionListElements as const);
 		storeList(arena, record, 2, _item);
@@ -6036,7 +6036,7 @@ function _buildTupleExpressionElements(
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_expression_elements', { items: _item });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TupleExpressionElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.TupleExpressionElements as const, { _item, _delimiter });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TupleExpressionElements as const);
 		storeList(arena, record, 2, _item);
@@ -7935,7 +7935,7 @@ function _buildTuplePatternElements(
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_pattern_elements', { items: _item });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.TuplePatternElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.TuplePatternElements as const, { _item, _delimiter });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.TuplePatternElements as const);
 		storeList(arena, record, 2, _item);

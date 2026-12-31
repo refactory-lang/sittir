@@ -11417,7 +11417,7 @@ function _buildMacroRules$patch(
 	const { _item, _delimiter } = D.buildMacroRules$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'macro_rules', { items: _item });
-	handle?.verifyStored?.(TSKindId.MacroRules as const, { _item });
+	handle?.verifyStored?.(TSKindId.MacroRules as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.MacroRules as const,
@@ -11525,7 +11525,7 @@ function _buildEnumVariantListElements$patch(
 	const { _item, _delimiter } = D.buildEnumVariantListElements$data(elements, options, buildAttributedEnumVariant);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'enum_variant_list_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.EnumVariantListElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.EnumVariantListElements as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.EnumVariantListElements as const,
@@ -11659,7 +11659,7 @@ function _buildFieldDeclarationListElements$patch(
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'field_declaration_list_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.FieldDeclarationListElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.FieldDeclarationListElements as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.FieldDeclarationListElements as const,
@@ -11793,7 +11793,7 @@ function _buildOrderedFieldDeclarationListElements$patch(
 	);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'ordered_field_declaration_list_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.OrderedFieldDeclarationListElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.OrderedFieldDeclarationListElements as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.OrderedFieldDeclarationListElements as const,
@@ -11923,7 +11923,7 @@ function _buildWherePredicates$patch(
 	const { _item, _delimiter } = D.buildWherePredicates$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'where_predicates', { items: _item });
-	handle?.verifyStored?.(TSKindId.WherePredicates as const, { _item });
+	handle?.verifyStored?.(TSKindId.WherePredicates as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.WherePredicates as const,
@@ -12031,7 +12031,7 @@ function _buildTypeParametersElements$patch(
 	const { _item, _delimiter } = D.buildTypeParametersElements$data(elements, options, buildAttributedTypeParameter);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_parameters_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.TypeParametersElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.TypeParametersElements as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.TypeParametersElements as const,
@@ -12182,7 +12182,7 @@ function _buildUseClauses$patch(
 	const { _item, _delimiter } = D.buildUseClauses$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'use_clauses', { items: _item });
-	handle?.verifyStored?.(TSKindId.UseClauses as const, { _item });
+	handle?.verifyStored?.(TSKindId.UseClauses as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.UseClauses as const,
@@ -12335,7 +12335,7 @@ function _buildParametersElements$patch(
 	const { _item, _delimiter } = D.buildParametersElements$data(elements, options, buildAttributedParameter);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'parameters_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.ParametersElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.ParametersElements as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.ParametersElements as const,
@@ -12474,7 +12474,7 @@ function _buildUseBoundsElements$patch(
 	const { _item, _delimiter } = D.buildUseBoundsElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'use_bounds_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.UseBoundsElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.UseBoundsElements as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.UseBoundsElements as const,
@@ -12586,7 +12586,7 @@ function _buildTypeArgumentsElements$patch(
 	const { _item, _delimiter } = D.buildTypeArgumentsElements$data(elements, options, buildTypeArgument);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_arguments_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.TypeArgumentsElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.TypeArgumentsElements as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.TypeArgumentsElements as const,
@@ -12718,7 +12718,7 @@ function _buildArgumentsElements$patch(
 	const { _item, _delimiter } = D.buildArgumentsElements$data(elements, options, buildArgument);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'arguments_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.ArgumentsElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.ArgumentsElements as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.ArgumentsElements as const,
@@ -12848,7 +12848,7 @@ function _buildFieldInitializerListElements$patch(
 	const { _item, _delimiter } = D.buildFieldInitializerListElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'field_initializer_list_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.FieldInitializerListElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.FieldInitializerListElements as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.FieldInitializerListElements as const,
@@ -12968,7 +12968,7 @@ function _buildPatterns$patch(
 	const { _item, _delimiter } = D.buildPatterns$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'patterns', { items: _item });
-	handle?.verifyStored?.(TSKindId.Patterns as const, { _item });
+	handle?.verifyStored?.(TSKindId.Patterns as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.Patterns as const,
@@ -13064,7 +13064,7 @@ function _buildStructPatternElements$patch(
 	const { _item, _delimiter } = D.buildStructPatternElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'struct_pattern_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.StructPatternElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.StructPatternElements as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.StructPatternElements as const,
@@ -13419,7 +13419,7 @@ function _buildTupleTypeElements$patch(
 	const { _item, _delimiter } = D.buildTupleTypeElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_type_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.TupleTypeElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.TupleTypeElements as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.TupleTypeElements as const,
@@ -13511,7 +13511,7 @@ function _buildClosureParametersElements$patch(
 	const { _item, _delimiter } = D.buildClosureParametersElements$data(elements, options, buildClosureParameter);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'closure_parameters_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.ClosureParametersElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.ClosureParametersElements as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.ClosureParametersElements as const,
@@ -13839,7 +13839,7 @@ function _buildArrayExpressionListElements$patch(
 	const { _item, _delimiter } = D.buildArrayExpressionListElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'array_expression_list_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.ArrayExpressionListElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.ArrayExpressionListElements as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.ArrayExpressionListElements as const,
@@ -13955,7 +13955,7 @@ function _buildTupleExpressionElements$patch(
 	const { _item, _delimiter } = D.buildTupleExpressionElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_expression_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.TupleExpressionElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.TupleExpressionElements as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.TupleExpressionElements as const,
@@ -18984,7 +18984,7 @@ function _buildTuplePatternElements$patch(
 	const { _item, _delimiter } = D.buildTuplePatternElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_pattern_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.TuplePatternElements as const, { _item });
+	handle?.verifyStored?.(TSKindId.TuplePatternElements as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.TuplePatternElements as const,

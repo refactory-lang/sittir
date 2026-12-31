@@ -10585,7 +10585,7 @@ function _buildResources$patch(
 	const { _item, _delimiter } = D.buildResources$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'resources', { items: _item });
-	handle?.verifyStored?.(TSKindId.Resources as const, { _item });
+	handle?.verifyStored?.(TSKindId.Resources as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.Resources as const,
@@ -10703,7 +10703,7 @@ function _buildElementValues$patch(
 	const { _item, _delimiter } = D.buildElementValues$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'element_values', { items: _item });
-	handle?.verifyStored?.(TSKindId.ElementValues as const, { _item });
+	handle?.verifyStored?.(TSKindId.ElementValues as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.ElementValues as const,
@@ -10821,7 +10821,7 @@ function _buildEnumConstants$patch(
 	const { _item, _delimiter } = D.buildEnumConstants$data(elements, options, buildEnumConstant);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'enum_constants', { items: _item });
-	handle?.verifyStored?.(TSKindId.EnumConstants as const, { _item });
+	handle?.verifyStored?.(TSKindId.EnumConstants as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.EnumConstants as const,
@@ -10942,7 +10942,7 @@ function _buildVariableInitializers$patch(
 	const { _item, _delimiter } = D.buildVariableInitializers$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'variable_initializers', { items: _item });
-	handle?.verifyStored?.(TSKindId.VariableInitializers as const, { _item });
+	handle?.verifyStored?.(TSKindId.VariableInitializers as const, { _item, _delimiter });
 	const node = setSlots(
 		source,
 		TSKindId.VariableInitializers as const,
