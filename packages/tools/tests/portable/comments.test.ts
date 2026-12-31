@@ -282,7 +282,9 @@ describe.each(['arena', 'object'] as const)('comments stay with the value they b
 		['try:\n    g()\nexcept E:\n    pass  # c\nfinally:\n    h()\n', 'try:\n    g()\nexcept E:\n    pass # c\nfinally:\n    h()\n'],
 		['for i in x:\n    pass  # c\nelse:\n    g()\n', '# c\nfor i in x:\n    pass\nelse:\n    g()\n'],
 		['while x:\n    continue  # c\nelse:\n    g()\n', '# c\nwhile x:\n    continue\nelse:\n    g()\n'],
-		['if x:\n    break  # c\ny = 1\n', 'if x:\n    break # c\ny = 1\n']
+		['if x:\n    break  # c\ny = 1\n', 'if x:\n    break # c\ny = 1\n'],
+		['if x:\n    pass  # c\n    pass\n', 'if x:\n    pass\n    pass # c\n'],
+		['x = 1\npass  # c\npass\n', 'x = 1\npass\npass # c\n']
 	])('writes a comment on a bare word before no later statement, in %j', (source, written) => {
 		expect(rebuilt(other, source)).toBe(written);
 	});
