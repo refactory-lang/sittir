@@ -2244,10 +2244,10 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
     }
 
     #[cfg(feature = "arena")]
-    fn render_record_entry(&mut self, record: crate::trivia::RecordRef, held: &dyn std::any::Any) -> crate::render::RenderResult {
+    fn render_record_entry(&mut self, record: crate::trivia::RecordRef) -> crate::render::RenderResult {
         let unreachable = || crate::render::RenderError::Record(crate::render::NO_ARENA);
         let (sources, options) = (self.sources.ok_or_else(unreachable)?, self.options.ok_or_else(unreachable)?);
-        sources.render_record_entry(record, held, options, self)
+        sources.render_record_entry(record, options, self)
     }
 
     fn render_through_template(&mut self, at: crate::slot::NodeIdOrCoordinate<'_>) -> crate::render::RenderResult {

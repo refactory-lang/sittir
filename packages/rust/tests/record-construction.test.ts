@@ -11,6 +11,7 @@ import { coordinateOf } from '../../common/src/node-data.ts';
 import { type BuiltSide, decodeBuiltSide, decodeCell, decodeListCell, decodeSideRows, packedSite, sideUnderRows, siteKey, wordOf } from '../../common/src/record-cell.ts';
 import { textRefWords } from '../../common/src/text-ref.ts';
 import { asNode, expectGiven } from './constructions.mts';
+import { recordWordsOf } from '../../common/src/built-arena.ts';
 
 const objects = await rust.createEngine({ nodeStorage: 'object' });
 const records = await rust.createEngine();
@@ -79,16 +80,16 @@ function functionItemOf(engine: typeof objects, source: string | ReturnType<type
 
 function nameOwnNode(arena: Arena, holder: number, site: readonly [number, number]): void {
 	const { format } = arena;
-	const rows = arena.words(holder, 2)[wordOf(holder, format) + 1]!;
-	const under = sideUnderRows(arena, rows);
+	const rows = recordWordsOf(arena).words(holder, 2)[wordOf(holder, format) + 1]!;
+	const under = sideUnderRows(recordWordsOf(arena), rows);
 	if (under === rows) throw new Error("the read's record holds no side record of rows");
 	const start = wordOf(under, format);
-	const mask = arena.words(under, 1)[start]!;
+	const mask = recordWordsOf(arena).words(under, 1)[start]!;
 	if ((mask & format.sideAt) === 0) throw new Error("the read's record's side record starts with its span");
-	const width = textRefWords(arena.words(under, 2)[start + 1]!, format);
-	const span = Array.from(arena.words(under, 1 + width).subarray(start + 1, start + 1 + width));
+	const width = textRefWords(recordWordsOf(arena).words(under, 2)[start + 1]!, format);
+	const span = Array.from(recordWordsOf(arena).words(under, 1 + width).subarray(start + 1, start + 1 + width));
 	const own = arena.push([format.sideAt | format.sideAtSite.bit, ...span, packedSite(site, format.nodeId)], 1);
-	(arena.words(rows, 2) as unknown as Uint32Array)[wordOf(rows, format) + 1] = own;
+	(recordWordsOf(arena).words(rows, 2) as unknown as Uint32Array)[wordOf(rows, format) + 1] = own;
 }
 
 function typeNameOf(engine: typeof objects, source: string) {
@@ -153,13 +154,13 @@ describe('record construction', () => {
 
 	it('refuses a release batch that is not pairs of whole numbers, naming why', () => {
 		const native = createRequire(import.meta.url)('../native/index.cjs') as Required<NativeModuleLike>;
-		const engine = new native.SittirEngine();
+		const engine = native.createEngine();
 		try {
-			expect(() => native.arenaRelease(engine.handle, new Float64Array([64]))).toThrow('a release batch holds pairs, not 1 numbers');
-			expect(() => native.arenaRelease(engine.handle, new Float64Array([64.5, 0]))).toThrow('address must be a whole number (got 64.5)');
-			expect(() => native.arenaRelease(engine.handle, new Float64Array([64, -1]))).toThrow('held must not be negative (got -1)');
+			expect(() => native.arenaRelease(engine, new Float64Array([64]))).toThrow('a release batch holds pairs, not 1 numbers');
+			expect(() => native.arenaRelease(engine, new Float64Array([64.5, 0]))).toThrow('address must be a whole number (got 64.5)');
+			expect(() => native.arenaRelease(engine, new Float64Array([64, -1]))).toThrow('held must not be negative (got -1)');
 		} finally {
-			engine.dispose();
+			native.dispose(engine);
 		}
 	});
 
@@ -167,10 +168,10 @@ describe('record construction', () => {
 		using engine = await rust.createEngine({ nodeStorage: 'arena' });
 		const b = engine.build;
 		const before = engine.diagnostics.arenaMemory!()!.live;
-		const chunkOf = (leaf: object): ArrayLike<number> => {
-			const data = builtLeafOf(leaf)?.text.data;
-			if (data === undefined) throw new Error('a placed built leaf holds its TextRef in a TextRef chunk');
-			return data;
+		const chunkOf = (leaf: object): number => {
+			const allocation = builtLeafOf(leaf)?.text.allocation;
+			if (allocation === undefined) throw new Error('a placed built leaf holds its TextRef in a TextRef chunk');
+			return allocation;
 		};
 		const statement = (name: string) => {
 			const root = b.functionItem({ name: b.identifier(name), parameters: b.parameters(), body: b.block() });
@@ -191,19 +192,20 @@ describe('record construction', () => {
 
 	it('writes a TextRef whose entry lies in a string chunk that only the full TextRef chunk it opens past holds', async () => {
 		using engine = await rust.createEngine({ nodeStorage: 'arena' });
-		type Texts = { textRef(kind: number, text: string): number; textRefs(at: number): ArrayLike<number> | undefined; textOf(at: number): string };
+		type Texts = { textRef(kind: number, text: string): number; textOf(at: number): string };
 		const b = engine.build;
 		const seed = b.functionItem({ name: b.identifier('seed'), parameters: b.parameters(), body: b.block() });
 		const arena = arenaRefOf(seed)!.arena as unknown as Texts;
+		const reader = recordWordsOf(arenaRefOf(seed)!.arena);
 		engine.release(seed);
 		const name = (index: number) => `n${String(index).padStart(59, '0')}`;
-		const full = arena.textRefs(arena.textRef(TSKindId.Identifier, name(0)))!;
-		for (let index = 1; index < full.length / 2 - 1; index++) expect(arena.textRefs(arena.textRef(TSKindId.Identifier, name(index)))).toBe(full);
+		const full = reader.textRefs(arena.textRef(TSKindId.Identifier, name(0)))!;
+		for (let index = 1; index < full.length / 2 - 1; index++) expect(reader.textRefs(arena.textRef(TSKindId.Identifier, name(index)))).toBe(full);
 		const other = arena.textRef(TSKindId.PrimitiveType, name(0));
-		expect(arena.textRefs(other) === full).toBe(false);
+		expect(reader.textRefs(other) === full).toBe(false);
 		expect(arena.textOf(other)).toBe(name(0));
 		let index = 0;
-		while (arena.textRefs(arena.textRef(TSKindId.Identifier, `m${index}`)) === arena.textRefs(other)) index++;
+		while (reader.textRefs(arena.textRef(TSKindId.Identifier, `m${index}`)) === reader.textRefs(other)) index++;
 		expect(arena.textOf(arena.textRef(TSKindId.Identifier, 'after'))).toBe('after');
 	});
 
@@ -437,15 +439,15 @@ describe('record construction', () => {
 		nameOwnNode(arena, holder, site);
 		const record = arena.draft(TSKindId.Arguments, 3);
 		const text = arena.leafTextRef(record, 2, 0, holder, undefined, kind);
-		const cell = decodeCell(arena, arena.words(holder, site[0] + 1)[wordOf(holder, arena.format) + site[0]]!);
+		const cell = decodeCell(recordWordsOf(arena), recordWordsOf(arena).words(holder, site[0] + 1)[wordOf(holder, arena.format) + site[0]]!);
 		expect(cell).toMatchObject({ form: 'leaf', kind });
 		const { text: holderText } = cell as { readonly text: number };
 		expect([text === holderText, arena.textOf(text)]).toEqual([false, arena.textOf(holderText)]);
-		const row = decodeSideRows(arena, arena.words(holder, 2)[wordOf(holder, arena.format) + 1]!)!.leading!;
-		const { run, len } = decodeListCell(arena, row);
-		const words = arena.words(run, len);
+		const row = decodeSideRows(recordWordsOf(arena), recordWordsOf(arena).words(holder, 2)[wordOf(holder, arena.format) + 1]!)!.leading!;
+		const { run, len } = decodeListCell(recordWordsOf(arena), row);
+		const words = recordWordsOf(arena).words(run, len);
 		const own = Array.from({ length: len }, (_, item) => words[wordOf(run, arena.format) + item]!);
-		expect(own.map((word) => decodeCell(arena, word))).toMatchObject([{ form: 'child' }]);
+		expect(own.map((word) => decodeCell(recordWordsOf(arena), word))).toMatchObject([{ form: 'child' }]);
 		expect(record.placedSides).toEqual([{ key: siteKey(2, 0, 'leading', arena.format), cells: own, row }]);
 	});
 
@@ -499,13 +501,13 @@ describe('record construction', () => {
 		const listIn = (node: AnyUntypedNode): number => {
 			const at = arenaRefOf(node)!.at!;
 			const word = arena.placesOf(node.$type as number).find((place) => place[1] === false)![0] as number;
-			const cell = decodeCell(arena, arena.words(at, word + 1)[wordOf(at, arena.format) + word]!);
+			const cell = decodeCell(recordWordsOf(arena), recordWordsOf(arena).words(at, word + 1)[wordOf(at, arena.format) + word]!);
 			if (cell.form !== 'child' || cell.kind !== TSKindId.ArrayExpressionListElements) throw new Error('an array holds its elements as a list');
 			return cell.at;
 		};
 		const settingsOf = (at: number): BuiltSide => {
-			const under = sideUnderRows(arena, arena.words(at, 2)[wordOf(at, arena.format) + 1]!);
-			return decodeBuiltSide(arena.words(under, 1), wordOf(under, arena.format), arena.format);
+			const under = sideUnderRows(recordWordsOf(arena), recordWordsOf(arena).words(at, 2)[wordOf(at, arena.format) + 1]!);
+			return decodeBuiltSide(recordWordsOf(arena).words(under, 1), wordOf(under, arena.format), arena.format);
 		};
 		const read = settingsOf(listIn(array));
 		expect(read.delimiter).toBeDefined();

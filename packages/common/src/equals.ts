@@ -1,7 +1,7 @@
 import type { NodeCoordinate, NodeLayout } from '@sittir/types';
 import { leafIsLive, sameLeafSite } from './built-ref.ts';
 import { dataOf, isExpired, isObjectNode, LINK, RECEIVER, resolveRoot, SELF, type LeafSite, type Link, type Received } from './handle.ts';
-import type { ChunkWords, TreeHandle } from './read.ts';
+import type { TreeHandle } from './read.ts';
 import type { CellSite } from './record-cell.ts';
 import { treeOf, treeTokenOf } from './tree-token.ts';
 
@@ -16,7 +16,7 @@ interface Addressed {
 }
 
 interface Placed {
-	readonly $words?: ChunkWords;
+	readonly $allocation?: number;
 	readonly $_layout?: NodeLayout;
 }
 
@@ -40,9 +40,9 @@ function hasExpired(node: Addressed): boolean {
 	return link != null && isExpired(link);
 }
 
-function liveView(node: Addressed, at: number | undefined, words: ChunkWords | undefined): boolean {
+function liveView(node: Addressed, at: number | undefined, allocation: number | undefined): boolean {
 	const arena = (node.$tree ?? treeOf(node))?.arena;
-	return arena === undefined || at === undefined || words === undefined || arena.holdsView(at, words);
+	return arena === undefined || at === undefined || allocation === undefined || arena.holdsView(at, allocation);
 }
 
 /**
@@ -70,15 +70,15 @@ export function nodeEquals(this: object, other: unknown): boolean {
 
 function isSameNode(self: Addressed, node: Addressed): boolean {
 	const tree = treeTokenOf(self) ?? self.$tree;
-	const { $words: words } = dataOf(self) as Placed;
-	if (tree === undefined || self.$type !== node.$type || words !== (dataOf(node) as Placed).$words || tree !== (treeTokenOf(node) ?? node.$tree)) return false;
-	if (self.$at !== undefined || node.$at !== undefined) return self.$at === node.$at && liveView(self, self.$at, words);
+	const { $allocation: allocation } = dataOf(self) as Placed;
+	if (tree === undefined || self.$type !== node.$type || allocation !== (dataOf(node) as Placed).$allocation || tree !== (treeTokenOf(node) ?? node.$tree)) return false;
+	if (self.$at !== undefined || node.$at !== undefined) return self.$at === node.$at && liveView(self, self.$at, allocation);
 	if (self.$site !== undefined || node.$site !== undefined) {
 		if (self.$site === undefined || node.$site === undefined || !sameLeafSite(self.$site, node.$site)) return false;
 		const arena = (self.$tree ?? treeOf(self))?.arena;
-		return arena === undefined || words === undefined || leafIsLive(self.$site, words, arena);
+		return arena === undefined || allocation === undefined || leafIsLive(self.$site, allocation, arena);
 	}
 	const at = coordinateIn(self);
 	const otherAt = coordinateIn(node);
-	return at !== undefined && otherAt !== undefined && sameCoordinate(at, otherAt) && liveView(self, at.$node, words);
+	return at !== undefined && otherAt !== undefined && sameCoordinate(at, otherAt) && liveView(self, at.$node, allocation);
 }

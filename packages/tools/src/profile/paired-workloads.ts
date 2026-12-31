@@ -449,8 +449,11 @@ interface EngineHandle {
 	dispose(): void;
 }
 
+interface NativeEngineModule {
+	nativeEngine(addon: RecordAddon): EngineHandle;
+}
+
 interface RecordAddon {
-	readonly SittirEngine: new () => EngineHandle;
 	parseRecords(handle: unknown, source: string): string;
 	arenaRenderAt(handle: unknown, root: number, leading: boolean, trailing: boolean, options: undefined, templates: undefined, read: readonly [number, number]): string;
 }
@@ -463,8 +466,9 @@ interface ParsedRootRecord {
 async function hydrationWorkload(request: WorkloadRequest): Promise<Workload> {
 	const batches = await batchModule();
 	const addon = addonOf<RecordAddon>(request);
+	const { nativeEngine } = await scriptModule<NativeEngineModule>('scripts/ci/paired-refs/native-engine.mjs');
 	const withEngine = <T>(use: (engine: EngineHandle) => T): T => {
-		const engine = new addon.SittirEngine();
+		const engine = nativeEngine(addon);
 		try {
 			return use(engine);
 		} finally {

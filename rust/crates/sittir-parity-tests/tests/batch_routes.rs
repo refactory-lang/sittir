@@ -65,8 +65,8 @@ fn walked<G: RecordGrammar + EngineGrammar, N: RecordCells>(engine: &Engine<G>, 
     let (mut from, mut resume) = (start, None);
     loop {
         let batch = engine.descendants_of(read, NamedAddress::Own(from), &[], None, resume.as_deref(), limit, None).unwrap_or_else(|refusal| panic!("a walk of {source:?}: {refusal}"));
-        let built = engine.written().built();
-        let counted = check::<N>(&*built, &batch, Address(start.address()), source);
+        let built = engine.built();
+        let counted = check::<N>(built, &batch, Address(start.address()), source);
         entries += counted.0;
         items += counted.1;
         records.extend(batch.items.iter().filter_map(|item| match item {

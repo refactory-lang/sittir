@@ -24,13 +24,9 @@ describe('engine render boundary', () => {
 				name: 'native',
 				hashMatch: true,
 				native: {
-					SittirEngine: class {
-						readonly handle = {};
-						parse(_source: string): string {
-							return JSON.stringify({ treeId: 1, errors: [] });
-						}
-						dispose(): void {}
-					},
+					createEngine: (): object => ({}),
+					parse: (_engine: object, _source: string): string => JSON.stringify({ treeId: 1, errors: [] }),
+					dispose: (_engine: object): void => {},
 					render: (_engine: object, node: Record<string, unknown>) => render(node),
 					...functions
 				}
@@ -90,11 +86,8 @@ describe('engine render boundary', () => {
 	it('falls back when native render node ABI is stale', async () => {
 		vi.doMock('node:module', () => ({
 			createRequire: () => () => ({
-				SittirEngine: class {
-					get renderModuleHash(): string {
-						return RENDER_MODULE_HASH;
-					}
-				}
+				renderModuleHash: (): string => RENDER_MODULE_HASH,
+				nativeRenderNodeAbi: (): number => 0
 			})
 		}));
 

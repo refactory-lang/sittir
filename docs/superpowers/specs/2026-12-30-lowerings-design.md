@@ -2,7 +2,7 @@
 
 A lowering rewrites a construct that a language lacks into one it has. Rust's `/// n` becomes `/** n */` in TypeScript, and `// n` in Go.
 
-**Status:** the model is approved by the user (2026-12-30: "For lowerings, yes but we should have a proper lowerings spec"): [sections 2 to 5](#2-what-a-lowering-is) and the table in [section 7](#7-the-lowerings-for-comments). What is still a proposal is marked so where it stands. Nothing is built.
+**Status:** the model is approved by the user (2026-12-30: "For lowerings, yes but we should have a proper lowerings spec"): [sections 2 to 5](#2-what-a-lowering-is) and the table of forms in [section 7](#7-the-lowerings-for-comments). That a build lowers comments by itself was approved with the table (2026-12-28, [issue 1033](https://github.com/refactory-lang/sittir/issues/1033#issuecomment-8169216971)). What is still a proposal is marked so where it stands.
 
 The user's words behind it (2026-12-30):
 
@@ -27,7 +27,7 @@ A target is a set of features. So the same lowering serves another language, an 
 A thing of its own beside the features, with four parts:
 
 - **lacks:** the feature A that the target doesn't have
-- **needs:** the features of the target that it writes with, a subset of the target's features B, possibly none
+- **needs:** the features of the target that replace A, a subset of the target's features B. It is empty when the lowering writes only what every language has, such as `comment.line`
 - **name:** a word from the path it writes, such as `line`, `doc` or `conditional`
 - **delta:** from the paths of A to paths the target has
 
@@ -41,8 +41,8 @@ A thing of its own beside the features, with four parts:
 
 ## 3. Which one applies
 
-1. **What is lacking.** The shortest part of the path that the target lacks decides A. `comment.line.doc.inner` is a `comment.line.doc` first. TypeScript has no `comment.line.doc`, so a lowering for `line-doc-comments` applies, and `inner` goes with it. C# has `comment.line.doc`, so only `inner` is missing there.
-2. **What fits.** Of the lowerings for A, those whose needs the target has.
+1. **What is lacking.** The shortest part of the path that the target lacks decides A. `comment.line.doc.inner` is a `comment.line.doc` first. TypeScript has no `comment.line.doc`, so a lowering for `line-doc-comments` applies, and `inner` goes with it. Python has no `comment.block`, so `comment.block.doc` goes by `block-comments` there, not by `doc-comments`. C# has `comment.line.doc`, so only `inner` is missing there.
+2. **What fits.** Of the lowerings for A that take this path, those whose needs the target has.
 3. **Which of them:**
 
 | how many fit | what happens |
@@ -88,74 +88,124 @@ The builder's own check decides. A lowering doesn't test the text a second time.
 
 ## 6. When it runs
 
-*Proposed, not decided by the user:*
-
-- **Comments are lowered by the build itself.** A comment runs nothing, so writing it in another form can't change what the code does. `python.build.file(typescript.parse(source))` works without a further call. Only structures that carry `$trivia` are looked at. In `$trivia`, a build's types take every comment path in every language, since each has a lowering that ends in a form the language has.
-- **Code is lowered when the caller asks.** Two lowerings of code can differ in what they mean: for `a?.b`, `conditional` gives `a.b` when `a` is `0`, and `and` (`a && a.b`) gives `0`. Without the call, the build refuses the structure and names the feature.
+- **Comments are lowered by the build itself.** *Approved.* A comment runs nothing, so writing it in another form can't change what the code does. `python.build.file(typescript.parse(source))` works without a further call. Only structures that carry `$trivia` are looked at. In `$trivia`, a build's types take every comment path in every language, since each has a lowering that ends in a form the language has.
+- **Code is lowered when the caller asks.** *Proposed, not decided by the user.* Two lowerings of code can differ in what they mean: for `a?.b`, `conditional` gives `a.b` when `a` is `0`, and `and` (`a && a.b`) gives `0`. Without the call, the build refuses the structure and names the feature.
 
 Where a comment stands is not a lowering's business. A structure has no lines, so the writer decides that ([formatting, section 5](2026-12-25-formatting-design.md#5-where-several-marks-meet)).
 
 ## 7. The lowerings for comments
 
-| lacks | needs | name | delta |
-| --- | --- | --- | --- |
-| `block-comments` | nothing | `line` | `comment.block` → `comment.line`, one for each line of text |
-| `doc-comments` | nothing | `line` | `comment.block.doc` → `comment.line`, one for each line of text |
-| `line-doc-comments` | `doc-comments` | `doc` | `comment.line.doc` → `comment.block.doc` |
-| `line-doc-comments` | nothing | `line` | `comment.line.doc` → `comment.line` |
-| `inner-doc-comments` | nothing | `doc` | the same path without `inner` |
-| `html-comments` | nothing | `line` | `comment.html` → `comment.line` |
+The user, 2026-12-30: "Need to be rigorous... list each lowering individually by target feature and the features that replace it". The languages and results below were run with the portable reads and builds of [PR 1877](https://github.com/refactory-lang/sittir/pull/1877), not derived from the table by hand.
 
-One preference is needed: TypeScript and Java prefer `doc` for `line-doc-comments`.
+### The features
 
-What comes out for each language:
+| feature | paths it adds | builds on | TypeScript | Rust | Python | Go | Java | C# |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| none, every language has it | `comment.line` | | yes | yes | yes | yes | yes | yes |
+| `block-comments` | `comment.block` | | yes | yes | – | yes | yes | yes |
+| `doc-comments` | `comment.block.doc` | `block-comments` | yes | yes | – | – | yes | yes |
+| `line-doc-comments` | `comment.line.doc` | `doc-comments` | – | yes | – | – | – | yes |
+| `inner-doc-comments` | `comment.line.doc.inner`, `comment.block.doc.inner` | `line-doc-comments` | – | yes | – | – | – | – |
+| `html-comments` | `comment.html` | | yes | – | – | – | – | – |
+
+### The seven lowerings
+
+| | the target lacks | replaced by | name | from | to | used for |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | `block-comments` | what every language has | `line` | `comment.block`, `.doc`, `.doc.inner` | `comment.line` | Python |
+| 2 | `doc-comments` | what every language has | `line` | `comment.block.doc`, `.inner` | `comment.line` | Go |
+| 3 | `line-doc-comments` | `doc-comments` | `doc` | `comment.line.doc`, `.inner` | `comment.block.doc` | TypeScript, Java |
+| 4 | `line-doc-comments` | what every language has | `line` | `comment.line.doc`, `.inner` | `comment.line` | Python, Go |
+| 5 | `inner-doc-comments` | `line-doc-comments` | `doc` | `comment.line.doc.inner` | `comment.line.doc` | C# |
+| 6 | `inner-doc-comments` | `doc-comments` | `doc` | `comment.block.doc.inner` | `comment.block.doc` | TypeScript, Java, C# |
+| 7 | `html-comments` | what every language has | `line` | `comment.html` | `comment.line` | Rust, Python, Go, Java, C# |
+
+- **Two fit in TypeScript and Java:** 3 and 4. Their grammars prefer `doc`. This is the only preference needed.
+- **1, 2 and 4 also serve a language that has the form** when its builder refuses the text ([section 5](#5-when-the-target-has-the-form-but-refuses-the-text)).
+- **Together they give the approved table:** of its 42 cells, 20 are forms the target has and 22 are lowered: 3 by the first, then 2, 4, 4, 1, 3 and 5.
 
 | form | TypeScript | Rust | Python | Go | Java | C# |
 | --- | --- | --- | --- | --- | --- | --- |
 | `comment.line` | `//` | `//` | `#` | `//` | `//` | `//` |
-| `comment.block` | `/* */` | `/* */` | `#` | `/* */` | `/* */` | `/* */` |
-| `comment.line.doc` | `/** */` | `///` | `#` | `//` | `/** */` | `///` |
-| `comment.block.doc` | `/** */` | `/** */` | `#` | `//` | `/** */` | `/** */` |
-| `comment.line.doc.inner` | `/** */` | `//!` | `#` | `//` | `/** */` | `///` |
-| `comment.block.doc.inner` | `/** */` | `/*! */` | `#` | `//` | `/** */` | `/** */` |
-| `comment.html` | `<!--` | `//` | `#` | `//` | `//` | `//` |
+| `comment.block` | `/* */` | `/* */` | `#` ¹ | `/* */` | `/* */` | `/* */` |
+| `comment.line.doc` | `/** */` ³ | `///` | `#` ⁴ | `//` ⁴ | `/** */` ³ | `///` |
+| `comment.block.doc` | `/** */` | `/** */` | `#` ¹ | `//` ² | `/** */` | `/** */` |
+| `comment.line.doc.inner` | `/** */` ³ | `//!` | `#` ⁴ | `//` ⁴ | `/** */` ³ | `///` ⁵ |
+| `comment.block.doc.inner` | `/** */` ⁶ | `/*! */` | `#` ¹ | `//` ² | `/** */` ⁶ | `/** */` ⁶ |
+| `comment.html` | `<!--` | `//` ⁷ | `#` ⁷ | `//` ⁷ | `//` ⁷ | `//` ⁷ |
 
-- **The text is kept as it is,** a doc comment's markup too.
-- **What is lost with `inner`:** Rust's `//! n` documents what it stands in. As `/// n` or `/** n */` it documents what comes after it, so at the top of a file it speaks of the first declaration.
+**Left out:** in Go `/** n */` could also become `/* n */`, replaced by `block-comments`. Go documents with `//`, so no lowering is stated for it.
 
-### The text of a comment
+### Each one, with its text
 
-*Proposed, not decided by the user.* The table can't be built as approved without the first of these.
+What happens to the text is *proposed, not decided by the user*. "Today" is what PR 1877 prints.
 
-**A comment's text never holds the mark its path stands for.** Today it does in three languages, so the same text doesn't fit another language's builder:
+**1. `block-comments` → line comments (Python).** One comment for each line of text. Blank lines at the start and the end are dropped, and so are spaces at the end of a line. The column of `*` is dropped if every line after the first has it at the same place, which is the rule of Rust's compiler ([`beautify_doc_string`](https://github.com/rust-lang/rust/blob/master/compiler/rustc_ast/src/comments.rs)).
 
-| source | `$value` today | proposed |
+| source | today | proposed |
+| --- | --- | --- |
+| `/* n */` | `# n ` | `# n` |
+| `/*⏎ * a⏎ * b⏎ */` | `#⏎# * a⏎# * b⏎# ` | `# a⏎# b` |
+| `/*⏎plain⏎  deeper⏎*/` | `#⏎#plain⏎#  deeper⏎#` | `#plain⏎#  deeper` |
+| `/*⏎ * a⏎ b⏎ */`, one line without `*` | `#⏎# * a⏎# b⏎# ` | `# * a⏎# b` |
+
+**2. `doc-comments` → line comments (Go).** The text as in 1. *Lost:* that it is a doc comment. Go reads the lines before a declaration as its documentation anyway.
+
+| source | today | proposed |
+| --- | --- | --- |
+| `/**⏎ * a⏎ * b⏎ */` | `//⏎// * a⏎// * b⏎// ` | `// a⏎// b` |
+
+**3. `line-doc-comments` → a doc block (TypeScript, Java).** All `///` that follow each other on one side of a node become one block. TypeScript and Java take only the last block before a declaration, so one block for each line would lose the others. A plain comment between two of them ends the run, and what stands before it no longer counts.
+
+| source | today | proposed |
+| --- | --- | --- |
+| `/// n` | `/** n*/` | `/** n */` |
+| `/// a⏎/// b` | `/** a*/ /** b*/`, of which only `b` counts | `/**⏎ * a⏎ * b⏎ */` |
+
+*Lost for `//! n`:* it documents what it stands in, and the block documents what comes after it.
+
+**4. `line-doc-comments` → line comments (Python, Go).** One for one, the text as it is: `/// n` → `# n`. *Lost:* that it is a doc comment. In TypeScript and Java this one is used when the text holds a `*/`: `/// see */x` → `// see */x`.
+
+**5. `inner-doc-comments` → a line doc comment (C#).** One for one, the text as it is: `//! n` → `/// n`. *Lost:* what it documents, as in 3.
+
+**6. `inner-doc-comments` → a doc block (TypeScript, Java, C#).** One for one, the text as it is: `/*! n */` → `/** n */`. *Lost:* what it documents, as in 3.
+
+**7. `html-comments` → a line comment (all but TypeScript).** The text of `comment.html` holds its mark, since the path stands for both `<!--` and `-->`. The lowering drops it.
+
+| source | today | proposed |
+| --- | --- | --- |
+| `<!-- n` | Rust `//<!-- n` | `// n` |
+
+### The doc mark is not part of the text
+
+*Approved:* TypeScript's `/** doc */` is `{ $path: 'comment.block.doc', $value: ' doc ' }`. A language's bindings that find the form by matching the whole comment would give the mark with the text, which fits no other language's builder:
+
+| source | matched as a whole | the text |
 | --- | --- | --- |
 | Rust `/** n */` | ` n ` | ` n ` |
 | TypeScript, Java, C# `/** n */` | `* n ` | ` n ` |
 | C# `/// n` | `/ n` | ` n` |
 
-**A text that would read as another path gets a space in front.** This happens without any lowering, since source and target both have the path. The builder of the plain comment takes the text today and prints a doc comment:
+### When nothing is lacking, but the text reads as another path
 
-| source | target | printed today | proposed |
-| --- | --- | --- | --- |
-| TypeScript `/*! jquery */` | Rust | `/*! jquery */`, which documents the file | `/* ! jquery */` |
-| Python `#!x` | Rust | `//!x`, the same | `// !x` |
-| Go `///x`, a plain comment there | Rust, C# | `///x`, a doc comment | `// /x` |
+This is not a lowering: source and target both have the path. It comes from a feature the target has and the source lacks. A plain comment then prints as a doc comment, today without a word:
 
-The target's own bindings say what a text reads as, so there is no list of characters.
+| the target has | path | text starts with | reads there as | languages | example |
+| --- | --- | --- | --- | --- | --- |
+| `doc-comments` | `comment.block` | `*` | `comment.block.doc` | TypeScript, Rust, Java, C# | Go `/** x */` |
+| `line-doc-comments` | `comment.line` | `/` | `comment.line.doc` | Rust, C# | Go `///x` |
+| `inner-doc-comments` | `comment.line` | `!` | `comment.line.doc.inner` | Rust | Python `#!x` |
+| `inner-doc-comments` | `comment.block` | `!` | `comment.block.doc.inner` | Rust | JavaScript `/*! jquery */` |
 
-**Several `///` in a row become one block.** TypeScript and Java count only the last `/** */` before a declaration, so one block for each line would lose all the others:
+*Proposed, not decided by the user:* the portable build puts a space in front of the text, so `/*! jquery */` becomes `/* ! jquery */`. The target's own bindings say what a text reads as, so the rule names no characters. It also holds for a plain comment that a lowering writes.
 
-| source | one block for each | proposed |
-| --- | --- | --- |
-| `/// a⏎/// b` | `/** a */⏎/** b */`, of which only `b` counts | `/**⏎ * a⏎ * b⏎ */` |
+### Not covered
 
-**Not settled:** the other direction. `/**⏎ * a⏎ * b⏎ */` as line comments, one for each line of text, gives `# * a` in Python. Whether the column of `*` is dropped is open.
+Two doc blocks in a row, `/** a */⏎/** b */`, both count in Rust, and only the last counts in TypeScript and Java. Both languages have the path, so nothing is lowered, and `a` is lost.
 
 ## 8. Lowerings for code
 
-*A proposal in this whole section. The rows are examples to test the model on, and none is approved.*
+*A proposal in this whole section. The rows are examples to test the model on, and none is approved.* Before one is built, they are listed as in [section 7](#7-the-lowerings-for-comments): each on its own, by the feature the target lacks and the features that replace it, or marked as refused. Of the vocabulary's 383 features, 377 are missing in at least one of the six languages.
 
 | lacks | needs | name | delta |
 | --- | --- | --- | --- |
@@ -190,12 +240,17 @@ The target's own bindings say what a text reads as, so there is no list of chara
 | the same, chains | a pattern may write something that isn't legal yet | not needed, since one step is enough |
 | [LLVM's `TargetLowering`](https://llvm.org/docs/doxygen/classllvm_1_1TargetLowering.html) | the target states what happens to an operation it lacks | the target language's default |
 | [Babel's assumptions](https://babeljs.io/docs/assumptions) | the caller picks between output forms by name | the caller's choice by name |
+| Rust's `beautify_doc_string` | drops the column of `*` of a doc block if every line has it at one place | the text of lowerings 1 and 2 |
+| TypeScript 6's doc comments | drops the `*` line by line, also where only some lines have one | not taken over: a line that starts with `*` can be a list item |
+| wasm-bindgen | writes Rust's `///` lines as one `/**⏎ * a⏎ * b⏎ */` | lowering 3 |
+| rust-analyzer's "convert comment block" | merges a run of comments of one kind; a blank line ends the run | lowering 3, but for the blank line: a structure has no lines, and in Rust both parts document the item |
+| rustfmt's `normalize_comments` | writes `/* */` as `//` where possible | lowering 1 |
 | sittir's own `preference(…)` | the grammar states a default, the options override it | how both are written |
 
 ## 11. What must hold
 
 - Every cell of the table in [section 7](#7-the-lowerings-for-comments) is a test, built in the target and read back by its own parser.
-- So is every text named there and in [section 5](#5-when-the-target-has-the-form-but-refuses-the-text), and each reads back under the path it was built with.
+- Every text named there and in [section 5](#5-when-the-target-has-the-form-but-refuses-the-text) is a test too, and each reads back under the path it was built with.
 - Every lowering has a source that needs it, the result in each target it fits, and one refusal.
 - For lowerings of code, the source and the result are run and compared, the early stops and the number of calls included.
 - A target that has every feature of the source gets exactly the structure it was given.
