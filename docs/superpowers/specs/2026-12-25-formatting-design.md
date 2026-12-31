@@ -106,7 +106,7 @@ options: {
 
 ### Non-structural formatting
 
-**Proposed extension.** A grammar can use the same `options` block to choose the spelling of a leaf while keeping its kind, slots and children fixed. The first uses are identifier case and literal spelling. Identifier case can change which name the program refers to. Literal formatting must preserve the exact value and type. Both use one opt-in at construction. The [builder](2026-12-25-portable-api-design.md#non-structural-formatting) stores the resulting text. Reads, queries and rendering then see the same spelling.
+**Proposed extension.** A grammar can use the same `options` block to choose a scalar spelling while preserving the requested portable path, supplied structure and any explicit low-level kind. The target can select among equivalent concrete spellings during construction. The first uses are identifier case and literal spelling. Identifier case can change which name the program refers to. Literal formatting must preserve the exact value and type. Both use one opt-in at construction. The [builder](2026-12-25-portable-api-design.md#non-structural-formatting) stores the resulting text. Reads, queries and rendering then see the same spelling.
 
 **Identifier preferences.** Add `case` as a choice on an identifier or an identifier slot. A Python grammar could declare these defaults.
 
@@ -151,9 +151,25 @@ options: {
 
 With those choices, an eligible `0Xdeadbeef` becomes `0xDEAD_BEEF`. Keep digits exact, including leading zeros. Group only the integer digit run, excluding signs, prefixes, fractions, exponents and suffixes. Never round through a host number. Validate declarations at generation and engine overrides at creation. Reject an unsupported choice such as grouping on a grammar without digit separators.
 
-**String values and parts.** Select a legal delimiter when the ordinary string builder encodes a value. Let its existing encoder escape that delimiter and backslashes exactly once. An explicit delimiter or supplied part structure takes precedence. If a preference would require changing explicit escape nodes, interpolation boundaries or a raw, byte, character, multiline or verbatim form, keep the ordinary legal spelling. A scalar preference cannot introduce a new part into a supplied structure.
-
 **Limits.** Apply these choices only within the selected literal form. Preserve both the portable path and the target's type, precision, signed zero, suffix semantics and decoded content. Keep fixed tokens such as Booleans and null under the target builder's normal rules. A valid preference that cannot safely apply to one value leaves that build unchanged. Invalid input still takes the ordinary diagnostic. See the [literal controls](../probes/2026-12-31-literal-lowerings.md#scalar-formatting-controls).
+
+#### String quotes
+
+**Current state.** Ordinary strings already share `literal.string`. A quote preference has two different representations in the six target grammars. The option addresses, accepted values and selection mechanisms differ.
+
+| Target | How it represents a choice |
+| --- | --- |
+| [TypeScript](../../../packages/typescript/grammar.sittir.ts) | The label `quotes/style` addresses `string/variant`. The [generated option](../../../packages/typescript/src/options.ts) selects `StringSingle` or `StringDouble`. These are distinct concrete kinds. |
+| [Python](../../../packages/python/grammar.sittir.ts) | `string_start/quote:` selects an opening spelling. The closing delimiter must match. The [builder tests](../../../packages/python/tests/delimited-content.test.ts) show a single quote preference yielding double quotes for supplied content containing an apostrophe. |
+| Rust, Go, Java and C# | Ordinary strings use double quotes. A character, raw string, text block or verbatim string has its own rules. None is an alternative quote style for an ordinary string. |
+
+**Shared behavior for this proposal.** A preference orders legal spellings of an otherwise unconstrained ordinary string. Resolve it through the destination builder before committing to a concrete kind or delimiter pair. A TypeScript builder can choose between two kinds at that point. Python can choose a matching pair. Never change the kind of an existing node, override an explicitly requested variant or reinterpret a strict input. No quote option belongs on the portable structure.
+
+- For a decoded value, select a legal spelling and encode once. Reparse to the same string value, including quotes, backslashes and newlines.
+- For supplied parts, keep each text and escape child intact. Prefer a compatible delimiter over inserting escapes or silently changing the child sequence. If neither delimiter works, keep the builder's normal diagnostic.
+- Stay within the requested string form. Triple quotes, raw prefixes, templates, interpolation and character literals cannot be selected to satisfy a single or double quote preference.
+
+The [shared delimiter checks](../../../packages/common/src/delimited-check.ts) validate content. A common user-facing option would also have to map a style to the appropriate variant or delimiter spelling. A label alone does not translate these values. The public spelling of that option remains open.
 
 ## 4. What a gap holds by default
 
