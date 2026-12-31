@@ -15,7 +15,7 @@ import type {
 	WidenSlots
 } from '@sittir/types';
 import type { EngineHandle, ListViewWrapper } from '@sittir/common/utils';
-import { checkDelimited, restItems, isNodeValue } from '@sittir/common/utils';
+import { checkDelimited, refuseSetting, restItems, isNodeValue } from '@sittir/common/utils';
 import { stageLeaf, stageNode } from '@sittir/common/utils';
 import * as D from './data.js';
 import * as R from './raw.js';
@@ -5291,6 +5291,292 @@ export function settingKey(kind: number, slot: string): string | undefined {
 			return slot === 'delimiter' ? '_delimiter' : undefined;
 	}
 	return undefined;
+}
+
+export function checkSetting(kind: number, slot: string, value: unknown): void {
+	switch (kind) {
+		case 342 /* MacroRules */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'MacroRules.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 343 /* EnumVariantListElements */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'EnumVariantListElements.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 344 /* FieldDeclarationListElements */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'FieldDeclarationListElements.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 345 /* OrderedFieldDeclarationListElements */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'OrderedFieldDeclarationListElements.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 346 /* WherePredicates */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'WherePredicates.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 347 /* TypeParametersElements */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'TypeParametersElements.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 348 /* UseClauses */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'UseClauses.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 349 /* ParametersElements */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'ParametersElements.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 350 /* UseBoundsElements */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'UseBoundsElements.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 351 /* TypeArgumentsElements */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'TypeArgumentsElements.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 352 /* ArgumentsElements */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'ArgumentsElements.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 353 /* FieldInitializerListElements */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'FieldInitializerListElements.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 354 /* Patterns */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting('Patterns.delimiter', 'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken', value);
+			}
+			return;
+		case 355 /* StructPatternElements */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'StructPatternElements.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 366 /* TupleTypeElements */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'TupleTypeElements.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 372 /* ClosureParametersElements */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'ClosureParametersElements.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 375 /* ArrayExpressionListElements */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'ArrayExpressionListElements.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 376 /* TupleExpressionElements */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'TupleExpressionElements.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 446 /* TuplePatternElements */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'TuplePatternElements.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+	}
 }
 
 export function itemsSlot(kind: number): string | undefined {

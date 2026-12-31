@@ -22,7 +22,6 @@ const HOLDER = 15;
 const TREE = 16;
 const ROOT = 17;
 const MODIFIED = 18;
-const ITEMS = 19;
 
 const membership: KindMembership = { isMember: (kind, type) => kind === type, membersOf: (kind) => [kind] };
 
@@ -54,7 +53,6 @@ const table: StructureTable = {
 		kindIds: [['_modifiers', 'Modified.modifiers', [SEMI, NEWLINE]]],
 		texts: [['_prefixes', 'Modified.prefixes', ['0x', '0X']]]
 	},
-	[ITEMS]: { kind: 'items', kindIds: [['_separator', 'Items.separator', [SEMI, NEWLINE]]], delimiters: [['_delimiter', 'Items.delimiter', [0, 2, 4]]] },
 	[LITERAL]: {
 		kind: 'literal',
 		booleans: [['_signed', 'Literal.signed']],
@@ -196,19 +194,6 @@ describe('verifyStructure', () => {
 		expect(() => verify(built(LITERAL, { _terminator: ';' }))).toThrow(
 			'Literal.terminator: a strict factory takes a built node, not a string; expected a kind id, or the default engine\'s builder, which takes loose input'
 		);
-	});
-
-	it("holds a list's delimiter to the members its list takes, or nothing", () => {
-		for (const delimiter of [undefined, 0, 2, 4]) expect(() => verify(built(ITEMS, { _delimiter: delimiter }))).not.toThrow();
-		const takes = 'Items.delimiter: takes Delimiter.None / Delimiter.Trailing / Delimiter.TrailingIfBroken, not ';
-		expect(() => verify(built(ITEMS, { _delimiter: 1 }))).toThrow(`${takes}Delimiter.Leading`);
-		expect(() => verify(built(ITEMS, { _delimiter: 9 }))).toThrow(`${takes}9`);
-		expect(() => verify(built(ITEMS, { _delimiter: 'x' }))).toThrow(`${takes}the string 'x'`);
-	});
-
-	it('names the kinds of a kind-id slot where the language names them', () => {
-		const names: Record<number, string> = { [SEMI]: ';', [NEWLINE]: 'newline', [OTHER]: '-' };
-		expect(() => verifyStructure(built(ITEMS, { _separator: OTHER }), table, { ...membership, nameOf: (kind) => names[kind] }, new WeakSet())).toThrow('Items.separator: takes a kind id of ; / newline, not -');
 	});
 
 	it('holds a boolean slot to a boolean, or nothing', () => {

@@ -1,4 +1,3 @@
-import { Delimiter } from '@sittir/model/delimiter';
 import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
 import { isListKind, itemsSlotOf, listViewTarget } from '../compiler/model/bare-text.ts';
 import type { StructureRow } from '@sittir/types';
@@ -23,7 +22,7 @@ import { interiorOf, numericLeafShape, numericSlotShape } from '../compiler/mode
 import type { GeneratedIdTables, GeneratedKindEntry } from '../dsl/symbol-table.ts';
 import type { PropertySignature, TypeExpression } from './inputs/type-expression.ts';
 import { genericType, literalType, objectType, predefinedType, printTypeExpression, propertyName, qualifiedIdentifier, stringPropertyName, unionType, verbatimType } from './type-expression.ts';
-import { kindDiscriminantEntry, kindEnumEntryOf, kindIdRef, kindIdType, kindDiscriminantExpr, kindDiscriminantType as kindDiscriminantTypeExpression, findKindEntryForLiteral } from './kind-discriminant.ts';
+import { kindEnumEntryOf, kindIdRef, kindIdType, kindDiscriminantExpr, kindDiscriminantType as kindDiscriminantTypeExpression, findKindEntryForLiteral } from './kind-discriminant.ts';
 import { stringValue, valueOfKindType } from './value-expression.ts';
 import type { ValueExpression } from './inputs/value-expression.ts';
 import { collectKindEntries, findKindEntry, hasCatalogEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
@@ -1266,11 +1265,6 @@ function delimiterType(list: {
 	);
 }
 
-function delimiterValuesFor(list: Parameters<typeof delimiterType>[0]): readonly number[] {
-	const members = delimiterMembersFor(list);
-	return Object.entries(Delimiter).flatMap(([name, value]) => (members.includes(`Delimiter.${name}`) ? [value] : []));
-}
-
 const delimiterUnionFor = (list: Parameters<typeof delimiterType>[0]): string => printTypeExpression(delimiterType(list));
 
 interface FactoryParam {
@@ -2340,18 +2334,14 @@ function finalRowsOf(slot: AssembledNonterminal, storageKey: string, label: stri
 export function listStructureRow(node: AssembledList | AssembledAlias<AssembledList>, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): StructureRow | undefined {
 	const nodeStorage = storageNodeOf(node);
 	const elements = canonicalSeparatedListField(nodeStorage);
-	const options = listOptionParts(nodeStorage, nodeMap, kindEntries);
-	const checks = slotStorageChecks([[elements, listContentStorageKey(nodeStorage)]], node.typeName, nodeMap);
 	return structureRow(node.kind, {
 		nonEmpty: nodeStorage.nonEmpty ? [[listContentStorageKey(nodeStorage), `${node.kind}.elements`]] : [],
 		final: finalRowsOf(elements, listContentStorageKey(nodeStorage), `${node.kind}.elements`, nodeMap),
-		...checks,
-		kindIds: [...checks.kindIds, ...(options.hasSeparatorKindOption ? [['_separator', `${node.typeName}.separator`, options.candidateKindNames.map((kind) => kindDiscriminantEntry(kind, kindEntries).id)] as const] : [])],
-		delimiters: options.hasDelimiterOption ? [['_delimiter', `${node.typeName}.delimiter`, delimiterValuesFor(nodeStorage)]] : [],
+		...slotStorageChecks([[elements, listContentStorageKey(nodeStorage)]], node.typeName, nodeMap),
 		folds: foldPlacementsOf(elements, listContentStorageKey(nodeStorage), `${node.kind}.elements`, nodeMap, kindEntries),
 		narrowings: foldNarrowingRows(node, nodeMap, kindEntries),
 		lists: [[elements.propertyName, hasOptionalElements(elements), 0]],
-		options: listOptionKeys(options)
+		options: listOptionKeys(listOptionParts(nodeStorage, nodeMap, kindEntries))
 	});
 }
 
@@ -2421,7 +2411,7 @@ function draftItemsOf(node: AssembledNode, nodeMap: NodeMap, kindEntries: readon
 function draftLoneDelimiterOf(node: AssembledNode, settings: DraftFacts['settings'], nodeMap: NodeMap): DraftFacts['lone'] {
 	const storage = storageNodeOf(node);
 	const side = storage instanceof AssembledList ? loneDelimiterSideOf(storage) : undefined;
-	return side === undefined || !settings.some(([option]) => option === 'delimiter') ? undefined : [itemsNameOf(node, nodeMap), side];
+	return side === undefined || !settings.some(({ option }) => option === 'delimiter') ? undefined : [itemsNameOf(node, nodeMap), side];
 }
 
 function readsAsList(node: AssembledNode, slot: AssembledNonterminal, nodeMap: NodeMap): boolean {
@@ -3100,6 +3090,28 @@ function loneItemDelimiter(list: AssembledList): { readonly dropped: (items: str
 	const side = loneDelimiterSideOf(list);
 	if (side === undefined) return undefined;
 	return { dropped: (items, delimiter) => `${items}.length === 1 && ${delimiter} === Delimiter.None`, refusal: `refuseLoneDelimiter(${asciiJson(list.kind)}, ${asciiJson(side)})` };
+}
+
+interface ListSetting {
+	readonly option: string;
+	readonly storageKey: string;
+	readonly check: (value: string) => string;
+}
+
+function listSettings(node: AssembledList | AssembledAlias<AssembledList>, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly ListSetting[] {
+	const nodeStorage = storageNodeOf(node);
+	const { candidateKindNames } = listOptionParts(nodeStorage, nodeMap, kindEntries);
+	const setting = (option: string, members: readonly string[]): readonly ListSetting[] =>
+		members.length === 0
+			? []
+			: [
+					{
+						option,
+						storageKey: `_${option}`,
+						check: (value) => `if (${['undefined', ...members].map((member) => `${value} !== ${member}`).join(' && ')}) refuseSetting(${asciiJson(`${node.typeName}.${option}`)}, ${asciiJson(members.map((member) => member.replace(/^TSKindId\./, 'kinds.')).join(', '))}, ${value});`
+					}
+				];
+	return [...setting('separator', candidateKindNames.map((kind) => kindDiscriminantExpr(kind, nodeMap, kindEntries))), ...setting('delimiter', delimiterMembersFor(nodeStorage))];
 }
 
 export function listOptionStorageSignatures({ optionMembers }: { readonly optionMembers: readonly PropertySignature[] }): readonly PropertySignature[] {
@@ -3944,6 +3956,8 @@ function emitSeparatedListFactory(
 	if (hasDelimiterOption) {
 		sideHead.push('  const _delimiter = options.delimiter;');
 	}
+	const settings = listSettings(node, nodeMap, kindEntries);
+	sideHead.push(...settings.map(({ storageKey, check }) => `  ${check(storageKey)}`));
 	const dataHead = [
 		...contentHead,
 		...sideHead,
@@ -3957,9 +3971,8 @@ function emitSeparatedListFactory(
 	lines.push(...backend.data.construct(backend.name, { builder: fn, node: node.typeName, params: dataParams, head: dataHead, fields: dataFields }));
 
 	if (backend.name === 'drafts') {
-		const settings = [...(hasSeparatorKindOption ? [['separator', '_separator'] as const] : []), ...(hasDelimiterOption ? [['delimiter', '_delimiter'] as const] : [])];
 		const kind = factoryTypeDiscriminant(node.kind, nodeMap, kindEntries);
-		backend.kinds.add({ kind, build: draftBuildOf(fn, { items: contentStorageKey, ...(settings.length === 0 ? {} : { settings }) }), facts: draftFactsOf(node, backend.kinds, undefined, settings, nodeMap, kindEntries) });
+		backend.kinds.add({ kind, build: draftBuildOf(fn, { items: contentStorageKey, ...(settings.length === 0 ? {} : { settings: settings.map(({ option, storageKey }) => [option, storageKey] as const) }) }), facts: draftFactsOf(node, backend.kinds, undefined, settings, nodeMap, kindEntries) });
 		lines.push(stageLine(kind, dataFields, listBuiltName), '}');
 		return lines.join('\n');
 	}
@@ -4406,7 +4419,7 @@ function objectMembersOf(typeName: string): string {
 	return `object${typeName}`;
 }
 
-const OBJECT_MEMBER_VALUES = ['HANDLE', 'SELF', 'TREE', 'INPUT', 'ERROR_KIND_ID', 'startOf', 'placeSlot', 'callSetter', 'objectSlot', 'objectSlots', 'objectList', 'ownedList', 'listLength', 'listSeparatorOf', 'listOption', 'readInterior', 'receiverOf', 'applySetter', 'fillsSlot', 'refuseLoneDelimiter', 'storedSlotRead', 'triviaLeading', 'triviaTrailing', 'triviaWith', 'handleUpdate', 'handleWithEdits', 'objectRender', 'objectEngine', 'objectDispose', 'showPosition', 'leafView', 'interiorLeafView', 'errorView', 'handleToString', 'handleSave', 'renderText', 'leafLiteral'];
+const OBJECT_MEMBER_VALUES = ['HANDLE', 'SELF', 'TREE', 'INPUT', 'ERROR_KIND_ID', 'startOf', 'placeSlot', 'callSetter', 'objectSlot', 'objectSlots', 'objectList', 'ownedList', 'listLength', 'listSeparatorOf', 'listOption', 'readInterior', 'receiverOf', 'applySetter', 'fillsSlot', 'refuseLoneDelimiter', 'refuseSetting', 'storedSlotRead', 'triviaLeading', 'triviaTrailing', 'triviaWith', 'handleUpdate', 'handleWithEdits', 'objectRender', 'objectEngine', 'objectDispose', 'showPosition', 'leafView', 'interiorLeafView', 'errorView', 'handleToString', 'handleSave', 'renderText', 'leafLiteral'];
 const OBJECT_MEMBER_TYPES = ['Held', 'Received', 'EngineHandle', 'ListViewWrapper', 'NodeData', 'ObjectLink', 'WithMembers'];
 
 const SITTIR_TYPES_IMPORT_CANDIDATES = ['Admit', 'BareArray', 'BareNodesAt', 'LeafLiteral', ...LIST_ROW_TYPES, 'AnyUntypedNode', 'ConfigOf', 'LooseValue', 'NonEmptyArray', 'TwoOrMoreArray', 'NumberBeside', 'NumericConfig', 'NumericLiteral', 'OmitEach', 'RefuseUndeclared', 'RefusingConfig', 'SupertypeSurface', 'FoldBuilt', 'WidenSlots', 'RefusedWordsAt'];

@@ -778,10 +778,6 @@ The kind ids a slot may hold.
 
 The text a slot must hold.
 
-### `packages/types/src/engine-api.ts::StructureRow::delimiters`
-
-The values of `Delimiter` a list may keep. They stand apart from `kindIds` because a delimiter is no kind id, so a refusal names the members of `Delimiter`.
-
 ### `packages/types/src/vocabulary/argument.ts::ArgumentSynonyms::named`
 
 The synonym that stands for the canonical `named` in this vocabulary: 'keyword'.

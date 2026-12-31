@@ -18,6 +18,7 @@ import {
 	elementsWith,
 	rebuilt,
 	applySetter,
+	refuseSetting,
 	describeValue,
 	restItems,
 	blankArmStored,
@@ -3101,7 +3102,7 @@ function _buildStatementList$patch(
 	const { _item, _separator, _delimiter } = D.buildStatementList$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'statement_list', { items: _item });
-	handle?.verifyStored?.(TSKindId.StatementList as const, { _item, _separator, _delimiter });
+	handle?.verifyStored?.(TSKindId.StatementList as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.StatementList as const,
@@ -3189,6 +3190,24 @@ function _buildStatementList$set(
 			};
 			const _separator = options.separator;
 			const _delimiter = options.delimiter;
+			if (
+				_separator !== undefined &&
+				_separator !== TSKindId.SourceFileText &&
+				_separator !== TSKindId.Semi &&
+				_separator !== TSKindId.Null
+			)
+				refuseSetting('StatementList.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', _separator);
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'StatementList.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.StatementList as const,
@@ -6379,7 +6398,7 @@ function _buildImportSpecs$patch(
 	const { _item, _separator, _delimiter } = D.buildImportSpecs$data(elements, options, buildImportSpec);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'import_specs', { items: _item });
-	handle?.verifyStored?.(TSKindId.ImportSpecs as const, { _item, _separator, _delimiter });
+	handle?.verifyStored?.(TSKindId.ImportSpecs as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.ImportSpecs as const,
@@ -6466,6 +6485,24 @@ function _buildImportSpecs$set(
 			};
 			const _separator = options.separator;
 			const _delimiter = options.delimiter;
+			if (
+				_separator !== undefined &&
+				_separator !== TSKindId.SourceFileText &&
+				_separator !== TSKindId.Semi &&
+				_separator !== TSKindId.Null
+			)
+				refuseSetting('ImportSpecs.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', _separator);
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'ImportSpecs.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.ImportSpecs as const,
@@ -6555,7 +6592,7 @@ function _buildTypeParameterDeclarations$patch(
 	const { _item, _delimiter } = D.buildTypeParameterDeclarations$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_parameter_declarations', { items: _item });
-	handle?.verifyStored?.(TSKindId.TypeParameterDeclarations as const, { _item, _delimiter });
+	handle?.verifyStored?.(TSKindId.TypeParameterDeclarations as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.TypeParameterDeclarations as const,
@@ -6610,6 +6647,17 @@ function _buildTypeParameterDeclarations$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'TypeParameterDeclarations.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.TypeParameterDeclarations as const,
@@ -6669,7 +6717,7 @@ function _buildParameterListElements$patch(
 	const { _item, _delimiter } = D.buildParameterListElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'parameter_list_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.ParameterListElements as const, { _item, _delimiter });
+	handle?.verifyStored?.(TSKindId.ParameterListElements as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.ParameterListElements as const,
@@ -6736,6 +6784,17 @@ function _buildParameterListElements$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'ParameterListElements.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.ParameterListElements as const,
@@ -6799,7 +6858,7 @@ function _buildTypeElems$patch(
 	const { _item, _delimiter } = D.buildTypeElems$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_elems', { items: _item });
-	handle?.verifyStored?.(TSKindId.TypeElems as const, { _item, _delimiter });
+	handle?.verifyStored?.(TSKindId.TypeElems as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.TypeElems as const,
@@ -6850,6 +6909,17 @@ function _buildTypeElems$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'TypeElems.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(source, TSKindId.TypeElems as const, _delimiter, undefined) as unknown as T.TypeElems.Bound;
 		}
 	}
@@ -6920,7 +6990,7 @@ function _buildFieldDeclarations$patch(
 	const { _item, _separator, _delimiter } = D.buildFieldDeclarations$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'field_declarations', { items: _item });
-	handle?.verifyStored?.(TSKindId.FieldDeclarations as const, { _item, _separator, _delimiter });
+	handle?.verifyStored?.(TSKindId.FieldDeclarations as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.FieldDeclarations as const,
@@ -6996,6 +7066,24 @@ function _buildFieldDeclarations$set(
 			};
 			const _separator = options.separator;
 			const _delimiter = options.delimiter;
+			if (
+				_separator !== undefined &&
+				_separator !== TSKindId.SourceFileText &&
+				_separator !== TSKindId.Semi &&
+				_separator !== TSKindId.Null
+			)
+				refuseSetting('FieldDeclarations.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', _separator);
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'FieldDeclarations.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.FieldDeclarations as const,
@@ -7082,7 +7170,7 @@ function _buildInterfaceElems$patch(
 	const { _item, _separator, _delimiter } = D.buildInterfaceElems$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'interface_elems', { items: _item });
-	handle?.verifyStored?.(TSKindId.InterfaceElems as const, { _item, _separator, _delimiter });
+	handle?.verifyStored?.(TSKindId.InterfaceElems as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.InterfaceElems as const,
@@ -7158,6 +7246,24 @@ function _buildInterfaceElems$set(
 			};
 			const _separator = options.separator;
 			const _delimiter = options.delimiter;
+			if (
+				_separator !== undefined &&
+				_separator !== TSKindId.SourceFileText &&
+				_separator !== TSKindId.Semi &&
+				_separator !== TSKindId.Null
+			)
+				refuseSetting('InterfaceElems.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', _separator);
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'InterfaceElems.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.InterfaceElems as const,
@@ -7237,7 +7343,7 @@ function _buildArgumentListElements$patch(
 	const { _item, _delimiter } = D.buildArgumentListElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'argument_list_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.ArgumentListElements as const, { _item, _delimiter });
+	handle?.verifyStored?.(TSKindId.ArgumentListElements as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.ArgumentListElements as const,
@@ -7292,6 +7398,17 @@ function _buildArgumentListElements$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'ArgumentListElements.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.ArgumentListElements as const,
@@ -7349,7 +7466,7 @@ function _buildTypes$patch(
 	const { _item, _delimiter } = D.buildTypes$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'types', { items: _item });
-	handle?.verifyStored?.(TSKindId.Types as const, { _item, _delimiter });
+	handle?.verifyStored?.(TSKindId.Types as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.Types as const,
@@ -7392,6 +7509,13 @@ function _buildTypes$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting('Types.delimiter', 'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken', _delimiter);
 			return setListOptions(source, TSKindId.Types as const, _delimiter, undefined) as unknown as T.Types.Bound;
 		}
 	}
@@ -7444,7 +7568,7 @@ function _buildLiteralValueElements$patch(
 	const { _item, _delimiter } = D.buildLiteralValueElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'literal_value_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.LiteralValueElements as const, { _item, _delimiter });
+	handle?.verifyStored?.(TSKindId.LiteralValueElements as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.LiteralValueElements as const,
@@ -7499,6 +7623,17 @@ function _buildLiteralValueElements$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'LiteralValueElements.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.LiteralValueElements as const,
@@ -7676,7 +7811,7 @@ function _buildSourceFileStatements$patch(
 	const { _item, _separator, _delimiter } = D.buildSourceFileStatements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'source_file_statements', { items: _item });
-	handle?.verifyStored?.(TSKindId.SourceFileStatements as const, { _item, _separator, _delimiter });
+	handle?.verifyStored?.(TSKindId.SourceFileStatements as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.SourceFileStatements as const,
@@ -7762,6 +7897,24 @@ function _buildSourceFileStatements$set(
 			};
 			const _separator = options.separator;
 			const _delimiter = options.delimiter;
+			if (
+				_separator !== undefined &&
+				_separator !== TSKindId.SourceFileText &&
+				_separator !== TSKindId.Semi &&
+				_separator !== TSKindId.Null
+			)
+				refuseSetting('SourceFileStatements.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', _separator);
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'SourceFileStatements.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.SourceFileStatements as const,
@@ -7911,7 +8064,7 @@ function _buildConstSpecs$patch(
 	const { _item, _separator, _delimiter } = D.buildConstSpecs$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'const_specs', { items: _item });
-	handle?.verifyStored?.(TSKindId.ConstSpecs as const, { _item, _separator, _delimiter });
+	handle?.verifyStored?.(TSKindId.ConstSpecs as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.ConstSpecs as const,
@@ -7987,6 +8140,24 @@ function _buildConstSpecs$set(
 			};
 			const _separator = options.separator;
 			const _delimiter = options.delimiter;
+			if (
+				_separator !== undefined &&
+				_separator !== TSKindId.SourceFileText &&
+				_separator !== TSKindId.Semi &&
+				_separator !== TSKindId.Null
+			)
+				refuseSetting('ConstSpecs.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', _separator);
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'ConstSpecs.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.ConstSpecs as const,
@@ -8073,7 +8244,7 @@ function _buildVarSpecs$patch(
 	const { _item, _separator, _delimiter } = D.buildVarSpecs$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'var_specs', { items: _item });
-	handle?.verifyStored?.(TSKindId.VarSpecs as const, { _item, _separator, _delimiter });
+	handle?.verifyStored?.(TSKindId.VarSpecs as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.VarSpecs as const,
@@ -8149,6 +8320,24 @@ function _buildVarSpecs$set(
 			};
 			const _separator = options.separator;
 			const _delimiter = options.delimiter;
+			if (
+				_separator !== undefined &&
+				_separator !== TSKindId.SourceFileText &&
+				_separator !== TSKindId.Semi &&
+				_separator !== TSKindId.Null
+			)
+				refuseSetting('VarSpecs.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', _separator);
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'VarSpecs.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(source, TSKindId.VarSpecs as const, _delimiter, _separator) as unknown as T.VarSpecs.Bound;
 		}
 	}
@@ -8289,7 +8478,7 @@ function _buildTypeSpecs$patch(
 	const { _item, _separator, _delimiter } = D.buildTypeSpecs$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_specs', { items: _item });
-	handle?.verifyStored?.(TSKindId.TypeSpecs as const, { _item, _separator, _delimiter });
+	handle?.verifyStored?.(TSKindId.TypeSpecs as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.TypeSpecs as const,
@@ -8365,6 +8554,24 @@ function _buildTypeSpecs$set(
 			};
 			const _separator = options.separator;
 			const _delimiter = options.delimiter;
+			if (
+				_separator !== undefined &&
+				_separator !== TSKindId.SourceFileText &&
+				_separator !== TSKindId.Semi &&
+				_separator !== TSKindId.Null
+			)
+				refuseSetting('TypeSpecs.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', _separator);
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'TypeSpecs.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.TypeSpecs as const,

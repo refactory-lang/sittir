@@ -27,6 +27,7 @@ import {
 	elementsWith,
 	rebuilt,
 	applySetter,
+	refuseSetting,
 	describeValue,
 	restItems,
 	blankArmStored,
@@ -12778,7 +12779,7 @@ function _buildExportSpecifiers$patch(
 	const { _item, _delimiter } = D.buildExportSpecifiers$data(elements, options, buildExportSpecifier);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'export_specifiers', { items: _item });
-	handle?.verifyStored?.(TSKindId.ExportSpecifiers as const, { _item, _delimiter });
+	handle?.verifyStored?.(TSKindId.ExportSpecifiers as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.ExportSpecifiers as const,
@@ -12842,6 +12843,17 @@ function _buildExportSpecifiers$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'ExportSpecifiers.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.ExportSpecifiers as const,
@@ -12909,7 +12921,7 @@ function _buildImportSpecifiers$patch(
 	const { _item, _delimiter } = D.buildImportSpecifiers$data(elements, options, buildImportSpecifier);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'import_specifiers', { items: _item });
-	handle?.verifyStored?.(TSKindId.ImportSpecifiers as const, { _item, _delimiter });
+	handle?.verifyStored?.(TSKindId.ImportSpecifiers as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.ImportSpecifiers as const,
@@ -12971,6 +12983,17 @@ function _buildImportSpecifiers$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'ImportSpecifiers.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.ImportSpecifiers as const,
@@ -13034,7 +13057,7 @@ function _buildFormalParametersElements$patch(
 	const { _item, _delimiter } = D.buildFormalParametersElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'formal_parameters_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.FormalParametersElements as const, { _item, _delimiter });
+	handle?.verifyStored?.(TSKindId.FormalParametersElements as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.FormalParametersElements as const,
@@ -13093,6 +13116,17 @@ function _buildFormalParametersElements$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'FormalParametersElements.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.FormalParametersElements as const,
@@ -13188,7 +13222,7 @@ function _buildEnumBodyElements$patch(
 	const { _item, _delimiter } = D.buildEnumBodyElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'enum_body_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.EnumBodyElements as const, { _item, _delimiter });
+	handle?.verifyStored?.(TSKindId.EnumBodyElements as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.EnumBodyElements as const,
@@ -13239,6 +13273,17 @@ function _buildEnumBodyElements$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'EnumBodyElements.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.EnumBodyElements as const,
@@ -13296,7 +13341,7 @@ function _buildTypes$patch(
 	const { _item, _delimiter } = D.buildTypes$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'types', { items: _item });
-	handle?.verifyStored?.(TSKindId.Types as const, { _item, _delimiter });
+	handle?.verifyStored?.(TSKindId.Types as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.Types as const,
@@ -13339,6 +13384,13 @@ function _buildTypes$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting('Types.delimiter', 'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken', _delimiter);
 			return setListOptions(source, TSKindId.Types as const, _delimiter, undefined) as unknown as T.Types.Bound;
 		}
 	}
@@ -13384,7 +13436,7 @@ function _buildTypeParametersElements$patch(
 	const { _item, _delimiter } = D.buildTypeParametersElements$data(elements, options, buildTypeParameter);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'type_parameters_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.TypeParametersElements as const, { _item, _delimiter });
+	handle?.verifyStored?.(TSKindId.TypeParametersElements as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.TypeParametersElements as const,
@@ -13446,6 +13498,17 @@ function _buildTypeParametersElements$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'TypeParametersElements.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.TypeParametersElements as const,
@@ -13509,7 +13572,7 @@ function _buildTupleTypeMembers$patch(
 	const { _item, _delimiter } = D.buildTupleTypeMembers$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'tuple_type_members', { items: _item });
-	handle?.verifyStored?.(TSKindId.TupleTypeMembers as const, { _item, _delimiter });
+	handle?.verifyStored?.(TSKindId.TupleTypeMembers as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.TupleTypeMembers as const,
@@ -13573,6 +13636,17 @@ function _buildTupleTypeMembers$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'TupleTypeMembers.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.TupleTypeMembers as const,
@@ -13953,7 +14027,7 @@ function _buildImportAttributeElements$patch(
 	const { _item, _delimiter } = D.buildImportAttributeElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'import_attribute_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.ImportAttributeElements as const, { _item, _delimiter });
+	handle?.verifyStored?.(TSKindId.ImportAttributeElements as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.ImportAttributeElements as const,
@@ -14010,6 +14084,17 @@ function _buildImportAttributeElements$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'ImportAttributeElements.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.ImportAttributeElements as const,
@@ -14193,7 +14278,7 @@ function _buildReexportSpecifiers$patch(
 	const { _item, _delimiter } = D.buildReexportSpecifiers$data(elements, options, buildReexportSpecifier);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'reexport_specifiers', { items: _item });
-	handle?.verifyStored?.(TSKindId.ReexportSpecifiers as const, { _item, _delimiter });
+	handle?.verifyStored?.(TSKindId.ReexportSpecifiers as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.ReexportSpecifiers as const,
@@ -14257,6 +14342,17 @@ function _buildReexportSpecifiers$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'ReexportSpecifiers.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.ReexportSpecifiers as const,
@@ -15521,7 +15617,7 @@ function _buildObjectTypeContent$patch(
 	const { _item, _separator, _delimiter } = D.buildObjectTypeContent$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'object_type_content', { items: _item });
-	handle?.verifyStored?.(TSKindId.ObjectTypeContent as const, { _item, _separator, _delimiter });
+	handle?.verifyStored?.(TSKindId.ObjectTypeContent as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.ObjectTypeContent as const,
@@ -15637,6 +15733,26 @@ function _buildObjectTypeContent$set(
 			};
 			const _separator = options.separator;
 			const _delimiter = options.delimiter;
+			if (
+				_separator !== undefined &&
+				_separator !== TSKindId.Comma &&
+				_separator !== TSKindId.Semi &&
+				_separator !== TSKindId.AutomaticSemicolon
+			)
+				refuseSetting('ObjectTypeContent.separator', 'kinds.Comma, kinds.Semi, kinds.AutomaticSemicolon', _separator);
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Leading &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.Both &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'ObjectTypeContent.delimiter',
+					'Delimiter.None, Delimiter.Leading, Delimiter.Trailing, Delimiter.Both, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.ObjectTypeContent as const,
@@ -22792,7 +22908,7 @@ function _buildObjectProperties$patch(
 	const { _item, _delimiter } = D.buildObjectProperties$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'object_properties', { items: _item });
-	handle?.verifyStored?.(TSKindId.ObjectProperties as const, { _item, _delimiter });
+	handle?.verifyStored?.(TSKindId.ObjectProperties as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.ObjectProperties as const,
@@ -22847,6 +22963,17 @@ function _buildObjectProperties$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'ObjectProperties.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.ObjectProperties as const,
@@ -22906,7 +23033,7 @@ function _buildObjectPatternProperties$patch(
 	const { _item, _delimiter } = D.buildObjectPatternProperties$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'object_pattern_properties', { items: _item });
-	handle?.verifyStored?.(TSKindId.ObjectPatternProperties as const, { _item, _delimiter });
+	handle?.verifyStored?.(TSKindId.ObjectPatternProperties as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.ObjectPatternProperties as const,
@@ -22963,6 +23090,17 @@ function _buildObjectPatternProperties$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'ObjectPatternProperties.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.ObjectPatternProperties as const,
@@ -24664,7 +24802,7 @@ function _buildOrTypeExpression$patch(
 	const { _types, _delimiter } = D.buildOrTypeExpression$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'or_type_expression', { types: _types });
-	handle?.verifyStored?.(TSKindId.OrTypeExpression as const, { _types, _delimiter });
+	handle?.verifyStored?.(TSKindId.OrTypeExpression as const, { _types });
 	const node = setSlots(
 		source,
 		TSKindId.OrTypeExpression as const,
@@ -24729,7 +24867,7 @@ function _buildAndTypeExpression$patch(
 	const { _types, _delimiter } = D.buildAndTypeExpression$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'and_type_expression', { types: _types });
-	handle?.verifyStored?.(TSKindId.AndTypeExpression as const, { _types, _delimiter });
+	handle?.verifyStored?.(TSKindId.AndTypeExpression as const, { _types });
 	const node = setSlots(
 		source,
 		TSKindId.AndTypeExpression as const,

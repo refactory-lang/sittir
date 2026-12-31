@@ -444,6 +444,8 @@ export function settingKey(_kind: number, _slot: string): string | undefined {
 	return undefined;
 }
 
+export function checkSetting(_kind: number, _slot: string, _value: unknown): void {}
+
 export function itemsSlot(_kind: number): string | undefined {
 	return undefined;
 }

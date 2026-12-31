@@ -26,6 +26,7 @@ import {
 	rebuilt,
 	applySetter,
 	fillsSlot,
+	refuseSetting,
 	describeValue,
 	restItems,
 	blankArmStored,
@@ -17012,7 +17013,7 @@ function _buildEnumMemberDeclarationListElements$patch(
 	const { _item, _delimiter } = D.buildEnumMemberDeclarationListElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'enum_member_declaration_list_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.EnumMemberDeclarationListElements as const, { _item, _delimiter });
+	handle?.verifyStored?.(TSKindId.EnumMemberDeclarationListElements as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.EnumMemberDeclarationListElements as const,
@@ -17071,6 +17072,17 @@ function _buildEnumMemberDeclarationListElements$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'EnumMemberDeclarationListElements.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.EnumMemberDeclarationListElements as const,
@@ -17130,7 +17142,7 @@ function _buildArguments$patch(
 	const { _item, _delimiter } = D.buildArguments$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'arguments', { items: _item });
-	handle?.verifyStored?.(TSKindId.Arguments as const, { _item, _delimiter });
+	handle?.verifyStored?.(TSKindId.Arguments as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.Arguments as const,
@@ -17181,6 +17193,17 @@ function _buildArguments$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'Arguments.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(source, TSKindId.Arguments as const, _delimiter, undefined) as unknown as T.Arguments.Bound;
 		}
 	}
@@ -17233,7 +17256,7 @@ function _buildListPatternElements$patch(
 	const { _item, _delimiter } = D.buildListPatternElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'list_pattern_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.ListPatternElements as const, { _item, _delimiter });
+	handle?.verifyStored?.(TSKindId.ListPatternElements as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.ListPatternElements as const,
@@ -17288,6 +17311,17 @@ function _buildListPatternElements$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'ListPatternElements.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.ListPatternElements as const,
@@ -17345,7 +17379,7 @@ function _buildSubpatterns$patch(
 	const { _item, _delimiter } = D.buildSubpatterns$data(elements, options, buildSubpattern);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'subpatterns', { items: _item });
-	handle?.verifyStored?.(TSKindId.Subpatterns as const, { _item, _delimiter });
+	handle?.verifyStored?.(TSKindId.Subpatterns as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.Subpatterns as const,
@@ -17403,6 +17437,17 @@ function _buildSubpatterns$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'Subpatterns.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.Subpatterns as const,
@@ -17466,7 +17511,7 @@ function _buildSwitchExpressionArms$patch(
 	const { _item, _delimiter } = D.buildSwitchExpressionArms$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'switch_expression_arms', { items: _item });
-	handle?.verifyStored?.(TSKindId.SwitchExpressionArms as const, { _item, _delimiter });
+	handle?.verifyStored?.(TSKindId.SwitchExpressionArms as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.SwitchExpressionArms as const,
@@ -17521,6 +17566,17 @@ function _buildSwitchExpressionArms$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'SwitchExpressionArms.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.SwitchExpressionArms as const,
@@ -17578,7 +17634,7 @@ function _buildAnonymousObjectMemberDeclarators$patch(
 	const { _item, _delimiter } = D.buildAnonymousObjectMemberDeclarators$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'anonymous_object_member_declarators', { items: _item });
-	handle?.verifyStored?.(TSKindId.AnonymousObjectMemberDeclarators as const, { _item, _delimiter });
+	handle?.verifyStored?.(TSKindId.AnonymousObjectMemberDeclarators as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.AnonymousObjectMemberDeclarators as const,
@@ -17637,6 +17693,17 @@ function _buildAnonymousObjectMemberDeclarators$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'AnonymousObjectMemberDeclarators.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.AnonymousObjectMemberDeclarators as const,
@@ -17704,7 +17771,7 @@ function _buildCollectionElements$patch(
 	const { _item, _delimiter } = D.buildCollectionElements$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'collection_elements', { items: _item });
-	handle?.verifyStored?.(TSKindId.CollectionElements as const, { _item, _delimiter });
+	handle?.verifyStored?.(TSKindId.CollectionElements as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.CollectionElements as const,
@@ -17755,6 +17822,17 @@ function _buildCollectionElements$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'CollectionElements.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.CollectionElements as const,
@@ -17828,7 +17906,7 @@ function _buildExpressions$patch(
 	const { _item, _delimiter } = D.buildExpressions$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'expressions', { items: _item });
-	handle?.verifyStored?.(TSKindId.Expressions as const, { _item, _delimiter });
+	handle?.verifyStored?.(TSKindId.Expressions as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.Expressions as const,
@@ -17879,6 +17957,17 @@ function _buildExpressions$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'Expressions.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.Expressions as const,
@@ -17936,7 +18025,7 @@ function _buildWithInitializers$patch(
 	const { _item, _delimiter } = D.buildWithInitializers$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'with_initializers', { items: _item });
-	handle?.verifyStored?.(TSKindId.WithInitializers as const, { _item, _delimiter });
+	handle?.verifyStored?.(TSKindId.WithInitializers as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.WithInitializers as const,
@@ -17987,6 +18076,17 @@ function _buildWithInitializers$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'WithInitializers.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.WithInitializers as const,

@@ -11,6 +11,7 @@ import {
 	wrapHoisted,
 	isNodeOfKind,
 	hydrateStored,
+	refuseSetting,
 	describeValue,
 	blankArmStored,
 	toElement,
@@ -584,6 +585,24 @@ export function buildStatementList$data(
 	const _item = rejectBareText(elements, 'StatementList.items', 'a built Statement / EmptyLabeledStatement');
 	const _separator = options.separator;
 	const _delimiter = options.delimiter;
+	if (
+		_separator !== undefined &&
+		_separator !== TSKindId.SourceFileText &&
+		_separator !== TSKindId.Semi &&
+		_separator !== TSKindId.Null
+	)
+		refuseSetting('StatementList.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', _separator);
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting(
+			'StatementList.delimiter',
+			'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+			_delimiter
+		);
 	return { _item, _separator, _delimiter } as unknown as Pick<T.StatementList, '_item' | '_separator' | '_delimiter'>;
 }
 
@@ -1064,6 +1083,24 @@ export function buildImportSpecs$data(
 	const _item = _mapped;
 	const _separator = options.separator;
 	const _delimiter = options.delimiter;
+	if (
+		_separator !== undefined &&
+		_separator !== TSKindId.SourceFileText &&
+		_separator !== TSKindId.Semi &&
+		_separator !== TSKindId.Null
+	)
+		refuseSetting('ImportSpecs.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', _separator);
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting(
+			'ImportSpecs.delimiter',
+			'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+			_delimiter
+		);
 	return { _item, _separator, _delimiter } as unknown as Pick<T.ImportSpecs, '_item' | '_separator' | '_delimiter'>;
 }
 
@@ -1073,6 +1110,17 @@ export function buildTypeParameterDeclarations$data(
 ): Pick<T.TypeParameterDeclarations, '_item' | '_delimiter'> {
 	const _item = rejectBareText(elements, 'TypeParameterDeclarations.items', 'a built TypeParameterDeclaration');
 	const _delimiter = options.delimiter;
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting(
+			'TypeParameterDeclarations.delimiter',
+			'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+			_delimiter
+		);
 	return { _item, _delimiter } as unknown as Pick<T.TypeParameterDeclarations, '_item' | '_delimiter'>;
 }
 
@@ -1088,6 +1136,17 @@ export function buildParameterListElements$data(
 		'a built ParameterDeclaration / VariadicParameterDeclaration'
 	);
 	const _delimiter = options.delimiter;
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting(
+			'ParameterListElements.delimiter',
+			'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+			_delimiter
+		);
 	return { _item, _delimiter } as unknown as Pick<T.ParameterListElements, '_item' | '_delimiter'>;
 }
 
@@ -1097,6 +1156,13 @@ export function buildTypeElems$data(
 ): Pick<T.TypeElems, '_item' | '_delimiter'> {
 	const _item = rejectBareText(elements, 'TypeElems.items', 'a built TypeElem');
 	const _delimiter = options.delimiter;
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting('TypeElems.delimiter', 'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken', _delimiter);
 	return { _item, _delimiter } as unknown as Pick<T.TypeElems, '_item' | '_delimiter'>;
 }
 
@@ -1110,6 +1176,24 @@ export function buildFieldDeclarations$data(
 	const _item = rejectBareText(elements, 'FieldDeclarations.items', 'a built FieldDeclaration');
 	const _separator = options.separator;
 	const _delimiter = options.delimiter;
+	if (
+		_separator !== undefined &&
+		_separator !== TSKindId.SourceFileText &&
+		_separator !== TSKindId.Semi &&
+		_separator !== TSKindId.Null
+	)
+		refuseSetting('FieldDeclarations.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', _separator);
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting(
+			'FieldDeclarations.delimiter',
+			'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+			_delimiter
+		);
 	return { _item, _separator, _delimiter } as unknown as Pick<
 		T.FieldDeclarations,
 		'_item' | '_separator' | '_delimiter'
@@ -1126,6 +1210,24 @@ export function buildInterfaceElems$data(
 	const _item = rejectBareText(elements, 'InterfaceElems.items', 'a built MethodElem / TypeElem');
 	const _separator = options.separator;
 	const _delimiter = options.delimiter;
+	if (
+		_separator !== undefined &&
+		_separator !== TSKindId.SourceFileText &&
+		_separator !== TSKindId.Semi &&
+		_separator !== TSKindId.Null
+	)
+		refuseSetting('InterfaceElems.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', _separator);
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting(
+			'InterfaceElems.delimiter',
+			'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+			_delimiter
+		);
 	return { _item, _separator, _delimiter } as unknown as Pick<T.InterfaceElems, '_item' | '_separator' | '_delimiter'>;
 }
 
@@ -1135,6 +1237,17 @@ export function buildArgumentListElements$data(
 ): Pick<T.ArgumentListElements, '_item' | '_delimiter'> {
 	const _item = rejectBareText(elements, 'ArgumentListElements.items', 'a built Expression / VariadicArgument');
 	const _delimiter = options.delimiter;
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting(
+			'ArgumentListElements.delimiter',
+			'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+			_delimiter
+		);
 	return { _item, _delimiter } as unknown as Pick<T.ArgumentListElements, '_item' | '_delimiter'>;
 }
 
@@ -1144,6 +1257,13 @@ export function buildTypes$data(
 ): Pick<T.Types, '_item' | '_delimiter'> {
 	const _item = rejectBareText(elements, 'Types.items', 'a built Type');
 	const _delimiter = options.delimiter;
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting('Types.delimiter', 'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken', _delimiter);
 	return { _item, _delimiter } as unknown as Pick<T.Types, '_item' | '_delimiter'>;
 }
 
@@ -1153,6 +1273,17 @@ export function buildLiteralValueElements$data(
 ): Pick<T.LiteralValueElements, '_item' | '_delimiter'> {
 	const _item = rejectBareText(elements, 'LiteralValueElements.items', 'a built LiteralElement / KeyedElement');
 	const _delimiter = options.delimiter;
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting(
+			'LiteralValueElements.delimiter',
+			'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+			_delimiter
+		);
 	return { _item, _delimiter } as unknown as Pick<T.LiteralValueElements, '_item' | '_delimiter'>;
 }
 
@@ -1186,6 +1317,24 @@ export function buildSourceFileStatements$data(
 	);
 	const _separator = options.separator;
 	const _delimiter = options.delimiter;
+	if (
+		_separator !== undefined &&
+		_separator !== TSKindId.SourceFileText &&
+		_separator !== TSKindId.Semi &&
+		_separator !== TSKindId.Null
+	)
+		refuseSetting('SourceFileStatements.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', _separator);
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting(
+			'SourceFileStatements.delimiter',
+			'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+			_delimiter
+		);
 	return { _item, _separator, _delimiter } as unknown as Pick<
 		T.SourceFileStatements,
 		'_item' | '_separator' | '_delimiter'
@@ -1207,6 +1356,20 @@ export function buildConstSpecs$data(
 	const _item = rejectBareText(elements, 'ConstSpecs.items', 'a built ConstSpec');
 	const _separator = options.separator;
 	const _delimiter = options.delimiter;
+	if (
+		_separator !== undefined &&
+		_separator !== TSKindId.SourceFileText &&
+		_separator !== TSKindId.Semi &&
+		_separator !== TSKindId.Null
+	)
+		refuseSetting('ConstSpecs.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', _separator);
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting('ConstSpecs.delimiter', 'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken', _delimiter);
 	return { _item, _separator, _delimiter } as unknown as Pick<T.ConstSpecs, '_item' | '_separator' | '_delimiter'>;
 }
 
@@ -1220,6 +1383,20 @@ export function buildVarSpecs$data(
 	const _item = rejectBareText(elements, 'VarSpecs.items', 'a built VarSpec');
 	const _separator = options.separator;
 	const _delimiter = options.delimiter;
+	if (
+		_separator !== undefined &&
+		_separator !== TSKindId.SourceFileText &&
+		_separator !== TSKindId.Semi &&
+		_separator !== TSKindId.Null
+	)
+		refuseSetting('VarSpecs.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', _separator);
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting('VarSpecs.delimiter', 'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken', _delimiter);
 	return { _item, _separator, _delimiter } as unknown as Pick<T.VarSpecs, '_item' | '_separator' | '_delimiter'>;
 }
 
@@ -1238,6 +1415,20 @@ export function buildTypeSpecs$data(
 	const _item = rejectBareText(elements, 'TypeSpecs.items', 'a built TypeSpec / TypeAlias');
 	const _separator = options.separator;
 	const _delimiter = options.delimiter;
+	if (
+		_separator !== undefined &&
+		_separator !== TSKindId.SourceFileText &&
+		_separator !== TSKindId.Semi &&
+		_separator !== TSKindId.Null
+	)
+		refuseSetting('TypeSpecs.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', _separator);
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting('TypeSpecs.delimiter', 'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken', _delimiter);
 	return { _item, _separator, _delimiter } as unknown as Pick<T.TypeSpecs, '_item' | '_separator' | '_delimiter'>;
 }
 

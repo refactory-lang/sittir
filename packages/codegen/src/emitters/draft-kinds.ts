@@ -24,7 +24,7 @@ export interface DraftFacts {
 	readonly counts: readonly string[];
 	readonly crosses: readonly (readonly [slot: string, others: readonly string[]])[];
 	readonly branch: { readonly slots: readonly string[]; readonly required: readonly string[] } | undefined;
-	readonly settings: readonly (readonly [option: string, storageKey: string])[];
+	readonly settings: readonly { readonly option: string; readonly storageKey: string; readonly check: (value: string) => string }[];
 	readonly wrappers: readonly (readonly [slot: string, wrapper: string])[];
 	readonly keys: readonly DraftGroupKey[];
 	readonly lists: readonly (readonly [slot: string, list: string])[];
@@ -84,11 +84,12 @@ const DRAFT_FUNCTIONS: readonly DraftFunction[] = [
 	{ name: 'clearCrossed', params: [KIND, SLOT, ['clear', ON_SLOT]], returns: 'void', answer: ({ facts: { crosses } }) => (crosses.length === 0 ? undefined : `${crosses.map(([slot, others]) => `if (slot === ${asciiJson(slot)}) { ${callingEach('clear', others)} }`).join(' ')} return;`) },
 	{ name: 'clearBranch', params: [KIND, SLOT, ['clear', ON_SLOT]], returns: 'void', answer: ({ facts: { branch } }) => (branch === undefined ? undefined : `if (${branch.required.map((slot) => `slot === ${asciiJson(slot)}`).join(' || ')}) { ${callingEach('clear', branch.slots)} } return;`) },
 	{ name: 'branchSlots', params: [KIND], returns: 'readonly string[]', answer: ({ facts: { branch } }) => answering(branch === undefined ? undefined : asciiJson(branch.slots)), otherwise: '[]' },
-	{ name: 'settingKey', params: [KIND, SLOT], returns: 'string | undefined', answer: ({ facts }) => answerBySlot(facts.settings.map(([option, storageKey]) => [option, asciiJson(storageKey)]), 'undefined'), otherwise: 'undefined' },
+	{ name: 'settingKey', params: [KIND, SLOT], returns: 'string | undefined', answer: ({ facts }) => answerBySlot(facts.settings.map(({ option, storageKey }) => [option, asciiJson(storageKey)]), 'undefined'), otherwise: 'undefined' },
+	{ name: 'checkSetting', params: [KIND, SLOT, ['value', 'unknown']], returns: 'void', answer: ({ facts: { settings } }) => (settings.length === 0 ? undefined : `${settings.map(({ option, check }) => `if (slot === ${asciiJson(option)}) { ${check('value')} }`).join(' ')} return;`) },
 	{ name: 'itemsSlot', params: [KIND], returns: 'string | undefined', answer: ({ facts: { items } }) => answering(items === undefined ? undefined : asciiJson(items.slot)), otherwise: 'undefined' },
 	{ name: 'itemWrapper', params: [KIND], returns: 'ListViewWrapper | undefined', answer: ({ facts: { items } }) => answering(items?.wrapper), otherwise: 'undefined' },
 	{ name: 'loneDelimiter', params: [KIND], returns: "readonly [itemsSlot: string, side: 'leading' | 'trailing'] | undefined", answer: ({ facts: { lone } }) => answering(lone === undefined ? undefined : asciiJson(lone)), otherwise: 'undefined' },
-	{ name: 'shownNames', params: [KIND], returns: 'readonly string[]', answer: ({ facts: { keys, settings } }) => (keys.length + settings.length === 0 ? undefined : answering(asciiJson([...keys.map(({ name }) => name), ...settings.map(([option]) => option)]))), otherwise: '[]' },
+	{ name: 'shownNames', params: [KIND], returns: 'readonly string[]', answer: ({ facts: { keys, settings } }) => (keys.length + settings.length === 0 ? undefined : answering(asciiJson([...keys.map(({ name }) => name), ...settings.map(({ option }) => option)]))), otherwise: '[]' },
 	{ name: 'checkDraft', params: [KIND, ['node', 'Readonly<Record<string, () => unknown>>'], ['handle', 'EngineHandle']], returns: 'void', answer: ({ facts: { check } }) => (check === undefined ? undefined : `${check}; return;`) }
 ];
 

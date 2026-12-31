@@ -5,7 +5,6 @@ export interface NamedMembership extends KindMembership {
 	readonly view?: (data: object) => object;
 }
 import { checkArms } from './arm-check.ts';
-import { Delimiter } from './delimiter.ts';
 import { rejectBareText } from './runtime.ts';
 import { isItemConfig, isNodeValue } from './utils.ts';
 import { isArenaNode } from './built-arena.ts';
@@ -186,21 +185,12 @@ export function checkRow(node: Readonly<Record<string, unknown>>, row: Structure
 		requireScalar(node[storage], label, 'a boolean', (value) => typeof value === 'boolean');
 	}
 	for (const [storage, label, kinds] of row.kindIds ?? []) {
-		const named = (kind: number): string => membership.nameOf?.(kind) ?? String(kind);
-		requireScalar(node[storage], label, `a kind id of ${kinds.map(named).join(' / ')}`, (value) => typeof value === 'number' && kinds.includes(value), (value) => (typeof value === 'number' ? membership.nameOf?.(value) : undefined));
+		requireScalar(node[storage], label, `a kind id of ${kinds.join(' / ')}`, (value) => typeof value === 'number' && kinds.includes(value));
 	}
 	for (const [storage, label, texts] of row.texts ?? []) {
 		requireScalar(node[storage], label, `one of ${texts.map((text) => `'${text}'`).join(' / ')}`, (value) => typeof value === 'string' && texts.includes(value));
 	}
-	for (const [storage, label, values] of row.delimiters ?? []) {
-		requireScalar(node[storage], label, values.map(delimiterName).join(' / '), (value) => values.includes(value as number), (value) => (typeof value === 'number' ? delimiterName(value) : undefined));
-	}
 	checkArms(node, row);
-}
-
-function delimiterName(value: number): string {
-	const member = Object.entries(Delimiter).find(([, held]) => held === value);
-	return member === undefined ? String(value) : `Delimiter.${member[0]}`;
 }
 
 function checkFinal(items: unknown, label: string, rest: readonly number[], last: readonly number[], membership: NamedMembership): void {
@@ -233,10 +223,10 @@ function rejectNonNode(value: unknown, label: string, expected: string): unknown
 	return value;
 }
 
-function requireScalar(value: unknown, label: string, expected: string, holds: (value: unknown) => boolean, nameOf?: (value: unknown) => string | undefined): void {
+function requireScalar(value: unknown, label: string, expected: string, holds: (value: unknown) => boolean): void {
 	const listed = Array.isArray(value);
 	(listed ? (value as readonly unknown[]) : [value]).forEach((item, i) => {
-		if (item !== undefined && item !== null && !holds(item)) throw new Error(`${label}: takes ${expected}, not ${nameOf?.(item) ?? describeValue(item)}${listed ? ` at index ${i}` : ''}`);
+		if (item !== undefined && item !== null && !holds(item)) throw new Error(`${label}: takes ${expected}, not ${describeValue(item)}${listed ? ` at index ${i}` : ''}`);
 	});
 }
 

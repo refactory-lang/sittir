@@ -2125,7 +2125,7 @@ The handle's `admitGroup`, chosen once at assembly: `undefined` in the default m
 
 ### `packages/common/src/verify-structure.ts::checkRow`
 
-One kind's structure row checked against one node's stored values: its required slots, its single-valued and non-empty lists, its `final` list rule (`checkFinal`), the texts in slots that take none (`checkTexts`), its node-only slots (`rejectNonNode` and `rejectForeignKind`), its boolean, kind id and text slots and a list's delimiter (`requireScalar`, which holds each item of a list to the slot and names the index of one that fails; every single-valued one, a registered option such as a terminator included, has a `single` row too, so a list there is refused as a list), each node of a fold it stores at a narrowed position (`placementMisfit`, against the fold's own row in `table`, thrown after the slot's label), and its choice of arms (`checkArms`). `verifyStructure` runs it on each object node it walks; a record builder runs it on the values it is about to write (`storedVerifierOf`).
+One kind's structure row checked against one node's stored values: its required slots, its single-valued and non-empty lists, its `final` list rule (`checkFinal`), the texts in slots that take none (`checkTexts`), its node-only slots (`rejectNonNode` and `rejectForeignKind`), its boolean, kind id and text slots (`requireScalar`, which holds each item of a list to the slot and names the index of one that fails; every single-valued one, a registered option such as a terminator included, has a `single` row too, so a list there is refused as a list), each node of a fold it stores at a narrowed position (`placementMisfit`, against the fold's own row in `table`, thrown after the slot's label), and its choice of arms (`checkArms`). `verifyStructure` runs it on each object node it walks; a record builder runs it on the values it is about to write (`storedVerifierOf`).
 
 ### `packages/common/src/verify-structure.ts::checkTexts`
 
@@ -2807,6 +2807,10 @@ The data of the list an owner stores, read from its tree when the owner stores a
 
 How many items a list has, counted in its data under `count`, or asked of its view for a list of an arena.
 
+### `packages/common/src/utils.ts::refuseSetting`
+
+Throws the refusal of a separator or delimiter a list can't have, and names those it takes. Generated builders, setters and drafts call it behind their own test, in every engine mode, so a list that passes pays for no call.
+
 ### `packages/common/src/utils.ts::refuseLoneDelimiter`
 
 Throws the refusal of a `Delimiter.None` on a list of one item that always spells its separator, as python's `x,`, rust's `(x,)` and typescript's `| A` do: without the separator the text is another kind. Generated builders and setters call it behind their own test, so a list that passes pays for no call.
@@ -2825,15 +2829,11 @@ Refuses a value in a node-only slot that is not a node. A list is walked item by
 
 ### `packages/common/src/verify-structure.ts::requireScalar`
 
-Checks a scalar slot (a boolean, a kind id or a text) when it is set. A value that is neither absent nor `null` must satisfy `holds`, or it throws `<label>: takes <expected>, not <the value>`. `nameOf` names a value `describeValue` can't: a kind id by its kind where the membership has names, and a delimiter by its member (`delimiterName`). Absent and `null` values pass, since the required check already covers them.
+Checks a scalar slot (a boolean, a kind id or a text) when it is set. A value that is neither absent nor `null` must satisfy `holds`, or it throws `<label>: takes <expected>, not <the value>`. Absent and `null` values pass, since the required check already covers them.
 
 ### `packages/common/src/verify-structure.ts::rejectForeignKind`
 
 The kind check for a node-only slot. Each object value, a node or a coordinate, which carries its node's kind, must be a member of one of the slot's kinds, as decided by the kind membership table; an array is walked item by item. A coordinate is checked because object storage stores a parsed node a builder was given as one; the parser itself never puts a kind into a slot its row doesn't list, so the children an edit leaves alone pass. A node of another kind throws `<label>: a strict factory takes <expected>, not a node of kind <n> (<name>); the slot admits <name> / <name> / …`, the names the engine's `kindName` gives (a membership with no `nameOf` leaves the parenthesis out and lists ids). `<expected>` is the row's text, shared with the bare-text refusal; the admitted kinds are the slot's own, so a slot of leaves lists them all, not only its default leaf's builder.
-
-### `packages/common/src/verify-structure.ts::delimiterName`
-
-A list's delimiter as a refusal writes it: `Delimiter.<member>`, or the bare number where no member has it.
 
 ### `packages/common/src/verify-structure.ts::describeValue`
 
@@ -3652,6 +3652,10 @@ The slots of a kind's optional branch, which the builder takes together.
 ### `packages/common/src/draft-kinds.ts::DraftFunctions::settingKey`
 
 The storage key of a list's option, or `undefined` for a slot.
+
+### `packages/common/src/draft-kinds.ts::DraftFunctions::checkSetting`
+
+Refuses a value a list's option can't have (`utils.ts::refuseSetting`). A draft calls it when it writes a changed option straight to the stored list; a draft that builds the list anew goes through the builder's own test.
 
 ### `packages/common/src/draft-kinds.ts::DraftFunctions::itemsSlot`
 

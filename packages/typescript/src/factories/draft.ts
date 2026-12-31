@@ -14,7 +14,7 @@ import type {
 	WidenSlots
 } from '@sittir/types';
 import type { EngineHandle, ListViewWrapper } from '@sittir/common/utils';
-import { checkDelimited, restItems, isNodeValue } from '@sittir/common/utils';
+import { checkDelimited, refuseSetting, restItems, isNodeValue } from '@sittir/common/utils';
 import { stageLeaf, stageNode } from '@sittir/common/utils';
 import * as D from './data.js';
 import * as R from './raw.js';
@@ -5207,6 +5207,210 @@ export function settingKey(kind: number, slot: string): string | undefined {
 			return slot === 'separator' ? '_separator' : slot === 'delimiter' ? '_delimiter' : undefined;
 	}
 	return undefined;
+}
+
+export function checkSetting(kind: number, slot: string, value: unknown): void {
+	switch (kind) {
+		case 374 /* ExportSpecifiers */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'ExportSpecifiers.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 375 /* ImportSpecifiers */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'ImportSpecifiers.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 377 /* FormalParametersElements */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'FormalParametersElements.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 380 /* EnumBodyElements */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'EnumBodyElements.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 381 /* Types */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting('Types.delimiter', 'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken', value);
+			}
+			return;
+		case 382 /* TypeParametersElements */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'TypeParametersElements.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 383 /* TupleTypeMembers */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'TupleTypeMembers.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 391 /* ImportAttributeElements */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'ImportAttributeElements.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 395 /* ReexportSpecifiers */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'ReexportSpecifiers.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 419 /* ObjectTypeContent */:
+			if (slot === 'separator') {
+				if (
+					value !== undefined &&
+					value !== 46 /* Comma */ &&
+					value !== 48 /* Semi */ &&
+					value !== 170 /* AutomaticSemicolon */
+				)
+					refuseSetting('ObjectTypeContent.separator', 'kinds.Comma, kinds.Semi, kinds.AutomaticSemicolon', value);
+			}
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Leading &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.Both &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'ObjectTypeContent.delimiter',
+						'Delimiter.None, Delimiter.Leading, Delimiter.Trailing, Delimiter.Both, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 499 /* ObjectProperties */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'ObjectProperties.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 500 /* ObjectPatternProperties */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'ObjectPatternProperties.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 453 /* OrTypeExpression */:
+			if (slot === 'delimiter') {
+				if (value !== undefined && value !== Delimiter.None && value !== Delimiter.Leading)
+					refuseSetting('OrTypeExpression.delimiter', 'Delimiter.None, Delimiter.Leading', value);
+			}
+			return;
+		case 455 /* AndTypeExpression */:
+			if (slot === 'delimiter') {
+				if (value !== undefined && value !== Delimiter.None && value !== Delimiter.Leading)
+					refuseSetting('AndTypeExpression.delimiter', 'Delimiter.None, Delimiter.Leading', value);
+			}
+			return;
+	}
 }
 
 export function itemsSlot(kind: number): string | undefined {

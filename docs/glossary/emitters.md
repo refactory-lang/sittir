@@ -722,7 +722,7 @@ The generated line that hands a call's input to the current engine handle: `curr
 
 ### `packages/codegen/src/emitters/factories.ts::listStructureRow`
 
-A separated list's structure row: a non-empty list's elements, under its content key, must hold an item (`<kind>.elements`). Its elements are also the row's one list, taken from index 0, with holes where the element slot admits them. `options` names the list's own settings (`listOptionKeys`), which its config takes beside the items. The separator's kinds are a `kindIds` entry and the delimiter's values a `delimiters` entry, both under the keys a node keeps them by, so a value the list can't have is refused however it was given. A list whose last element takes a kind of its own rows that final seat (`finalRowsOf`), as a compound slot does. Its elements' fold positions (`foldPlacementsOf`) and, for a list fold, its narrowings (`foldNarrowingRows`) are recorded as a compound row's are.
+A separated list's structure row: a non-empty list's elements, under its content key, must hold an item (`<kind>.elements`). Its elements are also the row's one list, taken from index 0, with holes where the element slot admits them. `options` names the list's own settings (`listOptionKeys`), which its config takes beside the items. A list whose last element takes a kind of its own rows that final seat (`finalRowsOf`), as a compound slot does. Its elements' fold positions (`foldPlacementsOf`) and, for a list fold, its narrowings (`foldNarrowingRows`) are recorded as a compound row's are.
 
 ### `packages/codegen/src/emitters/factories.ts::structureRow`
 
@@ -7577,10 +7577,6 @@ The grammar reports the omission as a blocking
 `separator-default-undeclared` record, so this path is reached only when
 the record is floored.
 
-### `packages/codegen/src/emitters/factories.ts::delimiterValuesFor`
-
-The values of `Delimiter` a list takes, for its structure row: the same members its option's type names (`delimiterMembersFor`).
-
 ### `packages/codegen/src/emitters/factories.ts::delimiterUnionFor`
 
 ```text
@@ -11767,7 +11763,7 @@ The tail of a kind the record backend cannot build yet, because it has no record
 
 ### `packages/codegen/src/emitters/record-construction.ts::recordParts`
 
-A record builder's tail, after the prelude it shares with the object builder: the values that prelude stored, written as a record. It takes the engine's arena (`engineArenaOf`), checks the values, a list's separator and delimiter among them, when the engine verifies structure at run time (`verifyStored`), allocates the record at the layout's length, and writes each slot at its literal word offset through the shared stores. A list's chosen delimiters and separator go in its side record. The node it returns is the record's view (`Arena::view`), bound to a row of the builder's `$with` setters and `$trivia` members (`builtRowLines`), so a `$with` rebuilds through the same record builder; then the builder's checks run on it. A list owner's builders hand `arena.view` the list they stored in the slot it keeps its list in (`ownedListSlot`), with that slot's word. A kind without record places gets the refusal instead. A setter that runs the whole prelude ends in `patchTail`: the same checks around `setSlots`, which is given every slot with its place's number and its storage key.
+A record builder's tail, after the prelude it shares with the object builder: the values that prelude stored, written as a record. It takes the engine's arena (`engineArenaOf`), checks the values when the engine verifies structure at run time (`verifyStored`), allocates the record at the layout's length, and writes each slot at its literal word offset through the shared stores. A list's chosen delimiters and separator go in its side record. The node it returns is the record's view (`Arena::view`), bound to a row of the builder's `$with` setters and `$trivia` members (`builtRowLines`), so a `$with` rebuilds through the same record builder; then the builder's checks run on it. A list owner's builders hand `arena.view` the list they stored in the slot it keeps its list in (`ownedListSlot`), with that slot's word. A kind without record places gets the refusal instead. A setter that runs the whole prelude ends in `patchTail`: the same checks around `setSlots`, which is given every slot with its place's number and its storage key.
 
 ### `packages/codegen/src/emitters/record-construction.ts::ownedListSlot`
 
@@ -13385,6 +13381,10 @@ The nodes a forwarding builder hands its arguments to: its `forwardedTargetKind`
 ### `packages/codegen/src/emitters/factories.ts::GivenOption`
 
 How a setter's body reads one option of the options object its arguments lead with: the expression for the option of the given key (`leadingOptionsSet`).
+
+### `packages/codegen/src/emitters/factories.ts::listSettings`
+
+A list's options with the key a node keeps each under and the statement that refuses a value it can't have: a comparison with each kind id of the separator, or each member of `Delimiter`, that the option's type names, and a call only where none matches. The builders' shared data step, the setters and the drafts' `checkSetting` all take the statement from here. The refusal writes a kind as `kinds.<member>`, as a caller does.
 
 ### `packages/codegen/src/emitters/factories.ts::loneItemDelimiter`
 

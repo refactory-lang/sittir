@@ -18,6 +18,7 @@ import {
 	rebuilt,
 	applySetter,
 	fillsSlot,
+	refuseSetting,
 	describeValue,
 	restItems,
 	toElement,
@@ -10585,7 +10586,7 @@ function _buildResources$patch(
 	const { _item, _delimiter } = D.buildResources$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'resources', { items: _item });
-	handle?.verifyStored?.(TSKindId.Resources as const, { _item, _delimiter });
+	handle?.verifyStored?.(TSKindId.Resources as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.Resources as const,
@@ -10636,6 +10637,17 @@ function _buildResources$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'Resources.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(source, TSKindId.Resources as const, _delimiter, undefined) as unknown as T.Resources.Bound;
 		}
 	}
@@ -10703,7 +10715,7 @@ function _buildElementValues$patch(
 	const { _item, _delimiter } = D.buildElementValues$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'element_values', { items: _item });
-	handle?.verifyStored?.(TSKindId.ElementValues as const, { _item, _delimiter });
+	handle?.verifyStored?.(TSKindId.ElementValues as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.ElementValues as const,
@@ -10764,6 +10776,17 @@ function _buildElementValues$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'ElementValues.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.ElementValues as const,
@@ -10821,7 +10844,7 @@ function _buildEnumConstants$patch(
 	const { _item, _delimiter } = D.buildEnumConstants$data(elements, options, buildEnumConstant);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'enum_constants', { items: _item });
-	handle?.verifyStored?.(TSKindId.EnumConstants as const, { _item, _delimiter });
+	handle?.verifyStored?.(TSKindId.EnumConstants as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.EnumConstants as const,
@@ -10883,6 +10906,17 @@ function _buildEnumConstants$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'EnumConstants.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.EnumConstants as const,
@@ -10942,7 +10976,7 @@ function _buildVariableInitializers$patch(
 	const { _item, _delimiter } = D.buildVariableInitializers$data(elements, options);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'variable_initializers', { items: _item });
-	handle?.verifyStored?.(TSKindId.VariableInitializers as const, { _item, _delimiter });
+	handle?.verifyStored?.(TSKindId.VariableInitializers as const, { _item });
 	const node = setSlots(
 		source,
 		TSKindId.VariableInitializers as const,
@@ -10997,6 +11031,17 @@ function _buildVariableInitializers$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'VariableInitializers.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.VariableInitializers as const,

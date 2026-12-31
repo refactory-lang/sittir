@@ -694,6 +694,10 @@ export function withOptions<N>(node: N, options: object): N {
 	return out as N;
 }
 
+export function refuseSetting(where: string, takes: string, value: unknown): never {
+	throw new Error(`${where}: takes one of ${takes}, not ${describeValue(value)}`);
+}
+
 /** Refuses a list delimiter of `None` on one item, which always spells its separator. */
 export function refuseLoneDelimiter(kind: string, side: 'leading' | 'trailing'): never {
 	throw new Error(`${kind}: one element always spells its ${side} separator, so its delimiter is never None`);

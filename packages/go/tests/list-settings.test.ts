@@ -6,8 +6,13 @@ import go from '../src/index.ts';
 type Settings = { readonly separator?: unknown; readonly delimiter?: unknown };
 type VarSpecs = { readonly $render: () => object; $update(change: (draft: { separator: unknown; delimiter: unknown }) => void): VarSpecs };
 
-describe.each(['object', 'arena'] as const)("a checked build in %s storage holds a list's settings to what the list takes", (nodeStorage) => {
-	const make = () => createEngine(go, { verifyStructure: 'runtime', nodeStorage });
+describe.each([
+	{ nodeStorage: 'object' },
+	{ nodeStorage: 'arena' },
+	{ nodeStorage: 'object', verifyStructure: 'runtime' },
+	{ nodeStorage: 'arena', verifyStructure: 'runtime' }
+] as const)("a list takes only its own settings (%o)", (options) => {
+	const make = () => createEngine(go, options);
 	let engine: Awaited<ReturnType<typeof make>>;
 	beforeAll(async () => void (engine = await make()));
 	afterAll(() => engine.dispose());
@@ -20,8 +25,8 @@ describe.each(['object', 'arena'] as const)("a checked build in %s storage holds
 
 	it('refuses a separator the list cannot have, and names those it takes', () => {
 		const { kinds, made, keyed } = open();
-		const takes = 'VarSpecs.separator: takes a kind id of source_file_text / semi / null, not ';
-		for (const [separator, named] of [[kinds.Dash, 'dash'], [12345, 'kind id 12345']] as const) {
+		const takes = 'VarSpecs.separator: takes one of kinds.SourceFileText, kinds.Semi, kinds.Null, not ';
+		for (const [separator, named] of [[kinds.Dash, String(kinds.Dash)], [12345, '12345']] as const) {
 			expect(() => made({ separator })).toThrow(takes + named);
 			expect(() => keyed({ separator })).toThrow(takes + named);
 			expect(() => made({ separator: kinds.Semi }).$update((draft) => void (draft.separator = separator))).toThrow(takes + named);
@@ -31,8 +36,8 @@ describe.each(['object', 'arena'] as const)("a checked build in %s storage holds
 
 	it('refuses a delimiter the list cannot have, and names those it takes', () => {
 		const { made, keyed } = open();
-		const takes = 'VarSpecs.delimiter: takes Delimiter.None / Delimiter.Trailing / Delimiter.TrailingIfBroken, not ';
-		for (const [delimiter, named] of [[Delimiter.Leading, 'Delimiter.Leading'], [9, '9'], ['x', "the string 'x'"]] as const) {
+		const takes = 'VarSpecs.delimiter: takes one of Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken, not ';
+		for (const [delimiter, named] of [[Delimiter.Leading, '1'], [9, '9'], ['x', 'x']] as const) {
 			expect(() => made({ delimiter })).toThrow(takes + named);
 			expect(() => keyed({ delimiter })).toThrow(takes + named);
 			expect(() => made({}).$update((draft) => void (draft.delimiter = delimiter))).toThrow(typeof delimiter === 'string' ? 'var_specs.delimiter takes ' : takes + named);
