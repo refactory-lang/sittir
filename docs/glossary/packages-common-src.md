@@ -1047,6 +1047,10 @@ The sides a built leaf holds as its own data (`writtenSides`), as wires of `aren
 
 Gives the units of a node a builder made the sides `units` lists, all of them at once: a built record's in its arena (`Arena::writeUnitSides`), any other's in its data (`ObjectStorage::writeUnitSides`, or a raw object's `$_layout`). A draft calls it on the node it has just made, with the sides that stood and the ones it was given.
 
+### `packages/common/src/sides.ts::writePlacedSides`
+
+Writes the comment sides of a leaf at the place a build first put it: in object storage on the leaf's own data (`ObjectStorage::writePlacedSides`), in an arena as the unit's rows on the holder's record (`Arena::writePlacedSides`). Only a build calls it, on nodes nothing else has read yet.
+
 ### `packages/common/src/trivia-entry.ts::refuseInnerSide`
 
 Refuses inner entries for a kind with no inner site. A node's `$trivia` and a draft's both ask it, so both give the same error.
@@ -1866,6 +1870,10 @@ Native applies the same rules to the records it writes itself and to the sides a
 ### `packages/common/src/built-arena.ts::Arena::writeLeafSide`
 
 Replaces a side of the placed leaf at one site: the cell at `word` and `item` of the holder at `holder`. The site gets its own row in its holder's side record of rows, keyed by the site, and the entries are kept as `writeSide` keeps them. A site keeps no header codes. A leaf has no inside, so an inner side with entries is refused and an empty one is ignored. A holder of address 0 is refused, with the wording the native writer used. A holder a read left is refused, as `writeSide` refuses its record.
+
+### `packages/common/src/built-arena.ts::Arena::writePlacedSides`
+
+Writes the rows of one unit, the place a build first put a leaf, named by the record's cell word and item. The record's other unit rows stay, unlike `writeUnitSides`, so two commented leaves of one record each keep theirs.
 
 ### `packages/common/src/built-arena.ts::Arena::writeUnitSides`
 
@@ -2745,7 +2753,7 @@ Runs one build call in a frame of its own, which holds the leaves it commented (
 
 ### `packages/common/src/engine-scope.ts::commentOncePlaced`
 
-Records, in the running build's frame, that `leaf` takes `change` once the build has placed it. A leaf literal holds no trivia of its own, and a tree can't be updated while it is being built.
+Records, in the running build's frame, the comment `sides` that `leaf` takes once the build has placed it. A leaf literal holds no trivia of its own: its comments are held where it stands.
 
 ### `packages/common/src/utils.ts::hoistedWith`
 
@@ -3888,7 +3896,7 @@ An item of a kind over what it started from. Nothing of it is read yet.
 
 ### `packages/common/src/with-draft.ts::commentPlacedLeaves`
 
-Writes each leaf's comments where the build placed it. Every leaf's path from its root is worked out before the first edit, since an edit moves the root on and would leave the places recorded for the other leaves behind; a slot path holds, so each leaf is pointed at the current root just before its own `$update`. A leaf nothing placed is updated on its own, which refuses.
+Writes each leaf's comments at the place the build first put it (`writePlacedSides`). It is part of placing the leaf, not an edit: no tree's root is replaced, so a node the caller gave the build stays editable. A leaf nothing placed is updated on its own, which refuses.
 
 ### `packages/common/src/draft-list.ts::UNREAD`
 
@@ -4387,6 +4395,10 @@ Writes the sides `trivia` holds on a built node and leaves the others. A comment
 Writing the inner side of a node made from a file's root drops its flanks, as `Arena::writeSide` does.
 
 A view read before an edit is refused, the node's or an entry's, and a write that is refused writes nothing.
+
+### `packages/common/src/object-storage.ts::ObjectStorage::writePlacedSides`
+
+`writeSides` on the leaf a build placed, reached by the route from the built root to its place.
 
 ### `packages/common/src/object-storage.ts::ObjectStorage::writeUnitSides`
 

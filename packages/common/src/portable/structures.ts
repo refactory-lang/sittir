@@ -124,7 +124,6 @@ export function refuseUnheld(
 type Sides = Partial<Record<TriviaSideName, readonly unknown[]>>;
 type Built = { readonly $type: number };
 type CommentNodes = (comment: unknown) => readonly unknown[];
-type Drafted = { readonly $trivia: { with(sides: Sides): void } };
 
 const childrenOf = (node: Built): readonly Built[] => rowsOf(node).flatMap((row) => itemsAt(node, row).filter(hasKind));
 
@@ -206,7 +205,7 @@ export const commentedBuild = <N>(node: N, input: unknown, comment: CommentNodes
 		const leading = [...nodesOf('leading'), ...nodesOf('inner')];
 		const trailing = nodesOf('trailing');
 		const sides = { ...(leading.length > 0 && { leading }), ...(trailing.length > 0 && { trailing }) };
-		commentOncePlaced(node as object, (draft) => (draft as Drafted).$trivia.with(sides));
+		commentOncePlaced(node as object, sides);
 		return node;
 	}
 	const built = node as N & Built;

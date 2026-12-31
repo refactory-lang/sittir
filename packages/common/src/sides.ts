@@ -5,6 +5,7 @@ import { engineOf, hydrateOn, hydrateStored, inEngine, NO_ENGINE, type EngineHan
 import { HANDLE, isObjectNode, type ObjectLink } from './handle.ts';
 import { PLAIN_KINDS, refuseErrorEntry, setTriviaOf, setUnitSides, sideEntries, sitedLeaf, toNodeData, triviaOf, unitSideEntries, writtenSides, type SideEntries } from './node-data.ts';
 import { objectsOf } from './object-storage.ts';
+import type { LeafPlace } from './leaf-literal.ts';
 import { isCoordinate, type TreeHandle, type TriviaSideName } from './read.ts';
 import { snapshotOf } from './snapshot.ts';
 import { isTypedNode, linked, linkOf, viewsOf } from './stored-slot.ts';
@@ -45,6 +46,12 @@ function writeEach(sides: TriviaSides<WireNode>, write: (side: TriviaSideName, e
 export function leafWireSides(leaf: object, arena: Arena): TriviaSides<WireNode> | undefined {
 	const own = writtenSides(leaf);
 	return own === undefined ? undefined : wireSides(arena, own);
+}
+
+export function writePlacedSides(handle: EngineHandle, place: LeafPlace, sides: TriviaSides<unknown>): void {
+	const entries = mapTriviaEntries(sides, (items) => inEngine(handle, () => items.map((item) => triviaEntryOf(item, handle.current))));
+	if (handle.arena !== undefined) handle.arena.writePlacedSides(place, wireSides(handle.arena, entries as NodeTrivia));
+	else objectsOf(handle).writePlacedSides(place, entries);
 }
 
 export function writeUnitSides(node: object, units: readonly UnitSidesWire[]): void {

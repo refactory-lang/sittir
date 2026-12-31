@@ -768,6 +768,17 @@ export class ObjectStorage {
 		});
 	}
 
+	writePlacedSides(place: LeafPlace, sides: TriviaSides<unknown>): void {
+		const { data, steps } = this.leafRoute(place);
+		let held: unknown = data;
+		for (const step of steps) {
+			const cell = cellAt(held as NodeData, step, undefined)!;
+			held = (cell.holder as Readonly<Record<PropertyKey, unknown>>)[cell.key];
+		}
+		const { holder, at, item } = place;
+		this.writeSides(this.#handle!.view(held as NodeData, this.#handle, linked(holder as ObjectLink, at as string, item)) as Held, sides);
+	}
+
 	writeUnitSides(node: Held, units: readonly UnitSidesWire[]): void {
 		this.#writing(node, (holder, stays) => {
 			const data = node[INPUT];

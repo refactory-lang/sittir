@@ -18,6 +18,7 @@ import type {
 import { HANDLE, isLeafLiteral, isObjectNode, NOT_EDITABLE, type ObjectLink } from './handle.ts';
 import type { NodeData, ObjectStorage } from './object-storage.ts';
 import { assertHoldsTree, treeOf } from './tree-token.ts';
+import type { TriviaSides } from './trivia.ts';
 import { decodeTree, isCoordinate, type TreeHandle } from './read.ts';
 
 export interface LiveEngine extends EngineIdentity {
@@ -160,12 +161,12 @@ export function inEngine<T>(handle: EngineHandle, fn: () => T): T {
 	}
 }
 
-type PendingLeaf = readonly [leaf: object, change: (draft: unknown) => void];
+type PendingLeaf = readonly [leaf: object, sides: TriviaSides<unknown>];
 
 let frame: PendingLeaf[] | undefined;
 
-export function commentOncePlaced(leaf: object, change: (draft: unknown) => void): void {
-	(frame ??= []).push([leaf, change]);
+export function commentOncePlaced(leaf: object, sides: TriviaSides<unknown>): void {
+	(frame ??= []).push([leaf, sides]);
 }
 
 export function inBuildFrame<T>(build: () => T, stillBuilding: () => boolean, place: (pending: readonly PendingLeaf[]) => void): T {

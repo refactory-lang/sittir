@@ -2196,6 +2196,17 @@ export class Arena {
 		this.#placeEntries(kept, leaf, sideStep(key));
 	}
 
+	/** Gives the unit at a leaf's first place the sides `sides` gives, leaving the record's other units as they are. */
+	writePlacedSides({ holder, at, item }: LeafPlace, sides: TriviaSides<WireNode>): void {
+		const link = holder as RouteRoot;
+		const written = SITE_SIDE_NAMES.flatMap((side) => {
+			const entries = sides[side];
+			return entries === undefined ? [] : [{ key: siteKey(at as number, item, side, this.format)!, entries }];
+		});
+		const keys = new Set(written.map(({ key }) => key));
+		this.#writeSites(link.at, this.#keptSites(written, this.#sideWordOf(link.at), { $link: link }), (key) => keys.has(key));
+	}
+
 	/** Gives the units the built record at `at` holds the sides `units` gives, in place of every unit side it had. */
 	writeUnitSides(at: number, units: readonly UnitSidesWire[], holder: object): void {
 		if (this.standsAsRead(at)) throw new Error(READ_SIDE);

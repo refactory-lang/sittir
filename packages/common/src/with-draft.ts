@@ -23,7 +23,7 @@ import { storedNodeOf, StoredNode } from './stored-node.ts';
 import { refusePartOfOpaque, storedSlotRead } from './stored-slot.ts';
 import { mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
 import { refuseInnerSide, triviaEntryOf } from './trivia-entry.ts';
-import { setSides, sideRead, unitSideRead, writeUnitSides } from './sides.ts';
+import { setSides, sideRead, unitSideRead, writePlacedSides, writeUnitSides } from './sides.ts';
 import { isNode, isNodeValue, rebuilt, refuseLoneDelimiter, setSlots, withOptions, type SlotChange } from './utils.ts';
 import { checkFilled } from './verify-structure.ts';
 
@@ -1478,15 +1478,12 @@ export function draftUpdate(open: OpenDraft, node: object, callback: unknown): v
 	else updateTree(open, heldTree(storage, node as AnyUntypedNode), callback);
 }
 
-export function commentPlacedLeaves(pending: readonly (readonly [leaf: object, change: (draft: unknown) => void])[]): void {
-	const leaves = pending.map(([held, change]) => {
+export function commentPlacedLeaves(pending: readonly (readonly [leaf: object, sides: TriviaSides<unknown>])[]): void {
+	for (const [held, sides] of pending) {
 		const leaf = held as LeafLiteral;
 		const place = placeOf(leaf);
-		return { leaf, change, route: place === undefined ? undefined : routeOfPlace(storageOf(leaf[HANDLE]!), place) };
-	});
-	for (const { leaf, change, route } of leaves) {
-		if (route !== undefined) notePlace(leaf, currentStartOf(route.start), route.steps, NO_ITEM);
-		leaf.$update(change);
+		if (place === undefined) leaf.$update((draft: unknown) => (draft as { readonly $trivia: { with(sides: TriviaSides<unknown>): void } }).$trivia.with(sides));
+		else writePlacedSides(leaf[HANDLE]!, place, sides);
 	}
 }
 

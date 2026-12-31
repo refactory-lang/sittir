@@ -222,11 +222,16 @@ describe.each(['arena', 'object'] as const)('comments stay with the value they b
 		expect(String(typescript.render(built))).toBe('f(y);\n');
 	});
 
-	it.fails('leaves a node given to a build editable when another item of it has a comment', () => {
+	it.each([
+		['another argument of it', calling('f', undefined, noted), 'f(g(), /* c */ x)'],
+		['its callee', { $path: 'expression.call', callee: noted, arguments: [undefined] }, '/* c */ x(g())']
+	])('leaves a node given to a build editable when %s has a comment', (_name, shape, written) => {
 		const { expression } = typescript.build as unknown as Calls;
 		const given = expression.call(calling('g'));
-		expression.call(calling('f', given, noted));
+		const structure = shape as { arguments: unknown[] };
+		const built = expression.call({ ...structure, arguments: structure.arguments.map((argument) => argument ?? given) });
 		expect(() => given.$update(() => {})).not.toThrow();
+		expect(String(typescript.render(built as unknown as Built))).toBe(written);
 	});
 
 	it("refuses a file's inner comment where the file has statements, and writes it in no call", () => {
