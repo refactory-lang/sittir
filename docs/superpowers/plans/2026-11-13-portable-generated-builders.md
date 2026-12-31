@@ -158,7 +158,7 @@ Built: decision 4 (335ff4d3a), decision 5 (5e24a3738), decision 7's optional `$p
   - a function, method, constructor and accessor hold `statements` in all three grammars, and rust's function and method take the block's `trailingExpression`. A list slot every arm of a path routes, each route a list with no empty container, reads `[]` when absent, and both builds build an absent one as `[]` (`readsEmptyWhenAbsent`, in the arm pick and the placement alike); where an arm lacks the route, absence picks that arm (rust's `mod m;`). A route that builds its empty container and cannot be left out refuses an absent slot in both builds: typescript's `new Foo` needs its `arguments`. Validation numbers are unchanged; ungenerated rust 779 → 771, typescript 684 → 681.
   - a step names the form of its grammar slot that holds nothing (`PortableSlotStep.empty`), and an empty list, or an absent one that reads as empty, builds it in both builds: every python `_suite` holder builds `suite_empty` for no statements and `suite_block` only around at least one. `PortableBuildArm.empty` is gone; nothing read it. The empty form is the one kind the step admits whose every read entry is stamped `empty`.
   - a context's copy of a variant-bearing choice keeps its default, and a copied supertype finds its variants through its copy base: python's class suite defaults to the class block, as its source defaults to the block. Python's grammar changes only by that default; the parser is unchanged.
-  - a class holds `members`: python's items of an indented class block and of an inline class suite, typescript's members of a class body and of an abstract class body. The generated build builds them through the indented block and keeps the inline suite read only. A python class body runs statements, so `executable-class-bodies` adds statements and expressions to what its `members` admit (`V.Declaration.Member.AnyWithStatement`). A class-level assignment reads as `declaration.variable`, and python holds no `declaration.member.field`.
+  - a class holds `members`: python's items of an indented class block and of an inline class suite, typescript's members of a class body and of an abstract class body. The generated build builds them through the indented block and keeps the inline suite read only. A python class body runs statements, so `executable-class-bodies` adds statements and expressions to what its `members` admit (`V.Declaration.Member.AnyWithStatement`). A class-level assignment reads as `declaration.variable` (as `expression.assignment` once Task 14 is built), and python holds no `declaration.member.field`.
   - a placed claim steps through a name the grammar shows a hidden rule as, read through the rule it shows, as a claimed kind is; and a copy path that enters a group lift edits a copy of the lift, hidden, named for the copy's holder and shown as the lift, so an edit through a class copy into a lifted list is no longer lost. Every generated output is unchanged.
   - a test pins `divergeSharedLifts` as a live guard: a layer patch outside a copy that edits through a group lift edits the lift in place, and a context copy of its holder keeps the body it was made from, under a lift name of its own.
   - two claim routes of one owner that pass through one copy print the edit inside it once: a later route is printed only as far as the copy, with an edit that leaves it unchanged, so it still copies and repoints each holder on the way. A claim reaches its statement copy through the block form and the inline suite, and no longer stops on a site the first route replaced. Outputs unchanged.
@@ -490,6 +490,40 @@ The same check, a read printed as a literal and judged by the compiler, found th
 - [ ] **Step 7: Speed on ARM64,** a paired run with c# in it: the start of a portable engine, the first build and warm builds. One shared `switch` sees more kinds of values than 134 separate ones did, so a slower warm build gets its cause before the PR is ready. The type-check time is reported.
 - [ ] **Step 8: Measure what the access levels still cost.** After this, the functions of a path and form are the largest part of c#'s module. Those that differ only in the level take 1.05 MB of source there and would take 0.26 if the level were an argument; in typescript 0.19 and 0.05. By estimate that is about 7 ms of c#'s start and 1 ms of typescript's. With the measured numbers sittir-design proposes it, or asks the user to close the issue.
 - [ ] **Step 9: Three-way verification,** and the PR. No API changes. Two rows go into its text: the compile errors of Step 5, and the name in a reserved word's refusal.
+
+### Task 14: Python's `x = a` is an assignment
+
+**Status:** not started. Executor: sittir-vocab, in the grammar bundle, with Step 1 by sittir-tooling before it. Reviewer: sittir-brainstorm. It answers [issue 1928](https://github.com/refactory-lang/sittir/issues/1928).
+
+**Why.** TypeScript's `x = a;` becomes `x := a` in Python, which Python refuses as a statement, and Python's `x = a` becomes `let x = a;` in Rust, a new variable each time. The rule is in the [bindings spec](../specs/2026-09-13-bindings-and-vocabulary-design.md#41-features), "Python's `x = a` is an assignment", and in the [portable spec](../specs/2026-12-25-portable-api-design.md#7-how-a-build-finds-its-form), rule 7. The [trial](../probes/2026-12-31-python-assignments/README.md) has the claims and the grammar that worked, and what they got wrong.
+
+**Files:**
+- Modify: `packages/codegen/src/emitters/overlays/portable/build.ts` (Step 1), `packages/python/bindings.scm`, `packages/python/grammar.sittir.ts`
+- Test: `packages/codegen/src/emitters/overlays/portable/__tests__/`, `packages/python/tests/assignment.test.ts` (new), the cross-language tests of the portable build
+
+- [ ] **Step 1: The grammar's default builds by itself.** Where every form of a path belongs to places of its own, the form whose kind is a stated default (`defaultVariantSubtype` of its supertype) builds by itself, as the `rooted` arm in `portableBuildTable` does already. The fact is on the model; nothing new is declared. In the trial this was five lines and changed one path, python's `expression.assignment`, after Step 5. On master no path that is built only in its places has such a default, in none of the six languages, so this step alone changes no output. Its test is a fixture grammar with two forms, one of them the default.
+- [ ] **Step 2: The failing tests in python.** Each source is parsed in its language and its structure built in python:
+
+```ts
+expect(inPython(ts, 'x = a;')).toBe('x = a');
+expect(inPython(ts, 'o.x = a;')).toBe('o.x = a');
+expect(inPython(ts, 'o[i] = a;')).toBe('o[i] = a');
+expect(inPython(ts, 'x = y = a;')).toBe('x = y = a');
+expect(inPython(ts, 'f(x = a);')).toBe('f(x := a)');
+expect(inPython(rust, 'let x = a;')).toBe('x = a');
+expect(read('x = a')).toEqual({ $path: 'expression.assignment', left: 'x', right: 'a' });
+expect(read('x: int = a').$path).toBe('declaration.variable');
+expect(read('MAX = 1').$path).toBe('declaration.constant');
+expect(String(python.build.expression.assignment({ left: 'x', right: 'a' }))).toBe('x = a');
+expect(() => python.build.expression.assignment({ left: 'MAX', right: 1 })).toThrow();
+```
+
+	And from python: `x = a`, `self.x = a`, `a[i] = b` and `x = y = a` give the same assignment in typescript, rust, java and c#.
+- [ ] **Step 3: The grammar.** `expression_statement` and `_right_hand_side` take no bare `named_expression`, through the copy `with_item` has already (`_expression_without_named`), made a rule of its own. A bare tuple as a statement needs its comma, so that `f(x)` stays an expression. The witness `x = a as b` of `expression` moves to the rule that refuses it now. The other places where CPython refuses a bare `:=` (after `return`, `assert`, `del`, `yield` and `raise`, a keyword argument's value, the body of a `lambda`, a dict's value) go into the same PR where the copy fits.
+- [ ] **Step 4: The claims,** in this order: the constant by its capitals, `expression.assignment` with `left` and `right`, `declaration.variable` with `name` and `value`. The last two test nothing.
+- [ ] **Step 5: The default.** `variant('untyped', { default: true })` on `assignment`.
+- [ ] **Step 6:** Python's corpus and the validation counts. If an upstream example has a `:=` that CPython refuses, it is listed as a local exception. The trial didn't run the corpus.
+- [ ] **Step 7:** The API rows of the PR: `assignment.untyped({ name, value })` becomes `({ left, right })`; python's `x = a`, `self.x = a`, `a[i] = b` and `x = y = a` change their path; `ofType` on `declaration.variable` finds only the typed ones; `MAX = 1;` from another language is refused in python.
 
 ## Follow-ups
 
