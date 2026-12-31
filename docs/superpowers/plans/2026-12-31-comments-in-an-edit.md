@@ -47,7 +47,8 @@
 
 **Files:**
 - Modify: `rust/crates/sittir-core/src/spacing.rs`, `rust/crates/sittir-core/src/spacing/splice.rs`, `rust/crates/sittir-core/src/options.rs`
-- Modify: `packages/python/grammar.sittir.ts`, one line: `layout.newline`, as formatting section 7 writes it (`{ outside, within }`), and the wire and options emitters that read it. The key is also part of sittir-vocab's line-break options, so the two agree on its form before Step 3
+- Modify: `packages/python/grammar.sittir.ts`, one line: `layout: { newline: { outside: '\\', within: '' } }`, as formatting section 7 says. It changes options only: python's parser comes out unchanged. The line is a commit of its own, with the code that reads it (sittir-vocab, 2026-12-31: it can ride in this PR)
+- Modify: `listsMayBreak` in `packages/codegen/src/dsl/wire/options-block.ts`, which refuses every form but `'lists'` today. It takes python's form too and answers false for it: python's lists don't break for a line width yet (formatting section 11)
 - Test: `packages/python/tests/comment-ends-line.test.ts`, `rust/crates/sittir-core/tests/`
 
 **Interfaces:**
@@ -67,7 +68,7 @@ expect(commented('x = a + b\n', 'b', 'leading', '# c1', '# c2')).toBe('x = a + b
 
 	One test each for a statement over several lines, a string over several lines, and a line that ends in `\`, with the outputs of section 5, "Where the line ends".
 - [ ] **Step 2:** Run `pnpm exec vitest run packages/python/tests/comment-ends-line.test.ts`; they fail with the comment in its place.
-- [ ] **Step 3:** The writer counts the open `(`, `[` and `{` of the tokens it writes and of the source it copies, for a language whose `layout.newline` says so. A comment that ends its line at depth 0 is held until the next line break between two tokens.
+- [ ] **Step 3:** One test for `listsMayBreak`: `{ newline: 'lists' }` is true, `{ newline: { outside: '\\', within: '' } }` is false, any other shape is refused as today. Then the writer counts the open `(`, `[` and `{` of the tokens it writes and of the source it copies, for a language whose `layout.newline` says so. A comment that ends its line at depth 0 is held until the next line break between two tokens.
 - [ ] **Step 4:** The tests pass. The other languages' `comment-ends-line` tests of the branch are left out here; Task 5 takes them.
 - [ ] **Step 5:** A render without comments in a paired ARM64 run, python and typescript: no slower row.
 - [ ] **Step 6: The interim rule.** If the portable API carries comments on master by then, the same PR takes python out of the rule that puts a carried comment above the statement: `return /* n */ x;` from rust gives `return x # n`.
