@@ -7,14 +7,14 @@ A query finds nodes in code: in a file, below a node, or in a whole project. It 
 | section | state |
 | --- | --- |
 | [1. At a glance](#1-at-a-glance) | |
-| [2. Where a query starts](#2-where-a-query-starts) | built for parsed code, except `$query(K)`, the verbs on `$query()` itself, and projects. Not built: a query on a built or edited tree, `$query()` on a leaf, and [upward navigation](#upward-navigation) |
+| [2. Where a query starts](#2-where-a-query-starts) | built, except `$query(K)`, the verbs on `$query()` itself, and projects. Not built: `$query()` on a leaf, and [upward navigation](#upward-navigation) |
 | [3. The views](#3-the-views) | built, except `count()` and `some()` without a condition, and the upward steps |
 | [4. Conditions](#4-conditions) | texts of slots, keywords, flags, patterns, `at`, `count` and `some` are built, each on what the slot's getter gives; the node's own text isn't, nor the 2026-12-28 rule for `not` |
 | [5. Portable paths](#5-portable-paths) | built, partly in JavaScript |
 | [6. In a project](#6-in-a-project) | not built |
 | [7. Edits at a hit](#7-edits-at-a-hit) | not built |
 | [8. Edits in a loop](#8-edits-in-a-loop) | not built |
-| [9. How a query runs](#9-how-a-query-runs) | the walk and the slot tests run in Rust; the rest is planned |
+| [9. How a query runs](#9-how-a-query-runs) | the walk and the slot tests run in Rust for code that was read, and in JavaScript for what was built or changed; the rest is planned |
 | [10. Two evaluators, one meaning](#10-two-evaluators-one-meaning) | built, with two known differences |
 | [11. Later](#11-later) | |
 | [12. What must hold](#12-what-must-hold) | |
@@ -60,8 +60,8 @@ Rules:
 
 - **Children and descendants are what stands in the slots:** no punctuation, no comments, and no flag such as `static`. A value that is one fixed word, such as rust's `i32` or python's `pass`, comes as the number of its kind, as its accessor gives it. They come in the order in which the form holds its slots, which on every source of the corpora is the order of the code.
 - **A union of kinds** has the slots that all of them have.
-- **A built or edited tree can be searched as it stands** (the user, 2026-12-28: "Approve the target; mechanism proposed first"), with no render and no parse in between, in both storages, with the same views, conditions and order of hits. This replaces the rule of 2026-12-25 that only code that was read can be searched. A built node, the copy that `$with` returns, a tree after `$update` and every part of them offer `$query()`. How it is done is in [section 9](#code-that-was-built-or-changed). *Not built. Today only code that was read can be searched, and one edit takes `$query` from every node of its tree.* A leaf has no children and no descendants; `$query()` on it isn't built, and until it is, a leaf is asked through `engine.query(leaf)`. A snapshot and a bare kind number are not nodes of a tree and have no `$query()`.
-- **By type,** every built node with slots has `$query`, as a read one does, and its views hold built nodes. The empty form of a kind has the views of the full kind, so an empty block can still stand wherever a block can. *Not built.*
+- **A built or edited tree can be searched as it stands** (the user, 2026-12-28: "Approve the target; mechanism proposed first"), with no render and no parse in between, in both storages, with the same views, conditions and order of hits. This replaces the rule of 2026-12-25 that only code that was read can be searched. A built node, the copy that `$with` returns, a tree after `$update` and every part of them offer `$query()`. How it is done is in [section 9](#code-that-was-built-or-changed). A leaf has no children and no descendants; `$query()` on it isn't built, and until it is, a leaf is asked through `engine.query(leaf)`. A snapshot and a bare kind number are not nodes of a tree and have no `$query()`.
+- **By type,** every built node with slots has `$query`, as a read one does, and its views hold built nodes. The empty form of a kind has the views of the full kind, so an empty block can still stand wherever a block can.
 - **A draft that is still open has no `$query()`** (the user, 2026-12-29: "why would I want a, say I were transforming a node, I would be querying the prior state...."). Inside a function given to `$update` or `$withEdits` the caller searches the node itself: `fn.$query()` finds the code as it was, and `fn` stays so until the function ends. Hits are edited through the loop of [section 8](#8-edits-in-a-loop). Once the edit has returned, the tree it made can be searched.
 - **`$update` ends the queries made before it** on that tree. A view, or a walk that was begun, refuses its next step in both storages: "this node was read before an edit changed its tree: read it again from its root". An `$update` that fails or writes nothing ends none.
 - **`$with` and `$withEdits` end none.** They return a copy and leave the receiver as it was, so a view over the receiver goes on.
@@ -291,8 +291,6 @@ fns.forEach(fn => root.$update(d => { d.statements.push(testFor(fn)); }));
 
 ### Code that was built or changed
 
-*Not built.*
-
 **JavaScript walks what was built or changed. Where it reaches a part that stands as it was read, Rust searches that part.** After an edit in a long file that is the path from the root to the edit and what stands beside it. Code that was only read keeps the path above, at no cost.
 
 - **Rust gets those parts in one call** with several starts, not in a call for each.
@@ -312,7 +310,7 @@ fns.forEach(fn => root.$update(d => { d.statements.push(testFor(fn)); }));
 | a word the source doesn't spell out | its kind's own text (the user, 2026-12-25), so parsed and built code answer alike. The automatic semicolon after `foo()` in `foo()⏎bar();` is `\n`, the end of a go file is the NUL character. A word the parser adds to repair broken code counts as one of these (the user, 2026-12-25): `terminator.eq(';')` finds a statement whose `;` is missing, and the root's `$errors` lists every added word. Broken code between the tokens of a word doesn't change its text either. This is about queries only: a portable read hands back what holds such a word as the node ([portable API, section 2](2026-12-25-portable-api-design.md#2-what-a-parse-returns)) |
 | a node with parts in a slot, as it was read | the code of that node as it was read, with everything between its parts. In python, `n.callee.match(/^self\./)` finds the calls of `self`'s methods |
 | a value nobody read, as in a guard on a built node | what the model knows exactly. If that isn't enough, the test is refused. Nothing is rendered to guess |
-| the text of a built or changed node that has parts, in a query's text condition | its rendered text (the user, 2026-12-29: "test the rendered text, yes"), so `calls.where(c => c.callee.match(/^self\./))` finds a built `self.run()` as it finds a parsed one. Only such a condition renders, and only the node it asks. A name, a literal and a keyword have their exact text without rendering. *Not built; it comes with queries on built and edited trees* |
+| the text of a built or changed node that has parts, in a query's text condition | its rendered text (the user, 2026-12-29: "test the rendered text, yes"), so `calls.where(c => c.callee.match(/^self\./))` finds a built `self.run()` as it finds a parsed one. Only such a condition renders, and only the node it asks. A name, a literal and a keyword have their exact text without rendering. |
 
 ## 10. Two evaluators, one meaning
 

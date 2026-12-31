@@ -46,11 +46,11 @@ describe('an ERROR root', () => {
 			expect(String(rs.render(root))).toBe(source);
 		});
 
-		it(`${nodeStorage}: refuses $query and $snapshot once an edit changed it, as any other changed root does`, async () => {
+		it(`${nodeStorage}: has no snapshot once an edit changed it, as any other changed root, and a query that finds nothing`, async () => {
 			using rs = await createEngine(rust, { nodeStorage });
 			const root = rs.parse('impl Foo {\n  const default fn bar() -> i32 {\n    x') as any;
 			root.$update((draft: any) => void (draft.$trivia.leading = ['// a']));
-			expect(() => root.$query()).toThrow('holds no parsed tree');
+			expect([...root.$query().$children, ...root.$query().$descendants]).toEqual([]);
 			expect(() => root.$snapshot()).toThrow('holds no parsed tree');
 			root.$update((draft: any) => void (draft.$trivia.leading = []));
 			expect(() => root.$snapshot()).toThrow('holds no parsed tree');

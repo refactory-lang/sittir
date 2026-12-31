@@ -66,6 +66,9 @@ fn main() {
                 println!("cargo:rustc-link-arg=/EXPORT:{slot},DATA");
             }
         }
+        // The grammar's WASI reactor links the engine rlib and Tree-sitter
+        // statically. There is no separate engine image to export from.
+        ("wasi", "p1") => {}
         (os, env) => panic!("no engine link settings for {os}-{env}"),
     }
     println!("cargo:allocator_slots={}", ALLOCATOR_SLOTS.join(","));

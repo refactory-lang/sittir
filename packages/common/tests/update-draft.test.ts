@@ -292,13 +292,13 @@ describe.each(['object', 'arena'] as const)('$update in %s storage', (nodeStorag
 		['through what it holds', (root) => update(root.statements()[0], renamed('z'))],
 		['through what it holds, and is read again', (root) => (update(root.statements()[0], renamed('z')), root.statements())],
 		['itself', (root) => update(root, (draft) => void (draft.statements[0].name = 'z'))]
-	])('leaves the root what its parse reported, and none of what reads its text, where it is changed %s', (_, change) => {
+	])('leaves the root what its parse reported, and no snapshot, where it is changed %s', (_, change) => {
 		const root = parse('fn f() {}\n@@\nfn h() {}\n');
 		const errors = root.$errors;
 		expect(errors).toHaveLength(1);
 		change(root);
 		expect(root.$errors).toEqual(errors);
-		expect(() => root.$query()).toThrow('this node holds no parsed tree');
+		expect(Array.from(root.$query().$children)).toHaveLength(root.statements().length);
 		expect(() => root.$snapshot()).toThrow('this node holds no parsed tree');
 	});
 

@@ -68,18 +68,16 @@ export function aLeadingPointIsTypedTheSameWay(n: T.NumberFloatLeadingPoint.Pars
 	n.$with.exponent('2').$with.exponentSign('-');
 }
 
-export function anEditedBranchNodeHasNoParsedOnlyMembers(n: T.NumberFloatPoint.Parsed): void {
+export function anEditedBranchNodeIsSearchedAndHasNoSnapshot(n: T.NumberFloatPoint.Parsed): void {
 	if (!n.$has('exponent')) {
 		const present = n.$with.exponent('2');
-		// @ts-expect-error a rebuilt node keeps no parse to query
-		void present.$query;
+		void present.$query().$descendants;
 		// @ts-expect-error a rebuilt node keeps no parse to snapshot
 		void present.$snapshot;
 		return;
 	}
 	const edited = n.$with.exponentSign('+');
-	// @ts-expect-error a rebuilt node keeps no parse to query
-	void edited.$query;
+	void edited.$query().$descendants;
 }
 
 export function aGuardNamedAfterAnOptionalSlotDoesNotNarrow(n: T.NumberFloatPoint.Parsed): void {

@@ -22,6 +22,69 @@ pub struct DescendantBatch {
     pub routes: Vec<i64>,
 }
 
+/// One batch of a walk over several starts
+/// ([`crate::engine::ParsedTree::descendants_of_each`]): what each
+/// start gave, in the order of the starts, and where to go on. A start that
+/// gave nothing is left out.
+#[derive(serde::Serialize)]
+pub struct StartsBatch<Item = QueryItem> {
+    pub parts: Vec<StartHits<Item>>,
+    pub resume: Option<StartsResume>,
+}
+
+impl<Item> StartsBatch<Item> {
+    /// The batch of a walk over `starts`, each searched in turn by `search`:
+    /// told the start, the path to resume after inside it, none where the
+    /// start itself is still to be tested, and how many items are left, it
+    /// answers what the start gave and where it stopped. `resume` is where
+    /// the batch before stopped, and `limit` how many items this one takes.
+    ///
+    /// # Errors
+    ///
+    /// What `search` refuses.
+    pub fn over<Start: Copy>(
+        starts: &[Start],
+        resume: Option<(u32, &[crate::types::ChildPosition])>,
+        limit: u32,
+        mut search: impl FnMut(Start, Option<&[crate::types::ChildPosition]>, u32) -> Result<(StartHits<Item>, Option<Vec<crate::types::ChildPosition>>), String>,
+    ) -> Result<Self, String> {
+        let mut parts = Vec::new();
+        let mut left = limit;
+        for (start, &from) in (0u32..).zip(starts).skip(resume.map_or(0, |(start, _)| start as usize)) {
+            let inside = resume.filter(|&(stopped, _)| stopped == start).map(|(_, path)| path);
+            let (hits, stopped) = search(from, inside, left)?;
+            left = left.saturating_sub(crate::types::narrow(hits.items.len() + usize::from(hits.own)));
+            if hits.own || !hits.items.is_empty() {
+                parts.push(StartHits { start, ..hits });
+            }
+            if let Some(path) = stopped {
+                return Ok(Self { parts, resume: Some(StartsResume { start, path }) });
+            }
+        }
+        Ok(Self { parts, resume: None })
+    }
+}
+
+/// What the start at `start` among a batch's starts gave: whether it is a hit
+/// itself, and the items under it with the route from it to each
+/// ([`BatchRoutes`]).
+#[derive(serde::Serialize)]
+pub struct StartHits<Item = QueryItem> {
+    pub start: u32,
+    pub own: bool,
+    pub items: Vec<Item>,
+    pub prefixes: Vec<i64>,
+    pub routes: Vec<i64>,
+}
+
+/// Where a walk over several starts stopped: in the start at `start`, after
+/// the node `path` leads to, which is the start itself when it is empty.
+#[derive(serde::Serialize)]
+pub struct StartsResume {
+    pub start: u32,
+    pub path: Vec<crate::types::ChildPosition>,
+}
+
 /// The routes from a walk's start to the items of one batch, their common
 /// steps once.
 ///

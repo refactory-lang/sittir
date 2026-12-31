@@ -102,9 +102,13 @@ export class DraftOrder {
 	#near = 0;
 	#nearStart = 0;
 
-	constructor(length: number) {
-		this.#pieces = length === 0 ? [] : [{ start: 0, length }];
+	constructor(length: number, added?: Added[]) {
+		this.#pieces = length === 0 ? [] : [added ?? { start: 0, length }];
 		this.#length = length;
+	}
+
+	static ofValues(values: readonly unknown[]): DraftOrder {
+		return new DraftOrder(values.length, values.map((value) => new Added(value)));
 	}
 
 	get length(): number {
@@ -128,6 +132,12 @@ export class DraftOrder {
 
 	*entries(): Generator<Entry> {
 		for (const piece of this.#pieces) for (let at = 0; at < piece.length; at++) yield entryIn(piece, at);
+	}
+
+	values(valueOf: (entry: Entry) => unknown): unknown[] {
+		const values: unknown[] = [];
+		for (const piece of this.#pieces) for (let at = 0; at < piece.length; at++) values.push(valueOf(entryIn(piece, at)));
+		return values;
 	}
 
 	*spans(): Generator<KeptRun | readonly { readonly value: unknown }[]> {
@@ -275,12 +285,13 @@ export class DraftList {
 	}
 
 	items(): unknown[] {
-		return Array.from({ length: this.length }, (_, at) => this.at(at));
+		if (this.#order !== undefined) return this.#order.values((entry) => this.#valueOf(entry));
+		return Array.from({ length: this.#items.length }, (_, at) => this.#valueOf(at));
 	}
 
 	assign(values: readonly unknown[]): void {
-		this.#order = new DraftOrder(0);
-		this.#arrange(values.map((value) => new Added(value)));
+		this.#order = DraftOrder.ofValues(values);
+		this.#write();
 	}
 
 	reverse(): void {

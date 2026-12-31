@@ -726,7 +726,7 @@ The generated line that hands a call's input to the current engine handle: `curr
 
 ### `packages/codegen/src/emitters/factories.ts::listStructureRow`
 
-A separated list's structure row: a non-empty list's elements, under its content key, must hold an item (`<kind>.elements`). Its elements are also the row's one list, taken from index 0, with holes where the element slot admits them. A list whose last element takes a kind of its own rows that final seat (`finalRowsOf`), as a compound slot does. Its elements' fold positions (`foldPlacementsOf`) and, for a list fold, its narrowings (`foldNarrowingRows`) are recorded as a compound row's are.
+A separated list's structure row: a non-empty list's elements, under its content key, must hold an item (`<kind>.elements`). Its elements are also the row's one list, taken from index 0, with holes where the element slot admits them. `options` names the list's own settings (`listOptionKeys`), which its config takes beside the items. A list whose last element takes a kind of its own rows that final seat (`finalRowsOf`), as a compound slot does. Its elements' fold positions (`foldPlacementsOf`) and, for a list fold, its narrowings (`foldNarrowingRows`) are recorded as a compound row's are.
 
 ### `packages/codegen/src/emitters/factories.ts::structureRow`
 
@@ -4392,6 +4392,10 @@ What a rebuild constructs around an existing node, as sorted, distinct kind ids:
 
 The grammar's list kinds as sorted kind ids: every `AssembledList` the model holds with a kind id. A list node's items reach the parent's delimiters, so its own sides are the whitespace between those delimiters and its edge items. A construct that holds an array between delimiters of its own, such as a string around its fragments, is a different model class and is not in the set. Emitted once per grammar as the native `SURFACE_KINDS.lists` (`emitKindIdRust`), where the trivia table gives a comment at a list node's edge to the item ending or starting there, since the surface exposes the items in the list's place.
 
+### `packages/codegen/src/emitters/wrap.ts::isNamedByParser`
+
+Whether the parser shows a kind as a named node: not an anonymous token, and not hidden.
+
 ### `packages/codegen/src/emitters/wrap.ts::layoutMemberKindIds`
 
 The grammar's extras that are layout members (`continuationTriviaKinds`, python's line continuation) as sorted kind ids. Emitted as the native `SURFACE_KINDS.layout`: the trivia table places such an extra as layout, like a run of whitespace, and a side holds it as its whitespace member with its text.
@@ -7177,6 +7181,10 @@ A slot's `through`, from `chainStepsOf`: each node's kind id and slot number, an
 
 The ids of the kinds a slot's accessor can give: those the last slot it reads through holds, a supertype or an enum as its members. Every kind an item of the slot can be has an id, since a condition on the items would otherwise never be about it, so one without stops the build.
 
+### `packages/codegen/src/emitters/client-utils.ts::namedUnitsAt`
+
+The words a slot shows as named, by the kind number a node holds them as. A query returns such a word, and leaves out any other word the slot holds. It is an answer of the slot, not of the word: rust's `+` is one as the content of a macro's tokens and none as the operator of `a + b`. Two sources make it, the same two the native walk reads (`CellShape::shows_named`): a word whose own kind, or whose enum of words, the parser names, and a token the slot shows under a named kind (`listedTokens`). An enum is kept whole until its name is asked, as its members alone have none. `namedUnitKindIds` is the list over the whole grammar, which answers a different question and disagrees with it in four languages. `querySlotRows` puts it on each slot as `named`, and the utils module writes it into `visitStored`, the generated function that hands a query what a node holds in object storage.
+
 ### `packages/codegen/src/emitters/client-utils.ts::holdingBoth`
 
 One slot of a row for a kind id two nodes share, holding what it holds in either. A reader has only the id, so it cannot tell the two apart.
@@ -7192,6 +7200,10 @@ One slot of a kind's row of `querySlots`: the accessor a node reads it through, 
 ### `packages/codegen/src/emitters/pinned/utils.ts::emitUtils`
 
 Writes the grammar's `utils.ts` through the pinned builders: `triviaFacts` frozen and checked with `satisfies`, `querySlots` and `structure` as frozen objects keyed by kind id, `querySlotPaths` and `querySlotKinds` as a `switch` on the kind and the slot over one constant per distinct answer, and the runtime bound to the type map and destructured as `isNode`. The language hooks carry the structure table to the engine, where `verifyStructure: 'runtime'` checks each built node against its kind's row.
+
+### `packages/codegen/src/emitters/inputs/utils.ts::QueryPlaceInput`
+
+Where a record of the kind holds the slot in arena storage (`recordPlacesOf`): the word of its cell, with whether that names a list, or the word of its keyword, with its bit or as a count. The utils module writes it into `visitPlaces` as constants.
 
 ### `packages/codegen/src/emitters/inputs/utils.ts::WhitespaceFactsInput`
 
@@ -10910,7 +10922,7 @@ The version of the wire between the JS packages and a native build: the render n
 
 ### `packages/codegen/src/emitters/types.ts::nodeSurfaceInterfaces`
 
-The declarations of a kind's `Bound` and `Parsed` interfaces. Every `Parsed` extends `HoldsTree`, because every object a read returns holds its tree's token. A terminal kind (no main type) gets the same members twice: `Bound` over `NodeMethods<typeof ir>` and, when it holds sides, `HoldsTrivia<…, true>` (no `$trivia.with`), and `Parsed` over the same and `HoldsTree`, because a parsed leaf renders itself like any node (`leafView`). A kind with a main type extends `NodeMethodsOf` when it holds sides, and `NodeMethods<typeof ir>` with `WithEdits<typeof ir, BoundByKindId>` when it holds none (a comment kind), so every node type with a `$with` has `$withEdits` and no leaf has it. Each declares `$type` first, then `$with` over `this`, then (on `Parsed` only) `$query`, the node's `QueryFacet` over `PortableQueryIds<PortableReads>` (every vocabulary path, mapped to the kind ids the grammar reads there), `KindMembers` (each supertype and enum kind id, mapped to the kind ids it holds for, from the guards' module) and `FixedTextKindId` (the kind ids a walk yields as bare numbers: a unit read stores a dataless leaf, whose text is fixed), and `$snapshot`, the kind's `Snapshot`, then its own members. A draft drops `$query` and `$snapshot` with `$with` and `$trivia` (`WithSlot`), so only a node read from a parse has them. A kind that seats a flattened group gets its `Bound` and `Parsed` as type aliases instead, `BoundSurface & FlatShapesOf<…>` and `ParsedSurface & FlatShapesOf<…>`, because an interface cannot extend the present-or-absent union; each unexported surface interface carries the members, and its `$with` returns the alias while reading its hints from the interface itself, so a rebuilt node keeps the union without the alias referring to itself. The kind's empty form is then an alias too, whose `$trivia` names the alias where an interface would use `this`. The order matters: the checker compares a target's properties in declaration order, and a mismatched kind must fail on the `$type` discriminant before it reaches the deep `$with` and accessor members; without it every non-matching arm of a wide union is compared structurally to the checker's depth limit.
+The declarations of a kind's `Bound` and `Parsed` interfaces. Every `Parsed` extends `HoldsTree`, because every object a read returns holds its tree's token. A terminal kind (no main type) gets the same members twice: `Bound` over `NodeMethods<typeof ir>` and, when it holds sides, `HoldsTrivia<…, true>` (no `$trivia.with`), and `Parsed` over the same and `HoldsTree`, because a parsed leaf renders itself like any node (`leafView`). A kind with a main type extends `NodeMethodsOf` when it holds sides, and `NodeMethods<typeof ir>` with `WithEdits<typeof ir, BoundByKindId>` when it holds none (a comment kind), so every node type with a `$with` has `$withEdits` and no leaf has it. Each declares `$type` first, then `$with` over `this`, then `$query`, the node's `QueryFacet` over the kind ids of its own side (`BoundByKindId` or `ParsedByKindId`), over `PortableQueryIds<PortableReads>` (every vocabulary path, mapped to the kind ids the grammar reads there), `KindMembers` (each supertype and enum kind id, mapped to the kind ids it holds for, from the guards' module) and `FixedTextKindId` (the kind ids a walk yields as bare numbers: a unit read stores a dataless leaf, whose text is fixed), and, on `Parsed` only, `$snapshot`, the kind's `Snapshot`, then its own members. The `$query` of a `Bound` whose kind has an empty form is typed over `Bound` instead of `this`: the empty form narrows a list slot to the empty list, and a view over that would have no item type, so the empty form would no longer fit where the kind is asked for. A copy from `$with` has the `$query` of the kind's `Bound` and no `$snapshot` (`WithSlot`). A kind that seats a flattened group gets its `Bound` and `Parsed` as type aliases instead, `BoundSurface & FlatShapesOf<…>` and `ParsedSurface & FlatShapesOf<…>`, because an interface cannot extend the present-or-absent union; each unexported surface interface carries the members, and its `$with` returns the alias while reading its hints from the interface itself, so a rebuilt node keeps the union without the alias referring to itself. The kind's empty form is then an alias too, whose `$trivia` names the alias where an interface would use `this`. The order matters: the checker compares a target's properties in declaration order, and a mismatched kind must fail on the `$type` discriminant before it reaches the deep `$with` and accessor members; without it every non-matching arm of a wide union is compared structurally to the checker's depth limit.
 
 ### `packages/codegen/src/emitters/shared.ts::listOptionsParam`
 
@@ -11341,7 +11353,7 @@ The one place a text guard's type refusal is worded: `<label>: text must be a st
 
 ### `packages/codegen/src/emitters/factories.ts::listOptionStorageSignatures`
 
-The storage signatures a separated list's interface declares for its options, one optional `_<key>` per `listOptionKeys` key: `_separator` holds the separator's kind id, `_delimiter` the `Delimiter` flags. The key list is the one the builder's options and the `$with` option setters read, so a list stores exactly the options it takes.
+The members under which a separated list's interface stores its settings, `_separator` and `_delimiter`: the options argument's own members (`listOptionParts`), each optional. So the interface names only the separators and delimiters the list can have, and the config takes the same (`ListSettings` in the types package).
 
 ### `packages/codegen/src/emitters/test.ts::delimiterSamples`
 
@@ -11630,6 +11642,10 @@ The source of the functions `factories/draft.ts` answers a draft with (`DraftFun
 ### `packages/codegen/src/emitters/draft-kinds.ts::triviaInteriorLines`
 
 The grammar's `triviaInterior(kind)`: a `switch` on the kind ids whose views have no `$trivia` (`triviaPositionsOf`), the comment kinds and what they are made of, compound or leaf. The draft refuses sides on a part of those kinds (`DraftEdit::setSides`). It isn't among the facts of a kind's builder, since a leaf kind has none (`DraftFacts`).
+
+### `packages/codegen/src/emitters/draft-kinds.ts::refusedCommentsLines`
+
+The grammar's `refusedComments(kind, side)`: a `switch` on the kind ids beside which some comment cannot stand (`commentSidesOf`), kinds with the same answer together. A kind is found under its rule's name, and under its alias only when the rule has no answer of its own. The whitespace members are left out of the answers, since they are layout.
 
 ### `packages/codegen/src/emitters/factories.ts::assertFacetDrafted`
 
@@ -14252,6 +14268,11 @@ of its kind (`renderFunctionsOf`, `renderTraitsOf`, `prepareFunctionOf`,
 piece starts after a blank line, before the comments it already leads with; size
 assertions that follow each other stay together.
 
+The generator models the 64-bit layout, so only 64-bit targets assert the exact
+size and that each boxed payload exceeds the inline ceiling. A payload can shrink
+on a narrower target and still be boxed. Every target checks that each inline
+payload fits under the ceiling or equals it.
+
 A macro's braces hold a token tree, not items, so the pieces inside `records_codec!`
 are built as items, rendered (`PinnedPrint`), and read back inside the macro with the
 pinned engine (`PinnedRead`). The builders' types then check them like any other item.
@@ -14408,6 +14429,10 @@ Builds attribute arguments (`RustArgumentInput`). `either` gives a single value 
 ### `packages/codegen/src/emitters/node-projection.ts::kindArg`
 
 A kind's constant as an attribute argument, `kind::X`.
+
+### `packages/codegen/src/emitters/node-projection.ts::listedTokens`
+
+The anonymous tokens a slot shows under a visible named kind, as regex's `-` under `class_character` at the ends of a range. The reader's `listed` argument and `client-utils.ts::namedUnitsAt` both take it.
 
 ### `packages/codegen/src/emitters/rust-arguments.ts::orderedKindIds`
 

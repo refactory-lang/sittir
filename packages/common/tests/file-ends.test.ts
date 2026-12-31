@@ -124,6 +124,14 @@ describe.each(['object', 'arena'] as const)("the blank space at a file's ends, i
 		expect([own(root), own(own(root)), other(root)].map((made) => endsOf(String(made)))).toEqual([['\n\n', '\n\n'], ['\n\n', '\n\n'], ['', '\n']]);
 	});
 
+	it('stays in a file that is nothing but text that did not parse, given its own statements', async () => {
+		using engine: any = await typescript.createEngine({ nodeStorage });
+		const written = '\n\nlet x: Array<*>\n\n';
+		const root = engine.parse(written);
+		expect(root.statements()).toHaveLength(0);
+		expect(String(set((own) => own)(root, engine))).toBe(written);
+	});
+
 	it('is not that of a new file its items are put into', async () => {
 		using engine: any = await rust.createEngine({ nodeStorage });
 		const built = engine.build.sourceFile({ statements: [...engine.parse(source).statements()] });
