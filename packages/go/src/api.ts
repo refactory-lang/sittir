@@ -84,7 +84,7 @@ export const hooks: LanguageHooks<GoAPI> = Object.freeze<LanguageHooks<GoAPI>>({
 			{ open: '//', close: '', build: (text: string) => buildCommentLine(text as `//${string}`, false) }
 		])
 	}),
-	rootKinds: Object.freeze([145]),
+	rootKinds: Object.freeze([147]),
 	querySlots,
 	querySlotPaths,
 	querySlotKinds,

@@ -65,6 +65,16 @@ describe('the zero-width externals: a sentinel the scanner never emits, and a lo
 		expect(marked.rules.mark).toContain('"variantOf":"mark"');
 	}, 60_000);
 
+	it('counts no reference to a kind from an arm no parse reaches', async () => {
+		const raw = await evaluateTempGrammar(
+			{ extras: '/\\s/', externals: '$._never', rules: "source: ($) => repeat($.mark), mark: ($) => seq('!', $.word)" },
+			"externals: ($, previous) => { role($._never, 'sentinel'); return previous; }, rules: { mark: ($) => choice(seq('!', $.word), seq($.word, $._never)) }"
+		);
+		const references = diagnosePredicted(raw).linked.references;
+
+		expect(references.filter(({ from }) => from === 'mark').map(({ to }) => to)).toEqual(['word']);
+	}, 60_000);
+
 	it('models what holds a lookahead, an external the scanner does emit, without the token', async () => {
 		const raw = await evaluateTempGrammar(
 			{ extras: '/\\s/', externals: '$._ahead', rules: "source: ($) => repeat(choice($.word, $.group)), group: ($) => seq('(', $.word, ')')" },

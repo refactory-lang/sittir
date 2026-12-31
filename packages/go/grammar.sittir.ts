@@ -1,7 +1,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import base from './base.ts';
 import resolutions from './.sittir/resolutions.json' with { type: 'json' };
-import type { FieldRule, GrammarRule, SymbolRule } from '@sittir/model/grammar-json';
+import type { FieldRule, GrammarRule, SeqRule, SymbolRule } from '@sittir/model/grammar-json';
 import { blockCommentEnd, blockCommentText } from '../codegen/src/dsl/shared-comments.ts';
 import { decimalExponent } from '../codegen/src/dsl/shared-numbers.ts';
 import { sharedPunctuation } from '../codegen/src/dsl/shared-punctuation.ts';
@@ -182,6 +182,50 @@ const ESCAPE_WITNESSES = [
 
 const RUNE_ESCAPE_WITNESSES = [{ text: "x := '\\\"' + y\n", form: ["'", '\\', '"', "'"], kind: 'rune_literal', production: ESCAPE_PRODUCTION }] as const;
 
+const SEMICOLONS = 'Go spec, Semicolons: a semicolon ends every line whose last token is a name, a literal, `break`, `continue`, `fallthrough`, `return`, `++`, `--`, `)`, `]` or `}`, also where no statement can end (cmd/compile: "unexpected newline")';
+const TYPE_LINE_WITNESSES = [
+	{ text: 'var x []\nint\n', form: ['[', ']', { symbol: '_type' }], kind: 'slice_type', production: SEMICOLONS, counterpart: 'var x []int\n' },
+	{ text: 'var x [2]\nint\n', form: ['[', { symbol: '_expression' }, ']', { symbol: '_type' }], kind: 'array_type', production: SEMICOLONS, counterpart: 'var x [2]int\n' },
+	{ text: 'var x map[K]\nV\n', form: ['map', '[', { symbol: '_type' }, ']', { symbol: '_type' }], kind: 'map_type', production: SEMICOLONS, counterpart: 'var x map[K]V\n' }
+] as const;
+const IMPLICIT_LENGTH_LINE_WITNESSES = [
+	{ text: 'x := [...]\nint{1}\n', form: ['[', '...', ']', { symbol: '_type' }], kind: 'implicit_length_array_type', production: SEMICOLONS, counterpart: 'x := [...]int{1}\n' }
+] as const;
+const FUNCTION_LINE_WITNESSES = [
+	{ text: 'func f\n() {}\n', form: ['func', { symbol: 'identifier' }, { symbol: 'parameter_list' }, { symbol: 'block' }], kind: 'function_declaration', production: SEMICOLONS, counterpart: 'func f() {}\n' }
+] as const;
+const METHOD_LINE_WITNESSES = [
+	{ text: 'func (r T)\nm() {}\n', form: ['func', { symbol: 'parameter_list' }, { symbol: '_field_identifier' }, { symbol: 'parameter_list' }, { symbol: 'block' }], kind: 'method_declaration', production: SEMICOLONS, counterpart: 'func (r T) m() {}\n' }
+] as const;
+const FUNC_LITERAL_LINE_WITNESSES = [
+	{ text: 'x := func()\n{}\n', form: ['func', { symbol: 'parameter_list' }, { symbol: 'block' }], kind: 'func_literal', production: SEMICOLONS, counterpart: 'x := func() {}\n' }
+] as const;
+const TYPE_ARGUMENTS_LINE_WITNESSES = [
+	{ text: 'g(f[int]\n(y))\n', form: [{ symbol: '_expression' }, { symbol: 'type_arguments' }, { symbol: 'argument_list' }], kind: 'call_expression', production: SEMICOLONS, counterpart: 'g(f[int](y))\n' }
+] as const;
+const UPDATE_LINE_WITNESSES = [
+	{ text: 'func f() { for ;; i++\n{} }\n', form: [{ symbol: '_expression' }, '++'], kind: 'inc_statement', production: SEMICOLONS, counterpart: 'func f() { for ;; i++ {} }\n' },
+	{ text: 'func f() { for ;; i--\n{} }\n', form: [{ symbol: '_expression' }, '--'], kind: 'dec_statement', production: SEMICOLONS, counterpart: 'func f() { for ;; i-- {} }\n' }
+] as const;
+const TYPE_SWITCH_LINE_WITNESSES = [
+	{ text: 'func f() { switch x.(type)\n{} }\n', form: ['switch', { symbol: '_type_switch_header' }, '{', '}'], kind: 'type_switch_statement', production: SEMICOLONS, counterpart: 'func f() { switch x.(type) {} }\n' }
+] as const;
+const TYPE_SPEC_LINE_WITNESSES = [
+	{ text: 'type T\nint\n', form: [{ symbol: '_type_identifier' }, { symbol: '_type' }], kind: 'type_spec', production: SEMICOLONS, counterpart: 'type T int\n' }
+] as const;
+const IMPORT_LINE_WITNESSES = [
+	{ text: 'import a\n"x"\n', form: [{ symbol: '_package_identifier' }, { symbol: '_string_literal' }], kind: 'import_spec', production: SEMICOLONS, counterpart: 'import a "x"\n' }
+] as const;
+const TYPE_PARAMETER_LINE_WITNESSES = [
+	{ text: 'func f[T\nany]() {}\n', form: [{ symbol: 'identifier' }, { symbol: 'type_elem' }], kind: 'type_parameter_declaration', production: SEMICOLONS, counterpart: 'func f[T any]() {}\n' }
+] as const;
+const PARAMETER_LINE_WITNESSES = [
+	{ text: 'func f(a\nint) {}\n', form: [{ symbol: 'identifier' }, { symbol: '_type' }], kind: 'parameter_declaration', production: SEMICOLONS, counterpart: 'func f(a int) {}\n' }
+] as const;
+const ELEMENT_LINE_WITNESSES = [
+	{ text: 'x := []T{{1}\n}\n', form: ['{', { symbol: 'literal_element' }, '}'], kind: 'literal_value', production: SEMICOLONS, counterpart: 'x := []T{{1}}\n' }
+] as const;
+
 const DECIMAL_DIGITS = /[0-9](_?[0-9])*/;
 const BINARY_DIGITS = /_?[01](_?[01])*/;
 const OCTAL_DIGITS = /_?[0-7](_?[0-7])*/;
@@ -198,6 +242,11 @@ type Symbols = Readonly<Record<string, SymbolRule<string>>>;
 
 const stringForms = ($: Symbols) => choice($.interpreted_string_literal, $.raw_string_literal);
 
+// The end of an arm that no parse completes: it only makes the marker valid
+// after a token that ends its line. Error recovery inserts one missing token
+// and never two, so the arm lacks two.
+const endsLine = ($: Symbols) => seq($._ends_line, $._refused);
+
 const terminator = ($: Symbols) => choice($.source_file_text, ';', '\0');
 
 const terminatedSpecs = ($: Symbols, spec: GrammarRule) => seq(field('item', spec), repeat(seq(terminator($), field('item', spec))), optional(terminator($)));
@@ -213,7 +262,7 @@ const optionalPart = (_$: Symbols, original: unknown) => optional(original as Gr
 
 const declaredName = ($: Symbols) => choice($.identifier, ...PREDECLARED_NAMES.map((word) => alias(word, $.identifier)));
 
-const unnamedResult = ($: Symbols) => edit(copy('parameter_declaration', { name: '_result_type_parameter' }), { 0: blank(), 'type:': $._simple_type });
+const unnamedResult = ($: Symbols) => edit(copy('parameter_declaration', { name: '_result_type_parameter' }), { '.': field('type', $._simple_type) });
 
 const withTypeParameters = ($: Symbols, original: any): GrammarRule => {
 	const [func, receiver, name, ...rest] = original.content.members;
@@ -225,7 +274,7 @@ const withResults = ($: Symbols, holder: GrammarRule) =>
 
 export default grammar(enrich(base), wire({
 	resolutions,
-	externals: ($, previous) => previous.concat([role($._longest_token, 'sentinel')]),
+	externals: ($, previous) => previous.concat([role($._longest_token, 'sentinel'), role($._ends_line, 'sentinel'), role($._refused, 'sentinel'), $.source_file_text, '==', ':=', '*=']),
 	options: {
 		indent: preference('\t'),
 		body: { before: preference('indent'), after: preference('dedent') },
@@ -347,10 +396,10 @@ export default grammar(enrich(base), wire({
 		),
 		function_declaration: reauthored(
 			[
-				['accepts-invalid-syntax', [variadicResult('func h() (...int) {}\n', ['func', { symbol: 'identifier' }, { symbol: 'parameter_list' }, { symbol: 'parameter_list' }, { symbol: 'block' }], 'function_declaration')]],
+				['accepts-invalid-syntax', [variadicResult('func h() (...int) {}\n', ['func', { symbol: 'identifier' }, { symbol: 'parameter_list' }, { symbol: 'parameter_list' }, { symbol: 'block' }], 'function_declaration'), ...FUNCTION_LINE_WITNESSES]],
 				['semantic-gap', [bareResult('func h() int {}\n', ['func', { symbol: 'identifier' }, { symbol: 'parameter_list' }, { symbol: '_simple_type' }, { symbol: 'block' }], 'function_declaration')]]
 			],
-			($, original) => withResults($, original)
+			($, original) => choice(withResults($, original), seq('func', $.identifier, optional($.type_parameter_list), endsLine($)))
 		),
 		method_declaration: reauthored(
 			[
@@ -358,13 +407,18 @@ export default grammar(enrich(base), wire({
 					'accepts-invalid-syntax',
 					[
 						variadicResult('func (r T) m() (...int) {}\n', ['func', { symbol: 'parameter_list' }, { symbol: '_field_identifier' }, { symbol: 'parameter_list' }, { symbol: 'parameter_list' }, { symbol: 'block' }], 'method_declaration'),
-						variadicResult('func (r ...T) m() {}\n', ['func', { symbol: 'parameter_list' }, { symbol: '_field_identifier' }, { symbol: 'parameter_list' }, { symbol: 'block' }], 'method_declaration')
+						variadicResult('func (r ...T) m() {}\n', ['func', { symbol: 'parameter_list' }, { symbol: '_field_identifier' }, { symbol: 'parameter_list' }, { symbol: 'block' }], 'method_declaration'),
+						...METHOD_LINE_WITNESSES
 					]
 				],
 				['semantic-gap', [bareResult('func (r T) m() int {}\n', ['func', { symbol: 'parameter_list' }, { symbol: '_field_identifier' }, { symbol: 'parameter_list' }, { symbol: '_simple_type' }, { symbol: 'block' }], 'method_declaration')]],
 				['rejects-valid-syntax', METHOD_TYPE_PARAMETERS_WITNESSES]
 			],
-			($, original) => edit(withResults($, withTypeParameters($, original)), { 'receiver:': withoutVariadic() })
+			($, original) =>
+				choice(
+					edit(withResults($, withTypeParameters($, original)), { 'receiver:': withoutVariadic() }),
+					seq('func', withoutVariadic(), optional(seq($._field_identifier, optional($.type_parameter_list))), endsLine($))
+				)
 		),
 		method_elem: reauthored(
 			[
@@ -375,10 +429,10 @@ export default grammar(enrich(base), wire({
 		),
 		func_literal: reauthored(
 			[
-				['accepts-invalid-syntax', [variadicResult('x := func() (...int) {}\n', ['func', { symbol: 'parameter_list' }, { symbol: 'parameter_list' }, { symbol: 'block' }], 'func_literal')]],
+				['accepts-invalid-syntax', [variadicResult('x := func() (...int) {}\n', ['func', { symbol: 'parameter_list' }, { symbol: 'parameter_list' }, { symbol: 'block' }], 'func_literal'), ...FUNC_LITERAL_LINE_WITNESSES]],
 				['semantic-gap', [bareResult('x := func() int {}\n', ['func', { symbol: 'parameter_list' }, { symbol: '_simple_type' }, { symbol: 'block' }], 'func_literal')]]
 			],
-			($, original) => withResults($, original)
+			($, original) => choice(withResults($, original), seq('func', $.parameter_list, optional(withoutVariadic()), endsLine($)))
 		),
 		function_type: reauthored(
 			[
@@ -410,10 +464,16 @@ export default grammar(enrich(base), wire({
 				)
 			})
 		),
-		call_expression: reauthored('rejects-valid-syntax', ALLOCATION_CALL_WITNESSES, ($) =>
+		call_expression: reauthored([['rejects-valid-syntax', ALLOCATION_CALL_WITNESSES], ['accepts-invalid-syntax', TYPE_ARGUMENTS_LINE_WITNESSES]], ($) =>
 			choice(
 				prec.dynamic(2, seq(field('function', choice(alias('new', $.identifier), alias('make', $.identifier))), field('arguments', $.special_argument_list))),
-				prec(UPSTREAM_PRIMARY, seq(field('function', $._expression), field('type_arguments', optional(prec.dynamic(1, $.type_arguments))), field('arguments', $.argument_list)))
+				prec(
+					UPSTREAM_PRIMARY,
+					choice(
+						seq(field('function', $._expression), field('type_arguments', optional(prec.dynamic(1, $.type_arguments))), field('arguments', $.argument_list)),
+						seq($._expression, $.type_arguments, endsLine($))
+					)
+				)
 			)
 		),
 		unary_expression: reauthored('accepts-invalid-syntax', SPLIT_PREFIX_WITNESSES, ($, original) =>
@@ -465,6 +525,15 @@ export default grammar(enrich(base), wire({
 			)
 		),
 		rune_literal: reauthored('accepts-invalid-syntax', RUNE_ESCAPE_WITNESSES, ($, original) => replace(original, '0/1/1/1/4/0', choice(...['a', 'b', 'f', 'n', 'r', 't', 'v', '\\', "'"]))),
+		slice_type: reauthored('accepts-invalid-syntax', TYPE_LINE_WITNESSES, ($, original) => choice(original, seq(choice(seq('[', optional($._expression), ']'), seq('map', '[', $._type, ']'), $._type), endsLine($)))),
+		implicit_length_array_type: reauthored('accepts-invalid-syntax', IMPLICIT_LENGTH_LINE_WITNESSES, ($, original) => choice(original, seq('[', '...', ']', endsLine($)))),
+		inc_statement: reauthored('accepts-invalid-syntax', UPDATE_LINE_WITNESSES, ($, original) => choice(original, seq($._expression, choice('++', '--'), endsLine($)))),
+		type_switch_statement: reauthored('accepts-invalid-syntax', TYPE_SWITCH_LINE_WITNESSES, ($, original) => choice(original, seq('switch', $._type_switch_header, endsLine($)))),
+		type_spec: reauthored('accepts-invalid-syntax', TYPE_SPEC_LINE_WITNESSES, ($, original) => choice(original, seq($._type_identifier, optional($.type_parameter_list), endsLine($)))),
+		import_spec: reauthored('accepts-invalid-syntax', IMPORT_LINE_WITNESSES, ($, original) => choice(original, seq(choice($.blank_identifier, $._package_identifier), endsLine($)))),
+		type_parameter_declaration: reauthored('accepts-invalid-syntax', TYPE_PARAMETER_LINE_WITNESSES, ($, original) => choice(original, seq(original.members[0], endsLine($)))),
+		parameter_declaration: reauthored('accepts-invalid-syntax', PARAMETER_LINE_WITNESSES, ($, original) => choice(original, seq(original.members[0].members[0], endsLine($)))),
+		literal_element: reauthored('accepts-invalid-syntax', ELEMENT_LINE_WITNESSES, ($, original) => choice(...original.members, seq($.literal_value, endsLine($)))),
 		primitive_type: vocabulary(() => choice(...PRIMITIVE_TYPES)),
 		escape_sequence: reauthored('accepts-invalid-syntax', ESCAPE_WITNESSES, () =>
 			token.immediate(
@@ -503,7 +572,7 @@ export default grammar(enrich(base), wire({
 		},
 		expression_case: { 'value:': field('labels'), 'statement_list:': field('statements') },
 		field_declaration: { '0/0': variant('named', { default: true }), '0/1': variant('embedded') },
-		field_declaration_named: [{ 'name:': orPredeclared, 'tag:/0': stringForms }, { 'tag:/0/(raw_string_literal)': arm.default }],
+		field_declaration_named: [{ 'name:': orPredeclared, 'tag:/0': stringForms }, { 'tag:/0/(raw_string_literal)': arm.default }, { '.': ($, original) => choice(original as GrammarRule, seq((original as SeqRule<readonly SeqRule[]>).members[0]!.members[0]!, endsLine($))) }],
 		field_declaration_embedded: [{
 			'0/0': blank(),
 			'0/1': ($, original) => {
@@ -590,6 +659,7 @@ export default grammar(enrich(base), wire({
 		},
 		var_declaration: [{ 1: field('declarators') }, { 'declarators:/(var_spec_list)': arm.default }],
 		var_spec: [{ 'value:': field('values') }, { '1/0': variant('typed', { default: true }), '1/1': variant('inferred') }],
+		var_spec_typed: { '.': ($, original) => choice(original as GrammarRule, seq((original as SeqRule).members[0]!, endsLine($))) },
 		source_file_text: { '.': /\n+/ }
 	}
 }));
