@@ -12,6 +12,7 @@ import type {
 	NumberBeside,
 	NumericInput,
 	RefuseUndeclared,
+	RefusingArgument,
 	RefusingInput,
 	CoercedSpelling,
 	WithSpelling,
@@ -9449,11 +9450,9 @@ function _isLooseConfig<C>(v: C | AnyUntypedNode): v is C {
 
 export function coerceToProgram(): T.EmptyProgram;
 
-export function coerceToProgram<const I extends T.Program.Loose | undefined>(
-	input: RefusingInput<I, T.Program.Loose>
+export function coerceToProgram<const A extends [input?: T.Program.Loose | undefined]>(
+	...input: A & RefusingArgument<A, T.Program.Loose>
 ): ReturnType<typeof F.buildProgram>;
-
-export function coerceToProgram(input?: undefined): ReturnType<typeof F.buildProgram>;
 
 export function coerceToProgram(input?: T.Program.Loose): ReturnType<typeof F.buildProgram> {
 	if (!_isLooseConfig<T.Program.LooseConfig | undefined>(input)) {
@@ -9471,8 +9470,8 @@ export function coerceToProgram(input?: T.Program.Loose): ReturnType<typeof F.bu
 	});
 }
 
-export function coerceToHashBangLine<const I extends T.HashBangLine.Loose>(
-	input: RefusingInput<I, T.HashBangLine.Loose>
+export function coerceToHashBangLine<const A extends [input: T.HashBangLine.Loose]>(
+	...input: A & RefusingArgument<A, T.HashBangLine.Loose>
 ): ReturnType<typeof F.buildHashBangLine>;
 
 export function coerceToHashBangLine(input: T.HashBangLine.Loose): ReturnType<typeof F.buildHashBangLine> {
@@ -9496,8 +9495,8 @@ export function coerceToHashBangLine(input: T.HashBangLine.Loose): ReturnType<ty
 	);
 }
 
-export function coerceToNamespaceExport<const I extends T.NamespaceExport.Loose>(
-	input: RefusingInput<I, T.NamespaceExport.Loose>
+export function coerceToNamespaceExport<const A extends [input: T.NamespaceExport.Loose]>(
+	...input: A & RefusingArgument<A, T.NamespaceExport.Loose>
 ): ReturnType<typeof F.buildNamespaceExport>;
 
 export function coerceToNamespaceExport(input: T.NamespaceExport.Loose): ReturnType<typeof F.buildNamespaceExport> {
@@ -9519,11 +9518,9 @@ export function coerceToExportClause<const A extends T.ExportSpecifiers.LooseArg
 	...args: RefusingInput<A, T.ExportSpecifiers.LooseArgs>
 ): ReturnType<typeof F.buildExportClause>;
 
-export function coerceToExportClause<const I extends T.ExportClause.Loose | undefined>(
-	input: RefusingInput<I, T.ExportClause.Loose>
+export function coerceToExportClause<const A extends [input?: T.ExportClause.Loose | undefined]>(
+	...input: A & RefusingArgument<A, T.ExportClause.Loose>
 ): ReturnType<typeof F.buildExportClause>;
-
-export function coerceToExportClause(input?: undefined): ReturnType<typeof F.buildExportClause>;
 
 export function coerceToExportClause(...args: unknown[]): ReturnType<typeof F.buildExportClause> {
 	if (args.length > 1)
@@ -9541,8 +9538,8 @@ export function coerceToExportClause(...args: unknown[]): ReturnType<typeof F.bu
 	);
 }
 
-export function coerceToExportSpecifier<const I extends T.ExportSpecifier.Loose>(
-	input: RefusingInput<I, T.ExportSpecifier.Loose>
+export function coerceToExportSpecifier<const A extends [input: T.ExportSpecifier.Loose]>(
+	...input: A & RefusingArgument<A, T.ExportSpecifier.Loose>
 ): ReturnType<typeof F.buildExportSpecifier>;
 
 export function coerceToExportSpecifier(input: T.ExportSpecifier.Loose): ReturnType<typeof F.buildExportSpecifier> {
@@ -9598,11 +9595,12 @@ export function coerceToImportStatement(
 	);
 }
 
-export function coerceToImportClause<const I extends T.ImportClause.Loose>(
-	input: RefusingInput<
-		I,
-		T.ImportClause.Loose | RefusedWordsAt<T.ImportClause, 'content'> | ShadowedTextsAt<T.ImportClause, 'content'>
-	>
+export function coerceToImportClause<const A extends [input: T.ImportClause.Loose]>(
+	...input: A &
+		RefusingArgument<
+			A,
+			T.ImportClause.Loose | RefusedWordsAt<T.ImportClause, 'content'> | ShadowedTextsAt<T.ImportClause, 'content'>
+		>
 ): ReturnType<typeof F.buildImportClause>;
 
 export function coerceToImportClause(input: T.ImportClause.Loose): ReturnType<typeof F.buildImportClause> {
@@ -9617,11 +9615,12 @@ export function coerceToImportClause(input: T.ImportClause.Loose): ReturnType<ty
 	);
 }
 
-export function coerceToNamespaceImport<const I extends T.NamespaceImport.Loose>(
-	input: RefusingInput<
-		I,
-		T.NamespaceImport.Loose | RefusedWordsAt<T.NamespaceImport, 'name'> | ShadowedTextsAt<T.NamespaceImport, 'name'>
-	>
+export function coerceToNamespaceImport<const A extends [input: T.NamespaceImport.Loose]>(
+	...input: A &
+		RefusingArgument<
+			A,
+			T.NamespaceImport.Loose | RefusedWordsAt<T.NamespaceImport, 'name'> | ShadowedTextsAt<T.NamespaceImport, 'name'>
+		>
 ): ReturnType<typeof F.buildNamespaceImport>;
 
 export function coerceToNamespaceImport(input: T.NamespaceImport.Loose): ReturnType<typeof F.buildNamespaceImport> {
@@ -9643,16 +9642,15 @@ export function coerceToNamedImports<const A extends T.ImportSpecifiers.LooseArg
 	...args: RefusingInput<A, T.ImportSpecifiers.LooseArgs | ShadowedTextsAt<T.ImportSpecifiers, 'items'>>
 ): ReturnType<typeof F.buildNamedImports>;
 
-export function coerceToNamedImports<const I extends T.NamedImports.Loose | undefined>(
-	input: RefusingInput<
-		I,
-		| T.NamedImports.Loose
-		| RefusedWordsAt<T.NamedImports, 'importSpecifiers'>
-		| ShadowedTextsAt<T.NamedImports, 'importSpecifiers'>
-	>
+export function coerceToNamedImports<const A extends [input?: T.NamedImports.Loose | undefined]>(
+	...input: A &
+		RefusingArgument<
+			A,
+			| T.NamedImports.Loose
+			| RefusedWordsAt<T.NamedImports, 'importSpecifiers'>
+			| ShadowedTextsAt<T.NamedImports, 'importSpecifiers'>
+		>
 ): ReturnType<typeof F.buildNamedImports>;
-
-export function coerceToNamedImports(input?: undefined): ReturnType<typeof F.buildNamedImports>;
 
 export function coerceToNamedImports(...args: unknown[]): ReturnType<typeof F.buildNamedImports> {
 	if (args.length > 1)
@@ -9670,8 +9668,8 @@ export function coerceToNamedImports(...args: unknown[]): ReturnType<typeof F.bu
 	);
 }
 
-export function coerceToImportSpecifier<const I extends T.ImportSpecifier.Loose>(
-	input: RefusingInput<I, T.ImportSpecifier.Loose>
+export function coerceToImportSpecifier<const A extends [input: T.ImportSpecifier.Loose]>(
+	...input: A & RefusingArgument<A, T.ImportSpecifier.Loose>
 ): ReturnType<typeof F.buildImportSpecifier>;
 
 export function coerceToImportSpecifier(input: T.ImportSpecifier.Loose): ReturnType<typeof F.buildImportSpecifier> {
@@ -9689,8 +9687,8 @@ export function coerceToImportSpecifier(input: T.ImportSpecifier.Loose): ReturnT
 	});
 }
 
-export function coerceToImportAttribute<const I extends T.ImportAttribute.Loose>(
-	input: RefusingInput<I, T.ImportAttribute.Loose>
+export function coerceToImportAttribute<const A extends [input: T.ImportAttribute.Loose]>(
+	...input: A & RefusingArgument<A, T.ImportAttribute.Loose>
 ): ReturnType<typeof F.buildImportAttribute>;
 
 export function coerceToImportAttribute(input: T.ImportAttribute.Loose): ReturnType<typeof F.buildImportAttribute> {
@@ -9901,11 +9899,12 @@ export function coerceToStatementBlock(...input: T.StatementBlock.LooseArgs): Re
 	);
 }
 
-export function coerceToElseClause<const I extends T.ElseClause.Loose>(
-	input: RefusingInput<
-		I,
-		T.ElseClause.Loose | RefusedWordsAt<T.ElseClause, 'body'> | ShadowedTextsAt<T.ElseClause, 'body'>
-	>
+export function coerceToElseClause<const A extends [input: T.ElseClause.Loose]>(
+	...input: A &
+		RefusingArgument<
+			A,
+			T.ElseClause.Loose | RefusedWordsAt<T.ElseClause, 'body'> | ShadowedTextsAt<T.ElseClause, 'body'>
+		>
 ): ReturnType<typeof F.buildElseClause>;
 
 export function coerceToElseClause(input: T.ElseClause.Loose): ReturnType<typeof F.buildElseClause> {
@@ -9920,8 +9919,8 @@ export function coerceToElseClause(input: T.ElseClause.Loose): ReturnType<typeof
 	);
 }
 
-export function coerceToIfStatement<const I extends T.IfStatement.Loose>(
-	input: RefusingInput<I, T.IfStatement.Loose>
+export function coerceToIfStatement<const A extends [input: T.IfStatement.Loose]>(
+	...input: A & RefusingArgument<A, T.IfStatement.Loose>
 ): ReturnType<typeof F.buildIfStatement>;
 
 export function coerceToIfStatement(input: T.IfStatement.Loose): ReturnType<typeof F.buildIfStatement> {
@@ -9937,8 +9936,8 @@ export function coerceToIfStatement(input: T.IfStatement.Loose): ReturnType<type
 	});
 }
 
-export function coerceToSwitchStatement<const I extends T.SwitchStatement.Loose>(
-	input: RefusingInput<I, T.SwitchStatement.Loose>
+export function coerceToSwitchStatement<const A extends [input: T.SwitchStatement.Loose]>(
+	...input: A & RefusingArgument<A, T.SwitchStatement.Loose>
 ): ReturnType<typeof F.buildSwitchStatement>;
 
 export function coerceToSwitchStatement(input: T.SwitchStatement.Loose): ReturnType<typeof F.buildSwitchStatement> {
@@ -9955,8 +9954,8 @@ export function coerceToSwitchStatement(input: T.SwitchStatement.Loose): ReturnT
 	});
 }
 
-export function coerceToForStatement<const I extends T.ForStatement.Loose>(
-	input: RefusingInput<I, T.ForStatement.Loose>
+export function coerceToForStatement<const A extends [input: T.ForStatement.Loose]>(
+	...input: A & RefusingArgument<A, T.ForStatement.Loose>
 ): ReturnType<typeof F.buildForStatement>;
 
 export function coerceToForStatement(input: T.ForStatement.Loose): ReturnType<typeof F.buildForStatement> {
@@ -9973,8 +9972,8 @@ export function coerceToForStatement(input: T.ForStatement.Loose): ReturnType<ty
 	});
 }
 
-export function coerceToForInStatement<const I extends T.ForInStatement.Loose>(
-	input: RefusingInput<I, T.ForInStatement.Loose>
+export function coerceToForInStatement<const A extends [input: T.ForInStatement.Loose]>(
+	...input: A & RefusingArgument<A, T.ForInStatement.Loose>
 ): ReturnType<typeof F.buildForInStatement>;
 
 export function coerceToForInStatement(input: T.ForInStatement.Loose): ReturnType<typeof F.buildForInStatement> {
@@ -9992,8 +9991,8 @@ export function coerceToForInStatement(input: T.ForInStatement.Loose): ReturnTyp
 	});
 }
 
-export function coerceToWhileStatement<const I extends T.WhileStatement.Loose>(
-	input: RefusingInput<I, T.WhileStatement.Loose>
+export function coerceToWhileStatement<const A extends [input: T.WhileStatement.Loose]>(
+	...input: A & RefusingArgument<A, T.WhileStatement.Loose>
 ): ReturnType<typeof F.buildWhileStatement>;
 
 export function coerceToWhileStatement(input: T.WhileStatement.Loose): ReturnType<typeof F.buildWhileStatement> {
@@ -10039,11 +10038,9 @@ export function coerceToDoStatement(
 	);
 }
 
-export function coerceToTryStatement<const I extends T.TryStatement.Loose | undefined>(
-	input: RefusingInput<I, T.TryStatement.Loose>
+export function coerceToTryStatement<const A extends [input?: T.TryStatement.Loose | undefined]>(
+	...input: A & RefusingArgument<A, T.TryStatement.Loose>
 ): ReturnType<typeof F.buildTryStatement>;
-
-export function coerceToTryStatement(input?: undefined): ReturnType<typeof F.buildTryStatement>;
 
 export function coerceToTryStatement(input?: T.TryStatement.Loose): ReturnType<typeof F.buildTryStatement> {
 	let _cfg = input as T.TryStatement.LooseConfig | undefined;
@@ -10063,8 +10060,8 @@ export function coerceToTryStatement(input?: T.TryStatement.Loose): ReturnType<t
 	});
 }
 
-export function coerceToWithStatement<const I extends T.WithStatement.Loose>(
-	input: RefusingInput<I, T.WithStatement.Loose>
+export function coerceToWithStatement<const A extends [input: T.WithStatement.Loose]>(
+	...input: A & RefusingArgument<A, T.WithStatement.Loose>
 ): ReturnType<typeof F.buildWithStatement>;
 
 export function coerceToWithStatement(input: T.WithStatement.Loose): ReturnType<typeof F.buildWithStatement> {
@@ -10237,8 +10234,8 @@ export function coerceToEmptyStatement(_input?: T.EmptyStatement.Loose): typeof 
 	return F.buildEmptyStatement;
 }
 
-export function coerceToLabeledStatement<const I extends T.LabeledStatement.Loose>(
-	input: RefusingInput<I, T.LabeledStatement.Loose>
+export function coerceToLabeledStatement<const A extends [input: T.LabeledStatement.Loose]>(
+	...input: A & RefusingArgument<A, T.LabeledStatement.Loose>
 ): ReturnType<typeof F.buildLabeledStatement>;
 
 export function coerceToLabeledStatement(input: T.LabeledStatement.Loose): ReturnType<typeof F.buildLabeledStatement> {
@@ -10271,8 +10268,8 @@ export function coerceToSwitchBody(...input: T.SwitchBody.LooseArgs): ReturnType
 	return F.buildSwitchBody(..._each(_elems, _resolve14, 'SwitchBody.cases'));
 }
 
-export function coerceToSwitchCase<const I extends T.SwitchCase.Loose>(
-	input: RefusingInput<I, T.SwitchCase.Loose>
+export function coerceToSwitchCase<const A extends [input: T.SwitchCase.Loose]>(
+	...input: A & RefusingArgument<A, T.SwitchCase.Loose>
 ): ReturnType<typeof F.buildSwitchCase>;
 
 export function coerceToSwitchCase(input: T.SwitchCase.Loose): ReturnType<typeof F.buildSwitchCase> {
@@ -10314,11 +10311,9 @@ export function coerceToSwitchDefault(...input: T.SwitchDefault.LooseArgs): Retu
 	);
 }
 
-export function coerceToCatchClause<const I extends T.CatchClause.Loose | undefined>(
-	input: RefusingInput<I, T.CatchClause.Loose>
+export function coerceToCatchClause<const A extends [input?: T.CatchClause.Loose | undefined]>(
+	...input: A & RefusingArgument<A, T.CatchClause.Loose>
 ): ReturnType<typeof F.buildCatchClause>;
-
-export function coerceToCatchClause(input?: undefined): ReturnType<typeof F.buildCatchClause>;
 
 export function coerceToCatchClause(input?: T.CatchClause.Loose): ReturnType<typeof F.buildCatchClause> {
 	let _cfg = input as T.CatchClause.LooseConfig | undefined;
@@ -10337,14 +10332,13 @@ export function coerceToFinallyClause<const A extends T.StatementBlock.LooseArgs
 	...args: RefusingInput<A, T.StatementBlock.LooseArgs | ShadowedTextsAt<T.StatementBlock, 'statements'>>
 ): ReturnType<typeof F.buildFinallyClause>;
 
-export function coerceToFinallyClause<const I extends T.FinallyClause.Loose | undefined>(
-	input: RefusingInput<
-		I,
-		T.FinallyClause.Loose | RefusedWordsAt<T.FinallyClause, 'body'> | ShadowedTextsAt<T.FinallyClause, 'body'>
-	>
+export function coerceToFinallyClause<const A extends [input?: T.FinallyClause.Loose | undefined]>(
+	...input: A &
+		RefusingArgument<
+			A,
+			T.FinallyClause.Loose | RefusedWordsAt<T.FinallyClause, 'body'> | ShadowedTextsAt<T.FinallyClause, 'body'>
+		>
 ): ReturnType<typeof F.buildFinallyClause>;
-
-export function coerceToFinallyClause(input?: undefined): ReturnType<typeof F.buildFinallyClause>;
 
 export function coerceToFinallyClause(...args: unknown[]): ReturnType<typeof F.buildFinallyClause> {
 	if (args.length > 1 || isItemConfig(args[0], TSKindId.FinallyClause, TSKindId.StatementBlock))
@@ -10362,13 +10356,14 @@ export function coerceToFinallyClause(...args: unknown[]): ReturnType<typeof F.b
 	);
 }
 
-export function coerceToParenthesizedExpression<const I extends T.ParenthesizedExpression.Loose>(
-	input: RefusingInput<
-		I,
-		| T.ParenthesizedExpression.Loose
-		| RefusedWordsAt<T.ParenthesizedExpression, 'expression'>
-		| ShadowedTextsAt<T.ParenthesizedExpression, 'expression'>
-	>
+export function coerceToParenthesizedExpression<const A extends [input: T.ParenthesizedExpression.Loose]>(
+	...input: A &
+		RefusingArgument<
+			A,
+			| T.ParenthesizedExpression.Loose
+			| RefusedWordsAt<T.ParenthesizedExpression, 'expression'>
+			| ShadowedTextsAt<T.ParenthesizedExpression, 'expression'>
+		>
 ): ReturnType<typeof F.buildParenthesizedExpression>;
 
 export function coerceToParenthesizedExpression(
@@ -10384,16 +10379,15 @@ export function coerceToParenthesizedExpression(
 	);
 }
 
-export function coerceToYieldExpression<const I extends T.YieldExpression.Loose | undefined>(
-	input: RefusingInput<
-		I,
-		| T.YieldExpression.Loose
-		| RefusedWordsAt<T.YieldExpression, 'expression'>
-		| ShadowedTextsAt<T.YieldExpression, 'expression'>
-	>
+export function coerceToYieldExpression<const A extends [input?: T.YieldExpression.Loose | undefined]>(
+	...input: A &
+		RefusingArgument<
+			A,
+			| T.YieldExpression.Loose
+			| RefusedWordsAt<T.YieldExpression, 'expression'>
+			| ShadowedTextsAt<T.YieldExpression, 'expression'>
+		>
 ): ReturnType<typeof F.buildYieldExpression>;
-
-export function coerceToYieldExpression(input?: undefined): ReturnType<typeof F.buildYieldExpression>;
 
 export function coerceToYieldExpression(input?: T.YieldExpression.Loose): ReturnType<typeof F.buildYieldExpression> {
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'expression', TSKindId.YieldExpression))
@@ -10412,14 +10406,13 @@ export function coerceToObject<const A extends T.ObjectProperties.LooseArgs>(
 	...args: RefusingInput<A, T.ObjectProperties.LooseArgs | ShadowedTextsAt<T.ObjectProperties, 'items'>>
 ): ReturnType<typeof F.buildObject>;
 
-export function coerceToObject<const I extends T.Object.Loose | undefined>(
-	input: RefusingInput<
-		I,
-		T.Object.Loose | RefusedWordsAt<T.Object, 'properties'> | ShadowedTextsAt<T.Object, 'properties'>
-	>
+export function coerceToObject<const A extends [input?: T.Object.Loose | undefined]>(
+	...input: A &
+		RefusingArgument<
+			A,
+			T.Object.Loose | RefusedWordsAt<T.Object, 'properties'> | ShadowedTextsAt<T.Object, 'properties'>
+		>
 ): ReturnType<typeof F.buildObject>;
-
-export function coerceToObject(input?: undefined): ReturnType<typeof F.buildObject>;
 
 export function coerceToObject(...args: unknown[]): ReturnType<typeof F.buildObject> {
 	if (args.length > 1)
@@ -10443,16 +10436,15 @@ export function coerceToObjectPattern<const A extends T.ObjectPatternProperties.
 	...args: RefusingInput<A, T.ObjectPatternProperties.LooseArgs | ShadowedTextsAt<T.ObjectPatternProperties, 'items'>>
 ): ReturnType<typeof F.buildObjectPattern>;
 
-export function coerceToObjectPattern<const I extends T.ObjectPattern.Loose | undefined>(
-	input: RefusingInput<
-		I,
-		| T.ObjectPattern.Loose
-		| RefusedWordsAt<T.ObjectPattern, 'properties'>
-		| ShadowedTextsAt<T.ObjectPattern, 'properties'>
-	>
+export function coerceToObjectPattern<const A extends [input?: T.ObjectPattern.Loose | undefined]>(
+	...input: A &
+		RefusingArgument<
+			A,
+			| T.ObjectPattern.Loose
+			| RefusedWordsAt<T.ObjectPattern, 'properties'>
+			| ShadowedTextsAt<T.ObjectPattern, 'properties'>
+		>
 ): ReturnType<typeof F.buildObjectPattern>;
-
-export function coerceToObjectPattern(input?: undefined): ReturnType<typeof F.buildObjectPattern>;
 
 export function coerceToObjectPattern(...args: unknown[]): ReturnType<typeof F.buildObjectPattern> {
 	if (args.length > 1)
@@ -10472,8 +10464,8 @@ export function coerceToObjectPattern(...args: unknown[]): ReturnType<typeof F.b
 	);
 }
 
-export function coerceToAssignmentPattern<const I extends T.AssignmentPattern.Loose>(
-	input: RefusingInput<I, T.AssignmentPattern.Loose>
+export function coerceToAssignmentPattern<const A extends [input: T.AssignmentPattern.Loose]>(
+	...input: A & RefusingArgument<A, T.AssignmentPattern.Loose>
 ): ReturnType<typeof F.buildAssignmentPattern>;
 
 export function coerceToAssignmentPattern(
@@ -10490,8 +10482,8 @@ export function coerceToAssignmentPattern(
 	});
 }
 
-export function coerceToObjectAssignmentPattern<const I extends T.ObjectAssignmentPattern.Loose>(
-	input: RefusingInput<I, T.ObjectAssignmentPattern.Loose>
+export function coerceToObjectAssignmentPattern<const A extends [input: T.ObjectAssignmentPattern.Loose]>(
+	...input: A & RefusingArgument<A, T.ObjectAssignmentPattern.Loose>
 ): ReturnType<typeof F.buildObjectAssignmentPattern>;
 
 export function coerceToObjectAssignmentPattern(
@@ -10542,11 +10534,9 @@ export function coerceToArrayPattern(...input: T.ArrayPattern.LooseArgs): Return
 	return F.buildArrayPattern(..._each(_elems, _resolve19, 'ArrayPattern.elements', _takesList5));
 }
 
-export function coerceToClass<const I extends T.Class.Loose | undefined>(
-	input: RefusingInput<I, T.Class.Loose>
+export function coerceToClass<const A extends [input?: T.Class.Loose | undefined]>(
+	...input: A & RefusingArgument<A, T.Class.Loose>
 ): ReturnType<typeof F.buildClass>;
-
-export function coerceToClass(input?: undefined): ReturnType<typeof F.buildClass>;
 
 export function coerceToClass(input?: T.Class.Loose): ReturnType<typeof F.buildClass> {
 	let _cfg = input as T.Class.LooseConfig | undefined;
@@ -10614,8 +10604,8 @@ export function coerceToClassDeclaration(
 	);
 }
 
-export function coerceToClassHeritage<const I extends T.ClassHeritage.Loose>(
-	input: RefusingInput<I, T.ClassHeritage.Loose>
+export function coerceToClassHeritage<const A extends [input: T.ClassHeritage.Loose]>(
+	...input: A & RefusingArgument<A, T.ClassHeritage.Loose>
 ): ReturnType<typeof F.buildClassHeritage>;
 
 export function coerceToClassHeritage(input: T.ClassHeritage.Loose): ReturnType<typeof F.buildClassHeritage> {
@@ -10630,11 +10620,9 @@ export function coerceToClassHeritage(input: T.ClassHeritage.Loose): ReturnType<
 	);
 }
 
-export function coerceToFunctionExpression<const I extends T.FunctionExpression.Loose | undefined>(
-	input: RefusingInput<I, T.FunctionExpression.Loose>
+export function coerceToFunctionExpression<const A extends [input?: T.FunctionExpression.Loose | undefined]>(
+	...input: A & RefusingArgument<A, T.FunctionExpression.Loose>
 ): ReturnType<typeof F.buildFunctionExpression>;
-
-export function coerceToFunctionExpression(input?: undefined): ReturnType<typeof F.buildFunctionExpression>;
 
 export function coerceToFunctionExpression(
 	input?: T.FunctionExpression.Loose
@@ -10713,11 +10701,9 @@ export function coerceToFunctionDeclaration(
 	);
 }
 
-export function coerceToGeneratorFunction<const I extends T.GeneratorFunction.Loose | undefined>(
-	input: RefusingInput<I, T.GeneratorFunction.Loose>
+export function coerceToGeneratorFunction<const A extends [input?: T.GeneratorFunction.Loose | undefined]>(
+	...input: A & RefusingArgument<A, T.GeneratorFunction.Loose>
 ): ReturnType<typeof F.buildGeneratorFunction>;
-
-export function coerceToGeneratorFunction(input?: undefined): ReturnType<typeof F.buildGeneratorFunction>;
 
 export function coerceToGeneratorFunction(
 	input?: T.GeneratorFunction.Loose
@@ -10796,8 +10782,8 @@ export function coerceToGeneratorFunctionDeclaration(
 	);
 }
 
-export function coerceToArrowFunction<const I extends T.ArrowFunction.Loose>(
-	input: RefusingInput<I, T.ArrowFunction.Loose>
+export function coerceToArrowFunction<const A extends [input: T.ArrowFunction.Loose]>(
+	...input: A & RefusingArgument<A, T.ArrowFunction.Loose>
 ): ReturnType<typeof F.buildArrowFunction>;
 
 export function coerceToArrowFunction(input: T.ArrowFunction.Loose): ReturnType<typeof F.buildArrowFunction> {
@@ -10817,8 +10803,8 @@ export function coerceToOptionalChain(_input?: T.OptionalChain.Loose): typeof F.
 	return F.buildOptionalChain;
 }
 
-export function coerceToNewExpression<const I extends T.NewExpression.Loose>(
-	input: RefusingInput<I, T.NewExpression.Loose>
+export function coerceToNewExpression<const A extends [input: T.NewExpression.Loose]>(
+	...input: A & RefusingArgument<A, T.NewExpression.Loose>
 ): ReturnType<typeof F.buildNewExpression>;
 
 export function coerceToNewExpression(input: T.NewExpression.Loose): ReturnType<typeof F.buildNewExpression> {
@@ -10837,13 +10823,14 @@ export function coerceToNewExpression(input: T.NewExpression.Loose): ReturnType<
 	});
 }
 
-export function coerceToAwaitExpression<const I extends T.AwaitExpression.Loose>(
-	input: RefusingInput<
-		I,
-		| T.AwaitExpression.Loose
-		| RefusedWordsAt<T.AwaitExpression, 'expression'>
-		| ShadowedTextsAt<T.AwaitExpression, 'expression'>
-	>
+export function coerceToAwaitExpression<const A extends [input: T.AwaitExpression.Loose]>(
+	...input: A &
+		RefusingArgument<
+			A,
+			| T.AwaitExpression.Loose
+			| RefusedWordsAt<T.AwaitExpression, 'expression'>
+			| ShadowedTextsAt<T.AwaitExpression, 'expression'>
+		>
 ): ReturnType<typeof F.buildAwaitExpression>;
 
 export function coerceToAwaitExpression(input: T.AwaitExpression.Loose): ReturnType<typeof F.buildAwaitExpression> {
@@ -10857,8 +10844,8 @@ export function coerceToAwaitExpression(input: T.AwaitExpression.Loose): ReturnT
 	);
 }
 
-export function coerceToMemberExpression<const I extends T.MemberExpression.Loose>(
-	input: RefusingInput<I, T.MemberExpression.Loose>
+export function coerceToMemberExpression<const A extends [input: T.MemberExpression.Loose]>(
+	...input: A & RefusingArgument<A, T.MemberExpression.Loose>
 ): ReturnType<typeof F.buildMemberExpression>;
 
 export function coerceToMemberExpression(input: T.MemberExpression.Loose): ReturnType<typeof F.buildMemberExpression> {
@@ -10876,8 +10863,8 @@ export function coerceToMemberExpression(input: T.MemberExpression.Loose): Retur
 		: F.buildMemberExpression({ ..._config, operator: _resolve27(input.operator, 'MemberExpression.operator') });
 }
 
-export function coerceToSubscriptExpression<const I extends T.SubscriptExpression.Loose>(
-	input: RefusingInput<I, T.SubscriptExpression.Loose>
+export function coerceToSubscriptExpression<const A extends [input: T.SubscriptExpression.Loose]>(
+	...input: A & RefusingArgument<A, T.SubscriptExpression.Loose>
 ): ReturnType<typeof F.buildSubscriptExpression>;
 
 export function coerceToSubscriptExpression(
@@ -10895,11 +10882,12 @@ export function coerceToSubscriptExpression(
 	});
 }
 
-export function coerceToLhsExpression<const I extends T.LhsExpression.Loose>(
-	input: RefusingInput<
-		I,
-		T.LhsExpression.Loose | RefusedWordsAt<T.LhsExpression, 'content'> | ShadowedTextsAt<T.LhsExpression, 'content'>
-	>
+export function coerceToLhsExpression<const A extends [input: T.LhsExpression.Loose]>(
+	...input: A &
+		RefusingArgument<
+			A,
+			T.LhsExpression.Loose | RefusedWordsAt<T.LhsExpression, 'content'> | ShadowedTextsAt<T.LhsExpression, 'content'>
+		>
 ): ReturnType<typeof F.buildLhsExpression>;
 
 export function coerceToLhsExpression(input: T.LhsExpression.Loose): ReturnType<typeof F.buildLhsExpression> {
@@ -10914,8 +10902,8 @@ export function coerceToLhsExpression(input: T.LhsExpression.Loose): ReturnType<
 	);
 }
 
-export function coerceToAssignmentExpression<const I extends T.AssignmentExpression.Loose>(
-	input: RefusingInput<I, T.AssignmentExpression.Loose>
+export function coerceToAssignmentExpression<const A extends [input: T.AssignmentExpression.Loose]>(
+	...input: A & RefusingArgument<A, T.AssignmentExpression.Loose>
 ): ReturnType<typeof F.buildAssignmentExpression>;
 
 export function coerceToAssignmentExpression(
@@ -10932,8 +10920,8 @@ export function coerceToAssignmentExpression(
 	});
 }
 
-export function coerceToAugmentedAssignmentExpression<const I extends T.AugmentedAssignmentExpression.Loose>(
-	input: RefusingInput<I, T.AugmentedAssignmentExpression.Loose>
+export function coerceToAugmentedAssignmentExpression<const A extends [input: T.AugmentedAssignmentExpression.Loose]>(
+	...input: A & RefusingArgument<A, T.AugmentedAssignmentExpression.Loose>
 ): ReturnType<typeof F.buildAugmentedAssignmentExpression>;
 
 export function coerceToAugmentedAssignmentExpression(
@@ -10951,13 +10939,14 @@ export function coerceToAugmentedAssignmentExpression(
 	});
 }
 
-export function coerceToSpreadElement<const I extends T.SpreadElement.Loose>(
-	input: RefusingInput<
-		I,
-		| T.SpreadElement.Loose
-		| RefusedWordsAt<T.SpreadElement, 'expression'>
-		| ShadowedTextsAt<T.SpreadElement, 'expression'>
-	>
+export function coerceToSpreadElement<const A extends [input: T.SpreadElement.Loose]>(
+	...input: A &
+		RefusingArgument<
+			A,
+			| T.SpreadElement.Loose
+			| RefusedWordsAt<T.SpreadElement, 'expression'>
+			| ShadowedTextsAt<T.SpreadElement, 'expression'>
+		>
 ): ReturnType<typeof F.buildSpreadElement>;
 
 export function coerceToSpreadElement(input: T.SpreadElement.Loose): ReturnType<typeof F.buildSpreadElement> {
@@ -10972,8 +10961,8 @@ export function coerceToSpreadElement(input: T.SpreadElement.Loose): ReturnType<
 	);
 }
 
-export function coerceToTernaryExpression<const I extends T.TernaryExpression.Loose>(
-	input: RefusingInput<I, T.TernaryExpression.Loose>
+export function coerceToTernaryExpression<const A extends [input: T.TernaryExpression.Loose]>(
+	...input: A & RefusingArgument<A, T.TernaryExpression.Loose>
 ): ReturnType<typeof F.buildTernaryExpression>;
 
 export function coerceToTernaryExpression(
@@ -10991,8 +10980,8 @@ export function coerceToTernaryExpression(
 	});
 }
 
-export function coerceToUnaryExpression<const I extends T.UnaryExpression.Loose>(
-	input: RefusingInput<I, T.UnaryExpression.Loose>
+export function coerceToUnaryExpression<const A extends [input: T.UnaryExpression.Loose]>(
+	...input: A & RefusingArgument<A, T.UnaryExpression.Loose>
 ): ReturnType<typeof F.buildUnaryExpression>;
 
 export function coerceToUnaryExpression(input: T.UnaryExpression.Loose): ReturnType<typeof F.buildUnaryExpression> {
@@ -11031,8 +11020,8 @@ export function coerceToSequenceExpression(
 	);
 }
 
-export function coerceToUnescapedDoubleStringFragment<const I extends T.UnescapedDoubleStringFragment.Loose>(
-	input: RefusingInput<I, T.UnescapedDoubleStringFragment.Loose>
+export function coerceToUnescapedDoubleStringFragment<const A extends [input: T.UnescapedDoubleStringFragment.Loose]>(
+	...input: A & RefusingArgument<A, T.UnescapedDoubleStringFragment.Loose>
 ): ReturnType<typeof F.buildUnescapedDoubleStringFragment>;
 
 export function coerceToUnescapedDoubleStringFragment(
@@ -11045,8 +11034,8 @@ export function coerceToUnescapedDoubleStringFragment(
 	return F.buildUnescapedDoubleStringFragment(input as Parameters<typeof F.buildUnescapedDoubleStringFragment>[0]);
 }
 
-export function coerceToUnescapedSingleStringFragment<const I extends T.UnescapedSingleStringFragment.Loose>(
-	input: RefusingInput<I, T.UnescapedSingleStringFragment.Loose>
+export function coerceToUnescapedSingleStringFragment<const A extends [input: T.UnescapedSingleStringFragment.Loose]>(
+	...input: A & RefusingArgument<A, T.UnescapedSingleStringFragment.Loose>
 ): ReturnType<typeof F.buildUnescapedSingleStringFragment>;
 
 export function coerceToUnescapedSingleStringFragment(
@@ -11107,13 +11096,14 @@ export function coerceToTemplateString(...input: T.TemplateString.LooseArgs): Re
 	return F.buildTemplateString(..._each(_elems, _resolve33, 'TemplateString.elements', _takesList0));
 }
 
-export function coerceToTemplateSubstitution<const I extends T.TemplateSubstitution.Loose>(
-	input: RefusingInput<
-		I,
-		| T.TemplateSubstitution.Loose
-		| RefusedWordsAt<T.TemplateSubstitution, 'expression'>
-		| ShadowedTextsAt<T.TemplateSubstitution, 'expression'>
-	>
+export function coerceToTemplateSubstitution<const A extends [input: T.TemplateSubstitution.Loose]>(
+	...input: A &
+		RefusingArgument<
+			A,
+			| T.TemplateSubstitution.Loose
+			| RefusedWordsAt<T.TemplateSubstitution, 'expression'>
+			| ShadowedTextsAt<T.TemplateSubstitution, 'expression'>
+		>
 ): ReturnType<typeof F.buildTemplateSubstitution>;
 
 export function coerceToTemplateSubstitution(
@@ -11131,8 +11121,8 @@ export function coerceToTemplateSubstitution(
 	);
 }
 
-export function coerceToRegex<const I extends T.Regex.Loose>(
-	input: RefusingInput<I, T.Regex.Loose>
+export function coerceToRegex<const A extends [input: T.Regex.Loose]>(
+	...input: A & RefusingArgument<A, T.Regex.Loose>
 ): ReturnType<typeof F.buildRegex>;
 
 export function coerceToRegex(input: T.Regex.Loose): ReturnType<typeof F.buildRegex> {
@@ -11148,8 +11138,8 @@ export function coerceToRegex(input: T.Regex.Loose): ReturnType<typeof F.buildRe
 	});
 }
 
-export function coerceToRegexPattern<const I extends T.RegexPattern.Loose>(
-	input: RefusingInput<I, T.RegexPattern.Loose>
+export function coerceToRegexPattern<const A extends [input: T.RegexPattern.Loose]>(
+	...input: A & RefusingArgument<A, T.RegexPattern.Loose>
 ): ReturnType<typeof F.buildRegexPattern>;
 
 export function coerceToRegexPattern(input: T.RegexPattern.Loose): ReturnType<typeof F.buildRegexPattern> {
@@ -11160,8 +11150,8 @@ export function coerceToRegexPattern(input: T.RegexPattern.Loose): ReturnType<ty
 	return F.buildRegexPattern(input as Parameters<typeof F.buildRegexPattern>[0]);
 }
 
-export function coerceToRegexFlags<const I extends T.RegexFlags.Loose>(
-	input: RefusingInput<I, T.RegexFlags.Loose>
+export function coerceToRegexFlags<const A extends [input: T.RegexFlags.Loose]>(
+	...input: A & RefusingArgument<A, T.RegexFlags.Loose>
 ): ReturnType<typeof F.buildRegexFlags>;
 
 export function coerceToRegexFlags(input: T.RegexFlags.Loose): ReturnType<typeof F.buildRegexFlags> {
@@ -11172,8 +11162,8 @@ export function coerceToRegexFlags(input: T.RegexFlags.Loose): ReturnType<typeof
 	return F.buildRegexFlags(input as Parameters<typeof F.buildRegexFlags>[0]);
 }
 
-export function coerceToIdentifier<const I extends T.Identifier.Loose>(
-	input: RefusingInput<I, T.Identifier.Loose>
+export function coerceToIdentifier<const A extends [input: T.Identifier.Loose]>(
+	...input: A & RefusingArgument<A, T.Identifier.Loose>
 ): ReturnType<typeof F.buildIdentifier>;
 
 export function coerceToIdentifier(input: T.Identifier.Loose): ReturnType<typeof F.buildIdentifier> {
@@ -11184,8 +11174,8 @@ export function coerceToIdentifier(input: T.Identifier.Loose): ReturnType<typeof
 	return F.buildIdentifier(input as Parameters<typeof F.buildIdentifier>[0]);
 }
 
-export function coerceToPrivatePropertyIdentifier<const I extends T.PrivatePropertyIdentifier.Loose>(
-	input: RefusingInput<I, T.PrivatePropertyIdentifier.Loose>
+export function coerceToPrivatePropertyIdentifier<const A extends [input: T.PrivatePropertyIdentifier.Loose]>(
+	...input: A & RefusingArgument<A, T.PrivatePropertyIdentifier.Loose>
 ): ReturnType<typeof F.buildPrivatePropertyIdentifier>;
 
 export function coerceToPrivatePropertyIdentifier(
@@ -11255,11 +11245,12 @@ export function coerceToArguments(...input: T.Arguments.LooseArgs): ReturnType<t
 	return F.buildArguments(..._each(_elems, _resolve18, 'Arguments.elements', _takesList0));
 }
 
-export function coerceToDecorator<const I extends T.Decorator.Loose>(
-	input: RefusingInput<
-		I,
-		T.Decorator.Loose | RefusedWordsAt<T.Decorator, 'expression'> | ShadowedTextsAt<T.Decorator, 'expression'>
-	>
+export function coerceToDecorator<const A extends [input: T.Decorator.Loose]>(
+	...input: A &
+		RefusingArgument<
+			A,
+			T.Decorator.Loose | RefusedWordsAt<T.Decorator, 'expression'> | ShadowedTextsAt<T.Decorator, 'expression'>
+		>
 ): ReturnType<typeof F.buildDecorator>;
 
 export function coerceToDecorator(input: T.Decorator.Loose): ReturnType<typeof F.buildDecorator> {
@@ -11274,8 +11265,8 @@ export function coerceToDecorator(input: T.Decorator.Loose): ReturnType<typeof F
 	);
 }
 
-export function coerceToDecoratorCallExpression<const I extends T.DecoratorCallExpression.Loose>(
-	input: RefusingInput<I, T.DecoratorCallExpression.Loose>
+export function coerceToDecoratorCallExpression<const A extends [input: T.DecoratorCallExpression.Loose]>(
+	...input: A & RefusingArgument<A, T.DecoratorCallExpression.Loose>
 ): ReturnType<typeof F.buildDecoratorCallExpression>;
 
 export function coerceToDecoratorCallExpression(
@@ -11375,13 +11366,14 @@ export function coerceToClassStaticBlock(
 	);
 }
 
-export function coerceToRestPattern<const I extends T.RestPattern.Loose>(
-	input: RefusingInput<
-		I,
-		| T.RestPattern.Loose
-		| RefusedWordsAt<T.RestPattern, 'lhsExpression'>
-		| ShadowedTextsAt<T.RestPattern, 'lhsExpression'>
-	>
+export function coerceToRestPattern<const A extends [input: T.RestPattern.Loose]>(
+	...input: A &
+		RefusingArgument<
+			A,
+			| T.RestPattern.Loose
+			| RefusedWordsAt<T.RestPattern, 'lhsExpression'>
+			| ShadowedTextsAt<T.RestPattern, 'lhsExpression'>
+		>
 ): ReturnType<typeof F.buildRestPattern>;
 
 export function coerceToRestPattern(input: T.RestPattern.Loose): ReturnType<typeof F.buildRestPattern> {
@@ -11412,8 +11404,8 @@ export function coerceToPair(input: T.Pair.Loose): T.Pair.Bound {
 	});
 }
 
-export function coerceToPairPattern<const I extends T.PairPattern.Loose>(
-	input: RefusingInput<I, T.PairPattern.Loose>
+export function coerceToPairPattern<const A extends [input: T.PairPattern.Loose]>(
+	...input: A & RefusingArgument<A, T.PairPattern.Loose>
 ): ReturnType<typeof F.buildPairPattern>;
 
 export function coerceToPairPattern(input: T.PairPattern.Loose): ReturnType<typeof F.buildPairPattern> {
@@ -11428,13 +11420,14 @@ export function coerceToPairPattern(input: T.PairPattern.Loose): ReturnType<type
 	});
 }
 
-export function coerceToComputedPropertyName<const I extends T.ComputedPropertyName.Loose>(
-	input: RefusingInput<
-		I,
-		| T.ComputedPropertyName.Loose
-		| RefusedWordsAt<T.ComputedPropertyName, 'expression'>
-		| ShadowedTextsAt<T.ComputedPropertyName, 'expression'>
-	>
+export function coerceToComputedPropertyName<const A extends [input: T.ComputedPropertyName.Loose]>(
+	...input: A &
+		RefusingArgument<
+			A,
+			| T.ComputedPropertyName.Loose
+			| RefusedWordsAt<T.ComputedPropertyName, 'expression'>
+			| ShadowedTextsAt<T.ComputedPropertyName, 'expression'>
+		>
 ): ReturnType<typeof F.buildComputedPropertyName>;
 
 export function coerceToComputedPropertyName(
@@ -11452,13 +11445,14 @@ export function coerceToComputedPropertyName(
 	);
 }
 
-export function coerceToNonNullExpression<const I extends T.NonNullExpression.Loose>(
-	input: RefusingInput<
-		I,
-		| T.NonNullExpression.Loose
-		| RefusedWordsAt<T.NonNullExpression, 'expression'>
-		| ShadowedTextsAt<T.NonNullExpression, 'expression'>
-	>
+export function coerceToNonNullExpression<const A extends [input: T.NonNullExpression.Loose]>(
+	...input: A &
+		RefusingArgument<
+			A,
+			| T.NonNullExpression.Loose
+			| RefusedWordsAt<T.NonNullExpression, 'expression'>
+			| ShadowedTextsAt<T.NonNullExpression, 'expression'>
+		>
 ): ReturnType<typeof F.buildNonNullExpression>;
 
 export function coerceToNonNullExpression(
@@ -11520,8 +11514,8 @@ export function coerceToFunctionSignature(
 	);
 }
 
-export function coerceToTypeAssertion<const I extends T.TypeAssertion.Loose>(
-	input: RefusingInput<I, T.TypeAssertion.Loose>
+export function coerceToTypeAssertion<const A extends [input: T.TypeAssertion.Loose]>(
+	...input: A & RefusingArgument<A, T.TypeAssertion.Loose>
 ): ReturnType<typeof F.buildTypeAssertion>;
 
 export function coerceToTypeAssertion(input: T.TypeAssertion.Loose): ReturnType<typeof F.buildTypeAssertion> {
@@ -11536,8 +11530,8 @@ export function coerceToTypeAssertion(input: T.TypeAssertion.Loose): ReturnType<
 	});
 }
 
-export function coerceToAsExpression<const I extends T.AsExpression.Loose>(
-	input: RefusingInput<I, T.AsExpression.Loose>
+export function coerceToAsExpression<const A extends [input: T.AsExpression.Loose]>(
+	...input: A & RefusingArgument<A, T.AsExpression.Loose>
 ): ReturnType<typeof F.buildAsExpression>;
 
 export function coerceToAsExpression(input: T.AsExpression.Loose): ReturnType<typeof F.buildAsExpression> {
@@ -11552,8 +11546,8 @@ export function coerceToAsExpression(input: T.AsExpression.Loose): ReturnType<ty
 	});
 }
 
-export function coerceToSatisfiesExpression<const I extends T.SatisfiesExpression.Loose>(
-	input: RefusingInput<I, T.SatisfiesExpression.Loose>
+export function coerceToSatisfiesExpression<const A extends [input: T.SatisfiesExpression.Loose]>(
+	...input: A & RefusingArgument<A, T.SatisfiesExpression.Loose>
 ): ReturnType<typeof F.buildSatisfiesExpression>;
 
 export function coerceToSatisfiesExpression(
@@ -11570,8 +11564,8 @@ export function coerceToSatisfiesExpression(
 	});
 }
 
-export function coerceToInstantiationExpression<const I extends T.InstantiationExpression.Loose>(
-	input: RefusingInput<I, T.InstantiationExpression.Loose>
+export function coerceToInstantiationExpression<const A extends [input: T.InstantiationExpression.Loose]>(
+	...input: A & RefusingArgument<A, T.InstantiationExpression.Loose>
 ): ReturnType<typeof F.buildInstantiationExpression>;
 
 export function coerceToInstantiationExpression(
@@ -11610,8 +11604,8 @@ export function coerceToExtendsClause(...input: T.ExtendsClause.LooseArgs): Retu
 	);
 }
 
-export function coerceToExtendsClauseSingle<const I extends T.ExtendsClauseSingle.Loose>(
-	input: RefusingInput<I, T.ExtendsClauseSingle.Loose>
+export function coerceToExtendsClauseSingle<const A extends [input: T.ExtendsClauseSingle.Loose]>(
+	...input: A & RefusingArgument<A, T.ExtendsClauseSingle.Loose>
 ): ReturnType<typeof F.buildExtendsClauseSingle>;
 
 export function coerceToExtendsClauseSingle(
@@ -11656,8 +11650,8 @@ export function coerceToImplementsClause(
 	);
 }
 
-export function coerceToAmbientDeclaration<const I extends T.AmbientDeclaration.Loose>(
-	input: RefusingInput<I, T.AmbientDeclaration.Loose>
+export function coerceToAmbientDeclaration<const A extends [input: T.AmbientDeclaration.Loose]>(
+	...input: A & RefusingArgument<A, T.AmbientDeclaration.Loose>
 ): ReturnType<typeof F.buildAmbientDeclaration>;
 
 export function coerceToAmbientDeclaration(
@@ -11675,8 +11669,8 @@ export function coerceToAmbientDeclaration(
 	);
 }
 
-export function coerceToAbstractClassDeclaration<const I extends T.AbstractClassDeclaration.Loose>(
-	input: RefusingInput<I, T.AbstractClassDeclaration.Loose>
+export function coerceToAbstractClassDeclaration<const A extends [input: T.AbstractClassDeclaration.Loose]>(
+	...input: A & RefusingArgument<A, T.AbstractClassDeclaration.Loose>
 ): ReturnType<typeof F.buildAbstractClassDeclaration>;
 
 export function coerceToAbstractClassDeclaration(
@@ -11704,8 +11698,8 @@ export function coerceToAbstractClassDeclaration(
 	});
 }
 
-export function coerceToModule<const I extends T.Module.Loose>(
-	input: RefusingInput<I, T.Module.Loose>
+export function coerceToModule<const A extends [input: T.Module.Loose]>(
+	...input: A & RefusingArgument<A, T.Module.Loose>
 ): ReturnType<typeof F.buildModule>;
 
 export function coerceToModule(input: T.Module.Loose): ReturnType<typeof F.buildModule> {
@@ -11721,8 +11715,8 @@ export function coerceToModule(input: T.Module.Loose): ReturnType<typeof F.build
 	});
 }
 
-export function coerceToInternalModule<const I extends T.InternalModule.Loose>(
-	input: RefusingInput<I, T.InternalModule.Loose>
+export function coerceToInternalModule<const A extends [input: T.InternalModule.Loose]>(
+	...input: A & RefusingArgument<A, T.InternalModule.Loose>
 ): ReturnType<typeof F.buildInternalModule>;
 
 export function coerceToInternalModule(input: T.InternalModule.Loose): ReturnType<typeof F.buildInternalModule> {
@@ -11739,8 +11733,8 @@ export function coerceToInternalModule(input: T.InternalModule.Loose): ReturnTyp
 	});
 }
 
-export function coerceToInterfaceDeclaration<const I extends T.InterfaceDeclaration.Loose>(
-	input: RefusingInput<I, T.InterfaceDeclaration.Loose>
+export function coerceToInterfaceDeclaration<const A extends [input: T.InterfaceDeclaration.Loose]>(
+	...input: A & RefusingArgument<A, T.InterfaceDeclaration.Loose>
 ): ReturnType<typeof F.buildInterfaceDeclaration>;
 
 export function coerceToInterfaceDeclaration(
@@ -11793,8 +11787,8 @@ export function coerceToExtendsTypeClause(
 	);
 }
 
-export function coerceToEnumDeclaration<const I extends T.EnumDeclaration.Loose>(
-	input: RefusingInput<I, T.EnumDeclaration.Loose>
+export function coerceToEnumDeclaration<const A extends [input: T.EnumDeclaration.Loose]>(
+	...input: A & RefusingArgument<A, T.EnumDeclaration.Loose>
 ): ReturnType<typeof F.buildEnumDeclaration>;
 
 export function coerceToEnumDeclaration(input: T.EnumDeclaration.Loose): ReturnType<typeof F.buildEnumDeclaration> {
@@ -11820,11 +11814,9 @@ export function coerceToEnumBody<const A extends T.EnumBodyElements.LooseArgs>(
 	...args: RefusingInput<A, T.EnumBodyElements.LooseArgs>
 ): ReturnType<typeof F.buildEnumBody>;
 
-export function coerceToEnumBody<const I extends T.EnumBody.Loose | undefined>(
-	input: RefusingInput<I, T.EnumBody.Loose>
+export function coerceToEnumBody<const A extends [input?: T.EnumBody.Loose | undefined]>(
+	...input: A & RefusingArgument<A, T.EnumBody.Loose>
 ): ReturnType<typeof F.buildEnumBody>;
-
-export function coerceToEnumBody(input?: undefined): ReturnType<typeof F.buildEnumBody>;
 
 export function coerceToEnumBody(...args: unknown[]): ReturnType<typeof F.buildEnumBody> {
 	if (args.length > 1)
@@ -11842,8 +11834,8 @@ export function coerceToEnumBody(...args: unknown[]): ReturnType<typeof F.buildE
 	);
 }
 
-export function coerceToEnumAssignment<const I extends T.EnumAssignment.Loose>(
-	input: RefusingInput<I, T.EnumAssignment.Loose>
+export function coerceToEnumAssignment<const A extends [input: T.EnumAssignment.Loose]>(
+	...input: A & RefusingArgument<A, T.EnumAssignment.Loose>
 ): ReturnType<typeof F.buildEnumAssignment>;
 
 export function coerceToEnumAssignment(input: T.EnumAssignment.Loose): ReturnType<typeof F.buildEnumAssignment> {
@@ -11926,8 +11918,8 @@ export function coerceToRequiredParameter(input: T.RequiredParameter.Loose): T.R
 	});
 }
 
-export function coerceToOptionalParameter<const I extends T.OptionalParameter.Loose>(
-	input: RefusingInput<I, T.OptionalParameter.Loose>
+export function coerceToOptionalParameter<const A extends [input: T.OptionalParameter.Loose]>(
+	...input: A & RefusingArgument<A, T.OptionalParameter.Loose>
 ): ReturnType<typeof F.buildOptionalParameter>;
 
 export function coerceToOptionalParameter(
@@ -11954,11 +11946,12 @@ export function coerceToOptionalParameter(
 	});
 }
 
-export function coerceToTypeAnnotation<const I extends T.TypeAnnotation.Loose>(
-	input: RefusingInput<
-		I,
-		T.TypeAnnotation.Loose | RefusedWordsAt<T.TypeAnnotation, 'type'> | ShadowedTextsAt<T.TypeAnnotation, 'type'>
-	>
+export function coerceToTypeAnnotation<const A extends [input: T.TypeAnnotation.Loose]>(
+	...input: A &
+		RefusingArgument<
+			A,
+			T.TypeAnnotation.Loose | RefusedWordsAt<T.TypeAnnotation, 'type'> | ShadowedTextsAt<T.TypeAnnotation, 'type'>
+		>
 ): ReturnType<typeof F.buildTypeAnnotation>;
 
 export function coerceToTypeAnnotation(input: T.TypeAnnotation.Loose): ReturnType<typeof F.buildTypeAnnotation> {
@@ -11973,11 +11966,9 @@ export function coerceToTypeAnnotation(input: T.TypeAnnotation.Loose): ReturnTyp
 	);
 }
 
-export function coerceToAsserts<const I extends T.Asserts.Loose>(
-	input: RefusingInput<
-		I,
-		T.Asserts.Loose | RefusedWordsAt<T.Asserts, 'content'> | ShadowedTextsAt<T.Asserts, 'content'>
-	>
+export function coerceToAsserts<const A extends [input: T.Asserts.Loose]>(
+	...input: A &
+		RefusingArgument<A, T.Asserts.Loose | RefusedWordsAt<T.Asserts, 'content'> | ShadowedTextsAt<T.Asserts, 'content'>>
 ): ReturnType<typeof F.buildAsserts>;
 
 export function coerceToAsserts(input: T.Asserts.Loose): ReturnType<typeof F.buildAsserts> {
@@ -11992,13 +11983,14 @@ export function coerceToAsserts(input: T.Asserts.Loose): ReturnType<typeof F.bui
 	);
 }
 
-export function coerceToAssertsAnnotation<const I extends T.AssertsAnnotation.Loose>(
-	input: RefusingInput<
-		I,
-		| T.AssertsAnnotation.Loose
-		| RefusedWordsAt<T.AssertsAnnotation, 'asserts'>
-		| ShadowedTextsAt<T.AssertsAnnotation, 'asserts'>
-	>
+export function coerceToAssertsAnnotation<const A extends [input: T.AssertsAnnotation.Loose]>(
+	...input: A &
+		RefusingArgument<
+			A,
+			| T.AssertsAnnotation.Loose
+			| RefusedWordsAt<T.AssertsAnnotation, 'asserts'>
+			| ShadowedTextsAt<T.AssertsAnnotation, 'asserts'>
+		>
 ): ReturnType<typeof F.buildAssertsAnnotation>;
 
 export function coerceToAssertsAnnotation(
@@ -12016,8 +12008,8 @@ export function coerceToAssertsAnnotation(
 	);
 }
 
-export function coerceToTupleParameter<const I extends T.TupleParameter.Loose>(
-	input: RefusingInput<I, T.TupleParameter.Loose>
+export function coerceToTupleParameter<const A extends [input: T.TupleParameter.Loose]>(
+	...input: A & RefusingArgument<A, T.TupleParameter.Loose>
 ): ReturnType<typeof F.buildTupleParameter>;
 
 export function coerceToTupleParameter(input: T.TupleParameter.Loose): ReturnType<typeof F.buildTupleParameter> {
@@ -12032,8 +12024,8 @@ export function coerceToTupleParameter(input: T.TupleParameter.Loose): ReturnTyp
 	});
 }
 
-export function coerceToOptionalTupleParameter<const I extends T.OptionalTupleParameter.Loose>(
-	input: RefusingInput<I, T.OptionalTupleParameter.Loose>
+export function coerceToOptionalTupleParameter<const A extends [input: T.OptionalTupleParameter.Loose]>(
+	...input: A & RefusingArgument<A, T.OptionalTupleParameter.Loose>
 ): ReturnType<typeof F.buildOptionalTupleParameter>;
 
 export function coerceToOptionalTupleParameter(
@@ -12050,11 +12042,12 @@ export function coerceToOptionalTupleParameter(
 	});
 }
 
-export function coerceToOptionalType<const I extends T.OptionalType.Loose>(
-	input: RefusingInput<
-		I,
-		T.OptionalType.Loose | RefusedWordsAt<T.OptionalType, 'type'> | ShadowedTextsAt<T.OptionalType, 'type'>
-	>
+export function coerceToOptionalType<const A extends [input: T.OptionalType.Loose]>(
+	...input: A &
+		RefusingArgument<
+			A,
+			T.OptionalType.Loose | RefusedWordsAt<T.OptionalType, 'type'> | ShadowedTextsAt<T.OptionalType, 'type'>
+		>
 ): ReturnType<typeof F.buildOptionalType>;
 
 export function coerceToOptionalType(input: T.OptionalType.Loose): ReturnType<typeof F.buildOptionalType> {
@@ -12069,8 +12062,9 @@ export function coerceToOptionalType(input: T.OptionalType.Loose): ReturnType<ty
 	);
 }
 
-export function coerceToRestType<const I extends T.RestType.Loose>(
-	input: RefusingInput<I, T.RestType.Loose | RefusedWordsAt<T.RestType, 'type'> | ShadowedTextsAt<T.RestType, 'type'>>
+export function coerceToRestType<const A extends [input: T.RestType.Loose]>(
+	...input: A &
+		RefusingArgument<A, T.RestType.Loose | RefusedWordsAt<T.RestType, 'type'> | ShadowedTextsAt<T.RestType, 'type'>>
 ): ReturnType<typeof F.buildRestType>;
 
 export function coerceToRestType(input: T.RestType.Loose): ReturnType<typeof F.buildRestType> {
@@ -12085,8 +12079,8 @@ export function coerceToRestType(input: T.RestType.Loose): ReturnType<typeof F.b
 	);
 }
 
-export function coerceToConstructorType<const I extends T.ConstructorType.Loose>(
-	input: RefusingInput<I, T.ConstructorType.Loose>
+export function coerceToConstructorType<const A extends [input: T.ConstructorType.Loose]>(
+	...input: A & RefusingArgument<A, T.ConstructorType.Loose>
 ): ReturnType<typeof F.buildConstructorType>;
 
 export function coerceToConstructorType(input: T.ConstructorType.Loose): ReturnType<typeof F.buildConstructorType> {
@@ -12118,11 +12112,12 @@ export function coerceToConstructorType(input: T.ConstructorType.Loose): ReturnT
 	});
 }
 
-export function coerceToTemplateType<const I extends T.TemplateType.Loose>(
-	input: RefusingInput<
-		I,
-		T.TemplateType.Loose | RefusedWordsAt<T.TemplateType, 'type'> | ShadowedTextsAt<T.TemplateType, 'type'>
-	>
+export function coerceToTemplateType<const A extends [input: T.TemplateType.Loose]>(
+	...input: A &
+		RefusingArgument<
+			A,
+			T.TemplateType.Loose | RefusedWordsAt<T.TemplateType, 'type'> | ShadowedTextsAt<T.TemplateType, 'type'>
+		>
 ): ReturnType<typeof F.buildTemplateType>;
 
 export function coerceToTemplateType(input: T.TemplateType.Loose): ReturnType<typeof F.buildTemplateType> {
@@ -12155,8 +12150,8 @@ export function coerceToTemplateLiteralType(
 	return F.buildTemplateLiteralType(..._each(_elems, _resolve45, 'TemplateLiteralType.elements', _takesList10));
 }
 
-export function coerceToInferType<const I extends T.InferType.Loose>(
-	input: RefusingInput<I, T.InferType.Loose>
+export function coerceToInferType<const A extends [input: T.InferType.Loose]>(
+	...input: A & RefusingArgument<A, T.InferType.Loose>
 ): ReturnType<typeof F.buildInferType>;
 
 export function coerceToInferType(input: T.InferType.Loose): ReturnType<typeof F.buildInferType> {
@@ -12172,8 +12167,8 @@ export function coerceToInferType(input: T.InferType.Loose): ReturnType<typeof F
 	});
 }
 
-export function coerceToConditionalType<const I extends T.ConditionalType.Loose>(
-	input: RefusingInput<I, T.ConditionalType.Loose>
+export function coerceToConditionalType<const A extends [input: T.ConditionalType.Loose]>(
+	...input: A & RefusingArgument<A, T.ConditionalType.Loose>
 ): ReturnType<typeof F.buildConditionalType>;
 
 export function coerceToConditionalType(input: T.ConditionalType.Loose): ReturnType<typeof F.buildConditionalType> {
@@ -12190,8 +12185,8 @@ export function coerceToConditionalType(input: T.ConditionalType.Loose): ReturnT
 	});
 }
 
-export function coerceToGenericType<const I extends T.GenericType.Loose>(
-	input: RefusingInput<I, T.GenericType.Loose>
+export function coerceToGenericType<const A extends [input: T.GenericType.Loose]>(
+	...input: A & RefusingArgument<A, T.GenericType.Loose>
 ): ReturnType<typeof F.buildGenericType>;
 
 export function coerceToGenericType(input: T.GenericType.Loose): ReturnType<typeof F.buildGenericType> {
@@ -12208,8 +12203,8 @@ export function coerceToGenericType(input: T.GenericType.Loose): ReturnType<type
 	});
 }
 
-export function coerceToTypePredicate<const I extends T.TypePredicate.Loose>(
-	input: RefusingInput<I, T.TypePredicate.Loose>
+export function coerceToTypePredicate<const A extends [input: T.TypePredicate.Loose]>(
+	...input: A & RefusingArgument<A, T.TypePredicate.Loose>
 ): ReturnType<typeof F.buildTypePredicate>;
 
 export function coerceToTypePredicate(input: T.TypePredicate.Loose): ReturnType<typeof F.buildTypePredicate> {
@@ -12224,8 +12219,8 @@ export function coerceToTypePredicate(input: T.TypePredicate.Loose): ReturnType<
 	});
 }
 
-export function coerceToTypePredicateAnnotation<const I extends T.TypePredicateAnnotation.Loose>(
-	input: RefusingInput<I, T.TypePredicateAnnotation.Loose>
+export function coerceToTypePredicateAnnotation<const A extends [input: T.TypePredicateAnnotation.Loose]>(
+	...input: A & RefusingArgument<A, T.TypePredicateAnnotation.Loose>
 ): ReturnType<typeof F.buildTypePredicateAnnotation>;
 
 export function coerceToTypePredicateAnnotation(
@@ -12243,8 +12238,8 @@ export function coerceToTypePredicateAnnotation(
 	);
 }
 
-export function coerceToTypeQueryMemberExpression<const I extends T.TypeQueryMemberExpression.Loose>(
-	input: RefusingInput<I, T.TypeQueryMemberExpression.Loose>
+export function coerceToTypeQueryMemberExpression<const A extends [input: T.TypeQueryMemberExpression.Loose]>(
+	...input: A & RefusingArgument<A, T.TypeQueryMemberExpression.Loose>
 ): ReturnType<typeof F.buildTypeQueryMemberExpression>;
 
 export function coerceToTypeQueryMemberExpression(
@@ -12262,8 +12257,8 @@ export function coerceToTypeQueryMemberExpression(
 	});
 }
 
-export function coerceToTypeQuerySubscriptExpression<const I extends T.TypeQuerySubscriptExpression.Loose>(
-	input: RefusingInput<I, T.TypeQuerySubscriptExpression.Loose>
+export function coerceToTypeQuerySubscriptExpression<const A extends [input: T.TypeQuerySubscriptExpression.Loose]>(
+	...input: A & RefusingArgument<A, T.TypeQuerySubscriptExpression.Loose>
 ): ReturnType<typeof F.buildTypeQuerySubscriptExpression>;
 
 export function coerceToTypeQuerySubscriptExpression(
@@ -12281,8 +12276,10 @@ export function coerceToTypeQuerySubscriptExpression(
 	});
 }
 
-export function coerceToTypeQueryInstantiationExpression<const I extends T.TypeQueryInstantiationExpression.Loose>(
-	input: RefusingInput<I, T.TypeQueryInstantiationExpression.Loose>
+export function coerceToTypeQueryInstantiationExpression<
+	const A extends [input: T.TypeQueryInstantiationExpression.Loose]
+>(
+	...input: A & RefusingArgument<A, T.TypeQueryInstantiationExpression.Loose>
 ): ReturnType<typeof F.buildTypeQueryInstantiationExpression>;
 
 export function coerceToTypeQueryInstantiationExpression(
@@ -12301,11 +12298,12 @@ export function coerceToTypeQueryInstantiationExpression(
 	});
 }
 
-export function coerceToTypeQuery<const I extends T.TypeQuery.Loose>(
-	input: RefusingInput<
-		I,
-		T.TypeQuery.Loose | RefusedWordsAt<T.TypeQuery, 'expression'> | ShadowedTextsAt<T.TypeQuery, 'expression'>
-	>
+export function coerceToTypeQuery<const A extends [input: T.TypeQuery.Loose]>(
+	...input: A &
+		RefusingArgument<
+			A,
+			T.TypeQuery.Loose | RefusedWordsAt<T.TypeQuery, 'expression'> | ShadowedTextsAt<T.TypeQuery, 'expression'>
+		>
 ): ReturnType<typeof F.buildTypeQuery>;
 
 export function coerceToTypeQuery(input: T.TypeQuery.Loose): ReturnType<typeof F.buildTypeQuery> {
@@ -12320,11 +12318,12 @@ export function coerceToTypeQuery(input: T.TypeQuery.Loose): ReturnType<typeof F
 	);
 }
 
-export function coerceToIndexTypeQuery<const I extends T.IndexTypeQuery.Loose>(
-	input: RefusingInput<
-		I,
-		T.IndexTypeQuery.Loose | RefusedWordsAt<T.IndexTypeQuery, 'type'> | ShadowedTextsAt<T.IndexTypeQuery, 'type'>
-	>
+export function coerceToIndexTypeQuery<const A extends [input: T.IndexTypeQuery.Loose]>(
+	...input: A &
+		RefusingArgument<
+			A,
+			T.IndexTypeQuery.Loose | RefusedWordsAt<T.IndexTypeQuery, 'type'> | ShadowedTextsAt<T.IndexTypeQuery, 'type'>
+		>
 ): ReturnType<typeof F.buildIndexTypeQuery>;
 
 export function coerceToIndexTypeQuery(input: T.IndexTypeQuery.Loose): ReturnType<typeof F.buildIndexTypeQuery> {
@@ -12338,8 +12337,8 @@ export function coerceToIndexTypeQuery(input: T.IndexTypeQuery.Loose): ReturnTyp
 	);
 }
 
-export function coerceToLookupType<const I extends T.LookupType.Loose>(
-	input: RefusingInput<I, T.LookupType.Loose>
+export function coerceToLookupType<const A extends [input: T.LookupType.Loose]>(
+	...input: A & RefusingArgument<A, T.LookupType.Loose>
 ): ReturnType<typeof F.buildLookupType>;
 
 export function coerceToLookupType(input: T.LookupType.Loose): ReturnType<typeof F.buildLookupType> {
@@ -12354,8 +12353,8 @@ export function coerceToLookupType(input: T.LookupType.Loose): ReturnType<typeof
 	});
 }
 
-export function coerceToLiteralType<const I extends T.LiteralType.Loose>(
-	input: RefusingInput<I, T.LiteralType.Loose>
+export function coerceToLiteralType<const A extends [input: T.LiteralType.Loose]>(
+	...input: A & RefusingArgument<A, T.LiteralType.Loose>
 ): ReturnType<typeof F.buildLiteralType>;
 
 export function coerceToLiteralType(input: T.LiteralType.Loose): ReturnType<typeof F.buildLiteralType> {
@@ -12370,13 +12369,14 @@ export function coerceToLiteralType(input: T.LiteralType.Loose): ReturnType<type
 	);
 }
 
-export function coerceToParenthesizedType<const I extends T.ParenthesizedType.Loose>(
-	input: RefusingInput<
-		I,
-		| T.ParenthesizedType.Loose
-		| RefusedWordsAt<T.ParenthesizedType, 'type'>
-		| ShadowedTextsAt<T.ParenthesizedType, 'type'>
-	>
+export function coerceToParenthesizedType<const A extends [input: T.ParenthesizedType.Loose]>(
+	...input: A &
+		RefusingArgument<
+			A,
+			| T.ParenthesizedType.Loose
+			| RefusedWordsAt<T.ParenthesizedType, 'type'>
+			| ShadowedTextsAt<T.ParenthesizedType, 'type'>
+		>
 ): ReturnType<typeof F.buildParenthesizedType>;
 
 export function coerceToParenthesizedType(
@@ -12396,11 +12396,12 @@ export function coerceToTypeArguments<const A extends T.Types.LooseArgs>(
 	...args: RefusingInput<A, T.Types.LooseArgs | ShadowedTextsAt<T.Types, 'items'>>
 ): ReturnType<typeof F.buildTypeArguments>;
 
-export function coerceToTypeArguments<const I extends T.TypeArguments.Loose>(
-	input: RefusingInput<
-		I,
-		T.TypeArguments.Loose | RefusedWordsAt<T.TypeArguments, 'types'> | ShadowedTextsAt<T.TypeArguments, 'types'>
-	>
+export function coerceToTypeArguments<const A extends [input: T.TypeArguments.Loose]>(
+	...input: A &
+		RefusingArgument<
+			A,
+			T.TypeArguments.Loose | RefusedWordsAt<T.TypeArguments, 'types'> | ShadowedTextsAt<T.TypeArguments, 'types'>
+		>
 ): ReturnType<typeof F.buildTypeArguments>;
 
 export function coerceToTypeArguments(...args: unknown[]): ReturnType<typeof F.buildTypeArguments> {
@@ -12423,11 +12424,9 @@ export function coerceToObjectType<const A extends T.ObjectTypeContent.LooseArgs
 	...args: RefusingInput<A, T.ObjectTypeContent.LooseArgs>
 ): ReturnType<typeof F.buildObjectType>;
 
-export function coerceToObjectType<const I extends T.ObjectType.Loose | undefined>(
-	input: RefusingInput<I, T.ObjectType.Loose>
+export function coerceToObjectType<const A extends [input?: T.ObjectType.Loose | undefined]>(
+	...input: A & RefusingArgument<A, T.ObjectType.Loose>
 ): ReturnType<typeof F.buildObjectType>;
-
-export function coerceToObjectType(input?: undefined): ReturnType<typeof F.buildObjectType>;
 
 export function coerceToObjectType(...args: unknown[]): ReturnType<typeof F.buildObjectType> {
 	if (args.length > 1)
@@ -12475,8 +12474,8 @@ export function coerceToCallSignature(input?: T.CallSignature.Loose): T.CallSign
 	});
 }
 
-export function coerceToPropertySignature<const I extends T.PropertySignature.Loose>(
-	input: RefusingInput<I, T.PropertySignature.Loose>
+export function coerceToPropertySignature<const A extends [input: T.PropertySignature.Loose]>(
+	...input: A & RefusingArgument<A, T.PropertySignature.Loose>
 ): ReturnType<typeof F.buildPropertySignature>;
 
 export function coerceToPropertySignature(
@@ -12507,13 +12506,14 @@ export function coerceToTypeParameters<const A extends T.TypeParametersElements.
 	...args: RefusingInput<A, T.TypeParametersElements.LooseArgs | ShadowedTextsAt<T.TypeParametersElements, 'items'>>
 ): ReturnType<typeof F.buildTypeParameters>;
 
-export function coerceToTypeParameters<const I extends T.TypeParameters.Loose>(
-	input: RefusingInput<
-		I,
-		| T.TypeParameters.Loose
-		| RefusedWordsAt<T.TypeParameters, 'elements'>
-		| ShadowedTextsAt<T.TypeParameters, 'elements'>
-	>
+export function coerceToTypeParameters<const A extends [input: T.TypeParameters.Loose]>(
+	...input: A &
+		RefusingArgument<
+			A,
+			| T.TypeParameters.Loose
+			| RefusedWordsAt<T.TypeParameters, 'elements'>
+			| ShadowedTextsAt<T.TypeParameters, 'elements'>
+		>
 ): ReturnType<typeof F.buildTypeParameters>;
 
 export function coerceToTypeParameters(...args: unknown[]): ReturnType<typeof F.buildTypeParameters> {
@@ -12533,8 +12533,8 @@ export function coerceToTypeParameters(...args: unknown[]): ReturnType<typeof F.
 	);
 }
 
-export function coerceToTypeParameter<const I extends T.TypeParameter.Loose>(
-	input: RefusingInput<I, T.TypeParameter.Loose>
+export function coerceToTypeParameter<const A extends [input: T.TypeParameter.Loose]>(
+	...input: A & RefusingArgument<A, T.TypeParameter.Loose>
 ): ReturnType<typeof F.buildTypeParameter>;
 
 export function coerceToTypeParameter(input: T.TypeParameter.Loose): ReturnType<typeof F.buildTypeParameter> {
@@ -12554,11 +12554,12 @@ export function coerceToTypeParameter(input: T.TypeParameter.Loose): ReturnType<
 	});
 }
 
-export function coerceToDefaultType<const I extends T.DefaultType.Loose>(
-	input: RefusingInput<
-		I,
-		T.DefaultType.Loose | RefusedWordsAt<T.DefaultType, 'type'> | ShadowedTextsAt<T.DefaultType, 'type'>
-	>
+export function coerceToDefaultType<const A extends [input: T.DefaultType.Loose]>(
+	...input: A &
+		RefusingArgument<
+			A,
+			T.DefaultType.Loose | RefusedWordsAt<T.DefaultType, 'type'> | ShadowedTextsAt<T.DefaultType, 'type'>
+		>
 ): ReturnType<typeof F.buildDefaultType>;
 
 export function coerceToDefaultType(input: T.DefaultType.Loose): ReturnType<typeof F.buildDefaultType> {
@@ -12604,11 +12605,9 @@ export function coerceToConstraint(
 	return F.buildConstraint(_resolve_type(_wraps ? _content : input, 'Constraint.type'), options);
 }
 
-export function coerceToConstructSignature<const I extends T.ConstructSignature.Loose | undefined>(
-	input: RefusingInput<I, T.ConstructSignature.Loose>
+export function coerceToConstructSignature<const A extends [input?: T.ConstructSignature.Loose | undefined]>(
+	...input: A & RefusingArgument<A, T.ConstructSignature.Loose>
 ): ReturnType<typeof F.buildConstructSignature>;
-
-export function coerceToConstructSignature(input?: undefined): ReturnType<typeof F.buildConstructSignature>;
 
 export function coerceToConstructSignature(
 	input?: T.ConstructSignature.Loose
@@ -12643,8 +12642,8 @@ export function coerceToConstructSignature(
 	});
 }
 
-export function coerceToIndexSignature<const I extends T.IndexSignature.Loose>(
-	input: RefusingInput<I, T.IndexSignature.Loose>
+export function coerceToIndexSignature<const A extends [input: T.IndexSignature.Loose]>(
+	...input: A & RefusingArgument<A, T.IndexSignature.Loose>
 ): ReturnType<typeof F.buildIndexSignature>;
 
 export function coerceToIndexSignature(input: T.IndexSignature.Loose): ReturnType<typeof F.buildIndexSignature> {
@@ -12661,11 +12660,12 @@ export function coerceToIndexSignature(input: T.IndexSignature.Loose): ReturnTyp
 	});
 }
 
-export function coerceToArrayType<const I extends T.ArrayType.Loose>(
-	input: RefusingInput<
-		I,
-		T.ArrayType.Loose | RefusedWordsAt<T.ArrayType, 'element'> | ShadowedTextsAt<T.ArrayType, 'element'>
-	>
+export function coerceToArrayType<const A extends [input: T.ArrayType.Loose]>(
+	...input: A &
+		RefusingArgument<
+			A,
+			T.ArrayType.Loose | RefusedWordsAt<T.ArrayType, 'element'> | ShadowedTextsAt<T.ArrayType, 'element'>
+		>
 ): ReturnType<typeof F.buildArrayType>;
 
 export function coerceToArrayType(input: T.ArrayType.Loose): ReturnType<typeof F.buildArrayType> {
@@ -12685,16 +12685,15 @@ export function coerceToTupleType<const A extends T.TupleTypeMembers.LooseArgs>(
 	...args: RefusingInput<A, T.TupleTypeMembers.LooseArgs | ShadowedTextsAt<T.TupleTypeMembers, 'items'>>
 ): ReturnType<typeof F.buildTupleType>;
 
-export function coerceToTupleType<const I extends T.TupleType.Loose | undefined>(
-	input: RefusingInput<
-		I,
-		| T.TupleType.Loose
-		| RefusedWordsAt<T.TupleType, 'tupleTypeMembers'>
-		| ShadowedTextsAt<T.TupleType, 'tupleTypeMembers'>
-	>
+export function coerceToTupleType<const A extends [input?: T.TupleType.Loose | undefined]>(
+	...input: A &
+		RefusingArgument<
+			A,
+			| T.TupleType.Loose
+			| RefusedWordsAt<T.TupleType, 'tupleTypeMembers'>
+			| ShadowedTextsAt<T.TupleType, 'tupleTypeMembers'>
+		>
 ): ReturnType<typeof F.buildTupleType>;
-
-export function coerceToTupleType(input?: undefined): ReturnType<typeof F.buildTupleType>;
 
 export function coerceToTupleType(...args: unknown[]): ReturnType<typeof F.buildTupleType> {
 	if (args.length > 1)
@@ -12710,11 +12709,12 @@ export function coerceToTupleType(...args: unknown[]): ReturnType<typeof F.build
 	);
 }
 
-export function coerceToReadonlyType<const I extends T.ReadonlyType.Loose>(
-	input: RefusingInput<
-		I,
-		T.ReadonlyType.Loose | RefusedWordsAt<T.ReadonlyType, 'type'> | ShadowedTextsAt<T.ReadonlyType, 'type'>
-	>
+export function coerceToReadonlyType<const A extends [input: T.ReadonlyType.Loose]>(
+	...input: A &
+		RefusingArgument<
+			A,
+			T.ReadonlyType.Loose | RefusedWordsAt<T.ReadonlyType, 'type'> | ShadowedTextsAt<T.ReadonlyType, 'type'>
+		>
 ): ReturnType<typeof F.buildReadonlyType>;
 
 export function coerceToReadonlyType(input: T.ReadonlyType.Loose): ReturnType<typeof F.buildReadonlyType> {
@@ -12728,8 +12728,8 @@ export function coerceToReadonlyType(input: T.ReadonlyType.Loose): ReturnType<ty
 	);
 }
 
-export function coerceToFunctionType<const I extends T.FunctionType.Loose>(
-	input: RefusingInput<I, T.FunctionType.Loose>
+export function coerceToFunctionType<const A extends [input: T.FunctionType.Loose]>(
+	...input: A & RefusingArgument<A, T.FunctionType.Loose>
 ): ReturnType<typeof F.buildFunctionType>;
 
 export function coerceToFunctionType(input: T.FunctionType.Loose): ReturnType<typeof F.buildFunctionType> {
@@ -12882,8 +12882,8 @@ export function coerceToFormalParametersElements(
 	) as unknown as T.FormalParametersElements.Bound;
 }
 
-export function coerceToEnumBodyElementName<const I extends T.EnumBodyElementName.Loose>(
-	input: RefusingInput<I, T.EnumBodyElementName.Loose>
+export function coerceToEnumBodyElementName<const A extends [input: T.EnumBodyElementName.Loose]>(
+	...input: A & RefusingArgument<A, T.EnumBodyElementName.Loose>
 ): ReturnType<typeof F.buildEnumBodyElementName>;
 
 export function coerceToEnumBodyElementName(
@@ -13062,13 +13062,14 @@ export function coerceToTupleTypeMembers(
 	);
 }
 
-export function coerceToImportClauseGroup<const I extends T.ImportClauseGroup.Loose>(
-	input: RefusingInput<
-		I,
-		| T.ImportClauseGroup.Loose
-		| RefusedWordsAt<T.ImportClauseGroup, 'content'>
-		| ShadowedTextsAt<T.ImportClauseGroup, 'content'>
-	>
+export function coerceToImportClauseGroup<const A extends [input: T.ImportClauseGroup.Loose]>(
+	...input: A &
+		RefusingArgument<
+			A,
+			| T.ImportClauseGroup.Loose
+			| RefusedWordsAt<T.ImportClauseGroup, 'content'>
+			| ShadowedTextsAt<T.ImportClauseGroup, 'content'>
+		>
 ): ReturnType<typeof F.buildImportClauseGroup>;
 
 export function coerceToImportClauseGroup(
@@ -13086,8 +13087,8 @@ export function coerceToImportClauseGroup(
 	);
 }
 
-export function coerceToCatchClauseGroup<const I extends T.CatchClauseGroup.Loose>(
-	input: RefusingInput<I, T.CatchClauseGroup.Loose>
+export function coerceToCatchClauseGroup<const A extends [input: T.CatchClauseGroup.Loose]>(
+	...input: A & RefusingArgument<A, T.CatchClauseGroup.Loose>
 ): ReturnType<typeof F.buildCatchClauseGroup>;
 
 export function coerceToCatchClauseGroup(input: T.CatchClauseGroup.Loose): ReturnType<typeof F.buildCatchClauseGroup> {
@@ -13108,16 +13109,15 @@ export function coerceToGlobalModuleDeclaration<const A extends T.StatementBlock
 	...args: RefusingInput<A, T.StatementBlock.LooseArgs | ShadowedTextsAt<T.StatementBlock, 'statements'>>
 ): ReturnType<typeof F.buildGlobalModuleDeclaration>;
 
-export function coerceToGlobalModuleDeclaration<const I extends T.GlobalModuleDeclaration.Loose | undefined>(
-	input: RefusingInput<
-		I,
-		| T.GlobalModuleDeclaration.Loose
-		| RefusedWordsAt<T.GlobalModuleDeclaration, 'body'>
-		| ShadowedTextsAt<T.GlobalModuleDeclaration, 'body'>
-	>
+export function coerceToGlobalModuleDeclaration<const A extends [input?: T.GlobalModuleDeclaration.Loose | undefined]>(
+	...input: A &
+		RefusingArgument<
+			A,
+			| T.GlobalModuleDeclaration.Loose
+			| RefusedWordsAt<T.GlobalModuleDeclaration, 'body'>
+			| ShadowedTextsAt<T.GlobalModuleDeclaration, 'body'>
+		>
 ): ReturnType<typeof F.buildGlobalModuleDeclaration>;
-
-export function coerceToGlobalModuleDeclaration(input?: undefined): ReturnType<typeof F.buildGlobalModuleDeclaration>;
 
 export function coerceToGlobalModuleDeclaration(...args: unknown[]): ReturnType<typeof F.buildGlobalModuleDeclaration> {
 	if (args.length > 1 || isItemConfig(args[0], TSKindId.GlobalModuleDeclaration, TSKindId.StatementBlock))
@@ -13224,8 +13224,8 @@ export function coerceToImportAttributeElements(
 	);
 }
 
-export function coerceToReexportSpecifier<const I extends T.ReexportSpecifier.Loose>(
-	input: RefusingInput<I, T.ReexportSpecifier.Loose>
+export function coerceToReexportSpecifier<const A extends [input: T.ReexportSpecifier.Loose]>(
+	...input: A & RefusingArgument<A, T.ReexportSpecifier.Loose>
 ): ReturnType<typeof F.buildReexportSpecifier>;
 
 export function coerceToReexportSpecifier(
@@ -13294,11 +13294,9 @@ export function coerceToReexportClause<const A extends T.ReexportSpecifiers.Loos
 	...args: RefusingInput<A, T.ReexportSpecifiers.LooseArgs>
 ): ReturnType<typeof F.buildReexportClause>;
 
-export function coerceToReexportClause<const I extends T.ReexportClause.Loose | undefined>(
-	input: RefusingInput<I, T.ReexportClause.Loose>
+export function coerceToReexportClause<const A extends [input?: T.ReexportClause.Loose | undefined]>(
+	...input: A & RefusingArgument<A, T.ReexportClause.Loose>
 ): ReturnType<typeof F.buildReexportClause>;
-
-export function coerceToReexportClause(input?: undefined): ReturnType<typeof F.buildReexportClause>;
 
 export function coerceToReexportClause(...args: unknown[]): ReturnType<typeof F.buildReexportClause> {
 	if (args.length > 1)
@@ -13355,8 +13353,8 @@ export function coerceToImportTypeAttributes(
 	);
 }
 
-export function coerceToImportType<const I extends T.ImportType.Loose>(
-	input: RefusingInput<I, T.ImportType.Loose>
+export function coerceToImportType<const A extends [input: T.ImportType.Loose]>(
+	...input: A & RefusingArgument<A, T.ImportType.Loose>
 ): ReturnType<typeof F.buildImportType>;
 
 export function coerceToImportType(input: T.ImportType.Loose): ReturnType<typeof F.buildImportType> {
@@ -13376,8 +13374,8 @@ export function coerceToImportType(input: T.ImportType.Loose): ReturnType<typeof
 	});
 }
 
-export function coerceToMappedTypeTypeParameter<const I extends T.MappedTypeTypeParameter.Loose>(
-	input: RefusingInput<I, T.MappedTypeTypeParameter.Loose>
+export function coerceToMappedTypeTypeParameter<const A extends [input: T.MappedTypeTypeParameter.Loose]>(
+	...input: A & RefusingArgument<A, T.MappedTypeTypeParameter.Loose>
 ): ReturnType<typeof F.buildMappedTypeTypeParameter>;
 
 export function coerceToMappedTypeTypeParameter(
@@ -13394,11 +13392,9 @@ export function coerceToMappedTypeTypeParameter(
 	});
 }
 
-export function coerceToMappedTypeReadonlyToken<const I extends T.MappedTypeReadonlyToken.Loose | undefined>(
-	input: RefusingInput<I, T.MappedTypeReadonlyToken.Loose>
+export function coerceToMappedTypeReadonlyToken<const A extends [input?: T.MappedTypeReadonlyToken.Loose | undefined]>(
+	...input: A & RefusingArgument<A, T.MappedTypeReadonlyToken.Loose>
 ): ReturnType<typeof F.buildMappedTypeReadonlyToken>;
-
-export function coerceToMappedTypeReadonlyToken(input?: undefined): ReturnType<typeof F.buildMappedTypeReadonlyToken>;
 
 export function coerceToMappedTypeReadonlyToken(
 	input?: T.MappedTypeReadonlyToken.Loose
@@ -13415,11 +13411,9 @@ export function coerceToMappedTypeReadonlyToken(
 	);
 }
 
-export function coerceToMappedTypeQuestionToken<const I extends T.MappedTypeQuestionToken.Loose | undefined>(
-	input: RefusingInput<I, T.MappedTypeQuestionToken.Loose>
+export function coerceToMappedTypeQuestionToken<const A extends [input?: T.MappedTypeQuestionToken.Loose | undefined]>(
+	...input: A & RefusingArgument<A, T.MappedTypeQuestionToken.Loose>
 ): ReturnType<typeof F.buildMappedTypeQuestionToken>;
-
-export function coerceToMappedTypeQuestionToken(input?: undefined): ReturnType<typeof F.buildMappedTypeQuestionToken>;
 
 export function coerceToMappedTypeQuestionToken(
 	input?: T.MappedTypeQuestionToken.Loose
@@ -13474,11 +13468,9 @@ export function coerceToMappedType(
 	);
 }
 
-export function coerceToConstructorDeclaration<const I extends T.ConstructorDeclaration.Loose | undefined>(
-	input: RefusingInput<I, T.ConstructorDeclaration.Loose>
+export function coerceToConstructorDeclaration<const A extends [input?: T.ConstructorDeclaration.Loose | undefined]>(
+	...input: A & RefusingArgument<A, T.ConstructorDeclaration.Loose>
 ): ReturnType<typeof F.buildConstructorDeclaration>;
-
-export function coerceToConstructorDeclaration(input?: undefined): ReturnType<typeof F.buildConstructorDeclaration>;
 
 export function coerceToConstructorDeclaration(
 	input?: T.ConstructorDeclaration.Loose
@@ -13553,11 +13545,12 @@ export function coerceToConstructorSignature(
 	);
 }
 
-export function coerceToForBinding<const I extends T.ForBinding.Loose>(
-	input: RefusingInput<
-		I,
-		T.ForBinding.Loose | RefusedWordsAt<T.ForBinding, 'name'> | ShadowedTextsAt<T.ForBinding, 'name'>
-	>
+export function coerceToForBinding<const A extends [input: T.ForBinding.Loose]>(
+	...input: A &
+		RefusingArgument<
+			A,
+			T.ForBinding.Loose | RefusedWordsAt<T.ForBinding, 'name'> | ShadowedTextsAt<T.ForBinding, 'name'>
+		>
 ): ReturnType<typeof F.buildForBinding>;
 
 export function coerceToForBinding(input: T.ForBinding.Loose): ReturnType<typeof F.buildForBinding> {
@@ -13626,8 +13619,8 @@ export function coerceToObjectTypeContent(
 	);
 }
 
-export function coerceToCommentLine<const I extends T.CommentLine.Loose>(
-	input: RefusingInput<I, T.CommentLine.Loose>
+export function coerceToCommentLine<const A extends [input: T.CommentLine.Loose]>(
+	...input: A & RefusingArgument<A, T.CommentLine.Loose>
 ): ReturnType<typeof F.buildCommentLine>;
 
 export function coerceToCommentLine(input: T.CommentLine.Loose): ReturnType<typeof F.buildCommentLine> {
@@ -13651,8 +13644,8 @@ export function coerceToCommentLine(input: T.CommentLine.Loose): ReturnType<type
 	);
 }
 
-export function coerceToCommentBlock<const I extends T.CommentBlock.Loose>(
-	input: RefusingInput<I, T.CommentBlock.Loose>
+export function coerceToCommentBlock<const A extends [input: T.CommentBlock.Loose]>(
+	...input: A & RefusingArgument<A, T.CommentBlock.Loose>
 ): ReturnType<typeof F.buildCommentBlock>;
 
 export function coerceToCommentBlock(input: T.CommentBlock.Loose): ReturnType<typeof F.buildCommentBlock> {
@@ -13676,8 +13669,8 @@ export function coerceToCommentBlock(input: T.CommentBlock.Loose): ReturnType<ty
 	);
 }
 
-export function coerceToLiteralTypeNegativeNumber<const I extends T.LiteralTypeNegativeNumber.Loose>(
-	input: RefusingInput<I, T.LiteralTypeNegativeNumber.Loose>
+export function coerceToLiteralTypeNegativeNumber<const A extends [input: T.LiteralTypeNegativeNumber.Loose]>(
+	...input: A & RefusingArgument<A, T.LiteralTypeNegativeNumber.Loose>
 ): ReturnType<typeof F.buildLiteralTypeNegativeNumber>;
 
 export function coerceToLiteralTypeNegativeNumber(
@@ -14015,8 +14008,8 @@ export function coerceToNumberLegacyOctal(
 	);
 }
 
-export function coerceToNumberDecimal<const I extends T.NumberDecimal.Loose>(
-	input: RefusingInput<I, T.NumberDecimal.Loose>
+export function coerceToNumberDecimal<const A extends [input: T.NumberDecimal.Loose]>(
+	...input: A & RefusingArgument<A, T.NumberDecimal.Loose>
 ): ReturnType<typeof F.buildNumberDecimal>;
 
 export function coerceToNumberDecimal(input: T.NumberDecimal.Loose): ReturnType<typeof F.buildNumberDecimal> {
@@ -14400,8 +14393,8 @@ export function coerceToNumberBigintDecimal(
 	);
 }
 
-export function coerceToBinaryExpressionIn<const I extends T.BinaryExpressionIn.Loose>(
-	input: RefusingInput<I, T.BinaryExpressionIn.Loose>
+export function coerceToBinaryExpressionIn<const A extends [input: T.BinaryExpressionIn.Loose]>(
+	...input: A & RefusingArgument<A, T.BinaryExpressionIn.Loose>
 ): ReturnType<typeof F.buildBinaryExpressionIn>;
 
 export function coerceToBinaryExpressionIn(
@@ -14418,8 +14411,8 @@ export function coerceToBinaryExpressionIn(
 	});
 }
 
-export function coerceToBinaryExpressionDefault<const I extends T.BinaryExpressionDefault.Loose>(
-	input: RefusingInput<I, T.BinaryExpressionDefault.Loose>
+export function coerceToBinaryExpressionDefault<const A extends [input: T.BinaryExpressionDefault.Loose]>(
+	...input: A & RefusingArgument<A, T.BinaryExpressionDefault.Loose>
 ): ReturnType<typeof F.buildBinaryExpressionDefault>;
 
 export function coerceToBinaryExpressionDefault(
@@ -14567,8 +14560,8 @@ export function coerceToClassBodyMemberDeclaration(
 	);
 }
 
-export function coerceToImportStatementClause<const I extends T.ImportStatementClause.Loose>(
-	input: RefusingInput<I, T.ImportStatementClause.Loose>
+export function coerceToImportStatementClause<const A extends [input: T.ImportStatementClause.Loose]>(
+	...input: A & RefusingArgument<A, T.ImportStatementClause.Loose>
 ): ReturnType<typeof F.buildImportStatementClause>;
 
 export function coerceToImportStatementClause(
@@ -14589,13 +14582,14 @@ export function coerceToImportStatementClause(
 	});
 }
 
-export function coerceToYieldExpressionDelegate<const I extends T.YieldExpressionDelegate.Loose>(
-	input: RefusingInput<
-		I,
-		| T.YieldExpressionDelegate.Loose
-		| RefusedWordsAt<T.YieldExpressionDelegate, 'expression'>
-		| ShadowedTextsAt<T.YieldExpressionDelegate, 'expression'>
-	>
+export function coerceToYieldExpressionDelegate<const A extends [input: T.YieldExpressionDelegate.Loose]>(
+	...input: A &
+		RefusingArgument<
+			A,
+			| T.YieldExpressionDelegate.Loose
+			| RefusedWordsAt<T.YieldExpressionDelegate, 'expression'>
+			| ShadowedTextsAt<T.YieldExpressionDelegate, 'expression'>
+		>
 ): ReturnType<typeof F.buildYieldExpressionDelegate>;
 
 export function coerceToYieldExpressionDelegate(
@@ -14666,8 +14660,8 @@ export function coerceToExportStatementNamespaceExport(
 	);
 }
 
-export function coerceToCallExpressionCall<const I extends T.CallExpressionCall.Loose>(
-	input: RefusingInput<I, T.CallExpressionCall.Loose>
+export function coerceToCallExpressionCall<const A extends [input: T.CallExpressionCall.Loose]>(
+	...input: A & RefusingArgument<A, T.CallExpressionCall.Loose>
 ): ReturnType<typeof F.buildCallExpressionCall>;
 
 export function coerceToCallExpressionCall(
@@ -14689,8 +14683,8 @@ export function coerceToCallExpressionCall(
 	});
 }
 
-export function coerceToCallExpressionTemplateCall<const I extends T.CallExpressionTemplateCall.Loose>(
-	input: RefusingInput<I, T.CallExpressionTemplateCall.Loose>
+export function coerceToCallExpressionTemplateCall<const A extends [input: T.CallExpressionTemplateCall.Loose]>(
+	...input: A & RefusingArgument<A, T.CallExpressionTemplateCall.Loose>
 ): ReturnType<typeof F.buildCallExpressionTemplateCall>;
 
 export function coerceToCallExpressionTemplateCall(
@@ -14709,8 +14703,8 @@ export function coerceToCallExpressionTemplateCall(
 	});
 }
 
-export function coerceToCallExpressionMember<const I extends T.CallExpressionMember.Loose>(
-	input: RefusingInput<I, T.CallExpressionMember.Loose>
+export function coerceToCallExpressionMember<const A extends [input: T.CallExpressionMember.Loose]>(
+	...input: A & RefusingArgument<A, T.CallExpressionMember.Loose>
 ): ReturnType<typeof F.buildCallExpressionMember>;
 
 export function coerceToCallExpressionMember(
@@ -14764,8 +14758,8 @@ export function coerceToStringSingle(...input: T.StringSingle.LooseArgs): Return
 	return F.buildStringSingle(..._each(_elems, _resolve66, 'StringSingle.elements'));
 }
 
-export function coerceToUpdateExpressionPostfix<const I extends T.UpdateExpressionPostfix.Loose>(
-	input: RefusingInput<I, T.UpdateExpressionPostfix.Loose>
+export function coerceToUpdateExpressionPostfix<const A extends [input: T.UpdateExpressionPostfix.Loose]>(
+	...input: A & RefusingArgument<A, T.UpdateExpressionPostfix.Loose>
 ): ReturnType<typeof F.buildUpdateExpressionPostfix>;
 
 export function coerceToUpdateExpressionPostfix(
@@ -14782,8 +14776,8 @@ export function coerceToUpdateExpressionPostfix(
 	});
 }
 
-export function coerceToUpdateExpressionPrefix<const I extends T.UpdateExpressionPrefix.Loose>(
-	input: RefusingInput<I, T.UpdateExpressionPrefix.Loose>
+export function coerceToUpdateExpressionPrefix<const A extends [input: T.UpdateExpressionPrefix.Loose]>(
+	...input: A & RefusingArgument<A, T.UpdateExpressionPrefix.Loose>
 ): ReturnType<typeof F.buildUpdateExpressionPrefix>;
 
 export function coerceToUpdateExpressionPrefix(
@@ -14800,13 +14794,14 @@ export function coerceToUpdateExpressionPrefix(
 	});
 }
 
-export function coerceToArrowFunctionParameter<const I extends T.ArrowFunctionParameter.Loose>(
-	input: RefusingInput<
-		I,
-		| T.ArrowFunctionParameter.Loose
-		| RefusedWordsAt<T.ArrowFunctionParameter, 'parameter'>
-		| ShadowedTextsAt<T.ArrowFunctionParameter, 'parameter'>
-	>
+export function coerceToArrowFunctionParameter<const A extends [input: T.ArrowFunctionParameter.Loose]>(
+	...input: A &
+		RefusingArgument<
+			A,
+			| T.ArrowFunctionParameter.Loose
+			| RefusedWordsAt<T.ArrowFunctionParameter, 'parameter'>
+			| ShadowedTextsAt<T.ArrowFunctionParameter, 'parameter'>
+		>
 ): ReturnType<typeof F.buildArrowFunctionParameter>;
 
 export function coerceToArrowFunctionParameter(
@@ -14824,8 +14819,8 @@ export function coerceToArrowFunctionParameter(
 	);
 }
 
-export function coerceToClassHeritageExtendsClause<const I extends T.ClassHeritageExtendsClause.Loose>(
-	input: RefusingInput<I, T.ClassHeritageExtendsClause.Loose>
+export function coerceToClassHeritageExtendsClause<const A extends [input: T.ClassHeritageExtendsClause.Loose]>(
+	...input: A & RefusingArgument<A, T.ClassHeritageExtendsClause.Loose>
 ): ReturnType<typeof F.buildClassHeritageExtendsClause>;
 
 export function coerceToClassHeritageExtendsClause(
@@ -14848,8 +14843,8 @@ export function coerceToClassHeritageExtendsClause(
 	});
 }
 
-export function coerceToImportClauseDefaultImport<const I extends T.ImportClauseDefaultImport.Loose>(
-	input: RefusingInput<I, T.ImportClauseDefaultImport.Loose>
+export function coerceToImportClauseDefaultImport<const A extends [input: T.ImportClauseDefaultImport.Loose]>(
+	...input: A & RefusingArgument<A, T.ImportClauseDefaultImport.Loose>
 ): ReturnType<typeof F.buildImportClauseDefaultImport>;
 
 export function coerceToImportClauseDefaultImport(
@@ -14872,8 +14867,8 @@ export function coerceToImportClauseDefaultImport(
 	});
 }
 
-export function coerceToVariableDeclaratorPlain<const I extends T.VariableDeclaratorPlain.Loose>(
-	input: RefusingInput<I, T.VariableDeclaratorPlain.Loose>
+export function coerceToVariableDeclaratorPlain<const A extends [input: T.VariableDeclaratorPlain.Loose]>(
+	...input: A & RefusingArgument<A, T.VariableDeclaratorPlain.Loose>
 ): ReturnType<typeof F.buildVariableDeclaratorPlain>;
 
 export function coerceToVariableDeclaratorPlain(
@@ -14893,8 +14888,8 @@ export function coerceToVariableDeclaratorPlain(
 	});
 }
 
-export function coerceToVariableDeclaratorDefinite<const I extends T.VariableDeclaratorDefinite.Loose>(
-	input: RefusingInput<I, T.VariableDeclaratorDefinite.Loose>
+export function coerceToVariableDeclaratorDefinite<const A extends [input: T.VariableDeclaratorDefinite.Loose]>(
+	...input: A & RefusingArgument<A, T.VariableDeclaratorDefinite.Loose>
 ): ReturnType<typeof F.buildVariableDeclaratorDefinite>;
 
 export function coerceToVariableDeclaratorDefinite(
@@ -14923,13 +14918,14 @@ export function coerceToMetaPropertyImportMeta(
 	return F.buildMetaPropertyImportMeta;
 }
 
-export function coerceToForDeclarationFunctionScoped<const I extends T.ForDeclarationFunctionScoped.Loose>(
-	input: RefusingInput<
-		I,
-		| T.ForDeclarationFunctionScoped.Loose
-		| RefusedWordsAt<T.ForDeclarationFunctionScoped, 'declarators'>
-		| ShadowedTextsAt<T.ForDeclarationFunctionScoped, 'declarators'>
-	>
+export function coerceToForDeclarationFunctionScoped<const A extends [input: T.ForDeclarationFunctionScoped.Loose]>(
+	...input: A &
+		RefusingArgument<
+			A,
+			| T.ForDeclarationFunctionScoped.Loose
+			| RefusedWordsAt<T.ForDeclarationFunctionScoped, 'declarators'>
+			| ShadowedTextsAt<T.ForDeclarationFunctionScoped, 'declarators'>
+		>
 ): ReturnType<typeof F.buildForDeclarationFunctionScoped>;
 
 export function coerceToForDeclarationFunctionScoped(
@@ -15014,8 +15010,8 @@ export function coerceToForDeclarationDisposable(
 	);
 }
 
-export function coerceToForInitializerBlockScoped<const I extends T.ForInitializerBlockScoped.Loose>(
-	input: RefusingInput<I, T.ForInitializerBlockScoped.Loose>
+export function coerceToForInitializerBlockScoped<const A extends [input: T.ForInitializerBlockScoped.Loose]>(
+	...input: A & RefusingArgument<A, T.ForInitializerBlockScoped.Loose>
 ): ReturnType<typeof F.buildForInitializerBlockScoped>;
 
 export function coerceToForInitializerBlockScoped(
@@ -15064,8 +15060,8 @@ export function coerceToForInitializerFunctionScoped(
 	);
 }
 
-export function coerceToForInitializerDisposable<const I extends T.ForInitializerDisposable.Loose>(
-	input: RefusingInput<I, T.ForInitializerDisposable.Loose>
+export function coerceToForInitializerDisposable<const A extends [input: T.ForInitializerDisposable.Loose]>(
+	...input: A & RefusingArgument<A, T.ForInitializerDisposable.Loose>
 ): ReturnType<typeof F.buildForInitializerDisposable>;
 
 export function coerceToForInitializerDisposable(
@@ -15125,8 +15121,8 @@ export function coerceToSetterParameters(
 	);
 }
 
-export function coerceToSetterParameter<const I extends T.SetterParameter.Loose>(
-	input: RefusingInput<I, T.SetterParameter.Loose>
+export function coerceToSetterParameter<const A extends [input: T.SetterParameter.Loose]>(
+	...input: A & RefusingArgument<A, T.SetterParameter.Loose>
 ): ReturnType<typeof F.buildSetterParameter>;
 
 export function coerceToSetterParameter(input: T.SetterParameter.Loose): ReturnType<typeof F.buildSetterParameter> {
@@ -15150,8 +15146,8 @@ export function coerceToSetterParameter(input: T.SetterParameter.Loose): ReturnT
 	});
 }
 
-export function coerceToMethodDefinitionPlain<const I extends T.MethodDefinitionPlain.Loose>(
-	input: RefusingInput<I, T.MethodDefinitionPlain.Loose>
+export function coerceToMethodDefinitionPlain<const A extends [input: T.MethodDefinitionPlain.Loose]>(
+	...input: A & RefusingArgument<A, T.MethodDefinitionPlain.Loose>
 ): ReturnType<typeof F.buildMethodDefinitionPlain>;
 
 export function coerceToMethodDefinitionPlain(
@@ -15193,8 +15189,8 @@ export function coerceToMethodDefinitionPlain(
 	});
 }
 
-export function coerceToMethodDefinitionGetter<const I extends T.MethodDefinitionGetter.Loose>(
-	input: RefusingInput<I, T.MethodDefinitionGetter.Loose>
+export function coerceToMethodDefinitionGetter<const A extends [input: T.MethodDefinitionGetter.Loose]>(
+	...input: A & RefusingArgument<A, T.MethodDefinitionGetter.Loose>
 ): ReturnType<typeof F.buildMethodDefinitionGetter>;
 
 export function coerceToMethodDefinitionGetter(
@@ -15218,8 +15214,8 @@ export function coerceToMethodDefinitionGetter(
 	});
 }
 
-export function coerceToMethodDefinitionSetter<const I extends T.MethodDefinitionSetter.Loose>(
-	input: RefusingInput<I, T.MethodDefinitionSetter.Loose>
+export function coerceToMethodDefinitionSetter<const A extends [input: T.MethodDefinitionSetter.Loose]>(
+	...input: A & RefusingArgument<A, T.MethodDefinitionSetter.Loose>
 ): ReturnType<typeof F.buildMethodDefinitionSetter>;
 
 export function coerceToMethodDefinitionSetter(
@@ -15243,8 +15239,8 @@ export function coerceToMethodDefinitionSetter(
 	});
 }
 
-export function coerceToMethodSignaturePlain<const I extends T.MethodSignaturePlain.Loose>(
-	input: RefusingInput<I, T.MethodSignaturePlain.Loose>
+export function coerceToMethodSignaturePlain<const A extends [input: T.MethodSignaturePlain.Loose]>(
+	...input: A & RefusingArgument<A, T.MethodSignaturePlain.Loose>
 ): ReturnType<typeof F.buildMethodSignaturePlain>;
 
 export function coerceToMethodSignaturePlain(
@@ -15285,8 +15281,8 @@ export function coerceToMethodSignaturePlain(
 	});
 }
 
-export function coerceToMethodSignatureGetter<const I extends T.MethodSignatureGetter.Loose>(
-	input: RefusingInput<I, T.MethodSignatureGetter.Loose>
+export function coerceToMethodSignatureGetter<const A extends [input: T.MethodSignatureGetter.Loose]>(
+	...input: A & RefusingArgument<A, T.MethodSignatureGetter.Loose>
 ): ReturnType<typeof F.buildMethodSignatureGetter>;
 
 export function coerceToMethodSignatureGetter(
@@ -15311,8 +15307,8 @@ export function coerceToMethodSignatureGetter(
 	});
 }
 
-export function coerceToMethodSignatureSetter<const I extends T.MethodSignatureSetter.Loose>(
-	input: RefusingInput<I, T.MethodSignatureSetter.Loose>
+export function coerceToMethodSignatureSetter<const A extends [input: T.MethodSignatureSetter.Loose]>(
+	...input: A & RefusingArgument<A, T.MethodSignatureSetter.Loose>
 ): ReturnType<typeof F.buildMethodSignatureSetter>;
 
 export function coerceToMethodSignatureSetter(
@@ -15400,8 +15396,8 @@ export function coerceToImportAliasExternalModuleReference(
 	);
 }
 
-export function coerceToAbstractMethodSignaturePlain<const I extends T.AbstractMethodSignaturePlain.Loose>(
-	input: RefusingInput<I, T.AbstractMethodSignaturePlain.Loose>
+export function coerceToAbstractMethodSignaturePlain<const A extends [input: T.AbstractMethodSignaturePlain.Loose]>(
+	...input: A & RefusingArgument<A, T.AbstractMethodSignaturePlain.Loose>
 ): ReturnType<typeof F.buildAbstractMethodSignaturePlain>;
 
 export function coerceToAbstractMethodSignaturePlain(
@@ -15439,8 +15435,8 @@ export function coerceToAbstractMethodSignaturePlain(
 	});
 }
 
-export function coerceToAbstractMethodSignatureGetter<const I extends T.AbstractMethodSignatureGetter.Loose>(
-	input: RefusingInput<I, T.AbstractMethodSignatureGetter.Loose>
+export function coerceToAbstractMethodSignatureGetter<const A extends [input: T.AbstractMethodSignatureGetter.Loose]>(
+	...input: A & RefusingArgument<A, T.AbstractMethodSignatureGetter.Loose>
 ): ReturnType<typeof F.buildAbstractMethodSignatureGetter>;
 
 export function coerceToAbstractMethodSignatureGetter(
@@ -15464,8 +15460,8 @@ export function coerceToAbstractMethodSignatureGetter(
 	});
 }
 
-export function coerceToAbstractMethodSignatureSetter<const I extends T.AbstractMethodSignatureSetter.Loose>(
-	input: RefusingInput<I, T.AbstractMethodSignatureSetter.Loose>
+export function coerceToAbstractMethodSignatureSetter<const A extends [input: T.AbstractMethodSignatureSetter.Loose]>(
+	...input: A & RefusingArgument<A, T.AbstractMethodSignatureSetter.Loose>
 ): ReturnType<typeof F.buildAbstractMethodSignatureSetter>;
 
 export function coerceToAbstractMethodSignatureSetter(
@@ -15487,8 +15483,8 @@ export function coerceToAbstractMethodSignatureSetter(
 	});
 }
 
-export function coerceToPublicFieldDefinitionPlain<const I extends T.PublicFieldDefinitionPlain.Loose>(
-	input: RefusingInput<I, T.PublicFieldDefinitionPlain.Loose>
+export function coerceToPublicFieldDefinitionPlain<const A extends [input: T.PublicFieldDefinitionPlain.Loose]>(
+	...input: A & RefusingArgument<A, T.PublicFieldDefinitionPlain.Loose>
 ): ReturnType<typeof F.buildPublicFieldDefinitionPlain>;
 
 export function coerceToPublicFieldDefinitionPlain(
@@ -15519,8 +15515,8 @@ export function coerceToPublicFieldDefinitionPlain(
 	});
 }
 
-export function coerceToPublicFieldDefinitionAccessor<const I extends T.PublicFieldDefinitionAccessor.Loose>(
-	input: RefusingInput<I, T.PublicFieldDefinitionAccessor.Loose>
+export function coerceToPublicFieldDefinitionAccessor<const A extends [input: T.PublicFieldDefinitionAccessor.Loose]>(
+	...input: A & RefusingArgument<A, T.PublicFieldDefinitionAccessor.Loose>
 ): ReturnType<typeof F.buildPublicFieldDefinitionAccessor>;
 
 export function coerceToPublicFieldDefinitionAccessor(
@@ -15549,9 +15545,9 @@ export function coerceToPublicFieldDefinitionAccessor(
 }
 
 export function coerceToPublicFieldDefinitionAccessorDefinite<
-	const I extends T.PublicFieldDefinitionAccessorDefinite.Loose
+	const A extends [input: T.PublicFieldDefinitionAccessorDefinite.Loose]
 >(
-	input: RefusingInput<I, T.PublicFieldDefinitionAccessorDefinite.Loose>
+	...input: A & RefusingArgument<A, T.PublicFieldDefinitionAccessorDefinite.Loose>
 ): ReturnType<typeof F.buildPublicFieldDefinitionAccessorDefinite>;
 
 export function coerceToPublicFieldDefinitionAccessorDefinite(
@@ -15873,8 +15869,8 @@ export function coerceToExportAssignmentEquals(
 	);
 }
 
-export function coerceToExportedDeclarationPlain<const I extends T.ExportedDeclarationPlain.Loose>(
-	input: RefusingInput<I, T.ExportedDeclarationPlain.Loose>
+export function coerceToExportedDeclarationPlain<const A extends [input: T.ExportedDeclarationPlain.Loose]>(
+	...input: A & RefusingArgument<A, T.ExportedDeclarationPlain.Loose>
 ): ReturnType<typeof F.buildExportedDeclarationPlain>;
 
 export function coerceToExportedDeclarationPlain(
@@ -15893,8 +15889,8 @@ export function coerceToExportedDeclarationPlain(
 	});
 }
 
-export function coerceToExportedDeclarationDefault<const I extends T.ExportedDeclarationDefault.Loose>(
-	input: RefusingInput<I, T.ExportedDeclarationDefault.Loose>
+export function coerceToExportedDeclarationDefault<const A extends [input: T.ExportedDeclarationDefault.Loose]>(
+	...input: A & RefusingArgument<A, T.ExportedDeclarationDefault.Loose>
 ): ReturnType<typeof F.buildExportedDeclarationDefault>;
 
 export function coerceToExportedDeclarationDefault(
@@ -15913,8 +15909,8 @@ export function coerceToExportedDeclarationDefault(
 	});
 }
 
-export function coerceToHtmlComment<const I extends T.HtmlComment.Loose>(
-	input: RefusingInput<I, T.HtmlComment.Loose>
+export function coerceToHtmlComment<const A extends [input: T.HtmlComment.Loose]>(
+	...input: A & RefusingArgument<A, T.HtmlComment.Loose>
 ): ReturnType<typeof F.buildHtmlComment>;
 
 export function coerceToHtmlComment(input: T.HtmlComment.Loose): ReturnType<typeof F.buildHtmlComment> {
@@ -15925,8 +15921,8 @@ export function coerceToHtmlComment(input: T.HtmlComment.Loose): ReturnType<type
 	return F.buildHtmlComment(input as Parameters<typeof F.buildHtmlComment>[0]);
 }
 
-export function coerceToJsxText<const I extends T.JsxText.Loose>(
-	input: RefusingInput<I, T.JsxText.Loose>
+export function coerceToJsxText<const A extends [input: T.JsxText.Loose]>(
+	...input: A & RefusingArgument<A, T.JsxText.Loose>
 ): ReturnType<typeof F.buildJsxText>;
 
 export function coerceToJsxText(input: T.JsxText.Loose): ReturnType<typeof F.buildJsxText> {
@@ -15937,8 +15933,8 @@ export function coerceToJsxText(input: T.JsxText.Loose): ReturnType<typeof F.bui
 	return F.buildJsxText(input as Parameters<typeof F.buildJsxText>[0]);
 }
 
-export function coerceToTemplateChars<const I extends T.TemplateChars.Loose>(
-	input: RefusingInput<I, T.TemplateChars.Loose>
+export function coerceToTemplateChars<const A extends [input: T.TemplateChars.Loose]>(
+	...input: A & RefusingArgument<A, T.TemplateChars.Loose>
 ): ReturnType<typeof F.buildTemplateChars>;
 
 export function coerceToTemplateChars(input: T.TemplateChars.Loose): ReturnType<typeof F.buildTemplateChars> {
@@ -15995,12 +15991,10 @@ export function coerceToDedent(_input?: T.Dedent.Loose): typeof F.buildDedent {
 	return F.buildDedent;
 }
 
-export function coerceToReceiverParameterDeclaration<const I extends T.ReceiverParameterDeclaration.Loose | undefined>(
-	input: RefusingInput<I, T.ReceiverParameterDeclaration.Loose>
-): ReturnType<typeof F.buildReceiverParameterDeclaration>;
-
-export function coerceToReceiverParameterDeclaration(
-	input?: undefined
+export function coerceToReceiverParameterDeclaration<
+	const A extends [input?: T.ReceiverParameterDeclaration.Loose | undefined]
+>(
+	...input: A & RefusingArgument<A, T.ReceiverParameterDeclaration.Loose>
 ): ReturnType<typeof F.buildReceiverParameterDeclaration>;
 
 export function coerceToReceiverParameterDeclaration(
@@ -16025,13 +16019,9 @@ export function coerceToReceiverParameterDeclaration(
 }
 
 export function coerceToFormalParametersElementsReceiver<
-	const I extends T.FormalParametersElementsReceiver.Loose | undefined
+	const A extends [input?: T.FormalParametersElementsReceiver.Loose | undefined]
 >(
-	input: RefusingInput<I, T.FormalParametersElementsReceiver.Loose>
-): ReturnType<typeof F.buildFormalParametersElementsReceiver>;
-
-export function coerceToFormalParametersElementsReceiver(
-	input?: undefined
+	...input: A & RefusingArgument<A, T.FormalParametersElementsReceiver.Loose>
 ): ReturnType<typeof F.buildFormalParametersElementsReceiver>;
 
 export function coerceToFormalParametersElementsReceiver(
@@ -16060,18 +16050,15 @@ export function coerceToFormalParametersElementsReceiverGroup<const A extends T.
 ): ReturnType<typeof F.buildFormalParametersElementsReceiverGroup>;
 
 export function coerceToFormalParametersElementsReceiverGroup<
-	const I extends T.FormalParametersElementsReceiverGroup.Loose | undefined
+	const A extends [input?: T.FormalParametersElementsReceiverGroup.Loose | undefined]
 >(
-	input: RefusingInput<
-		I,
-		| T.FormalParametersElementsReceiverGroup.Loose
-		| RefusedWordsAt<T.FormalParametersElementsReceiverGroup, 'elements'>
-		| ShadowedTextsAt<T.FormalParametersElementsReceiverGroup, 'elements'>
-	>
-): ReturnType<typeof F.buildFormalParametersElementsReceiverGroup>;
-
-export function coerceToFormalParametersElementsReceiverGroup(
-	input?: undefined
+	...input: A &
+		RefusingArgument<
+			A,
+			| T.FormalParametersElementsReceiverGroup.Loose
+			| RefusedWordsAt<T.FormalParametersElementsReceiverGroup, 'elements'>
+			| ShadowedTextsAt<T.FormalParametersElementsReceiverGroup, 'elements'>
+		>
 ): ReturnType<typeof F.buildFormalParametersElementsReceiverGroup>;
 
 export function coerceToFormalParametersElementsReceiverGroup(
@@ -16119,11 +16106,9 @@ export function coerceToInterfaceBody<const A extends T.ObjectTypeContent.LooseA
 	...args: RefusingInput<A, T.ObjectTypeContent.LooseArgs>
 ): ReturnType<typeof F.buildInterfaceBody>;
 
-export function coerceToInterfaceBody<const I extends T.InterfaceBody.Loose | undefined>(
-	input: RefusingInput<I, T.InterfaceBody.Loose>
+export function coerceToInterfaceBody<const A extends [input?: T.InterfaceBody.Loose | undefined]>(
+	...input: A & RefusingArgument<A, T.InterfaceBody.Loose>
 ): ReturnType<typeof F.buildInterfaceBody>;
-
-export function coerceToInterfaceBody(input?: undefined): ReturnType<typeof F.buildInterfaceBody>;
 
 export function coerceToInterfaceBody(...args: unknown[]): ReturnType<typeof F.buildInterfaceBody> {
 	if (args.length > 1)

@@ -2827,6 +2827,14 @@ The data of the list an owner stores, read from its tree when the owner stores a
 
 How many items a list has, counted in its data under `count`, or asked of its view for a list of an arena.
 
+### `packages/common/src/utils.ts::refuseSeparator`
+
+`refuseSetting` for a separator, whose wrong value it also gives the kind's name, where the engine at work knows one.
+
+### `packages/common/src/utils.ts::refuseSetting`
+
+Throws the refusal of a separator or delimiter a list can't have, and names those it takes. Generated builders, setters and drafts call it behind their own test, in every engine mode, so a list that passes pays for no call.
+
 ### `packages/common/src/utils.ts::refuseLoneDelimiter`
 
 Throws the refusal of a `Delimiter.None` on a list of one item that always spells its separator, as python's `x,`, rust's `(x,)` and typescript's `| A` do: without the separator the text is another kind. Generated builders and setters call it behind their own test, so a list that passes pays for no call.
@@ -3668,6 +3676,10 @@ The slots of a kind's optional branch, which the builder takes together.
 ### `packages/common/src/draft-kinds.ts::DraftFunctions::settingKey`
 
 The storage key of a list's option, or `undefined` for a slot.
+
+### `packages/common/src/draft-kinds.ts::DraftFunctions::checkSetting`
+
+Refuses a value a list's option can't have (`utils.ts::refuseSetting`). A draft calls it when it writes a changed option straight to the stored list; a draft that builds the list anew goes through the builder's own test.
 
 ### `packages/common/src/draft-kinds.ts::DraftFunctions::itemsSlot`
 
