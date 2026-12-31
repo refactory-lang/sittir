@@ -139,6 +139,16 @@ Neither can stand in for the other. A path can't say that go writes `0x` before 
 - **A claim that holds for one text of a kind** is stamped with that text: rust's `boolean_literal` is `literal.boolean.true` where it reads `true`.
 - **A kind that claims such a path but whose grammar doesn't say how to write the value** stops the generation and is named.
 - **A grammar without bindings** has no such path, so its builders take text and nodes only.
+- **Bindings that don't claim the grammar's root** only say what the kinds mean: their paths are stamped, and nothing is renamed and no portable API is made. Regex has one line, `(decimal_digits) @literal.number.integer`, and keeps the name `decimalDigits`. *Not built. Today a bindings file always makes a portable API, so generation stops until the root is claimed.*
+
+  | `grammar.bindings.ts` beside `bindings.scm` | the root is claimed | generation |
+  | --- | --- | --- |
+  | yes | yes | renames and the portable API, as today |
+  | yes | no | stops, as today, so no language loses its portable API unnoticed |
+  | no | yes | asks for the file, as today |
+  | no | no | stamps the paths |
+
+  `bindings-inventory --write` writes no `grammar.bindings.ts` for bindings without the root.
 
 #### A qualified name as one text
 
