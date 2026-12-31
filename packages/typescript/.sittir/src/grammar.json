@@ -11992,6 +11992,28 @@
               ]
             }
           ]
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_type_identifier"
+            },
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_on_any_line"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "_refused"
+                }
+              ]
+            }
+          ]
         }
       ]
     },

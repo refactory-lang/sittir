@@ -9299,6 +9299,10 @@
       "required": false,
       "types": [
         {
+          "type": "identifier",
+          "named": true
+        },
+        {
           "type": "out_modifier",
           "named": true
         }

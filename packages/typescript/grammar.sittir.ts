@@ -1056,8 +1056,6 @@ export default grammar(enrich(base), wire({
 			'0/4': field('terminator')
 		},
 
-
-
 		_parameter_name: { '2/0': field('override') },
 
 		export_statement: { 3: variant('namespace_export') },
@@ -1544,7 +1542,8 @@ export default grammar(enrich(base), wire({
 						seq($._out_modifier, optional('const'))
 					),
 					refusedAfter($, $._name_on_line)
-				)
+				),
+				seq($._type_identifier, refusedAfter($, $._on_any_line))
 			);
 		}),
 		_property_name: reauthored('rejects-valid-syntax', MEMBER_NAMED_AS_MODIFIER_WITNESSES, (_$, original) => edit(original, { '.': withContextualKeywords })),

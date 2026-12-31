@@ -81,9 +81,10 @@
  *     binary operator that can follow, and where the parser can't tell the
  *     two apart yet, `[` and `<` go on. The grammar places `_on_any_line`
  *     where another reading of the same place takes the break: after a name
- *     in a heritage clause, the name `infer` declares and the type operator
- *     `readonly`. The `?` of an optional tuple member is still taken from the
- *     next line: a marker for it alone would add 4% to the parser.
+ *     in a heritage clause, the names `infer` and a type parameter declare
+ *     (`<T\nextends U>(x: T) => x`) and the type operator `readonly`. The `?`
+ *     of an optional tuple member is still taken from the next line: a marker
+ *     for it alone would add 4% to the parser.
  */
 #include "tree_sitter/parser.h"
 
@@ -446,9 +447,6 @@ static bool scan_automatic_semicolon(TSLexer *lexer, const bool *valid_symbols, 
     return true;
 }
 
-// `out` is a variance modifier only where a name follows it: `<out T>`, and
-// not `<out>`, `<out, U>` or `<out = T>`, where it is the name. No parameter
-// is named `extends`, so `<out extends A ? B : C>x` keeps its type `out`.
 static bool scan_word(TSLexer *lexer, const char *word) {
     for (; *word != '\0'; word++) {
         if (lexer->lookahead != *word) {
@@ -527,6 +525,9 @@ static bool scan_refused_line_break(TSLexer *lexer, const bool *valid_symbols, b
     }
 }
 
+// `out` is a variance modifier only where a name follows it: `<out T>`, and
+// not `<out>`, `<out, U>` or `<out = T>`, where it is the name. No parameter
+// is named `extends`, so `<out extends A ? B : C>x` keeps its type `out`.
 static bool scan_out_modifier(TSLexer *lexer) {
     while (iswspace(lexer->lookahead)) {
         skip(lexer);
