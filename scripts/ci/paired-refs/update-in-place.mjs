@@ -1,25 +1,24 @@
 // One parsed rust file of n functions edited in place with `$update`, each
-// edit timed alone, in the order a tree meets them: the first rename after
-// the read, a rename of an item nothing touched yet, a rename of the first
-// item again, a reverse of the list, a print, the same print again, then a
-// rename and its print, and a reverse. A second read of the same text times a
-// reverse as its first edit, a third one rename, its print and the same print again, then a copy of
-// an item nothing touched, one of the renamed item, and rounds of a rename and
-// its print: first with no turn of the event loop between them, then with
-// SETTLING_TURNS after each, whose own time is a row too, since an engine can
-// leave work to them. Then a round over a file an eighth as long: read,
-// rename, print, copy one item, release. The last three are rounds with no turn
-// between them over a printed tree: of one item each time, and over the items
-// as the methods of two impl blocks, of a method of the one, and of one of
-// either in turn. An edit's time
-// depends on what stood before it: a record as its read left it, one an edit
-// changed, or one a print left; a print's on that and on how much changed
-// since. n is 800 and 6400, so a row that grows with the list shows it. The
-// edited tree's print is checked, past its whitespace, against the names the
-// edits leave in their order, and its digest is the fact two versions must
-// agree on. A tree's release ends with a call to the engine's arenaMemory,
-// which crosses the batched release, so no tree's release is timed in the
-// next one's edits.
+// edit timed alone, in the order a tree meets them: the first rename after the
+// read, a rename of an item nothing touched yet, a rename of the first item
+// again, a reverse of the list, a print, the same print again, then a rename
+// and its print, and a reverse. A second read of the same text times a reverse
+// as its first edit, a third one rename, its print and the same print again,
+// then a copy of an item nothing touched, one of the renamed item, and rounds
+// of a rename and its print: first with no turn of the event loop between
+// them, then with SETTLING_TURNS after each, whose own time is a row too,
+// since an engine can leave work to them. Then a round over a file an eighth
+// as long: read, rename, print, copy one item, release. The last rows are
+// rounds with no turn between them over a printed tree: of one item each time,
+// and over the items as the methods of impl blocks, of one block or of each
+// block in turn (BLOCK_ROUNDS). An edit's time depends on what stood before
+// it: a record as its read left it, one an edit changed, or one a print left;
+// a print's on that and on how much changed since. n is 800 and 6400, so a row
+// that grows with the list shows it. The edited tree's print is checked, past
+// its whitespace, against the names the edits leave in their order, and its
+// digest is the fact two versions must agree on. A tree's release ends with a
+// call to the engine's arenaMemory, which crosses the batched release, so no
+// tree's release is timed in the next one's edits.
 import { createHash } from 'node:crypto';
 import { performance } from 'node:perf_hooks';
 
@@ -28,6 +27,8 @@ export const updatedListName = (n) => `${n} updated items`;
 
 const ROUNDS = 10;
 const SETTLING_TURNS = 64;
+/** The rounds over the methods of `impl` blocks: the row, how many blocks share the n methods, and how many of them are changed in turn. */
+const BLOCK_ROUNDS = [['oneBlockRoundsMs', 2, 1], ['twoBlocksRoundsMs', 2, 2], ['threeBlocksRoundsMs', 3, 3], ['eightBlocksRoundsMs', 8, 8]];
 const turn = () => new Promise((resolve) => setImmediate(resolve));
 
 const method = (name) => `    fn ${name}(a: A) -> R {\n        a();\n        b + 1;\n    }\n`;
@@ -130,14 +131,14 @@ export function updatedLists(engine) {
     loop('sameItemRoundsMs', once, () => once.statements()[first]);
     loops.push(last);
     if (last !== looped.map((name, i) => item(i === first ? `v${ROUNDS - 1}` : name)).join('\n')) throw new Error(`one of the ${n} items renamed in rounds prints as ${JSON.stringify(last.slice(0, 80))}…, not with its last name`);
-    const blocks = engine.parse([0, 1].map((block) => `impl T${block} {\n${names.slice(0, n >> 1).map((_, i) => method(`f${i}`)).join('\n')}}\n`).join('\n'));
-    const methodAt = (block, k) => blocks.statements()[block].body()[k * 3];
-    loop('oneBlockRoundsMs', blocks, (k) => methodAt(0, k));
-    loops.push(last);
-    loop('twoBlocksRoundsMs', blocks, (k) => methodAt(k % 2, k + 2 * ROUNDS));
-    loops.push(last);
-    if (last.split('\n    fn v').length !== 1 + 2 * (ROUNDS + 1)) throw new Error(`the methods of two blocks renamed in rounds print ${last.split('\n    fn v').length - 1} new names, not ${2 * (ROUNDS + 1)}`);
-    blocks[Symbol.dispose]?.();
+    for (const [step, count, changed] of BLOCK_ROUNDS) {
+      const blocks = engine.parse(Array.from({ length: count }, (_, block) => `impl T${block} {\n${names.slice(0, Math.floor(n / count)).map((_, i) => method(`f${i}`)).join('\n')}}\n`).join('\n'));
+      loop(step, blocks, (k) => blocks.statements()[k % changed].body()[k * 3]);
+      loops.push(last);
+      const renames = last.split('\n    fn v').length - 1;
+      if (renames !== ROUNDS + 1) throw new Error(`the methods of ${count} blocks renamed in rounds print ${renames} new names, not ${ROUNDS + 1}`);
+      blocks[Symbol.dispose]?.();
+    }
     root[Symbol.dispose]?.();
     fresh[Symbol.dispose]?.();
     once[Symbol.dispose]?.();
