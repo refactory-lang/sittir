@@ -56,14 +56,14 @@ The same `getter({ … })` on a typescript engine writes `get x() {⏎  return 1
 
 ### Non-structural formatting
 
-**Decision.** Format identifier text at build time, mechanically and without resolving bindings. The destination grammar declares [case preferences in its existing options block](2026-12-25-formatting-design.md#non-structural-formatting). One proposed engine switch, `applyConventions`, defaults to off. It covers portable and default (loose) low-level builders. Strict construction preserves the spelling it receives.
+**Decision.** Format identifiers and literals at build time. Identifier casing is mechanical and binding-unaware. Literal preferences preserve the exact value and type. The destination grammar declares [scalar preferences in its existing options block](2026-12-25-formatting-design.md#non-structural-formatting). The engine switch, `coerceScalarFormatting`, defaults to off. It covers portable and default (loose) low-level builders. Strict construction preserves the spelling it receives.
 
 With a `snake_case` default, both portable calls below store `parse_http_response2`. A query sees that spelling before the first render.
 
 ```ts
 using target = await createEngine(python, {
   api: 'portable',
-  applyConventions: true
+  coerceScalarFormatting: true
 })
 target.build.identifier('parseHTTPResponse2')
 target.build.identifier({ $value: 'parseHTTPResponse2' })
@@ -72,7 +72,7 @@ target.build.identifier({ $value: 'parseHTTPResponse2' })
 For a Rust grammar with the same proposed default, the caller can also supply a plain string to a low-level builder.
 
 ```ts
-using loose = await rust.createEngine({ applyConventions: true })
+using loose = await rust.createEngine({ coerceScalarFormatting: true })
 loose.build.identifier('parseHTTPResponse2') // parse_http_response2
 loose.build.statement.function({
   name: 'parseHTTPResponse2', // parse_http_response2
@@ -80,7 +80,7 @@ loose.build.statement.function({
   body: loose.build.block()
 })
 
-using strict = await rust.createEngine({ api: 'strict', applyConventions: true })
+using strict = await rust.createEngine({ api: 'strict', coerceScalarFormatting: true })
 strict.build.identifier('parseHTTPResponse2') // parseHTTPResponse2
 ```
 
@@ -88,11 +88,21 @@ strict.build.identifier('parseHTTPResponse2') // parseHTTPResponse2
 
 **Format once.** Portable `build.identifier()` and loose identifier construction share one spelling function. It takes the original spelling and the resolved case, then the ordinary target builder validates and stores the result. The loose path works without loading portable bindings. A portable call that delegates to strict construction passes the already formatted spelling. Test invocation counts even where applying the same case twice would produce identical text.
 
-Portable parent builders and lowerings pass the original spelling through the public identifier builder. Bare text, the long form and `build.identifier.simple` converge there. A translation or foreign attachment uses the destination settings during its top-down rebuild. Never cache a formatted spelling on a path's callable or mutate the source. A qualified name formats its individual identifier parts. Identifier keys and member names qualify. String keys, literal text, separators, comments and syntax markers stay untouched.
+Portable parent builders and lowerings pass the original spelling through the public identifier builder. Bare text, the long form and `build.identifier.simple` converge there. A translation or foreign attachment uses the destination settings during its top-down rebuild. Never cache a formatted spelling on a path's callable or mutate the source. A qualified name formats its individual identifier parts. Identifier keys and member names qualify. Identifier casing never reaches literal content, including string keys. Leave comments and syntax markers alone.
 
-Parsing, reading, projection and rendering never apply this option. With the switch off or a `preserve` choice, keep the input spelling. The setting lives on the engine. Only the resulting text is stored in the node.
+Parsing, reading, projection and rendering never apply this option. The setting lives on the engine. The node stores the result and carries no formatting policy.
 
 **Mechanical means binding-unaware.** The operation looks only at the identifier text and the syntactic position the builder already knows. Never look up a declaration, infer a role from a reference, follow an alias or reserve a fresh name. A use may receive a different convention from its declaration. Two names may converge. See [translation examples and limits](2026-12-29-portable-translation-design.md#applying-identifier-conventions).
+
+**Literal construction.** Use the same switch for [literal preferences](2026-12-25-formatting-design.md#literal-preferences). For an already accepted loose literal spelling, identify its form and value first. For a portable value, use the normal target form selection. Resolve preferences once in the target builder as it produces the final spelling, before storing the result. Explicit form choices win. Reuse the existing quote selection and encoder. Never parse an arbitrary string argument as a literal to discover a formatting opportunity.
+
+| Input | Switch off | Switch on |
+| --- | --- | --- |
+| Caller-supplied loose spelling | Existing behavior | Format eligible identifier or literal text |
+| Portable value without source spelling | Existing target defaults and choices | Resolve applicable scalar preferences during the same encoding |
+| Strict input or already built local node | Preserve supplied spelling | Preserve supplied spelling |
+
+Turning the switch off or choosing `preserve` skips the extra normalization. It cannot recover spelling discarded by projection. A direct build, a translated node and the final call of a nested lowering all use the same public destination builder. An unavailable literal form still requires the ordinary lowering decision.
 
 ### Moving between engines
 
@@ -139,7 +149,7 @@ The warning belongs to the import, attachment or translation. Automatic preparat
 - **Every root reads as `file`,** whatever its grammar calls it. A grammar whose root has no such path isn't generated.
 - **What the vocabulary can't express stays in its slot as the node itself:** a kind no path claims, a node a syntax error sits on, a modifier no form builds. An ordinary build in the same engine may pass it through. A [move between engines](#moving-between-engines) warns and attempts to finish its decomposition. In python's `x = = 1` the `1` stays a node. So does whatever holds a token that the parser only made up, such as a missing `)`: it is never read as if it stood there (the user, 2026-11-08).
 - **Nothing is lost silently, except comments.** A parse returns a structure that holds everything of the file but its comments, or it throws `ParseErrors` with the number of errors and the place of the first. It throws when an error sits on the file itself, as in python's `f(`. *Comments are to be carried in the structure (the user, 2026-12-28: "Carry them in the structure"), which ends the exception; not built. A structure carries its own comments in `$trivia`, with the sides `leading`, `trailing` and `inner` (the user, 2026-12-28), and a node without comments has no `$trivia`. The shape is the direct API's, exactly, an empty list's comments included (the user, 2026-12-28: "we can follow the exact shape used in the low-level api"). A comment beside a bare value reads through the value's long form (the user, 2026-12-28: "The value's long form"): in `f(a, /* two */ b)` only the value with a comment reads as `{ $path: 'identifier.simple', $value: 'b', $trivia: { leading: […] } }`. A name is typed as a string or that form in every read already; the few slots that hold only a string keep their type, and a comment beside one goes to the structure that holds it. A build in another language spells that language's marks and keeps the text; where the target lacks a form it takes the nearest one, by the table on [issue 1033](https://github.com/refactory-lang/sittir/issues/1033) (the user, 2026-12-28: "Approve the table"). A comment that can't be written where it stands is handled as the direct API handles it (the user, 2026-12-28: "same as we do in the low-level api - these problems aren't unique to the portable api"). A [translation](2026-12-25-projects-design.md#17-what-it-doesnt-do-and-what-comes-later) from one language to another needs them.* *A second exception, not built: in a language with conditional directives, a parse holds the one reading its symbols choose and nothing of the branches not read (the user, 2026-12-29: "Outside the tree, edits refused"); the [conditional directives design](2026-12-29-conditional-directives-design.md#5-the-portable-api) has the rule.*
-- **A read may change a spelling, never a value** (the user, 2026-11-23). `0X1F` reads as 31 and is built as `0x1f`. Python's `f"{a+b = }"` prints its own source text, so it stays a node.
+- **A read may change a spelling, never a value** (the user, 2026-11-23). `0X1F` reads as 31 and can build as `0x1f` under the target defaults. Python's `f"{a+b = }"` prints its own source text, so it stays a node.
 - **Afterwards the parse's memory is freed,** unless a node stayed. Then the engine keeps the tree until it is disposed.
 - **A node that is read by itself is read from itself:** what only its surroundings say, `project(node)` doesn't know. A wrapper without a path, such as python's line of statements, comes back as the node.
 
@@ -155,7 +165,7 @@ The warning belongs to the import, attachment or translation. Automatic preparat
 
 **A path is defined by its slots and modifiers** (the user, 2026-11-20). Grammar kinds that agree in both read as one path, whichever rule made them: `let i = 0` in a `for` header and as a statement is `declaration.variable.reassignable` both times, and each is built as the kind its place takes.
 
-**The words** (the user, 2026-11-17 and 2026-12-09). A path holds *slots*, *options* and *modifiers*. An option is a slot bound to a preference: which of several equal forms is written. **Options aren't on the path.** The read doesn't mention them, and a portable build writes the default:
+**The words** (the user, 2026-11-17 and 2026-12-09). A path holds *slots*, *options* and *modifiers*. An option is a slot bound to a preference: which of several equal forms is written. **Options aren't on the path.** The read doesn't mention them, and a portable build uses the resolved option or its default:
 
 | option | read | built |
 | --- | --- | --- |

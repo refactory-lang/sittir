@@ -141,6 +141,22 @@ For a proposed call test the eligible case and a failure of its stated condition
 
 A single source occurrence can have several ordered lowering steps. A concatenation that consumes two occurrences must record both. Decode each literal before joining its value so a trailing escape cannot absorb characters from the next part. Re-encode only at the terminal form.
 
+### Scalar formatting controls
+
+Run the same 330 cells with [`coerceScalarFormatting`](../specs/2026-12-25-portable-api-design.md#non-structural-formatting) off and on. Use the applicable [target preferences](../specs/2026-12-25-formatting-design.md#literal-preferences) in the enabled run. Expect the same paths, ordered lowering decisions and refusals. Check exact stored spelling before rendering, then independently compare the reparsed value and type. For any unsupported preference, test option validation separately from the build.
+
+| Witness | Expected result |
+| --- | --- |
+| `0Xdeadbeef`, lowercase prefix, upper digits, groups of four | `0xDEAD_BEEF` where the grammar admits it. Change each preference independently too. |
+| `9007199254740993n`, groups of three | `9_007_199_254_740_993n` in a target admitting this spelling. Keep the bigint suffix and all digits. |
+| `15e-2`, upper marker | `15E-2`. No change to an ordinary decimal form. Preserve signed zero and extreme exponents in separate cases. |
+| `'getUserID'`, double quotes and snake case identifiers | `"getUserID"`. Also check a string key, embedded quotes, a backslash and a newline. Verify decoded text and escape boundaries. |
+| Explicit escape parts or interpolations | Keep every supplied child, its route and order. Skip preferences incompatible with the parts. |
+| Hex integer lowered to an integer | Apply only final integer preferences, with no leftover hex prefix. Without an eligible lowering the original refusal stands. |
+| Fixed tokens, character, byte, raw and verbatim forms | No new conversions. Test the existing direct and lowered outcomes separately. |
+
+Check both a loose spelling and a projected value that lost its source spelling. Exercise standalone builds, parent slots and foreign attachment. A second placement or render never repeats formatting. Use strict inputs as byte-exact controls.
+
 ## Next expressions
 
 After the literal cases, examine unary plus on a known numeric operand and a negated comparison with proven complementary operators. Use coercion, overloads and repeated evaluation as negative cases. Enumerate the actual feature differences before proposing a row. Optional chaining and object-to-map conversion remain later examples.

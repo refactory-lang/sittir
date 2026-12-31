@@ -236,6 +236,8 @@ Two doc blocks in a row, `/** a */⏎/** b */`, both count in Rust, and only the
 
 The grammar's builder handles alternative spellings of one path. Do not introduce a lowering for `True` versus `true`. A suffix that carries a type is never discarded just because the numeric magnitude fits.
 
+**Scalar formatting stays in the builder.** With [`coerceScalarFormatting`](2026-12-25-formatting-design.md#literal-preferences), changing `0Xff` to `0xFF` is a spelling choice within the same hex form. Calling `build.literal.number.integer` because the target lacks the hex form is a lowering. Resolve formatting only in the final target builder, using that builder's options and the exact value. No intermediate text, new dispatch, cycle frame or lowering preference arises from formatting. The [same suite](../probes/2026-12-31-literal-lowerings.md#scalar-formatting-controls) checks both settings.
+
 ### Later examples
 
 Before adopting an expression row, list its exact prerequisite features and the effect of each operand, including evaluation count. The sketches below do not establish those facts. Keep them out of the first literal changes.

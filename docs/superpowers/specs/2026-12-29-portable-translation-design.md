@@ -44,6 +44,12 @@ flowchart TD
 5. **Verify the result.** Use the public target engine to render the completed root, parse the result and compare the new projection against the intended target including paths, slots, order, multiplicity, modifiers, literal values and references. Normalize only registered representation choices. Tie navigation to actual printed ranges with the printer's correspondence data. Never locate a target by searching for the same spelling.
 6. **Show a preview.** A complete preview requires total coverage, no unresolved assumptions, a successful target round trip and the required resolution checks. Incomplete output may show an explicitly marked gap at the nearest independently printable statement. Preserve source text beside the gap. Any placeholder exists only in the display. Never substitute an identifier, a null value, an empty block or a comment in a purportedly complete target.
 
+## Formatting literals
+
+Pass the exact value and any explicit structure through the target's public builders. The shared [`coerceScalarFormatting` switch](2026-12-25-formatting-design.md#literal-preferences) enables target spelling preferences at construction. For example, `0Xdeadbeef` can become `0xDEAD_BEEF` without a lowering. If a lowering changes the form, record that decision separately from the final builder's spelling choice.
+
+When evidence is requested, retain the target route, resolved preference and stored spelling. Include the original spelling only if available. Verify the decoded value, type and intended target form independently of the spelling. A quoted key may change delimiters while its text stays identical. Identifier case never applies to the contents of a string.
+
 ## Applying identifier conventions
 
 Translation passes the original spelling to the destination’s public `build.identifier()`. The [non-structural formatting switch](2026-12-25-portable-api-design.md#non-structural-formatting) enables the same mechanical formatting at construction as in loose low-level builds. The stored target name is the spelling that reads, queries and rendering see. Conventions can run on an isolated identifier, before any project exists. A supported target path can still apply a convention. This step never selects a lowering or invokes a rename. There is no second traversal.
@@ -73,7 +79,7 @@ Record the original spelling, chosen convention, final spelling and route for ch
 
 ## Evidence carried with a result
 
-Each revision keeps an ordered list of decisions. A route is relative to a revision and a file. Changing either contract, the target, the convention toggle or its grammar defaults, preferences, available lowerings, supplied facts or the project revision invalidates the result. The browser receives data by value.
+Each revision keeps an ordered list of decisions. A route is relative to a revision and a file. Changing either contract, the target, `coerceScalarFormatting` or its resolved scalar options, preferences, available lowerings, supplied facts or the project revision invalidates the result. The browser receives data by value.
 
 | Information | What to retain |
 | --- | --- |

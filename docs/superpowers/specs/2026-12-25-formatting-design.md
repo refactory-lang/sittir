@@ -9,7 +9,7 @@ The aim: code from a builder looks as the language's own formatter would write i
 | section | state |
 | --- | --- |
 | [1. What a render copies and what it writes](#1-what-a-render-copies-and-what-it-writes) | built |
-| [2. Options](#2-options) | build-time identifier formatting is proposed. Render options are built, except that a spelling such as `0x` or `0X` is no render option yet, and that a choice isn't taken over through a token or a repetition |
+| [2. Options](#2-options) | build-time scalar formatting is proposed. Render options are built, except that a spelling such as `0x` or `0X` is no render option yet, and that a choice isn't taken over through a token or a repetition |
 | [3. Addresses](#3-addresses) | built. Some gaps in rust, typescript and scm still have two addresses, and some places in C#, Java, Go and Rust have none |
 | [4. What a gap holds by default](#4-what-a-gap-holds-by-default) | built |
 | [5. Where several marks meet](#5-where-several-marks-meet) | built |
@@ -106,9 +106,9 @@ options: {
 
 ### Non-structural formatting
 
-**Proposed extension.** A grammar can use the same `options` block to choose the spelling of a leaf while keeping its kind, slots and children fixed. The first use is identifier case. It can change which name the program refers to, so it requires explicit opt-in at construction. The [builder](2026-12-25-portable-api-design.md#non-structural-formatting) stores the resulting text. Reads, queries and rendering then see the same spelling.
+**Proposed extension.** A grammar can use the same `options` block to choose the spelling of a leaf while keeping its kind, slots and children fixed. The first uses are identifier case and literal spelling. Identifier case can change which name the program refers to. Literal formatting must preserve the exact value and type. Both use one opt-in at construction. The [builder](2026-12-25-portable-api-design.md#non-structural-formatting) stores the resulting text. Reads, queries and rendering then see the same spelling.
 
-**Proposed spelling.** Add `case` as a choice on an identifier or an identifier slot. A Python grammar could declare these defaults.
+**Identifier preferences.** Add `case` as a choice on an identifier or an identifier slot. A Python grammar could declare these defaults.
 
 ```ts
 options: {
@@ -119,9 +119,41 @@ options: {
 
 The identifier rule supplies the default. The narrower `class_definition/name:/case` address applies when building that slot. Use the destination grammar address and its existing labels. Portable paths need no separate configuration. Generate the typed options from the same declarations. Reject unknown addresses, case values and attempts to apply `case` to non-identifier slots. An absent preference or an explicit `preserve` leaves the spelling alone. The other proposed choices are `camelCase`, `snake_case`, `SCREAMING_SNAKE_CASE` and `PascalCase`.
 
-The shared `applyConventions` switch defaults to off. It controls whether the portable and loose builders format identifier text. The preference determines how. Resolve the choice at construction using the existing engine options and grammar defaults. For example, `render: { identifier: { case: 'camelCase' } }` at engine creation overrides the grammar's identifier default. A slot can still have a more specific preference. No style inference is proposed for names.
+The shared `coerceScalarFormatting` switch defaults to off. It controls whether portable and loose builders format caller-supplied scalars. The preference determines how. Resolve the choice at construction using the existing engine options and grammar defaults. For example, `render: { identifier: { case: 'camelCase' } }` at engine creation overrides the grammar's identifier default. A slot can still have a more specific preference. No style inference is proposed for scalars.
 
-Generate the engine options and per-render subset from the same declarations. Exclude build-time choices from the per-render type and reject them at runtime on a render call. Changing a spelling requires building from the original input again. [Section 7](#7-what-an-option-may-not-do) still governs rendering.
+Generate the engine options and per-render subset from the same declarations. Exclude new build-only choices from the per-render type and reject them at runtime on a render call. Keep existing render options compatible. A per-render override cannot change stored scalar text. Changing a spelling requires building from the original input again. [Section 7](#7-what-an-option-may-not-do) still governs rendering.
+
+#### Literal preferences
+
+Reuse each grammar's existing `preference(...)` addresses. [TypeScript](../../../packages/typescript/grammar.sittir.ts) already declares `number_hex/radix_prefix:`, `number_float_scientific/marker:` and `quotes/style`. [Python](../../../packages/python/grammar.sittir.ts) uses `integer_hex_plain/radix_prefix:`, `float_scientific/marker:` and `string_start/quote:`. Generate the applicable choices from the target grammar. Do not add a portable spelling table or a second toggle.
+
+| Preference | Example before | Example after | Scope |
+| --- | --- | --- | --- |
+| Radix prefix | `0Xff` | `0xff` | Same base, only where both prefixes are legal |
+| Hex digit case | `0xDeadBeef` | `0xDEADBEEF` | Hex digits alone, independent of prefix and suffix |
+| Digit grouping | `1234567` | `1_234_567` | Group integer digits from the right, using the separator admitted by the form |
+| Exponent marker | `15e2` | `15E2` | Keep the mantissa, exponent, sign and float form |
+| String quotes | `'userID'` | `"userID"` | Equivalent ordinary string delimiters, with identical decoded content |
+
+For example, these proposed additions extend existing TypeScript declarations. `digitCase` selects `upper`, `lower` or `preserve`. `digitGrouping` accepts a positive group width, `none` to remove optional separators or `preserve` to keep the builder's input. Omission adds no normalization.
+
+```ts
+options: {
+  number_hex: {
+    'radix_prefix:': preference('0x'),
+    digitCase: preference('upper'),
+    digitGrouping: preference(4)
+  },
+  number_float_scientific: { 'marker:': preference('e') },
+  quotes: { style: preference('double') }
+}
+```
+
+With those choices, an eligible `0Xdeadbeef` becomes `0xDEAD_BEEF`. Keep digits exact, including leading zeros. Group only the integer digit run, excluding signs, prefixes, fractions, exponents and suffixes. Never round through a host number. Validate declarations at generation and engine overrides at creation. Reject an unsupported choice such as grouping on a grammar without digit separators.
+
+**String values and parts.** Select a legal delimiter when the ordinary string builder encodes a value. Let its existing encoder escape that delimiter and backslashes exactly once. An explicit delimiter or supplied part structure takes precedence. If a preference would require changing explicit escape nodes, interpolation boundaries or a raw, byte, character, multiline or verbatim form, keep the ordinary legal spelling. A scalar preference cannot introduce a new part into a supplied structure.
+
+**Limits.** Apply these choices only within the selected literal form. Preserve both the portable path and the target's type, precision, signed zero, suffix semantics and decoded content. Keep fixed tokens such as Booleans and null under the target builder's normal rules. A valid preference that cannot safely apply to one value leaves that build unchanged. Invalid input still takes the ordinary diagnostic. See the [literal controls](../probes/2026-12-31-literal-lowerings.md#scalar-formatting-controls).
 
 ## 4. What a gap holds by default
 
