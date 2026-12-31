@@ -356,6 +356,8 @@ The entries of an object-storage batch. Each node is read by its coordinate and 
 
 The entries of an arena batch. A node with a record of its own (`NamedRecord`) is made by its address (`Arena.node`) and takes the link of the record that holds it, with the word and item of its own cell; a leaf, named by its holder and site, is made through `Arena.named` and takes its holder's link. A leaf named by its `TextRef` (`NamedLeaf`) takes its kind from it. An entry keeps the address of its record, not the item the batch gave, so the batch's own objects die young.
 
+The entries of a part of a changed tree have no read to be asked in, so each is given to the JavaScript evaluator as its record (`StoredRecord`).
+
 ### `packages/common/src/query.ts::routeLinks`
 
 The link of each entry of a batch's `prefixes`, made by `next` when first asked for and shared by every hit under that step, from the link of the entry before it up to `start`, the receiver's.
@@ -380,9 +382,27 @@ The `forEach` terminal.
 
 The `at` terminal. A non-negative index stops at that item; a negative one must read the whole sequence to count from the end.
 
+### `packages/common/src/query.ts::StoredNode`
+
+A node as a condition reads it in object storage: the data it stores, its route from the root (none under a node that has none), the engine handle its texts are printed through, and the view of it, made only when a text has to be printed.
+
+### `packages/common/src/query.ts::storedNodeOf`
+
+A node object as the condition evaluator reads it (`StoredNode`).
+
+### `packages/common/src/query.ts::storedItems`
+
+How the JavaScript evaluator (`planSubjects`) reads the slots of a node in object storage, by the numbers of `querySlots`: a keyword's presence or count as that many keywords, the blank arm of an optional preference as no value, and any other value as it is stored, so a word the grammar spells more than one way is compared as written. A token whose parts were not read has no slots.
+
+A node that still stands as it was read is compared by the bytes its own coordinate spans, as Rust compares it. A changed or built one has no such bytes and is compared by its rendered text, without its own leading and trailing comments. A comment that a node inside it holds at its edge stays in that text.
+
+### `packages/common/src/query.ts::recordItems`
+
+`storedItems` for arena storage: how the JavaScript evaluator reads the slots of a built or changed tree's records (`valuesIn`). Both go through one reading of keywords, words and texts (`itemsOver`).
+
 ### `packages/common/src/query.ts::whereHolds`
 
-Keeps the entries of a batch whose slots satisfy a `where` condition: entries are grouped by kind and by the read their routes start at, the receiver's for a walk's and the node's own for a slot's item, the plan of each kind comes from the step (`whereStep`) and is evaluated natively over the group's addresses in one call. An entry that is not a parsed node has no slots to read and is refused.
+Keeps the entries of a batch whose slots satisfy a `where` condition. A node that was built or changed is asked here (`holds` over `storedItems` or `recordItems`). The other entries are grouped by kind, by the tree they were read in and by the read their routes start at, the receiver's for a walk's and the node's own for a slot's item, the plan of each kind comes from the step (`whereStep`) and is evaluated natively over the group's addresses in one call. An entry that is not a parsed node has no slots to read and is refused.
 
 ### `packages/common/src/query.ts::sharedPlan`
 
@@ -1692,6 +1712,10 @@ Arena storage's parse. The native side writes the source's records into the buil
 
 A read node's text, from the entry of its read's source (`sourceOf`), the read its caller supplies from the node's route, through the source's `SourceText` (`sourceText`) and `spanText`, with the record's chunk checked live (`liveWords`) and no native call. A text cell and an `ERROR` placed on a side read their text through it each time they are asked; a node with no record of its own (`parsedLeaf`) keeps its first answer, and asks here only when nobody gave it its `TextRef`. The text is the source's one string, sliced through its `ByteIndexTable` when it is not ASCII. Its span lies on character boundaries, as every span a parse's records give does: a span that splits a character is not refused and reads a wrong slice. A span past the source's end or reversed is refused, and so is a read whose record's chunk or source's chunk is freed.
 
+### `packages/common/src/built-arena.ts::Arena::standingText`
+
+The text of the record at `at` as its read left it (`standsAsRead`); `undefined` for one an edit or a builder wrote, whose text is only known once it is printed.
+
 ### `packages/common/src/built-arena.ts::Arena::standsAsRead`
 
 Whether a record stands as its read left it, itself or in a copy native made: its side record names the bytes it was read from and no table of ranges replaced in them, and those bytes are not a text the record keeps in place of its slots. It is Rust's `stands_as_read`, read from the mask of the side record alone. No edit writes over such a record: it is changed in a copy, a side is never written on it, and where its comments and values stand is asked of native (`ArenaRecords::standing`), while a changed record keeps ranges of its own. A record that keeps its text, a directive's or an opaque token's, is not told apart by its mask, so what decides whether an `$update` may write over a record in place asks its route too: under a route that names a read, no record is.
@@ -2556,10 +2580,6 @@ What a grammar's generated guards and path modules import, at `@sittir/common/po
 ### `packages/common/src/portable/slot-values.ts::delimitersOf`
 
 The delimiter a list item is stamped with, as a one-item list, else none.
-
-### `packages/common/src/portable/slot-values.ts::anchoredValues`
-
-A slot's values as an anchored step reads them: the first, the last, every one after the first (`rest`), the one value when it holds exactly one (`only`, none otherwise), or all of them. A unit takes a place as a node does: the bare `/` of `def m(self, /)` is a second parameter, so `self` is not the only one. The portable read tests' `via` steps and the `child` step of `holds` both narrow by it, as the native child step does.
 
 ### `packages/common/src/blank-arm.ts::blankArmStored`
 
@@ -3677,6 +3697,10 @@ The text a leaf of a kind gets, checked as its builder checks it. `undefined` fo
 
 Whether a kind holds no comments: a comment, or a node it is made of. It comes from the same model fact that leaves those kinds' views without `$trivia`.
 
+### `packages/common/src/draft-kinds.ts::DraftFunctions::refusedComments`
+
+The kind ids of the comments that cannot stand before or after a kind, empty for nearly every kind. It comes from the trials of the build (`JoinFacts.commentSides`).
+
 ### `packages/common/src/with-draft.ts::withDraft`
 
 The editor's copy entry for code inside common and for tests: the engine's `withDraft` (`editorOf`), which `node.$withEdits(callback)` reaches the same way. It edits a copy of `node` in a callback and returns the copy, or `node` itself when the callback wrote nothing. The callback gets a draft of the node and the builders of its language, whose constructions stay in the callback. It must be synchronous, and what it returns is ignored. When it throws, or when the result is refused, nothing is made. A node released in the callback is refused in both storages, even when nothing was written. In arena storage a node released before it is refused too, while object storage reads on from a released root as its reads and setters do. While the callback runs, `$update` refuses the node's tree.
@@ -3794,7 +3818,7 @@ The entries of one side of a view: the ones set in the callback, else the stored
 
 ### `packages/common/src/with-draft.ts::DraftEdit::setSides`
 
-Sets the sides it is given and leaves the others; an empty array clears one. A side that is absent or `undefined` is not given, and a call that gives none writes nothing, so `$trivia.with({})` leaves an edit without writes one without writes. A part of a kind that holds no comments, a comment and the nodes it is made of (`DraftSession.triviaInterior`), refuses every side it is given: put on the text of a doc comment, a comment would become part of that text. So does an `ERROR` below the node being edited (`ENTRY_HOLDS_NO_SIDES`). The entries become comments when the node is made. In arena storage the new node carries a copy of each comment of the old one. An old comment given back on an inner side stands for that copy (`#carriedInner`), so a document of comments alone keeps the blank beside it; given twice, it is a new comment the second time. On the other sides nothing depends on which comment it was, and it is copied as any comment put there is. An inner side is refused at once for a kind that has none, with the error a node's own `$trivia` gives.
+Sets the sides it is given and leaves the others; an empty array clears one. A side that is absent or `undefined` is not given, and a call that gives none writes nothing, so `$trivia.with({})` leaves an edit without writes one without writes. A part of a kind that holds no comments, a comment and the nodes it is made of (`DraftSession.triviaInterior`), refuses every side it is given: put on the text of a doc comment, a comment would become part of that text. So does an `ERROR` below the node being edited (`ENTRY_HOLDS_NO_SIDES`). A comment that would not be read as one beside the part is refused by name (`#refuseComments`): beside a piece of a string it would become part of the string's value. Only a kind that refuses some comment has its entries looked at. The entries become comments when the node is made. In arena storage the new node carries a copy of each comment of the old one. An old comment given back on an inner side stands for that copy (`#carriedInner`), so a document of comments alone keeps the blank beside it; given twice, it is a new comment the second time. On the other sides nothing depends on which comment it was, and it is copied as any comment put there is. An inner side is refused at once for a kind that has none, with the error a node's own `$trivia` gives.
 
 ### `packages/common/src/with-draft.ts::DraftEdit::published`
 
@@ -4767,3 +4791,59 @@ The bytes of a record that stands as a read left it: a span with neither a table
 ### `packages/common/src/built-arena.ts::Publication`
 
 What a publication changes, found before any word is written (`Arena.publish`): `sides`, each changed record with its bytes in the output, and each built record one of them holds, in a slot or as a comment, with the built comments beside that one (`kept`), and the flanks its side is to hold; `unchanged`, what no edit touched (`Unchanged`); `written`, four words for each leaf written anew: the record or the run its cell is in, how many words past that one's first the cell is, and where its bytes start and end; `changed`, the changed records still to be planned, each with its part; `parts`, the part of each record of `Unchanged.holders`. A part is the tree's root, or a changed record that a built one holds, with the changed records that lie under it but in no other part: one that can't stand in the output joins `staying`, and the tree is planned again without it. `frames` and `values` are the places the print named, of the records it wrote through a frame of their own and of the values it wrote anew.
+
+### `packages/common/src/query.ts::StartsWalk`
+
+One call of the native walk under several nodes of one tree, the parts an edit left standing as read: the starts, the kinds and the plan every hit must meet, and where the call before stopped. Each start is a hit itself where it passes.
+
+### `packages/common/src/query.ts::StartsResume`
+
+Where a walk over several starts stopped: the start it was in, and the path under it to the last hit, empty when that was the start itself.
+
+### `packages/common/src/query.ts::StartHits`
+
+What one start gave: whether it is a hit itself (`own`), and the hits under it, with their routes from it.
+
+### `packages/common/src/query.ts::StartsBatch`
+
+What one call over several starts gave. A start with no hit is left out. `query.ts::partEntries` puts the hits between the changed nodes JavaScript walked, in the order of the walk.
+
+### `packages/common/src/record-walk.ts::StoredRecord`
+
+A node of a built or changed tree in arena storage as a query reads it: its kind and the address of its record, none for a leaf. Its text, the link its children hang under and its view are made only when asked for. `text` is `undefined` for a node that was changed and has parts, which has to be printed.
+
+### `packages/common/src/record-walk.ts::recordIn`
+
+The record at `at` as a query reads it (`StoredRecord`), held by the cell at `word` and `item` of the record `holder` leads to.
+
+### `packages/common/src/record-walk.ts::leafIn`
+
+The leaf whose `TextRef` is at `textRef` as a query reads it (`StoredRecord`), held by a cell of the record at `holder`, whose link is `link`.
+
+### `packages/common/src/record-walk.ts::storedRecordOf`
+
+An arena node in hand as a query reads it (`StoredRecord`), its view the node itself; `undefined` for a node no arena holds.
+
+### `packages/common/src/record-walk.ts::delimiterIn`
+
+The delimiters a list's record was given, for a condition on a trailing separator.
+
+### `packages/common/src/record-walk.ts::valuesIn`
+
+What a slot of a record holds, by the slot's number, as `storedItems` gives it in object storage: the values in order, a hole as `null`, and for a keyword how often it is there. The words of the record are read where the generated `visitPlaces` says. `undefined` for a leaf and for a token whose parts were not read, which have no slots.
+
+### `packages/common/src/record-walk.ts::RecordHit`
+
+A node the walk met, by numbers: the address of its record, of its `TextRef` or, for a word held as its kind, that kind, with the cell that holds it and the link of the holder. A `part` stands as it was read, and is searched by Rust in place of being entered.
+
+### `packages/common/src/record-walk.ts::RecordWalkOver`
+
+What a walk over records returns: the kinds wanted, whether it goes deeper than the children, and whether a part that stands as it was read is returned whole (`parts`).
+
+### `packages/common/src/record-walk.ts::RecordWalk`
+
+Walks the nodes under a record of a built or changed tree in arena storage, depth first and in the order of the slots, some hits at a time.
+
+Nothing is made for a cell. The cells still to visit are numbers on one stack, each record on the way down has its stretch of it, and the generated `visitPlaces` gives the places of a kind as constants. A link is made for a hit and the records above it only, and the records of one path share theirs.
+
+The words of a chunk are looked up once for each call of `next`. They are looked up again at the next call, because a release between two calls can free a chunk and give its number out again. Each call refuses a tree that was changed or released since.

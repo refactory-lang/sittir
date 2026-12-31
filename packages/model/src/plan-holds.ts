@@ -1,5 +1,4 @@
-import { anchoredValues } from '@sittir/common/portable/utils';
-import type { ItemPlace, QueryPlan, QuerySubject, SlotSubject } from '@sittir/types/query-plan';
+import type { ItemPlace, QueryPlan, QuerySubject, SlotSubject, StepAnchor } from '@sittir/types/query-plan';
 
 function fail(message: string): never {
 	throw new TypeError(message);
@@ -54,4 +53,42 @@ export function holds(plan: QueryPlan<QuerySubject>, subjects: PlanSubjects): bo
 		case 'or':
 			return plan.of.some((p) => holds(p, subjects));
 	}
+}
+
+export function anchoredValues<T>(items: readonly T[], anchor: StepAnchor | undefined): readonly T[];
+export function anchoredValues<T>(items: T, anchor: StepAnchor | undefined): T;
+export function anchoredValues(items: unknown, anchor: StepAnchor | undefined): unknown {
+	return !Array.isArray(items) || anchor === undefined ? items : anchor === 'first' ? items.slice(0, 1) : anchor === 'last' ? items.slice(-1) : anchor === 'rest' ? items.slice(1) : items.length === 1 ? items : [];
+}
+
+export interface PlanItems<N> {
+	readonly isNode: (item: unknown) => item is N;
+	readonly isChild: (item: unknown) => boolean;
+	readonly itemsIn: (node: N, subject: SlotSubject) => readonly unknown[] | undefined;
+	readonly textOf: (item: unknown) => string | undefined;
+	readonly typeOf: (item: unknown) => readonly number[];
+	readonly delimiterOf: (item: unknown) => readonly number[];
+}
+
+const itemsAt = (items: readonly unknown[], at: number | undefined): readonly unknown[] => (at === undefined ? items : items.slice(at, at === -1 ? undefined : at + 1));
+
+export function planSubjects<N>(reached: readonly unknown[], items: PlanItems<N>): PlanSubjects {
+	const { isNode, isChild, itemsIn, textOf, typeOf, delimiterOf } = items;
+	const listsIn = (subject: SlotSubject): readonly (readonly unknown[])[] =>
+		reached
+			.filter(isNode)
+			.map((node) => itemsIn(node, subject))
+			.filter((held) => held !== undefined);
+	const subjects = (subject: QuerySubject & ItemPlace): readonly unknown[] => ('self' in subject ? reached : listsIn(subject).flatMap((held) => itemsAt(held, subject.at)));
+	return {
+		texts: (subject) => subjects(subject).flatMap((item) => textOf(item) ?? []),
+		types: (subject) => subjects(subject).flatMap(typeOf),
+		children: (subject) => subjects(subject).filter((item) => item === null || isChild(item)).map((child) => (child === null ? undefined : planSubjects([child], items))),
+		empty: (subject) => listsIn(subject).some((held) => held.length === 0),
+		count: (subject) => {
+			const lists = listsIn(subject);
+			return lists.length === 0 ? undefined : lists.flat().length;
+		},
+		delimiters: () => reached.flatMap(delimiterOf)
+	};
 }

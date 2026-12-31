@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
+import { Delimiter } from '@sittir/common/utils';
 import typescript from '../src/index.ts';
 
 const trusting = await createEngine(typescript);
@@ -44,6 +45,16 @@ describe("verifyStructure: 'runtime' refuses what a builder was not given a plac
 		const coerceBlock = verifying.build.statementBlock as unknown as Strict;
 		expect(() => coerceBlock({}, [statement, null])).toThrow('statement_block.statements: absent item at index 1');
 		expect(() => coerceBlock({}, { statements: [statement, null] })).toThrow('statement_block.statements: absent item at index 1');
+	});
+
+	it("takes a list's options as keys of its config, as beside its items", () => {
+		const { build, kinds } = verifying;
+		const items = [build.propertySignature({ name: 'a' }), build.propertySignature({ name: 'b' })] as const;
+		const options = { separator: kinds.Comma, delimiter: Delimiter.Trailing } as const;
+		expect(build.objectTypeContent({ items, ...options }).$render().toString()).toBe(build.objectTypeContent(options, items).$render().toString());
+		expect(build.array({ elements: ['a', 'b'] }).$render().toString()).toBe('[a, b]');
+		const content = build.objectTypeContent as unknown as Loose;
+		expect(() => content({ items, ...options, stray: 1 })).toThrow("object_type_content: undeclared config key 'stray'");
 	});
 
 	it('refuses an undeclared key through a refine form', () => {

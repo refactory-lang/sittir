@@ -49,4 +49,22 @@ describe.each(['object', 'arena'] as const)('an edit of a node with something in
 		const [node] = [...engine.query(engine.parse(source)).$descendants.ofType(engine.kinds[kind])] as any[];
 		expect(String(engine.render(node.$with[slot](...items(node[slot]()))))).toContain('/* c */');
 	});
+
+	it.each([
+		['typescript', 'ObjectType', 'members', 'type T = { /* c */ };\n', '{ /* c */ }'],
+		['typescript', 'InterfaceBody', 'members', 'interface I { /* c */ }\n', '{ /* c */ }'],
+		['java', 'ArrayType', 'element', 'class A { int[/* c */] x; }\n', 'int[/* c */]'],
+		['java', 'VariableDeclarator', 'name', 'class A { int x[/* c */]; }\n', 'x[/* c */]'],
+		['java', 'FieldDeclaration', 'modifiers', 'class A { public /* c */ static int x; }\n', 'public /* c */ static int x;'],
+		['csharp', 'AccessorDeclaration', 'name', 'class A { int x { get /* c */; } }\n', 'get /* c */;'],
+		['csharp', 'TypeArgumentList', 'types', 'class A { Type t = typeof(D<,/* c */,>); }\n', '<,/* c */,>'],
+		['scm', 'NamedNodePlain', 'elements', '(_ ; c\n)\n', '(_ ; c\n)'],
+		['python', 'ComparisonOperatorComparator', 'primaryExpression', 'x = (a not  # c\n     in b)\n', 'not  # c\n     in b'],
+		['python', 'ComparisonOperatorComparator', 'primaryExpression', 'x = (a is  # c\n     not b)\n', 'is  # c\n     not b'],
+		['python', 'ComparisonOperatorComparator', 'primaryExpression', 'x = (a not in  # c\n     b)\n', 'not in  # c\n     b']
+	])('%s: %s keeps one beside its words and brackets when %s gets its own value: %j', async (grammar, kind, slot, source, kept) => {
+		using engine = (await createEngine(await languageByName(grammar), { nodeStorage })) as any;
+		const [node] = [...engine.query(engine.parse(source)).$descendants.ofType(engine.kinds[kind])] as any[];
+		expect(String(engine.render(node.$with[slot](...items(node[slot]()))))).toBe(kept);
+	});
 });

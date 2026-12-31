@@ -201,7 +201,7 @@ describe.each(['object', 'arena'] as const)("a query's test of the text of a tok
 			return texts.map((text) => [...statements.where((c: any) => c.terminator.eq(text))].map(String));
 		};
 		const [lf, crlf] = [await found('\n'), await found('\r\n')];
-		expect(lf.flat().toSorted()).toEqual(['a()', 'b();']);
+		expect(lf).toEqual([[], ['a()'], [], ['b();']]);
 		expect(crlf).toEqual(lf);
 	});
 });

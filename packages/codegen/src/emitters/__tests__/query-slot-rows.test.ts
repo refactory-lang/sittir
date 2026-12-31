@@ -23,7 +23,7 @@ describe('querySlotRows', () => {
 	it('numbers each slot of a kind by its node field, and names the key the node stores it under and the kinds it can hold', () => {
 		const nodeMap = withSlot('target');
 		const rows = [...querySlotRows(nodeMap, entriesOf(nodeMap)).values()];
-		expect(rows).toEqual([[{ accessor: 'target', slot: 0, storageKey: '_target', held: [nodeMap.nodes.get('identifier')!.kindId] }]]);
+		expect(rows).toEqual([[{ accessor: 'target', slot: 0, storageKey: '_target', place: { word: 2, run: false }, held: [nodeMap.nodes.get('identifier')!.kindId] }]]);
 	});
 
 	it('refuses a slot that holds a kind without an id, which no condition on its items could test', () => {

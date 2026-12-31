@@ -9,6 +9,8 @@
 	"tokens": [],
 	"joinsNextKinds": [],
 	"blocked": [],
+	"commentKinds": [],
+	"commentTrials": [],
 	"tight": [
 		{"seam":"_inline_flags_group_optional1:members.0","previous":"aiLmsux","next":":","witness":"corpus","reason":"the space lexes into the next token"},
 		{"seam":"_inline_flags_group_optional1:members.1","previous":":","next":"t","witness":"corpus","reason":"the space lexes into the next token"},
