@@ -3209,7 +3209,7 @@ export function settingKey(kind: number, slot: string): string | undefined {
 
 export function checkSetting(kind: number, slot: string, value: unknown): void {
 	switch (kind) {
-		case 187 /* StatementList */:
+		case 189 /* StatementList */:
 			if (slot === 'separator') {
 				if (
 					value !== undefined &&
@@ -3233,7 +3233,7 @@ export function checkSetting(kind: number, slot: string, value: unknown): void {
 					);
 			}
 			return;
-		case 250 /* ImportSpecs */:
+		case 252 /* ImportSpecs */:
 			if (slot === 'separator') {
 				if (
 					value !== undefined &&
@@ -3257,7 +3257,7 @@ export function checkSetting(kind: number, slot: string, value: unknown): void {
 					);
 			}
 			return;
-		case 251 /* TypeParameterDeclarations */:
+		case 253 /* TypeParameterDeclarations */:
 			if (slot === 'delimiter') {
 				if (
 					value !== undefined &&
@@ -3272,7 +3272,7 @@ export function checkSetting(kind: number, slot: string, value: unknown): void {
 					);
 			}
 			return;
-		case 252 /* ParameterListElements */:
+		case 254 /* ParameterListElements */:
 			if (slot === 'delimiter') {
 				if (
 					value !== undefined &&
@@ -3287,7 +3287,7 @@ export function checkSetting(kind: number, slot: string, value: unknown): void {
 					);
 			}
 			return;
-		case 253 /* TypeElems */:
+		case 255 /* TypeElems */:
 			if (slot === 'delimiter') {
 				if (
 					value !== undefined &&
@@ -3298,7 +3298,7 @@ export function checkSetting(kind: number, slot: string, value: unknown): void {
 					refuseSetting('TypeElems.delimiter', 'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken', value);
 			}
 			return;
-		case 254 /* FieldDeclarations */:
+		case 256 /* FieldDeclarations */:
 			if (slot === 'separator') {
 				if (
 					value !== undefined &&
@@ -3322,7 +3322,7 @@ export function checkSetting(kind: number, slot: string, value: unknown): void {
 					);
 			}
 			return;
-		case 255 /* InterfaceElems */:
+		case 257 /* InterfaceElems */:
 			if (slot === 'separator') {
 				if (
 					value !== undefined &&
@@ -3346,7 +3346,7 @@ export function checkSetting(kind: number, slot: string, value: unknown): void {
 					);
 			}
 			return;
-		case 256 /* ArgumentListElements */:
+		case 258 /* ArgumentListElements */:
 			if (slot === 'delimiter') {
 				if (
 					value !== undefined &&
@@ -3361,7 +3361,7 @@ export function checkSetting(kind: number, slot: string, value: unknown): void {
 					);
 			}
 			return;
-		case 257 /* Types */:
+		case 259 /* Types */:
 			if (slot === 'delimiter') {
 				if (
 					value !== undefined &&
@@ -3372,7 +3372,7 @@ export function checkSetting(kind: number, slot: string, value: unknown): void {
 					refuseSetting('Types.delimiter', 'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken', value);
 			}
 			return;
-		case 258 /* LiteralValueElements */:
+		case 260 /* LiteralValueElements */:
 			if (slot === 'delimiter') {
 				if (
 					value !== undefined &&
@@ -3387,7 +3387,7 @@ export function checkSetting(kind: number, slot: string, value: unknown): void {
 					);
 			}
 			return;
-		case 260 /* SourceFileStatements */:
+		case 262 /* SourceFileStatements */:
 			if (slot === 'separator') {
 				if (
 					value !== undefined &&
@@ -3411,7 +3411,7 @@ export function checkSetting(kind: number, slot: string, value: unknown): void {
 					);
 			}
 			return;
-		case 262 /* ConstSpecs */:
+		case 264 /* ConstSpecs */:
 			if (slot === 'separator') {
 				if (
 					value !== undefined &&
@@ -3435,7 +3435,7 @@ export function checkSetting(kind: number, slot: string, value: unknown): void {
 					);
 			}
 			return;
-		case 263 /* VarSpecs */:
+		case 265 /* VarSpecs */:
 			if (slot === 'separator') {
 				if (
 					value !== undefined &&
@@ -3455,7 +3455,7 @@ export function checkSetting(kind: number, slot: string, value: unknown): void {
 					refuseSetting('VarSpecs.delimiter', 'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken', value);
 			}
 			return;
-		case 265 /* TypeSpecs */:
+		case 267 /* TypeSpecs */:
 			if (slot === 'separator') {
 				if (
 					value !== undefined &&

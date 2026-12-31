@@ -20,6 +20,7 @@ const shown = ({ source, at }: Gap): string => `${source.slice(Math.max(0, at - 
 
 const UNLIKE_TSC = {
 	"the same code for tsc's refused": [
+		'<A>b; <C⏎<D>>e.f;',
 		'type t = [string⏎?, ...B] // lab',
 		'{} f(a < b, c >⏎ d); x as B<T> >',
 		', c > d); x as B⏎<T> > c;'
