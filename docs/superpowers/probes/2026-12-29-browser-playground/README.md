@@ -1,6 +1,6 @@
 # Browser playground reference and feasibility probes
 
-[Playground](../../specs/2026-12-29-playground-design.md) · [Engine](../../specs/2026-12-29-browser-engine-design.md) · [Lowerings](https://github.com/refactory-lang/sittir/blob/master/docs/superpowers/specs/2026-12-30-lowerings-design.md) · [Translation](../../specs/2026-12-29-portable-translation-design.md) · [Plan](../../plans/2026-12-29-browser-playground.md)
+[Playground](../../specs/2026-12-29-playground-design.md) · [Engine](../../specs/2026-12-29-browser-engine-design.md) · [Lowerings](../../specs/2026-12-30-lowerings-design.md) · [Translation](../../specs/2026-12-29-portable-translation-design.md) · [Plan](../../plans/2026-12-29-browser-playground.md)
 
 ## Try the UI offline
 
@@ -37,7 +37,7 @@ On 2026-12-29, macOS ARM64, Node 26.15.1, built checkout `8f6a58e3b`, both `node
 
 The Python count discrepancy prints a warning and both observations. It is intentionally **not** a passing conformance expectation. Require `[1]` in the release gate. The probe fails on unexpected edit bytes, selector divergence, a lost generic argument in the control, or an incorrect target round trip.
 
-The empty-list refusal above records the tested revision. The [portable build contract](https://github.com/refactory-lang/sittir/blob/master/docs/superpowers/specs/2026-12-25-portable-api-design.md#4-what-a-build-takes) now specifies direct acceptance for this empty default. Keep the nonempty control and the distinct `@cache()` case in conformance tests.
+The empty-list refusal above records the tested revision. The [portable build contract](../../specs/2026-12-25-portable-api-design.md#4-what-a-build-takes) now specifies direct acceptance for this empty default. Keep the nonempty control and the distinct `@cache()` case in conformance tests.
 
 ## Browser graph
 
@@ -58,7 +58,7 @@ The first build is an ordinary browser ESM bundle. Both languages fail with **12
 | Portable build chunk in those outputs | 4,721,616 | 2,014,817 |
 | Projection chunk in those outputs | 382,708 | 201,404 |
 
-These are local, uncompressed component sizes, not initial downloads, engine Wasm sizes or timing predictions. The two graphs were built independently. Do not add them to estimate a shared application bundle. The grammar modules exported `tree_sitter_typescript` or `tree_sitter_python` and `__wasm_apply_data_relocs` only. The probe inspects the existing modules without instantiating a Sittir Wasm engine. The separate [WASI worker experiment](https://github.com/refactory-lang/sittir/blob/master/docs/superpowers/probes/2026-12-29-wasm-runtime/README.md) exercises the linked engine and generated bindings. Its selected-object example and Boolean guard comparison do not establish whole-file translation.
+These are local, uncompressed component sizes, not initial downloads, engine Wasm sizes or timing predictions. The two graphs were built independently. Do not add them to estimate a shared application bundle. The grammar modules exported `tree_sitter_typescript` or `tree_sitter_python` and `__wasm_apply_data_relocs` only. The probe inspects the existing modules without instantiating a Sittir Wasm engine. The separate [WASI worker experiment](../../probes/2026-12-29-wasm-runtime/README.md) exercises the linked engine and generated bindings. Its selected-object example and Boolean guard comparison do not establish whole-file translation.
 
 ## Rust dependency check
 

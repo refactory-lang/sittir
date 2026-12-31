@@ -1,8 +1,8 @@
 # Browser execution and playground implementation plan
 
-**Status** — Proposed. The [reference UI](../probes/2026-12-29-browser-playground/README.md) and the [WASI worker experiment](https://github.com/refactory-lang/sittir/blob/master/docs/superpowers/probes/2026-12-29-wasm-runtime/README.md) run separately. Browser packages, integrated UI and production translation remain open.
+**Status** — Proposed. The [reference UI](../probes/2026-12-29-browser-playground/README.md) and the [WASI worker experiment](../probes/2026-12-29-wasm-runtime/README.md) run separately. Browser packages, integrated UI and production translation remain open.
 
-**Designs** — [Browser engine](../specs/2026-12-29-browser-engine-design.md), [playground](../specs/2026-12-29-playground-design.md), [Lowerings](https://github.com/refactory-lang/sittir/blob/master/docs/superpowers/specs/2026-12-30-lowerings-design.md), [translation](../specs/2026-12-29-portable-translation-design.md). Keep the existing project codemod plan separate. Record the executor, tested revisions, failures and measured outputs on each implementation change.
+**Designs** — [Browser engine](../specs/2026-12-29-browser-engine-design.md), [playground](../specs/2026-12-29-playground-design.md), [Lowerings](../specs/2026-12-30-lowerings-design.md), [translation](../specs/2026-12-29-portable-translation-design.md). Keep the existing project codemod plan separate. Record the executor, tested revisions, failures and measured outputs on each implementation change.
 
 The HTML prototype is frozen. Do not extend its mock parsers. Remove one-off scripts once the fixtures move into the engine tests. Move any lasting developer command into `packages/tools`.
 
@@ -34,12 +34,13 @@ The HTML prototype is frozen. Do not extend its mock parsers. Remove one-off scr
 
 ## 4. Report the target build's decisions
 
-**Status** — The [worker experiment](https://github.com/refactory-lang/sittir/blob/master/docs/superpowers/probes/2026-12-29-wasm-runtime/README.md) builds one selected object as a map. The TypeScript-to-Rust comparison covers only its Boolean guard. Neither experiment establishes a general code lowering.
+**Status** — The [worker experiment](../probes/2026-12-29-wasm-runtime/README.md) builds one selected object as a map. The TypeScript-to-Rust comparison covers only its Boolean guard. Neither experiment establishes a general code lowering.
 
 - [ ] Start with structured refusals from the strict builder. Add optional source routes and spans to the existing projector. If more than the first failure is needed, share one decision per alternative with the builder. Fail generation on disagreement and measure the additional bytes per language.
 - [ ] Pin direct acceptance and refusal at missing slots. Compare `client.fetch(url)` with `client.fetch<T>(url)` and `@cache` with `@cache()`. Exercise raw nodes, holes, read aliases and empty lists bearing trivia. A read alias alone cannot authorize an edit.
-- [ ] Exercise the [approved comment cases](https://github.com/refactory-lang/sittir/blob/master/docs/superpowers/specs/2026-12-30-lowerings-design.md#7-the-lowerings-for-comments) through the target build. Check the default, a named override, an invalid name, a missing preference at generation and fallback when the builder refuses the preferred text. Trace grouped comments to all their sources. Check carried children separately and require the replacement to use only target forms.
-- [ ] If code lowering is approved, test the [object example](../specs/2026-12-29-portable-translation-design.md#what-one-preview-can-prove) with and without plain-data evidence. Cover shorthand, duplicate or computed keys, prototype keys, spreads, accessors, methods and a slot that excludes maps. Check order, effects, comments and origins. Repeat with a reduced feature set of the same language. Verify ordinary queries load no code lowerings.
+- [ ] Exercise the [approved comment cases](../specs/2026-12-30-lowerings-design.md#7-the-lowerings-for-comments) through the target build. Check the default, a named override, an invalid name, a missing preference at generation and fallback when the builder refuses the preferred text. Trace grouped comments to all their sources. Check carried children separately and require the replacement to use only target forms.
+- [ ] Test [automatic code lowering](../specs/2026-12-30-lowerings-design.md#6-when-it-runs) with structural facts alone, caller evidence and project evidence. A missing fact blocks even a named choice. Require explicit selection for a change in meaning, including after a preferred form fails.
+- [ ] For the proposed `map` lowering, test the [object example](../specs/2026-12-29-portable-translation-design.md#what-one-preview-can-prove) with and without plain-data evidence. Cover shorthand, duplicate or computed keys, prototype keys, spreads, accessors, methods and a slot that excludes maps. Check order, effects, comments and origins. Repeat with a reduced feature set of the same language. Verify ordinary queries load no code lowerings.
 
 ## 5. Translate and verify
 

@@ -2,14 +2,14 @@
 
 A lowering rewrites a construct that a language lacks into one it has. Rust's `/// n` becomes `/** n */` in TypeScript, and `// n` in Go.
 
-**Status:** the model is approved by the user (2026-12-30: "For lowerings, yes but we should have a proper lowerings spec"): [sections 2 to 5](#2-what-a-lowering-is) and the table of forms in [section 7](#7-the-lowerings-for-comments). That a build lowers comments by itself was approved with the table (2026-12-28, [issue 1033](https://github.com/refactory-lang/sittir/issues/1033#issuecomment-8169216971)). What is still a proposal is marked so where it stands.
+**Status:** the model is approved by the user (2026-12-30: "For lowerings, yes but we should have a proper lowerings spec"): [sections 2 to 5](#2-what-a-lowering-is) and the table of forms in [section 7](#7-the-lowerings-for-comments). That a build lowers comments by itself was approved with the table (2026-12-28, [issue 1033](https://github.com/refactory-lang/sittir/issues/1033#issuecomment-8169216971)). The user approved [when code lowers automatically](#6-when-it-runs) on 2026-12-31. The individual code examples and implementation remain proposals.
 
 The user's words behind it (2026-12-30):
 
 - "A lowering is effectively a delta between feature A and a collection of features B, it doesn't belong A or B..... but is probably identified by A x subset of B"
 - "I think multiple named lowerings can apply to A x B it's a preference as to which one to use"
 
-This document covers one construct at a time. Whether a whole file can be moved to another language is [translation](2026-12-25-projects-design.md#17-what-it-doesnt-do-and-what-comes-later), which uses lowerings and has a spec of its own to come.
+This document covers one construct at a time. [Translation](2026-12-29-portable-translation-design.md) accounts for the whole file, including the evidence for each mapping and any gaps.
 
 ## 1. At a glance
 
@@ -42,8 +42,8 @@ A thing of its own beside the features, with four parts:
 ## 3. Which one applies
 
 1. **What is lacking.** The shortest part of the path that the target lacks decides A. `comment.line.doc.inner` is a `comment.line.doc` first. TypeScript has no `comment.line.doc`, so a lowering for `line-doc-comments` applies, and `inner` goes with it. Python has no `comment.block`, so `comment.block.doc` goes by `block-comments` there, not by `doc-comments`. C# has `comment.line.doc`, so only `inner` is missing there.
-2. **What fits.** Of the lowerings for A that take this path, those whose needs the target has.
-3. **Which of them:**
+2. **What fits.** Keep the lowerings for A that take this path and whose needs the target has. For automatic selection, exclude code lowerings that can change meaning. Only the caller can select one of those by name. Check the facts for the actual occurrence under [when it runs](#6-when-it-runs).
+3. **Which of them:** If only meaning-changing alternatives remain and the caller has named none, refuse and list the names with their effects. Otherwise use the table below.
 
 | how many fit | what happens |
 | --- | --- |
@@ -71,13 +71,13 @@ lowerings: { 'line-doc-comments': preference('doc') }
 ```
 
 - A name that no fitting lowering has is refused, in the grammar and in the options, with the names that fit.
-- A language states a preference only where several fit.
+- A language states a preference only where several fit for automatic use. An explicit caller choice can also name a fitting alternative that changes meaning.
 
 ## 5. When the target has the form but refuses the text
 
 `/* a /* x */ b */` is one comment in Rust. TypeScript has block comments, but this text can't stand in one, since it ends at the first `*/`. The target's builder refuses it. **For this one structure, A counts as lacking,** and the same row applies. Nothing new is stated for it.
 
-A preferred lowering whose result is refused gives way to the other one that fits:
+When the builder refuses the preferred result, another fitting lowering can use the original input. The same conditions for [automatic selection](#6-when-it-runs) still apply. For example, the builder can change the form of a comment.
 
 | source | target | A | written as |
 | --- | --- | --- | --- |
@@ -89,7 +89,18 @@ The builder's own check decides. A lowering doesn't test the text a second time.
 ## 6. When it runs
 
 - **Comments are lowered by the build itself.** *Approved.* A comment runs nothing, so writing it in another form can't change what the code does. `python.build.file(typescript.parse(source))` works without a further call. Only structures that carry `$trivia` are looked at. In `$trivia`, a build's types take every comment path in every language, since each has a lowering that ends in a form the language has.
-- **Code is lowered when the caller asks.** *Proposed, not decided by the user.* Two lowerings of code can differ in what they mean: for `a?.b`, `conditional` gives `a.b` when `a` is `0`, and `and` (`a && a.b`) gives `0`. Without the call, the build refuses the structure and names the feature.
+- **Code lowers automatically when the build can establish that the rewrite preserves meaning.** *Approved.* Try the direct build first. When it lacks a form, use the [selection rules](#3-which-one-applies) and check the chosen lowering at this occurrence. The caller need not enable it separately.
+
+| What the build knows | Action |
+| --- | --- |
+| The target accepts the original form and value | Build directly. |
+| The lowering preserves meaning from the structure alone | Apply it automatically. |
+| Preservation depends on extra facts | Apply it automatically once the caller supplies those facts or the project resolver establishes them. |
+| A required fact is missing | Refuse at the occurrence and name the missing fact, even if the caller named the lowering. |
+| The lowering can change meaning | Require the caller to choose it explicitly by name and still check its preconditions. |
+| No lowering fits | Refuse at the occurrence and name the missing feature. |
+
+A preference chooses among alternatives. It supplies no facts. A meaning-changing alternative can never become a default, even if it is the sole candidate or the preferred result failed to build. For example, when `a` is `0`, `a?.b` reads the property, while `a && a.b` returns `0` without reading it.
 
 Where a comment stands is not a lowering's business. A structure has no lines, so the writer decides that ([formatting, section 5](2026-12-25-formatting-design.md#5-where-several-marks-meet)).
 
@@ -207,7 +218,7 @@ Two doc blocks in a row, `/** a */⏎/** b */`, both count in Rust, and only the
 
 ## 8. Lowerings for code
 
-*A proposal in this whole section. The rows are examples to test the model on, and none is approved.* Before one is built, they are listed as in [section 7](#7-the-lowerings-for-comments): each on its own, by the feature the target lacks and the features that replace it, or marked as refused. Of the vocabulary's 383 features, 377 are missing in at least one of the six languages.
+*The rows below are proposed examples. The approved rule for [when a lowering runs](#6-when-it-runs) applies to any code lowering that is adopted.* Before one is built, they are listed as in [section 7](#7-the-lowerings-for-comments): each on its own, by the feature the target lacks and the features that replace it, or marked as refused. Of the vocabulary's 383 features, 377 are missing in at least one of the six languages.
 
 | lacks | needs | name | delta |
 | --- | --- | --- | --- |
@@ -215,11 +226,11 @@ Two doc blocks in a row, `/** a */⏎/** b */`, both count in Rust, and only the
 | `optional-chaining` | nothing | `and` | `a?.b` → `a && a.b` |
 | `object-literals` | `map-literals` | `map` | `{ url: path }` → a map with the text key `'url'` |
 
-**What a lowering of code has to keep:** which parts are evaluated, how often and in what order, where evaluation stops early, and the comments. So `next()?.send(expensive())` can't become a conditional that calls `next()` twice. It needs a name for the value, which only a project's resolver can give without a clash. Without a project it is refused.
+**What a lowering of code has to keep:** which parts are evaluated, how often and in what order, where evaluation stops early, and the comments. So `next()?.send(expensive())` can't become a conditional that calls `next()` twice. If the rewrite needs a fresh name, the project resolver must establish that it cannot clash. Without that proof the build refuses.
 
 **Where the meaning can differ,** the lowering says so in its row and is never a language's default. The caller chooses it by name.
 
-**Where a fact is missing,** the lowering refuses and names the fact. An object becomes a map only if the caller says that it is plain data: no methods, accessors, spreads or computed keys, and nothing that reads its prototype.
+**Where a fact is missing,** the lowering refuses and names the fact. For the proposed `map` lowering, the builder checks the literal for methods, accessors, spreads and computed keys. The caller or project resolver must establish plain-data use, including that nothing relies on the prototype. When all the conditions hold, the build converts the object automatically. Naming `map` alone proves nothing about its uses.
 
 **It refuses rather than guesses.** A refusal names the place in the source, the feature and what is missing. A refused lowering changes nothing.
 
@@ -230,7 +241,7 @@ Two doc blocks in a row, `/** a */⏎/** b */`, both count in Rust, and only the
 - **One source.** The lowerings are written once in shared TypeScript, beside the vocabulary's features and not inside a feature's folder. The vocabulary's declarations stay free of run-time imports.
 - **Generated code decides, not a table.** For each language the generator knows which features are lacking, which lowerings fit and what is preferred. It writes that as a switch with direct calls into the language's portable build. Nothing is looked up at run time.
 - **Generation stops** at a feature or a path that doesn't exist, a lowering that writes a path the target can't build, and several that fit without a preference.
-- **It costs nothing where nothing is lacking.** A build that meets no lacking path runs no code for lowerings, and a program that never asks for one doesn't load the lowerings of code.
+- **Direct builds bypass lowerings.** A build that accepts every path and value runs no lowering. Generate only the alternatives that can apply to that target, including cases where the builder can refuse particular text.
 
 ## 10. Prior art
 
@@ -254,6 +265,8 @@ Two doc blocks in a row, `/** a */⏎/** b */`, both count in Rust, and only the
 - Every cell of the table in [section 7](#7-the-lowerings-for-comments) is a test, built in the target and read back by its own parser.
 - Every text named there and in [section 5](#5-when-the-target-has-the-form-but-refuses-the-text) is a test too, and each reads back under the path it was built with.
 - Every lowering has a source that needs it, the result in each target it fits, and one refusal.
+- For code, test a direct build, an automatic rewrite requiring no extra facts, and the same conditional rewrite with facts supplied by the caller, established by the resolver, and missing. Naming the rewrite must still fail in the last case.
+- A meaning-changing rewrite requires an explicit name even when it is the only candidate or a preferred result was refused. Exercise both refusals and the named choice.
 - For lowerings of code, the source and the result are run and compared, the early stops and the number of calls included.
 - A target that has every feature of the source gets exactly the structure it was given.
 - Object and arena storage give the same result.
