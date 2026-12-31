@@ -1,7 +1,7 @@
 import { join, relative } from 'node:path';
 import { computeNodeSCC } from './compiler/scc.ts';
 import { tracePhaseRules, traceAssembleNodes } from './trace.ts';
-import { compileGrammar, assertCompilation, type Compilation, type CompileGrammarConfig } from './compiler/compile.ts';
+import { compileGrammar, assertCompilation, withOwnModel, type Compilation, type CompileGrammarConfig } from './compiler/compile.ts';
 import { readsGrammarBindings } from './dsl/evaluate-package.ts';
 import { assertPackageBindingsFresh } from './bindings/module.ts';
 
@@ -10,13 +10,13 @@ import { renderModuleSrcDir } from './emitters/render-module-paths.ts';
 import { kindIdsEmitInput } from './emitters/kind-id-rust.ts';
 import { fieldIdsEmitInput } from './emitters/field-id-rust.ts';
 import { configEmitInput } from './emitters/config.ts';
-import { grammarPackage, hasGrammarBindings, isStableGrammar, nativeCrateDir, parserNameOf, REPO_ROOT, type GrammarPackage } from './grammars.ts';
+import { grammarPackage, isStableGrammar, nativeCrateDir, parserNameOf, REPO_ROOT, type GrammarPackage } from './grammars.ts';
 import { emitEnrichedShapeSource } from './grammar-shapes/emit-grammar-shape.ts';
 import { descriptorEmitInput, indexEmitInput } from './emitters/index-file.ts';
 import { buildNodeModel, printNodeModel } from './emitters/node-model.ts';
 import { accessorClassDiagnostics } from './compiler/model/accessor-classes.ts';
 import { leadEffectsOf } from './dsl/verbs/effects.ts';
-import { bindingsPathIn, VOCABULARY_DIR } from './bindings/facts.ts';
+import { bindingsPathIn, claimsRoot, VOCABULARY_DIR } from './bindings/facts.ts';
 import { readVocabulary } from './bindings/vocabulary.ts';
 import { grammarInput } from './bindings/input.ts';
 import { stampClaims } from './bindings/stamp-claims.ts';
@@ -126,7 +126,8 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 	});
 
 	try {
-		const compilation = cfg.compilation ?? (await compileFromPackage(grammarPackage(cfg.grammar), cfg));
+		const given = cfg.compilation ?? (await compileFromPackage(grammarPackage(cfg.grammar), cfg));
+		const compilation = given.nodeMap.claimed === true ? withOwnModel(given) : given;
 		const pkg = compilation.package;
 		const { generatedIdTables } = compilation;
 		const { raw, linked, normalized, nodeMap } = compilation;
@@ -209,7 +210,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 
 		const misplaced = foldPlaceDiagnostics(nodeMap, cfg.grammar, emitted.kindEntries);
 		if (misplaced.length > 0) throw new GrammarDiagnosticError(misplaced, misplaced);
-		const portable = routesInput === undefined || !hasGrammarBindings(pkg) ? undefined : emitPortable(routesInput, nodeMap, emitted.kindEntries, emitted.templates.bodies);
+		const portable = routesInput === undefined || !claimsRoot(routesInput.bindings) ? undefined : emitPortable(routesInput, nodeMap, emitted.kindEntries, emitted.templates.bodies);
 		const portableModule =
 			portable === undefined
 				? undefined

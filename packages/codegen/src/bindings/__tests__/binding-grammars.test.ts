@@ -16,7 +16,8 @@ vi.mock('../../grammars.ts', async (original) => {
 	};
 });
 
-const { bindingGrammars, portableGrammars } = await import('../facts.ts');
+const { bindingGrammars } = await import('../facts.ts');
+const { hasPortableApi, portableGrammars } = await import('../module.ts');
 
 afterAll(() => rmSync(probeDir, { recursive: true, force: true }));
 
@@ -25,7 +26,13 @@ describe('bindingGrammars', () => {
 		expect(bindingGrammars()).toEqual(['python', 'regex']);
 	});
 
-	it('leaves out of the portable ones a grammar whose bindings only say what its kinds mean', () => {
-		expect(portableGrammars()).toEqual(['python']);
+	it('leaves out of the portable ones a grammar whose bindings only say what its kinds mean', async () => {
+		expect(await portableGrammars()).toEqual(['python']);
+	});
+
+	it('goes by the root: a package that claims it has a portable API before its grammar.bindings.ts is written', async () => {
+		expect(await hasPortableApi({ dir: probeDir })).toBe(false);
+		writeFileSync(join(probeDir, 'bindings.scm'), '(source_file) @file\n');
+		expect(await hasPortableApi({ dir: probeDir })).toBe(true);
 	});
 });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { compileGrammar } from '../../compiler/compile.ts';
+import { compileGrammar, withOwnModel } from '../../compiler/compile.ts';
 import { loadPackageIdTables } from '../../compiler/generated-metadata.ts';
 import { takesNumber, wholeTextShape, numericSlotShape } from '../../compiler/model/interior.ts';
 import { nameTextOf } from '../../compiler/model/name-text.ts';
@@ -58,4 +58,17 @@ it.each(allGrammars())("the qualified names %s's bindings claim are taken as one
 		return text === undefined ? [] : [`${node.irKey} ${text.mark} ${text.alone}`];
 	});
 	expect(taking.sort()).toEqual(NAME_BUILDERS[grammar] ?? []);
+});
+
+it('are one run\'s: a second run of one compilation gets a model of its own, and reads its own bindings from it', async () => {
+	const pkg = grammarPackage('regex');
+	const compilation = await compileGrammar({ package: pkg, generatedIdTables: await loadPackageIdTables(pkg) });
+	const input = await grammarInput('regex', compilation.raw, buildNodeModel(compilation.nodeMap, compilation.generatedIdTables));
+	stampClaims(compilation.nodeMap, input!.bindings);
+	expect(() => stampClaims(compilation.nodeMap, { claims: [], slots: [] })).toThrow('a run with other bindings needs a model of its own');
+	const { nodeMap } = withOwnModel(compilation);
+	expect([...nodeMap.nodes.keys()]).toEqual([...compilation.nodeMap.nodes.keys()]);
+	stampClaims(nodeMap, { claims: [], slots: [] });
+	expect(takesNumber(compilation.nodeMap.nodes.get('decimal_digits')!)).toBe(true);
+	expect(takesNumber(nodeMap.nodes.get('decimal_digits')!)).toBe(false);
 });

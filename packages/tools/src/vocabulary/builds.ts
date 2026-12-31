@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { compositionOf, composedFeatures, type VocabularySource, byCodepoint } from '@sittir/codegen/bindings';
-import { allGrammars, grammarPackageDir, hasGrammarBindings, sittirDirOf } from '@sittir/codegen/grammars';
+import { compositionOf, composedFeatures, portableAmong, type VocabularySource, byCodepoint } from '@sittir/codegen/bindings';
+import { allGrammars, grammarPackageDir, sittirDirOf } from '@sittir/codegen/grammars';
 import { type GrammarName, PORTABLE_READ_TABLE_FILE, PORTABLE_TABLE_FILE } from '@sittir/model/grammars';
 import type { PortableReadTable } from '@sittir/model/portable-read-table';
 import { emptyListsKeptApart, type PortableBuildTable } from '@sittir/model/portable-table';
@@ -58,7 +58,7 @@ async function generated<T>(grammar: GrammarName, module: string): Promise<T> {
 
 export async function languagePaths(source: VocabularySource): Promise<readonly LanguagePaths[]> {
 	const featuresOf = composedFeatures(source);
-	const bound = allGrammars().filter((grammar) => hasGrammarBindings({ dir: grammarPackageDir(grammar) }) && source.compositions.has(compositionOf(grammar)));
+	const bound = (await portableAmong(allGrammars())).filter((grammar) => source.compositions.has(compositionOf(grammar)));
 	return Promise.all(
 		bound.map(async (grammar) => {
 			const { portableBuild } = await generated<{ readonly portableBuild: object }>(grammar, 'build.ts');

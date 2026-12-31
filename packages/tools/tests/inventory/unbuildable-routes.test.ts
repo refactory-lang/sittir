@@ -18,8 +18,8 @@ const unbuildable = (grammar: string): string[] => {
 		.sort();
 };
 
-describe('slots a portable build cannot reach', () => {
-	for (const grammar of portableGrammars()) {
+describe('slots a portable build cannot reach', async () => {
+	for (const grammar of await portableGrammars()) {
 		it(`are exactly ${grammar}'s recorded ones: a new one is a regression, a fixed one leaves the list`, () => {
 			expect(unbuildable(grammar)).toEqual(CEILING[grammar] ?? []);
 		});

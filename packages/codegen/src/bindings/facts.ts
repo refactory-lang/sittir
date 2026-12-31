@@ -9,7 +9,7 @@ import { isParserHiddenName } from '@sittir/model/rule-patterns';
 import { pathHasFacts } from '@sittir/model/path-facts';
 import { boundKindName } from './names.ts';
 import type { BoundNaming } from './vocabulary.ts';
-import { grammarPackageDir, hasGrammarBindings, PACKAGES_DIR, stableGrammars } from '../grammars.ts';
+import { grammarPackageDir, PACKAGES_DIR, stableGrammars } from '../grammars.ts';
 import type { GrammarName } from '@sittir/model/grammars';
 import type { ListDelimiter } from '@sittir/model/node-model-members';
 import type { EnumMember } from '@sittir/model/node-model-members';
@@ -245,8 +245,6 @@ export interface BindingsRoundTrip {
 }
 
 export const bindingGrammars = (): readonly GrammarName[] => stableGrammars().filter((grammar) => existsSync(bindingsPath(grammar)));
-
-export const portableGrammars = (): readonly GrammarName[] => bindingGrammars().filter((grammar) => hasGrammarBindings({ dir: grammarPackageDir(grammar) }));
 
 const ROOT_PATH = 'file';
 

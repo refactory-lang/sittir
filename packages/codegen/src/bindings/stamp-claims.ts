@@ -37,6 +37,8 @@ function heldBy(nodeMap: NodeMap): ReadonlyMap<string, readonly string[]> {
 }
 
 export function stampClaims(nodeMap: NodeMap, { claims, slots }: Pick<BindingFacts, 'claims' | 'slots'>): void {
+	if (nodeMap.claimed === true) throw new Error('bindings: the model already has the claims of one run; a run with other bindings needs a model of its own');
+	nodeMap.claimed = true;
 	const named = slotsNamedIn(slots);
 	const own = Map.groupBy(claims.flatMap((claim) => (claim.kind === null ? [] : [{ kind: claim.kind, claim: claimOf(claim, named.get(claim.kind)) }])), ({ kind }) => kind);
 	const holders = heldBy(nodeMap);

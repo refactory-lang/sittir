@@ -68,6 +68,14 @@ describe('a package whose grammar bindings are stale', () => {
 		else await expect(compileForGeneration({ package: pkg })).rejects.toBe(reached);
 	});
 
+	it('is refused where it is left over beside bindings that claim no root', async () => {
+		const pkg = packageWithoutGrammarEntry();
+		symlinkSync(join(rust.dir, 'grammar.sittir.ts'), join(pkg.dir, 'grammar.sittir.ts'));
+		symlinkSync(join(rust.dir, 'grammar.bindings.ts'), join(pkg.dir, 'grammar.bindings.ts'));
+		writeFileSync(join(pkg.dir, 'bindings.scm'), '(identifier) @identifier.simple\n');
+		await expect(compileForGeneration({ package: pkg })).rejects.toThrow('grammar.bindings.ts is left over');
+	});
+
 	it('is evaluated by a package evaluation, which the inventory and the stage tools read', async () => {
 		await expect(evaluatePackage(rust)).rejects.toBe(reached);
 		expect(assertBindingsFresh).not.toHaveBeenCalled();

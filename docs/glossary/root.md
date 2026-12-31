@@ -716,7 +716,7 @@ One of `GRAMMAR_LAYERS`.
 
 ### `packages/codegen/src/grammars.ts::hasGrammarBindings`
 
-Whether a package has a generated layer, `grammar.bindings.ts`: its bindings rename its kinds and give it a portable API.
+Whether a package's generated layer, `grammar.bindings.ts`, is there, for picking the layer to load (`topLayerPath`). It doesn't say whether the grammar should have one or has a portable API: its `bindings.scm` does (`bindings/module.ts::hasPortableApi`).
 
 ### `packages/codegen/src/grammars.ts::topLayerPath`
 

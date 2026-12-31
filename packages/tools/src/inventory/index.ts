@@ -164,8 +164,8 @@ export function grammarBindingsSummary(grammar: string, { bindings, report }: Om
 	return lines.join('\n');
 }
 
-export async function deriveVocabulary(grammars: readonly GrammarName[] = portableGrammars()): Promise<Derivation> {
-	return derive(await loadInputs(grammars));
+export async function deriveVocabulary(grammars?: readonly GrammarName[]): Promise<Derivation> {
+	return derive(await loadInputs(grammars ?? (await portableGrammars())));
 }
 
 const KIND_SETS: readonly string[] = ['expression', 'type', 'pattern', 'statement', 'declaration.member'];
@@ -255,7 +255,7 @@ export function slotsTable(d: Derivation): string {
 
 export async function run(opts: BindingsInventoryOptions): Promise<number> {
 	const grammars = opts.grammars?.map(assertGrammar) ?? bindingGrammars();
-	const portableOf = (): readonly GrammarName[] => portableGrammars().filter((grammar) => grammars.includes(grammar));
+	const portableOf = async (): Promise<readonly GrammarName[]> => (await portableGrammars()).filter((grammar) => grammars.includes(grammar));
 	let code = 0;
 	if (opts.write) {
 		for (const grammar of grammars) {
@@ -276,11 +276,11 @@ export async function run(opts: BindingsInventoryOptions): Promise<number> {
 				process.stdout.write(`${report.grammar}: bindings.scm does not compile:\n  ${report.error}\n`);
 			} else process.stdout.write(`${report.grammar}: bindings.scm compiles, ${report.patterns} patterns\n`);
 		}
-		const fixpoints = await generatedLayerReport(portableOf());
+		const fixpoints = await generatedLayerReport(await portableOf());
 		if (fixpoints.failed) code = 1;
 		process.stdout.write(`${fixpoints.text}\n`);
 	}
-	const portable = portableOf();
+	const portable = await portableOf();
 	const d = await deriveVocabulary(portable);
 	process.stdout.write(`${summarize(d)}\n`);
 	if (opts.slots) process.stdout.write(`${slotsTable(d)}\n`);

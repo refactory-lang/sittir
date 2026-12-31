@@ -133,12 +133,12 @@ Regex has one binding, for its digits, so `decimalDigits(3)` and with it `countQ
 - **A grammar without bindings** has no such path, so its builders take text and nodes only.
 - **Bindings that don't claim the grammar's root** only say what the kinds mean: their paths are stamped, and nothing is renamed and no portable API is made. Regex has one line, `(decimal_digits) @literal.number.integer`, and keeps the name `decimalDigits`.
 
-  | `grammar.bindings.ts` beside `bindings.scm` | the root is claimed | generation |
+  Only `bindings.scm`, the written source, decides; `grammar.bindings.ts` is generated from it (the user, 2026-12-31: "The grammar.bindings.ts is supposed to be generated").
+
+  | `bindings.scm` | the grammar has | generation stops |
   | --- | --- | --- |
-  | yes | yes | renames and the portable API, as today |
-  | yes | no | stops, as today, so no language loses its portable API unnoticed |
-  | no | yes | asks for the file, as today |
-  | no | no | stamps the paths |
+  | claims the root | a generated `grammar.bindings.ts` with the renames, and a portable API | where that file is missing or stale; it names the command that writes it |
+  | doesn't claim the root | the stamped paths only | where a `grammar.bindings.ts` is left over |
 
   `bindings-inventory --write` writes no `grammar.bindings.ts` for bindings without the root.
 
