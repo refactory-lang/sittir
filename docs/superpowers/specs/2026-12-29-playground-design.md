@@ -16,7 +16,7 @@ The example opens without an account or a repository. Source stays on the device
 | Query | Source | Matched root, receiver, method, argument constraints, positive and excluded examples | Executable query, matches and first failed condition |
 | Transform | Before and authored After, with a separate preview toggle | Matched root, reused values, new values, scope and ambiguity choices | Query, edits, changed occurrences and refusals |
 | Build | Source | File or selection, parameter sites, portable or direct builders | Builder recipe, rendered source and reparse comparison |
-| Translate | Source and read-only target | Target contract, enabled lowerings and diagnostic filters | Per-node and per-slot decisions from [translation](2026-12-29-portable-translation-design.md) |
+| Translate | Source and read-only target | Target contract, preferences, caller facts and diagnostic filters | Per-node and per-slot decisions from [translation](2026-12-29-portable-translation-design.md) |
 | Compare | Two revisions | Structural or text, alignment and trivia | Changed routes and ambiguous alignments |
 | Validate | Source | Query, diagnostic message and severity | Located violations and reusable rule |
 | Extract | Source | Query, fields and output format | Projection with occurrence ranges, JSON or CSV |
@@ -87,4 +87,6 @@ Build the entire input by default or explicitly scope to a selected node. Derive
 
 Translation always works from portable projection to portable target build. The API switch only changes inspection. Keep direct and lowered branches, warning locations and the per-slot record even when a parent fails. A partial preview cannot be promoted to a verified target.
 
-Store a replayable example as versioned data containing language and contract identities, sources, selections, before/after pairs, explicit exclusions, policies and expected spans, outputs or refusals. Resolve ranges only against their recorded revision. Include the engine and binding stamp. Reject incompatible saved examples explicitly. Never serialize callbacks, process state, memory offsets or live node IDs. Use the same examples for documentation, bug reports and browser/native tests.
+Show the target's default and the applicable names from [Lowerings](https://github.com/refactory-lang/sittir/blob/master/docs/superpowers/specs/2026-12-30-lowerings-design.md#4-the-preference). Display what the builder actually used and why a preferred form failed. For example, Rust `/// n` becomes a TypeScript doc block by default. Choosing `line` gives `// n`. A change of preference reruns the preview against the original source. For proposed code lowerings, ask for any required facts separately. Choosing `map` never checks the plain-data box for the user.
+
+Store a replayable example as versioned data containing language and contract identities, sources, selections, before/after pairs, explicit exclusions, named overrides, supplied facts and expected spans, outputs or refusals. Resolve ranges only against their recorded revision. Include the engine and binding stamp. Reject incompatible saved examples explicitly. Never serialize callbacks, process state, memory offsets or live node IDs. Use the same examples for documentation, bug reports and browser/native tests.

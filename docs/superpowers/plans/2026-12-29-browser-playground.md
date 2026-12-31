@@ -1,17 +1,17 @@
 # Browser execution and playground implementation plan
 
-**Status** — Proposed. Only the [reference UI and probes](../probes/2026-12-29-browser-playground/README.md) exist. No browser engine, published export or production translator is claimed.
+**Status** — Proposed. The [reference UI](../probes/2026-12-29-browser-playground/README.md) and the [WASI worker experiment](https://github.com/refactory-lang/sittir/blob/master/docs/superpowers/probes/2026-12-29-wasm-runtime/README.md) run separately. Browser packages, integrated UI and production translation remain open.
 
-**Designs** — [Browser engine](../specs/2026-12-29-browser-engine-design.md), [playground](../specs/2026-12-29-playground-design.md), [feature lowerings](../specs/2026-12-29-feature-lowerings-design.md), [translation](../specs/2026-12-29-portable-translation-design.md). Keep the existing project codemod plan separate. Record the executor, tested revisions, failures and measured outputs on each implementation change.
+**Designs** — [Browser engine](../specs/2026-12-29-browser-engine-design.md), [playground](../specs/2026-12-29-playground-design.md), [Lowerings](https://github.com/refactory-lang/sittir/blob/master/docs/superpowers/specs/2026-12-30-lowerings-design.md), [translation](../specs/2026-12-29-portable-translation-design.md). Keep the existing project codemod plan separate. Record the executor, tested revisions, failures and measured outputs on each implementation change.
 
 The HTML prototype is frozen. Do not extend its mock parsers. Remove one-off scripts once the fixtures move into the engine tests. Move any lasting developer command into `packages/tools`.
 
 ## 1. Establish the reference and choose the host boundary
 
-**Status** — Native witnesses and current browser import failures reproduced. Proposed packaging remains open.
+**Status** — Native test cases and current browser import failures reproduced. Proposed packaging remains open.
 
-- [x] Inventory existing grammar Wasm exports. Measure JavaScript chunks separately from engine binaries. Verify a direct and a portable query, one real draft edit, a lowered portable build and its reparse on both native storages.
-- [ ] Turn the witnesses into common expected-result fixtures in the engine tests. Add independent slot oracle cases for Python argument counts and positions. Require getter agreement as well as native/browser agreement.
+- [x] Inventory existing grammar Wasm exports. Measure JavaScript chunks separately from engine binaries. Verify a direct and a portable query, one real draft edit, a manually mapped portable build and its reparse on both native storages.
+- [ ] Turn the examples into common expected-result fixtures in the engine tests. Add independent slot oracle cases for Python argument counts and positions. Require getter agreement as well as native/browser agreement.
 - [ ] Review the remaining live-tree and JavaScript packaging work against the native library design. Record the agreed common interface, asset selection, lifetime responsibilities and missing operations before production changes. Keep implementation of native packaging independent.
 - [ ] Isolate the host dependencies in `packages/common/src` and generated language hooks. Test import resolution from installed packages in a real module worker. Fail on any reachable Node-only import or browser use of unguarded process state.
 
@@ -32,17 +32,18 @@ The HTML prototype is frozen. Do not extend its mock parsers. Remove one-off scr
 - [ ] Load TypeScript and Python in one worker. Test duplicate numerical handles owned by different instances, disposal in both orders and a target build receiving a foreign live value. Compare a module per language to the two-language build. Record transfer, startup and peak resident memory for both shapes.
 - [ ] Check import graphs for direct queries, portable inspection, full portable construction and two-language translation. Keep unrelated languages out. Measure source-only projection separately from target construction. Verify cached and cold starts and a mismatched asset deployment.
 
-## 4. Generate target checks and lower features
+## 4. Report the target build's decisions
 
-**Status** — Shared TypeScript runs on both hosts for one selected object. Use the TypeScript-to-Rust guard experiment as a differential test only. The general dispatcher remains open.
+**Status** — The [worker experiment](https://github.com/refactory-lang/sittir/blob/master/docs/superpowers/probes/2026-12-29-wasm-runtime/README.md) builds one selected object as a map. The TypeScript-to-Rust comparison covers only its Boolean guard. Neither experiment establishes a general code lowering.
 
-- [ ] Derive callable destination checks and optional occurrence/slot reporting from the same grammar bindings and builder alternatives. Validate feature dependencies and reject cycles or ambiguities during generation. Hold acceptance against strict builders, including absent defaults and explicit nonempty values.
-- [ ] Implement the narrow object-literals to map-literals rule in shared transforms. Preserve origin, effects and comments. Prove shorthand expansion, literal keys and identity of the value. Refuse spreads, prototype-dependent behavior, missing policy, required slots and unsupported optional chains. Show the same mechanism on an older target feature set.
-- [ ] Test projections with raw nodes, empty lists bearing trivia, holes and aliases. A read alias alone cannot build or authorize an edit. Confirm no extra code loads on an ordinary query.
+- [ ] Start with structured refusals from the strict builder. Add optional source routes and spans to the existing projector. If more than the first failure is needed, share one decision per alternative with the builder. Fail generation on disagreement and measure the additional bytes per language.
+- [ ] Pin direct acceptance and refusal at missing slots. Compare `client.fetch(url)` with `client.fetch<T>(url)` and `@cache` with `@cache()`. Exercise raw nodes, holes, read aliases and empty lists bearing trivia. A read alias alone cannot authorize an edit.
+- [ ] Exercise the [approved comment cases](https://github.com/refactory-lang/sittir/blob/master/docs/superpowers/specs/2026-12-30-lowerings-design.md#7-the-lowerings-for-comments) through the target build. Check the default, a named override, an invalid name, a missing preference at generation and fallback when the builder refuses the preferred text. Trace grouped comments to all their sources. Check carried children separately and require the replacement to use only target forms.
+- [ ] If code lowering is approved, test the [object example](../specs/2026-12-29-portable-translation-design.md#what-one-preview-can-prove) with and without plain-data evidence. Cover shorthand, duplicate or computed keys, prototype keys, spreads, accessors, methods and a slot that excludes maps. Check order, effects, comments and origins. Repeat with a reduced feature set of the same language. Verify ordinary queries load no code lowerings.
 
 ## 5. Translate and verify
 
-**Status** — Open. Depends on target checks and shared rules. Complete semantic results require project and trivia support.
+**Status** — Open. Depends on target build decisions and source routes. Complete semantic results require project and trivia support.
 
 - [ ] Implement the portable traversal and per-slot decisions. Separate warnings from successful mappings. Preserve evidence after source disposal. Exercise the paired fixtures and compare candidate, rendered and reprojected target. Test sibling survival after refusal.
 - [ ] Verify declaration correspondences, fresh names, short-circuit effects and trivia coverage. Require an explicit assumption for any conditional preview. Block complete output for missing evidence, a failed reparse, unresolved mapping or stale revision.
@@ -54,7 +55,7 @@ The HTML prototype is frozen. Do not extend its mock parsers. Remove one-off scr
 
 - [ ] Start with a whole file, selection, portable and low-level tree/JSON, generated query and hit spans. Test paste detection, ambiguity, manual override, UTF-16 to byte conversion, slow old responses and worker restart.
 - [ ] Add aligned examples, constrained generalization, exclusion checks, separate example/preview revisions and verified edit batches. Test the fixed versus shorthand property, overlapping hits, rollback and manual changes while an operation runs. Exercise Build against whole files and selected nodes.
-- [ ] Add translation report, policy controls and navigation to every warning. Finish Explore, Compare, Validate and Extract using the same engine and example data. Replay saved fixtures and emitted snippets independently on native and Wasm.
+- [ ] Add translation report, target preferences, named overrides, separate inputs for caller facts and navigation to every warning. Finish Explore, Compare, Validate and Extract using the same engine and example data. Replay saved fixtures and emitted snippets independently on native and Wasm.
 - [ ] Test keyboard navigation, narrow layouts and focus restoration. Check that user input never leaves the browser and no sample code is evaluated by the editor. Serve from a static non-root path on Chromium, Firefox and WebKit.
 
 ## 7. Release decision

@@ -1,10 +1,10 @@
 # Browser playground reference and feasibility probes
 
-[Playground](../../specs/2026-12-29-playground-design.md) · [Engine](../../specs/2026-12-29-browser-engine-design.md) · [Lowerings](../../specs/2026-12-29-feature-lowerings-design.md) · [Translation](../../specs/2026-12-29-portable-translation-design.md) · [Plan](../../plans/2026-12-29-browser-playground.md)
+[Playground](../../specs/2026-12-29-playground-design.md) · [Engine](../../specs/2026-12-29-browser-engine-design.md) · [Lowerings](https://github.com/refactory-lang/sittir/blob/master/docs/superpowers/specs/2026-12-30-lowerings-design.md) · [Translation](../../specs/2026-12-29-portable-translation-design.md) · [Plan](../../plans/2026-12-29-browser-playground.md)
 
 ## Try the UI offline
 
-Download [Sittir-Playground.html](Sittir-Playground.html) and open it locally in a browser. GitHub's source viewer does not run HTML. The file is a frozen, self-contained example of the design. It bundles Babel, Lezer and a small illustrative mapping of selected syntax to Sittir shapes. It does **not** load Sittir or execute the generated snippets. The browser implementation will remove these substitute parsers and mappings. Do not use the UI's mappings as an oracle.
+Download [Sittir-Playground.html](Sittir-Playground.html) and open it locally in a browser. GitHub's source viewer does not run HTML. The file is a frozen, self-contained example of the design. It bundles Babel, Lezer and a small illustrative mapping of selected syntax to Sittir shapes. It does **not** load Sittir or execute the generated snippets. The browser implementation will remove these substitute parsers and mappings. Do not use the UI's mappings as an oracle. Its collections control illustrates one example. The proposed UI separates a named choice from the facts needed to justify it.
 
 - Translate opens on TypeScript and Python. Inspect the mapping at line 8 and the unsupported optional chain at line 9. Change the collections policy to direct only. Switch APIs and verify that the target stays the same.
 - In Query, click line 2, then change the argument from an identifier to any expression. In Transform, compare fixed-key and shorthand output before adding another example. Compare authored After and Preview.
@@ -37,6 +37,8 @@ On 2026-12-29, macOS ARM64, Node 26.15.1, built checkout `8f6a58e3b`, both `node
 
 The Python count discrepancy prints a warning and both observations. It is intentionally **not** a passing conformance expectation. Require `[1]` in the release gate. The probe fails on unexpected edit bytes, selector divergence, a lost generic argument in the control, or an incorrect target round trip.
 
+The empty-list refusal above records the tested revision. The [portable build contract](https://github.com/refactory-lang/sittir/blob/master/docs/superpowers/specs/2026-12-25-portable-api-design.md#4-what-a-build-takes) now specifies direct acceptance for this empty default. Keep the nonempty control and the distinct `@cache()` case in conformance tests.
+
 ## Browser graph
 
 [The browser probe](browser.mjs) tests the existing language exports. Install esbuild into a temporary directory to leave the workspace dependency graph untouched.
@@ -56,7 +58,7 @@ The first build is an ordinary browser ESM bundle. Both languages fail with **12
 | Portable build chunk in those outputs | 4,721,616 | 2,014,817 |
 | Projection chunk in those outputs | 382,708 | 201,404 |
 
-These are local, uncompressed component sizes, not initial downloads, engine Wasm sizes or timing predictions. The two graphs were built independently. Do not add them to estimate a shared application bundle. The grammar modules exported `tree_sitter_typescript` or `tree_sitter_python` and `__wasm_apply_data_relocs` only. The probe inspects the existing modules without instantiating a Sittir Wasm engine. The first real browser milestone is still the linked worker round trip in the plan.
+These are local, uncompressed component sizes, not initial downloads, engine Wasm sizes or timing predictions. The two graphs were built independently. Do not add them to estimate a shared application bundle. The grammar modules exported `tree_sitter_typescript` or `tree_sitter_python` and `__wasm_apply_data_relocs` only. The probe inspects the existing modules without instantiating a Sittir Wasm engine. The separate [WASI worker experiment](https://github.com/refactory-lang/sittir/blob/master/docs/superpowers/probes/2026-12-29-wasm-runtime/README.md) exercises the linked engine and generated bindings. Its selected-object example and Boolean guard comparison do not establish whole-file translation.
 
 ## Rust dependency check
 
@@ -66,4 +68,4 @@ From the root of the inspected master checkout run the following with the pinned
 cargo tree --locked -p sittir-typescript --target wasm32-wasip1 --no-default-features -e normal,build
 ```
 
-The graph retained `napi-build 2.6.0` as a build dependency, `tree-sitter 0.27.1`, `stacker 0.1.25` and `psm 0.1.32`. The normal `napi` dependency was absent. This checks the dependency graph only. The compile, C sysroot, stack handling, import audit, linked size and browser behavior remain unverified.
+The graph retained `napi-build 2.6.0` as a build dependency, `tree-sitter 0.27.1`, `stacker 0.1.25` and `psm 0.1.32`. The normal `napi` dependency was absent. This checks the dependency graph only. See the worker experiment for the later WASI build, sizes and browser checks. The production target comparison remains open.
