@@ -10,7 +10,7 @@ const STORAGES = ['object', 'arena'] as const;
 const addon = createRequire(import.meta.url)('../../rust/native/index.cjs') as Record<string, unknown>;
 const called: string[] = [];
 for (const [name, value] of Object.entries(addon)) {
-	if (typeof value !== 'function' || name === 'SittirEngine' || /^[A-Z]/.test(name)) continue;
+	if (typeof value !== 'function' || /^[A-Z]/.test(name)) continue;
 	addon[name] = function (this: unknown, ...args: unknown[]) {
 		called.push(name);
 		return (value as (...args: unknown[]) => unknown).apply(this, args);

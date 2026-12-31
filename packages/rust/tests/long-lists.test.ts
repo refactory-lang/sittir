@@ -6,6 +6,7 @@ import { Arena } from '../../common/src/built-arena.ts';
 import { arenaRefOf } from '../../common/src/built-ref.ts';
 import { getActiveBackend } from '../src/backend.ts';
 import rust from '../src/index.ts';
+import { recordWordsOf } from '../../common/src/built-arena.ts';
 
 const backend = getActiveBackend();
 if (backend.name !== 'native') throw new Error(`native backend unavailable: ${backend.reason}`);
@@ -196,7 +197,7 @@ describe('a long run, in arena storage', () => {
 	const runOf = (node: any): number => {
 		const { arena, at } = arenaRefOf(node)!;
 		const [word] = arena.placesOf(node.$type).find((place): place is readonly [number, boolean, string] => typeof place[0] === 'number' && place[1] === true)!;
-		return arena.words(at!, word + 1)[wordOf(at!, format) + word]! >>> 2;
+		return recordWordsOf(arena).words(at!, word + 1)[wordOf(at!, format) + word]! >>> 2;
 	};
 	const updated = (root: any, inOne: boolean, change: (draft: any, build: any, n: number) => void): void => {
 		if (inOne) root.$update((draft: any, build: any) => EIGHT.forEach((n) => change(draft, build, n)));

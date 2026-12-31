@@ -39,8 +39,8 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the engine modules through the
 		expect(text.startsWith(`${HEADER}\n/**\n * Backend selection. Loads the grammar-local \`sittir-rust\` native build\n`)).toBe(true);
 		for (const line of [
 			`const NATIVE_RENDER_NODE_ABI = ${input.renderNodeAbi};\n`,
-			'export interface NativeEngine extends NativeEngineInstance {\n',
-			'SittirEngine: new (options?: { options?: object }) => NativeEngine;',
+			'export interface NativeModule extends NativeModuleLike<unknown> {\n\trenderModuleHash(): string;\n\tnativeRenderNodeAbi(): number;\n',
+			'nativeHash = loaded.renderModuleHash();\n',
 			'let cached: BackendStatus | null = null;\n',
 			`const NATIVE_MODULE_PATH = fileURLToPath(new URL('../native/${input.loader}', import.meta.url));\n`,
 			"return Object.freeze({ name: 'js', reason, hashMatch: false });",

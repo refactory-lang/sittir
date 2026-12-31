@@ -6,7 +6,7 @@ import { arenaRefOf } from './built-ref.ts';
 import type { TextRefFields } from './text-ref.ts';
 import { treeOf } from './tree-token.ts';
 import { treeNativeSlots, treeSlotTable, type TreeEngineHandle } from './engine-scope.ts';
-import { type Arena } from './built-arena.ts';
+import { recordWordsOf, standingWordsOf, type Arena } from './built-arena.ts';
 import { builderInputs, type BuilderInputs } from './builder-inputs.ts';
 import {
 	decodeCell,
@@ -23,10 +23,8 @@ import { asReadOutput, coordinateOf, holdParsedTree, isStorageKey, type ReadOutp
 import { opaqueText, refusePartOfOpaque, slotTablesOf, storedSlotRead } from './stored-slot.ts';
 import { dataOf, HANDLE, isObjectNode, isRecordPosition, LINK, readOfLink, refuseExpired, refuseExpiredLink, RELEASE_COUNT, resolveRoot, type Link, type RecordHandle, type RecordPosition, type Routed, type RoutedCoordinate } from './handle.ts';
 
-export function positionWords(position: RecordPosition): ChunkWords {
-	const own = (position as Partial<RecordHandle>).$words;
-	if (own !== undefined) return own;
-	return recordsOf(position.$tree).words(position.$at, 2);
+export function positionAllocation(position: RecordPosition): number {
+	return (position as Partial<RecordHandle>).$allocation ?? recordsOf(position.$tree).allocationOf(position.$at);
 }
 
 /** The address a record position or handle holds, `undefined` for any other value. */
@@ -54,27 +52,30 @@ export function freedRecord(at: number): string {
 	return `the node at ${at} was released: the chunk its record was in is freed`;
 }
 
-export function liveWords(holder: RecordPosition, length = 1): ChunkWords {
+function checkLive(holder: RecordPosition): boolean {
 	const records = recordsOf(holder.$tree);
 	const handle = holder as Partial<RecordHandle>;
 	const passed = handle.$cache;
-	if (passed !== undefined && passed[RELEASE_COUNT] === records.releaseCount) return handle.$words!;
+	if (passed !== undefined && passed[RELEASE_COUNT] === records.releaseCount) return true;
 	refuseExpired(holder);
-	const words = handle.$words ?? records.words(holder.$at, length);
-	records.refuseReleasedRead(holder.$at, words);
-	const cache = handle.$cache;
-	if (cache !== undefined) cache[RELEASE_COUNT] = records.releaseCount;
-	return words;
+	records.refuseReleasedRead(holder.$at, handle.$allocation ?? records.allocationOf(holder.$at));
+	if (passed !== undefined) passed[RELEASE_COUNT] = records.releaseCount;
+	return false;
+}
+
+export function liveWords(holder: RecordPosition, length = 1): ChunkWords {
+	const records = recordsOf(holder.$tree);
+	return checkLive(holder) ? standingWordsOf(records, holder.$at) : recordWordsOf(records).words(holder.$at, length);
 }
 
 export function cacheOf(node: RecordHandle): Record<number, unknown> {
-	liveWords(node);
+	checkLive(node);
 	return (node.$cache ??= { $link: null, [RELEASE_COUNT]: recordsOf(node.$tree).releaseCount });
 }
 
 function holderWords(holder: RecordPosition, length: number): { readonly words: ChunkWords; readonly start: number; readonly records: RecordWords } {
 	const records = recordsOf(holder.$tree);
-	return { words: liveWords(holder, length), start: wordOf(holder.$at, records.format), records };
+	return { words: liveWords(holder, length), start: wordOf(holder.$at, records.format), records: recordWordsOf(records) };
 }
 
 function sideWordsAt(records: RecordWords, side: number): { readonly words: ChunkWords; readonly start: number } {
@@ -115,23 +116,23 @@ export function rowData(stub: RecordPosition): unknown {
 	const at = coordinateOf(stub);
 	if (at === undefined) throw new Error('a record view names no row');
 	if (stub.$tree.arena === undefined) throw new Error('a record view needs the handle a built arena reads through');
-	return parsedLeaf(stub.$tree.arena, stub.$at, stub.$type, at.$span, undefined, positionWords(stub), undefined, undefined, stub.$tree.arena.linkOf(stub));
+	return parsedLeaf(stub.$tree.arena, stub.$at, stub.$type, at.$span, undefined, positionAllocation(stub), undefined, undefined, stub.$tree.arena.linkOf(stub));
 }
 
 /** The node the cell at `site` of the read's record at `holder` names, a node with no record of its own, or, with no site, the content sharing the record's own row, as read data: its kind, its text, which it takes from the arena when asked, by `text` when its caller read its TextRef, else by `span` from the source, and its coordinate, which names it by its holder and site. */
-export function parsedLeaf(arena: Arena, holder: number, kind: number, span: ByteSpan, site: CellSite | undefined, words: ChunkWords, checked: number | undefined, text: TextRefFields | undefined, link: Link | null): ReadOutput {
+export function parsedLeaf(arena: Arena, holder: number, kind: number, span: ByteSpan, site: CellSite | undefined, allocation: number, checked: number | undefined, text: TextRefFields | undefined, link: Link | null): ReadOutput {
 	const at = site === undefined ? { $node: holder, $span: span, $type: arena.kindAt(holder), [RELEASE_COUNT]: checked ?? -1, [LINK]: link } : { $node: holder, $site: site, $span: span, $type: kind, [RELEASE_COUNT]: checked ?? -1, [LINK]: link };
 	let kept: string | undefined;
 	const read = (): string => {
 		const count = arena.releaseCount;
 		if (at[RELEASE_COUNT] !== count) {
 			refuseExpiredLink(link);
-			arena.refuseReleasedRead(holder, words);
+			arena.refuseReleasedRead(holder, allocation);
 			at[RELEASE_COUNT] = count;
 		}
 		return (kept ??= text === undefined ? arena.readText(holder, span, readOfLink(link)!) : arena.textOfFields(text, holder));
 	};
-	const leaf = asReadOutput({ $type: kind, $text: read, $_layout: { at: at as unknown as NodeCoordinate }, $words: words });
+	const leaf = asReadOutput({ $type: kind, $text: read, $_layout: { at: at as unknown as NodeCoordinate }, $allocation: allocation });
 	holdParsedTree(leaf, arena.token);
 	return leaf;
 }
@@ -165,9 +166,9 @@ function cellData(holder: RecordPosition, cell: RecordCell, word: number, item: 
 		case 'leaf': {
 			const link = route === undefined ? holderLink(holder, arena) : route;
 			const read = readOfLink(link);
-			if (read === undefined) return arena.leafAt(cell.kind, cell.text, holder.$at, word, item, positionWords(holder), link);
+			if (read === undefined) return arena.leafAt(cell.kind, cell.text, holder.$at, word, item, positionAllocation(holder), link);
 			const text = arena.textRefFields(cell.text);
-			return parsedLeaf(arena, holder.$at, cell.kind, arena.leafSpan(cell.text, read, text), arena.namesOwnNode(holder.$at, word, item) ? undefined : [word, item], positionWords(holder), arena.releaseCount, text, link);
+			return parsedLeaf(arena, holder.$at, cell.kind, arena.leafSpan(cell.text, read, text), arena.namesOwnNode(holder.$at, word, item) ? undefined : [word, item], positionAllocation(holder), arena.releaseCount, text, link);
 		}
 		case 'text':
 			return arena.textOf(cell.text);

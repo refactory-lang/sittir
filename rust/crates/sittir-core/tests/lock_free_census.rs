@@ -5,8 +5,8 @@
 //!
 //! A use is one of the identifiers in `COUNTED`, one of `std::sync::atomic`'s
 //! types (an identifier `Atomic…`), or a `sync::atomic` path.
-//! Comments, string and character literals, and `#[cfg(test)]` modules are
-//! not scanned. Neither is a file the module tree from `lib.rs` reaches only
+//! Comments, string and character literals, and modules under `#[cfg(test)]`
+//! or `#[cfg(all(test, …))]` are not scanned. Neither is a file the module tree from `lib.rs` reaches only
 //! through a `#[cfg(test)]` module; a file the tree doesn't reach is scanned.
 
 mod common;
@@ -22,17 +22,12 @@ const COUNTED: &[&str] = &[
 ];
 
 const CEILINGS: &[(&str, u32)] = &[
-    ("arena.rs", 14),
-    ("arena/built_write.rs", 2),
-    ("arena/count.rs", 5),
-    ("arena/memory.rs", 8),
     ("engine.rs", 31),
     ("heap.rs", 2),
     ("layout.rs", 18),
-    ("napi_engine.rs", 12),
+    ("napi_engine.rs", 4),
     ("nodes.rs", 2),
     ("read.rs", 5),
-    ("trivia_store.rs", 18),
     ("trivia_table/place.rs", 42),
 ];
 
@@ -106,6 +101,14 @@ use std::sync::Mutex/**/as Lock;
 mod tests {
 	use std::sync::Mutex;
 }
+#[cfg(all(test, feature = "arena"))]
+mod narrowed {
+	use std::sync::Mutex;
+}
+#[cfg(any(test, feature = "arena"))]
+mod built {
+	use std::sync::Weak;
+}
 #[cfg(test)]
 mod outside;
 "##;
@@ -121,7 +124,8 @@ mod outside;
             "sync::atomic",
             "AtomicBool",
             "AtomicBool",
-            "Mutex"
+            "Mutex",
+            "Weak"
         ]
     );
     let modules: Vec<(String, bool)> = found

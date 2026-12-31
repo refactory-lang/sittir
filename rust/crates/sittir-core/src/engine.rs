@@ -1139,7 +1139,7 @@ pub struct Records<'a, G: EngineGrammar> {
     facts: &'a crate::byte_facts::ByteFacts,
     caches: ReadCaches,
     options: &'a ResolvedOptions,
-    store: TriviaStore<G::Trivia>,
+    store: &'a TriviaStore<G::Trivia>,
     work: crate::layout::LayoutWorkCounter,
     /// The wire key and item of the slot a record of a kind holds a site of
     /// (`RecordGrammar::slot_key`).
@@ -1345,7 +1345,7 @@ impl<G: EngineGrammar> Backing<G> for Records<'_, G> {
     }
 
     fn unit_text(&self, kind: KindId) -> Option<Vec<u8>> {
-        kind_text(self.grammar, kind, self.built, &self.store, self.options)
+        kind_text(self.grammar, kind, self.built, self.store, self.options)
     }
 
     fn named(&self, name: crate::types::NodeId) -> Option<crate::arena::NodeSite> {
@@ -1418,7 +1418,7 @@ impl<'a, G: crate::arena::RecordGrammar> Records<'a, G> {
             facts: crate::arena::ArenaRead::byte_facts(built, entry),
             caches: ReadCaches::default(),
             options: &engine.options,
-            store: engine.written.clone(),
+            store: &engine.written,
             work: crate::layout::LayoutWorkCounter::default(),
             slot_key: G::slot_key,
         })
@@ -2011,16 +2011,15 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
     /// layout, kept only when `layout`.
     #[cfg(feature = "arena")]
     fn parse_placed(&mut self, entry: TriviaEntry<G::Trivia>, layout: bool) -> Option<SideEntry<G::Trivia>> {
-        let TriviaEntry::Record(mut record) = entry else {
+        let TriviaEntry::Record(record) = entry else {
             debug_assert!(entry.is_layout(), "a parse places records of its own read and whitespace members alone: {entry:?}");
             return layout.then_some(SideEntry::Layout(entry));
         };
-        let (kind, span) = (record.record.kind, self.read_place(record.record.at));
+        let (kind, span) = (record.kind, self.read_place(record.at));
         if kind == KindId::ERROR {
             let text = TriviaText::of_error(self.tree.source(), span?, self.tree.byte_facts());
             return Some(SideEntry::Source { kind, span, entry: TriviaEntry::new(SlotValue::Node(G::Trivia::from_text(text))) });
         }
-        record.as_source = Some(crate::trivia::SourceEntry { span, edges: None });
         Some(SideEntry::Source { kind, span, entry: TriviaEntry::Record(record) })
     }
 
@@ -2546,6 +2545,28 @@ impl<G: EngineGrammar, B: Backing<G>> SourceTable for Seating<'_, G, B> {
 
 // ─── Engine ──────────────────────────────────────────────────────────────────
 
+/// The arena an engine's reads and builders write, and the buffers JavaScript
+/// reads its chunks through: a freed chunk keeps its memory, under its
+/// buffers, until JavaScript was told of it (`ArenaChunks::told`), and the
+/// memory a later chunk does not take is detached from them. The engine
+/// alone owns both.
+pub struct BuiltArena {
+    #[cfg(feature = "arena")]
+    pub(crate) chunks: crate::arena::ArenaChunks,
+    #[cfg(all(feature = "arena", feature = "napi-bindings"))]
+    pub(crate) buffers: crate::napi_engine::Buffers,
+}
+
+impl BuiltArena {
+    /// Marks the arena as one whose builder chunks JavaScript opens
+    /// (`ArenaChunks::open_builder_chunks_in_javascript`), as the addon does
+    /// for each engine it constructs.
+    pub fn open_builder_chunks_in_javascript(&mut self) {
+        #[cfg(feature = "arena")]
+        self.chunks.open_builder_chunks_in_javascript();
+    }
+}
+
 /// Stateless native engine — parser + grammar config + render options.
 ///
 /// The engine owns the parser (which is mutable for `parse` calls) and its
@@ -2557,8 +2578,9 @@ pub struct Engine<G: EngineGrammar> {
     /// The render options: resolved at construction, replaced by
     /// `set_options`; a render call may resolve another table over them.
     options: ResolvedOptions,
-    /// The built arena and the sides its records hold.
+    /// How the sides of the arena's records are kept.
     written: TriviaStore<G::Trivia>,
+    arena: BuiltArena,
     /// The room each read's hydration reuses from the reads before it.
     #[cfg(feature = "arena")]
     room: crate::arena::HydrationRoom,
@@ -2573,8 +2595,8 @@ impl<G: EngineGrammar> Engine<G> {
         Self::with_store(grammar, options, written)
     }
 
-    /// An engine whose store of sides, and the built arena it holds, is
-    /// `written`.
+    /// An engine whose arena keeps the sides of its records as `written`
+    /// does.
     ///
     /// # Errors
     ///
@@ -2586,6 +2608,10 @@ impl<G: EngineGrammar> Engine<G> {
             grammar,
             parser,
             options,
+            #[cfg(feature = "arena")]
+            arena: BuiltArena { chunks: crate::arena::ArenaChunks::new(written.shape()), #[cfg(feature = "napi-bindings")] buffers: crate::napi_engine::Buffers::default() },
+            #[cfg(not(feature = "arena"))]
+            arena: BuiltArena {},
             written,
             #[cfg(feature = "arena")]
             room: crate::arena::HydrationRoom::default(),
@@ -2608,9 +2634,33 @@ impl<G: EngineGrammar> Engine<G> {
         self.grammar
     }
 
-    /// The built arena and the sides its records hold.
+    /// How the sides of the arena's records are kept.
     pub fn written(&self) -> &TriviaStore<G::Trivia> {
         &self.written
+    }
+
+    /// The arena the engine's reads and builders write, to change.
+    pub fn arena_mut(&mut self) -> &mut BuiltArena {
+        &mut self.arena
+    }
+
+    /// The chunks of the engine's arena.
+    #[cfg(feature = "arena")]
+    pub fn built(&self) -> &crate::arena::ArenaChunks {
+        &self.arena.chunks
+    }
+
+    /// The chunks of the engine's arena, to add to or release.
+    #[cfg(feature = "arena")]
+    pub fn built_mut(&mut self) -> &mut crate::arena::ArenaChunks {
+        &mut self.arena.chunks
+    }
+
+    /// The chunks of the engine's arena to write a record into, and how the
+    /// sides of its records are kept.
+    #[cfg(feature = "arena")]
+    pub fn writing(&mut self) -> (&mut crate::arena::ArenaChunks, &TriviaStore<G::Trivia>) {
+        (&mut self.arena.chunks, &self.written)
     }
 
     pub fn render_module_hash(&self) -> &'static str {
@@ -2667,10 +2717,10 @@ impl<G: EngineGrammar> Engine<G> {
     /// the blank-line kind it set it apart with comes last. Each side is
     /// written through the read's `writer`, before the read finishes
     /// (`TriviaStore::write_read_sides`).
-    fn place_extras(&self, writer: &mut crate::arena::ParsedWriter<'_>, placed: Vec<crate::arena::Placed>, apart: Vec<(crate::arena::NodeSite, crate::layout_kinds::LayoutKinds)>) -> Result<(), crate::arena::ArenaError> {
+    fn place_extras(grammar: G, options: &ResolvedOptions, written: &TriviaStore<G::Trivia>, writer: &mut crate::arena::ParsedWriter<'_>, placed: Vec<crate::arena::Placed>, apart: Vec<(crate::arena::NodeSite, crate::layout_kinds::LayoutKinds)>) -> Result<(), crate::arena::ArenaError> {
         use crate::layout_kinds::LayoutKinds;
         use crate::trivia_store::CompactEntry;
-        let gaps = self.grammar.whitespace().0;
+        let gaps = grammar.whitespace().0;
         let member = |gap| gaps.gap_kind(gap).map(|kind| CompactEntry::Layout { kind });
         let mut met: Vec<((crate::arena::NodeSite, TriviaSide), Result<crate::arena::Placed, LayoutKinds>)> = Vec::with_capacity(placed.len() + apart.len());
         met.extend(apart.into_iter().map(|(site, kind)| ((site, TriviaSide::Trailing), Err(kind))));
@@ -2684,14 +2734,14 @@ impl<G: EngineGrammar> Engine<G> {
                 (crate::arena::NodeSite::Record(at), TriviaSide::Trailing) => Some(crate::arena::cell::HeaderLayout::of(crate::arena::ArenaRead::word(&*writer, at)?)?.trailing).filter(|kind| [LayoutKinds::BLANKLINE, LayoutKinds::DOUBLE_BLANKLINE].contains(kind)),
                 _ => None,
             };
-            let extras = run.iter().filter_map(|&(_, met)| met.ok()).map(|extra| (CompactEntry::Record { kind: extra.kind, at: extra.extra }, (extra.before, crate::trivia_table::beyond_own_break(extra.after, self.options.ends_line(extra.kind)))));
+            let extras = run.iter().filter_map(|&(_, met)| met.ok()).map(|extra| (CompactEntry::Record { kind: extra.kind, at: extra.extra }, (extra.before, crate::trivia_table::beyond_own_break(extra.after, options.ends_line(extra.kind)))));
             crate::trivia_table::with_line_breaks(side, extras, member, &mut kept);
             if let Some(kind) = header_apart.or_else(|| run.iter().find_map(|(_, met)| met.err())) {
                 kept.extend(member(kind));
             }
             sides.push((site, side, kept));
         }
-        self.written.write_read_sides(writer, sides)
+        written.write_read_sides(writer, sides)
     }
 
     #[cfg(feature = "arena")]
@@ -2732,9 +2782,9 @@ impl<G: EngineGrammar> Engine<G> {
         let errors = error_regions(&mut TreeNodes::new(&tree, source.as_bytes(), &work));
         let missing = missing_in(&errors);
         let grammar = self.grammar;
-        let mut built = self.written.built_mut();
+        let built = &mut self.arena.chunks;
         let entry = built.intern(source).map_err(|refusal| refusal.to_string())?;
-        let mut writer = crate::arena::ParsedWriter::new(&mut built);
+        let mut writer = crate::arena::ParsedWriter::new(built);
         let read = match writer.open_read(entry) {
             Ok(read) => read,
             Err(refusal) => return Err(Self::given_back(refusal.to_string(), writer.abandon(entry))),
@@ -2760,7 +2810,7 @@ impl<G: EngineGrammar> Engine<G> {
             if let Some(kept) = kept {
                 kept.extend_from_slice(&placed);
             }
-            if let Err(refusal) = self.place_extras(&mut writer, placed, apart) {
+            if let Err(refusal) = Self::place_extras(grammar, &self.options, &self.written, &mut writer, placed, apart) {
                 return Err(Self::given_back(refusal.to_string(), writer.abandon(entry)));
             }
             writer.finish(entry, root).map_err(|refusal| refusal.to_string())?;
@@ -2863,17 +2913,16 @@ pub trait Trees<G: EngineGrammar, B: Backing<G> = ParsedTree<G>> {
         self.tree(at.tree()?)
     }
 
-    /// Renders the built record `record`, which the store `held` answered,
-    /// into `w` as a trivia entry, under `options` over `table`, from the
-    /// arena these trees are read from. Trees that reach no arena refuse.
+    /// Renders the built record `record` into `w` as a trivia entry, under
+    /// `options` over `table`, from the arena these trees are read from. Trees that reach no arena refuse.
     ///
     /// # Errors
     ///
     /// What the record's render refuses, and `RenderError::Record` when no
     /// arena is reachable from here.
     #[cfg(feature = "arena")]
-    fn render_record_entry(&self, record: crate::trivia::RecordRef, held: &dyn std::any::Any, options: &crate::options::ResolvedOptions, table: &dyn SourceTable, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
-        let _ = (record, held, options, table, w);
+    fn render_record_entry(&self, record: crate::trivia::RecordRef, options: &crate::options::ResolvedOptions, table: &dyn SourceTable, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
+        let _ = (record, options, table, w);
         Err(crate::render::RenderError::Record(crate::render::NO_ARENA))
     }
 
@@ -2994,7 +3043,7 @@ impl<'a, G: EngineGrammar> SourceRecords<'a, G> {
 
 #[cfg(feature = "arena")]
 impl<'a, G: crate::arena::RecordGrammar> Trees<G, Records<'a, G>> for SourceRecords<'a, G> {
-    fn render_record_entry(&self, record: crate::trivia::RecordRef, held: &dyn std::any::Any, options: &crate::options::ResolvedOptions, table: &dyn SourceTable, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
+    fn render_record_entry(&self, record: crate::trivia::RecordRef, options: &crate::options::ResolvedOptions, table: &dyn SourceTable, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
         use crate::arena::ArenaRead;
         if G::shape(record.kind).is_none() {
             let bytes = || -> Result<_, crate::arena::ArenaError> {
@@ -3006,10 +3055,7 @@ impl<'a, G: crate::arena::RecordGrammar> Trees<G, Records<'a, G>> for SourceReco
             return crate::trivia::TriviaText::write(record.kind, text, Some(&facts), w);
         }
         (self.admit)(record.kind).map_err(crate::render::RenderError::Record)?;
-        let store = held
-            .downcast_ref::<crate::trivia_store::TriviaStore<G::Trivia>>()
-            .ok_or(crate::render::RenderError::Record(crate::arena::ArenaError::Unwritable("a trivia entry's store is another grammar's")))?;
-        crate::arena::render_entry_at(self.engine.grammar(), self.built, record, store, &crate::prepare::RenderContext::new(options, table), w)
+        crate::arena::render_entry_at(self.engine.grammar(), self.built, record, self.engine.written(), &crate::prepare::RenderContext::new(options, table), w)
     }
 
     fn render_through_template(&self, at: crate::slot::NodeIdOrCoordinate<'_>, options: &crate::options::ResolvedOptions, table: &dyn SourceTable, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
@@ -3128,8 +3174,8 @@ impl<'t, G: EngineGrammar, B: Backing<G>> ReadSources<'t, G, B> {
 impl<G: EngineGrammar, B: Backing<G>> SourceTable for ReadSources<'_, G, B> {
 
     #[cfg(feature = "arena")]
-    fn render_record_entry(&self, record: crate::trivia::RecordRef, held: &dyn std::any::Any, options: &crate::options::ResolvedOptions, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
-        self.trees.render_record_entry(record, held, options, self, w)
+    fn render_record_entry(&self, record: crate::trivia::RecordRef, options: &crate::options::ResolvedOptions, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
+        self.trees.render_record_entry(record, options, self, w)
     }
 
     fn render_through_template(&self, at: crate::slot::NodeIdOrCoordinate<'_>, options: &crate::options::ResolvedOptions, table: &dyn SourceTable, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {

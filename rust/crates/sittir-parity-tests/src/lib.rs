@@ -440,12 +440,12 @@ pub fn records_under(arena: &dyn sittir_core::arena::ArenaRead, root: sittir_cor
 ///
 /// On a release the arena refuses.
 #[cfg(feature = "arena")]
-pub fn release_parsed<G: sittir_core::engine::EngineGrammar>(engine: &sittir_core::engine::Engine<G>, parsed: &sittir_core::engine::ParsedRecords) {
+pub fn release_parsed<G: sittir_core::engine::EngineGrammar>(engine: &mut sittir_core::engine::Engine<G>, parsed: &sittir_core::engine::ParsedRecords) {
     use sittir_core::arena::count::Held;
-    let written = engine.written();
+    let built = engine.built_mut();
     if let Some(root) = parsed.root {
-        written.release(Held::Record(root), true).expect("the root's release");
-        written.release(Held::Side(parsed.read), false).expect("the release of the read's own side record");
+        built.release(Held::Record(root), true).expect("the root's release");
+        built.release(Held::Side(parsed.read), false).expect("the release of the read's own side record");
     }
 }
 
@@ -798,8 +798,8 @@ pub fn edge_chains<G: sittir_core::arena::RecordGrammar + Copy, N: sittir_core::
         let tree = parsed(grammar, options(), source);
         let mut engine = Engine::new(grammar, options()).expect("an engine");
         let Some((read, root)) = crate::rooted(&engine.parse_records::<N>(source).expect("a read")) else { continue };
-        let built = engine.written().built();
-        let Ok(records) = crate::records_of(&engine, &built, read, root) else { continue };
+        let built = engine.built();
+        let Ok(records) = crate::records_of(&engine, built, read, root) else { continue };
         let seating = records.seating();
         for (same, kid) in same_nodes::<G, _>(&tree, &records) {
             let Some(id) = records.node_names().and_then(|names| names.name(kid.index)) else { continue };
@@ -1135,12 +1135,12 @@ impl<G: sittir_core::arena::RecordGrammar> OverRead<G> {
         let (read, root) = (parsed.identity(), parsed.root.expect("a root"));
         let mut units = Vec::new();
         let records = {
-            let built = engine.written().built();
-            let over = crate::records_of(&engine, &built, read, root).expect("a tree over the records");
+            let built = engine.built();
+            let over = crate::records_of(&engine, built, read, root).expect("a tree over the records");
             let sittir_core::nodes::Navigation::Runs(mut ours) = over.nodes() else { unreachable!("records are navigated by their cells") };
             let mut theirs = tree.nodes();
             let mut records = std::collections::HashMap::new();
-            let entries = side_records(&*built, read, root, N::shape);
+            let entries = side_records(built, read, root, N::shape);
             let mut pending = vec![(NodeIndex::ROOT, NodeIndex::ROOT)];
             while let Some((run, row)) = pending.pop() {
                 if let Some(at) = over.name_at(run).and_then(NodeId::as_record).map(sittir_core::arena::Address) {
@@ -1211,8 +1211,8 @@ impl<G: sittir_core::arena::RecordGrammar> OverRead<G> {
     ///
     /// What the render refuses.
     pub fn render_at(&self, at: sittir_core::arena::Address, changed: sittir_core::slot::ChangedEdges, options: &sittir_core::options::ResolvedOptions, templates: bool) -> Result<String, sittir_core::render::RenderError> {
-        let built = self.engine.written().built();
-        self.engine.render_at(&built, at, changed, options, templates, |_| Ok(())).map(rendered_text)
+        let built = self.engine.built();
+        self.engine.render_at(built, at, changed, options, templates, |_| Ok(())).map(rendered_text)
     }
 
     /// `node`, read from the tree, written into the engine's arena, its
@@ -1222,13 +1222,12 @@ impl<G: sittir_core::arena::RecordGrammar> OverRead<G> {
     /// # Panics
     ///
     /// When the write or the render refuses.
-    pub fn render<N: sittir_core::arena::WriteCell<G::Trivia>>(&self, node: &N, options: &sittir_core::options::ResolvedOptions) -> String {
+    pub fn render<N: sittir_core::arena::WriteCell<G::Trivia>>(&mut self, node: &N, options: &sittir_core::options::ResolvedOptions) -> String {
         use sittir_core::arena::{Cell, Linked, RecordSink};
         let at = {
             let mut link = |coord: &sittir_core::slot::NodeCoordinate| self.records.get(&coord.index).map(|&at| Linked::Record(at)).ok_or(sittir_core::arena::ArenaError::Unwritable("a child with no record"));
-            let store = self.engine.written().clone();
-            let mut built = self.engine.written().built_mut();
-            let word = node.write_cell(&mut RecordSink::built(&mut built, &store, &mut link)).expect("a built record");
+            let (built, store) = self.engine.writing();
+            let word = node.write_cell(&mut RecordSink::built(built, store, &mut link)).expect("a built record");
             match Cell::decode(word, &*built) {
                 Ok(Cell::Child { at, .. }) => at,
                 other => panic!("a built root: {other:?}"),

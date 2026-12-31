@@ -172,18 +172,18 @@ fn compared<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, o
     for source in sources {
         let mut engine = Engine::new(grammar, options()).expect("an engine");
         let Some((read, root)) = engine.parse_records::<N>(source).ok().as_ref().and_then(sittir_parity_tests::rooted) else { continue };
-        let built = engine.written().built();
-        let positions = Positions::<N> { source, arena: &*built, read, node: std::marker::PhantomData };
-        for at in sittir_parity_tests::records_under(&*built, root, N::shape) {
+        let built = engine.built();
+        let positions = Positions::<N> { source, arena: built, read, node: std::marker::PhantomData };
+        for at in sittir_parity_tests::records_under(built, root, N::shape) {
             records += 1;
-            let own = record_bytes(&*built, at).expect("its bytes").span;
-            let shift = i64::from(stood(&*built, read, at).start) - i64::from(own.start);
+            let own = record_bytes(built, at).expect("its bytes").span;
+            let shift = i64::from(stood(built, read, at).start) - i64::from(own.start);
             let moved = |byte: u32| u32::try_from(i64::from(byte) + shift).expect("a byte of the source");
             let expected = positions.parts(at);
             parts += expected.len();
             let written = Span { start: positions.written(at, true), end: positions.written(at, false) };
             let kind = G::kind_name(built.header_kind(at).expect("its kind"));
-            match standing(&*built, (N::shape, |_| true), at, true) {
+            match standing(built, (N::shape, |_| true), at, true) {
                 Ok(found) => {
                     let mut of = Found::new();
                     for &Stands { site, part, span } in &found.parts {
@@ -207,14 +207,14 @@ fn compared<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, o
 fn alike<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, options: fn() -> ResolvedOptions, source: &str) -> Option<String> {
     let mut engine = Engine::new(grammar, options()).expect("an engine");
     let (read, root) = engine.parse_records::<N>(source).ok().as_ref().and_then(sittir_parity_tests::rooted)?;
-    let built = engine.written().built();
-    let positions = Positions::<N> { source, arena: &*built, read, node: std::marker::PhantomData };
+    let built = engine.built();
+    let positions = Positions::<N> { source, arena: built, read, node: std::marker::PhantomData };
     let mut comments = Vec::new();
-    for at in sittir_parity_tests::records_under(&*built, root, N::shape) {
+    for at in sittir_parity_tests::records_under(built, root, N::shape) {
         for row in positions.rows(at).cells().filter(|row| row.0 != 0) {
-            for entry in ListCell::of_word(row, &*built).expect("a row").cells(&*built).expect("its entries") {
-                let Cell::Child { at, .. } = Cell::decode(entry, &*built).expect("an entry") else { continue };
-                let span = stood(&*built, read, at);
+            for entry in ListCell::of_word(row, built).expect("a row").cells(built).expect("its entries") {
+                let Cell::Child { at, .. } = Cell::decode(entry, built).expect("an entry") else { continue };
+                let span = stood(built, read, at);
                 let text = &source[span.range()];
                 let spelled = if text.starts_with("/*") && text.ends_with("*/") { "/*x*/" } else if text.starts_with("//") { "//x" } else if text.starts_with('#') { "#x" } else if text.starts_with(';') { ";x" } else { continue };
                 comments.push((span, format!("{spelled}{}", if text.ends_with('\n') { "\n" } else { "" })));

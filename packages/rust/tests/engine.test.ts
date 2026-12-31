@@ -31,13 +31,9 @@ describe('engine', () => {
 				name: 'native',
 				hashMatch: true,
 				native: {
-					SittirEngine: class {
-						readonly handle = {};
-						parse(_source: string): string {
-							return JSON.stringify({ treeId: 1, errors: [] });
-						}
-						dispose(): void {}
-					},
+					createEngine: (): object => ({}),
+					parse: (_engine: object, _source: string): string => JSON.stringify({ treeId: 1, errors: [] }),
+					dispose: (_engine: object): void => {},
 					render: (_engine: object, _node: Record<string, unknown>): string => 'ok',
 					read: (_treeId: number, _index: number, _depth: number): object => ({ $type: TSKindId.Identifier, $text: 'x' })
 				}
@@ -62,13 +58,9 @@ describe('engine', () => {
 				name: 'native',
 				hashMatch: true,
 				native: {
-					SittirEngine: class {
-						readonly handle = {};
-						parse(_source: string): string {
-							return JSON.stringify({ treeId: 3, errors: [] });
-						}
-						dispose(): void {}
-					},
+					createEngine: (): object => ({}),
+					parse: (_engine: object, _source: string): string => JSON.stringify({ treeId: 3, errors: [] }),
+					dispose: (_engine: object): void => {},
 					render: (_engine: object, _node: Record<string, unknown>): string => 'ok',
 					read: (treeId: number, index: number, depth: number): object => {
 						reads.push([treeId, index, depth]);
@@ -109,10 +101,8 @@ describe('engine', () => {
 				name: 'native',
 				hashMatch: true,
 				native: {
-					SittirEngine: class {
-						readonly handle = {};
-						dispose(): void {}
-					},
+					createEngine: (): object => ({}),
+					dispose: (_engine: object): void => {},
 					render: (_engine: object, node: Record<string, unknown>): string => render(node),
 					renderToFile: (_engine: object, untypedNode: Record<string, unknown>, path: string, create: boolean): boolean => renderToFile(untypedNode, path, create)
 				}
