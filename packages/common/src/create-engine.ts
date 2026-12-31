@@ -31,6 +31,7 @@ import { engineClosed, engineOpened } from './engine-census.ts';
 import { ParseErrors } from './parse-errors.ts';
 import { bindTree, builderCountOf, rootKindOf, engineOf, foreignEngine, hydrateStored, inBuildFrame, inEngine, nodeStorageOf, stampEngineStorage, type EngineHandle, type OpenDraft, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';
 import { DraftSession, type TextCheck } from './draft.ts';
+import type { DraftFunctions } from './draft-kinds.ts';
 import { commentPlacedLeaves, draftCopy, draftUpdate } from './with-draft.ts';
 import { keepLayout, layoutShell } from './exemplars.ts';
 import { guardsOf, inLanguage as inLanguageOf, kindTestOf } from './language.ts';
@@ -412,6 +413,7 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 		view,
 		withNode: countingSetters(setterModule.withNode, setterModule.setterTakes, kindName),
 		querySlots: hooks.querySlots,
+		refusedComments: (draftBuilders as DraftFunctions).refusedComments,
 		nativeSlots: hooks.nativeSlots,
 		structure: hooks.structure,
 		membership: hooks.membership,

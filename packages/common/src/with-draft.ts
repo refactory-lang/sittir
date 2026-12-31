@@ -9,7 +9,7 @@ import { draftArray, DraftList, isDraftArray, isKeptRun, ListChange, UNREAD, typ
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { flanksBeside, flanksOf, setFlanks } from './flanks.ts';
 import { admitEngines, editorOf, hydrateStored, inEngine, Part, type EngineHandle, type OpenDraft, type PartEdit, type TreeEngineHandle } from './engine-scope.ts';
-import { changeCount, currentStartOf, HANDLE, isBeingEdited, isChangedSince, isExpiredView, isLeafLiteral, LEAF_TEXT, noteChange, PLACED_WHILE_UPDATED, refuseExpired, resolveRoot, whileEditing, type RouteStep } from './handle.ts';
+import { changeCount, currentStartOf, isBeingEdited, isChangedSince, isExpiredView, isLeafLiteral, LEAF_TEXT, noteChange, PLACED_WHILE_UPDATED, refuseExpired, resolveRoot, whileEditing, type RouteStep } from './handle.ts';
 import { isPlaced, notePlace, placeOf, type LeafLiteral, type LeafPlace } from './leaf-literal.ts';
 import { holdsDecoration, type HoldsSlot, type ListViewWrapper } from './list-fills.ts';
 import { addRun, type ItemRun } from './list-runs.ts';
@@ -22,7 +22,7 @@ import { spelledMember } from './spelled.ts';
 import { storedNodeOf, StoredNode } from './stored-node.ts';
 import { refusePartOfOpaque, storedSlotRead } from './stored-slot.ts';
 import { mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
-import { refuseInnerSide, triviaEntryOf } from './trivia-entry.ts';
+import { refuseUnreadableComments, refuseInnerSide, triviaEntryOf } from './trivia-entry.ts';
 import { setSides, sideRead, unitSideRead, writePlacedSides, writeUnitSides } from './sides.ts';
 import { isNode, isNodeValue, rebuilt, refuseLoneDelimiter, setSlots, withOptions, type SlotChange } from './utils.ts';
 import { checkFilled } from './verify-structure.ts';
@@ -337,13 +337,7 @@ export class DraftEdit implements PartEdit {
 		const refused = this.#kinds.refusedComments(kind, side);
 		if (refused.length === 0) return;
 		const { current } = this.#handle;
-		for (const given of entries) {
-			const entry = typeof given === 'string' ? inEngine(this.#handle, () => triviaEntryOf(given, current)) : given;
-			const comment = typeof entry === 'number' ? entry : isNode(entry) ? entry.$type : undefined;
-			if (typeof comment !== 'number' || !refused.includes(comment)) continue;
-			const place = side === 'leading' ? 'before' : 'after';
-			throw new TypeError(`trivia: ${this.#kindName(kind)} holds no comment of the kind ${this.#kindName(comment)} ${place} it: there the text would not be read as a comment. Set it beside a node further out instead`);
-		}
+		refuseUnreadableComments(current.trivia, refused, kind, side, entries.map((given) => (typeof given === 'string' ? inEngine(this.#handle, () => triviaEntryOf(given, current)) : given)));
 	}
 
 	published(): unknown {
@@ -1497,7 +1491,7 @@ export function commentPlacedLeaves(pending: readonly (readonly [leaf: object, s
 		const leaf = held as LeafLiteral;
 		const place = placeOf(leaf);
 		if (place === undefined) leaf.$update((draft: unknown) => (draft as { readonly $trivia: { with(sides: TriviaSides<unknown>): void } }).$trivia.with(sides));
-		else writePlacedSides(leaf[HANDLE]!, place, sides);
+		else writePlacedSides(leaf, place, sides);
 	}
 }
 

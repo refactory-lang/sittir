@@ -5,12 +5,12 @@ import { engineOf, hydrateOn, hydrateStored, inEngine, NO_ENGINE, type EngineHan
 import { HANDLE, isObjectNode, type ObjectLink } from './handle.ts';
 import { PLAIN_KINDS, refuseErrorEntry, setTriviaOf, setUnitSides, sideEntries, sitedLeaf, toNodeData, triviaOf, unitSideEntries, writtenSides, type SideEntries } from './node-data.ts';
 import { objectsOf } from './object-storage.ts';
-import type { LeafPlace } from './leaf-literal.ts';
+import type { LeafLiteral, LeafPlace } from './leaf-literal.ts';
 import { isCoordinate, type TreeHandle, type TriviaSideName } from './read.ts';
 import { snapshotOf } from './snapshot.ts';
 import { isTypedNode, linked, linkOf, viewsOf } from './stored-slot.ts';
 import { treeOf } from './tree-token.ts';
-import { refuseInnerSide, triviaEntryOf } from './trivia-entry.ts';
+import { refuseInnerSide, refuseUnreadableComments, triviaEntryOf } from './trivia-entry.ts';
 import { mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
 import { isEmptyNode } from './utils.ts';
 
@@ -48,8 +48,10 @@ export function leafWireSides(leaf: object, arena: Arena): TriviaSides<WireNode>
 	return own === undefined ? undefined : wireSides(arena, own);
 }
 
-export function writePlacedSides(handle: EngineHandle, place: LeafPlace, sides: TriviaSides<unknown>): void {
+export function writePlacedSides(leaf: LeafLiteral, place: LeafPlace, sides: TriviaSides<unknown>): void {
+	const handle = leaf[HANDLE]!;
 	const entries = mapTriviaEntries(sides, (items) => inEngine(handle, () => items.map((item) => triviaEntryOf(item, handle.current))));
+	for (const side of ['leading', 'trailing'] as const) refuseBeside(leaf, handle, side, entries[side] ?? []);
 	if (handle.arena !== undefined) handle.arena.writePlacedSides(place, wireSides(handle.arena, entries as NodeTrivia));
 	else objectsOf(handle).writePlacedSides(place, entries);
 }
@@ -77,8 +79,14 @@ export function setSides(node: object, handle: EngineHandle, sides: TriviaSides<
 		const items = sides[side];
 		if (items === undefined) continue;
 		if (side === 'inner') refuseInner(node, facts);
-		writeTrivia(node, { [side]: inEngine(handle, () => items.map((item) => triviaEntryOf(item, handle.current))) });
+		const entries = inEngine(handle, () => items.map((item) => triviaEntryOf(item, handle.current)));
+		if (side !== 'inner') refuseBeside(node as AnyUntypedNode, handle, side, entries);
+		writeTrivia(node, { [side]: entries });
 	}
+}
+
+function refuseBeside(node: { readonly $type: number }, handle: EngineHandle, side: 'leading' | 'trailing', entries: readonly unknown[]): void {
+	refuseUnreadableComments(handle.current.trivia, handle.refusedComments?.(node.$type, side) ?? [], node.$type, side, entries);
 }
 
 function refuseInner(node: object, facts: TriviaFacts): void {

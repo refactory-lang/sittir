@@ -1,5 +1,6 @@
 import type { Arena } from './built-arena.ts';
 import type { DraftSession } from './draft.ts';
+import type { DraftFunctions } from './draft-kinds.ts';
 import type {
 	AnyUntypedNode,
 	EngineIdentity,
@@ -36,6 +37,7 @@ export interface EngineHandle {
 	editors?: DraftEditors;
 	/** The record builder module the engine's builders dispatch to; without one they build objects. */
 	records?: object;
+	readonly refusedComments?: DraftFunctions['refusedComments'];
 	readonly settle: <T>(node: T) => T;
 	readonly admit?: (kindId: unknown, args: readonly unknown[], declared?: readonly string[], keysOnly?: boolean) => void;
 	readonly admitText?: (kind: number, pattern: RegExp, text: string) => void;

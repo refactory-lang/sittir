@@ -235,6 +235,31 @@ describe.each(['arena', 'object'] as const)('comments stay with the value they b
 		expect(String(typescript.render(built as unknown as Built))).toBe(written);
 	});
 
+	const assigned = (right: unknown): object => ({ $path: 'file', statements: [{ $path: 'expression.assignment', left: 'x', right }] });
+	const beside = (side: string): object => ({ [side]: [{ $path: 'comment.block', $value: ' n ' }] });
+	const interpolated = (element: unknown): object => assigned({ $path: 'literal.string.interpolated', elements: [element] });
+
+	it.each([
+		['an escape', (side: string) => assigned({ $path: 'literal.string', elements: [{ $path: 'literal.string.escape', $value: 'n', $trivia: beside(side) }] })],
+		['a text piece of a template', (side: string) => interpolated({ $path: 'literal.string.text', $value: 'one', $trivia: beside(side) })],
+		['an interpolation', (side: string) => interpolated({ $path: 'expression.interpolation', expression: 'name', $trivia: beside(side) })],
+		["a regex's pattern", (side: string) => assigned({ $path: 'literal.regex', pattern: { $path: 'literal.regex.pattern', $value: 'ab', $trivia: beside(side) } })]
+	])('refuses a comment that would become the text of a string, beside %s', (_name, shape) => {
+		for (const side of ['leading', 'trailing']) expect(() => typescript.build.file(shape(side))).toThrow('holds no comment');
+	});
+
+	it.each(['python', 'csharp'])('refuses a comment after a format specifier in %s, and writes one before it', async (grammar) => {
+		using engine = (await createEngine(await languageByName(grammar), { api: 'portable' as 'strict', nodeStorage })) as unknown as Engine;
+		const formatted = (side: string): object => {
+			const comment = { $path: grammar === 'python' ? 'comment.line' : 'comment.block', $value: ' n ' };
+			const value = { $path: 'literal.string.interpolated', elements: [{ $path: 'expression.interpolation', expression: 'y', formatSpec: { $path: 'expression.interpolation.format', elements: ['N2'], $trivia: { [side]: [comment] } } }] };
+			const statement = grammar === 'python' ? { $path: 'declaration.variable', name: 'x', value } : { $path: 'declaration.variable', type: 'var', declarators: [{ $path: 'declaration.variable', name: 'x', value }] };
+			return { $path: 'file', statements: [statement] };
+		};
+		expect(() => engine.build.file(formatted('trailing'))).toThrow('holds no comment');
+		expect(engine.parse(String(engine.render(engine.build.file(formatted('leading'))))).statements).toHaveLength(1);
+	});
+
 	it('refuses a comment whose holder was released before the build ended', () => {
 		const call = {
 			$path: 'expression.call',

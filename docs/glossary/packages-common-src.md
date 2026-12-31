@@ -1069,7 +1069,11 @@ Gives the units of a node a builder made the sides `units` lists, all of them at
 
 ### `packages/common/src/sides.ts::writePlacedSides`
 
-Writes the comment sides of a leaf at the place a build first put it: in object storage on the leaf's own data (`ObjectStorage::writePlacedSides`), in an arena as the unit's rows on the holder's record (`Arena::writePlacedSides`). Only a build calls it, on nodes nothing else has read yet.
+Writes the comment sides of a leaf at the place a build first put it, after `refuseUnreadableComments`: in object storage on the leaf's own data (`ObjectStorage::writePlacedSides`), in an arena as the unit's rows on the holder's record (`Arena::writePlacedSides`). Only a build calls it, on nodes nothing else has read yet.
+
+### `packages/common/src/trivia-entry.ts::refuseUnreadableComments`
+
+Refuses a comment beside a kind where its text would not be read as a comment, as beside a piece of a string (`refused`, the grammar's `refusedComments` answer for the kind and side). A draft, a node a build writes sides on and a leaf a build places all ask it, so each gives the same error.
 
 ### `packages/common/src/trivia-entry.ts::refuseInnerSide`
 
