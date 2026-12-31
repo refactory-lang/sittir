@@ -16,7 +16,7 @@ describe.each(['object', 'arena'] as const)('a side a read node is written again
 		const write = (n: number) => {
 			using comment = rs.build.lineComment(` w${n}`);
 			root.statements()[0].body().statements()[0].$update((draft: any) => {
-				draft.$trivia.with({ leading: [comment] });
+				draft.$trivia.leading = [comment];
 			});
 		};
 		const memory = (): Memory => ({ built: rs.diagnostics.arenaMemory?.()?.live, tree: addon.treeMemory().counted });
@@ -46,7 +46,7 @@ describe.each(['object', 'arena'] as const)('a side written again with as many e
 		const { root, node, rendered } = origins[origin](rs);
 		const write = () =>
 			node().$update((draft: any) => {
-				draft.$trivia.with({ leading: [rs.build.lineComment(' w')] });
+				draft.$trivia.leading = [rs.build.lineComment(' w')];
 			});
 		const memory = () => {
 			const { live, chunks } = rs.diagnostics.arenaMemory?.() ?? {};

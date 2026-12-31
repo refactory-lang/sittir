@@ -26,7 +26,7 @@ describe.each(['object', 'arena'] as const)('an html comment, in %s storage', (n
 			(engine, root) => {
 				const [, second, third] = nodesOf(root);
 				third!.$update((draft) => {
-					draft.$trivia.with({ leading: [...second!.$trivia.leading()] });
+					draft.$trivia.leading = [...second!.$trivia.leading()];
 				});
 				return engine.render(root);
 			},

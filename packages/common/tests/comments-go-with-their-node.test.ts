@@ -89,7 +89,7 @@ describe.each(['object', 'arena'] as const)('a node put in the place of another,
 			const engine = engines.typescript;
 			const held = call(engine.build, 'f');
 			held.$update((draft: any) => {
-				draft.$trivia.with({ leading: [expression(engine.parse(awaited)).expression().$trivia.leading().find((entry: unknown) => typeof entry === 'object')] });
+				draft.$trivia.leading = [expression(engine.parse(awaited)).expression().$trivia.leading().find((entry: unknown) => typeof entry === 'object')];
 			});
 			expect(printed(engine, engine.build.awaitExpression(held), (node) => node, 'expression', give)).toBe(text);
 		});

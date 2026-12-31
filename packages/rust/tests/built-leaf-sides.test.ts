@@ -20,7 +20,7 @@ function rejectedWrite(rs: Engine): string[] {
 	const fn = named(rs, 'x');
 	const lead = (by: Engine, text: string) =>
 		fn.name().$update((draft) => {
-			draft.$trivia.with({ leading: [comment(by, text)] });
+			draft.$trivia.leading = [comment(by, text)];
 		});
 	lead(rs, 'ok');
 	expect(() => lead(foreign, 'foreign')).toThrow();
@@ -37,7 +37,7 @@ function parsedLeafRender(rs: Engine): string {
 		return statement.content() as unknown as ReturnType<ReturnType<typeof named>['name']>;
 	};
 	leaf().$update((draft) => {
-		draft.$trivia.with({ leading: [comment(rs, 'row')] });
+		draft.$trivia.leading = [comment(rs, 'row')];
 	});
 	return rs.render(rs.build.expressionStatement(leaf() as never)).toString();
 }
@@ -47,7 +47,7 @@ function writtenAfterWith(rs: Engine): string {
 	if (fn === undefined || !rs.is.functionItem(fn)) throw new Error('expected a function');
 	const edited = fn.$with.name(rs.build.identifier('g'));
 	edited.name().$update((draft) => {
-		draft.$trivia.with({ leading: [comment(rs, 'after')] });
+		draft.$trivia.leading = [comment(rs, 'after')];
 	});
 	return rs.render(edited).toString();
 }

@@ -18,7 +18,7 @@ describe('a node is empty when nothing it stores inside its inner gap holds side
 		expect(ts.isEmptyNode(body)).toBe(true);
 		if (!ts.isEmptyNode(body)) return;
 		body.$update((draft) => {
-			draft.$trivia.with({ inner: [ts.build.comment(' c')] });
+			draft.$trivia.inner = [ts.build.comment(' c')];
 		});
 		expect(root.$render()).toBe('function f() {\n  // c\n}\n');
 	});

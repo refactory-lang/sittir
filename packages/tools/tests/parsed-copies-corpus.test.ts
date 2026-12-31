@@ -18,7 +18,7 @@ import { languageByName } from '../src/languages.ts';
 
 type Read = () => unknown;
 type Entries = (...entries: readonly unknown[]) => readonly unknown[];
-type SidedDraft = { readonly $trivia: { leading(): readonly unknown[]; with(sides: { readonly leading: readonly unknown[] }): unknown } };
+type SidedDraft = { readonly $trivia: { leading: readonly unknown[] } };
 type Node = {
 	readonly $type: number;
 	readonly $with?: object;
@@ -99,7 +99,7 @@ describe.each(allGrammars())('the %s corpus', (grammar) => {
 			const kindName = await loadStorageKindNameFromId(grammar);
 			const comment = COMMENTS[grammar];
 			const noteOf = (): unknown => (engine.parse(comment!) as unknown as Node).$trivia!.inner!()[0];
-			const written = (node: Node, note: unknown, form: number): string | undefined => refusal(() => node.$update((draft) => void draft.$trivia.with({ leading: FORMS[form % FORMS.length]!(note, draft.$trivia.leading()) })));
+			const written = (node: Node, note: unknown, form: number): string | undefined => refusal(() => node.$update((draft) => void (draft.$trivia.leading = FORMS[form % FORMS.length]!(note, draft.$trivia.leading))));
 			const shown = (node: Node): string => [String(node), ...node.$trivia!.leading!().map(String)].join('\n--\n');
 			const parsed = ({ text, notes }: Source, at: number): Node | undefined => {
 				let root: Node;

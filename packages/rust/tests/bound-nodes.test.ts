@@ -89,7 +89,7 @@ describe('the engine a node belongs to', () => {
 			body: engine.build.block()
 		});
 		fn.$update((draft) => {
-			draft.$trivia.with({ leading: ['// x'] });
+			draft.$trivia.leading = ['// x'];
 		});
 		expect(stampOf((fn.$trivia.leading() as unknown[])[0])).toBe(engine);
 	});

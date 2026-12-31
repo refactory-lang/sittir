@@ -43,23 +43,23 @@ describe.each(['object', 'arena'] as const)('an ERROR read in %s storage', (node
 
 	it('read in its tree holds sides; read as a side entry it holds none and takes none', async () => {
 		const re = await createEngine(regex, { nodeStorage });
-		const root = re.parse(')') as unknown as { $trivia: { leading(): unknown; trailing(): readonly { $text(): string }[] }; $update(edit: (draft: { $trivia: { with(sides: object): void } }) => void): void };
+		const root = re.parse(')') as unknown as { $trivia: { leading(): unknown; trailing(): readonly { $text(): string }[] }; $update(edit: (draft: { $trivia: { trailing: readonly unknown[] } }) => void): void };
 		const entry = sideEntryOf(re.parse('a)b')) as unknown as typeof root;
 		expect(entry.$trivia.leading()).toEqual([]);
-		expect(() => entry.$update((draft) => draft.$trivia.with({ trailing: [] }))).toThrow(/an ERROR read as a side entry holds no sides/);
+		expect(() => entry.$update((draft) => void (draft.$trivia.trailing = []))).toThrow(/an ERROR read as a side entry holds no sides/);
 		expect(root.$trivia.leading()).toEqual([]);
 		root.$update((draft) => {
-			draft.$trivia.with({ trailing: [entry] });
+			draft.$trivia.trailing = [entry];
 		});
 		expect(root.$trivia.trailing().map((item) => item.$text())).toEqual(['a)']);
 	});
 
 	it('written as a side entry, it renders with no gap the grammar does not admit', async () => {
 		const re = await createEngine(regex, { nodeStorage });
-		type Root = { $update(edit: (draft: { $trivia: { with(sides: object): void } }) => void): void; $render(): unknown };
+		type Root = { $update(edit: (draft: { $trivia: { trailing: readonly unknown[] } }) => void): void; $render(): unknown };
 		const written = (sides: object): string => {
 			const root = re.parse(')') as unknown as Root;
-			root.$update((draft) => draft.$trivia.with(sides));
+			root.$update((draft) => void Object.assign(draft.$trivia, sides));
 			return String(root.$render());
 		};
 		const entry = () => sideEntryOf(re.parse('a)b'));

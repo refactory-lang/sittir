@@ -15,7 +15,7 @@ describe('an arena builder call', () => {
 			const name = b.identifier('x');
 			const fn = b.functionItem({ name, parameters: b.parameters(), body: b.block() });
 			fn.name().$update((draft) => {
-				draft.$trivia.with({ leading: [b.blockComment(b.blockCommentRegular(' note '))] });
+				draft.$trivia.leading = [b.blockComment(b.blockCommentRegular(' note '))];
 			});
 			expect(rs.render(fn).toString()).toBe('fn /* note */ x() {}');
 			rs.release(fn);

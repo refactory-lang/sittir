@@ -34,7 +34,7 @@ describe("a read node's sides, read from its records", () => {
 		expect(arena.readSide(recordOf(statement())!, 'leading')).toEqual([]);
 		using comment = rs.build.lineComment(' w');
 		statement().$update((draft: any) => {
-			draft.$trivia.with({ leading: [comment] });
+			draft.$trivia.leading = [comment];
 		});
 		for (const side of ['leading', 'trailing'] as const) expect(arena.readSide(recordOf(statement())!, side)).toEqual([{ $type: rust.kinds.LineComment, $record: expect.any(Number) }]);
 		expect(String(root.$render())).toBe('fn f() {\n    // w\n    g(a, b); // tail\n}\n');

@@ -34,8 +34,8 @@ describe.each(Object.entries(storages))('a comment that ends its line, in %s sto
 
 	it('stays beside its item in a copied list with a line for each', () => {
 		const parsed = rs.parse('fn f() {\n    send(\n        alpha,\n        beta,\n    );\n}\n');
-		const beta = parsed.$query().$descendants.ofType(rs.kinds.Identifier).at(3) as unknown as { $update(edit: (draft: { $trivia: { with(sides: unknown): unknown } }) => void): void };
-		beta.$update((draft) => void draft.$trivia.with({ trailing: ['// c'] }));
+		const beta = parsed.$query().$descendants.ofType(rs.kinds.Identifier).at(3) as unknown as { $update(edit: (draft: { $trivia: { trailing: unknown[] } }) => void): void };
+		beta.$update((draft) => void draft.$trivia.trailing.push('// c'));
 		expect(String(parsed.$render())).toBe('fn f() {\n    send(\n        alpha,\n        beta, // c\n    );\n}\n');
 	});
 

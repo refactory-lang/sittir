@@ -45,7 +45,7 @@ export async function expectCommentsReadBack(grammar: string, { sources, known, 
 				if (met.get(place)! > PLACES_PER_SIDE) continue;
 				const root = engine.parse(source);
 				try {
-					nodesOf(root)[at].$update((draft: any) => void draft.$trivia.with({ [side]: [commentOf(grammar, engine)] }));
+					nodesOf(root)[at].$update((draft: any) => void (draft.$trivia[side] = [commentOf(grammar, engine)]));
 				} catch (error) {
 					expect((error as Error).message, place).toContain('holds no comment');
 					refused++;

@@ -12,7 +12,7 @@ const stringIn = (engine: any, source: string): { readonly root: any; readonly s
 	return { root, string, start: string.stringStart() };
 };
 
-const COMMENTED: Edit = (draft) => void draft.$trivia.with({ leading: ['# c'] });
+const COMMENTED: Edit = (draft) => void (draft.$trivia.leading = ['# c']);
 
 describe('a string whose prefix the scanner accepts outside the prefix enum', () => {
 	it.each(['object', 'arena'] as const)('reads raw, carried as opaque, where a holder of a token the grammar lexes would be a defect, in %s storage', async (nodeStorage) => {
@@ -95,7 +95,7 @@ describe.each([
 		using _ = engine;
 		expect(String(edited(start, COMMENTED))).toBe('# c\nbf"');
 		expect(String(edited(string, (draft) => COMMENTED(draft.stringStart)))).toBe('# c\nbf"a"');
-		expect(String(edited(edited(start, COMMENTED), (draft) => void draft.$trivia.with({ leading: [] })))).toBe('bf"');
+		expect(String(edited(edited(start, COMMENTED), (draft) => void (draft.$trivia.leading = [])))).toBe('bf"');
 		start.$update(COMMENTED as never);
 		expect(String(engine.render(root))).toBe('x = # c\nbf"a"\n');
 	});

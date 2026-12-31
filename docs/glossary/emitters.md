@@ -198,7 +198,7 @@ The function that builds a grammar's builder namespace over a builder module: it
 
 ### `packages/codegen/src/emitters/inputs/value-expression.ts::ValueExpression`
 
-The value a builder module computes, as data: a name, a member of a value, a call, a construction, an array, an arrow function, a subscript, a string, a non-negative integer, `null`, a boolean, an object (its `as const` assertion a flag) or, for text a factory emitter still writes, verbatim text. It holds the forms the grammar packages' builder namespaces and the coercer tables use, so the module's imports follow from what it names.
+The value a builder module computes, as data: a name, a member of a value, a call, a construction, an array, an arrow function, an assignment, a subscript, a string, a non-negative integer, `null`, a boolean, an object (its `as const` assertion a flag) or, for text a factory emitter still writes, verbatim text. It holds the forms the grammar packages' builder namespaces and the coercer tables use, so the module's imports follow from what it names.
 
 ### `packages/codegen/src/emitters/inputs/value-expression.ts::ObjectValueMember`
 
@@ -255,6 +255,10 @@ The values one member of an object value holds: its spread, or its value, after 
 ### `packages/codegen/src/emitters/value-expression.ts::sequenceValue`
 
 Several values in order, of which the last is the result, in parentheses: `(node.name(), node)`.
+
+### `packages/codegen/src/emitters/value-expression.ts::assignmentValue`
+
+A value assigned to a member, as an expression: `draft.text = 'x'`. It binds looser than a member or an assertion, which put it in parentheses.
 
 ### `packages/codegen/src/emitters/value-expression.ts::subscriptValue`
 

@@ -32,7 +32,7 @@ type Node = {
 	$type: number;
 	$text(): string;
 	$trivia: Record<'leading' | 'trailing', () => unknown[]>;
-	$update(callback: (draft: { readonly $trivia: { with(sides: object): unknown } }) => void): void;
+	$update(callback: (draft: { readonly $trivia: Record<'leading' | 'trailing', readonly unknown[]> }) => void): void;
 	$with: Record<string, (...items: unknown[]) => { $render(): unknown }>;
 	statements(): Node[];
 	$query(): { $descendants: Iterable<Node | number> & { ofType(kind: number): Iterable<Node | number> } };
@@ -66,7 +66,7 @@ const parsedContinuation = (engine: Engine, donor: string) => {
 const written = (engine: Engine, entry: (engine: Engine) => unknown, { target, side, at }: (typeof POSITIONS)[number]) => {
 	const root = engine.parse(target) as unknown as Node;
 	at(engine, root).$update((draft) => {
-		draft.$trivia.with({ [side]: [entry(engine)] });
+		draft.$trivia[side] = [entry(engine)];
 	});
 	return String(root.$with.statements!(...root.statements()).$render());
 };

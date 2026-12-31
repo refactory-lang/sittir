@@ -247,7 +247,7 @@ A standalone side edit returns an independent result. Its draft counterpart retu
 ```ts
 const cleared = node.$trivia.with({ leading: [] })
 list.$update(draft => {
-  draft.items[1].$trivia.with({ leading: entries })
+  draft.items[1].$trivia.leading = entries
 })
 ```
 
