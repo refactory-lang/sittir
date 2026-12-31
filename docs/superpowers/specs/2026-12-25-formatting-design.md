@@ -147,6 +147,14 @@ Between equals the rank decides: a space, then tight, then a line break, more br
 
 *Approved (the user, 2026-12-31): its place is the end of the line, past a following `;` or `,`. In a list it stays beside its item where the line may end behind the `,`, and one on the last item goes to the end. A doc comment never moves. Not built. Today it is written where it was set, so `return // c⏎x` returns nothing.*
 
+**Changed later the same day: a caller can't put one where the line may not end.** The user, asked whether the writer moves such a comment or refuses it: "leading/trailing shouldn't accept that as a kind in the slot". So in an edit the side refuses it ([builders](2026-12-25-builders-design.md#comments)), and question 3 below is for comments that nobody put there in that form:
+
+- one that a [translation](2026-12-30-lowerings-design.md#6-when-it-runs) carries over: rust's `return /* n */ x;` built in python;
+- one that `build.comment(text)` lowers to a line comment, as in python always;
+- one that came with its node: the node stood alone, or was moved.
+
+**What is built when.** Python's half needs no other fact, since its writer counts brackets, so it comes first. Typescript and go wait for the fact below. Until a language's part is built, a portable build puts such a comment above the statement (the user, 2026-12-31: "ok"), and a comment that came with its node prints as today.
+
 `// c` and `# c` run to the end of their line, so whatever follows one stands on the next. The writer decides at the gap the comment was set in, when it knows the text that comes next. Three questions, in this order:
 
 | at the gap | what happens |
@@ -155,17 +163,17 @@ Between equals the rank decides: a space, then tight, then a line break, more br
 | 2. Does the line end here anyway, or may it? | The comment stays, and its line ends. |
 | 3. Otherwise | The comment is **held**, and written where the line ends. |
 
-| edit | written |
-| --- | --- |
-| `// c` before the value of typescript's `return y;` | `return y; // c` |
-| `# c` before `y` in python's `x = y` | `x = y # c` |
-| `# c` after `a` in python's `if x: a; b` | `if x: a; b # c`: past the `;`, but the line may not end there either. No bracket is open, and on a line of its own `b` would leave the `if` |
-| `// c` before `b` in `f(a, b)`, every language | `f(a, // c⏎b)`: the line may end there, so nothing moves |
-| `// c` after `a` in `f(a, b)`, every language | `f(a, // c⏎b)`: past the `,`, and there the line may end |
-| `// c` after `b` in `f(a, b);`, with or without a trailing `,` | `f(a, b); // c`: past the `)` and the `;` |
-| the same where the list has a line for each item | `b, // c⏎)`: a line break is asked for before the `)`, so the comment stays with its item |
-| `// c` after `y` in `{ return y; }` on one line | `{ return y; } // c` |
-| `// c` after the `T` of typescript's `interface I { a: T; }` | `a: T; // c` |
+| a comment that is there | written | put there by hand in an edit |
+| --- | --- | --- |
+| `// c` before the value of typescript's `return y;` | `return y; // c` | refused |
+| `# c` before `y` in python's `x = y` | `x = y # c` | refused; `build.comment('c')` gives this |
+| `# c` after `a` in python's `if x: a; b` | `if x: a; b # c`: past the `;`, but the line may not end there either. No bracket is open, and on a line of its own `b` would leave the `if` | refused |
+| `// c` before `b` in `f(a, b)`, every language | `f(a, // c⏎b)`: the line may end there, so nothing moves | taken |
+| `// c` after `a` in `f(a, b)`, every language | `f(a, // c⏎b)`: past the `,`, and there the line may end | taken; refused in go, where no line may end behind `a` |
+| `// c` after `b` in `f(a, b);`, with or without a trailing `,` | `f(a, b); // c`: past the `)` and the `;` | the same |
+| the same where the list has a line for each item | `b, // c⏎)`: a line break is asked for before the `)`, so the comment stays with its item | taken |
+| `// c` after `y` in typescript's `{ return y; }` on one line | `{ return y; } // c` | taken |
+| `// c` after the `T` of typescript's `interface I { a: T; }` | `a: T; // c` | taken |
 
 **A line ends anyway** where the gap has a line break that the comment didn't bring itself, as between two statements, and at the start and the end of what is rendered. So a comment above a statement stays there, in python too.
 
@@ -179,7 +187,7 @@ Between equals the rank decides: a space, then tight, then a line break, more br
 
 **Several on one line** stand as they do today, only further along: the first ends the line, and each further one has a line of its own below. Today `// c1` and `// c2` after the value of `return y;` print `return y // c1⏎// c2⏎;`. Each brings the line break behind it, so two never read as one comment. Those below stand at the deeper of the two depths around them:
 
-| edit | written |
+| the comments that are there | written |
 | --- | --- |
 | `// c1` and `// c2` before the value of `return y;` | `return y; // c1⏎// c2` |
 | `// c1` before the value of `return f(a, b);`, `// c2` before `b` | `return f(a, // c1⏎// c2⏎b);`: `// c2` ends the line, so the held one goes first |
@@ -245,6 +253,16 @@ The first fact is derived with the joins of section 6: a space is put into the g
 - **Go does what typescript does for its automatic semicolon** (the user, 2026-12-30: "we should simply adapt whatever we did for automatic semicolon"). Go ends the statement by the token before the break alone, also where no statement can end (`f(a⏎, b)`): after a name, a literal, `break`, `continue`, `fallthrough`, `return`, `++`, `--`, `)`, `]` and `}`. Its scanner judges that by the tokens the parser takes next, and a place where that isn't enough has a marker in its rule. Grammar and options have no list of these tokens.
 - **Python declares how a break is spelled:** plain inside `()`, `[]` and `{}`, and with a `\` before it everywhere else. Its key is `layout: { newline: { outside, within } }`. The break between two statements is a token of its own and isn't concerned.
 - **The other places are found by trying,** as the first fact is, with a line break in place of the space. Rust's two come out of that.
+- **Two kinds of options lose the line break** (the user, 2026-12-31: "Remove it....."): the one for a gap beside a token, as after typescript's `return`, and the one for a kind's own edge, as before every object literal. An edge applies wherever its kind stands, so it loses the break if the kind can stand at a place that takes none, although it would be harmless elsewhere. No grammar's own default is among them. The numbers are from a trial and will move a little; c# isn't counted yet:
+
+  | language | beside a token | before a kind | after a kind |
+  | --- | --- | --- | --- |
+  | typescript | 72 of 628 | 61 of 209 | 60 of 209 |
+  | go | 69 of 209 | 82 of 118 | 54 of 118 |
+  | rust | 5 of 617 | 45 of 203 | 1 of 203 |
+  | java | 0 of 259 | 2 of 139 | 0 of 139 |
+
+  Rust keeps the option of a line break after `return` (the user, 2026-12-31: "it should be allowed there - the grammar doesn't forbid it"): it reads `return⏎y` as `return y`. What a language's grammar allows, its options offer.
 - **Where the parser takes a line break that the language's compiler refuses,** the grammar is repaired ([shared grammar rules](2026-12-25-grammar-rules-design.md#1-what-a-grammars-layer-is-for)). No option works around it.
 
 ## 8. Blank lines between groups
