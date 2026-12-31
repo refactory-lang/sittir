@@ -15,7 +15,7 @@ describe('built trivia layout', () => {
 
 	it('joins inner entries outside a block body with no break after a block comment', () => {
 		expect(rs.build.arguments().$trivia.with({ inner: [rs.build.blockComment(' a ')] }).$render()).toBe('(/* a */)');
-		expect(rs.build.arguments().$trivia.with({ inner: [rs.build.lineComment(' a')] }).$render()).toBe('(// a\n)');
+		expect(rs.build.arguments().$trivia.with({ inner: [rs.build.lineComment(' a')] }).$render()).toBe('() // a\n');
 	});
 
 	it('breaks once after an own-line trailing line comment', () => {

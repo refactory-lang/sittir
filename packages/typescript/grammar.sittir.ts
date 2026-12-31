@@ -625,7 +625,7 @@ function accessorArms($: Readonly<Record<string, SymbolRule<string>>>, original:
 export default grammar(enrich(base), wire({
 	resolutions,
 	name: 'typescript',
-	layout: { newline: 'lists' },
+	layout: { newline: 'lists', lineMayEndAfter: [';', ','] },
 	externals: ($, previous) => previous.concat([role($._after_let, 'sentinel'), $._type_member_automatic_semicolon, role($._after_member_name, 'sentinel'), $._out_modifier, role($._refused, 'sentinel'), role($._no_line_break, 'sentinel'), role($._line_break_before_arrow, 'sentinel')]),
 	options: {
 		indent: preference('  '),

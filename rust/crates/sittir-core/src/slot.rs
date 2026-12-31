@@ -363,8 +363,11 @@ impl crate::render::RenderSink for UnitBytes<'_> {
     fn seat_trailing(&mut self) -> crate::render::RenderResult {
         Ok(())
     }
-    fn defer_trailing(&mut self, render: &mut dyn FnMut(&mut dyn crate::render::RenderSink) -> crate::render::RenderResult) -> crate::render::RenderResult {
-        render(self)
+    fn hold_line_comment(&mut self, render: &mut crate::render::SideRender<'_>) -> crate::render::RenderResult {
+        render(self, crate::render::SideEntries::All)
+    }
+    fn defer_trailing(&mut self, render: &mut crate::render::SideRender<'_>) -> Result<bool, crate::render::RenderError> {
+        render(self, crate::render::SideEntries::All).map(|()| false)
     }
     fn splice(&mut self, _: crate::layout::BaseSlice<'_>, body: &mut dyn FnMut(&mut dyn crate::render::RenderSink) -> crate::render::RenderResult) -> crate::render::RenderResult {
         body(self)

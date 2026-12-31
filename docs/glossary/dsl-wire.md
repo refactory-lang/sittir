@@ -2638,13 +2638,21 @@ Whether the grammar itself has a rule under a name: this layer's `rules:` author
 
 One run address an `options` block declares: its full path, the list's kind, the list slot and the item kind whose run it spaces, `_` for every kind with no run of its own.
 
+### `packages/codegen/src/dsl/wire/options-block.ts::layoutConfigOf`
+
+A `layout` declaration, checked: any key or value it does not take is refused, so a misspelt declaration cannot read as none. No declaration reads as an empty one.
+
+### `packages/codegen/src/dsl/wire/options-block.ts::lineMayEndAfter`
+
+The closing punctuation a grammar's `layout` names, or none.
+
 ### `packages/codegen/src/dsl/wire/options-block.ts::LayoutConfig`
 
-A grammar's `layout` declaration, beside `options`: `newline: 'lists'` states that the gaps of a separated list may hold a line break. It is what admits the `width` render option.
+A grammar's `layout` declaration, beside `options`: `newline: 'lists'` states that the gaps of a separated list may hold a line break. It is what admits the `width` render option. `lineMayEndAfter` names the closing punctuation behind which a line may end wherever it stands in the language (`;`, `,`, `)`, `]`): a comment that ends its line goes past these, and a grammar that names none leaves every comment where it was set. It states a fact of the language until that fact is derived for each gap.
 
 ### `packages/codegen/src/dsl/wire/options-block.ts::listsMayBreak`
 
-Whether a grammar's `layout` declaration admits `width`. Absent, it does not; any shape other than `{ newline: 'lists' }` is refused, so a misspelt declaration cannot read as none.
+Whether a grammar's `layout` declaration admits `width`: it does where it says `newline: 'lists'`.
 
 ### `packages/codegen/src/dsl/wire/options-block.ts::runDeclarationsOf`
 

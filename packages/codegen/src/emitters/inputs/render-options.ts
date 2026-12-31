@@ -72,6 +72,12 @@ export interface ResolveTestsInput {
 	readonly unbalanced?: RefusalTestInput;
 }
 
+/** How a doc comment starts: with `opens`, and with none of `unless`. */
+export interface DocOpening {
+	readonly opens: string;
+	readonly unless: readonly string[];
+}
+
 export interface RenderOptionsEmitInput {
 	readonly spacingSites: readonly RenderOptionsSpacingSite[];
 	readonly delimiterSites: readonly RenderOptionsDelimiterSite[];
@@ -94,6 +100,8 @@ export interface RenderOptionsEmitInput {
 	readonly indentChars: string;
 	readonly newlineArms: readonly string[];
 	readonly width: boolean;
+	readonly docComments: readonly DocOpening[];
+	readonly lineMayEndAfter: readonly string[];
 	readonly addresses: readonly AddressNodeInput[];
 	readonly tests: ResolveTestsInput;
 }

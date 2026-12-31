@@ -7,7 +7,7 @@
 //! between it and its owner shares the owner's line.
 
 use crate::layout_kinds::LayoutKinds;
-use crate::render::{Render, RenderResult, RenderSink};
+use crate::render::{Render, RenderResult, RenderSink, SideEntries};
 use crate::types::KindId;
 use crate::slot::SlotValue;
 
@@ -562,10 +562,18 @@ fn render_joined<T: Render + TriviaSeam>(entries: &[TriviaEntry<T>], between: La
     Ok(())
 }
 
-/// Hold a run of same-line trailing entries in the sink, joined as
-/// `render_joined` joins them.
-fn defer_run<T: Render + TriviaSeam>(run: &[TriviaEntry<T>], w: &mut dyn RenderSink) -> RenderResult {
-    w.defer_trailing(&mut |w| render_joined(run, LayoutKinds::SPACE, w))
+/// What a sink asks of a side's `entries`, joined as `render_joined` joins
+/// them with `between`.
+fn side_render<T: Render + TriviaSeam>(entries: &[TriviaEntry<T>], between: LayoutKinds) -> impl FnMut(&mut dyn RenderSink, SideEntries) -> RenderResult + '_ {
+    let last = entries.iter().rposition(|entry| !entry.is_layout()).unwrap_or(0);
+    move |w, asked| {
+        let entries = match asked {
+            SideEntries::All => entries,
+            SideEntries::BeforeLast => &entries[..last],
+            SideEntries::Last => &entries[last..],
+        };
+        render_joined(entries, between, w)
+    }
 }
 
 impl<T: Render + TriviaSeam> NodeTrivia<T> {
@@ -592,13 +600,16 @@ impl<T: Render + TriviaSeam> NodeTrivia<T> {
         let trailing = self.trailing.as_deref().unwrap_or(&[]);
         let own = trailing.iter().position(TriviaEntry::breaks).unwrap_or(trailing.len());
         let (same_line, own_line) = trailing.split_at(own);
-        if same_line.iter().all(TriviaEntry::is_layout) {
+        let held = if same_line.iter().all(TriviaEntry::is_layout) {
             render_joined(same_line, LayoutKinds::SPACE, w)?;
+            false
         } else {
-            defer_run(same_line, w)?;
+            let held = w.defer_trailing(&mut side_render(same_line, LayoutKinds::SPACE))?;
             w.seat_trailing()?;
-        }
-        if !own_line.is_empty() {
+            held
+        };
+        let brought = held && matches!(own_line, [entry] if entry.seam_gap() == Some(LayoutKinds::NEWLINE));
+        if !own_line.is_empty() && !brought {
             w.seat_trailing()?;
             let owner_seam = w.take_seam();
             render_joined(own_line, LayoutKinds::SPACE, w)?;
@@ -618,7 +629,7 @@ impl<T: Render + TriviaSeam> NodeTrivia<T> {
             return Ok(());
         };
         let between = if w.at_body_start() || w.ends_line() { LayoutKinds::NEWLINE } else { LayoutKinds::SPACE };
-        render_joined(entries, between, w)
+        w.hold_line_comment(&mut side_render(entries, between))
     }
 }
 

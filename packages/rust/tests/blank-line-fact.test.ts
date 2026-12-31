@@ -41,7 +41,7 @@ describe.each(['object', 'arena'] as const)('a rebuilt list writes one blank lin
 		['fn f() { g(true, /* c */\n\n  b); }', 'true, /* c */\n\nb'],
 		['fn f() { g(true,\n\n  // c\n  b); }', 'true,\n\n// c\nb'],
 		['fn f() { g(a /* t */,\n\n  b); }', 'a /* t */,\n\nb'],
-		['fn f() { g(a // t\n\n  , b); }', 'a // t\n,\n\nb'],
+		['fn f() { g(a // t\n\n  , b); }', 'a, // t\n\nb'],
 		['fn f() { g(a /// t\n\n  , b); }', 'a /// t\n,\n\nb']
 	])('where the source has it, before or after a comment beside the comma, in %j', async (source, expected) => {
 		using engine = await createEngine(rust, { nodeStorage });

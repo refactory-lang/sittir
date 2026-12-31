@@ -91,16 +91,28 @@ export function runDeclarationsOf(declarations: readonly PathDeclaration[]): Run
 	});
 }
 
+const CLOSING_TEXTS: readonly string[] = [';', ',', ')', ']'];
+
 export interface LayoutConfig {
-	readonly newline: 'lists';
+	readonly newline?: 'lists';
+	readonly lineMayEndAfter?: readonly string[];
+}
+
+export function layoutConfigOf(layout: unknown): LayoutConfig {
+	if (layout === undefined) return {};
+	const entries = typeof layout === 'object' && layout !== null ? Object.entries(layout) : [];
+	const known = ([key, value]: readonly [string, unknown]): boolean =>
+		(key === 'newline' && value === 'lists') || (key === 'lineMayEndAfter' && Array.isArray(value) && value.every((text) => CLOSING_TEXTS.includes(text)));
+	if (entries.length === 0 || !entries.every(known)) {
+		throw new Error(`options: layout takes { newline: 'lists' } and { lineMayEndAfter: of ${JSON.stringify(CLOSING_TEXTS)} }, not ${JSON.stringify(layout)}`);
+	}
+	return layout as LayoutConfig;
 }
 
 export function listsMayBreak(layout: unknown): boolean {
-	if (layout === undefined) return false;
-	const entries = typeof layout === 'object' && layout !== null ? Object.entries(layout) : [];
-	const [first] = entries;
-	if (entries.length !== 1 || first?.[0] !== 'newline' || first[1] !== 'lists') {
-		throw new Error(`options: layout takes { newline: 'lists' }, not ${JSON.stringify(layout)}`);
-	}
-	return true;
+	return layoutConfigOf(layout).newline === 'lists';
+}
+
+export function lineMayEndAfter(layout: unknown): readonly string[] {
+	return layoutConfigOf(layout).lineMayEndAfter ?? [];
 }

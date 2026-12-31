@@ -1991,9 +1991,13 @@ pub static SEPARATOR_SITES: &[Option<SiteId>] = &[];
 /// Per kind id of a token whose render writes no text, the seam it writes in its place.
 pub static TOKEN_SEAMS: &[Option<::sittir_core::layout_kinds::LayoutKinds>] = &[None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, None, Some(::sittir_core::layout_kinds::LayoutKinds::TIGHT), Some(::sittir_core::layout_kinds::LayoutKinds::SPACE), Some(::sittir_core::layout_kinds::LayoutKinds::TAB), Some(::sittir_core::layout_kinds::LayoutKinds::NEWLINE), Some(::sittir_core::layout_kinds::LayoutKinds::BLANKLINE), Some(::sittir_core::layout_kinds::LayoutKinds::DOUBLE_BLANKLINE), Some(::sittir_core::layout_kinds::LayoutKinds::from_bits(120)), Some(::sittir_core::layout_kinds::LayoutKinds::NEWLINE)];
 
+fn doc_comment(text: &[u8]) -> bool {
+    text.starts_with("//!".as_bytes()) || text.starts_with("///".as_bytes()) && !text.starts_with("////".as_bytes())
+}
+
 #[must_use]
 pub fn defaults() -> ResolvedOptions {
-    ResolvedOptions { spacing: ResolvedOptions::default_spacing(SITE_SPECS), delimiter: DELIMITER_SITES.iter().map(|s| s.3).collect(), edges: EDGE_SITES, edge_rows: EDGE_ROWS, kind_flags: KIND_FLAGS, seat_wrappers: SEAT_WRAPPERS, separator_sites: SEPARATOR_SITES, token_seams: TOKEN_SEAMS, sites: SITE_SPECS, allowed, width: None, newline: "\n".to_string(), indent: "    ".to_string() }
+    ResolvedOptions { spacing: ResolvedOptions::default_spacing(SITE_SPECS), delimiter: DELIMITER_SITES.iter().map(|s| s.3).collect(), edges: EDGE_SITES, edge_rows: EDGE_ROWS, kind_flags: KIND_FLAGS, seat_wrappers: SEAT_WRAPPERS, separator_sites: SEPARATOR_SITES, token_seams: TOKEN_SEAMS, sites: SITE_SPECS, allowed, doc_comment: Some(doc_comment), line_may_end_after: ";,)]".as_bytes(), width: None, newline: "\n".to_string(), indent: "    ".to_string() }
 }
 
 #[must_use]

@@ -226,6 +226,7 @@ const withResults = ($: Symbols, holder: GrammarRule) =>
 export default grammar(enrich(base), wire({
 	resolutions,
 	externals: ($, previous) => previous.concat([role($._longest_token, 'sentinel')]),
+	layout: { lineMayEndAfter: [';', ','] },
 	options: {
 		indent: preference('\t'),
 		body: { before: preference('indent'), after: preference('dedent') },
