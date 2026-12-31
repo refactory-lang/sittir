@@ -903,6 +903,78 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 		});
 	});
 
+	describe('holds the comments beside a part as lists', () => {
+		const source = 'fn foo(/* a */ a: A /* z */, b: B) {}';
+		const kindsOf = (entries: readonly any[]): unknown[] => Array.from(entries, (entry) => entry.$type ?? entry);
+		const over = (change: (side: any, build: any) => unknown): string => text(edit(read('fn foo(/* 1 */ /* 2 */ a: A) {}'), (draft, build) => void change(draft.parameters[0].$trivia.leading, build)));
+
+		it('reads each as an array of parts of the draft, and writes nothing by it', () => {
+			const node = read(source);
+			const edited = edit(node, (draft) => {
+				const { leading, trailing } = draft.parameters[0].$trivia;
+				expect([Array.isArray(leading), kindsOf(leading), kindsOf(trailing), draft.parameters[1].$trivia.leading.length]).toEqual([true, [rust.kinds.BlockComment], [rust.kinds.BlockComment], 0]);
+				expect(draft.parameters[0].$trivia.leading).toBe(leading);
+				expect('with' in draft.$trivia).toBe(false);
+			});
+			expect(edited).toBe(node);
+		});
+
+		it.each<readonly [string, (side: any, build: any) => unknown, string]>([
+			['push', (side, build) => side.push(build.blockComment(' 3 ')), '/* 1 */ /* 2 */ /* 3 */'],
+			['unshift', (side) => side.unshift('/* 0 */'), '/* 0 */ /* 1 */ /* 2 */'],
+			['pop', (side) => side.pop(), '/* 1 */'],
+			['shift', (side) => side.shift(), '/* 2 */'],
+			['splice', (side) => side.splice(1, 1, '/* x */', '/* y */'), '/* 1 */ /* x */ /* y */'],
+			['reverse', (side) => side.reverse(), '/* 2 */ /* 1 */'],
+			['an index', (side) => (side[0] = '/* n */'), '/* n */ /* 2 */'],
+			['a length', (side) => (side.length = 1), '/* 1 */']
+		])('changes one by %s', (_, change, left) => {
+			expect(over(change)).toBe(`fn foo(${left} a: A) {}`);
+		});
+
+		it('replaces one by an array, clears it by an empty one, and leaves the others', () => {
+			expect(text(edit(read(source), (draft) => void (draft.parameters[0].$trivia.leading = ['/* n */'])))).toBe('fn foo(/* n */ a: A /* z */, b: B) {}');
+			expect(text(edit(read(source), (draft) => void (draft.parameters[0].$trivia.trailing = [])))).toBe('fn foo(/* a */ a: A, b: B) {}');
+			expect(text(edit(read(source), (draft) => void (draft.parameters[0].$trivia.leading = draft.parameters[0].$trivia.leading.filter(() => false))))).toBe('fn foo(a: A /* z */, b: B) {}');
+		});
+
+		it('changes a comment in its place, as any part', () => {
+			const edited = edit(read(source), (draft) => void (draft.parameters[0].$trivia.leading[0].content = ' new '));
+			expect(text(edited)).toBe('fn foo(/* new */ a: A /* z */, b: B) {}');
+			expect(text(edit(edited, (draft) => void (draft.parameters[0].$trivia.leading[0].content = ' newer ')))).toBe('fn foo(/* newer */ a: A /* z */, b: B) {}');
+		});
+
+		it('moves and copies a comment to another part', () => {
+			const moved = edit(read(source), (draft) => void draft.parameters[1].$trivia.leading.push(...draft.parameters[0].$trivia.leading.splice(0)));
+			expect(text(moved)).toBe('fn foo(a: A /* z */, /* a */ b: B) {}');
+			const copied = edit(read(source), (draft) => {
+				draft.parameters[1].$trivia.leading = draft.parameters[0].$trivia.leading;
+				draft.parameters[1].$trivia.trailing.push(draft.parameters[0].$trivia.trailing[0]);
+			});
+			expect(text(copied)).toBe('fn foo(/* a */ a: A /* z */, /* a */ b: B /* z */) {}');
+		});
+
+		it('makes a text a comment as it is put in, and refuses there what is none, so the side keeps what it held', () => {
+			const edited = edit(read(source), (draft, build) => {
+				const { leading } = draft.parameters[0].$trivia;
+				leading.push('/* b */');
+				expect(kindsOf(leading)).toEqual([rust.kinds.BlockComment, rust.kinds.BlockComment]);
+				for (const put of [undefined, null, {}, [], build.identifier('x'), engine.build.identifier('x'), draft.parameters[0].name, draft]) expect(() => leading.push(put)).toThrow(/^trivia: /);
+				expect(() => leading.push(ts.build.comment('// c'))).toThrow('cannot write a typescript node into a side of a rust node');
+				edit(read(source), (inner) => void expect(() => leading.push(inner.parameters[0].$trivia.leading[0])).toThrow('parameter: a side takes no part of another draft'));
+				for (const put of ['/* c */', undefined, engine.build.blockComment(' c ')]) expect(() => (draft.parameters[0].$trivia.leading = put)).toThrow('parameter: a side takes an array of its entries');
+				expect(leading).toHaveLength(2);
+			});
+			expect(text(edited)).toBe('fn foo(/* a */ /* b */ a: A /* z */, b: B) {}');
+		});
+
+		it('refuses a hole when the callback ends, and any use of one after that', () => {
+			let kept: any;
+			expect(() => edit(read(source), (draft) => void ((kept = draft.parameters[0].$trivia.leading).length = 3))).toThrow('parameter: its leading side has no entry at 1');
+			expect(() => kept.length).toThrow(TypeError);
+		});
+	});
+
 	describe('of words a slot stores as kind ids', () => {
 		const { kinds } = typescript;
 		const array = (items: string): any => readIn(ts, `x = [${items}];\n`, (statement) => statement.expression().right());
