@@ -120,21 +120,11 @@ A grammar's bindings say which kind is which path of the vocabulary. The path sa
 
 Neither can stand in for the other. A path can't say that go writes `0x` before a hex number. And a pattern can't say that its digits are a number.
 
-**What was so before.** Both facts were read from the grammar, so the first was guessed:
+Regex has one binding, for its digits, so `decimalDigits(3)` and with it `countQuantifier(3)` take a number (the user, 2026-12-31).
 
-- **Numbers:** a kind took a number if its pattern looked like one (`numberShape`, `numericLeafKinds`).
-- **Booleans:** the two kinds whose texts are `true` and `false` in any case (`booleanLeafKinds`).
-- **Qualified names:** nothing.
+**Open: characters by their octal digits.** An escape or a character such as `\12` takes a number in typescript, python, go and java, although its path is `literal.string.escape` or `literal.character` and not a number's. It stays so until the user decides. *Proposed:* it takes text, as its path says.
 
-**What changed when the path decided:**
-
-| | before | since |
-| --- | --- | --- |
-| the numbers and booleans of rust, typescript, python, go, java and c# | taken | the same kinds, the same output |
-| an escape or a character by its octal digits (`\12`) in typescript, python, go and java | took a number, because its digits look like one | the same, until the user decides. *Proposed:* takes text, since its path is `literal.string.escape` or `literal.character` |
-| regex's `decimalDigits`, and with it `countQuantifier(3)` | takes a number | the same: regex gets a first binding, for its digits (the user, 2026-12-31) |
-
-**Which kind a bare number at a slot becomes** goes on as now. Of the slot's kinds that take a number, it is the first whose pattern accepts the number as JavaScript prints it, the grammar's default first. So `1` is the decimal integer, never a hex one, and c#'s `1.5f` stays a kind the caller names.
+**Which kind a bare number at a slot becomes:** of the slot's kinds that take a number, it is the first whose pattern accepts the number as JavaScript prints it, the grammar's default first. So `1` is the decimal integer, never a hex one, and c#'s `1.5f` stays a kind the caller names.
 
 **Where it is stamped.** The generator reads the bindings before it writes the direct API, and puts on each kind of the model the path it claims, under the vocabulary's own name for it (`identifier.scoped` is stamped as `identifier.qualified`), with the slots that hold the path's members. The emitters of the direct API read the stamp. They never open the bindings and never compare a kind's name or its text.
 
@@ -169,7 +159,7 @@ Neither can stand in for the other. A path can't say that go writes `0x` before 
 - **Each part is what its slot makes of a text.** Rust's `crate`, `self` and `super` need no rule: the left slot already takes them as kinds, so `crate::a` and `super::super::a` hold what the parser reads.
 - **A mark in front** means that nothing stands on the left, where the grammar allows that: rust's `::a::b` is `::a` with the name `b`, as parsed.
 - **Every part is a plain name.** `A<B>.C`, a part with a space and an empty part are refused, and the error names the part. A part with type arguments is built from nodes.
-- **A text without a mark** is refused where the grammar needs one. That changed one builder: rust's `qualifiedIdentifier('a')` wrote `::a`, which nobody reads from the call. It refuses `'a'` and takes `'::a'` (the user, 2026-12-31: "Let's fix this as part of that larger design").
+- **A text without a mark** is refused where the grammar needs one. So rust's `qualifiedIdentifier` refuses `'a'` and takes `'::a'`: that `'a'` would write `::a` is nothing a reader sees in the call (the user, 2026-12-31: "Let's fix this as part of that larger design").
 - **A third part where two fit** is refused at run time, and by the types in a text written at the call: go's `qualifiedType('a.b.C')`.
 - **A kind that no such text can spell** gets nothing: python's `memberType`, whose left end has type arguments.
 - **Default builders only.** The strict ones take nodes and the portable ones structures, as before.
