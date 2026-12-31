@@ -252,7 +252,7 @@ The first fact is derived with the joins of section 6: a space is put into the g
   | rust | 5 of 617 | 45 of 203 | 1 of 203 |
   | java | 0 of 259 | 2 of 139 | 0 of 139 |
 
-  *Open:* rust reads `return⏎y` as `return y`, so the derived fact leaves rust that option. Whether rust gives it up too is the user's to say.
+  Rust keeps the option of a line break after `return` (the user, 2026-12-31: "it should be allowed there - the grammar doesn't forbid it"): it reads `return⏎y` as `return y`. What a language's grammar allows, its options offer.
 - **Where the parser takes a line break that the language's compiler refuses,** the grammar is repaired ([shared grammar rules](2026-12-25-grammar-rules-design.md#1-what-a-grammars-layer-is-for)). Typescript has two such places, after `throw` and before `=>`. No option works around it.
 
 ## 8. Blank lines between groups
