@@ -67,39 +67,79 @@ The [portable vocabulary](../../../packages/common/src/portable/vocabulary-paths
 | `string.verbatim` | `verbatim-strings` | – | – | – | – | – | ✓ | verbatim |
 | **Paths indexed** | **55 possible** | 25 | 39 | 19 | 22 | 19 | 25 | |
 
-## Direct controls
+## One literal suite
 
-- **direct** — Build the compatible path in its destination slot. Try `True` → `true`, `0X1F` → `0x1f` and an ordinary quoted string. Check values after reparse. Never silently drop a suffix, precision, sign or imaginary component.
-- **text, escape** — Ordinary string elements are separate. Preserve the decoded value, including backslashes and non-ASCII characters. A target spelling must decode to the same value. Test an escape unsupported by the target. Refuse if the value cannot be established.
-- **float form, octal** — Try the target's existing numeric builder first. A missing spelling is insufficient proof of a missing feature. Rust indexes `float` without separate scientific and leading-point paths. C# lacks an octal key even though octal is declared in the base. Record a builder refusal separately from feature selection. Test `.5`, `15e2` and `0o17`.
+Exercise every path above against every target in the same change. The 330 cells are test obligations, including negative controls. The index alone never determines a result. For abstract paths use a portable structure. Test parts such as escapes in their containing slot. Include a parsed example wherever the source grammar admits it.
 
-## First proposed cases
+**Read each row after the normal direct attempt.** “direct” keeps the existing builder and its normal refusal. “refuse” calls out a dangerous substitution when the direct form fails. A path in the third column proposes a call to the corresponding target `build.literal` entry. It may lower again. The preceding table gives the declaring features. The shortest missing prefix identifies the actual feature. A base spelling gap uses existing binding rules or a refusal until a feature distinction is established.
 
-Each row uses only base forms in the result. The target builder supplies the spelling. Test the actual output and the refusal in object and arena storage. These examples assume a compatible destination type and slot.
+The candidate's name is the final component of the called path. Its mandatory call must be available under [the wiring rules](../specs/2026-12-30-lowerings-design.md#nested-calls-and-cycles). A candidate requires the indicated value and type semantics at the destination. A call to a byte, C, arbitrary-precision, imaginary, deferred or interpolated form requires those semantics to survive through the terminal builder. A missing fact, rejected destination slot, unsupported suffix or lost comment blocks that candidate. These are proposed cases for verification, not implemented conversions.
 
-| Check | Example input | Intended result | Refuse or defer |
+| Input path under `literal` | Fixture | Next call or decision | Condition or negative control |
 | --- | --- | --- | --- |
-| float | Go `0x1.8p2` | `6.0` with the same value | The projected number lost precision, the target rounds differently, or an imaginary component would vanish |
-| raw | Rust `r"a\b"` | `"a\\b"`, three characters | An escape would change the backslash into a control character |
-| lines | Python triple-quoted text containing a line feed | One ordinary string with an escaped line feed | Indentation, line endings or the final newline remain ambiguous |
-| join | Python `"a" "b"` | `"ab"` | Comments between tokens have nowhere to go, or a part interpolates an expression |
+| `boolean` | Boolean value true | direct | Choose the matching Boolean form. No truthiness conversion. |
+| `boolean.false` | false | direct | Retain false even where an option defaults to absence. |
+| `boolean.true` | true | direct | Python True and TypeScript true share a value. |
+| `character` | A single character A | refuse | A character, rune and one-character string may have different types. Test a non-BMP value too. |
+| `class` | A class literal | refuse | Require the same type object. Never replace with its name. |
+| `default` | A contextual default | refuse | No invented zero or null without the destination type. |
+| `ellipsis` | Ellipsis | refuse | Keep the singleton distinct from a hole. |
+| `null` | Null literal | refuse | No substitution of a list hole or absent slot. |
+| `null.undefined` | Undefined literal | refuse | Never coalesce with null or omission. |
+| `number` | 42 and 1.5 | direct | Resolve by value to a permitted numeric form. No lossy conversion through a host number. |
+| `number.float` | 6.0 and negative zero | direct | Keep float semantics, precision, sign, suffix and imaginary status. |
+| `number.float.hex` | 0x1.8p2 | `number.float` | Write exactly 6.0 when precision and all other attributes survive. |
+| `number.float.leading_point` | .5 | `number.float` | After direct form selection fails, allow 0.5 with the same value and type. |
+| `number.float.scientific` | 15e2 | `number.float` | Allow an exact float representation of 1500, never an implicit integer. |
+| `number.integer` | 42 and a suffixed 42 | direct | Do not erase a suffix that carries type or width. |
+| `number.integer.big` | 9007199254740993 as a big integer | refuse | No fallback to machine integer or float. |
+| `number.integer.big.binary` | Big binary 101 | `number.integer.big` | Preserve arbitrary precision and magnitude 5. Change only the radix. |
+| `number.integer.big.hex` | Big hex FF | `number.integer.big` | Preserve arbitrary precision and magnitude 255. |
+| `number.integer.big.octal` | Big octal 17 | `number.integer.big` | Preserve arbitrary precision and magnitude 15. |
+| `number.integer.binary` | 0b101 | `number.integer` | Allow magnitude 5 only with identical integer semantics. |
+| `number.integer.hex` | 0xFF | `number.integer` | Require compatible signedness and width. Preserve suffix meaning. |
+| `number.integer.imaginary` | Imaginary 3 | refuse | Never drop the imaginary unit. |
+| `number.integer.imaginary.binary` | Imaginary binary 101 | `number.integer.imaginary` | Require the same imaginary value, magnitude 5. |
+| `number.integer.imaginary.hex` | Imaginary hex FF | `number.integer.imaginary` | Require the same imaginary value, magnitude 255. |
+| `number.integer.imaginary.octal` | Imaginary octal 17 | `number.integer.imaginary` | Require the same imaginary value, magnitude 15. |
+| `number.integer.octal` | 0o17 | `number.integer` | Allow 15 only if the base-path gap can be expressed by the target builder. Never invent a feature. |
+| `number.negative` | Negative literal containing 1 | refuse | Do not introduce an expression in a type position. Preserve the child. |
+| `regex` | Pattern with flags | refuse | Treat pattern, engine semantics and flags as a unit. |
+| `regex.flags` | Case-insensitive flag | refuse | Never drop or silently reinterpret a flag. |
+| `regex.pattern` | Escaped pattern text | refuse | No rewrite as an ordinary string. |
+| `string` | Quoted text with a quote | direct | Build individual parts in order. Check decoded content. |
+| `string.bytes` | Bytes 00 and FF | refuse | Require byte semantics and exact octets. |
+| `string.bytes.multiline` | Two lines of bytes | `string.bytes` | Preserve line endings and every byte. |
+| `string.bytes.raw` | Raw bytes with a backslash | `string.bytes` | Re-encode once without interpreting text escapes. |
+| `string.bytes.raw.multiline` | Two lines of raw bytes | `string.bytes.multiline` | Remove raw syntax while preserving octets. Allow nested byte lowering. |
+| `string.bytes.verbatim` | Verbatim bytes with doubled quotes | `string.bytes` | Require the same encoded bytes and byte type. |
+| `string.c` | Nul-terminated C string | refuse | Require compatible termination and interior-zero constraints. |
+| `string.c.raw` | Raw C string | `string.c` | Preserve bytes and the terminator exactly. |
+| `string.concatenated` | Adjacent a and b | `string` | Join decoded constants as ab. Preserve boundary trivia or refuse. |
+| `string.escape` | Escape for a line feed | direct | Encode the same value in context. Refuse an unknown escape. |
+| `string.interpolated` | One replacement field | refuse | No implicit formatting, conversion or evaluation change. |
+| `string.interpolated.deferred` | Deferred field | refuse | Retain deferred evaluation and metadata. |
+| `string.interpolated.deferred.multiline` | Multiline deferred field | `string.interpolated.deferred` | Only re-encode constant text. Keep the deferred field. |
+| `string.interpolated.deferred.raw` | Raw deferred field | `string.interpolated.deferred` | Preserve fields, conversions and timing. |
+| `string.interpolated.deferred.raw.multiline` | Raw multiline deferred field | `string.interpolated.deferred.multiline` | Remove raw syntax first. Preserve deferred semantics at every step. |
+| `string.interpolated.multiline` | Multiline field | `string.interpolated` | Preserve expressions, formatting, order and line endings. |
+| `string.interpolated.raw` | Raw interpolation | `string.interpolated` | Escape only constant text. Preserve brace semantics. |
+| `string.interpolated.raw.multiline` | Raw multiline interpolation | `string.interpolated.multiline` | Preserve field routes and allow nested multiline lowering. |
+| `string.interpolated.verbatim` | Verbatim interpolation | `string.interpolated` | Decode quotes once, preserve replacements. |
+| `string.multiline` | Two lines of text | `string` | Resolve indentation and final newline before encoding. |
+| `string.raw` | Raw backslash followed by b | `string` | Encode a literal backslash and b, never backspace. |
+| `string.raw.multiline` | Two raw lines with a backslash | `string.multiline` | Retain the line break, then let the multiline entry build or lower. |
+| `string.text` | An ordinary text part | direct | Check it in its containing literal. No opaque parent span. |
+| `string.unicode` | Unicode prefix and non-ASCII text | `string` | Require identical text semantics. Never discard a meaningful encoding. |
+| `string.verbatim` | Verbatim doubled quote | `string` | Re-encode the quote and preserve literal backslashes. |
 
-For **raw**, compare the three-character value with a backspace. For **join**, decode the two strings separately before joining their values. Re-encode using the target builder so a trailing escape cannot absorb characters from the next part. Map both original routes to the one result.
+### Acceptance
 
-## Cases to withhold when direct construction fails
+For each cell record the direct result, each nested call in order, the terminal target path or located refusal, and the reason. Check a successful result against the original value independently of both engines. Then render, reparse and compare the target form, including trivia. Compare both storages and worker versus native results. Never infer a successful conversion solely from matching renderings.
 
-| Check | Why a general fallback would be unsafe |
-| --- | --- |
-| character | A character may be a numeric code, a code unit or a scalar. A string can change type and operations. |
-| type | A class literal denotes a type. A default literal depends on the context. Neither is an identifier substitution. |
-| singleton, null | Ellipsis, null, undefined and a missing list item are distinct. Never invent another sentinel. |
-| big, imaginary | Changing precision or discarding the imaginary component changes the value or operations. Check radixes separately. |
-| negative | Preserve the contained value and its context. A negative type literal cannot become an arbitrary expression. |
-| pattern | Reconcile pattern syntax, flags and matching behavior as a unit before rewriting any part. |
-| bytes, C string | Validate encoding, embedded zeros, termination and type. A text literal alone provides no such guarantee. |
-| interpolation, deferred | Preserve evaluation, order, conversion and deferred formatting. A string with expressions is a compound input. |
-| combined | A raw multiline string requires one row that handles both constraints directly. Never chain the two single-form proposals. |
-| Unicode, verbatim | Check prefix semantics and quote escaping before treating either as ordinary text. |
+For a proposed call test the eligible case and a failure of its stated condition. Include a target with the intermediate builder, one requiring another lowering and one with no permissible result. Test the same input as a root where allowed, in a compatible parent and in an incompatible slot. Verify the generated input and return types. Compare cold and warm runs with changed values and preferences.
+
+A single source occurrence can have several ordered lowering steps. A concatenation that consumes two occurrences must record both. Decode each literal before joining its value so a trailing escape cannot absorb characters from the next part. Re-encode only at the terminal form.
 
 ## Next expressions
 

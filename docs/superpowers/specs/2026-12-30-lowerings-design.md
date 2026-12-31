@@ -2,7 +2,7 @@
 
 A lowering rewrites a construct that a language lacks into one it has. Rust's `/// n` becomes `/** n */` in TypeScript, and `// n` in Go.
 
-**Status:** the model is approved by the user (2026-12-30: "For lowerings, yes but we should have a proper lowerings spec"): [sections 2 to 5](#2-what-a-lowering-is) and the table of forms in [section 7](#7-the-lowerings-for-comments). That a build lowers comments by itself was approved with the table (2026-12-28, [issue 1033](https://github.com/refactory-lang/sittir/issues/1033#issuecomment-8169216971)). The user approved [when code lowers automatically](#6-when-it-runs) on 2026-12-31. The individual code examples and implementation remain proposals.
+**Status:** the model is approved by the user (2026-12-30: "For lowerings, yes but we should have a proper lowerings spec"): [sections 2 to 5](#2-what-a-lowering-is) and the table of forms in [section 7](#7-the-lowerings-for-comments). That a build lowers comments by itself was approved with the table (2026-12-28, [issue 1033](https://github.com/refactory-lang/sittir/issues/1033#issuecomment-8169216971)). The user approved [when code lowers automatically](#6-when-it-runs) on 2026-12-31. On 2026-12-31 the user approved [lazy wiring](#9-how-it-is-built), including nested calls on newly created forms with cycle checks. This replaces the earlier single-step restriction. The individual code conversions and the implementation details remain proposals.
 
 The user's words behind it (2026-12-30):
 
@@ -29,7 +29,9 @@ A thing of its own beside the features, with four parts:
 - **lacks:** the feature A that the target doesn't have
 - **needs:** the features of the target that replace A, a subset of the target's features B. It is empty when the lowering writes only what every language has, such as `comment.line`
 - **name:** a word from the path it writes, such as `line`, `doc` or `conditional`
-- **delta:** from the paths of A to paths the target has
+- **delta:** from paths of A to calls on the target's portable build. A call may itself lower.
+
+A feature under **needs** is a hard requirement on the target. A call to `build[y]` requires a way to build `y`, which may itself be a lowering. Keep these separate. For example, a lowering that creates a multiline string can call its builder without requiring native multiline strings if an eligible lowering can finish it. Do not advertise an intermediate feature as a feature of the target.
 
 **It belongs to neither side.** The feature it removes doesn't own it, and neither does a feature it writes with. It is identified by what it lacks and what it needs together.
 
@@ -42,7 +44,7 @@ A thing of its own beside the features, with four parts:
 ## 3. Which one applies
 
 1. **What is lacking.** The shortest part of the path that the target lacks decides A. `comment.line.doc.inner` is a `comment.line.doc` first. TypeScript has no `comment.line.doc`, so a lowering for `line-doc-comments` applies, and `inner` goes with it. Python has no `comment.block`, so `comment.block.doc` goes by `block-comments` there, not by `doc-comments`. C# has `comment.line.doc`, so only `inner` is missing there.
-2. **What fits.** Keep the lowerings for A that take this path and whose needs the target has. For automatic selection, exclude code lowerings that can change meaning. Only the caller can select one of those by name. Check the facts for the actual occurrence under [when it runs](#6-when-it-runs).
+2. **What fits.** Keep the lowerings for A that take this path and whose needs the target has and whose required builder calls can terminate in target forms. For automatic selection, exclude code lowerings that can change meaning. Only the caller can select one of those by name. Check the facts for the actual occurrence under [when it runs](#6-when-it-runs).
 3. **Which of them:** If only meaning-changing alternatives remain and the caller has named none, refuse and list the names with their effects. Otherwise use the table below.
 
 | how many fit | what happens |
@@ -54,7 +56,7 @@ A thing of its own beside the features, with four parts:
 
 The choice is never made by an order the rules stand in, by how specific they are, or by a number.
 
-**One step is always enough.** A lowering names only features the target has, so its result needs no other lowering, and there are no cycles to look for. One that would write something the target lacks as well is a row of its own. The fully decomposed parts it uses unchanged, such as the `a` of `a?.b`, are looked at each on its own.
+**Each call chooses locally.** Translation, a generated slot builder and a lowering all call the same target `build[x]`. This includes a newly constructed intermediate form. Apply the same direct-build, preference, evidence and refusal rules at each call. Do not select a sequence by length or rank. Only a result accepted by the final destination slot may be published. See [nested calls](#nested-calls-and-cycles).
 
 ## 4. The preference
 
@@ -218,7 +220,7 @@ Two doc blocks in a row, `/** a */⏎/** b */`, both count in Rust, and only the
 
 ## 8. Lowerings for code
 
-**Review literals first, then unary and binary expressions.** The [six-language literal inventory](../probes/2026-12-31-literal-lowerings.md) separates direct builds, candidates and cases to refuse. The approved [invocation rule](#6-when-it-runs) applies once a row is adopted. The rows here are proposals only. Require the destination slot to accept the output and verify the value after rendering and reparsing.
+**Cover all literals together.** The [literal cases](../probes/2026-12-31-literal-lowerings.md#one-literal-suite) cover all 55 paths across six languages in a single suite, including paths that can only build directly or must refuse. The [invocation rule](#6-when-it-runs) applies to each adopted row. The following examples illustrate the suite. They do not limit its scope.
 
 | lacks | needs | name | delta | condition |
 | --- | --- | --- | --- | --- |
@@ -226,6 +228,7 @@ Two doc blocks in a row, `/** a */⏎/** b */`, both count in Rust, and only the
 | `raw-strings` | base string, text and escapes | `string` | `r"a\b"` → `"a\\b"` | plain text, same character sequence |
 | `multiline-strings` | base string, text and escapes | `string` | a text line break → an escaped line break | indentation and line endings already resolved |
 | `implicit-concatenation` | base string | `string` | `"a" "b"` → `"ab"` | constant text with no lost boundary trivia |
+| `raw-strings` for `literal.string.raw.multiline` | base text | `multiline` | build a multiline value from the decoded raw content | no byte or interpolation semantics, preserve every character |
 
 The grammar's builder handles alternative spellings of one path. Do not introduce a lowering for `True` versus `true`. A suffix that carries a type is never discarded just because the numeric magnitude fits.
 
@@ -249,12 +252,48 @@ Before adopting an expression row, list its exact prerequisite features and the 
 
 ## 9. How it is built
 
-*Proposed:*
+**The target's `build[x]` is the entry point, including when its implementation is a lowering.** Here `x` denotes a canonical portable path. `build[x]` is shorthand for the existing nested API, such as `build.literal.string.raw`. No public flat dictionary or extra lowering call is required.
 
-- **One source.** The lowerings are written once in shared TypeScript, beside the vocabulary's features and not inside a feature's folder. The vocabulary's declarations stay free of run-time imports.
-- **Generated code decides, not a table.** For each language the generator knows which features are lacking, which lowerings fit and what is preferred. It writes that as a switch with direct calls into the language's portable build. Nothing is looked up at run time.
-- **Generation stops** at a feature or a path that doesn't exist, a lowering that writes a path the target can't build, and several that fit without a preference.
-- **Direct builds bypass lowerings.** A build that accepts every path and value runs no lowering. Generate only the alternatives that can apply to that target, including cases where the builder can refuse particular text.
+### First invocation
+
+**Public calls only.** Translation and every lowering use the public portable surface available to application code. A lowering is written once against portable values and the public builders its replacement needs. It cannot import grammar modules, call generated helpers or raw factories, inspect an engine handle, dispatch on a language name, replay slot selection or pass a hidden argument to a builder. Work that the public surface cannot express is a gap to report. Never fill it with a grammar-specific copy of the build path.
+
+The existing portable builder owns form selection, placement and strict construction. Use the same calls for original children and newly created structures. A typed slot resolves its input as usual, then invokes the public entry for a child that needs building. A value already built there follows normal placement. Do not add a second traversal, a parallel registry, a public-versus-internal pair of builders or a generator for per-grammar lowering bodies. Only the available paths, existing target builders and declared preferences vary by target. Generation validates the declared dependencies, unknown paths and missing preferences. Runtime wiring selects among the validated functions.
+
+1. A target surface has a stable callable for each admitted path. Constructing the surface, reading a property, destructuring a function and inspecting a parent namespace cause no resolution. Preserve child properties on paths that are themselves callable.
+2. On the **first invocation** resolve that path for this target. A directly supported path binds to its generated builder. A missing path with one applicable lowering binds to that lowering function itself. Where alternatives or value-dependent refusals are possible, keep the remaining choices in the shared public build machinery and evaluate them per call. Unsupported input has a located refusal.
+3. Remember the callable in that target's closure. Publish it after binding succeeds and before invoking it. A failed bind leaves the entry unbound. A failed input does not poison the binding. Later calls, including a function captured before the first call, reuse it. A different engine or feature composition cannot inherit another target's binding.
+4. Keep the current slot, origin, preferences, facts, ownership and cycle checks within the existing build operation. A call from a lowering has exactly the public signature. Never cache a built node, per-value choice, caller override, refusal or active stack. Different target configurations have independent bindings. Calls stay synchronous once the surface is loaded.
+
+For example, once the proposed hexadecimal float case has proved exactness and excluded any unrepresented attributes, the entire construction step is an ordinary public call. The input has a numeric value. The builder chooses the target representation.
+
+```ts
+return build.literal.number.float({ $value: input.$value })
+```
+
+A caller can make the same call with the same input. A lowering does not know whether the callee was bound to direct construction or another lowering. The public builder alone handles [recognized text refusals](#5-when-the-target-has-the-form-but-refuses-the-text). A missing fact, cycle or unrelated exception never selects a fallback.
+
+### Nested calls and cycles
+
+Each lowering calls only the public builders for the forms it creates. Those calls participate in the same operation automatically. A nested call can reach another lowering even when the intermediate structure never appeared in the input. Use projected values and the same destination constraints. Do not render or reparse between steps. A parent must accept the actual final form, including its position, before committing. Do not build the final node twice.
+
+For example, consider a target with ordinary strings and no raw or multiline form. Start with a fully materialized raw multiline string holding a literal backslash and a line feed. The following is a proposed trace.
+
+| Call | Bound function | Work for this occurrence |
+| --- | --- | --- |
+| `build.literal.string.raw.multiline` | `multiline` lowering | Preserve the decoded character sequence. Call `build.literal.string.multiline`. |
+| `build.literal.string.multiline` | `string` lowering | Make ordinary string parts for the same text. Call `build.literal.string`. |
+| `build.literal.string` | Strict target builder | Build the text and escape parts once. Check the resulting string in the requested slot. |
+
+If the target has multiline strings, the middle call builds directly. If the target also accepts the original raw multiline form, neither lowering runs. The trace is one source mapping with ordered steps. Each step records the chosen name, evidence and origin. The target's encoder escapes the characters once.
+
+**Termination.** For declared mandatory calls, check at generation whether there is a route to a direct target form. Reject a closed cycle with no exit and report the participating paths. Do not reject a grammar simply because its child slots are recursive. Check dynamic choices during execution too.
+
+- Keep an active stack **per operation**. Before entering a lowering, test the original source occurrence, canonical requested path and selected lowering identity (feature, needs and name) against that stack. The target is fixed for this operation. A newly created form inherits its source origin, even if it has a new object identity, route or slot. For a rewrite of several occurrences, keep the original group as the origin. Generated descendants cannot invent a fresh source occurrence.
+- Re-entering the same active lowering for the same origin is a cycle. Report the original site and the ordered calls, including the closing call. Stop that candidate without publishing partial nodes. Always unwind in `finally` and balance holds, including after a refusal. Never try another rule just to escape a cycle.
+- Descent into a distinct original child starts from that child's own origin. The same rule on that child, a sibling or a later invocation is valid. A process-wide visited set would reject these legal calls.
+
+Nested calls inherit all prerequisites. They cannot enable a meaning-changing choice implicitly. A caller must explicitly name that choice at the relevant feature. Missing evidence anywhere prevents publication. A failure must leave the next independent build usable.
 
 ## 10. Prior art
 
@@ -263,7 +302,7 @@ Before adopting an expression row, list its exact prerequisite features and the 
 | [MLIR's dialect conversion](https://mlir.llvm.org/docs/DialectConversion/) | a pattern names the operation it replaces and those it writes; the target says what is legal | lacks, needs and delta |
 | the same, dynamic legality | only some instances of an operation are legal | [section 5](#5-when-the-target-has-the-form-but-refuses-the-text) |
 | the same, several patterns | sorted by the shortest chain, then by a number | not taken over: the choice would be hidden in an order |
-| the same, chains | a pattern may write something that isn't legal yet | not needed, since one step is enough |
+| the same, chains | a pattern may write something that isn't legal yet | explicit nested builder calls with cycle checks |
 | [LLVM's `TargetLowering`](https://llvm.org/docs/doxygen/classllvm_1_1TargetLowering.html) | the target states what happens to an operation it lacks | the target language's default |
 | [Babel's assumptions](https://babeljs.io/docs/assumptions) | the caller picks between output forms by name | the caller's choice by name |
 | Rust's `beautify_doc_string` | drops the column of `*` of a doc block if every line has it at one place | the text of lowerings 1 and 2 |
@@ -282,5 +321,8 @@ Before adopting an expression row, list its exact prerequisite features and the 
 - For code, test a direct build, an automatic rewrite requiring no extra facts, and the same conditional rewrite with facts supplied by the caller, established by the resolver, and missing. Naming the rewrite must still fail in the last case.
 - A meaning-changing rewrite requires an explicit name even when it is the only candidate or a preferred result was refused. Exercise both refusals and the named choice.
 - For lowerings of code, the source and the result are run and compared, the early stops and the number of calls included.
-- A target that has every feature of the source gets exactly the structure it was given.
+- A target that accepts the entire input directly runs no lowering. A text refusal still follows [section 5](#5-when-the-target-has-the-form-but-refuses-the-text).
+- Run the same lowering against two targets through their public surfaces alone. Verify nested calls reach the public entries, including from a generated parent. Check imports and type-check against only the required public surface. Refuse any design that needs an internal helper or unexposed placement argument in lowering code.
+- Count bindings separately from executions. A cold nested build binds each reached path once. Repeating it uses the same functions with fresh values. An unused path stays unbound.
+- Check a direct parent with a lowered child, a generated intermediate needing another lowering, a target that can stop early, repeated siblings, an indirect cycle and a successful retry after unwinding.
 - Object and arena storage give the same result.
