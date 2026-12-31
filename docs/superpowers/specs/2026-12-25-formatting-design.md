@@ -243,6 +243,16 @@ The first fact is derived with the joins of section 6: a space is put into the g
 - **Typescript declares the automatic semicolon as the pattern it is:** a line break that no continuing character follows (`(`, `[`, `.`, an operator, a backtick). The rest is derived. Where that token could be read in a gap, the gap takes no line break. Where the next text begins with a continuing character, the writer writes the `;` although the option asks for none.
 - **Python declares how a break is spelled:** plain inside `()`, `[]` and `{}`, and with a `\` before it everywhere else. Its key is `layout: { newline: { outside, within } }`. The break between two statements is a token of its own and isn't concerned.
 - **The other places are found by trying,** as the first fact is, with a line break in place of the space. Rust's two come out of that.
+- **Two kinds of options lose the line break** (the user, 2026-12-31: "Remove it....."): the one for a gap beside a token, as after typescript's `return`, and the one for a kind's own edge, as before every object literal. An edge applies wherever its kind stands, so it loses the break if the kind can stand at a place that takes none, although it would be harmless elsewhere. No grammar's own default is among them. The numbers are from a trial and will move a little; c# isn't counted yet:
+
+  | language | beside a token | before a kind | after a kind |
+  | --- | --- | --- | --- |
+  | typescript | 72 of 628 | 61 of 209 | 60 of 209 |
+  | go | 69 of 209 | 82 of 118 | 54 of 118 |
+  | rust | 5 of 617 | 45 of 203 | 1 of 203 |
+  | java | 0 of 259 | 2 of 139 | 0 of 139 |
+
+  *Open:* rust reads `return⏎y` as `return y`, so the derived fact leaves rust that option. Whether rust gives it up too is the user's to say.
 - **Where the parser takes a line break that the language's compiler refuses,** the grammar is repaired ([shared grammar rules](2026-12-25-grammar-rules-design.md#1-what-a-grammars-layer-is-for)). Typescript has two such places, after `throw` and before `=>`. No option works around it.
 
 ## 8. Blank lines between groups
