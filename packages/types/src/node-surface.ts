@@ -116,11 +116,14 @@ export type Narrowed<S, R, Reads> = { readonly $with: NarrowedSetters<S, R, Read
 	readonly [NarrowingMember]?: Admit<R>;
 };
 
+export interface BuiltPlacement<Input> {
+	readonly [NarrowingMember]: Input;
+}
+
 /** The ordinary live reads of a kind, with the exact inputs retained for placement checks. */
 export type BuiltWith<S, R, Reads> = {
 	readonly $with: NarrowedSetters<S, R, Reads>;
-	readonly [NarrowingMember]: Pick<R, '$type' & keyof R> & NodeMarker & BuiltInputs<R>;
-} & Omit<S, keyof Reads> & Pick<S, keyof Reads & keyof S>;
+} & BuiltPlacement<Pick<R, '$type' & keyof R> & NodeMarker & BuiltInputs<R>> & Omit<S, keyof Reads> & Pick<S, keyof Reads & keyof S>;
 
 /** The slots `K` of a node read as `R`, each giving the bound node of the kind `R` names. A project's declaration file names it where it writes out the type of a read. */
 export type NarrowedReads<R, K extends keyof R, ByKindId> = { readonly [P in K]: R[P] extends () => infer X ? () => Resolve<X, ByKindId> : R[P] };
@@ -472,7 +475,7 @@ type AdmitNode<V> = V extends { readonly $type: infer Id extends number }
 	? [NarrowedKeys<V, NarrowingMarkers>] extends [never]
 		? { readonly $type: Id } & NodeMarker
 		: { readonly $type: Id } & NodeMarker &
-				({ readonly [NarrowingMember]: AdmittedReads<V> } | AdmittedReads<V>)
+				(BuiltPlacement<AdmittedReads<V>> | AdmittedReads<V>)
 	: V extends readonly unknown[]
 		? { [I in keyof V]: Admit<V[I]> }
 		: V;

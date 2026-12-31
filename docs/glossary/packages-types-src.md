@@ -1402,6 +1402,10 @@ A node of the fold handed back by its own builder. A bound node keeps its exact 
 
 `Admit` checks the numeric `$type` and `NodeMarker`. A restricted position also requires all the narrowed slots. A grammar surface can meet this condition through its accessors and a builder through a required `NarrowingMember`. A list of unknown length cannot pass as a singleton. Arrays and tuples map item by item, and other values pass unchanged.
 
+### `packages/types/src/node-surface.ts::BuiltPlacement`
+
+A builder's input facts under the required type-only `NarrowingMember`. Both `BuiltWith` and `AdmitNode` use this interface so a consumer can export an inferred setter without its declaration having to name the symbol directly.
+
 ### `packages/types/src/node-surface.ts::BuiltWith`
 
 A builder result keeps the ordinary accessors of `S`. Its required `NarrowingMember` records the admitted inputs of `R` for placement. A second handle can edit the node before an accessor is called. Splitting the surface into `Omit` and `Pick` keeps the same accessor signatures while letting TypeScript compare only the keys in question. Intersecting with all of `S` directly exceeded the checker's instantiation depth on nested folds.
