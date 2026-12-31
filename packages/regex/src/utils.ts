@@ -6,7 +6,9 @@ import type {
 	QuerySlotKinds,
 	QuerySlots,
 	StructureTable,
-	TriviaFacts
+	TriviaFacts,
+	VisitPlaces,
+	VisitStored
 } from '@sittir/types';
 import { bindRuntime } from '@sittir/common/utils';
 import { KIND_NAMES, type RegexTypeMap } from './types.js';
@@ -328,6 +330,133 @@ export const querySlotKinds: QuerySlotKinds = (kind, slot) => {
 			}
 		default:
 			return [];
+	}
+};
+
+const NO_WORDS: readonly number[] = [];
+const words0: readonly number[] = [14];
+const words1: readonly number[] = [2, 4, 5, 6, 54];
+export const visitStored: VisitStored = (kind, stored, slot, word) => {
+	switch (kind) {
+		case 43:
+		case 51:
+		case 55:
+		case 73:
+			return slot('_content', stored._content, NO_WORDS);
+		case 52:
+			return slot('_terms', stored._terms, NO_WORDS);
+		case 53:
+			return slot('_term_group', stored._term_group, NO_WORDS);
+		case 56:
+		case 57:
+			return slot('_operator', stored._operator, NO_WORDS) && slot('_pattern', stored._pattern, NO_WORDS);
+		case 58:
+			return (
+				word('_negation', stored._negation, 83) &&
+				word('_leading', stored._leading, 14) &&
+				slot('_class_atoms', stored._class_atoms, NO_WORDS) &&
+				word('_trailing', stored._trailing, 14)
+			);
+		case 59:
+			return slot('_posix_class_name', stored._posix_class_name, NO_WORDS);
+		case 61:
+			return slot('_start', stored._start, words0) && slot('_end', stored._end, words0);
+		case 62:
+		case 64:
+			return slot('_pattern', stored._pattern, NO_WORDS);
+		case 63:
+			return (
+				slot('_operator', stored._operator, NO_WORDS) &&
+				slot('_group_name', stored._group_name, NO_WORDS) &&
+				slot('_pattern', stored._pattern, NO_WORDS)
+			);
+		case 67:
+		case 68:
+		case 69:
+			return word('_lazy', stored._lazy, 77);
+		case 70:
+			return slot('_content', stored._content, NO_WORDS) && word('_lazy', stored._lazy, 77);
+		case 71:
+		case 72:
+			return slot('_group_name', stored._group_name, NO_WORDS);
+		case 75:
+			return (
+				slot('_unicode_property_value_expression_group', stored._unicode_property_value_expression_group, NO_WORDS) &&
+				slot('_unicode_property_value', stored._unicode_property_value, NO_WORDS)
+			);
+		case 78:
+			return slot('_content', stored._content, words1) && slot('_quantifier', stored._quantifier, NO_WORDS);
+		case 79:
+			return slot('_decimal_digits', stored._decimal_digits, NO_WORDS);
+		case 80:
+			return (
+				slot('_decimal_digits', stored._decimal_digits, NO_WORDS) &&
+				slot('_count_quantifier_group', stored._count_quantifier_group, NO_WORDS)
+			);
+		case 81:
+			return (
+				slot('_character_class_escape_text2', stored._character_class_escape_text2, NO_WORDS) &&
+				slot('_unicode_property_value_expression', stored._unicode_property_value_expression, NO_WORDS)
+			);
+		case 82:
+			return slot('_unicode_property_name', stored._unicode_property_name, NO_WORDS);
+		case 84:
+			return slot('_enabled', stored._enabled, NO_WORDS) && slot('_pattern', stored._pattern, NO_WORDS);
+		case 85:
+			return (
+				slot('_enabled', stored._enabled, NO_WORDS) &&
+				slot('_disabled', stored._disabled, NO_WORDS) &&
+				slot('_pattern', stored._pattern, NO_WORDS)
+			);
+		case 86:
+			return slot('_disabled', stored._disabled, NO_WORDS) && slot('_pattern', stored._pattern, NO_WORDS);
+		default:
+			return true;
+	}
+};
+
+export const visitPlaces: VisitPlaces = (kind, cell, list, flag) => {
+	switch (kind) {
+		case 43:
+		case 51:
+		case 55:
+		case 59:
+		case 62:
+		case 64:
+		case 71:
+		case 72:
+		case 73:
+		case 79:
+		case 82:
+			return cell(0, 2, NO_WORDS);
+		case 52:
+		case 53:
+			return list(0, 2, NO_WORDS);
+		case 56:
+		case 57:
+		case 75:
+		case 80:
+		case 81:
+		case 84:
+		case 86:
+			return cell(0, 2, NO_WORDS) && cell(1, 3, NO_WORDS);
+		case 58:
+			return flag(0, 2, 0, 83) && flag(1, 2, 1, 14) && list(2, 3, NO_WORDS) && flag(3, 2, 2, 14);
+		case 61:
+			return cell(0, 2, words0) && cell(1, 3, words0);
+		case 63:
+		case 85:
+			return cell(0, 2, NO_WORDS) && cell(1, 3, NO_WORDS) && cell(2, 4, NO_WORDS);
+		case 67:
+		case 68:
+		case 69:
+			return flag(0, 2, 0, 77);
+		case 70:
+			return cell(0, 3, NO_WORDS) && flag(1, 2, 0, 77);
+		case 78:
+			return cell(0, 2, words1) && cell(1, 3, NO_WORDS);
+		default:
+			return true;
 	}
 };
 

@@ -26,7 +26,7 @@ describe.each([
 	it('refuses a separator the list cannot have, and names those it takes', () => {
 		const { kinds, made, keyed } = open();
 		const takes = 'VarSpecs.separator: takes one of kinds.SourceFileText, kinds.Semi, kinds.Null, not ';
-		for (const [separator, named] of [[kinds.Dash, String(kinds.Dash)], [12345, '12345']] as const) {
+		for (const [separator, named] of [[kinds.Dash, `${kinds.Dash} (dash)`], [12345, '12345']] as const) {
 			expect(() => made({ separator })).toThrow(takes + named);
 			expect(() => keyed({ separator })).toThrow(takes + named);
 			expect(() => made({ separator: kinds.Semi }).$update((draft) => void (draft.separator = separator))).toThrow(takes + named);

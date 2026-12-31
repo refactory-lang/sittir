@@ -5692,3 +5692,57 @@ export function triviaInterior(kind: number): boolean {
 	}
 	return false;
 }
+
+export function refusedComments(kind: number, side: 'leading' | 'trailing'): readonly number[] {
+	switch (kind) {
+		case 124 /* InterpolationFormatClauseText */:
+		case 137 /* StringLiteralContent */:
+		case 228 /* EscapeSequenceSimple */:
+		case 229 /* EscapeSequenceHex */:
+		case 230 /* EscapeSequenceUnicodeFixed */:
+		case 231 /* EscapeSequenceUnicodeWide */:
+		case 244 /* StringContent */:
+		case 247 /* RawStringContent */:
+		case 439 /* Interpolation */:
+			return [
+				167 /* CommentArm1 */, 168 /* CommentArm2 */, 504 /* PreprocRegion */, 505 /* PreprocEndregion */,
+				506 /* PreprocLine */, 507 /* PreprocPragma */, 508 /* PreprocNullable */, 509 /* PreprocError */,
+				510 /* PreprocWarning */, 511 /* PreprocDefine */, 512 /* PreprocUndef */
+			];
+		case 138 /* StringLiteralEncoding */:
+		case 241 /* InterpolationEndQuote */:
+		case 242 /* InterpolationOpenBrace */:
+		case 246 /* RawStringEnd */:
+		case 638 /* InterpolationQuote */:
+			return side === 'leading'
+				? [
+						167 /* CommentArm1 */, 168 /* CommentArm2 */, 504 /* PreprocRegion */, 505 /* PreprocEndregion */,
+						506 /* PreprocLine */, 507 /* PreprocPragma */, 508 /* PreprocNullable */, 509 /* PreprocError */,
+						510 /* PreprocWarning */, 511 /* PreprocDefine */, 512 /* PreprocUndef */
+					]
+				: [];
+		case 237 /* InterpolationRegularStart */:
+		case 239 /* InterpolationRawStart */:
+		case 245 /* RawStringStart */:
+		case 441 /* InterpolationFormatClause */:
+			return side === 'leading'
+				? []
+				: [
+						167 /* CommentArm1 */, 168 /* CommentArm2 */, 504 /* PreprocRegion */, 505 /* PreprocEndregion */,
+						506 /* PreprocLine */, 507 /* PreprocPragma */, 508 /* PreprocNullable */, 509 /* PreprocError */,
+						510 /* PreprocWarning */, 511 /* PreprocDefine */, 512 /* PreprocUndef */
+					];
+		case 238 /* InterpolationVerbatimStart */:
+			return side === 'leading' ? [] : [167 /* CommentArm1 */];
+		case 240 /* InterpolationStartQuote */:
+		case 243 /* InterpolationCloseBrace */:
+			return side === 'leading'
+				? [167 /* CommentArm1 */]
+				: [
+						167 /* CommentArm1 */, 168 /* CommentArm2 */, 504 /* PreprocRegion */, 505 /* PreprocEndregion */,
+						506 /* PreprocLine */, 507 /* PreprocPragma */, 508 /* PreprocNullable */, 509 /* PreprocError */,
+						510 /* PreprocWarning */, 511 /* PreprocDefine */, 512 /* PreprocUndef */
+					];
+	}
+	return [];
+}

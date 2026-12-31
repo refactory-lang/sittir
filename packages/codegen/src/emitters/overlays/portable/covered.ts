@@ -1,4 +1,5 @@
-import { entriesHolding, readableEntries, type PlanItems } from '../../../bindings/read-entries.ts';
+import { entriesHolding, readableEntries } from '../../../bindings/read-entries.ts';
+import type { PlanItems } from '@sittir/model/plan-holds';
 import type { PortableCondition } from '@sittir/model/portable-read-table';
 import type { QueryPlan, QuerySubject } from '@sittir/types';
 import type { ReadEntry } from '../../../bindings/routes.ts';

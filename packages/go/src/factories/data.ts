@@ -11,6 +11,7 @@ import {
 	wrapHoisted,
 	isNodeOfKind,
 	hydrateStored,
+	refuseSeparator,
 	refuseSetting,
 	describeValue,
 	blankArmStored,
@@ -591,7 +592,7 @@ export function buildStatementList$data(
 		_separator !== TSKindId.Semi &&
 		_separator !== TSKindId.Null
 	)
-		refuseSetting('StatementList.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', _separator);
+		refuseSeparator('StatementList.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', _separator);
 	if (
 		_delimiter !== undefined &&
 		_delimiter !== Delimiter.None &&
@@ -1089,7 +1090,7 @@ export function buildImportSpecs$data(
 		_separator !== TSKindId.Semi &&
 		_separator !== TSKindId.Null
 	)
-		refuseSetting('ImportSpecs.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', _separator);
+		refuseSeparator('ImportSpecs.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', _separator);
 	if (
 		_delimiter !== undefined &&
 		_delimiter !== Delimiter.None &&
@@ -1182,7 +1183,7 @@ export function buildFieldDeclarations$data(
 		_separator !== TSKindId.Semi &&
 		_separator !== TSKindId.Null
 	)
-		refuseSetting('FieldDeclarations.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', _separator);
+		refuseSeparator('FieldDeclarations.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', _separator);
 	if (
 		_delimiter !== undefined &&
 		_delimiter !== Delimiter.None &&
@@ -1216,7 +1217,7 @@ export function buildInterfaceElems$data(
 		_separator !== TSKindId.Semi &&
 		_separator !== TSKindId.Null
 	)
-		refuseSetting('InterfaceElems.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', _separator);
+		refuseSeparator('InterfaceElems.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', _separator);
 	if (
 		_delimiter !== undefined &&
 		_delimiter !== Delimiter.None &&
@@ -1323,7 +1324,7 @@ export function buildSourceFileStatements$data(
 		_separator !== TSKindId.Semi &&
 		_separator !== TSKindId.Null
 	)
-		refuseSetting('SourceFileStatements.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', _separator);
+		refuseSeparator('SourceFileStatements.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', _separator);
 	if (
 		_delimiter !== undefined &&
 		_delimiter !== Delimiter.None &&
@@ -1362,7 +1363,7 @@ export function buildConstSpecs$data(
 		_separator !== TSKindId.Semi &&
 		_separator !== TSKindId.Null
 	)
-		refuseSetting('ConstSpecs.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', _separator);
+		refuseSeparator('ConstSpecs.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', _separator);
 	if (
 		_delimiter !== undefined &&
 		_delimiter !== Delimiter.None &&
@@ -1389,7 +1390,7 @@ export function buildVarSpecs$data(
 		_separator !== TSKindId.Semi &&
 		_separator !== TSKindId.Null
 	)
-		refuseSetting('VarSpecs.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', _separator);
+		refuseSeparator('VarSpecs.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', _separator);
 	if (
 		_delimiter !== undefined &&
 		_delimiter !== Delimiter.None &&
@@ -1421,7 +1422,7 @@ export function buildTypeSpecs$data(
 		_separator !== TSKindId.Semi &&
 		_separator !== TSKindId.Null
 	)
-		refuseSetting('TypeSpecs.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', _separator);
+		refuseSeparator('TypeSpecs.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', _separator);
 	if (
 		_delimiter !== undefined &&
 		_delimiter !== Delimiter.None &&

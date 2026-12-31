@@ -129,7 +129,7 @@ export function objectEngine(this: Held): EngineHandle['current'] | undefined {
 	return this[HANDLE]?.current;
 }
 
-function objectQuery(this: Held): object {
+export function objectQuery(this: Held): object {
 	const handle = this[HANDLE];
 	if (handle === undefined) throw new Error(NO_ENGINE);
 	return queryOf(handle, this);
@@ -145,10 +145,9 @@ function positionIn(data: NodeData, route: ObjectLink | null | undefined): { rea
 }
 
 export function showPosition(node: object): void {
-	const read = node as { -readonly [K in keyof Held]: Held[K] } & { $_layout?: unknown; $query?: unknown; $snapshot?: unknown };
+	const read = node as { -readonly [K in keyof Held]: Held[K] } & { $_layout?: unknown; $snapshot?: unknown };
 	read.$_layout = positionIn(read[INPUT], read.$link);
 	if (read.$_layout === undefined || read[HANDLE] === undefined) return;
-	read.$query = objectQuery;
 	read.$snapshot = handleSnapshot;
 }
 
@@ -180,7 +179,10 @@ export function interiorLeafView(data: NodeData, handle: EngineHandle | undefine
 
 export function errorView(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = leafView(data, handle, route);
-	if (coordinateOf(data) !== undefined) showPosition(node);
+	if (coordinateOf(data) !== undefined) {
+		showPosition(node);
+		if (handle !== undefined) Object.assign(node, { $query: objectQuery });
+	}
 	if (data.$errors !== undefined) Object.assign(node, { $errors: data.$errors });
 	return node;
 }
@@ -692,6 +694,11 @@ export function withOptions<N>(node: N, options: object): N {
 	let out: unknown = node;
 	for (const [key, value] of Object.entries(options)) if (value !== undefined) out = optionSetter(out, key)(value);
 	return out as N;
+}
+
+export function refuseSeparator(where: string, takes: string, value: unknown): never {
+	const name = typeof value === 'number' ? currentHandle()?.current.trivia.kindName(value) : undefined;
+	refuseSetting(where, takes, name === undefined ? value : `${value} (${name})`);
 }
 
 export function refuseSetting(where: string, takes: string, value: unknown): never {

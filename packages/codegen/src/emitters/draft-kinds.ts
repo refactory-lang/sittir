@@ -1,5 +1,6 @@
 import { asciiJson } from '../util/generated-source.ts';
 import type { KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
+import type { CommentSides } from '@sittir/model/join-seams';
 import type { InnerSideCtx } from '../compiler/model/trivia.ts';
 import { kindIdRef } from './kind-discriminant.ts';
 import { triviaPositionsOf } from './node-members.ts';
@@ -187,6 +188,29 @@ export function triviaInteriorLines({ nodes, leaves }: ViewedKinds, ctx: InnerSi
 		'      return true;',
 		'  }',
 		'  return false;',
+		'}'
+	];
+}
+
+export function refusedCommentsLines(commentSides: ReadonlyMap<string, CommentSides>, unprinted: ReadonlySet<string>, kindEntries: readonly KindEnumEntry[]): string[] {
+	const answers = new Map<string, Record<keyof CommentSides, string>>();
+	const listOf = (kinds: ReadonlySet<string>): string => `[${kindEntries.filter(({ kind }) => kinds.has(kind) && !unprinted.has(kind)).toSorted((a, b) => a.id - b.id).map(kindIdLiteral).join(', ')}]`;
+	for (const entry of kindEntries) {
+		const sides = commentSides.get(entry.kind) ?? commentSides.get(entry.symbolName ?? entry.kind);
+		if (sides !== undefined && sides.leading.size + sides.trailing.size > 0) answers.set(kindIdLiteral(entry), { leading: listOf(sides.leading), trailing: listOf(sides.trailing) });
+	}
+	if (answers.size === 0) return ["export function refusedComments(_kind: number, _side: 'leading' | 'trailing'): readonly number[] {", '  return [];', '}'];
+	const alike = Map.groupBy(answers, ([, { leading, trailing }]) => `${leading}|${trailing}`);
+	const sided = [...answers.values()].some(({ leading, trailing }) => leading !== trailing);
+	return [
+		`export function refusedComments(kind: number, ${sided ? 'side' : '_side'}: 'leading' | 'trailing'): readonly number[] {`,
+		'  switch (kind) {',
+		...[...alike.values()].flatMap((held) => {
+			const { leading, trailing } = held[0]![1];
+			return [...held.map(([kind]) => `    case ${kind}:`), `      return ${leading === trailing ? leading : `side === 'leading' ? ${leading} : ${trailing}`};`];
+		}),
+		'  }',
+		'  return [];',
 		'}'
 	];
 }

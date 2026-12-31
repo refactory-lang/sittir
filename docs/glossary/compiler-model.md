@@ -5897,7 +5897,11 @@ A token that joins the token after it with some of its texts, by its model kind.
 
 ### `packages/codegen/src/compiler/model/join-seams/file.ts::TightSeamRecord`
 
-A seam that admits no space: a space inserted there lexes into a token beside it, or is a parse error (`reason`), shown on the witness's `previous` and `next` texts. Without `after` the record holds for the whole seam, and the render drops the seam's site. With `after` it holds only when the token before the seam comes from that member of the same owner (`owner:members.i`): the render makes the boundary between the two members tight (`JoinFacts.tightAfter`), and keeps the site where another member comes before. A seam with no spaced witness at all gets one record without `after`.
+A seam that admits no space: a space inserted there lexes into a token beside it, or is a parse error (`reason`), shown on the witness's `previous` and `next` texts. Without `after` the record holds for the whole seam, and the render drops the seam's site. With `after` it holds only when the token before the seam comes from that member of the same owner (`owner:members.i`): the render makes the boundary between the two members tight (`JoinFacts.tightAfter`), and keeps the site where another member comes before. A seam with no spaced witness at all gets one record without `after`, unless its comment trials differ: where no comment reads behind one member and some comment reads behind another, only the first is tight. A scanner can take a space into the next token at a place that still holds an extra, as C#'s does before the brace of an interpolation.
+
+### `packages/codegen/src/compiler/model/join-seams/file.ts::CommentTrialRecord`
+
+What a tight seam does with a comment: `reads` lists the comment kinds that, written at the seam, read back as a comment with the rest of the tree unchanged. A form that is missing there became text of a token, or broke the parse. `after` names the member before the seam that the trial was made behind, where the witness gave it. The kinds that were tried are the file's `commentKinds`.
 
 ### `packages/codegen/src/compiler/model/join-seams/file.ts::SpacedWitness`
 
@@ -6029,6 +6033,24 @@ The reason a tight record gives when the text with `SEAM_SPACE` inserted at the 
 
 The reason a tight record gives when the inserted space was neither skipped as layout nor taken into a visible leaf: the next token was not lexed from right after it (`spaceIsPadding`), so a hidden token took it.
 
+### `packages/codegen/src/compiler/model/join-seams/comment-trial.ts::CommentSample`
+
+One comment form of a grammar as the trials write it: the kind, and a text of it.
+
+### `packages/codegen/src/compiler/model/join-seams/comment-trial.ts::commentSamplesOf`
+
+A text for each named extra of the grammar, built from its token's pattern, else the first one the corpus holds. A form that ends its line gets a line break, since what follows would otherwise be part of it. A form with neither gets no sample and is not tried.
+
+### `packages/codegen/src/compiler/model/join-seams/comment-trial.ts::commentsReadAt`
+
+The comment kinds that can stand at a place of a source: each sample is written there and parsed, and counts when the parse has no error, holds an extra of that kind right there, and is otherwise the same tree.
+
+### `packages/codegen/src/compiler/model/join-seams/comment-sides.ts::commentSidesOf`
+
+For each kind, the comment kinds that cannot stand before and after it. It walks every rule the start rule reaches and asks of each gap between two members what the trials found (`CommentTrialRecord`). A gap that is not tight refuses nothing; a tight one refuses the forms that did not read there; a gap before an immediate token without a trial refuses all, as no extra can stand there. A trial counts for the member it was made behind. It refuses its forms there also where the seam is tight only behind another member. A gap that has trials only behind other members takes theirs, since the corpus may be unable to hold it: C#'s parser takes no empty interpolated string.
+
+A kind at the edge of a visible kind also stands where that kind stands. A side refuses a form only where every place the kind stands in refuses it, so a kind that stands both inside a string and outside takes the comment everywhere. Where no form that was tried can stand, the forms without a sample are refused too. An aliased node answers under its alias and under the rule it is made from.
+
 ### `packages/codegen/src/compiler/model/join-seams/corpus-witness.ts::SpacedVerdict`
 
 What a space inserted at a seam did to the parse: the `same` tree, a tree that `differs`, or `inseparable`, when the space lexed into a token or was a parse error at the seam.
@@ -6052,6 +6074,10 @@ Reads each error-free corpus source as a witness for seams the built instances c
 ### `packages/codegen/src/compiler/model/join-seams/corpus-witness.ts::spacedOutcome`
 
 Inserts `SEAM_SPACE` at `at` and reparses. `inseparable` when a leaf covers the space (`absorbedAt`), when the reparse has an error at the seam, or when the next token was not lexed from right after the space (a hidden token took it); no outcome when the only error lies elsewhere; otherwise `same` or `differs` by comparing the trees.
+
+### `packages/codegen/src/compiler/model/join-seams/corpus-witness.ts::witnessesBehindOthers`
+
+Tries each seam that some witness found inseparable behind every other member that stands before it in the corpus. What decides a gap can be the member before it: a space before the brace that closes an interpolation is text of a format specifier, and layout after an expression. The other witnesses reach only places whose tokens can take in a space, so a name before the brace is none of them. Here a place is found by its position in the tree (`memberBefore`), once for each member, and gets the space (`spacedOutcome`) and, where that is inseparable, the comments (`commentsReadAt`).
 
 ### `packages/codegen/src/compiler/model/join-seams/corpus-witness.ts::mergedOutcome`
 

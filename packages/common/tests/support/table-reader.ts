@@ -1,4 +1,5 @@
-import { entriesHolding, readableEntries, type PlanItems } from '../../../codegen/src/bindings/read-entries.ts';
+import { entriesHolding, readableEntries } from '../../../codegen/src/bindings/read-entries.ts';
+import type { PlanItems } from '@sittir/model/plan-holds';
 import { hasKind } from '@sittir/common/portable';
 import { valueText } from '@sittir/common/portable/utils';
 import { keywordsRead } from '../../src/portable/slot-values.ts';

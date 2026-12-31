@@ -27,4 +27,5 @@ export interface DraftFunctions {
 	checkDraft(kind: number, node: Readonly<Record<string, () => unknown>>, handle: EngineHandle): void;
 	leafText(kind: number, text: string): string | undefined;
 	triviaInterior(kind: number): boolean;
+	refusedComments(kind: number, side: 'leading' | 'trailing'): readonly number[];
 }

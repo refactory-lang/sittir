@@ -3462,3 +3462,21 @@ export function triviaInterior(kind: number): boolean {
 	}
 	return false;
 }
+
+export function refusedComments(kind: number, side: 'leading' | 'trailing'): readonly number[] {
+	switch (kind) {
+		case 11 /* StringFragment */:
+		case 142 /* EscapeSequenceSimple */:
+		case 143 /* EscapeSequenceOctal */:
+		case 144 /* EscapeSequenceUnicodeFixed */:
+		case 145 /* EscapeSequenceLineBreak */:
+		case 164 /* MultilineStringFragment */:
+		case 165 /* StringInterpolation */:
+			return [117 /* LineComment */, 118 /* BlockComment */];
+		case 131 /* TextBlockWhiteSpace */:
+			return [117 /* LineComment */];
+		case 132 /* _LineTerminator */:
+			return side === 'leading' ? [117 /* LineComment */] : [117 /* LineComment */, 118 /* BlockComment */];
+	}
+	return [];
+}

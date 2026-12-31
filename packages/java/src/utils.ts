@@ -6,7 +6,9 @@ import type {
 	QuerySlotKinds,
 	QuerySlots,
 	StructureTable,
-	TriviaFacts
+	TriviaFacts,
+	VisitPlaces,
+	VisitStored
 } from '@sittir/types';
 import { bindRuntime } from '@sittir/common/utils';
 import { KIND_NAMES, type JavaTypeMap } from './types.js';
@@ -2321,6 +2323,784 @@ export const querySlotKinds: QuerySlotKinds = (kind, slot) => {
 			}
 		default:
 			return [];
+	}
+};
+
+const NO_WORDS: readonly number[] = [];
+const words0: readonly number[] = [305];
+const words1: readonly number[] = [7, 8, 16, 115];
+const words2: readonly number[] = [102, 103, 104, 105, 106, 107, 108, 109];
+const words3: readonly number[] = [102, 103, 104, 105, 106, 107, 108, 109, 110];
+const words4: readonly number[] = [7, 8, 16, 115, 299];
+const words5: readonly number[] = [7, 8, 16, 102, 103, 104, 105, 106, 107, 108, 109, 115, 299];
+const words6: readonly number[] = [310];
+const words7: readonly number[] = [64];
+const words8: readonly number[] = [85, 86];
+const words9: readonly number[] = [115, 299];
+export const visitStored: VisitStored = (kind, stored, slot, word) => {
+	switch (kind) {
+		case 2:
+		case 4:
+		case 6:
+		case 141:
+			return slot('_content', stored._content, NO_WORDS) && slot('_suffix', stored._suffix, NO_WORDS);
+		case 3:
+		case 5:
+			return (
+				slot('_radix_prefix', stored._radix_prefix, NO_WORDS) &&
+				slot('_content', stored._content, NO_WORDS) &&
+				slot('_suffix', stored._suffix, NO_WORDS)
+			);
+		case 117:
+		case 118:
+		case 134:
+		case 135:
+		case 136:
+		case 137:
+		case 142:
+		case 143:
+		case 144:
+		case 145:
+		case 182:
+		case 196:
+		case 221:
+		case 343:
+		case 344:
+			return slot('_content', stored._content, NO_WORDS);
+		case 138:
+			return (
+				slot('_integer', stored._integer, NO_WORDS) &&
+				slot('_fraction', stored._fraction, NO_WORDS) &&
+				slot('_marker', stored._marker, NO_WORDS) &&
+				slot('_exponent_sign', stored._exponent_sign, NO_WORDS) &&
+				slot('_exponent', stored._exponent, NO_WORDS) &&
+				slot('_suffix', stored._suffix, NO_WORDS)
+			);
+		case 139:
+			return (
+				slot('_fraction', stored._fraction, NO_WORDS) &&
+				slot('_marker', stored._marker, NO_WORDS) &&
+				slot('_exponent_sign', stored._exponent_sign, NO_WORDS) &&
+				slot('_exponent', stored._exponent, NO_WORDS) &&
+				slot('_suffix', stored._suffix, NO_WORDS)
+			);
+		case 140:
+			return (
+				slot('_integer', stored._integer, NO_WORDS) &&
+				slot('_marker', stored._marker, NO_WORDS) &&
+				slot('_exponent_sign', stored._exponent_sign, NO_WORDS) &&
+				slot('_exponent', stored._exponent, NO_WORDS) &&
+				slot('_suffix', stored._suffix, NO_WORDS)
+			);
+		case 156:
+			return slot('_package', stored._package, NO_WORDS) && slot('_statements', stored._statements, words0);
+		case 165:
+		case 180:
+		case 188:
+		case 201:
+		case 210:
+		case 211:
+		case 213:
+			return slot('_expression', stored._expression, words1);
+		case 168:
+			return slot('_type', stored._type, words2) && slot('_expression', stored._expression, words1);
+		case 169:
+			return (
+				slot('_left', stored._left, NO_WORDS) &&
+				slot('_operator', stored._operator, NO_WORDS) &&
+				slot('_right', stored._right, words1)
+			);
+		case 170:
+			return (
+				slot('_left', stored._left, words1) &&
+				slot('_operator', stored._operator, NO_WORDS) &&
+				slot('_right', stored._right, words1)
+			);
+		case 171:
+			return slot('_left', stored._left, words1) && slot('_right', stored._right, words2);
+		case 172:
+			return slot('_parameters', stored._parameters, NO_WORDS) && slot('_body', stored._body, words1);
+		case 173:
+		case 199:
+			return slot('_element', stored._element, NO_WORDS);
+		case 174:
+			return (
+				slot('_condition', stored._condition, words1) &&
+				slot('_consequence', stored._consequence, words1) &&
+				slot('_alternative', stored._alternative, words1)
+			);
+		case 175:
+		case 339:
+			return slot('_operator', stored._operator, NO_WORDS) && slot('_argument', stored._argument, words1);
+		case 179:
+			return slot('_attributes', stored._attributes, NO_WORDS) && slot('_length', stored._length, words1);
+		case 181:
+			return slot('_type', stored._type, words3);
+		case 183:
+			return (
+				slot('_type_arguments', stored._type_arguments, NO_WORDS) &&
+				slot('_attributes', stored._attributes, NO_WORDS) &&
+				slot('_callee', stored._callee, words2) &&
+				slot('_arguments', stored._arguments, NO_WORDS) &&
+				slot('_body', stored._body, NO_WORDS)
+			);
+		case 184:
+			return slot('_object', stored._object, words4) && slot('_property', stored._property, NO_WORDS);
+		case 185:
+			return slot('_callee', stored._callee, words1) && slot('_arguments', stored._arguments, NO_WORDS);
+		case 186:
+			return slot('_object', stored._object, words1) && slot('_index', stored._index, words1);
+		case 187:
+		case 330:
+			return slot('_callee', stored._callee, NO_WORDS) && slot('_arguments', stored._arguments, NO_WORDS);
+		case 189:
+			return (
+				slot('_object', stored._object, words5) &&
+				slot('_type_arguments', stored._type_arguments, NO_WORDS) &&
+				slot('_method', stored._method, NO_WORDS)
+			);
+		case 190:
+		case 341:
+			return slot('_element', stored._element, words2);
+		case 191:
+			return (
+				slot('_attributes', stored._attributes, NO_WORDS) && slot('_wildcard_bound', stored._wildcard_bound, NO_WORDS)
+			);
+		case 192:
+			return slot('_dimension', stored._dimension, NO_WORDS);
+		case 193:
+		case 212:
+		case 342:
+			return slot('_value', stored._value, NO_WORDS) && slot('_body', stored._body, NO_WORDS);
+		case 194:
+			return slot('_switch_label', stored._switch_label, words6) && slot('_statements', stored._statements, words0);
+		case 197:
+			return slot('_type', stored._type, words2) && slot('_name', stored._name, NO_WORDS);
+		case 198:
+			return slot('_type', stored._type, NO_WORDS) && slot('_arguments', stored._arguments, NO_WORDS);
+		case 200:
+			return slot('_content', stored._content, words7);
+		case 203:
+		case 263:
+			return slot('_statements', stored._statements, words0);
+		case 204:
+			return slot('_expression', stored._expression, NO_WORDS);
+		case 205:
+			return slot('_label', stored._label, NO_WORDS) && slot('_body', stored._body, words0);
+		case 206:
+			return slot('_condition', stored._condition, words1) && slot('_message', stored._message, words1);
+		case 207:
+			return slot('_body', stored._body, words0) && slot('_condition', stored._condition, NO_WORDS);
+		case 208:
+		case 209:
+			return slot('_label', stored._label, NO_WORDS);
+		case 215:
+			return slot('_parameter', stored._parameter, NO_WORDS) && slot('_body', stored._body, NO_WORDS);
+		case 216:
+		case 291:
+		case 317:
+			return (
+				slot('_modifiers', stored._modifiers, NO_WORDS) &&
+				slot('_type', stored._type, words2) &&
+				slot('_name', stored._name, words7) &&
+				slot('_dimensions', stored._dimensions, NO_WORDS)
+			);
+		case 218:
+		case 260:
+			return slot('_body', stored._body, NO_WORDS);
+		case 219:
+			return (
+				slot('_resources', stored._resources, NO_WORDS) &&
+				slot('_body', stored._body, NO_WORDS) &&
+				slot('_handlers', stored._handlers, NO_WORDS) &&
+				slot('_finally_clause', stored._finally_clause, NO_WORDS)
+			);
+		case 220:
+			return slot('_resources', stored._resources, NO_WORDS);
+		case 222:
+			return (
+				slot('_condition', stored._condition, NO_WORDS) &&
+				slot('_consequence', stored._consequence, words0) &&
+				slot('_alternative', stored._alternative, words0)
+			);
+		case 223:
+			return slot('_condition', stored._condition, NO_WORDS) && slot('_body', stored._body, words0);
+		case 224:
+			return (
+				slot('_initializers', stored._initializers, NO_WORDS) &&
+				slot('_condition', stored._condition, words1) &&
+				slot('_increments', stored._increments, NO_WORDS) &&
+				slot('_body', stored._body, words0)
+			);
+		case 225:
+			return (
+				slot('_target', stored._target, NO_WORDS) &&
+				slot('_iterable', stored._iterable, words1) &&
+				slot('_body', stored._body, words0)
+			);
+		case 227:
+		case 245:
+			return slot('_path', stored._path, NO_WORDS);
+		case 228:
+			return slot('_path', stored._path, NO_WORDS) && slot('_arguments', stored._arguments, NO_WORDS);
+		case 229:
+			return slot('_content', stored._content, words1);
+		case 230:
+			return slot('_parameter', stored._parameter, NO_WORDS) && slot('_value', stored._value, words1);
+		case 232:
+			return slot('_element_values', stored._element_values, NO_WORDS);
+		case 234:
+			return (
+				slot('_attributes', stored._attributes, NO_WORDS) &&
+				slot('_name', stored._name, NO_WORDS) &&
+				slot('_body', stored._body, NO_WORDS)
+			);
+		case 235:
+			return slot('_module_directives', stored._module_directives, NO_WORDS);
+		case 237:
+			return slot('_modifiers', stored._modifiers, words8) && slot('_module', stored._module, NO_WORDS);
+		case 239:
+		case 240:
+			return slot('_package', stored._package, NO_WORDS) && slot('_modules', stored._modules, NO_WORDS);
+		case 241:
+			return slot('_service', stored._service, NO_WORDS);
+		case 242:
+			return slot('_service', stored._service, NO_WORDS) && slot('_providers', stored._providers, NO_WORDS);
+		case 243:
+			return slot('_attributes', stored._attributes, NO_WORDS) && slot('_name', stored._name, NO_WORDS);
+		case 244:
+		case 311:
+			return slot('_argument', stored._argument, NO_WORDS);
+		case 246:
+			return (
+				slot('_modifiers', stored._modifiers, NO_WORDS) &&
+				slot('_name', stored._name, NO_WORDS) &&
+				slot('_implements', stored._implements, NO_WORDS) &&
+				slot('_body', stored._body, NO_WORDS)
+			);
+		case 247:
+			return (
+				slot('_enum_constants', stored._enum_constants, NO_WORDS) &&
+				slot('_enum_body_declarations', stored._enum_body_declarations, NO_WORDS)
+			);
+		case 248:
+		case 259:
+			return slot('_class_body_declarations', stored._class_body_declarations, words0);
+		case 249:
+			return (
+				slot('_modifiers', stored._modifiers, NO_WORDS) &&
+				slot('_name', stored._name, NO_WORDS) &&
+				slot('_arguments', stored._arguments, NO_WORDS) &&
+				slot('_body', stored._body, NO_WORDS)
+			);
+		case 250:
+			return (
+				slot('_modifiers', stored._modifiers, NO_WORDS) &&
+				slot('_name', stored._name, NO_WORDS) &&
+				slot('_type_parameters', stored._type_parameters, NO_WORDS) &&
+				slot('_extends', stored._extends, NO_WORDS) &&
+				slot('_implements', stored._implements, NO_WORDS) &&
+				slot('_permitting', stored._permitting, NO_WORDS) &&
+				slot('_body', stored._body, NO_WORDS)
+			);
+		case 251:
+		case 290:
+		case 334:
+		case 345:
+		case 348:
+			return slot('_elements', stored._elements, NO_WORDS);
+		case 252:
+			return slot('_type_parameter', stored._type_parameter, NO_WORDS);
+		case 253:
+			return (
+				slot('_attributes', stored._attributes, NO_WORDS) &&
+				slot('_name', stored._name, NO_WORDS) &&
+				slot('_bounds', stored._bounds, NO_WORDS)
+			);
+		case 254:
+		case 255:
+		case 257:
+		case 294:
+			return slot('_type', stored._type, words2);
+		case 256:
+		case 258:
+		case 273:
+			return slot('_type_list', stored._type_list, NO_WORDS);
+		case 261:
+			return (
+				slot('_modifiers', stored._modifiers, NO_WORDS) &&
+				slot('_type_parameters', stored._type_parameters, NO_WORDS) &&
+				slot('_name', stored._name, NO_WORDS) &&
+				slot('_parameters', stored._parameters, NO_WORDS) &&
+				slot('_thrown', stored._thrown, NO_WORDS) &&
+				slot('_body', stored._body, NO_WORDS)
+			);
+		case 265:
+		case 283:
+			return slot('_qualifier', stored._qualifier, NO_WORDS) && slot('_name', stored._name, NO_WORDS);
+		case 266:
+		case 275:
+		case 295:
+			return (
+				slot('_modifiers', stored._modifiers, NO_WORDS) &&
+				slot('_type', stored._type, words2) &&
+				slot('_declarator', stored._declarator, NO_WORDS)
+			);
+		case 267:
+			return (
+				slot('_modifiers', stored._modifiers, NO_WORDS) &&
+				slot('_name', stored._name, NO_WORDS) &&
+				slot('_type_parameters', stored._type_parameters, NO_WORDS) &&
+				slot('_parameters', stored._parameters, NO_WORDS) &&
+				slot('_implements', stored._implements, NO_WORDS) &&
+				slot('_body', stored._body, NO_WORDS)
+			);
+		case 268:
+		case 297:
+			return (
+				slot('_modifiers', stored._modifiers, NO_WORDS) &&
+				slot('_name', stored._name, NO_WORDS) &&
+				slot('_body', stored._body, NO_WORDS)
+			);
+		case 269:
+		case 274:
+			return slot('_elements', stored._elements, words0);
+		case 270:
+			return (
+				slot('_modifiers', stored._modifiers, NO_WORDS) &&
+				slot('_return_type', stored._return_type, words2) &&
+				slot('_name', stored._name, NO_WORDS) &&
+				slot('_dimensions', stored._dimensions, NO_WORDS) &&
+				slot('_default_value', stored._default_value, words1)
+			);
+		case 272:
+			return (
+				slot('_modifiers', stored._modifiers, NO_WORDS) &&
+				slot('_name', stored._name, NO_WORDS) &&
+				slot('_type_parameters', stored._type_parameters, NO_WORDS) &&
+				slot('_extends', stored._extends, NO_WORDS) &&
+				slot('_permitting', stored._permitting, NO_WORDS) &&
+				slot('_body', stored._body, NO_WORDS)
+			);
+		case 277:
+			return (
+				slot('_name', stored._name, words7) &&
+				slot('_dimensions', stored._dimensions, NO_WORDS) &&
+				slot('_value', stored._value, words1)
+			);
+		case 279:
+			return slot('_variable_initializers', stored._variable_initializers, NO_WORDS);
+		case 282:
+			return slot('_attributes', stored._attributes, NO_WORDS) && slot('_type', stored._type, words2);
+		case 284:
+			return slot('_type', stored._type, NO_WORDS) && slot('_type_arguments', stored._type_arguments, NO_WORDS);
+		case 285:
+			return slot('_element', stored._element, words2) && slot('_attributes', stored._attributes, NO_WORDS);
+		case 292:
+			return (
+				slot('_attributes', stored._attributes, NO_WORDS) &&
+				slot('_type', stored._type, words2) &&
+				slot('_qualifier', stored._qualifier, NO_WORDS)
+			);
+		case 293:
+			return (
+				slot('_modifiers', stored._modifiers, NO_WORDS) &&
+				slot('_type', stored._type, words2) &&
+				slot('_attributes', stored._attributes, NO_WORDS) &&
+				slot('_name', stored._name, NO_WORDS)
+			);
+		case 296:
+			return (
+				slot('_modifiers', stored._modifiers, NO_WORDS) &&
+				slot('_type_parameters', stored._type_parameters, NO_WORDS) &&
+				slot('_attributes', stored._attributes, NO_WORDS) &&
+				slot('_return_type', stored._return_type, words3) &&
+				slot('_name', stored._name, NO_WORDS) &&
+				slot('_parameters', stored._parameters, NO_WORDS) &&
+				slot('_dimensions', stored._dimensions, NO_WORDS) &&
+				slot('_thrown', stored._thrown, NO_WORDS) &&
+				slot('_body', stored._body, NO_WORDS)
+			);
+		case 300:
+		case 302:
+		case 314:
+		case 346:
+			return slot('_item', stored._item, NO_WORDS);
+		case 301:
+		case 303:
+			return slot('_item', stored._item, words1);
+		case 306:
+			return slot('_switch_label', stored._switch_label, words6) && slot('_body', stored._body, words1);
+		case 307:
+			return slot('_switch_label', stored._switch_label, words6) && slot('_body', stored._body, NO_WORDS);
+		case 312:
+			return slot('_upper_bound', stored._upper_bound, words2) && slot('_lower_bound', stored._lower_bound, words2);
+		case 313:
+			return slot('_object', stored._object, words1) && slot('_type_arguments', stored._type_arguments, NO_WORDS);
+		case 316:
+			return slot('_attributes', stored._attributes, NO_WORDS);
+		case 318:
+		case 319:
+			return slot('_types', stored._types, words2);
+		case 320:
+		case 321:
+			return slot('_object', stored._object, NO_WORDS);
+		case 323:
+			return (
+				slot('_attributes', stored._attributes, NO_WORDS) &&
+				slot('_type', stored._type, words2) &&
+				slot('_lengths', stored._lengths, NO_WORDS) &&
+				slot('_dimensions', stored._dimensions, NO_WORDS)
+			);
+		case 324:
+			return (
+				slot('_attributes', stored._attributes, NO_WORDS) &&
+				slot('_type', stored._type, words2) &&
+				slot('_dimensions', stored._dimensions, NO_WORDS) &&
+				slot('_value', stored._value, NO_WORDS)
+			);
+		case 325:
+			return slot('_labels', stored._labels, words1) && word('_default_label', stored._default_label, 310);
+		case 326:
+			return slot('_labels', stored._labels, NO_WORDS) && slot('_guard', stored._guard, NO_WORDS);
+		case 328:
+			return (
+				slot('_object', stored._object, words4) &&
+				slot('_type_arguments', stored._type_arguments, NO_WORDS) &&
+				slot('_property', stored._property, NO_WORDS)
+			);
+		case 329:
+			return (
+				slot('_type_arguments', stored._type_arguments, NO_WORDS) &&
+				slot('_callee', stored._callee, words9) &&
+				slot('_arguments', stored._arguments, NO_WORDS)
+			);
+		case 331:
+			return slot('_init', stored._init, NO_WORDS);
+		case 332:
+			return (
+				slot('_object', stored._object, words1) &&
+				slot('_type_arguments', stored._type_arguments, NO_WORDS) &&
+				slot('_attributes', stored._attributes, NO_WORDS) &&
+				slot('_callee', stored._callee, words2) &&
+				slot('_arguments', stored._arguments, NO_WORDS) &&
+				slot('_body', stored._body, NO_WORDS)
+			);
+		case 333:
+			return (
+				slot('_modifiers', stored._modifiers, NO_WORDS) &&
+				slot('_type', stored._type, words2) &&
+				slot('_name', stored._name, words7) &&
+				slot('_dimensions', stored._dimensions, NO_WORDS) &&
+				slot('_value', stored._value, words1)
+			);
+		case 335:
+			return slot('_white_space', stored._white_space, NO_WORDS) && slot('_elements', stored._elements, NO_WORDS);
+		case 336:
+			return slot('_body', stored._body, NO_WORDS) && slot('_handlers', stored._handlers, NO_WORDS);
+		case 337:
+			return (
+				slot('_body', stored._body, NO_WORDS) &&
+				slot('_handlers', stored._handlers, NO_WORDS) &&
+				slot('_finally_clause', stored._finally_clause, NO_WORDS)
+			);
+		case 338:
+			return slot('_argument', stored._argument, words1) && slot('_operator', stored._operator, NO_WORDS);
+		case 340:
+			return slot('_attributes', stored._attributes, NO_WORDS) && slot('_type', stored._type, NO_WORDS);
+		case 347:
+			return (
+				slot('_receiver', stored._receiver, NO_WORDS) &&
+				slot('_formal_parameters_elements_receiver_group', stored._formal_parameters_elements_receiver_group, NO_WORDS)
+			);
+		default:
+			return true;
+	}
+};
+
+export const visitPlaces: VisitPlaces = (kind, cell, list, flag) => {
+	switch (kind) {
+		case 2:
+		case 4:
+		case 6:
+		case 141:
+		case 187:
+		case 193:
+		case 198:
+		case 212:
+		case 215:
+		case 228:
+		case 247:
+		case 265:
+		case 283:
+		case 284:
+		case 330:
+		case 342:
+		case 347:
+			return cell(0, 2, NO_WORDS) && cell(1, 3, NO_WORDS);
+		case 3:
+		case 5:
+		case 268:
+		case 297:
+			return cell(0, 2, NO_WORDS) && cell(1, 3, NO_WORDS) && cell(2, 4, NO_WORDS);
+		case 117:
+		case 118:
+		case 134:
+		case 135:
+		case 136:
+		case 137:
+		case 142:
+		case 143:
+		case 144:
+		case 145:
+		case 182:
+		case 196:
+		case 204:
+		case 208:
+		case 209:
+		case 218:
+		case 220:
+		case 221:
+		case 227:
+		case 232:
+		case 241:
+		case 245:
+		case 256:
+		case 258:
+		case 260:
+		case 273:
+		case 279:
+		case 290:
+		case 311:
+		case 320:
+		case 321:
+		case 345:
+		case 348:
+			return cell(0, 2, NO_WORDS);
+		case 138:
+		case 261:
+		case 267:
+		case 272:
+			return (
+				cell(0, 2, NO_WORDS) &&
+				cell(1, 3, NO_WORDS) &&
+				cell(2, 4, NO_WORDS) &&
+				cell(3, 5, NO_WORDS) &&
+				cell(4, 6, NO_WORDS) &&
+				cell(5, 7, NO_WORDS)
+			);
+		case 139:
+		case 140:
+			return (
+				cell(0, 2, NO_WORDS) &&
+				cell(1, 3, NO_WORDS) &&
+				cell(2, 4, NO_WORDS) &&
+				cell(3, 5, NO_WORDS) &&
+				cell(4, 6, NO_WORDS)
+			);
+		case 156:
+			return cell(0, 2, NO_WORDS) && list(1, 3, words0);
+		case 165:
+		case 180:
+		case 201:
+		case 210:
+		case 211:
+		case 213:
+			return cell(0, 2, words1);
+		case 168:
+			return cell(0, 2, words2) && cell(1, 3, words1);
+		case 169:
+			return cell(0, 2, NO_WORDS) && cell(1, 3, NO_WORDS) && cell(2, 4, words1);
+		case 170:
+			return cell(0, 2, words1) && cell(1, 3, NO_WORDS) && cell(2, 4, words1);
+		case 171:
+			return cell(0, 2, words1) && cell(1, 3, words2);
+		case 172:
+		case 175:
+		case 230:
+		case 339:
+			return cell(0, 2, NO_WORDS) && cell(1, 3, words1);
+		case 173:
+		case 192:
+		case 199:
+		case 235:
+		case 251:
+		case 252:
+		case 300:
+		case 302:
+		case 314:
+		case 316:
+		case 331:
+		case 334:
+		case 343:
+		case 344:
+		case 346:
+			return list(0, 2, NO_WORDS);
+		case 174:
+			return cell(0, 2, words1) && cell(1, 3, words1) && cell(2, 4, words1);
+		case 179:
+			return list(0, 2, NO_WORDS) && cell(1, 3, words1);
+		case 181:
+			return cell(0, 2, words3);
+		case 183:
+			return (
+				cell(0, 2, NO_WORDS) &&
+				list(1, 3, NO_WORDS) &&
+				cell(2, 4, words2) &&
+				cell(3, 5, NO_WORDS) &&
+				cell(4, 6, NO_WORDS)
+			);
+		case 184:
+			return cell(0, 2, words4) && cell(1, 3, NO_WORDS);
+		case 185:
+		case 313:
+		case 338:
+			return cell(0, 2, words1) && cell(1, 3, NO_WORDS);
+		case 186:
+		case 206:
+			return cell(0, 2, words1) && cell(1, 3, words1);
+		case 188:
+		case 229:
+		case 301:
+		case 303:
+			return list(0, 2, words1);
+		case 189:
+			return cell(0, 2, words5) && cell(1, 3, NO_WORDS) && cell(2, 4, NO_WORDS);
+		case 190:
+		case 254:
+		case 257:
+		case 294:
+		case 318:
+		case 319:
+		case 341:
+			return list(0, 2, words2);
+		case 191:
+		case 243:
+		case 326:
+		case 340:
+			return list(0, 2, NO_WORDS) && cell(1, 3, NO_WORDS);
+		case 194:
+			return cell(0, 2, words6) && list(1, 3, words0);
+		case 197:
+			return flag(0, 2, 0) && cell(1, 3, words2) && cell(2, 4, NO_WORDS);
+		case 200:
+			return cell(0, 2, words7);
+		case 203:
+		case 248:
+		case 259:
+		case 263:
+		case 269:
+		case 274:
+			return list(0, 2, words0);
+		case 205:
+		case 223:
+			return cell(0, 2, NO_WORDS) && cell(1, 3, words0);
+		case 207:
+			return cell(0, 2, words0) && cell(1, 3, NO_WORDS);
+		case 216:
+		case 291:
+		case 317:
+			return cell(0, 2, NO_WORDS) && cell(1, 3, words2) && cell(2, 4, words7) && cell(3, 5, NO_WORDS);
+		case 219:
+			return cell(0, 2, NO_WORDS) && cell(1, 3, NO_WORDS) && list(2, 4, NO_WORDS) && cell(3, 5, NO_WORDS);
+		case 222:
+			return cell(0, 2, NO_WORDS) && cell(1, 3, words0) && cell(2, 4, words0);
+		case 224:
+			return cell(0, 2, NO_WORDS) && cell(1, 3, words1) && list(2, 4, NO_WORDS) && cell(3, 5, words0);
+		case 225:
+			return cell(0, 2, NO_WORDS) && cell(1, 3, words1) && cell(2, 4, words0);
+		case 234:
+			return list(0, 3, NO_WORDS) && flag(1, 2, 0) && cell(2, 4, NO_WORDS) && cell(3, 5, NO_WORDS);
+		case 237:
+			return list(0, 2, words8) && cell(1, 3, NO_WORDS);
+		case 239:
+		case 240:
+		case 242:
+		case 335:
+		case 336:
+			return cell(0, 2, NO_WORDS) && list(1, 3, NO_WORDS);
+		case 244:
+			return flag(0, 2, 0) && cell(1, 3, NO_WORDS);
+		case 246:
+		case 249:
+			return cell(0, 2, NO_WORDS) && cell(1, 3, NO_WORDS) && cell(2, 4, NO_WORDS) && cell(3, 5, NO_WORDS);
+		case 250:
+			return (
+				cell(0, 2, NO_WORDS) &&
+				cell(1, 3, NO_WORDS) &&
+				cell(2, 4, NO_WORDS) &&
+				cell(3, 5, NO_WORDS) &&
+				cell(4, 6, NO_WORDS) &&
+				cell(5, 7, NO_WORDS) &&
+				cell(6, 8, NO_WORDS)
+			);
+		case 253:
+			return list(0, 2, NO_WORDS) && cell(1, 3, NO_WORDS) && cell(2, 4, NO_WORDS);
+		case 255:
+			return cell(0, 2, words2);
+		case 266:
+		case 275:
+		case 295:
+			return cell(0, 2, NO_WORDS) && cell(1, 3, words2) && list(2, 4, NO_WORDS);
+		case 270:
+			return (
+				cell(0, 2, NO_WORDS) && cell(1, 3, words2) && cell(2, 4, NO_WORDS) && cell(3, 5, NO_WORDS) && cell(4, 6, words1)
+			);
+		case 277:
+			return cell(0, 2, words7) && cell(1, 3, NO_WORDS) && cell(2, 4, words1);
+		case 282:
+			return list(0, 2, NO_WORDS) && cell(1, 3, words2);
+		case 285:
+			return cell(0, 2, words2) && list(1, 3, NO_WORDS);
+		case 292:
+			return list(0, 2, NO_WORDS) && cell(1, 3, words2) && cell(2, 4, NO_WORDS);
+		case 293:
+			return cell(0, 2, NO_WORDS) && cell(1, 3, words2) && list(2, 4, NO_WORDS) && cell(3, 5, NO_WORDS);
+		case 296:
+			return (
+				cell(0, 2, NO_WORDS) &&
+				cell(1, 3, NO_WORDS) &&
+				list(2, 4, NO_WORDS) &&
+				cell(3, 5, words3) &&
+				cell(4, 6, NO_WORDS) &&
+				cell(5, 7, NO_WORDS) &&
+				cell(6, 8, NO_WORDS) &&
+				cell(7, 9, NO_WORDS) &&
+				cell(8, 10, NO_WORDS)
+			);
+		case 306:
+			return cell(0, 2, words6) && cell(1, 3, words1);
+		case 307:
+			return cell(0, 2, words6) && cell(1, 3, NO_WORDS);
+		case 312:
+			return cell(0, 2, words2) && cell(1, 3, words2);
+		case 323:
+			return list(0, 2, NO_WORDS) && cell(1, 3, words2) && list(2, 4, NO_WORDS) && cell(3, 5, NO_WORDS);
+		case 324:
+			return list(0, 2, NO_WORDS) && cell(1, 3, words2) && cell(2, 4, NO_WORDS) && cell(3, 5, NO_WORDS);
+		case 325:
+			return list(0, 3, words1) && flag(1, 2, 0, 310);
+		case 328:
+			return cell(0, 2, words4) && cell(1, 3, NO_WORDS) && cell(2, 4, NO_WORDS);
+		case 329:
+			return cell(0, 2, NO_WORDS) && cell(1, 3, words9) && cell(2, 4, NO_WORDS);
+		case 332:
+			return (
+				cell(0, 2, words1) &&
+				cell(1, 3, NO_WORDS) &&
+				list(2, 4, NO_WORDS) &&
+				cell(3, 5, words2) &&
+				cell(4, 6, NO_WORDS) &&
+				cell(5, 7, NO_WORDS)
+			);
+		case 333:
+			return (
+				cell(0, 2, NO_WORDS) && cell(1, 3, words2) && cell(2, 4, words7) && cell(3, 5, NO_WORDS) && cell(4, 6, words1)
+			);
+		case 337:
+			return cell(0, 2, NO_WORDS) && list(1, 3, NO_WORDS) && cell(2, 4, NO_WORDS);
+		default:
+			return true;
 	}
 };
 

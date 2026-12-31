@@ -56,6 +56,29 @@ export type QuerySlotPaths = (kind: number, slot: string) => QuerySlotPath | und
 /** The kinds of the nodes and keywords the accessor of `slot` on a node of `kind` can give; none where the slot holds only texts, or `kind` has no such slot. */
 export type QuerySlotKinds = (kind: number, slot: string) => readonly number[];
 
+/**
+ * Hands over what a node of `kind` holds in object storage, slot by slot in the order of its slots, until a visitor returns false; returns whether none did.
+ * `slot` gets what a slot stores, with the words, by kind number, that the slot shows as named; `word` gets the flag or count stored for a keyword the grammar names, and that keyword's kind. A keyword the grammar does not name is left out.
+ */
+export type VisitStored = (
+	kind: number,
+	stored: Readonly<Record<string, unknown>>,
+	slot: (key: string, held: unknown, words: readonly number[]) => boolean,
+	word: (key: string, held: unknown, kind: number) => boolean
+) => boolean;
+
+/**
+ * Hands over the places a record of `kind` holds its slots at in arena storage, in the order of its slots, until a visitor returns false; returns whether none did.
+ * `slot` is the slot's number and `word` the word its record holds it at. `cell` gets the place of one value and `list` that of a list, each with the words, by kind number, that the slot shows as named; `flag` gets the bit that says whether a keyword is there and `count` the word that says how often it is, each with the keyword's kind where the grammar names it.
+ */
+export type VisitPlaces = (
+	kind: number,
+	cell: (slot: number, word: number, words: readonly number[]) => boolean,
+	list: (slot: number, word: number, words: readonly number[]) => boolean,
+	flag: (slot: number, word: number, bit: number, kind?: number) => boolean,
+	count: (slot: number, word: number, kind?: number) => boolean
+) => boolean;
+
 /** What a language reads at or under a vocabulary path. */
 export interface QueryPath {
 	/** The kinds of the nodes read there. */
@@ -303,16 +326,16 @@ type ItemsOf<R> = R extends { readonly $type: unknown } ? R : R extends readonly
 type SlotItem<N, K> = K extends keyof CountedHintOf<N> ? CountedHintOf<N>[K] : N[K & keyof N] extends () => infer R ? ItemsOf<Exclude<R, undefined>> : never;
 
 /**
- * A parsed node's query facet: a lazy view per slot, over the items the slot's accessor returns, or for a repeated keyword
+ * A node's query facet: a lazy view per slot, over the items the slot's accessor returns, or for a repeated keyword
  * its keywords one by one, each by its kind id where the accessor returns their count,
- * and the views of the node's structural children and descendants. `ByParsed` maps each kind id of
- * the grammar to its parsed node type, `Ids` each vocabulary path to the kind ids the grammar reads there and `Members` each
+ * and the views of the node's structural children and descendants. `ByKind` maps each kind id of
+ * the grammar to its node type, parsed under a parsed node and bound under a built or edited one, `Ids` each vocabulary path to the kind ids the grammar reads there and `Members` each
  * supertype and enum kind id to its members (see {@link View}), and `Units` names the kind ids a keyword leaf reads as, which a
  * walk yields as bare numbers.
  */
-export type QueryFacet<N, ByParsed, Ids = {}, Members = {}, Units = never> = { readonly [K in SlotNameOf<N>]: View<SlotItem<N, K>, Ids, Members> } & {
+export type QueryFacet<N, ByKind, Ids = {}, Members = {}, Units = never> = { readonly [K in SlotNameOf<N>]: View<SlotItem<N, K>, Ids, Members> } & {
 	/** The node's direct structural children in source order: named, across its slots, without anonymous tokens or trivia; a keyword leaf as its kind id. */
-	readonly $children: View<ByParsed[keyof ByParsed] | Units, Ids, Members>;
+	readonly $children: View<ByKind[keyof ByKind] | Units, Ids, Members>;
 	/** The node's structural descendants in depth-first pre-order, the node itself excluded; a keyword leaf as its kind id. Comments and other extras are trivia, never descendants. */
-	readonly $descendants: View<ByParsed[keyof ByParsed] | Units, Ids, Members>;
+	readonly $descendants: View<ByKind[keyof ByKind] | Units, Ids, Members>;
 };

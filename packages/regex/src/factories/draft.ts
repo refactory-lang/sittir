@@ -648,3 +648,7 @@ export function leafText(kind: number, text: string): string | undefined {
 export function triviaInterior(_kind: number): boolean {
 	return false;
 }
+
+export function refusedComments(_kind: number, _side: 'leading' | 'trailing'): readonly number[] {
+	return [];
+}

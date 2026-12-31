@@ -21,6 +21,7 @@ import {
 	isNodeOfKind,
 	hydrateStored,
 	refuseLoneDelimiter,
+	refuseSeparator,
 	refuseSetting,
 	describeValue,
 	blankArmStored,
@@ -2385,7 +2386,7 @@ export function buildObjectTypeContent$data(
 		_separator !== TSKindId.Semi &&
 		_separator !== TSKindId.AutomaticSemicolon
 	)
-		refuseSetting('ObjectTypeContent.separator', 'kinds.Comma, kinds.Semi, kinds.AutomaticSemicolon', _separator);
+		refuseSeparator('ObjectTypeContent.separator', 'kinds.Comma, kinds.Semi, kinds.AutomaticSemicolon', _separator);
 	if (
 		_delimiter !== undefined &&
 		_delimiter !== Delimiter.None &&

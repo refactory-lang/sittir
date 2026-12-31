@@ -18,7 +18,7 @@ import type {
 import { decodeIndex, decodeTree, isCoordinate, readObject, type NodeLayoutWire, type ReadIdentity, type TreeHandle, type TriviaSideName } from './read.ts';
 import { coordinateOf, holdParsedCoordinate, holdParsedTree, indexOf, namedReads, rootEdges, toNodeData, type KindView, type ReadOutput } from './node-data.ts';
 import { mintTreeToken, registerTree, treeStandsAsRead, type TreeToken } from './tree-token.ts';
-import type { DescendantBatch, TreeQuery } from './query.ts';
+import type { DescendantBatch, StartsBatch, TreeQuery } from './query.ts';
 import { ParseErrors } from './parse-errors.ts';
 import { cellFormatOf, type CellFormat } from './record-cell.ts';
 import { grantBuilderBytes, type ArenaChunk, type ArenaRecords, type ParsedChunk, type ParsedRecords, type WritableWords } from './built-arena.ts';
@@ -233,6 +233,8 @@ export interface NativeEngineLike<TNode = unknown> {
 	arenaRenderAt?(node: number, leading: boolean, trailing: boolean, options: object | undefined, templates: boolean | undefined, read: ReadIdentity | undefined): string;
 	/** `descendants` for a node the read `read` left records of in the built arena: `from` and the batch name nodes as `{ $node, $site? }`, and the batch answers the route from `from` to each. Present when the addon carries the record codec. */
 	arenaDescendants?(from: string, kinds: number[] | undefined | null, resume: number[] | undefined | null, limit: number, plan: string | undefined, depth: number | undefined, read: ReadIdentity | undefined): string;
+	/** `descendantsOfEach` for parts of a built or changed tree in the built arena that stand as they were read, each named by its record. Present when the addon carries the record codec. */
+	arenaDescendantsOfEach?: NativeEngineLike['descendantsOfEach'];
 	/** `planHolds` for nodes the read `read` left records of in the built arena, named as `{ $node, $site? }`. Present when the addon carries the record codec. */
 	arenaPlanHolds?(addresses: string, plan: string, read: ReadIdentity | undefined): boolean[];
 	/** `snapshotLayouts` for the node the key `node` names in the read `read`, `[address of its own side record, allocation identity]`, each pair's node by its key. Present when the addon carries the record codec. */
@@ -309,6 +311,15 @@ export interface NativeEngineLike<TNode = unknown> {
 		plan?: string | null,
 		depth?: number | null
 	): string;
+	/** `descendants` under each node `starts` names (a JSON array of addresses in one tree), each start a hit too where it passes. As JSON `{ parts, resume }`. */
+	descendantsOfEach(
+		starts: string,
+		kinds: number[] | undefined | null,
+		resumeStart: number | undefined | null,
+		resumePath: number[] | undefined | null,
+		limit: number,
+		plan?: string | null
+	): string;
 	planHolds(addresses: string, plan: string): boolean[];
 	/** `node` rendered as text. `reads` names each read `node` names records of, `[address of its own side record, allocation identity, record, ...]`: the render refuses one no longer live, or that did not write a record listed for it. */
 	render(node: WireNode, options?: object, reads?: readonly (readonly number[])[]): string;
@@ -340,6 +351,7 @@ const TREE_FUNCTIONS = [
 	'storedLayout',
 	'layoutWork',
 	'descendants',
+	'descendantsOfEach',
 	'planHolds',
 	'externalBuffers',
 	'writeText'
@@ -364,6 +376,7 @@ const ENGINE_FUNCTIONS = [
 	'readEntryText',
 	'arenaRenderAt',
 	'arenaDescendants',
+	'arenaDescendantsOfEach',
 	'arenaPlanHolds',
 	'arenaSnapshotLayouts',
 	'arenaSlotLayouts',
@@ -790,7 +803,7 @@ export function createNativeEngine<
 					};
 				},
 				slotSeparator: (index) => engine.slotSeparator(treeId, index) ?? undefined,
-				query: queryOver(engine.descendants, engine.planHolds),
+				query: { ...queryOver(engine.descendants, engine.planHolds), descendantsOfEach: walkOver(engine.descendantsOfEach) },
 				copied: (copy) => {
 					const other = treeOn(copy, errors);
 					const handle = treeEngineHandle(tree);
@@ -945,6 +958,11 @@ function queryOver(descendants: NonNullable<NativeEngineLike['arenaDescendants']
 	};
 }
 
+function walkOver(descendantsOfEach: NativeEngineLike['descendantsOfEach']): NonNullable<TreeQuery['descendantsOfEach']> {
+	return ({ starts, kinds, plan, resume, limit }) =>
+		JSON.parse(descendantsOfEach(JSON.stringify(starts), kinds === undefined ? undefined : [...kinds], resume?.start, resume === undefined ? undefined : [...resume.path], limit, plan === undefined ? undefined : JSON.stringify(plan))) as StartsBatch;
+}
+
 function readOwnEntries(entries: readonly WireNode<ReadOutput>[], own: TreeToken): WireNode[] {
 	for (const entry of entries) {
 		if (isCoordinate(entry)) holdParsedCoordinate(entry, own);
@@ -964,7 +982,7 @@ export function nativeArenaRecords(native: object): ArenaRecords | undefined {
 }
 
 function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: KindView): ArenaRecords {
-	const { arenaWords, arenaTextRefs, arenaCopy, arenaCopiedChanged, arenaStanding, holdSaturated, arenaRelease, crossReleases, crossKeepingFailure, onFreed, drainLater: drain, parseRecords, readWords, readEntryText, arenaDescendants, arenaPlanHolds, arenaSnapshotLayouts, arenaSlotLayouts, arenaSlotSeparator } = engine;
+	const { arenaWords, arenaTextRefs, arenaCopy, arenaCopiedChanged, arenaStanding, holdSaturated, arenaRelease, crossReleases, crossKeepingFailure, onFreed, drainLater: drain, parseRecords, readWords, readEntryText, arenaDescendants, arenaDescendantsOfEach, arenaPlanHolds, arenaSnapshotLayouts, arenaSlotLayouts, arenaSlotSeparator } = engine;
 	const arenaBytes = builderBytes.get(engine);
 	const reserve = releaseRoom.get(engine);
 	if (
@@ -984,6 +1002,7 @@ function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: Kin
 		readWords === undefined ||
 		readEntryText === undefined ||
 		arenaDescendants === undefined ||
+		arenaDescendantsOfEach === undefined ||
 		arenaPlanHolds === undefined ||
 		arenaSnapshotLayouts === undefined ||
 		arenaSlotLayouts === undefined ||
@@ -1016,7 +1035,7 @@ function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: Kin
 			read: (chunk) => readWords.call(engine, chunk) ?? undefined,
 			entryText: readEntryText.bind(engine),
 			parse: (source, options) => parseResult(parseRecords.call(engine, source, options), options, discardRead),
-			query: queryOver(arenaDescendants.bind(engine), arenaPlanHolds.bind(engine)),
+			query: { ...queryOver(arenaDescendants.bind(engine), arenaPlanHolds.bind(engine)), descendantsOfEach: walkOver(arenaDescendantsOfEach.bind(engine)) },
 			snapshotLayouts: (node, read, holderByte) => arenaSnapshotLayouts.call(engine, node, holderByte, read),
 			slotLayouts: (node, read) => arenaSlotLayouts.call(engine, node, read),
 			slotSeparator: (node, read) => arenaSlotSeparator.call(engine, node, read) ?? undefined

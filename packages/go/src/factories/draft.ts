@@ -13,7 +13,7 @@ import type {
 	WidenSlots
 } from '@sittir/types';
 import type { EngineHandle, ListViewWrapper } from '@sittir/common/utils';
-import { checkDelimited, refuseSetting, restItems, isNodeValue } from '@sittir/common/utils';
+import { checkDelimited, refuseSeparator, refuseSetting, restItems, isNodeValue } from '@sittir/common/utils';
 import { stageLeaf, stageNode } from '@sittir/common/utils';
 import * as D from './data.js';
 import * as R from './raw.js';
@@ -3217,7 +3217,7 @@ export function checkSetting(kind: number, slot: string, value: unknown): void {
 					value !== 4 /* Semi */ &&
 					value !== 42 /* Null */
 				)
-					refuseSetting('StatementList.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', value);
+					refuseSeparator('StatementList.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', value);
 			}
 			if (slot === 'delimiter') {
 				if (
@@ -3241,7 +3241,7 @@ export function checkSetting(kind: number, slot: string, value: unknown): void {
 					value !== 4 /* Semi */ &&
 					value !== 42 /* Null */
 				)
-					refuseSetting('ImportSpecs.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', value);
+					refuseSeparator('ImportSpecs.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', value);
 			}
 			if (slot === 'delimiter') {
 				if (
@@ -3306,7 +3306,7 @@ export function checkSetting(kind: number, slot: string, value: unknown): void {
 					value !== 4 /* Semi */ &&
 					value !== 42 /* Null */
 				)
-					refuseSetting('FieldDeclarations.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', value);
+					refuseSeparator('FieldDeclarations.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', value);
 			}
 			if (slot === 'delimiter') {
 				if (
@@ -3330,7 +3330,7 @@ export function checkSetting(kind: number, slot: string, value: unknown): void {
 					value !== 4 /* Semi */ &&
 					value !== 42 /* Null */
 				)
-					refuseSetting('InterfaceElems.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', value);
+					refuseSeparator('InterfaceElems.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', value);
 			}
 			if (slot === 'delimiter') {
 				if (
@@ -3395,7 +3395,7 @@ export function checkSetting(kind: number, slot: string, value: unknown): void {
 					value !== 4 /* Semi */ &&
 					value !== 42 /* Null */
 				)
-					refuseSetting('SourceFileStatements.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', value);
+					refuseSeparator('SourceFileStatements.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', value);
 			}
 			if (slot === 'delimiter') {
 				if (
@@ -3419,7 +3419,7 @@ export function checkSetting(kind: number, slot: string, value: unknown): void {
 					value !== 4 /* Semi */ &&
 					value !== 42 /* Null */
 				)
-					refuseSetting('ConstSpecs.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', value);
+					refuseSeparator('ConstSpecs.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', value);
 			}
 			if (slot === 'delimiter') {
 				if (
@@ -3443,7 +3443,7 @@ export function checkSetting(kind: number, slot: string, value: unknown): void {
 					value !== 4 /* Semi */ &&
 					value !== 42 /* Null */
 				)
-					refuseSetting('VarSpecs.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', value);
+					refuseSeparator('VarSpecs.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', value);
 			}
 			if (slot === 'delimiter') {
 				if (
@@ -3463,7 +3463,7 @@ export function checkSetting(kind: number, slot: string, value: unknown): void {
 					value !== 4 /* Semi */ &&
 					value !== 42 /* Null */
 				)
-					refuseSetting('TypeSpecs.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', value);
+					refuseSeparator('TypeSpecs.separator', 'kinds.SourceFileText, kinds.Semi, kinds.Null', value);
 			}
 			if (slot === 'delimiter') {
 				if (
@@ -3638,4 +3638,18 @@ export function triviaInterior(kind: number): boolean {
 			return true;
 	}
 	return false;
+}
+
+export function refusedComments(kind: number, _side: 'leading' | 'trailing'): readonly number[] {
+	switch (kind) {
+		case 86 /* RawStringLiteralContent */:
+		case 87 /* InterpretedStringLiteralContent */:
+		case 105 /* EscapeSequenceSimple */:
+		case 106 /* EscapeSequenceOctal */:
+		case 107 /* EscapeSequenceHex */:
+		case 108 /* EscapeSequenceUnicodeFixed */:
+		case 109 /* EscapeSequenceUnicodeWide */:
+			return [102 /* CommentLine */, 103 /* CommentBlock */];
+	}
+	return [];
 }
