@@ -597,7 +597,7 @@ const commentedFile = (b: any, first: string, order: readonly number[] = [0, 1, 
 	const made = (n: number): any => {
 		const fn = fnOf(b, fns[n]!);
 		if (n === 1) fn.$update((draft: any) => {
-			draft.$trivia.with({ leading: [b.lineComment(' about b')] });
+			draft.$trivia.leading = [b.lineComment(' about b')];
 		});
 		return fn;
 	};
@@ -606,7 +606,7 @@ const commentedFile = (b: any, first: string, order: readonly number[] = [0, 1, 
 const tupleFile = (b: any, first: string, items: readonly (readonly [name: string, commented: boolean])[]): any => {
 	const tuple = b.tupleExpression({ elements: b.tupleExpressionElements({ delimiter: Delimiter.Trailing }, ...items.map(([name]) => b.identifier(name))) });
 	tuple.$update((draft: any) => {
-		for (const [n, [name, commented]] of items.entries()) if (commented) draft[n].$trivia.with({ leading: [b.blockComment(b.blockCommentRegular(` ${name} `))] });
+		for (const [n, [name, commented]] of items.entries()) if (commented) draft[n].$trivia.leading = [b.blockComment(b.blockCommentRegular(` ${name} `))];
 	});
 	const statements = [b.expressionStatement.terminated(b.callExpression({ function: b.identifier('g'), arguments: b.arguments() })), b.expressionStatement.terminated(tuple)];
 	return b.sourceFile({ statements: [b.functionItem({ name: b.identifier(first), parameters: [], body: b.block({ statements }) })] });
@@ -732,8 +732,8 @@ const SIDE_FAILURES: readonly (readonly [title: string, tree: (b: any) => any, e
 		'writes a side it keeps an entry of',
 		(b) => commentedFile(b, 'a'),
 		(draft) => {
-			const kept = draft.statements[1].$trivia.leading();
-			draft.statements[1].$trivia.with({ leading: [...kept, '// more'] });
+			const kept = draft.statements[1].$trivia.leading;
+			draft.statements[1].$trivia.leading = [...kept, '// more'];
 		}
 	],
 	['moves the items a row of a site stands by', (b) => tupleFile(b, 'a', XY), (draft) => void draft.statements[0].body.statements[1].content.expression.elements.reverse()]
@@ -800,8 +800,8 @@ describe('the sides of a node an $update in arena storage writes over', () => {
 		const [at, comments] = [addressOf(fn), commentsOf(fn)];
 		const held = holding(() =>
 			update(root, (draft) => {
-				const kept = draft.statements[1].$trivia.leading();
-				draft.statements[1].$trivia.with({ leading: [...kept, '// more'] });
+				const kept = draft.statements[1].$trivia.leading;
+				draft.statements[1].$trivia.leading = [...kept, '// more'];
 			})
 		);
 		expect(held).toBe(0);
@@ -810,7 +810,7 @@ describe('the sides of a node an $update in arena storage writes over', () => {
 		expect(String(rs.render(after))).toBe('// about b\n// more\nfn b() {\n    b0();\n}');
 		using fresh = await opened();
 		const made1 = commentedFile(fresh.build, 'a');
-		update(made1, (draft) => void draft.statements[1].$trivia.with({ leading: ['// about b', '// more'] }));
+		update(made1, (draft) => void (draft.statements[1].$trivia.leading = ['// about b', '// more']));
 		expect(String(rs.render(root))).toBe(String(fresh.render(made1)));
 		expect(released(rs, root)).toEqual(EMPTY);
 	});
@@ -818,9 +818,9 @@ describe('the sides of a node an $update in arena storage writes over', () => {
 	it('keep the comments a document of comments alone keeps when its inner side is written', async () => {
 		using rs = await opened();
 		const root = rs.parse('// a\n\n// b\n');
-		update(root, (draft) => void draft.$trivia.with({ inner: [...draft.$trivia.inner()] }));
+		update(root, (draft) => void (draft.$trivia.inner = [...draft.$trivia.inner]));
 		const [at, comments] = [addressOf(root), commentsOf(root, 'inner')];
-		expect(holding(() => update(root, (draft) => void draft.$trivia.with({ inner: [draft.$trivia.inner().find((entry: unknown) => typeof entry === 'object')] })))).toBe(0);
+		expect(holding(() => update(root, (draft) => void (draft.$trivia.inner = [draft.$trivia.inner.find((entry: unknown) => typeof entry === 'object')])))).toBe(0);
 		expect([addressOf(root), commentsOf(root, 'inner')]).toEqual([at, comments.slice(0, 1)]);
 		expect(String(rs.render(root))).toBe('// a\n');
 		expect(released(rs, root)).toEqual(EMPTY);

@@ -21,7 +21,8 @@ describe.each(['object', 'arena'] as const)('a comment beside a string literal, 
 		using engine = await open();
 		const root = engine.parse('class A { string s = "x"; }\n');
 		literalOf(engine, root).$update((draft: any) => {
-			draft.$trivia.with({ leading: ['/* a */'], trailing: ['/* b */'] });
+			draft.$trivia.leading = ['/* a */'];
+			draft.$trivia.trailing = ['/* b */'];
 		});
 		expect(String(root)).toContain('string s = /* a */ "x" /* b */;');
 	});

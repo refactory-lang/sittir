@@ -22,7 +22,7 @@ const DIRECTIVES = [
 describe.each(['object', 'arena'] as const)('the text of a directive, in %s storage', (nodeStorage) => {
 	const open = (): Promise<any> => createEngine(language, { nodeStorage });
 	const directiveOf = (root: any): any => [...root.$trivia.leading(), ...root.$query().$descendants.at(0).$trivia.leading()].find((entry: unknown) => typeof entry === 'object');
-	const place = (root: any, ...leading: any[]): any => root.$update((draft: any) => void draft.$trivia.with({ leading })) ?? root;
+	const place = (root: any, ...leading: any[]): any => root.$update((draft: any) => void (draft.$trivia.leading = leading)) ?? root;
 
 	it.each(DIRECTIVES)('stays as its source has it in every copy, after what it was read from is released: %s', async (text, written) => {
 		using engine = await open();

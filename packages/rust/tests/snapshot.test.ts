@@ -34,7 +34,7 @@ describe('$snapshot()', () => {
 		const stmt = fn.body().statements()[0];
 		if (stmt === undefined || !engine.is.letDeclaration(stmt)) throw new Error('expected a let declaration');
 		stmt.$update((draft) => {
-			draft.$trivia.with({ leading: ['// new'] });
+			draft.$trivia.leading = ['// new'];
 		});
 		expect(() => root.$snapshot()).toThrow('$snapshot: this node holds no parsed tree: it was changed after it was read');
 		const snapped = JSON.stringify(snapshotOf(root));
@@ -51,7 +51,7 @@ describe('$snapshot()', () => {
 			const stmt = fn.body().statements()[0];
 			if (stmt === undefined || !engine.is.letDeclaration(stmt)) throw new Error('expected a let declaration');
 			stmt.$update((draft) => {
-				draft.$trivia.with({ leading: ['// new'] });
+				draft.$trivia.leading = ['// new'];
 			});
 			return { side: withoutSpans(snapshotOf(root)), built: JSON.stringify(snapshotOf(engine.build.lineComment('// c'))) };
 		};

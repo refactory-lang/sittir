@@ -20,7 +20,7 @@ for (const [name, value] of Object.entries(addon)) {
 const statement = (root: any, n = 0): any => [...root.statements()[0].body().statements()].at(n);
 
 const written = (node: any, sides: object): void => {
-	node.$update((draft: any) => void draft.$trivia.with(sides));
+	node.$update((draft: any) => void Object.assign(draft.$trivia, sides));
 };
 
 describe.each(STORAGES)('a side write on a parsed node (%s storage)', (nodeStorage) => {
@@ -58,7 +58,7 @@ describe.each(STORAGES)('a side write on a parsed node (%s storage)', (nodeStora
 	it("writes a unit's side, and its holder anew between the holder's parts", async () => {
 		using rs: any = await createEngine(rust, { nodeStorage });
 		const root = rs.parse('fn a() {}\n/* c */ ;\nfn b() {}\n');
-		root.$update((draft: any) => void draft.statements[1].$trivia.with({ trailing: [rs.build.lineComment(' t')] }));
+		root.$update((draft: any) => void (draft.statements[1].$trivia.trailing = [rs.build.lineComment(' t')]));
 		expect(String(root.$render())).toBe('fn a() {}\n\n/* c */ ; // t\nfn b() {}\n');
 	});
 });
@@ -77,7 +77,7 @@ describe('a side write on a parsed node, in arena storage', () => {
 		written(statement(root), { leading: [] });
 		expect(crossings(), 'records an edit made').toEqual([]);
 		called.length = 0;
-		root.$update((draft: any) => void draft.statements[1].$trivia.with({ trailing: [beside] }));
+		root.$update((draft: any) => void (draft.statements[1].$trivia.trailing = [beside]));
 		expect(crossings()).toEqual([]);
 		written(statement(root), { leading: [again] });
 		expect(String(root.$render())).toBe('fn f() {\n    // new\n    a;\n}\n\n/* c */ ; // new\n');

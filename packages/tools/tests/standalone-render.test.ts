@@ -148,7 +148,7 @@ describe.each(Object.entries(GRAMMARS))('a nested %s node rendered on its own st
 			const root = e.parse(grammar.sources.two);
 			const [, second] = [...root.$query().$descendants.ofType(kind).at(0).$query().$descendants.ofType(e.kinds[grammar.statement])];
 			second.$update((draft: any) => {
-				draft.$trivia.with({ [side]: [grammar.comment(e)] });
+				draft.$trivia[side] = [grammar.comment(e)];
 			});
 			expect(render(find(root, kind))).toBe(grammar.alone[side]);
 		});

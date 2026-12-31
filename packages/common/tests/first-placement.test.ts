@@ -338,24 +338,24 @@ describe.each(['object', 'arena'] as const)('a built node placed for the first t
 		[
 			'the right operand and then the left',
 			(draft, comment) => {
-				draft.right.$trivia.with({ leading: [comment] });
-				draft.left.$trivia.with({ leading: [comment] });
+				draft.right.$trivia.leading = [comment];
+				draft.left.$trivia.leading = [comment];
 			},
 			(made) => made.right()
 		],
 		[
 			'an argument in the right operand and then the left operand',
 			(draft, comment) => {
-				draft.right.arguments[0].$trivia.with({ leading: [comment] });
-				draft.left.$trivia.with({ leading: [comment] });
+				draft.right.arguments[0].$trivia.leading = [comment];
+				draft.left.$trivia.leading = [comment];
 			},
 			(made) => made.right().arguments()[0]
 		],
 		[
 			'an argument and then the name before it',
 			(draft, comment) => {
-				draft.right.arguments[0].$trivia.with({ leading: [comment] });
-				draft.right.function.$trivia.with({ leading: [comment] });
+				draft.right.arguments[0].$trivia.leading = [comment];
+				draft.right.function.$trivia.leading = [comment];
 			},
 			(made) => made.right().arguments()[0],
 			(made) => made.right().function()
@@ -555,8 +555,8 @@ describe.each(['object', 'arena'] as const)('a built node placed for the first t
 			const [f, g] = [functionOf('f'), functionOf('g')];
 			expect(() =>
 				edit(f, (draft) => {
-					draft.$trivia.with({ leading: [comment] });
-					update(g, (other) => void other.$trivia.with({ leading: [comment] }));
+					draft.$trivia.leading = [comment];
+					update(g, (other) => void (other.$trivia.leading = [comment]));
 				})
 			).toThrow(CHANGED);
 			expect([f.$trivia.leading(), isAt(comment, g.$trivia.leading()[0])]).toEqual([[], [true, true]]);
@@ -707,7 +707,7 @@ describe.each(['object', 'arena'] as const)('a built node placed for the first t
 	const sum = (left: unknown, right: unknown): any => build.binaryExpression({ left, operator: '+', right });
 	const wrapped = (expression: unknown): any => build.parenthesizedExpression({ expression });
 	const note = (text: string): any => build.blockComment(build.blockCommentRegular(text));
-	const noted = (node: any, ...entries: readonly unknown[]): void => update(node, (draft) => void draft.$trivia.with({ leading: entries.map((entry) => (typeof entry === 'string' ? note(entry) : entry)) }));
+	const noted = (node: any, ...entries: readonly unknown[]): void => update(node, (draft) => void (draft.$trivia.leading = entries.map((entry) => (typeof entry === 'string' ? note(entry) : entry))));
 	const apart = (nodes: readonly any[]): void => expect(nodes.map((node) => nodes.map((other) => node.$equals(other)))).toEqual(nodes.map((_, at) => nodes.map((_other, to) => at === to)));
 
 	describe('beside an entry that is refused', () => {
@@ -970,7 +970,7 @@ describe.each(['object', 'arena'] as const)('a built node placed for the first t
 	it('is the comment on the first side it is placed on', () => {
 		const comment = blockComment();
 		const [f, g] = [functionOf('f'), functionOf('g')];
-		for (const fn of [f, g]) update(fn, (draft) => void draft.$trivia.with({ leading: [comment] }));
+		for (const fn of [f, g]) update(fn, (draft) => void (draft.$trivia.leading = [comment]));
 		const [[onF], [onG]] = [f.$trivia.leading(), g.$trivia.leading()];
 		expect([isAt(comment, onF), isAt(comment, onG)]).toEqual([[true, true], [false, false]]);
 	});
@@ -1072,7 +1072,7 @@ describe.each(['object', 'arena'] as const)('a parsed node and the places it is 
 
 	it.each(placements)('each hold the comments set on it, and none of another: %s', (_, make) => {
 		const nodes = make();
-		nodes().forEach((_node, at) => update(nodes()[at], (draft) => void draft.$trivia.with({ leading: [comment(` ${at} `)] })));
+		nodes().forEach((_node, at) => update(nodes()[at], (draft) => void (draft.$trivia.leading = [comment(` ${at} `)])));
 		expect(nodes().map(comments)).toEqual(nodes().map((_node, at) => [`/* ${at} */`]));
 	});
 });

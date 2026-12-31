@@ -156,7 +156,7 @@ export class DraftSession {
 		const from = part?.base ?? (value instanceof DraftNode ? this.dataOf(value) : undefined);
 		const stored: TriviaSides<unknown> | undefined = from === undefined ? sidesOf(value) : from.form === 'node' ? sidesOf(from.stored.node) : from.form === 'options' ? this.sidesOf(from.node) : undefined;
 		if (part?.sides === undefined) return stored;
-		const held = TRIVIA_SIDES.map((side) => [side, part.sides![side] ?? stored?.[side] ?? []] as const).filter(([, entries]) => entries.length > 0);
+		const held = TRIVIA_SIDES.map((side) => [side, part.sides![side]?.items() ?? stored?.[side] ?? []] as const).filter(([, entries]) => entries.length > 0);
 		return held.length === 0 ? undefined : Object.fromEntries(held);
 	}
 

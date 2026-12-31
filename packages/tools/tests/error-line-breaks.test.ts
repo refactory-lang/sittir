@@ -103,7 +103,7 @@ describe.each(['object', 'arena'] as const)('a source that does not parse, in %s
 		expect(root.$errors.map(({ kind }: { kind: string }) => kind)).toEqual(['missing']);
 		const trailing = ['/* d */'];
 		expect(String(itemOf(root).$trivia.with({ trailing }))).toBe(`${item}\n/* d */`);
-		root.$update((draft: any) => void partOf(draft).$trivia.with({ trailing }));
+		root.$update((draft: any) => void (partOf(draft).$trivia.trailing = trailing));
 		expect(String(root).replace(/\n +/g, '\n')).toBe(`${before}${item}\n/* d */${after}`);
 	});
 
@@ -118,7 +118,7 @@ describe.each(['object', 'arena'] as const)('a source that does not parse, in %s
 		const rust = await open('rust', '\n');
 		const whole = rust.parse('impl A {\n  const default fn b() {\n    // c');
 		expect(rust.isErrorNode(whole)).toBe(true);
-		whole.$update((draft: any) => void draft.$trivia.with({ trailing: ['/* d */'] }));
+		whole.$update((draft: any) => void (draft.$trivia.trailing = ['/* d */']));
 		expect(String(rust.render(whole))).toBe('impl A {\n  const default fn b() {\n    // c\n/* d */');
 	});
 
@@ -130,15 +130,15 @@ describe.each(['object', 'arena'] as const)('a source that does not parse, in %s
 			expect(String(engine.render(node))).toBe(written);
 			return written;
 		};
+		const added = (draft: any): void => void draft.$trivia.trailing.push('# d');
 		const updated = (root: any, edit: (draft: any) => unknown): any => {
 			root.$update((draft: any) => void edit(draft));
 			return root;
 		};
-		const added = (draft: any): unknown => draft.$trivia.with({ trailing: [...draft.$trivia.trailing(), '# d'] });
 
 		it.each([
 			['a changed copy', (root: any) => root.$trivia.with({ trailing: ['# d'] })],
-			['an update', (root: any) => updated(root, (draft) => draft.$trivia.with({ trailing: ['# d'] }))]
+			['an update', (root: any) => updated(root, (draft) => void (draft.$trivia.trailing = ['# d']))]
 		])('starts a new line in a file that holds nothing else, after %s', async (_, edit) => {
 			const engine = await open('python', '\n');
 			expect(twice(engine, edit(engine.parse(ERROR)))).toBe(`${ERROR}\n# d`);
@@ -146,11 +146,12 @@ describe.each(['object', 'arena'] as const)('a source that does not parse, in %s
 
 		it('starts a new line beside a statement whose sides are given again with a comment more', async () => {
 			const engine = await open('python', '\n');
-			expect(twice(engine, added(engine.parse(BESIDE).statements()[0]))).toBe(`${BESIDE}\n# d\n`);
+			const [statement] = engine.parse(BESIDE).statements();
+			for (const copy of [statement.$trivia.with({ trailing: [...statement.$trivia.trailing(), '# d'] }), statement.$withEdits(added)]) expect(twice(engine, copy)).toBe(`${BESIDE}\n# d\n`);
 			const root = engine.parse(BESIDE);
 			updated(root.statements()[0], added);
 			expect(twice(engine, root)).toBe(`${BESIDE}\n# d`);
-			updated(root.statements()[0], (draft) => draft.$trivia.with({ trailing: [...draft.$trivia.trailing(), '# e'] }));
+			updated(root.statements()[0], (draft) => void (draft.$trivia.trailing = [...draft.$trivia.trailing, '# e']));
 			expect(twice(engine, root)).toBe(`${BESIDE}\n# d\n# e`);
 		});
 
@@ -172,8 +173,8 @@ describe.each(['object', 'arena'] as const)('a source that does not parse, in %s
 			const source = 'impl A {\n  const default fn b() {\n    // c';
 			const root = rust.parse(source);
 			expect(twice(rust, root)).toBe(`${source}\n`);
-			expect(twice(rust, updated(root, (draft) => draft.$trivia.with({ trailing: ['/* d */'] })))).toBe(`${source}\n/* d */`);
-			expect(twice(rust, updated(root, (draft) => draft.$trivia.with({ leading: ['// l'], trailing: [] })))).toBe(`// l\n${source}\n`);
+			expect(twice(rust, updated(root, (draft) => void (draft.$trivia.trailing = ['/* d */'])))).toBe(`${source}\n/* d */`);
+			expect(twice(rust, updated(root, (draft) => void Object.assign(draft.$trivia, { leading: ['// l'], trailing: [] })))).toBe(`// l\n${source}\n`);
 			expect(root.$text()).toBe(source);
 		});
 

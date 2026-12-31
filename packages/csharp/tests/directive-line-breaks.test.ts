@@ -34,7 +34,7 @@ describe.each(['object', 'arena'] as const)('a directive beside a member, in %s 
 		const [region] = x!.$trivia.leading();
 		const { root: other, members: [z] } = membersOf(engine, lines('\n', 'class B', '{', '    int z;', '}', ''));
 		z!.$update((draft) => {
-			draft.$trivia.with({ leading: [region as never] });
+			draft.$trivia.leading = [region as never];
 		});
 		const [declared] = other.statements() as readonly any[];
 		expect([print(region), print(declared.members().body()[0]), print(other)]).toEqual([
@@ -70,7 +70,7 @@ describe.each(['object', 'arena'] as const)('a comment written behind a shebang 
 		using engine = await createEngine(language, { nodeStorage, render: { layout: { newline } } });
 		const root = engine.parse(lines(newline, '#!/usr/bin/env dotnet', 'Foo();', ''));
 		root.shebang()!.$update((draft) => {
-			draft.$trivia.with({ trailing: [comment] });
+			draft.$trivia.trailing = [comment];
 		});
 		expect(String(engine.render(root))).toBe(lines(newline, '#!/usr/bin/env dotnet', comment, 'Foo();', ''));
 	});

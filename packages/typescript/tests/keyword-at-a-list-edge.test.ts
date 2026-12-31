@@ -22,7 +22,7 @@ describe.each(['object', 'arena'] as const)('a keyword at the edge of a list of 
 
 	it('renders a comment written in place of the parsed one once', () => {
 		const { root, types } = typesIn('let x: A<string, number /* old */>;\n');
-		types.$update((draft: any) => void draft[1].$trivia.with({ trailing: [engine.build.comment.block(' new ')] }));
+		types.$update((draft: any) => void (draft[1].$trivia.trailing = [engine.build.comment.block(' new ')]));
 		expect(root.$render()).toBe('let x: A<string, number /* new */>;\n');
 	});
 });
