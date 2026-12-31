@@ -49,9 +49,9 @@ describe('optionalRefusing', () => {
 });
 
 describe('declaredOverload', () => {
-	it('declares an omittable loose seat as two signatures', () => {
+	it('declares an omittable loose seat over its argument list', () => {
 		const seat = refusingParam('input', 'T.X.Loose', { optional: true, loose: { signed: false } });
-		expect(printed(seat)).toBe('f<const I extends T.X.Loose | undefined>(input: RefusingInput<I, T.X.Loose>): R;\nf(input?: undefined): R;');
+		expect(printed(seat)).toBe('f<const A extends [input?: T.X.Loose | undefined]>(...input: A & RefusingArgument<A, T.X.Loose>): R;');
 	});
 });
 
