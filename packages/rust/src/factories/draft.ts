@@ -5558,3 +5558,24 @@ export function triviaInterior(kind: number): boolean {
 	}
 	return false;
 }
+
+export function refusedComments(kind: number, side: 'leading' | 'trailing'): readonly number[] {
+	switch (kind) {
+		case 11 /* TokenRepetitionPatternText */:
+			return side === 'leading' ? [337 /* LineComment */] : [337 /* LineComment */, 340 /* BlockComment */];
+		case 117 /* StringOpen */:
+		case 161 /* RawStringLiteralStart */:
+			return side === 'leading' ? [] : [337 /* LineComment */, 340 /* BlockComment */];
+		case 153 /* EscapeSequenceSimple */:
+		case 154 /* EscapeSequenceUnicodeFixed */:
+		case 155 /* EscapeSequenceUnicodeBraced */:
+		case 156 /* EscapeSequenceHex */:
+		case 159 /* StringContent */:
+		case 162 /* RawStringLiteralContent */:
+			return [337 /* LineComment */, 340 /* BlockComment */];
+		case 160 /* StringClose */:
+		case 163 /* RawStringLiteralEnd */:
+			return side === 'leading' ? [337 /* LineComment */, 340 /* BlockComment */] : [];
+	}
+	return [];
+}

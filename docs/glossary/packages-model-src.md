@@ -1805,6 +1805,10 @@ a gap sits on.
 
 Where a seam key of the join-seams derivation sits: `before` a rule position, or `element`, before each element of a repeat. `forEachSeamKey` gives `element` to a repeat's content, the one place it adds a `content` segment to the key, and to the wrappers inside it, which share that key. `JoinFacts.tight` keeps each proven-tight rule id's roles, so a reader of the gaps between a list's elements (`elementsAdmitOnlyTight`) can tell them from the seam before the whole list. Collapsing the list folds both into one render rule.
 
+### `packages/model/src/join-seams.ts::CommentSides`
+
+The comment kinds that cannot stand before a kind (`leading`) and after it (`trailing`), by symbol name. Both are empty for a kind that takes every comment.
+
 ### `packages/model/src/rule.ts::SymbolRule::copyOf`
 
 On a symbol naming a hidden copy, the kind the copy was made from: the copy's source, followed through any source that is itself a hidden copy (`copyBaseOf`). Link stamps it (`stampCopyRefs`); absent on a symbol naming any other kind.

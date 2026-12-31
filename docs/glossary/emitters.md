@@ -11639,6 +11639,10 @@ The source of the functions `factories/draft.ts` answers a draft with (`DraftFun
 
 The grammar's `triviaInterior(kind)`: a `switch` on the kind ids whose views have no `$trivia` (`triviaPositionsOf`), the comment kinds and what they are made of, compound or leaf. The draft refuses sides on a part of those kinds (`DraftEdit::setSides`). It isn't among the facts of a kind's builder, since a leaf kind has none (`DraftFacts`).
 
+### `packages/codegen/src/emitters/draft-kinds.ts::refusedCommentsLines`
+
+The grammar's `refusedComments(kind, side)`: a `switch` on the kind ids beside which some comment cannot stand (`commentSidesOf`), kinds with the same answer together. A kind is found under its rule's name, and under its alias only when the rule has no answer of its own. The whitespace members are left out of the answers, since they are layout.
+
 ### `packages/codegen/src/emitters/factories.ts::assertFacetDrafted`
 
 Fails generation when a kind's builder sets an option on the child it is given (a string its quote on its start) and that child's builder does not take one value and options, so a draft could not build the child again with the option.

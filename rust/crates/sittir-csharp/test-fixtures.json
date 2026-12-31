@@ -236594,8 +236594,8 @@
     "kind": "roundtrip",
     "pattern": "interpolation",
     "sourceIn": "{a}",
-    "wrappedOffset": 31,
-    "wrappedText": "class _H { object _r = $\"ab\\\"\\t{a}\\\\\"; }"
+    "wrappedOffset": 25,
+    "wrappedText": "class _H { object _r = $\"{a}\"; }"
   },
   {
     "expectedOutput": "u8",
@@ -241724,5 +241724,2430 @@
     "sourceIn": "< 5",
     "wrappedOffset": 28,
     "wrappedText": "class _H { object _r = c is < 5 or >= 'A' and <= 'Z'; }"
+  },
+  {
+    "expectedOutput": "\nvar a = $@\"one{name}{other}two\";\nvar b = $\"\"\"one{name}{other}two\"\"\";\n",
+    "grammar": "csharp",
+    "input": {
+      "$_layout": {},
+      "$errors": [],
+      "$type": 256,
+      "_statements": [
+        {
+          "$type": 258,
+          "_statement": {
+            "$type": 378,
+            "_async": false,
+            "_const": false,
+            "_disposable": false,
+            "_variable_declaration": {
+              "$type": 319,
+              "_declarators": [
+                {
+                  "$type": 321,
+                  "_content": {
+                    "$text": "a",
+                    "$type": 1
+                  },
+                  "_expression": {
+                    "$type": 560,
+                    "_elements": [
+                      {
+                        "$text": "one",
+                        "$type": 244
+                      },
+                      {
+                        "$type": 439,
+                        "_expression": {
+                          "$text": "name",
+                          "$type": 1
+                        },
+                        "_interpolation_close_brace": {
+                          "$type": 243,
+                          "_braces": "",
+                          "_whitespace": ""
+                        },
+                        "_interpolation_open_brace": {
+                          "$type": 242,
+                          "_braces": ""
+                        }
+                      },
+                      {
+                        "$type": 439,
+                        "_expression": {
+                          "$text": "other",
+                          "$type": 1
+                        },
+                        "_interpolation_close_brace": {
+                          "$type": 243,
+                          "_braces": "",
+                          "_whitespace": ""
+                        },
+                        "_interpolation_open_brace": {
+                          "$type": 242,
+                          "_braces": ""
+                        }
+                      },
+                      {
+                        "$text": "two",
+                        "$type": 244
+                      }
+                    ],
+                    "_interpolation_verbatim_start": {
+                      "$type": 238,
+                      "_mark": "$@"
+                    }
+                  }
+                }
+              ],
+              "_type": 331
+            }
+          }
+        },
+        {
+          "$type": 258,
+          "_statement": {
+            "$type": 378,
+            "_async": false,
+            "_const": false,
+            "_disposable": false,
+            "_variable_declaration": {
+              "$type": 319,
+              "_declarators": [
+                {
+                  "$type": 321,
+                  "_content": {
+                    "$text": "b",
+                    "$type": 1
+                  },
+                  "_expression": {
+                    "$type": 561,
+                    "_elements": [
+                      {
+                        "$text": "one",
+                        "$type": 244
+                      },
+                      {
+                        "$type": 439,
+                        "_expression": {
+                          "$text": "name",
+                          "$type": 1
+                        },
+                        "_interpolation_close_brace": {
+                          "$type": 243,
+                          "_braces": "",
+                          "_whitespace": ""
+                        },
+                        "_interpolation_open_brace": {
+                          "$type": 242,
+                          "_braces": ""
+                        }
+                      },
+                      {
+                        "$type": 439,
+                        "_expression": {
+                          "$text": "other",
+                          "$type": 1
+                        },
+                        "_interpolation_close_brace": {
+                          "$type": 243,
+                          "_braces": "",
+                          "_whitespace": ""
+                        },
+                        "_interpolation_open_brace": {
+                          "$type": 242,
+                          "_braces": ""
+                        }
+                      },
+                      {
+                        "$text": "two",
+                        "$type": 244
+                      }
+                    ],
+                    "_interpolation_end_quote": {
+                      "$type": 241,
+                      "_quotes": ""
+                    },
+                    "_interpolation_raw_start": {
+                      "$type": 239
+                    },
+                    "_interpolation_start_quote": {
+                      "$type": 240,
+                      "_quotes": ""
+                    }
+                  }
+                }
+              ],
+              "_type": 331
+            }
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "compilation_unit",
+    "source": "\nvar a = $@\"one{name}{other}two\";\nvar b = $\"\"\"one{name}{other}two\"\"\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(compilation_unit statements: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) declarators: (variable_declarator name: (identifier) expression: (interpolated_string_expression_verbatim (interpolation_start) elements: (string_content) elements: (interpolation (interpolation_brace) expression: (identifier) (interpolation_brace)) elements: (interpolation (interpolation_brace) expression: (identifier) (interpolation_brace)) elements: (string_content)))))) statements: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) declarators: (variable_declarator name: (identifier) expression: (interpolated_string_expression_raw (interpolation_start) (interpolation_quote) elements: (string_content) elements: (interpolation (interpolation_brace) expression: (identifier) (interpolation_brace)) elements: (interpolation (interpolation_brace) expression: (identifier) (interpolation_brace)) elements: (string_content) (interpolation_quote)))))))",
+    "expectedSourceOut": "\nvar a = $@\"one{name}{other}two\";\nvar b = $\"\"\"one{name}{other}two\"\"\";\n",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "compilation_unit",
+    "sourceIn": "\nvar a = $@\"one{name}{other}two\";\nvar b = $\"\"\"one{name}{other}two\"\"\";\n",
+    "wrappedOffset": 0,
+    "wrappedText": "\nvar a = $@\"one{name}{other}two\";\nvar b = $\"\"\"one{name}{other}two\"\"\";\n"
+  },
+  {
+    "expectedOutput": "var a = $@\"one{name}{other}two\";",
+    "grammar": "csharp",
+    "input": {
+      "$type": 258,
+      "_statement": {
+        "$type": 378,
+        "_async": false,
+        "_const": false,
+        "_disposable": false,
+        "_variable_declaration": {
+          "$type": 319,
+          "_declarators": [
+            {
+              "$type": 321,
+              "_content": {
+                "$text": "a",
+                "$type": 1
+              },
+              "_expression": {
+                "$type": 560,
+                "_elements": [
+                  {
+                    "$text": "one",
+                    "$type": 244
+                  },
+                  {
+                    "$type": 439,
+                    "_expression": {
+                      "$text": "name",
+                      "$type": 1
+                    },
+                    "_interpolation_close_brace": {
+                      "$type": 243,
+                      "_braces": "",
+                      "_whitespace": ""
+                    },
+                    "_interpolation_open_brace": {
+                      "$type": 242,
+                      "_braces": ""
+                    }
+                  },
+                  {
+                    "$type": 439,
+                    "_expression": {
+                      "$text": "other",
+                      "$type": 1
+                    },
+                    "_interpolation_close_brace": {
+                      "$type": 243,
+                      "_braces": "",
+                      "_whitespace": ""
+                    },
+                    "_interpolation_open_brace": {
+                      "$type": 242,
+                      "_braces": ""
+                    }
+                  },
+                  {
+                    "$text": "two",
+                    "$type": 244
+                  }
+                ],
+                "_interpolation_verbatim_start": {
+                  "$type": 238,
+                  "_mark": "$@"
+                }
+              }
+            }
+          ],
+          "_type": 331
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "global_statement",
+    "source": "\nvar a = $@\"one{name}{other}two\";\nvar b = $\"\"\"one{name}{other}two\"\"\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) declarators: (variable_declarator name: (identifier) expression: (interpolated_string_expression_verbatim (interpolation_start) elements: (string_content) elements: (interpolation (interpolation_brace) expression: (identifier) (interpolation_brace)) elements: (interpolation (interpolation_brace) expression: (identifier) (interpolation_brace)) elements: (string_content))))))",
+    "expectedSourceOut": "var a = $@\"one{name}{other}two\";",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "global_statement",
+    "sourceIn": "var a = $@\"one{name}{other}two\";",
+    "wrappedOffset": 0,
+    "wrappedText": "var a = $@\"one{name}{other}two\";\n"
+  },
+  {
+    "expectedOutput": "var b = $\"\"\"one{name}{other}two\"\"\";",
+    "grammar": "csharp",
+    "input": {
+      "$type": 258,
+      "_statement": {
+        "$type": 378,
+        "_async": false,
+        "_const": false,
+        "_disposable": false,
+        "_variable_declaration": {
+          "$type": 319,
+          "_declarators": [
+            {
+              "$type": 321,
+              "_content": {
+                "$text": "b",
+                "$type": 1
+              },
+              "_expression": {
+                "$type": 561,
+                "_elements": [
+                  {
+                    "$text": "one",
+                    "$type": 244
+                  },
+                  {
+                    "$type": 439,
+                    "_expression": {
+                      "$text": "name",
+                      "$type": 1
+                    },
+                    "_interpolation_close_brace": {
+                      "$type": 243,
+                      "_braces": "",
+                      "_whitespace": ""
+                    },
+                    "_interpolation_open_brace": {
+                      "$type": 242,
+                      "_braces": ""
+                    }
+                  },
+                  {
+                    "$type": 439,
+                    "_expression": {
+                      "$text": "other",
+                      "$type": 1
+                    },
+                    "_interpolation_close_brace": {
+                      "$type": 243,
+                      "_braces": "",
+                      "_whitespace": ""
+                    },
+                    "_interpolation_open_brace": {
+                      "$type": 242,
+                      "_braces": ""
+                    }
+                  },
+                  {
+                    "$text": "two",
+                    "$type": 244
+                  }
+                ],
+                "_interpolation_end_quote": {
+                  "$type": 241,
+                  "_quotes": ""
+                },
+                "_interpolation_raw_start": {
+                  "$type": 239
+                },
+                "_interpolation_start_quote": {
+                  "$type": 240,
+                  "_quotes": ""
+                }
+              }
+            }
+          ],
+          "_type": 331
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "global_statement",
+    "source": "\nvar a = $@\"one{name}{other}two\";\nvar b = $\"\"\"one{name}{other}two\"\"\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) declarators: (variable_declarator name: (identifier) expression: (interpolated_string_expression_raw (interpolation_start) (interpolation_quote) elements: (string_content) elements: (interpolation (interpolation_brace) expression: (identifier) (interpolation_brace)) elements: (interpolation (interpolation_brace) expression: (identifier) (interpolation_brace)) elements: (string_content) (interpolation_quote))))))",
+    "expectedSourceOut": "var b = $\"\"\"one{name}{other}two\"\"\";",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "global_statement",
+    "sourceIn": "var b = $\"\"\"one{name}{other}two\"\"\";",
+    "wrappedOffset": 0,
+    "wrappedText": "var b = $\"\"\"one{name}{other}two\"\"\";\n"
+  },
+  {
+    "expectedOutput": "var a = $@\"one{name}{other}two\";",
+    "grammar": "csharp",
+    "input": {
+      "$type": 378,
+      "_async": false,
+      "_const": false,
+      "_disposable": false,
+      "_variable_declaration": {
+        "$type": 319,
+        "_declarators": [
+          {
+            "$type": 321,
+            "_content": {
+              "$text": "a",
+              "$type": 1
+            },
+            "_expression": {
+              "$type": 560,
+              "_elements": [
+                {
+                  "$text": "one",
+                  "$type": 244
+                },
+                {
+                  "$type": 439,
+                  "_expression": {
+                    "$text": "name",
+                    "$type": 1
+                  },
+                  "_interpolation_close_brace": {
+                    "$type": 243,
+                    "_braces": "",
+                    "_whitespace": ""
+                  },
+                  "_interpolation_open_brace": {
+                    "$type": 242,
+                    "_braces": ""
+                  }
+                },
+                {
+                  "$type": 439,
+                  "_expression": {
+                    "$text": "other",
+                    "$type": 1
+                  },
+                  "_interpolation_close_brace": {
+                    "$type": 243,
+                    "_braces": "",
+                    "_whitespace": ""
+                  },
+                  "_interpolation_open_brace": {
+                    "$type": 242,
+                    "_braces": ""
+                  }
+                },
+                {
+                  "$text": "two",
+                  "$type": 244
+                }
+              ],
+              "_interpolation_verbatim_start": {
+                "$type": 238,
+                "_mark": "$@"
+              }
+            }
+          }
+        ],
+        "_type": 331
+      }
+    },
+    "kind": "render",
+    "pattern": "local_declaration_statement",
+    "source": "\nvar a = $@\"one{name}{other}two\";\nvar b = $\"\"\"one{name}{other}two\"\"\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) declarators: (variable_declarator name: (identifier) expression: (interpolated_string_expression_verbatim (interpolation_start) elements: (string_content) elements: (interpolation (interpolation_brace) expression: (identifier) (interpolation_brace)) elements: (interpolation (interpolation_brace) expression: (identifier) (interpolation_brace)) elements: (string_content)))))",
+    "expectedSourceOut": "var a = $@\"one{name}{other}two\";",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "local_declaration_statement",
+    "sourceIn": "var a = $@\"one{name}{other}two\";",
+    "wrappedOffset": 0,
+    "wrappedText": "var a = $@\"one{name}{other}two\";\n"
+  },
+  {
+    "expectedOutput": "var b = $\"\"\"one{name}{other}two\"\"\";",
+    "grammar": "csharp",
+    "input": {
+      "$type": 378,
+      "_async": false,
+      "_const": false,
+      "_disposable": false,
+      "_variable_declaration": {
+        "$type": 319,
+        "_declarators": [
+          {
+            "$type": 321,
+            "_content": {
+              "$text": "b",
+              "$type": 1
+            },
+            "_expression": {
+              "$type": 561,
+              "_elements": [
+                {
+                  "$text": "one",
+                  "$type": 244
+                },
+                {
+                  "$type": 439,
+                  "_expression": {
+                    "$text": "name",
+                    "$type": 1
+                  },
+                  "_interpolation_close_brace": {
+                    "$type": 243,
+                    "_braces": "",
+                    "_whitespace": ""
+                  },
+                  "_interpolation_open_brace": {
+                    "$type": 242,
+                    "_braces": ""
+                  }
+                },
+                {
+                  "$type": 439,
+                  "_expression": {
+                    "$text": "other",
+                    "$type": 1
+                  },
+                  "_interpolation_close_brace": {
+                    "$type": 243,
+                    "_braces": "",
+                    "_whitespace": ""
+                  },
+                  "_interpolation_open_brace": {
+                    "$type": 242,
+                    "_braces": ""
+                  }
+                },
+                {
+                  "$text": "two",
+                  "$type": 244
+                }
+              ],
+              "_interpolation_end_quote": {
+                "$type": 241,
+                "_quotes": ""
+              },
+              "_interpolation_raw_start": {
+                "$type": 239
+              },
+              "_interpolation_start_quote": {
+                "$type": 240,
+                "_quotes": ""
+              }
+            }
+          }
+        ],
+        "_type": 331
+      }
+    },
+    "kind": "render",
+    "pattern": "local_declaration_statement",
+    "source": "\nvar a = $@\"one{name}{other}two\";\nvar b = $\"\"\"one{name}{other}two\"\"\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) declarators: (variable_declarator name: (identifier) expression: (interpolated_string_expression_raw (interpolation_start) (interpolation_quote) elements: (string_content) elements: (interpolation (interpolation_brace) expression: (identifier) (interpolation_brace)) elements: (interpolation (interpolation_brace) expression: (identifier) (interpolation_brace)) elements: (string_content) (interpolation_quote)))))",
+    "expectedSourceOut": "var b = $\"\"\"one{name}{other}two\"\"\";",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "local_declaration_statement",
+    "sourceIn": "var b = $\"\"\"one{name}{other}two\"\"\";",
+    "wrappedOffset": 0,
+    "wrappedText": "var b = $\"\"\"one{name}{other}two\"\"\";\n"
+  },
+  {
+    "expectedOutput": "var a = $@\"one{name}{other}two\"",
+    "grammar": "csharp",
+    "input": {
+      "$type": 319,
+      "_declarators": [
+        {
+          "$type": 321,
+          "_content": {
+            "$text": "a",
+            "$type": 1
+          },
+          "_expression": {
+            "$type": 560,
+            "_elements": [
+              {
+                "$text": "one",
+                "$type": 244
+              },
+              {
+                "$type": 439,
+                "_expression": {
+                  "$text": "name",
+                  "$type": 1
+                },
+                "_interpolation_close_brace": {
+                  "$type": 243,
+                  "_braces": "",
+                  "_whitespace": ""
+                },
+                "_interpolation_open_brace": {
+                  "$type": 242,
+                  "_braces": ""
+                }
+              },
+              {
+                "$type": 439,
+                "_expression": {
+                  "$text": "other",
+                  "$type": 1
+                },
+                "_interpolation_close_brace": {
+                  "$type": 243,
+                  "_braces": "",
+                  "_whitespace": ""
+                },
+                "_interpolation_open_brace": {
+                  "$type": 242,
+                  "_braces": ""
+                }
+              },
+              {
+                "$text": "two",
+                "$type": 244
+              }
+            ],
+            "_interpolation_verbatim_start": {
+              "$type": 238,
+              "_mark": "$@"
+            }
+          }
+        }
+      ],
+      "_type": 331
+    },
+    "kind": "render",
+    "pattern": "variable_declaration",
+    "source": "\nvar a = $@\"one{name}{other}two\";\nvar b = $\"\"\"one{name}{other}two\"\"\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(variable_declaration type: (implicit_type) declarators: (variable_declarator name: (identifier) expression: (interpolated_string_expression_verbatim (interpolation_start) elements: (string_content) elements: (interpolation (interpolation_brace) expression: (identifier) (interpolation_brace)) elements: (interpolation (interpolation_brace) expression: (identifier) (interpolation_brace)) elements: (string_content))))",
+    "expectedSourceOut": "var a = $@\"one{name}{other}two\"",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "variable_declaration",
+    "sourceIn": "var a = $@\"one{name}{other}two\"",
+    "wrappedOffset": 0,
+    "wrappedText": "var a = $@\"one{name}{other}two\";\n"
+  },
+  {
+    "expectedOutput": "var b = $\"\"\"one{name}{other}two\"\"\"",
+    "grammar": "csharp",
+    "input": {
+      "$type": 319,
+      "_declarators": [
+        {
+          "$type": 321,
+          "_content": {
+            "$text": "b",
+            "$type": 1
+          },
+          "_expression": {
+            "$type": 561,
+            "_elements": [
+              {
+                "$text": "one",
+                "$type": 244
+              },
+              {
+                "$type": 439,
+                "_expression": {
+                  "$text": "name",
+                  "$type": 1
+                },
+                "_interpolation_close_brace": {
+                  "$type": 243,
+                  "_braces": "",
+                  "_whitespace": ""
+                },
+                "_interpolation_open_brace": {
+                  "$type": 242,
+                  "_braces": ""
+                }
+              },
+              {
+                "$type": 439,
+                "_expression": {
+                  "$text": "other",
+                  "$type": 1
+                },
+                "_interpolation_close_brace": {
+                  "$type": 243,
+                  "_braces": "",
+                  "_whitespace": ""
+                },
+                "_interpolation_open_brace": {
+                  "$type": 242,
+                  "_braces": ""
+                }
+              },
+              {
+                "$text": "two",
+                "$type": 244
+              }
+            ],
+            "_interpolation_end_quote": {
+              "$type": 241,
+              "_quotes": ""
+            },
+            "_interpolation_raw_start": {
+              "$type": 239
+            },
+            "_interpolation_start_quote": {
+              "$type": 240,
+              "_quotes": ""
+            }
+          }
+        }
+      ],
+      "_type": 331
+    },
+    "kind": "render",
+    "pattern": "variable_declaration",
+    "source": "\nvar a = $@\"one{name}{other}two\";\nvar b = $\"\"\"one{name}{other}two\"\"\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(variable_declaration type: (implicit_type) declarators: (variable_declarator name: (identifier) expression: (interpolated_string_expression_raw (interpolation_start) (interpolation_quote) elements: (string_content) elements: (interpolation (interpolation_brace) expression: (identifier) (interpolation_brace)) elements: (interpolation (interpolation_brace) expression: (identifier) (interpolation_brace)) elements: (string_content) (interpolation_quote))))",
+    "expectedSourceOut": "var b = $\"\"\"one{name}{other}two\"\"\"",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "variable_declaration",
+    "sourceIn": "var b = $\"\"\"one{name}{other}two\"\"\"",
+    "wrappedOffset": 0,
+    "wrappedText": "var b = $\"\"\"one{name}{other}two\"\"\";\n"
+  },
+  {
+    "expectedOutput": "a = $@\"one{name}{other}two\"",
+    "grammar": "csharp",
+    "input": {
+      "$type": 321,
+      "_content": {
+        "$text": "a",
+        "$type": 1
+      },
+      "_expression": {
+        "$type": 560,
+        "_elements": [
+          {
+            "$text": "one",
+            "$type": 244
+          },
+          {
+            "$type": 439,
+            "_expression": {
+              "$text": "name",
+              "$type": 1
+            },
+            "_interpolation_close_brace": {
+              "$type": 243,
+              "_braces": "",
+              "_whitespace": ""
+            },
+            "_interpolation_open_brace": {
+              "$type": 242,
+              "_braces": ""
+            }
+          },
+          {
+            "$type": 439,
+            "_expression": {
+              "$text": "other",
+              "$type": 1
+            },
+            "_interpolation_close_brace": {
+              "$type": 243,
+              "_braces": "",
+              "_whitespace": ""
+            },
+            "_interpolation_open_brace": {
+              "$type": 242,
+              "_braces": ""
+            }
+          },
+          {
+            "$text": "two",
+            "$type": 244
+          }
+        ],
+        "_interpolation_verbatim_start": {
+          "$type": 238,
+          "_mark": "$@"
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "variable_declarator",
+    "source": "\nvar a = $@\"one{name}{other}two\";\nvar b = $\"\"\"one{name}{other}two\"\"\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(variable_declarator name: (identifier) expression: (interpolated_string_expression_verbatim (interpolation_start) elements: (string_content) elements: (interpolation (interpolation_brace) expression: (identifier) (interpolation_brace)) elements: (interpolation (interpolation_brace) expression: (identifier) (interpolation_brace)) elements: (string_content)))",
+    "expectedSourceOut": "a = $@\"one{name}{other}two\"",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "variable_declarator",
+    "sourceIn": "a = $@\"one{name}{other}two\"",
+    "wrappedOffset": 4,
+    "wrappedText": "int a = $@\"one{name}{other}two\";\n"
+  },
+  {
+    "expectedOutput": "b = $\"\"\"one{name}{other}two\"\"\"",
+    "grammar": "csharp",
+    "input": {
+      "$type": 321,
+      "_content": {
+        "$text": "b",
+        "$type": 1
+      },
+      "_expression": {
+        "$type": 561,
+        "_elements": [
+          {
+            "$text": "one",
+            "$type": 244
+          },
+          {
+            "$type": 439,
+            "_expression": {
+              "$text": "name",
+              "$type": 1
+            },
+            "_interpolation_close_brace": {
+              "$type": 243,
+              "_braces": "",
+              "_whitespace": ""
+            },
+            "_interpolation_open_brace": {
+              "$type": 242,
+              "_braces": ""
+            }
+          },
+          {
+            "$type": 439,
+            "_expression": {
+              "$text": "other",
+              "$type": 1
+            },
+            "_interpolation_close_brace": {
+              "$type": 243,
+              "_braces": "",
+              "_whitespace": ""
+            },
+            "_interpolation_open_brace": {
+              "$type": 242,
+              "_braces": ""
+            }
+          },
+          {
+            "$text": "two",
+            "$type": 244
+          }
+        ],
+        "_interpolation_end_quote": {
+          "$type": 241,
+          "_quotes": ""
+        },
+        "_interpolation_raw_start": {
+          "$type": 239
+        },
+        "_interpolation_start_quote": {
+          "$type": 240,
+          "_quotes": ""
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "variable_declarator",
+    "source": "\nvar a = $@\"one{name}{other}two\";\nvar b = $\"\"\"one{name}{other}two\"\"\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(variable_declarator name: (identifier) expression: (interpolated_string_expression_raw (interpolation_start) (interpolation_quote) elements: (string_content) elements: (interpolation (interpolation_brace) expression: (identifier) (interpolation_brace)) elements: (interpolation (interpolation_brace) expression: (identifier) (interpolation_brace)) elements: (string_content) (interpolation_quote)))",
+    "expectedSourceOut": "b = $\"\"\"one{name}{other}two\"\"\"",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "variable_declarator",
+    "sourceIn": "b = $\"\"\"one{name}{other}two\"\"\"",
+    "wrappedOffset": 4,
+    "wrappedText": "int b = $\"\"\"one{name}{other}two\"\"\";\n"
+  },
+  {
+    "expectedOutput": "$@\"one{name}{other}two\"",
+    "grammar": "csharp",
+    "input": {
+      "$type": 560,
+      "_elements": [
+        {
+          "$text": "one",
+          "$type": 244
+        },
+        {
+          "$type": 439,
+          "_expression": {
+            "$text": "name",
+            "$type": 1
+          },
+          "_interpolation_close_brace": {
+            "$type": 243,
+            "_braces": "",
+            "_whitespace": ""
+          },
+          "_interpolation_open_brace": {
+            "$type": 242,
+            "_braces": ""
+          }
+        },
+        {
+          "$type": 439,
+          "_expression": {
+            "$text": "other",
+            "$type": 1
+          },
+          "_interpolation_close_brace": {
+            "$type": 243,
+            "_braces": "",
+            "_whitespace": ""
+          },
+          "_interpolation_open_brace": {
+            "$type": 242,
+            "_braces": ""
+          }
+        },
+        {
+          "$text": "two",
+          "$type": 244
+        }
+      ],
+      "_interpolation_verbatim_start": {
+        "$type": 238,
+        "_mark": "$@"
+      }
+    },
+    "kind": "render",
+    "pattern": "interpolated_string_expression_verbatim",
+    "source": "\nvar a = $@\"one{name}{other}two\";\nvar b = $\"\"\"one{name}{other}two\"\"\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(interpolated_string_expression_verbatim (interpolation_start) elements: (string_content) elements: (interpolation (interpolation_brace) expression: (identifier) (interpolation_brace)) elements: (interpolation (interpolation_brace) expression: (identifier) (interpolation_brace)) elements: (string_content))",
+    "expectedSourceOut": "$@\"one{name}{other}two\"",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "interpolated_string_expression_verbatim",
+    "sourceIn": "$@\"one{name}{other}two\"",
+    "wrappedOffset": 23,
+    "wrappedText": "class _H { object _r = $@\"one{name}{other}two\"; }"
+  },
+  {
+    "expectedOutput": "$@",
+    "grammar": "csharp",
+    "input": {
+      "$type": 238,
+      "_mark": "$@"
+    },
+    "kind": "render",
+    "pattern": "interpolation_verbatim_start",
+    "source": "\nvar a = $@\"one{name}{other}two\";\nvar b = $\"\"\"one{name}{other}two\"\"\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(interpolation_start)",
+    "expectedSourceOut": "$@",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "interpolation_verbatim_start",
+    "sourceIn": "$@",
+    "wrappedOffset": 23,
+    "wrappedText": "class _H { object _r = $@\"one{name}{other}two\"; }"
+  },
+  {
+    "expectedOutput": "{name}",
+    "grammar": "csharp",
+    "input": {
+      "$type": 439,
+      "_expression": {
+        "$text": "name",
+        "$type": 1
+      },
+      "_interpolation_close_brace": {
+        "$type": 243,
+        "_braces": "",
+        "_whitespace": ""
+      },
+      "_interpolation_open_brace": {
+        "$type": 242,
+        "_braces": ""
+      }
+    },
+    "kind": "render",
+    "pattern": "interpolation",
+    "source": "\nvar a = $@\"one{name}{other}two\";\nvar b = $\"\"\"one{name}{other}two\"\"\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(interpolation (interpolation_brace) expression: (identifier) (interpolation_brace))",
+    "expectedSourceOut": "{name}",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "interpolation",
+    "sourceIn": "{name}",
+    "wrappedOffset": 25,
+    "wrappedText": "class _H { object _r = $\"{name}\"; }"
+  },
+  {
+    "expectedOutput": "{other}",
+    "grammar": "csharp",
+    "input": {
+      "$type": 439,
+      "_expression": {
+        "$text": "other",
+        "$type": 1
+      },
+      "_interpolation_close_brace": {
+        "$type": 243,
+        "_braces": "",
+        "_whitespace": ""
+      },
+      "_interpolation_open_brace": {
+        "$type": 242,
+        "_braces": ""
+      }
+    },
+    "kind": "render",
+    "pattern": "interpolation",
+    "source": "\nvar a = $@\"one{name}{other}two\";\nvar b = $\"\"\"one{name}{other}two\"\"\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(interpolation (interpolation_brace) expression: (identifier) (interpolation_brace))",
+    "expectedSourceOut": "{other}",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "interpolation",
+    "sourceIn": "{other}",
+    "wrappedOffset": 25,
+    "wrappedText": "class _H { object _r = $\"{other}\"; }"
+  },
+  {
+    "expectedOutput": "{name}",
+    "grammar": "csharp",
+    "input": {
+      "$type": 439,
+      "_expression": {
+        "$text": "name",
+        "$type": 1
+      },
+      "_interpolation_close_brace": {
+        "$type": 243,
+        "_braces": "",
+        "_whitespace": ""
+      },
+      "_interpolation_open_brace": {
+        "$type": 242,
+        "_braces": ""
+      }
+    },
+    "kind": "render",
+    "pattern": "interpolation",
+    "source": "\nvar a = $@\"one{name}{other}two\";\nvar b = $\"\"\"one{name}{other}two\"\"\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(interpolation (interpolation_brace) expression: (identifier) (interpolation_brace))",
+    "expectedSourceOut": "{name}",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "interpolation",
+    "sourceIn": "{name}",
+    "wrappedOffset": 25,
+    "wrappedText": "class _H { object _r = $\"{name}\"; }"
+  },
+  {
+    "expectedOutput": "{other}",
+    "grammar": "csharp",
+    "input": {
+      "$type": 439,
+      "_expression": {
+        "$text": "other",
+        "$type": 1
+      },
+      "_interpolation_close_brace": {
+        "$type": 243,
+        "_braces": "",
+        "_whitespace": ""
+      },
+      "_interpolation_open_brace": {
+        "$type": 242,
+        "_braces": ""
+      }
+    },
+    "kind": "render",
+    "pattern": "interpolation",
+    "source": "\nvar a = $@\"one{name}{other}two\";\nvar b = $\"\"\"one{name}{other}two\"\"\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(interpolation (interpolation_brace) expression: (identifier) (interpolation_brace))",
+    "expectedSourceOut": "{other}",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "interpolation",
+    "sourceIn": "{other}",
+    "wrappedOffset": 25,
+    "wrappedText": "class _H { object _r = $\"{other}\"; }"
+  },
+  {
+    "expectedOutput": "$\"\"\"one{name}{other}two\"\"\"",
+    "grammar": "csharp",
+    "input": {
+      "$type": 561,
+      "_elements": [
+        {
+          "$text": "one",
+          "$type": 244
+        },
+        {
+          "$type": 439,
+          "_expression": {
+            "$text": "name",
+            "$type": 1
+          },
+          "_interpolation_close_brace": {
+            "$type": 243,
+            "_braces": "",
+            "_whitespace": ""
+          },
+          "_interpolation_open_brace": {
+            "$type": 242,
+            "_braces": ""
+          }
+        },
+        {
+          "$type": 439,
+          "_expression": {
+            "$text": "other",
+            "$type": 1
+          },
+          "_interpolation_close_brace": {
+            "$type": 243,
+            "_braces": "",
+            "_whitespace": ""
+          },
+          "_interpolation_open_brace": {
+            "$type": 242,
+            "_braces": ""
+          }
+        },
+        {
+          "$text": "two",
+          "$type": 244
+        }
+      ],
+      "_interpolation_end_quote": {
+        "$type": 241,
+        "_quotes": ""
+      },
+      "_interpolation_raw_start": {
+        "$type": 239
+      },
+      "_interpolation_start_quote": {
+        "$type": 240,
+        "_quotes": ""
+      }
+    },
+    "kind": "render",
+    "pattern": "interpolated_string_expression_raw",
+    "source": "\nvar a = $@\"one{name}{other}two\";\nvar b = $\"\"\"one{name}{other}two\"\"\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(interpolated_string_expression_raw (interpolation_start) (interpolation_quote) elements: (string_content) elements: (interpolation (interpolation_brace) expression: (identifier) (interpolation_brace)) elements: (interpolation (interpolation_brace) expression: (identifier) (interpolation_brace)) elements: (string_content) (interpolation_quote))",
+    "expectedSourceOut": "$\"\"\"one{name}{other}two\"\"\"",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "interpolated_string_expression_raw",
+    "sourceIn": "$\"\"\"one{name}{other}two\"\"\"",
+    "wrappedOffset": 23,
+    "wrappedText": "class _H { object _r = $\"\"\"one{name}{other}two\"\"\"; }"
+  },
+  {
+    "expectedOutput": "$",
+    "grammar": "csharp",
+    "input": {
+      "$type": 239
+    },
+    "kind": "render",
+    "pattern": "interpolation_raw_start",
+    "source": "\nvar a = $@\"one{name}{other}two\";\nvar b = $\"\"\"one{name}{other}two\"\"\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(interpolation_start)",
+    "expectedSourceOut": "$",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "interpolation_raw_start",
+    "sourceIn": "$",
+    "wrappedOffset": 23,
+    "wrappedText": "class _H { object _r = $\"\"\"one{name}{other}two\"\"\"; }"
+  },
+  {
+    "expectedOutput": "\nvar a = \"\"\"one\"\"\";\n",
+    "grammar": "csharp",
+    "input": {
+      "$_layout": {},
+      "$errors": [],
+      "$type": 256,
+      "_statements": [
+        {
+          "$type": 258,
+          "_statement": {
+            "$type": 378,
+            "_async": false,
+            "_const": false,
+            "_disposable": false,
+            "_variable_declaration": {
+              "$type": 319,
+              "_declarators": [
+                {
+                  "$type": 321,
+                  "_content": {
+                    "$text": "a",
+                    "$type": 1
+                  },
+                  "_expression": {
+                    "$type": 483,
+                    "_raw_string_content": {
+                      "$text": "one",
+                      "$type": 247
+                    },
+                    "_raw_string_end": {
+                      "$type": 246,
+                      "_quotes": ""
+                    },
+                    "_raw_string_start": {
+                      "$type": 245,
+                      "_quotes": ""
+                    }
+                  }
+                }
+              ],
+              "_type": 331
+            }
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "compilation_unit",
+    "source": "\nvar a = \"\"\"one\"\"\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(compilation_unit statements: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) declarators: (variable_declarator name: (identifier) expression: (raw_string_literal raw_string_start: (raw_string_start) raw_string_content: (raw_string_content) raw_string_end: (raw_string_end)))))))",
+    "expectedSourceOut": "\nvar a = \"\"\"one\"\"\";\n",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "compilation_unit",
+    "sourceIn": "\nvar a = \"\"\"one\"\"\";\n",
+    "wrappedOffset": 0,
+    "wrappedText": "\nvar a = \"\"\"one\"\"\";\n"
+  },
+  {
+    "expectedOutput": "var a = \"\"\"one\"\"\";",
+    "grammar": "csharp",
+    "input": {
+      "$type": 258,
+      "_statement": {
+        "$type": 378,
+        "_async": false,
+        "_const": false,
+        "_disposable": false,
+        "_variable_declaration": {
+          "$type": 319,
+          "_declarators": [
+            {
+              "$type": 321,
+              "_content": {
+                "$text": "a",
+                "$type": 1
+              },
+              "_expression": {
+                "$type": 483,
+                "_raw_string_content": {
+                  "$text": "one",
+                  "$type": 247
+                },
+                "_raw_string_end": {
+                  "$type": 246,
+                  "_quotes": ""
+                },
+                "_raw_string_start": {
+                  "$type": 245,
+                  "_quotes": ""
+                }
+              }
+            }
+          ],
+          "_type": 331
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "global_statement",
+    "source": "\nvar a = \"\"\"one\"\"\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) declarators: (variable_declarator name: (identifier) expression: (raw_string_literal raw_string_start: (raw_string_start) raw_string_content: (raw_string_content) raw_string_end: (raw_string_end))))))",
+    "expectedSourceOut": "var a = \"\"\"one\"\"\";",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "global_statement",
+    "sourceIn": "var a = \"\"\"one\"\"\";",
+    "wrappedOffset": 0,
+    "wrappedText": "var a = \"\"\"one\"\"\";\n"
+  },
+  {
+    "expectedOutput": "var a = \"\"\"one\"\"\";",
+    "grammar": "csharp",
+    "input": {
+      "$type": 378,
+      "_async": false,
+      "_const": false,
+      "_disposable": false,
+      "_variable_declaration": {
+        "$type": 319,
+        "_declarators": [
+          {
+            "$type": 321,
+            "_content": {
+              "$text": "a",
+              "$type": 1
+            },
+            "_expression": {
+              "$type": 483,
+              "_raw_string_content": {
+                "$text": "one",
+                "$type": 247
+              },
+              "_raw_string_end": {
+                "$type": 246,
+                "_quotes": ""
+              },
+              "_raw_string_start": {
+                "$type": 245,
+                "_quotes": ""
+              }
+            }
+          }
+        ],
+        "_type": 331
+      }
+    },
+    "kind": "render",
+    "pattern": "local_declaration_statement",
+    "source": "\nvar a = \"\"\"one\"\"\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) declarators: (variable_declarator name: (identifier) expression: (raw_string_literal raw_string_start: (raw_string_start) raw_string_content: (raw_string_content) raw_string_end: (raw_string_end)))))",
+    "expectedSourceOut": "var a = \"\"\"one\"\"\";",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "local_declaration_statement",
+    "sourceIn": "var a = \"\"\"one\"\"\";",
+    "wrappedOffset": 0,
+    "wrappedText": "var a = \"\"\"one\"\"\";\n"
+  },
+  {
+    "expectedOutput": "var a = \"\"\"one\"\"\"",
+    "grammar": "csharp",
+    "input": {
+      "$type": 319,
+      "_declarators": [
+        {
+          "$type": 321,
+          "_content": {
+            "$text": "a",
+            "$type": 1
+          },
+          "_expression": {
+            "$type": 483,
+            "_raw_string_content": {
+              "$text": "one",
+              "$type": 247
+            },
+            "_raw_string_end": {
+              "$type": 246,
+              "_quotes": ""
+            },
+            "_raw_string_start": {
+              "$type": 245,
+              "_quotes": ""
+            }
+          }
+        }
+      ],
+      "_type": 331
+    },
+    "kind": "render",
+    "pattern": "variable_declaration",
+    "source": "\nvar a = \"\"\"one\"\"\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(variable_declaration type: (implicit_type) declarators: (variable_declarator name: (identifier) expression: (raw_string_literal raw_string_start: (raw_string_start) raw_string_content: (raw_string_content) raw_string_end: (raw_string_end))))",
+    "expectedSourceOut": "var a = \"\"\"one\"\"\"",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "variable_declaration",
+    "sourceIn": "var a = \"\"\"one\"\"\"",
+    "wrappedOffset": 0,
+    "wrappedText": "var a = \"\"\"one\"\"\";\n"
+  },
+  {
+    "expectedOutput": "a = \"\"\"one\"\"\"",
+    "grammar": "csharp",
+    "input": {
+      "$type": 321,
+      "_content": {
+        "$text": "a",
+        "$type": 1
+      },
+      "_expression": {
+        "$type": 483,
+        "_raw_string_content": {
+          "$text": "one",
+          "$type": 247
+        },
+        "_raw_string_end": {
+          "$type": 246,
+          "_quotes": ""
+        },
+        "_raw_string_start": {
+          "$type": 245,
+          "_quotes": ""
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "variable_declarator",
+    "source": "\nvar a = \"\"\"one\"\"\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(variable_declarator name: (identifier) expression: (raw_string_literal raw_string_start: (raw_string_start) raw_string_content: (raw_string_content) raw_string_end: (raw_string_end)))",
+    "expectedSourceOut": "a = \"\"\"one\"\"\"",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "variable_declarator",
+    "sourceIn": "a = \"\"\"one\"\"\"",
+    "wrappedOffset": 4,
+    "wrappedText": "int a = \"\"\"one\"\"\";\n"
+  },
+  {
+    "expectedOutput": "\"\"\"one\"\"\"",
+    "grammar": "csharp",
+    "input": {
+      "$type": 483,
+      "_raw_string_content": {
+        "$text": "one",
+        "$type": 247
+      },
+      "_raw_string_end": {
+        "$type": 246,
+        "_quotes": ""
+      },
+      "_raw_string_start": {
+        "$type": 245,
+        "_quotes": ""
+      }
+    },
+    "kind": "render",
+    "pattern": "raw_string_literal",
+    "source": "\nvar a = \"\"\"one\"\"\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(raw_string_literal raw_string_start: (raw_string_start) raw_string_content: (raw_string_content) raw_string_end: (raw_string_end))",
+    "expectedSourceOut": "\"\"\"one\"\"\"",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "raw_string_literal",
+    "sourceIn": "\"\"\"one\"\"\"",
+    "wrappedOffset": 23,
+    "wrappedText": "class _H { object _r = \"\"\"one\"\"\"; }"
+  },
+  {
+    "expectedOutput": "\nvar a = $\"{b,3:x2}\";\nvar c = $\"{d,3}\";\n",
+    "grammar": "csharp",
+    "input": {
+      "$_layout": {},
+      "$errors": [],
+      "$type": 256,
+      "_statements": [
+        {
+          "$type": 258,
+          "_statement": {
+            "$type": 378,
+            "_async": false,
+            "_const": false,
+            "_disposable": false,
+            "_variable_declaration": {
+              "$type": 319,
+              "_declarators": [
+                {
+                  "$type": 321,
+                  "_content": {
+                    "$text": "a",
+                    "$type": 1
+                  },
+                  "_expression": {
+                    "$type": 559,
+                    "_elements": [
+                      {
+                        "$type": 439,
+                        "_expression": {
+                          "$text": "b",
+                          "$type": 1
+                        },
+                        "_format_spec": {
+                          "$type": 441,
+                          "_elements": {
+                            "$text": "x2",
+                            "$type": 124
+                          }
+                        },
+                        "_interpolation_alignment_clause": {
+                          "$type": 440,
+                          "_expression": {
+                            "$type": 210,
+                            "_content": "3"
+                          }
+                        },
+                        "_interpolation_close_brace": {
+                          "$type": 243,
+                          "_braces": "",
+                          "_whitespace": ""
+                        },
+                        "_interpolation_open_brace": {
+                          "$type": 242,
+                          "_braces": ""
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "_type": 331
+            }
+          }
+        },
+        {
+          "$type": 258,
+          "_statement": {
+            "$type": 378,
+            "_async": false,
+            "_const": false,
+            "_disposable": false,
+            "_variable_declaration": {
+              "$type": 319,
+              "_declarators": [
+                {
+                  "$type": 321,
+                  "_content": {
+                    "$text": "c",
+                    "$type": 1
+                  },
+                  "_expression": {
+                    "$type": 559,
+                    "_elements": [
+                      {
+                        "$type": 439,
+                        "_expression": {
+                          "$text": "d",
+                          "$type": 1
+                        },
+                        "_interpolation_alignment_clause": {
+                          "$type": 440,
+                          "_expression": {
+                            "$type": 210,
+                            "_content": "3"
+                          }
+                        },
+                        "_interpolation_close_brace": {
+                          "$type": 243,
+                          "_braces": "",
+                          "_whitespace": ""
+                        },
+                        "_interpolation_open_brace": {
+                          "$type": 242,
+                          "_braces": ""
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "_type": 331
+            }
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "compilation_unit",
+    "source": "\nvar a = $\"{b,3:x2}\";\nvar c = $\"{d,3}\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(compilation_unit statements: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) declarators: (variable_declarator name: (identifier) expression: (interpolated_string_expression_regular (interpolation_start) elements: (interpolation (interpolation_brace) expression: (identifier) interpolation_alignment_clause: (interpolation_alignment_clause expression: (integer_literal_decimal)) format_spec: (interpolation_format_clause elements: (interpolation_format_clause_text)) (interpolation_brace))))))) statements: (global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) declarators: (variable_declarator name: (identifier) expression: (interpolated_string_expression_regular (interpolation_start) elements: (interpolation (interpolation_brace) expression: (identifier) interpolation_alignment_clause: (interpolation_alignment_clause expression: (integer_literal_decimal)) (interpolation_brace))))))))",
+    "expectedSourceOut": "\nvar a = $\"{b,3:x2}\";\nvar c = $\"{d,3}\";\n",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "compilation_unit",
+    "sourceIn": "\nvar a = $\"{b,3:x2}\";\nvar c = $\"{d,3}\";\n",
+    "wrappedOffset": 0,
+    "wrappedText": "\nvar a = $\"{b,3:x2}\";\nvar c = $\"{d,3}\";\n"
+  },
+  {
+    "expectedOutput": "var a = $\"{b,3:x2}\";",
+    "grammar": "csharp",
+    "input": {
+      "$type": 258,
+      "_statement": {
+        "$type": 378,
+        "_async": false,
+        "_const": false,
+        "_disposable": false,
+        "_variable_declaration": {
+          "$type": 319,
+          "_declarators": [
+            {
+              "$type": 321,
+              "_content": {
+                "$text": "a",
+                "$type": 1
+              },
+              "_expression": {
+                "$type": 559,
+                "_elements": [
+                  {
+                    "$type": 439,
+                    "_expression": {
+                      "$text": "b",
+                      "$type": 1
+                    },
+                    "_format_spec": {
+                      "$type": 441,
+                      "_elements": {
+                        "$text": "x2",
+                        "$type": 124
+                      }
+                    },
+                    "_interpolation_alignment_clause": {
+                      "$type": 440,
+                      "_expression": {
+                        "$type": 210,
+                        "_content": "3"
+                      }
+                    },
+                    "_interpolation_close_brace": {
+                      "$type": 243,
+                      "_braces": "",
+                      "_whitespace": ""
+                    },
+                    "_interpolation_open_brace": {
+                      "$type": 242,
+                      "_braces": ""
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "_type": 331
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "global_statement",
+    "source": "\nvar a = $\"{b,3:x2}\";\nvar c = $\"{d,3}\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) declarators: (variable_declarator name: (identifier) expression: (interpolated_string_expression_regular (interpolation_start) elements: (interpolation (interpolation_brace) expression: (identifier) interpolation_alignment_clause: (interpolation_alignment_clause expression: (integer_literal_decimal)) format_spec: (interpolation_format_clause elements: (interpolation_format_clause_text)) (interpolation_brace)))))))",
+    "expectedSourceOut": "var a = $\"{b,3:x2}\";",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "global_statement",
+    "sourceIn": "var a = $\"{b,3:x2}\";",
+    "wrappedOffset": 0,
+    "wrappedText": "var a = $\"{b,3:x2}\";\n"
+  },
+  {
+    "expectedOutput": "var c = $\"{d,3}\";",
+    "grammar": "csharp",
+    "input": {
+      "$type": 258,
+      "_statement": {
+        "$type": 378,
+        "_async": false,
+        "_const": false,
+        "_disposable": false,
+        "_variable_declaration": {
+          "$type": 319,
+          "_declarators": [
+            {
+              "$type": 321,
+              "_content": {
+                "$text": "c",
+                "$type": 1
+              },
+              "_expression": {
+                "$type": 559,
+                "_elements": [
+                  {
+                    "$type": 439,
+                    "_expression": {
+                      "$text": "d",
+                      "$type": 1
+                    },
+                    "_interpolation_alignment_clause": {
+                      "$type": 440,
+                      "_expression": {
+                        "$type": 210,
+                        "_content": "3"
+                      }
+                    },
+                    "_interpolation_close_brace": {
+                      "$type": 243,
+                      "_braces": "",
+                      "_whitespace": ""
+                    },
+                    "_interpolation_open_brace": {
+                      "$type": 242,
+                      "_braces": ""
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "_type": 331
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "global_statement",
+    "source": "\nvar a = $\"{b,3:x2}\";\nvar c = $\"{d,3}\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(global_statement (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) declarators: (variable_declarator name: (identifier) expression: (interpolated_string_expression_regular (interpolation_start) elements: (interpolation (interpolation_brace) expression: (identifier) interpolation_alignment_clause: (interpolation_alignment_clause expression: (integer_literal_decimal)) (interpolation_brace)))))))",
+    "expectedSourceOut": "var c = $\"{d,3}\";",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "global_statement",
+    "sourceIn": "var c = $\"{d,3}\";",
+    "wrappedOffset": 0,
+    "wrappedText": "var c = $\"{d,3}\";\n"
+  },
+  {
+    "expectedOutput": "var a = $\"{b,3:x2}\";",
+    "grammar": "csharp",
+    "input": {
+      "$type": 378,
+      "_async": false,
+      "_const": false,
+      "_disposable": false,
+      "_variable_declaration": {
+        "$type": 319,
+        "_declarators": [
+          {
+            "$type": 321,
+            "_content": {
+              "$text": "a",
+              "$type": 1
+            },
+            "_expression": {
+              "$type": 559,
+              "_elements": [
+                {
+                  "$type": 439,
+                  "_expression": {
+                    "$text": "b",
+                    "$type": 1
+                  },
+                  "_format_spec": {
+                    "$type": 441,
+                    "_elements": {
+                      "$text": "x2",
+                      "$type": 124
+                    }
+                  },
+                  "_interpolation_alignment_clause": {
+                    "$type": 440,
+                    "_expression": {
+                      "$type": 210,
+                      "_content": "3"
+                    }
+                  },
+                  "_interpolation_close_brace": {
+                    "$type": 243,
+                    "_braces": "",
+                    "_whitespace": ""
+                  },
+                  "_interpolation_open_brace": {
+                    "$type": 242,
+                    "_braces": ""
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "_type": 331
+      }
+    },
+    "kind": "render",
+    "pattern": "local_declaration_statement",
+    "source": "\nvar a = $\"{b,3:x2}\";\nvar c = $\"{d,3}\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) declarators: (variable_declarator name: (identifier) expression: (interpolated_string_expression_regular (interpolation_start) elements: (interpolation (interpolation_brace) expression: (identifier) interpolation_alignment_clause: (interpolation_alignment_clause expression: (integer_literal_decimal)) format_spec: (interpolation_format_clause elements: (interpolation_format_clause_text)) (interpolation_brace))))))",
+    "expectedSourceOut": "var a = $\"{b,3:x2}\";",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "local_declaration_statement",
+    "sourceIn": "var a = $\"{b,3:x2}\";",
+    "wrappedOffset": 0,
+    "wrappedText": "var a = $\"{b,3:x2}\";\n"
+  },
+  {
+    "expectedOutput": "var c = $\"{d,3}\";",
+    "grammar": "csharp",
+    "input": {
+      "$type": 378,
+      "_async": false,
+      "_const": false,
+      "_disposable": false,
+      "_variable_declaration": {
+        "$type": 319,
+        "_declarators": [
+          {
+            "$type": 321,
+            "_content": {
+              "$text": "c",
+              "$type": 1
+            },
+            "_expression": {
+              "$type": 559,
+              "_elements": [
+                {
+                  "$type": 439,
+                  "_expression": {
+                    "$text": "d",
+                    "$type": 1
+                  },
+                  "_interpolation_alignment_clause": {
+                    "$type": 440,
+                    "_expression": {
+                      "$type": 210,
+                      "_content": "3"
+                    }
+                  },
+                  "_interpolation_close_brace": {
+                    "$type": 243,
+                    "_braces": "",
+                    "_whitespace": ""
+                  },
+                  "_interpolation_open_brace": {
+                    "$type": 242,
+                    "_braces": ""
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "_type": 331
+      }
+    },
+    "kind": "render",
+    "pattern": "local_declaration_statement",
+    "source": "\nvar a = $\"{b,3:x2}\";\nvar c = $\"{d,3}\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) declarators: (variable_declarator name: (identifier) expression: (interpolated_string_expression_regular (interpolation_start) elements: (interpolation (interpolation_brace) expression: (identifier) interpolation_alignment_clause: (interpolation_alignment_clause expression: (integer_literal_decimal)) (interpolation_brace))))))",
+    "expectedSourceOut": "var c = $\"{d,3}\";",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "local_declaration_statement",
+    "sourceIn": "var c = $\"{d,3}\";",
+    "wrappedOffset": 0,
+    "wrappedText": "var c = $\"{d,3}\";\n"
+  },
+  {
+    "expectedOutput": "var a = $\"{b,3:x2}\"",
+    "grammar": "csharp",
+    "input": {
+      "$type": 319,
+      "_declarators": [
+        {
+          "$type": 321,
+          "_content": {
+            "$text": "a",
+            "$type": 1
+          },
+          "_expression": {
+            "$type": 559,
+            "_elements": [
+              {
+                "$type": 439,
+                "_expression": {
+                  "$text": "b",
+                  "$type": 1
+                },
+                "_format_spec": {
+                  "$type": 441,
+                  "_elements": {
+                    "$text": "x2",
+                    "$type": 124
+                  }
+                },
+                "_interpolation_alignment_clause": {
+                  "$type": 440,
+                  "_expression": {
+                    "$type": 210,
+                    "_content": "3"
+                  }
+                },
+                "_interpolation_close_brace": {
+                  "$type": 243,
+                  "_braces": "",
+                  "_whitespace": ""
+                },
+                "_interpolation_open_brace": {
+                  "$type": 242,
+                  "_braces": ""
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "_type": 331
+    },
+    "kind": "render",
+    "pattern": "variable_declaration",
+    "source": "\nvar a = $\"{b,3:x2}\";\nvar c = $\"{d,3}\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(variable_declaration type: (implicit_type) declarators: (variable_declarator name: (identifier) expression: (interpolated_string_expression_regular (interpolation_start) elements: (interpolation (interpolation_brace) expression: (identifier) interpolation_alignment_clause: (interpolation_alignment_clause expression: (integer_literal_decimal)) format_spec: (interpolation_format_clause elements: (interpolation_format_clause_text)) (interpolation_brace)))))",
+    "expectedSourceOut": "var a = $\"{b,3:x2}\"",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "variable_declaration",
+    "sourceIn": "var a = $\"{b,3:x2}\"",
+    "wrappedOffset": 0,
+    "wrappedText": "var a = $\"{b,3:x2}\";\n"
+  },
+  {
+    "expectedOutput": "var c = $\"{d,3}\"",
+    "grammar": "csharp",
+    "input": {
+      "$type": 319,
+      "_declarators": [
+        {
+          "$type": 321,
+          "_content": {
+            "$text": "c",
+            "$type": 1
+          },
+          "_expression": {
+            "$type": 559,
+            "_elements": [
+              {
+                "$type": 439,
+                "_expression": {
+                  "$text": "d",
+                  "$type": 1
+                },
+                "_interpolation_alignment_clause": {
+                  "$type": 440,
+                  "_expression": {
+                    "$type": 210,
+                    "_content": "3"
+                  }
+                },
+                "_interpolation_close_brace": {
+                  "$type": 243,
+                  "_braces": "",
+                  "_whitespace": ""
+                },
+                "_interpolation_open_brace": {
+                  "$type": 242,
+                  "_braces": ""
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "_type": 331
+    },
+    "kind": "render",
+    "pattern": "variable_declaration",
+    "source": "\nvar a = $\"{b,3:x2}\";\nvar c = $\"{d,3}\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(variable_declaration type: (implicit_type) declarators: (variable_declarator name: (identifier) expression: (interpolated_string_expression_regular (interpolation_start) elements: (interpolation (interpolation_brace) expression: (identifier) interpolation_alignment_clause: (interpolation_alignment_clause expression: (integer_literal_decimal)) (interpolation_brace)))))",
+    "expectedSourceOut": "var c = $\"{d,3}\"",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "variable_declaration",
+    "sourceIn": "var c = $\"{d,3}\"",
+    "wrappedOffset": 0,
+    "wrappedText": "var c = $\"{d,3}\";\n"
+  },
+  {
+    "expectedOutput": "a = $\"{b,3:x2}\"",
+    "grammar": "csharp",
+    "input": {
+      "$type": 321,
+      "_content": {
+        "$text": "a",
+        "$type": 1
+      },
+      "_expression": {
+        "$type": 559,
+        "_elements": [
+          {
+            "$type": 439,
+            "_expression": {
+              "$text": "b",
+              "$type": 1
+            },
+            "_format_spec": {
+              "$type": 441,
+              "_elements": {
+                "$text": "x2",
+                "$type": 124
+              }
+            },
+            "_interpolation_alignment_clause": {
+              "$type": 440,
+              "_expression": {
+                "$type": 210,
+                "_content": "3"
+              }
+            },
+            "_interpolation_close_brace": {
+              "$type": 243,
+              "_braces": "",
+              "_whitespace": ""
+            },
+            "_interpolation_open_brace": {
+              "$type": 242,
+              "_braces": ""
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "variable_declarator",
+    "source": "\nvar a = $\"{b,3:x2}\";\nvar c = $\"{d,3}\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(variable_declarator name: (identifier) expression: (interpolated_string_expression_regular (interpolation_start) elements: (interpolation (interpolation_brace) expression: (identifier) interpolation_alignment_clause: (interpolation_alignment_clause expression: (integer_literal_decimal)) format_spec: (interpolation_format_clause elements: (interpolation_format_clause_text)) (interpolation_brace))))",
+    "expectedSourceOut": "a = $\"{b,3:x2}\"",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "variable_declarator",
+    "sourceIn": "a = $\"{b,3:x2}\"",
+    "wrappedOffset": 4,
+    "wrappedText": "int a = $\"{b,3:x2}\";\n"
+  },
+  {
+    "expectedOutput": "c = $\"{d,3}\"",
+    "grammar": "csharp",
+    "input": {
+      "$type": 321,
+      "_content": {
+        "$text": "c",
+        "$type": 1
+      },
+      "_expression": {
+        "$type": 559,
+        "_elements": [
+          {
+            "$type": 439,
+            "_expression": {
+              "$text": "d",
+              "$type": 1
+            },
+            "_interpolation_alignment_clause": {
+              "$type": 440,
+              "_expression": {
+                "$type": 210,
+                "_content": "3"
+              }
+            },
+            "_interpolation_close_brace": {
+              "$type": 243,
+              "_braces": "",
+              "_whitespace": ""
+            },
+            "_interpolation_open_brace": {
+              "$type": 242,
+              "_braces": ""
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "variable_declarator",
+    "source": "\nvar a = $\"{b,3:x2}\";\nvar c = $\"{d,3}\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(variable_declarator name: (identifier) expression: (interpolated_string_expression_regular (interpolation_start) elements: (interpolation (interpolation_brace) expression: (identifier) interpolation_alignment_clause: (interpolation_alignment_clause expression: (integer_literal_decimal)) (interpolation_brace))))",
+    "expectedSourceOut": "c = $\"{d,3}\"",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "variable_declarator",
+    "sourceIn": "c = $\"{d,3}\"",
+    "wrappedOffset": 4,
+    "wrappedText": "int c = $\"{d,3}\";\n"
+  },
+  {
+    "expectedOutput": "$\"{b,3:x2}\"",
+    "grammar": "csharp",
+    "input": {
+      "$type": 559,
+      "_elements": [
+        {
+          "$type": 439,
+          "_expression": {
+            "$text": "b",
+            "$type": 1
+          },
+          "_format_spec": {
+            "$type": 441,
+            "_elements": {
+              "$text": "x2",
+              "$type": 124
+            }
+          },
+          "_interpolation_alignment_clause": {
+            "$type": 440,
+            "_expression": {
+              "$type": 210,
+              "_content": "3"
+            }
+          },
+          "_interpolation_close_brace": {
+            "$type": 243,
+            "_braces": "",
+            "_whitespace": ""
+          },
+          "_interpolation_open_brace": {
+            "$type": 242,
+            "_braces": ""
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "interpolated_string_expression_regular",
+    "source": "\nvar a = $\"{b,3:x2}\";\nvar c = $\"{d,3}\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(interpolated_string_expression_regular (interpolation_start) elements: (interpolation (interpolation_brace) expression: (identifier) interpolation_alignment_clause: (interpolation_alignment_clause expression: (integer_literal_decimal)) format_spec: (interpolation_format_clause elements: (interpolation_format_clause_text)) (interpolation_brace)))",
+    "expectedSourceOut": "$\"{b,3:x2}\"",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "interpolated_string_expression_regular",
+    "sourceIn": "$\"{b,3:x2}\"",
+    "wrappedOffset": 23,
+    "wrappedText": "class _H { object _r = $\"{b,3:x2}\"; }"
+  },
+  {
+    "expectedOutput": "$\"{d,3}\"",
+    "grammar": "csharp",
+    "input": {
+      "$type": 559,
+      "_elements": [
+        {
+          "$type": 439,
+          "_expression": {
+            "$text": "d",
+            "$type": 1
+          },
+          "_interpolation_alignment_clause": {
+            "$type": 440,
+            "_expression": {
+              "$type": 210,
+              "_content": "3"
+            }
+          },
+          "_interpolation_close_brace": {
+            "$type": 243,
+            "_braces": "",
+            "_whitespace": ""
+          },
+          "_interpolation_open_brace": {
+            "$type": 242,
+            "_braces": ""
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "interpolated_string_expression_regular",
+    "source": "\nvar a = $\"{b,3:x2}\";\nvar c = $\"{d,3}\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(interpolated_string_expression_regular (interpolation_start) elements: (interpolation (interpolation_brace) expression: (identifier) interpolation_alignment_clause: (interpolation_alignment_clause expression: (integer_literal_decimal)) (interpolation_brace)))",
+    "expectedSourceOut": "$\"{d,3}\"",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "interpolated_string_expression_regular",
+    "sourceIn": "$\"{d,3}\"",
+    "wrappedOffset": 23,
+    "wrappedText": "class _H { object _r = $\"{d,3}\"; }"
+  },
+  {
+    "expectedOutput": "{b,3:x2}",
+    "grammar": "csharp",
+    "input": {
+      "$type": 439,
+      "_expression": {
+        "$text": "b",
+        "$type": 1
+      },
+      "_format_spec": {
+        "$type": 441,
+        "_elements": {
+          "$text": "x2",
+          "$type": 124
+        }
+      },
+      "_interpolation_alignment_clause": {
+        "$type": 440,
+        "_expression": {
+          "$type": 210,
+          "_content": "3"
+        }
+      },
+      "_interpolation_close_brace": {
+        "$type": 243,
+        "_braces": "",
+        "_whitespace": ""
+      },
+      "_interpolation_open_brace": {
+        "$type": 242,
+        "_braces": ""
+      }
+    },
+    "kind": "render",
+    "pattern": "interpolation",
+    "source": "\nvar a = $\"{b,3:x2}\";\nvar c = $\"{d,3}\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(interpolation (interpolation_brace) expression: (identifier) interpolation_alignment_clause: (interpolation_alignment_clause expression: (integer_literal_decimal)) format_spec: (interpolation_format_clause elements: (interpolation_format_clause_text)) (interpolation_brace))",
+    "expectedSourceOut": "{b,3:x2}",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "interpolation",
+    "sourceIn": "{b,3:x2}",
+    "wrappedOffset": 25,
+    "wrappedText": "class _H { object _r = $\"{b,3:x2}\"; }"
+  },
+  {
+    "expectedOutput": "{d,3}",
+    "grammar": "csharp",
+    "input": {
+      "$type": 439,
+      "_expression": {
+        "$text": "d",
+        "$type": 1
+      },
+      "_interpolation_alignment_clause": {
+        "$type": 440,
+        "_expression": {
+          "$type": 210,
+          "_content": "3"
+        }
+      },
+      "_interpolation_close_brace": {
+        "$type": 243,
+        "_braces": "",
+        "_whitespace": ""
+      },
+      "_interpolation_open_brace": {
+        "$type": 242,
+        "_braces": ""
+      }
+    },
+    "kind": "render",
+    "pattern": "interpolation",
+    "source": "\nvar a = $\"{b,3:x2}\";\nvar c = $\"{d,3}\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(interpolation (interpolation_brace) expression: (identifier) interpolation_alignment_clause: (interpolation_alignment_clause expression: (integer_literal_decimal)) (interpolation_brace))",
+    "expectedSourceOut": "{d,3}",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "interpolation",
+    "sourceIn": "{d,3}",
+    "wrappedOffset": 25,
+    "wrappedText": "class _H { object _r = $\"{d,3}\"; }"
+  },
+  {
+    "expectedOutput": ",3",
+    "grammar": "csharp",
+    "input": {
+      "$type": 440,
+      "_expression": {
+        "$type": 210,
+        "_content": "3"
+      }
+    },
+    "kind": "render",
+    "pattern": "interpolation_alignment_clause",
+    "source": "\nvar a = $\"{b,3:x2}\";\nvar c = $\"{d,3}\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(interpolation_alignment_clause expression: (integer_literal_decimal))",
+    "expectedSourceOut": ",3",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "interpolation_alignment_clause",
+    "sourceIn": ",3",
+    "wrappedOffset": 27,
+    "wrappedText": "class _H { object _r = $\"{d,3}\"; }"
+  },
+  {
+    "expectedOutput": ",3",
+    "grammar": "csharp",
+    "input": {
+      "$type": 440,
+      "_expression": {
+        "$type": 210,
+        "_content": "3"
+      }
+    },
+    "kind": "render",
+    "pattern": "interpolation_alignment_clause",
+    "source": "\nvar a = $\"{b,3:x2}\";\nvar c = $\"{d,3}\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(interpolation_alignment_clause expression: (integer_literal_decimal))",
+    "expectedSourceOut": ",3",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "interpolation_alignment_clause",
+    "sourceIn": ",3",
+    "wrappedOffset": 27,
+    "wrappedText": "class _H { object _r = $\"{d,3}\"; }"
+  },
+  {
+    "expectedOutput": "3",
+    "grammar": "csharp",
+    "input": {
+      "$type": 210,
+      "_content": "3"
+    },
+    "kind": "render",
+    "pattern": "integer_literal_decimal",
+    "source": "\nvar a = $\"{b,3:x2}\";\nvar c = $\"{d,3}\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(integer_literal_decimal)",
+    "expectedSourceOut": "3",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "integer_literal_decimal",
+    "sourceIn": "3",
+    "wrappedOffset": 23,
+    "wrappedText": "class _H { object _r = 3; }"
+  },
+  {
+    "expectedOutput": "3",
+    "grammar": "csharp",
+    "input": {
+      "$type": 210,
+      "_content": "3"
+    },
+    "kind": "render",
+    "pattern": "integer_literal_decimal",
+    "source": "\nvar a = $\"{b,3:x2}\";\nvar c = $\"{d,3}\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(integer_literal_decimal)",
+    "expectedSourceOut": "3",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "integer_literal_decimal",
+    "sourceIn": "3",
+    "wrappedOffset": 23,
+    "wrappedText": "class _H { object _r = 3; }"
+  },
+  {
+    "expectedOutput": ":x2",
+    "grammar": "csharp",
+    "input": {
+      "$type": 441,
+      "_elements": {
+        "$text": "x2",
+        "$type": 124
+      }
+    },
+    "kind": "render",
+    "pattern": "interpolation_format_clause",
+    "source": "\nvar a = $\"{b,3:x2}\";\nvar c = $\"{d,3}\";\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(interpolation_format_clause elements: (interpolation_format_clause_text))",
+    "expectedSourceOut": ":x2",
+    "grammar": "csharp",
+    "kind": "roundtrip",
+    "pattern": "interpolation_format_clause",
+    "sourceIn": ":x2",
+    "wrappedOffset": 29,
+    "wrappedText": "class _H { object _r = $\"{b,3:x2}\"; }"
   }
 ]

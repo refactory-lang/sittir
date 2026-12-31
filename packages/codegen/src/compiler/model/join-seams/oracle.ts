@@ -63,22 +63,24 @@ export class ParseOracle implements Disposable {
 	}
 }
 
-export function sameTree(a: TS.Node, b: TS.Node): boolean {
+export function sameTree(a: TS.Node, b: TS.Node, compared: (node: TS.Node) => boolean = () => true): boolean {
+	const childrenOf = (node: TS.Node): TS.Node[] => Array.from({ length: node.childCount }, (_, k) => node.child(k)!).filter(compared);
 	const stack: [TS.Node, TS.Node][] = [[a, b]];
 	while (stack.length > 0) {
 		const [left, right] = stack.pop()!;
+		const [ours, theirs] = [childrenOf(left), childrenOf(right)];
 		if (
 			left.grammarId !== right.grammarId ||
 			left.typeId !== right.typeId ||
-			left.childCount !== right.childCount ||
+			ours.length !== theirs.length ||
 			left.isMissing !== right.isMissing
 		)
 			return false;
-		if (left.childCount === 0) {
+		if (ours.length === 0) {
 			if (left.text !== right.text) return false;
 			continue;
 		}
-		for (let k = 0; k < left.childCount; k++) stack.push([left.child(k)!, right.child(k)!]);
+		ours.forEach((child, k) => stack.push([child, theirs[k]!]));
 	}
 	return true;
 }

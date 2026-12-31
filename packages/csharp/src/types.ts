@@ -26477,11 +26477,7 @@ export namespace InterpolationAlignmentClause {
 export namespace InterpolationFormatClause {
 	export interface Hints {
 		readonly __optionsHint__?: {
-			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
-			readonly colon?: {
-				readonly after?: LayoutKindId;
-			};
 		};
 	}
 }
