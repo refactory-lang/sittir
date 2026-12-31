@@ -1,7 +1,7 @@
 import { join, relative } from 'node:path';
 import { computeNodeSCC } from './compiler/scc.ts';
 import { tracePhaseRules, traceAssembleNodes } from './trace.ts';
-import { compileGrammar, assertCompilation, type Compilation, type CompileGrammarConfig } from './compiler/compile.ts';
+import { compileGrammar, assertCompilation, withOwnModel, type Compilation, type CompileGrammarConfig } from './compiler/compile.ts';
 import { readsGrammarBindings } from './dsl/evaluate-package.ts';
 import { assertPackageBindingsFresh } from './bindings/module.ts';
 
@@ -16,9 +16,10 @@ import { descriptorEmitInput, indexEmitInput } from './emitters/index-file.ts';
 import { buildNodeModel, printNodeModel } from './emitters/node-model.ts';
 import { accessorClassDiagnostics } from './compiler/model/accessor-classes.ts';
 import { leadEffectsOf } from './dsl/verbs/effects.ts';
-import { bindingsPathIn, VOCABULARY_DIR } from './bindings/facts.ts';
+import { bindingsPathIn, claimsRoot, VOCABULARY_DIR } from './bindings/facts.ts';
 import { readVocabulary } from './bindings/vocabulary.ts';
 import { grammarInput } from './bindings/input.ts';
+import { stampClaims } from './bindings/stamp-claims.ts';
 import { vocabularyDiagnostics } from './bindings/derive.ts';
 import { uncapturedKindsText, undeclaredSlotText, unreadClaimText, unreadSlotText, unwrittenModifierText } from './bindings/routes.ts';
 import { emitPortable } from './emitters/overlays/portable/index.ts';
@@ -125,7 +126,8 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 	});
 
 	try {
-		const compilation = cfg.compilation ?? (await compileFromPackage(grammarPackage(cfg.grammar), cfg));
+		const given = cfg.compilation ?? (await compileFromPackage(grammarPackage(cfg.grammar), cfg));
+		const compilation = given.nodeMap.claimed === true ? withOwnModel(given) : given;
 		const pkg = compilation.package;
 		const { generatedIdTables } = compilation;
 		const { raw, linked, normalized, nodeMap } = compilation;
@@ -176,6 +178,14 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			compilation.diagnostics.fail({ code: 'join-seam-unmapped', message: `${cfg.grammar}: join seam ${unmapped}` });
 		}
 
+		const nodeModelData = buildNodeModel(nodeMap, generatedIdTables);
+		const nodeModel = printNodeModel(nodeModelData);
+		const vocabulary = await readVocabulary(VOCABULARY_DIR);
+		const routesInput = await grammarInput(cfg.grammar, raw, nodeModelData, bindingsPathIn(pkg.dir), vocabulary);
+		const vocabularyRecords = routesInput === undefined ? [] : vocabularyDiagnostics(routesInput);
+		assertGatePasses(vocabularyRecords, undefined, cfg.allowDiagnostics);
+		if (routesInput !== undefined) stampClaims(nodeMap, routesInput.bindings);
+
 		const emitted = emitAll({
 			grammar: cfg.grammar,
 			...(cfg.allowDiagnostics === undefined ? {} : { allowDiagnostics: cfg.allowDiagnostics }),
@@ -198,15 +208,9 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 
 		assertCompilation(compilation);
 
-		const nodeModelData = buildNodeModel(nodeMap, generatedIdTables);
-		const nodeModel = printNodeModel(nodeModelData);
-		const vocabulary = await readVocabulary(VOCABULARY_DIR);
-		const routesInput = await grammarInput(cfg.grammar, raw, nodeModelData, bindingsPathIn(pkg.dir), vocabulary);
-		const vocabularyRecords = routesInput === undefined ? [] : vocabularyDiagnostics(routesInput);
-		assertGatePasses(vocabularyRecords, undefined, cfg.allowDiagnostics);
 		const misplaced = foldPlaceDiagnostics(nodeMap, cfg.grammar, emitted.kindEntries);
 		if (misplaced.length > 0) throw new GrammarDiagnosticError(misplaced, misplaced);
-		const portable = routesInput === undefined ? undefined : emitPortable(routesInput, nodeMap, emitted.kindEntries, emitted.templates.bodies);
+		const portable = routesInput === undefined || !claimsRoot(routesInput.bindings) ? undefined : emitPortable(routesInput, nodeMap, emitted.kindEntries, emitted.templates.bodies);
 		const portableModule =
 			portable === undefined
 				? undefined

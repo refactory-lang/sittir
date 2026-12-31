@@ -21466,7 +21466,7 @@ export namespace ScopedIdentifier {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ScopedIdentifier['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.ScopedIdentifier>;
+	export type Loose = LooseFor<TSKindId.ScopedIdentifier> | string;
 	export type LooseConfig = LooseConfigFor<TSKindId.ScopedIdentifier>;
 	export type BuildArgs = [config: ConfigOf<T.ScopedIdentifier>];
 	export type LooseArgs = [config: T.ScopedIdentifier.Loose];
@@ -21884,7 +21884,7 @@ export namespace ScopedTypeIdentifier {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ScopedTypeIdentifier['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.ScopedTypeIdentifier>;
+	export type Loose = LooseFor<TSKindId.ScopedTypeIdentifier> | string;
 	export type LooseConfig = LooseConfigFor<TSKindId.ScopedTypeIdentifier>;
 	export type BuildArgs = [config: ConfigOf<T.ScopedTypeIdentifier>];
 	export type LooseArgs = [config: T.ScopedTypeIdentifier.Loose];

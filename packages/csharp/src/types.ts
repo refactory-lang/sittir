@@ -36710,7 +36710,7 @@ export namespace AliasQualifiedName {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.AliasQualifiedName['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.AliasQualifiedName>;
+	export type Loose = LooseFor<TSKindId.AliasQualifiedName> | string;
 	export type LooseConfig = LooseConfigFor<TSKindId.AliasQualifiedName>;
 	export type BuildArgs = [config: ConfigOf<T.AliasQualifiedName>];
 	export type LooseArgs = [config: T.AliasQualifiedName.Loose];
@@ -36730,7 +36730,7 @@ export namespace QualifiedName {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.QualifiedName['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.QualifiedName>;
+	export type Loose = LooseFor<TSKindId.QualifiedName> | string;
 	export type LooseConfig = LooseConfigFor<TSKindId.QualifiedName>;
 	export type BuildArgs = [config: ConfigOf<T.QualifiedName>];
 	export type LooseArgs = [config: T.QualifiedName.Loose];

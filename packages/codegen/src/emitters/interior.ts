@@ -19,7 +19,7 @@ import { ownTextLeaf, resolveSingleFieldFactorySlot } from '../compiler/model/sh
 import { anchoredLeafRegex, regexLiteral } from '../compiler/model/leaf-pattern.ts';
 import { includesNonEmpty, patternDfa, patternsMeet } from '../compiler/model/pattern-automaton.ts';
 import { integerSpelling } from '@sittir/common/portable/utils';
-import { bareInteriorText, flattenNodes, interiorBody, interiorEnumArms, interiorNodesOf, interiorOf, leafGuard, numberShape, numberSlotsOf, numericSlotShape, wholeTextShape, type InteriorEntry, type InteriorNode, type NodeInterior, type NumberShape } from '../compiler/model/interior.ts';
+import { bareNumberText, flattenNodes, interiorBody, interiorEnumArms, interiorNodesOf, interiorOf, leafGuard, numberShape, numberSlotsOf, numericSlotShape, slotNumberShape, wholeNumberShape, wholeTextShape, type InteriorEntry, type InteriorNode, type NodeInterior, type NumberShape } from '../compiler/model/interior.ts';
 
 export function interiorSlotGuards(
 	kind: string,
@@ -175,7 +175,7 @@ export function numberSignature(pattern: RegExp): NumberSignature | undefined {
 export function numberShapes(nodeMap: NodeMap): ReadonlyMap<string, NumberShape> {
 	const out = new Map<string, NumberShape>();
 	for (const [kind, node] of nodeMap.nodes) {
-		const shape = wholeTextShape(kind, node);
+		const shape = wholeNumberShape(node);
 		if (shape !== undefined) out.set(kind, shape);
 	}
 	return out;
@@ -214,7 +214,7 @@ export function readsEveryInteger(pattern: string | undefined, shape: NumberShap
 }
 
 export function numericSlotKeys(node: AssembledNode): readonly string[] {
-	return storageNodeOf(node).slots.filter((slot) => numericSlotShape(slot) !== undefined).map((slot) => slot.propertyName);
+	return storageNodeOf(node).slots.filter((slot) => slotNumberShape(slot) !== undefined).map((slot) => slot.propertyName);
 }
 
 export function numberTextArgs(shape: NumberShape): string {
@@ -242,7 +242,7 @@ export function numericLiteralArgument(shape: NumberShape): string {
 
 export function numericConfigSlots(node: AssembledNode): TypeExpression | undefined {
 	const slots = storageNodeOf(node).slots.flatMap((slot) => {
-		const shape = numericSlotShape(slot);
+		const shape = slotNumberShape(slot);
 		return shape === undefined ? [] : [{ name: stringPropertyName(slot.propertyName), type: literalType(shape.base !== 'float') }];
 	});
 	return slots.length === 0 ? undefined : objectType(slots);
@@ -250,7 +250,7 @@ export function numericConfigSlots(node: AssembledNode): TypeExpression | undefi
 
 export function bareNumberShape(node: AssembledNode, nodeMap: NodeMap): NumberShape | undefined {
 	const sole = resolveSingleFieldFactorySlot(node, nodeMap);
-	return bareInteriorText(node.kind, node)?.number ?? (sole === undefined ? undefined : numericSlotShape(sole));
+	return bareNumberText(node) ?? (sole === undefined ? undefined : slotNumberShape(sole));
 }
 
 export type NumericArguments = readonly TypeExpression[];
@@ -277,7 +277,7 @@ export function numberInputTest(value: string): string {
 
 export function numericSlotInputs(node: AssembledNode): readonly (readonly [slot: AssembledNonterminal, input: TypeExpression])[] {
 	return storageNodeOf(node).slots.flatMap((slot) => {
-		const shape = numericSlotShape(slot);
+		const shape = slotNumberShape(slot);
 		return shape === undefined ? [] : [[slot, numberInputTypeOf(shape)] as const];
 	});
 }

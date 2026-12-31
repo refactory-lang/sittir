@@ -18,7 +18,9 @@ import type {
 	WithSpelling,
 	FoldItems,
 	FoldGiven,
-	FoldBuilt
+	FoldBuilt,
+	NameGiven,
+	NamesInParts
 } from '@sittir/types';
 import {
 	configArguments,
@@ -12239,12 +12241,22 @@ export function coerceToTypePredicateAnnotation(
 }
 
 export function coerceToTypeQueryMemberExpression<const A extends [input: T.TypeQueryMemberExpression.Loose]>(
-	...input: A & RefusingArgument<A, T.TypeQueryMemberExpression.Loose>
+	...input: A & RefusingArgument<A, T.TypeQueryMemberExpression.Loose | NamesInParts<'.', 2, number>>
 ): ReturnType<typeof F.buildTypeQueryMemberExpression>;
 
 export function coerceToTypeQueryMemberExpression(
 	input: T.TypeQueryMemberExpression.Loose
 ): ReturnType<typeof F.buildTypeQueryMemberExpression> {
+	if (typeof input === 'string') {
+		const _at = input.lastIndexOf('.');
+		if (_at === -1) return _refuse(input, 'TypeQueryMemberExpression', "a name with '.' in it");
+		const _left = input.slice(0, _at);
+		input = {
+			object: _left.includes('.') ? coerceToTypeQueryMemberExpression(_left) : _left,
+			operator: '.',
+			property: input.slice(_at + 1)
+		} as never;
+	}
 	if (!_isLooseConfig<T.TypeQueryMemberExpression.LooseConfig>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.TypeQueryMemberExpression, input);
 		return input as unknown as ReturnType<typeof F.buildTypeQueryMemberExpression>;
@@ -16085,10 +16097,19 @@ export function coerceToFormalParametersElementsReceiverGroup(
 }
 
 export function coerceToQualifiedIdentifier<const I extends T.QualifiedIdentifier.Loose>(
-	input: I & RefuseUndeclared<I, T.QualifiedIdentifier.Loose>
-): FoldBuilt<I, TSKindId.QualifiedIdentifier, T.FoldFacts>;
+	input: I & RefuseUndeclared<I, T.QualifiedIdentifier.Loose | NamesInParts<'.', 2, number>>
+): FoldBuilt<NameGiven<I, '.'>, TSKindId.QualifiedIdentifier, T.FoldFacts>;
 
 export function coerceToQualifiedIdentifier(input: T.QualifiedIdentifier.Loose): T.QualifiedIdentifier.Bound {
+	if (typeof input === 'string') {
+		const _at = input.lastIndexOf('.');
+		if (_at === -1) return _refuse(input, 'QualifiedIdentifier', "a name with '.' in it");
+		const _left = input.slice(0, _at);
+		input = {
+			qualifier: _left.includes('.') ? coerceToQualifiedIdentifier(_left) : _left,
+			name: input.slice(_at + 1)
+		} as never;
+	}
 	if (!_isLooseConfig<T.QualifiedIdentifier.LooseConfig>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.QualifiedIdentifier, input);
 		return input as unknown as ReturnType<typeof F.buildQualifiedIdentifier>;
