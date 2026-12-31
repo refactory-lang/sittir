@@ -13028,7 +13028,7 @@ The arguments a seat's alias and its `RefusingInput` share after the declared in
 
 ### `packages/codegen/src/emitters/shared.ts::seatOverloads`
 
-A seat's overload signatures, the same signatures in the same order as the seat's alias: `Seat` is one row call `<const A extends Args>(...args: RefusingInput<A, Args, …>)`, `ConfigSeat` one config call `<const I extends Loose>(input: RefusingInput<I, Loose, …>)`, and `OptionalConfigSeat` that call over `Loose | undefined` followed by `(input?: undefined)`. A coercer declared this way has its alias's type, which each grammar's `coercer-is-its-seat` type test pins by identity. No coercer seat names the branch `Needed` a `Seat` may take, so every declaration returns the coercer's result as it is.
+A seat's overload signatures, the same signatures in the same order as the seat's alias: `Seat` is one row call `<const A extends Args>(...args: RefusingInput<A, Args, …>)`, `ConfigSeat` one config call `<const A extends [input: Loose]>(...input: A & RefusingArgument<A, Loose, …>)`, and `OptionalConfigSeat` that call with `[input?: Loose | undefined]`. A call of one argument is declared over its argument list so that a value typed `any` can be refused. A coercer declared this way has its alias's type, which each grammar's `coercer-is-its-seat` type test pins by identity. No coercer seat names the branch `Needed` a `Seat` may take, so every declaration returns the coercer's result as it is.
 
 ### `packages/codegen/src/emitters/shared.ts::TypeText`
 

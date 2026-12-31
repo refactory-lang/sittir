@@ -110,6 +110,8 @@ The user, 2026-12-30: "Need to be rigorous... list each lowering individually by
 
 ### The seven lowerings
 
+*Approved: these seven, and no others for comments (the user, 2026-12-31).*
+
 | | the target lacks | replaced by | name | from | to | used for |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | `block-comments` | what every language has | `line` | `comment.block`, `.doc`, `.doc.inner` | `comment.line` | Python |
@@ -138,11 +140,11 @@ The user, 2026-12-30: "Need to be rigorous... list each lowering individually by
 
 ### Each one, with its text
 
-What happens to the text is *proposed, not decided by the user*. "Today" is what PR 1877 prints.
+What happens to the text is *approved (the user, 2026-12-31)*. "Today" is what is printed before that is built.
 
 **1. `block-comments` → line comments (Python).** One comment for each line of text. Blank lines at the start and the end are dropped, and so are spaces at the end of a line. The column of `*` is dropped if every line after the first has it at the same place, which is the rule of Rust's compiler ([`beautify_doc_string`](https://github.com/rust-lang/rust/blob/master/compiler/rustc_ast/src/comments.rs)).
 
-| source | today | proposed |
+| source | today | then |
 | --- | --- | --- |
 | `/* n */` | `# n ` | `# n` |
 | `/*⏎ * a⏎ * b⏎ */` | `#⏎# * a⏎# * b⏎# ` | `# a⏎# b` |
@@ -151,13 +153,13 @@ What happens to the text is *proposed, not decided by the user*. "Today" is what
 
 **2. `doc-comments` → line comments (Go).** The text as in 1. *Lost:* that it is a doc comment. Go reads the lines before a declaration as its documentation anyway.
 
-| source | today | proposed |
+| source | today | then |
 | --- | --- | --- |
 | `/**⏎ * a⏎ * b⏎ */` | `//⏎// * a⏎// * b⏎// ` | `// a⏎// b` |
 
 **3. `line-doc-comments` → a doc block (TypeScript, Java).** All `///` that follow each other on one side of a node become one block. TypeScript and Java take only the last block before a declaration, so one block for each line would lose the others. A plain comment between two of them ends the run, and what stands before it no longer counts.
 
-| source | today | proposed |
+| source | today | then |
 | --- | --- | --- |
 | `/// n` | `/** n*/` | `/** n */` |
 | `/// a⏎/// b` | `/** a*/ /** b*/`, of which only `b` counts | `/**⏎ * a⏎ * b⏎ */` |
@@ -172,7 +174,7 @@ What happens to the text is *proposed, not decided by the user*. "Today" is what
 
 **7. `html-comments` → a line comment (all but TypeScript).** The text of `comment.html` holds its mark, since the path stands for both `<!--` and `-->`. The lowering drops it.
 
-| source | today | proposed |
+| source | today | then |
 | --- | --- | --- |
 | `<!-- n` | Rust `//<!-- n` | `// n` |
 
@@ -197,7 +199,7 @@ This is not a lowering: source and target both have the path. It comes from a fe
 | `inner-doc-comments` | `comment.line` | `!` | `comment.line.doc.inner` | Rust | Python `#!x` |
 | `inner-doc-comments` | `comment.block` | `!` | `comment.block.doc.inner` | Rust | JavaScript `/*! jquery */` |
 
-*Proposed, not decided by the user:* the portable build puts a space in front of the text, so `/*! jquery */` becomes `/* ! jquery */`. The target's own bindings say what a text reads as, so the rule names no characters. It also holds for a plain comment that a lowering writes.
+*Approved (the user, 2026-12-31):* the portable build puts a space in front of the text, so `/*! jquery */` becomes `/* ! jquery */`. The target's own bindings say what a text reads as, so the rule names no characters. It also holds for a plain comment that a lowering writes.
 
 ### Not covered
 
