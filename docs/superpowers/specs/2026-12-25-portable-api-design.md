@@ -16,7 +16,7 @@ This document says how the portable API reads, builds and is typed, and how it i
 | [6. The types](#6-the-types) | built, except the engine type over a composition |
 | [7. How a build finds its form](#7-how-a-build-finds-its-form) | built |
 | [8. Several grammar kinds under one name](#8-several-grammar-kinds-under-one-name) | built |
-| [9. The generated code](#9-the-generated-code) | built; go leaves out 95 places and java 70 |
+| [9. The generated code](#9-the-generated-code) | built, except that functions and types are written several times; go leaves out 95 places and java 70 |
 
 ## 1. The engine
 
@@ -237,7 +237,7 @@ Rust's grammar has three rules for `a::b`: in an expression, in a type, and in a
 | file | what it is |
 | --- | --- |
 | `build.ts` | one typed function per path, and one per slot that takes more than a text. They call the language's strict builders |
-| `project.ts` | the read: a `switch` over the grammar's kinds, each case writing out its slots |
+| `project.ts`, to be renamed `read.ts` (the user, 2026-12-31) | the read: a `switch` over the grammar's kinds, each case writing out its slots |
 | `paths.ts` | which path a node reads as, where its kind alone doesn't say |
 | `is.ts` | the guards, and the tree behind `kinds` |
 | `structures.ts` | the guards' tests of a structure's `$path`, and the guards and kinds of the paths the language never reads, which only a portable surface loads |
@@ -246,6 +246,16 @@ Rust's grammar has three rules for `a::b`: in an expression, in a type, and in a
 | `index.ts` | the types of the language's guards and kinds |
 
 - **Nothing reads a table at run time.** What the generator knows of forms, routes and reads stays beside the grammar in `.sittir/`, as a record that isn't shipped.
+- **Each function and each type is written once.** *Not built ([plan](../plans/2026-11-13-portable-generated-builders.md), Task 13).* Today every path and form has its own function for each of its slots, and each writes out all that the slot can hold: 134 of typescript's are the same `switch` over all expressions. Two slots share a function when the generator's answer for them is the same, as in the loose builders (`SlotFunctions`). The slot's name, which only an error needs, is an argument:
+
+	```ts
+	// today
+	declaration_member_enum_member$323_value(input.value)
+	// then: the function is shared by all slots that take any expression
+	_slot12(input.value, 'declaration.member.enum_member.value')
+	```
+
+	The same holds for the reader's functions and for the types of the map. A type that several places share is a member of an interface that the module doesn't export, never a `type` alias: a hover and a compile error show the name of an alias (`callee: _M70`) instead of what the slot holds. A [trial](../probes/2026-12-31-portable-shared-functions/README.md) took typescript's `build.js` from 7.7 to 1.2 MB and c#'s from 15.4 to 2.3.
 - **A build function works in the engine it is called through:** in its storage, under its `verifyStructure`. Called without one it builds plain objects.
 - **The modules may be large as long as they can be left out** (the user, 2026-12-15: "I don't mind as long as we can tree shake"). Importing one does nothing. A program that never makes a portable engine loads none of them, and one that only builds, through `language.load()`, carries no reader. A bundle test holds both.
 - **The generator writes them with sittir's own typescript builders,** from the pinned release and never as text. What those can't express stops the generation (`portable-emit-pinned-gap`) and is repaired in `@sittir/typescript`.

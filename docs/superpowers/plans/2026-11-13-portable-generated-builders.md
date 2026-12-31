@@ -460,6 +460,37 @@ The same check, a read printed as a literal and judged by the compiler, found th
 - [x] **Step 3: Prove the reads still fit their types:** over each corpus and the real files Task 6 used, every path and arm read at a slot is one the slot's type lists.
 - [x] **Step 4: Three-way verification,** the type-check times against the baseline, and the PR with its API rows: each narrowed read type, before and after.
 
+### Task 13: Each function and each type is written once
+
+**Status:** not started. Executor: sittir-tooling, one PR, after the one that carries comments through the portable read and build (`feat/portable-comments`), since both change the build emitter and every generated module. Design reviewed by sittir-brainstorm, 2026-12-31. It answers [issue 1812](https://github.com/refactory-lang/sittir/issues/1812), which stays open until Step 8.
+
+**Why.** Every path and form gets its own function for each slot, and each writes out all the slot can hold. The access levels only multiply that. The spec's [section 9](../specs/2026-12-25-portable-api-design.md#9-the-generated-code) says what replaces it, and the [trial](../probes/2026-12-31-portable-shared-functions/README.md) has the sizes, the checks and the scripts.
+
+**End state**
+
+| module | today | then |
+| --- | --- | --- |
+| `build.ts`, slot functions | one per path, form and slot | one per answer; the slot's name is an argument |
+| `build.ts`, what a path lacks (`…$lacked`) | one per path | one per content |
+| `build.ts`, shared slot types | aliases `_I0`, `_I1`, … | members of an interface that isn't exported |
+| `project.ts` | `seat240`, `seat241`, … numbered by place | one per answer; the file is renamed `read.ts` |
+| `map.ts` | each path writes out its unions and object types | each repeated one once, as a member of an interface that isn't exported |
+
+**Files:**
+- Modify: `packages/codegen/src/emitters/pinned/portable-build.ts`, `packages/codegen/src/emitters/pinned/portable-project.ts`, and the emitter that writes `map.ts` (`packages/codegen/src/emitters/overlays/portable/grammar-map.ts`)
+- Read first: `packages/codegen/src/emitters/slot-functions.ts` and `packages/codegen/src/emitters/interned-unions.ts`, with their glossary entries
+- Test: `packages/tools/src/__tests__/portable-generated-build.test.ts`, and the packages' `*.portable.test-d.ts`
+
+- [ ] **Step 1: The failing guard.** For every grammar with a portable API: no two functions of a portable module have the same code once their arguments and their own names are taken out, no larger union or object type stands twice in `map.ts`, and no shared type is an alias. Comparing the printed text is right here, and only here.
+- [ ] **Step 2: Share the slot functions.** The key is what the generator worked out for the slot, its answer, and not the printed text. Use `SlotFunctions`' way of sharing, or that class, and no second one beside it. The slot's name becomes the argument `where`. Slots whose answers agree but whose types are spelled by owner (`TypeScriptMap['wrappers'][<path>][…]`) share too: the parameter is the union of the types that differ.
+- [ ] **Step 3: Lists.** `items.map(fn)` can't stay as it is, since `map` would pass the index as the second argument.
+- [ ] **Step 4: The reader, the functions of what a path lacks, and the types,** each by the same rule. Rename `project.ts` to `read.ts` with its emitter and its imports.
+- [ ] **Step 5: What a caller sees.** Hovers name what a slot holds. A compile error names the types: today a wrong value in a build is reported against `'_I1 | undefined'`. A project that imports the built package compiles with `skipLibCheck: false`.
+- [ ] **Step 6: The same behaviour,** in every language with a portable API and in both storages: [`same.mjs`](../probes/2026-12-31-portable-shared-functions/same.mjs) on the packages built before and after. Reads, builds, refusals and their texts are equal, except the text of a reserved word if the user has changed it.
+- [ ] **Step 7: Speed on ARM64,** a paired run with c# in it: the start of a portable engine, the first build and warm builds. One shared `switch` sees more kinds of values than 134 separate ones did, so a slower warm build gets its cause before the PR is ready. The type-check time is reported.
+- [ ] **Step 8: Measure what the access levels still cost.** After this, the functions of a path and form are the largest part of c#'s module. Those that differ only in the level take 1.05 MB of source there and would take 0.26 if the level were an argument; in typescript 0.19 and 0.05. By estimate that is about 7 ms of c#'s start and 1 ms of typescript's. With the measured numbers sittir-design proposes it or closes the issue.
+- [ ] **Step 9: Three-way verification,** and the PR. No API changes; the row of the compile errors in Step 5 goes into its text.
+
 ## Follow-ups
 
 - **Aliasing a lift that an `options:` key addresses fails enrich.** When the grammar bindings alias an enrich lift and the grammar's `options:` block addresses that lift by name, evaluating the layer throws `resolveLiftNames: '<lift>' carries a variant name but is not a rule enrich minted`. No grammar hits this today, because the bindings keep the two kinds apart. The case: python's `integer_legacy_octal_long` has `{ 'marker:': preference('L') }`. Derive python's bindings with `sameShapeAs` not counting options, and the bindings alias it into `octal_big_integer_number_literal` (`integer_legacy_octal: { "-2": alias(…), "-1": alias(…) }`). `bindings-inventory --write` then fails evaluating the layer it wrote. The fix belongs in the enrich/wire layer: an alias at a lift should carry the lift's options with it, or refuse with the options key named.
