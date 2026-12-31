@@ -248,7 +248,7 @@ The read entries an emitter writes, each read once: the first, in the order give
 
 ### `packages/codegen/src/emitters/overlays/portable/read-tests.ts::commentTextsOf`
 
-For each comment path and kind, what stands in the kind's content that is no part of the comment's text: a doc path's mark, which its claim's `#match?` states as a literal opening and which follows the kind's own opener there, and the line break of a kind that ends at one (`lineTerminated`). A doc claim that tests no text claims a kind whose mark is a token of its own. A doc claim whose literal opening states no mark stops generation, since the text could not be told from the mark.
+For each comment path and kind, what stands in the kind's content that is no part of the comment's text: a doc path's mark, which its claim's `#match?` states as a literal opening and which follows the kind's own opener there, and the line break of a kind that ends at one (`lineTerminated`). A doc claim that tests no text claims a kind whose mark is a token of its own. A doc claim whose literal opening states no mark stops generation, since the text could not be told from the mark. A kind that ends at a line break also states its opener (`open`), which tells a build whether a line written for another form could read as a doc comment.
 
 ### `packages/codegen/src/emitters/overlays/portable/modifiers.ts::modifierPlansOf`
 

@@ -319,10 +319,13 @@ const attach = (to: Structured, side: Side, comments: readonly unknown[], outsid
 	trivia[side] = outside ? [...comments, ...held] : [...held, ...comments];
 };
 
-const shownUnder = (node: { readonly $type: number }): readonly Structured[] => {
+const edgeShown = (node: { readonly $type: number }, edge: 0 | -1): Structured | undefined => {
 	const own = shownAs.get(node);
-	if (own !== undefined) return [own];
-	return rowsOf(node).flatMap((row) => itemsAt(node, row).flatMap((item) => (hasKind(item) ? shownUnder(item) : [])));
+	if (own !== undefined) return own;
+	const item = rowsOf(node)
+		.flatMap((row) => itemsAt(node, row).filter(hasKind))
+		.at(edge);
+	return item === undefined ? undefined : edgeShown(item, edge);
 };
 
 const UNIT_SIDES = ['leading', 'trailing'] as const;
@@ -347,8 +350,8 @@ const besideOf = (items: readonly unknown[], at: number, around: Beside): Beside
 	const previous = items[at - 1];
 	const next = items[at + 1];
 	return {
-		before: at === 0 ? around.before : hasKind(previous) ? shownUnder(previous).at(-1) : undefined,
-		after: at === items.length - 1 ? around.after : hasKind(next) ? shownUnder(next)[0] : undefined
+		before: at === 0 ? around.before : hasKind(previous) ? edgeShown(previous, -1) : undefined,
+		after: at === items.length - 1 ? around.after : hasKind(next) ? edgeShown(next, 0) : undefined
 	};
 };
 
@@ -362,14 +365,15 @@ const takeConsumed = (node: { readonly $type: number }, holder: Structured, isCo
 			const beside = items.length > 1 ? besideOf(items, at, around) : around;
 			const comments = unlent(item, ownCommentsOn(item, isComment));
 			if (comments !== undefined) {
-				const shown = shownUnder(item);
 				if (comments.leading !== undefined) {
-					const [to, side, outside] = shown.length > 0 ? ([shown[0]!, 'leading', true] as const) : beside.before !== undefined ? ([beside.before, 'trailing', false] as const) : ([holder, 'leading', false] as const);
+					const first = edgeShown(item, 0);
+					const [to, side, outside] = first !== undefined ? ([first, 'leading', true] as const) : beside.before !== undefined ? ([beside.before, 'trailing', false] as const) : ([holder, 'leading', false] as const);
 					attach(to, side, comments.leading.map(read), outside);
 				}
 				if (comments.inner !== undefined) attach(holder, 'inner', comments.inner.map(read), false);
 				if (comments.trailing !== undefined) {
-					const [to, side, outside] = shown.length > 0 ? ([shown.at(-1)!, 'trailing', false] as const) : beside.after !== undefined ? ([beside.after, 'leading', true] as const) : ([holder, 'trailing', false] as const);
+					const last = edgeShown(item, -1);
+					const [to, side, outside] = last !== undefined ? ([last, 'trailing', false] as const) : beside.after !== undefined ? ([beside.after, 'leading', true] as const) : ([holder, 'trailing', false] as const);
 					attach(to, side, comments.trailing.map(read), outside);
 				}
 			}

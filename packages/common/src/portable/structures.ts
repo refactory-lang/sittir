@@ -150,6 +150,20 @@ export const marked = <T>(text: T, mark: string): T => (typeof text === 'string'
 
 export const commentLines = (text: string | undefined): readonly string[] => (text ?? '').split(/\r?\n/);
 
+export const spacedLine = <T>(text: T): T => (typeof text === 'string' && text.startsWith('/') ? ((' ' + text) as T) : text);
+
+export const firstWritten = (...forms: readonly (() => readonly unknown[])[]): readonly unknown[] => {
+	let refused: { readonly cause: unknown } | undefined;
+	for (const form of forms) {
+		try {
+			return form();
+		} catch (cause) {
+			refused ??= { cause };
+		}
+	}
+	throw refused!.cause;
+};
+
 const notComments = (given: unknown): never => {
 	throw new Error(`$trivia takes comment structures on leading, trailing and inner, not ${JSON.stringify(given)}`);
 };

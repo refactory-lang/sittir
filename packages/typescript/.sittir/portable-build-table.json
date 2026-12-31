@@ -104773,7 +104773,8 @@
 		},
 		"comment.line": {
 			"132": {
-				"lineEnd": true
+				"lineEnd": true,
+				"open": "//"
 			}
 		},
 		"comment.html": {

@@ -84,7 +84,7 @@ const COMMENT_FORMS: Readonly<Record<string, readonly string[]>> = {
 	'comment.html': ['comment.html', 'comment.line']
 };
 
-const VALUE_HELPERS = ['admittedStructure', 'admittedWord', 'atLeast', 'commentLines', 'commentedAround', 'commentedBuild', 'counted', 'decimalSpelling', 'holdsNone', 'literalValueIs', 'marked', 'noFormBuildsError', 'partIs', 'refuseOtherPath', 'refuseOtherValue', 'refuseUnheld', 'respelled', 'spelledFrom', 'spelledValueIs', 'standsBeside', 'statedTextOf', 'statesOnly', 'textIsOneOf', 'textMatches', 'unbuilt', 'unrouted', 'unset'];
+const VALUE_HELPERS = ['admittedStructure', 'admittedWord', 'atLeast', 'commentLines', 'commentedAround', 'commentedBuild', 'counted', 'decimalSpelling', 'firstWritten', 'holdsNone', 'literalValueIs', 'marked', 'noFormBuildsError', 'partIs', 'refuseOtherPath', 'refuseOtherValue', 'refuseUnheld', 'respelled', 'spelledFrom', 'spacedLine', 'spelledValueIs', 'standsBeside', 'statedTextOf', 'statesOnly', 'textIsOneOf', 'textMatches', 'unbuilt', 'unrouted', 'unset'];
 
 export function emitPortableModule(builders: B, input: PortableEmitInput<PortableBuildTable>, pin: string, kinds: PinnedKinds): { readonly program: Built<B['program']>; readonly diagnostics: readonly PortableEmitDiagnostic[] } {
 	const t = pinnedGapsOf(builders, pin);
@@ -2448,13 +2448,19 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	if (carriesComments)
 		tracked('commentNodes', () => {
 			const comment = id('comment');
+			const slashed = Object.values(table.commentTexts?.['comment.line'] ?? {}).some((text) => text.open?.endsWith('/') === true);
 			const cases = Object.entries(COMMENT_FORMS).flatMap(([form, chain]) => {
-				const target = chain.find((path) => roots.includes(identifierOf(path)));
-				if (target === undefined) return [];
-				const built = (value: Expression) => call(id(uses(identifierOf(target))), obj([['$path', str(target)], ['$value', value]]));
-				const lined = target === 'comment.line' && form.startsWith('comment.block');
-				const spread = () => call(dot(call(id(uses('commentLines')), dot(comment, '$value')), 'map'), arrow('line', stringType, block(ret(built(id('line'))))));
-				const nodes = lined ? spread() : t.array(target === form ? call(id(uses(identifierOf(target))), comment) : built(dot(comment, '$value')));
+				const targets = chain.filter((path) => roots.includes(identifierOf(path)));
+				const nodesAs = (target: string): Expression => {
+					if (target === form) return t.array(call(id(uses(identifierOf(target))), comment));
+					const built = (value: Expression) => call(id(uses(identifierOf(target))), obj([['$path', str(target)], ['$value', value]]));
+					if (target !== 'comment.line') return t.array(built(dot(comment, '$value')));
+					const lined = (value: Expression) => built(slashed ? call(id(uses('spacedLine')), value) : value);
+					if (!form.startsWith('comment.block')) return t.array(lined(dot(comment, '$value')));
+					return call(dot(call(id(uses('commentLines')), dot(comment, '$value')), 'map'), arrow('line', stringType, block(ret(lined(id('line'))))));
+				};
+				if (targets.length === 0) return [];
+				const nodes = targets.length === 1 ? nodesAs(targets[0]!) : call(id(uses('firstWritten')), ...targets.map((target) => untyped([], nodesAs(target))));
 				return [t.switchCase({ labels: str(form), statements: [ret(nodes)] })];
 			});
 			const choice = t.switchStatement({ value: paren(dot(comment, '$path')), body: t.switchBody(...cases, t.switchDefault({ statements: [unbuilt('$trivia', comment)] })) });

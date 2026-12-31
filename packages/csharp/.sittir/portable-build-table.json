@@ -234244,12 +234244,14 @@
 		"comment.line.doc": {
 			"167": {
 				"mark": "/",
-				"lineEnd": true
+				"lineEnd": true,
+				"open": "//"
 			}
 		},
 		"comment.line": {
 			"167": {
-				"lineEnd": true
+				"lineEnd": true,
+				"open": "//"
 			}
 		},
 		"comment.block.doc": {

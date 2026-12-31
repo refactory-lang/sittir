@@ -64027,7 +64027,8 @@
 	"commentTexts": {
 		"comment.line": {
 			"117": {
-				"lineEnd": true
+				"lineEnd": true,
+				"open": "//"
 			}
 		},
 		"comment.block.doc": {

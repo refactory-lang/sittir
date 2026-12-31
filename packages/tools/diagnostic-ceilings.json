@@ -1,5 +1,5 @@
 {
-	"python": { "portable-round-trip-ast-mismatch": 15 },
+	"python": { "portable-round-trip-ast-mismatch": 14 },
 	"rust": { "portable-integer-partial": 3, "portable-round-trip-ast-mismatch": 10 },
 	"typescript": { "accessor-class-clash": 1, "portable-round-trip-ast-mismatch": 5, "read-render-parse-folded-mismatch": 3, "regex-pattern-rewritten": 1 }
 }

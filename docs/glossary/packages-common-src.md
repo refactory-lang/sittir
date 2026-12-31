@@ -2395,6 +2395,14 @@ Writes the comments a structure carries in `$trivia` onto the node a build arm m
 
 The lines of a block comment's text, for a language that has only line comments to write it as: one comment a line, each line's text kept as it stands.
 
+### `packages/common/src/portable/structures.ts::spacedLine`
+
+A line of text with a space before it where it starts with `/`, for a lowering into a line comment whose mark ends in `/`: `///` would read as a doc comment in Rust and C#. A line comment a structure gives is not changed.
+
+### `packages/common/src/portable/structures.ts::firstWritten`
+
+The nodes of the first form whose builder takes the text. A comment form a target has can still refuse one comment's text, as a `*/` inside a block comment; for that comment the form counts as lacking and the next one applies. The builder's own check decides. Where every form refuses, the first refusal is thrown, the target's own form's.
+
 ### `packages/common/src/portable/structures.ts::marked`
 
 The content a doc comment's builder takes for a stated text: the doc mark before it. A value that is no text is left for the builder to refuse.
@@ -3351,7 +3359,7 @@ The text of the first value a token's facet slot holds, or an empty text when it
 
 Gives the structure a node read as the comments the direct API holds for it, in `$trivia` with the sides `leading`, `trailing` and `inner`, and returns it. Entries of the grammar's comment kinds only: a side's layout runs are not carried. Each entry is read as any node is, so a comment reads as its `comment.*` structure. A node kept whole, or one that reads as no structure, is left as it is.
 
-It also takes the comments of the nodes under it that neither read as a structure of their own nor were kept whole (`takeConsumed`): a wrapper with no path, a body whose statements the holder holds, a node read as a list or as bare text. What such a node leads goes to the first structure under it and what it trails to the last, and to the holder's own `leading` or `trailing` where no structure stands under it; its `inner` goes to the holder's `inner`. A comment beside a bare token goes to the holder's side of the same name.
+It also takes the comments of the nodes under it that neither read as a structure of their own nor were kept whole (`takeConsumed`): a wrapper with no path, a body whose statements the holder holds, a node read as a list or as bare text. What such a node leads goes to the structure its first item reads as, and what it trails to its last item's (`edgeShown`). Where that item is bare text, the comment goes to the neighbouring item on the comment's side and never past the bare one, and to the holder's own `leading` or `trailing` where no neighbour reads as a structure; its `inner` goes to the holder's `inner`. A comment beside a bare token goes to the holder's side of the same name.
 
 A wrapper a reader opens to one node lends that node its comments (`openedOr`), so a commented name reads in its long form and keeps them. A wrapper opened by its parent and a wrapper read as itself (`project` on a statement) lend the same way; one that has lent then gives only its `inner`, so nothing is taken twice. A wrapper around a mark, such as `=>`, lends both its sides as `leading` to the next node in the same list. A lender's comments are taken once: by the node that read them, else by the walk above.
 
