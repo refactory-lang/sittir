@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { genericType, literalType, lookupType, printTypeExpression, replaceTypeIdentifiers, typeIdentifier, typeofType, unionType, verbatimType } from '../type-expression.ts';
-import { arrowValue, assertedValue, callValue, dottedValue, kindTestValue, memberValue, nameValue, newValue, nullishValue, numberValue, objectValue, printValueExpression, stringValue, subscriptValue, valueOfKindType, verbatimValue } from '../value-expression.ts';
+import { arrowValue, assertedValue, assignmentValue, callValue, dottedValue, kindTestValue, memberValue, nameValue, newValue, nullishValue, numberValue, objectValue, printValueExpression, stringValue, subscriptValue, valueOfKindType, verbatimValue } from '../value-expression.ts';
 import { qualifiedIdentifier } from '../type-expression.ts';
 
 describe('value expressions', () => {
@@ -47,6 +47,13 @@ describe('grouping a value that binds looser than its position', () => {
 	it('groups an asserted nullish or arrow', () => {
 		expect(printValueExpression(assertedValue(either, 'never'))).toBe('(a ?? b) as never');
 		expect(printValueExpression(assertedValue(thunk, 'any'))).toBe('(() => x) as any');
+	});
+
+	it('groups an asserted or called assignment, and none in an arrow', () => {
+		const assigned = assignmentValue(dottedValue('a', 'b'), either);
+		expect(printValueExpression(assertedValue(assigned, 'any'))).toBe('(a.b = a ?? b) as any');
+		expect(printValueExpression(memberValue(assigned, 'c'))).toBe('(a.b = a ?? b).c');
+		expect(printValueExpression(arrowValue([{ name: 'a' }], assigned))).toBe('(a) => a.b = a ?? b');
 	});
 
 	it('groups a called assertion, nullish or arrow', () => {

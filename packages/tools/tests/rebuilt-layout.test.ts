@@ -170,6 +170,7 @@ describe.each(['object', 'arena'] as const)('a parsed text block placed into a b
 describe('a C# directive inside an edited declaration', () => {
 	it.each([
 		['object', '#pragma warning disable CS0618'],
+		['arena', '#pragma warning disable CS0618'],
 		['object', '#if X'],
 		['arena', '#if X']
 	] as const)('stays first on its line (%s storage, %s)', async (nodeStorage, directive) => {
@@ -208,7 +209,7 @@ describe.each(['object', 'arena'] as const)('a comment with its line break set b
 		using engine = (await createEngine(go as never, { nodeStorage })) as any;
 		const root = engine.parse(source);
 		[...listOf(engine, root)][1].$update((draft: any) => {
-			draft.$trivia.with({ leading: ['// c'] });
+			draft.$trivia.leading = ['// c'];
 		});
 		return String(root.$render());
 	};

@@ -1,5 +1,6 @@
 import type * as TS from 'web-tree-sitter';
 import type { ConcreteSeam } from './closure.ts';
+import { type CommentSample, commentsReadAt } from './comment-trial.ts';
 import type { WitnessKind } from './file.ts';
 import {
 	absorbedAt,
@@ -27,6 +28,7 @@ export interface SeamWitness {
 	readonly verdict: SpacedVerdict;
 	readonly reason?: string;
 	readonly after?: string;
+	readonly comments?: readonly string[];
 	readonly witness: WitnessKind;
 }
 
@@ -93,7 +95,8 @@ export function corpusWitnesses(
 	walk: SeamWalk,
 	spaceSeams: readonly ConcreteSeam[],
 	seams: readonly ConcreteSeam[],
-	firstNames: (seam: ConcreteSeam) => Iterable<string>
+	firstNames: (seam: ConcreteSeam) => Iterable<string>,
+	samples: readonly CommentSample[]
 ): CorpusWitnesses {
 	const { tables } = walk.view;
 	const spaceSeamsOf = byFirstName(spaceSeams, firstNames);
@@ -149,12 +152,14 @@ export function corpusWitnesses(
 			const outcome = spacedOutcome(oracle, source, tree.root, at, next);
 			if (outcome === undefined) continue;
 			const previous = visiblePrevious?.text ?? source.slice(previousEvents[0]!.offset, at);
+			let comments: readonly string[] | undefined;
 			for (const seam of matched) {
 				const after = afterOf(seam);
 				const key = `${seam.key}|${after}|${outcome.verdict}`;
 				if (seen.has(key)) continue;
 				seen.add(key);
-				spaced.push({ seam: seam.key, previous, next: next.text, ...outcome, ...(after === undefined ? {} : { after }), witness: 'corpus' });
+				if (outcome.verdict === 'inseparable') comments ??= commentsReadAt(oracle, samples, source, tree.root, at);
+				spaced.push({ seam: seam.key, previous, next: next.text, ...outcome, ...(comments === undefined ? {} : { comments }), ...(after === undefined ? {} : { after }), witness: 'corpus' });
 			}
 		}
 		for (const k of gapped) {
@@ -181,4 +186,49 @@ export function corpusWitnesses(
 		}
 	}
 	return { spaced, merged };
+}
+
+function* nodesOf(root: TS.Node, kinds: { has(kind: string): boolean }): Iterable<TS.Node> {
+	const stack: TS.Node[] = [root];
+	while (stack.length > 0) {
+		const node = stack.pop()!;
+		if (kinds.has(node.grammarType)) yield node;
+		for (let k = node.childCount - 1; k >= 0; k--) stack.push(node.child(k)!);
+	}
+}
+
+export function witnessesBehindOthers(
+	sources: readonly string[],
+	oracle: ParseOracle,
+	rules: SeamWalk['view']['rules'],
+	samples: readonly CommentSample[],
+	witnesses: readonly SeamWitness[]
+): readonly SeamWitness[] {
+	const seams = new Set(witnesses.flatMap(({ seam, verdict }) => (verdict === 'inseparable' ? [seam] : [])));
+	if (seams.size === 0) return [];
+	const seamsByOwner = Map.groupBy(seams, (seam) => seam.slice(0, seam.indexOf(':')));
+	const seen = new Set(witnesses.map(({ seam, after }) => `${seam}|${after}`));
+	const found: SeamWitness[] = [];
+	for (const source of sources) {
+		using tree = oracle.parse(source);
+		if (tree.root.hasError) continue;
+		for (const node of nodesOf(tree.root, seamsByOwner))
+			for (let k = 1; k < node.childCount; k++) {
+				const previous = node.child(k - 1)!;
+				const next = node.child(k)!;
+				if (previous.endIndex !== next.startIndex || previous.startIndex === previous.endIndex || next.startIndex === next.endIndex) continue;
+				for (const seam of seamsByOwner.get(node.grammarType)!) {
+					const after = memberBefore(rules, seam, previous, next);
+					if (after === undefined || seen.has(`${seam}|${after}`)) continue;
+					const at = next.startIndex;
+					const first = leavesOf(next)[0]!;
+					const outcome = spacedOutcome(oracle, source, tree.root, at, first);
+					if (outcome === undefined) continue;
+					seen.add(`${seam}|${after}`);
+					const comments = outcome.verdict === 'inseparable' ? commentsReadAt(oracle, samples, source, tree.root, at) : undefined;
+					found.push({ seam, previous: previous.text, next: first.text, ...outcome, ...(comments === undefined ? {} : { comments }), after, witness: 'corpus' });
+				}
+			}
+	}
+	return found;
 }

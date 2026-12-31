@@ -18,7 +18,7 @@ import type {
 import { decodeIndex, decodeTree, isCoordinate, readObject, type NodeLayoutWire, type ReadIdentity, type TreeHandle, type TriviaSideName } from './read.ts';
 import { coordinateOf, holdParsedCoordinate, holdParsedTree, indexOf, namedReads, rootEdges, toNodeData, type KindView, type ReadOutput } from './node-data.ts';
 import { mintTreeToken, registerTree, treeStandsAsRead, type TreeToken } from './tree-token.ts';
-import type { DescendantBatch, TreeQuery } from './query.ts';
+import type { DescendantBatch, StartsBatch, TreeQuery } from './query.ts';
 import { ParseErrors } from './parse-errors.ts';
 import { cellFormatOf, type CellFormat } from './record-cell.ts';
 import { grantBuilderBytes, type ArenaChunk, type ArenaRecords, type ParsedChunk, type ParsedRecords, type WritableWords } from './built-arena.ts';
@@ -221,6 +221,8 @@ export interface NativeEngineLike<TNode = unknown> {
 	crossKeepingFailure?(): void;
 	/** Names the function each crossing of releases hands the chunks it freed to. Present when the addon carries the record codec. */
 	onFreed?(freed: (chunks: readonly number[]) => void): void;
+	/** Asks for a turn of the engine's cleanup once the event loop turns, which gives the memory of freed chunks back. At most one turn waits at a time, and it does not keep the engine or the process alive. Present when the addon carries the record codec. */
+	drainLater?(): void;
 	/** Parses `source` and keeps no tree, adopting its style as the engine's options under `options.adoptStyle`: as JSON `{ root, source, errors }`, the address of the root's record in the built arena, null when its reader writes none, the address of the source's entry, and its error regions. Present when the addon carries the record codec. */
 	parseRecords?(source: string | object, options?: ParseOptions): string;
 	/** Chunk `chunk` of the built arena, which a read wrote, over its native memory with no copy, with its meta: `data` for a chunk of its records, `refs` for a TextRef chunk, and the meta alone for a chunk of its sources, whose text crosses through `readEntryText`; null for a chunk no read wrote. Present when the addon carries the record codec. */
@@ -231,6 +233,8 @@ export interface NativeEngineLike<TNode = unknown> {
 	arenaRenderAt?(node: number, leading: boolean, trailing: boolean, options: object | undefined, templates: boolean | undefined, read: ReadIdentity | undefined): string;
 	/** `descendants` for a node the read `read` left records of in the built arena: `from` and the batch name nodes as `{ $node, $site? }`, and the batch answers the route from `from` to each. Present when the addon carries the record codec. */
 	arenaDescendants?(from: string, kinds: number[] | undefined | null, resume: number[] | undefined | null, limit: number, plan: string | undefined, depth: number | undefined, read: ReadIdentity | undefined): string;
+	/** `descendantsOfEach` for parts of a built or changed tree in the built arena that stand as they were read, each named by its record. Present when the addon carries the record codec. */
+	arenaDescendantsOfEach?: NativeEngineLike['descendantsOfEach'];
 	/** `planHolds` for nodes the read `read` left records of in the built arena, named as `{ $node, $site? }`. Present when the addon carries the record codec. */
 	arenaPlanHolds?(addresses: string, plan: string, read: ReadIdentity | undefined): boolean[];
 	/** `snapshotLayouts` for the node the key `node` names in the read `read`, `[address of its own side record, allocation identity]`, each pair's node by its key. Present when the addon carries the record codec. */
@@ -240,7 +244,7 @@ export interface NativeEngineLike<TNode = unknown> {
 	/** `slotSeparator` for the node the key `node` names in the read `read`. Present when the addon carries the record codec. */
 	arenaSlotSeparator?(node: number, read: ReadIdentity | undefined): number | null;
 	/** The bytes the built arena's chunks take, and of them its counts'. Present when the addon carries the record codec. */
-	arenaMemory?(): { chunks: number; counts: number; live: number };
+	arenaMemory?(builders: Float64Array): { chunks: number; counts: number; live: number };
 	/** Refuses, by name, a runtime that does not allow external array buffers. Present when the addon carries the record codec. */
 	externalBuffers?(): void;
 	/** Renders the record at `address` of the arena `owner` holds, a built one or, with `read`, the read its route starts at, one that read left. Present when the addon carries the record codec. */
@@ -307,6 +311,15 @@ export interface NativeEngineLike<TNode = unknown> {
 		plan?: string | null,
 		depth?: number | null
 	): string;
+	/** `descendants` under each node `starts` names (a JSON array of addresses in one tree), each start a hit too where it passes. As JSON `{ parts, resume }`. */
+	descendantsOfEach(
+		starts: string,
+		kinds: number[] | undefined | null,
+		resumeStart: number | undefined | null,
+		resumePath: number[] | undefined | null,
+		limit: number,
+		plan?: string | null
+	): string;
 	planHolds(addresses: string, plan: string): boolean[];
 	/** `node` rendered as text. `reads` names each read `node` names records of, `[address of its own side record, allocation identity, record, ...]`: the render refuses one no longer live, or that did not write a record listed for it. */
 	render(node: WireNode, options?: object, reads?: readonly (readonly number[])[]): string;
@@ -321,18 +334,10 @@ export interface NativeEngineLike<TNode = unknown> {
 	dispose(): void;
 }
 
-/** The handle of a native engine's state (`NativeEngineInstance.handle`) that its module's engine functions take first. */
+/** The handle of a native engine: it owns the engine, and its module's engine functions take it first. */
 export type EngineHandle = object;
 
-/** A native `SittirEngine`: its lifecycle and parse, and the handle its module's engine functions take. */
-export interface NativeEngineInstance {
-	readonly handle: EngineHandle;
-	parse: NativeEngineLike['parse'];
-	readSource?: NativeEngineLike['readSource'];
-	sourceText?: NativeEngineLike['sourceText'];
-	dispose(): void;
-	readonly buildProfile?: EngineDiagnostics['buildProfile'];
-}
+const NO_CHUNKS = new Float64Array(0);
 
 const TREE_FUNCTIONS = [
 	'read',
@@ -346,6 +351,7 @@ const TREE_FUNCTIONS = [
 	'storedLayout',
 	'layoutWork',
 	'descendants',
+	'descendantsOfEach',
 	'planHolds',
 	'externalBuffers',
 	'writeText'
@@ -361,8 +367,6 @@ const ENGINE_FUNCTIONS = [
 	'arenaRenderToFile',
 	'renderBuiltLeaf',
 	'renderBuiltLeafToFile',
-	'arenaWords',
-	'arenaTextRefs',
 	'arenaBump',
 	'arenaCopy',
 	'arenaCopiedChanged',
@@ -372,6 +376,7 @@ const ENGINE_FUNCTIONS = [
 	'readEntryText',
 	'arenaRenderAt',
 	'arenaDescendants',
+	'arenaDescendantsOfEach',
 	'arenaPlanHolds',
 	'arenaSnapshotLayouts',
 	'arenaSlotLayouts',
@@ -383,8 +388,16 @@ type TreeFunction = (typeof TREE_FUNCTIONS)[number];
 type EngineFunction = (typeof ENGINE_FUNCTIONS)[number];
 type OnHandle<F> = F extends (...args: infer A) => infer R ? { call(handle: EngineHandle, ...args: A): R }['call'] : never;
 
-export type NativeModuleLike<TNode = unknown, TEngine extends NativeEngineInstance = NativeEngineInstance> = {
-	SittirEngine: new (options?: { options?: object }) => TEngine;
+export type NativeModuleLike<TNode = unknown> = {
+	/** A new engine, owned by the handle answered. */
+	createEngine(options?: { options?: object }): EngineHandle;
+	/** Releases the engine: its chunks are freed and every buffer over them is detached. The trees it parsed stay. */
+	dispose(engine: EngineHandle): void;
+	readonly parse: OnHandle<NativeEngineLike['parse']>;
+	readonly readSource?: NativeEngineLike['readSource'];
+	readonly sourceText?: NativeEngineLike['sourceText'];
+	/** The profile build-native built the addon with; `undefined` for one it didn't build. */
+	buildProfile?(): EngineDiagnostics['buildProfile'];
 	/** Release one parsed tree of this language. Driven by GC — see `treeDisposalRegistry`. An id that names no tree is ignored. */
 	disposeTree(treeId: number): void;
 	/** Trees of this language still held on this thread. Diagnostics only. */
@@ -394,29 +407,81 @@ export type NativeModuleLike<TNode = unknown, TEngine extends NativeEngineInstan
 	/** The engine image this process mapped: its stamp and the file it was loaded from. Diagnostics only. */
 	engineStamp(): { readonly stamp: string; readonly path?: string };
 } & Pick<NativeEngineLike<TNode>, TreeFunction> & { readonly [F in EngineFunction]?: OnHandle<NonNullable<NativeEngineLike<TNode>[F]>> } & {
-	/** Releases each entry `batch` names, as pairs of its address and its form, the form carrying the format's `dropped` tag for an entry whose count the caller already dropped to zero. Every entry is released and the first refusal is thrown. Answers the chunks freed since JavaScript was last told, null when there are none; a refused batch leaves them to be told next. Present when the addon carries the record codec. */
-	readonly arenaRelease?: (handle: EngineHandle, batch: Float64Array) => number[] | null;
+	/** Releases each entry `batch` names, as pairs of its address and its form, the form carrying the format's `dropped` tag for an entry whose count the caller already dropped to zero. Every entry is released and the first refusal is thrown. `told` is how many freed chunks this engine's answers told of so far: native code hands out the memory and the numbers of those again, and of no other. Answers the freed chunks not told of yet, null when there are none; a refused batch answers none, and the next answer names them. Present when the addon carries the record codec. */
+	readonly arenaRelease?: (handle: EngineHandle, batch: Float64Array, told?: number) => number[] | null;
+	/** `NativeEngineLike.arenaWords` on `handle`, with `told` as `arenaRelease` takes it. */
+	readonly arenaWords?: (handle: EngineHandle, length: number, own: boolean, told?: number) => ReturnType<NonNullable<NativeEngineLike<TNode>['arenaWords']>>;
+	/** `NativeEngineLike.arenaTextRefs` on `handle`, with `told` as `arenaRelease` takes it. */
+	readonly arenaTextRefs?: (handle: EngineHandle, least: number, told?: number) => ReturnType<NonNullable<NativeEngineLike<TNode>['arenaTextRefs']>>;
 	/** The chunk of the built arena's strings that builders append text to, with at least `least` bytes of room, writable over its native memory, its number, and its meta, its cell count then the bytes written. Lent to the engine's arena alone, whose writes are the only ones. Present when the addon carries the record codec. */
-	readonly arenaBytes?: (handle: EngineHandle, least: number) => Omit<ArenaChunk<Uint8Array>, 'sealed'>;
+	readonly arenaBytes?: (handle: EngineHandle, least: number, told?: number) => Omit<ArenaChunk<Uint8Array>, 'sealed'>;
+	/** One turn of the engine's cleanup: gives up the memory of freed chunks no chunk took since, at most `budget` buffers. `told` is as `arenaRelease` takes it. Answers whether another turn has work, and the freed chunks not told of yet. */
+	readonly arenaDrain?: (handle: EngineHandle, budget: number, told?: number) => { more: boolean; freed: number[] };
 };
+
+const DRAIN_BUDGET = 64;
+const DRAIN_RETRIES = 8;
+
+interface DrainState {
+	waits: boolean;
+	disposed: boolean;
+	failed: number;
+	told: number;
+	freed?: WeakRef<(chunks: readonly number[]) => void>;
+}
+
+function heardFreed(state: DrainState, freed: readonly number[]): void {
+	state.told += freed.length;
+	state.freed?.deref()?.(freed);
+}
+
+type Drain = NonNullable<NativeModuleLike['arenaDrain']>;
+
+function drainTurn(owner: WeakRef<EngineHandle>, drain: Drain, state: DrainState): void {
+	state.waits = false;
+	const handle = owner.deref();
+	if (handle === undefined || state.disposed) return;
+	let more: boolean;
+	try {
+		const drained = drain(handle, DRAIN_BUDGET, state.told);
+		if (drained.freed.length !== 0) heardFreed(state, drained.freed);
+		more = drained.more;
+		state.failed = 0;
+	} catch {
+		more = ++state.failed < DRAIN_RETRIES;
+		if (!more) state.failed = 0;
+	}
+	if (more) drainLater(owner, drain, state);
+}
+
+function drainLater(owner: WeakRef<EngineHandle>, drain: Drain, state: DrainState): void {
+	if (state.waits || state.disposed || typeof setImmediate !== 'function') return;
+	state.waits = true;
+	(setImmediate(drainTurn, owner, drain, state) as { unref?(): void }).unref?.();
+}
 
 const builderBytes = new WeakMap<object, (least: number) => ArenaChunk<Uint8Array>>();
 const releaseRoom = new WeakMap<object, (releases: number) => void>();
+const RELEASE_ROOM = 4096;
 
 /**
  * A new engine of `native`, as {@link NativeEngineLike}: its module's tree functions as they are, and its engine
  * functions bound to the engine's handle.
  */
-export function nativeEngineOf<TNode, TEngine extends NativeEngineInstance>(native: NativeModuleLike<TNode, TEngine>, options?: { options?: object }): NativeEngineLike<TNode> {
-	const instance = new native.SittirEngine(options);
-	const { handle } = instance;
-	const { arenaBump, arenaRelease, arenaBytes } = native;
+export function nativeEngineOf<TNode>(native: NativeModuleLike<TNode>, options?: { options?: object }): NativeEngineLike<TNode> {
+	const handle = native.createEngine(options);
+	const { arenaBump, arenaRelease, arenaBytes, arenaWords, arenaTextRefs, arenaDrain } = native;
+	const draining: DrainState = { waits: false, disposed: false, failed: 0, told: 0 };
+	const heard = <A extends { readonly freed: readonly number[] }>(answer: A): A => {
+		draining.told += answer.freed.length;
+		return answer;
+	};
+	const owner = new WeakRef(handle);
 	const heldPast = new Map<number, number>();
-	let releases = new Float64Array(256);
+	let releases = new Float64Array(RELEASE_ROOM);
 	let released = 0;
 	let crossing = false;
 	let refused: { readonly error: unknown } | undefined;
-	let onFreed: ((chunks: readonly number[]) => void) | undefined;
 	const cross = (): void => {
 		for (const [address, more] of heldPast) {
 			heldPast.delete(address);
@@ -425,8 +490,8 @@ export function nativeEngineOf<TNode, TEngine extends NativeEngineInstance>(nati
 		if (released === 0) return;
 		const batch = releases.subarray(0, released);
 		released = 0;
-		const freed = arenaRelease!(handle, batch);
-		if (freed !== null) onFreed?.(freed);
+		const freed = arenaRelease!(handle, batch, draining.told);
+		if (freed !== null) heardFreed(draining, freed);
 	};
 	const crossKeepingFailure = (): void => {
 		try {
@@ -438,6 +503,7 @@ export function nativeEngineOf<TNode, TEngine extends NativeEngineInstance>(nati
 	const crossAtTheEnd = (): void => {
 		crossing = false;
 		crossKeepingFailure();
+		if (released === 0 && releases.length > RELEASE_ROOM) releases = new Float64Array(RELEASE_ROOM);
 	};
 	const throwRefused = (): void => {
 		if (refused === undefined) return;
@@ -478,12 +544,12 @@ export function nativeEngineOf<TNode, TEngine extends NativeEngineInstance>(nati
 	};
 	const engine: Record<string, unknown> = {
 		handle,
-		buildProfile: instance.buildProfile,
-		readSource: instance.readSource?.bind(instance),
-		sourceText: instance.sourceText?.bind(instance),
+		buildProfile: native.buildProfile?.(),
+		readSource: native.readSource,
+		sourceText: native.sourceText,
 		parse: (source: string | object, options?: ParseOptions) => {
 			settled();
-			return instance.parse(source, options);
+			return native.parse(handle, source, options);
 		},
 		dispose: () => {
 			try {
@@ -492,7 +558,8 @@ export function nativeEngineOf<TNode, TEngine extends NativeEngineInstance>(nati
 				heldPast.clear();
 				released = 0;
 				refused = undefined;
-				instance.dispose();
+				draining.disposed = true;
+				native.dispose(handle);
 			}
 		},
 		holdSaturated: arenaBump && ((address: number) => void heldPast.set(address, (heldPast.get(address) ?? 0) + 1)),
@@ -502,7 +569,20 @@ export function nativeEngineOf<TNode, TEngine extends NativeEngineInstance>(nati
 		onFreed:
 			arenaRelease &&
 			((freed: (chunks: readonly number[]) => void) => {
-				onFreed = freed;
+				draining.freed = new WeakRef(freed);
+			}),
+		drainLater: arenaDrain && (() => drainLater(owner, arenaDrain, draining)),
+		arenaWords:
+			arenaWords &&
+			((length: number, own: boolean) => {
+				settled();
+				return heard(arenaWords(handle, length, own, draining.told));
+			}),
+		arenaTextRefs:
+			arenaTextRefs &&
+			((least: number) => {
+				settled();
+				return heard(arenaTextRefs(handle, least, draining.told));
 			})
 	};
 	for (const name of TREE_FUNCTIONS) engine[name] = native[name];
@@ -519,7 +599,7 @@ export function nativeEngineOf<TNode, TEngine extends NativeEngineInstance>(nati
 	if (arenaBytes !== undefined)
 		builderBytes.set(engine, (least) => {
 			settled();
-			return arenaBytes(handle, least);
+			return heard(arenaBytes(handle, least, draining.told));
 		});
 	return engine as unknown as NativeEngineLike<TNode>;
 }
@@ -723,7 +803,7 @@ export function createNativeEngine<
 					};
 				},
 				slotSeparator: (index) => engine.slotSeparator(treeId, index) ?? undefined,
-				query: queryOver(engine.descendants, engine.planHolds),
+				query: { ...queryOver(engine.descendants, engine.planHolds), descendantsOfEach: walkOver(engine.descendantsOfEach) },
 				copied: (copy) => {
 					const other = treeOn(copy, errors);
 					const handle = treeEngineHandle(tree);
@@ -846,7 +926,7 @@ export function createNativeEngine<
 
 				diagnostics: {
 					buildProfile: engine.buildProfile,
-					arenaMemory: () => (cellFormat === undefined ? undefined : engine.arenaMemory?.()),
+					arenaMemory: (builders = NO_CHUNKS) => (cellFormat === undefined ? undefined : engine.arenaMemory?.(builders)),
 					renderTemplates,
 					parseTree,
 					parseAndRead
@@ -878,6 +958,11 @@ function queryOver(descendants: NonNullable<NativeEngineLike['arenaDescendants']
 	};
 }
 
+function walkOver(descendantsOfEach: NativeEngineLike['descendantsOfEach']): NonNullable<TreeQuery['descendantsOfEach']> {
+	return ({ starts, kinds, plan, resume, limit }) =>
+		JSON.parse(descendantsOfEach(JSON.stringify(starts), kinds === undefined ? undefined : [...kinds], resume?.start, resume === undefined ? undefined : [...resume.path], limit, plan === undefined ? undefined : JSON.stringify(plan))) as StartsBatch;
+}
+
 function readOwnEntries(entries: readonly WireNode<ReadOutput>[], own: TreeToken): WireNode[] {
 	for (const entry of entries) {
 		if (isCoordinate(entry)) holdParsedCoordinate(entry, own);
@@ -897,7 +982,7 @@ export function nativeArenaRecords(native: object): ArenaRecords | undefined {
 }
 
 function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: KindView): ArenaRecords {
-	const { arenaWords, arenaTextRefs, arenaCopy, arenaCopiedChanged, arenaStanding, holdSaturated, arenaRelease, crossReleases, crossKeepingFailure, onFreed, parseRecords, readWords, readEntryText, arenaDescendants, arenaPlanHolds, arenaSnapshotLayouts, arenaSlotLayouts, arenaSlotSeparator } = engine;
+	const { arenaWords, arenaTextRefs, arenaCopy, arenaCopiedChanged, arenaStanding, holdSaturated, arenaRelease, crossReleases, crossKeepingFailure, onFreed, drainLater: drain, parseRecords, readWords, readEntryText, arenaDescendants, arenaDescendantsOfEach, arenaPlanHolds, arenaSnapshotLayouts, arenaSlotLayouts, arenaSlotSeparator } = engine;
 	const arenaBytes = builderBytes.get(engine);
 	const reserve = releaseRoom.get(engine);
 	if (
@@ -917,6 +1002,7 @@ function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: Kin
 		readWords === undefined ||
 		readEntryText === undefined ||
 		arenaDescendants === undefined ||
+		arenaDescendantsOfEach === undefined ||
 		arenaPlanHolds === undefined ||
 		arenaSnapshotLayouts === undefined ||
 		arenaSlotLayouts === undefined ||
@@ -945,10 +1031,11 @@ function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: Kin
 			cross: () => crossReleases.call(engine),
 			crossKeepingFailure: () => crossKeepingFailure.call(engine),
 			onFreed: (freed) => onFreed.call(engine, freed),
+			drainLater: () => drain?.call(engine),
 			read: (chunk) => readWords.call(engine, chunk) ?? undefined,
 			entryText: readEntryText.bind(engine),
 			parse: (source, options) => parseResult(parseRecords.call(engine, source, options), options, discardRead),
-			query: queryOver(arenaDescendants.bind(engine), arenaPlanHolds.bind(engine)),
+			query: { ...queryOver(arenaDescendants.bind(engine), arenaPlanHolds.bind(engine)), descendantsOfEach: walkOver(arenaDescendantsOfEach.bind(engine)) },
 			snapshotLayouts: (node, read, holderByte) => arenaSnapshotLayouts.call(engine, node, holderByte, read),
 			slotLayouts: (node, read) => arenaSlotLayouts.call(engine, node, read),
 			slotSeparator: (node, read) => arenaSlotSeparator.call(engine, node, read) ?? undefined

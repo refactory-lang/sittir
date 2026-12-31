@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { arenaRefOf } from '../../common/src/built-ref.ts';
 import rust from '../src/index.ts';
 import { constructions, expectGiven, objects, records, type Engine } from './constructions.mts';
+import { writtenChunksOf } from '../../common/src/built-arena.ts';
 
 const comment = (rs: Engine, text: string) => rs.build.blockComment(rs.build.blockCommentRegular(` ${text} `));
 
@@ -19,7 +20,7 @@ function rejectedWrite(rs: Engine): string[] {
 	const fn = named(rs, 'x');
 	const lead = (by: Engine, text: string) =>
 		fn.name().$update((draft) => {
-			draft.$trivia.with({ leading: [comment(by, text)] });
+			draft.$trivia.leading = [comment(by, text)];
 		});
 	lead(rs, 'ok');
 	expect(() => lead(foreign, 'foreign')).toThrow();
@@ -36,7 +37,7 @@ function parsedLeafRender(rs: Engine): string {
 		return statement.content() as unknown as ReturnType<ReturnType<typeof named>['name']>;
 	};
 	leaf().$update((draft) => {
-		draft.$trivia.with({ leading: [comment(rs, 'row')] });
+		draft.$trivia.leading = [comment(rs, 'row')];
 	});
 	return rs.render(rs.build.expressionStatement(leaf() as never)).toString();
 }
@@ -46,7 +47,7 @@ function writtenAfterWith(rs: Engine): string {
 	if (fn === undefined || !rs.is.functionItem(fn)) throw new Error('expected a function');
 	const edited = fn.$with.name(rs.build.identifier('g'));
 	edited.name().$update((draft) => {
-		draft.$trivia.with({ leading: [comment(rs, 'after')] });
+		draft.$trivia.leading = [comment(rs, 'after')];
 	});
 	return rs.render(edited).toString();
 }
@@ -55,7 +56,7 @@ describe('a built leaf holds no storage', () => {
 	it('writes no record until it is placed, and its holder reads back a leaf of its kind and text', () => {
 		const b = records.build;
 		const arena = arenaRefOf(named(records, 'anchor'))!.arena;
-		const written = () => arena.chunks().words.reduce((words, chunk) => words + chunk.length, 0);
+		const written = () => writtenChunksOf(arena).words.reduce((words, chunk) => words + chunk.length, 0);
 		const before = written();
 		const name = b.identifier('f');
 		expect(written()).toBe(before);

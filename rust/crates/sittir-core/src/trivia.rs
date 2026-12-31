@@ -18,7 +18,7 @@ use crate::slot::SlotValue;
 pub enum TriviaEntry<T> {
     Value(SlotValue<T>),
     #[cfg(feature = "arena")]
-    Record(RecordEntry<T>),
+    Record(RecordRef),
 }
 
 impl<T> TriviaEntry<T> {
@@ -55,40 +55,12 @@ pub struct RecordRef {
     pub at: crate::arena::Address,
 }
 
-/// A built record a side holds. Read from a store, it holds that store,
-/// which holds the record's own sides and reaches the arena that wrote it.
-#[cfg(feature = "arena")]
-#[derive(Debug, Clone, PartialEq)]
-pub struct RecordEntry<T> {
-    pub record: RecordRef,
-    pub store: Option<crate::trivia_store::TriviaStore<T>>,
-    /// Set on a record a read left whose node renders as its source bytes.
-    pub as_source: Option<SourceEntry>,
-}
-
-/// What a record a read left renders as its own bytes with: where those stood
-/// in the source, as the live read that left it says, and the seams prepare
-/// gave it.
-#[cfg(feature = "arena")]
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
-pub struct SourceEntry {
-    pub span: Option<crate::types::Span>,
-    pub edges: Option<crate::slot::CoordinateEdges>,
-}
-
 impl<T: Render + 'static> Render for TriviaEntry<T> {
     fn render(&self, w: &mut dyn RenderSink) -> RenderResult {
         match self {
             Self::Value(value) => value.render(w),
             #[cfg(feature = "arena")]
-            Self::Record(RecordEntry { record, as_source: Some(source), .. }) => {
-                crate::slot::write_coordinate(crate::slot::NodeIdOrCoordinate::NodeId { id: crate::types::NodeId::record(record.at.0), edges: source.edges, changed: crate::slot::ChangedEdges::default(), facet: None }, false, w)
-            }
-            #[cfg(feature = "arena")]
-            Self::Record(entry) => {
-                let store = entry.store.as_ref().ok_or(crate::render::RenderError::Record(crate::arena::ARENA_RELEASED))?;
-                w.render_record_entry(entry.record, store)
-            }
+            Self::Record(record) => w.render_record_entry(*record),
         }
     }
 }
@@ -195,13 +167,6 @@ impl<T: crate::prepare::Prepare> crate::prepare::Prepare for NodeTrivia<T> {
     fn prepare(&mut self, ctx: &crate::prepare::RenderContext<'_>) -> Result<(), crate::render::RenderError> {
         let sides = self.leading.iter_mut().chain(self.trailing.iter_mut());
         for entry in sides.chain(self.inner.iter_mut()).flatten() {
-            #[cfg(feature = "arena")]
-            if let TriviaEntry::Record(RecordEntry { record, as_source: Some(source), .. }) = entry {
-                let at = crate::slot::NodeIdOrCoordinate::of(crate::types::NodeId::record(record.at.0));
-                at.resolve(ctx.sources)?;
-                source.edges = crate::prepare::coordinate_edges(at, source.edges, ctx);
-                continue;
-            }
             if let Some(value) = entry.value_mut() {
                 value.prepare(ctx)?;
             }
@@ -692,24 +657,13 @@ pub fn render_inner<T: Render + TriviaSeam>(trivia: Option<&NodeTrivia<T>>, w: &
 impl<T: crate::codec::WireNode> ::napi::bindgen_prelude::FromNapiValue
     for TriviaEntry<T>
 {
-    /// A built record is `{ $type, $record }`, its kind and its address.
-    /// Any other entry is a slot value: a node, a coordinate, bare text, a
+    /// An entry is a slot value: a node, a coordinate, bare text, a
     /// whitespace member's kind id, or text with its stamped kind (`{ $type,
     /// $text }`, which the entry type decodes).
     unsafe fn from_napi_value(
         env: ::napi::sys::napi_env,
         napi_val: ::napi::sys::napi_value,
     ) -> ::napi::Result<Self> {
-        #[cfg(feature = "arena")]
-        // SAFETY: napi calls `from_napi_value` with `napi_val` live in `env`.
-        if unsafe { crate::slot::node_value_type(env, napi_val)? } == ::napi::ValueType::Object {
-            // SAFETY: `napi_val` is a live object in `env`.
-            if let Some(at) = unsafe { crate::boundary::property_whole::<u32>(env, napi_val, c"$record", "TriviaEntry")? } {
-                // SAFETY: `napi_val` is a live object in `env`.
-                let kind = unsafe { crate::boundary::required(env, napi_val, c"$type", "TriviaEntry")? };
-                return Ok(Self::Record(RecordEntry { record: RecordRef { kind, at: crate::arena::Address(at) }, store: None, as_source: None }));
-            }
-        }
         // SAFETY: napi calls `from_napi_value` with `napi_val` live in `env`.
         Ok(Self::new(unsafe { SlotValue::from_napi_value(env, napi_val)? }))
     }
@@ -759,13 +713,7 @@ impl<T: crate::codec::WireNode> ::napi::bindgen_prelude::ToNapiValue for TriviaE
             // SAFETY: napi calls `to_napi_value` with a live `env`, and every value encoded here is created in it.
             Self::Value(value) => unsafe { SlotValue::to_napi_value(env, value) },
             #[cfg(feature = "arena")]
-            Self::Record(RecordEntry { record: RecordRef { kind, at }, as_source: Some(source), .. }) => {
-                use crate::boundary::{object_with_present, present};
-                // SAFETY: napi calls `to_napi_value` with a live `env`, and every value encoded here is created in it.
-                unsafe { object_with_present(env, &[present(env, c"$node", Some(at.0))?, present(env, c"$span", source.span)?, present(env, c"$type", Some(u32::from(kind.0)))?]) }
-            }
-            #[cfg(feature = "arena")]
-            Self::Record(RecordEntry { record: RecordRef { kind, at }, .. }) => {
+            Self::Record(RecordRef { kind, at }) => {
                 use crate::boundary::{object_with_present, present};
                 // SAFETY: napi calls `to_napi_value` with a live `env`, and every value encoded here is created in it.
                 unsafe { object_with_present(env, &[present(env, c"$type", Some(kind.0))?, present(env, c"$record", Some(at.0))?]) }

@@ -1106,6 +1106,26 @@ function tupleMember(member: Parameter): TypeExpression {
 	return tupleParameter(member.label, signatureParameter(withoutInitializer(member)).type, member);
 }
 
+function placesOf(params: readonly Parameter[]): number | undefined {
+	let places = 0;
+	for (const parameter of params) {
+		const held = parameter.rest !== true ? 1 : isParameterTuple(parameter.type) ? placesOf(parameter.type) : undefined;
+		if (held === undefined) return undefined;
+		places += held;
+	}
+	return places;
+}
+
+export function arityOf(signatures: readonly { readonly params: readonly Parameter[] }[]): number | undefined {
+	const places = signatures.map(({ params }) => placesOf(params));
+	return places.every((held) => held !== undefined) ? Math.max(...places) : undefined;
+}
+
+export interface BuilderStamp {
+	readonly builds: string;
+	readonly takes: number;
+}
+
 export function parameterListText(parameters: readonly Parameter[]): string {
 	return parameters
 		.map((parameter) => `${printParameter(signatureParameter(parameter))}${parameter.initializer === undefined ? '' : ` = ${parameter.initializer}`}`)
@@ -1191,9 +1211,9 @@ function seatOverloads(seat: ParamSeat, returnType: TypeText): Signature[] {
 	const taking = (typeParams: readonly TypeParameter[], parameter: Parameter): Signature => ({ typeParams, params: [parameter], returnType });
 	const bound = (name: string, constraint: TypeText): TypeParameter[] => [{ name, const: true, constraint: typeExpressionOf(constraint) }];
 	if (seat.generic === 'Seat') return [taking(bound('A', seat.declared), { label: 'args', rest: true, type: input('A') })];
-	if (seat.generic === 'ConfigSeat') return [taking(bound('I', seat.declared), { label: 'input', type: input('I') })];
-	const omittable = unionType([declared, predefinedType('undefined')]);
-	return [taking(bound('I', omittable), { label: 'input', type: input('I') }), taking([], { label: 'input', optional: true, type: predefinedType('undefined') })];
+	const argument = genericType('RefusingArgument', typeIdentifier('A'), admitted, ...seatRefusalArgs(seat, false));
+	const only: Parameter = seat.generic === 'ConfigSeat' ? { label: 'input', type: declared } : { label: 'input', optional: true, type: unionType([declared, predefinedType('undefined')]) };
+	return [taking(bound('A', tupleType([tupleMember(only)])), { label: 'input', rest: true, type: intersectionType(typeIdentifier('A'), argument) })];
 }
 
 export function declaredOverload(refusing: RefusingParams, returnType: TypeText): Signature[] {

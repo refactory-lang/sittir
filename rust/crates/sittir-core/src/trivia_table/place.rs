@@ -405,10 +405,12 @@ pub struct Placement {
 /// The tree a placement reads: its nodes, through the navigation
 /// interface, and its grammar's routes of a node's children
 /// (`EngineGrammar::slot_routes`), which name the children a holder keeps
-/// as fixed tokens or presence slots' keywords.
+/// as fixed tokens or presence slots' keywords, and which of its children a
+/// list reads as separators.
 pub struct Source<'t, 'n> {
     pub nodes: &'n mut dyn Nodes<'t>,
     pub routes: &'n dyn Fn(&mut dyn Nodes<'t>, &Kid) -> Option<Routed>,
+    pub separates: super::Separates<'n>,
 }
 
 /// The sides placing one layout owner wrote, by node and side, each side's
@@ -423,7 +425,7 @@ impl Placement {
     }
 
     fn with<'t, R>(&self, source: Source<'t, '_>, f: impl FnOnce(&mut Placer<'t, '_, '_>) -> R) -> R {
-        let Source { nodes, routes } = source;
+        let Source { nodes, routes, separates } = source;
         let mut state = self.state.lock().unwrap_or_else(PoisonError::into_inner);
         self.grown.store(true, Ordering::Relaxed);
         let published = self.published.get_or_init(|| {
@@ -432,7 +434,7 @@ impl Placement {
             published
         });
         let counted = nodes.bound().is_some();
-        let mut placer = Placer { nodes, routes, kinds: self.kinds, state: &mut state, published, kids: HashMap::default(), plans: HashMap::default(), placed: PlacedSides::new(), ranks: HashMap::default(), counted };
+        let mut placer = Placer { nodes, routes, separates, kinds: self.kinds, state: &mut state, published, kids: HashMap::default(), plans: HashMap::default(), placed: PlacedSides::new(), ranks: HashMap::default(), counted };
         f(&mut placer)
     }
 
@@ -510,6 +512,7 @@ impl Placement {
 struct Placer<'t, 's, 'n> {
     nodes: &'n mut dyn Nodes<'t>,
     routes: &'n dyn Fn(&mut dyn Nodes<'t>, &Kid) -> Option<Routed>,
+    separates: super::Separates<'n>,
     kinds: SurfaceKinds,
     state: &'s mut State,
     published: &'s Published,
@@ -1171,7 +1174,7 @@ impl<'t> Placer<'t, '_, '_> {
     /// The item a list node passes the extras and `ERROR`s of its `side`
     /// to (`trivia_table::edge_item`).
     fn edge_item(&mut self, list: &Kid, side: TriviaSide) -> Option<Kid> {
-        super::edge_item_of(&self.kids(list.index), list, self.kinds, side)
+        super::edge_item_of(&self.kids(list.index), list, self.kinds, side, self.separates)
     }
 
     /// `kid`, or, while it is a list or wrapper node, the item it passes the

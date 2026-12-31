@@ -1494,7 +1494,10 @@ const tree = (path: any, namespace: any) => ({
 		})
 	}),
 	file: path('file', (kind: number) => kind === 134),
-	identifier: path('identifier', kinds5, { qualified: path('identifier.qualified', kinds13) }),
+	identifier: path('identifier', kinds5, {
+		qualified: path('identifier.qualified', kinds13),
+		simple: path('identifier.simple', (kind: number) => kind === 1)
+	}),
 	literal: path('literal', kinds12, {
 		boolean: path('literal.boolean', (kind: number) => kind === 69 || kind === 70, {
 			false: path('literal.boolean.false', (kind: number) => kind === 70),

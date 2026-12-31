@@ -4468,10 +4468,12 @@ export const portableStructures = (is: any, kinds: any) =>
 			),
 			file: structureGuard(is.file, pathsUnder('file')),
 			identifier: structureGuard(is.identifier, pathsUnder('identifier'), {
+				computed: structureGuard(is.identifier.computed, pathsUnder('identifier.computed')),
 				qualified: structureGuard(is.identifier.qualified, pathsUnder('identifier.qualified'), {
 					alias: unreadGuard(pathsUnder('identifier.qualified.alias'))
 				}),
 				receiver: structureGuard(is.identifier.receiver, pathsUnder('identifier.receiver')),
+				simple: structureGuard(is.identifier.simple, pathsUnder('identifier.simple')),
 				super: structureGuard(is.identifier.super, pathsUnder('identifier.super')),
 				instantiation: unreadGuard(pathsUnder('identifier.instantiation')),
 				label: unreadGuard(pathsUnder('identifier.label')),

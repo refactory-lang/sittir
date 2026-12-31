@@ -18,7 +18,15 @@ import type { TypeScriptMap } from './portable/map.js';
 import type { TSKindId } from './kinds.js';
 import type { FixedTextKindId, TypeKeyOf, NamespaceMap, TypescriptNode, TypescriptTypeMap } from './types.js';
 import type { IndentChar, Options } from './options.js';
-import { querySlots, querySlotPaths, querySlotKinds, structure, triviaFacts } from './utils.js';
+import {
+	querySlots,
+	querySlotPaths,
+	querySlotKinds,
+	visitStored,
+	visitPlaces,
+	structure,
+	triviaFacts
+} from './utils.js';
 import { buildCommentBlock, buildCommentLine } from './factories/raw.js';
 import { coerceToCommentLine } from './factories/coerce.js';
 import { viewNode } from './factories/objects.js';
@@ -60,6 +68,10 @@ export interface TypescriptAPI extends LanguageAPI {
 	};
 }
 
+/**
+ * The hooks `createEngine` loads this language by. A builder taken from `namespaces` directly runs outside an engine,
+ * so nothing it is given is checked at run time.
+ */
 export const hooks: LanguageHooks<TypescriptAPI> = Object.freeze<LanguageHooks<TypescriptAPI>>({
 	name: 'typescript',
 	renderModuleHash: RENDER_MODULE_HASH,
@@ -70,6 +82,7 @@ export const hooks: LanguageHooks<TypescriptAPI> = Object.freeze<LanguageHooks<T
 	records: () => import('./factories/records.js'),
 	draftBuilders: () => import('./factories/draft.js'),
 	setters: () => import('./factories/setters.js'),
+	counts: () => import('./factories/counts.js'),
 	resolveSlot: () => import('./factories/coerce.js').then((m) => m.resolveSlot),
 	trivia: Object.freeze({
 		...triviaFacts,
@@ -83,6 +96,8 @@ export const hooks: LanguageHooks<TypescriptAPI> = Object.freeze<LanguageHooks<T
 	querySlots,
 	querySlotPaths,
 	querySlotKinds,
+	visitStored,
+	visitPlaces,
 	nativeSlots,
 	structure,
 	membership: Object.freeze({ isMember, membersOf }),

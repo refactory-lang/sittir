@@ -152,7 +152,7 @@ describe.each(['object', 'arena'] as const)('text a caller supplies, in %s stora
 	type Sides = { readonly leading?: readonly string[]; readonly trailing?: readonly string[] };
 	interface Built {
 		readonly $trivia: { with(sides: Sides): Built };
-		$update(callback: (draft: { readonly $trivia: { with(sides: Sides): unknown } }) => void): void;
+		$update(callback: (draft: { readonly $trivia: { -readonly [Side in keyof Sides]: Sides[Side] } }) => void): void;
 	}
 	interface CallerEngine {
 		parse(source: string): { statements(): readonly Built[] };
@@ -178,10 +178,10 @@ describe.each(['object', 'arena'] as const)('text a caller supplies, in %s stora
 			const statement = (): Built => ts.build.expressionStatement(ts.build.identifier('x'));
 			const parsed = ts.parse('x;\ny;\n');
 			parsed.statements()[0]!.$update((draft) => {
-				draft.$trivia.with({ trailing: [comment] });
+				draft.$trivia.trailing = [comment];
 			});
 			parsed.statements()[1]!.$update((draft) => {
-				draft.$trivia.with({ leading: [comment] });
+				draft.$trivia.leading = [comment];
 			});
 			expect(ts.render(ts.build.comment.block(` a${br}b `)).toString()).toBe(comment);
 			expect(ts.render(statement().$trivia.with({ leading: [comment] })).toString()).toBe(`${comment} x;`);
@@ -201,7 +201,7 @@ describe.each(['object', 'arena'] as const)("a query's test of the text of a tok
 			return texts.map((text) => [...statements.where((c: any) => c.terminator.eq(text))].map(String));
 		};
 		const [lf, crlf] = [await found('\n'), await found('\r\n')];
-		expect(lf.flat().toSorted()).toEqual(['a()', 'b();']);
+		expect(lf).toEqual([[], ['a()'], [], ['b();']]);
 		expect(crlf).toEqual(lf);
 	});
 });
@@ -248,7 +248,7 @@ describe('a comment that swallows the carriage return of its CRLF break', () => 
 
 describe.each(['object', 'arena'] as const)('a comment written where one that swallowed its carriage return stands, or after it, in %s storage', (nodeStorage) => {
 	interface CommentedDraft {
-		readonly $trivia: { trailing(): readonly unknown[]; with(sides: { readonly trailing: readonly unknown[] }): unknown };
+		readonly $trivia: { trailing: readonly unknown[] };
 	}
 	interface Commented {
 		$update(callback: (draft: CommentedDraft) => void): void;
@@ -264,7 +264,7 @@ describe.each(['object', 'arena'] as const)('a comment written where one that sw
 		['python', 'a = 1  # one\nb = 2  # two\nc = 3\n', '# other']
 	] as const)("ends %s's line with the whole break, whichever ending the file has and the render writes", async (name, source, comment) => {
 		const language = await languageByName(name);
-		const edits: readonly ((draft: CommentedDraft) => unknown)[] = [(draft) => draft.$trivia.with({ trailing: [comment] }), (draft) => draft.$trivia.with({ trailing: [...draft.$trivia.trailing(), comment] })];
+		const edits: readonly ((draft: CommentedDraft) => unknown)[] = [(draft) => void (draft.$trivia.trailing = [comment]), (draft) => void (draft.$trivia.trailing = [...draft.$trivia.trailing, comment])];
 		const written = async (own: string, newline: '\n' | '\r\n'): Promise<string[]> => {
 			const engine = (await createEngine(language, { nodeStorage, render: { layout: { newline } } })) as never as EditEngine;
 			return edits.map((edit) => {

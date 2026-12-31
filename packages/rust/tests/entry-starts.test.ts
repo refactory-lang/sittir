@@ -35,7 +35,7 @@ describe.each(['arena', 'object'] as const)('a render reads the sides its tree h
 		using rs: any = await createEngine(rust, { nodeStorage });
 		const root: any = rs.parse('fn a() {}\n\nfn b() {}\n');
 		items(root)[1].$update((draft: any) => {
-			draft.$trivia.with({ leading: ['// w'] });
+			draft.$trivia.leading = ['// w'];
 		});
 		expect(String(rs.render(root))).toBe('fn a() {}\n\n// w\nfn b() {}\n');
 	});

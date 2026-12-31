@@ -220,7 +220,7 @@ describe.each(['object', 'arena'] as const)('parameter list edits in %s storage'
 		};
 		const comment = build.blockComment(' note ');
 		parameters(root).$update((draft) => {
-			draft[0]!.$trivia.with({ leading: [comment] });
+			draft[0]!.$trivia.leading = [comment];
 		});
 		expect(leading(root)).toMatchObject([{ $type: comment.$type }]);
 		const text = root.$render();

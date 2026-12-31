@@ -92,7 +92,9 @@ export class GrammarView {
 	readonly conflicted: ReadonlySet<string>;
 	readonly externals: ReadonlySet<string>;
 	readonly extrasOnly: ReadonlySet<string>;
+	readonly namedExtras: ReadonlySet<string>;
 	readonly sentinels: ReadonlySet<string>;
+	readonly lookaheads: ReadonlySet<string>;
 	readonly keyOf = new Map<GrammarRule, string>();
 	readonly ownerOf = new Map<GrammarRule, string>();
 	readonly isWordChar: (char: string) => boolean;
@@ -133,7 +135,9 @@ export class GrammarView {
 		this.inline = new Set(grammar.inline ?? []);
 		this.conflicted = new Set((grammar.conflicts ?? []).flat());
 		this.externals = new Set((grammar.externals ?? []).flatMap((rule) => (rule.type === 'SYMBOL' ? [rule.name] : [])));
-		this.sentinels = new Set([...externalTokens.roles].flatMap(([name, role]) => (role === 'sentinel' ? [name] : [])));
+		const withRole = (wanted: ExternalRole['role']): ReadonlySet<string> => new Set([...externalTokens.roles].flatMap(([name, role]) => (role === wanted ? [name] : [])));
+		this.sentinels = withRole('sentinel');
+		this.lookaheads = withRole('lookahead');
 		this.isWordChar = wordCharClass(wordMatcher);
 		this.punctChars = Array.from({ length: PRINTABLE_LAST - PRINTABLE_FIRST + 1 }, (_, k) => String.fromCharCode(PRINTABLE_FIRST + k)).filter((char) => this.isPunct(char));
 		const tokens: [string, GrammarRule][] = [];
@@ -146,6 +150,7 @@ export class GrammarView {
 		for (const [id, rule] of tokenRules) if (rule.type === 'SYMBOL') this.push(this.tokenIdsByRule, rule.name, id);
 		const fromStart = this.reachable([this.startRule]);
 		const extraRoots = (grammar.extras ?? []).flatMap((rule) => (rule.type === 'SYMBOL' ? [rule.name] : []));
+		this.namedExtras = new Set(extraRoots);
 		this.extrasOnly = new Set([...this.reachable(extraRoots)].filter((name) => !fromStart.has(name)));
 		for (let id = 0; id < tables.symbolCount; id++) {
 			const name = tables.names[id]!;
@@ -225,6 +230,7 @@ export class GrammarView {
 			ids = (tables.idsByName.get(name) ?? []).filter(
 				(id) => (tables.named[id] === 1 || tables.visible[id] === 0) && tables.moves[id] === 1
 			);
+			if (ids.length === 0) ids = (this.tokenIdsByRule.get(name) ?? []).filter((id) => tables.moves[id] === 1);
 			this.namedIdsCache.set(name, ids);
 		}
 		return ids;

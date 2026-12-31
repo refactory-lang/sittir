@@ -18,7 +18,15 @@ import type { RustMap } from './portable/map.js';
 import type { TSKindId } from './kinds.js';
 import type { FixedTextKindId, TypeKeyOf, NamespaceMap, RustNode, RustTypeMap } from './types.js';
 import type { IndentChar, Options } from './options.js';
-import { querySlots, querySlotPaths, querySlotKinds, structure, triviaFacts } from './utils.js';
+import {
+	querySlots,
+	querySlotPaths,
+	querySlotKinds,
+	visitStored,
+	visitPlaces,
+	structure,
+	triviaFacts
+} from './utils.js';
 import { coerceToLineComment, coerceToBlockComment } from './factories/coerce.js';
 import { viewNode } from './factories/objects.js';
 import { RENDER_MODULE_HASH } from './hash.js';
@@ -59,6 +67,10 @@ export interface RustAPI extends LanguageAPI {
 	};
 }
 
+/**
+ * The hooks `createEngine` loads this language by. A builder taken from `namespaces` directly runs outside an engine,
+ * so nothing it is given is checked at run time.
+ */
 export const hooks: LanguageHooks<RustAPI> = Object.freeze<LanguageHooks<RustAPI>>({
 	name: 'rust',
 	renderModuleHash: RENDER_MODULE_HASH,
@@ -69,6 +81,7 @@ export const hooks: LanguageHooks<RustAPI> = Object.freeze<LanguageHooks<RustAPI
 	records: () => import('./factories/records.js'),
 	draftBuilders: () => import('./factories/draft.js'),
 	setters: () => import('./factories/setters.js'),
+	counts: () => import('./factories/counts.js'),
 	resolveSlot: () => import('./factories/coerce.js').then((m) => m.resolveSlot),
 	trivia: Object.freeze({
 		...triviaFacts,
@@ -82,6 +95,8 @@ export const hooks: LanguageHooks<RustAPI> = Object.freeze<LanguageHooks<RustAPI
 	querySlots,
 	querySlotPaths,
 	querySlotKinds,
+	visitStored,
+	visitPlaces,
 	nativeSlots,
 	structure,
 	membership: Object.freeze({ isMember, membersOf }),

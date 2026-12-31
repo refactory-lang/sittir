@@ -35,7 +35,7 @@ export function unitKindIds(nodeMap: NodeMap): number[] {
 	return unitKindIdsWhere(nodeMap, () => true);
 }
 
-const isNamedByParser = (node: AssembledNode): boolean => node.kindEntry?.anon !== true && node.kindEntry?.hidden !== true;
+export const isNamedByParser = (node: AssembledNode): boolean => node.kindEntry?.anon !== true && node.kindEntry?.hidden !== true;
 
 export function namedUnitKindIds(nodeMap: NodeMap): number[] {
 	const members = [...nodeMap.nodes.values()].flatMap((node) => {
@@ -404,7 +404,7 @@ function emitRecordHandle(node: AuthoredCompound | AssembledList | AssembledAlia
 		'    $link: data.$link,',
 		'    $cellWord: data.$cellWord,',
 		'    $item: data.$item,',
-		'    $words: positionWords(data),',
+		'    $allocation: positionAllocation(data),',
 		`    $cache: ${list.cache},`,
 		'    $_layout: data.$_layout,',
 		...(isInterior ? ['    $verbatim: undefined as string | undefined,'] : []),
@@ -418,7 +418,7 @@ function emitRecordHandle(node: AuthoredCompound | AssembledList | AssembledAlia
 		'    toJSON: refuseJSON,',
 		'    $equals: nodeEquals,',
 		...(trivia === undefined ? [] : ['    $trivia: undefined as unknown as object,']),
-		'    $query: data.$_layout === undefined ? undefined : handleQuery,',
+		'    $query: handleQuery,',
 		'    $snapshot: data.$_layout === undefined ? undefined : handleSnapshot,',
 		'    $engine: handleEngine,',
 		UPDATE_MEMBER_LINE,
@@ -655,7 +655,7 @@ const WRAP_UTILS = [
 	'opaqueTextOf',
 	'ownerElements',
 	'ownerView',
-	'positionWords',
+	'positionAllocation',
 	'readInterior',
 	'receiverOf',
 	'recordCount',

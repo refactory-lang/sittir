@@ -23,7 +23,7 @@ function noted(engine: Engine, name: string, note: string) {
 	const b = engine.build;
 	const statement = b.expressionStatement(b.identifier(name));
 	statement.$update((draft) => {
-		draft.$trivia.with({ leading: [b.blockComment(b.blockCommentRegular(note))] });
+		draft.$trivia.leading = [b.blockComment(b.blockCommentRegular(note))];
 	});
 	return statement;
 }

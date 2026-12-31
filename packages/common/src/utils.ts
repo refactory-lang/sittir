@@ -3,7 +3,7 @@ import type { AnyUntypedNode, ErrorNode, NodeMarker, NodeCoordinate, Pending, Tr
 import { mapTriviaEntries } from './trivia.ts';
 import { arenaOf, coordinateOf, couldHold, inOwnWrappers, isSameItem, nameEdit, nodeText, PLAIN_KINDS, refuseReleasedCoordinate, sideOf, slotOf, slotSeparatorOf, textOf, toDetachedNodeData, toNodeData, treeHandleOf, writtenSides } from './node-data.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
-import { engineArenaOf as handleArena, currentHandle, editorOf, engineOf, handleOf, hydrateStored, inEngine, isLive, NO_ENGINE, renderText, type EngineHandle, type ViewNode, admitEngines } from './engine-scope.ts';
+import { engineArenaOf as handleArena, currentHandle, editorOf, engineOf, handleOf, hydrateStored, inEngine, isLive, NO_ENGINE, renderText, type EngineHandle, type Part, type ViewNode, admitEngines } from './engine-scope.ts';
 import { Delimiter } from './delimiter.ts';
 import { isCoordinate, readNode, type TreeHandle, type TriviaSideName } from './read.ts';
 import { undoIfFillFails } from './list-fills.ts';
@@ -103,7 +103,7 @@ export function handleWithEdits(this: object | undefined, callback: unknown): ob
 
 export function triviaWith(this: Received<object> | undefined, sides: unknown): object {
 	const node = receiverOf(this, '$trivia.with');
-	return editorOf(node).withDraft(node, (draft: { readonly $trivia: { with(sides: unknown): void } }) => draft.$trivia.with(sides));
+	return editorOf(node).withDraft(node, (draft: Part) => draft.$engine().setSides(draft, sides));
 }
 
 function readerOf(side: TriviaSideName): (this: Received<object> | undefined, ...given: unknown[]) => readonly TriviaEntry[] {
@@ -111,7 +111,7 @@ function readerOf(side: TriviaSideName): (this: Received<object> | undefined, ..
 		const node = receiverOf(this, `$trivia.${side}`);
 		if (given.length > 0) {
 			const copy = 'with' in this! ? `node.$trivia.with({ ${side}: […] }) returns a changed copy, and ` : '';
-			throw new TypeError(`$trivia.${side}() reads the comments of a node and takes none: ${copy}node.$update((draft) => draft.$trivia.with({ ${side}: […] })) changes the node`);
+			throw new TypeError(`$trivia.${side}() reads the comments of a node and takes none: ${copy}node.$update((draft) => { draft.$trivia.${side} = […]; }) changes the node`);
 		}
 		return sideRead(node, handleOf(node), side);
 	};
@@ -129,7 +129,7 @@ export function objectEngine(this: Held): EngineHandle['current'] | undefined {
 	return this[HANDLE]?.current;
 }
 
-function objectQuery(this: Held): object {
+export function objectQuery(this: Held): object {
 	const handle = this[HANDLE];
 	if (handle === undefined) throw new Error(NO_ENGINE);
 	return queryOf(handle, this);
@@ -145,10 +145,9 @@ function positionIn(data: NodeData, route: ObjectLink | null | undefined): { rea
 }
 
 export function showPosition(node: object): void {
-	const read = node as { -readonly [K in keyof Held]: Held[K] } & { $_layout?: unknown; $query?: unknown; $snapshot?: unknown };
+	const read = node as { -readonly [K in keyof Held]: Held[K] } & { $_layout?: unknown; $snapshot?: unknown };
 	read.$_layout = positionIn(read[INPUT], read.$link);
 	if (read.$_layout === undefined || read[HANDLE] === undefined) return;
-	read.$query = objectQuery;
 	read.$snapshot = handleSnapshot;
 }
 
@@ -180,7 +179,10 @@ export function interiorLeafView(data: NodeData, handle: EngineHandle | undefine
 
 export function errorView(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = leafView(data, handle, route);
-	if (coordinateOf(data) !== undefined) showPosition(node);
+	if (coordinateOf(data) !== undefined) {
+		showPosition(node);
+		if (handle !== undefined) Object.assign(node, { $query: objectQuery });
+	}
 	if (data.$errors !== undefined) Object.assign(node, { $errors: data.$errors });
 	return node;
 }
@@ -694,6 +696,15 @@ export function withOptions<N>(node: N, options: object): N {
 	return out as N;
 }
 
+export function refuseSeparator(where: string, takes: string, value: unknown): never {
+	const name = typeof value === 'number' ? currentHandle()?.current.trivia.kindName(value) : undefined;
+	refuseSetting(where, takes, name === undefined ? value : `${value} (${name})`);
+}
+
+export function refuseSetting(where: string, takes: string, value: unknown): never {
+	throw new Error(`${where}: takes one of ${takes}, not ${describeValue(value)}`);
+}
+
 /** Refuses a list delimiter of `None` on one item, which always spells its separator. */
 export function refuseLoneDelimiter(kind: string, side: 'leading' | 'trailing'): never {
 	throw new Error(`${kind}: one element always spells its ${side} separator, so its delimiter is never None`);
@@ -905,7 +916,7 @@ export {
 	type TreeHandle,
 	type TriviaSideName
 } from './read.ts';
-export { admitChildren, engineArenaOf, currentHandle, dispatched, inEngine, hydrateStored, recordBuilders, renderText, type EngineHandle, type ViewNode } from './engine-scope.ts';
+export { admitChildren, counted, countedLike, namedRoot, engineArenaOf, currentHandle, dispatched, inEngine, hydrateStored, recordBuilders, renderText, type EngineHandle, type ViewNode } from './engine-scope.ts';
 export { checkDelimited, type DelimitedSpec } from './delimited-check.ts';
 export { inTreeEngine } from './engine-scope.ts';
 export { metricsEnabled, recordFfi } from './metrics.ts';
@@ -932,7 +943,7 @@ export { nodeEquals };
 export * from './runtime.ts';
 export {
 	opaqueTextOf,
-	positionWords,
+	positionAllocation,
 	recordDelimiter,
 	recordSeparator,
 	recordCount,

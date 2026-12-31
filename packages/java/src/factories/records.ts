@@ -44,7 +44,7 @@ import {
 	handleEngine,
 	handleDispose
 } from '@sittir/common/utils';
-import type { BuiltText, BuiltViews, ChunkWords, LeafSite, Link, TreeHandle } from '@sittir/common/utils';
+import type { BuiltText, BuiltViews, LeafSite, Link, TreeHandle } from '@sittir/common/utils';
 import * as D from './data.js';
 
 import {
@@ -254,7 +254,7 @@ function leafStringFragment(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -263,7 +263,7 @@ function leafStringFragment(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -292,7 +292,7 @@ function leafMultilineStringFragment(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -301,7 +301,7 @@ function leafMultilineStringFragment(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -3736,7 +3736,7 @@ function leafIdentifier(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -3745,7 +3745,7 @@ function leafIdentifier(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -3786,7 +3786,7 @@ export function buildLineComment(input: string, affix: boolean = true): T.LineCo
 }
 
 export function buildBlockComment(content: string, affix?: true): T.BlockComment.Bound;
-export function buildBlockComment(text: `/*${string}/`, affix: false): T.BlockComment.Bound;
+export function buildBlockComment(text: `/*${string}*/`, affix: false): T.BlockComment.Bound;
 export function buildBlockComment(input: string, affix: boolean = true): T.BlockComment.Bound {
 	const { _content } = D.buildBlockComment$data(input, affix);
 	const handle = currentHandle();
@@ -4299,7 +4299,7 @@ function leafTextBlockWhiteSpace(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -4308,7 +4308,7 @@ function leafTextBlockWhiteSpace(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,

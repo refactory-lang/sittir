@@ -68,7 +68,7 @@ function readHeld(root: any): () => boolean {
 	const at = recordOf(root);
 	return () => {
 		try {
-			arena.refuseReleasedRead(at, arena.words(at, 1));
+			arena.refuseReleasedRead(at, arena.allocationOf(at));
 			return true;
 		} catch {
 			return false;
@@ -100,7 +100,7 @@ const UNPARSED = 'impl A {\n  const default fn b() {\n    // c';
 
 function changedError(root: any): { readonly kept: unknown; readonly alive: () => boolean } {
 	const alive = readHeld(root);
-	root.$update((draft: any) => draft.$trivia.with({ trailing: ['// d'] }));
+	root.$update((draft: any) => void (draft.$trivia.trailing = ['// d']));
 	if (String(root) !== `${UNPARSED}\n// d\n`) throw new Error(`the changed ERROR rendered ${String(root)}`);
 	return { kept: root, alive };
 }

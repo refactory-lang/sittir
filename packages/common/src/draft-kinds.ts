@@ -19,6 +19,7 @@ export interface DraftFunctions {
 	clearBranch(kind: number, slot: string, clear: (slot: string) => void): void;
 	branchSlots(kind: number): readonly string[];
 	settingKey(kind: number, option: string): string | undefined;
+	checkSetting(kind: number, option: string, value: unknown): void;
 	itemsSlot(kind: number): string | undefined;
 	itemWrapper(kind: number): ListViewWrapper | undefined;
 	loneDelimiter(kind: number): readonly [itemsSlot: string, side: 'leading' | 'trailing'] | undefined;
@@ -26,4 +27,5 @@ export interface DraftFunctions {
 	checkDraft(kind: number, node: Readonly<Record<string, () => unknown>>, handle: EngineHandle): void;
 	leafText(kind: number, text: string): string | undefined;
 	triviaInterior(kind: number): boolean;
+	refusedComments(kind: number, side: 'leading' | 'trailing'): readonly number[];
 }

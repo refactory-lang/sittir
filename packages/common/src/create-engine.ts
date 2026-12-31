@@ -30,7 +30,7 @@ import type {
 } from '@sittir/types';
 import { engineClosed, engineOpened } from './engine-census.ts';
 import { ParseErrors } from './parse-errors.ts';
-import { bindTree, engineOf, foreignEngine, hydrateStored, inEngine, nodeStorageOf, stampEngineStorage, type EngineHandle, type OpenDraft, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';
+import { bindTree, builderCountOf, rootKindOf, engineOf, foreignEngine, hydrateStored, inEngine, nodeStorageOf, stampEngineStorage, type EngineHandle, type OpenDraft, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';
 import { DraftSession, type TextCheck } from './draft.ts';
 import { draftCopy, draftUpdate } from './with-draft.ts';
 import { keepLayout, layoutShell } from './exemplars.ts';
@@ -101,7 +101,7 @@ async function loadBuilders<API extends LanguageAPI, K extends keyof typeof BUIL
 	}
 }
 
-const BUILDER_MODULES = { records: 'record builders', draftBuilders: 'draft builders', setters: 'setters', resolveSlot: 'slot resolver' } as const;
+const BUILDER_MODULES = { records: 'record builders', draftBuilders: 'draft builders', setters: 'setters', resolveSlot: 'slot resolver', counts: 'argument counts' } as const;
 
 function nativeEngineOptions<API extends LanguageAPI>(
 	options: EngineSettings<API> | undefined,
@@ -122,6 +122,11 @@ function attempting<T>(handle: EngineHandle, run: () => T): T {
 
 type Builder = (...args: never[]) => unknown;
 
+interface NameRoot {
+	readonly from: object;
+	readonly at: number;
+}
+
 type BuilderCall = (builder: Builder, self: unknown, args: readonly unknown[], path: string) => unknown;
 
 function engineCall(handle: EngineHandle): BuilderCall {
@@ -132,30 +137,95 @@ function draftCall(session: DraftSession): BuilderCall {
 	return (builder, self, args, path) => session.build(builder, self, args, path);
 }
 
-function scopedBuild<B>(build: B, call: BuilderCall): B {
+type KindNamer = (kind: number | string) => string;
+
+type SetterCounts = (kind: number, setter: string) => number | undefined;
+
+function excessOf(args: ArrayLike<unknown>, takes: number): number | undefined {
+	let given = args.length;
+	while (given > takes && args[given - 1] === undefined) given--;
+	return given > takes ? given : undefined;
+}
+
+function extraArguments(name: string, takes: number, given: number): TypeError {
+	return new TypeError(`${name}: takes ${takes} argument${takes === 1 ? '' : 's'}, not ${given}`);
+}
+
+function builderName({ from, at }: NameRoot, path: string, kindName: KindNamer): string {
+	const segments = path.split('.');
+	const kind = rootKindOf(from) ?? (typeof from === 'function' ? builderCountOf(from as Builder)?.kind : undefined);
+	return [kind === undefined ? segments[at]! : kindName(kind), ...segments.slice(at + 1)].join('.');
+}
+
+function countingSetters(withNode: EngineHandle['withNode'], takesOf: SetterCounts | undefined, kindName: KindNamer | undefined): EngineHandle['withNode'] {
+	if (kindName === undefined || withNode === undefined || takesOf === undefined) return withNode;
+	return (node, setter, args) => {
+		const kind = (node as { readonly $type: number }).$type;
+		const takes = takesOf(kind, setter);
+		const given = takes === undefined ? undefined : excessOf(args, takes);
+		if (given !== undefined) throw extraArguments(`${kindName(kind)}.$with.${setter}`, takes!, given);
+		return withNode(node, setter, args);
+	};
+}
+
+function countingCall(call: BuilderCall, named: NameRoot, kindName: KindNamer): BuilderCall {
+	return (builder, self, args, path) => {
+		const count = builderCountOf(builder);
+		const given = count === undefined ? undefined : excessOf(args, count.takes);
+		if (given !== undefined) throw extraArguments(builderName(named, path, kindName), count!.takes, given);
+		return call(builder, self, args, path);
+	};
+}
+
+function countingTrivia<T extends LanguageHooks<LanguageAPI>['trivia']>(trivia: T, kindName: KindNamer | undefined): T {
+	if (kindName === undefined) return trivia;
+	const oneText =
+		<N>(name: string, build: (text: string) => N) =>
+		(...args: [string]): N => {
+			const given = excessOf(args, 1);
+			if (given !== undefined) throw extraArguments(name, 1, given);
+			return build(...args);
+		};
+	const { comment, spelled } = trivia;
+	return Object.freeze({
+		...trivia,
+		...(comment === undefined ? {} : { comment: oneText('trivia.comment', comment) }),
+		...(spelled === undefined ? {} : { spelled: Object.freeze(spelled.map((form) => Object.freeze({ ...form, build: oneText('trivia.spelled', form.build) }))) })
+	});
+}
+
+type HeldMembers = Map<string | symbol, { readonly member: unknown; readonly wrapper: unknown }>;
+
+function scopedBuild<B>(build: B, call: BuilderCall, checking?: (named: NameRoot) => BuilderCall): B {
+	const perPath = checking !== undefined;
 	const proxies = new WeakMap<object, unknown>();
-	const scope = (value: unknown, key: string | symbol, holder?: string): unknown => {
+	const scope = (value: unknown, key: string | symbol, holder?: string, from?: NameRoot): unknown => {
 		if (value === null || (typeof value !== 'function' && typeof value !== 'object')) return value;
-		const known = proxies.get(value);
+		const known = perPath ? undefined : proxies.get(value);
 		if (known !== undefined) return known;
 		const path = holder === undefined ? String(key) : `${holder}.${String(key)}`;
+		const held: HeldMembers | undefined = perPath ? new Map() : undefined;
+		const named: NameRoot | undefined = perPath ? (from ?? { from: value, at: 0 }) : undefined;
+		const made = checking === undefined || named === undefined ? call : checking(named);
+		const under = perPath && holder === undefined && rootKindOf(value) === undefined ? undefined : named;
 		const shell = typeof value === 'function' ? () => undefined : {};
 		const proxy = new Proxy(shell, {
 			get: (_, key, receiver) => {
 				const member: unknown = Reflect.get(value, key, receiver);
-				return Object.hasOwn(value, key) ? scope(member, key, path) : member;
+				if (!Object.hasOwn(value, key)) return member;
+				return held === undefined ? scope(member, key, path) : heldIn(held, member, key, path, under);
 			},
 			has: (_, key) => Reflect.has(value, key),
 			ownKeys: () => Reflect.ownKeys(value),
 			getOwnPropertyDescriptor: (_, key) => {
 				const descriptor = Reflect.getOwnPropertyDescriptor(value, key);
 				if (descriptor === undefined) return undefined;
-				return 'value' in descriptor ? { ...descriptor, value: scope(descriptor.value, key, path), configurable: true } : { ...descriptor, configurable: true };
+				return 'value' in descriptor ? { ...descriptor, value: held === undefined ? scope(descriptor.value, key, path) : heldIn(held, descriptor.value, key, path, under), configurable: true } : { ...descriptor, configurable: true };
 			},
 			getPrototypeOf: () => Reflect.getPrototypeOf(value),
 			apply: (_, self, args: unknown[]) => {
 				if (typeof value !== 'function') throw new TypeError('builder is not callable');
-				return call(value as Builder, self, args, path);
+				return made(value as Builder, self, args, path);
 			},
 			set: refuseWrite,
 			defineProperty: refuseWrite,
@@ -163,8 +233,15 @@ function scopedBuild<B>(build: B, call: BuilderCall): B {
 			setPrototypeOf: refuseWrite,
 			preventExtensions: refuseWrite
 		});
-		proxies.set(value, proxy);
+		if (!perPath) proxies.set(value, proxy);
 		return proxy;
+	};
+	const heldIn = (held: HeldMembers, member: unknown, key: string | symbol, path: string, named: NameRoot | undefined): unknown => {
+		const known = held.get(key);
+		if (known !== undefined && known.member === member) return known.wrapper;
+		const wrapper = scope(member, key, path, named ?? { from: member as object, at: path.split('.').length });
+		held.set(key, { member, wrapper });
+		return wrapper;
 	};
 	return scope(build, 'build') as B;
 }
@@ -255,6 +332,11 @@ function admitterOf(mode: EngineOptions<LanguageAPI>['verifyStructure'], table: 
 	};
 }
 
+function kindNamerOf(mode: EngineOptions<LanguageAPI>['verifyStructure'], table: StructureTable, trivia: LanguageHooks<LanguageAPI>['trivia']): KindNamer | undefined {
+	if (mode !== 'runtime') return undefined;
+	return (kind) => (typeof kind === 'string' ? kind : String(table[kind]?.kind ?? trivia.kindName(kind) ?? kind));
+}
+
 function textAdmitterOf(mode: EngineOptions<LanguageAPI>['verifyStructure'], table: StructureTable): EngineHandle['admitText'] {
 	if (mode !== 'runtime') return undefined;
 	return (kind, pattern, text) => {
@@ -287,12 +369,13 @@ function hoistedAdmitterOf(mode: EngineOptions<LanguageAPI>['verifyStructure'], 
 	};
 }
 
-function loadModules<API extends LanguageAPI>(language: LanguageIdentity<API>, hooks: LanguageHooks<API>, storage: NodeStorage, mode: BuilderMode) {
+function loadModules<API extends LanguageAPI>(language: LanguageIdentity<API>, hooks: LanguageHooks<API>, storage: NodeStorage, mode: BuilderMode, verify: EngineOptions<LanguageAPI>['verifyStructure']) {
 	return Promise.all([
 		storage === 'arena' ? loadBuilders(language, hooks, 'records') : undefined,
 		loadBuilders(language, hooks, 'draftBuilders'),
 		loadBuilders(language, hooks, 'setters'),
-		mode === 'default' ? loadBuilders(language, hooks, 'resolveSlot') : undefined
+		mode === 'default' ? loadBuilders(language, hooks, 'resolveSlot') : undefined,
+		verify === 'runtime' ? loadBuilders(language, hooks, 'counts') : undefined
 	]);
 }
 
@@ -307,22 +390,24 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 ): Engine<API, M> {
 	const native = hooks.createNative(nativeEngineOptions(options, storage));
 	let open = true;
+	const kindName = kindNamerOf(options?.verifyStructure, hooks.structure, hooks.trivia);
 	const identity: EngineIdentity<API> = Object.freeze({
 		language,
 		renderModuleHash: hooks.renderModuleHash,
 		options: options?.render,
-		trivia: hooks.trivia,
+		trivia: countingTrivia(hooks.trivia, kindName),
 		rootKinds: hooks.rootKinds
 	});
 	stampEngineStorage(identity, storage);
 	const view = hooks.view as ViewNode;
 	const viewed = (data: object): object => view(data as NodeData, handle, null);
 	const named: NamedMembership = { ...hooks.membership, nameOf: (kind) => hooks.trivia.kindName(kind as API['kindId']), view: (stored) => storedNodeOf(hydrateStored(stored) as object, handle).node };
+	const setterModule = setters as { readonly withNode?: EngineHandle['withNode']; readonly setterTakes?: SetterCounts };
 	const handle: TreeEngineHandle = {
 		current: identity,
 		hydrate: hooks.hydrate,
 		view,
-		withNode: (setters as { readonly withNode?: EngineHandle['withNode'] }).withNode,
+		withNode: countingSetters(setterModule.withNode, setterModule.setterTakes, kindName),
 		querySlots: hooks.querySlots,
 		nativeSlots: hooks.nativeSlots,
 		structure: hooks.structure,
@@ -339,8 +424,9 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 	const parseChain = interceptorChain(interceptors.map((hook) => hook.parse?.bind(hook)));
 	const renderChain = interceptorChain(interceptors.map((hook) => hook.render?.bind(hook)));
 	const fileHooks = interceptors.flatMap((hook) => (hook.file === undefined ? [] : [hook.file.bind(hook)]));
+	const scopedFor = <T extends object>(table: T, call: BuilderCall): T => scopedBuild(table, call, kindName === undefined ? undefined : (named) => countingCall(call, named, kindName));
 	const call = engineCall(handle);
-	const build = scopedBuild(table, call) as BuildSurface<API, M>;
+	const build = scopedFor(table, call) as BuildSurface<API, M>;
 	const materializeNative = (target: Parameters<typeof native.render>[0], rendered: Rendered): string => {
 		if (!metricsEnabled) return rendered.toString();
 		const kind =
@@ -461,6 +547,8 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 		querySlots: hooks.querySlots,
 		querySlotPaths: hooks.querySlotPaths,
 		querySlotKinds: hooks.querySlotKinds,
+		visitStored: hooks.visitStored,
+		visitPlaces: hooks.visitPlaces,
 		queryPaths: hooks.queryPaths,
 		queryModifiers: hooks.queryModifiers,
 		querySlotModifiers: hooks.querySlotModifiers,
@@ -478,7 +566,7 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 		types: undefined as unknown as API['types'],
 		diagnostics: {
 			buildProfile: native.buildProfile,
-			arenaMemory: native.arenaMemory,
+			arenaMemory: () => native.arenaMemory?.(handle.arena?.builderChunks()),
 			renderTemplates: (node) => native.renderTemplates(node),
 			parseTree: parseAndBind,
 			parseAndRead: readAndBind
@@ -562,10 +650,10 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 	handle.current = engine;
 	const frozen = Object.freeze(engine);
 	stampEngineStorage(frozen, storage);
-	builderScopes.set(frozen, (table) => scopedBuild(table, call));
+	builderScopes.set(frozen, (table) => scopedFor(table, call));
 	const openDraft = (): OpenDraft => {
 		const session = new DraftSession(handle, draftBuilders, refuseTexts, resolveSlot);
-		return { session, handle, build: scopedBuild(table, draftCall(session)) };
+		return { session, handle, build: scopedFor(table, draftCall(session)) };
 	};
 	handle.editors = Object.freeze({
 		open: openDraft,
@@ -605,7 +693,7 @@ async function assemblePortableSurface<API extends PortableLanguageAPI>(language
 	const hooks = await loadLanguage(language);
 	if (hooks.portableModules === undefined) throw new Error(`language "${language.name}" has no portable surface: its grammar has no bindings`);
 	const storage = nodeStorageOf(options);
-	const [[build, project, structures], modules] = await Promise.all([loadPortableModules(language, hooks.portableModules), loadModules(language, hooks, storage, 'strict')]);
+	const [[build, project, structures], modules] = await Promise.all([loadPortableModules(language, hooks.portableModules), loadModules(language, hooks, storage, 'strict', options.verifyStructure)]);
 	const engine = assembleEngine(language, hooks, 'strict', build as API['build']['strict'], options, storage, modules);
 	const projected: PortableSurface<API>['project'] = (node, carried) => {
 		const foreign = foreignEngine(node, engine);
@@ -697,6 +785,6 @@ export async function createEngine<API extends LanguageAPI>(
 	const hooks = await loadLanguage(language);
 	const mode = options?.api ?? 'default';
 	const storage = nodeStorageOf(options);
-	const [table, modules] = await Promise.all([loadNamespace(language, hooks, mode), loadModules(language, hooks, storage, mode)]);
+	const [table, modules] = await Promise.all([loadNamespace(language, hooks, mode), loadModules(language, hooks, storage, mode, options?.verifyStructure)]);
 	return assembleEngine(language, hooks, mode, table, options, storage, modules);
 }

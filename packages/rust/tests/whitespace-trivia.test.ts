@@ -67,7 +67,7 @@ describe('a read node carries the whitespace beside a comment it owns, and the b
 	] as const)('keeps what was written over what was read, in %s storage', (_storage, engine) => {
 		const root = engine.parse('fn f() {\n    a;\n\n    b;\n}\n');
 		itemsIn(engine, root)[1]!.$update((draft) => {
-			draft.$trivia.with({ leading: [newline] });
+			draft.$trivia.leading = [newline];
 		});
 		const b = itemsIn(engine, root)[1]!;
 		expect(b.$trivia.leading()).toEqual([newline]);

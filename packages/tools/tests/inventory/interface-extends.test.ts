@@ -42,7 +42,7 @@ for (const form of forms) {
 			expect(slot?.multiple).toBe(true);
 			expect(slot?.scalar).toBe(false);
 			expect(slot?.optional).toBe(true);
-			expect(slot?.kinds.has('identifier')).toBe(true);
+			expect(slot?.kinds.has('identifier.simple')).toBe(true);
 			expect(slot?.kinds.has(form.clause)).toBe(false);
 		}, FULL_PIPELINE_TIMEOUT);
 

@@ -7,6 +7,7 @@ import { dataOf, isObjectNode } from '../src/handle.ts';
 import { rowsOf, type NodeBase } from '../src/node-base.ts';
 import { arenaOf } from '../src/node-data.ts';
 import { decodeBuiltSide, sideUnderRows, wordOf } from '../src/record-cell.ts';
+import { recordWordsOf } from '../src/built-arena.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Edit = (at: (kind: string, index?: number) => any, engine: any) => unknown;
@@ -19,7 +20,7 @@ const partOf = (engine: any, root: any, kind: string, index = 0): any => {
 	return found;
 };
 const other = (engine: any, source: string, kind: string, index = 0): any => partOf(engine, engine.parse(source), kind, index);
-const sides = (node: any, written: Record<string, readonly unknown[]>): void => void node.$update((draft: any) => void draft.$trivia.with(written));
+const sides = (node: any, written: Record<string, readonly unknown[]>): void => void node.$update((draft: any) => void Object.assign(draft.$trivia, written));
 
 const around: readonly Case[] = [
 	['the blanks around a name', 'python', 'x  +=  1\n', (at, { build }) => at('AugmentedAssignment').$update((d: any) => { d.left = build.identifier('long'); }), 'long  +=  1\n'],
@@ -49,7 +50,7 @@ const ends: readonly Case[] = [
 
 const comments: readonly Case[] = [
 	['after the last statement of the block a file ends in', 'python', 'def f():\n    a()\n', (at) => sides(at('SimpleStatements'), { trailing: ['# t'] }), 'def f():\n    a() # t\n'],
-	['after a line comment, on a line of its own', 'typescript', 'a(); // one\nb();\n', (at) => at('ExpressionStatement').$update((d: any) => void d.$trivia.with({ trailing: [...d.$trivia.trailing(), '// two'] })), 'a(); // one\n// two\nb();\n'],
+	['after a line comment, on a line of its own', 'typescript', 'a(); // one\nb();\n', (at) => at('ExpressionStatement').$update((d: any) => void (d.$trivia.trailing = [...d.$trivia.trailing, '// two'])), 'a(); // one\n// two\nb();\n'],
 	['after the last statement before a brace on its own line', 'typescript', 'function g() {\n  a();\n}\n', (at) => sides(at('ExpressionStatement'), { trailing: ['// t'] }), 'function g() {\n  a(); // t\n}\n']
 ];
 
@@ -185,9 +186,9 @@ function rowsUnder(node: unknown): number {
 const rowsHeld = (root: any): number => {
 	const arena = arenaOf(root);
 	if (arena === undefined) return rowsUnder(root);
-	const wordAt = (address: number, n: number): number => arena.words(address, n + 1)[wordOf(address, arena.format) + n]!;
-	const side = sideUnderRows(arena, wordAt(root.$at, 1));
-	const { base } = decodeBuiltSide(arena.words(side, 1), wordOf(side, arena.format), arena.format);
+	const wordAt = (address: number, n: number): number => recordWordsOf(arena).words(address, n + 1)[wordOf(address, arena.format) + n]!;
+	const side = sideUnderRows(recordWordsOf(arena), wordAt(root.$at, 1));
+	const { base } = decodeBuiltSide(recordWordsOf(arena).words(side, 1), wordOf(side, arena.format), arena.format);
 	return wordAt(wordAt(base!.table, 0), 0);
 };
 

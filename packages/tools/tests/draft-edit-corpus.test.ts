@@ -40,7 +40,8 @@ const UNRENDERED = 'does not render';
 type Call = (...args: unknown[]) => unknown;
 type View = { readonly $type: number; readonly $with?: Readonly<Record<string, Call>> } & Readonly<Record<string, unknown>>;
 
-type Sided = { readonly $trivia: { leading(): readonly unknown[]; with(sides: object): unknown }; $update(callback: (draft: Pick<Sided, '$trivia'>) => void): void };
+type SidedDraft = { readonly $trivia: { leading: readonly unknown[] } };
+type Sided = { readonly $trivia: { leading(): readonly unknown[]; with?(sides: object): unknown }; $update(callback: (draft: SidedDraft) => void): void };
 
 const items = (value: unknown): readonly unknown[] | undefined => (typeof value === 'object' && value !== null && Symbol.iterator in value ? [...(value as Iterable<unknown>)] : undefined);
 
@@ -170,14 +171,14 @@ class Edits {
 		const before = this.#made(view);
 		const madeWithComment = (edit: () => unknown): string =>
 			this.#outcome(edit, (node) => `${JSON.stringify([structureOf(snapshotOf(node as object)), (node as Record<string, () => Sided>)[name]!().$trivia.leading().map(String)], withoutComments)}\n${this.#render(node)}`);
-		const sided = madeWithComment(() => (view as any).$withEdits((draft: any) => (draft as Record<string, Sided>)[name]!.$trivia.with({ leading: [comment] })));
+		const sided = madeWithComment(() => (view as any).$withEdits((draft: any) => void ((draft as Record<string, SidedDraft>)[name]!.$trivia.leading = [comment])));
 		if (this.#made(view) !== before) this.differ.set(`${slot} input`, at);
 		const direct = madeWithComment(() => {
 			const { $trivia } = own as Partial<Sided>;
 			if ($trivia?.with !== undefined) return set.call(view.$with, $trivia.with({ leading: [comment] }));
 			const copy = set.call(view.$with, own) as Record<string, () => Sided>;
 			copy[name]!().$update((draft: any) => {
-				draft.$trivia.with({ leading: [comment] });
+				draft.$trivia.leading = [comment];
 			});
 			return copy;
 		});

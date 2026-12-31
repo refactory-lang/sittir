@@ -579,6 +579,8 @@ export function settingKey(_kind: number, _slot: string): string | undefined {
 	return undefined;
 }
 
+export function checkSetting(_kind: number, _slot: string, _value: unknown): void {}
+
 export function itemsSlot(_kind: number): string | undefined {
 	return undefined;
 }
@@ -645,4 +647,8 @@ export function leafText(kind: number, text: string): string | undefined {
 
 export function triviaInterior(_kind: number): boolean {
 	return false;
+}
+
+export function refusedComments(_kind: number, _side: 'leading' | 'trailing'): readonly number[] {
+	return [];
 }

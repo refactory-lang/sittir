@@ -41,7 +41,7 @@ describe.each(['object', 'arena'] as const)('a keyword at the edge of a list ite
 	] as const)('renders a %s comment written to it once, over %j', (side, source, expected) => {
 		const root = rs.parse(source);
 		const types = () => first(root.$query().$descendants.ofType(rs.kinds.TypeArguments).at(0));
-		types().$update((draft) => void (draft as any).elements[0].content.$trivia.with({ [side]: [rs.build.blockComment(' new ')] }));
+		types().$update((draft) => void ((draft as any).elements[0].content.$trivia[side] = [rs.build.blockComment(' new ')]));
 		expect(String(root.$render())).toContain(expected);
 		expect(String(root.$render()).match(/new/g)).toHaveLength(1);
 		expect(String(root.$render())).not.toContain('old');

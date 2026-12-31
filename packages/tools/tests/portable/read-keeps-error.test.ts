@@ -93,7 +93,7 @@ describe.each(['object', 'arena'] as const)('a read never drops an ERROR, in %s 
 		const slot = [...root.$query().$descendants.ofType(rust.kinds.Identifier)].find((node) => typeof node === 'object' && node.$text() === name);
 		if (slot === undefined || typeof slot !== 'object') throw new Error(`expected the identifier ${name}`);
 		slot.$update((draft) => {
-			draft.$trivia.with({ trailing: [rs.engine.build.blockComment(rs.engine.build.blockCommentRegular(' r '))] });
+			draft.$trivia.trailing = [rs.engine.build.blockComment(rs.engine.build.blockCommentRegular(' r '))];
 		});
 		return String(root.$render());
 	};
@@ -111,7 +111,7 @@ describe.each(['object', 'arena'] as const)('a read never drops an ERROR, in %s 
 		const block = root.$query().$descendants.ofType(python.kinds.Block).at(0);
 		if (block === undefined || typeof block !== 'object') throw new Error('expected a block');
 		block.$update((draft) => {
-			draft.$trivia.with({ trailing: [py.engine.build.comment(' r')] });
+			draft.$trivia.trailing = [py.engine.build.comment(' r')];
 		});
 		return String(root.$render());
 	};

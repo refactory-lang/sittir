@@ -337,33 +337,6 @@ export declare namespace Expression.Cast.Conversion {
 	}
 }
 
-export declare namespace Identifier.Label {
-	type Child = V.Identifier.Label<RustMap>;
-	type Parent = V.Identifier<RustMap, 'identifier.label'>;
-	interface Restated {
-		// @ts-expect-error identifier.label: it has no $value, its name holds its text, outside identifier's string.
-		readonly $value: Fit<Child['$value'], Parent['$value']>;
-	}
-}
-
-export declare namespace Identifier.Lifetime {
-	type Child = V.Identifier.Lifetime<RustMap>;
-	type Parent = V.Identifier<RustMap, 'identifier.lifetime'>;
-	interface Restated {
-		// @ts-expect-error identifier.lifetime: it has no $value, its name holds its text, outside identifier's string.
-		readonly $value: Fit<Child['$value'], Parent['$value']>;
-	}
-}
-
-export declare namespace Identifier.Qualified {
-	type Child = V.Identifier.Qualified<RustMap>;
-	type Parent = V.Identifier<RustMap, 'identifier.qualified'>;
-	interface Restated {
-		// @ts-expect-error identifier.qualified: it has no $value, its name and qualifier hold its text, outside identifier's string.
-		readonly $value: Fit<Child['$value'], Parent['$value']>;
-	}
-}
-
 export declare namespace Literal.Boolean.False {
 	type Child = V.Literal.Boolean.False<RustMap>;
 	type Parent = V.Literal.Boolean<RustMap, 'literal.boolean.false'>;

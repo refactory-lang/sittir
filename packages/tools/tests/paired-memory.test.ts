@@ -74,20 +74,19 @@ describe('the versions held to the ceilings', () => {
 });
 
 describe('the rebuilt rows\' ceilings', () => {
-	it('are the first measurement on master with the long-run rule, rounded up to the next 64 KiB', () => {
-		expect(REBUILT_CEILINGS).toEqual({ 'rebuilt-flat': { arenaChunkBytes: 1_048_576 }, 'rebuilt-nested': { arenaChunkBytes: 1_572_864 } });
+	it('are the measured figure exactly', () => {
+		expect(REBUILT_CEILINGS).toEqual({ 'rebuilt-flat': { arenaChunkBytes: 253_923 }, 'rebuilt-nested': { arenaChunkBytes: 147_409 } });
 	});
 
 	it('hold a row\'s chunk bytes, and read no count table from it', () => {
-		expect(verdicts(measured('rebuilt-flat', { arenaChunkBytes: [1_048_576] }))).toEqual([{ figure: 'arenaChunkBytes', unread: false, overCeiling: false }]);
-		expect(verdicts(measured('rebuilt-nested', { arenaChunkBytes: [1_572_865] }))).toEqual([{ figure: 'arenaChunkBytes', unread: false, overCeiling: true }]);
+		expect(verdicts(measured('rebuilt-flat', { arenaChunkBytes: [253_923] }))).toEqual([{ figure: 'arenaChunkBytes', unread: false, overCeiling: false }]);
+		expect(verdicts(measured('rebuilt-nested', { arenaChunkBytes: [147_410] }))).toEqual([{ figure: 'arenaChunkBytes', unread: false, overCeiling: true }]);
 		expect(verdicts(measured('rebuilt-flat', {}))).toEqual([{ figure: 'arenaChunkBytes', unread: true, overCeiling: false }]);
 	});
 
-	it('do not ask to be lowered for the headroom their rounding leaves', () => {
-		const text = arenaSection(arenaReadings([measured('rebuilt-flat', { arenaChunkBytes: [1_031_132] }), measured('rebuilt-nested', { arenaChunkBytes: [1_568_182] })])).join('\n');
-		expect(text).toContain('| rust | rebuilt-flat | arenaChunkBytes | feature | 1031132 | 1048576 | within |');
-		expect(text).toContain('| rust | rebuilt-nested | arenaChunkBytes | feature | 1568182 | 1572864 | within |');
-		expect(text).not.toContain('lower it');
+	it('ask to be lowered when a row reads below its ceiling', () => {
+		const text = arenaSection(arenaReadings([measured('rebuilt-flat', { arenaChunkBytes: [253_923] }), measured('rebuilt-nested', { arenaChunkBytes: [147_408] })])).join('\n');
+		expect(text).toContain('| rust | rebuilt-flat | arenaChunkBytes | feature | 253923 | 253923 | within |');
+		expect(text).toContain('| rust | rebuilt-nested | arenaChunkBytes | feature | 147408 | 147409 | below its ceiling: lower it |');
 	});
 });

@@ -93,7 +93,7 @@ export function emitNodeRs(builders: PinnedRustBuilders, input: NodeRsEmitInput,
 		const { operator, message } = compared[asserted.is];
 		const held = [kinds.ColonColon, kinds.Lt, word(asserted.name), kinds.Gt, tree.paren()] as const;
 		return [
-			...(asserted.is === 'exactly' ? [pointerWidth()] : []),
+			...(asserted.is !== 'within' ? [pointerWidth()] : []),
 			t.constItem({
 				name: '_',
 				type: kinds.UnitType,

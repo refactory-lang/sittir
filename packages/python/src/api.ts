@@ -18,7 +18,15 @@ import type { PythonMap } from './portable/map.js';
 import type { TSKindId } from './kinds.js';
 import type { FixedTextKindId, TypeKeyOf, NamespaceMap, PythonNode, PythonTypeMap } from './types.js';
 import type { IndentChar, Options } from './options.js';
-import { querySlots, querySlotPaths, querySlotKinds, structure, triviaFacts } from './utils.js';
+import {
+	querySlots,
+	querySlotPaths,
+	querySlotKinds,
+	visitStored,
+	visitPlaces,
+	structure,
+	triviaFacts
+} from './utils.js';
 import { coerceToComment } from './factories/coerce.js';
 import { viewNode } from './factories/objects.js';
 import { RENDER_MODULE_HASH } from './hash.js';
@@ -59,6 +67,10 @@ export interface PythonAPI extends LanguageAPI {
 	};
 }
 
+/**
+ * The hooks `createEngine` loads this language by. A builder taken from `namespaces` directly runs outside an engine,
+ * so nothing it is given is checked at run time.
+ */
 export const hooks: LanguageHooks<PythonAPI> = Object.freeze<LanguageHooks<PythonAPI>>({
 	name: 'python',
 	renderModuleHash: RENDER_MODULE_HASH,
@@ -69,12 +81,15 @@ export const hooks: LanguageHooks<PythonAPI> = Object.freeze<LanguageHooks<Pytho
 	records: () => import('./factories/records.js'),
 	draftBuilders: () => import('./factories/draft.js'),
 	setters: () => import('./factories/setters.js'),
+	counts: () => import('./factories/counts.js'),
 	resolveSlot: () => import('./factories/coerce.js').then((m) => m.resolveSlot),
 	trivia: Object.freeze({ ...triviaFacts, comment: coerceToComment }),
 	rootKinds: Object.freeze([134]),
 	querySlots,
 	querySlotPaths,
 	querySlotKinds,
+	visitStored,
+	visitPlaces,
 	nativeSlots,
 	structure,
 	membership: Object.freeze({ isMember, membersOf }),

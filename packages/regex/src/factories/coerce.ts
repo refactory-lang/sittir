@@ -3,7 +3,7 @@ import * as F from './raw.js';
 import { spelledInterior } from '@sittir/common/utils';
 import type * as T from '../types-internal.js';
 import { TSKindId } from '../kinds.js';
-import type { AnyUntypedNode, Admit, RefusingInput } from '@sittir/types';
+import type { AnyUntypedNode, Admit, RefusingArgument, RefusingInput } from '@sittir/types';
 import {
 	configArguments,
 	configFieldOr,
@@ -1038,8 +1038,8 @@ function _isLooseConfig<C>(v: C | AnyUntypedNode): v is C {
 	return !isNodeValue(v);
 }
 
-export function coerceToPattern<const I extends T.Pattern.Loose>(
-	input: RefusingInput<I, T.Pattern.Loose>
+export function coerceToPattern<const A extends [input: T.Pattern.Loose]>(
+	...input: A & RefusingArgument<A, T.Pattern.Loose>
 ): ReturnType<typeof F.buildPattern>;
 
 export function coerceToPattern(input: T.Pattern.Loose): ReturnType<typeof F.buildPattern> {
@@ -1112,8 +1112,8 @@ export function coerceToNonBoundaryAssertion(
 	return F.buildNonBoundaryAssertion;
 }
 
-export function coerceToLookaroundAssertion<const I extends T.LookaroundAssertion.Loose>(
-	input: RefusingInput<I, T.LookaroundAssertion.Loose>
+export function coerceToLookaroundAssertion<const A extends [input: T.LookaroundAssertion.Loose]>(
+	...input: A & RefusingArgument<A, T.LookaroundAssertion.Loose>
 ): ReturnType<typeof F.buildLookaroundAssertion>;
 
 export function coerceToLookaroundAssertion(
@@ -1131,8 +1131,8 @@ export function coerceToLookaroundAssertion(
 	);
 }
 
-export function coerceToLookaheadAssertion<const I extends T.LookaheadAssertion.Loose>(
-	input: RefusingInput<I, T.LookaheadAssertion.Loose>
+export function coerceToLookaheadAssertion<const A extends [input: T.LookaheadAssertion.Loose]>(
+	...input: A & RefusingArgument<A, T.LookaheadAssertion.Loose>
 ): ReturnType<typeof F.buildLookaheadAssertion>;
 
 export function coerceToLookaheadAssertion(
@@ -1149,8 +1149,8 @@ export function coerceToLookaheadAssertion(
 	});
 }
 
-export function coerceToLookbehindAssertion<const I extends T.LookbehindAssertion.Loose>(
-	input: RefusingInput<I, T.LookbehindAssertion.Loose>
+export function coerceToLookbehindAssertion<const A extends [input: T.LookbehindAssertion.Loose]>(
+	...input: A & RefusingArgument<A, T.LookbehindAssertion.Loose>
 ): ReturnType<typeof F.buildLookbehindAssertion>;
 
 export function coerceToLookbehindAssertion(
@@ -1167,8 +1167,8 @@ export function coerceToLookbehindAssertion(
 	});
 }
 
-export function coerceToPatternCharacter<const I extends T.PatternCharacter.Loose>(
-	input: RefusingInput<I, T.PatternCharacter.Loose>
+export function coerceToPatternCharacter<const A extends [input: T.PatternCharacter.Loose]>(
+	...input: A & RefusingArgument<A, T.PatternCharacter.Loose>
 ): ReturnType<typeof F.buildPatternCharacter>;
 
 export function coerceToPatternCharacter(input: T.PatternCharacter.Loose): ReturnType<typeof F.buildPatternCharacter> {
@@ -1179,11 +1179,9 @@ export function coerceToPatternCharacter(input: T.PatternCharacter.Loose): Retur
 	return F.buildPatternCharacter(input as Parameters<typeof F.buildPatternCharacter>[0]);
 }
 
-export function coerceToCharacterClass<const I extends T.CharacterClass.Loose | undefined>(
-	input: RefusingInput<I, T.CharacterClass.Loose>
+export function coerceToCharacterClass<const A extends [input?: T.CharacterClass.Loose | undefined]>(
+	...input: A & RefusingArgument<A, T.CharacterClass.Loose>
 ): ReturnType<typeof F.buildCharacterClass>;
-
-export function coerceToCharacterClass(input?: undefined): ReturnType<typeof F.buildCharacterClass>;
 
 export function coerceToCharacterClass(input?: T.CharacterClass.Loose): ReturnType<typeof F.buildCharacterClass> {
 	if (!_isLooseConfig<T.CharacterClass.LooseConfig | undefined>(input)) {
@@ -1199,8 +1197,8 @@ export function coerceToCharacterClass(input?: T.CharacterClass.Loose): ReturnTy
 	});
 }
 
-export function coerceToPosixCharacterClass<const I extends T.PosixCharacterClass.Loose>(
-	input: RefusingInput<I, T.PosixCharacterClass.Loose>
+export function coerceToPosixCharacterClass<const A extends [input: T.PosixCharacterClass.Loose]>(
+	...input: A & RefusingArgument<A, T.PosixCharacterClass.Loose>
 ): ReturnType<typeof F.buildPosixCharacterClass>;
 
 export function coerceToPosixCharacterClass(
@@ -1223,8 +1221,8 @@ export function coerceToPosixCharacterClass(
 	);
 }
 
-export function coerceToPosixClassName<const I extends T.PosixClassName.Loose>(
-	input: RefusingInput<I, T.PosixClassName.Loose>
+export function coerceToPosixClassName<const A extends [input: T.PosixClassName.Loose]>(
+	...input: A & RefusingArgument<A, T.PosixClassName.Loose>
 ): ReturnType<typeof F.buildPosixClassName>;
 
 export function coerceToPosixClassName(input: T.PosixClassName.Loose): ReturnType<typeof F.buildPosixClassName> {
@@ -1235,8 +1233,8 @@ export function coerceToPosixClassName(input: T.PosixClassName.Loose): ReturnTyp
 	return F.buildPosixClassName(input as Parameters<typeof F.buildPosixClassName>[0]);
 }
 
-export function coerceToClassRange<const I extends T.ClassRange.Loose>(
-	input: RefusingInput<I, T.ClassRange.Loose>
+export function coerceToClassRange<const A extends [input: T.ClassRange.Loose]>(
+	...input: A & RefusingArgument<A, T.ClassRange.Loose>
 ): ReturnType<typeof F.buildClassRange>;
 
 export function coerceToClassRange(input: T.ClassRange.Loose): ReturnType<typeof F.buildClassRange> {
@@ -1251,8 +1249,8 @@ export function coerceToClassRange(input: T.ClassRange.Loose): ReturnType<typeof
 	});
 }
 
-export function coerceToClassCharacter<const I extends T.ClassCharacter.Loose>(
-	input: RefusingInput<I, T.ClassCharacter.Loose>
+export function coerceToClassCharacter<const A extends [input: T.ClassCharacter.Loose]>(
+	...input: A & RefusingArgument<A, T.ClassCharacter.Loose>
 ): ReturnType<typeof F.buildClassCharacter>;
 
 export function coerceToClassCharacter(input: T.ClassCharacter.Loose): ReturnType<typeof F.buildClassCharacter> {
@@ -1263,8 +1261,8 @@ export function coerceToClassCharacter(input: T.ClassCharacter.Loose): ReturnTyp
 	return F.buildClassCharacter(input as Parameters<typeof F.buildClassCharacter>[0]);
 }
 
-export function coerceToAnonymousCapturingGroup<const I extends T.AnonymousCapturingGroup.Loose>(
-	input: RefusingInput<I, T.AnonymousCapturingGroup.Loose>
+export function coerceToAnonymousCapturingGroup<const A extends [input: T.AnonymousCapturingGroup.Loose]>(
+	...input: A & RefusingArgument<A, T.AnonymousCapturingGroup.Loose>
 ): ReturnType<typeof F.buildAnonymousCapturingGroup>;
 
 export function coerceToAnonymousCapturingGroup(
@@ -1282,8 +1280,8 @@ export function coerceToAnonymousCapturingGroup(
 	);
 }
 
-export function coerceToNamedCapturingGroup<const I extends T.NamedCapturingGroup.Loose>(
-	input: RefusingInput<I, T.NamedCapturingGroup.Loose>
+export function coerceToNamedCapturingGroup<const A extends [input: T.NamedCapturingGroup.Loose]>(
+	...input: A & RefusingArgument<A, T.NamedCapturingGroup.Loose>
 ): ReturnType<typeof F.buildNamedCapturingGroup>;
 
 export function coerceToNamedCapturingGroup(
@@ -1301,8 +1299,8 @@ export function coerceToNamedCapturingGroup(
 	});
 }
 
-export function coerceToNonCapturingGroup<const I extends T.NonCapturingGroup.Loose>(
-	input: RefusingInput<I, T.NonCapturingGroup.Loose>
+export function coerceToNonCapturingGroup<const A extends [input: T.NonCapturingGroup.Loose]>(
+	...input: A & RefusingArgument<A, T.NonCapturingGroup.Loose>
 ): ReturnType<typeof F.buildNonCapturingGroup>;
 
 export function coerceToNonCapturingGroup(
@@ -1320,8 +1318,8 @@ export function coerceToNonCapturingGroup(
 	);
 }
 
-export function coerceToFlags<const I extends T.Flags.Loose>(
-	input: RefusingInput<I, T.Flags.Loose>
+export function coerceToFlags<const A extends [input: T.Flags.Loose]>(
+	...input: A & RefusingArgument<A, T.Flags.Loose>
 ): ReturnType<typeof F.buildFlags>;
 
 export function coerceToFlags(input: T.Flags.Loose): ReturnType<typeof F.buildFlags> {
@@ -1332,11 +1330,9 @@ export function coerceToFlags(input: T.Flags.Loose): ReturnType<typeof F.buildFl
 	return F.buildFlags(input as Parameters<typeof F.buildFlags>[0]);
 }
 
-export function coerceToZeroOrMore<const I extends T.ZeroOrMore.Loose | undefined>(
-	input: RefusingInput<I, T.ZeroOrMore.Loose>
+export function coerceToZeroOrMore<const A extends [input?: T.ZeroOrMore.Loose | undefined]>(
+	...input: A & RefusingArgument<A, T.ZeroOrMore.Loose>
 ): ReturnType<typeof F.buildZeroOrMore>;
-
-export function coerceToZeroOrMore(input?: undefined): ReturnType<typeof F.buildZeroOrMore>;
 
 export function coerceToZeroOrMore(input?: T.ZeroOrMore.Loose): ReturnType<typeof F.buildZeroOrMore> {
 	if (!_isLooseConfig<T.ZeroOrMore.LooseConfig | undefined>(input)) {
@@ -1349,11 +1345,9 @@ export function coerceToZeroOrMore(input?: T.ZeroOrMore.Loose): ReturnType<typeo
 	});
 }
 
-export function coerceToOneOrMore<const I extends T.OneOrMore.Loose | undefined>(
-	input: RefusingInput<I, T.OneOrMore.Loose>
+export function coerceToOneOrMore<const A extends [input?: T.OneOrMore.Loose | undefined]>(
+	...input: A & RefusingArgument<A, T.OneOrMore.Loose>
 ): ReturnType<typeof F.buildOneOrMore>;
-
-export function coerceToOneOrMore(input?: undefined): ReturnType<typeof F.buildOneOrMore>;
 
 export function coerceToOneOrMore(input?: T.OneOrMore.Loose): ReturnType<typeof F.buildOneOrMore> {
 	if (!_isLooseConfig<T.OneOrMore.LooseConfig | undefined>(input)) {
@@ -1366,11 +1360,9 @@ export function coerceToOneOrMore(input?: T.OneOrMore.Loose): ReturnType<typeof 
 	});
 }
 
-export function coerceToOptional<const I extends T.Optional.Loose | undefined>(
-	input: RefusingInput<I, T.Optional.Loose>
+export function coerceToOptional<const A extends [input?: T.Optional.Loose | undefined]>(
+	...input: A & RefusingArgument<A, T.Optional.Loose>
 ): ReturnType<typeof F.buildOptional>;
-
-export function coerceToOptional(input?: undefined): ReturnType<typeof F.buildOptional>;
 
 export function coerceToOptional(input?: T.Optional.Loose): ReturnType<typeof F.buildOptional> {
 	if (!_isLooseConfig<T.Optional.LooseConfig | undefined>(input)) {
@@ -1383,8 +1375,8 @@ export function coerceToOptional(input?: T.Optional.Loose): ReturnType<typeof F.
 	});
 }
 
-export function coerceToCountQuantifier<const I extends T.CountQuantifier.Loose>(
-	input: RefusingInput<I, T.CountQuantifier.Loose>
+export function coerceToCountQuantifier<const A extends [input: T.CountQuantifier.Loose]>(
+	...input: A & RefusingArgument<A, T.CountQuantifier.Loose>
 ): ReturnType<typeof F.buildCountQuantifier>;
 
 export function coerceToCountQuantifier(input: T.CountQuantifier.Loose): ReturnType<typeof F.buildCountQuantifier> {
@@ -1401,8 +1393,8 @@ export function coerceToCountQuantifier(input: T.CountQuantifier.Loose): ReturnT
 	});
 }
 
-export function coerceToBackreferenceEscape<const I extends T.BackreferenceEscape.Loose>(
-	input: RefusingInput<I, T.BackreferenceEscape.Loose>
+export function coerceToBackreferenceEscape<const A extends [input: T.BackreferenceEscape.Loose]>(
+	...input: A & RefusingArgument<A, T.BackreferenceEscape.Loose>
 ): ReturnType<typeof F.buildBackreferenceEscape>;
 
 export function coerceToBackreferenceEscape(
@@ -1425,8 +1417,8 @@ export function coerceToBackreferenceEscape(
 	);
 }
 
-export function coerceToNamedGroupBackreference<const I extends T.NamedGroupBackreference.Loose>(
-	input: RefusingInput<I, T.NamedGroupBackreference.Loose>
+export function coerceToNamedGroupBackreference<const A extends [input: T.NamedGroupBackreference.Loose]>(
+	...input: A & RefusingArgument<A, T.NamedGroupBackreference.Loose>
 ): ReturnType<typeof F.buildNamedGroupBackreference>;
 
 export function coerceToNamedGroupBackreference(
@@ -1449,8 +1441,8 @@ export function coerceToNamedGroupBackreference(
 	);
 }
 
-export function coerceToDecimalEscape<const I extends T.DecimalEscape.Loose>(
-	input: RefusingInput<I, T.DecimalEscape.Loose>
+export function coerceToDecimalEscape<const A extends [input: T.DecimalEscape.Loose]>(
+	...input: A & RefusingArgument<A, T.DecimalEscape.Loose>
 ): ReturnType<typeof F.buildDecimalEscape>;
 
 export function coerceToDecimalEscape(input: T.DecimalEscape.Loose): ReturnType<typeof F.buildDecimalEscape> {
@@ -1461,8 +1453,8 @@ export function coerceToDecimalEscape(input: T.DecimalEscape.Loose): ReturnType<
 	return F.buildDecimalEscape(input as Parameters<typeof F.buildDecimalEscape>[0]);
 }
 
-export function coerceToCharacterClassEscape<const I extends T.CharacterClassEscape.Loose>(
-	input: RefusingInput<I, T.CharacterClassEscape.Loose>
+export function coerceToCharacterClassEscape<const A extends [input: T.CharacterClassEscape.Loose]>(
+	...input: A & RefusingArgument<A, T.CharacterClassEscape.Loose>
 ): ReturnType<typeof F.buildCharacterClassEscape>;
 
 export function coerceToCharacterClassEscape(
@@ -1480,8 +1472,8 @@ export function coerceToCharacterClassEscape(
 	);
 }
 
-export function coerceToCharacterClassEscapeText1<const I extends T.CharacterClassEscapeText1.Loose>(
-	input: RefusingInput<I, T.CharacterClassEscapeText1.Loose>
+export function coerceToCharacterClassEscapeText1<const A extends [input: T.CharacterClassEscapeText1.Loose]>(
+	...input: A & RefusingArgument<A, T.CharacterClassEscapeText1.Loose>
 ): ReturnType<typeof F.buildCharacterClassEscapeText1>;
 
 export function coerceToCharacterClassEscapeText1(
@@ -1494,8 +1486,8 @@ export function coerceToCharacterClassEscapeText1(
 	return F.buildCharacterClassEscapeText1(input as Parameters<typeof F.buildCharacterClassEscapeText1>[0]);
 }
 
-export function coerceToCharacterClassEscapeText2<const I extends T.CharacterClassEscapeText2.Loose>(
-	input: RefusingInput<I, T.CharacterClassEscapeText2.Loose>
+export function coerceToCharacterClassEscapeText2<const A extends [input: T.CharacterClassEscapeText2.Loose]>(
+	...input: A & RefusingArgument<A, T.CharacterClassEscapeText2.Loose>
 ): ReturnType<typeof F.buildCharacterClassEscapeText2>;
 
 export function coerceToCharacterClassEscapeText2(
@@ -1508,8 +1500,8 @@ export function coerceToCharacterClassEscapeText2(
 	return F.buildCharacterClassEscapeText2(input as Parameters<typeof F.buildCharacterClassEscapeText2>[0]);
 }
 
-export function coerceToUnicodeCharacterEscape<const I extends T.UnicodeCharacterEscape.Loose>(
-	input: RefusingInput<I, T.UnicodeCharacterEscape.Loose>
+export function coerceToUnicodeCharacterEscape<const A extends [input: T.UnicodeCharacterEscape.Loose]>(
+	...input: A & RefusingArgument<A, T.UnicodeCharacterEscape.Loose>
 ): ReturnType<typeof F.buildUnicodeCharacterEscape>;
 
 export function coerceToUnicodeCharacterEscape(
@@ -1522,8 +1514,8 @@ export function coerceToUnicodeCharacterEscape(
 	return F.buildUnicodeCharacterEscape(input as Parameters<typeof F.buildUnicodeCharacterEscape>[0]);
 }
 
-export function coerceToUnicodePropertyValueExpression<const I extends T.UnicodePropertyValueExpression.Loose>(
-	input: RefusingInput<I, T.UnicodePropertyValueExpression.Loose>
+export function coerceToUnicodePropertyValueExpression<const A extends [input: T.UnicodePropertyValueExpression.Loose]>(
+	...input: A & RefusingArgument<A, T.UnicodePropertyValueExpression.Loose>
 ): ReturnType<typeof F.buildUnicodePropertyValueExpression>;
 
 export function coerceToUnicodePropertyValueExpression(
@@ -1548,8 +1540,8 @@ export function coerceToUnicodePropertyValueExpression(
 	});
 }
 
-export function coerceToUnicodePropertyValue<const I extends T.UnicodePropertyValue.Loose>(
-	input: RefusingInput<I, T.UnicodePropertyValue.Loose>
+export function coerceToUnicodePropertyValue<const A extends [input: T.UnicodePropertyValue.Loose]>(
+	...input: A & RefusingArgument<A, T.UnicodePropertyValue.Loose>
 ): ReturnType<typeof F.buildUnicodePropertyValue>;
 
 export function coerceToUnicodePropertyValue(
@@ -1562,8 +1554,8 @@ export function coerceToUnicodePropertyValue(
 	return F.buildUnicodePropertyValue(input as Parameters<typeof F.buildUnicodePropertyValue>[0]);
 }
 
-export function coerceToControlEscape<const I extends T.ControlEscape.Loose>(
-	input: RefusingInput<I, T.ControlEscape.Loose>
+export function coerceToControlEscape<const A extends [input: T.ControlEscape.Loose]>(
+	...input: A & RefusingArgument<A, T.ControlEscape.Loose>
 ): ReturnType<typeof F.buildControlEscape>;
 
 export function coerceToControlEscape(input: T.ControlEscape.Loose): ReturnType<typeof F.buildControlEscape> {
@@ -1574,8 +1566,8 @@ export function coerceToControlEscape(input: T.ControlEscape.Loose): ReturnType<
 	return F.buildControlEscape(input as Parameters<typeof F.buildControlEscape>[0]);
 }
 
-export function coerceToControlLetterEscape<const I extends T.ControlLetterEscape.Loose>(
-	input: RefusingInput<I, T.ControlLetterEscape.Loose>
+export function coerceToControlLetterEscape<const A extends [input: T.ControlLetterEscape.Loose]>(
+	...input: A & RefusingArgument<A, T.ControlLetterEscape.Loose>
 ): ReturnType<typeof F.buildControlLetterEscape>;
 
 export function coerceToControlLetterEscape(
@@ -1588,8 +1580,8 @@ export function coerceToControlLetterEscape(
 	return F.buildControlLetterEscape(input as Parameters<typeof F.buildControlLetterEscape>[0]);
 }
 
-export function coerceToIdentityEscape<const I extends T.IdentityEscape.Loose>(
-	input: RefusingInput<I, T.IdentityEscape.Loose>
+export function coerceToIdentityEscape<const A extends [input: T.IdentityEscape.Loose]>(
+	...input: A & RefusingArgument<A, T.IdentityEscape.Loose>
 ): ReturnType<typeof F.buildIdentityEscape>;
 
 export function coerceToIdentityEscape(input: T.IdentityEscape.Loose): ReturnType<typeof F.buildIdentityEscape> {
@@ -1613,8 +1605,8 @@ export function coerceToIdentityEscape(input: T.IdentityEscape.Loose): ReturnTyp
 	);
 }
 
-export function coerceToGroupName<const I extends T.GroupName.Loose>(
-	input: RefusingInput<I, T.GroupName.Loose>
+export function coerceToGroupName<const A extends [input: T.GroupName.Loose]>(
+	...input: A & RefusingArgument<A, T.GroupName.Loose>
 ): ReturnType<typeof F.buildGroupName>;
 
 export function coerceToGroupName(input: T.GroupName.Loose): ReturnType<typeof F.buildGroupName> {
@@ -1625,8 +1617,8 @@ export function coerceToGroupName(input: T.GroupName.Loose): ReturnType<typeof F
 	return F.buildGroupName(input as Parameters<typeof F.buildGroupName>[0]);
 }
 
-export function coerceToDecimalDigits<const I extends T.DecimalDigits.Loose>(
-	input: RefusingInput<I, T.DecimalDigits.Loose>
+export function coerceToDecimalDigits<const A extends [input: T.DecimalDigits.Loose]>(
+	...input: A & RefusingArgument<A, T.DecimalDigits.Loose>
 ): ReturnType<typeof F.buildDecimalDigits>;
 
 export function coerceToDecimalDigits(input: T.DecimalDigits.Loose): ReturnType<typeof F.buildDecimalDigits> {
@@ -1641,8 +1633,8 @@ export function coerceToLazy(_input?: T.Lazy.Loose): typeof F.buildLazy {
 	return F.buildLazy;
 }
 
-export function coerceToTermGroup<const I extends T.TermGroup.Loose>(
-	input: RefusingInput<I, T.TermGroup.Loose>
+export function coerceToTermGroup<const A extends [input: T.TermGroup.Loose]>(
+	...input: A & RefusingArgument<A, T.TermGroup.Loose>
 ): ReturnType<typeof F.buildTermGroup>;
 
 export function coerceToTermGroup(input: T.TermGroup.Loose): ReturnType<typeof F.buildTermGroup> {
@@ -1658,11 +1650,9 @@ export function coerceToTermGroup(input: T.TermGroup.Loose): ReturnType<typeof F
 	});
 }
 
-export function coerceToCountQuantifierGroup<const I extends T.CountQuantifierGroup.Loose | undefined>(
-	input: RefusingInput<I, T.CountQuantifierGroup.Loose>
+export function coerceToCountQuantifierGroup<const A extends [input?: T.CountQuantifierGroup.Loose | undefined]>(
+	...input: A & RefusingArgument<A, T.CountQuantifierGroup.Loose>
 ): ReturnType<typeof F.buildCountQuantifierGroup>;
-
-export function coerceToCountQuantifierGroup(input?: undefined): ReturnType<typeof F.buildCountQuantifierGroup>;
 
 export function coerceToCountQuantifierGroup(
 	input?: T.CountQuantifierGroup.Loose
@@ -1684,8 +1674,8 @@ export function coerceToCountQuantifierGroup(
 	);
 }
 
-export function coerceToCountQuantifierArm<const I extends T.CountQuantifierArm.Loose>(
-	input: RefusingInput<I, T.CountQuantifierArm.Loose>
+export function coerceToCountQuantifierArm<const A extends [input: T.CountQuantifierArm.Loose]>(
+	...input: A & RefusingArgument<A, T.CountQuantifierArm.Loose>
 ): ReturnType<typeof F.buildCountQuantifierArm>;
 
 export function coerceToCountQuantifierArm(
@@ -1707,8 +1697,8 @@ export function coerceToCountQuantifierArm(
 	});
 }
 
-export function coerceToCharacterClassEscapeArm<const I extends T.CharacterClassEscapeArm.Loose>(
-	input: RefusingInput<I, T.CharacterClassEscapeArm.Loose>
+export function coerceToCharacterClassEscapeArm<const A extends [input: T.CharacterClassEscapeArm.Loose]>(
+	...input: A & RefusingArgument<A, T.CharacterClassEscapeArm.Loose>
 ): ReturnType<typeof F.buildCharacterClassEscapeArm>;
 
 export function coerceToCharacterClassEscapeArm(
@@ -1732,9 +1722,9 @@ export function coerceToCharacterClassEscapeArm(
 }
 
 export function coerceToUnicodePropertyValueExpressionGroup<
-	const I extends T.UnicodePropertyValueExpressionGroup.Loose
+	const A extends [input: T.UnicodePropertyValueExpressionGroup.Loose]
 >(
-	input: RefusingInput<I, T.UnicodePropertyValueExpressionGroup.Loose>
+	...input: A & RefusingArgument<A, T.UnicodePropertyValueExpressionGroup.Loose>
 ): ReturnType<typeof F.buildUnicodePropertyValueExpressionGroup>;
 
 export function coerceToUnicodePropertyValueExpressionGroup(
@@ -1764,8 +1754,8 @@ export function coerceToNegation(_input?: T.Negation.Loose): typeof F.buildNegat
 	return F.buildNegation;
 }
 
-export function coerceToInlineFlagsGroupEnable<const I extends T.InlineFlagsGroupEnable.Loose>(
-	input: RefusingInput<I, T.InlineFlagsGroupEnable.Loose>
+export function coerceToInlineFlagsGroupEnable<const A extends [input: T.InlineFlagsGroupEnable.Loose]>(
+	...input: A & RefusingArgument<A, T.InlineFlagsGroupEnable.Loose>
 ): ReturnType<typeof F.buildInlineFlagsGroupEnable>;
 
 export function coerceToInlineFlagsGroupEnable(
@@ -1784,8 +1774,8 @@ export function coerceToInlineFlagsGroupEnable(
 	});
 }
 
-export function coerceToInlineFlagsGroupToggle<const I extends T.InlineFlagsGroupToggle.Loose>(
-	input: RefusingInput<I, T.InlineFlagsGroupToggle.Loose>
+export function coerceToInlineFlagsGroupToggle<const A extends [input: T.InlineFlagsGroupToggle.Loose]>(
+	...input: A & RefusingArgument<A, T.InlineFlagsGroupToggle.Loose>
 ): ReturnType<typeof F.buildInlineFlagsGroupToggle>;
 
 export function coerceToInlineFlagsGroupToggle(
@@ -1803,8 +1793,8 @@ export function coerceToInlineFlagsGroupToggle(
 	});
 }
 
-export function coerceToInlineFlagsGroupDisable<const I extends T.InlineFlagsGroupDisable.Loose>(
-	input: RefusingInput<I, T.InlineFlagsGroupDisable.Loose>
+export function coerceToInlineFlagsGroupDisable<const A extends [input: T.InlineFlagsGroupDisable.Loose]>(
+	...input: A & RefusingArgument<A, T.InlineFlagsGroupDisable.Loose>
 ): ReturnType<typeof F.buildInlineFlagsGroupDisable>;
 
 export function coerceToInlineFlagsGroupDisable(
@@ -1839,8 +1829,8 @@ export function coerceToDoubleBlankline(_input?: T.DoubleBlankline.Loose): typeo
 	return F.buildDoubleBlankline;
 }
 
-export function coerceToUnicodePropertyName<const I extends T.UnicodePropertyName.Loose>(
-	input: RefusingInput<I, T.UnicodePropertyName.Loose>
+export function coerceToUnicodePropertyName<const A extends [input: T.UnicodePropertyName.Loose]>(
+	...input: A & RefusingArgument<A, T.UnicodePropertyName.Loose>
 ): ReturnType<typeof F.buildUnicodePropertyName>;
 
 export function coerceToUnicodePropertyName(

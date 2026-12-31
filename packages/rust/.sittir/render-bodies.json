@@ -1622,11 +1622,7 @@
 		},
 		{
 			"kind": "text",
-			"text": "|",
-			"join": {
-				"previous": false,
-				"next": true
-			}
+			"text": "|"
 		},
 		{
 			"kind": "seam",
@@ -1652,11 +1648,7 @@
 		},
 		{
 			"kind": "text",
-			"text": "|",
-			"join": {
-				"previous": true,
-				"next": false
-			}
+			"text": "|"
 		},
 		{
 			"kind": "seam",
@@ -6488,12 +6480,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "operator",
-			"join": {
-				"previous": false,
-				"next": true,
-				"ends": "."
-			}
+			"name": "operator"
 		},
 		{
 			"kind": "seam",

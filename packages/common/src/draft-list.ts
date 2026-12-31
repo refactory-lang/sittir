@@ -102,9 +102,13 @@ export class DraftOrder {
 	#near = 0;
 	#nearStart = 0;
 
-	constructor(length: number) {
-		this.#pieces = length === 0 ? [] : [{ start: 0, length }];
+	constructor(length: number, added?: Added[]) {
+		this.#pieces = length === 0 ? [] : [added ?? { start: 0, length }];
 		this.#length = length;
+	}
+
+	static ofValues(values: readonly unknown[]): DraftOrder {
+		return new DraftOrder(values.length, values.map((value) => new Added(value)));
 	}
 
 	get length(): number {
@@ -128,6 +132,12 @@ export class DraftOrder {
 
 	*entries(): Generator<Entry> {
 		for (const piece of this.#pieces) for (let at = 0; at < piece.length; at++) yield entryIn(piece, at);
+	}
+
+	values(valueOf: (entry: Entry) => unknown): unknown[] {
+		const values: unknown[] = [];
+		for (const piece of this.#pieces) for (let at = 0; at < piece.length; at++) values.push(valueOf(entryIn(piece, at)));
+		return values;
 	}
 
 	*spans(): Generator<KeptRun | readonly { readonly value: unknown }[]> {
@@ -208,8 +218,8 @@ function piecesOf(entries: readonly Entry[]): Piece[] {
 
 export class DraftList {
 	readonly #items: DraftItems;
-	readonly #read = new Map<number, unknown>();
-	readonly #replaced = new Map<number, unknown>();
+	#read: Map<number, unknown> | undefined;
+	#replaced: Map<number, unknown> | undefined;
 	#order: DraftOrder | undefined;
 	#changed = false;
 
@@ -239,7 +249,7 @@ export class DraftList {
 
 	set(index: number, value: unknown): void {
 		const entry = this.#entry(index);
-		if (typeof entry === 'number') this.#replaced.set(entry, value);
+		if (typeof entry === 'number') (this.#replaced ??= new Map()).set(entry, value);
 		else {
 			const order = this.#ordered();
 			if (index >= order.length) order.resize(index + 1);
@@ -274,8 +284,14 @@ export class DraftList {
 		return removed;
 	}
 
+	items(): unknown[] {
+		if (this.#order !== undefined) return this.#order.values((entry) => this.#valueOf(entry));
+		return Array.from({ length: this.#items.length }, (_, at) => this.#valueOf(at));
+	}
+
 	assign(values: readonly unknown[]): void {
-		this.#arrange(values.map((value) => new Added(value)));
+		this.#order = DraftOrder.ofValues(values);
+		this.#write();
 	}
 
 	reverse(): void {
@@ -291,8 +307,8 @@ export class DraftList {
 	}
 
 	*touched(): Generator<unknown> {
-		yield* this.#read.values();
-		yield* this.#replaced.values();
+		if (this.#read !== undefined) yield* this.#read.values();
+		if (this.#replaced !== undefined) yield* this.#replaced.values();
 		if (this.#order !== undefined) for (const span of this.#order.spans()) if (Array.isArray(span)) for (const added of span) yield added.value;
 	}
 
@@ -303,8 +319,8 @@ export class DraftList {
 	}
 
 	*parts(stays: (value: unknown) => boolean): Generator<KeptRun | DraftPlace | undefined> {
-		const cuts = [...this.#replaced.keys()];
-		for (const [at, value] of this.#read) if (!this.#replaced.has(at) && !stays(value)) cuts.push(at);
+		const cuts = [...(this.#replaced?.keys() ?? [])];
+		for (const [at, value] of this.#read ?? []) if (this.#replaced?.has(at) !== true && !stays(value)) cuts.push(at);
 		if (cuts.length > 1) cuts.sort((one, other) => one - other);
 		const spans = this.#order === undefined ? [{ start: 0, length: this.#items.length }] : this.#order.spans();
 		for (const span of spans) {
@@ -351,16 +367,17 @@ export class DraftList {
 
 	#valueOf(entry: Entry): unknown {
 		if (typeof entry !== 'number') return entry?.value;
-		if (this.#replaced.has(entry)) return this.#replaced.get(entry);
-		if (!this.#read.has(entry)) this.#read.set(entry, this.#items.read(entry));
-		return this.#read.get(entry);
+		if (this.#replaced?.has(entry) === true) return this.#replaced.get(entry);
+		const read = (this.#read ??= new Map());
+		if (!read.has(entry)) read.set(entry, this.#items.read(entry));
+		return read.get(entry);
 	}
 
 	#placeOf(entry: Entry): DraftPlace | undefined {
 		if (entry === undefined) return undefined;
 		if (typeof entry !== 'number') return { original: undefined, value: entry.value };
-		if (this.#replaced.has(entry)) return { original: undefined, value: this.#replaced.get(entry) };
-		return { original: entry, value: this.#read.has(entry) ? this.#read.get(entry) : UNREAD };
+		if (this.#replaced?.has(entry) === true) return { original: undefined, value: this.#replaced.get(entry) };
+		return { original: entry, value: this.#read?.has(entry) === true ? this.#read.get(entry) : UNREAD };
 	}
 }
 

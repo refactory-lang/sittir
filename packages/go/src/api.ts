@@ -18,7 +18,15 @@ import type { GoMap } from './portable/map.js';
 import type { TSKindId } from './kinds.js';
 import type { FixedTextKindId, TypeKeyOf, NamespaceMap, GoNode, GoTypeMap } from './types.js';
 import type { IndentChar, Options } from './options.js';
-import { querySlots, querySlotPaths, querySlotKinds, structure, triviaFacts } from './utils.js';
+import {
+	querySlots,
+	querySlotPaths,
+	querySlotKinds,
+	visitStored,
+	visitPlaces,
+	structure,
+	triviaFacts
+} from './utils.js';
 import { buildCommentBlock, buildCommentLine } from './factories/raw.js';
 import { coerceToCommentLine } from './factories/coerce.js';
 import { viewNode } from './factories/objects.js';
@@ -60,6 +68,10 @@ export interface GoAPI extends LanguageAPI {
 	};
 }
 
+/**
+ * The hooks `createEngine` loads this language by. A builder taken from `namespaces` directly runs outside an engine,
+ * so nothing it is given is checked at run time.
+ */
 export const hooks: LanguageHooks<GoAPI> = Object.freeze<LanguageHooks<GoAPI>>({
 	name: 'go',
 	renderModuleHash: RENDER_MODULE_HASH,
@@ -70,12 +82,13 @@ export const hooks: LanguageHooks<GoAPI> = Object.freeze<LanguageHooks<GoAPI>>({
 	records: () => import('./factories/records.js'),
 	draftBuilders: () => import('./factories/draft.js'),
 	setters: () => import('./factories/setters.js'),
+	counts: () => import('./factories/counts.js'),
 	resolveSlot: () => import('./factories/coerce.js').then((m) => m.resolveSlot),
 	trivia: Object.freeze({
 		...triviaFacts,
 		comment: coerceToCommentLine,
 		spelled: Object.freeze([
-			{ open: '/*', close: '/', build: (text: string) => buildCommentBlock(text as `/*${string}/`, false) },
+			{ open: '/*', close: '*/', build: (text: string) => buildCommentBlock(text as `/*${string}*/`, false) },
 			{ open: '//', close: '', build: (text: string) => buildCommentLine(text as `//${string}`, false) }
 		])
 	}),
@@ -83,6 +96,8 @@ export const hooks: LanguageHooks<GoAPI> = Object.freeze<LanguageHooks<GoAPI>>({
 	querySlots,
 	querySlotPaths,
 	querySlotKinds,
+	visitStored,
+	visitPlaces,
 	nativeSlots,
 	structure,
 	membership: Object.freeze({ isMember, membersOf }),

@@ -49,7 +49,7 @@ describe('Factory shape — branch node', () => {
 		name: 'my_fn',
 		parameters: [],
 		body: minimalBlock
-	} as any);
+	} as never);
 
 	it('FR-001: $fields wrapper is absent — no $fields key on node', () => {
 		expect(Object.prototype.hasOwnProperty.call(node, '$fields')).toBe(false);
@@ -149,14 +149,14 @@ describe('Factory shape — leaf node', () => {
 // pinned by the `it.fails` cases: $with non-enumerability, the frozen-result
 // contract, and Object.keys exclusion.
 describe('$with namespace', () => {
-	const original = rs.build.functionItem({ name: 'original', parameters: [], body: minimalBlock } as any);
+	const original = rs.build.functionItem({ name: 'original', parameters: [], body: minimalBlock } as never);
 
 	it.fails('$with is non-enumerable on the node', () => {
 		expect(isNonEnumerable(original, '$with')).toBe(true);
 	});
 
 	it('$with.name produces an updated node', () => {
-		const original = verifying.build.functionItem({ name: 'original', parameters: [], body: minimalBlock } as any);
+		const original = verifying.build.functionItem({ name: 'original', parameters: [], body: minimalBlock } as never);
 		const withNs = (original as unknown as Record<string, unknown>)['$with'] as Record<string, unknown>;
 		expect(withNs).toBeDefined();
 		const setters = withNs as { name(v: unknown): unknown };
@@ -185,7 +185,7 @@ describe('$with namespace', () => {
 
 describe('JSON serialization', () => {
 	it('refuses a node by name, and with one function every node shares', () => {
-		const node = rs.build.functionItem({ name: 'serialize_me', parameters: [], body: minimalBlock } as any);
+		const node = rs.build.functionItem({ name: 'serialize_me', parameters: [], body: minimalBlock } as never);
 		const parsed = rs.parse('fn f() {}').statements()[0]!;
 		expect(() => JSON.stringify(node)).toThrow('toJSON: a node has no JSON form');
 		expect(() => JSON.stringify({ wrapped: [parsed] })).toThrow('toJSON: a node has no JSON form');
@@ -227,7 +227,7 @@ describe('Factory shape — container node', () => {
 describe('$fields absent from factory output', () => {
 	// Test a variety of node kinds to confirm $fields is never present
 	const nodes = [
-		rs.build.functionItem({ name: 'f', parameters: [], body: minimalBlock } as any),
+		rs.build.functionItem({ name: 'f', parameters: [], body: minimalBlock } as never),
 		rs.build.declarationList(),
 		rs.build.identifier('x1')
 	];

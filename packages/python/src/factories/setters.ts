@@ -16,6 +16,7 @@ import {
 	seatWith,
 	rebuilt,
 	applySetter,
+	refuseSetting,
 	describeValue,
 	restItems,
 	admitAliasContent,
@@ -625,6 +626,17 @@ function _buildImportList$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'ImportList.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.ImportList as const,
@@ -4718,6 +4730,17 @@ function _buildParametersElements$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'ParametersElements.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.ParametersElements as const,
@@ -4826,6 +4849,17 @@ function _buildPatterns$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'Patterns.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(source, TSKindId.Patterns as const, _delimiter, undefined) as unknown as T.Patterns.Bound;
 		}
 	}
@@ -7584,6 +7618,17 @@ function _buildCollectionElements$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'CollectionElements.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.CollectionElements as const,
@@ -8253,6 +8298,17 @@ function _buildSimpleStatementsElements$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'SimpleStatementsElements.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.SimpleStatementsElements as const,
@@ -8361,6 +8417,17 @@ function _buildWithClauseWithItems$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'WithClauseWithItems.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.WithClauseWithItems as const,
@@ -8476,6 +8543,13 @@ function _buildTypes$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting('Types.delimiter', 'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken', _delimiter);
 			return setListOptions(source, TSKindId.Types as const, _delimiter, undefined) as unknown as T.Types.Bound;
 		}
 	}
@@ -8611,6 +8685,17 @@ function _buildArgumentListElements$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'ArgumentListElements.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.ArgumentListElements as const,
@@ -8729,6 +8814,17 @@ function _buildListPatternCasePatterns$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'ListPatternCasePatterns.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.ListPatternCasePatterns as const,
@@ -8851,6 +8947,17 @@ function _buildDictPatternElements$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'DictPatternElements.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.DictPatternElements as const,
@@ -8969,6 +9076,17 @@ function _buildSubscripts$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'Subscripts.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.Subscripts as const,
@@ -9081,6 +9199,17 @@ function _buildDictionaryElements$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'DictionaryElements.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.DictionaryElements as const,
@@ -9268,6 +9397,17 @@ function _buildTypeParamsItems$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'TypeParamsItems.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.TypeParamsItems as const,
@@ -9599,6 +9739,17 @@ function _buildPrintArguments$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'PrintArguments.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.PrintArguments as const,
@@ -9707,6 +9858,17 @@ function _buildPrintChevronArguments$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'PrintChevronArguments.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.PrintChevronArguments as const,
@@ -10006,6 +10168,17 @@ function _buildClassPatternArguments$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'ClassPatternArguments.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.ClassPatternArguments as const,
@@ -12189,6 +12362,17 @@ function _buildExpressionStatementTuple$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'ExpressionStatementTuple.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.ExpressionStatementTuple as const,
@@ -12297,6 +12481,17 @@ function _buildWithClauseBare$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'WithClauseBare.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.WithClauseBare as const,
@@ -13138,6 +13333,13 @@ function _buildNames$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting('Names.delimiter', 'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken', _delimiter);
 			return setListOptions(source, TSKindId.Names as const, _delimiter, undefined) as unknown as T.Names.Bound;
 		}
 	}
@@ -15104,4 +15306,322 @@ export function withNode(node: object, setter: string, args: readonly unknown[])
 			return withMethodDeclaration(node, setter, args);
 	}
 	throw new Error(`no builder writes kind ${kind}, so a node of that kind has no $with`);
+}
+
+export function setterTakes(kind: number, setter: string): number | undefined {
+	switch (kind) {
+		case 73 /* Comment */:
+			return setter === 'content' ? 1 : undefined;
+		case 91 /* IntegerHexLong */:
+			return setter === 'radixPrefix' || setter === 'content' || setter === 'marker' ? 1 : undefined;
+		case 92 /* IntegerHexPlain */:
+			return setter === 'radixPrefix' || setter === 'content' ? 1 : undefined;
+		case 93 /* IntegerOctalLong */:
+			return setter === 'radixPrefix' || setter === 'content' || setter === 'marker' ? 1 : undefined;
+		case 94 /* IntegerOctalPlain */:
+			return setter === 'radixPrefix' || setter === 'content' ? 1 : undefined;
+		case 95 /* IntegerBinaryLong */:
+			return setter === 'radixPrefix' || setter === 'content' || setter === 'marker' ? 1 : undefined;
+		case 96 /* IntegerBinaryPlain */:
+			return setter === 'radixPrefix' || setter === 'content' ? 1 : undefined;
+		case 97 /* IntegerLegacyOctalLong */:
+			return setter === 'content' || setter === 'marker' ? 1 : undefined;
+		case 98 /* IntegerLegacyOctalPlain */:
+			return setter === 'content' ? 1 : undefined;
+		case 99 /* IntegerDecimalLong */:
+			return setter === 'content' || setter === 'marker' ? 1 : undefined;
+		case 100 /* IntegerDecimalImaginary */:
+			return setter === 'content' || setter === 'marker' ? 1 : undefined;
+		case 102 /* FloatPoint */:
+			return setter === 'integer' ||
+				setter === 'fraction' ||
+				setter === 'marker' ||
+				setter === 'exponentSign' ||
+				setter === 'exponent' ||
+				setter === 'imaginary'
+				? 1
+				: undefined;
+		case 103 /* FloatLeadingPoint */:
+			return setter === 'integer' ||
+				setter === 'fraction' ||
+				setter === 'marker' ||
+				setter === 'exponentSign' ||
+				setter === 'exponent' ||
+				setter === 'imaginary'
+				? 1
+				: undefined;
+		case 104 /* FloatScientific */:
+			return setter === 'integer' ||
+				setter === 'marker' ||
+				setter === 'exponentSign' ||
+				setter === 'exponent' ||
+				setter === 'imaginary'
+				? 1
+				: undefined;
+		case 105 /* EscapeSequenceUnicodeFixed */:
+			return setter === 'content' ? 1 : undefined;
+		case 106 /* EscapeSequenceUnicodeWide */:
+			return setter === 'content' ? 1 : undefined;
+		case 107 /* EscapeSequenceHex */:
+			return setter === 'content' ? 1 : undefined;
+		case 108 /* EscapeSequenceOctal */:
+			return setter === 'content' ? 1 : undefined;
+		case 109 /* EscapeSequenceLineBreak */:
+			return setter === 'content' ? 1 : undefined;
+		case 110 /* EscapeSequenceSimple */:
+			return setter === 'content' ? 1 : undefined;
+		case 111 /* EscapeSequenceNamed */:
+			return setter === 'content' ? 1 : undefined;
+		case 125 /* StringStart */:
+			return setter === 'prefix' || setter === 'quote' ? 1 : undefined;
+		case 128 /* StringEnd */:
+			return setter === 'content' || setter === 'quote' ? 1 : undefined;
+		case 137 /* ImportStatement */:
+			return setter === 'lazy' ? 1 : undefined;
+		case 138 /* ImportPrefix */:
+			return setter === 'dots' ? 1 : undefined;
+		case 139 /* RelativeImport */:
+			return setter === 'level' || setter === 'module' ? 1 : undefined;
+		case 140 /* FutureImportStatement */:
+			return setter === 'content' ? 1 : undefined;
+		case 141 /* ImportFromStatement */:
+			return setter === 'lazy' || setter === 'module' || setter === 'content' ? 1 : undefined;
+		case 142 /* ImportList */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 143 /* AliasedImport */:
+			return setter === 'export' || setter === 'name' ? 1 : undefined;
+		case 146 /* Chevron */:
+			return setter === 'expression' ? 1 : undefined;
+		case 147 /* AssertStatement */:
+			return setter === 'condition' || setter === 'message' ? 1 : undefined;
+		case 148 /* ExpressionStatement */:
+			return setter === 'content' ? 1 : undefined;
+		case 149 /* NamedExpression */:
+			return setter === 'left' || setter === 'right' ? 1 : undefined;
+		case 150 /* NamedExpressionLhs */:
+			return setter === 'identifier' ? 1 : undefined;
+		case 151 /* ReturnStatement */:
+			return setter === 'expressions' ? 1 : undefined;
+		case 152 /* DeleteStatement */:
+			return setter === 'expressions' ? 1 : undefined;
+		case 153 /* RaiseStatement */:
+			return setter === 'expressions' || setter === 'cause' ? 1 : undefined;
+		case 157 /* IfStatement */:
+			return setter === 'condition' ? 1 : undefined;
+		case 158 /* ElifClause */:
+			return setter === 'condition' ? 1 : undefined;
+		case 160 /* MatchStatement */:
+			return setter === 'subject' ? 1 : undefined;
+		case 162 /* CaseClause */:
+			return setter === 'pattern' || setter === 'guard' ? 1 : undefined;
+		case 163 /* ForStatement */:
+			return setter === 'async' || setter === 'target' || setter === 'iterable' ? 1 : undefined;
+		case 164 /* WhileStatement */:
+			return setter === 'condition' ? 1 : undefined;
+		case 166 /* ExceptClause */:
+			return setter === 'group' || setter === 'exception' ? 1 : undefined;
+		case 168 /* WithStatement */:
+			return setter === 'async' ? 1 : undefined;
+		case 170 /* WithItem */:
+			return setter === 'value' ? 1 : undefined;
+		case 171 /* FunctionDefinition */:
+			return setter === 'async' || setter === 'name' || setter === 'returnType' ? 1 : undefined;
+		case 174 /* ListSplat */:
+			return setter === 'expression' ? 1 : undefined;
+		case 175 /* DictionarySplat */:
+			return setter === 'expression' ? 1 : undefined;
+		case 178 /* ExecStatement */:
+			return setter === 'code' || setter === 'globals' || setter === 'locals' ? 1 : undefined;
+		case 179 /* TypeAliasStatement */:
+			return setter === 'name' || setter === 'value' ? 1 : undefined;
+		case 180 /* ClassDefinition */:
+			return setter === 'name' ? 1 : undefined;
+		case 182 /* ParenthesizedListSplat */:
+			return setter === 'expression' ? 1 : undefined;
+		case 184 /* DecoratedDefinition */:
+			return setter === 'definition' ? 1 : undefined;
+		case 187 /* ExpressionList */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 188 /* DottedName */:
+			return setter === 'qualifier' || setter === 'name' ? 1 : undefined;
+		case 189 /* CasePattern */:
+			return setter === 'content' ? 1 : undefined;
+		case 190 /* SimplePattern */:
+			return setter === 'content' ? 1 : undefined;
+		case 191 /* CaseAsPattern */:
+			return setter === 'casePattern' || setter === 'identifier' ? 1 : undefined;
+		case 194 /* KeyValuePattern */:
+			return setter === 'key' || setter === 'value' ? 1 : undefined;
+		case 195 /* KeywordPattern */:
+			return setter === 'member' || setter === 'pattern' ? 1 : undefined;
+		case 196 /* ClassPattern */:
+			return setter === 'type' ? 1 : undefined;
+		case 197 /* ComplexPattern */:
+			return setter === 'negative' || setter === 'left' || setter === 'operator' || setter === 'right' ? 1 : undefined;
+		case 198 /* ParametersElements */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 199 /* Patterns */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 204 /* DefaultParameter */:
+			return setter === 'default' ? 1 : undefined;
+		case 205 /* TypedDefaultParameter */:
+			return setter === 'name' || setter === 'type' || setter === 'default' ? 1 : undefined;
+		case 206 /* SpreadPattern */:
+			return setter === 'pattern' ? 1 : undefined;
+		case 207 /* MapSpreadPattern */:
+			return setter === 'pattern' ? 1 : undefined;
+		case 208 /* AsPattern */:
+			return setter === 'expression' || setter === 'alias' ? 1 : undefined;
+		case 211 /* NotOperator */:
+			return setter === 'argument' ? 1 : undefined;
+		case 212 /* BooleanOperator */:
+			return setter === 'left' || setter === 'operator' || setter === 'right' ? 1 : undefined;
+		case 213 /* BinaryOperator */:
+			return setter === 'left' || setter === 'operator' || setter === 'right' ? 1 : undefined;
+		case 214 /* UnaryOperator */:
+			return setter === 'operator' || setter === 'argument' ? 1 : undefined;
+		case 217 /* ComparisonOperator */:
+			return setter === 'left' ? 1 : undefined;
+		case 218 /* Lambda */:
+			return setter === 'body' ? 1 : undefined;
+		case 220 /* AugmentedAssignment */:
+			return setter === 'left' || setter === 'operator' || setter === 'right' ? 1 : undefined;
+		case 221 /* BareTuplePattern */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 223 /* Yield */:
+			return setter === 'content' ? 1 : undefined;
+		case 224 /* Attribute */:
+			return setter === 'object' || setter === 'property' ? 1 : undefined;
+		case 225 /* Subscript */:
+			return setter === 'object' ? 1 : undefined;
+		case 226 /* Slice */:
+			return setter === 'start' || setter === 'stop' || setter === 'step' || setter === 'expression' ? 1 : undefined;
+		case 227 /* Call */:
+			return setter === 'callee' ? 1 : undefined;
+		case 228 /* TypedParameter */:
+			return setter === 'name' || setter === 'type' ? 1 : undefined;
+		case 229 /* Type */:
+			return setter === 'content' ? 1 : undefined;
+		case 230 /* SplatType */:
+			return setter === 'type' ? 1 : undefined;
+		case 231 /* GenericType */:
+			return setter === 'type' ? 1 : undefined;
+		case 233 /* ConstrainedType */:
+			return setter === 'baseType' || setter === 'constraint' ? 1 : undefined;
+		case 234 /* MemberType */:
+			return setter === 'qualifier' || setter === 'name' ? 1 : undefined;
+		case 235 /* KeywordArgument */:
+			return setter === 'parameter' || setter === 'value' ? 1 : undefined;
+		case 240 /* Pair */:
+			return setter === 'key' || setter === 'value' ? 1 : undefined;
+		case 241 /* ListComprehension */:
+			return setter === 'body' ? 1 : undefined;
+		case 242 /* DictionaryComprehension */:
+			return setter === 'body' ? 1 : undefined;
+		case 243 /* SetComprehension */:
+			return setter === 'body' ? 1 : undefined;
+		case 244 /* GeneratorExpression */:
+			return setter === 'body' ? 1 : undefined;
+		case 245 /* ParenthesizedExpression */:
+			return setter === 'expression' ? 1 : undefined;
+		case 246 /* CollectionElements */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 247 /* ForInClause */:
+			return setter === 'async' || setter === 'target' || setter === 'iterable' ? 1 : undefined;
+		case 248 /* IfClause */:
+			return setter === 'condition' ? 1 : undefined;
+		case 249 /* ConditionalExpression */:
+			return setter === 'consequence' || setter === 'condition' || setter === 'alternative' ? 1 : undefined;
+		case 251 /* String */:
+			return setter === 'stringStart' || setter === 'stringEnd' || setter === 'prefix' ? 1 : undefined;
+		case 253 /* Interpolation */:
+			return setter === 'expression' || setter === 'debug' || setter === 'conversion' ? 1 : undefined;
+		case 260 /* Await */:
+			return setter === 'expression' ? 1 : undefined;
+		case 263 /* SimpleStatementsElements */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 264 /* WithClauseWithItems */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 265 /* Types */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 266 /* ArgumentListElements */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 267 /* ListPatternCasePatterns */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 268 /* DictPatternElements */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 269 /* Subscripts */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 270 /* DictionaryElements */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 271 /* SliceGroup */:
+			return setter === 'expression' ? 1 : undefined;
+		case 278 /* TypeParamsItems */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 279 /* TuplePatternElements */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 281 /* TupleElements */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 282 /* CaseTuplePatternElements */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 283 /* PrintArguments */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 284 /* PrintChevronArguments */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 285 /* PrintStatementChevron */:
+			return setter === 'chevron' ? 1 : undefined;
+		case 288 /* ClassPatternArguments */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 295 /* SimplePatternNegative */:
+			return setter === 'value' ? 1 : undefined;
+		case 296 /* ExceptClauseExceptionNamed */:
+			return setter === 'value' || setter === 'alias' ? 1 : undefined;
+		case 298 /* ExceptClauseException */:
+			return setter === 'content' ? 1 : undefined;
+		case 302 /* AssignmentUntyped */:
+			return setter === 'name' || setter === 'value' ? 1 : undefined;
+		case 303 /* AssignmentUninitialized */:
+			return setter === 'name' || setter === 'type' ? 1 : undefined;
+		case 304 /* AssignmentTyped */:
+			return setter === 'name' || setter === 'type' || setter === 'value' ? 1 : undefined;
+		case 305 /* ExpressionStatementTuple */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 306 /* WithClauseBare */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 311 /* NamespaceImportDeclaration */:
+			return setter === 'module' || setter === 'name' ? 1 : undefined;
+		case 312 /* ComparisonOperatorComparator */:
+			return setter === 'operators' || setter === 'primaryExpression' ? 1 : undefined;
+		case 313 /* YieldFromClause */:
+			return setter === 'expression' ? 1 : undefined;
+		case 323 /* CaseParenthesizedPattern */:
+			return setter === 'pattern' ? 1 : undefined;
+		case 326 /* DecoratorPlain */:
+			return setter === 'path' ? 1 : undefined;
+		case 327 /* DecoratorCall */:
+			return setter === 'path' ? 1 : undefined;
+		case 328 /* DecoratorExpression */:
+			return setter === 'expression' ? 1 : undefined;
+		case 329 /* Names */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 331 /* TypeParamTypeVar */:
+			return setter === 'name' || setter === 'bounds' || setter === 'default' ? 1 : undefined;
+		case 332 /* TypeParamTypeVarTuple */:
+			return setter === 'name' || setter === 'default' ? 1 : undefined;
+		case 333 /* TypeParamParamSpec */:
+			return setter === 'name' || setter === 'default' ? 1 : undefined;
+		case 334 /* ParenthesizedPattern */:
+			return setter === 'pattern' ? 1 : undefined;
+		case 335 /* ConstructorDeclaration */:
+			return setter === 'async' || setter === 'returnType' ? 1 : undefined;
+		case 339 /* DecoratedDefinitionClassDeclaration */:
+			return setter === 'definition' ? 1 : undefined;
+		case 378 /* AsPatternTarget */:
+			return setter === 'content' ? 1 : undefined;
+		case 379 /* FormatExpression */:
+			return setter === 'expression' || setter === 'debug' || setter === 'conversion' ? 1 : undefined;
+		case 380 /* MethodDeclaration */:
+			return setter === 'async' || setter === 'name' || setter === 'returnType' ? 1 : undefined;
+	}
+	return undefined;
 }

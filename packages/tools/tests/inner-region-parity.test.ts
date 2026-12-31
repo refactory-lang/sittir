@@ -12,7 +12,7 @@ import { loadCorpusEntries, loadKindIdFromName, loadLanguageForGrammar, loadNode
 
 const INNER_COMMENT: Readonly<Record<string, string>> = { go: '/* inner */', python: '# inner', rust: '/* inner */', scm: '; inner', typescript: '/* inner */' };
 
-type Sided = { readonly $trivia: { with(sides: { readonly inner: readonly unknown[] }): unknown } };
+type SidedDraft = { readonly $trivia: { inner: readonly unknown[] } };
 type Rendered = { $render(): unknown };
 
 const outcome = (edit: () => unknown): string => {
@@ -31,7 +31,7 @@ describe.each(['go', 'java', 'python', 'rust', 'scm', 'typescript'])('%s: one ru
 		const { innerRegions, namedUnits } = hooks.trivia;
 		const accessorOf = await loadSlotAccessorOf(grammar);
 		const comment = INNER_COMMENT[grammar] ?? '/* inner */';
-		const entry = grammar in INNER_COMMENT ? comment : (engine.build as any).blockComment(' inner *');
+		const entry = grammar in INNER_COMMENT ? comment : (engine.build as any).blockComment(' inner ');
 		const wrong: string[] = [];
 		const seen = { empty: 0, full: 0 };
 		for (const { name, source } of loadCorpusEntries(grammar)) {
@@ -43,7 +43,7 @@ describe.each(['go', 'java', 'python', 'rust', 'scm', 'typescript'])('%s: one ru
 				const empty = storesNothingIn(node as AnyUntypedNode, region, namedUnits);
 				seen[empty ? 'empty' : 'full']++;
 				if (engine.isEmptyNode(node as never) !== empty) wrong.push(`${at}: empty by its slots is ${empty}, the guard says ${!empty}`);
-				const printed = outcome(() => ((node as any).$withEdits((draft: any) => void (draft as unknown as Sided).$trivia.with({ inner: [entry] })) as unknown as Rendered).$render());
+				const printed = outcome(() => ((node as any).$withEdits((draft: any) => void ((draft as unknown as SidedDraft).$trivia.inner = [entry])) as unknown as Rendered).$render());
 				const refusal = `refused: trivia: ${hooks.trivia.kindName(node.$type)} is not empty; attach to a child with leading/trailing`;
 				if (empty ? printed.startsWith('refused: ') || !printed.includes(comment) : printed !== refusal) wrong.push(`${at}: empty by its slots is ${empty}, the comment gives ${printed.slice(0, 160)}`);
 			});

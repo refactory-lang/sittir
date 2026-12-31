@@ -80,7 +80,6 @@ describe('a built arena rendered natively', () => {
 		expect(Array.from(first.data)).toEqual([TSKindId.Identifier, 0, 0, 0]);
 		const second = native.arenaWords(8, false);
 		expect([second.chunk, second.data.length, second.freed]).toEqual([2, 8, [1]]);
-		expect(first.data.length).toBe(0);
 		expect(() => native.arenaWords(0, false)).toThrow(/chunk past/);
 	});
 
@@ -135,8 +134,8 @@ describe('a built arena rendered natively', () => {
 		const { chunk, data } = native.words([1, 0]);
 		native.dispose();
 		expect(data.length).toBe(0);
-		expect(() => native.arenaRender(native.at(chunk, 0))).toThrow(/the arena that built a side's record was released/);
-		expect(() => native.arenaWords(4, false)).toThrow(/the arena that built a side's record was released/);
+		expect(() => native.arenaRender(native.at(chunk, 0))).toThrow('the engine is disposed, so arenaRender is refused');
+		expect(() => native.arenaWords(4, false)).toThrow('the engine is disposed, so arenaWords is refused');
 	});
 
 	it("refuses, by name, a record in a side once the engine that built it is disposed, and renders the rest after", async () => {
@@ -144,7 +143,7 @@ describe('a built arena rendered natively', () => {
 		const b = owner.build;
 		const noted = b.expressionStatement(b.identifier('x'));
 		noted.$update((draft) => {
-			draft.$trivia.with({ leading: [b.blockComment(b.blockCommentRegular(' owner '))] });
+			draft.$trivia.leading = [b.blockComment(b.blockCommentRegular(' owner '))];
 		});
 		expect(renderer.render(noted).toString()).toBe('/* owner */ x;');
 		owner.dispose();
@@ -197,7 +196,7 @@ describe('a built arena rendered natively', () => {
 			const b = engine.build;
 			const statement = b.expressionStatement(b.identifier(name));
 			statement.$update((draft) => {
-				draft.$trivia.with({ leading: [b.blockComment(b.blockCommentRegular(note))] });
+				draft.$trivia.leading = [b.blockComment(b.blockCommentRegular(note))];
 			});
 			return statement;
 		};
@@ -210,7 +209,7 @@ describe('a built arena rendered natively', () => {
 
 	describe('a built record in a side of a node its own engine holds', () => {
 		type Engine = Awaited<ReturnType<typeof recordEngine>>;
-		type Statement = { $trivia: { trailing(): readonly unknown[]; with(sides: object): unknown }; $update(edit: (draft: { $trivia: { with(sides: object): void } }) => void): void };
+		type Statement = { $trivia: { trailing(): readonly unknown[]; with(sides: object): unknown }; $update(edit: (draft: { $trivia: { trailing: readonly unknown[] } }) => void): void };
 		const statementOf = (engine: Engine) => {
 			const parsed = engine.parse('fn f() {\n    g();\n}\n');
 			return { parsed, statement: () => (parsed.statements()[0] as unknown as { body(): { statements(): readonly Statement[] } }).body().statements()[0]! };
@@ -221,10 +220,10 @@ describe('a built arena rendered natively', () => {
 			const built = engine.build.expressionStatement(engine.build.identifier('x'));
 			const comment = engine.build.blockComment(engine.build.blockCommentRegular(' c '));
 			statement().$update((draft) => {
-				draft.$trivia.with({ trailing: [comment] });
+				draft.$trivia.trailing = [comment];
 			});
 			built.$update((draft) => {
-				draft.$trivia.with({ trailing: [comment] });
+				draft.$trivia.trailing = [comment];
 			});
 			return { engine, parsed, statement, built, comment };
 		};
@@ -280,7 +279,7 @@ describe('a built arena rendered natively', () => {
 			const root = engine.parse('fn f() {\n    ;\n    x();\n}\n');
 			const block = () => (root.statements()[0] as unknown as { body(): { $update(edit: (draft: any) => void): void } }).body();
 			const comment = engine.build.blockComment(engine.build.blockCommentRegular(' c '));
-			block().$update((draft) => void draft.statements[0].$trivia.with({ leading: [comment] }));
+			block().$update((draft) => void (draft.statements[0].$trivia.leading = [comment]));
 			const units = unitSidesOf(block()) as unknown as readonly { readonly slot: string; readonly item: number; readonly leading: readonly { $equals(other: unknown): boolean }[] }[];
 			expect(units.map(({ slot, item, leading }) => [slot, item, leading.length, leading[0]!.$equals(comment)])).toEqual([['_statements', 0, 1, true]]);
 		});

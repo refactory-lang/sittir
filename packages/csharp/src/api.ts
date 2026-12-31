@@ -18,7 +18,15 @@ import type { CsharpMap } from './portable/map.js';
 import type { TSKindId } from './kinds.js';
 import type { FixedTextKindId, TypeKeyOf, NamespaceMap, CsharpNode, CsharpTypeMap } from './types.js';
 import type { IndentChar, Options } from './options.js';
-import { querySlots, querySlotPaths, querySlotKinds, structure, triviaFacts } from './utils.js';
+import {
+	querySlots,
+	querySlotPaths,
+	querySlotKinds,
+	visitStored,
+	visitPlaces,
+	structure,
+	triviaFacts
+} from './utils.js';
 import { buildCommentArm1, buildCommentArm2 } from './factories/raw.js';
 import { coerceToCommentArm1 } from './factories/coerce.js';
 import { viewNode } from './factories/objects.js';
@@ -60,6 +68,10 @@ export interface CsharpAPI extends LanguageAPI {
 	};
 }
 
+/**
+ * The hooks `createEngine` loads this language by. A builder taken from `namespaces` directly runs outside an engine,
+ * so nothing it is given is checked at run time.
+ */
 export const hooks: LanguageHooks<CsharpAPI> = Object.freeze<LanguageHooks<CsharpAPI>>({
 	name: 'csharp',
 	renderModuleHash: RENDER_MODULE_HASH,
@@ -70,19 +82,22 @@ export const hooks: LanguageHooks<CsharpAPI> = Object.freeze<LanguageHooks<Cshar
 	records: () => import('./factories/records.js'),
 	draftBuilders: () => import('./factories/draft.js'),
 	setters: () => import('./factories/setters.js'),
+	counts: () => import('./factories/counts.js'),
 	resolveSlot: () => import('./factories/coerce.js').then((m) => m.resolveSlot),
 	trivia: Object.freeze({
 		...triviaFacts,
 		comment: coerceToCommentArm1,
 		spelled: Object.freeze([
 			{ open: '//', close: '', build: (text: string) => buildCommentArm1(text as `//${string}`, false) },
-			{ open: '/*', close: '/', build: (text: string) => buildCommentArm2(text as `/*${string}/`, false) }
+			{ open: '/*', close: '*/', build: (text: string) => buildCommentArm2(text as `/*${string}*/`, false) }
 		])
 	}),
 	rootKinds: Object.freeze([256]),
 	querySlots,
 	querySlotPaths,
 	querySlotKinds,
+	visitStored,
+	visitPlaces,
 	nativeSlots,
 	structure,
 	membership: Object.freeze({ isMember, membersOf }),

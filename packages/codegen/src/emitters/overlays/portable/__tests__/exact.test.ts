@@ -53,7 +53,7 @@ const exactOf = (grammar: string): Promise<ExactSlots> => {
 
 describe('exactSetsOf', () => {
 	it('keeps the paths a slot holds uncollapsed, where the role they share would admit the whole namespace', () => {
-		expect(setAt('attribute', 'path').kinds).toEqual(['identifier', 'identifier.qualified']);
+		expect(setAt('attribute', 'path').kinds).toEqual(['identifier.qualified', 'identifier.simple']);
 	});
 
 	it('keeps a kind whose modifier its arm builds out of raw, and puts one whose modifier no arm builds in the per-kind group', () => {
@@ -94,7 +94,7 @@ describe('exactSetsOf', () => {
 	}, 30_000);
 
 	it("narrows a slot to the kinds its claim's tests guarantee: a constant's name is the identifier its claim tests, where a variable's from the same field holds patterns too", () => {
-		expect(setIn(python, 'declaration.constant', 'name').kinds).toEqual(['identifier']);
+		expect(setIn(python, 'declaration.constant', 'name').kinds).toEqual(['identifier.simple']);
 		expect(setIn(python, 'declaration.variable', 'name').kinds).toContain('pattern.expression.collection.tuple');
 	});
 
@@ -110,7 +110,7 @@ describe('exactSetsOf', () => {
 
 	it("leaves out of a base path's slot what a refinement takes several steps down: a plain call's callee is neither, with type arguments or without", () => {
 		const callees = setAt('expression.call', 'callee').kinds;
-		expect(callees).toContain('identifier');
+		expect(callees).toContain('identifier.simple');
 		expect(callees).not.toContain('expression.member');
 		expect(callees).not.toContain('identifier.qualified');
 	});
@@ -131,7 +131,7 @@ describe('exactSetsOf', () => {
 
 	it("leaves out of a base path's slot what its refinement's selector on that slot takes: a pattern-named declarator reads as declaration.variable.pattern", async () => {
 		const typescript = await exactOf('typescript');
-		expect(setIn(typescript, 'declaration.variable', 'name').kinds).toEqual(['identifier']);
+		expect(setIn(typescript, 'declaration.variable', 'name').kinds).toEqual(['identifier.simple']);
 		expect(setIn(typescript, 'declaration.variable.pattern', 'name').kinds).toEqual(['pattern.expression.collection.list', 'pattern.expression.collection.object']);
 	}, FULL_PIPELINE_TIMEOUT);
 
@@ -177,7 +177,7 @@ describe('exactSetsOf, python', () => {
 	});
 
 	it("narrows a slot to the kind its claim's pattern pins: a constant's name is an identifier", () => {
-		expect(setIn(python, 'declaration.constant', 'name').kinds).toEqual(['identifier']);
+		expect(setIn(python, 'declaration.constant', 'name').kinds).toEqual(['identifier.simple']);
 	});
 });
 
@@ -209,7 +209,7 @@ describe('exactSetsOf, typescript', () => {
 		const PRIVATE = 'typescript:private_property_identifier';
 		expect(setIn(typescript, 'expression.binary.membership.in', 'left').unmapped).toContain(PRIVATE);
 		expect(setIn(typescript, 'expression.member', 'property').unmapped).toEqual([]);
-		expect(setIn(typescript, 'expression.member', 'property').kinds).toContain('identifier');
+		expect(setIn(typescript, 'expression.member', 'property').kinds).toContain('identifier.simple');
 	});
 
 	it('reads an alias that only relaxes the identifier it holds as that identifier, while a kind with a slot no claim reads stays raw', () => {

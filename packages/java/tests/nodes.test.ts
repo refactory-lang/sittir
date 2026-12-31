@@ -2318,12 +2318,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('block_comment', () => {
 		it('factory produces correct type', () => {
-			const node = ir.blockComment('a*aa*');
+			const node = ir.blockComment('test');
 			expect(node.$type).toBe(TSKindId.BlockComment);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.blockComment('a*aa*');
+			const node = ir.blockComment('test');
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});

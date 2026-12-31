@@ -26,17 +26,17 @@ function writeEachSide(rs: any, root: any, n: number, text: number): void {
 	expect(String(own.$render())).toBe(`/* ${body('own')} */ a;`);
 	const holder = rs.build.awaitExpression(rs.build.identifier('b'));
 	holder.expression().$update((draft: any) => {
-		draft.$trivia.with({ leading: [`/* ${body('site')} */`] });
+		draft.$trivia.leading = [`/* ${body('site')} */`];
 	});
 	expect(String(holder.$render())).toBe(`/* ${body('site')} */ b.await`);
 	root.$update((draft: any) => {
-		draft.statements[0].body.statements[0].$trivia.with({ trailing: [`/* ${body('parsed')} */`] });
-		draft.statements[1].$trivia.with({ trailing: [rs.build.lineComment(` ${body('unit')}`)] });
+		draft.statements[0].body.statements[0].$trivia.trailing = [`/* ${body('parsed')} */`];
+		draft.statements[1].$trivia.trailing = [rs.build.lineComment(` ${body('unit')}`)];
 	});
 	expect(String(root.$render())).toBe(`fn f() {\n    a; /* ${body('parsed')} */\n}\n\n/* c */ ; // ${body('unit')}\n`);
 	const held = rs.build.awaitExpression(rs.build.identifier('c'));
 	held.expression().$update((draft: any) => {
-		draft.$trivia.with({ leading: [`/* ${body('text')} */`, rs.build.blockComment(rs.build.blockCommentRegular(` ${body('record')} `))] });
+		draft.$trivia.leading = [`/* ${body('text')} */`, rs.build.blockComment(rs.build.blockCommentRegular(` ${body('record')} `))];
 	});
 	expect(String(held.expression().$render())).toBe(`/* ${body('text')} */ /* ${body('record')} */ c`);
 }

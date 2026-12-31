@@ -15,7 +15,7 @@ import type {
 	WidenSlots
 } from '@sittir/types';
 import type { EngineHandle, ListViewWrapper } from '@sittir/common/utils';
-import { checkDelimited, restItems, isNodeValue } from '@sittir/common/utils';
+import { checkDelimited, refuseSetting, restItems, isNodeValue } from '@sittir/common/utils';
 import { stageLeaf, stageNode } from '@sittir/common/utils';
 import * as D from './data.js';
 import * as R from './raw.js';
@@ -33,8 +33,6 @@ export function buildExpressionStatement(
 	value: Admit<
 		| T.ExpressionStatementTerminated
 		| T.UnsafeBlock
-		| T.AsyncBlock
-		| T.GenBlock
 		| T.TryBlock
 		| T.Block
 		| T.IfExpression
@@ -4253,11 +4251,11 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				{ delimiter: slots._delimiter, ...options } as never,
 				(slots._item ?? []) as never
 			);
-		case 450 /* ArrayExpressionRepeat */:
+		case 451 /* ArrayExpressionRepeat */:
 			return R.buildArrayExpressionRepeat({ element: slots._element, length: slots._length } as never);
-		case 451 /* ArrayExpressionList */:
+		case 452 /* ArrayExpressionList */:
 			return R.buildArrayExpressionList(slots._elements as never);
-		case 452 /* StructItemNamed */:
+		case 453 /* StructItemNamed */:
 			return R.buildStructItemNamed({
 				visibilityModifier: slots._visibility_modifier,
 				name: slots._name,
@@ -4265,7 +4263,7 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				whereClause: slots._where_clause,
 				body: slots._body
 			} as never);
-		case 453 /* StructItemTuple */:
+		case 454 /* StructItemTuple */:
 			return R.buildStructItemTuple({
 				visibilityModifier: slots._visibility_modifier,
 				name: slots._name,
@@ -4273,14 +4271,14 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				body: slots._body,
 				whereClause: slots._where_clause
 			} as never);
-		case 454 /* StructItemUnit */:
+		case 455 /* StructItemUnit */:
 			return R.buildStructItemUnit({
 				visibilityModifier: slots._visibility_modifier,
 				name: slots._name,
 				typeParameters: slots._type_parameters,
 				whereClause: slots._where_clause
 			} as never);
-		case 455 /* AttributedTypeParameter */:
+		case 456 /* AttributedTypeParameter */:
 			return R.buildAttributedTypeParameter({
 				attributeItems: slots._attribute_item,
 				content: slots._content
@@ -4291,24 +4289,24 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 			return R.buildRawStringLiteralStart(slots._prefix as never, { hashes: slots._hashes, ...options } as never);
 		case 163 /* RawStringLiteralEnd */:
 			return R.buildRawStringLiteralEnd({} as never, { hashes: slots._hashes, ...options } as never);
-		case 456 /* TraitInterfaceDeclarationBody */:
+		case 457 /* TraitInterfaceDeclarationBody */:
 			return R.buildTraitInterfaceDeclarationBody(
 				...((slots._declarations ?? []) as unknown as Parameters<typeof R.buildTraitInterfaceDeclarationBody>)
 			);
-		case 457 /* ExtensionDeclarationBody */:
+		case 458 /* ExtensionDeclarationBody */:
 			return R.buildExtensionDeclarationBody(
 				...((slots._declarations ?? []) as unknown as Parameters<typeof R.buildExtensionDeclarationBody>)
 			);
-		case 458 /* ReceiverParameterDeclaration */:
+		case 459 /* ReceiverParameterDeclaration */:
 			return R.buildReceiverParameterDeclaration({ mutable: slots._mutable, type: slots._type } as never);
-		case 459 /* AttributedParameterReceiver */:
+		case 460 /* AttributedParameterReceiver */:
 			return R.buildAttributedParameterReceiver({ attributes: slots._attributes, content: slots._content } as never);
-		case 460 /* ParametersElementsReceiver */:
+		case 461 /* ParametersElementsReceiver */:
 			return R.buildParametersElementsReceiver({
 				receiver: slots._receiver,
 				parametersElementsReceiverGroup: slots._parameters_elements_receiver_group
 			} as never);
-		case 461 /* ParametersElementsReceiverGroup */:
+		case 462 /* ParametersElementsReceiverGroup */:
 			return R.buildParametersElementsReceiverGroup(slots._elements as never);
 		case 414 /* ParenTokenTreeMacro */:
 			return R.buildParenTokenTreeMacro(
@@ -4324,15 +4322,15 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 			);
 		case 263 /* QualifiedIdentifier */:
 			return R.buildQualifiedIdentifier({ qualifier: slots._qualifier, name: slots._name } as never);
-		case 501 /* MacroType */:
+		case 502 /* MacroType */:
 			return R.buildMacroType({ callee: slots._callee, arguments: slots._arguments } as never);
-		case 496 /* ClosureParameter */:
+		case 497 /* ClosureParameter */:
 			return R.buildClosureParameter(slots._content as never);
-		case 497 /* ConstPattern */:
+		case 498 /* ConstPattern */:
 			return R.buildConstPattern(slots._body as never);
-		case 500 /* MacroPattern */:
+		case 501 /* MacroPattern */:
 			return R.buildMacroPattern({ callee: slots._callee, arguments: slots._arguments } as never);
-		case 502 /* MethodDeclaration */:
+		case 503 /* MethodDeclaration */:
 			return R.buildMethodDeclaration({
 				visibilityModifier: slots._visibility_modifier,
 				defaultness: slots._defaultness,
@@ -4347,7 +4345,7 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				whereClause: slots._where_clause,
 				body: slots._body
 			} as never);
-		case 504 /* SignatureMethodDeclaration */:
+		case 505 /* SignatureMethodDeclaration */:
 			return R.buildSignatureMethodDeclaration({
 				visibilityModifier: slots._visibility_modifier,
 				defaultness: slots._defaultness,
@@ -4582,31 +4580,31 @@ export function hasDraft(kind: number): boolean {
 		case 444 /* OrPatternList */:
 		case 445 /* OrPatternPrefix */:
 		case 446 /* TuplePatternElements */:
-		case 450 /* ArrayExpressionRepeat */:
-		case 451 /* ArrayExpressionList */:
-		case 452 /* StructItemNamed */:
-		case 453 /* StructItemTuple */:
-		case 454 /* StructItemUnit */:
-		case 455 /* AttributedTypeParameter */:
+		case 451 /* ArrayExpressionRepeat */:
+		case 452 /* ArrayExpressionList */:
+		case 453 /* StructItemNamed */:
+		case 454 /* StructItemTuple */:
+		case 455 /* StructItemUnit */:
+		case 456 /* AttributedTypeParameter */:
 		case 164 /* FloatLiteral */:
 		case 161 /* RawStringLiteralStart */:
 		case 163 /* RawStringLiteralEnd */:
-		case 456 /* TraitInterfaceDeclarationBody */:
-		case 457 /* ExtensionDeclarationBody */:
-		case 458 /* ReceiverParameterDeclaration */:
-		case 459 /* AttributedParameterReceiver */:
-		case 460 /* ParametersElementsReceiver */:
-		case 461 /* ParametersElementsReceiverGroup */:
+		case 457 /* TraitInterfaceDeclarationBody */:
+		case 458 /* ExtensionDeclarationBody */:
+		case 459 /* ReceiverParameterDeclaration */:
+		case 460 /* AttributedParameterReceiver */:
+		case 461 /* ParametersElementsReceiver */:
+		case 462 /* ParametersElementsReceiverGroup */:
 		case 414 /* ParenTokenTreeMacro */:
 		case 415 /* BracketTokenTreeMacro */:
 		case 416 /* BraceTokenTreeMacro */:
 		case 263 /* QualifiedIdentifier */:
-		case 501 /* MacroType */:
-		case 496 /* ClosureParameter */:
-		case 497 /* ConstPattern */:
-		case 500 /* MacroPattern */:
-		case 502 /* MethodDeclaration */:
-		case 504 /* SignatureMethodDeclaration */:
+		case 502 /* MacroType */:
+		case 497 /* ClosureParameter */:
+		case 498 /* ConstPattern */:
+		case 501 /* MacroPattern */:
+		case 503 /* MethodDeclaration */:
+		case 505 /* SignatureMethodDeclaration */:
 			return true;
 	}
 	return false;
@@ -4627,8 +4625,8 @@ export function isRepeated(kind: number, slot: string): boolean {
 		case 416 /* BraceTokenTreeMacro */:
 			return slot === 'tokens';
 		case 198 /* DeclarationList */:
-		case 456 /* TraitInterfaceDeclarationBody */:
-		case 457 /* ExtensionDeclarationBody */:
+		case 457 /* TraitInterfaceDeclarationBody */:
+		case 458 /* ExtensionDeclarationBody */:
 			return slot === 'declarations';
 		case 218 /* TraitBounds */:
 			return slot === 'bounds';
@@ -4641,7 +4639,7 @@ export function isRepeated(kind: number, slot: string): boolean {
 		case 407 /* MatchArmBlock */:
 		case 423 /* FieldPatternShorthand */:
 		case 424 /* FieldPatternNamed */:
-		case 459 /* AttributedParameterReceiver */:
+		case 460 /* AttributedParameterReceiver */:
 			return slot === 'attributes';
 		case 289 /* LetChain */:
 			return slot === 'rights';
@@ -4675,7 +4673,7 @@ export function isRepeated(kind: number, slot: string): boolean {
 		case 432 /* AttributedEnumVariant */:
 		case 433 /* Argument */:
 		case 434 /* AttributedOrderedField */:
-		case 455 /* AttributedTypeParameter */:
+		case 456 /* AttributedTypeParameter */:
 			return slot === 'attributeItems';
 		case 436 /* MatchBlockArms */:
 			return slot === 'arms';
@@ -4692,7 +4690,7 @@ export function holdsUnits(kind: number, slot: string): boolean {
 		case 377 /* AttributedParameter */:
 		case 390 /* VisibilityModifierPublicScope */:
 		case 435 /* TypeArgument */:
-		case 496 /* ClosureParameter */:
+		case 497 /* ClosureParameter */:
 			return slot === 'content';
 		case 195 /* Attribute */:
 		case 228 /* ScopedUseList */:
@@ -4701,8 +4699,8 @@ export function holdsUnits(kind: number, slot: string): boolean {
 		case 389 /* VisibilityModifierPublicScopePath */:
 			return slot === 'path';
 		case 198 /* DeclarationList */:
-		case 456 /* TraitInterfaceDeclarationBody */:
-		case 457 /* ExtensionDeclarationBody */:
+		case 457 /* TraitInterfaceDeclarationBody */:
+		case 458 /* ExtensionDeclarationBody */:
 			return slot === 'declarations';
 		case 203 /* EnumVariant */:
 		case 210 /* TypeItem */:
@@ -4719,7 +4717,7 @@ export function holdsUnits(kind: number, slot: string): boolean {
 		case 398 /* PointerTypeImmutable */:
 		case 399 /* PointerTypeMutable */:
 		case 434 /* AttributedOrderedField */:
-		case 458 /* ReceiverParameterDeclaration */:
+		case 459 /* ReceiverParameterDeclaration */:
 			return slot === 'type';
 		case 207 /* ExternCrateDeclaration */:
 			return slot === 'module';
@@ -4731,8 +4729,8 @@ export function holdsUnits(kind: number, slot: string): boolean {
 		case 381 /* ClosureExpressionBlock */:
 		case 392 /* FunctionTypeTrait */:
 		case 393 /* FunctionTypePointer */:
-		case 502 /* MethodDeclaration */:
-		case 504 /* SignatureMethodDeclaration */:
+		case 503 /* MethodDeclaration */:
+		case 505 /* SignatureMethodDeclaration */:
 			return slot === 'returnType';
 		case 218 /* TraitBounds */:
 			return slot === 'bounds';
@@ -4764,7 +4762,7 @@ export function holdsUnits(kind: number, slot: string): boolean {
 		case 239 /* BracketedType */:
 			return slot === 'type' || slot === 'trait';
 		case 241 /* ArrayType */:
-		case 450 /* ArrayExpressionRepeat */:
+		case 451 /* ArrayExpressionRepeat */:
 			return slot === 'element' || slot === 'length';
 		case 270 /* BinaryExpression */:
 		case 271 /* AssignmentExpression */:
@@ -4911,7 +4909,7 @@ export function wrapperAt(kind: number, slot: string): number | undefined {
 					? 198 /* DeclarationList */
 					: undefined;
 		case 200 /* UnionItem */:
-		case 452 /* StructItemNamed */:
+		case 453 /* StructItemNamed */:
 			return slot === 'visibilityModifier'
 				? 237 /* VisibilityModifier */
 				: slot === 'typeParameters'
@@ -4942,7 +4940,7 @@ export function wrapperAt(kind: number, slot: string): number | undefined {
 		case 206 /* OrderedFieldDeclarationList */:
 			return slot === 'elements' ? 345 /* OrderedFieldDeclarationListElements */ : undefined;
 		case 210 /* TypeItem */:
-		case 454 /* StructItemUnit */:
+		case 455 /* StructItemUnit */:
 			return slot === 'visibilityModifier'
 				? 237 /* VisibilityModifier */
 				: slot === 'typeParameters'
@@ -4950,8 +4948,8 @@ export function wrapperAt(kind: number, slot: string): number | undefined {
 					: undefined;
 		case 211 /* FunctionItem */:
 		case 212 /* FunctionSignatureItem */:
-		case 502 /* MethodDeclaration */:
-		case 504 /* SignatureMethodDeclaration */:
+		case 503 /* MethodDeclaration */:
+		case 505 /* SignatureMethodDeclaration */:
 			return slot === 'visibilityModifier'
 				? 237 /* VisibilityModifier */
 				: slot === 'typeParameters'
@@ -4965,7 +4963,7 @@ export function wrapperAt(kind: number, slot: string): number | undefined {
 			return slot === 'typeParameters'
 				? 221 /* TypeParameters */
 				: slot === 'body'
-					? 457 /* ExtensionDeclarationBody */
+					? 458 /* ExtensionDeclarationBody */
 					: undefined;
 		case 216 /* TraitItem */:
 			return slot === 'visibilityModifier'
@@ -4975,7 +4973,7 @@ export function wrapperAt(kind: number, slot: string): number | undefined {
 					: slot === 'bounds'
 						? 218 /* TraitBounds */
 						: slot === 'body'
-							? 456 /* TraitInterfaceDeclarationBody */
+							? 457 /* TraitInterfaceDeclarationBody */
 							: undefined;
 		case 217 /* AssociatedType */:
 		case 395 /* WherePredicateTypeBound */:
@@ -5031,7 +5029,7 @@ export function wrapperAt(kind: number, slot: string): number | undefined {
 		case 377 /* AttributedParameter */:
 		case 423 /* FieldPatternShorthand */:
 		case 424 /* FieldPatternNamed */:
-		case 459 /* AttributedParameterReceiver */:
+		case 460 /* AttributedParameterReceiver */:
 			return slot === 'attributes' ? 193 /* AttributeItem */ : undefined;
 		case 287 /* IfExpression */:
 			return slot === 'alternative' ? 291 /* ElseClause */ : undefined;
@@ -5081,7 +5079,7 @@ export function wrapperAt(kind: number, slot: string): number | undefined {
 		case 431 /* AttributedFieldDeclaration */:
 		case 432 /* AttributedEnumVariant */:
 		case 433 /* Argument */:
-		case 455 /* AttributedTypeParameter */:
+		case 456 /* AttributedTypeParameter */:
 			return slot === 'attributeItems' ? 193 /* AttributeItem */ : undefined;
 		case 434 /* AttributedOrderedField */:
 			return slot === 'attributeItems'
@@ -5093,9 +5091,9 @@ export function wrapperAt(kind: number, slot: string): number | undefined {
 			return slot === 'traitBounds' ? 218 /* TraitBounds */ : undefined;
 		case 444 /* OrPatternList */:
 			return slot === 'elements' ? 357 /* OrPatternElements */ : undefined;
-		case 451 /* ArrayExpressionList */:
+		case 452 /* ArrayExpressionList */:
 			return slot === 'elements' ? 375 /* ArrayExpressionListElements */ : undefined;
-		case 453 /* StructItemTuple */:
+		case 454 /* StructItemTuple */:
 			return slot === 'visibilityModifier'
 				? 237 /* VisibilityModifier */
 				: slot === 'typeParameters'
@@ -5103,9 +5101,9 @@ export function wrapperAt(kind: number, slot: string): number | undefined {
 					: slot === 'body'
 						? 206 /* OrderedFieldDeclarationList */
 						: undefined;
-		case 460 /* ParametersElementsReceiver */:
-			return slot === 'attributes' || slot === 'content' ? 459 /* AttributedParameterReceiver */ : undefined;
-		case 461 /* ParametersElementsReceiverGroup */:
+		case 461 /* ParametersElementsReceiver */:
+			return slot === 'attributes' || slot === 'content' ? 460 /* AttributedParameterReceiver */ : undefined;
+		case 462 /* ParametersElementsReceiverGroup */:
 			return slot === 'elements' ? 349 /* ParametersElements */ : undefined;
 	}
 	return undefined;
@@ -5121,7 +5119,7 @@ export function groupAt(kind: number, slot: string): string | undefined {
 			return slot === 'pattern' || slot === 'condition' ? 'match' : undefined;
 		case 333 /* RawStringLiteral */:
 			return slot === 'prefix' ? 'rawStringLiteralStart' : undefined;
-		case 460 /* ParametersElementsReceiver */:
+		case 461 /* ParametersElementsReceiver */:
 			return slot === 'attributes' || slot === 'content' ? 'receiver' : undefined;
 	}
 	return undefined;
@@ -5138,11 +5136,11 @@ export function listAt(kind: number, slot: string): number | undefined {
 		case 215 /* ImplItem */:
 		case 216 /* TraitItem */:
 		case 217 /* AssociatedType */:
-		case 452 /* StructItemNamed */:
-		case 453 /* StructItemTuple */:
-		case 454 /* StructItemUnit */:
-		case 502 /* MethodDeclaration */:
-		case 504 /* SignatureMethodDeclaration */:
+		case 453 /* StructItemNamed */:
+		case 454 /* StructItemTuple */:
+		case 455 /* StructItemUnit */:
+		case 503 /* MethodDeclaration */:
+		case 505 /* SignatureMethodDeclaration */:
 			return slot === 'whereClause' ? 213 /* WhereClause */ : undefined;
 		case 203 /* EnumVariant */:
 			return slot === 'body' ? 204 /* FieldDeclarationList */ : undefined;
@@ -5156,11 +5154,11 @@ export function listAt(kind: number, slot: string): number | undefined {
 			return slot === 'typeArguments' ? 250 /* TypeArguments */ : undefined;
 		case 259 /* MacroInvocation */:
 		case 380 /* AttributeInput */:
-		case 501 /* MacroType */:
-		case 500 /* MacroPattern */:
+		case 502 /* MacroType */:
+		case 501 /* MacroPattern */:
 			return slot === 'arguments' ? 420 /* DelimTokenTreeParen */ : undefined;
-		case 460 /* ParametersElementsReceiver */:
-			return slot === 'parametersElementsReceiverGroup' ? 461 /* ParametersElementsReceiverGroup */ : undefined;
+		case 461 /* ParametersElementsReceiver */:
+			return slot === 'parametersElementsReceiverGroup' ? 462 /* ParametersElementsReceiverGroup */ : undefined;
 	}
 	return undefined;
 }
@@ -5175,8 +5173,8 @@ export function readsAsList(kind: number, slot: string): boolean {
 		case 200 /* UnionItem */:
 		case 201 /* EnumItem */:
 		case 215 /* ImplItem */:
-		case 452 /* StructItemNamed */:
-		case 453 /* StructItemTuple */:
+		case 453 /* StructItemNamed */:
+		case 454 /* StructItemTuple */:
 			return slot === 'typeParameters' || slot === 'body';
 		case 202 /* EnumVariantList */:
 		case 204 /* FieldDeclarationList */:
@@ -5192,18 +5190,18 @@ export function readsAsList(kind: number, slot: string): boolean {
 		case 316 /* TuplePattern */:
 		case 317 /* SlicePattern */:
 		case 444 /* OrPatternList */:
-		case 451 /* ArrayExpressionList */:
-		case 461 /* ParametersElementsReceiverGroup */:
+		case 452 /* ArrayExpressionList */:
+		case 462 /* ParametersElementsReceiverGroup */:
 			return slot === 'elements';
 		case 210 /* TypeItem */:
 		case 219 /* HigherRankedTraitBound */:
-		case 454 /* StructItemUnit */:
+		case 455 /* StructItemUnit */:
 			return slot === 'typeParameters';
 		case 211 /* FunctionItem */:
 		case 212 /* FunctionSignatureItem */:
 		case 393 /* FunctionTypePointer */:
-		case 502 /* MethodDeclaration */:
-		case 504 /* SignatureMethodDeclaration */:
+		case 503 /* MethodDeclaration */:
+		case 505 /* SignatureMethodDeclaration */:
 			return slot === 'typeParameters' || slot === 'parameters';
 		case 213 /* WhereClause */:
 			return slot === 'wherePredicates';
@@ -5295,6 +5293,292 @@ export function settingKey(kind: number, slot: string): string | undefined {
 	return undefined;
 }
 
+export function checkSetting(kind: number, slot: string, value: unknown): void {
+	switch (kind) {
+		case 342 /* MacroRules */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'MacroRules.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 343 /* EnumVariantListElements */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'EnumVariantListElements.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 344 /* FieldDeclarationListElements */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'FieldDeclarationListElements.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 345 /* OrderedFieldDeclarationListElements */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'OrderedFieldDeclarationListElements.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 346 /* WherePredicates */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'WherePredicates.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 347 /* TypeParametersElements */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'TypeParametersElements.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 348 /* UseClauses */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'UseClauses.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 349 /* ParametersElements */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'ParametersElements.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 350 /* UseBoundsElements */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'UseBoundsElements.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 351 /* TypeArgumentsElements */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'TypeArgumentsElements.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 352 /* ArgumentsElements */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'ArgumentsElements.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 353 /* FieldInitializerListElements */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'FieldInitializerListElements.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 354 /* Patterns */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting('Patterns.delimiter', 'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken', value);
+			}
+			return;
+		case 355 /* StructPatternElements */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'StructPatternElements.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 366 /* TupleTypeElements */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'TupleTypeElements.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 372 /* ClosureParametersElements */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'ClosureParametersElements.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 375 /* ArrayExpressionListElements */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'ArrayExpressionListElements.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 376 /* TupleExpressionElements */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'TupleExpressionElements.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+		case 446 /* TuplePatternElements */:
+			if (slot === 'delimiter') {
+				if (
+					value !== undefined &&
+					value !== Delimiter.None &&
+					value !== Delimiter.Trailing &&
+					value !== Delimiter.TrailingIfBroken
+				)
+					refuseSetting(
+						'TuplePatternElements.delimiter',
+						'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+						value
+					);
+			}
+			return;
+	}
+}
+
 export function itemsSlot(kind: number): string | undefined {
 	switch (kind) {
 		case 202 /* EnumVariantList */:
@@ -5307,8 +5591,8 @@ export function itemsSlot(kind: number): string | undefined {
 		case 280 /* TupleExpression */:
 		case 316 /* TuplePattern */:
 		case 317 /* SlicePattern */:
-		case 451 /* ArrayExpressionList */:
-		case 461 /* ParametersElementsReceiverGroup */:
+		case 452 /* ArrayExpressionList */:
+		case 462 /* ParametersElementsReceiverGroup */:
 			return 'elements';
 		case 213 /* WhereClause */:
 			return 'wherePredicates';
@@ -5368,7 +5652,7 @@ export function itemWrapper(kind: number): ListViewWrapper | undefined {
 			};
 		case 347 /* TypeParametersElements */:
 			return {
-				kind: 455 /* AttributedTypeParameter */,
+				kind: 456 /* AttributedTypeParameter */,
 				content: 'content',
 				decorated: (node, holds) => holds(node, 'attributeItems', '_attribute_item', true)
 			};
@@ -5434,7 +5718,7 @@ export function shownNames(kind: number): readonly string[] {
 		case 376 /* TupleExpressionElements */:
 		case 446 /* TuplePatternElements */:
 			return ['delimiter'];
-		case 460 /* ParametersElementsReceiver */:
+		case 461 /* ParametersElementsReceiver */:
 			return ['attributes', 'content'];
 	}
 	return [];
@@ -5453,8 +5737,8 @@ export function contentSlot(kind: number): string | undefined {
 		case 236 /* ExternModifier */:
 			return 'abi';
 		case 198 /* DeclarationList */:
-		case 457 /* ExtensionDeclarationBody */:
-		case 456 /* TraitInterfaceDeclarationBody */:
+		case 458 /* ExtensionDeclarationBody */:
+		case 457 /* TraitInterfaceDeclarationBody */:
 			return 'declarations';
 		case 237 /* VisibilityModifier */:
 		case 390 /* VisibilityModifierPublicScope */:
@@ -5559,4 +5843,25 @@ export function triviaInterior(kind: number): boolean {
 			return true;
 	}
 	return false;
+}
+
+export function refusedComments(kind: number, side: 'leading' | 'trailing'): readonly number[] {
+	switch (kind) {
+		case 11 /* TokenRepetitionPatternText */:
+			return side === 'leading' ? [337 /* LineComment */] : [337 /* LineComment */, 340 /* BlockComment */];
+		case 117 /* StringOpen */:
+		case 161 /* RawStringLiteralStart */:
+			return side === 'leading' ? [] : [337 /* LineComment */, 340 /* BlockComment */];
+		case 153 /* EscapeSequenceSimple */:
+		case 154 /* EscapeSequenceUnicodeFixed */:
+		case 155 /* EscapeSequenceUnicodeBraced */:
+		case 156 /* EscapeSequenceHex */:
+		case 159 /* StringContent */:
+		case 162 /* RawStringLiteralContent */:
+			return [337 /* LineComment */, 340 /* BlockComment */];
+		case 160 /* StringClose */:
+		case 163 /* RawStringLiteralEnd */:
+			return side === 'leading' ? [337 /* LineComment */, 340 /* BlockComment */] : [];
+	}
+	return [];
 }

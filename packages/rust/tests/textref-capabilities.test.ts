@@ -7,6 +7,7 @@ import { BUILT_OWNER, dataOf, INPUT } from '../../common/src/handle.ts';
 import type { ReadIdentity } from '../../common/src/read.ts';
 import { chunkOf, type CellFormat } from '../../common/src/record-cell.ts';
 import rust from '../src/index.ts';
+import { recordWordsOf } from '../../common/src/built-arena.ts';
 
 const engines = {
 	object: await sharedEngine(() => rust.createEngine({ nodeStorage: 'object' })),
@@ -310,7 +311,8 @@ describe('the route a view carries, in arena storage', () => {
 		expect([routeOf(own).$link!.read, routeOf(own).$cellWord! < -1, routeOf(own).$item]).toEqual([routeOf(one).$link!.read, true, 0]);
 		const [foreign] = letOf(other).$trivia.trailing();
 		letOf(one).$update((draft) => {
-			draft.$trivia.with({ trailing: [own!, foreign!], leading: [own!] });
+			draft.$trivia.trailing = [own!, foreign!];
+			draft.$trivia.leading = [own!];
 		});
 		const [left, placed] = letOf(one).$trivia.trailing();
 		const [copied] = letOf(one).$trivia.leading();
@@ -408,12 +410,12 @@ describe('the route a query gives a node, in arena storage', () => {
 		expect([nameOf(last), routeTo(last)]).toEqual([nameOf(lets[89]!), routeTo(lets[89]!)]);
 	});
 
-	it('starts at no part of a changed copy: nothing it holds was read where it stands now', () => {
+	it('searches a part of a changed copy, which has no snapshot: nothing it holds was read where it stands now', () => {
 		const [, item] = engine.parse(source).statements();
 		if (item === undefined || !engine.is.functionItem(item)) throw new Error('expected a function');
 		const kept = item.$with.name(engine.build.identifier('g')).body();
-		expect([routeOf(kept).$link!.read, kept.$query, kept.$snapshot]).toEqual([BUILT_OWNER, undefined, undefined]);
-		expect(() => engine.query(kept)).toThrow(/holds no parsed tree/);
+		expect([routeOf(kept).$link!.read, kept.$snapshot]).toEqual([BUILT_OWNER, undefined]);
+		expect(Array.from(engine.query(kept).$children)).toHaveLength(item.body().statements().length);
 	});
 
 	it('shares one link among the hits of a batch that one holder holds', () => {
@@ -452,7 +454,7 @@ describe("the check of a view's route, in arena storage", () => {
 		const edited = engine.parse(source);
 		for (const owner of [functionIn(edited), shared])
 			owner.name().$update((draft) => {
-				draft.$trivia.with({ trailing: [engine.build.lineComment(' n')] });
+				draft.$trivia.trailing = [engine.build.lineComment(' n')];
 			});
 		const sided = new Set<string>();
 		let checked = 0;
@@ -534,7 +536,8 @@ describe("the check of a view's route, in arena storage", () => {
 		const [comment] = letIn(root).$trivia.trailing();
 		expect(() => check(comment)).not.toThrow();
 		letIn(root).$update((draft) => {
-			draft.$trivia.with({ leading: [comment!], trailing: [engine.build.lineComment(' y')] });
+			draft.$trivia.leading = [comment!];
+			draft.$trivia.trailing = [engine.build.lineComment(' y')];
 		});
 		expect(() => check(comment)).toThrow(/read before an edit changed its tree/);
 		const [item] = root.statements();
@@ -548,7 +551,7 @@ describe("the check of a view's route, in arena storage", () => {
 		const root = engine.parse(`fn f() { [${Array.from({ length: 6400 }, (_, n) => `g(${n})`).join(', ')}]; }\n`);
 		const items = root.$query().$descendants.ofType(rust.kinds.CallExpression);
 		const [first, last] = [items.at(0)!, items.at(6399)!];
-		const reads = vi.spyOn(arena, 'words');
+		const reads = vi.spyOn(recordWordsOf(arena as never), 'words');
 		const readsOf = (view: object): number => {
 			reads.mockClear();
 			check(view);
@@ -611,7 +614,8 @@ describe('the read a native entry is given, in arena storage', async () => {
 		expect(routeOf(view).$link!.read).toBe(BUILT_OWNER);
 		expect(readsGiven(() => String(view.$render()))).toEqual([undefined]);
 		expect(readsGiven(() => {
-			for (const ask of [engine.query, engine.diagnostics.renderTemplates]) expect(() => ask(view)).toThrow();
+			expect(Array.from(engine.query(view).$descendants).length).toBeGreaterThan(0);
+			expect(() => engine.diagnostics.renderTemplates(view)).toThrow();
 		})).toEqual([]);
 
 		const { root } = functionIn('fn f<T>(a: i32,  b: u8) -> T {\n    // one\n    let v = [g(1), h(2, 3)]; /* two */\n    if v { k(); }\n    ;\n    v\n}\n');
@@ -634,7 +638,7 @@ describe('the read a native entry is given, in arena storage', async () => {
 			walk(root);
 			for (const hit of root.$query().$descendants) if (typeof hit === 'object' && routeOf(hit).$at !== undefined) askEach(hit);
 			letIn(root).$update((draft) => {
-				draft.$trivia.with({ leading: [engine.build.lineComment(' w')] });
+				draft.$trivia.leading = [engine.build.lineComment(' w')];
 			});
 		});
 		expect(asked).toBeGreaterThan(10);
@@ -657,7 +661,7 @@ describe('the read a native entry is given, in arena storage', async () => {
 			for (const hit of item.$query().$descendants) {
 				if (!isNode(hit) || ++hits !== 3) continue;
 				item.$update((draft) => {
-					draft.$trivia.with({ leading: [engine.build.lineComment(' start')] });
+					draft.$trivia.leading = [engine.build.lineComment(' start')];
 				});
 			}
 		};
@@ -768,7 +772,7 @@ describe('the read a native entry is given, in arena storage', async () => {
 		const [first] = holder.statements();
 		if (first === undefined || !engine.is.letDeclaration(first)) throw new Error('expected a declaration');
 		first.$update((draft) => {
-			draft.$trivia.with({ leading: [comment!] });
+			draft.$trivia.leading = [comment!];
 		});
 		engine.release(donor);
 		expect(asked).toThrow(/released/);
@@ -776,6 +780,6 @@ describe('the read a native entry is given, in arena storage', async () => {
 		const built = engine.build.lineComment(' c1199');
 		expect([String(holder), String((placed as unknown as { $render(): unknown }).$render())]).toEqual(['// c1199\nlet a = b;\n', '// c1199\n']);
 		const reads = (entry: unknown): string[] => ['$snapshot', '$query'].filter((name) => typeof (entry as Record<string, unknown>)[name] === 'function');
-		expect([comment, placed, built].map(reads)).toEqual([['$snapshot', '$query'], [], []]);
+		expect([comment, placed, built].map(reads)).toEqual([['$snapshot', '$query'], ['$query'], ['$query']]);
 	});
 });

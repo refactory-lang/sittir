@@ -46,7 +46,7 @@ import {
 	handleEngine,
 	handleDispose
 } from '@sittir/common/utils';
-import type { BuiltText, BuiltViews, ChunkWords, LeafSite, Link, TreeHandle } from '@sittir/common/utils';
+import type { BuiltText, BuiltViews, LeafSite, Link, TreeHandle } from '@sittir/common/utils';
 import * as D from './data.js';
 
 import { _delimited_buildCommentBlock } from './data.js';
@@ -2106,7 +2106,7 @@ function leafUnescapedDoubleStringFragment(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -2115,7 +2115,7 @@ function leafUnescapedDoubleStringFragment(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -2146,7 +2146,7 @@ function leafUnescapedSingleStringFragment(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -2155,7 +2155,7 @@ function leafUnescapedSingleStringFragment(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -2265,7 +2265,7 @@ function leafRegexPattern(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -2274,7 +2274,7 @@ function leafRegexPattern(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -2302,7 +2302,7 @@ function leafRegexFlags(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -2311,7 +2311,7 @@ function leafRegexFlags(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -2340,7 +2340,7 @@ function leafIdentifier(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -2349,7 +2349,7 @@ function leafIdentifier(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -5410,19 +5410,19 @@ function _buildImportTypeAttributes(
 }
 
 export function buildImportType<
-	SourceSlot extends T.ImportType.Config['source'],
+	ModuleSlot extends T.ImportType.Config['module'],
 	AttributesSlot extends T.ImportType.Config['attributes'],
 	QualifierSlot extends T.ImportType.Config['qualifier'],
 	TypeArgumentsSlot extends T.ImportType.Config['typeArguments']
 >(
 	config: RefusingConfig<
 		T.ImportType.Config,
-		{ source: SourceSlot; attributes: AttributesSlot; qualifier: QualifierSlot; typeArguments: TypeArgumentsSlot }
+		{ module: ModuleSlot; attributes: AttributesSlot; qualifier: QualifierSlot; typeArguments: TypeArgumentsSlot }
 	>
 ): T.ImportType.Bound;
 export function buildImportType(config: T.ImportType.Config): T.ImportType.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportType, [config]);
-	const { _source, _attributes, _qualifier, _type_arguments } = D.buildImportType$data(
+	const { _module, _attributes, _qualifier, _type_arguments } = D.buildImportType$data(
 		config,
 		buildTypeArguments,
 		buildTypes
@@ -5430,16 +5430,16 @@ export function buildImportType(config: T.ImportType.Config): T.ImportType.Bound
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'import_type', {
-			source: _source,
+			module: _module,
 			attributes: _attributes,
 			qualifier: _qualifier,
 			typeArguments: _type_arguments
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ImportType as const, { _source, _attributes, _qualifier, _type_arguments });
+	handle?.verifyStored?.(TSKindId.ImportType as const, { _module, _attributes, _qualifier, _type_arguments });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ImportType as const);
-		storeCell(arena, record, 2, _source);
+		storeCell(arena, record, 2, _module);
 		storeCell(arena, record, 3, _attributes);
 		storeCell(arena, record, 4, _qualifier);
 		storeCell(arena, record, 5, _type_arguments);
@@ -6067,7 +6067,7 @@ function leafNumberDecimal(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -6076,7 +6076,7 @@ function leafNumberDecimal(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -8160,7 +8160,7 @@ function leafHtmlComment(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -8169,7 +8169,7 @@ function leafHtmlComment(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -8196,7 +8196,7 @@ function leafJsxText(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -8205,7 +8205,7 @@ function leafJsxText(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -8233,7 +8233,7 @@ function leafTemplateChars(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -8242,7 +8242,7 @@ function leafTemplateChars(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -8460,7 +8460,7 @@ function leafTernaryQmark(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -8469,7 +8469,7 @@ function leafTernaryQmark(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -8497,7 +8497,7 @@ function leafErrorRecovery(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -8506,7 +8506,7 @@ function leafErrorRecovery(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -9827,7 +9827,7 @@ export const builtViews: BuiltViews = Object.freeze({
 			[3, false, '_trailing_comma']
 		],
 		402: [
-			[2, false, '_source'],
+			[2, false, '_module'],
 			[3, false, '_attributes'],
 			[4, false, '_qualifier'],
 			[5, false, '_type_arguments']

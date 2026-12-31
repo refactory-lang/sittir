@@ -33,7 +33,7 @@ if (rs.is.functionItem(item)) {
 	body.$trivia.with({ inner: [rs.build.lineComment(' TODO')] });
 	if (rs.isEmptyNode(body)) body.$trivia.with({ inner: [rs.build.lineComment(' TODO')] });
 	body.$update((draft) => {
-		draft.$trivia.with({ inner: [rs.build.lineComment(' TODO')] });
+		draft.$trivia.inner = [rs.build.lineComment(' TODO')];
 	});
 }
 

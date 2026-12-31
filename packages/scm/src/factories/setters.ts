@@ -1576,3 +1576,37 @@ export function withNode(node: object, setter: string, args: readonly unknown[])
 	}
 	throw new Error(`no builder writes kind ${kind}, so a node of that kind has no $with`);
 }
+
+export function setterTakes(kind: number, setter: string): number | undefined {
+	switch (kind) {
+		case 1 /* EscapeSequence */:
+			return setter === 'content' ? 1 : undefined;
+		case 12 /* Comment */:
+			return setter === 'content' ? 1 : undefined;
+		case 39 /* Capture */:
+			return setter === 'name' ? 1 : undefined;
+		case 50 /* FieldDefinition */:
+			return setter === 'name' || setter === 'definition' ? 1 : undefined;
+		case 51 /* NegatedField */:
+			return setter === 'identifier' ? 1 : undefined;
+		case 52 /* Predicate */:
+			return setter === 'prefix' || setter === 'name' || setter === 'type' ? 1 : undefined;
+		case 54 /* ListElementQuantifier */:
+			return setter === 'quantifier' ? 1 : undefined;
+		case 56 /* GroupExpressionArm */:
+			return setter === 'left' || setter === 'right' ? 1 : undefined;
+		case 57 /* NamedNodeExpressionArm */:
+			return setter === 'left' || setter === 'right' ? 1 : undefined;
+		case 58 /* GroupingGroup */:
+			return setter === 'groupExpression' || setter === 'anchor' ? 1 : undefined;
+		case 61 /* NamedNodePlain */:
+			return setter === 'name' || setter === 'namedNodeGroup' ? 1 : undefined;
+		case 62 /* NamedNodeSupertyped */:
+			return setter === 'supertype' || setter === 'namedNodeGroup' ? 1 : undefined;
+		case 63 /* NamedNodeGroupChildren */:
+			return setter === 'anchor' ? 1 : undefined;
+		case 64 /* NamedNodeGroupAnchoredLast */:
+			return setter === 'anchor' || setter === 'last' ? 1 : undefined;
+	}
+	return undefined;
+}

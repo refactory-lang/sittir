@@ -38,6 +38,11 @@
 			"import": "./src/delimiter.ts",
 			"default": "./src/delimiter.ts"
 		},
+		"./plan-holds": {
+			"types": "./src/plan-holds.ts",
+			"import": "./src/plan-holds.ts",
+			"default": "./src/plan-holds.ts"
+		},
 		"./diagnostics": {
 			"types": "./src/diagnostics.ts",
 			"import": "./src/diagnostics.ts",
@@ -267,6 +272,11 @@
 				"types": "./dist/delimiter.d.ts",
 				"import": "./dist/delimiter.js",
 				"default": "./dist/delimiter.js"
+			},
+			"./plan-holds": {
+				"types": "./dist/plan-holds.d.ts",
+				"import": "./dist/plan-holds.js",
+				"default": "./dist/plan-holds.js"
 			},
 			"./error-kind": {
 				"types": "./dist/error-kind.d.ts",

@@ -5,10 +5,11 @@
 // and the root's. A fixed sequence picks the items, so every version rebuilds
 // the same ones in the same order, and each rebuild names its item after its
 // step, so the names left at the end say which rebuild reached each item last:
-// a run in which a rebuild did not take effect throws. The step counts are far
-// enough to separate a list's run kept in a shared chunk from one freed with
-// its holder, not to the level either settles at. The paired runner's rebuilt
-// kinds run it.
+// a run in which a rebuild did not take effect throws. A rebuild of a parsed
+// list keeps the list's parsed bytes and records the ranges that changed, so
+// what these steps can show is memory that outlives the roots they release, and
+// the counts are far enough to show it, not to the level the memory settles at.
+// The paired runner's rebuilt kinds run it.
 import { createHash } from 'node:crypto';
 import { settle } from './held-trees.mjs';
 
@@ -35,8 +36,8 @@ const SHAPES = {
     }
   },
   nested: {
-    items: 3000,
-    steps: 6000,
+    items: 1000,
+    steps: 2000,
     source: (i) => `fn f${i}() {${Array.from({ length: INNER }, (_, at) => ` fn g${at}() {}`).join('')} }\n`,
     names: () => Array.from({ length: INNER }, (_, at) => `g${at}`),
     namesOf: (item) => [...item.body().statements()].map((inner) => inner.name().$text()),

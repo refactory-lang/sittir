@@ -93,24 +93,24 @@ fn rendered(source: &str, templates: bool) -> Rendered {
     let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
     let options = engine.options().clone();
     let root = engine.parse_records::<sittir_rust::render::node::AnyNode>(source).expect("a parse").root.expect("a root");
-    let built = engine.written().built();
-    let children = children(&*built, root);
+    let built = engine.built();
+    let children = children(built, root);
     let prepare_peak = {
-        let trees = SourceRecords::new(&engine, &built, |_| Ok(()));
+        let trees = SourceRecords::new(&engine, built, |_| Ok(()));
         let read = ReadSources::over(&trees);
         let through = ThroughTemplates(&read);
         let kind = built.header_kind(root).expect("a kind");
         let at = CellAt { cell: Cell::Child { kind, at: root, changed: ChangedEdges::default() }, node: Some(NodeId::record(root.0)), site: None };
         let before = LIVE.with(std::cell::Cell::get);
         HIGHEST.with(|highest| highest.set(before));
-        let prepared = prepare_root::<_, sittir_rust::render::node::AnyNode>(Some(&*built), &*built, engine.written(), at, &RenderContext::new(&options, &through)).expect("a prepare");
+        let prepared = prepare_root::<_, sittir_rust::render::node::AnyNode>(Some(built), built, engine.written(), at, &RenderContext::new(&options, &through)).expect("a prepare");
         let held = HIGHEST.with(std::cell::Cell::get).saturating_sub(before);
         drop(prepared);
         held
     };
     let (before, facts_read) = (LIVE.with(std::cell::Cell::get), side_facts_read());
     HIGHEST.with(|highest| highest.set(before));
-    let text = engine.render_at(&built, root, ChangedEdges::default(), &options, templates, |_| Ok(())).expect("a render");
+    let text = engine.render_at(built, root, ChangedEdges::default(), &options, templates, |_| Ok(())).expect("a render");
     let (peak, facts_read) = (HIGHEST.with(std::cell::Cell::get), side_facts_read() - facts_read);
     assert_eq!(text, source.as_bytes(), "the render is the source");
     Rendered { above_output: peak.saturating_sub(before + text.capacity()), prepare_peak, facts_read, children }
@@ -165,9 +165,9 @@ fn side_facts_a_render_reads(source: &str) -> u64 {
     let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
     let options = engine.options().clone();
     let root = engine.parse_records::<sittir_rust::render::node::AnyNode>(source).expect("a parse").root.expect("a root");
-    let built = engine.written().built();
+    let built = engine.built();
     let before = side_facts_read();
-    let text = engine.render_at(&built, root, ChangedEdges::default(), &options, false, |_| Ok(())).expect("a render");
+    let text = engine.render_at(built, root, ChangedEdges::default(), &options, false, |_| Ok(())).expect("a render");
     assert_eq!(text, source.as_bytes(), "the render is the source");
     side_facts_read() - before
 }
@@ -223,12 +223,8 @@ impl ArenaRead for CountedChunks<'_> {
         self.0.text_ref_chunk(n)
     }
 
-    fn parsed_chunk(&self, n: u32) -> bool {
-        self.0.parsed_chunk(n)
-    }
-
-    fn read_entry(&self, at: Address) -> bool {
-        self.0.read_entry(at)
+    fn entry_at(&self, at: Address) -> bool {
+        self.0.entry_at(at)
     }
 }
 
@@ -236,9 +232,9 @@ impl ArenaRead for CountedChunks<'_> {
 fn a_side_record_reads_its_fields_from_one_lookup_of_its_chunk() {
     let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
     let root = engine.parse_records::<sittir_rust::render::node::AnyNode>("// c\nfn f() {}\n").expect("a parse").root.expect("a root");
-    let built = engine.written().built();
+    let built = engine.built();
     let side = Address(built.words(root, 2).expect("a header")[1]);
-    let counted = CountedChunks(&*built, std::cell::Cell::new(0));
+    let counted = CountedChunks(built, std::cell::Cell::new(0));
     let record = SideRecord::read(&counted, side).expect("a side record");
     assert!(!record.is_empty(), "the root's side record holds its span and its read");
     assert_eq!(counted.1.get(), 1, "one chunk lookup for all its fields");
@@ -248,8 +244,8 @@ fn a_side_record_reads_its_fields_from_one_lookup_of_its_chunk() {
 fn a_records_sides_read_its_header_once() {
     let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
     let root = engine.parse_records::<sittir_rust::render::node::AnyNode>("fn f() {}\n").expect("a parse").root.expect("a root");
-    let built = engine.written().built();
-    let counted = CountedChunks(&*built, std::cell::Cell::new(0));
+    let built = engine.built();
+    let counted = CountedChunks(built, std::cell::Cell::new(0));
     let sides = engine.written().sides(sittir_core::trivia_store::Place::record(root), &counted).expect("its sides");
     assert_eq!(sides, None, "a record its parse gave no side");
     assert!(counted.1.get() <= 1, "{} chunk lookups for the sides of one record: one for its header", counted.1.get());
@@ -259,8 +255,8 @@ fn a_records_sides_read_its_header_once() {
 fn a_calls_records_read_the_engines_options_through_a_borrow() {
     let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
     let read = engine.parse_records::<sittir_rust::render::node::AnyNode>("fn f() {}\n").expect("a parse").read;
-    let built = engine.written().built();
-    let records = sittir_core::engine::Records::of_read(&engine, &built, read).expect("the read's records");
+    let built = engine.built();
+    let records = sittir_core::engine::Records::of_read(&engine, built, read).expect("the read's records");
     assert!(std::ptr::eq(sittir_core::engine::Backing::options(&records), engine.options()), "the call's records hold their own copy of the engine's options");
 }
 
@@ -316,30 +312,29 @@ fn rebuilding(shape: Rebuilt, items: usize) -> (Engine<sittir_rust::RustGrammar>
     let source = rebuilt_source(shape, items);
     let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
     let root = engine.parse_records::<RustNode>(&source).expect("a parse").root.expect("a root");
-    let store = engine.written().clone();
     let at = {
-        let mut chunks = engine.written().built_mut();
-        let lists = lists_of(&chunks, root, items);
+        let (chunks, store) = engine.writing();
+        let lists = lists_of(chunks, root, items);
         let (first, first_items) = lists.first().expect("a list").clone();
-        let list_word = shape_of(&chunks, first).cells.iter().find(|cell| cell.run).expect("a list cell").word;
+        let list_word = shape_of(chunks, first).cells.iter().find(|cell| cell.run).expect("a list cell").word;
         let placed = |chunks: &ArenaChunks, holder: Address, item: usize, value: Cell| PlacedCell::Node(coordinate_of(chunks, holder, list_word, u32::try_from(item).expect("an item"), value));
         let cells: Vec<PlacedCell> = match shape {
-            Rebuilt::Reversed => first_items.iter().enumerate().rev().map(|(item, &value)| placed(&chunks, first, item, value)).collect(),
-            Rebuilt::CommentOnEveryItem => first_items.iter().enumerate().map(|(item, &value)| placed(&chunks, first, item, value)).collect(),
+            Rebuilt::Reversed => first_items.iter().enumerate().rev().map(|(item, &value)| placed(chunks, first, item, value)).collect(),
+            Rebuilt::CommentOnEveryItem => first_items.iter().enumerate().map(|(item, &value)| placed(chunks, first, item, value)).collect(),
             Rebuilt::Interleaved => {
                 let (second, second_items) = lists[1].clone();
-                first_items.iter().zip(&second_items).enumerate().flat_map(|(item, (&one, &other))| [placed(&chunks, first, item, one), placed(&chunks, second, item, other)]).collect()
+                first_items.iter().zip(&second_items).enumerate().flat_map(|(item, (&one, &other))| [placed(chunks, first, item, one), placed(chunks, second, item, other)]).collect()
             }
             Rebuilt::AlternatingWithCalls => first_items
                 .iter()
                 .enumerate()
                 .map(|(item, &value)| match value {
                     Cell::Child { at, .. } => PlacedCell::Rebuilt(RebuiltRecord::of(&*chunks, at, RustNode::shape, None)),
-                    value => placed(&chunks, first, item, value),
+                    value => placed(chunks, first, item, value),
                 })
                 .collect(),
         };
-        RebuiltRecord::of(&*chunks, first, RustNode::shape, Some(cells)).written(&mut chunks, &store)
+        RebuiltRecord::of(&*chunks, first, RustNode::shape, Some(cells)).written(chunks, store)
     };
     (engine, at)
 }
@@ -349,9 +344,9 @@ fn rebuilding(shape: Rebuilt, items: usize) -> (Engine<sittir_rust::RustGrammar>
 fn facts_read_rebuilding(shape: Rebuilt, items: usize) -> u64 {
     let (engine, at) = rebuilding(shape, items);
     let options = engine.options().clone();
-    let built = engine.written().built();
+    let built = engine.built();
     let before = side_facts_read();
-    let text = sittir_parity_tests::rendered_text(engine.render_at(&built, at, ChangedEdges::default(), &options, false, |_| Ok(())).expect("a render"));
+    let text = sittir_parity_tests::rendered_text(engine.render_at(built, at, ChangedEdges::default(), &options, false, |_| Ok(())).expect("a render"));
     let facts_read = side_facts_read() - before;
     if matches!(shape, Rebuilt::CommentOnEveryItem) {
         assert_eq!(text.matches("/* c */").count(), items, "every item keeps its comment");
@@ -376,11 +371,11 @@ fn a_built_records_prepare_reads_its_words_and_sides_once() {
     let items = 100;
     let (engine, at) = rebuilding(Rebuilt::AlternatingWithCalls, items);
     let options = engine.options().clone();
-    let built = engine.written().built();
-    let counted = CountedChunks(&*built, std::cell::Cell::new(0));
-    let trees = SourceRecords::new(&engine, &built, |_| Ok(()));
+    let built = engine.built();
+    let counted = CountedChunks(built, std::cell::Cell::new(0));
+    let trees = SourceRecords::new(&engine, built, |_| Ok(()));
     let read = ReadSources::over(&trees);
-    let kind = chunks_kind(&built, at);
+    let kind = chunks_kind(built, at);
     let root = CellAt { cell: Cell::Child { kind, at, changed: ChangedEdges::default() }, node: None, site: None };
     drop(prepare_root::<_, RustNode>(Some(&counted), &counted, engine.written(), root, &RenderContext::new(&options, &read)).expect("a prepare"));
     let records = u32::try_from(items / 2 + 1).expect("a count");
@@ -407,9 +402,9 @@ const RELEASE_ALLOCATIONS_A_DOUBLING: usize = 4;
 #[test]
 fn a_release_allocates_its_buffers_once_not_per_record_it_releases() {
     let made = |items: usize| {
-        let (engine, at) = rebuilding(Rebuilt::AlternatingWithCalls, items);
+        let (mut engine, at) = rebuilding(Rebuilt::AlternatingWithCalls, items);
         let before = allocations();
-        engine.written().release(sittir_core::arena::count::Held::Record(at), true).expect("a release");
+        engine.built_mut().release(sittir_core::arena::count::Held::Record(at), true).expect("a release");
         allocations() - before
     };
     let (narrow, wide) = (made(200), made(400));

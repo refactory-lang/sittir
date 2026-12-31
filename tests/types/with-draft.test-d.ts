@@ -50,8 +50,9 @@ editRust<FunctionItem>((draft, build) => {
 	draft.returnType = { $type: rust.kinds.TupleType, elements: ['A', 'B'] };
 	draft.parameters = ['self', { $type: rust.kinds.Parameter, name: 'x', type: 'X' }];
 	draft.body.statements.pop();
-	draft.$trivia.with({ leading: ['// first'], trailing: [] });
-	draft.name.$trivia.with({ leading: draft.$trivia.leading() });
+	draft.$trivia.leading = ['// first'];
+	draft.$trivia.trailing = [];
+	draft.name.$trivia.leading = draft.$trivia.leading;
 	return spelled;
 });
 
@@ -82,7 +83,7 @@ editRust<LetDeclaration>((draft, build) => {
 	const value = draft.value;
 	if (value === undefined) return;
 	if (value.$type === rust.kinds.TrueKeyword) draft.value = rust.kinds.FalseKeyword;
-	if (value.$type === rust.kinds.UnitExpression) value.$trivia.with({ leading: ['/* nothing */'] });
+	if (value.$type === rust.kinds.UnitExpression) value.$trivia.leading = ['/* nothing */'];
 	draft.value = build.callExpression({ function: 'f', arguments: [value, build.identifier('x'), rust.kinds.TrueKeyword] });
 	draft.value = build.block({ statements: [build.expressionStatement.terminated(value)] });
 });
@@ -101,7 +102,7 @@ editRust<CallExpression>((draft, build) => {
 });
 
 editTypescript<ArrayLiteral>((draft, build) => {
-	for (const element of draft.elements) if (element !== null && element.$type === typescript.kinds.True) element.$trivia.with({ leading: [] });
+	for (const element of draft.elements) if (element !== null && element.$type === typescript.kinds.True) element.$trivia.leading = [];
 	draft.elements.push(null, build.array([]), typescript.kinds.True, draft.elements[0]!);
 	draft.elements.fill(null, 1);
 });

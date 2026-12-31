@@ -513,6 +513,7 @@ export interface LoadedNodeModel {
 	readonly relaxes: (node: { readonly type: string; readonly text: string }) => boolean;
 	readonly folds: ReadonlyMap<string, readonly string[]>;
 	readonly foldedKindIds: ReadonlyMap<string, number>;
+	readonly besideSourceKindIds: ReadonlySet<number>;
 }
 
 export interface FlagTokens {
@@ -578,7 +579,8 @@ const EMPTY_NODE_MODEL: LoadedNodeModel = {
 	admitsOnlyWhitespace: new Set(),
 	relaxes: () => false,
 	folds: new Map(),
-	foldedKindIds: new Map()
+	foldedKindIds: new Map(),
+	besideSourceKindIds: new Set()
 };
 
 export function readNodeModelFile(grammar: string): string | undefined {
@@ -735,7 +737,9 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 	const factorySlots: Record<string, Record<string, FactorySlotMeta>> = {};
 	const folds = new Map<string, readonly string[]>();
 	const foldedKindIds = new Map<string, number>();
+	const besideSourceKindIds = new Set<number>();
 	for (const node of nodes) {
+		if (node.standsBesideSource === true && node.kindId !== undefined) besideSourceKindIds.add(node.kindId);
 		if (node.foldedKinds !== undefined) folds.set(node.kind, node.foldedKinds);
 		if (node.kindId !== undefined && folded.has(node.kind)) foldedKindIds.set(node.kind, node.kindId);
 		if (node.exported === true && node.irKey !== undefined) irKeys[node.kind] = node.irKey;
@@ -851,7 +855,8 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 		flagTokens,
 		relaxes: relaxesOf(model.relaxedKeywords),
 		folds,
-		foldedKindIds
+		foldedKindIds,
+		besideSourceKindIds
 	};
 }
 
@@ -1382,7 +1387,7 @@ function carryGroupTrivia(group: ReadNodeLike, seat: string, container: Record<s
 			seatedTriviaEdges.push({ seat, group: String(group.$type), children: at === undefined ? 'none' : isLeafLiteral(child) ? 'leaf' : typeof child });
 			return;
 		}
-		(child as BuiltSided).$update((draft) => void draft.$trivia.with({ [side]: side === 'leading' ? [...entries, ...draft.$trivia.leading()] : [...draft.$trivia.trailing(), ...entries] }));
+		(child as BuiltSided).$update((draft) => void (draft.$trivia[side] = side === 'leading' ? [...entries, ...draft.$trivia.leading] : [...draft.$trivia.trailing, ...entries]));
 	};
 	const nodes = (entries: readonly unknown[] | undefined) => entries?.filter((entry) => typeof entry !== 'number');
 	move(holders[0], 'leading', nodes(resolved.leading));
@@ -1627,7 +1632,7 @@ const leafSources = new WeakMap<object, ReadNodeLike>();
 
 const builtNodes = new WeakSet<object>();
 
-export type SidedDraft = { readonly $trivia: { leading(): readonly unknown[]; trailing(): readonly unknown[]; with(sides: object): unknown } };
+export type SidedDraft = { readonly $trivia: { leading: readonly unknown[]; trailing: readonly unknown[]; inner?: readonly unknown[] } };
 export type BuiltSided = { $update(callback: (draft: SidedDraft) => void): void };
 type LeafSides = { readonly path: readonly (string | number)[]; readonly sides: NodeTrivia };
 
@@ -1690,8 +1695,8 @@ function writeSides(source: ReadNodeLike, built: unknown, opts: NodeToConfigOpts
 	const own = groupSides(source, opts);
 	if (own === undefined && leaves.length === 0) return;
 	(built as BuiltSided).$update((draft) => {
-		for (const { path, sides } of leaves) (path.reduce<unknown>((part, step) => (part as Readonly<Record<string | number, unknown>>)[step], draft) as SidedDraft).$trivia.with(sides);
-		if (own !== undefined) draft.$trivia.with(own);
+		for (const { path, sides } of leaves) Object.assign((path.reduce<unknown>((part, step) => (part as Readonly<Record<string | number, unknown>>)[step], draft) as SidedDraft).$trivia, sides);
+		if (own !== undefined) Object.assign(draft.$trivia, own);
 	});
 }
 

@@ -466,9 +466,13 @@ Per path and slot, the arm names of each path the slot reads by its arms (`MapAr
 
 The tails of the paths one slot admits: for each admitted path, its shortest dot-suffix that no other admitted path ends with or is, when that is shorter than the path itself. A path the slot takes only as text (one that isn't `viewed`, such as Python's `type.primitive.string` in an annotation) is given by no `$path` there, so it has no tail and makes no other path's suffix ambiguous: `string` still names `literal.string`. A slot admitting one path has no tails, and a path that is another admitted path's suffix (`x` beside `a.x`) keeps only its full name, as `a.x` does. Rust's return `expression` gives `expression.binary.arithmetic.add` the tail `arithmetic.add`, since `expression.assignment.compound.add` also ends with `add`.
 
+### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::spellingsOf`
+
+One slot's tails by admitted path: every `$path` other than its own that names it there.
+
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::mapTailsOf`
 
-Derives `MapTails` once, from the exact sets (`tailsOf` over each slot's paths), beside `mapDecidedOf`. A tail that is the full name of another path in the grammar fails generation with `portable-emit-tail-is-path`, on every path, so a `$path` that names a path always means that path.
+Derives `MapTails` once, from the exact sets (`tailsOf` over each slot's paths), beside `mapDecidedOf`. A slot that takes a family's default form also takes it by the head's path (`headOf`), so `identifier.simple` has the spellings `simple` and `identifier`, and in a slot of its own `identifier` alone. No other path of the slot gets the head as its tail: rust's `macro.identifier.metavariable.identifier` is `metavariable.identifier` beside a plain name. `slots` holds the slots that take tails, and `every` all the grammar's slots: a slot only in `every`, as the name of python's special methods, whose text the map narrows, takes the head's path and no other tail. A tail that is the full name of another path in the grammar fails generation with `portable-emit-tail-is-path`, on every path, so a `$path` that names a path always means that path.
 
 ### `packages/codegen/src/emitters/overlays/portable/grammar-map.ts::MapTails`
 
@@ -527,6 +531,28 @@ An arm's function, or the kind function of a slot, is written before the body th
 A slot's function belongs to one route. Where an arm has several routes for a slot, or several containers hold a slot of that name for it, each has its own function, numbered in the order of the table (`slotFunctionStem`): python's class decorators have two, one for each container of a decorated class.
 
 A route with `reads` places only what its read keeps. Before a route's steps become the containers it is wrapped in, each seat not inside a container of its own keeps only the kinds, leaf and tokens the route reads: the read walks the steps to the value itself. So python's docstring places a string and refuses a text, a number or another node. A seat inside a container narrows the same way unless the route reads its outer container whole (`readsWhole`): python's `statement.if` refuses a block on its elif route's else seat.
+
+After each path's function it marks it as taking one argument (`counted`), which is what its type declares. The mark is made by the module itself, as it loads, so a table any engine scopes carries it (`scopeBuilders` hands the table to a strict engine that never loads the portable surface); the mark costs a property per path, and only code that loads the module pays it. The function itself is unchanged by it.
+
+### `packages/codegen/src/emitters/overlays/polymorphs.ts::RouteParent`
+
+What a route needs of the kind it builds: the kind's name, and whether its builder has an options place.
+
+### `packages/codegen/src/emitters/overlays/polymorphs.ts::routeParentOf`
+
+`parent` as a `RouteParent`. Only a builder that takes exactly one argument has no options place; one that takes any number keeps it.
+
+### `packages/codegen/src/emitters/overlays/polymorphs.ts::wrappedArrow`
+
+The lines of an arrow with `helper(` before it and `, given)` after it. The arrow's own text is untouched, so a route's function is the same with or without a mark.
+
+### `packages/codegen/src/emitters/overlays/polymorphs.ts::countedArrow`
+
+A route with fixed places, marked with `required` places of its own plus the parent's options place.
+
+### `packages/codegen/src/emitters/overlays/polymorphs.ts::forwardingArrow`
+
+A route that passes every argument on to `target`, so it takes what `target` takes (`countedLike`). Without the mark nothing would refuse its extra arguments, since a call one builder makes to another is not checked.
 
 ### `packages/codegen/src/emitters/pinned/portable-frames.ts::Frame`
 

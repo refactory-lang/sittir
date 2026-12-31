@@ -78,6 +78,7 @@ export interface PartEdit {
 	readonly language: object;
 	refuse(): never;
 	held(part: Part, accessor: string): unknown;
+	setSides(part: Part, sides: unknown): void;
 }
 
 export abstract class Part {
@@ -172,6 +173,55 @@ export function renderText(handle: EngineHandle | undefined, node: object): stri
 	if (handle === undefined) throw new Error(NO_ENGINE);
 	if (!isLive(handle.current)) throw new Error(ENGINE_DISPOSED);
 	return handle.current.render(node as AnyUntypedNode).toString();
+}
+
+const BUILDER_KIND = Symbol('sittir.builderKind');
+const BUILDER_TAKES = Symbol('sittir.builderTakes');
+const FORWARDS_TO: unique symbol = Symbol('sittir.builderForwardsTo');
+const TAKES_AT_LEAST: unique symbol = Symbol('sittir.builderTakesAtLeast');
+
+export interface BuilderCount {
+	readonly kind?: number | string | undefined;
+	readonly takes: number;
+}
+
+interface Counted {
+	[BUILDER_KIND]?: number | string;
+	[BUILDER_TAKES]?: number;
+	[FORWARDS_TO]?: (...args: never[]) => unknown;
+	[TAKES_AT_LEAST]?: number;
+}
+
+export function counted<F extends (...args: never[]) => unknown>(builder: F, takes: number, kind?: number | string): F {
+	const marked = builder as Counted;
+	marked[BUILDER_TAKES] = takes;
+	if (kind !== undefined) marked[BUILDER_KIND] = kind;
+	return builder;
+}
+
+export function builderCountOf(builder: (...args: never[]) => unknown): BuilderCount | undefined {
+	const { [BUILDER_KIND]: kind, [BUILDER_TAKES]: takes, [FORWARDS_TO]: target, [TAKES_AT_LEAST]: least = 0 } = builder as Counted;
+	if (takes !== undefined) return { takes, kind };
+	const forwarded = target === undefined ? undefined : builderCountOf(target);
+	return forwarded === undefined ? undefined : { takes: Math.max(forwarded.takes, least), kind: forwarded.kind };
+}
+
+export function countedLike<F extends (...args: never[]) => unknown>(wrapper: F, builder: (...args: never[]) => unknown, least = 0): F {
+	const forwarding = wrapper as Counted;
+	forwarding[FORWARDS_TO] = builder;
+	if (least > 0) forwarding[TAKES_AT_LEAST] = least;
+	return wrapper;
+}
+
+const rootKinds = new WeakMap<object, string>();
+
+export function namedRoot<T extends object>(root: T, kind: string): T {
+	rootKinds.set(root, kind);
+	return root;
+}
+
+export function rootKindOf(root: object): string | undefined {
+	return rootKinds.get(root);
 }
 
 /** A builder that calls the builder `pick` returns on each call: what a language's `raw.ts` exports, so the engine in scope decides which backend builds. */

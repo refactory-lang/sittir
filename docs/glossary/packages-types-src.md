@@ -478,6 +478,10 @@ The ordinary bound accessor of the slot after a setter changes or clears it. If 
 
 The `$trivia` of an edited node: the trivia setter of `Self` with its result retyped to the kind's `.Bound` (`BoundFormOf`), keeping the trivia entry type.
 
+### `packages/types/src/node-surface.ts::EditedQuery`
+
+The `$query` of an edited node: that of the kind's `.Bound` (`BoundFormOf`), so its views hold bound nodes.
+
 ### `packages/types/src/node-surface.ts::BoundFormOf`
 
 The `.Bound` surface of a node's kind: the entry of the `.Bound` map at the node's `$type`, or the node itself when its `$type` names no entry.
@@ -564,7 +568,7 @@ The facts a path keeps rather than a slot or a modifier, in the order the path w
 
 ### `packages/types/src/vocabulary/utils.ts::RefinedBy`
 
-A kind that takes one value of a fact its path keeps: the kind's own members, and the value's in place of those the value declares. A value adds a member (`Restricted` adds `path`), or leaves one out by declaring it `never` (`PrivateName` leaves `computed` out). Only the generated augmentation writes it.
+A kind that takes one value of a fact its path keeps: the kind's own members, and the value's in place of those the value declares. A value adds a member (`Restricted` adds `path`), or leaves one out by declaring it `never` (`PrivateName` leaves `abstract` out). Only the generated augmentation writes it.
 
 ### `packages/types/src/keyword-presence.ts::BooleanKeyword`
 
@@ -601,7 +605,7 @@ From type-fest, the walk takes `KeysOfUnion` for a union's keys (`KeyRefusals`).
 
 ### `packages/types/src/node-surface.ts::AdmitsOne`
 
-A function that admits one value: generic over it, so `RefuseUndeclared` can read what the caller passed and check it against `Declared`, the slot's words (`RefusedWordsAt`). Every single-value setter of the node surface (a slot, a flat key, a seat) is one; when its parameters are inferred from outside, as `FormsHolding` does, the value takes its constraint and the check is `unknown`.
+A function that admits one value: generic over the argument list that holds it (`WholeAny`), so `RefuseUndeclared` can read what the caller passed and check it against `Declared`, the slot's words (`RefusedWordsAt`), and a value typed `any` is refused. Every single-value setter of the node surface (a slot, a flat key, a seat) is one; when its parameters are inferred from outside, as `FormsHolding` does, the value takes its constraint and the check is `unknown`.
 
 ### `packages/types/src/node-surface.ts::AdmitsEach`
 
@@ -1252,7 +1256,7 @@ The `$has` of a node that seats a flattened group, declared once for the whole u
 
 ### `packages/types/src/node-surface.ts::BranchNode`
 
-A branch-typed node of the given shape as a setter returns it: the surface without `$query` and `$snapshot` (`Edited`, since a rebuilt node keeps no parse), the shared `$has` (`BranchHas`) and the shape's members.
+A branch-typed node of the given shape as a setter returns it: the surface without `$snapshot` (`Edited`, since a rebuilt node keeps no parse), the shared `$has` (`BranchHas`) and the shape's members.
 
 ### `packages/types/src/node-surface.ts::BranchHas`
 
@@ -1260,7 +1264,19 @@ The `$has` of a node with an optional branch, declared once for both shapes. Nam
 
 ### `packages/types/src/node-surface.ts::RefusingInput`
 
-A seat's parameter, and the one place its refusals are composed: the value intersected with `RefuseUndeclared` against the declared input, and with `RowRefusals` when the input is a row. `RefuseUndeclared` reads the value without `undefined`, so a value left out refuses nothing and an optional config is judged as the config it holds. `Seat`, `ConfigSeat` and `OptionalConfigSeat` take it, and a coercer's declaration (`declaredOverload`) prints the same signatures over it, so a coercer's type is its seat alias's type.
+A seat's parameter, and the one place its refusals are composed: the value intersected with `RefuseUndeclared` against the declared input, and with `RowRefusals` when the input is a row. `RefuseUndeclared` reads the value without `undefined`, so a value left out refuses nothing and an optional config is judged as the config it holds. `Seat` takes it, `ConfigSeat` and `OptionalConfigSeat` take the same refusals through `RefusingArgument`, and a coercer's declaration (`declaredOverload`) prints the same signatures, so a coercer's type is its seat alias's type.
+
+### `packages/types/src/node-surface.ts::InputRefusals`
+
+The refusals `RefusingInput` intersects with the value, without the value, so that `RefusingArgument` can carry them on an argument list.
+
+### `packages/types/src/node-surface.ts::WholeAny`
+
+Refuses a whole value typed `any` and otherwise gives what else is refused. It can only refuse on an argument list: `any` is assignable to every parameter type, the refusal included, while the list `[any]` is not assignable to a list intersected with the refusal. A call of one argument is therefore declared as `<const A extends [x: T]>(...x: A & …)`. The type parameter has to be the list itself: a `const` parameter inferred as the list's element, or through the refusal, widens literals, and the reserved-word refusals read them. `ReturnType` and `Parameters` of such a function are unchanged, where refusing a whole argument on a plain parameter made `ReturnType` `any`.
+
+### `packages/types/src/node-surface.ts::RefusingArgument`
+
+What a config seat's argument list refuses: a whole value typed `any`, and otherwise what `RefusingInput` refuses of the one value, with the same paths.
 
 ### `packages/types/src/node-surface.ts::RowRefusals`
 
@@ -2742,7 +2758,7 @@ The block unsafe-code adds beneath `statement.block`.
 
 ### `packages/types/src/vocabulary/input.ts::BuildInput`
 
-The input type of the build for path `P` in grammar `G`: its structure (`StructureInput`), or its text where it takes one. `A` names the arms of the path a place holds, as `Read`'s third argument does; without it the input is the whole path's. Each member's input adds to the member's read what a build also takes, so a read fits the input of its own path and arms.
+The input type of the build for path `P` in grammar `G`: its structure (`StructureInput`), or its text where it takes one. `A` names the arms of the path a place holds, as `Read`'s third argument does; without it the input is the whole path's. Each member's input adds to the member's read what a build also takes, so a read fits the input of its own path and arms. A family's path has the input of its default form, spelled with the family's path: `BuildInput<G, 'identifier'>` takes `'x'` and `{ $path: 'identifier', $value: 'x' }`, and refuses `identifier.simple`, as a path's build refuses every path but its own.
 
 ### `packages/types/src/vocabulary/input.ts::StructureInput`
 
@@ -2782,11 +2798,19 @@ Whether a list of an input type is an `AtMostOneInput`: it declares the member `
 
 ### `packages/types/src/vocabulary/input.ts::PathInput`
 
-A path function's input: the path's build input, or its form without `$path`, with its named flags. A path's own `$path` is optional because the function already names the path. A path whose structure has no members other than `$path` takes the weak type `{ readonly $path?: P }` alone, so a number or a text is refused: an intersection with the empty member set would not be weak, and TypeScript would admit every non-nullish value. A path its override reads as text also takes that text, and no other (`TextRead`), so its root function builds from what the read gives: typescript's `expression.meta` takes `'import.meta'` or `'new.target'`. `S` adds the tails the input may spell `$path` with (`TailInput`): an arm function takes the tails every slot that seats it admits, and a root function takes none. `A` names the arms of the path a place holds, as in `BuildInput`.
+A path function's input: the path's build input, or its form without `$path`, with its named flags. A path's own `$path` is optional because the function already names the path. A path whose structure has no members other than `$path` takes the weak type `{ readonly $path?: P }` alone, so a number or a text is refused: an intersection with the empty member set would not be weak, and TypeScript would admit every non-nullish value. A path its override reads as text also takes that text, and no other (`TextRead`), so its root function builds from what the read gives: typescript's `expression.meta` takes `'import.meta'` or `'new.target'`. `S` adds the tails the input may spell `$path` with (`TailInput`): an arm function takes the tails every slot that seats it admits, and a root function takes none. `A` names the arms of the path a place holds, as in `BuildInput`. A family's path takes its default form's members with `$path` left out or set to the family's (`Headed`).
 
 ### `packages/types/src/vocabulary/input.ts::TailInput`
 
 Path `P`'s input spelled with `$path` set to one of its tails `S` instead of its full name: what a slot that admits `P` under the tail `S` takes. A root build takes no tail, so `BuildInput` and `PathInput` without `S` never admit one.
+
+### `packages/types/src/vocabulary/input.ts::Headed`
+
+A read type's members as inputs with `$path` left out or set to `H`, the path above it whose function builds it.
+
+### `packages/types/src/vocabulary/input.ts::DefaultFormOf`
+
+The path of the form the family's path `P` builds (`DefaultForms`), as a path of `G`'s map. The family is looked up in the vocabulary and not in `G`, so TypeScript settles it for a path it knows while the grammar is still open.
 
 ### `packages/types/src/vocabulary/input.ts::Tails`
 
@@ -2879,6 +2903,10 @@ What `build` holds at a path some language with the contract's features does not
 ### `packages/types/src/vocabulary/contract.ts::TakesText`
 
 Per vocabulary path, the languages whose guard answers true for some bare text there; augmented by the generated `augment.ts`.
+
+### `packages/types/src/vocabulary/contract.ts::DefaultForms`
+
+Per path above a family's default form, that form's path: `identifier` builds as `identifier.simple`. Augmented by the generated `augment.ts` from the kinds marked `DefaultForm`. It is a fact of the vocabulary, so no grammar's map repeats it.
 
 ### `packages/types/src/vocabulary/contract.ts::TextArm`
 
@@ -3100,7 +3128,7 @@ The access levels every language with visibility has: `Public` and `Private`. A 
 
 ### `packages/types/src/vocabulary/features/encapsulation/access-level.ts::AccessLevel`
 
-The `AccessLevel` namespace of encapsulation: the value `PrivateName`, a member whose name itself hides it from code outside the class. TypeScript writes `#x` and Python `__x`, and the member reads as `declaration.member.field.private_name` with the name `x`. Its `K` leaves the abstract members out, which no language lets have such a name, and its members `abstract`, `ambient` and `computed` are `never`, so its paths have none of the three.
+The `AccessLevel` namespace of encapsulation: the value `PrivateName`, a member whose name itself hides it from code outside the class. TypeScript writes `#x` and Python `__x`, and the member reads as `declaration.member.field.private_name` with the name `x`. Its `K` leaves the abstract members out, which no language lets have such a name, and its members `abstract` and `ambient` are `never`, so its paths have neither.
 
 ### `packages/types/src/vocabulary/features/foreign-function-interface/extern.ts::Extern`
 
@@ -4842,21 +4870,25 @@ One value a draft gives, by what the accessor gives: a part for a node, and for 
 
 ### `packages/types/src/draft-surface.ts::DraftArray`
 
-A list of a draft. It is JavaScript's own array type with the methods that add items widened to what a builder takes for an item, since an array gives parts and takes nodes and constructions as well. `Given` carries what one item of the config's array may be, such as a text or what a wrapper holds. `Read` gives the item that indexing, iteration and removal return, including any group fields.
+A list of a draft. Its methods that add items take what a builder takes for an item (`ArrayTaking`). `Given` carries what one item of the config's array may be, such as a text or what a wrapper holds. The third parameter `Read` gives the structural item exposed by indexing, iteration and removal. A draft can put it back unchanged.
 
-### `packages/types/src/draft-surface.ts::DraftArray::push`
+### `packages/types/src/draft-surface.ts::ArrayTaking`
 
-Takes what the list's builder takes for an item. An overriding method may take more than the one it overrides, so a list of a draft still passes for an `Array` of its items.
+JavaScript's own array type with the methods that add items widened to another type, since an array of a draft gives parts and takes nodes and constructions as well. A slot's list and a side are both one.
 
-### `packages/types/src/draft-surface.ts::DraftArray::unshift`
+### `packages/types/src/draft-surface.ts::ArrayTaking::push`
+
+Takes what may be put in besides an item itself. An overriding method may take more than the one it overrides, so a list of a draft still passes for an `Array` of its items.
+
+### `packages/types/src/draft-surface.ts::ArrayTaking::unshift`
 
 Widened as `push` is.
 
-### `packages/types/src/draft-surface.ts::DraftArray::splice`
+### `packages/types/src/draft-surface.ts::ArrayTaking::splice`
 
 Widened as `push` is, in the two signatures the library declares, so that a call without new items keeps its optional count.
 
-### `packages/types/src/draft-surface.ts::DraftArray::fill`
+### `packages/types/src/draft-surface.ts::ArrayTaking::fill`
 
 Widened as `push` is. The value stands at every place filled, and each place gets its own node.
 
@@ -4870,11 +4902,11 @@ What a draft's property takes: what the default builder's config takes for the s
 
 ### `packages/types/src/draft-surface.ts::DraftTrivia`
 
-The comments beside a part. `with` returns nothing, since a draft is changed where it stands, where a node's own `$trivia.with` returns the edited node.
+The comments beside a part, as data: comments are read and written in a draft as every other content of it is, so there is no call for them. A node's own `$trivia` keeps its readers and `with`, since a node is never changed by assignment.
 
 ### `packages/types/src/draft-surface.ts::DraftTrivia::leading`
 
-Reads as a node's own `$trivia.leading()` does, so code that looks at a node's comments looks at a part's unchanged.
+Reads as an array of parts and takes an array of what makes a comment, so its two types differ. Reading it again gives the same array.
 
 ### `packages/types/src/draft-surface.ts::DraftTrivia::trailing`
 
@@ -4884,9 +4916,9 @@ As `leading`, for the entries after the part.
 
 As `leading`, for a part that holds nothing else.
 
-### `packages/types/src/draft-surface.ts::DraftTrivia::with`
+### `packages/types/src/draft-surface.ts::SideEntry`
 
-Names sides and gives each its whole content, as a node's `$trivia.with` does: there is one way to change comments, and it says by omission which sides stay.
+What a side of a draft takes. The grammar's comment types are plain, without the mark builders put on their nodes, so they are named as they are, where a slot's list maps its config's types (`ItemInput`).
 
 ### `packages/types/src/draft-surface.ts::DraftCallback`
 

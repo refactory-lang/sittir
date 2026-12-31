@@ -43,7 +43,7 @@ describe.each(['object', 'arena'] as const)('engine.read (%s)', (nodeStorage) =>
 	});
 
 	it('reads once, giving the hook the same source even when it asks after next', async () => {
-		using whole = vi.spyOn(addon().SittirEngine.prototype, 'sourceText');
+		using whole = vi.spyOn(addon(), 'sourceText');
 		using spans = vi.spyOn(addon(), 'readEntryText');
 		let seen: string | undefined;
 		using engine = await createEngine(rust, {
@@ -75,7 +75,7 @@ describe.each(['object', 'arena'] as const)('engine.read (%s)', (nodeStorage) =>
 	});
 
 	it('loads the file once on demand before next and keeps that source afterward', async () => {
-		using whole = vi.spyOn(addon().SittirEngine.prototype, 'sourceText');
+		using whole = vi.spyOn(addon(), 'sourceText');
 		using engine = await createEngine(rust, {
 			nodeStorage,
 			intercept: [
@@ -188,7 +188,7 @@ describe.each(['object', 'arena'] as const)('engine.read (%s)', (nodeStorage) =>
 	});
 
 	it('gives a hook the text of parsed bytes, only when it asks', async () => {
-		using whole = vi.spyOn(addon().SittirEngine.prototype, 'sourceText');
+		using whole = vi.spyOn(addon(), 'sourceText');
 		const seen: string[] = [];
 		let ask = false;
 		using engine = await createEngine(rust, {
@@ -236,7 +236,7 @@ describe.each(['object', 'arena'] as const)('engine.read (%s)', (nodeStorage) =>
 
 it('requests only the identifier span when a hook ignores the source and the root is saved', async () => {
 	const native = addon();
-	using whole = vi.spyOn(native.SittirEngine.prototype, 'sourceText');
+	using whole = vi.spyOn(native, 'sourceText');
 	using saved = vi.spyOn(native, 'arenaRenderToFile');
 	using written = vi.spyOn(native, 'writeText');
 	using rendered = vi.spyOn(native, 'arenaRenderAt');
@@ -282,15 +282,15 @@ it('shares bounded UTF-8 reads across nearby identifiers without loading the fil
 
 it('checks both byte boundaries before returning a native span', () => {
 	const native = addon();
-	const engine = new native.SittirEngine();
+	const engine = native.createEngine();
 	try {
 		writeFileSync(path, text);
-		const input = engine.readSource!(path, false);
-		const { source } = JSON.parse(native.parseRecords!(engine.handle, input));
-		expect(() => engine.sourceText!(input)).toThrow('consumed');
-		expect(() => native.parseRecords!(engine.handle, input)).toThrow('consumed');
+		const input = native.readSource!(path, false);
+		const { source } = JSON.parse(native.parseRecords!(engine, input));
+		expect(() => native.sourceText!(input)).toThrow('consumed');
+		expect(() => native.parseRecords!(engine, input)).toThrow('consumed');
 		const read = (start: number, end: number, limit?: number) =>
-			native.readEntryText!(engine.handle, source, start, end, limit);
+			native.readEntryText!(engine, source, start, end, limit);
 		expect(read(0, 2, 6)).toBe('// ');
 		expect(read(0, 2, 7)).toBe('// 🦀');
 		expect(() => read(0, 4, 10)).toThrow();
@@ -307,6 +307,6 @@ it('checks both byte boundaries before returning a native span', () => {
 			expect(() => read(start, end)).toThrow();
 		}
 	} finally {
-		engine.dispose();
+		native.dispose(engine);
 	}
 });

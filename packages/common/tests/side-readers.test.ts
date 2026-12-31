@@ -26,7 +26,7 @@ describe.each(['object', 'arena'] as const)('the sides of a node are read, never
 		for (const side of ['leading', 'trailing', 'inner'] as const) {
 			if (node.$trivia[side] === undefined) continue;
 			const copy = node.$with === undefined ? '' : `node.$trivia.with({ ${side}: […] }) returns a changed copy, and `;
-			const message = `$trivia.${side}() reads the comments of a node and takes none: ${copy}node.$update((draft) => draft.$trivia.with({ ${side}: […] })) changes the node`;
+			const message = `$trivia.${side}() reads the comments of a node and takes none: ${copy}node.$update((draft) => { draft.$trivia.${side} = […]; }) changes the node`;
 			for (const given of [['/* c */'], [undefined], [[]], ['/* c */', '/* d */']]) expect(() => node.$trivia[side](...given)).toThrow(new TypeError(message));
 		}
 		expect(String(engine.render(node))).toBe(text);
@@ -68,7 +68,7 @@ describe.each(['object', 'arena'] as const)('a Python line continuation given ba
 
 	it('by a draft, on a leaf', async () => {
 		const { root, node } = await partOf(SOURCE, 'Identifier');
-		node.$update((draft: any) => draft.$trivia.with({ leading: [...draft.$trivia.leading()] }));
+		node.$update((draft: any) => void (draft.$trivia.leading = [...draft.$trivia.leading]));
 		for (let print = 0; print < 2; print++) expect(String(engine.render(root))).toBe(SOURCE);
 	});
 });
@@ -80,7 +80,7 @@ it('a file whose comment is given back with a new one beside it is let go whole 
 		const after: number[] = [];
 		for (let n = 0; n < 4; n++) {
 			const root = engine.parse(source);
-			root.statements()[0].$update((draft: any) => draft.$trivia.with({ leading: [...draft.$trivia.leading(), engine.build.comment(' two')] }));
+			root.statements()[0].$update((draft: any) => void (draft.$trivia.leading = [...draft.$trivia.leading, engine.build.comment(' two')]));
 			expect(String(engine.render(root))).toContain('// one\n// two\nlet a = 1;');
 			engine.release(root);
 			expect(engine.diagnostics.arenaMemory().live).toBe(0);

@@ -1805,6 +1805,10 @@ a gap sits on.
 
 Where a seam key of the join-seams derivation sits: `before` a rule position, or `element`, before each element of a repeat. `forEachSeamKey` gives `element` to a repeat's content, the one place it adds a `content` segment to the key, and to the wrappers inside it, which share that key. `JoinFacts.tight` keeps each proven-tight rule id's roles, so a reader of the gaps between a list's elements (`elementsAdmitOnlyTight`) can tell them from the seam before the whole list. Collapsing the list folds both into one render rule.
 
+### `packages/model/src/join-seams.ts::CommentSides`
+
+The comment kinds that cannot stand before a kind (`leading`) and after it (`trailing`), by symbol name. Both are empty for a kind that takes every comment.
+
 ### `packages/model/src/rule.ts::SymbolRule::copyOf`
 
 On a symbol naming a hidden copy, the kind the copy was made from: the copy's source, followed through any source that is itself a hidden copy (`copyBaseOf`). Link stamps it (`stampCopyRefs`); absent on a symbol naming any other kind.
@@ -2927,7 +2931,7 @@ The value entry of the structure.
 
 ### `packages/model/src/portable-table.ts::PortableValueBuild`
 
-How a value is built: its integer, float, true and false texts.
+The paths a path no kind reads as builds its value as: one for an integer, a float, `true` and `false`, and one for a text.
 
 ### `packages/model/src/portable-table.ts::PortableValueBuild::integer`
 
@@ -2944,6 +2948,10 @@ The text of `true`.
 ### `packages/model/src/portable-table.ts::PortableValueBuild::false`
 
 The text of `false`.
+
+### `packages/model/src/portable-table.ts::PortableValueBuild::text`
+
+The path that builds a text: the default form the vocabulary declares directly under this one (`VocabularyKind::defaultForm`), where it builds at the root. `identifier` builds `'x'` as `identifier.simple`. Two default forms under one path fail generation with `portable-default-form-twice`.
 
 ### `packages/model/src/portable-table.ts::FoldedKinds`
 
@@ -3188,3 +3196,49 @@ The holder slot whose count divides this route's list slot, decided when the tab
 ### `packages/model/src/portable-table.ts::PortableSeat::part`
 
 The vocabulary path whose part a text seat's text reads as, stamped where the bindings say so of the captured kind (`#set! part`). The read gives the seat's text as `{ $path: part, $value: text }`. The build takes only that structure there, its `$value` spelled by the seat's pattern, and refuses bare text. So an arm with a part seat and an arm with a plain text seat of one slot never take each other's values, even where their patterns overlap.
+
+### `packages/model/src/plan-holds.ts::holds`
+
+The JavaScript evaluation of a plan over what its `PlanSubjects` read: the texts, the node types for an `is` leaf, and the child subjects for a `child` step. A presence leaf (`present`) holds when the slot holds any item, by the caller's `count`, or by its texts for a caller that counts none. An absence leaf (`absent`) holds when a reached node has the slot and the slot holds nothing, so on a node without the slot both fail. A `child` step takes the nodes and units its slot holds, narrows them by its anchor (`anchoredValues`), and holds when its condition holds on one of them, evaluated with that child as the node. A hole of a list keeps its place among them, and no condition holds on it; an anchor skips it, as tree-sitter's names a node. It is the oracle the native evaluator is tested against. The classifier runs a portable read test's plans, whose subject may be the node itself, through it; the reader codegen generates for a grammar evaluates the same plans in its own code.
+
+### `packages/model/src/plan-holds.ts::PlanSubjects`
+
+What a caller of `holds` reads for a node: the texts a subject holds, the node types (`$type`) it holds, and the subjects of the values a slot holds, nodes and units, `undefined` for a hole of a list. A caller that reads no types or no children leaves them out, and an `is` leaf or a `child` step is refused there (`NO_TYPES`, `NO_CHILDREN`).
+
+### `packages/model/src/plan-holds.ts::NO_TYPES`
+
+The node-type reader of a caller that reads none: an `is` plan is refused there rather than read as holding nowhere.
+
+### `packages/model/src/plan-holds.ts::NO_CHILDREN`
+
+The child reader of a caller that reads none: a `child` step is refused there rather than read as holding nowhere.
+
+### `packages/model/src/plan-holds.ts::PlanSubjects::empty`
+
+Whether a node the plan reaches has the subject's slot and holds nothing there. A caller that can't tell a slot that holds nothing from one the node doesn't have leaves it out, and an `absent` leaf is refused there.
+
+### `packages/model/src/plan-holds.ts::PlanSubjects::count`
+
+How many values a slot holds, over the reached nodes that have it, or `undefined` when none of them has it: a `count` leaf fails there, whatever its bounds.
+
+### `packages/model/src/plan-holds.ts::PlanSubjects::delimiters`
+
+The delimiter subjects a query plan reads through.
+
+### `packages/model/src/plan-holds.ts::PlanItems`
+
+How a caller of `planSubjects` reads the items a plan reaches: which items are nodes, which a `child` step reaches (`isChild`: a node or a unit, and not the part of a token), a node's items in the slot a subject numbers for its kind (`undefined` where the kind has no such slot, which an `absent` leaf tells from a slot that holds nothing), an item's text, its node types, and its delimiter flags. The path of a bare kind id (`id-paths.ts::idPathOf`) reads the id alone through it, and the family coverage check (`covered.ts::familyCoverageOf`) reads the cases a kind's slots allow through it, and its readers throw for a text, a type or a delimiter the grammar does not fix, so such a case is never taken as decided.
+
+### `packages/model/src/plan-holds.ts::anchoredValues`
+
+A slot's values as an anchored step reads them: the first, the last, every one after the first (`rest`), the one value when it holds exactly one (`only`, none otherwise), or all of them. A unit takes a place as a node does: the bare `/` of `def m(self, /)` is a second parameter, so `self` is not the only one. The portable read tests' `via` steps and the `child` step of `holds` both narrow by it, as the native child step does.
+
+### `packages/model/src/plan-holds.ts::itemsAt`
+
+A slot's values as a text comparison at a place reads them (`ItemPlace`): the one at that place, none past either end, and all of them without one.
+
+### `packages/model/src/plan-holds.ts::planSubjects`
+
+The `PlanSubjects` of reached items, read through `PlanItems`: a subject reads the items themselves (`self`) or the items of the slot it numbers on each reached node, and from those their texts, their node types, the subjects of each node or unit a `child` step reaches, and how many there are, over the reached nodes that have the slot; a `child` step does not reach the part of a token (`PlanItems.isChild`), which `eq`, `match` and `present` read, and a hole of a list (`null`) counts as an item and keeps its place, with no text, no type and no subject; the delimiter flags are the reached items' own.
+
+A query over a built or changed node reads the stored data through it (`query.ts::storedItems`), and the portable tools read a node through its rows.

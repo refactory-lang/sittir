@@ -68,15 +68,15 @@ describe.each(['object', 'arena'] as const)('$update in %s storage', (nodeStorag
 
 	it('changes the comments of a word where it stands', () => {
 		const root = parse(FILE);
-		update(root.statements()[0].name(), (draft) => draft.$trivia.with({ leading: ['/* n */'] }));
-		update(root.statements()[0].name(), (draft) => draft.$trivia.with({ trailing: ['/* t */'] }));
+		update(root.statements()[0].name(), (draft) => void (draft.$trivia.leading = ['/* n */']));
+		update(root.statements()[0].name(), (draft) => void (draft.$trivia.trailing = ['/* t */']));
 		update(root.statements()[1], renamed('z'));
 		expect(text(root)).toBe(FILE.replace('fn f', 'fn /* n */ f /* t */').replace('fn h', 'fn z'));
 	});
 
 	it('changes the comments of a leaf where it stands in what was built', () => {
 		const call = build.callExpression({ function: build.identifier('x'), arguments: build.arguments() });
-		update(call.function(), (draft) => draft.$trivia.with({ leading: ['/* n */'] }));
+		update(call.function(), (draft) => void (draft.$trivia.leading = ['/* n */']));
 		expect(text(call)).toBe('/* n */ x()');
 	});
 
@@ -292,13 +292,13 @@ describe.each(['object', 'arena'] as const)('$update in %s storage', (nodeStorag
 		['through what it holds', (root) => update(root.statements()[0], renamed('z'))],
 		['through what it holds, and is read again', (root) => (update(root.statements()[0], renamed('z')), root.statements())],
 		['itself', (root) => update(root, (draft) => void (draft.statements[0].name = 'z'))]
-	])('leaves the root what its parse reported, and none of what reads its text, where it is changed %s', (_, change) => {
+	])('leaves the root what its parse reported, and no snapshot, where it is changed %s', (_, change) => {
 		const root = parse('fn f() {}\n@@\nfn h() {}\n');
 		const errors = root.$errors;
 		expect(errors).toHaveLength(1);
 		change(root);
 		expect(root.$errors).toEqual(errors);
-		expect(() => root.$query()).toThrow('this node holds no parsed tree');
+		expect(Array.from(root.$query().$children)).toHaveLength(root.statements().length);
 		expect(() => root.$snapshot()).toThrow('this node holds no parsed tree');
 	});
 
@@ -319,7 +319,7 @@ describe.each(['object', 'arena'] as const)('$update in %s storage', (nodeStorag
 		'a $with callback': (root) => text(edited(root, (draft) => draft.statements.pop())),
 		'an $update of the root': (root) => (update(root, (draft) => draft.statements.pop()), text(root)),
 		'an $update of what it holds': (root) => (update(root.statements()[1], renamed('y')), text(root)),
-		'a comment over it': (root) => (update(root, (draft) => draft.$trivia.with({ trailing: ['// end'] })), text(root)),
+		'a comment over it': (root) => (update(root, (draft) => void (draft.$trivia.trailing = ['// end'])), text(root)),
 		'$equals()': (root) => [root.$equals(root), root.$equals(root.statements()[0])],
 		'$engine()': (root) => root.$engine() === engine,
 		'$query() of what it holds': (root) => outcome(() => [...root.statements()[1].$query().$descendants].length),
@@ -346,7 +346,7 @@ describe.each(['object', 'arena'] as const)('$update in %s storage', (nodeStorag
 	it('refuses an item of a list that stands alone, updates the list, and updates the same item inside a tree', () => {
 		const found = (): any => parse('fn f() { g(a, b); }').$query().$descendants.ofType(rust.kinds.Arguments).at(0);
 		const list = edited(found(), (draft, builders) => draft.push(builders.identifier('c')));
-		const comment: Callback = (draft) => draft.$trivia.with({ leading: ['/* n */'] });
+		const comment: Callback = (draft) => void (draft.$trivia.leading = ['/* n */']);
 		expect(() => update(list[0], comment)).toThrow('$update: this list stands alone, and its items have no way back to it');
 		update(list, (draft) => draft.reverse());
 		expect(text(list)).toBe('(c, b, a)');
@@ -359,7 +359,7 @@ describe.each(['object', 'arena'] as const)('$update in %s storage', (nodeStorag
 		const commented = (): any => {
 			const item = build.parameter({ name: 'n', type: 'N' });
 			item.name().$update((draft: any) => {
-				draft.$trivia.with({ leading: [build.blockComment(build.blockCommentRegular(' c '))] });
+				draft.$trivia.leading = [build.blockComment(build.blockCommentRegular(' c '))];
 			});
 			return item;
 		};
@@ -369,7 +369,7 @@ describe.each(['object', 'arena'] as const)('$update in %s storage', (nodeStorag
 		const found = parse('fn f() { g(a, b); }').$query().$descendants.ofType(rust.kinds.Arguments).at(0);
 		const call = build.callExpression({ function: build.identifier('k'), arguments: build.arguments() });
 		call.function().$update((draft: any) => {
-			draft.$trivia.with({ leading: [build.blockComment(build.blockCommentRegular(' c '))] });
+			draft.$trivia.leading = [build.blockComment(build.blockCommentRegular(' c '))];
 		});
 		const list = edited(found, (draft) => draft.push(call));
 		expect([list[2].function().$trivia.leading().map((entry: any) => String(entry.$render())), text(list)]).toEqual([['/* c */'], '(a, b, /* c */ k())']);

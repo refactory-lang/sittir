@@ -2,7 +2,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
 import { enrich, field, merge, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = 'd0cc1c76b7a27b45b1d2c2c957ec36ec2d4f7722356a20728a8999ca18fcf82c';
+export const hash = '5eb08b803c4b49c46731f85ffab41edb136e01446661c99d42358c14dc77af7b';
 
 export const renames = {
 	compilation_unit: 'file',
@@ -97,6 +97,7 @@ export const renames = {
 	interpolation_format_clause: 'format_interpolation_expression',
 	typeof_expression: 'class_literal',
 	default_expression: 'default_literal',
+	identifier: 'simple_identifier',
 	alias_qualified_name: 'alias_qualified_identifier',
 	positional_attribute_argument: 'positional_argument',
 	comment_arm1: 'line_comment',
@@ -109,6 +110,7 @@ export default grammar(
 		generated: true,
 		edits: {
 			_argument_name: { '0': field('parameter') },
+			_bound_generic_name: { '0': field('type') },
 			_class_declaration_initializer: { '0': field('attributes'), '5': field('bounds') },
 			_constructor_declaration_initializer: { '0': field('attributes'), '4/0': field('initializer') },
 			_delegate_declaration_initializer: { '0': field('attributes'), '3': field('return_type') },

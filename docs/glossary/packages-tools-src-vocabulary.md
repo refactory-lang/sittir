@@ -209,6 +209,10 @@ Whether a composition has a kind: it holds every one of the kind's `gates`. A pa
 
 A vocabulary entry owned by a kind.
 
+### `packages/tools/src/vocabulary/plan.ts::Kind::defaultForm`
+
+Whether the kind is its family's default form (`declaresDefaultForm`).
+
 ### `packages/tools/src/vocabulary/plan.ts::Kind::value`
 
 The value a derived path takes, which no declared kind has.
@@ -268,3 +272,7 @@ The generated file that lists the withheld builds.
 ### `packages/tools/src/vocabulary/write.ts::languageTables`
 
 The `LanguageFeatures`, `NotBuilt` and `TakesText` augmentations, from which a contract's type works out the builds it offers and the members its guards keep. A vocabulary that no language composes gets neither.
+
+### `packages/tools/src/vocabulary/write.ts::defaultForms`
+
+The `DefaultForms` augmentation: the path above each kind marked as its family's default form, with that kind's path (`headOf`). A vocabulary without a marked kind gets none.

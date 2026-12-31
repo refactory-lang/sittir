@@ -15,7 +15,9 @@ import { lineEndingsOf } from '../line-endings.ts';
 import type { CharSet } from '@sittir/model/pattern-automaton';
 import { lineTerminated } from '../trivia.ts';
 import { SeamClosure, type ConcreteSeam, type ConcreteSighting } from './closure.ts';
-import { corpusWitnesses, type SeamWitness } from './corpus-witness.ts';
+import { commentSamplesOf, commentsReadAt } from './comment-trial.ts';
+import { commentSidesOf } from './comment-sides.ts';
+import { corpusWitnesses, type SeamWitness, witnessesBehindOthers } from './corpus-witness.ts';
 import {
 	joinSeamsFileOf,
 	unprovenArms,
@@ -23,6 +25,7 @@ import {
 	type JoinPairRecord,
 	type JoinProof,
 	type JoinSeamFacts,
+	type CommentTrialRecord,
 	type JoinSeamRecord,
 	type JoinSeamsFile,
 	type JoinTokenRecord,
@@ -37,7 +40,7 @@ import {
 	absorbedAt,
 	errorNear,
 	leavesOf,
-	lexStatesOf,
+	type LexEvent,
 	memberBefore,
 	ParseOracle,
 	parsesAsBuilt,
@@ -46,7 +49,9 @@ import {
 	SEAM_SPACE,
 	SPACE_IN_HIDDEN_TOKEN,
 	SPACE_IS_PARSE_ERROR,
-	spaceIsPadding
+	spaceIsPadding,
+	standsAtSeam,
+	statesReading
 } from './oracle.ts';
 import { readParserTables } from './parser-tables.ts';
 import { isRuleIdUnder } from '../../rule-catalog.ts';
@@ -68,6 +73,7 @@ interface JoinCheck {
 	verdict: JoinVerdict;
 	reason?: string;
 	after?: string;
+	comments?: readonly string[];
 }
 
 export interface JoinSeamInput {
@@ -365,6 +371,17 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 		}
 	}
 	using oracle = new ParseOracle(language);
+	const samples = commentSamplesOf(view, input.corpus, oracle, (kind) => input.lineEnds.has(kind));
+	const triedSeams = new Set<string>();
+	const inseparable = (check: JoinCheck, reason: string, after: string | undefined, tried?: { readonly text: string; readonly seam: number; readonly root: Parameters<typeof leavesOf>[0] }): void => {
+		check.verdict = 'inseparable';
+		check.reason = reason;
+		check.after = after;
+		const key = `${check.seam}|${after}`;
+		if (tried === undefined || triedSeams.has(key)) return;
+		triedSeams.add(key);
+		check.comments = commentsReadAt(oracle, samples, tried.text, tried.root, tried.seam);
+	};
 	const { rules } = view;
 	const memberAt = (root: Parameters<typeof leavesOf>[0], at: number, seam: string): string | undefined => {
 		const leaves = leavesOf(root);
@@ -372,6 +389,27 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 		const next = leaves[k + 1];
 		return k < 0 || next === undefined || next.startIndex !== at ? undefined : memberBefore(rules, seam, leaves[k]!, next);
 	};
+	const lookaheadValid = (state: number, lookahead: string): boolean => tables.idsByName.get(lookahead)!.some((id) => tables.isValid(state, id));
+	const seamStates = new Map<string, Set<number>>();
+	const seamStatesOf = (check: JoinCheck): ReadonlySet<number> => {
+		const key = `${check.seam}|${check.symbol}`;
+		let states = seamStates.get(key);
+		if (states === undefined) {
+			states = new Set([...bySeam.get(check)!.pairs].flatMap((pair) => (walk.symbolOfPair(pair) === check.symbol ? [walk.sourceOfPair(pair)] : [])));
+			seamStates.set(key, states);
+		}
+		return states;
+	};
+	const readIn = (check: JoinCheck, events: readonly LexEvent[], end: number, atSeam: boolean): Set<number> =>
+		statesReading(events, {
+			end,
+			symbol: tables.names[check.symbol]!,
+			state: check.state,
+			seamStates: seamStatesOf(check),
+			atSeam,
+			lookaheads: view.lookaheads,
+			isValid: lookaheadValid
+		});
 	const resolved = new Map<string, 'differs' | 'same'>();
 	const checkKey = ({ seam, symbol, previous, next }: JoinCheck, state: number): string => `${seam}|${state}|${symbol}|${previous}|${next}`;
 	const attempt = (
@@ -405,25 +443,19 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 		const absorbed = absorbedAt(leaves, spaced.seam);
 		if (absorbed !== undefined) {
 			if (!asBuilt) return fail(check, 'the tight text does not parse as built');
-			check.verdict = 'inseparable';
-			check.reason = absorbed;
-			check.after = memberAt(tightTree.root, tight.seam, check.seam);
-			return;
+			return inseparable(check, absorbed, memberAt(tightTree.root, tight.seam, check.seam), { ...tight, root: tightTree.root });
 		}
 		if (spacedTree.root.hasError) {
 			if (!errorNear(spacedTree.root, spaced.seam, spaced.seam + 1)) return fail(check, 'spaced text has a parse error away from the seam');
 			if (!asBuilt) {
 				const events = oracle.lexEvents(spaced.text);
 				const nextAt = spaced.seam + SEAM_SPACE.length;
-				const reached = lexStatesOf(events, spaced.seam, undefined, tables.names[check.symbol]!).has(check.state);
+				const reached = readIn(check, events, spaced.seam, false).has(check.state);
 				if (!reached || readsToken(events, nextAt, nextAt + check.next.length)) return fail(check, reached ? REFUSED_IN_STATE : REFUSED_AT_SEAM);
 				check.verdict = 'unread';
 				return;
 			}
-			check.verdict = 'inseparable';
-			check.reason = SPACE_IS_PARSE_ERROR;
-			check.after = memberAt(tightTree.root, tight.seam, check.seam);
-			return;
+			return inseparable(check, SPACE_IS_PARSE_ERROR, memberAt(tightTree.root, tight.seam, check.seam), { ...tight, root: tightTree.root });
 		}
 		const at = leaves.findIndex((leaf) => leaf.endIndex === spaced.seam);
 		const before = leaves[at];
@@ -439,12 +471,9 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 		const same = !tightTree.root.hasError && sameTree(spacedTree.root, tightTree.root);
 		const events = oracle.lexEvents(spaced.text);
 		if (!spaceIsPadding(events, spaced.seam, after)) {
-			check.verdict = 'inseparable';
-			check.reason = SPACE_IN_HIDDEN_TOKEN;
-			check.after = memberBefore(rules, check.seam, before, after);
-			return;
+			return inseparable(check, SPACE_IN_HIDDEN_TOKEN, memberBefore(rules, check.seam, before, after), asBuilt ? { ...tight, root: tightTree.root } : undefined);
 		}
-		const hits = lexStatesOf(events, before.endIndex, undefined, tables.names[check.symbol]!);
+		const hits = readIn(check, events, before.endIndex, standsAtSeam(rules, check.seam, before, after));
 		hits.add(before.parseState);
 		for (const hit of hits) {
 			const key = checkKey(check, hit);
@@ -518,16 +547,17 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 	const corpus = corpusWitnesses(input.corpus, oracle, walk, [...spaceable, ...unknown], seams, (seam) => [
 		...view.firstLiterals(seam.node),
 		...builder.firstLeaves(seam.node, true).flatMap(leafNames)
-	]);
-	const witnesses: SeamWitness[] = [
-		...checks.flatMap(({ seam, previous, next, verdict, reason, after }): SeamWitness[] =>
+	], samples);
+	const found: SeamWitness[] = [
+		...checks.flatMap(({ seam, previous, next, verdict, reason, after, comments }): SeamWitness[] =>
 			verdict === 'same' || verdict === 'differs' || verdict === 'inseparable'
-				? [{ seam, previous, next, verdict, ...(reason === undefined ? {} : { reason }), ...(after === undefined ? {} : { after }), witness: 'built' }]
+				? [{ seam, previous, next, verdict, ...(reason === undefined ? {} : { reason }), ...(after === undefined ? {} : { after }), ...(comments === undefined ? {} : { comments }), witness: 'built' }]
 				: []
 		),
 		...corpus.spaced,
 		...corpus.merged
 	];
+	const witnesses = [...found, ...witnessesBehindOthers(input.corpus, oracle, rules, samples, found)];
 	const { tight, disagreeing } = tightSeamsOf(witnesses);
 	const pairOf = ({ previous, next }: JoinCheck): string => `${previous.at(-1)}${next[0]}`;
 	const joinChecks: JoinCheck[] = [
@@ -633,8 +663,19 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 		tokens,
 		joinsNextKinds: [...kindsJoiningNext(view, new Set(kept.map((check) => check.symbol)), input.kindEntries)],
 		blocked,
+		commentKinds: samples.map(({ kind }) => kind),
+		commentTrials: samples.length === 0 ? [] : commentTrialsOf(witnesses, tight),
 		tight,
 		disagreeing
+	});
+}
+
+function commentTrialsOf(witnesses: readonly SeamWitness[], tight: readonly TightSeamRecord[]): CommentTrialRecord[] {
+	const kept = new Set(tight.map(({ seam }) => seam));
+	const tried = witnesses.filter((witness) => witness.comments !== undefined && kept.has(witness.seam));
+	return [...Map.groupBy(tried, ({ seam, after }) => `${seam}|${after ?? ''}`).values()].map((list) => {
+		const { seam, after } = list[0]!;
+		return { seam, ...(after === undefined ? {} : { after }), reads: [...new Set(list.flatMap(({ comments = [] }) => comments))].sort(compareOrdinal) };
 	});
 }
 
@@ -669,6 +710,12 @@ function tightSeamsOf(witnesses: readonly SeamWitness[]): {
 		const spaced = list.filter((witness) => witness.verdict !== 'inseparable');
 		if (inseparable.length === 0) continue;
 		if (spaced.length === 0) {
+			const tried = inseparable.filter(({ comments }) => comments !== undefined);
+			const closed = tried.filter(({ comments }) => comments!.length === 0);
+			if (closed.length > 0 && closed.length < tried.length && closed.every(({ after }) => after !== undefined)) {
+				for (const [, [own]] of Map.groupBy(closed, ({ after }) => after)) tight.push({ seam, ...tightOf(own!) });
+				continue;
+			}
 			const { after: _, ...record } = tightOf(inseparable[0]!);
 			tight.push({ seam, ...record });
 			continue;
@@ -754,6 +801,7 @@ export function joinFactsOf(facts: JoinSeamFacts, input: Pick<JoinSeamInput, 'pa
 		seamIds,
 		tight,
 		tightAfter,
+		commentSides: commentSidesOf(input.parser.grammar, facts),
 		unmapped
 	};
 }

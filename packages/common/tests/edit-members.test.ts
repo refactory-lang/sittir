@@ -85,7 +85,7 @@ describe.each(['object', 'arena'] as const)('the edit members of a node, in %s s
 			expect('$withEdits' in name).toBe(false);
 			expect(name.$trivia.with).toBeUndefined();
 			expect(typeof name.$update).toBe('function');
-			expect(name.$update((draft: any) => draft.$trivia.with({ leading: ['/* c */'] }))).toBeUndefined();
+			expect(name.$update((draft: any) => void (draft.$trivia.leading = ['/* c */']))).toBeUndefined();
 			expect(text(root)).toContain('fn /* c */ f(');
 		});
 
@@ -133,15 +133,15 @@ describe.each(['object', 'arena'] as const)('the edit members of a node, in %s s
 		const source = '// one\n/// two\nfn a() {}\n';
 		const root = engine.parse(source) as any;
 		const [line, doc] = root.statements()[0].$trivia.leading();
-		expect(() => line.$update((draft: any) => draft.$trivia.with({ leading: ['// x'] }))).toThrow(noSides('line_comment'));
-		expect(() => line.$withEdits((draft: any) => draft.$trivia.with({ trailing: [] }))).toThrow(noSides('line_comment'));
-		expect(() => doc.$withEdits((draft: any) => draft.content.doc.$trivia.with({ leading: ['/* x */'] }))).toThrow(noSides('doc_comment'));
+		expect(() => line.$update((draft: any) => void (draft.$trivia.leading = ['// x']))).toThrow(noSides('line_comment'));
+		expect(() => line.$withEdits((draft: any) => void (draft.$trivia.trailing = []))).toThrow(noSides('line_comment'));
+		expect(() => doc.$withEdits((draft: any) => void (draft.content.doc.$trivia.leading = ['/* x */']))).toThrow(noSides('doc_comment'));
 		expect(text(root)).toBe(source);
 		const made = (engine.build as any).lineComment.docOuter(' hello');
-		expect(() => made.$withEdits((draft: any) => draft.content.doc.$trivia.with({ leading: ['/* x */'] }))).toThrow(noSides('doc_comment'));
+		expect(() => made.$withEdits((draft: any) => void (draft.content.doc.$trivia.leading = ['/* x */']))).toThrow(noSides('doc_comment'));
 		const rewritten = (draft: any, build: any): void => {
 			draft.content.doc = build.docComment(' hi');
-			draft.content.doc.$trivia.with({ leading: [] });
+			draft.content.doc.$trivia.leading = [];
 		};
 		expect(() => made.$withEdits(rewritten)).toThrow(noSides('doc_comment'));
 	});
@@ -156,7 +156,7 @@ describe.each(['object', 'arena'] as const)('the edit members of a node, in %s s
 		expect(() => fn.$withEdits(() => undefined)).toThrow(DISPOSED);
 		expect(() => fn.$trivia.with({ leading: ['/* x */'] })).toThrow(DISPOSED);
 		expect(() => fn.$trivia.with({})).toThrow(DISPOSED);
-		expect(() => name.$update((draft: any) => draft.$trivia.with({ leading: [] }))).toThrow(DISPOSED);
+		expect(() => name.$update((draft: any) => void (draft.$trivia.leading = []))).toThrow(DISPOSED);
 	});
 
 	it.each([

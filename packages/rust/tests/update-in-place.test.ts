@@ -8,6 +8,7 @@ import { decodeSideRows } from '../../common/src/record-cell.ts';
 import { snapshotOf } from '../../common/src/snapshot.ts';
 import { getActiveBackend } from '../src/backend.ts';
 import rust from '../src/index.ts';
+import { recordWordsOf, writtenChunksOf } from '../../common/src/built-arena.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Callback = (draft: any, build: any) => unknown;
@@ -24,7 +25,7 @@ const addressOf = (node: object): number => arenaRefOf(node)!.at!;
 const runOf = (node: any): number => {
 	const { arena, at } = arenaRefOf(node)!;
 	const [word] = arena.placesOf(node.$type).find((place): place is readonly [number, boolean, string] => typeof place[0] === 'number' && place[1] === true)!;
-	return arena.words(at!, word + 1)[wordOf(at!, format) + word]! >>> 2;
+	return recordWordsOf(arena).words(at!, word + 1)[wordOf(at!, format) + word]! >>> 2;
 };
 const censusOf = (node: object) => arenaOf(node).census();
 const EMPTY = { entries: 0, counts: 0, textRefs: 0, poolEntries: 0, holds: 0 };
@@ -437,9 +438,9 @@ const FAILURES: readonly (readonly [title: string, setup: (rs: any) => { readonl
 	]
 ];
 
-const wordsOf = (node: object): readonly number[][] => arenaOf(node).chunks().words.map((chunk) => Array.from(chunk));
+const wordsOf = (node: object): readonly number[][] => writtenChunksOf(arenaOf(node)).words.map((chunk) => Array.from(chunk));
 const wordsLeft = (node: object, before: readonly number[][]): readonly number[][] => {
-	const after = arenaOf(node).chunks().words;
+	const after = writtenChunksOf(arenaOf(node)).words;
 	return before.map((chunk, n) => Array.from(after[n]!.subarray(0, chunk.length)));
 };
 
@@ -596,7 +597,7 @@ const commentedFile = (b: any, first: string, order: readonly number[] = [0, 1, 
 	const made = (n: number): any => {
 		const fn = fnOf(b, fns[n]!);
 		if (n === 1) fn.$update((draft: any) => {
-			draft.$trivia.with({ leading: [b.lineComment(' about b')] });
+			draft.$trivia.leading = [b.lineComment(' about b')];
 		});
 		return fn;
 	};
@@ -605,7 +606,7 @@ const commentedFile = (b: any, first: string, order: readonly number[] = [0, 1, 
 const tupleFile = (b: any, first: string, items: readonly (readonly [name: string, commented: boolean])[]): any => {
 	const tuple = b.tupleExpression({ elements: b.tupleExpressionElements({ delimiter: Delimiter.Trailing }, ...items.map(([name]) => b.identifier(name))) });
 	tuple.$update((draft: any) => {
-		for (const [n, [name, commented]] of items.entries()) if (commented) draft[n].$trivia.with({ leading: [b.blockComment(b.blockCommentRegular(` ${name} `))] });
+		for (const [n, [name, commented]] of items.entries()) if (commented) draft[n].$trivia.leading = [b.blockComment(b.blockCommentRegular(` ${name} `))];
 	});
 	const statements = [b.expressionStatement.terminated(b.callExpression({ function: b.identifier('g'), arguments: b.arguments() })), b.expressionStatement.terminated(tuple)];
 	return b.sourceFile({ statements: [b.functionItem({ name: b.identifier(first), parameters: [], body: b.block({ statements }) })] });
@@ -704,11 +705,11 @@ describe.each(['built', 'parsed'] as const)('an $update in arena storage of what
 	});
 });
 
-const sideWordAt = (arena: any, at: number): number => arena.words(at, 2)[wordOf(at, format) + 1]!;
+const sideWordAt = (arena: any, at: number): number => recordWordsOf(arena).words(at, 2)[wordOf(at, format) + 1]!;
 const ELEMENTS_WORD = 2;
 const cellAt = (node: any, word: number): number => {
 	const { arena, at } = arenaRefOf(node)!;
-	return arena.words(at!, word + 1)[wordOf(at!, format) + word]! >>> 2;
+	return recordWordsOf(arena).words(at!, word + 1)[wordOf(at!, format) + word]! >>> 2;
 };
 const holding = (run: () => void): number => {
 	const holds = vi.spyOn(Arena.prototype, 'hold');
@@ -720,7 +721,7 @@ const holding = (run: () => void): number => {
 	}
 };
 const rowsAt = (arena: any, at: number): number[] => {
-	const rows = decodeSideRows(arena, sideWordAt(arena, at));
+	const rows = decodeSideRows(recordWordsOf(arena), sideWordAt(arena, at));
 	return rows === undefined ? [] : [rows.leading, rows.trailing, rows.inner, ...rows.sites.map(([, cell]) => cell)].flatMap((cell) => (cell === undefined || cell === 0 ? [] : [cell >>> 2]));
 };
 const commentsOf = (node: any, side: 'leading' | 'trailing' | 'inner' = 'leading'): number[] => node.$trivia[side]().flatMap((entry: unknown) => (typeof entry === 'object' ? [addressOf(entry as object)] : []));
@@ -731,8 +732,8 @@ const SIDE_FAILURES: readonly (readonly [title: string, tree: (b: any) => any, e
 		'writes a side it keeps an entry of',
 		(b) => commentedFile(b, 'a'),
 		(draft) => {
-			const kept = draft.statements[1].$trivia.leading();
-			draft.statements[1].$trivia.with({ leading: [...kept, '// more'] });
+			const kept = draft.statements[1].$trivia.leading;
+			draft.statements[1].$trivia.leading = [...kept, '// more'];
 		}
 	],
 	['moves the items a row of a site stands by', (b) => tupleFile(b, 'a', XY), (draft) => void draft.statements[0].body.statements[1].content.expression.elements.reverse()]
@@ -799,8 +800,8 @@ describe('the sides of a node an $update in arena storage writes over', () => {
 		const [at, comments] = [addressOf(fn), commentsOf(fn)];
 		const held = holding(() =>
 			update(root, (draft) => {
-				const kept = draft.statements[1].$trivia.leading();
-				draft.statements[1].$trivia.with({ leading: [...kept, '// more'] });
+				const kept = draft.statements[1].$trivia.leading;
+				draft.statements[1].$trivia.leading = [...kept, '// more'];
 			})
 		);
 		expect(held).toBe(0);
@@ -809,7 +810,7 @@ describe('the sides of a node an $update in arena storage writes over', () => {
 		expect(String(rs.render(after))).toBe('// about b\n// more\nfn b() {\n    b0();\n}');
 		using fresh = await opened();
 		const made1 = commentedFile(fresh.build, 'a');
-		update(made1, (draft) => void draft.statements[1].$trivia.with({ leading: ['// about b', '// more'] }));
+		update(made1, (draft) => void (draft.statements[1].$trivia.leading = ['// about b', '// more']));
 		expect(String(rs.render(root))).toBe(String(fresh.render(made1)));
 		expect(released(rs, root)).toEqual(EMPTY);
 	});
@@ -817,9 +818,9 @@ describe('the sides of a node an $update in arena storage writes over', () => {
 	it('keep the comments a document of comments alone keeps when its inner side is written', async () => {
 		using rs = await opened();
 		const root = rs.parse('// a\n\n// b\n');
-		update(root, (draft) => void draft.$trivia.with({ inner: [...draft.$trivia.inner()] }));
+		update(root, (draft) => void (draft.$trivia.inner = [...draft.$trivia.inner]));
 		const [at, comments] = [addressOf(root), commentsOf(root, 'inner')];
-		expect(holding(() => update(root, (draft) => void draft.$trivia.with({ inner: [draft.$trivia.inner().find((entry: unknown) => typeof entry === 'object')] })))).toBe(0);
+		expect(holding(() => update(root, (draft) => void (draft.$trivia.inner = [draft.$trivia.inner.find((entry: unknown) => typeof entry === 'object')])))).toBe(0);
 		expect([addressOf(root), commentsOf(root, 'inner')]).toEqual([at, comments.slice(0, 1)]);
 		expect(String(rs.render(root))).toBe('// a\n');
 		expect(released(rs, root)).toEqual(EMPTY);
@@ -843,5 +844,26 @@ describe('an $update in arena storage that puts a node back where it stood while
 		expect(String(rs.render(root))).toBe(String(fresh.render(want)));
 		expect(comparable('built', root, true)).toEqual(comparable('built', want, true));
 		expect(released(rs, root)).toEqual(EMPTY);
+	});
+});
+
+describe.each(['object', 'arena'] as const)('an $update of a list that is its own root, in %s storage', (nodeStorage) => {
+	const LIST_EDITS: readonly (readonly [string, Callback, readonly string[]])[] = [
+		['is reversed', (draft) => void draft.reverse(), ['c', 'b', 'a']],
+		['loses its first item', (draft) => void draft.shift(), ['b', 'c']],
+		['gains an item', (draft, build) => void draft.push(build.identifier('d')), ['a', 'b', 'c', 'd']],
+		['has an item replaced', (draft, build) => void (draft[1] = build.identifier('x')), ['a', 'x', 'c']]
+	];
+
+	it.each(LIST_EDITS)('reads by index and by iteration what it renders, once it %s, and again after a second update', async (_, edit, items) => {
+		using rs = (await createEngine(rust, { nodeStorage })) as any;
+		const b = rs.build;
+		const list = b.arguments(b.identifier('a'), b.identifier('b'), b.identifier('c'));
+		const read = (): unknown[] => [String(list), Array.from({ length: items.length + 1 }, (_, n) => (list[n] === undefined ? undefined : String(list[n]))), [...list].map(String)];
+		update(list, edit);
+		expect(read()).toEqual([`(${items.join(', ')})`, [...items, undefined], items]);
+		update(list, (draft) => void draft.reverse());
+		const reversed = items.toReversed();
+		expect(read()).toEqual([`(${reversed.join(', ')})`, [...reversed, undefined], reversed]);
 	});
 });
