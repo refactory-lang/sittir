@@ -474,6 +474,10 @@ What an accessor reads after its setter was given a `V`: the input resolved to b
 
 The `$trivia` of an edited node: the trivia setter of `Self` with its result retyped to the kind's `.Bound` (`BoundFormOf`), keeping the trivia entry type.
 
+### `packages/types/src/node-surface.ts::EditedQuery`
+
+The `$query` of an edited node: that of the kind's `.Bound` (`BoundFormOf`), so its views hold bound nodes.
+
 ### `packages/types/src/node-surface.ts::BoundFormOf`
 
 The `.Bound` surface of a node's kind: the entry of the `.Bound` map at the node's `$type`, or the node itself when its `$type` names no entry.
@@ -1248,7 +1252,7 @@ The `$has` of a node that seats a flattened group, declared once for the whole u
 
 ### `packages/types/src/node-surface.ts::BranchNode`
 
-A branch-typed node of the given shape as a setter returns it: the surface without `$query` and `$snapshot` (`Edited`, since a rebuilt node keeps no parse), the shared `$has` (`BranchHas`) and the shape's members.
+A branch-typed node of the given shape as a setter returns it: the surface without `$snapshot` (`Edited`, since a rebuilt node keeps no parse), the shared `$has` (`BranchHas`) and the shape's members.
 
 ### `packages/types/src/node-surface.ts::BranchHas`
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { holds } from '../../codegen/src/bindings/plan-holds.ts';
+import { holds } from '@sittir/model/plan-holds';
 import { identityOf } from '../../common/tests/support/occurrences.ts';
 import { conditionReads, readRowsOf } from '../../common/tests/support/probed.ts';
 import { slotSubjects } from '../../common/tests/support/slot-subjects.ts';
@@ -391,17 +391,8 @@ describe('the view verbs', () => {
 });
 
 describe('refusals', () => {
-	it('a built node has no $query, and engine.query names the way through render and parse', () => {
-		const built = py.build.parameters();
-		expect((built as { $query?: unknown }).$query).toBeUndefined();
-		expect(() => py.query(built as never)).toThrow(/render it, parse the text, and query the root/);
-	});
-
-	it('a $with draft has no $query, and engine.query refuses it', () => {
-		const fn = descendants().ofType(K.FunctionDefinition).find()!;
-		const draft = fn.$with.name(py.build.identifier('z'));
-		expect((draft as { $query?: unknown }).$query).toBeUndefined();
-		expect(() => py.query(draft as never)).toThrow(/render it, parse the text, and query the root/);
+	it('a node no engine made has no query, and engine.query names the way through render and parse', () => {
+		expect(() => py.query({ $type: K.Parameters } as never)).toThrow(/render it, parse the text, and query the root/);
 	});
 
 	describe.each(['object', 'arena'] as const)('a parsed leaf in %s storage', (nodeStorage) => {

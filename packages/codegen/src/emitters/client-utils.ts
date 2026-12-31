@@ -1,9 +1,9 @@
 import type { StructureRow } from '@sittir/types';
-import type { QuerySlotInput, UtilsEmitInput } from './inputs/utils.ts';
+import type { QueryPlaceInput, QuerySlotInput, UtilsEmitInput } from './inputs/utils.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { innerRegions, whitespaceTrivia, type InnerSideCtx } from '../compiler/model/trivia.ts';
 import { expandToConcreteParseKinds, type WireRoutes } from './shared.ts';
-import { AssembledSupertype, isMultiple, spelledReadOf, storageNodeOf, valueParseKindsOf, valueParseLabelsOf, type AssembledNode, type AssembledNonterminal } from '../compiler/model/node-map.ts';
+import { AssembledEnum, AssembledSupertype, isMultiple, spelledReadOf, storageNodeOf, valueParseKindsOf, valueParseLabelsOf, type AssembledNode, type AssembledNonterminal } from '../compiler/model/node-map.ts';
 import { storageKeyOf } from '@sittir/model/node-map';
 import { findKindEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { membershipKindsOf } from './membership.ts';
@@ -13,8 +13,11 @@ import { grammarTypeMapName } from './engine.ts';
 import type { TypeExpression } from './inputs/type-expression.ts';
 import { typeIdentifier, unionType } from './type-expression.ts';
 import { nodeSlotNumbers } from './render-module.ts';
+import { recordPlacesOf } from './record-construction.ts';
+import type { RecordPlace } from './record-layout.ts';
 import { EmitCollector, emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
-import { layoutTriviaKindIds, namedUnitKindIds, rebuildWrapperKindIds } from './wrap.ts';
+import { isNamedByParser, layoutTriviaKindIds, namedUnitKindIds, rebuildWrapperKindIds } from './wrap.ts';
+import { listedTokens } from './node-projection.ts';
 import { compareOrdinal } from '../util/ordinal.ts';
 import { keywordPresenceKind, keywordPresenceStorage } from '../compiler/model/field-storage.ts';
 
@@ -40,6 +43,12 @@ export function utilsEmitInput(config: EmitClientUtilsConfig): UtilsEmitInput {
 		querySlots: [...querySlotRows(config.nodeMap, config.kindEntries)],
 		structure: [...(config.structure ?? new Map())].sort(([a], [b]) => a - b)
 	};
+}
+
+function placeOf(place: RecordPlace): QueryPlaceInput {
+	const { word } = place;
+	if ('count' in place) return { word, count: true };
+	return 'bit' in place ? { word, bit: place.bit } : { word, run: place.run };
 }
 
 const RECORDER_FLAG_KEY = 'is';
@@ -71,11 +80,25 @@ export function heldTypesOf(holder: AssembledNode, slot: AssembledNonterminal, n
 	return [...new Set(held.map(idOf))].sort((a, b) => a - b);
 }
 
-const withoutHeld = ({ held: _, ...slot }: QuerySlotInput): QuerySlotInput => slot;
+export function namedUnitsAt(slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly number[] {
+	const held = expandToConcreteParseKinds(valueParseKindsOf(slot), nodeMap).flatMap((kind) => {
+		const node = nodeMap.nodes.get(kind) ?? nodeMap.nodes.get(findKindEntry(kindEntries, kind)?.kind ?? kind);
+		if (node === undefined || !isNamedByParser(node)) return [];
+		const storage = storageNodeOf(node);
+		if (storage instanceof AssembledEnum) return storage.resolvedKindIds;
+		return storage.unit && node.kindId !== undefined ? [node.kindId] : [];
+	});
+	return [...new Set([...held, ...listedTokens(slot, { kindEntries })])].sort((a, b) => a - b);
+}
+
+const withoutHeld = ({ held: _held, named: _named, ...slot }: QuerySlotInput): QuerySlotInput => slot;
+
+const idsOfBoth = (ids: readonly number[] = [], others: readonly number[] = []): readonly number[] => [...new Set([...ids, ...others])].sort((a, b) => a - b);
 
 function holdingBoth(slot: QuerySlotInput, other: QuerySlotInput): QuerySlotInput {
-	const held = [...new Set([...(slot.held ?? []), ...(other.held ?? [])])].sort((a, b) => a - b);
-	return held.length === 0 ? slot : { ...slot, held };
+	const held = idsOfBoth(slot.held, other.held);
+	const named = idsOfBoth(slot.named, other.named);
+	return { ...slot, ...(held.length === 0 ? {} : { held }), ...(named.length === 0 ? {} : { named }) };
 }
 
 export function querySlotRows(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): ReadonlyMap<number, readonly QuerySlotInput[]> {
@@ -87,6 +110,7 @@ export function querySlotRows(nodeMap: NodeMap, kindEntries: readonly KindEnumEn
 		const kindId = node.kindId;
 		collector.guard(() => {
 			const numbers = nodeSlotNumbers(node, nodeMap);
+			const places = recordPlacesOf(node, nodeMap);
 			const row = nodeStorage.slots.map((slot): QuerySlotInput => {
 				if (slot.propertyName === RECORDER_FLAG_KEY)
 					throw emitShapeFailure({
@@ -109,7 +133,9 @@ export function querySlotRows(nodeMap: NodeMap, kindEntries: readonly KindEnumEn
 					});
 				const storageKey = storageKeyOf(slot.storageName);
 				const held = keyword === undefined ? heldTypesOf(node, slot, nodeMap, kindEntries) : [];
+				const named = namedUnitsAt(slot, nodeMap, kindEntries);
 				const spellings = spelledReadOf(slot)?.spellings;
+				const place = places?.get(storageKey);
 				return {
 					accessor: slot.propertyName,
 					slot: number,
@@ -119,6 +145,8 @@ export function querySlotRows(nodeMap: NodeMap, kindEntries: readonly KindEnumEn
 					...(hasBlankArm(slot) ? { blank: true as const } : {}),
 					...(spellings === undefined ? {} : { spellings }),
 					...(held.length === 0 ? {} : { held }),
+					...(named.length === 0 ? {} : { named }),
+					...(place === undefined ? {} : { place: placeOf(place) }),
 					...throughOf(node, slot, nodeMap)
 				};
 			});

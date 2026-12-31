@@ -1071,6 +1071,10 @@ export class Arena {
 		return (this.#reader.words(side, 1)[wordOf(side, this.format)]! & (sideAt | sideTable | sideKeepsText)) === sideAt;
 	}
 
+	standingText(at: number): string | undefined {
+		return this.standsAsRead(at) ? this.#heldText(this.#spanIn(this.#sideUnder(at))!, at) : undefined;
+	}
+
 	#placeSurvivor(node: RecordHandle, record: BuiltDraft, word: number, item: number): number {
 		const stands = record.live !== undefined && node.$link!.at === record.live && node.$cellWord === word && node.$item === item;
 		const own = stands ? node.$at : this.placeCopy(node.$at);

@@ -4,7 +4,7 @@ import type { IndentOption } from './options.ts';
 import type { Admit, HoldsTree, NodeMarker, Snapshot } from './node-surface.ts';
 import type { DraftBuilders, DraftCallback } from './draft-surface.ts';
 import type { IsExactly } from './type-utils.ts';
-import type { KindMembership, QueryFacet, QueryModifiers, NativeSlots, QueryPaths, QuerySlotKinds, QuerySlotModifiers, QuerySlotPaths, QuerySlots } from './query.ts';
+import type { KindMembership, QueryFacet, QueryModifiers, NativeSlots, QueryPaths, QuerySlotKinds, QuerySlotModifiers, QuerySlotPaths, QuerySlots, VisitPlaces, VisitStored } from './query.ts';
 import type { PortableCarried, PortableModules, PortableTypes } from './portable.ts';
 import type { ReadOf } from './vocabulary/input.ts';
 import type { Read } from './vocabulary/index.ts';
@@ -343,6 +343,10 @@ export interface LanguageHooks<API extends LanguageAPI> {
 	readonly querySlotPaths: QuerySlotPaths;
 	/** The kinds the items of a slot can be, which the callback of a condition's `some` is recorded for. */
 	readonly querySlotKinds: QuerySlotKinds;
+	/** Hands over what a node holds in object storage, which a query over a built or changed node walks. */
+	readonly visitStored: VisitStored;
+	/** Hands over where a node's record holds its slots in arena storage, which a query over a built or changed node walks. */
+	readonly visitPlaces: VisitPlaces;
 	readonly nativeSlots?: NativeSlots;
 	readonly queryPaths?: QueryPaths;
 	readonly queryModifiers?: QueryModifiers;
@@ -540,13 +544,11 @@ export interface Engine<API extends LanguageAPI, in out M extends ApiSurface = '
 	 */
 	readonly parse: (source: string | Uint8Array, options?: ParseOptions) => API['root'];
 	/**
-	 * The query facet of a node this engine parsed: what `node.$query()` returns for a node with
-	 * structure, a view per slot over the slot's items, and `$children` and `$descendants`. A parsed
-	 * leaf has no `$query` member; its facet has no slots and nothing below it.
+	 * The query facet of a node this engine parsed, built or edited: what `node.$query()` returns for a node with
+	 * structure, a view per slot over the slot's items, and `$children` and `$descendants`. A leaf has no `$query`
+	 * member; its facet has no slots and nothing below it. An `$update` ends the queries made on the tree before it.
 	 *
-	 * @throws When `node` holds no parsed tree: it was built, it or anything else in its tree was changed
-	 * after it was parsed, or it was copied without its tree. Render it, parse the text, and query the root that `parse` returns. Also when its
-	 * tree's engine is disposed.
+	 * @throws When the node's tree or engine is disposed.
 	 */
 	readonly query: <N extends API['node']>(node: N) => FacetOf<N>;
 	/**
