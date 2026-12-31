@@ -15,9 +15,8 @@ import {
 	isWrapperConfig,
 	restItems
 } from '@sittir/common/utils';
-import { coerceToComment } from './comments.js';
-export { coerceToComment } from './comments.js';
 import { resolveCommentSlot } from './comments.js';
+export { coerceToComment } from './comments.js';
 function _refuse(v: unknown, where: string, takes: string): never {
 	throw new Error(`${where}: takes ${takes}, not ${typeof v === 'string' ? JSON.stringify(v) : describeValue(v)}`);
 }

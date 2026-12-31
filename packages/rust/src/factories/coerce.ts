@@ -33,14 +33,7 @@ import {
 	taggedContent,
 	withOptions
 } from '@sittir/common/utils';
-import {
-	coerceToLineComment,
-	coerceToBlockComment,
-	coerceToLineCommentDocOuter,
-	coerceToLineCommentDocInner,
-	coerceToBlockCommentDocOuter,
-	coerceToBlockCommentDocInner
-} from './comments.js';
+import { resolveCommentSlot } from './comments.js';
 export {
 	coerceToLineComment,
 	coerceToBlockComment,
@@ -49,7 +42,6 @@ export {
 	coerceToBlockCommentDocOuter,
 	coerceToBlockCommentDocInner
 } from './comments.js';
-import { resolveCommentSlot } from './comments.js';
 import {
 	refusedWords6,
 	refusedWords7,

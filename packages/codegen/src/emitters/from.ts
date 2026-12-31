@@ -1095,7 +1095,6 @@ const LOOSE_CONFIG_GUARD = [
 export interface CoerceEmitDraft {
 	readonly items: CoerceEmitInput['items'];
 	readonly words: readonly Words[];
-	/** The coercers a comment string is built by, emitted apart so that an engine loads them without the rest. */
 	readonly comments?: CoerceEmitDraft;
 }
 
@@ -1112,7 +1111,6 @@ function wordsIn(value: unknown): readonly string[] {
 
 export class FromEmitter implements CodegenEmitter<CoerceEmitDraft> {
 	readonly #config: EmitFromConfig;
-	/** Each emission this emitter was asked for, in order, so that a module can be assembled from some of them alone. */
 	readonly #replays: (readonly [coercer: string | undefined, replay: (into: FromEmitter) => void])[] = [];
 	readonly #ctx: EmitFromConfig & CoercerCtx;
 	readonly #kindEntries: readonly KindEnumEntry[];
@@ -1176,14 +1174,12 @@ export class FromEmitter implements CodegenEmitter<CoerceEmitDraft> {
 		this.#replays.push([fromFunctionName, replay]);
 	}
 
-	/** A new emitter asked for the emissions of the coercers `takes` accepts, so that it holds what they call and nothing else. */
 	#replayed(takes: (coercer: string | undefined) => boolean): FromEmitter {
 		const part = new FromEmitter(this.#config);
 		for (const [coercer, replay] of this.#replays) if (takes(coercer)) replay(part);
 		return part;
 	}
 
-	/** The comment coercers and every coercer they name, each replayed into a module of their own. */
 	#commentPart(): { readonly names: readonly [string, ...string[]]; readonly draft: CoerceEmitDraft } | undefined {
 		const emitted = new Set(this.#replays.map(([coercer]) => coercer));
 		let [first, ...rest] = commentCoercerNames(this.#ctx.nodeMap).filter((name) => emitted.has(name));
@@ -1191,7 +1187,7 @@ export class FromEmitter implements CodegenEmitter<CoerceEmitDraft> {
 		for (;;) {
 			const names: readonly [string, ...string[]] = [first, ...rest];
 			const part = this.#replayed((coercer) => coercer !== undefined && names.includes(coercer));
-			const draft = part.#assembled(part.#output, [slotResolver(part.#slotted, part.#kindEntries, part.#functions, COMMENT_RESOLVER)], []);
+			const draft = part.#assembled(part.#output, [slotResolver(part.#slotted, part.#kindEntries, part.#functions, COMMENT_RESOLVER)]);
 			const more = [...new Set(wordsIn(draft.items))].filter((word) => emitted.has(word) && !names.includes(word));
 			if (more.length === 0) return { names, draft };
 			rest = [...rest, ...more];
@@ -1200,15 +1196,16 @@ export class FromEmitter implements CodegenEmitter<CoerceEmitDraft> {
 
 	finalize(): CoerceEmitDraft {
 		const comments = this.#commentPart();
-		if (comments === undefined) return this.#assembled(this.#output, [slotResolver(this.#slotted, this.#kindEntries, this.#functions)], []);
+		if (comments === undefined) return this.#assembled(this.#output, [slotResolver(this.#slotted, this.#kindEntries, this.#functions)]);
 		const own = this.#replayed((coercer) => coercer === undefined || !comments.names.includes(coercer));
 		const resolver = slotResolver(own.#slotted, own.#kindEntries, own.#functions, 'resolveSlot', `${COMMENT_RESOLVER}(kind, slot, value)`);
 		const [first, ...rest] = comments.names;
-		const imports = [{ ...importsOf('./comments.js', false, [first, ...rest]), reexport: true } as ModuleImport, importsOf('./comments.js', false, [COMMENT_RESOLVER])];
+		const reexported: ModuleImport = { kind: 'exportFrom', source: './comments.js', specifiers: [{ name: first }, ...rest.map((name) => ({ name }))] };
+		const imports = (named: ReadonlySet<string>): readonly ModuleImport[] => [importsOf('./comments.js', false, [COMMENT_RESOLVER, ...comments.names.filter((name) => named.has(name))]), reexported];
 		return { ...own.#assembled(own.#output, [resolver], imports), comments: comments.draft };
 	}
 
-	#assembled(output: readonly CoercerBlock[], after: readonly FunctionItem[], imports: readonly ModuleImport[]): CoerceEmitDraft {
+	#assembled(output: readonly CoercerBlock[], after: readonly FunctionItem[], imports: (named: ReadonlySet<string>) => readonly ModuleImport[] = () => []): CoerceEmitDraft {
 		const functions = this.#functions.functions;
 		const optioned = [...this.#functions.withoutCoercer].map(([kind, name]) => optionedBuilder(kind, name, this.#ctx.nodeMap));
 		const textItem = (text: string): TextBlockItem => ({ kind: 'text', site: 'coercer text', text });
@@ -1220,6 +1217,6 @@ export class FromEmitter implements CodegenEmitter<CoerceEmitDraft> {
 		const read = referencesOf([...args, ...code]);
 		const used = { names: new Set([...read.names, ...helpers.references]), qualifiers: new Set([...read.qualifiers, ...helpers.references]) };
 		const { words } = this.#functions;
-		return { items: [...usedImports(IMPORT_CANDIDATES, used), ...imports, ...(words.length === 0 ? [] : [{ kind: 'refusedWordsImport' as const }]), ...args, ...helpers.items, ...functions, ...code], words };
+		return { items: [...usedImports(IMPORT_CANDIDATES, used), ...imports(new Set(wordsIn([...args, ...functions, ...code]))), ...(words.length === 0 ? [] : [{ kind: 'refusedWordsImport' as const }]), ...args, ...helpers.items, ...functions, ...code], words };
 	}
 }
