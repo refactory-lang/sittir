@@ -332,6 +332,8 @@ export interface LanguageHooks<API extends LanguageAPI> {
 	readonly draftBuilders: () => Promise<object>;
 	/** Loads the setters, which a node's `$with` calls. */
 	readonly setters: () => Promise<object>;
+	/** Loads the module that marks the raw and coerce builders with the number of arguments each takes. Only an engine under `verifyStructure: 'runtime'` loads it, and importing it is what marks them. */
+	readonly counts: () => Promise<object>;
 	/** Loads what a slot of a draft calls with a value no slot of its kind holds as it is: the value the default builder's config makes of it for that slot, and the value itself for a slot whose config takes it as it is. Only an engine with the default builders loads it. */
 	readonly resolveSlot: () => Promise<(kind: number, slot: string, value: unknown) => unknown>;
 	readonly trivia: TriviaFacts<API['kindId']>;

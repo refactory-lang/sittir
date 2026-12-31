@@ -166,7 +166,7 @@ describe('emitGrammarMap, python', () => {
 		const arms = typeAt(map, 'identifier.qualified', '$arms');
 		expect(arms).toContain('readonly "dotted_name": V.Form<"name", never, { readonly qualifier?: V.Read<PythonMap, "identifier.qualified", "dotted_name"> }>;');
 		expect(arms).toContain('readonly "member_type": V.Form<"name", never, { readonly qualifier: V.Read<PythonMap, "identifier.qualified", "member_type"> |');
-		expect(armsAt(map, 'declaration.constant', 'name')).toEqual(['V.Read<PythonMap, "identifier">']);
+		expect(armsAt(map, 'declaration.constant', 'name')).toEqual(['V.Read<PythonMap, "identifier.simple">']);
 	});
 
 	it("reads a path by its arms at a slot that holds them all where a holder picks one of them, since the slot's builder takes them apart", () => {
@@ -186,7 +186,7 @@ describe('emitGrammarMap, python', () => {
 
 	it("names each path's nodes by the kinds that read as that path, never a subpath's, and its modifiers from what its build arms set", () => {
 		const nodes = map.slice(map.indexOf('\treadonly nodes: V.NodesOf<{\n'), map.indexOf('\n\t}, T.BoundByKindId, T.ParsedByKindId>;\n'));
-		expect(nodes).toContain('\t\treadonly "identifier": TSKindId.Identifier;');
+		expect(nodes).toContain('\t\treadonly "identifier.simple": TSKindId.Identifier;');
 		expect(nodes).toContain('\t\treadonly "identifier.qualified": TSKindId.DottedName | TSKindId.MemberType;');
 		const flags = map.slice(map.indexOf('\treadonly modifiers: {\n'), map.indexOf('\n\t};\n}', map.indexOf('\treadonly modifiers: {\n')));
 		expect(flags).toContain('\t\treadonly "declaration.member.accessor.getter": "async" | "override";');
@@ -197,12 +197,12 @@ describe('emitGrammarMap, python', () => {
 		const value = armsAt(map, 'declaration.constant', 'value');
 		expect(value).toContain('V.Read<PythonMap, "declaration.variable">');
 		expect(value.filter((arm) => arm.startsWith('V.Unmapped'))).toEqual([]);
-		expect(armsAt(map, 'declaration.constant', 'name')).toEqual(['V.Read<PythonMap, "identifier">']);
+		expect(armsAt(map, 'declaration.constant', 'name')).toEqual(['V.Read<PythonMap, "identifier.simple">']);
 	});
 
 	it('takes bare text as the input of a path the grammar builds from text', () => {
 		const inputs = map.slice(map.indexOf('\treadonly inputs: {\n'), map.indexOf('\n\t};\n', map.indexOf('\treadonly inputs: {\n')));
-		expect(inputs).toContain('\t\treadonly "identifier": string;');
+		expect(inputs).toContain('\t\treadonly "identifier.simple": string;');
 		expect(inputs).not.toContain('"declaration.constant"');
 	});
 });

@@ -8886,7 +8886,7 @@ function objectCommentLine$view(data: NodeData, handle: EngineHandle | undefined
 }
 
 export function buildCommentBlock(content: string, affix?: true): T.CommentBlock.Bound;
-export function buildCommentBlock(text: `/*${string}/`, affix: false): T.CommentBlock.Bound;
+export function buildCommentBlock(text: `/*${string}*/`, affix: false): T.CommentBlock.Bound;
 export function buildCommentBlock(input: string, affix: boolean = true): T.CommentBlock.Bound {
 	const { _content } = D.buildCommentBlock$data(input, affix);
 	const handle = currentHandle();

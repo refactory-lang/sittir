@@ -2586,6 +2586,17 @@
 				"also": []
 			}
 		},
+		"identifier.simple": {
+			"ids": [
+				1
+			],
+			"structurePaths": {
+				"under": [
+					"identifier.simple"
+				],
+				"also": []
+			}
+		},
 		"identifier.super": {
 			"ids": [
 				299
@@ -3995,7 +4006,7 @@
 	"entries": {
 		"1": [
 			{
-				"path": "identifier",
+				"path": "identifier.simple",
 				"within": [],
 				"test": []
 			}
@@ -4213,7 +4224,7 @@
 						"via": [],
 						"plan": {
 							"op": "match",
-							"pattern": "^/\\*\\*",
+							"pattern": "^/\\*\\*[^/]",
 							"self": true
 						}
 					}

@@ -834,6 +834,13 @@ describe('the generated files', () => {
 		);
 	});
 
+	it("give the path above each kind marked as its family's default form that kind's path", async () => {
+		const marked = await readVocabularySource(
+			vocabulary({ ...CLEAN, 'declaration.ts': DECLARATION.replace('extends SubKindOf<V.Declaration<G>> {', 'extends SubKindOf<V.Declaration<G>>, DefaultForm {') })
+		);
+		expect(augmentation(marked, plan(marked))).toContain("\tinterface DefaultForms {\n\t\treadonly 'declaration': 'declaration.function';\n\t}\n");
+	});
+
 	it('export every feature’s marker from the features index', async () => {
 		expect(featuresIndex(p)).toBe(
 			[

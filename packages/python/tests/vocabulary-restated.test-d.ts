@@ -361,15 +361,6 @@ export declare namespace Expression.Yield.Delegate {
 	}
 }
 
-export declare namespace Identifier.Qualified {
-	type Child = V.Identifier.Qualified<PythonMap>;
-	type Parent = V.Identifier<PythonMap, 'identifier.qualified'>;
-	interface Restated {
-		// @ts-expect-error identifier.qualified: it has no $value, its name and qualifier hold its text, outside identifier's string.
-		readonly $value: Fit<Child['$value'], Parent['$value']>;
-	}
-}
-
 export declare namespace Literal.Boolean.False {
 	type Child = V.Literal.Boolean.False<PythonMap>;
 	type Parent = V.Literal.Boolean<PythonMap, 'literal.boolean.false'>;

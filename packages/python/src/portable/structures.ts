@@ -4385,6 +4385,8 @@ export const portableStructures = (is: any, kinds: any) =>
 				qualified: structureGuard(is.identifier.qualified, pathsUnder('identifier.qualified'), {
 					alias: unreadGuard(pathsUnder('identifier.qualified.alias'))
 				}),
+				simple: structureGuard(is.identifier.simple, pathsUnder('identifier.simple')),
+				computed: unreadGuard(pathsUnder('identifier.computed')),
 				instantiation: unreadGuard(pathsUnder('identifier.instantiation')),
 				label: unreadGuard(pathsUnder('identifier.label')),
 				lifetime: unreadGuard(pathsUnder('identifier.lifetime')),
@@ -6407,6 +6409,7 @@ export const portableStructures = (is: any, kinds: any) =>
 			identifier: Object.freeze({
 				...kinds.identifier,
 				qualified: Object.freeze({ ...kinds.identifier.qualified, alias: pathKind('identifier.qualified.alias') }),
+				computed: pathKind('identifier.computed'),
 				instantiation: namespaceKind('identifier.instantiation'),
 				label: pathKind('identifier.label'),
 				lifetime: pathKind('identifier.lifetime'),

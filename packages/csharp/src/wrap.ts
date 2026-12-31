@@ -46,7 +46,7 @@ import {
 } from '@sittir/common/utils';
 import type { ListViewWrapper, NodeData, RecordHandle, RecordPosition, TreeHandle } from '@sittir/common/utils';
 import type { ParsedRoot } from '@sittir/common/engine';
-import type { AnyUntypedNode as _UntypedNode, NativeSlots } from '@sittir/types';
+import type { AnyUntypedNode as _UntypedNode, NativeSlots, NonEmptyArray } from '@sittir/types';
 import { TSKindId } from './kinds.js';
 import type { EmptyCompilationUnit } from './types.js';
 import type * as T from './types-internal.js';
@@ -5732,7 +5732,6 @@ function viewInvocationExpression$function(this: RecordHandle) {
 		| TSKindId.BaseKeyword
 		| TSKindId.ThisKeyword
 		| T.Identifier
-		| T.GenericName
 		| T.Literal
 		| T.InterpolatedStringExpression
 		| T.ParenthesizedExpression
@@ -5759,6 +5758,7 @@ function viewInvocationExpression$function(this: RecordHandle) {
 		| T.MakerefExpression
 		| T.ReftypeExpression
 		| T.RefvalueExpression
+		| { readonly $type: TSKindId.GenericName; readonly typeArgumentList: () => NonEmptyArray<T.Type> }
 	>(this, 2);
 }
 function viewInvocationExpression$arguments(this: RecordHandle) {
@@ -13098,7 +13098,11 @@ function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined 
 			return viewQualifiedName(data, tree);
 		case 328 /* GenericName */:
 			return viewGenericName(data, tree);
+		case 586 /* GenericName */:
+			return viewGenericName(data, tree);
 		case 329 /* TypeArgumentList */:
+			return viewTypeArgumentList(data, tree);
+		case 585 /* TypeArgumentList */:
 			return viewTypeArgumentList(data, tree);
 		case 332 /* ArrayType */:
 			return viewArrayType(data, tree);
@@ -13414,35 +13418,35 @@ function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined 
 			return viewCallingConventionArm(data, tree);
 		case 529 /* AnonymousObjectMemberDeclaratorArm */:
 			return viewAnonymousObjectMemberDeclaratorArm(data, tree);
-		case 536 /* SlicePattern */:
+		case 537 /* SlicePattern */:
 			return viewSlicePattern(data, tree);
-		case 539 /* NamedArgument */:
+		case 540 /* NamedArgument */:
 			return viewNamedArgument(data, tree);
-		case 540 /* ReferenceArgument */:
+		case 541 /* ReferenceArgument */:
 			return viewReferenceArgument(data, tree);
-		case 541 /* NamedAttributeArgument */:
+		case 542 /* NamedAttributeArgument */:
 			return viewNamedAttributeArgument(data, tree);
-		case 542 /* PositionalAttributeArgument */:
+		case 543 /* PositionalAttributeArgument */:
 			return viewPositionalAttributeArgument(data, tree);
-		case 544 /* Modifiers */:
+		case 545 /* Modifiers */:
 			return viewModifiers(data, tree);
-		case 545 /* QueryContinuation */:
+		case 546 /* QueryContinuation */:
 			return viewQueryContinuation(data, tree);
-		case 546 /* ForeachVariableDeclaration */:
+		case 547 /* ForeachVariableDeclaration */:
 			return viewForeachVariableDeclaration(data, tree);
-		case 547 /* UsingDirectiveAlias */:
+		case 548 /* UsingDirectiveAlias */:
 			return viewUsingDirectiveAlias(data, tree);
-		case 548 /* UsingDirectiveNamespace */:
+		case 549 /* UsingDirectiveNamespace */:
 			return viewUsingDirectiveNamespace(data, tree);
-		case 550 /* Ordering */:
+		case 551 /* Ordering */:
 			return viewOrdering(data, tree);
-		case 551 /* SwitchStatementParenthesized */:
+		case 552 /* SwitchStatementParenthesized */:
 			return viewSwitchStatementParenthesized(data, tree);
-		case 552 /* SwitchStatementTuple */:
+		case 553 /* SwitchStatementTuple */:
 			return viewSwitchStatementTuple(data, tree);
-		case 553 /* TypeParameterConstraintClass */:
+		case 554 /* TypeParameterConstraintClass */:
 			return viewTypeParameterConstraintClass(data, tree);
-		case 557 /* TypeParameterConstraintDefault */:
+		case 558 /* TypeParameterConstraintDefault */:
 			return viewTypeParameterConstraintDefault(data, tree);
 		case 210 /* IntegerLiteralDecimal */:
 			return viewIntegerLiteralDecimal(data, tree);
@@ -13458,25 +13462,25 @@ function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined 
 			return viewRealLiteralScientific(data, tree);
 		case 216 /* RealLiteralSuffixed */:
 			return viewRealLiteralSuffixed(data, tree);
-		case 558 /* InterpolatedStringExpressionRegular */:
+		case 559 /* InterpolatedStringExpressionRegular */:
 			return viewInterpolatedStringExpressionRegular(data, tree);
-		case 559 /* InterpolatedStringExpressionVerbatim */:
+		case 560 /* InterpolatedStringExpressionVerbatim */:
 			return viewInterpolatedStringExpressionVerbatim(data, tree);
-		case 560 /* InterpolatedStringExpressionRaw */:
+		case 561 /* InterpolatedStringExpressionRaw */:
 			return viewInterpolatedStringExpressionRaw(data, tree);
-		case 561 /* PostfixUnaryExpressionUpdate */:
+		case 562 /* PostfixUnaryExpressionUpdate */:
 			return viewPostfixUnaryExpressionUpdate(data, tree);
-		case 562 /* PostfixUnaryExpressionNonNull */:
+		case 563 /* PostfixUnaryExpressionNonNull */:
 			return viewPostfixUnaryExpressionNonNull(data, tree);
-		case 563 /* PrefixUnaryExpressionOperator */:
+		case 564 /* PrefixUnaryExpressionOperator */:
 			return viewPrefixUnaryExpressionOperator(data, tree);
-		case 564 /* PrefixUnaryExpressionUpdate */:
+		case 565 /* PrefixUnaryExpressionUpdate */:
 			return viewPrefixUnaryExpressionUpdate(data, tree);
-		case 565 /* PrefixUnaryExpressionReference */:
+		case 566 /* PrefixUnaryExpressionReference */:
 			return viewPrefixUnaryExpressionReference(data, tree);
-		case 566 /* AttributeListPlain */:
+		case 567 /* AttributeListPlain */:
 			return viewAttributeListPlain(data, tree);
-		case 568 /* YieldStatementReturn */:
+		case 569 /* YieldStatementReturn */:
 			return viewYieldStatementReturn(data, tree);
 		case 223 /* CharacterLiteralPlain */:
 			return viewCharacterLiteralPlain(data, tree);
@@ -13500,27 +13504,27 @@ function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined 
 			return viewVerbatimStringLiteralText(data, tree);
 		case 233 /* VerbatimStringLiteralBytes */:
 			return viewVerbatimStringLiteralBytes(data, tree);
-		case 571 /* EnumDeclarationWithBody */:
+		case 572 /* EnumDeclarationWithBody */:
 			return viewEnumDeclarationWithBody(data, tree);
-		case 572 /* EnumDeclarationWithoutBody */:
+		case 573 /* EnumDeclarationWithoutBody */:
 			return viewEnumDeclarationWithoutBody(data, tree);
-		case 573 /* DeclarationListBodyWithBody */:
+		case 574 /* DeclarationListBodyWithBody */:
 			return viewDeclarationListBodyWithBody(data, tree);
-		case 575 /* RecordDeclarationClass */:
+		case 576 /* RecordDeclarationClass */:
 			return viewRecordDeclarationClass(data, tree);
-		case 576 /* RecordDeclarationStruct */:
+		case 577 /* RecordDeclarationStruct */:
 			return viewRecordDeclarationStruct(data, tree);
-		case 577 /* ConditionalAccessExpressionMember */:
+		case 578 /* ConditionalAccessExpressionMember */:
 			return viewConditionalAccessExpressionMember(data, tree);
-		case 578 /* ConditionalAccessExpressionSubscript */:
+		case 579 /* ConditionalAccessExpressionSubscript */:
 			return viewConditionalAccessExpressionSubscript(data, tree);
-		case 579 /* SwitchSectionCase */:
+		case 580 /* SwitchSectionCase */:
 			return viewSwitchSectionCase(data, tree);
-		case 580 /* SwitchSectionDefault */:
+		case 581 /* SwitchSectionDefault */:
 			return viewSwitchSectionDefault(data, tree);
-		case 581 /* GotoStatementLabel */:
+		case 582 /* GotoStatementLabel */:
 			return viewGotoStatementLabel(data, tree);
-		case 582 /* GotoStatementCase */:
+		case 583 /* GotoStatementCase */:
 			return viewGotoStatementCase(data, tree);
 		case 238 /* InterpolationVerbatimStart */:
 			return viewInterpolationVerbatimStart(data, tree);
@@ -13540,11 +13544,11 @@ function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined 
 			return viewRawStringEnd(data, tree);
 		case 261 /* ListAttribute */:
 			return viewListAttribute(data, tree);
-		case 567 /* ListAttribute */:
+		case 568 /* ListAttribute */:
 			return viewListAttribute(data, tree);
-		case 633 /* ElementBindingExpression */:
+		case 637 /* ElementBindingExpression */:
 			return viewElementBindingExpression(data, tree);
-		case 634 /* InterpolationQuote */:
+		case 638 /* InterpolationQuote */:
 			return viewInterpolationQuote(data, tree);
 	}
 	return undefined;
@@ -13675,6 +13679,11 @@ export const nativeSlots: NativeSlots = Object.freeze({
 		}
 	}),
 	[TSKindId.GenericName]: Object.freeze({
+		typeArgumentList(this: object) {
+			return viewGenericName$typeArgumentList$native.call(this as RecordHandle);
+		}
+	}),
+	[586]: Object.freeze({
 		typeArgumentList(this: object) {
 			return viewGenericName$typeArgumentList$native.call(this as RecordHandle);
 		}

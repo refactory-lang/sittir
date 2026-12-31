@@ -84,6 +84,22 @@ describe('a path with no kind of its own, built by its value', () => {
 		const { build } = await portableOn(engine);
 		expect(() => build({ $path: 'literal.number', $value: 42, name: 'x' })).toThrow('literal.number has no slot name');
 	});
+
+	it('python: identifier holds no value, and builds a text as its default form', async () => {
+		using engine = await createEngine(await languageByName('python'), { api: 'strict' });
+		const identifier = functionAt(scopeBuilders(engine, await portableFunctions('python')), 'identifier') as (input: unknown) => unknown;
+		const built = (input: unknown): string => textOrRefused(engine.render, () => identifier(input));
+		expect([built('x'), built({ $value: 'x' }), built({ $path: 'identifier', $value: 'x' })]).toEqual(['x', 'x', 'x']);
+		expect([built({ $path: 'identifier' }), built({ $value: 2 }), built({ $path: 'identifier.simple', $value: 'x' })]).toEqual(['refused', 'refused', 'refused']);
+		expect(() => identifier({ $value: 'x', name: 'y' })).toThrow('identifier has no slot name');
+	});
+
+	it("typescript: a slot takes a plain name by its own path, and by the path of the family it is the default form of", async () => {
+		using engine = await createEngine(await languageByName('typescript'), { api: 'strict' });
+		const { build } = await portableOn(engine);
+		const named = ($path: string): string => textOrRefused(engine.render, () => build({ $path: 'declaration.export.namespace', name: { $path, $value: 'x' } }));
+		expect([named('identifier.simple'), named('identifier'), named('identifier.qualified')]).toEqual(['* as x', '* as x', 'refused']);
+	});
 });
 
 describe.each(GRAMMARS)('the portable build of %s, given a key no arm routes', (grammar) => {
@@ -458,13 +474,13 @@ describe('a fixed-text arm builds as its kind id', () => {
 	});
 
 	it('typescript: a namespace export builds at the root', async () => {
-		expect(await builtText('typescript', { $path: 'declaration.export.namespace', name: { $path: 'identifier', $value: 'x' } })).toBe('* as x');
+		expect(await builtText('typescript', { $path: 'declaration.export.namespace', name: { $path: 'identifier.simple', $value: 'x' } })).toBe('* as x');
 	});
 
 	it.each([
-		[{ name: { $path: 'identifier', $value: 'x' } }, 'x'],
-		[{ name: { $path: 'identifier', $value: 'default' } }, 'default'],
-		[{ local: 'x', name: { $path: 'identifier', $value: 'y' } }, 'x as y']
+		[{ name: { $path: 'identifier.simple', $value: 'x' } }, 'x'],
+		[{ name: { $path: 'identifier.simple', $value: 'default' } }, 'default'],
+		[{ local: 'x', name: { $path: 'identifier.simple', $value: 'y' } }, 'x as y']
 	] as const)('typescript: the specifier %j builds in its export, where a fixed-text arm shares its path', async (slots, rendered) => {
 		const names = [{ $path: 'declaration.export.specifier', ...slots }];
 		expect(await builtText('typescript', { $path: 'statement.export', names })).toBe(`export { ${rendered} };`);
@@ -1051,7 +1067,7 @@ describe.each(GRAMMARS)('the portable build of %s, given a $value its path takes
 describe.each(STORAGES)('typescript: a reserved word as a name, in %s storage', (nodeStorage) => {
 	const forms: readonly (readonly [string, (word: string) => unknown])[] = [
 		['text', (word) => word],
-		['an identifier structure', (word) => ({ $path: 'identifier', $value: word })]
+		['an identifier structure', (word) => ({ $path: 'identifier.simple', $value: word })]
 	];
 	it.each(forms)('builds an enum member named default, stated as %s', async (_form, stated) => {
 		using engine = await createEngine(await languageByName('typescript'), { api: 'strict', nodeStorage });
@@ -1093,7 +1109,7 @@ describe("python: a declaration whose slots' texts read it as another path", () 
 		['a constant with a constant name', { $path: 'declaration.constant', name: 'FOO', value: 1 }, 'FOO = 1'],
 		['a constant with a variable name', { $path: 'declaration.constant', name: 'x', value: 1 }, 'refused'],
 		['a variable with a constant name', { $path: 'declaration.variable', name: 'FOO', value: 1 }, 'refused'],
-		['a typed variable with a constant name', { $path: 'declaration.variable', name: { $path: 'identifier', $value: 'FOO' }, type: 'int' }, 'refused'],
+		['a typed variable with a constant name', { $path: 'declaration.variable', name: { $path: 'identifier.simple', $value: 'FOO' }, type: 'int' }, 'refused'],
 		['a special method with a plain name', { $path: 'declaration.member.method.special', name: 'x', parameters: [], statements: ['pass'] }, 'refused'],
 		['a function of a class with no receiver', plain('__x', 'a'), 'class A:\n    def __x(a):\n        pass\n'],
 		['a function of a class with the receiver of a method', plain('x', 'self', 'a'), 'refused'],
@@ -1113,7 +1129,7 @@ describe.each(STORAGES)('python: a reserved word as a name, in %s storage', (nod
 		using engine = await createEngine(await languageByName('python'), { api: 'strict', nodeStorage });
 		const runtime = await portableOn(engine);
 		const read = runtime.read(engine.parse('a = b.c\n'));
-		const word = form === 'text' ? 'class' : { $path: 'identifier', $value: 'class' };
+		const word = form === 'text' ? 'class' : { $path: 'identifier.simple', $value: 'class' };
 		const changed = JSON.parse(JSON.stringify(read), (_key, member: unknown) => (member === 'b' ? word : member)) as Structure;
 		expect(() => runtime.build(changed)).toThrow("Attribute.object: 'class' is a reserved word");
 	});
@@ -1135,7 +1151,7 @@ describe.each(STORAGES)("a slot's own keyword stated as a name, in %s storage", 
 		async (grammar, source, word, written, form) => {
 			using engine = await createEngine(await languageByName(grammar), { api: 'strict', nodeStorage });
 			const runtime = await portableOn(engine);
-			const stated = form === 'text' ? word : { $path: 'identifier', $value: word };
+			const stated = form === 'text' ? word : { $path: 'identifier.simple', $value: word };
 			const swap = (value: unknown): unknown =>
 				value === 'zz'
 					? stated
@@ -1162,7 +1178,7 @@ describe.each(STORAGES)('a word a build reads before it places it, in %s storage
 
 	it('refuses a slot a keyword structure does not have', async () => {
 		using engine = await engineOf('typescript');
-		expect(await buildOf(engine, 'typescript', 'zz = 1;\n', { $path: 'identifier', $value: 'undefined', unexpected: 'y' })).toThrow('unexpected');
+		expect(await buildOf(engine, 'typescript', 'zz = 1;\n', { $path: 'identifier.simple', $value: 'undefined', unexpected: 'y' })).toThrow('unexpected');
 	});
 
 	it('names the slot a reserved lambda body is stated in', async () => {

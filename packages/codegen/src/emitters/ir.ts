@@ -2,7 +2,7 @@ import type { NodeMap } from '../compiler/types.ts';
 import { irPlanOf, type IrMember } from '../compiler/model/ir-surface.ts';
 import type { TypesEmitInput } from './inputs/types.ts';
 import { genericType, typeofType } from './type-expression.ts';
-import { booleanValue, callValue, nameValue } from './value-expression.ts';
+import { booleanValue, callValue, nameValue, stringValue } from './value-expression.ts';
 import { groupTypeOf, IR_TYPE, irModuleOf, withMembers, type BuilderSurface, type Member, type Ref } from './overlays/module.ts';
 
 const SURFACE_NOTE: Readonly<Record<BuilderSurface, string>> = {
@@ -23,17 +23,22 @@ export interface BuilderNamespace {
 export function builderNamespaceOf(nodeMap: NodeMap, refOf: (member: IrMember) => Ref): BuilderNamespace {
 	const plan = irPlanOf(nodeMap);
 	const entry = (member: IrMember): Member => ({ key: member.key, ref: refOf(member) });
+	const rooted = (ref: Ref, kind: string): Ref => ({ ...ref, value: callValue(nameValue('namedRoot'), ref.value, stringValue(kind)) });
+	const root = (member: IrMember): Member => {
+		const ref = refOf(member);
+		return { key: member.key, ref: ref.local === undefined ? ref : rooted(ref, member.node.kind) };
+	};
 	const groups = new Map<string, Ref>();
 	const ref = withMembers(undefined, false, [
-		...plan.bundles.map(entry),
-		...plan.variantParents.map((parent) => entry({ key: parent.key, node: parent.node, factory: parent.key })),
-		...plan.keywords.map(entry),
-		...plan.ownText.map(entry),
-		...plan.patterns.map(entry),
+		...plan.bundles.map(root),
+		...plan.variantParents.map((parent) => root({ key: parent.key, node: parent.node, factory: parent.key })),
+		...plan.keywords.map(root),
+		...plan.ownText.map(root),
+		...plan.patterns.map(root),
 		...plan.groups.map((group) => {
 			const members = withMembers(undefined, false, group.members.map(entry));
 			groups.set(group.key, members);
-			return { key: group.key, ref: { ...members, type: groupTypeOf(group.key) } };
+			return { key: group.key, ref: rooted({ ...members, type: groupTypeOf(group.key) }, group.node.kind) };
 		})
 	]);
 	return { ref, groups };

@@ -10,7 +10,7 @@ import type {
 	RefuseUndeclared,
 	Seat
 } from '@sittir/types';
-import { formArgument, formConfig, isFormConfig, isGroupConfig } from '@sittir/common/utils';
+import { counted, countedLike, formArgument, formConfig, isFormConfig, isGroupConfig } from '@sittir/common/utils';
 import type * as Overlay from './groups.js';
 import type * as LooseBuilders from '../loose.js';
 import type * as StrictBuilders from '../strict.js';
@@ -679,447 +679,766 @@ const _built = (v: unknown): boolean => typeof v === 'object' && v !== null && '
 const _fwd = <R>(f: unknown, arg: unknown, options: unknown): R =>
 	options === undefined ? _s<R>(f)(arg) : _s<R>(f)(arg, options);
 
-export const lookaheadAssertion$eq =
-	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
-		parent: PF,
-		child: CF,
-		held: number,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(...args: readonly unknown[]): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			args.length === 1 && loose && isFormConfig(args[0], 'pattern', kind, pins)
-				? { ...formConfig(args[0], kind, pins), operator: pins.operator }
-				: { pattern: formArgument(args, held, _c(child)), operator: pins.operator }
-		);
+export const lookaheadAssertion$eq = <
+	PF extends (...args: never[]) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF,
+	held: number,
+	kind: number,
+	pins: Readonly<Record<string, unknown>>,
+	loose: boolean
+) =>
+	countedLike(
+		(...args: readonly unknown[]): ReturnType<PF> =>
+			_s<ReturnType<PF>>(parent)(
+				args.length === 1 && loose && isFormConfig(args[0], 'pattern', kind, pins)
+					? { ...formConfig(args[0], kind, pins), operator: pins.operator }
+					: { pattern: formArgument(args, held, _c(child)), operator: pins.operator }
+			),
+		child,
+		1
+	);
 
-export const lookaheadAssertion$bang =
-	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
-		parent: PF,
-		child: CF,
-		held: number,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(...args: readonly unknown[]): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			args.length === 1 && loose && isFormConfig(args[0], 'pattern', kind, pins)
-				? { ...formConfig(args[0], kind, pins), operator: pins.operator }
-				: { pattern: formArgument(args, held, _c(child)), operator: pins.operator }
-		);
+export const lookaheadAssertion$bang = <
+	PF extends (...args: never[]) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF,
+	held: number,
+	kind: number,
+	pins: Readonly<Record<string, unknown>>,
+	loose: boolean
+) =>
+	countedLike(
+		(...args: readonly unknown[]): ReturnType<PF> =>
+			_s<ReturnType<PF>>(parent)(
+				args.length === 1 && loose && isFormConfig(args[0], 'pattern', kind, pins)
+					? { ...formConfig(args[0], kind, pins), operator: pins.operator }
+					: { pattern: formArgument(args, held, _c(child)), operator: pins.operator }
+			),
+		child,
+		1
+	);
 
-export const lookbehindAssertion$eq =
-	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
-		parent: PF,
-		child: CF,
-		held: number,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(...args: readonly unknown[]): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			args.length === 1 && loose && isFormConfig(args[0], 'pattern', kind, pins)
-				? { ...formConfig(args[0], kind, pins), operator: pins.operator }
-				: { pattern: formArgument(args, held, _c(child)), operator: pins.operator }
-		);
+export const lookbehindAssertion$eq = <
+	PF extends (...args: never[]) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF,
+	held: number,
+	kind: number,
+	pins: Readonly<Record<string, unknown>>,
+	loose: boolean
+) =>
+	countedLike(
+		(...args: readonly unknown[]): ReturnType<PF> =>
+			_s<ReturnType<PF>>(parent)(
+				args.length === 1 && loose && isFormConfig(args[0], 'pattern', kind, pins)
+					? { ...formConfig(args[0], kind, pins), operator: pins.operator }
+					: { pattern: formArgument(args, held, _c(child)), operator: pins.operator }
+			),
+		child,
+		1
+	);
 
-export const lookbehindAssertion$bang =
-	<PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
-		parent: PF,
-		child: CF,
-		held: number,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(...args: readonly unknown[]): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			args.length === 1 && loose && isFormConfig(args[0], 'pattern', kind, pins)
-				? { ...formConfig(args[0], kind, pins), operator: pins.operator }
-				: { pattern: formArgument(args, held, _c(child)), operator: pins.operator }
-		);
+export const lookbehindAssertion$bang = <
+	PF extends (...args: never[]) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF,
+	held: number,
+	kind: number,
+	pins: Readonly<Record<string, unknown>>,
+	loose: boolean
+) =>
+	countedLike(
+		(...args: readonly unknown[]): ReturnType<PF> =>
+			_s<ReturnType<PF>>(parent)(
+				args.length === 1 && loose && isFormConfig(args[0], 'pattern', kind, pins)
+					? { ...formConfig(args[0], kind, pins), operator: pins.operator }
+					: { pattern: formArgument(args, held, _c(child)), operator: pins.operator }
+			),
+		child,
+		1
+	);
 
-export const lookaroundAssertion$lookaheadAssertion =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const lookaroundAssertion$lookaheadAssertion = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
-export const lookaroundAssertion$lookbehindAssertion =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const lookaroundAssertion$lookbehindAssertion = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
-export const lookaroundAssertion$lookaheadAssertion$eq =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const lookaroundAssertion$lookaheadAssertion$eq = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
-export const lookaroundAssertion$lookaheadAssertion$bang =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const lookaroundAssertion$lookaheadAssertion$bang = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
-export const lookaroundAssertion$lookbehindAssertion$eq =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const lookaroundAssertion$lookbehindAssertion$eq = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
-export const lookaroundAssertion$lookbehindAssertion$bang =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const lookaroundAssertion$lookbehindAssertion$bang = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
-export const characterClassEscape$arm =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const characterClassEscape$arm = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
-export const characterClassEscape$unicodeCharacterEscape =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const characterClassEscape$unicodeCharacterEscape = <
+	PF extends (value: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
-export const namedCapturingGroup$lparenQmarkLt =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
-	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
+export const namedCapturingGroup$lparenQmarkLt = <PF extends (...args: never[]) => unknown>(
+	parent: PF,
+	kind: number,
+	pins: Readonly<Record<string, unknown>>
+) =>
+	counted(
+		(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+			_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options),
+		1
+	);
 
-export const namedCapturingGroup$lparenQmarkPLt =
-	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
-	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
+export const namedCapturingGroup$lparenQmarkPLt = <PF extends (...args: never[]) => unknown>(
+	parent: PF,
+	kind: number,
+	pins: Readonly<Record<string, unknown>>
+) =>
+	counted(
+		(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+			_s<ReturnType<PF>>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options),
+		1
+	);
 
-export const termGroup$startAssertion =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'quantifier', kind, pins)
-				? { ...formConfig(value, kind, pins), content: pins.content }
-				: { quantifier: value, content: pins.content },
-			options
-		);
+export const termGroup$startAssertion = <PF extends (...args: never[]) => unknown>(
+	parent: PF,
+	kind: number,
+	pins: Readonly<Record<string, unknown>>,
+	loose: boolean
+) =>
+	counted(
+		(value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+			_s<ReturnType<PF>>(parent)(
+				loose && isFormConfig(value, 'quantifier', kind, pins)
+					? { ...formConfig(value, kind, pins), content: pins.content }
+					: { quantifier: value, content: pins.content },
+				options
+			),
+		1
+	);
 
-export const termGroup$endAssertion =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'quantifier', kind, pins)
-				? { ...formConfig(value, kind, pins), content: pins.content }
-				: { quantifier: value, content: pins.content },
-			options
-		);
+export const termGroup$endAssertion = <PF extends (...args: never[]) => unknown>(
+	parent: PF,
+	kind: number,
+	pins: Readonly<Record<string, unknown>>,
+	loose: boolean
+) =>
+	counted(
+		(value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+			_s<ReturnType<PF>>(parent)(
+				loose && isFormConfig(value, 'quantifier', kind, pins)
+					? { ...formConfig(value, kind, pins), content: pins.content }
+					: { quantifier: value, content: pins.content },
+				options
+			),
+		1
+	);
 
-export const termGroup$boundaryAssertion =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'quantifier', kind, pins)
-				? { ...formConfig(value, kind, pins), content: pins.content }
-				: { quantifier: value, content: pins.content },
-			options
-		);
+export const termGroup$boundaryAssertion = <PF extends (...args: never[]) => unknown>(
+	parent: PF,
+	kind: number,
+	pins: Readonly<Record<string, unknown>>,
+	loose: boolean
+) =>
+	counted(
+		(value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+			_s<ReturnType<PF>>(parent)(
+				loose && isFormConfig(value, 'quantifier', kind, pins)
+					? { ...formConfig(value, kind, pins), content: pins.content }
+					: { quantifier: value, content: pins.content },
+				options
+			),
+		1
+	);
 
-export const termGroup$nonBoundaryAssertion =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'quantifier', kind, pins)
-				? { ...formConfig(value, kind, pins), content: pins.content }
-				: { quantifier: value, content: pins.content },
-			options
-		);
+export const termGroup$nonBoundaryAssertion = <PF extends (...args: never[]) => unknown>(
+	parent: PF,
+	kind: number,
+	pins: Readonly<Record<string, unknown>>,
+	loose: boolean
+) =>
+	counted(
+		(value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+			_s<ReturnType<PF>>(parent)(
+				loose && isFormConfig(value, 'quantifier', kind, pins)
+					? { ...formConfig(value, kind, pins), content: pins.content }
+					: { quantifier: value, content: pins.content },
+				options
+			),
+		1
+	);
 
-export const termGroup$lookaroundAssertion =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
-	};
+export const termGroup$lookaroundAssertion = <
+	PF extends (config: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) =>
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const { content: seated, ...rest } = config;
+			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
+		},
+		1
+	);
 
-export const termGroup$patternCharacter =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
+export const termGroup$patternCharacter = <
+	PF extends (config: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) =>
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> },
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const { content: seated, ...rest } = config;
+			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+		},
+		1
+	);
 
-export const termGroup$characterClass =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'negation' || key === 'leading' || key === 'classAtoms' || key === 'trailing') inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
-	};
+export const termGroup$characterClass = <
+	PF extends (config: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) =>
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const rest: Record<string, unknown> = {};
+			const inner: Record<string, unknown> = {};
+			for (const [key, value] of Object.entries(_o(config))) {
+				if (key === 'negation' || key === 'leading' || key === 'classAtoms' || key === 'trailing') inner[key] = value;
+				else rest[key] = value;
+			}
+			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
+		},
+		1
+	);
 
-export const termGroup$posixCharacterClass =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
-	};
+export const termGroup$posixCharacterClass = <
+	PF extends (config: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) =>
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const { content: seated, ...rest } = config;
+			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
+		},
+		1
+	);
 
-export const termGroup$anyCharacter =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'quantifier', kind, pins)
-				? { ...formConfig(value, kind, pins), content: pins.content }
-				: { quantifier: value, content: pins.content },
-			options
-		);
+export const termGroup$anyCharacter = <PF extends (...args: never[]) => unknown>(
+	parent: PF,
+	kind: number,
+	pins: Readonly<Record<string, unknown>>,
+	loose: boolean
+) =>
+	counted(
+		(value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+			_s<ReturnType<PF>>(parent)(
+				loose && isFormConfig(value, 'quantifier', kind, pins)
+					? { ...formConfig(value, kind, pins), content: pins.content }
+					: { quantifier: value, content: pins.content },
+				options
+			),
+		1
+	);
 
-export const termGroup$decimalEscape =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
+export const termGroup$decimalEscape = <
+	PF extends (config: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) =>
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> },
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const { content: seated, ...rest } = config;
+			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+		},
+		1
+	);
 
-export const termGroup$characterClassEscape =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
-	};
+export const termGroup$characterClassEscape = <
+	PF extends (config: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) =>
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const { content: seated, ...rest } = config;
+			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
+		},
+		1
+	);
 
-export const termGroup$controlEscape =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
+export const termGroup$controlEscape = <
+	PF extends (config: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) =>
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> },
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const { content: seated, ...rest } = config;
+			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+		},
+		1
+	);
 
-export const termGroup$controlLetterEscape =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
+export const termGroup$controlLetterEscape = <
+	PF extends (config: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) =>
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> },
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const { content: seated, ...rest } = config;
+			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+		},
+		1
+	);
 
-export const termGroup$identityEscape =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
-	};
+export const termGroup$identityEscape = <
+	PF extends (config: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) =>
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const { content: seated, ...rest } = config;
+			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
+		},
+		1
+	);
 
-export const termGroup$backreferenceEscape =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
-	};
+export const termGroup$backreferenceEscape = <
+	PF extends (config: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) =>
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const { content: seated, ...rest } = config;
+			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
+		},
+		1
+	);
 
-export const termGroup$namedGroupBackreference =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
-	};
+export const termGroup$namedGroupBackreference = <
+	PF extends (config: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) =>
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const { content: seated, ...rest } = config;
+			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
+		},
+		1
+	);
 
-export const termGroup$anonymousCapturingGroup =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
-	};
+export const termGroup$anonymousCapturingGroup = <
+	PF extends (config: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) =>
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const { content: seated, ...rest } = config;
+			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
+		},
+		1
+	);
 
-export const termGroup$namedCapturingGroup =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'operator' || key === 'groupName' || key === 'pattern') inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
-	};
+export const termGroup$namedCapturingGroup = <
+	PF extends (config: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) =>
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const rest: Record<string, unknown> = {};
+			const inner: Record<string, unknown> = {};
+			for (const [key, value] of Object.entries(_o(config))) {
+				if (key === 'operator' || key === 'groupName' || key === 'pattern') inner[key] = value;
+				else rest[key] = value;
+			}
+			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
+		},
+		1
+	);
 
-export const termGroup$nonCapturingGroup =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
-	};
+export const termGroup$nonCapturingGroup = <
+	PF extends (config: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) =>
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF>[0] },
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const { content: seated, ...rest } = config;
+			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(seated) } as never, options as never);
+		},
+		1
+	);
 
-export const termGroup$enable =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'enabled' || key === 'pattern') inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
-	};
+export const termGroup$enable = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
+	parent: PF,
+	child: CF
+) =>
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const rest: Record<string, unknown> = {};
+			const inner: Record<string, unknown> = {};
+			for (const [key, value] of Object.entries(_o(config))) {
+				if (key === 'enabled' || key === 'pattern') inner[key] = value;
+				else rest[key] = value;
+			}
+			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
+		},
+		1
+	);
 
-export const termGroup$toggle =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'enabled' || key === 'disabled' || key === 'pattern') inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
-	};
+export const termGroup$toggle = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
+	parent: PF,
+	child: CF
+) =>
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const rest: Record<string, unknown> = {};
+			const inner: Record<string, unknown> = {};
+			for (const [key, value] of Object.entries(_o(config))) {
+				if (key === 'enabled' || key === 'disabled' || key === 'pattern') inner[key] = value;
+				else rest[key] = value;
+			}
+			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
+		},
+		1
+	);
 
-export const termGroup$disable =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'disabled' || key === 'pattern') inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
-	};
+export const termGroup$disable = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
+	parent: PF,
+	child: CF
+) =>
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const rest: Record<string, unknown> = {};
+			const inner: Record<string, unknown> = {};
+			for (const [key, value] of Object.entries(_o(config))) {
+				if (key === 'disabled' || key === 'pattern') inner[key] = value;
+				else rest[key] = value;
+			}
+			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
+		},
+		1
+	);
 
-export const termGroup$lookaroundAssertion$lookaheadAssertion =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
+export const termGroup$lookaroundAssertion$lookaheadAssertion = <
+	PF extends (config: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) =>
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> },
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const { content: seated, ...rest } = config;
+			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+		},
+		1
+	);
 
-export const termGroup$lookaroundAssertion$lookbehindAssertion =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
+export const termGroup$lookaroundAssertion$lookbehindAssertion = <
+	PF extends (config: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) =>
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> },
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const { content: seated, ...rest } = config;
+			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+		},
+		1
+	);
 
-export const termGroup$lookaroundAssertion$lookaheadAssertion$eq =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
+export const termGroup$lookaroundAssertion$lookaheadAssertion$eq = <
+	PF extends (config: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) =>
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> },
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const { content: seated, ...rest } = config;
+			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+		},
+		1
+	);
 
-export const termGroup$lookaroundAssertion$lookaheadAssertion$bang =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
+export const termGroup$lookaroundAssertion$lookaheadAssertion$bang = <
+	PF extends (config: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) =>
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> },
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const { content: seated, ...rest } = config;
+			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+		},
+		1
+	);
 
-export const termGroup$lookaroundAssertion$lookbehindAssertion$eq =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
+export const termGroup$lookaroundAssertion$lookbehindAssertion$eq = <
+	PF extends (config: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) =>
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> },
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const { content: seated, ...rest } = config;
+			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+		},
+		1
+	);
 
-export const termGroup$lookaroundAssertion$lookbehindAssertion$bang =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
+export const termGroup$lookaroundAssertion$lookbehindAssertion$bang = <
+	PF extends (config: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) =>
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> },
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const { content: seated, ...rest } = config;
+			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+		},
+		1
+	);
 
-export const termGroup$characterClassEscape$arm =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
+export const termGroup$characterClassEscape$arm = <
+	PF extends (config: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) =>
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> },
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const { content: seated, ...rest } = config;
+			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+		},
+		1
+	);
 
-export const termGroup$characterClassEscape$unicodeCharacterEscape =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
+export const termGroup$characterClassEscape$unicodeCharacterEscape = <
+	PF extends (config: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) =>
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> },
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const { content: seated, ...rest } = config;
+			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+		},
+		1
+	);
 
-export const termGroup$namedCapturingGroup$lparenQmarkLt =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
+export const termGroup$namedCapturingGroup$lparenQmarkLt = <
+	PF extends (config: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) =>
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> },
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const { content: seated, ...rest } = config;
+			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+		},
+		1
+	);
 
-export const termGroup$namedCapturingGroup$lparenQmarkPLt =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
+export const termGroup$namedCapturingGroup$lparenQmarkPLt = <
+	PF extends (config: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) =>
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> },
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const { content: seated, ...rest } = config;
+			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+		},
+		1
+	);
 
 export const term$termGroups = <PF extends (...args: never[]) => unknown, CF extends (...args: never[]) => unknown>(
 	parent: PF,
@@ -1130,59 +1449,94 @@ export const term$termGroups = <PF extends (...args: never[]) => unknown, CF ext
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };
 
-export const pattern$alternation =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const pattern$alternation = <PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
-export const pattern$term =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+export const pattern$term = <PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(
+	parent: PF,
+	child: CF
+) => countedLike((...args: ArgsOf<CF>): ReturnType<PF> => _p<ReturnType<PF>>(parent)(_c(child)(...args)), child);
 
-export const countQuantifierArm$countQuantifierGroup =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'countQuantifierGroup'> & { countQuantifierGroup: ArgsOf<CF>[0] },
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { countQuantifierGroup: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, countQuantifierGroup: _c(child)(seated) } as never, options as never);
-	};
-
-export const countQuantifier$arm =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'decimalDigits' || key === 'countQuantifierGroup') inner[key] = value;
-			else rest[key] = value;
-		}
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
-	};
-
-export const countQuantifier$arm$countQuantifierGroup =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
-		const { content: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
-	};
-
-export const unicodePropertyValueExpression$unicodePropertyValueExpressionGroup =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(
-		config: OmitEach<ArgsOf<PF>[0], 'unicodePropertyValueExpressionGroup'> & {
-			unicodePropertyValueExpressionGroup: ArgsOf<CF>[0];
+export const countQuantifierArm$countQuantifierGroup = <
+	PF extends (config: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) =>
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'countQuantifierGroup'> & { countQuantifierGroup: ArgsOf<CF>[0] },
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const { countQuantifierGroup: seated, ...rest } = config;
+			return _s<ReturnType<PF>>(parent)(
+				{ ...rest, countQuantifierGroup: _c(child)(seated) } as never,
+				options as never
+			);
 		},
-		options?: OptionsArg<PF>
-	): ReturnType<PF> => {
-		const { unicodePropertyValueExpressionGroup: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)(
-			{ ...rest, unicodePropertyValueExpressionGroup: _c(child)(seated) } as never,
-			options as never
-		);
-	};
+		1
+	);
+
+export const countQuantifier$arm = <PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(
+	parent: PF,
+	child: CF
+) =>
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'content'> & ConfigObject<ArgsOf<CF>[0]>,
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const rest: Record<string, unknown> = {};
+			const inner: Record<string, unknown> = {};
+			for (const [key, value] of Object.entries(_o(config))) {
+				if (key === 'decimalDigits' || key === 'countQuantifierGroup') inner[key] = value;
+				else rest[key] = value;
+			}
+			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
+		},
+		1
+	);
+
+export const countQuantifier$arm$countQuantifierGroup = <
+	PF extends (config: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) =>
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> },
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const { content: seated, ...rest } = config;
+			return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
+		},
+		1
+	);
+
+export const unicodePropertyValueExpression$unicodePropertyValueExpressionGroup = <
+	PF extends (config: never) => unknown,
+	CF extends (...args: never[]) => unknown
+>(
+	parent: PF,
+	child: CF
+) =>
+	counted(
+		(
+			config: OmitEach<ArgsOf<PF>[0], 'unicodePropertyValueExpressionGroup'> & {
+				unicodePropertyValueExpressionGroup: ArgsOf<CF>[0];
+			},
+			options?: OptionsArg<PF>
+		): ReturnType<PF> => {
+			const { unicodePropertyValueExpressionGroup: seated, ...rest } = config;
+			return _s<ReturnType<PF>>(parent)(
+				{ ...rest, unicodePropertyValueExpressionGroup: _c(child)(seated) } as never,
+				options as never
+			);
+		},
+		1
+	);

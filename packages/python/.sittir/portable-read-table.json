@@ -1989,6 +1989,17 @@
 				"also": []
 			}
 		},
+		"identifier.simple": {
+			"ids": [
+				1
+			],
+			"structurePaths": {
+				"under": [
+					"identifier.simple"
+				],
+				"also": []
+			}
+		},
 		"literal": {
 			"ids": [
 				250,
@@ -3860,7 +3871,7 @@
 	"entries": {
 		"1": [
 			{
-				"path": "identifier",
+				"path": "identifier.simple",
 				"within": [],
 				"test": []
 			}

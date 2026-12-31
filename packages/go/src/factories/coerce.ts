@@ -8421,7 +8421,7 @@ export function coerceToCommentBlock(input: T.CommentBlock.Loose): ReturnType<ty
 				input,
 				'content',
 				() =>
-					typeof input === 'string' ? spelledInterior(input, '/*', '/', F._slotRe_buildCommentBlock_content) : input,
+					typeof input === 'string' ? spelledInterior(input, '/*', '*/', F._slotRe_buildCommentBlock_content) : input,
 				TSKindId.CommentBlock
 			),
 			'CommentBlock.content'

@@ -279,6 +279,7 @@ export interface PortableIds {
 	file: TSKindId.SourceFile;
 	identifier: TSKindId.Identifier | TSKindId.Iota | TSKindId.QualifiedType;
 	'identifier.qualified': TSKindId.QualifiedType;
+	'identifier.simple': TSKindId.Identifier | TSKindId.Iota;
 	literal:
 		| TSKindId.EscapeSequenceHex
 		| TSKindId.EscapeSequenceOctal
@@ -1003,6 +1004,7 @@ export interface PortableTexts {
 	file: never;
 	identifier: 'iota';
 	'identifier.qualified': never;
+	'identifier.simple': 'iota';
 	literal: never;
 	'literal.boolean': never;
 	'literal.boolean.false': never;
@@ -1517,6 +1519,7 @@ export interface PortableStructurePaths {
 	file: 'file' | `file.${string}`;
 	identifier: 'identifier' | `identifier.${string}`;
 	'identifier.qualified': 'identifier.qualified' | `identifier.qualified.${string}`;
+	'identifier.simple': 'identifier.simple' | `identifier.simple.${string}`;
 	literal: 'literal' | `literal.${string}`;
 	'literal.boolean': 'literal.boolean' | `literal.boolean.${string}`;
 	'literal.boolean.false': 'literal.boolean.false' | `literal.boolean.false.${string}`;
@@ -1990,8 +1993,13 @@ export interface PortableKindsAt {
 	'expression.update.decrement': { readonly $path: 'expression.update.decrement' };
 	'expression.update.increment': { readonly $path: 'expression.update.increment' };
 	file: { readonly $path: 'file' };
-	identifier: { readonly $path: 'identifier'; readonly qualified: PortableKindsAt['identifier.qualified'] };
+	identifier: {
+		readonly $path: 'identifier';
+		readonly qualified: PortableKindsAt['identifier.qualified'];
+		readonly simple: PortableKindsAt['identifier.simple'];
+	};
 	'identifier.qualified': { readonly $path: 'identifier.qualified' };
+	'identifier.simple': { readonly $path: 'identifier.simple' };
 	literal: {
 		readonly $path: 'literal';
 		readonly boolean: PortableKindsAt['literal.boolean'];
@@ -3071,12 +3079,19 @@ export interface PortableIsAt {
 	file: PortableGuard<PortableIds['file'], GoNode, TSKindId, PortableTexts['file']> & {};
 	identifier: PortableGuard<PortableIds['identifier'], GoNode, TSKindId, PortableTexts['identifier']> & {
 		readonly qualified: PortableIsAt['identifier.qualified'];
+		readonly simple: PortableIsAt['identifier.simple'];
 	};
 	'identifier.qualified': PortableGuard<
 		PortableIds['identifier.qualified'],
 		GoNode,
 		TSKindId,
 		PortableTexts['identifier.qualified']
+	> & {};
+	'identifier.simple': PortableGuard<
+		PortableIds['identifier.simple'],
+		GoNode,
+		TSKindId,
+		PortableTexts['identifier.simple']
 	> & {};
 	literal: PortableGuard<PortableIds['literal'], GoNode, TSKindId, PortableTexts['literal']> & {
 		readonly boolean: PortableIsAt['literal.boolean'];

@@ -14464,7 +14464,7 @@ function withImportTypeAttributes(node: object, setter: string, args: readonly u
 
 function buildImportType$patch(source: object, config: T.ImportType.Config): T.ImportType.Bound {
 	currentHandle()?.admit?.(TSKindId.ImportType, [config]);
-	const { _source, _attributes, _qualifier, _type_arguments } = D.buildImportType$data(
+	const { _module, _attributes, _qualifier, _type_arguments } = D.buildImportType$data(
 		config,
 		buildTypeArguments,
 		buildTypes
@@ -14472,14 +14472,14 @@ function buildImportType$patch(source: object, config: T.ImportType.Config): T.I
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'import_type', {
-			source: _source,
+			module: _module,
 			attributes: _attributes,
 			qualifier: _qualifier,
 			typeArguments: _type_arguments
 		});
-	handle?.verifyStored?.(TSKindId.ImportType as const, { _source, _attributes, _qualifier, _type_arguments });
+	handle?.verifyStored?.(TSKindId.ImportType as const, { _module, _attributes, _qualifier, _type_arguments });
 	const node = setSlots(source, TSKindId.ImportType as const, [
-		{ at: 0, key: '_source', value: _source },
+		{ at: 0, key: '_module', value: _module },
 		{ at: 1, key: '_attributes', value: _attributes },
 		{ at: 2, key: '_qualifier', value: _qualifier },
 		{ at: 3, key: '_type_arguments', value: _type_arguments }
@@ -14489,7 +14489,7 @@ function buildImportType$patch(source: object, config: T.ImportType.Config): T.I
 function buildImportType$set(
 	source: object,
 	...[slot, input]:
-		| ['source', Partial<T.ImportType.Config>]
+		| ['module', Partial<T.ImportType.Config>]
 		| ['attributes', Partial<T.ImportType.Config>]
 		| ['qualifier', Partial<T.ImportType.Config>]
 		| ['typeArguments', Partial<T.ImportType.Config>]
@@ -14497,7 +14497,7 @@ function buildImportType$set(
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'source':
+			case 'module':
 			case 'attributes':
 			case 'qualifier':
 			case 'typeArguments':
@@ -14505,17 +14505,17 @@ function buildImportType$set(
 		}
 	}
 	switch (slot) {
-		case 'source': {
+		case 'module': {
 			const config = input;
-			const _source = config.source;
+			const _module = config.module;
 			return setSlot(
 				source,
 				TSKindId.ImportType as const,
 				'import_type',
 				0,
-				'source',
-				'_source',
-				_source
+				'module',
+				'_module',
+				_module
 			) as unknown as T.ImportType.Bound;
 		}
 		case 'attributes': {
@@ -14573,14 +14573,14 @@ function buildImportType$set(
 function withImportType(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'source':
+		case 'module':
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					listSlotWith(
 						node,
 						args,
 						{
-							slot: 'source',
+							slot: 'module',
 							kind: TSKindId.StringDouble as const,
 							items: 'elements',
 							optional: false,
@@ -14588,7 +14588,7 @@ function withImportType(node: object, setter: string, args: readonly unknown[]):
 							arrays: true,
 							alone: (kind) => kind === TSKindId.StringDouble
 						},
-						(value: Admit<T.String>) => buildImportType$set(node, 'source', { source: placeString(value) })
+						(value: Admit<T.String>) => buildImportType$set(node, 'module', { module: placeString(value) })
 					)
 				)
 			);
@@ -25257,4 +25257,532 @@ export function withNode(node: object, setter: string, args: readonly unknown[])
 			return withInterfaceBody(node, setter, args);
 	}
 	throw new Error(`no builder writes kind ${kind}, so a node of that kind has no $with`);
+}
+
+export function setterTakes(kind: number, setter: string): number | undefined {
+	switch (kind) {
+		case 2 /* HashBangLine */:
+			return setter === 'content' ? 1 : undefined;
+		case 109 /* EscapeSequence */:
+			return setter === 'content' ? 1 : undefined;
+		case 116 /* PrivatePropertyIdentifier */:
+			return setter === 'content' ? 1 : undefined;
+		case 132 /* CommentLine */:
+			return setter === 'content' ? 1 : undefined;
+		case 133 /* CommentBlock */:
+			return setter === 'content' ? 1 : undefined;
+		case 134 /* NumberHex */:
+			return setter === 'radixPrefix' || setter === 'content' ? 1 : undefined;
+		case 135 /* NumberFloatPoint */:
+			return setter === 'integer' ||
+				setter === 'fraction' ||
+				setter === 'marker' ||
+				setter === 'exponentSign' ||
+				setter === 'exponent'
+				? 1
+				: undefined;
+		case 136 /* NumberFloatLeadingPoint */:
+			return setter === 'fraction' || setter === 'marker' || setter === 'exponentSign' || setter === 'exponent'
+				? 1
+				: undefined;
+		case 137 /* NumberFloatScientific */:
+			return setter === 'integer' || setter === 'marker' || setter === 'exponentSign' || setter === 'exponent'
+				? 1
+				: undefined;
+		case 138 /* NumberLegacyOctal */:
+			return setter === 'content' ? 1 : undefined;
+		case 140 /* NumberBinary */:
+			return setter === 'radixPrefix' || setter === 'content' ? 1 : undefined;
+		case 141 /* NumberOctal */:
+			return setter === 'radixPrefix' || setter === 'content' ? 1 : undefined;
+		case 142 /* NumberBigintHex */:
+			return setter === 'content' ? 1 : undefined;
+		case 143 /* NumberBigintBinary */:
+			return setter === 'content' ? 1 : undefined;
+		case 144 /* NumberBigintOctal */:
+			return setter === 'content' ? 1 : undefined;
+		case 145 /* NumberBigintDecimal */:
+			return setter === 'content' ? 1 : undefined;
+		case 192 /* Program */:
+			return setter === 'shebang' ? 1 : undefined;
+		case 196 /* ExportSpecifier */:
+			return setter === 'typeOnly' ? 1 : undefined;
+		case 200 /* ImportStatement */:
+			return setter === 'typeOnly' || setter === 'attributes' || setter === 'terminator' ? 1 : undefined;
+		case 203 /* NamespaceImport */:
+			return setter === 'name' ? 1 : undefined;
+		case 205 /* ImportSpecifier */:
+			return setter === 'typeOnly' || setter === 'name' ? 1 : undefined;
+		case 206 /* ImportAttribute */:
+			return setter === 'operator' ? 1 : undefined;
+		case 208 /* ExpressionStatement */:
+			return setter === 'expression' || setter === 'terminator' ? 1 : undefined;
+		case 209 /* VariableDeclaration */:
+			return setter === 'terminator' ? 1 : undefined;
+		case 210 /* LexicalDeclaration */:
+			return setter === 'kind' || setter === 'terminator' ? 1 : undefined;
+		case 211 /* UsingDeclaration */:
+			return setter === 'async' || setter === 'terminator' ? 1 : undefined;
+		case 213 /* StatementBlock */:
+			return setter === 'terminator' ? 1 : undefined;
+		case 214 /* ElseClause */:
+			return setter === 'body' ? 1 : undefined;
+		case 215 /* IfStatement */:
+			return setter === 'condition' || setter === 'consequence' || setter === 'alternative' ? 1 : undefined;
+		case 216 /* SwitchStatement */:
+			return setter === 'value' ? 1 : undefined;
+		case 217 /* ForStatement */:
+			return setter === 'initializer' || setter === 'condition' || setter === 'increment' || setter === 'body'
+				? 1
+				: undefined;
+		case 218 /* ForInStatement */:
+			return setter === 'async' ||
+				setter === 'target' ||
+				setter === 'operator' ||
+				setter === 'iterable' ||
+				setter === 'body'
+				? 1
+				: undefined;
+		case 220 /* WhileStatement */:
+			return setter === 'condition' || setter === 'body' ? 1 : undefined;
+		case 221 /* DoStatement */:
+			return setter === 'body' || setter === 'condition' || setter === 'terminator' ? 1 : undefined;
+		case 222 /* TryStatement */:
+			return setter === 'handlers' ? 1 : undefined;
+		case 223 /* WithStatement */:
+			return setter === 'object' || setter === 'body' ? 1 : undefined;
+		case 224 /* BreakStatement */:
+			return setter === 'label' || setter === 'terminator' ? 1 : undefined;
+		case 225 /* ContinueStatement */:
+			return setter === 'label' || setter === 'terminator' ? 1 : undefined;
+		case 226 /* DebuggerStatement */:
+			return setter === 'terminator' ? 1 : undefined;
+		case 227 /* ReturnStatement */:
+			return setter === 'expression' || setter === 'terminator' ? 1 : undefined;
+		case 228 /* ThrowStatement */:
+			return setter === 'expression' || setter === 'terminator' ? 1 : undefined;
+		case 230 /* LabeledStatement */:
+			return setter === 'label' || setter === 'body' ? 1 : undefined;
+		case 232 /* SwitchCase */:
+			return setter === 'labels' ? 1 : undefined;
+		case 234 /* CatchClause */:
+			return setter === 'catchClauseGroup' || setter === 'parameter' || setter === 'type' ? 1 : undefined;
+		case 236 /* ParenthesizedExpression */:
+			return setter === 'expression' ? 1 : undefined;
+		case 239 /* YieldExpression */:
+			return setter === 'expression' ? 1 : undefined;
+		case 242 /* AssignmentPattern */:
+			return setter === 'name' || setter === 'default' ? 1 : undefined;
+		case 243 /* ObjectAssignmentPattern */:
+			return setter === 'name' || setter === 'default' ? 1 : undefined;
+		case 246 /* QualifiedIdentifier */:
+			return setter === 'qualifier' || setter === 'name' ? 1 : undefined;
+		case 247 /* Class */:
+			return setter === 'name' || setter === 'heritage' ? 1 : undefined;
+		case 248 /* ClassDeclaration */:
+			return setter === 'name' || setter === 'heritage' || setter === 'terminator' ? 1 : undefined;
+		case 249 /* ClassHeritage */:
+			return setter === 'content' ? 1 : undefined;
+		case 250 /* FunctionExpression */:
+			return setter === 'async' || setter === 'name' || setter === 'returnType' ? 1 : undefined;
+		case 251 /* FunctionDeclaration */:
+			return setter === 'async' || setter === 'name' || setter === 'returnType' || setter === 'terminator'
+				? 1
+				: undefined;
+		case 252 /* GeneratorFunction */:
+			return setter === 'async' || setter === 'name' || setter === 'returnType' ? 1 : undefined;
+		case 253 /* GeneratorFunctionDeclaration */:
+			return setter === 'async' || setter === 'name' || setter === 'returnType' || setter === 'terminator'
+				? 1
+				: undefined;
+		case 254 /* ArrowFunction */:
+			return setter === 'async' || setter === 'content' || setter === 'body' ? 1 : undefined;
+		case 259 /* NewExpression */:
+			return setter === 'callee' ? 1 : undefined;
+		case 260 /* AwaitExpression */:
+			return setter === 'expression' ? 1 : undefined;
+		case 261 /* MemberExpression */:
+			return setter === 'object' || setter === 'property' ? 1 : undefined;
+		case 262 /* SubscriptExpression */:
+			return setter === 'object' || setter === 'optionalChain' || setter === 'index' ? 1 : undefined;
+		case 263 /* LhsExpression */:
+			return setter === 'content' ? 1 : undefined;
+		case 264 /* AssignmentExpression */:
+			return setter === 'left' || setter === 'right' ? 1 : undefined;
+		case 266 /* AugmentedAssignmentExpression */:
+			return setter === 'left' || setter === 'operator' || setter === 'right' ? 1 : undefined;
+		case 269 /* SpreadElement */:
+			return setter === 'expression' ? 1 : undefined;
+		case 270 /* TernaryExpression */:
+			return setter === 'condition' || setter === 'consequence' || setter === 'alternative' ? 1 : undefined;
+		case 272 /* UnaryExpression */:
+			return setter === 'operator' || setter === 'argument' ? 1 : undefined;
+		case 277 /* TemplateSubstitution */:
+			return setter === 'expression' ? 1 : undefined;
+		case 278 /* Regex */:
+			return setter === 'pattern' || setter === 'flags' ? 1 : undefined;
+		case 287 /* Decorator */:
+			return setter === 'expression' ? 1 : undefined;
+		case 288 /* DecoratorCallExpression */:
+			return setter === 'function' ? 1 : undefined;
+		case 291 /* ClassStaticBlock */:
+			return setter === 'terminator' ? 1 : undefined;
+		case 293 /* RestPattern */:
+			return setter === 'lhsExpression' ? 1 : undefined;
+		case 295 /* Pair */:
+			return setter === 'value' ? 1 : undefined;
+		case 296 /* PairPattern */:
+			return setter === 'value' ? 1 : undefined;
+		case 298 /* ComputedPropertyName */:
+			return setter === 'expression' ? 1 : undefined;
+		case 301 /* NonNullExpression */:
+			return setter === 'expression' ? 1 : undefined;
+		case 304 /* FunctionSignature */:
+			return setter === 'async' || setter === 'name' || setter === 'returnType' || setter === 'terminator'
+				? 1
+				: undefined;
+		case 305 /* TypeAssertion */:
+			return setter === 'type' || setter === 'expression' ? 1 : undefined;
+		case 306 /* AsExpression */:
+			return setter === 'expression' || setter === 'type' ? 1 : undefined;
+		case 307 /* SatisfiesExpression */:
+			return setter === 'expression' || setter === 'type' ? 1 : undefined;
+		case 308 /* InstantiationExpression */:
+			return setter === 'function' ? 1 : undefined;
+		case 310 /* ExtendsClauseSingle */:
+			return setter === 'value' ? 1 : undefined;
+		case 312 /* AmbientDeclaration */:
+			return setter === 'content' ? 1 : undefined;
+		case 313 /* AbstractClassDeclaration */:
+			return setter === 'name' || setter === 'heritage' ? 1 : undefined;
+		case 319 /* InterfaceDeclaration */:
+			return setter === 'name' ? 1 : undefined;
+		case 321 /* EnumDeclaration */:
+			return setter === 'const' || setter === 'name' ? 1 : undefined;
+		case 323 /* EnumAssignment */:
+			return setter === 'value' ? 1 : undefined;
+		case 324 /* TypeAliasDeclaration */:
+			return setter === 'name' || setter === 'value' || setter === 'terminator' ? 1 : undefined;
+		case 327 /* RequiredParameter */:
+			return setter === 'accessibilityModifier' ||
+				setter === 'override' ||
+				setter === 'readonly' ||
+				setter === 'name' ||
+				setter === 'type' ||
+				setter === 'value'
+				? 1
+				: undefined;
+		case 328 /* OptionalParameter */:
+			return setter === 'accessibilityModifier' ||
+				setter === 'override' ||
+				setter === 'readonly' ||
+				setter === 'name' ||
+				setter === 'type' ||
+				setter === 'value'
+				? 1
+				: undefined;
+		case 330 /* TypeAnnotation */:
+			return setter === 'type' ? 1 : undefined;
+		case 331 /* Asserts */:
+			return setter === 'content' ? 1 : undefined;
+		case 332 /* AssertsAnnotation */:
+			return setter === 'asserts' ? 1 : undefined;
+		case 334 /* TupleParameter */:
+			return setter === 'name' || setter === 'type' ? 1 : undefined;
+		case 335 /* OptionalTupleParameter */:
+			return setter === 'name' || setter === 'type' ? 1 : undefined;
+		case 336 /* OptionalType */:
+			return setter === 'type' ? 1 : undefined;
+		case 337 /* RestType */:
+			return setter === 'type' ? 1 : undefined;
+		case 339 /* ConstructorType */:
+			return setter === 'abstract' || setter === 'type' ? 1 : undefined;
+		case 341 /* TemplateType */:
+			return setter === 'type' ? 1 : undefined;
+		case 343 /* InferType */:
+			return setter === 'name' || setter === 'bounds' ? 1 : undefined;
+		case 344 /* ConditionalType */:
+			return setter === 'checkType' || setter === 'extendsType' || setter === 'consequence' || setter === 'alternative'
+				? 1
+				: undefined;
+		case 345 /* GenericType */:
+			return setter === 'type' ? 1 : undefined;
+		case 346 /* TypePredicate */:
+			return setter === 'parameter' || setter === 'type' ? 1 : undefined;
+		case 347 /* TypePredicateAnnotation */:
+			return setter === 'typePredicate' ? 1 : undefined;
+		case 348 /* TypeQueryMemberExpression */:
+			return setter === 'object' || setter === 'operator' || setter === 'property' ? 1 : undefined;
+		case 349 /* TypeQuerySubscriptExpression */:
+			return setter === 'object' || setter === 'optionalChain' ? 1 : undefined;
+		case 350 /* TypeQueryInstantiationExpression */:
+			return setter === 'function' ? 1 : undefined;
+		case 351 /* TypeQuery */:
+			return setter === 'expression' ? 1 : undefined;
+		case 352 /* IndexTypeQuery */:
+			return setter === 'type' ? 1 : undefined;
+		case 353 /* LookupType */:
+			return setter === 'objectType' || setter === 'indexType' ? 1 : undefined;
+		case 356 /* ParenthesizedType */:
+			return setter === 'type' ? 1 : undefined;
+		case 360 /* CallSignature */:
+			return setter === 'returnType' ? 1 : undefined;
+		case 361 /* PropertySignature */:
+			return setter === 'accessibilityModifier' ||
+				setter === 'static' ||
+				setter === 'override' ||
+				setter === 'readonly' ||
+				setter === 'optional' ||
+				setter === 'type'
+				? 1
+				: undefined;
+		case 363 /* TypeParameter */:
+			return setter === 'const' ||
+				setter === 'contravariant' ||
+				setter === 'covariant' ||
+				setter === 'name' ||
+				setter === 'constraint' ||
+				setter === 'default'
+				? 1
+				: undefined;
+		case 364 /* DefaultType */:
+			return setter === 'type' ? 1 : undefined;
+		case 365 /* Constraint */:
+			return setter === 'operator' || setter === 'type' ? 1 : undefined;
+		case 366 /* ConstructSignature */:
+			return setter === 'abstract' || setter === 'type' ? 1 : undefined;
+		case 367 /* IndexSignature */:
+			return setter === 'readonly' || setter === 'name' || setter === 'indexType' || setter === 'type' ? 1 : undefined;
+		case 368 /* ArrayType */:
+			return setter === 'element' ? 1 : undefined;
+		case 370 /* ReadonlyType */:
+			return setter === 'type' ? 1 : undefined;
+		case 373 /* FunctionType */:
+			return setter === 'returnType' ? 1 : undefined;
+		case 374 /* ExportSpecifiers */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 375 /* ImportSpecifiers */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 377 /* FormalParametersElements */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 380 /* EnumBodyElements */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 381 /* Types */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 382 /* TypeParametersElements */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 383 /* TupleTypeMembers */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 385 /* CatchClauseGroup */:
+			return setter === 'parameter' || setter === 'type' ? 1 : undefined;
+		case 386 /* GetAccessorSignature */:
+			return setter === 'type' ? 1 : undefined;
+		case 389 /* ModuleBlock */:
+			return setter === 'terminator' ? 1 : undefined;
+		case 391 /* ImportAttributeElements */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 392 /* ReexportSpecifier */:
+			return setter === 'typeOnly' ? 1 : undefined;
+		case 395 /* ReexportSpecifiers */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 399 /* ImportTypeAttributes */:
+			return setter === 'trailingComma' ? 1 : undefined;
+		case 402 /* ImportType */:
+			return setter === 'qualifier' ? 1 : undefined;
+		case 403 /* MappedTypeTypeParameter */:
+			return setter === 'name' || setter === 'bounds' ? 1 : undefined;
+		case 405 /* MappedTypeReadonlyToken */:
+			return setter === 'sign' ? 1 : undefined;
+		case 406 /* MappedTypeQuestionToken */:
+			return setter === 'sign' ? 1 : undefined;
+		case 407 /* MappedType */:
+			return setter === 'readonlyToken' ||
+				setter === 'typeParameter' ||
+				setter === 'nameType' ||
+				setter === 'questionToken' ||
+				setter === 'type' ||
+				setter === 'terminator'
+				? 1
+				: undefined;
+		case 408 /* ConstructorDeclaration */:
+			return setter === 'accessibilityModifier' ? 1 : undefined;
+		case 409 /* ConstructorSignature */:
+			return setter === 'accessibilityModifier' || setter === 'terminator' ? 1 : undefined;
+		case 418 /* ForBinding */:
+			return setter === 'name' ? 1 : undefined;
+		case 419 /* ObjectTypeContent */:
+			return setter === 'separator' || setter === 'delimiter' ? 1 : undefined;
+		case 420 /* LiteralTypeNegativeNumber */:
+			return setter === 'value' ? 1 : undefined;
+		case 422 /* BinaryExpressionIn */:
+			return setter === 'left' || setter === 'right' ? 1 : undefined;
+		case 423 /* BinaryExpressionDefault */:
+			return setter === 'left' || setter === 'operator' || setter === 'right' ? 1 : undefined;
+		case 426 /* ClassBodyMemberMethod */:
+			return setter === 'methodDefinition' || setter === 'terminator' ? 1 : undefined;
+		case 427 /* ClassBodyMemberMethodSig */:
+			return setter === 'methodSignature' || setter === 'terminator' ? 1 : undefined;
+		case 428 /* ClassBodyMemberDeclaration */:
+			return setter === 'member' || setter === 'terminator' ? 1 : undefined;
+		case 430 /* YieldExpressionDelegate */:
+			return setter === 'expression' ? 1 : undefined;
+		case 432 /* ExportStatementNamespaceExport */:
+			return setter === 'name' || setter === 'terminator' ? 1 : undefined;
+		case 433 /* CallExpressionCall */:
+			return setter === 'callee' ? 1 : undefined;
+		case 434 /* CallExpressionTemplateCall */:
+			return setter === 'callee' ? 1 : undefined;
+		case 435 /* CallExpressionMember */:
+			return setter === 'callee' ? 1 : undefined;
+		case 438 /* UpdateExpressionPostfix */:
+			return setter === 'argument' || setter === 'operator' ? 1 : undefined;
+		case 439 /* UpdateExpressionPrefix */:
+			return setter === 'operator' || setter === 'argument' ? 1 : undefined;
+		case 440 /* ArrowFunctionParameter */:
+			return setter === 'parameter' ? 1 : undefined;
+		case 442 /* ImportClauseDefaultImport */:
+			return setter === 'identifier' ? 1 : undefined;
+		case 443 /* VariableDeclaratorPlain */:
+			return setter === 'name' || setter === 'type' || setter === 'value' ? 1 : undefined;
+		case 444 /* VariableDeclaratorDefinite */:
+			return setter === 'name' || setter === 'type' ? 1 : undefined;
+		case 447 /* ForDeclarationFunctionScoped */:
+			return setter === 'declarators' ? 1 : undefined;
+		case 448 /* ForDeclarationBlockScoped */:
+			return setter === 'kind' || setter === 'declarators' || setter === 'terminator' ? 1 : undefined;
+		case 449 /* ForDeclarationDisposable */:
+			return setter === 'async' || setter === 'declarators' || setter === 'terminator' ? 1 : undefined;
+		case 450 /* ForInitializerBlockScoped */:
+			return setter === 'kind' ? 1 : undefined;
+		case 452 /* ForInitializerDisposable */:
+			return setter === 'async' ? 1 : undefined;
+		case 453 /* OrTypeExpression */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 455 /* AndTypeExpression */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 460 /* SetterParameters */:
+			return setter === 'parameter' || setter === 'trailingComma' ? 1 : undefined;
+		case 461 /* SetterParameter */:
+			return setter === 'accessibilityModifier' ||
+				setter === 'override' ||
+				setter === 'readonly' ||
+				setter === 'pattern' ||
+				setter === 'type'
+				? 1
+				: undefined;
+		case 484 /* MethodDefinitionPlain */:
+			return setter === 'accessibilityModifier' ||
+				setter === 'static' ||
+				setter === 'override' ||
+				setter === 'readonly' ||
+				setter === 'async' ||
+				setter === 'generator' ||
+				setter === 'optional' ||
+				setter === 'returnType'
+				? 1
+				: undefined;
+		case 485 /* MethodDefinitionGetter */:
+			return setter === 'accessibilityModifier' || setter === 'static' || setter === 'override' || setter === 'type'
+				? 1
+				: undefined;
+		case 486 /* MethodDefinitionSetter */:
+			return setter === 'accessibilityModifier' ||
+				setter === 'static' ||
+				setter === 'override' ||
+				setter === 'parameter'
+				? 1
+				: undefined;
+		case 487 /* MethodSignaturePlain */:
+			return setter === 'accessibilityModifier' ||
+				setter === 'static' ||
+				setter === 'override' ||
+				setter === 'readonly' ||
+				setter === 'async' ||
+				setter === 'generator' ||
+				setter === 'optional' ||
+				setter === 'returnType'
+				? 1
+				: undefined;
+		case 488 /* MethodSignatureGetter */:
+			return setter === 'accessibilityModifier' || setter === 'static' || setter === 'override' || setter === 'type'
+				? 1
+				: undefined;
+		case 489 /* MethodSignatureSetter */:
+			return setter === 'accessibilityModifier' ||
+				setter === 'static' ||
+				setter === 'override' ||
+				setter === 'parameter'
+				? 1
+				: undefined;
+		case 491 /* ImportAliasEntityName */:
+			return setter === 'name' || setter === 'path' || setter === 'terminator' ? 1 : undefined;
+		case 492 /* ImportAliasExternalModuleReference */:
+			return setter === 'typeOnly' || setter === 'name' || setter === 'terminator' ? 1 : undefined;
+		case 493 /* AbstractMethodSignaturePlain */:
+			return setter === 'accessibilityModifier' ||
+				setter === 'override' ||
+				setter === 'generator' ||
+				setter === 'optional' ||
+				setter === 'returnType'
+				? 1
+				: undefined;
+		case 494 /* AbstractMethodSignatureGetter */:
+			return setter === 'accessibilityModifier' || setter === 'override' || setter === 'type' ? 1 : undefined;
+		case 495 /* AbstractMethodSignatureSetter */:
+			return setter === 'accessibilityModifier' || setter === 'override' || setter === 'parameter' ? 1 : undefined;
+		case 496 /* PublicFieldDefinitionPlain */:
+			return setter === 'ambient' ||
+				setter === 'accessibilityModifier' ||
+				setter === 'static' ||
+				setter === 'abstract' ||
+				setter === 'override' ||
+				setter === 'readonly' ||
+				setter === 'operator' ||
+				setter === 'type' ||
+				setter === 'value'
+				? 1
+				: undefined;
+		case 497 /* PublicFieldDefinitionAccessor */:
+			return setter === 'accessibilityModifier' ||
+				setter === 'static' ||
+				setter === 'abstract' ||
+				setter === 'override' ||
+				setter === 'type' ||
+				setter === 'value'
+				? 1
+				: undefined;
+		case 498 /* PublicFieldDefinitionAccessorDefinite */:
+			return setter === 'accessibilityModifier' || setter === 'override' || setter === 'type' ? 1 : undefined;
+		case 499 /* ObjectProperties */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 500 /* ObjectPatternProperties */:
+			return setter === 'delimiter' ? 1 : undefined;
+		case 501 /* ExportDeclarationNamed */:
+			return setter === 'typeOnly' || setter === 'terminator' ? 1 : undefined;
+		case 502 /* ExportDeclarationFrom */:
+			return setter === 'typeOnly' || setter === 'terminator' ? 1 : undefined;
+		case 503 /* ExportDeclarationNamespace */:
+			return setter === 'typeOnly' || setter === 'terminator' ? 1 : undefined;
+		case 504 /* ExportDeclarationAll */:
+			return setter === 'typeOnly' || setter === 'terminator' ? 1 : undefined;
+		case 505 /* ExportAssignmentDefault */:
+			return setter === 'value' || setter === 'terminator' ? 1 : undefined;
+		case 506 /* ExportAssignmentEquals */:
+			return setter === 'value' || setter === 'terminator' ? 1 : undefined;
+		case 507 /* ExportedDeclarationPlain */:
+			return setter === 'declaration' ? 1 : undefined;
+		case 508 /* ExportedDeclarationDefault */:
+			return setter === 'declaration' ? 1 : undefined;
+		case 514 /* ReceiverParameterDeclaration */:
+			return setter === 'accessibilityModifier' ||
+				setter === 'override' ||
+				setter === 'readonly' ||
+				setter === 'type' ||
+				setter === 'value'
+				? 1
+				: undefined;
+		case 515 /* FormalParametersElementsReceiver */:
+			return setter === 'receiver' ? 1 : undefined;
+	}
+	return undefined;
 }

@@ -165,6 +165,7 @@
 			"expression.binary.comparison.less",
 			"expression.binary.comparison.less_equal",
 			"expression.binary.matrix_multiply",
+			"identifier",
 			"literal.boolean",
 			"literal.number",
 			"literal.number.integer.big.binary",
@@ -437,6 +438,7 @@
 			"expression.range",
 			"expression.range.inclusive.legacy",
 			"expression.unit",
+			"identifier",
 			"identifier.receiver",
 			"literal.boolean",
 			"literal.number",
@@ -713,7 +715,6 @@
 			"comment.html",
 			"comment.line",
 			"declaration.import.namespace",
-			"declaration.member.accessor.getter",
 			"declaration.member.accessor.getter.private",
 			"declaration.member.accessor.getter.protected",
 			"declaration.member.accessor.getter.public",
@@ -725,7 +726,6 @@
 			"declaration.member.accessor.getter.signature.private_name",
 			"declaration.member.accessor.getter.signature.protected",
 			"declaration.member.accessor.getter.signature.public",
-			"declaration.member.accessor.setter",
 			"declaration.member.accessor.setter.private",
 			"declaration.member.accessor.setter.protected",
 			"declaration.member.accessor.setter.public",
@@ -770,7 +770,6 @@
 			"declaration.member.property.private",
 			"declaration.member.property.protected",
 			"declaration.member.property.public",
-			"declaration.variable.pattern",
 			"element.spread",
 			"expression.assignment.compound.and",
 			"expression.assignment.compound.bitwise_and",
@@ -807,6 +806,7 @@
 			"expression.unary.void",
 			"expression.update.decrement",
 			"expression.yield.delegate",
+			"identifier",
 			"identifier.receiver",
 			"identifier.super",
 			"literal.boolean",
@@ -820,7 +820,6 @@
 			"literal.number.integer.hex",
 			"literal.number.integer.octal",
 			"literal.regex.flags",
-			"pattern.element.pair",
 			"pattern.expression.collection.list",
 			"statement.empty",
 			"statement.loop.for_each",
@@ -854,9 +853,6 @@
 				]
 			},
 			"a number that isn't whole, or a text the grammar's pattern refuses: the type says number or string": {
-				"comment.block.$value, only a string": [
-					"block_comment.content: text does not match pattern: a"
-				],
 				"comment.block.doc.$value, only a string": [
 					"portable build: the block_comment built for comment.block.doc does not read as comment.block.doc"
 				],
@@ -1132,6 +1128,7 @@
 			"expression.unary.not",
 			"expression.unary.plus",
 			"expression.update.decrement",
+			"identifier",
 			"identifier.receiver",
 			"identifier.super",
 			"literal.boolean",
@@ -1181,9 +1178,6 @@
 				]
 			},
 			"a number that isn't whole, or a text the grammar's pattern refuses: the type says number or string": {
-				"comment.block.$value, only a string": [
-					"comment_block.content: text does not match pattern: a"
-				],
 				"literal.character.content, the bare $value of literal.string.escape": [
 					"literal.character.content has no route that seats the text \"'\""
 				],
@@ -1606,6 +1600,7 @@
 			"expression.unary.bitwise_not",
 			"expression.unary.negation",
 			"expression.unary.plus",
+			"identifier",
 			"literal.boolean",
 			"literal.boolean.false",
 			"literal.number",
@@ -1645,9 +1640,6 @@
 				]
 			},
 			"a number that isn't whole, or a text the grammar's pattern refuses: the type says number or string": {
-				"comment.block.$value, only a string": [
-					"comment_arm2.content: text does not match pattern: a"
-				],
 				"comment.block.doc.$value, only a string": [
 					"portable build: the comment_arm2 built for comment.block.doc does not read as comment.block.doc"
 				],
@@ -2573,6 +2565,7 @@
 			"expression.assignment.compound.bitwise_xor",
 			"expression.member.pointer",
 			"expression.unchecked",
+			"identifier",
 			"identifier.receiver",
 			"identifier.super",
 			"literal.boolean",

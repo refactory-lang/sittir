@@ -19809,8 +19809,8 @@ export namespace CommentBlock {
 	}
 	export type Loose = LooseFor<TSKindId.CommentBlock>;
 	export type LooseConfig = LooseConfigFor<TSKindId.CommentBlock>;
-	export type BuildArgs = [content: string, affix?: true] | [text: `/*${string}/`, affix: false];
-	export type LooseArgs = [content: string, affix?: true] | [text: `/*${string}/`, affix: false];
+	export type BuildArgs = [content: string, affix?: true] | [text: `/*${string}*/`, affix: false];
+	export type LooseArgs = [content: string, affix?: true] | [text: `/*${string}*/`, affix: false];
 	export type Kind = TSKindId.CommentBlock;
 }
 
