@@ -18,7 +18,7 @@ describe.each(['object', 'arena'] as const)('a whole name as one text, in %s sto
 
 	const same = (built: { $render(): unknown; readonly $type: number }, nested: { $render(): unknown; readonly $type: number }, text: string): void => {
 		expect(String(built.$render())).toBe(String(nested.$render()));
-		expect(String(built.$render()).replaceAll(' ', '')).toBe(text);
+		expect(String(built.$render())).toBe(text);
 		expect(built.$type).toBe(nested.$type);
 	};
 
