@@ -18,7 +18,7 @@ This document covers one construct at a time. [Translation](2026-12-29-portable-
 | TypeScript `/* n */` | Python | `block-comments` | `# n` |
 | Rust `/// n` | TypeScript, Java | `line-doc-comments` | `/** n */` |
 | Rust `/// n` | Go | `line-doc-comments` | `// n` |
-| TypeScript `a?.b` | a language without `optional-chaining` | `optional-chaining` | `a == null ? undefined : a.b` |
+| Go `0x1.8p2` | a target with an exact decimal float form | `hexadecimal-floats` | `6.0` (proposed) |
 
 A target is a set of features. So the same lowering serves another language, an older version of the same language, and a composition of features. No lowering names a language, and none names a pair of languages.
 
@@ -35,7 +35,7 @@ A thing of its own beside the features, with four parts:
 
 **Several can stand under the same key,** told apart by their names.
 
-**It works on portable structures:** by path, slot and modifier, never by a language's kinds.
+**It works on fully decomposed portable structures.** Apply the [portable transfer rule](2026-12-25-portable-api-design.md#moving-between-engines) before invoking any lowering, including automatic comment lowering and a named override. This applies in one engine too. Every child is already present as portable data. Resolve source-backed text as well as structure. Warn and finish materializing at the source. A recovered input proceeds normally. An unresolved dependency prevents dispatch and cannot select a fallback.
 
 *Not settled: two lowerings that write the same path in different ways, such as two spellings of a null test. A word from the path can't tell those apart. No row in this document has that problem.*
 
@@ -54,7 +54,7 @@ A thing of its own beside the features, with four parts:
 
 The choice is never made by an order the rules stand in, by how specific they are, or by a number.
 
-**One step is always enough.** A lowering names only features the target has, so its result needs no other lowering, and there are no cycles to look for. One that would write something the target lacks as well is a row of its own. The parts it carries over unchanged, such as the `a` of `a?.b`, are looked at each on its own.
+**One step is always enough.** A lowering names only features the target has, so its result needs no other lowering, and there are no cycles to look for. One that would write something the target lacks as well is a row of its own. The fully decomposed parts it uses unchanged, such as the `a` of `a?.b`, are looked at each on its own.
 
 ## 4. The preference
 
@@ -218,7 +218,20 @@ Two doc blocks in a row, `/** a */⏎/** b */`, both count in Rust, and only the
 
 ## 8. Lowerings for code
 
-*The rows below are proposed examples. The approved rule for [when a lowering runs](#6-when-it-runs) applies to any code lowering that is adopted.* Before one is built, they are listed as in [section 7](#7-the-lowerings-for-comments): each on its own, by the feature the target lacks and the features that replace it, or marked as refused. Of the vocabulary's 383 features, 377 are missing in at least one of the six languages.
+**Review literals first, then unary and binary expressions.** The [six-language literal inventory](../probes/2026-12-31-literal-lowerings.md) separates direct builds, candidates and cases to refuse. The approved [invocation rule](#6-when-it-runs) applies once a row is adopted. The rows here are proposals only. Require the destination slot to accept the output and verify the value after rendering and reparsing.
+
+| lacks | needs | name | delta | condition |
+| --- | --- | --- | --- | --- |
+| `hexadecimal-floats` | base float | `float` | `0x1.8p2` → `6.0` | exact value and compatible precision, no lost suffix or imaginary part |
+| `raw-strings` | base string, text and escapes | `string` | `r"a\b"` → `"a\\b"` | plain text, same character sequence |
+| `multiline-strings` | base string, text and escapes | `string` | a text line break → an escaped line break | indentation and line endings already resolved |
+| `implicit-concatenation` | base string | `string` | `"a" "b"` → `"ab"` | constant text with no lost boundary trivia |
+
+The grammar's builder handles alternative spellings of one path. Do not introduce a lowering for `True` versus `true`. A suffix that carries a type is never discarded just because the numeric magnitude fits.
+
+### Later examples
+
+Before adopting an expression row, list its exact prerequisite features and the effect of each operand, including evaluation count. The sketches below do not establish those facts. Keep them out of the first literal changes.
 
 | lacks | needs | name | delta |
 | --- | --- | --- | --- |
@@ -262,6 +275,7 @@ Two doc blocks in a row, `/** a */⏎/** b */`, both count in Rust, and only the
 
 ## 11. What must hold
 
+- A recoverable child deep inside a list warns and proceeds after materialization. A still opaque child yields a warning and no transferred value or lowering calls. A source-backed leaf must be independent of the source before dispatch. Test between two engines of one grammar as well as across languages.
 - Every cell of the table in [section 7](#7-the-lowerings-for-comments) is a test, built in the target and read back by its own parser.
 - Every text named there and in [section 5](#5-when-the-target-has-the-form-but-refuses-the-text) is a test too, and each reads back under the path it was built with.
 - Every lowering has a source that needs it, the result in each target it fits, and one refusal.

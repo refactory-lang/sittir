@@ -14,11 +14,17 @@ Each contract specifies the selected features and slot constraints. The driver t
 
 ## Where each decision happens
 
-The worker runs this flow with the same generated modules as a native caller.
+The worker runs this flow with the same generated modules as a native caller. The [portable transfer rule](2026-12-25-portable-api-design.md#moving-between-engines) applies before the first translation decision, including a direct match. The input is the requested file or explicitly selected subtree. Fully decompose that input even when source and target share an engine. Materialize source-backed text, including TextRef slices, while the owner is live.
+
+A warning during preparation permits the operation to continue once the source dependency is resolved. If a carried node or its text remains unavailable, report that route and keep the input in the source engine. Independently prepared siblings may supply a partial preview. Never pass the target an incomplete file, an invented hole or source text in place of structure. Distinguish this from a fully materialized input with unsupported target forms.
 
 ```mermaid
 flowchart TD
-    A[Project source and record routes] --> B{Target build decision}
+    A[Project source and record routes] --> M{Independent of source?}
+    M -->|No| R[Warn and materialize at source]
+    R -->|Recovered| B
+    R -->|Unresolved| H
+    M -->|Yes| B{Target build decision}
     B -->|Accepted directly| C[Record direct mapping]
     B -->|Lowered| D[Record chosen name and origins]
     B -->|Refused| E[Locate warning and continue with siblings]
@@ -31,10 +37,10 @@ flowchart TD
     G -->|Verified| I[Complete preview]
 ```
 
-1. **Read once.** Parse into an ordinary tree. Project the same-language live node with the generated portable projector. Use its carried-value callback. Request occurrence routes and spans as an optional generated side output, before flattening. A parse error, unclaimed kind or opaque engine node produces a located warning. Never give a source-engine handle to a target builder or a UI serializer.
+1. **Prepare the input.** Parse the source and project it with the generated projector. Record occurrence routes and spans before flattening. Finish all structural reads, including lists and trivia. Use the carried-value callback for diagnostics. Report a parse error, recovery token, unclaimed kind or opaque node at its route. An unresolved warning blocks the affected input. Check structures supplied by callers too. Never give a source-engine handle to a target builder or UI serializer.
 2. **Enumerate the input.** For each canonical occurrence, record its portable path, parent slot, list position where applicable, form and source range. Include bare text leaves, flags, modifiers, options, holes, defaulted values, trivia on empty lists and conditional material. Count distinct occurrences of equal text separately. A bare string gets its interpretation from its binding and parent slot.
 3. **Match in context.** Use the generated strict builder's decision for the actual parent slot. Check every supplied field and every required target field together. Direct mapping requires compatible meaning, placement, cardinality, modifiers and content. A read alias grants no write access. Record an omitted default only with binding evidence. The [portable build](../specs/2026-12-25-portable-api-design.md#4-what-a-build-takes) decides whether an empty list at a missing slot means absence.
-4. **Record the build's choice or refusal.** Delegate selection to [Lowerings](2026-12-30-lowerings-design.md#3-which-one-applies). For a missing path, record its shortest missing prefix and the feature it identifies. For each lowering, record the required target features and the name actually used. The builder can also [refuse the text of a supported form](2026-12-30-lowerings-design.md#5-when-the-target-has-the-form-but-refuses-the-text). In that case, record the refusal and any change from the preferred form. Never infer a missing feature from an arbitrary exception. Check the replacement in its destination slot without lowering it again. Account for carried source children independently. A missing fact or unresolved reference stays a warning. Locate it at the smallest relevant occurrence, retain related sites, mark the parent incomplete and continue through children and siblings.
+4. **Record the build's choice or refusal.** Delegate selection to [Lowerings](2026-12-30-lowerings-design.md#3-which-one-applies). For a missing path, record its shortest missing prefix and the feature it identifies. For each lowering, record the required target features and the name actually used. The builder can also [refuse the text of a supported form](2026-12-30-lowerings-design.md#5-when-the-target-has-the-form-but-refuses-the-text). In that case, record the refusal and any change from the preferred form. Never infer a missing feature from an arbitrary exception. Check the replacement in its destination slot without lowering it again. Account for unchanged, fully decomposed children independently. A missing fact or unresolved reference stays a warning. Locate it at the smallest relevant occurrence, retain related sites, mark the parent incomplete and continue through children and siblings.
 5. **Verify the result.** Build using the selected target's own engine. Render with its printer, parse again with its grammar and compare the new projection against the intended target including paths, slots, order, multiplicity, modifiers, literal values and references. Normalize only registered representation choices. Tie navigation to actual printed ranges with the printer's correspondence data. Never locate a target by searching for the same spelling.
 6. **Show a preview.** A complete preview requires total coverage, no unresolved assumptions, a successful target round trip and the required resolution checks. Incomplete output may show an explicitly marked gap at the nearest independently printable statement. Preserve source text beside the gap. Any placeholder exists only in the display. Never substitute an identifier, a null value, an empty block or a comment in a purportedly complete target.
 
@@ -47,22 +53,26 @@ Each revision keeps an ordered list of decisions. A route is relative to a revis
 | Input | File revision, UTF-8 byte range, occurrence route, path, slot or modifier, index and original value category |
 | Direct | Target route and selected build form, plus the binding evidence for any absent default |
 | Lowered | Missing and required features, preference or override, actual name, facts used, consumed routes, introduced values and every destination route |
-| Warning | Source occurrence, exact failing requirement, reason, related routes, alternatives and the nearest preview gap |
+| Warning | Source occurrence, requirement, reason, resolved or unresolved status, related routes and any preview gap |
 | Verification | Target revision and printed ranges, reprojected shape, resolution outcome and whether publication is blocked |
 
-A route can have several destinations. Several inputs can contribute to one destination. Classify each source occurrence and slot exactly once as direct, consumed by one lowering, or unresolved. Every resulting target value needs an origin or a declared default. Count nodes and slots separately. A directly compatible parent with a failed child cannot be reported as fully translated. Do not count an inherited read projection twice.
+A route can have several destinations. Several inputs can contribute to one destination. Classify each source occurrence and slot exactly once as direct, consumed by one lowering, or unresolved. Every resulting target value needs an origin or a declared default. A resolved warning annotates a decision without counting as another mapping. Count nodes and slots separately. A directly compatible parent with a failed child cannot be reported as fully translated. Do not count an inherited read projection twice.
 
 ## Scope and semantic limits
 
 - The source of structural support is generated portable code. A feature-composed type is an authoring check. It cannot prove an arbitrary target value is valid. Portable predicates and their read aliases do not grant write access.
 - The user or project supplies correspondence between declarations. Identical names do not establish that a target library implements the same behavior. Keep unverified external calls visibly conditional. Resolution, fresh temporaries, control flow and project-wide checks belong to the project. Refuse a lowering needing those services in single-file mode unless they are present.
-- Portable projection may carry nodes or lose trivia. Compare projected coverage to the source side records, including directives and comments. If evidence cannot establish coverage, warn and prohibit complete output. A lossless result is gated on trivia support.
+- Verify projected coverage against the source records, including comments and directives. Missing material blocks admission. Apply the same check to the target reparse before comparing structures.
 - The proposed worker uses the same generated portable build as a native caller. Start with structured refusals (path, slot and reason). If the inspector needs every failure, factor the decisions out of the builder so both callers share them. A disagreement fails generation. The extra generated bytes per language are unmeasured.
 - [Comment lowering](2026-12-30-lowerings-design.md#7-the-lowerings-for-comments) runs in the build. Preserve the source routes of every comment in a group and report any change in what it documents. Follow [when a lowering runs](2026-12-30-lowerings-design.md#6-when-it-runs). For an automatic rewrite, record which facts the structure, caller or resolver supplied. For a change of meaning, record the explicit choice and show its effect even if the target reparses.
 
+## Start with a literal
+
+For a target without raw strings, take Rust `r"a\b"`. The [literal inventory](../probes/2026-12-31-literal-lowerings.md) proposes writing an ordinary string with an escaped backslash. The raw form's value can be one owned text leaf because that is what its binding declares. The ordinary form needs a text part, an escape and a second text part. A slice covering the entire quoted input cannot replace those parts. Verify the target reads the three characters `a`, backslash and `b`. A detached copy of the source spelling alone proves nothing about its structure.
+
 ## What one preview can prove
 
-For `client.request({url: path})`, suppose the target lacks `object-literals`, supports `map-literals` and accepts a map in the argument slot. Under the proposed `map` lowering, the caller or project resolver must establish plain-data use. Without that fact, warn at the object even if the caller selected `map`. When all conditions hold, lower automatically and show how the Python preview `client.request({"url": path})` was built.
+As a later example, for `client.request({url: path})`, suppose the target lacks `object-literals`, supports `map-literals` and accepts a map in the argument slot. Under the proposed `map` lowering, the caller or project resolver must establish plain-data use. Without that fact, warn at the object even if the caller selected `map`. When all conditions hold, lower automatically and show how the Python preview `client.request({"url": path})` was built.
 
 | Source | Target | Evidence still needed |
 | --- | --- | --- |
@@ -74,10 +84,12 @@ For `client.request({url: path})`, suppose the target lacks `object-literals`, s
 
 For shorthand `{url}`, one source occurrence supplies both the text key and the value reference. Record both destinations and evaluate the value once. Even a verified map leaves the call partial if the declaration correspondence is missing.
 
-## First paired tests
+## Paired tests
 
 | Source | Required observation |
 | --- | --- |
+| A nested lazy list with a source-backed escape | Finish all items and text, dispose the source, then verify the same target bytes as the owned input. |
+| A carried child the source can decompose | Preserve a resolved warning at its route and produce the same complete result. |
 | `client.fetch(url)` | Match the member call and its arguments. Record `typeArguments: []` as direct absence where no grammar distinguishes the two cases at that path and slot. Check external declaration correspondence separately. |
 | `client.fetch<T>(url)` | On a target without type arguments, name the missing feature at `typeArguments[0]`. Never omit the supplied type. |
 | Python `@cache()` versus `@cache` | A target lacking that slot cannot drop the explicit empty argument list. |
@@ -85,6 +97,7 @@ For shorthand `{url}`, one source occurrence supplies both the text key and the 
 | Rust `/// see */x` targeting TypeScript | Record the refused doc block and the actual `line` choice for the same input. |
 | `client?.ping(url)` followed by a valid call | Retain the unsupported modifier and original range, show the next mapping, mark the output partial. |
 | Python `client.ping(url=url)` | Refuse to invent positional arguments when the target declaration is unknown. |
-| Two identical calls, empty-list comments, a malformed child and non-ASCII text | Preserve separate routes and ranges. Account for every comment, error and hole or warn at its source. |
+| Two identical calls, empty-list comments and non-ASCII text | Preserve separate occurrence routes, trivia and byte ranges. |
+| A malformed child inside an otherwise supported call | Warn at the child. While unresolved, keep the file local. Verify a fully materialized sibling independently. |
 
 See the [prototype and native probe](../probes/2026-12-29-browser-playground/README.md) for the distinction between UI examples and verified engine behavior, and the [implementation plan](../plans/2026-12-29-browser-playground.md) for acceptance gates.
