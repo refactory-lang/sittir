@@ -316,6 +316,12 @@ so the same switch correctly serves all three of its real callers —
 
 ## Phase 5: Emit (`emitters/*.ts`)
 
+Before the emitters run, a grammar with bindings gets the vocabulary path each kind
+claims stamped on the model (`bindings/stamp-claims.ts::stampClaims`). The loose
+builders read it for **vocabulary-driven coercion**: the path decides which JavaScript
+value a kind's builder takes, a number, a boolean or a whole qualified name as one
+text, and the grammar decides how that value is written.
+
 `emitAll` (emitters/emit.ts) fans out to the emitters. Every emitter
 follows the same canonical pattern: iterate `nodeMap.nodes`, dispatch on
 `node.modelType`, and own all string generation locally — the compiler-side

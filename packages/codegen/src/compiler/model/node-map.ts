@@ -1332,8 +1332,27 @@ export interface RecordFacts {
 	readonly admitsOnlyWhitespace: boolean;
 }
 
+export interface VocabularyClaim {
+	readonly path: string;
+	readonly text?: string;
+	readonly value?: boolean | number;
+	readonly tokens?: readonly string[];
+	readonly slots?: Readonly<Record<string, string>>;
+}
+
 export abstract class SurfacedNode {
 	abstract readonly kind: string;
+	private claimed: readonly VocabularyClaim[] | undefined;
+
+	stampClaims(claims: readonly VocabularyClaim[]): void {
+		if (this.claimed !== undefined) throw new Error(`bindings: '${this.kind}' already has its claims; the bindings are read once`);
+		this.claimed = claims;
+	}
+
+	get claims(): readonly VocabularyClaim[] {
+		return this.claimed ?? [];
+	}
+
 	private surface: NodeSurface | undefined;
 
 	stampSurface(surface: NodeSurface): void {
@@ -1657,6 +1676,16 @@ export class AssembledNonterminal implements SlotShape {
 
 	get registered(): boolean {
 		return this.factoryFacted().registered;
+	}
+
+	private inNumber = false;
+
+	stampInNumber(): void {
+		this.inNumber = true;
+	}
+
+	get spellsNumber(): boolean {
+		return this.inNumber;
 	}
 
 	private bareRoutesDerive: (() => ReadonlyMap<string, string>) | undefined;
@@ -2411,35 +2440,37 @@ function interiorTreeOf(rule: RenderRule): InteriorTree {
 }
 
 export type TemplateToken =
-	| { readonly type: typeof STRING; readonly within: readonly string[]; readonly value: string; readonly resolvedKindId?: number }
+	| { readonly type: typeof STRING; readonly within: readonly string[]; readonly value: string; readonly resolvedKindId?: number; readonly optional?: true }
 	| { readonly type: typeof SYMBOL; readonly within: readonly string[]; readonly field?: string; readonly name: string; readonly literal?: string; readonly kindId?: number };
 
 interface TemplateWalkCtx {
 	readonly within: readonly string[];
+	readonly optional: boolean;
 	readonly out: TemplateToken[];
 }
 
 function collectTemplateTokens(rule: RenderRule, ctx: TemplateWalkCtx): void {
 	const field = (rule as { readonly fieldName?: string }).fieldName;
 	const within = field === undefined ? ctx.within : [...ctx.within, field];
+	const optional = ctx.optional || rule.multiplicity === 'optional' || rule.multiplicity === 'array';
 	switch (rule.type) {
 		case STRING:
-			ctx.out.push({ type: STRING, within, value: rule.value, resolvedKindId: rule.resolvedKindId });
+			ctx.out.push({ type: STRING, within, value: rule.value, resolvedKindId: rule.resolvedKindId, ...(optional ? { optional } : {}) });
 			return;
 		case SYMBOL:
 			if (rule.nonterminal === false) ctx.out.push({ type: SYMBOL, within, field, name: rule.name, literal: rule.literal, kindId: rule.kindId });
 			return;
 		default: {
 			const inner = rule as { readonly members?: readonly RenderRule[]; readonly content?: RenderRule };
-			for (const member of inner.members ?? []) collectTemplateTokens(member, { within, out: ctx.out });
-			if (inner.content !== undefined) collectTemplateTokens(inner.content, { within, out: ctx.out });
+			for (const member of inner.members ?? []) collectTemplateTokens(member, { within, optional, out: ctx.out });
+			if (inner.content !== undefined) collectTemplateTokens(inner.content, { within, optional, out: ctx.out });
 		}
 	}
 }
 
 function templateTokensOf(rule: RenderRule): readonly TemplateToken[] {
 	const out: TemplateToken[] = [];
-	collectTemplateTokens(rule, { within: [], out });
+	collectTemplateTokens(rule, { within: [], optional: false, out });
 	return out;
 }
 

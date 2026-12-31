@@ -31445,7 +31445,7 @@ export namespace TypeQueryMemberExpression {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.TypeQueryMemberExpression['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.TypeQueryMemberExpression>;
+	export type Loose = LooseFor<TSKindId.TypeQueryMemberExpression> | string;
 	export type LooseConfig = LooseConfigFor<TSKindId.TypeQueryMemberExpression>;
 	export type BuildArgs = [config: ConfigOf<T.TypeQueryMemberExpression>];
 	export type LooseArgs = [config: T.TypeQueryMemberExpression.Loose];
@@ -35373,7 +35373,7 @@ export namespace QualifiedIdentifier {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.QualifiedIdentifier['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.QualifiedIdentifier>;
+	export type Loose = LooseFor<TSKindId.QualifiedIdentifier> | string;
 	export type LooseConfig = LooseConfigFor<TSKindId.QualifiedIdentifier>;
 	export type BuildArgs = [config: ConfigOf<T.QualifiedIdentifier>];
 	export type LooseArgs = [config: T.QualifiedIdentifier.Loose];

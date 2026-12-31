@@ -17,7 +17,9 @@ import type {
 	SiblingLeadRefusal,
 	FoldItems,
 	FoldGiven,
-	FoldBuilt
+	FoldBuilt,
+	NameGiven,
+	NamesInParts
 } from '@sittir/types';
 import {
 	configArguments,
@@ -16391,10 +16393,23 @@ export function coerceToSelfModule(_input?: T.SelfModule.Loose): typeof F.buildS
 }
 
 export function coerceToQualifiedIdentifier<const I extends T.QualifiedIdentifier.Loose>(
-	input: I & RefuseUndeclared<I, T.QualifiedIdentifier.Loose>
-): FoldBuilt<FoldGiven<I, TSKindId.QualifiedIdentifier, 'name'>, TSKindId.QualifiedIdentifier, T.FoldFacts>;
+	input: I & RefuseUndeclared<I, T.QualifiedIdentifier.Loose | NamesInParts<'::', 2, number>>
+): FoldBuilt<
+	FoldGiven<NameGiven<I, '::'>, TSKindId.QualifiedIdentifier, 'name'>,
+	TSKindId.QualifiedIdentifier,
+	T.FoldFacts
+>;
 
 export function coerceToQualifiedIdentifier(input: T.QualifiedIdentifier.Loose): T.QualifiedIdentifier.Bound {
+	if (typeof input === 'string') {
+		const _at = input.lastIndexOf('::');
+		if (_at === -1) return _refuse(input, 'QualifiedIdentifier', "a name with '::' in it");
+		const _left = input.slice(0, _at);
+		input = {
+			qualifier: _at === 0 ? undefined : _left.includes('::') ? coerceToQualifiedIdentifier(_left) : _left,
+			name: input.slice(_at + 2)
+		} as never;
+	}
 	let _cfg = input as T.QualifiedIdentifier.LooseConfig;
 	if (!_isConfig(input)) {
 		if (isNodeOfKind(input, TSKindId.QualifiedIdentifier))

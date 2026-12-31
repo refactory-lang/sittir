@@ -79,7 +79,7 @@ The maintainer's rulings this spec carries, quoted. A proposal starts from them 
 
 ## 1. Two APIs, and the map between them
 
-sittir has two construction surfaces. The low-level surface is shaped by each grammar. The portable surface is shaped by the vocabulary, which is the same for every language. The bindings say how one grammar realizes the vocabulary, and the generator turns them into **the map**: the only artifact the bindings produce.
+sittir has two construction surfaces. The low-level surface is shaped by each grammar. The portable surface is shaped by the vocabulary, which is the same for every language. The bindings say how one grammar realizes the vocabulary, and the generator turns them into **the map**, which the portable surface is built on. The low-level surface takes one thing from the bindings: which JavaScript value a kind's default builder takes, by the path the kind claims ([vocabulary-driven coercion](2026-12-25-builders-design.md#vocabulary-driven-coercion)).
 
 | layer | what it is | source of truth | made by |
 | --- | --- | --- | --- |
