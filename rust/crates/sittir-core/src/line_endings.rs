@@ -203,6 +203,7 @@ pub fn without_swallowed_cr(text: &[u8]) -> &[u8] {
 
 /// How many bytes at the start of `bytes` spell `text`, a break of either
 /// matching any break of the other; none where they differ.
+#[cfg(feature = "arena")]
 pub(crate) fn spelled_at_start(bytes: &[u8], text: &[u8]) -> Option<usize> {
     let break_len = |text: &[u8]| match text {
         [b'\r', b'\n', ..] => 2,
@@ -280,6 +281,7 @@ mod tests {
         assert_eq!(ending_breaks(b"\r"), (0, false));
     }
 
+    #[cfg(feature = "arena")]
     #[test]
     fn a_text_is_found_spelled_with_other_breaks() {
         assert_eq!(spelled_at_start(b"/// c\nfn", b"/// c\r\n"), Some(6));
