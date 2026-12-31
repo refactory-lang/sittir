@@ -3,12 +3,15 @@
 // the read, a rename of an item nothing touched yet, a rename of the first
 // item again, a reverse of the list, a print, the same print again, then a
 // rename and its print, and a reverse. A second read of the same text times a
-// reverse as its first edit, a third one rename and its print, then a copy of
+// reverse as its first edit, a third one rename, its print and the same print again, then a copy of
 // an item nothing touched, one of the renamed item, and rounds of a rename and
 // its print: first with no turn of the event loop between them, then with
 // SETTLING_TURNS after each, whose own time is a row too, since an engine can
-// leave work to them. The last row is a round over a file an eighth as long:
-// read, rename, print, copy one item, release. An edit's time
+// leave work to them. Then a round over a file an eighth as long: read,
+// rename, print, copy one item, release. The last three are rounds with no turn
+// between them over a printed tree: of one item each time, and over the items
+// as the methods of two impl blocks, of a method of the one, and of one of
+// either in turn. An edit's time
 // depends on what stood before it: a record as its read left it, one an edit
 // changed, or one a print left; a print's on that and on how much changed
 // since. n is 800 and 6400, so a row that grows with the list shows it. The
@@ -27,6 +30,7 @@ const ROUNDS = 10;
 const SETTLING_TURNS = 64;
 const turn = () => new Promise((resolve) => setImmediate(resolve));
 
+const method = (name) => `    fn ${name}(a: A) -> R {\n        a();\n        b + 1;\n    }\n`;
 const item = (name) => `fn ${name}(a: A) -> R {\n    a();\n    b + 1;\n}\n`;
 const spelled = (text) => text.replace(/\s/g, '');
 
@@ -78,6 +82,7 @@ export function updatedLists(engine) {
     renamed('onlyRenameMs', once, first, 'x');
     const one = time('printOnlyRenameMs', () => printed(once));
     if (one !== source.replace(`fn f${first}(`, 'fn x(')) throw new Error(`the ${n} items with one renamed print as ${JSON.stringify(one.slice(0, 80))}…, not their source with that name`);
+    if (time('printOnlyRenameAgainMs', () => printed(once)) !== one) throw new Error(`the ${n} items with one renamed print another text the second time`);
     const copied = (tree, at) => tree.statements()[at].$with.name(engine.build.identifier('c'));
     const copies = [time('copyAfterPrintMs', () => copied(once, second)), time('copyChangedAfterPrintMs', () => copied(once, first))];
     for (const copy of copies) if (!spelled(printed(copy)).startsWith('fnc(a:A)->R{')) throw new Error(`a copy of one of the ${n} items prints as ${JSON.stringify(printed(copy))}`);
@@ -101,6 +106,7 @@ export function updatedLists(engine) {
     }
     const looped = Array.from({ length: n }, (_, i) => (i === first ? 'x' : i % 3 === 0 && i < 6 * ROUNDS ? `w${i / 3}` : `f${i}`));
     if (last !== looped.map(item).join('\n')) throw new Error(`the ${n} items renamed in rounds print as ${JSON.stringify(last.slice(0, 80))}…, not their source with those names`);
+    const rounds = last;
     const part = names.slice(0, n >> 3).map((_, i) => item(`f${i}`)).join('\n');
     time('fileRoundsMs', () => {
       for (let k = 0; k < ROUNDS; k++) {
@@ -110,11 +116,33 @@ export function updatedLists(engine) {
         file[Symbol.dispose]?.();
       }
     });
+    const loop = (step, tree, renameAt) => {
+      const renamed = (k) => {
+        renameAt(k).$update((draft) => void (draft.name = `v${k}`));
+        return printed(tree);
+      };
+      renamed(ROUNDS);
+      time(step, () => {
+        for (let k = 0; k < ROUNDS; k++) last = renamed(k);
+      });
+    };
+    const loops = [];
+    loop('sameItemRoundsMs', once, () => once.statements()[first]);
+    loops.push(last);
+    if (last !== looped.map((name, i) => item(i === first ? `v${ROUNDS - 1}` : name)).join('\n')) throw new Error(`one of the ${n} items renamed in rounds prints as ${JSON.stringify(last.slice(0, 80))}…, not with its last name`);
+    const blocks = engine.parse([0, 1].map((block) => `impl T${block} {\n${names.slice(0, n >> 1).map((_, i) => method(`f${i}`)).join('\n')}}\n`).join('\n'));
+    const methodAt = (block, k) => blocks.statements()[block].body()[k * 3];
+    loop('oneBlockRoundsMs', blocks, (k) => methodAt(0, k));
+    loops.push(last);
+    loop('twoBlocksRoundsMs', blocks, (k) => methodAt(k % 2, k + 2 * ROUNDS));
+    loops.push(last);
+    if (last.split('\n    fn v').length !== 1 + 2 * (ROUNDS + 1)) throw new Error(`the methods of two blocks renamed in rounds print ${last.split('\n    fn v').length - 1} new names, not ${2 * (ROUNDS + 1)}`);
+    blocks[Symbol.dispose]?.();
     root[Symbol.dispose]?.();
     fresh[Symbol.dispose]?.();
     once[Symbol.dispose]?.();
     engine.diagnostics?.arenaMemory?.();
-    return { steps, sha256: createHash('sha256').update(text).update(turned).update(one).update(last).digest('hex') };
+    return { steps, sha256: createHash('sha256').update(text).update(turned).update(one).update(rounds).update(loops.join('')).digest('hex') };
   }
   return { timed };
 }
