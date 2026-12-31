@@ -4351,22 +4351,6 @@
   {
     "scope": "grammar",
     "grammar": "csharp",
-    "code": "portable-integer-partial",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "literal.number.integer.hex: integer_literal_hex's pattern admits integer text the portable read does not parse, so a read of it can carry the node"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-integer-partial",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "literal.number.integer.binary: integer_literal_binary's pattern admits integer text the portable read does not parse, so a read of it can carry the node"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
     "code": "portable-kind-unclaimed",
     "severity": "error",
     "canProceed": false,

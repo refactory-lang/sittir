@@ -917,8 +917,8 @@
     "kind": "roundtrip",
     "pattern": "method_signature_plain",
     "sourceIn": "bar(): number",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { bar(): number }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  bar(): number\n}"
   },
   {
     "expectedOutput": "baz(): IBaz",
@@ -958,8 +958,8 @@
     "kind": "roundtrip",
     "pattern": "method_signature_plain",
     "sourceIn": "baz(): IBaz",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { baz(): IBaz }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  baz(): IBaz\n}"
   },
   {
     "expectedOutput": "bar(): number",
@@ -996,8 +996,8 @@
     "kind": "roundtrip",
     "pattern": "method_signature_plain",
     "sourceIn": "bar(): number",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { bar(): number }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  bar(): number\n}"
   },
   {
     "expectedOutput": "baz(): Baz",
@@ -1037,8 +1037,8 @@
     "kind": "roundtrip",
     "pattern": "method_signature_plain",
     "sourceIn": "baz(): Baz",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { baz(): Baz }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  baz(): Baz\n}"
   },
   {
     "expectedOutput": "()",
@@ -3205,8 +3205,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "static findConfiguration: typeof findConfiguration;",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { static findConfiguration: typeof findConfiguration; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  static findConfiguration: typeof findConfiguration;\n}"
   },
   {
     "expectedOutput": "static findConfiguration: typeof findConfiguration",
@@ -3246,8 +3246,8 @@
     "kind": "roundtrip",
     "pattern": "public_field_definition_plain",
     "sourceIn": "static findConfiguration: typeof findConfiguration",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { static findConfiguration: typeof findConfiguration }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  static findConfiguration: typeof findConfiguration\n}"
   },
   {
     "expectedOutput": ": typeof findConfiguration",
@@ -4920,8 +4920,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "public readonly id = CloningRepositoryID++",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { public readonly id = CloningRepositoryID++\n }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  public readonly id = CloningRepositoryID++\n  \n}"
   },
   {
     "expectedOutput": "public readonly id = CloningRepositoryID++",
@@ -4960,8 +4960,8 @@
     "kind": "roundtrip",
     "pattern": "public_field_definition_plain",
     "sourceIn": "public readonly id = CloningRepositoryID++",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { public readonly id = CloningRepositoryID++ }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  public readonly id = CloningRepositoryID++\n}"
   },
   {
     "expectedOutput": "CloningRepositoryID++",
@@ -12390,8 +12390,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "public async waitFor<T>(func: () => T | Promise<T | undefined>, accept?: (result: T) => boolean | Promise<boolean>, timeoutMessage?: string, retryCount?: number): Promise<T>;",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { public async waitFor<T>(func: () => T | Promise<T | undefined>, accept?: (result: T) => boolean | Promise<boolean>, timeoutMessage?: string, retryCount?: number): Promise<T>; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  public async waitFor<T>(func: () => T | Promise<T | undefined>, accept?: (result: T) => boolean | Promise<boolean>, timeoutMessage?: string, retryCount?: number): Promise<T>;\n}"
   },
   {
     "expectedOutput": "public readonly async bar?<T>();",
@@ -12451,8 +12451,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "public readonly async bar?<T>();",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { public readonly async bar?<T>(); }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  public readonly async bar?<T>();\n}"
   },
   {
     "expectedOutput": "private static bar();",
@@ -12490,8 +12490,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "private static bar();",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { private static bar(); }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  private static bar();\n}"
   },
   {
     "expectedOutput": "private static async bar(): T;",
@@ -12536,8 +12536,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "private static async bar(): T;",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { private static async bar(): T; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  private static async bar(): T;\n}"
   },
   {
     "expectedOutput": "public async waitFor<T>(func: () => T | Promise<T | undefined>, accept?: (result: T) => boolean | Promise<boolean>, timeoutMessage?: string, retryCount?: number): Promise<T>",
@@ -12814,8 +12814,8 @@
     "kind": "roundtrip",
     "pattern": "method_signature_plain",
     "sourceIn": "public async waitFor<T>(func: () => T | Promise<T | undefined>, accept?: (result: T) => boolean | Promise<boolean>, timeoutMessage?: string, retryCount?: number): Promise<T>",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { public async waitFor<T>(func: () => T | Promise<T | undefined>, accept?: (result: T) => boolean | Promise<boolean>, timeoutMessage?: string, retryCount?: number): Promise<T> }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  public async waitFor<T>(func: () => T | Promise<T | undefined>, accept?: (result: T) => boolean | Promise<boolean>, timeoutMessage?: string, retryCount?: number): Promise<T>\n}"
   },
   {
     "expectedOutput": "public readonly async bar?<T>()",
@@ -12871,8 +12871,8 @@
     "kind": "roundtrip",
     "pattern": "method_signature_plain",
     "sourceIn": "public readonly async bar?<T>()",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { public readonly async bar?<T>() }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  public readonly async bar?<T>()\n}"
   },
   {
     "expectedOutput": "private static bar()",
@@ -12906,8 +12906,8 @@
     "kind": "roundtrip",
     "pattern": "method_signature_plain",
     "sourceIn": "private static bar()",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { private static bar() }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  private static bar()\n}"
   },
   {
     "expectedOutput": "private static async bar(): T",
@@ -12948,8 +12948,8 @@
     "kind": "roundtrip",
     "pattern": "method_signature_plain",
     "sourceIn": "private static async bar(): T",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { private static async bar(): T }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  private static async bar(): T\n}"
   },
   {
     "expectedOutput": "<T>",
@@ -15808,8 +15808,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "static 2: string;",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { static 2: string; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  static 2: string;\n}"
   },
   {
     "expectedOutput": "public static 2: string = 'string';",
@@ -15857,8 +15857,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "public static 2: string = 'string';",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { public static 2: string = 'string'; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  public static 2: string = 'string';\n}"
   },
   {
     "expectedOutput": "public static readonly 'hello'?: int = 'string';",
@@ -15915,8 +15915,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "public static readonly 'hello'?: int = 'string';",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { public static readonly 'hello'?: int = 'string'; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  public static readonly 'hello'?: int = 'string';\n}"
   },
   {
     "expectedOutput": "static readonly 'hello'?: int = 'string';",
@@ -15972,8 +15972,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "static readonly 'hello'?: int = 'string';",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { static readonly 'hello'?: int = 'string'; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  static readonly 'hello'?: int = 'string';\n}"
   },
   {
     "expectedOutput": "readonly 'hello'?: int = 'string';",
@@ -16029,8 +16029,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "readonly 'hello'?: int = 'string';",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { readonly 'hello'?: int = 'string'; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  readonly 'hello'?: int = 'string';\n}"
   },
   {
     "expectedOutput": "static 2: string",
@@ -16064,8 +16064,8 @@
     "kind": "roundtrip",
     "pattern": "public_field_definition_plain",
     "sourceIn": "static 2: string",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { static 2: string }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  static 2: string\n}"
   },
   {
     "expectedOutput": "public static 2: string = 'string'",
@@ -16109,8 +16109,8 @@
     "kind": "roundtrip",
     "pattern": "public_field_definition_plain",
     "sourceIn": "public static 2: string = 'string'",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { public static 2: string = 'string' }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  public static 2: string = 'string'\n}"
   },
   {
     "expectedOutput": "public static readonly 'hello'?: int = 'string'",
@@ -16163,8 +16163,8 @@
     "kind": "roundtrip",
     "pattern": "public_field_definition_plain",
     "sourceIn": "public static readonly 'hello'?: int = 'string'",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { public static readonly 'hello'?: int = 'string' }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  public static readonly 'hello'?: int = 'string'\n}"
   },
   {
     "expectedOutput": "static readonly 'hello'?: int = 'string'",
@@ -16216,8 +16216,8 @@
     "kind": "roundtrip",
     "pattern": "public_field_definition_plain",
     "sourceIn": "static readonly 'hello'?: int = 'string'",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { static readonly 'hello'?: int = 'string' }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  static readonly 'hello'?: int = 'string'\n}"
   },
   {
     "expectedOutput": "readonly 'hello'?: int = 'string'",
@@ -16269,8 +16269,8 @@
     "kind": "roundtrip",
     "pattern": "public_field_definition_plain",
     "sourceIn": "readonly 'hello'?: int = 'string'",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { readonly 'hello'?: int = 'string' }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  readonly 'hello'?: int = 'string'\n}"
   },
   {
     "expectedOutput": ": string",
@@ -18251,8 +18251,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "@foo static 2: string;",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { @foo\nstatic 2: string; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  @foo\n  static 2: string;\n}"
   },
   {
     "expectedOutput": "@bar.buzz(grue)\npublic static 2: string = 'string';",
@@ -18327,8 +18327,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "@bar.buzz(grue) public static 2: string = 'string';",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { @bar.buzz(grue)\npublic static 2: string = 'string'; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  @bar.buzz(grue)\n  public static 2: string = 'string';\n}"
   },
   {
     "expectedOutput": "@readonly\nreadonly 'hello'?: int = 'string';",
@@ -18392,8 +18392,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "@readonly readonly 'hello'?: int = 'string';",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { @readonly\nreadonly 'hello'?: int = 'string'; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  @readonly\n  readonly 'hello'?: int = 'string';\n}"
   },
   {
     "expectedOutput": "@foo\nstatic 2: string",
@@ -18435,8 +18435,8 @@
     "kind": "roundtrip",
     "pattern": "public_field_definition_plain",
     "sourceIn": "@foo static 2: string",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { @foo\nstatic 2: string }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  @foo\n  static 2: string\n}"
   },
   {
     "expectedOutput": "@bar.buzz(grue)\npublic static 2: string = 'string'",
@@ -18507,8 +18507,8 @@
     "kind": "roundtrip",
     "pattern": "public_field_definition_plain",
     "sourceIn": "@bar.buzz(grue) public static 2: string = 'string'",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { @bar.buzz(grue)\npublic static 2: string = 'string' }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  @bar.buzz(grue)\n  public static 2: string = 'string'\n}"
   },
   {
     "expectedOutput": "@readonly\nreadonly 'hello'?: int = 'string'",
@@ -18568,8 +18568,8 @@
     "kind": "roundtrip",
     "pattern": "public_field_definition_plain",
     "sourceIn": "@readonly readonly 'hello'?: int = 'string'",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { @readonly\nreadonly 'hello'?: int = 'string' }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  @readonly\n  readonly 'hello'?: int = 'string'\n}"
   },
   {
     "expectedOutput": ": string",
@@ -20402,8 +20402,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "bar = 5;",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { bar = 5; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  bar = 5;\n}"
   },
   {
     "expectedOutput": "bar = 5",
@@ -20437,8 +20437,8 @@
     "kind": "roundtrip",
     "pattern": "public_field_definition_plain",
     "sourceIn": "bar = 5",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { bar = 5 }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  bar = 5\n}"
   },
   {
     "expectedOutput": "static one(a) {\n  return a;\n};",
@@ -23137,8 +23137,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "readonly abstract prop: string;",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { abstract readonly prop: string; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  abstract readonly prop: string;\n}"
   },
   {
     "expectedOutput": "requiredProp!: string;",
@@ -23177,8 +23177,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "requiredProp!: string;",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { requiredProp!: string; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  requiredProp!: string;\n}"
   },
   {
     "expectedOutput": "abstract makeSound(): void;",
@@ -23216,8 +23216,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "abstract makeSound(): void;",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { abstract makeSound(): void; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  abstract makeSound(): void;\n}"
   },
   {
     "expectedOutput": "abstract get readonlyProp(): string;",
@@ -23250,8 +23250,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "abstract get readonlyProp(): string;",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { abstract get readonlyProp(): string; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  abstract get readonlyProp(): string;\n}"
   },
   {
     "expectedOutput": "protected abstract readonlyProp?(): string;",
@@ -23290,8 +23290,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "protected abstract readonlyProp?(): string;",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { protected abstract readonlyProp?(): string; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  protected abstract readonlyProp?(): string;\n}"
   },
   {
     "expectedOutput": "abstract readonly prop: string",
@@ -23325,8 +23325,8 @@
     "kind": "roundtrip",
     "pattern": "public_field_definition_plain",
     "sourceIn": "readonly abstract prop: string",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { abstract readonly prop: string }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  abstract readonly prop: string\n}"
   },
   {
     "expectedOutput": "requiredProp!: string",
@@ -23361,8 +23361,8 @@
     "kind": "roundtrip",
     "pattern": "public_field_definition_plain",
     "sourceIn": "requiredProp!: string",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { requiredProp!: string }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  requiredProp!: string\n}"
   },
   {
     "expectedOutput": ": string",
@@ -23528,8 +23528,8 @@
     "kind": "roundtrip",
     "pattern": "abstract_method_signature_plain",
     "sourceIn": "abstract makeSound(): void",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { abstract makeSound(): void; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  abstract makeSound(): void;\n}"
   },
   {
     "expectedOutput": "protected abstract readonlyProp?(): string",
@@ -23564,8 +23564,8 @@
     "kind": "roundtrip",
     "pattern": "abstract_method_signature_plain",
     "sourceIn": "protected abstract readonlyProp?(): string",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { protected abstract readonlyProp?(): string; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  protected abstract readonlyProp?(): string;\n}"
   },
   {
     "expectedOutput": "()",
@@ -23657,8 +23657,8 @@
     "kind": "roundtrip",
     "pattern": "abstract_method_signature_getter",
     "sourceIn": "abstract get readonlyProp(): string",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { abstract get readonlyProp(): string; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  abstract get readonlyProp(): string;\n}"
   },
   {
     "expectedOutput": "move(): void {\n    console.log(\"roaming the earth...\");\n}\n",
@@ -30659,8 +30659,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "abstract baz(): void;",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { abstract baz(): void; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  abstract baz(): void;\n}"
   },
   {
     "expectedOutput": "abstract baz(): void",
@@ -30694,8 +30694,8 @@
     "kind": "roundtrip",
     "pattern": "abstract_method_signature_plain",
     "sourceIn": "abstract baz(): void",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { abstract baz(): void; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  abstract baz(): void;\n}"
   },
   {
     "expectedOutput": "()",
@@ -65042,8 +65042,8 @@
     "kind": "roundtrip",
     "pattern": "method_signature_plain",
     "sourceIn": "get(key: Key): Promise<T>",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { get(key: Key): Promise<T> }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  get(key: Key): Promise<T>\n}"
   },
   {
     "expectedOutput": "public toEnum(): Int",
@@ -65084,8 +65084,8 @@
     "kind": "roundtrip",
     "pattern": "method_signature_plain",
     "sourceIn": "public toEnum(): Int",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { public toEnum(): Int }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  public toEnum(): Int\n}"
   },
   {
     "expectedOutput": "(key: Key)",
@@ -68690,8 +68690,8 @@
     "kind": "roundtrip",
     "pattern": "method_signature_plain",
     "sourceIn": "x(): Promise<Array<Foo>>",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { x(): Promise<Array<Foo>> }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  x(): Promise<Array<Foo>>\n}"
   },
   {
     "expectedOutput": "()",
@@ -90303,8 +90303,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "colors: [ { color: \"green\", code: \"#E5F8F2\" } ]",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { colors: [{\n  color: \"green\",\n  code: \"#E5F8F2\"\n}]\n }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  colors: [{\n    color: \"green\",\n    code: \"#E5F8F2\"\n  }]\n  \n}"
   },
   {
     "expectedOutput": "color: (typeof this.colors)[number] = this.colors[0]\n",
@@ -90377,8 +90377,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "color: (typeof this.colors)[number] = this.colors[0]",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { color: (typeof this.colors)[number] = this.colors[0]\n }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  color: (typeof this.colors)[number] = this.colors[0]\n  \n}"
   },
   {
     "expectedOutput": "colors: [{\n  color: \"green\",\n  code: \"#E5F8F2\"\n}]",
@@ -90493,8 +90493,8 @@
     "kind": "roundtrip",
     "pattern": "public_field_definition_plain",
     "sourceIn": "colors: [ { color: \"green\", code: \"#E5F8F2\" } ]",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { colors: [{\n  color: \"green\",\n  code: \"#E5F8F2\"\n}] }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  colors: [{\n    color: \"green\",\n    code: \"#E5F8F2\"\n  }]\n}"
   },
   {
     "expectedOutput": "color: (typeof this.colors)[number] = this.colors[0]",
@@ -90563,8 +90563,8 @@
     "kind": "roundtrip",
     "pattern": "public_field_definition_plain",
     "sourceIn": "color: (typeof this.colors)[number] = this.colors[0]",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { color: (typeof this.colors)[number] = this.colors[0] }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  color: (typeof this.colors)[number] = this.colors[0]\n}"
   },
   {
     "expectedOutput": ": [{\n  color: \"green\",\n  code: \"#E5F8F2\"\n}]",
@@ -91953,8 +91953,8 @@
     "kind": "roundtrip",
     "pattern": "method_signature_plain",
     "sourceIn": "bar()",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { bar() }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  bar()\n}"
   },
   {
     "expectedOutput": "()",
@@ -95423,8 +95423,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "ctor: Function",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { ctor: Function\n }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  ctor: Function\n  \n}"
   },
   {
     "expectedOutput": "greeting: string;",
@@ -95462,8 +95462,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "greeting: string;",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { greeting: string; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  greeting: string;\n}"
   },
   {
     "expectedOutput": "showGreeting(): void;",
@@ -95504,8 +95504,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "showGreeting(): void;",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { showGreeting(): void; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  showGreeting(): void;\n}"
   },
   {
     "expectedOutput": "ctor: Function",
@@ -95542,8 +95542,8 @@
     "kind": "roundtrip",
     "pattern": "public_field_definition_plain",
     "sourceIn": "ctor: Function",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { ctor: Function }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  ctor: Function\n}"
   },
   {
     "expectedOutput": "greeting: string",
@@ -95577,8 +95577,8 @@
     "kind": "roundtrip",
     "pattern": "public_field_definition_plain",
     "sourceIn": "greeting: string",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { greeting: string }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  greeting: string\n}"
   },
   {
     "expectedOutput": ": Function",
@@ -98032,8 +98032,8 @@
     "kind": "roundtrip",
     "pattern": "method_signature_plain",
     "sourceIn": "showGreeting(): void",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { showGreeting(): void }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  showGreeting(): void\n}"
   },
   {
     "expectedOutput": "module Foo.Bar {\n  export var foo;\n}",
@@ -114877,8 +114877,8 @@
     "kind": "roundtrip",
     "pattern": "method_signature_plain",
     "sourceIn": "OrderedMap<K, V>(iter: Iterable.Keyed<K, V>): OrderedMap<K, V>",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { OrderedMap<K, V>(iter: Iterable.Keyed<K, V>): OrderedMap<K, V> }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  OrderedMap<K, V>(iter: Iterable.Keyed<K, V>): OrderedMap<K, V>\n}"
   },
   {
     "expectedOutput": "<K, V>",
@@ -136000,8 +136000,8 @@
     "kind": "roundtrip",
     "pattern": "method_signature_plain",
     "sourceIn": "m(this: string): void",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { m(this: string): void }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  m(this: string): void\n}"
   },
   {
     "expectedOutput": "(a: number) => this",
@@ -141539,8 +141539,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "a = 1",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { a = 1\n }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  a = 1\n  \n}"
   },
   {
     "expectedOutput": "in_x = 2\n",
@@ -141578,8 +141578,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "in_x = 2",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { in_x = 2\n }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  in_x = 2\n  \n}"
   },
   {
     "expectedOutput": "b: number\n",
@@ -141617,8 +141617,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "b: number",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { b: number\n }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  b: number\n  \n}"
   },
   {
     "expectedOutput": "in = 3\n",
@@ -141656,8 +141656,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "in = 3",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { in = 3\n }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  in = 3\n  \n}"
   },
   {
     "expectedOutput": "m(): void\n",
@@ -141698,8 +141698,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "m(): void",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { m(): void\n }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  m(): void\n  \n}"
   },
   {
     "expectedOutput": "a = 1",
@@ -141733,8 +141733,8 @@
     "kind": "roundtrip",
     "pattern": "public_field_definition_plain",
     "sourceIn": "a = 1",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { a = 1 }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  a = 1\n}"
   },
   {
     "expectedOutput": "in_x = 2",
@@ -141768,8 +141768,8 @@
     "kind": "roundtrip",
     "pattern": "public_field_definition_plain",
     "sourceIn": "in_x = 2",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { in_x = 2 }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  in_x = 2\n}"
   },
   {
     "expectedOutput": "b: number",
@@ -141803,8 +141803,8 @@
     "kind": "roundtrip",
     "pattern": "public_field_definition_plain",
     "sourceIn": "b: number",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { b: number }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  b: number\n}"
   },
   {
     "expectedOutput": "in = 3",
@@ -141838,8 +141838,8 @@
     "kind": "roundtrip",
     "pattern": "public_field_definition_plain",
     "sourceIn": "in = 3",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { in = 3 }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  in = 3\n}"
   },
   {
     "expectedOutput": "m(): void",
@@ -141876,8 +141876,8 @@
     "kind": "roundtrip",
     "pattern": "method_signature_plain",
     "sourceIn": "m(): void",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { m(): void }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  m(): void\n}"
   },
   {
     "expectedOutput": "()",
@@ -150185,8 +150185,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "#a = 1;",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { #a = 1; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  #a = 1;\n}"
   },
   {
     "expectedOutput": "#b?: number;",
@@ -150225,8 +150225,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "#b?: number;",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { #b?: number; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  #b?: number;\n}"
   },
   {
     "expectedOutput": "#c!: number;",
@@ -150265,8 +150265,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "#c!: number;",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { #c!: number; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  #c!: number;\n}"
   },
   {
     "expectedOutput": "static #d = 1;",
@@ -150304,8 +150304,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "static #d = 1;",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { static #d = 1; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  static #d = 1;\n}"
   },
   {
     "expectedOutput": "accessor #e = 1;",
@@ -150341,8 +150341,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "accessor #e = 1;",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { accessor #e = 1; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  accessor #e = 1;\n}"
   },
   {
     "expectedOutput": "accessor #f!: number;",
@@ -150376,8 +150376,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "accessor #f!: number;",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { accessor #f!: number; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  accessor #f!: number;\n}"
   },
   {
     "expectedOutput": "#h(): void;",
@@ -150418,8 +150418,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "#h(): void;",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { #h(): void; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  #h(): void;\n}"
   },
   {
     "expectedOutput": "static #i(): void;",
@@ -150460,8 +150460,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "static #i(): void;",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { static #i(): void; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  static #i(): void;\n}"
   },
   {
     "expectedOutput": "#a = 1",
@@ -150495,8 +150495,8 @@
     "kind": "roundtrip",
     "pattern": "public_field_definition_plain",
     "sourceIn": "#a = 1",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { #a = 1 }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  #a = 1\n}"
   },
   {
     "expectedOutput": "#b?: number",
@@ -150531,8 +150531,8 @@
     "kind": "roundtrip",
     "pattern": "public_field_definition_plain",
     "sourceIn": "#b?: number",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { #b?: number }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  #b?: number\n}"
   },
   {
     "expectedOutput": "#c!: number",
@@ -150567,8 +150567,8 @@
     "kind": "roundtrip",
     "pattern": "public_field_definition_plain",
     "sourceIn": "#c!: number",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { #c!: number }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  #c!: number\n}"
   },
   {
     "expectedOutput": "static #d = 1",
@@ -150602,8 +150602,8 @@
     "kind": "roundtrip",
     "pattern": "public_field_definition_plain",
     "sourceIn": "static #d = 1",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { static #d = 1 }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  static #d = 1\n}"
   },
   {
     "expectedOutput": "#a",
@@ -151009,8 +151009,8 @@
     "kind": "roundtrip",
     "pattern": "public_field_definition_accessor",
     "sourceIn": "accessor #e = 1",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { accessor #e = 1; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  accessor #e = 1;\n}"
   },
   {
     "expectedOutput": "accessor #f!: number",
@@ -151040,8 +151040,8 @@
     "kind": "roundtrip",
     "pattern": "public_field_definition_accessor_definite",
     "sourceIn": "accessor #f!: number",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { accessor #f!: number; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  accessor #f!: number;\n}"
   },
   {
     "expectedOutput": "get #g() {\n  return 1;\n}\n",
@@ -151574,8 +151574,8 @@
     "kind": "roundtrip",
     "pattern": "method_signature_plain",
     "sourceIn": "#h(): void",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { #h(): void }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  #h(): void\n}"
   },
   {
     "expectedOutput": "static #i(): void",
@@ -151612,8 +151612,8 @@
     "kind": "roundtrip",
     "pattern": "method_signature_plain",
     "sourceIn": "static #i(): void",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { static #i(): void }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  static #i(): void\n}"
   },
   {
     "expectedOutput": "()",
@@ -152140,8 +152140,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "abstract accessor a: number;",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { abstract accessor a: number; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  abstract accessor a: number;\n}"
   },
   {
     "expectedOutput": "private abstract accessor b: number;",
@@ -152178,8 +152178,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "private abstract accessor b: number;",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { private abstract accessor b: number; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  private abstract accessor b: number;\n}"
   },
   {
     "expectedOutput": "protected abstract accessor c: number;",
@@ -152216,8 +152216,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "protected abstract accessor c: number;",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { protected abstract accessor c: number; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  protected abstract accessor c: number;\n}"
   },
   {
     "expectedOutput": "public abstract accessor d: number;",
@@ -152254,8 +152254,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "public abstract accessor d: number;",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { public abstract accessor d: number; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  public abstract accessor d: number;\n}"
   },
   {
     "expectedOutput": "abstract accessor a: number",
@@ -152287,8 +152287,8 @@
     "kind": "roundtrip",
     "pattern": "public_field_definition_accessor",
     "sourceIn": "abstract accessor a: number",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { abstract accessor a: number; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  abstract accessor a: number;\n}"
   },
   {
     "expectedOutput": "private abstract accessor b: number",
@@ -152321,8 +152321,8 @@
     "kind": "roundtrip",
     "pattern": "public_field_definition_accessor",
     "sourceIn": "private abstract accessor b: number",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { private abstract accessor b: number; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  private abstract accessor b: number;\n}"
   },
   {
     "expectedOutput": "protected abstract accessor c: number",
@@ -152355,8 +152355,8 @@
     "kind": "roundtrip",
     "pattern": "public_field_definition_accessor",
     "sourceIn": "protected abstract accessor c: number",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { protected abstract accessor c: number; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  protected abstract accessor c: number;\n}"
   },
   {
     "expectedOutput": "public abstract accessor d: number",
@@ -152389,8 +152389,8 @@
     "kind": "roundtrip",
     "pattern": "public_field_definition_accessor",
     "sourceIn": "public abstract accessor d: number",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { public abstract accessor d: number; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  public abstract accessor d: number;\n}"
   },
   {
     "expectedOutput": ": number",
@@ -154411,8 +154411,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "[k] = 1;",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { [k] = 1; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  [k] = 1;\n}"
   },
   {
     "expectedOutput": "abstract [m](): void;",
@@ -154453,8 +154453,8 @@
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
     "sourceIn": "abstract [m](): void;",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { abstract [m](): void; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  abstract [m](): void;\n}"
   },
   {
     "expectedOutput": "[k] = 1",
@@ -154491,8 +154491,8 @@
     "kind": "roundtrip",
     "pattern": "public_field_definition_plain",
     "sourceIn": "[k] = 1",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { [k] = 1 }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  [k] = 1\n}"
   },
   {
     "expectedOutput": "[m]() {}\n",
@@ -155102,8 +155102,8 @@
     "kind": "roundtrip",
     "pattern": "abstract_method_signature_plain",
     "sourceIn": "abstract [m](): void",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { abstract [m](): void; }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  abstract [m](): void;\n}"
   },
   {
     "expectedOutput": ": void",
@@ -155473,8 +155473,8 @@
     "kind": "roundtrip",
     "pattern": "method_signature_plain",
     "sourceIn": "[Symbol.iterator](): T",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { [Symbol.iterator](): T }"
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  [Symbol.iterator](): T\n}"
   },
   {
     "expectedOutput": "Symbol.iterator",
@@ -157806,7 +157806,7 @@
     "wrappedText": "{\n  \"s\" ? .5 : b;\n}\n"
   },
   {
-    "expectedOutput": "\nconst f = <T extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C {\n  p = <T extends U = V>(x: T) => x;\n}\n",
+    "expectedOutput": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n",
     "grammar": "typescript",
     "input": {
       "$_layout": {},
@@ -157861,6 +157861,13 @@
                           }
                         }
                       ]
+                    }
+                  },
+                  "_return_type": {
+                    "$type": 333,
+                    "_type": {
+                      "$text": "T",
+                      "$type": 1
                     }
                   },
                   "_type_parameters": {
@@ -157946,6 +157953,13 @@
                             }
                           }
                         ]
+                      }
+                    },
+                    "_return_type": {
+                      "$type": 333,
+                      "_type": {
+                        "$text": "T",
+                        "$type": 1
                       }
                     },
                     "_type_parameters": {
@@ -158060,6 +158074,13 @@
                           ]
                         }
                       },
+                      "_return_type": {
+                        "$type": 333,
+                        "_type": {
+                          "$text": "T",
+                          "$type": 1
+                        }
+                      },
                       "_type_parameters": {
                         "$type": 365,
                         "_elements": {
@@ -158114,21 +158135,21 @@
     },
     "kind": "render",
     "pattern": "program",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(program statements: (lexical_declaration declarators: (variable_declarator_plain name: (identifier) value: (arrow_function (call_signature type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (identifier))))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier)))))) body: (identifier)))) statements: (expression_statement expression: (call_expression_call callee: (identifier) arguments: (arguments elements: (arrow_function (call_signature type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (identifier))) item: (type_parameter name: (identifier)))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier)))))) body: (identifier))))) statements: (class_declaration name: (identifier) body: (class_body members: (class_body_member_declaration member: (public_field_definition_plain name: (identifier) value: (arrow_function (call_signature type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (identifier)) default: (default_type type: (identifier))))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier)))))) body: (identifier))))) terminator: (automatic_semicolon)))",
-    "expectedSourceOut": "\nconst f = <T extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C {\n  p = <T extends U = V>(x: T) => x;\n}\n",
+    "expectedReparseTree": "(program statements: (lexical_declaration declarators: (variable_declarator_plain name: (identifier) value: (arrow_function (call_signature type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (identifier))))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (type_annotation type: (identifier))) body: (identifier)))) statements: (expression_statement expression: (call_expression_call callee: (identifier) arguments: (arguments elements: (arrow_function (call_signature type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (identifier))) item: (type_parameter name: (identifier)))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (type_annotation type: (identifier))) body: (identifier))))) statements: (class_declaration name: (identifier) body: (class_body members: (class_body_member_declaration member: (public_field_definition_plain name: (identifier) value: (arrow_function (call_signature type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (identifier)) default: (default_type type: (identifier))))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (type_annotation type: (identifier))) body: (identifier))))) terminator: (automatic_semicolon)))",
+    "expectedSourceOut": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "program",
-    "sourceIn": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n",
+    "sourceIn": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nconst f = <T extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C {\n  p = <T extends U = V>(x: T) => x;\n}\n"
+    "wrappedText": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
-    "expectedOutput": "const f = <T extends U>(x: T) => x;",
+    "expectedOutput": "const f = <T extends U>(x: T): T => x;",
     "grammar": "typescript",
     "input": {
       "$type": 213,
@@ -158180,6 +158201,13 @@
                   ]
                 }
               },
+              "_return_type": {
+                "$type": 333,
+                "_type": {
+                  "$text": "T",
+                  "$type": 1
+                }
+              },
               "_type_parameters": {
                 "$type": 365,
                 "_elements": {
@@ -158219,21 +158247,21 @@
     },
     "kind": "render",
     "pattern": "lexical_declaration",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(lexical_declaration declarators: (variable_declarator_plain name: (identifier) value: (arrow_function (call_signature type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (identifier))))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier)))))) body: (identifier))))",
-    "expectedSourceOut": "const f = <T extends U>(x: T) => x;",
+    "expectedReparseTree": "(lexical_declaration declarators: (variable_declarator_plain name: (identifier) value: (arrow_function (call_signature type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (identifier))))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (type_annotation type: (identifier))) body: (identifier))))",
+    "expectedSourceOut": "const f = <T extends U>(x: T): T => x;",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "lexical_declaration",
-    "sourceIn": "const f = <T\n  extends U>(x: T) => x;",
+    "sourceIn": "const f = <T extends U>(x: T): T => x;",
     "wrappedOffset": 0,
-    "wrappedText": "const f = <T extends U>(x: T) => x;"
+    "wrappedText": "const f = <T extends U>(x: T): T => x;"
   },
   {
-    "expectedOutput": "f = <T extends U>(x: T) => x",
+    "expectedOutput": "f = <T extends U>(x: T): T => x",
     "grammar": "typescript",
     "input": {
       "$type": 446,
@@ -158282,6 +158310,13 @@
               ]
             }
           },
+          "_return_type": {
+            "$type": 333,
+            "_type": {
+              "$text": "T",
+              "$type": 1
+            }
+          },
           "_type_parameters": {
             "$type": 365,
             "_elements": {
@@ -158317,21 +158352,21 @@
     },
     "kind": "render",
     "pattern": "variable_declarator_plain",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(variable_declarator_plain name: (identifier) value: (arrow_function (call_signature type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (identifier))))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier)))))) body: (identifier)))",
-    "expectedSourceOut": "f = <T extends U>(x: T) => x",
+    "expectedReparseTree": "(variable_declarator_plain name: (identifier) value: (arrow_function (call_signature type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (identifier))))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (type_annotation type: (identifier))) body: (identifier)))",
+    "expectedSourceOut": "f = <T extends U>(x: T): T => x",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "variable_declarator_plain",
-    "sourceIn": "f = <T\n  extends U>(x: T) => x",
+    "sourceIn": "f = <T extends U>(x: T): T => x",
     "wrappedOffset": 4,
-    "wrappedText": "let f = <T extends U>(x: T) => x;"
+    "wrappedText": "let f = <T extends U>(x: T): T => x;"
   },
   {
-    "expectedOutput": "<T extends U>(x: T) => x",
+    "expectedOutput": "<T extends U>(x: T): T => x",
     "grammar": "typescript",
     "input": {
       "$type": 257,
@@ -158374,6 +158409,13 @@
             ]
           }
         },
+        "_return_type": {
+          "$type": 333,
+          "_type": {
+            "$text": "T",
+            "$type": 1
+          }
+        },
         "_type_parameters": {
           "$type": 365,
           "_elements": {
@@ -158408,21 +158450,21 @@
     },
     "kind": "render",
     "pattern": "arrow_function",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(arrow_function (call_signature type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (identifier))))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier)))))) body: (identifier))",
-    "expectedSourceOut": "<T extends U>(x: T) => x",
+    "expectedReparseTree": "(arrow_function (call_signature type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (identifier))))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (type_annotation type: (identifier))) body: (identifier))",
+    "expectedSourceOut": "<T extends U>(x: T): T => x",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "arrow_function",
-    "sourceIn": "<T\n  extends U>(x: T) => x",
+    "sourceIn": "<T extends U>(x: T): T => x",
     "wrappedOffset": 8,
-    "wrappedText": "let _ = <T extends U>(x: T) => x;"
+    "wrappedText": "let _ = <T extends U>(x: T): T => x;"
   },
   {
-    "expectedOutput": "<T extends U, V>(x: T) => x",
+    "expectedOutput": "<T extends U, V>(x: T): T => x",
     "grammar": "typescript",
     "input": {
       "$type": 257,
@@ -158463,6 +158505,13 @@
                 }
               }
             ]
+          }
+        },
+        "_return_type": {
+          "$type": 333,
+          "_type": {
+            "$text": "T",
+            "$type": 1
           }
         },
         "_type_parameters": {
@@ -158509,21 +158558,21 @@
     },
     "kind": "render",
     "pattern": "arrow_function",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(arrow_function (call_signature type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (identifier))) item: (type_parameter name: (identifier)))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier)))))) body: (identifier))",
-    "expectedSourceOut": "<T extends U, V>(x: T) => x",
+    "expectedReparseTree": "(arrow_function (call_signature type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (identifier))) item: (type_parameter name: (identifier)))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (type_annotation type: (identifier))) body: (identifier))",
+    "expectedSourceOut": "<T extends U, V>(x: T): T => x",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "arrow_function",
-    "sourceIn": "<T extends U, V>(x: T) => x",
+    "sourceIn": "<T extends U, V>(x: T): T => x",
     "wrappedOffset": 8,
-    "wrappedText": "let _ = <T extends U, V>(x: T) => x;"
+    "wrappedText": "let _ = <T extends U, V>(x: T): T => x;"
   },
   {
-    "expectedOutput": "<T extends U = V>(x: T) => x",
+    "expectedOutput": "<T extends U = V>(x: T): T => x",
     "grammar": "typescript",
     "input": {
       "$type": 257,
@@ -158564,6 +158613,13 @@
                 }
               }
             ]
+          }
+        },
+        "_return_type": {
+          "$type": 333,
+          "_type": {
+            "$text": "T",
+            "$type": 1
           }
         },
         "_type_parameters": {
@@ -158607,21 +158663,21 @@
     },
     "kind": "render",
     "pattern": "arrow_function",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(arrow_function (call_signature type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (identifier)) default: (default_type type: (identifier))))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier)))))) body: (identifier))",
-    "expectedSourceOut": "<T extends U = V>(x: T) => x",
+    "expectedReparseTree": "(arrow_function (call_signature type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (identifier)) default: (default_type type: (identifier))))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (type_annotation type: (identifier))) body: (identifier))",
+    "expectedSourceOut": "<T extends U = V>(x: T): T => x",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "arrow_function",
-    "sourceIn": "<T extends U = V>(x: T) => x",
+    "sourceIn": "<T extends U = V>(x: T): T => x",
     "wrappedOffset": 8,
-    "wrappedText": "let _ = <T extends U = V>(x: T) => x;"
+    "wrappedText": "let _ = <T extends U = V>(x: T): T => x;"
   },
   {
-    "expectedOutput": "<T extends U>(x: T)",
+    "expectedOutput": "<T extends U>(x: T): T",
     "grammar": "typescript",
     "input": {
       "$type": 363,
@@ -158657,6 +158713,13 @@
           ]
         }
       },
+      "_return_type": {
+        "$type": 333,
+        "_type": {
+          "$text": "T",
+          "$type": 1
+        }
+      },
       "_type_parameters": {
         "$type": 365,
         "_elements": {
@@ -158690,21 +158753,21 @@
     },
     "kind": "render",
     "pattern": "call_signature",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(call_signature type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (identifier))))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))))",
-    "expectedSourceOut": "<T extends U>(x: T)",
+    "expectedReparseTree": "(call_signature type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (identifier))))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (type_annotation type: (identifier)))",
+    "expectedSourceOut": "<T extends U>(x: T): T",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "call_signature",
-    "sourceIn": "<T\n  extends U>(x: T)",
+    "sourceIn": "<T extends U>(x: T): T",
     "wrappedOffset": 8,
-    "wrappedText": "let _ = <T extends U>(x: T) => 2;"
+    "wrappedText": "let _ = <T extends U>(x: T): T => 2;"
   },
   {
-    "expectedOutput": "<T extends U, V>(x: T)",
+    "expectedOutput": "<T extends U, V>(x: T): T",
     "grammar": "typescript",
     "input": {
       "$type": 363,
@@ -158738,6 +158801,13 @@
               }
             }
           ]
+        }
+      },
+      "_return_type": {
+        "$type": 333,
+        "_type": {
+          "$text": "T",
+          "$type": 1
         }
       },
       "_type_parameters": {
@@ -158783,21 +158853,21 @@
     },
     "kind": "render",
     "pattern": "call_signature",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(call_signature type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (identifier))) item: (type_parameter name: (identifier)))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))))",
-    "expectedSourceOut": "<T extends U, V>(x: T)",
+    "expectedReparseTree": "(call_signature type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (identifier))) item: (type_parameter name: (identifier)))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (type_annotation type: (identifier)))",
+    "expectedSourceOut": "<T extends U, V>(x: T): T",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "call_signature",
-    "sourceIn": "<T extends U, V>(x: T)",
+    "sourceIn": "<T extends U, V>(x: T): T",
     "wrappedOffset": 8,
-    "wrappedText": "let _ = <T extends U, V>(x: T) => 2;"
+    "wrappedText": "let _ = <T extends U, V>(x: T): T => 2;"
   },
   {
-    "expectedOutput": "<T extends U = V>(x: T)",
+    "expectedOutput": "<T extends U = V>(x: T): T",
     "grammar": "typescript",
     "input": {
       "$type": 363,
@@ -158831,6 +158901,13 @@
               }
             }
           ]
+        }
+      },
+      "_return_type": {
+        "$type": 333,
+        "_type": {
+          "$text": "T",
+          "$type": 1
         }
       },
       "_type_parameters": {
@@ -158873,18 +158950,18 @@
     },
     "kind": "render",
     "pattern": "call_signature",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(call_signature type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (identifier)) default: (default_type type: (identifier))))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))))",
-    "expectedSourceOut": "<T extends U = V>(x: T)",
+    "expectedReparseTree": "(call_signature type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (identifier)) default: (default_type type: (identifier))))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (type_annotation type: (identifier)))",
+    "expectedSourceOut": "<T extends U = V>(x: T): T",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "call_signature",
-    "sourceIn": "<T extends U = V>(x: T)",
+    "sourceIn": "<T extends U = V>(x: T): T",
     "wrappedOffset": 8,
-    "wrappedText": "let _ = <T extends U = V>(x: T) => 2;"
+    "wrappedText": "let _ = <T extends U = V>(x: T): T => 2;"
   },
   {
     "expectedOutput": "<T extends U>",
@@ -158921,7 +158998,7 @@
     },
     "kind": "render",
     "pattern": "type_parameters",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
@@ -158930,7 +159007,7 @@
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "type_parameters",
-    "sourceIn": "<T\n  extends U>",
+    "sourceIn": "<T extends U>",
     "wrappedOffset": 11,
     "wrappedText": "function _f<T extends U>() {}"
   },
@@ -158979,7 +159056,7 @@
     },
     "kind": "render",
     "pattern": "type_parameters",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
@@ -159034,7 +159111,7 @@
     },
     "kind": "render",
     "pattern": "type_parameters",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
@@ -159079,7 +159156,7 @@
     },
     "kind": "render",
     "pattern": "type_parameters_elements",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
@@ -159088,7 +159165,7 @@
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "type_parameters_elements",
-    "sourceIn": "T\n  extends U",
+    "sourceIn": "T extends U",
     "wrappedOffset": 12,
     "wrappedText": "function _f<T extends U>() {}"
   },
@@ -159134,7 +159211,7 @@
     },
     "kind": "render",
     "pattern": "type_parameters_elements",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
@@ -159186,7 +159263,7 @@
     },
     "kind": "render",
     "pattern": "type_parameters_elements",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
@@ -159222,7 +159299,7 @@
     },
     "kind": "render",
     "pattern": "type_parameter",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
@@ -159231,7 +159308,7 @@
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "type_parameter",
-    "sourceIn": "T\n  extends U",
+    "sourceIn": "T extends U",
     "wrappedOffset": 12,
     "wrappedText": "function _f<T extends U>() {}"
   },
@@ -159258,7 +159335,7 @@
     },
     "kind": "render",
     "pattern": "type_parameter",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
@@ -159286,7 +159363,7 @@
     },
     "kind": "render",
     "pattern": "type_parameter",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
@@ -159329,7 +159406,7 @@
     },
     "kind": "render",
     "pattern": "type_parameter",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
@@ -159355,7 +159432,7 @@
     },
     "kind": "render",
     "pattern": "constraint",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
@@ -159381,7 +159458,7 @@
     },
     "kind": "render",
     "pattern": "constraint",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
@@ -159407,7 +159484,7 @@
     },
     "kind": "render",
     "pattern": "constraint",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
@@ -159457,7 +159534,7 @@
     },
     "kind": "render",
     "pattern": "formal_parameters",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
@@ -159507,7 +159584,7 @@
     },
     "kind": "render",
     "pattern": "formal_parameters",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
@@ -159557,7 +159634,7 @@
     },
     "kind": "render",
     "pattern": "formal_parameters",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
@@ -159604,7 +159681,7 @@
     },
     "kind": "render",
     "pattern": "formal_parameters_elements",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
@@ -159651,7 +159728,7 @@
     },
     "kind": "render",
     "pattern": "formal_parameters_elements",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
@@ -159698,7 +159775,7 @@
     },
     "kind": "render",
     "pattern": "formal_parameters_elements",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
@@ -159736,7 +159813,7 @@
     },
     "kind": "render",
     "pattern": "required_parameter",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
@@ -159774,7 +159851,7 @@
     },
     "kind": "render",
     "pattern": "required_parameter",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
@@ -159812,7 +159889,7 @@
     },
     "kind": "render",
     "pattern": "required_parameter",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
@@ -159837,7 +159914,7 @@
     },
     "kind": "render",
     "pattern": "_lhs_expression",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
@@ -159862,7 +159939,7 @@
     },
     "kind": "render",
     "pattern": "_lhs_expression",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
@@ -159887,7 +159964,7 @@
     },
     "kind": "render",
     "pattern": "_lhs_expression",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
@@ -159912,7 +159989,7 @@
     },
     "kind": "render",
     "pattern": "type_annotation",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
@@ -159937,7 +160014,7 @@
     },
     "kind": "render",
     "pattern": "type_annotation",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
@@ -159962,7 +160039,7 @@
     },
     "kind": "render",
     "pattern": "type_annotation",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
@@ -159976,7 +160053,82 @@
     "wrappedText": "let _: T;"
   },
   {
-    "expectedOutput": "f(<T extends U, V>(x: T) => x);",
+    "expectedOutput": ": T",
+    "grammar": "typescript",
+    "input": {
+      "$type": 333,
+      "_type": {
+        "$text": "T",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_annotation",
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_annotation type: (identifier))",
+    "expectedSourceOut": ": T",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_annotation",
+    "sourceIn": ": T",
+    "wrappedOffset": 5,
+    "wrappedText": "let _: T;"
+  },
+  {
+    "expectedOutput": ": T",
+    "grammar": "typescript",
+    "input": {
+      "$type": 333,
+      "_type": {
+        "$text": "T",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_annotation",
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_annotation type: (identifier))",
+    "expectedSourceOut": ": T",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_annotation",
+    "sourceIn": ": T",
+    "wrappedOffset": 5,
+    "wrappedText": "let _: T;"
+  },
+  {
+    "expectedOutput": ": T",
+    "grammar": "typescript",
+    "input": {
+      "$type": 333,
+      "_type": {
+        "$text": "T",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "type_annotation",
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(type_annotation type: (identifier))",
+    "expectedSourceOut": ": T",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "type_annotation",
+    "sourceIn": ": T",
+    "wrappedOffset": 5,
+    "wrappedText": "let _: T;"
+  },
+  {
+    "expectedOutput": "f(<T extends U, V>(x: T): T => x);",
     "grammar": "typescript",
     "input": {
       "$type": 211,
@@ -160024,6 +160176,13 @@
                         }
                       }
                     ]
+                  }
+                },
+                "_return_type": {
+                  "$type": 333,
+                  "_type": {
+                    "$text": "T",
+                    "$type": 1
                   }
                 },
                 "_type_parameters": {
@@ -160079,21 +160238,21 @@
     },
     "kind": "render",
     "pattern": "expression_statement",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(expression_statement expression: (call_expression_call callee: (identifier) arguments: (arguments elements: (arrow_function (call_signature type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (identifier))) item: (type_parameter name: (identifier)))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier)))))) body: (identifier)))))",
-    "expectedSourceOut": "f(<T extends U, V>(x: T) => x);",
+    "expectedReparseTree": "(expression_statement expression: (call_expression_call callee: (identifier) arguments: (arguments elements: (arrow_function (call_signature type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (identifier))) item: (type_parameter name: (identifier)))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (type_annotation type: (identifier))) body: (identifier)))))",
+    "expectedSourceOut": "f(<T extends U, V>(x: T): T => x);",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "expression_statement",
-    "sourceIn": "f(<T extends U, V>(x: T) => x);",
+    "sourceIn": "f(<T extends U, V>(x: T): T => x);",
     "wrappedOffset": 0,
-    "wrappedText": "f(<T extends U, V>(x: T) => x);"
+    "wrappedText": "f(<T extends U, V>(x: T): T => x);"
   },
   {
-    "expectedOutput": "f(<T extends U, V>(x: T) => x)",
+    "expectedOutput": "f(<T extends U, V>(x: T): T => x)",
     "grammar": "typescript",
     "input": {
       "$type": 436,
@@ -160139,6 +160298,13 @@
                       }
                     }
                   ]
+                }
+              },
+              "_return_type": {
+                "$type": 333,
+                "_type": {
+                  "$text": "T",
+                  "$type": 1
                 }
               },
               "_type_parameters": {
@@ -160192,21 +160358,21 @@
     },
     "kind": "render",
     "pattern": "call_expression_call",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(call_expression_call callee: (identifier) arguments: (arguments elements: (arrow_function (call_signature type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (identifier))) item: (type_parameter name: (identifier)))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier)))))) body: (identifier))))",
-    "expectedSourceOut": "f(<T extends U, V>(x: T) => x)",
+    "expectedReparseTree": "(call_expression_call callee: (identifier) arguments: (arguments elements: (arrow_function (call_signature type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (identifier))) item: (type_parameter name: (identifier)))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (type_annotation type: (identifier))) body: (identifier))))",
+    "expectedSourceOut": "f(<T extends U, V>(x: T): T => x)",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "call_expression_call",
-    "sourceIn": "f(<T extends U, V>(x: T) => x)",
+    "sourceIn": "f(<T extends U, V>(x: T): T => x)",
     "wrappedOffset": 8,
-    "wrappedText": "let _ = f(<T extends U, V>(x: T) => x);"
+    "wrappedText": "let _ = f(<T extends U, V>(x: T): T => x);"
   },
   {
-    "expectedOutput": "(<T extends U, V>(x: T) => x)",
+    "expectedOutput": "(<T extends U, V>(x: T): T => x)",
     "grammar": "typescript",
     "input": {
       "$type": 289,
@@ -160250,6 +160416,13 @@
                     }
                   }
                 ]
+              }
+            },
+            "_return_type": {
+              "$type": 333,
+              "_type": {
+                "$text": "T",
+                "$type": 1
               }
             },
             "_type_parameters": {
@@ -160298,21 +160471,21 @@
     },
     "kind": "render",
     "pattern": "arguments",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(arguments elements: (arrow_function (call_signature type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (identifier))) item: (type_parameter name: (identifier)))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier)))))) body: (identifier)))",
-    "expectedSourceOut": "(<T extends U, V>(x: T) => x)",
+    "expectedReparseTree": "(arguments elements: (arrow_function (call_signature type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (identifier))) item: (type_parameter name: (identifier)))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (type_annotation type: (identifier))) body: (identifier)))",
+    "expectedSourceOut": "(<T extends U, V>(x: T): T => x)",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "arguments",
-    "sourceIn": "(<T extends U, V>(x: T) => x)",
+    "sourceIn": "(<T extends U, V>(x: T): T => x)",
     "wrappedOffset": 2,
-    "wrappedText": "_f(<T extends U, V>(x: T) => x);"
+    "wrappedText": "_f(<T extends U, V>(x: T): T => x);"
   },
   {
-    "expectedOutput": "class C {\n  p = <T extends U = V>(x: T) => x;\n}\n",
+    "expectedOutput": "class C {\n  p = <T extends U = V>(x: T): T => x;\n}\n",
     "grammar": "typescript",
     "input": {
       "$type": 251,
@@ -160375,6 +160548,13 @@
                       ]
                     }
                   },
+                  "_return_type": {
+                    "$type": 333,
+                    "_type": {
+                      "$text": "T",
+                      "$type": 1
+                    }
+                  },
                   "_type_parameters": {
                     "$type": 365,
                     "_elements": {
@@ -160427,21 +160607,21 @@
     },
     "kind": "render",
     "pattern": "class_declaration",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_declaration name: (identifier) body: (class_body members: (class_body_member_declaration member: (public_field_definition_plain name: (identifier) value: (arrow_function (call_signature type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (identifier)) default: (default_type type: (identifier))))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier)))))) body: (identifier))))) terminator: (automatic_semicolon))",
-    "expectedSourceOut": "class C {\n  p = <T extends U = V>(x: T) => x;\n}\n",
+    "expectedReparseTree": "(class_declaration name: (identifier) body: (class_body members: (class_body_member_declaration member: (public_field_definition_plain name: (identifier) value: (arrow_function (call_signature type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (identifier)) default: (default_type type: (identifier))))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (type_annotation type: (identifier))) body: (identifier))))) terminator: (automatic_semicolon))",
+    "expectedSourceOut": "class C {\n  p = <T extends U = V>(x: T): T => x;\n}\n",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "class_declaration",
-    "sourceIn": "class C { p = <T extends U = V>(x: T) => x; }",
+    "sourceIn": "class C {\n  p = <T extends U = V>(x: T): T => x;\n}",
     "wrappedOffset": 0,
-    "wrappedText": "class C {\n  p = <T extends U = V>(x: T) => x;\n}\n"
+    "wrappedText": "class C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
-    "expectedOutput": "{\n  p = <T extends U = V>(x: T) => x;\n}",
+    "expectedOutput": "{\n  p = <T extends U = V>(x: T): T => x;\n}",
     "grammar": "typescript",
     "input": {
       "$type": 292,
@@ -160501,6 +160681,13 @@
                     ]
                   }
                 },
+                "_return_type": {
+                  "$type": 333,
+                  "_type": {
+                    "$text": "T",
+                    "$type": 1
+                  }
+                },
                 "_type_parameters": {
                   "$type": 365,
                   "_elements": {
@@ -160547,21 +160734,21 @@
     },
     "kind": "render",
     "pattern": "class_body",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_body members: (class_body_member_declaration member: (public_field_definition_plain name: (identifier) value: (arrow_function (call_signature type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (identifier)) default: (default_type type: (identifier))))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier)))))) body: (identifier)))))",
-    "expectedSourceOut": "{\n  p = <T extends U = V>(x: T) => x;\n}",
+    "expectedReparseTree": "(class_body members: (class_body_member_declaration member: (public_field_definition_plain name: (identifier) value: (arrow_function (call_signature type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (identifier)) default: (default_type type: (identifier))))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (type_annotation type: (identifier))) body: (identifier)))))",
+    "expectedSourceOut": "{\n  p = <T extends U = V>(x: T): T => x;\n}",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "class_body",
-    "sourceIn": "{ p = <T extends U = V>(x: T) => x; }",
+    "sourceIn": "{\n  p = <T extends U = V>(x: T): T => x;\n}",
     "wrappedOffset": 9,
-    "wrappedText": "class _C {\n  p = <T extends U = V>(x: T) => x;\n}"
+    "wrappedText": "class _C {\n  p = <T extends U = V>(x: T): T => x;\n}"
   },
   {
-    "expectedOutput": "p = <T extends U = V>(x: T) => x;",
+    "expectedOutput": "p = <T extends U = V>(x: T): T => x;",
     "grammar": "typescript",
     "input": {
       "$type": 431,
@@ -160618,6 +160805,13 @@
                 ]
               }
             },
+            "_return_type": {
+              "$type": 333,
+              "_type": {
+                "$text": "T",
+                "$type": 1
+              }
+            },
             "_type_parameters": {
               "$type": 365,
               "_elements": {
@@ -160662,21 +160856,21 @@
     },
     "kind": "render",
     "pattern": "class_body_member_declaration",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(class_body_member_declaration member: (public_field_definition_plain name: (identifier) value: (arrow_function (call_signature type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (identifier)) default: (default_type type: (identifier))))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier)))))) body: (identifier))))",
-    "expectedSourceOut": "p = <T extends U = V>(x: T) => x;",
+    "expectedReparseTree": "(class_body_member_declaration member: (public_field_definition_plain name: (identifier) value: (arrow_function (call_signature type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (identifier)) default: (default_type type: (identifier))))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (type_annotation type: (identifier))) body: (identifier))))",
+    "expectedSourceOut": "p = <T extends U = V>(x: T): T => x;",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "class_body_member_declaration",
-    "sourceIn": "p = <T extends U = V>(x: T) => x;",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { p = <T extends U = V>(x: T) => x; }"
+    "sourceIn": "p = <T extends U = V>(x: T): T => x;",
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  p = <T extends U = V>(x: T): T => x;\n}"
   },
   {
-    "expectedOutput": "p = <T extends U = V>(x: T) => x",
+    "expectedOutput": "p = <T extends U = V>(x: T): T => x",
     "grammar": "typescript",
     "input": {
       "$type": 499,
@@ -160731,6 +160925,13 @@
               ]
             }
           },
+          "_return_type": {
+            "$type": 333,
+            "_type": {
+              "$text": "T",
+              "$type": 1
+            }
+          },
           "_type_parameters": {
             "$type": 365,
             "_elements": {
@@ -160773,18 +160974,18 @@
     },
     "kind": "render",
     "pattern": "public_field_definition_plain",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],
-    "expectedReparseTree": "(public_field_definition_plain name: (identifier) value: (arrow_function (call_signature type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (identifier)) default: (default_type type: (identifier))))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier)))))) body: (identifier)))",
-    "expectedSourceOut": "p = <T extends U = V>(x: T) => x",
+    "expectedReparseTree": "(public_field_definition_plain name: (identifier) value: (arrow_function (call_signature type_parameters: (type_parameters elements: (type_parameters_elements item: (type_parameter name: (identifier) constraint: (constraint type: (identifier)) default: (default_type type: (identifier))))) parameters: (formal_parameters elements: (formal_parameters_elements item: (required_parameter name: (lhs_expression (identifier)) type: (type_annotation type: (identifier))))) return_type: (type_annotation type: (identifier))) body: (identifier)))",
+    "expectedSourceOut": "p = <T extends U = V>(x: T): T => x",
     "grammar": "typescript",
     "kind": "roundtrip",
     "pattern": "public_field_definition_plain",
-    "sourceIn": "p = <T extends U = V>(x: T) => x",
-    "wrappedOffset": 11,
-    "wrappedText": "class _C { p = <T extends U = V>(x: T) => x }"
+    "sourceIn": "p = <T extends U = V>(x: T): T => x",
+    "wrappedOffset": 13,
+    "wrappedText": "class _C {\n  p = <T extends U = V>(x: T): T => x\n}"
   },
   {
     "expectedOutput": "= V",
@@ -160798,7 +160999,7 @@
     },
     "kind": "render",
     "pattern": "default_type",
-    "source": "\nconst f = <T\n  extends U>(x: T) => x;\nf(<T extends U, V>(x: T) => x);\nclass C { p = <T extends U = V>(x: T) => x; }\n"
+    "source": "\nconst f = <T extends U>(x: T): T => x;\nf(<T extends U, V>(x: T): T => x);\nclass C {\n  p = <T extends U = V>(x: T): T => x;\n}\n"
   },
   {
     "edits": [],

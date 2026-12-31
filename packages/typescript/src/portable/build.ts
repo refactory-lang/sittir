@@ -166935,15 +166935,15 @@ const clause_import_attributes$209 = (
 	refuseUnheld('clause.import.attributes', input, ['elements']);
 	const elements$first = (input.elements ?? [])[0];
 	const elements$rest = (input.elements ?? []).slice(1);
-	return b.importAttribute({
-		elements: holdsNone('clause.import.attributes.elements', elements$first, input.elements ?? [])
+	return b.importAttribute(
+		holdsNone('clause.import.attributes.elements', elements$first, input.elements ?? [])
 			? undefined
 			: b.importAttributeElements(
 					clause_import_attributes$209_elements(elements$first),
 					...elements$rest.map(clause_import_attributes$209_elements)
 				),
-		operator: 41
-	});
+		{ operator: 41 }
+	);
 };
 const clause_import_attributes$402 = (
 	input: ArmInput<
@@ -166972,15 +166972,15 @@ const clause_import_attributes_legacy$209 = (
 	refuseUnheld('clause.import.attributes.legacy', input, ['elements']);
 	const elements$first = (input.elements ?? [])[0];
 	const elements$rest = (input.elements ?? []).slice(1);
-	return b.importAttribute({
-		elements: holdsNone('clause.import.attributes.legacy.elements', elements$first, input.elements ?? [])
+	return b.importAttribute(
+		holdsNone('clause.import.attributes.legacy.elements', elements$first, input.elements ?? [])
 			? undefined
 			: b.importAttributeElements(
 					clause_import_attributes_legacy$209_elements(elements$first),
 					...elements$rest.map(clause_import_attributes_legacy$209_elements)
 				),
-		operator: 45
-	});
+		{ operator: 45 }
+	);
 };
 const comment_block$134 = (input: PathInput<TypeScriptMap, 'comment.block'>): ReturnType<typeof b.commentBlock> => {
 	refuseUnheld('comment.block', input, ['$value']);

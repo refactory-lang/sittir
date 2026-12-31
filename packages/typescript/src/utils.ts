@@ -4903,7 +4903,6 @@ export const structure: StructureTable = Object.freeze({
 	},
 	209: {
 		kind: 'import_attribute',
-		required: [['_operator', 'operator']],
 		single: [
 			['_operator', 'ImportAttribute.operator'],
 			['_elements', 'ImportAttribute.elements']
@@ -4911,7 +4910,8 @@ export const structure: StructureTable = Object.freeze({
 		nodeOnly: [['_elements', 'ImportAttribute.elements', 'a built ImportAttributeElements', [394]]],
 		kindIds: [['_operator', 'ImportAttribute.operator', [41, 45]]],
 		hoisted: [['elements', 'ImportAttribute.elements', 'a built ImportAttributeElements', [298, 394]]],
-		config: ['operator', 'elements']
+		config: ['operator', 'elements'],
+		options: ['operator']
 	},
 	211: {
 		kind: 'expression_statement',

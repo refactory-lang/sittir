@@ -19772,7 +19772,7 @@ fn prepare_import_specifier<N: ImportSpecifierPrepare + ?Sized>(node: &mut N, ov
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::IMPORT_ATTRIBUTE, layout = [kind::WITH_KEYWORD, kind::ASSERT_KEYWORD, kind::LBRACE, kind::RBRACE], words = 4, order = [operator, elements], edges =([slot(operator)], [token(kind::RBRACE)]), fields = ImportAttributeFields, prepare = ImportAttributePrepare, view = ImportAttributeNodeRecord, prepare_fn = prepare_import_attribute)]
+#[node(kind = kind::IMPORT_ATTRIBUTE, min_depth = 2, layout = [kind::WITH_KEYWORD, kind::ASSERT_KEYWORD, kind::LBRACE, kind::RBRACE], words = 4, order = [operator, elements], edges =([slot(operator), token(kind::LBRACE)], [token(kind::RBRACE)]), fields = ImportAttributeFields, prepare = ImportAttributePrepare, view = ImportAttributeNodeRecord, prepare_fn = prepare_import_attribute)]
 pub struct ImportAttributeNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -19780,8 +19780,8 @@ pub struct ImportAttributeNode {
     #[height]
     height: u16,
     #[wire(key = "_operator")]
-    #[slot(number = 0, word = 2)]
-    pub operator: ::sittir_core::SlotValue<ImportAttributeOperatorNodeSlot>,
+    #[slot(number = 0, word = 2, defaulted)]
+    pub operator: Option<::sittir_core::SlotValue<ImportAttributeOperatorNodeSlot>>,
     #[wire(key = "_elements")]
     #[slot(number = 1, field = field::ELEMENTS, word = 3)]
     pub elements: Option<::sittir_core::SlotValue<ImportAttributeElementsNode>>,
@@ -19850,6 +19850,7 @@ fn prepare_import_attribute<N: ImportAttributePrepare + ?Sized>(node: &mut N, ov
         let arms = (::sittir_core::prepare::ArmOf::arm_among(&parts.operator, overlay, ctx, ctx.options.edge_arm_sites(::sittir_core::types::KindId(209), ::sittir_core::options::Side::Before)), None);
         ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(209), arms, ctx);
     }
+    ::sittir_core::prepare::UnitSlot::fill_unit(&mut parts.operator, overlay, ctx.options.site_arm(options::SITE_IMPORT_ATTRIBUTE_OPERATOR).arm);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.operator, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.elements, overlay, ctx)?;
     Ok(())
@@ -49092,7 +49093,7 @@ fn render_import_specifier<N: ImportSpecifierFields + ?Sized>(node: &N, w: &mut 
 
 fn render_import_attribute<N: ImportAttributeFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let elements = View::new(node.elements(), "{}");
-    let operator = node.operator();
+    let operator = View::new(node.operator(), "{}");
     w.edge(::sittir_core::types::KindId(209), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     if operator.kind_in(&*w, &[::sittir_core::types::KindId(41)]) {
         w.site_at(options::SITE_IMPORT_ATTRIBUTE_WITH_KEYWORD_BEFORE);

@@ -2810,14 +2810,15 @@ x = a < (("s" ? .5 : b));
         (identifier)))
     (automatic_semicolon)))
 
-============================================================================
-A constraint on the line below the first type parameter of an arrow function
-============================================================================
+=============================================================
+A constraint on the first type parameter of an arrow function
+=============================================================
 
-const f = <T
-  extends U>(x: T) => x;
-f(<T extends U, V>(x: T) => x);
-class C { p = <T extends U = V>(x: T) => x; }
+const f = <T extends U>(x: T): T => x;
+f(<T extends U, V>(x: T): T => x);
+class C {
+  p = <T extends U = V>(x: T): T => x;
+}
 
 ---
 
@@ -2839,7 +2840,9 @@ class C { p = <T extends U = V>(x: T) => x; }
                 (lhs_expression
                   (identifier))
                 (type_annotation
-                  (identifier))))))
+                  (identifier)))))
+          (type_annotation
+            (identifier)))
         (identifier))))
   (expression_statement
     (call_expression_call
@@ -2861,7 +2864,9 @@ class C { p = <T extends U = V>(x: T) => x; }
                   (lhs_expression
                     (identifier))
                   (type_annotation
-                    (identifier))))))
+                    (identifier)))))
+            (type_annotation
+              (identifier)))
           (identifier)))))
   (class_declaration
     (identifier)
@@ -2885,6 +2890,8 @@ class C { p = <T extends U = V>(x: T) => x; }
                     (lhs_expression
                       (identifier))
                     (type_annotation
-                      (identifier))))))
+                      (identifier)))))
+              (type_annotation
+                (identifier)))
             (identifier)))))
     (automatic_semicolon)))

@@ -2601,9 +2601,10 @@ export function buildIntegerLiteralDecimal(
 }
 
 export function buildIntegerLiteralHex(
-	config: WidenSlots<T.IntegerLiteralHex.Config, { content: NumberBeside<TSKindId> | bigint }>
+	config: WidenSlots<T.IntegerLiteralHex.Config, { content: NumberBeside<TSKindId> | bigint }>,
+	options?: T.IntegerLiteralHex.Options
 ): T.IntegerLiteralHex.Bound {
-	const { _radix_prefix, _content, _suffix } = D.buildIntegerLiteralHex$data(config);
+	const { _radix_prefix, _content, _suffix } = D.buildIntegerLiteralHex$data(config, options);
 	return stageNode(TSKindId.IntegerLiteralHex as const, {
 		_radix_prefix,
 		_content,
@@ -2612,9 +2613,10 @@ export function buildIntegerLiteralHex(
 }
 
 export function buildIntegerLiteralBinary(
-	config: WidenSlots<T.IntegerLiteralBinary.Config, { content: NumberBeside<TSKindId> | bigint }>
+	config: WidenSlots<T.IntegerLiteralBinary.Config, { content: NumberBeside<TSKindId> | bigint }>,
+	options?: T.IntegerLiteralBinary.Options
 ): T.IntegerLiteralBinary.Bound {
-	const { _radix_prefix, _content, _suffix } = D.buildIntegerLiteralBinary$data(config);
+	const { _radix_prefix, _content, _suffix } = D.buildIntegerLiteralBinary$data(config, options);
 	return stageNode(TSKindId.IntegerLiteralBinary as const, {
 		_radix_prefix,
 		_content,
@@ -2630,9 +2632,13 @@ export function buildRealLiteralPoint(
 			fraction: NumberBeside<TSKindId> | bigint;
 			exponent: NumberBeside<TSKindId> | bigint;
 		}
-	>
+	>,
+	options?: T.RealLiteralPoint.Options
 ): T.RealLiteralPoint.Bound {
-	const { _integer, _fraction, _marker, _exponent_sign, _exponent, _suffix } = D.buildRealLiteralPoint$data(config);
+	const { _integer, _fraction, _marker, _exponent_sign, _exponent, _suffix } = D.buildRealLiteralPoint$data(
+		config,
+		options
+	);
 	return stageNode(TSKindId.RealLiteralPoint as const, {
 		_integer,
 		_fraction,
@@ -2647,9 +2653,13 @@ export function buildRealLiteralLeadingPoint(
 	config: WidenSlots<
 		T.RealLiteralLeadingPoint.Config,
 		{ fraction: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
-	>
+	>,
+	options?: T.RealLiteralLeadingPoint.Options
 ): T.RealLiteralLeadingPoint.Bound {
-	const { _fraction, _marker, _exponent_sign, _exponent, _suffix } = D.buildRealLiteralLeadingPoint$data(config);
+	const { _fraction, _marker, _exponent_sign, _exponent, _suffix } = D.buildRealLiteralLeadingPoint$data(
+		config,
+		options
+	);
 	return stageNode(TSKindId.RealLiteralLeadingPoint as const, {
 		_fraction,
 		_marker,
@@ -2663,9 +2673,10 @@ export function buildRealLiteralScientific(
 	config: WidenSlots<
 		T.RealLiteralScientific.Config,
 		{ integer: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
-	>
+	>,
+	options?: T.RealLiteralScientific.Options
 ): T.RealLiteralScientific.Bound {
-	const { _integer, _marker, _exponent_sign, _exponent, _suffix } = D.buildRealLiteralScientific$data(config);
+	const { _integer, _marker, _exponent_sign, _exponent, _suffix } = D.buildRealLiteralScientific$data(config, options);
 	return stageNode(TSKindId.RealLiteralScientific as const, {
 		_integer,
 		_marker,
@@ -4079,42 +4090,46 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 		case 210 /* IntegerLiteralDecimal */:
 			return R.buildIntegerLiteralDecimal({ content: slots._content, suffix: slots._suffix } as never);
 		case 211 /* IntegerLiteralHex */:
-			return R.buildIntegerLiteralHex({
-				radixPrefix: slots._radix_prefix,
-				content: slots._content,
-				suffix: slots._suffix
-			} as never);
+			return R.buildIntegerLiteralHex(
+				{ content: slots._content, suffix: slots._suffix } as never,
+				{ radixPrefix: slots._radix_prefix, ...options } as never
+			);
 		case 212 /* IntegerLiteralBinary */:
-			return R.buildIntegerLiteralBinary({
-				radixPrefix: slots._radix_prefix,
-				content: slots._content,
-				suffix: slots._suffix
-			} as never);
+			return R.buildIntegerLiteralBinary(
+				{ content: slots._content, suffix: slots._suffix } as never,
+				{ radixPrefix: slots._radix_prefix, ...options } as never
+			);
 		case 213 /* RealLiteralPoint */:
-			return R.buildRealLiteralPoint({
-				integer: slots._integer,
-				fraction: slots._fraction,
-				marker: slots._marker,
-				exponentSign: slots._exponent_sign,
-				exponent: slots._exponent,
-				suffix: slots._suffix
-			} as never);
+			return R.buildRealLiteralPoint(
+				{
+					integer: slots._integer,
+					fraction: slots._fraction,
+					exponentSign: slots._exponent_sign,
+					exponent: slots._exponent,
+					suffix: slots._suffix
+				} as never,
+				{ marker: slots._marker, ...options } as never
+			);
 		case 214 /* RealLiteralLeadingPoint */:
-			return R.buildRealLiteralLeadingPoint({
-				fraction: slots._fraction,
-				marker: slots._marker,
-				exponentSign: slots._exponent_sign,
-				exponent: slots._exponent,
-				suffix: slots._suffix
-			} as never);
+			return R.buildRealLiteralLeadingPoint(
+				{
+					fraction: slots._fraction,
+					exponentSign: slots._exponent_sign,
+					exponent: slots._exponent,
+					suffix: slots._suffix
+				} as never,
+				{ marker: slots._marker, ...options } as never
+			);
 		case 215 /* RealLiteralScientific */:
-			return R.buildRealLiteralScientific({
-				integer: slots._integer,
-				marker: slots._marker,
-				exponentSign: slots._exponent_sign,
-				exponent: slots._exponent,
-				suffix: slots._suffix
-			} as never);
+			return R.buildRealLiteralScientific(
+				{
+					integer: slots._integer,
+					exponentSign: slots._exponent_sign,
+					exponent: slots._exponent,
+					suffix: slots._suffix
+				} as never,
+				{ marker: slots._marker, ...options } as never
+			);
 		case 216 /* RealLiteralSuffixed */:
 			return R.buildRealLiteralSuffixed({ content: slots._content, suffix: slots._suffix } as never);
 		case 559 /* InterpolatedStringExpressionRegular */:
@@ -5338,9 +5353,9 @@ export function clearBranch(kind: number, slot: string, clear: (slot: string) =>
 		case 213 /* RealLiteralPoint */:
 		case 214 /* RealLiteralLeadingPoint */:
 			if (slot === 'marker' || slot === 'exponent') {
-				clear('marker');
 				clear('exponentSign');
 				clear('exponent');
+				clear('marker');
 			}
 			return;
 	}
@@ -5350,7 +5365,7 @@ export function branchSlots(kind: number): readonly string[] {
 	switch (kind) {
 		case 213 /* RealLiteralPoint */:
 		case 214 /* RealLiteralLeadingPoint */:
-			return ['marker', 'exponentSign', 'exponent'];
+			return ['exponentSign', 'exponent', 'marker'];
 	}
 	return [];
 }

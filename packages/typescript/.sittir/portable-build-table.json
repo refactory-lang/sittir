@@ -101,7 +101,7 @@
 		"implementsClause": "spread",
 		"importAliasEntityName": "config",
 		"importAliasExternalModuleReference": "config",
-		"importAttribute": "config",
+		"importAttribute": "forwarded",
 		"importAttributeElements": "elements",
 		"importClause": "direct",
 		"importClause.defaultImport": "config",
@@ -318,6 +318,9 @@
 		],
 		"importAliasExternalModuleReference": [
 			"terminator"
+		],
+		"importAttribute": [
+			"operator"
 		],
 		"importStatement": [
 			"terminator"
@@ -2335,6 +2338,9 @@
 							"attributes"
 						]
 					],
+					"options": [
+						"operator"
+					],
 					"valueless": true
 				},
 				{
@@ -2435,6 +2441,9 @@
 					],
 					"modifiers": {},
 					"when": [],
+					"options": [
+						"operator"
+					],
 					"valueless": true
 				}
 			]

@@ -976,12 +976,47 @@ function objectImportSpecifier$view(
 	return node;
 }
 
-export function buildImportAttribute<ElementsSlot extends T.ImportAttribute.Config['elements']>(
-	config: RefusingConfig<T.ImportAttribute.Config, { elements: ElementsSlot }>
-): T.ImportAttribute.Bound;
-export function buildImportAttribute(config: T.ImportAttribute.Config): T.ImportAttribute.Bound {
-	currentHandle()?.admit?.(TSKindId.ImportAttribute, [config]);
-	const { _operator, _elements } = D.buildImportAttribute$data(config, buildImportAttributeElements);
+export function buildImportAttribute<V extends Admit<T.ImportAttributeElements>>(
+	...value: [value?: V, options?: T.ImportAttribute.Options] & RefuseUndeclared<V>
+): ReturnType<typeof _buildImportAttribute>;
+export function buildImportAttribute<
+	V extends ListItems<
+		NonEmptyArgs<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>>
+	>
+>(elements: V & RefuseUndeclared<V>, options?: T.ImportAttribute.Options): ReturnType<typeof _buildImportAttribute>;
+export function buildImportAttribute<
+	V extends ListItems<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>[]>
+>(elements: V & RefuseUndeclared<V>, options?: T.ImportAttribute.Options): ReturnType<typeof _buildImportAttribute>;
+export function buildImportAttribute(...args: unknown[]) {
+	if (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)) {
+		return _buildImportAttribute(undefined as unknown as Parameters<typeof _buildImportAttribute>[0], args[1] as never);
+	}
+	const prebuilt =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.ImportAttributeElements as const);
+	if (
+		args.slice(1).some((arg) => arg !== undefined) &&
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.ImportAttribute as const)
+	) {
+		throw new TypeError('ImportAttribute: a built node carries its own options; pass them when the node is built');
+	}
+	return prebuilt
+		? _buildImportAttribute(args[0] as Parameters<typeof _buildImportAttribute>[0], args[1] as never)
+		: _buildImportAttribute(
+				(buildImportAttributeElements as (...a: unknown[]) => unknown)(args[0]) as Parameters<
+					typeof _buildImportAttribute
+				>[0],
+				args[1] as never
+			);
+}
+function _buildImportAttribute(
+	value?: Admit<T.ImportAttributeElements>,
+	options?: T.ImportAttribute.Options
+): T.ImportAttribute.Bound {
+	const { _operator, _elements } = D.buildImportAttribute$data(value, options);
 	const handle = currentHandle();
 	const start = startOf(handle);
 	return objectImportAttribute$view(
@@ -992,7 +1027,8 @@ export function buildImportAttribute(config: T.ImportAttribute.Config): T.Import
 			$_layout: undefined
 		},
 		handle,
-		start
+		start,
+		_elements
 	) as unknown as T.ImportAttribute.Bound;
 }
 
@@ -1001,7 +1037,7 @@ function objectImportAttribute$operator(this: Held): unknown {
 }
 function objectImportAttribute$elements(this: Held): unknown {
 	return hoistRead(
-		objectSlot(this, '_elements', viewNode),
+		objectList(this, '_elements', viewNode),
 		function (this: Held): unknown {
 			return hoistElements(ownerElements(this, 'items'));
 		},
@@ -1011,14 +1047,46 @@ function objectImportAttribute$elements(this: Held): unknown {
 function objectImportAttribute$view(
 	data: NodeData,
 	handle: EngineHandle | undefined,
-	route: ObjectLink | null
+	route: ObjectLink | null,
+	given?: unknown
 ): object {
+	const list = ownedList(data._elements);
 	const node = {
 		$type: TSKindId.ImportAttribute as const,
 		$link: route,
 		$with: undefined as unknown as object,
 		operator: objectImportAttribute$operator,
 		elements: objectImportAttribute$elements,
+		length: listLength(list, '_item'),
+		at: LIST_METHODS.at,
+		concat: LIST_METHODS.concat,
+		entries: LIST_METHODS.entries,
+		every: LIST_METHODS.every,
+		filter: LIST_METHODS.filter,
+		find: LIST_METHODS.find,
+		findIndex: LIST_METHODS.findIndex,
+		findLast: LIST_METHODS.findLast,
+		findLastIndex: LIST_METHODS.findLastIndex,
+		flat: LIST_METHODS.flat,
+		flatMap: LIST_METHODS.flatMap,
+		forEach: LIST_METHODS.forEach,
+		includes: LIST_METHODS.includes,
+		indexOf: LIST_METHODS.indexOf,
+		join: LIST_METHODS.join,
+		keys: LIST_METHODS.keys,
+		lastIndexOf: LIST_METHODS.lastIndexOf,
+		map: LIST_METHODS.map,
+		reduce: LIST_METHODS.reduce,
+		reduceRight: LIST_METHODS.reduceRight,
+		slice: LIST_METHODS.slice,
+		some: LIST_METHODS.some,
+		toReversed: LIST_METHODS.toReversed,
+		toSorted: LIST_METHODS.toSorted,
+		toLocaleString: LIST_METHODS.toLocaleString,
+		toSpliced: LIST_METHODS.toSpliced,
+		values: LIST_METHODS.values,
+		with: LIST_METHODS.with,
+		delimiter: listOption(list, 'delimiter', undefined),
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -1028,6 +1096,8 @@ function objectImportAttribute$view(
 		$query: handle && objectQuery,
 		$update: handleUpdate,
 		$withEdits: handleWithEdits,
+		[Symbol.iterator]: listIterator,
+		[Symbol.isConcatSpreadable]: true,
 		[HANDLE]: handle,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
@@ -1035,6 +1105,7 @@ function objectImportAttribute$view(
 	node.$with = { operator: $with$operator, elements: $with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
+	holdOwnedItems(node, '_elements', '_item', list, viewNode, given);
 	return node;
 }
 
@@ -19978,7 +20049,7 @@ export function viewNode(
 		case 208 /* ImportSpecifier */:
 			return objectImportSpecifier$view(data, handle, route);
 		case 209 /* ImportAttribute */:
-			return objectImportAttribute$view(data, handle, route);
+			return objectImportAttribute$view(data, handle, route, given);
 		case 211 /* ExpressionStatement */:
 			return objectExpressionStatement$view(data, handle, route);
 		case 212 /* VariableDeclaration */:

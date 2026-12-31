@@ -536,7 +536,7 @@ After each path's function it marks it as taking one argument (`counted`), which
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::RouteParent`
 
-What a route needs of the kind it builds: the kind's name, and whether its builder has an options place.
+What a route needs of the kind it builds: the kind's name, whether its builder has an options place, and whether that builder can be called without a value. A route that sets an option takes the builder's own value, so its value may be left out in the same cases.
 
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::routeParentOf`
 

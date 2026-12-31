@@ -86,6 +86,7 @@ export const renames = {
 	integer_literal_decimal: 'integer_number_literal',
 	integer_literal_hex: 'hex_integer_number_literal',
 	integer_literal_binary: 'binary_integer_number_literal',
+	real_literal_point: 'float_number_literal',
 	real_literal_leading_point: 'leading_point_float_number_literal',
 	real_literal_scientific: 'scientific_float_number_literal',
 	escape_sequence: 'escape_string_literal',

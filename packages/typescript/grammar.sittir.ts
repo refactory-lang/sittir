@@ -779,6 +779,7 @@ export default grammar(enrich(base), wire({
 		export_specifiers: { 'item:/start': preference('space'), 'item:/end': preference('space') },
 		reexport_clause: { before: preference('space'), after: preference('space') },
 		reexport_specifiers: { 'item:/start': preference('space'), 'item:/end': preference('space') },
+		import_attribute: { 'operator:': preference('with') },
 		import_attribute_elements: { 'item:/start': preference('space'), 'item:/end': preference('space') },
 		object_properties: { 'item:/start': preference('space'), 'item:/end': preference('space') },
 		object_pattern_properties: { 'item:/start': preference('space'), 'item:/end': preference('space') },

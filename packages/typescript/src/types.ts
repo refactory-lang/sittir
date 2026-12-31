@@ -3212,6 +3212,12 @@ export interface ImportStatement {
 	};
 	readonly __looseHints__?: {
 		readonly module_specifier: BareArray<StringDouble, 'elements'>;
+		readonly attributes?: NonEmptyArray<{
+			readonly $type: TSKindId.Pair;
+			readonly __slotHints__?: Pair['__slotHints__'];
+			readonly __draftSlots__?: Pair['__draftSlots__'];
+			readonly key: () => Identifier | String;
+		}>;
 		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi;
 	};
 	readonly __bareNodes__?: {
@@ -3224,9 +3230,11 @@ export interface ImportStatement {
 		readonly terminator: SlotHint<NonNullable<T.ImportStatement.Options>['terminator']>;
 		readonly $placed: {
 			readonly moduleSpecifier: PlacedHint<T.ImportStatement.LooseConfig['moduleSpecifier'], never, never>;
+			readonly attributes: PlacedHint<T.ImportStatement.LooseConfig['attributes'], never, never>;
 		};
 		readonly $listSlots: {
 			readonly moduleSpecifier: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
+			readonly attributes: ListSlotHint<ArrayArgs<T.ImportAttributeElements.BuildArgs>, true>;
 		};
 	};
 	readonly __draftSlots__?: DraftSlots<ImportStatement>;
@@ -3387,6 +3395,7 @@ export interface ImportAttribute {
 		readonly elements: ImportAttributeElements;
 	};
 	readonly __looseHints__?: {
+		readonly operator?: TSKindId.WithKeyword | TSKindId.AssertKeyword;
 		readonly elements?:
 			| NonEmptyArray<{
 					readonly $type: TSKindId.Pair;
@@ -3397,11 +3406,17 @@ export interface ImportAttribute {
 			| ImportAttributeElements;
 	};
 	readonly __slotHints__?: {
-		readonly operator: SlotHint<NonNullable<T.ImportAttribute.Config>['operator']>;
-		readonly elements: SlotHint<NonNullable<T.ImportAttribute.Config>['elements'], true>;
+		readonly elements: SlotHint<NonNullable<T.ImportAttributeElements>, true>;
+		readonly operator: SlotHint<NonNullable<T.ImportAttribute.Options>['operator']>;
 		readonly $placed: {
 			readonly elements: PlacedHint<T.ImportAttribute.LooseConfig['elements'], never, never>;
 		};
+		readonly $listView: ListViewHint<
+			{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String },
+			{
+				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+			}
+		>;
 		readonly $listSlots: {
 			readonly elements: ListSlotHint<T.ImportAttributeElements.BuildArgs, true>;
 		};
@@ -18418,6 +18433,7 @@ export namespace ImportAttribute {
 				readonly after?: LayoutKindId;
 				readonly before?: LayoutKindId;
 			};
+			readonly operator?: TSKindId.WithKeyword | TSKindId.AssertKeyword;
 			readonly rbrace?: {
 				readonly before?: LayoutKindId;
 			};
@@ -23637,7 +23653,7 @@ export interface ImportAttributeNs extends NodeNs<
 	LeafStringMap,
 	NamespaceMap,
 	ImportAttribute.Bound,
-	never,
+	'elements',
 	TSKindId.ImportAttribute,
 	ImportAttribute.Parsed,
 	never
@@ -28630,7 +28646,10 @@ export namespace ImportSpecifier {
 }
 
 export namespace ImportAttribute {
-	export type Config = ConfigFor<TSKindId.ImportAttribute>;
+	export type Config = OmitEach<ConfigFor<TSKindId.ImportAttribute>, 'operator'>;
+	export type Options = {
+		readonly operator?: TSKindId.WithKeyword | TSKindId.AssertKeyword;
+	};
 	export interface Bound extends BoundOf<T.ImportAttribute, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ImportAttribute['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -28642,10 +28661,21 @@ export namespace ImportAttribute {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ImportAttribute['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.ImportAttribute> | DirectValue<LooseConfig['operator']>;
+	export type Loose = LooseFor<TSKindId.ImportAttribute>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ImportAttribute>;
-	export type BuildArgs = [config: ConfigOf<T.ImportAttribute>];
-	export type LooseArgs = [config: T.ImportAttribute.Loose];
+	export type BuildArgs =
+		| [value?: Admit<T.ImportAttributeElements>, options?: T.ImportAttribute.Options]
+		| [
+				elements: ListItems<
+					NonEmptyArgs<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>>
+				>,
+				options?: T.ImportAttribute.Options
+		  ]
+		| [
+				elements: ListItems<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>[]>,
+				options?: T.ImportAttribute.Options
+		  ];
+	export type LooseArgs = [value?: T.ImportAttribute.Loose, options?: T.ImportAttribute.Options];
 	export type Kind = TSKindId.ImportAttribute;
 }
 

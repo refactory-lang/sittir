@@ -153,8 +153,36 @@ export function buildImportSpecifier(config: T.ImportSpecifier.Config): T.Import
 	}) as unknown as T.ImportSpecifier.Bound;
 }
 
-export function buildImportAttribute(config: T.ImportAttribute.Config): T.ImportAttribute.Bound {
-	const { _operator, _elements } = D.buildImportAttribute$data(config, buildImportAttributeElements);
+export function buildImportAttribute(...args: unknown[]) {
+	if (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)) {
+		return _buildImportAttribute(undefined as unknown as Parameters<typeof _buildImportAttribute>[0], args[1] as never);
+	}
+	const prebuilt =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.ImportAttributeElements as const);
+	if (
+		args.slice(1).some((arg) => arg !== undefined) &&
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.ImportAttribute as const)
+	) {
+		throw new TypeError('ImportAttribute: a built node carries its own options; pass them when the node is built');
+	}
+	return prebuilt
+		? _buildImportAttribute(args[0] as Parameters<typeof _buildImportAttribute>[0], args[1] as never)
+		: _buildImportAttribute(
+				(buildImportAttributeElements as (...a: unknown[]) => unknown)(args[0]) as Parameters<
+					typeof _buildImportAttribute
+				>[0],
+				args[1] as never
+			);
+}
+function _buildImportAttribute(
+	value?: Admit<T.ImportAttributeElements>,
+	options?: T.ImportAttribute.Options
+): T.ImportAttribute.Bound {
+	const { _operator, _elements } = D.buildImportAttribute$data(value, options);
 	return stageNode(TSKindId.ImportAttribute as const, { _operator, _elements }) as unknown as T.ImportAttribute.Bound;
 }
 
@@ -3366,7 +3394,7 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 		case 208 /* ImportSpecifier */:
 			return R.buildImportSpecifier({ typeOnly: slots._type_only, export: slots._export, name: slots._name } as never);
 		case 209 /* ImportAttribute */:
-			return R.buildImportAttribute({ operator: slots._operator, elements: slots._elements } as never);
+			return R.buildImportAttribute(slots._elements as never, { operator: slots._operator, ...options } as never);
 		case 211 /* ExpressionStatement */:
 			return R.buildExpressionStatement(
 				slots._expression as never,
@@ -5018,7 +5046,11 @@ export function listAt(kind: number, slot: string): number | undefined {
 		case 199 /* ExportSpecifier */:
 			return slot === 'local' || slot === 'name' ? 439 /* StringDouble */ : undefined;
 		case 203 /* ImportStatement */:
-			return slot === 'moduleSpecifier' ? 439 /* StringDouble */ : undefined;
+			return slot === 'moduleSpecifier'
+				? 439 /* StringDouble */
+				: slot === 'attributes'
+					? 209 /* ImportAttribute */
+					: undefined;
 		case 204 /* ImportClause */:
 		case 387 /* ImportClauseGroup */:
 			return slot === 'content' ? 207 /* NamedImports */ : undefined;
@@ -5419,14 +5451,15 @@ export function itemsSlot(kind: number): string | undefined {
 			return 'exportSpecifiers';
 		case 207 /* NamedImports */:
 			return 'importSpecifiers';
-		case 243 /* Object */:
-		case 244 /* ObjectPattern */:
-			return 'properties';
+		case 209 /* ImportAttribute */:
 		case 325 /* EnumBody */:
 		case 365 /* TypeParameters */:
 		case 402 /* ImportTypeAttributes */:
 		case 519 /* FormalParametersElementsReceiverGroup */:
 			return 'elements';
+		case 243 /* Object */:
+		case 244 /* ObjectPattern */:
+			return 'properties';
 		case 361 /* TypeArguments */:
 		case 456 /* OrTypeExpression */:
 		case 458 /* AndTypeExpression */:
