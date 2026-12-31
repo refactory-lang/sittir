@@ -147,6 +147,7 @@ What happens to the text is *proposed, not decided by the user*. "Today" is what
 | `/* n */` | `# n ` | `# n` |
 | `/*⏎ * a⏎ * b⏎ */` | `#⏎# * a⏎# * b⏎# ` | `# a⏎# b` |
 | `/*⏎plain⏎  deeper⏎*/` | `#⏎#plain⏎#  deeper⏎#` | `#plain⏎#  deeper` |
+| `/*⏎ * a⏎ b⏎ */`, one line without `*` | `#⏎# * a⏎# b⏎# ` | `# * a⏎# b` |
 
 **2. `doc-comments` → line comments (Go).** The text as in 1. *Lost:* that it is a doc comment. Go reads the lines before a declaration as its documentation anyway.
 
@@ -240,6 +241,9 @@ Two doc blocks in a row, `/** a */⏎/** b */`, both count in Rust, and only the
 | [LLVM's `TargetLowering`](https://llvm.org/docs/doxygen/classllvm_1_1TargetLowering.html) | the target states what happens to an operation it lacks | the target language's default |
 | [Babel's assumptions](https://babeljs.io/docs/assumptions) | the caller picks between output forms by name | the caller's choice by name |
 | Rust's `beautify_doc_string` | drops the column of `*` of a doc block if every line has it at one place | the text of lowerings 1 and 2 |
+| TypeScript 6's doc comments | drops the `*` line by line, also where only some lines have one | not taken over: a line that starts with `*` can be a list item |
+| wasm-bindgen | writes Rust's `///` lines as one `/**⏎ * a⏎ * b⏎ */` | lowering 3 |
+| rust-analyzer's "convert comment block" | merges a run of comments of one kind; a blank line ends the run | lowering 3, but for the blank line: a structure has no lines, and in Rust both parts document the item |
 | rustfmt's `normalize_comments` | writes `/* */` as `//` where possible | lowering 1 |
 | sittir's own `preference(…)` | the grammar states a default, the options override it | how both are written |
 
