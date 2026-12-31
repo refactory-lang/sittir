@@ -89,6 +89,9 @@ pub struct ResolvedOptions {
     /// was set; none in a language whose comments that end a line are never
     /// doc comments.
     pub doc_comment: Option<fn(&[u8]) -> bool>,
+    /// The closing punctuation a line may always end behind: a held comment
+    /// goes past these, and where there is none no comment is held.
+    pub line_may_end_after: &'static [u8],
     /// Per kind id, the kind's flags (`KindFlags`).
     pub kind_flags: &'static [KindFlags],
     /// Per kind id of a wrapper, the way its seat passes through to the node
@@ -105,7 +108,7 @@ pub struct ResolvedOptions {
 
 impl HeapBytes for ResolvedOptions {
     fn heap_bytes(&self) -> usize {
-        let Self { spacing, delimiter, indent, newline, width: _, edges, edge_rows, sites, allowed: _, doc_comment: _, kind_flags, seat_wrappers, separator_sites, token_seams } = self;
+        let Self { spacing, delimiter, indent, newline, width: _, edges, edge_rows, sites, allowed: _, doc_comment: _, line_may_end_after, kind_flags, seat_wrappers, separator_sites, token_seams } = self;
         spacing.heap_bytes()
             + delimiter.heap_bytes()
             + indent.heap_bytes()
@@ -113,6 +116,7 @@ impl HeapBytes for ResolvedOptions {
             + edges.heap_bytes()
             + edge_rows.heap_bytes()
             + sites.heap_bytes()
+            + line_may_end_after.heap_bytes()
             + kind_flags.heap_bytes()
             + seat_wrappers.heap_bytes()
             + separator_sites.heap_bytes()
@@ -267,6 +271,7 @@ impl Default for ResolvedOptions {
             sites: &[],
             allowed: |_| &[],
             doc_comment: None,
+            line_may_end_after: &[],
             kind_flags: &[],
             seat_wrappers: &[],
             separator_sites: &[],

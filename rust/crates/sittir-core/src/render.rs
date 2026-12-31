@@ -1085,9 +1085,9 @@ pub trait RenderSink {
         let _ = begins;
     }
     /// Render the entries of an inner side. A sink holds the last of them
-    /// where it ends its line and follows code, so that the `;`, `,`, `)` and
-    /// `]` that come next are written ahead of it; the rest it writes where
-    /// the output stands.
+    /// where it ends its line and follows code, so that the closing texts a
+    /// line may end behind (`ResolvedOptions::line_may_end_after`) are written
+    /// ahead of it; the rest it writes where the output stands.
     fn hold_line_comment(&mut self, render: &mut SideRender<'_>) -> RenderResult;
     /// Render trailing trivia that shares its owner's row, held until the
     /// anonymous tokens after the owner are written: the sink seats it before

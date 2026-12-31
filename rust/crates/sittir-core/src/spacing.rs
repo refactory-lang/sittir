@@ -279,7 +279,7 @@ pub struct SpacingWriter<'a, O: Output + ?Sized = Vec<u8>> {
     swallow_cr: bool,
     deferred: Vec<DeferredRun>,
     /// The runs of a comment that ends its line, written behind code: each
-    /// goes past the `;`, `,`, `)` and `]` that come next (`past_closers`),
+    /// goes past the closing texts that come next (`past_closers`),
     /// whichever node writes them, and is written ahead of anything else.
     held: Vec<DeferredRun>,
     line_end_held: Option<crate::render::LineHold>,
@@ -452,6 +452,10 @@ struct DeferredRun {
     exact: Vec<std::ops::Range<usize>>,
     /// Whether the run is written as a held comment, which takes no columns.
     held: bool,
+    /// Whether a space parts the run from text it is written behind: every
+    /// trailing run, and an inner comment that went past something or
+    /// whose place already had one.
+    spaced: bool,
 }
 
 impl DeferredRun {
@@ -499,15 +503,14 @@ fn starts_with_break(s: &[u8]) -> bool {
     s.starts_with(b"\n") || s.starts_with(b"\r\n")
 }
 
-/// How far into `text` a held line comment goes: past the last `;`, `,`, `)`
-/// or `]` that only blank space parts from the start. A `}` is not one of
-/// them: behind the `}` of an interpolation the text is a string's.
-fn past_closers(text: &[u8]) -> usize {
+/// How far into `text` a held line comment goes: past the last of the closing
+/// texts `closing` that only blank space parts from the start.
+fn past_closers(text: &[u8], closing: &[u8]) -> usize {
     let mut past = 0;
     for (at, byte) in text.iter().enumerate() {
         match byte {
-            b';' | b',' | b')' | b']' => past = at + 1,
             b' ' | b'\t' => {}
+            byte if closing.contains(byte) => past = at + 1,
             _ => break,
         }
     }
@@ -1359,7 +1362,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
                     text = &text[run.open_before..];
                     from = run.open_before;
                 }
-            } else if self.tail.is_none() && !self.at_line_start() && !matches!(text.first(), Some(b' ' | b'\t')) {
+            } else if run.spaced && self.tail.is_none() && !self.at_line_start() && !matches!(text.first(), Some(b' ' | b'\t')) {
                 let space = self.payload_text(Payload { set: LayoutKinds::SPACE, pick: LayoutKinds::SPACE });
                 self.write_as(space.as_bytes(), if run.held { Write::Unmeasured } else { Write::Layout });
             }
@@ -1907,8 +1910,13 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             return;
         }
         if !self.held.is_empty() && self.deferring.is_none() {
-            let past = if self.held_breaks() { 0 } else { past_closers(s) };
+            let past = if self.held_breaks() { 0 } else { past_closers(s, self.closing()) };
             let past = if past > 0 && self.holds_doc_comment() { 0 } else { past };
+            if past > 0 {
+                for run in &mut self.held {
+                    run.spaced = true;
+                }
+            }
             if !s[past..].iter().all(|&byte| byte == b' ' || byte == b'\t') {
                 return self.write_past_held(s, past, how);
             }
@@ -1969,10 +1977,16 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         self.deferring.is_none() && !self.at_line_start() && !self.held_breaks()
     }
 
+    /// The closing texts a held comment goes past
+    /// (`ResolvedOptions::line_may_end_after`).
+    fn closing(&self) -> &'static [u8] {
+        self.options.map_or(&[], |options| options.line_may_end_after)
+    }
+
     /// The side's last comment as a run to hold, where it follows code and
     /// ends its line.
     fn comment_to_hold(&mut self, render: &mut crate::render::SideRender<'_>) -> Result<Option<DeferredRun>, crate::render::RenderError> {
-        if !self.behind_code() {
+        if self.closing().is_empty() || !self.behind_code() {
             return Ok(None);
         }
         Ok(self.render_apart(&mut |w| render(w, crate::render::SideEntries::Last))?.filter(DeferredRun::ends_line))
@@ -1995,7 +2009,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         let open_before = std::mem::take(&mut self.open_before);
         self.restore_context(held);
         result?;
-        Ok((!text.is_empty()).then_some(DeferredRun { text, end, line_end, glued, open_before, tail, exact, held: false }))
+        Ok((!text.is_empty()).then_some(DeferredRun { text, end, line_end, glued, open_before, tail, exact, held: false, spaced: true }))
     }
 
     /// Writes a leaf's text `s` as `how` says, and ends the leaf
@@ -2602,12 +2616,17 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
 
     fn hold_line_comment(&mut self, render: &mut crate::render::SideRender<'_>) -> crate::render::RenderResult {
         use crate::render::SideEntries;
-        let Some(comment) = self.comment_to_hold(render)? else {
+        let spaced = self.seam.is_some() && !self.payload_text(self.held_payload()).is_empty();
+        let Some(mut comment) = self.comment_to_hold(render)? else {
             return render(self, SideEntries::All);
         };
+        comment.spaced = spaced;
         match self.render_apart(&mut |w| render(w, SideEntries::BeforeLast))? {
-            Some(run) if run.ends_line() => self.held.push(run),
-            Some(_) => render(self, SideEntries::BeforeLast)?,
+            Some(run) if run.ends_line() => self.held.push(DeferredRun { spaced, ..run }),
+            Some(_) => {
+                render(self, SideEntries::BeforeLast)?;
+                comment.spaced = true;
+            }
             None => {}
         }
         self.held.push(comment);

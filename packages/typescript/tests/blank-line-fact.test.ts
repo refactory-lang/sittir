@@ -45,7 +45,7 @@ describe.each(['object', 'arena'] as const)('a list with separators writes each 
 		using engine = await createEngine(typescript, { nodeStorage });
 		const [array] = engine.parse('[a // c\n\n  , b];\n').$query().$descendants.ofType(typescript.kinds.Array);
 		const rebuilt = array!.$with.elements([...array!.elements()].reverse()).$render();
-		expect(rebuilt).toBe('[b\n  , a] // c\n');
+		expect(rebuilt).toBe('[b\n  , a // c\n  ]');
 		expect(engine.parse(rebuilt).$errors).toEqual([]);
 	});
 });

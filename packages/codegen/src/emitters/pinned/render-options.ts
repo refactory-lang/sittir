@@ -403,6 +403,7 @@ export function emitRenderOptions(
 						field('sites', 'SITE_SPECS'),
 						shorthand('allowed'),
 						field('doc_comment', firstOpening === undefined ? 'None' : some('doc_comment')),
+						field('line_may_end_after', method(str(input.lineMayEndAfter.join('')), 'as_bytes')),
 						field('width', 'None'),
 						field('newline', owned(input.newline)),
 						input.indent === ''
