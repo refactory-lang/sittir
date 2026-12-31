@@ -13998,6 +13998,10 @@ Writes a grammar crate's `src/lib.rs` through the pinned Rust builders: the pars
 
 The two sentences a generated Rust file opens with, without comment markers, so a string writer and a comment builder share them.
 
+### `packages/codegen/src/emitters/inputs/render-options.ts::DocOpening`
+
+One way a doc comment starts: its text starts with `opens` and with none of `unless`. The options a render function reads carry the test as code (`doc_comment`), which the writer asks of a comment that would otherwise go past a `;`, a `,` or a closing bracket. A language with no such opening has none.
+
 ### `packages/codegen/src/emitters/inputs/render-options.ts::RenderOptionsEmitInput`
 
 What `src/render/options.rs` is written from: the sites, the edge rows, the dense per-kind tables, the whitespace facts, the address trie and the resolve tests.

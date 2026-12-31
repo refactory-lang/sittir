@@ -137,6 +137,7 @@ import {
 	type DelimiterSite
 } from './render-options-rs.ts';
 import { displayedKinds } from '../compiler/model/display-name.ts';
+import type { DocOpening } from './inputs/render-options.ts';
 import { collectSitePreferences, hasBlankArm, type SitePreference } from '../compiler/model/site-preferences.ts';
 import { readOptionsBlock, type OptionsConfig, listsMayBreak } from '../dsl/wire/options-block.ts';
 import { addressTablesFor, EMPTY_ADDRESSES, type AddressTables } from './options.ts';
@@ -217,6 +218,7 @@ export interface RenderOptionsInputs {
 	readonly sites?: readonly SitePreference[];
 	readonly addresses?: AddressTables;
 	readonly envelopePins?: Readonly<Record<string, EnvelopePin>>;
+	readonly docComments?: readonly DocOpening[];
 	readonly joins: JoinFacts;
 }
 
@@ -894,7 +896,7 @@ function planRenderOptionsFor(
 		seatWrappersOf(nodeMap, generatedIdTables),
 		inputs.renderRules.tightSides
 	);
-	const plan = { ...planned, width: listsMayBreak(inputs.layout) };
+	const plan = { ...planned, width: listsMayBreak(inputs.layout), docComments: inputs.docComments ?? [] };
 	const addresses = inputs.addresses ?? addressTablesFor(nodeMap, kindEntries, sites, inputs.options);
 	return { plan, addresses, kindEntries };
 }

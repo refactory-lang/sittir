@@ -1540,10 +1540,17 @@ impl<O: Output + ?Sized> RenderSink for Splice<'_, '_, O> {
         }
     }
 
-    fn defer_trailing(&mut self, render: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult) -> RenderResult {
+    fn hold_line_comment(&mut self, render: &mut crate::render::SideRender<'_>) -> RenderResult {
+        match self.live() {
+            Some(w) => w.hold_line_comment(render),
+            None => render(self, crate::render::SideEntries::All),
+        }
+    }
+
+    fn defer_trailing(&mut self, render: &mut crate::render::SideRender<'_>) -> Result<bool, RenderError> {
         match self.live() {
             Some(w) => w.defer_trailing(render),
-            None => render(self),
+            None => render(self, crate::render::SideEntries::All).map(|()| false),
         }
     }
 

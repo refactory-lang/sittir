@@ -1386,7 +1386,7 @@ pub static TOKEN_SEAMS: &[Option<::sittir_core::layout_kinds::LayoutKinds>] = &[
 
 #[must_use]
 pub fn defaults() -> ResolvedOptions {
-    ResolvedOptions { spacing: ResolvedOptions::default_spacing(SITE_SPECS), delimiter: DELIMITER_SITES.iter().map(|s| s.3).collect(), edges: EDGE_SITES, edge_rows: EDGE_ROWS, kind_flags: KIND_FLAGS, seat_wrappers: SEAT_WRAPPERS, separator_sites: SEPARATOR_SITES, token_seams: TOKEN_SEAMS, sites: SITE_SPECS, allowed, width: None, newline: "\n".to_string(), indent: "    ".to_string() }
+    ResolvedOptions { spacing: ResolvedOptions::default_spacing(SITE_SPECS), delimiter: DELIMITER_SITES.iter().map(|s| s.3).collect(), edges: EDGE_SITES, edge_rows: EDGE_ROWS, kind_flags: KIND_FLAGS, seat_wrappers: SEAT_WRAPPERS, separator_sites: SEPARATOR_SITES, token_seams: TOKEN_SEAMS, sites: SITE_SPECS, allowed, doc_comment: None, width: None, newline: "\n".to_string(), indent: "    ".to_string() }
 }
 
 #[must_use]

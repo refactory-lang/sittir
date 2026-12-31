@@ -21,8 +21,8 @@ describe.each(['object', 'arena'] as const)('a list with separators writes each 
 		['[a\n\n  ,\n  b];\n', '[a,\n\nb]'],
 		['[a\n\n  ,\n\n\n  b];\n', '[a,\n\n\nb]'],
 		['[a\n  ,\n  b];\n', '[a, b]'],
-		['[a // c\n\n  , b];\n', '[a // c\n,\n\nb]'],
-		['[a // c\r\n\r\n  , b];\r\n', '[a // c\n,\n\nb]']
+		['[a // c\n\n  , b];\n', '[a, // c\n\nb]'],
+		['[a // c\r\n\r\n  , b];\r\n', '[a, // c\n\nb]']
 	])('in %j with an item more, edited or built', async (source, expected) => {
 		using engine = await createEngine(typescript, { nodeStorage });
 		const [array] = engine.parse(source).$query().$descendants.ofType(typescript.kinds.Array);
@@ -38,14 +38,14 @@ describe.each(['object', 'arena'] as const)('a list with separators writes each 
 	it('in a list of keywords, which is laid out anew with an item more', async () => {
 		using engine = await createEngine(typescript, { nodeStorage });
 		const [array] = engine.parse('[true // c\n\n\n  , null];\n').$query().$descendants.ofType(typescript.kinds.Array);
-		expect(array!.$with.elements([...array!.elements(), engine.build.identifier('z')]).$render()).toBe('[true // c\n,\n\n\nnull, z]');
+		expect(array!.$with.elements([...array!.elements(), engine.build.identifier('z')]).$render()).toBe('[true, // c\n\n\nnull, z]');
 	});
 
 	it('ends the line of a line comment whose item moved last', async () => {
 		using engine = await createEngine(typescript, { nodeStorage });
 		const [array] = engine.parse('[a // c\n\n  , b];\n').$query().$descendants.ofType(typescript.kinds.Array);
 		const rebuilt = array!.$with.elements([...array!.elements()].reverse()).$render();
-		expect(rebuilt).toBe('[b\n  , a // c\n  ]');
+		expect(rebuilt).toBe('[b\n  , a] // c\n');
 		expect(engine.parse(rebuilt).$errors).toEqual([]);
 	});
 });

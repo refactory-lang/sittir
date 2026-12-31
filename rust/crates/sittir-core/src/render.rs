@@ -626,6 +626,19 @@ impl TokenEnds {
     }
 }
 
+/// Which entries of a side a sink asks its render for.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SideEntries {
+    All,
+    /// Those before the last that is not layout.
+    BeforeLast,
+    /// The last that is not layout, and the layout after it.
+    Last,
+}
+
+/// Writes the entries of a side a sink asks for.
+pub type SideRender<'r> = dyn FnMut(&mut dyn RenderSink, SideEntries) -> RenderResult + 'r;
+
 pub trait RenderSink {
     /// Writes `text`, the bytes of a token or a comment, which keep their
     /// line breaks as they are spelled, save where it ends in layout
@@ -1071,13 +1084,18 @@ pub trait RenderSink {
     fn within_side(&mut self, begins: bool) {
         let _ = begins;
     }
+    /// Render the entries of an inner side. A sink holds the last of them
+    /// where it ends its line and follows code, so that the `;`, `,`, `)` and
+    /// `]` that come next are written ahead of it; the rest it writes where
+    /// the output stands.
+    fn hold_line_comment(&mut self, render: &mut SideRender<'_>) -> RenderResult;
     /// Render trailing trivia that shares its owner's row, held until the
     /// anonymous tokens after the owner are written: the sink seats it before
     /// the next owner, coordinate or line break, or at the end of the render.
-    fn defer_trailing(
-        &mut self,
-        render: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult,
-    ) -> RenderResult;
+    /// A last comment that ends its line and follows code is held as
+    /// `hold_line_comment` holds one, and seating leaves it held; answers
+    /// whether it was.
+    fn defer_trailing(&mut self, render: &mut SideRender<'_>) -> Result<bool, RenderError>;
     /// Write any held trailing trivia now. An owner calls this before it
     /// renders, and before its own-line trailing entries.
     fn seat_trailing(&mut self) -> RenderResult;

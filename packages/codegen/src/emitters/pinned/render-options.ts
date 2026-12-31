@@ -7,6 +7,7 @@ import type {
 	RenderOptionsEmitInput,
 	SeatPathInput
 } from '../inputs/render-options.ts';
+import type { DocOpening } from '../inputs/render-options.ts';
 import { pinnedGapsOf } from './code.ts';
 import type { PinnedRustBuilders, PinnedRustKinds } from './engine.ts';
 import type { EmitBuilt } from './index.ts';
@@ -344,6 +345,27 @@ export function emitRenderOptions(
 	const method = (object: Item, name: string) => call(t.fieldExpression({ object, property: name }));
 	const owned = (text: string) => method(str(text), 'to_string');
 	const shorthand = (name: string) => t.shorthandFieldInitializer({ name });
+	const startsWith = (text: string) =>
+		t.callExpression({ function: t.fieldExpression({ object: 'text', property: 'starts_with' }), arguments: t.arguments(method(str(text), 'as_bytes')) });
+	const opensDoc = ({ opens, unless }: DocOpening): Item =>
+		unless.reduce<Item>((held, longer) => t.binaryExpression({ left: held, operator: kinds.AmpAmp, right: t.unaryExpression({ operator: kinds.Bang, argument: startsWith(longer) }) }), startsWith(opens));
+	const [firstOpening, ...otherOpenings] = input.docComments;
+	const docComment =
+		firstOpening === undefined
+			? []
+			: [
+					gap(
+						t.functionItem({
+							name: 'doc_comment',
+							parameters: t.parameters(t.parametersElements(t.parameter({ name: 'text', type: sliceRef(kinds.U8Keyword) }))),
+							returnType: kinds.BoolKeyword,
+							body: t.block({
+								trailingExpression: otherOpenings.reduce<Item>((left, opening) => t.binaryExpression({ left, operator: kinds.PipePipe, right: opensDoc(opening) }), opensDoc(firstOpening))
+							})
+						})
+					)
+				];
+
 	const delimiterDefaults = method(
 		t.callExpression({
 			function: t.fieldExpression({ object: method('DELIMITER_SITES', 'iter'), property: 'map' }),
@@ -380,6 +402,7 @@ export function emitRenderOptions(
 						field('token_seams', 'TOKEN_SEAMS'),
 						field('sites', 'SITE_SPECS'),
 						shorthand('allowed'),
+						field('doc_comment', firstOpening === undefined ? 'None' : some('doc_comment')),
 						field('width', 'None'),
 						field('newline', owned(input.newline)),
 						input.indent === ''
@@ -634,6 +657,7 @@ export function emitRenderOptions(
 			...seats,
 			...runs,
 			...perKind,
+			...docComment,
 			...defaults,
 			addresses,
 			...sitesImpl,

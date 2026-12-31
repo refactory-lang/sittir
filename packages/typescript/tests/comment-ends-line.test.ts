@@ -56,6 +56,19 @@ describe.each(Object.entries(storages))('a comment that ends its line, in %s sto
 		writes(returned.$with.expression(noted('y', '// c')), 'return y(); // c\n');
 	});
 
+	it('leaves a block comment on the same value where it is', () => {
+		writes(statement(called('f', noted('a', '/* k */', '// c'))), 'f(a() /* k */); // c\n');
+	});
+
+	it('takes the line break put after it along', () => {
+		writes(statement(called('f', noted('a', '// c', '\n'))), 'f(a()); // c\n');
+	});
+
+	it('goes ahead of a comment that already ends the line of a copied piece', () => {
+		const returned = ts.parse('return x; // old\n').statements()[0] as unknown as { $with: { expression(value: unknown): unknown } };
+		writes(returned.$with.expression(noted('y', '// c')), 'return y(); // c\n// old\n');
+	});
+
 	it('stays where the next text closes nothing', () => {
 		writes(statement(build.binaryExpression({ left: noted('a', '// c') as never, operator: '+', right: build.identifier('b') })), 'a() // c\n+ b;');
 	});

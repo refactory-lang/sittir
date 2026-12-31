@@ -88,7 +88,15 @@ describe.each(['object', 'arena'] as const)('a side written to a parsed node rep
 			leafIn(root, 'x').$update((draft) => {
 				draft.$trivia.with({ trailing: [build.lineComment(' r')] });
 			});
-			rendersAs(root, 'fn f() {\n    let y = &mut x // r\n    ;\n}\n');
+			rendersAs(root, 'fn f() {\n    let y = &mut x; // r\n}\n');
+		});
+
+		it('breaks the line after a line comment before more of the line, at its line indent', () => {
+			const root = engine.parse('fn f() {\n    g(x, y);\n}\n');
+			leafIn(root, 'x').$update((draft) => {
+				draft.$trivia.with({ trailing: [build.lineComment(' r')] });
+			});
+			rendersAs(root, 'fn f() {\n    g(x, // r\n    y);\n}\n');
 		});
 
 		describe('a whitespace entry written in the side is the gap it sits in', () => {

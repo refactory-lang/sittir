@@ -278,6 +278,10 @@ pub struct SpacingWriter<'a, O: Output + ?Sized = Vec<u8>> {
     deferring_exact: Vec<std::ops::Range<usize>>,
     swallow_cr: bool,
     deferred: Vec<DeferredRun>,
+    /// The runs of a comment that ends its line, written behind code: each
+    /// goes past the `;`, `,`, `)` and `]` that come next (`past_closers`),
+    /// whichever node writes them, and is written ahead of anything else.
+    held: Vec<DeferredRun>,
     line_end_held: Option<crate::render::LineHold>,
     leaf_trailing: Option<LayoutKinds>,
     leaf_lexed: bool,
@@ -446,6 +450,15 @@ struct DeferredRun {
     /// output as it is (`Write::Spans`): kept only where the output spells
     /// layout otherwise than a token's bytes may be spelled.
     exact: Vec<std::ops::Range<usize>>,
+    /// Whether the run is written as a held comment, which takes no columns.
+    held: bool,
+}
+
+impl DeferredRun {
+    /// Whether the run ends in a comment that runs to the end of its line.
+    fn ends_line(&self) -> bool {
+        self.line_end == Some(crate::render::LineHold::Terminated)
+    }
 }
 
 /// How a write reaches the output (`SpacingWriter::write_as`): layout, its
@@ -461,6 +474,8 @@ enum Write<'r> {
     Gap(GapFacts),
     Exact,
     Spans(&'r [std::ops::Range<usize>], usize),
+    /// A held comment's layout (`Output::unmeasured`).
+    Unmeasured,
 }
 
 impl<'r> Write<'r> {
@@ -469,11 +484,34 @@ impl<'r> Write<'r> {
     fn of(exact: Option<&'r [std::ops::Range<usize>]>) -> Self {
         exact.map_or(Self::Exact, |exact| Self::Spans(exact, 0))
     }
+
+    /// The same way of writing, for the bytes of the text from `at` on.
+    fn offset(self, at: usize) -> Self {
+        match self {
+            Self::Spans(ranges, from) => Self::Spans(ranges, from + at),
+            how => how,
+        }
+    }
 }
 
 /// Whether `s` starts with a line break.
 fn starts_with_break(s: &[u8]) -> bool {
     s.starts_with(b"\n") || s.starts_with(b"\r\n")
+}
+
+/// How far into `text` a held line comment goes: past the last `;`, `,`, `)`
+/// or `]` that only blank space parts from the start. A `}` is not one of
+/// them: behind the `}` of an interpolation the text is a string's.
+fn past_closers(text: &[u8]) -> usize {
+    let mut past = 0;
+    for (at, byte) in text.iter().enumerate() {
+        match byte {
+            b';' | b',' | b')' | b']' => past = at + 1,
+            b' ' | b'\t' => {}
+            _ => break,
+        }
+    }
+    past
 }
 
 /// The writer's spacing state, set aside while a deferred run renders on its
@@ -692,6 +730,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             deferring_exact: Vec::new(),
             swallow_cr: false,
             deferred: Vec::new(),
+            held: Vec::new(),
             line_end_held: None,
             leaf_trailing: None,
             open_lists: Vec::new(),
@@ -1193,6 +1232,10 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             Write::Layout => self.emit(s),
             Write::Gap(facts) => self.emit_gap(s, facts),
             Write::Exact => self.emit_exact(s),
+            Write::Unmeasured => match self.deferring.as_mut() {
+                Some(buffer) => buffer.extend_from_slice(s),
+                None => self.inner.unmeasured(s),
+            },
             Write::Spans(ranges, from) => {
                 let mut at = 0;
                 for range in ranges {
@@ -1317,9 +1360,11 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
                     from = run.open_before;
                 }
             } else if self.tail.is_none() && !self.at_line_start() && !matches!(text.first(), Some(b' ' | b'\t')) {
-                self.write_text(self.payload_text(Payload { set: LayoutKinds::SPACE, pick: LayoutKinds::SPACE }).as_bytes());
+                let space = self.payload_text(Payload { set: LayoutKinds::SPACE, pick: LayoutKinds::SPACE });
+                self.write_as(space.as_bytes(), if run.held { Write::Unmeasured } else { Write::Layout });
             }
-            self.write_as(text, Write::Spans(&run.exact, from));
+            let how = if run.held && run.exact.is_empty() { Write::Unmeasured } else { Write::Spans(&run.exact, from) };
+            self.write_as(text, how);
             self.tail.clone_from(&run.tail);
             last = Some(run);
         }
@@ -1861,6 +1906,13 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         if s.is_empty() {
             return;
         }
+        if !self.held.is_empty() && self.deferring.is_none() {
+            let past = if self.held_breaks() { 0 } else { past_closers(s) };
+            let past = if past > 0 && self.holds_doc_comment() { 0 } else { past };
+            if !s[past..].iter().all(|&byte| byte == b' ' || byte == b'\t') {
+                return self.write_past_held(s, past, how);
+            }
+        }
         let join = std::mem::take(&mut self.join_pending);
         self.tight |= self.glued.take().is_some_and(|glued| glued != Glued::Replaced);
         if self.deferring.is_some() {
@@ -1882,6 +1934,68 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         }
         self.leaf_leading = None;
         self.flushed_template = None;
+    }
+
+    /// Writes `s`, in which the held comments stop at `past`: what they go
+    /// past, then the comments, then the rest, on the line after them.
+    fn write_past_held(&mut self, s: &[u8], past: usize, how: Write<'_>) {
+        self.write_chunk(&s[..past], how);
+        self.release_held();
+        let from = past + indent_run(&s[past..]).len();
+        self.write_chunk(&s[from..], how.offset(from));
+    }
+
+    /// Whether a held comment is a doc comment, which documents what follows
+    /// where it was set, so it goes past nothing.
+    fn holds_doc_comment(&self) -> bool {
+        let Some(doc_comment) = self.options.and_then(|options| options.doc_comment) else {
+            return false;
+        };
+        self.held.iter().any(|run| doc_comment(run.text.trim_ascii_start()))
+    }
+
+    /// Writes the held comments where the output stands, each ending its line,
+    /// so a further one starts the next.
+    fn release_held(&mut self) {
+        for run in std::mem::take(&mut self.held) {
+            self.deferred.push(DeferredRun { held: true, ..run });
+            self.write_deferred(true);
+        }
+    }
+
+    /// Whether a comment written now would share its line with what is
+    /// before it, no line break being asked for between them.
+    fn behind_code(&self) -> bool {
+        self.deferring.is_none() && !self.at_line_start() && !self.held_breaks()
+    }
+
+    /// The side's last comment as a run to hold, where it follows code and
+    /// ends its line.
+    fn comment_to_hold(&mut self, render: &mut crate::render::SideRender<'_>) -> Result<Option<DeferredRun>, crate::render::RenderError> {
+        if !self.behind_code() {
+            return Ok(None);
+        }
+        Ok(self.render_apart(&mut |w| render(w, crate::render::SideEntries::Last))?.filter(DeferredRun::ends_line))
+    }
+
+    /// Renders `render` on its own, from the state the writer is in, into a
+    /// run the writer can place later; none when it writes no text.
+    fn render_apart(&mut self, render: &mut dyn FnMut(&mut dyn crate::render::RenderSink) -> crate::render::RenderResult) -> Result<Option<DeferredRun>, crate::render::RenderError> {
+        let held = self.hold_context();
+        self.deferring = Some(Vec::new());
+        self.glued_open = None;
+        self.open_before = 0;
+        let result = render(self);
+        let text = self.deferring.take().unwrap_or_default();
+        let exact = std::mem::take(&mut self.deferring_exact);
+        let end = self.seam.map(|_| (self.seam_strength, self.held_payload(), self.holds_entry() && !self.held_breaks()));
+        let line_end = self.line_end_held.filter(|_| end.is_some());
+        let glued = (self.glued_open.take() == Some(true), std::mem::take(&mut self.glued));
+        let tail = self.tail.take();
+        let open_before = std::mem::take(&mut self.open_before);
+        self.restore_context(held);
+        result?;
+        Ok((!text.is_empty()).then_some(DeferredRun { text, end, line_end, glued, open_before, tail, exact, held: false }))
     }
 
     /// Writes a leaf's text `s` as `how` says, and ends the leaf
@@ -1926,6 +2040,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// fragment's output may be followed by more, while a document's is not.
     /// The root render calls this once, after the last `write_str`.
     pub fn finish(&mut self) -> std::fmt::Result {
+        self.release_held();
         self.write_deferred(false);
         let held_terminated = self.line_end_held == Some(crate::render::LineHold::Terminated) && self.held_breaks();
         if self.seam_token.is_some() || self.seam_is_root || (held_terminated && !self.document) {
@@ -2465,30 +2580,37 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
         self.seam_is_root |= held.root && self.seam.is_some();
     }
 
-    fn defer_trailing(
-        &mut self,
-        render: &mut dyn FnMut(&mut dyn crate::render::RenderSink) -> crate::render::RenderResult,
-    ) -> crate::render::RenderResult {
+    fn defer_trailing(&mut self, render: &mut crate::render::SideRender<'_>) -> Result<bool, crate::render::RenderError> {
+        use crate::render::SideEntries;
         if self.deferring.is_some() {
-            return render(self);
+            render(self, SideEntries::All)?;
+            return Ok(false);
         }
-        let held = self.hold_context();
-        self.deferring = Some(Vec::new());
-        self.glued_open = None;
-        self.open_before = 0;
-        let result = render(self);
-        let run = self.deferring.take().unwrap_or_default();
-        let exact = std::mem::take(&mut self.deferring_exact);
-        let end = self.seam.map(|_| (self.seam_strength, self.held_payload(), self.holds_entry() && !self.held_breaks()));
-        let line_end = self.line_end_held.filter(|_| end.is_some());
-        let glued = (self.glued_open.take() == Some(true), std::mem::take(&mut self.glued));
-        let tail = self.tail.take();
-        let open_before = std::mem::take(&mut self.open_before);
-        self.restore_context(held);
-        result?;
-        if !run.is_empty() {
-            self.deferred.push(DeferredRun { text: run, end, line_end, glued, open_before, tail, exact });
+        let comment = self.comment_to_hold(render)?;
+        let entries = if comment.is_some() { SideEntries::BeforeLast } else { SideEntries::All };
+        if let Some(run) = self.render_apart(&mut |w| render(w, entries))? {
+            if comment.is_some() && run.ends_line() {
+                self.held.push(run);
+            } else {
+                self.deferred.push(run);
+            }
         }
+        let held = comment.is_some();
+        self.held.extend(comment);
+        Ok(held)
+    }
+
+    fn hold_line_comment(&mut self, render: &mut crate::render::SideRender<'_>) -> crate::render::RenderResult {
+        use crate::render::SideEntries;
+        let Some(comment) = self.comment_to_hold(render)? else {
+            return render(self, SideEntries::All);
+        };
+        match self.render_apart(&mut |w| render(w, SideEntries::BeforeLast))? {
+            Some(run) if run.ends_line() => self.held.push(run),
+            Some(_) => render(self, SideEntries::BeforeLast)?,
+            None => {}
+        }
+        self.held.push(comment);
         Ok(())
     }
 
@@ -2516,6 +2638,11 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
 mod word_matcher_tests {
     use super::*;
     use crate::render::RenderSink;
+
+    /// A side of one entry, which `write` writes.
+    fn one_entry(mut write: impl FnMut(&mut dyn crate::render::RenderSink) -> crate::render::RenderResult) -> impl FnMut(&mut dyn crate::render::RenderSink, crate::render::SideEntries) -> crate::render::RenderResult {
+        move |w, asked| if asked == crate::render::SideEntries::BeforeLast { Ok(()) } else { write(w) }
+    }
 
     fn spaced(parts: &[&str]) -> String {
         let mut out = Vec::new();
@@ -2640,7 +2767,7 @@ mod word_matcher_tests {
             if arm_first {
                 w.join_arm(JoinArm::PREVIOUS);
             }
-            w.defer_trailing(&mut |w| w.text("/*c*/")).unwrap();
+            w.defer_trailing(&mut one_entry(|w| w.text("/*c*/"))).unwrap();
             if !arm_first {
                 w.join_arm(JoinArm::PREVIOUS);
             }
@@ -2754,6 +2881,11 @@ mod sink_tests {
     use crate::types::KindId;
     use super::*;
     use crate::render::{RenderSink, WhitespaceTable};
+
+    /// A side of one entry, which `write` writes.
+    fn one_entry(mut write: impl FnMut(&mut dyn crate::render::RenderSink) -> crate::render::RenderResult) -> impl FnMut(&mut dyn crate::render::RenderSink, crate::render::SideEntries) -> crate::render::RenderResult {
+        move |w, asked| if asked == crate::render::SideEntries::BeforeLast { Ok(()) } else { write(w) }
+    }
 
     const TIGHT: KindId = KindId(1);
     const SPACE: KindId = KindId(2);
@@ -3139,20 +3271,20 @@ mod sink_tests {
                 w.restore_seam(gap);
             }),
             ("a trailing run's line end", &|w| {
-                w.defer_trailing(&mut |w| {
+                w.defer_trailing(&mut one_entry(|w| {
                     w.text("/// c\n")?;
                     w.hold_line_end(held);
                     Ok(())
-                })
+                }))
                 .unwrap();
                 w.seat_trailing().unwrap();
             }),
             ("a trailing run's gap", &|w| {
-                w.defer_trailing(&mut |w| {
+                w.defer_trailing(&mut one_entry(|w| {
                     w.text("/// c\n")?;
                     w.trivia_seam(K::NEWLINE);
                     Ok(())
-                })
+                }))
                 .unwrap();
                 w.seat_trailing().unwrap();
             }),
@@ -3715,7 +3847,7 @@ mod sink_tests {
         };
         let deferred = |w: &mut SpacingWriter<'_>| {
             w.text(")").unwrap();
-            w.defer_trailing(&mut |w| w.text("a)")).unwrap();
+            w.defer_trailing(&mut one_entry(|w| w.text("a)"))).unwrap();
             w.seat_trailing().unwrap();
         };
         let broken = |w: &mut SpacingWriter<'_>| {
@@ -3812,7 +3944,7 @@ mod sink_tests {
         for (newline, width, expected) in [("\n", None, "f() /* a\nb */\ng()"), ("\r\n", None, "f() /* a\nb */\r\ng()"), ("\r\n", Some(80), "f() /* a\nb */\r\ng()")] {
             let out = written_in(newline, width, None, &mut |w| {
                 w.text_bytes(b"f()").unwrap();
-                w.defer_trailing(&mut |w| w.text_bytes(b"/* a\nb */")).unwrap();
+                w.defer_trailing(&mut one_entry(|w| w.text_bytes(b"/* a\nb */"))).unwrap();
                 w.seam(LayoutKinds::NEWLINE);
                 w.text_bytes(b"g()").unwrap();
             });
@@ -3995,6 +4127,11 @@ mod strength_tests {
     use super::*;
     use crate::render::{RenderSink, WhitespaceTable};
 
+    /// A side of one entry, which `write` writes.
+    fn one_entry(mut write: impl FnMut(&mut dyn crate::render::RenderSink) -> crate::render::RenderResult) -> impl FnMut(&mut dyn crate::render::RenderSink, crate::render::SideEntries) -> crate::render::RenderResult {
+        move |w, asked| if asked == crate::render::SideEntries::BeforeLast { Ok(()) } else { write(w) }
+    }
+
     fn text_of(kind: KindId) -> &'static str {
         match kind {
             KindId(1) => "",
@@ -4080,11 +4217,11 @@ mod strength_tests {
                 w.text("b").unwrap();
             }),
             render(|w| {
-                w.defer_trailing(&mut |w| {
+                w.defer_trailing(&mut one_entry(|w| {
                     w.text("/// c\n")?;
                     w.trivia_seam(gap);
                     Ok(())
-                })
+                }))
                 .unwrap();
                 w.seat_trailing().unwrap();
                 w.text("b").unwrap();
@@ -4148,7 +4285,7 @@ mod strength_tests {
                 let seated = render(|w| {
                     w.text("a").unwrap();
                     w.seam(gap);
-                    w.defer_trailing(&mut |w| run(w)).unwrap();
+                    w.defer_trailing(&mut one_entry(|w| run(w))).unwrap();
                     w.seat_trailing().unwrap();
                     w.text("b").unwrap();
                 });
@@ -4181,12 +4318,12 @@ mod strength_tests {
     fn a_line_break_the_text_after_a_deferred_run_opens_with_counts_once_toward_its_gap() {
         let deferred = |gap: LayoutKinds| {
             render(|w| {
-                w.defer_trailing(&mut |w| {
+                w.defer_trailing(&mut one_entry(|w| {
                     w.text("// c")?;
                     w.hold_line_end(crate::render::LineHold::Terminated);
                     w.trivia_seam(gap);
                     Ok(())
-                })
+                }))
                 .unwrap();
                 w.text("\nb").unwrap();
             })
@@ -4268,7 +4405,7 @@ mod strength_tests {
             w.hold_line_end(crate::render::LineHold::Terminated);
             w.render_flank(crate::options::Side::After, gap, SeamStrength::Declared, None);
             if more {
-                w.defer_trailing(&mut |w| w.text("/* d */")).unwrap();
+                w.defer_trailing(&mut one_entry(|w| w.text("/* d */"))).unwrap();
             }
             w.finish().unwrap();
             String::from_utf8(out).unwrap()

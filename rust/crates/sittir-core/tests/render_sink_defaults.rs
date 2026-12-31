@@ -37,8 +37,11 @@ impl RenderSink for Recorder {
     fn ends_line(&self) -> bool {
         false
     }
-    fn defer_trailing(&mut self, render: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult) -> RenderResult {
-        render(self)
+    fn hold_line_comment(&mut self, render: &mut sittir_core::render::SideRender<'_>) -> sittir_core::render::RenderResult {
+        render(self, sittir_core::render::SideEntries::All)
+    }
+    fn defer_trailing(&mut self, render: &mut sittir_core::render::SideRender<'_>) -> Result<bool, sittir_core::render::RenderError> {
+        render(self, sittir_core::render::SideEntries::All).map(|()| false)
     }
     fn seat_trailing(&mut self) -> RenderResult {
         Ok(())

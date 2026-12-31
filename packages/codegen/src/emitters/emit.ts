@@ -38,6 +38,7 @@ import { builderNamespaceFiles, type OverlayModulePath } from './overlays/builde
 import { collectPolymorphWires } from '../compiler/model/polymorphs.ts';
 import { joinsOutsideLists, unreachedJoinSeams } from '../compiler/model/join-seams/index.ts';
 import type { JoinFacts } from '@sittir/model/join-seams';
+import type { DocOpening } from './inputs/render-options.ts';
 
 export interface EmitAllConfig {
 	grammar: string;
@@ -55,6 +56,7 @@ export interface EmitAllConfig {
 	layout?: unknown;
 	renderAs?: Readonly<Record<string, EvaluatedRule<'evaluate'>>>;
 	joins: JoinFacts;
+	docComments?: readonly DocOpening[];
 	diagnostics?: DiagnosticSink;
 	allowDiagnostics?: ReadonlySet<string>;
 }
@@ -112,6 +114,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 		layout,
 		renderAs,
 		joins,
+		docComments,
 		diagnostics
 	} = config;
 	assertReparseHostKeys(grammar, reparseHosts, new Set([...nodeMap.nodes.keys(), ...collectGeneratedKindEntries(generatedIdTables).flatMap((entry) => (entry.parseName === undefined ? [entry.kind] : [entry.kind, entry.parseName]))]));
@@ -184,6 +187,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 						renderAs,
 						sites: sitePreferences,
 						addresses: addressTables,
+						...(docComments === undefined ? {} : { docComments }),
 						joins: renderJoins
 					})
 				})
