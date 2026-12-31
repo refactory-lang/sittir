@@ -14,14 +14,16 @@ describe.each(engines)("a fold's builder builds what its type reads ($nodeStorag
 
 	it('from a config of its own kind', () => {
 		const own = build.spreadPattern({ $type: kinds.SpreadPattern, pattern: 'a' }).pattern();
-		expectTypeOf(own).toEqualTypeOf<T.Identifier.Bound>();
+		expectTypeOf(own).toEqualTypeOf<ReturnType<T.SpreadPattern.Bound['pattern']>>();
 		expect(kindOf(own)).toBe(kinds.Identifier);
 	});
 
 	it('from the items of a list, a config among them', () => {
-		const [name, rest] = build.bareTuplePattern('a', { $type: kinds.SpreadPattern, pattern: 'b' }).elements();
-		expectTypeOf(name).toEqualTypeOf<T.Identifier.Bound>();
-		expectTypeOf(rest.pattern()).toEqualTypeOf<T.Identifier.Bound>();
+		const elements = build.bareTuplePattern('a', { $type: kinds.SpreadPattern, pattern: 'b' }).elements();
+		expectTypeOf(elements).toEqualTypeOf<ReturnType<T.BareTuplePattern.Bound['elements']>>();
+		const [name, rest] = elements;
+		if (typeof rest !== 'object' || rest.$type !== kinds.SpreadPattern) throw new Error('expected a spread pattern');
+		expectTypeOf(rest.pattern()).toEqualTypeOf<ReturnType<T.SpreadPattern.Bound['pattern']>>();
 		expect([kindOf(name), kindOf(rest), kindOf(rest.pattern())]).toEqual([kinds.Identifier, kinds.SpreadPattern, kinds.Identifier]);
 	});
 });

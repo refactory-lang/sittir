@@ -6637,7 +6637,7 @@ export function coerceToArgumentList<const A extends T.ArgumentList.LooseArgs>(
 	...args: RefusingInput<A, T.ArgumentList.LooseArgs | ShadowedTextsAt<T.ArgumentList, 'expressions'>>
 ): ReturnType<typeof F.buildArgumentList>;
 
-export function coerceToArgumentList(...input: T.ArgumentList.LooseArgs): ReturnType<typeof F.buildArgumentList> {
+export function coerceToArgumentList(...input: T.ArgumentList.LooseArgs): T.ArgumentList.Bound {
 	currentHandle()?.admit?.(TSKindId.ArgumentList, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ArgumentList))
 		return input[0] as unknown as ReturnType<typeof F.buildArgumentList>;
@@ -6678,7 +6678,7 @@ export function coerceToTypeArguments<const A extends T.TypeArguments.LooseArgs>
 	...args: RefusingInput<A, T.TypeArguments.LooseArgs | ShadowedTextsAt<T.TypeArguments, 'elements'>>
 ): ReturnType<typeof F.buildTypeArguments>;
 
-export function coerceToTypeArguments(...input: T.TypeArguments.LooseArgs): ReturnType<typeof F.buildTypeArguments> {
+export function coerceToTypeArguments(...input: T.TypeArguments.LooseArgs): T.TypeArguments.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeArguments, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.TypeArguments))
 		return input[0] as unknown as ReturnType<typeof F.buildTypeArguments>;
@@ -6827,9 +6827,7 @@ export function coerceToRecordPatternBody<const A extends T.RecordPatternBody.Lo
 	...args: RefusingInput<A, T.RecordPatternBody.LooseArgs>
 ): ReturnType<typeof F.buildRecordPatternBody>;
 
-export function coerceToRecordPatternBody(
-	...input: T.RecordPatternBody.LooseArgs
-): ReturnType<typeof F.buildRecordPatternBody> {
+export function coerceToRecordPatternBody(...input: T.RecordPatternBody.LooseArgs): T.RecordPatternBody.Bound {
 	currentHandle()?.admit?.(TSKindId.RecordPatternBody, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.RecordPatternBody))
 		return input[0] as unknown as ReturnType<typeof F.buildRecordPatternBody>;
@@ -6887,7 +6885,7 @@ export function coerceToBlock<const A extends T.Block.LooseArgs>(
 	...args: RefusingInput<A, T.Block.LooseArgs>
 ): ReturnType<typeof F.buildBlock>;
 
-export function coerceToBlock(...input: T.Block.LooseArgs): ReturnType<typeof F.buildBlock> {
+export function coerceToBlock(...input: T.Block.LooseArgs): T.Block.Bound {
 	currentHandle()?.admit?.(TSKindId.Block, input, undefined, true);
 	if (input.length === 1 && _isOwnConfigOrRefuse(input[0], 'statements', TSKindId.Block))
 		return (coerceToBlock as (...args: readonly unknown[]) => ReturnType<typeof F.buildBlock>)(
@@ -7467,7 +7465,7 @@ export function coerceToModuleBody<const A extends T.ModuleBody.LooseArgs>(
 	...args: RefusingInput<A, T.ModuleBody.LooseArgs>
 ): ReturnType<typeof F.buildModuleBody>;
 
-export function coerceToModuleBody(...input: T.ModuleBody.LooseArgs): ReturnType<typeof F.buildModuleBody> {
+export function coerceToModuleBody(...input: T.ModuleBody.LooseArgs): T.ModuleBody.Bound {
 	currentHandle()?.admit?.(TSKindId.ModuleBody, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ModuleBody))
 		return input[0] as unknown as ReturnType<typeof F.buildModuleBody>;
@@ -7944,7 +7942,7 @@ export function coerceToClassBody<const A extends T.ClassBody.LooseArgs>(
 	...args: RefusingInput<A, T.ClassBody.LooseArgs>
 ): ReturnType<typeof F.buildClassBody>;
 
-export function coerceToClassBody(...input: T.ClassBody.LooseArgs): ReturnType<typeof F.buildClassBody> {
+export function coerceToClassBody(...input: T.ClassBody.LooseArgs): T.ClassBody.Bound {
 	currentHandle()?.admit?.(TSKindId.ClassBody, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ClassBody))
 		return input[0] as unknown as ReturnType<typeof F.buildClassBody>;
@@ -8026,9 +8024,7 @@ export function coerceToConstructorBody<const A extends T.ConstructorBody.LooseA
 	...args: RefusingInput<A, T.ConstructorBody.LooseArgs>
 ): ReturnType<typeof F.buildConstructorBody>;
 
-export function coerceToConstructorBody(
-	...input: T.ConstructorBody.LooseArgs
-): ReturnType<typeof F.buildConstructorBody> {
+export function coerceToConstructorBody(...input: T.ConstructorBody.LooseArgs): T.ConstructorBody.Bound {
 	currentHandle()?.admit?.(TSKindId.ConstructorBody, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ConstructorBody))
 		return input[0] as unknown as ReturnType<typeof F.buildConstructorBody>;
@@ -8145,9 +8141,7 @@ export function coerceToAnnotationTypeBody<const A extends T.AnnotationTypeBody.
 	...args: RefusingInput<A, T.AnnotationTypeBody.LooseArgs>
 ): ReturnType<typeof F.buildAnnotationTypeBody>;
 
-export function coerceToAnnotationTypeBody(
-	...input: T.AnnotationTypeBody.LooseArgs
-): ReturnType<typeof F.buildAnnotationTypeBody> {
+export function coerceToAnnotationTypeBody(...input: T.AnnotationTypeBody.LooseArgs): T.AnnotationTypeBody.Bound {
 	currentHandle()?.admit?.(TSKindId.AnnotationTypeBody, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.AnnotationTypeBody))
 		return input[0] as unknown as ReturnType<typeof F.buildAnnotationTypeBody>;
@@ -8254,7 +8248,7 @@ export function coerceToInterfaceBody<const A extends T.InterfaceBody.LooseArgs>
 	...args: RefusingInput<A, T.InterfaceBody.LooseArgs>
 ): ReturnType<typeof F.buildInterfaceBody>;
 
-export function coerceToInterfaceBody(...input: T.InterfaceBody.LooseArgs): ReturnType<typeof F.buildInterfaceBody> {
+export function coerceToInterfaceBody(...input: T.InterfaceBody.LooseArgs): T.InterfaceBody.Bound {
 	currentHandle()?.admit?.(TSKindId.InterfaceBody, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.InterfaceBody))
 		return input[0] as unknown as ReturnType<typeof F.buildInterfaceBody>;

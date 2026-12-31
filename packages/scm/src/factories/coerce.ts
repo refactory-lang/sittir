@@ -711,7 +711,7 @@ export function coerceToProgram<const A extends T.Program.LooseArgs>(
 	...args: RefusingInput<A, T.Program.LooseArgs>
 ): ReturnType<typeof F.buildProgram>;
 
-export function coerceToProgram(...input: T.Program.LooseArgs): ReturnType<typeof F.buildProgram> {
+export function coerceToProgram(...input: T.Program.LooseArgs): T.Program.Bound {
 	currentHandle()?.admit?.(TSKindId.Program, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.Program))
 		return input[0] as unknown as ReturnType<typeof F.buildProgram>;

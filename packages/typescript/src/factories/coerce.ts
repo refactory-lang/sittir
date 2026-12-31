@@ -9865,7 +9865,7 @@ export function coerceToStatementBlock<const A extends T.StatementBlock.LooseArg
 	...args: RefusingInput<A, T.StatementBlock.LooseArgs | ShadowedTextsAt<T.StatementBlock, 'statements'>>
 ): ReturnType<typeof F.buildStatementBlock>;
 
-export function coerceToStatementBlock(...input: T.StatementBlock.LooseArgs): ReturnType<typeof F.buildStatementBlock> {
+export function coerceToStatementBlock(...input: T.StatementBlock.LooseArgs): T.StatementBlock.Bound {
 	currentHandle()?.admit?.(TSKindId.StatementBlock, input, undefined, true);
 	let options = {} as T.StatementBlock.Options;
 	let _rest: readonly unknown[] = input;
@@ -10256,7 +10256,7 @@ export function coerceToSwitchBody<const A extends T.SwitchBody.LooseArgs>(
 	...args: RefusingInput<A, T.SwitchBody.LooseArgs>
 ): ReturnType<typeof F.buildSwitchBody>;
 
-export function coerceToSwitchBody(...input: T.SwitchBody.LooseArgs): ReturnType<typeof F.buildSwitchBody> {
+export function coerceToSwitchBody(...input: T.SwitchBody.LooseArgs): T.SwitchBody.Bound {
 	currentHandle()?.admit?.(TSKindId.SwitchBody, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.SwitchBody))
 		return input[0] as unknown as ReturnType<typeof F.buildSwitchBody>;
@@ -10506,7 +10506,7 @@ export function coerceToArray<const A extends T.Array.LooseArgs>(
 	...args: RefusingInput<A, T.Array.LooseArgs | ShadowedTextsAt<T.Array, 'elements'>>
 ): ReturnType<typeof F.buildArray>;
 
-export function coerceToArray(...input: T.Array.LooseArgs): ReturnType<typeof F.buildArray> {
+export function coerceToArray(...input: T.Array.LooseArgs): T.Array.Bound {
 	currentHandle()?.admit?.(TSKindId.Array, input, undefined, true);
 	if (input.length === 1 && _isOwnConfigOrRefuse(input[0], 'elements', TSKindId.Array))
 		return (coerceToArray as (...args: readonly unknown[]) => ReturnType<typeof F.buildArray>)(
@@ -10522,7 +10522,7 @@ export function coerceToArrayPattern<const A extends T.ArrayPattern.LooseArgs>(
 	...args: RefusingInput<A, T.ArrayPattern.LooseArgs | ShadowedTextsAt<T.ArrayPattern, 'elements'>>
 ): ReturnType<typeof F.buildArrayPattern>;
 
-export function coerceToArrayPattern(...input: T.ArrayPattern.LooseArgs): ReturnType<typeof F.buildArrayPattern> {
+export function coerceToArrayPattern(...input: T.ArrayPattern.LooseArgs): T.ArrayPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.ArrayPattern, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ArrayPattern))
 		return input[0] as unknown as ReturnType<typeof F.buildArrayPattern>;
@@ -11233,7 +11233,7 @@ export function coerceToArguments<const A extends T.Arguments.LooseArgs>(
 	...args: RefusingInput<A, T.Arguments.LooseArgs | ShadowedTextsAt<T.Arguments, 'elements'>>
 ): ReturnType<typeof F.buildArguments>;
 
-export function coerceToArguments(...input: T.Arguments.LooseArgs): ReturnType<typeof F.buildArguments> {
+export function coerceToArguments(...input: T.Arguments.LooseArgs): T.Arguments.Bound {
 	currentHandle()?.admit?.(TSKindId.Arguments, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.Arguments))
 		return input[0] as unknown as ReturnType<typeof F.buildArguments>;
@@ -11294,7 +11294,7 @@ export function coerceToClassBody<const A extends T.ClassBody.LooseArgs>(
 	...args: RefusingInput<A, T.ClassBody.LooseArgs>
 ): ReturnType<typeof F.buildClassBody>;
 
-export function coerceToClassBody(...input: T.ClassBody.LooseArgs): ReturnType<typeof F.buildClassBody> {
+export function coerceToClassBody(...input: T.ClassBody.LooseArgs): T.ClassBody.Bound {
 	currentHandle()?.admit?.(TSKindId.ClassBody, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ClassBody))
 		return input[0] as unknown as ReturnType<typeof F.buildClassBody>;
@@ -13143,7 +13143,7 @@ export function coerceToModuleBlock<const A extends T.ModuleBlock.LooseArgs>(
 	...args: RefusingInput<A, T.ModuleBlock.LooseArgs | ShadowedTextsAt<T.ModuleBlock, 'statements'>>
 ): ReturnType<typeof F.buildModuleBlock>;
 
-export function coerceToModuleBlock(...input: T.ModuleBlock.LooseArgs): ReturnType<typeof F.buildModuleBlock> {
+export function coerceToModuleBlock(...input: T.ModuleBlock.LooseArgs): T.ModuleBlock.Bound {
 	currentHandle()?.admit?.(TSKindId.ModuleBlock, input, undefined, true);
 	let options = {} as T.ModuleBlock.Options;
 	let _rest: readonly unknown[] = input;

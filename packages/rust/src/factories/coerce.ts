@@ -10706,9 +10706,7 @@ export function coerceToDeclarationList<const A extends T.DeclarationList.LooseA
 	...args: RefusingInput<A, T.DeclarationList.LooseArgs>
 ): ReturnType<typeof F.buildDeclarationList>;
 
-export function coerceToDeclarationList(
-	...input: T.DeclarationList.LooseArgs
-): ReturnType<typeof F.buildDeclarationList> {
+export function coerceToDeclarationList(...input: T.DeclarationList.LooseArgs): T.DeclarationList.Bound {
 	currentHandle()?.admit?.(TSKindId.DeclarationList, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.DeclarationList))
 		return input[0] as unknown as ReturnType<typeof F.buildDeclarationList>;
@@ -15373,9 +15371,7 @@ export function coerceToDelimTokenTreeParen<const A extends T.DelimTokenTreePare
 	...args: RefusingInput<A, T.DelimTokenTreeParen.LooseArgs | ShadowedTextsAt<T.DelimTokenTreeParen, 'tokens'>>
 ): ReturnType<typeof F.buildDelimTokenTreeParen>;
 
-export function coerceToDelimTokenTreeParen(
-	...input: T.DelimTokenTreeParen.LooseArgs
-): ReturnType<typeof F.buildDelimTokenTreeParen> {
+export function coerceToDelimTokenTreeParen(...input: T.DelimTokenTreeParen.LooseArgs): T.DelimTokenTreeParen.Bound {
 	currentHandle()?.admit?.(TSKindId.DelimTokenTreeParen, input, undefined, true);
 	if (input.length === 1 && _isOwnConfigOrRefuse(input[0], 'tokens', TSKindId.DelimTokenTreeParen))
 		return (
@@ -15397,7 +15393,7 @@ export function coerceToDelimTokenTreeBracket<const A extends T.DelimTokenTreeBr
 
 export function coerceToDelimTokenTreeBracket(
 	...input: T.DelimTokenTreeBracket.LooseArgs
-): ReturnType<typeof F.buildDelimTokenTreeBracket> {
+): T.DelimTokenTreeBracket.Bound {
 	currentHandle()?.admit?.(TSKindId.DelimTokenTreeBracket, input, undefined, true);
 	if (input.length === 1 && _isOwnConfigOrRefuse(input[0], 'tokens', TSKindId.DelimTokenTreeBracket))
 		return (
@@ -15419,9 +15415,7 @@ export function coerceToDelimTokenTreeBrace<const A extends T.DelimTokenTreeBrac
 	...args: RefusingInput<A, T.DelimTokenTreeBrace.LooseArgs | ShadowedTextsAt<T.DelimTokenTreeBrace, 'tokens'>>
 ): ReturnType<typeof F.buildDelimTokenTreeBrace>;
 
-export function coerceToDelimTokenTreeBrace(
-	...input: T.DelimTokenTreeBrace.LooseArgs
-): ReturnType<typeof F.buildDelimTokenTreeBrace> {
+export function coerceToDelimTokenTreeBrace(...input: T.DelimTokenTreeBrace.LooseArgs): T.DelimTokenTreeBrace.Bound {
 	currentHandle()?.admit?.(TSKindId.DelimTokenTreeBrace, input, undefined, true);
 	if (input.length === 1 && _isOwnConfigOrRefuse(input[0], 'tokens', TSKindId.DelimTokenTreeBrace))
 		return (
@@ -16182,7 +16176,7 @@ export function coerceToTraitInterfaceDeclarationBody<const A extends T.TraitInt
 
 export function coerceToTraitInterfaceDeclarationBody(
 	...input: T.TraitInterfaceDeclarationBody.LooseArgs
-): ReturnType<typeof F.buildTraitInterfaceDeclarationBody> {
+): T.TraitInterfaceDeclarationBody.Bound {
 	currentHandle()?.admit?.(TSKindId.TraitInterfaceDeclarationBody, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.TraitInterfaceDeclarationBody))
 		return input[0] as unknown as ReturnType<typeof F.buildTraitInterfaceDeclarationBody>;
@@ -16210,7 +16204,7 @@ export function coerceToExtensionDeclarationBody<const A extends T.ExtensionDecl
 
 export function coerceToExtensionDeclarationBody(
 	...input: T.ExtensionDeclarationBody.LooseArgs
-): ReturnType<typeof F.buildExtensionDeclarationBody> {
+): T.ExtensionDeclarationBody.Bound {
 	currentHandle()?.admit?.(TSKindId.ExtensionDeclarationBody, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ExtensionDeclarationBody))
 		return input[0] as unknown as ReturnType<typeof F.buildExtensionDeclarationBody>;
@@ -16338,9 +16332,7 @@ export function coerceToParenTokenTreeMacro<const A extends T.ParenTokenTreeMacr
 	...args: RefusingInput<A, T.ParenTokenTreeMacro.LooseArgs | ShadowedTextsAt<T.ParenTokenTreeMacro, 'tokens'>>
 ): ReturnType<typeof F.buildParenTokenTreeMacro>;
 
-export function coerceToParenTokenTreeMacro(
-	...input: T.ParenTokenTreeMacro.LooseArgs
-): ReturnType<typeof F.buildParenTokenTreeMacro> {
+export function coerceToParenTokenTreeMacro(...input: T.ParenTokenTreeMacro.LooseArgs): T.ParenTokenTreeMacro.Bound {
 	currentHandle()?.admit?.(TSKindId.ParenTokenTreeMacro, input, undefined, true);
 	if (input.length === 1 && _isOwnConfigOrRefuse(input[0], 'tokens', TSKindId.ParenTokenTreeMacro))
 		return (
@@ -16358,7 +16350,7 @@ export function coerceToBracketTokenTreeMacro<const A extends T.BracketTokenTree
 
 export function coerceToBracketTokenTreeMacro(
 	...input: T.BracketTokenTreeMacro.LooseArgs
-): ReturnType<typeof F.buildBracketTokenTreeMacro> {
+): T.BracketTokenTreeMacro.Bound {
 	currentHandle()?.admit?.(TSKindId.BracketTokenTreeMacro, input, undefined, true);
 	if (input.length === 1 && _isOwnConfigOrRefuse(input[0], 'tokens', TSKindId.BracketTokenTreeMacro))
 		return (
@@ -16374,9 +16366,7 @@ export function coerceToBraceTokenTreeMacro<const A extends T.BraceTokenTreeMacr
 	...args: RefusingInput<A, T.BraceTokenTreeMacro.LooseArgs | ShadowedTextsAt<T.BraceTokenTreeMacro, 'tokens'>>
 ): ReturnType<typeof F.buildBraceTokenTreeMacro>;
 
-export function coerceToBraceTokenTreeMacro(
-	...input: T.BraceTokenTreeMacro.LooseArgs
-): ReturnType<typeof F.buildBraceTokenTreeMacro> {
+export function coerceToBraceTokenTreeMacro(...input: T.BraceTokenTreeMacro.LooseArgs): T.BraceTokenTreeMacro.Bound {
 	currentHandle()?.admit?.(TSKindId.BraceTokenTreeMacro, input, undefined, true);
 	if (input.length === 1 && _isOwnConfigOrRefuse(input[0], 'tokens', TSKindId.BraceTokenTreeMacro))
 		return (

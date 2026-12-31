@@ -23,7 +23,7 @@ export function parsedSurface(): string {
 	expectTrue<Equals<ReturnType<typeof item.parameters>, T.ParametersElements.Parsed | T.ParametersElementsReceiver.Parsed | readonly never[] | undefined>>();
 	const edited = item.$with.parameters(rs.build.parameters());
 	expectTrue<Equals<ReturnType<typeof edited.$trivia.with>, T.FunctionItem.Bound>>();
-	expectTrue<Equals<ReturnType<typeof edited.parameters>, T.Parameters.Bound | T.ParametersElements.Bound | readonly never[] | T.ParametersElementsReceiver.Bound | undefined>>();
+	expectTrue<Equals<ReturnType<typeof edited.parameters>, ReturnType<T.FunctionItem.Bound['parameters']>>>();
 	expectTrue<Equals<ReturnType<typeof edited.body>, T.Block.Parsed>>();
 	return edited.$render();
 }

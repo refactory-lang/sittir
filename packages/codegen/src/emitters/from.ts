@@ -710,18 +710,21 @@ function emitRestParamFromResolver(
 	];
 	const listShadow = node === undefined ? undefined : shadowedWordsAt(node, itemSlot, nodeMap, kindEntries, false);
 	const refusing = refusingParam('input', looseArgs, { rest: true, loose: looseRefusal(nodeMap), ...(listShadow === undefined ? {} : { words: listShadow }) });
-	const seat = (body: readonly string[]): CoercerBlock =>
-		foldBuilt === undefined
-			? functionItem('rest param', seatFunction(ctx, kind, fn, [refusing], { params: [{ label: 'input', rest: true, type: looseArgs }], returnType: factoryReturnType(factory), body }))
-			: functionText({
-					name: fn,
-					overloads: [
-						...emptyOverloads(ctx, kind),
-						{ typeParams: [{ name: 'A', const: true, constraint: looseArgs }], params: [{ label: 'input', rest: true, type: typeIdentifier('A'), refusal: refuseUndeclared('A', looseArgs, looseRefusal(nodeMap)) }], returnType: foldBuilt }
-					],
-					implementation: { typeParams: [], params: [{ label: 'input', rest: true, type: looseArgs }], returnType: bound },
-					body
-				});
+	const seat = (body: readonly string[]): CoercerBlock => {
+		if (foldBuilt === undefined) {
+			const declaration = seatFunction(ctx, kind, fn, [refusing], { params: [{ label: 'input', rest: true, type: looseArgs }], returnType: factoryReturnType(factory), body });
+			return functionItem('rest param', emptyOverloads(ctx, kind).length === 0 ? declaration : { ...declaration, implementation: { ...declaration.implementation, returnType: bound } });
+		}
+		return functionText({
+			name: fn,
+			overloads: [
+				...emptyOverloads(ctx, kind),
+				{ typeParams: [{ name: 'A', const: true, constraint: looseArgs }], params: [{ label: 'input', rest: true, type: typeIdentifier('A'), refusal: refuseUndeclared('A', looseArgs, looseRefusal(nodeMap)) }], returnType: foldBuilt }
+			],
+			implementation: { typeParams: [], params: [{ label: 'input', rest: true, type: looseArgs }], returnType: bound },
+			body
+		});
+	};
 	if (!hasNumericDiscriminant || holdsOwnKind(nodeMap.nodes.get(kind), nodeMap)) {
 		return seat([...admit, ...split, ...items, `  return ${built};`]);
 	}
