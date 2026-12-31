@@ -28,12 +28,9 @@ describe('engine', () => {
 				name: 'native',
 				hashMatch: true,
 				native: {
-					SittirEngine: class {
-						render(_node: Record<string, unknown>): string {
-							return 'ok';
-						}
-						dispose(): void {}
-					}
+					createEngine: (): object => ({}),
+					render: (_engine: object, _node: Record<string, unknown>): string => 'ok',
+					dispose: (_engine: object): void => {}
 				}
 			})
 		}));

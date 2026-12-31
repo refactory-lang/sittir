@@ -1213,17 +1213,17 @@ impl<O: Output + ?Sized> RenderSink for Splice<'_, '_, O> {
     }
 
     #[cfg(feature = "arena")]
-    fn render_record_entry(&mut self, record: crate::trivia::RecordRef, held: &dyn std::any::Any) -> RenderResult {
+    fn render_record_entry(&mut self, record: crate::trivia::RecordRef) -> RenderResult {
         if let Some(options) = self.w.options.filter(|_| self.drops()) {
             self.leave_start();
             let value = self.value.replace(Value::of(Parts::default()));
-            let written = self.sources.render_record_entry(record, held, options, self);
+            let written = self.sources.render_record_entry(record, options, self);
             self.value = value;
             return written;
         }
         self.wrote = true;
         match self.live() {
-            Some(w) => w.render_record_entry(record, held),
+            Some(w) => w.render_record_entry(record),
             None => Ok(()),
         }
     }

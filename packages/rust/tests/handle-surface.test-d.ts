@@ -5,8 +5,8 @@ declare const built: FunctionItem;
 declare const leaf: Identifier;
 declare const root: SourceFileTree;
 
-// @ts-expect-error a node does not expose its record's words
-void built.$words;
+// @ts-expect-error a node does not expose the allocation its record is in
+void built.$allocation;
 // @ts-expect-error nor its address
 void built.$at;
 // @ts-expect-error nor its tree handle
@@ -19,7 +19,7 @@ void built.$owned;
 void leaf.$textRef;
 // @ts-expect-error nor its site
 void leaf.$site;
-// @ts-expect-error a parsed root does not expose its words
-void root.$words;
+// @ts-expect-error a parsed root does not expose the allocation its record is in
+void root.$allocation;
 // @ts-expect-error nor its address
 void root.$at;

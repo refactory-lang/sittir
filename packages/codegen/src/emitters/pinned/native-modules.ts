@@ -32,7 +32,7 @@ export function emitHashRs(builders: PinnedRustBuilders, input: RenderHashEmitIn
 		'',
 		"The SHA-256 digest of this render module's generated sources at codegen",
 		`time. The grammar-owned \`sittir-${input.grammar}\` native module exports it as`,
-		'`SittirEngine.renderModuleHash`; the backend shim',
+		'`renderModuleHash`; the backend shim',
 		`(packages/${input.grammar}/src/backend.ts) compares it against the TS-side copy to`,
 		'detect a native binary built from older generated code.'
 	].map((line) => t.lineComment(line === '' ? '' : ` ${line}`));

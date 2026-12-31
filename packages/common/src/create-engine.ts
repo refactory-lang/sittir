@@ -19,7 +19,6 @@ import type {
 	ParseOptions,
 	PortableSurface,
 	PortableSurfaceOptions,
-	WithFeatures,
 	PortableLanguageAPI,
 	PortableModules,
 	Pending,
@@ -568,7 +567,7 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 		types: undefined as unknown as API['types'],
 		diagnostics: {
 			buildProfile: native.buildProfile,
-			arenaMemory: native.arenaMemory,
+			arenaMemory: () => native.arenaMemory?.(handle.arena?.builderChunks()),
 			renderTemplates: (node) => native.renderTemplates(node),
 			parseTree: parseAndBind,
 			parseAndRead: readAndBind
@@ -734,7 +733,7 @@ async function assemblePortableSurface<API extends PortableLanguageAPI>(language
 		scope: engine.scope,
 		dispose: engine.dispose,
 		[Symbol.dispose]: engine.dispose,
-		withFeatures: <C extends object>() => frozen as unknown as WithFeatures<C>
+		withFeatures: (() => frozen) as unknown as PortableSurface<API>['withFeatures']
 	};
 	const frozen = Object.freeze(portableSurface);
 	stampEngineStorage(frozen, storage);

@@ -508,11 +508,12 @@ fn an_error_node_has_a_record_and_renders_as_its_source() {
     assert_eq!(over.render_at(over.root, ChangedEdges::default(), engine.options(), false).expect("a record render"), "fn f( {\n");
 }
 
-/// The words of each chunk a read wrote in `over`'s arena, by its number.
+/// The words of each words chunk of `over`'s arena, which only reads wrote
+/// in, by its number.
 fn read_chunks<G: RecordGrammar>(over: &OverRead<G>) -> Vec<(u32, Vec<u32>)> {
     use sittir_core::arena::ArenaRead;
-    let built = over.engine.written().built();
-    (1..sittir_core::arena::MAX_CHUNKS).filter(|&n| built.parsed_chunk(n)).filter_map(|n| built.chunk(n).map(|words| (n, words.to_vec()))).collect()
+    let built = over.engine.built();
+    built.word_chunks().into_iter().filter_map(|(n, _)| built.chunk(n).map(|words| (n, words.to_vec()))).collect()
 }
 
 #[test]

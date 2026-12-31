@@ -874,6 +874,10 @@ export class ObjectStorage {
 		this.#refresh(view);
 	}
 
+	refreshRoot(root: object): void {
+		this.#refresh(root as Writable<Held>);
+	}
+
 	#refresh(view: Writable<Held>): void {
 		const fresh = this.#handle!.view(view[INPUT], this.#handle, view.$link ?? null) as Held;
 		takeMembers(view, fresh);

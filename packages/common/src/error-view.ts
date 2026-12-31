@@ -3,7 +3,7 @@ import { handleDispose, OWN_LINK, RECEIVER, type RecordHandle, type RecordPositi
 import { nodeEquals } from './equals.ts';
 import { refuseJSON } from './json-refusal.ts';
 import type { TreeHandle } from './read.ts';
-import { positionWords } from './record-view.ts';
+import { positionAllocation } from './record-view.ts';
 import type { WrapNode } from './stored-slot.ts';
 import { handleEngine, handleQuery, handleRender, handleSnapshot, handleToString, handleUpdate, triviaLeading, triviaTrailing } from './utils.ts';
 
@@ -20,7 +20,7 @@ function viewError(data: RecordPosition, tree: TreeHandle): object {
 		$link: data.$link,
 		$cellWord: data.$cellWord,
 		$item: data.$item,
-		$words: positionWords(data),
+		$allocation: positionAllocation(data),
 		$cache: undefined,
 		$_layout: data.$_layout,
 		$errors: (data as { readonly $errors?: unknown }).$errors,

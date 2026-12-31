@@ -268,9 +268,9 @@ export function indexOf(node: object): number | undefined {
 export function refuseReleasedCoordinate(node: object, at: NodeCoordinate, arena: Arena | undefined = treeOf(node)?.arena): void {
 	if (arena === undefined) return;
 	const holder = (at as { readonly $node?: number }).$node;
-	const words = (dataOf(node) as { readonly $words?: LeafHandle['$words'] }).$words;
+	const allocation = (dataOf(node) as { readonly $allocation?: LeafHandle['$allocation'] }).$allocation;
 	const leafMemo = at as { [RELEASE_COUNT]?: number };
-	if (holder !== undefined && words !== undefined) arena.refuseReleasedView((node as Routed).$link ?? (at as RoutedCoordinate)[LINK], holder, words, (node as Partial<RecordHandle>).$cache ?? (leafMemo[RELEASE_COUNT] === undefined ? undefined : leafMemo));
+	if (holder !== undefined && allocation !== undefined) arena.refuseReleasedView((node as Routed).$link ?? (at as RoutedCoordinate)[LINK], holder, allocation, (node as Partial<RecordHandle>).$cache ?? (leafMemo[RELEASE_COUNT] === undefined ? undefined : leafMemo));
 }
 
 export function keyName(key: number, format: NodeIdFormat): { readonly node: number; readonly site: number } {

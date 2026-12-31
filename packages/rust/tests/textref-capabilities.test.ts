@@ -7,6 +7,7 @@ import { BUILT_OWNER, dataOf, INPUT } from '../../common/src/handle.ts';
 import type { ReadIdentity } from '../../common/src/read.ts';
 import { chunkOf, type CellFormat } from '../../common/src/record-cell.ts';
 import rust from '../src/index.ts';
+import { recordWordsOf } from '../../common/src/built-arena.ts';
 
 const engines = {
 	object: await sharedEngine(() => rust.createEngine({ nodeStorage: 'object' })),
@@ -549,7 +550,7 @@ describe("the check of a view's route, in arena storage", () => {
 		const root = engine.parse(`fn f() { [${Array.from({ length: 6400 }, (_, n) => `g(${n})`).join(', ')}]; }\n`);
 		const items = root.$query().$descendants.ofType(rust.kinds.CallExpression);
 		const [first, last] = [items.at(0)!, items.at(6399)!];
-		const reads = vi.spyOn(arena, 'words');
+		const reads = vi.spyOn(recordWordsOf(arena as never), 'words');
 		const readsOf = (view: object): number => {
 			reads.mockClear();
 			check(view);

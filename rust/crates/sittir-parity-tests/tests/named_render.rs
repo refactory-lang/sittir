@@ -89,8 +89,8 @@ fn spliced_string(chunks: &mut ArenaChunks, store: &Store, delimiters: Address, 
 /// that reads the engine's arena.
 fn object_render(engine: &Engine<PythonGrammar>, coordinate: NodeCoordinate) -> Result<String, String> {
     let options = engine.options().clone();
-    let built = engine.written().built();
-    let records = SourceRecords::new(engine, &built, |_| Ok(()));
+    let built = engine.built();
+    let records = SourceRecords::new(engine, built, |_| Ok(()));
     let read = ReadSources::over(&records);
     render_node_parts(SlotValue::Coord(coordinate), &RenderContext::new(&options, &read)).map(|(_, text)| sittir_parity_tests::rendered_text(text)).map_err(|e| e.to_string())
 }
@@ -98,15 +98,15 @@ fn object_render(engine: &Engine<PythonGrammar>, coordinate: NodeCoordinate) -> 
 /// The record at `at` as the arena's own render renders it (`arena_render_at`'s route).
 fn arena_render(engine: &Engine<PythonGrammar>, at: Address) -> Result<String, String> {
     let options = engine.options().clone();
-    engine.render_at(&engine.written().built(), at, ChangedEdges::default(), &options, false, |_| Ok(())).map(sittir_parity_tests::rendered_text).map_err(|e| e.to_string())
+    engine.render_at(engine.built(), at, ChangedEdges::default(), &options, false, |_| Ok(())).map(sittir_parity_tests::rendered_text).map_err(|e| e.to_string())
 }
 
 #[test]
 fn a_record_a_read_left_named_by_its_id_renders_through_the_object_render_as_the_arena_renders_it() {
     for (source, kind, expected) in [("x = r'a'\n", STRING, "r'a'"), ("exec r'a'\n", EXEC_STATEMENT, "exec r'a'"), ("x = 'b{c}'\n", STRING, "'b{c}'"), ("x = f'{y}'\n", STRING, "f'{y}'")] {
         let (engine, root) = parsed(source);
-        let at = records_of(&engine.written().built(), root, kind)[0];
-        let coordinate = named(kind, record_span(&engine.written().built(), at), NodeId::record(at.0));
+        let at = records_of(engine.built(), root, kind)[0];
+        let coordinate = named(kind, record_span(engine.built(), at), NodeId::record(at.0));
         assert_eq!(arena_render(&engine, at).as_deref(), Ok(expected), "{source:?}");
         assert_eq!(object_render(&engine, coordinate).as_deref(), Ok(expected), "{source:?}");
     }
@@ -115,14 +115,14 @@ fn a_record_a_read_left_named_by_its_id_renders_through_the_object_render_as_the
 #[test]
 fn a_parsed_leaf_named_by_its_id_renders_its_source() {
     let (engine, root) = parsed("x = r'a'\n");
-    let leaf = leaf_of(&engine.written().built(), root, IDENTIFIER);
+    let leaf = leaf_of(engine.built(), root, IDENTIFIER);
     assert_eq!(object_render(&engine, leaf).as_deref(), Ok("x"));
 }
 
 #[test]
 fn a_delimiter_named_by_its_id_renders_its_source_or_the_facet_its_holder_gave_it() {
     let (engine, root) = parsed("x = r'a'\n");
-    let (start, end) = (record_of(&engine.written().built(), root, STRING_START), record_of(&engine.written().built(), root, STRING_END));
+    let (start, end) = (record_of(engine.built(), root, STRING_START), record_of(engine.built(), root, STRING_END));
     assert_eq!(object_render(&engine, start.clone()).as_deref(), Ok("r'"));
     assert_eq!(object_render(&engine, end.clone()).as_deref(), Ok("'"));
     let faceted = |mut coordinate: NodeCoordinate| {
@@ -136,10 +136,10 @@ fn a_delimiter_named_by_its_id_renders_its_source_or_the_facet_its_holder_gave_i
 #[test]
 fn a_built_record_named_by_its_id_renders_through_the_object_render_as_the_arena_renders_it() {
     for (source, expected) in [("a = 'p'\nb = \"q'r\"\n", "\"q'r\""), ("a = \"p\"\nb = 'q\"r'\n", "'q\"r'"), ("a = 'p'\nb = 'q'\n", "'q'")] {
-        let (engine, root) = parsed(source);
-        let strings = records_of(&engine.written().built(), root, STRING);
-        let store = engine.written().clone();
-        let at = spliced_string(&mut engine.written().built_mut(), &store, strings[0], strings[1]);
+        let (mut engine, root) = parsed(source);
+        let strings = records_of(engine.built(), root, STRING);
+        let (built, store) = engine.writing();
+        let at = spliced_string(built, store, strings[0], strings[1]);
         assert_eq!(arena_render(&engine, at).as_deref(), Ok(expected), "{source:?}");
         assert_eq!(object_render(&engine, named(STRING, Span { start: 0, end: 0 }, NodeId::record(at.0))).as_deref(), Ok(expected), "{source:?}");
     }

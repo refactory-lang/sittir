@@ -149,9 +149,9 @@ struct SlotRead {
 fn each_record<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, options: fn() -> ResolvedOptions, source: &str, mut each: impl FnMut(KindId, RecordShape, bool, Vec<SlotRead>)) {
     let mut engine = Engine::new(grammar, options()).expect("an engine");
     let Some((read, root)) = engine.parse_records::<N>(source).ok().as_ref().and_then(sittir_parity_tests::rooted) else { return };
-    let built = engine.written().built();
-    let arena: &dyn ArenaRead = &*built;
-    let over = sittir_parity_tests::records_of(&engine, &built, read, root).expect("a tree over the records");
+    let built = engine.built();
+    let arena: &dyn ArenaRead = built;
+    let over = sittir_parity_tests::records_of(&engine, built, read, root).expect("a tree over the records");
     let tree = parsed(grammar, options(), source);
     let in_tree = tree_nodes(&tree, &over);
     let ctx = over.read_ctx();
@@ -432,8 +432,8 @@ fn a_word_the_parser_adds_has_its_kind_s_text() {
 fn a_visit_that_stops_ends_the_walk() {
     let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
     let root = engine.parse_records::<sittir_rust::render::AnyNode>("fn f() {}\nfn g() {}\n").expect("a read").root.expect("a root");
-    let built = engine.written().built();
-    let arena: &dyn ArenaRead = &*built;
+    let built = engine.built();
+    let arena: &dyn ArenaRead = built;
     assert_eq!(arena.header_kind(root), Ok(sittir_rust::render::kind_ids::SOURCE_FILE));
     let statements = SlotId(1);
     let mut visits = 0;

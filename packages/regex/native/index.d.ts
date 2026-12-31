@@ -20,6 +20,15 @@ export interface BackerParityRead {
 }
 
 /**
+ * What `arenaDrain` answers: whether another turn has work, and the freed
+ * chunks JavaScript was not told of (`ArenaChunks::untold`).
+ */
+export interface Drained {
+  more: boolean
+  freed: Array<number>
+}
+
+/**
  * The work a parsed tree's layout reads have done so far, counted where it
  * is done (`ParsedTree::layout_work`): a diagnostic, so a growth test
  * compares counts, never times. The addon's `layoutWork` answers every
@@ -67,48 +76,6 @@ export interface TreeMemory {
   reported: number
 }
 
-export declare class SittirEngine {
-  constructor(options?: EngineOptions | undefined | null)
-  /**
-   * The handle the module's functions on this engine's state take:
-   * one call reaches the engine through it with no borrow of this
-   * object.
-   */
-  get handle(): object
-  get renderModuleHash(): string
-  get nativeRenderNodeAbi(): number
-  /**
-   * The profile build-native built this binary with, from the
-   * `SITTIR_BUILD_PROFILE` it passes the build; `undefined` for a
-   * binary build-native didn't build.
-   */
-  get buildProfile(): import('@sittir/types').EngineDiagnostics['buildProfile']
-  findAndRead(source: string, pattern: string): string
-  /**
-   * Read and validate a file, or bytes already in memory, once. An
-   * interceptor can ask for its text after parsing, so only that
-   * case retains the snapshot.
-   */
-  readSource(from: string | Uint8Array, retain: boolean): object
-  /** The snapshot a parse interceptor explicitly asked to see. */
-  sourceText(source: object): string
-  /**
-   * Parse `source` and keep its tree, adopting its style when
-   * `options` asks (`NativeParseOptions::adopt_style`). As JSON
-   * `{ treeId, errors }`: the id `read` and `disposeTree` take, and
-   * its error regions.
-   */
-  parse(source: string | object, options?: NativeParseOptions | undefined | null): string
-  /**
-   * Release the engine: it frees its built arena's chunks and
-   * detaches every buffer over them (`arenaWords`, `arenaBytes`),
-   * so a record they hold no longer renders as a trivia entry. The
-   * trees it parsed stay in the addon's table, since they belong to
-   * whoever still names them.
-   */
-  dispose(): void
-}
-
 /**
  * r" The bits of a packed record address or string offset below its
  * r" chunk (`arena::CHUNK_SHIFT`).
@@ -128,6 +95,16 @@ export declare const ARENA_FIRST_CHUNK_WORDS: number
 export declare const ARENA_LONG_RUN_WORDS: number
 
 /**
+ * r" `[made, pinned, viewed, detached, freed]`: this thread's
+ * r" counts of buffers made over arena chunk memory, of pins
+ * r" taken on them, of arrays made over them, of buffers
+ * r" detached, and of exported chunks their buffers' finalizers
+ * r" freed. A diagnostic: tests tell a chunk
+ * r" the arena let go of from memory that was freed by it.
+ */
+export declare function arenaBufferCounts(): Array<number>
+
+/**
  * r" Takes `more` counts more of the built entry at `address`,
  * r" whose count saturated. Refuses an address no entry starts at
  * r" and a count that has not saturated.
@@ -142,7 +119,7 @@ export declare function arenaBump(engine: object, address: number, more: number)
  * r" words, its `data` a `Uint8Array`; its meta holds the cell
  * r" count, then the bytes written, where the next entry goes.
  */
-export declare function arenaBytes(engine: object, least: number): { chunk: number; allocation: number; data: Uint8Array; meta: Uint8Array; freed: number[] }
+export declare function arenaBytes(engine: object, least: number, told?: number | undefined | null): { chunk: number; allocation: number; data: Uint8Array; meta: Uint8Array; freed: number[] }
 
 /**
  * r" The changed records the last batch of copies copied, each one's
@@ -187,10 +164,24 @@ export declare function arenaCopy(engine: object, batch: Uint32Array): number
 export declare function arenaDescendants(engine: object, from: string, kinds: Array<import('../src/types.ts').TSKindId> | undefined | null, resume: Array<ChildPosition> | undefined | null, limit: number, plan: string | undefined | null, depth: number | undefined | null, read: readonly [number, number] | undefined): string
 
 /**
- * r" The bytes the built arena's chunks take, and of them the
- * r" bytes their counts take: `{ chunks, counts }`. A diagnostic.
+ * r" One turn of the engine's cleanup, which the binding runs
+ * r" from the event loop once chunks were freed: the memory of
+ * r" freed chunks no chunk took since is given up, at most
+ * r" `budget` buffers, each detached and then left to its
+ * r" finalizer. `told` is as `arenaRelease` takes it. Answers
+ * r" `{ more, freed }`: whether another turn has work, and the
+ * r" freed chunks JavaScript was not told of.
  */
-export declare function arenaMemory(engine: object): { chunks: number; counts: number; live: number }
+export declare function arenaDrain(engine: object, budget: number, told?: number | undefined | null): Drained
+
+/**
+ * r" The bytes the built arena's chunks take, of them the bytes
+ * r" their counts take, and the entries not yet released in the
+ * r" words chunks `builders` names, pairs of a chunk's number and
+ * r" its allocation identity: `{ chunks, counts, live }`. A
+ * r" diagnostic.
+ */
+export declare function arenaMemory(engine: object, builders: Float64Array): { chunks: number; counts: number; live: number }
 
 /**
  * r" `planHolds` for nodes a read left records of in the built
@@ -210,16 +201,20 @@ export declare function arenaPlanHolds(engine: object, addresses: string, plan: 
  * r" `HELD_DROPPED` set beside it when the caller already dropped
  * r" the entry's count to zero. Any other entry gives back one
  * r" count. An entry whose count reaches zero releases what it
- * r" holds, and a chunk left holding nothing live is freed and its
- * r" buffers detached. Refuses a batch of an odd length and an
+ * r" holds, and a chunk left holding nothing live is freed, its
+ * r" memory kept until JavaScript was told of it. Refuses a batch of an odd length and an
  * r" unknown form before releasing any entry; otherwise releases
  * r" every entry and refuses with the first of a count below zero,
  * r" an address no entry starts at, and an engine already disposed.
- * r" Answers the chunks freed since JavaScript was last told, a
- * r" read's or a builder's, or null when there are none; a refused
- * r" batch answers none and leaves them to be told next.
+ * r" `told` is how many freed chunks JavaScript was told of so far,
+ * r" by this call's answers and the chunk answers' (`arenaWords`):
+ * r" the memory and the numbers of those are handed out again from
+ * r" here on, and of no chunk freed since. Answers the freed
+ * r" chunks JavaScript was not told of, a read's or a builder's,
+ * r" the one freed first first, or null when there are none; a
+ * r" refused batch answers none, and the next answer names them.
  */
-export declare function arenaRelease(engine: object, batch: Float64Array): Array<number> | null
+export declare function arenaRelease(engine: object, batch: Float64Array, told?: number | undefined | null): Array<number> | null
 
 /**
  * r" The record at `address` of the built arena `owner` holds, a
@@ -303,7 +298,7 @@ export declare function arenaStoredLayout(engine: object, node: number, read: re
  * r" holds the chunk's count, then the words written, where the
  * r" next `TextRef` goes.
  */
-export declare function arenaTextRefs(engine: object, least: number): { chunk: number; allocation: number; data: Uint32Array; meta: Uint8Array; freed: number[] }
+export declare function arenaTextRefs(engine: object, least: number, told?: number | undefined | null): { chunk: number; allocation: number; data: Uint32Array; meta: Uint8Array; freed: number[] }
 
 /**
  * r" A new chunk of `length` words of the built arena this
@@ -311,10 +306,12 @@ export declare function arenaTextRefs(engine: object, least: number): { chunk: n
  * r" meta, freed, sealed }`, its number, the allocation identity
  * r" that hand-out of the number took, a `Uint32Array` over its
  * r" native memory, which the builders write records into, a
- * r" `Uint8Array` over its counts' meta (`count`), the chunks
- * r" freed since the last chunk was made, and the chunk this one
+ * r" `Uint8Array` over its counts' meta (`count`), the freed
+ * r" chunks JavaScript was not told of, and the chunk this one
  * r" sealed with a `Uint8Array` over its meta, now sized for the
- * r" entries it holds, the old one detached. `own`, a chunk one
+ * r" entries it holds. `told` is as `arenaRelease` takes it.
+ * r" A call that fails leaves the open chunk open and frees
+ * r" none. `own`, a chunk one
  * r" entry takes whole, which seals none and leaves the open one
  * r" open (`ArenaChunks::alloc_own_words`). A trivia entry this
  * r" engine's store answers renders from it. Refuses an empty
@@ -322,7 +319,7 @@ export declare function arenaTextRefs(engine: object, least: number): { chunk: n
  * r" disposed, and a runtime that does not allow external array
  * r" buffers.
  */
-export declare function arenaWords(engine: object, length: number, own: boolean): { chunk: number; allocation: number; data: Uint32Array; meta: Uint8Array; freed: number[]; sealed?: { chunk: number; meta: Uint8Array } }
+export declare function arenaWords(engine: object, length: number, own: boolean, told?: number | undefined | null): { chunk: number; allocation: number; data: Uint32Array; meta: Uint8Array; freed: number[]; sealed?: { chunk: number; meta: Uint8Array } }
 
 /**
  * r" Whether the records a read of `source` leaves answer its nodes
@@ -332,6 +329,13 @@ export declare function arenaWords(engine: object, length: number, own: boolean)
  * r" read the model refuses.
  */
 export declare function backerParity(engine: object, source: string): BackerParityRead
+
+/**
+ * The profile build-native built this binary with, from the
+ * `SITTIR_BUILD_PROFILE` it passes the build; `undefined` for a
+ * binary build-native didn't build.
+ */
+export declare function buildProfile(): import('@sittir/types').EngineDiagnostics['buildProfile']
 
 /**
  * r" The chunk-0 offset a built blank arm's cell names
@@ -355,6 +359,12 @@ export declare const COUNT_OWNED: number
 export declare const COUNT_SATURATED: number
 
 /**
+ * A new engine under `options`, owned by the handle answered: each
+ * function over an engine takes the handle, and one runs at a time.
+ */
+export declare function createEngine(options?: EngineOptions | undefined | null): object
+
+/**
  * One batch of a pre-order walk of the named descendants under
  * the node `from` names (JSON, see `query::Address`), filtered to
  * `kinds` when given and to the `where` plan (JSON, see
@@ -366,6 +376,16 @@ export declare const COUNT_SATURATED: number
  * whose pattern the native matcher cannot compile.
  */
 export declare function descendants(from: string, kinds: Array<import('../src/types.ts').TSKindId> | undefined | null, resume: Array<ChildPosition> | undefined | null, limit: number, plan?: string | undefined | null, depth?: number | undefined | null): string
+
+/**
+ * Release the engine: it frees its built arena's chunks and
+ * detaches every buffer over them (`arenaWords`, `arenaBytes`),
+ * so a record they hold no longer renders as a trivia entry. The
+ * trees it parsed stay in the addon's table, since they belong to
+ * whoever still names them. No call enters the engine again, and
+ * disposing it again does nothing.
+ */
+export declare function dispose(engine: object): void
 
 /**
  * Drop one tree, giving back what it reported to V8.
@@ -405,6 +425,8 @@ export interface EngineStamp {
  * r" through.
  */
 export declare function externalBuffers(): void
+
+export declare function findAndRead(engine: object, source: string, pattern: string): string
 
 /**
  * r" Set beside a tag in a release batch: the caller already
@@ -496,6 +518,9 @@ export interface NativeParseOptions {
   adoptStyle?: boolean
 }
 
+/** The version of the node form this addon's renders take. */
+export declare function nativeRenderNodeAbi(): number
+
 /**
  * r" The bits of a node's key that hold its holder's address, its
  * r" item and its slot word (`types::NodeId::HOLDER_BITS`,
@@ -523,6 +548,14 @@ export type NodeIndex = number
  * `triviaSide` does.
  */
 export declare function nodeLayout(treeId: TreeId, index: NodeIndex): { trivia?: { leading?: import('@sittir/types').WireNode[]; trailing?: import('@sittir/types').WireNode[]; inner?: import('@sittir/types').WireNode[] }; units?: import('@sittir/types').UnitSidesWire[]; slots?: import('@sittir/types').SlotLayoutWire[]; flanks?: number; trailing?: boolean; text?: string; written?: import('@sittir/types').ByteSpan; withSides?: import('@sittir/types').ByteSpan; stretches?: import('@sittir/types').ByteSpan[][] }
+
+/**
+ * Parse `source` and keep its tree, adopting its style when
+ * `options` asks (`NativeParseOptions::adopt_style`). As JSON
+ * `{ treeId, errors }`: the id `read` and `disposeTree` take, and
+ * its error regions.
+ */
+export declare function parse(engine: object, source: string | object, options?: NativeParseOptions | undefined | null): string
 
 /**
  * r" Parse `source` with `engine` and keep no tree: the read
@@ -567,6 +600,13 @@ export declare function read(treeId: TreeId, index: NodeIndex, depth?: number | 
 export declare function readEntryText(engine: object, entry: number, start?: number | undefined | null, end?: number | undefined | null, limit?: number | undefined | null): string
 
 /**
+ * Read and validate a file, or bytes already in memory, once. An
+ * interceptor can ask for its text after parsing, so only that
+ * case retains the snapshot.
+ */
+export declare function readSource(from: string | Uint8Array, retain: boolean): object
+
+/**
  * r" Chunk `chunk` of the built arena, which a read wrote into, with
  * r" no copy: for a chunk of its records, `data`, a `Uint32Array`
  * r" over every word of it; for a `TextRef` chunk, `refs`; and
@@ -576,8 +616,10 @@ export declare function readEntryText(engine: object, entry: number, start?: num
  * r" wrote. A chunk's memory never moves while the
  * r" chunk lives, so a view taken once stays good and shows every
  * r" later write: the entries a later read appends past an earlier
- * r" one's in the open chunk they share. Freeing the chunk, or
- * r" disposing the engine, detaches both. Refuses an engine already disposed
+ * r" one's in the open chunk they share. A freed chunk's views
+ * r" stand over its memory until JavaScript was told of it, and
+ * r" are detached once no chunk took that memory; disposing the
+ * r" engine detaches both. Refuses an engine already disposed
  * r" and a runtime that does not allow external array buffers.
  */
 export declare function readWords(engine: object, chunk: number): { allocation: number; data: Uint32Array; meta: Uint8Array } | { allocation: number; refs: Uint32Array; meta: Uint8Array } | { allocation: number; meta: Uint8Array } | null
@@ -647,6 +689,9 @@ export declare function renderBuiltLeaf(engine: object, owner: object, kind: num
  * r" (`save_rendered`), answering whether it wrote.
  */
 export declare function renderBuiltLeafToFile(engine: object, owner: object, kind: number, text: number, sides: { leading?: readonly number[], trailing?: readonly number[], inner?: readonly number[] } | undefined | null, leading: boolean, trailing: boolean, path: string, create: boolean, options?: object | undefined | null): boolean
+
+/** The hash of the render module this addon was built with. */
+export declare function renderModuleHash(): string
 
 /**
  * `render`'s text written to `path` (`save_rendered`), answering
@@ -817,6 +862,9 @@ export declare function snapshotLayouts(treeId: TreeId, index: NodeIndex, holder
 
 /** r" A source entry's head bytes (`arena::source`). */
 export declare const SOURCE_HEAD_BYTES: number
+
+/** The snapshot a parse interceptor explicitly asked to see. */
+export declare function sourceText(source: object): string
 
 /**
  * How much of its layout the live tree `treeId` stores apart from

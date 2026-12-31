@@ -58,6 +58,7 @@ const arenaOf = (): Arena =>
 				cross: () => undefined,
 				crossKeepingFailure: () => undefined,
 				onFreed: () => undefined,
+				drainLater: () => {},
 				read: chunks(),
 				entryText,
 				parse: never,

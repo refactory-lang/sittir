@@ -9,7 +9,7 @@ import { draftArray, DraftList, isDraftArray, isKeptRun, ListChange, UNREAD, typ
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { flanksBeside, flanksOf, setFlanks } from './flanks.ts';
 import { admitEngines, editorOf, hydrateStored, inEngine, Part, type EngineHandle, type OpenDraft, type PartEdit, type TreeEngineHandle } from './engine-scope.ts';
-import { changeCount, currentStartOf, HANDLE, isBeingEdited, isChangedSince, isExpiredView, isLeafLiteral, LEAF_TEXT, noteChange, PLACED_WHILE_UPDATED, refuseExpired, resolveRoot, takeMembers, whileEditing, type RouteStep } from './handle.ts';
+import { changeCount, currentStartOf, HANDLE, isBeingEdited, isChangedSince, isExpiredView, isLeafLiteral, LEAF_TEXT, noteChange, PLACED_WHILE_UPDATED, refuseExpired, resolveRoot, whileEditing, type RouteStep } from './handle.ts';
 import { isPlaced, notePlace, placeOf, type LeafLiteral, type LeafPlace } from './leaf-literal.ts';
 import { holdsDecoration, type HoldsSlot, type ListViewWrapper } from './list-fills.ts';
 import { addRun, type ItemRun } from './list-runs.ts';
@@ -1379,6 +1379,7 @@ interface TreeStorage {
 	rootOf(route: TreeRoute): object;
 	updating<T>(route: TreeRoute, publish: () => T): T;
 	replaceRoot(route: TreeRoute, made: object): void;
+	refreshRoot(root: object): void;
 	editing<T>(node: object, publish: () => T): T;
 	rewriting<T>(node: object, make: () => T, copied: boolean): T;
 	keepSides(holder: object, key: string, item: number, sides: readonly ('leading' | 'trailing')[]): void;
@@ -1446,17 +1447,17 @@ function routedTree(storage: TreeStorage, route: TreeRoute, check: () => void, w
 		root: whole ?? (storage.rootOf(route) as AnyUntypedNode | StoredNode),
 		steps: route.steps,
 		check,
-		publish: (make) =>
+		publish: (make) => {
 			storage.updating(route, () => {
 				const made = make();
 				check();
 				storage.replaceRoot(route, made);
-				if (whole !== undefined) {
-					resolveRoot(whole);
-					takeMembers(whole, made);
-				}
 				return made;
-			})
+			});
+			if (whole === undefined) return;
+			resolveRoot(whole);
+			storage.refreshRoot(whole);
+		}
 	};
 }
 

@@ -176,7 +176,7 @@ for (const kind of [...byKind.keys()].sort((a, b) => a - b)) {
 
 for (const root of roots) engine.release(root as never);
 if (owner !== undefined) native.arenaWords(owner, 16, false);
-const memory = owner === undefined ? undefined : native.arenaMemory(owner);
+const memory = owner === undefined ? undefined : engine.diagnostics.arenaMemory?.();
 const end = { step: 'released', arena: arenaDigest(), live: [...live.keys()].sort((a, b) => a - b), freed, memory };
 for (const line of steps) console.log(JSON.stringify(line));
 console.log(JSON.stringify(end));
