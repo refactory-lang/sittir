@@ -47,7 +47,7 @@
 
 **Files:**
 - Modify: `rust/crates/sittir-core/src/spacing.rs`, `rust/crates/sittir-core/src/spacing/splice.rs`, `rust/crates/sittir-core/src/options.rs`
-- Modify: `packages/python/grammar.sittir.ts` (`layout.newline`, as formatting section 7 writes it: `{ outside, within }`), and the wire and options emitters that read it
+- Modify: `packages/python/grammar.sittir.ts`, one line: `layout.newline`, as formatting section 7 writes it (`{ outside, within }`), and the wire and options emitters that read it. The key is also part of sittir-vocab's line-break options, so the two agree on its form before Step 3
 - Test: `packages/python/tests/comment-ends-line.test.ts`, `rust/crates/sittir-core/tests/`
 
 **Interfaces:**
@@ -70,7 +70,8 @@ expect(commented('x = a + b\n', 'b', 'leading', '# c1', '# c2')).toBe('x = a + b
 - [ ] **Step 3:** The writer counts the open `(`, `[` and `{` of the tokens it writes and of the source it copies, for a language whose `layout.newline` says so. A comment that ends its line at depth 0 is held until the next line break between two tokens.
 - [ ] **Step 4:** The tests pass. The other languages' `comment-ends-line` tests of the branch are left out here; Task 5 takes them.
 - [ ] **Step 5:** A render without comments in a paired ARM64 run, python and typescript: no slower row.
-- [ ] **Step 6:** Commit, push, draft PR. Its text lists the outputs that change in python.
+- [ ] **Step 6: The interim rule.** If the portable API carries comments on master by then, the same PR takes python out of the rule that puts a carried comment above the statement: `return /* n */ x;` from rust gives `return x # n`.
+- [ ] **Step 7:** Commit, push, draft PR. Its text lists the outputs that change in python.
 
 ### Task 2: The names of the forms come from the bindings
 
@@ -122,7 +123,7 @@ expect(() => put('return y;', 'y', 'leading', 'a\nb')).toThrow(/statement/);   /
 expect(put('return y;', 'y', 'leading', '* x')).toBe('return /* * x */ y;');
 ```
 
-	`put` runs once with `build.comment(text)` and once with the bare text, and both give the same. Python: `return y # why`, `while c: # why`, `f(a, b) # why` for `a`. Then: a part moved from an own line into a line after the call gets the block form; one comment on two sides gets two forms; `side.at(-1)` shows the picked comment right after `push`; outside an edit `build.comment('why')` is `// why`.
+	`put` runs once with `build.comment(text)` and once with the bare text, and both give the same. Python: `return y # why`, `while c: # why`. In brackets the line may end, so there the comment stays at its item, by the writer's one rule: `f(# why⏎a, b)` for `a`, `f(a, # why⏎b)` for `b`. Then: a part moved from an own line into a line after the call gets the block form; one comment on two sides gets two forms; `side.at(-1)` shows the picked comment right after `push`; outside an edit `build.comment('why')` is `// why`.
 - [ ] **Step 2:** The form is picked in `#entryTaken`, where the side is known, and again when the edit ends for a part that was moved. A part that was read says by its source whether it starts a line; a new one by what its list puts between two items. A line that python continues with `\` doesn't count.
 - [ ] **Step 3: One space** behind the mark unless the text brings one, and before the closing mark of a block.
 - [ ] **Step 4:** The [probe](../probes/2026-12-31-comment-forms/README.md) again, with `build.comment` in place of the marks: every place is the same code in typescript, go, python and rust.
@@ -160,5 +161,5 @@ expect(put('return y;', 'y', 'leading', '* x')).toBe('return /* * x */ y;');
 - [ ] **Step 1:** Every row of the formatting spec's tables is a test in every language it names, and so are the outputs the parked branch got wrong: rust's parsed `f(// a⏎);` keeps its comment, and `a; // c⏎    // d` keeps the second line's indent.
 - [ ] **Step 2:** The writer asks the three questions of section 5 at a gap where a comment has ended the line, and nowhere else.
 - [ ] **Step 3:** `build.comment` with a text of several lines on a value gives `return y; // a⏎// b` in typescript and go; the refusal of Task 3 goes.
-- [ ] **Step 4:** The portable build no longer puts a carried comment above the statement. Python drops out of that rule with Task 1 already.
+- [ ] **Step 4:** The portable build no longer puts a carried comment above the statement. Python drops out of that rule with Task 1, Step 6.
 - [ ] **Step 5:** A render without comments in a paired ARM64 run: no slower row. One more call at each refused place was estimated and not measured.
