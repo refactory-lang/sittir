@@ -7,7 +7,7 @@ What a builder takes, what a node gives back, and what neither lets you write.
 | section | state |
 | --- | --- |
 | [1. A builder never writes wrong code](#1-a-builder-never-writes-wrong-code) | the principle. Keys, slots and texts are checked today |
-| [2. What a builder is given](#2-what-a-builder-is-given) | built, except most of [what a kind may write around a node](#what-a-kind-may-write-around-it), [what the vocabulary gives a builder](#what-the-vocabulary-gives-a-builder), and the slots of a draft, which still take what a setter takes ([issue 1726](https://github.com/refactory-lang/sittir/issues/1726)) |
+| [2. What a builder is given](#2-what-a-builder-is-given) | built, except most of [what a kind may write around a node](#what-a-kind-may-write-around-it), [what the vocabulary gives a builder](#what-the-vocabulary-gives-a-builder), [comments](#comments), and the slots of a draft, which still take what a setter takes ([issue 1726](https://github.com/refactory-lang/sittir/issues/1726)) |
 | [3. Groups sit on their parent](#3-groups-sit-on-their-parent) | built |
 | [4. Optional branches and arms](#4-optional-branches-and-arms) | built, except [a node's type knows its arm](#a-nodes-type-knows-its-arm) ([plan](../plans/2026-12-02-arm-shapes.md)) |
 | [5. A parent that is only a choice](#5-a-parent-that-is-only-a-choice) | built |
@@ -230,6 +230,80 @@ The signature for one name ends in `...none: never[]`. Tried on a small declarat
 
 - *For it:* the number of arguments decides, so no text is read for its shape, and one spelling serves both surfaces.
 - *Against it:* there `identifier` is one kind of the grammar, and this makes it build another one. In go the result is a `qualifiedType`, which the call doesn't say.
+
+### Comments
+
+*Not built ([plan](../plans/2026-12-31-comments-in-an-edit.md)). Decided by the user, 2026-12-31, on [issue 1926](https://github.com/refactory-lang/sittir/issues/1926).*
+
+```ts
+fn.$update((draft, build) => {
+	draft.body.statements[0].$trivia.leading.push(build.comment('keep the order'));
+	draft.body.statements[1].expression.$trivia.leading.push(build.comment('why'));
+});
+```
+
+**The caller says where, `build.comment(text)` picks the form.** The sides `leading`, `trailing` and `inner` say where, as for any comment ("$leading/$trailing/$inner would still be used to determine where to place the block/doc/line comment"). The form follows from the place, which the edit knows ("the builder itself should have that path context \"ambiently\"").
+
+| the side | the form | typescript | python |
+| --- | --- | --- | --- |
+| `leading` of a part that starts a line | a line comment above it, one for each line of text | `// why⏎return y;` | `# why⏎return y` |
+| `trailing`, where the line ends behind the part | a line comment | `return y; // why` | `return y # why` |
+| any other, so inside a line | a block comment | `return /* why */ y;`, `f(a /* why */, b)` | the next row |
+| the same, but the language has no block comment, or it can't hold the text | the [lowering](2026-12-30-lowerings-design.md#7-the-lowerings-for-comments) for `block-comments`: line comments, at the [end of the line](2026-12-25-formatting-design.md#a-comment-that-ends-its-line) | `return y; // a⏎// b` for a text of two lines | `return y # why`, `while c: # why` |
+
+- **Python has no block comment** (the user: "build.comment calls block.comment which for python lowers to the line comments.....", and for its place "End of the line"). So the same edit works in all six languages.
+- **What a block comment can't hold** inside a line: a text with `*/`, and a text of several lines. JavaScript and go take a block comment over two lines for a line end: `return /* a⏎b */ y` returns `undefined`. Such a text becomes line comments. Where a line may end they stay, `f(a, // a⏎// b⏎b)`; elsewhere they go to the end of the line. *Until the writer can move them in typescript and go,* `build.comment` refuses such a text there and names the statement as the place for it.
+- **Picked when it is put on the side.** Right after `push`, the side shows the comment in its form. A part that the edit moves later has its comment picked again when the edit ends. A comment kept in a variable has no form yet, and put on two sides it gets one for each.
+- **A bare text is the same** (the user: "Yes, the same"): `leading.push('why')` means `leading.push(build.comment('why'))`. A text that brings its mark, `'// why'` or `'/* why */'`, states its form. (Today a bare text becomes `//why` in every place.)
+- **One space** stands between the mark and the text, unless the text brings one. The builders of one form, such as `comment.line`, take the text as it is.
+- **Outside an edit there is no place yet,** so `build.comment(text)` gives a line comment there, as today.
+
+**A side takes only a comment that can stand there** (the user: "leading/trailing shouldn't accept that as a kind in the slot"). A line comment in front of the value of typescript's `return y;` would end the statement, so that side takes a block comment and no line comment. A draft refuses comments at some places already ("holds no comment of the kind … before it", where the text would not be read as a comment); this is the same refusal for one more reason. The error names the side and `build.comment(text)`.
+
+| who can see it | typescript, go | python |
+| --- | --- | --- |
+| **the type of the side,** where the slot alone tells | before the value of `return`: no line comment | before and after what a statement holds outside of brackets, as the value of `return` or the condition of `while`: no comment by its form. In a call's arguments: any |
+| **the edit,** where only the place tells, when the comment is put there, and again when the edit ends if its part was moved | before the `a` of `return a + b` | before the `a` of `x = a + b`, but not of `x = (a + b)` |
+| **only the writer,** where the place isn't known | a node that stands alone | the same |
+
+**What counts as put there:** what a caller puts on a side of a draft, by `push`, `splice` or an assignment, as a node or as a text that states its form (`leading.push('// c')`). A type can't look into a text, so for a text it is always the edit that refuses. A comment is not put there but came with its node in these cases, and none of them refuses it:
+
+| | then |
+| --- | --- |
+| `node.$trivia.with({ leading: ['// c'] })`, or the root of a `$withEdits` | the result stands alone, so its place isn't known |
+| a node with such a comment given to a builder's config, a setter, `$with.slot(…)` or a slot of a draft, or moved within a draft | the comment is carried |
+
+The writer moves a carried comment to the [end of the line](2026-12-25-formatting-design.md#a-comment-that-ends-its-line) where it can't stay. *Until its part for a language is built, such a comment prints as it does today:* `return // c⏎y` in typescript and go. That is then the one way left to that output. Python's part comes first.
+
+An accepted comment is written as the [formatting spec](2026-12-25-formatting-design.md#a-comment-that-ends-its-line) says, so a line comment still goes past a `;` or `,` right behind it.
+
+**Each fact has one source:**
+
+| fact | source |
+| --- | --- |
+| whether a line may end at a gap | derived once per gap ([formatting, section 7](2026-12-25-formatting-design.md#7-what-an-option-may-not-do)); in python, whether a bracket is open around the place |
+| whether a part starts a line, and whether one ends behind it | the source around a part that was read; for a new one, what its list puts between two items |
+| whether the language has the form | the claim of `comment.block` in its bindings |
+
+A language's edits hold these as generated code, never as a table.
+
+**The builders of the forms are named by their paths,** and the names come from `bindings.scm`, through the generated `grammar.bindings.ts` (the user: "those paths should be added to grammar.bindings.ts automatically from bindings.scm"). No name of a form is written by hand.
+
+| path claimed in `bindings.scm` | builder | languages | today |
+| --- | --- | --- | --- |
+| `comment.line` | `comment.line(text)` | all six | `comment.line`; rust `comment.lineComment`, c# `comment.arm1`, java `lineComment`, python `comment` |
+| `comment.block` | `comment.block(text)` | all but python | `comment.block`; rust `comment.blockComment`, c# `comment.arm2`, java `blockComment` |
+| `comment.block.doc` | `comment.block.doc(text)` | typescript, java, rust, c# | by hand: `comment.block('* …')` |
+| `comment.line.doc` | `comment.line.doc(text)` | rust, c# | rust: a builder for each mark; c#: by hand |
+
+- **Java gets `comment`.** Today it has none, so its sides take no comment as text at all: "this grammar has no ir.comment".
+- **A doc builder writes its marks:** `comment.block.doc('Adds two numbers.')` gives `/** Adds two numbers. */`, and over several lines the column of `*`. It stands on lines of its own above the part.
+
+*Open: one name, `comment.doc`, for the form a language documents with. No bindings claim such a path.*
+
+**Tried** on 1,846 nodes of real code, with a line comment above what starts a line and a block comment inside a line: typescript, go and python are the same code to their own parsers, and rustfmt reads rust's. Python's end of the line was tried on [issue 1835](https://github.com/refactory-lang/sittir/issues/1835#issuecomment-8237577367): right in 1,116 of 1,119 places, and in the other 3 the comment goes on to the next real line end. The [scripts](../probes/2026-12-31-comment-forms/README.md) of the first test.
+
+**Prior art.** Babel's `addComment(node, side, text, line?)` writes a block comment unless the caller asks for a line; the caller picks the side. LibCST gives a comment to a statement or a bracket and to no expression, so python's rule is in its types. recast puts parentheses around a `return` value with a comment, which would add a node. ts-morph has `addJsDoc(text)` for a declaration. None of them picks the form by the place.
 
 ### Which kind a node goes into
 
