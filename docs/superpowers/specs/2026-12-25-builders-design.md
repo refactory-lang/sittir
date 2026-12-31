@@ -130,7 +130,7 @@ Neither can stand in for the other. A path can't say that go writes `0x` before 
 | --- | --- | --- |
 | the numbers and booleans of rust, typescript, python, go, java and c# | taken | the same kinds, the same output |
 | an escape or a character by its octal digits (`\12`) in typescript, python, go and java | takes a number, because its digits look like one | takes text: its path is `literal.string.escape` or `literal.character`. *Proposed* |
-| regex's `decimalDigits` | takes a number | takes text, until regex has bindings. *Proposed* |
+| regex's `decimalDigits`, and with it `countQuantifier(3)` | takes a number | the same: regex gets a first binding, for its digits (the user, 2026-12-31) |
 
 **Which kind a bare number at a slot becomes** goes on as now. Of the slot's kinds that take a number, it is the first whose pattern accepts the number as JavaScript prints it, the grammar's default first. So `1` is the decimal integer, never a hex one, and c#'s `1.5f` stays a kind the caller names.
 
@@ -157,7 +157,7 @@ Neither can stand in for the other. A path can't say that go writes `0x` before 
 - **Each part is what its slot makes of a text.** Rust's `crate`, `self` and `super` need no rule: the left slot already takes them as kinds, so `crate::a` and `super::super::a` hold what the parser reads.
 - **A mark in front** means that nothing stands on the left, where the grammar allows that: rust's `::a::b` is `::a` with the name `b`, as parsed.
 - **Every part is a plain name.** `A<B>.C`, a part with a space and an empty part are refused, and the error names the part. A part with type arguments is built from nodes.
-- **A text without a mark** is refused where the grammar needs one. That changes one builder: rust's `qualifiedIdentifier('a')` writes `::a` today, which nobody reads from the call. It would refuse `'a'` and take `'::a'`. *Proposed.*
+- **A text without a mark** is refused where the grammar needs one. That changes one builder: rust's `qualifiedIdentifier('a')` writes `::a` today, which nobody reads from the call. It refuses `'a'` and takes `'::a'`, as part of this design (the user, 2026-12-31: "Let's fix this as part of that larger design").
 - **A third part where two fit** is refused at run time, and by the types in a text written at the call: go's `qualifiedType('a.b.C')`.
 - **A kind that no such text can spell** gets nothing: python's `memberType`, whose left end has type arguments.
 - **Default builders only.** The strict ones take nodes and the portable ones structures, as before.
