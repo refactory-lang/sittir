@@ -165,6 +165,12 @@ export function currentHandle(): EngineHandle | undefined {
 	return active;
 }
 
+/** The view of the unwrapped data of a read node, made by the engine in scope, whose storage says which view. */
+export function viewInScope(data: NodeData): object {
+	if (active === undefined) throw new Error('a read node is viewed through the engine that read its tree, and no engine is in scope');
+	return (active.view as ViewNode)(data, active, null);
+}
+
 export const NO_ENGINE = 'node has no engine; render it with engine.render(node)';
 
 export const ENGINE_DISPOSED = 'engine disposed; render it with engine.render(node)';

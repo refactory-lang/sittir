@@ -70,6 +70,7 @@ export interface GeneratedFiles {
 	factoriesSetters: string;
 	factoriesCounts: string;
 	factoriesData: string;
+	factoriesWith: string;
 	factoriesDrafts: string;
 	factoriesDispatch: string;
 	builderNamespaceFiles: Readonly<Record<string, string>>;
@@ -338,6 +339,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			factoriesSetters: emitted.factoriesSetters,
 			factoriesCounts: emitted.factoriesCounts,
 			factoriesData: emitted.factoriesData,
+			factoriesWith: emitted.factoriesWith,
 			factoriesDrafts: emitted.factoriesDrafts,
 			factoriesDispatch: emitted.factoriesDispatch,
 			builderNamespaceFiles: Object.fromEntries(overlayModules),

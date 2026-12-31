@@ -426,7 +426,7 @@ function emitRecordHandle(node: AuthoredCompound | AssembledList | AssembledAlia
 		...list.tail,
 		'    [Symbol.dispose]: handleDispose',
 		'  };',
-		receivedMembers('$with', ctx.settersOf(node.kind).map((name) => `${name}: O.${setterMember(name)}`)),
+		receivedMembers('$with', ctx.settersOf(node.kind).map((name) => `${name}: W.${setterMember(name)}`)),
 		triviaMembers(trivia),
 		...(isInterior ? [`  node.$verbatim = opaqueTextOf(${['node', ...requiredTextWord(accessors, places)].join(', ')});`] : []),
 		...presence,
@@ -565,7 +565,7 @@ export class WrapEmitter implements CodegenEmitter<string> {
 			...(this.#rootEmptyForm() !== undefined ? [`import type { ${this.#rootEmptyForm()} } from './types.js';`] : []),
 			DELIMITER_IMPORT,
 			"import type * as T from './types-internal.js';",
-			"import * as O from './factories/objects.js';",
+			"import * as W from './factories/with.js';",
 			'',
 			'export type ParsedOfData<D> = D extends { readonly $type: infer Id }',
 			'  ? Id extends keyof T.ParsedByKindId',
@@ -613,11 +613,11 @@ export class WrapEmitter implements CodegenEmitter<string> {
 			"): T.ParsedByKindId[D['$type'] & keyof T.ParsedByKindId] & Pick<D, Extract<keyof D, keyof ParsedRoot>>;",
 			'export function wrapNode(data: _UntypedNode, tree: TreeHandle): unknown;',
 			'export function wrapNode(data: _UntypedNode, tree: TreeHandle): unknown {',
-			'  return inTreeEngine(tree, () => (isRecordPosition(data) ? (viewRecord(data, tree) ?? wrapNode(rowData(data) as _UntypedNode, tree)) : O.viewNode(data as NodeData, currentHandle(), null)));',
+			'  return inTreeEngine(tree, () => (isRecordPosition(data) ? (viewRecord(data, tree) ?? wrapNode(rowData(data) as _UntypedNode, tree)) : viewInScope(data as NodeData)));',
 			'}',
 			''
 		);
-		return pruneUnusedImports(lines, ['Delimiter', 'NonEmptyArray', 'O', 'ParsedRoot', 'TwoOrMoreArray', ...WRAP_TYPES, ...utils]).join('\n');
+		return pruneUnusedImports(lines, ['Delimiter', 'NonEmptyArray', 'W', 'ParsedRoot', 'TwoOrMoreArray', ...WRAP_TYPES, ...utils]).join('\n');
 	}
 }
 
@@ -630,6 +630,7 @@ const WRAP_UTILS = [
 	'childItems',
 	'childSlot',
 	'currentHandle',
+	'viewInScope',
 	'groupField',
 	'handleDispose',
 	'handleEngine',

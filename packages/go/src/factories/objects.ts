@@ -20,7 +20,7 @@ import type {
 	WidenSlots,
 	RefusedWordsAt
 } from '@sittir/types';
-import type { Held, EngineHandle, ListViewWrapper, NodeData, ObjectLink, WithMembers } from '@sittir/common/utils';
+import type { Held, EngineHandle, ListViewWrapper, NodeData, ObjectLink } from '@sittir/common/utils';
 import {
 	currentHandle,
 	checkDelimited,
@@ -46,7 +46,6 @@ import {
 	ERROR_KIND_ID,
 	startOf,
 	placeSlot,
-	callSetter,
 	objectSlot,
 	objectSlots,
 	objectList,
@@ -76,6 +75,85 @@ import {
 	blankArmRead
 } from '@sittir/common/utils';
 import * as D from './data.js';
+import {
+	$with$alternative,
+	$with$argument,
+	$with$arguments,
+	$with$body,
+	$with$bounds,
+	$with$call,
+	$with$callee,
+	$with$capacity,
+	$with$cases,
+	$with$channel,
+	$with$clause,
+	$with$communication,
+	$with$condition,
+	$with$consequence,
+	$with$constSpecs,
+	$with$content,
+	$with$declarators,
+	$with$delimiter,
+	$with$element,
+	$with$elements,
+	$with$exponent,
+	$with$exponentSign,
+	$with$expression,
+	$with$expressions,
+	$with$fieldDeclarations,
+	$with$fraction,
+	$with$function,
+	$with$identifiers,
+	$with$importSpecs,
+	$with$index,
+	$with$initializer,
+	$with$integer,
+	$with$interfaceElems,
+	$with$items,
+	$with$iterable,
+	$with$key,
+	$with$label,
+	$with$labels,
+	$with$left,
+	$with$length,
+	$with$marker,
+	$with$members,
+	$with$module,
+	$with$name,
+	$with$names,
+	$with$object,
+	$with$operator,
+	$with$package,
+	$with$parameters,
+	$with$property,
+	$with$qualifier,
+	$with$radixPrefix,
+	$with$rawStringLiteralContent,
+	$with$receiver,
+	$with$results,
+	$with$right,
+	$with$separator,
+	$with$sizes,
+	$with$specialArgumentListGroup,
+	$with$start,
+	$with$statements,
+	$with$stop,
+	$with$tag,
+	$with$targets,
+	$with$terminator,
+	$with$trailingComma,
+	$with$type,
+	$with$typeArguments,
+	$with$typeElems,
+	$with$typeParameterDeclarations,
+	$with$typeParameters,
+	$with$typeSpecs,
+	$with$types,
+	$with$update,
+	$with$value,
+	$with$values,
+	$with$varSpecs
+} from './with.js';
 
 import {
 	type _ReservedWord_buildIdentifier,
@@ -12722,237 +12800,6 @@ export type FluentKindMap = {
 	type_constraint: T.TypeConstraint.Bound;
 };
 
-export function $with$alternative(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'alternative', args);
-}
-export function $with$argument(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'argument', args);
-}
-export function $with$arguments(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'arguments', args);
-}
-export function $with$body(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'body', args);
-}
-export function $with$bounds(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'bounds', args);
-}
-export function $with$call(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'call', args);
-}
-export function $with$callee(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'callee', args);
-}
-export function $with$capacity(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'capacity', args);
-}
-export function $with$cases(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'cases', args);
-}
-export function $with$channel(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'channel', args);
-}
-export function $with$clause(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'clause', args);
-}
-export function $with$communication(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'communication', args);
-}
-export function $with$condition(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'condition', args);
-}
-export function $with$consequence(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'consequence', args);
-}
-export function $with$constSpecs(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'constSpecs', args);
-}
-export function $with$content(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'content', args);
-}
-export function $with$declarators(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'declarators', args);
-}
-export function $with$delimiter(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'delimiter', args);
-}
-export function $with$element(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'element', args);
-}
-export function $with$elements(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'elements', args);
-}
-export function $with$exponent(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'exponent', args);
-}
-export function $with$exponentSign(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'exponentSign', args);
-}
-export function $with$expression(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'expression', args);
-}
-export function $with$expressions(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'expressions', args);
-}
-export function $with$fieldDeclarations(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'fieldDeclarations', args);
-}
-export function $with$fraction(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'fraction', args);
-}
-export function $with$function(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'function', args);
-}
-export function $with$identifiers(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'identifiers', args);
-}
-export function $with$importSpecs(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'importSpecs', args);
-}
-export function $with$index(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'index', args);
-}
-export function $with$initializer(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'initializer', args);
-}
-export function $with$integer(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'integer', args);
-}
-export function $with$interfaceElems(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'interfaceElems', args);
-}
-export function $with$items(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'items', args);
-}
-export function $with$iterable(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'iterable', args);
-}
-export function $with$key(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'key', args);
-}
-export function $with$label(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'label', args);
-}
-export function $with$labels(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'labels', args);
-}
-export function $with$left(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'left', args);
-}
-export function $with$length(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'length', args);
-}
-export function $with$marker(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'marker', args);
-}
-export function $with$members(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'members', args);
-}
-export function $with$module(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'module', args);
-}
-export function $with$name(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'name', args);
-}
-export function $with$names(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'names', args);
-}
-export function $with$object(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'object', args);
-}
-export function $with$operator(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'operator', args);
-}
-export function $with$package(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'package', args);
-}
-export function $with$parameters(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'parameters', args);
-}
-export function $with$property(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'property', args);
-}
-export function $with$qualifier(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'qualifier', args);
-}
-export function $with$radixPrefix(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'radixPrefix', args);
-}
-export function $with$rawStringLiteralContent(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'rawStringLiteralContent', args);
-}
-export function $with$receiver(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'receiver', args);
-}
-export function $with$results(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'results', args);
-}
-export function $with$right(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'right', args);
-}
-export function $with$separator(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'separator', args);
-}
-export function $with$sizes(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'sizes', args);
-}
-export function $with$specialArgumentListGroup(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'specialArgumentListGroup', args);
-}
-export function $with$start(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'start', args);
-}
-export function $with$statements(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'statements', args);
-}
-export function $with$stop(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'stop', args);
-}
-export function $with$tag(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'tag', args);
-}
-export function $with$targets(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'targets', args);
-}
-export function $with$terminator(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'terminator', args);
-}
-export function $with$trailingComma(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'trailingComma', args);
-}
-export function $with$type(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'type', args);
-}
-export function $with$typeArguments(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'typeArguments', args);
-}
-export function $with$typeElems(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'typeElems', args);
-}
-export function $with$typeParameterDeclarations(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'typeParameterDeclarations', args);
-}
-export function $with$typeParameters(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'typeParameters', args);
-}
-export function $with$typeSpecs(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'typeSpecs', args);
-}
-export function $with$types(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'types', args);
-}
-export function $with$update(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'update', args);
-}
-export function $with$value(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'value', args);
-}
-export function $with$values(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'values', args);
-}
-export function $with$varSpecs(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'varSpecs', args);
-}
 export function viewNode(
 	data: NodeData,
 	handle: EngineHandle | undefined,

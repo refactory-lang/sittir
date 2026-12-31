@@ -3,7 +3,7 @@
 import type * as T from '../types-internal.js';
 import { TSKindId } from '../kinds.js';
 import type { Admit, LeafLiteral, ListItems, NonEmptyArgs, RefuseUndeclared, RefusingConfig } from '@sittir/types';
-import type { Held, EngineHandle, NodeData, ObjectLink, WithMembers } from '@sittir/common/utils';
+import type { Held, EngineHandle, NodeData, ObjectLink } from '@sittir/common/utils';
 import {
 	currentHandle,
 	hoistRead,
@@ -16,7 +16,6 @@ import {
 	ERROR_KIND_ID,
 	startOf,
 	placeSlot,
-	callSetter,
 	objectSlot,
 	objectSlots,
 	readInterior,
@@ -40,6 +39,29 @@ import {
 	restItems
 } from '@sittir/common/utils';
 import * as D from './data.js';
+import {
+	$with$anchor,
+	$with$content,
+	$with$contents,
+	$with$definition,
+	$with$definitions,
+	$with$elements,
+	$with$groupExpression,
+	$with$groupingGroups,
+	$with$identifier,
+	$with$last,
+	$with$left,
+	$with$name,
+	$with$namedNodeExpressions,
+	$with$namedNodeGroup,
+	$with$parameters,
+	$with$prefix,
+	$with$quantifier,
+	$with$right,
+	$with$stringContent,
+	$with$supertype,
+	$with$type
+} from './with.js';
 
 import {
 	_leafRe_buildIdentifier,
@@ -1552,69 +1574,6 @@ export type FluentKindMap = {
 	_dedent: T.Dedent;
 };
 
-export function $with$anchor(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'anchor', args);
-}
-export function $with$content(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'content', args);
-}
-export function $with$contents(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'contents', args);
-}
-export function $with$definition(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'definition', args);
-}
-export function $with$definitions(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'definitions', args);
-}
-export function $with$elements(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'elements', args);
-}
-export function $with$groupExpression(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'groupExpression', args);
-}
-export function $with$groupingGroups(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'groupingGroups', args);
-}
-export function $with$identifier(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'identifier', args);
-}
-export function $with$last(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'last', args);
-}
-export function $with$left(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'left', args);
-}
-export function $with$name(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'name', args);
-}
-export function $with$namedNodeExpressions(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'namedNodeExpressions', args);
-}
-export function $with$namedNodeGroup(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'namedNodeGroup', args);
-}
-export function $with$parameters(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'parameters', args);
-}
-export function $with$prefix(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'prefix', args);
-}
-export function $with$quantifier(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'quantifier', args);
-}
-export function $with$right(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'right', args);
-}
-export function $with$stringContent(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'stringContent', args);
-}
-export function $with$supertype(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'supertype', args);
-}
-export function $with$type(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'type', args);
-}
 export function viewNode(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	switch (data.$type) {
 		case 33 /* Program */:

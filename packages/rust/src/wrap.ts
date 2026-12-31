@@ -6,7 +6,7 @@ import {
 	LIST_METHODS,
 	childItems,
 	childSlot,
-	currentHandle,
+	viewInScope,
 	groupField,
 	handleDispose,
 	handleEngine,
@@ -52,7 +52,7 @@ import type { AnyUntypedNode as _UntypedNode, NativeSlots } from '@sittir/types'
 import { TSKindId } from './kinds.js';
 import type { EmptySourceFile } from './types.js';
 import type * as T from './types-internal.js';
-import * as O from './factories/objects.js';
+import * as W from './factories/with.js';
 
 export type ParsedOfData<D> = D extends { readonly $type: infer Id }
 	? Id extends keyof T.ParsedByKindId
@@ -105,7 +105,7 @@ function viewSourceFile(data: RecordPosition, tree: TreeHandle): T.SourceFile.Pa
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { shebang: O.$with$shebang, statements: O.$with$statements, [RECEIVER]: node };
+	node.$with = { shebang: W.$with$shebang, statements: W.$with$statements, [RECEIVER]: node };
 	node.$trivia = {
 		leading: triviaLeading,
 		trailing: triviaTrailing,
@@ -156,7 +156,7 @@ function viewExpressionStatement(data: RecordPosition, tree: TreeHandle): T.Expr
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { content: O.$with$content, [RECEIVER]: node };
+	node.$with = { content: W.$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.ExpressionStatement.Parsed;
 }
@@ -193,7 +193,7 @@ function viewMacroRule(data: RecordPosition, tree: TreeHandle): T.MacroRule.Pars
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { matcher: O.$with$matcher, transcriber: O.$with$transcriber, [RECEIVER]: node };
+	node.$with = { matcher: W.$with$matcher, transcriber: W.$with$transcriber, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.MacroRule.Parsed;
 }
@@ -230,7 +230,7 @@ function viewTokenBindingPattern(data: RecordPosition, tree: TreeHandle): T.Toke
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { name: O.$with$name, fragment: O.$with$fragment, [RECEIVER]: node };
+	node.$with = { name: W.$with$name, fragment: W.$with$fragment, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.TokenBindingPattern.Parsed;
 }
@@ -273,7 +273,7 @@ function viewTokenRepetitionPattern(data: RecordPosition, tree: TreeHandle): T.T
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { tokens: O.$with$tokens, separator: O.$with$separator, kleene: O.$with$kleene, [RECEIVER]: node };
+	node.$with = { tokens: W.$with$tokens, separator: W.$with$separator, kleene: W.$with$kleene, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.TokenRepetitionPattern.Parsed;
 }
@@ -314,7 +314,7 @@ function viewTokenRepetition(data: RecordPosition, tree: TreeHandle): T.TokenRep
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { tokens: O.$with$tokens, separator: O.$with$separator, kleene: O.$with$kleene, [RECEIVER]: node };
+	node.$with = { tokens: W.$with$tokens, separator: W.$with$separator, kleene: W.$with$kleene, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.TokenRepetition.Parsed;
 }
@@ -428,7 +428,7 @@ function viewNonSpecialToken(data: RecordPosition, tree: TreeHandle): T.NonSpeci
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { content: O.$with$content, [RECEIVER]: node };
+	node.$with = { content: W.$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.NonSpecialToken.Parsed;
 }
@@ -461,7 +461,7 @@ function viewAttributeItem(data: RecordPosition, tree: TreeHandle): T.AttributeI
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { attribute: O.$with$attribute, [RECEIVER]: node };
+	node.$with = { attribute: W.$with$attribute, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.AttributeItem.Parsed;
 }
@@ -494,7 +494,7 @@ function viewInnerAttributeItem(data: RecordPosition, tree: TreeHandle): T.Inner
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { attribute: O.$with$attribute, [RECEIVER]: node };
+	node.$with = { attribute: W.$with$attribute, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.InnerAttributeItem.Parsed;
 }
@@ -534,7 +534,7 @@ function viewAttribute(data: RecordPosition, tree: TreeHandle): T.Attribute.Pars
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { path: O.$with$path, input: O.$with$input, [RECEIVER]: node };
+	node.$with = { path: W.$with$path, input: W.$with$input, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.Attribute.Parsed;
 }
@@ -593,7 +593,7 @@ function viewForeignModItem(data: RecordPosition, tree: TreeHandle): T.ForeignMo
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { unsafe: O.$with$unsafe, externModifier: O.$with$externModifier, body: O.$with$body, [RECEIVER]: node };
+	node.$with = { unsafe: W.$with$unsafe, externModifier: W.$with$externModifier, body: W.$with$body, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.ForeignModItem.Parsed;
 }
@@ -626,7 +626,7 @@ function viewDeclarationList(data: RecordPosition, tree: TreeHandle): T.Declarat
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { declarations: O.$with$declarations, [RECEIVER]: node };
+	node.$with = { declarations: W.$with$declarations, [RECEIVER]: node };
 	node.$trivia = {
 		leading: triviaLeading,
 		trailing: triviaTrailing,
@@ -709,11 +709,11 @@ function viewUnionItem(data: RecordPosition, tree: TreeHandle): T.UnionItem.Pars
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		visibilityModifier: O.$with$visibilityModifier,
-		name: O.$with$name,
-		typeParameters: O.$with$typeParameters,
-		whereClause: O.$with$whereClause,
-		body: O.$with$body,
+		visibilityModifier: W.$with$visibilityModifier,
+		name: W.$with$name,
+		typeParameters: W.$with$typeParameters,
+		whereClause: W.$with$whereClause,
+		body: W.$with$body,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
@@ -792,11 +792,11 @@ function viewEnumItem(data: RecordPosition, tree: TreeHandle): T.EnumItem.Parsed
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		visibilityModifier: O.$with$visibilityModifier,
-		name: O.$with$name,
-		typeParameters: O.$with$typeParameters,
-		whereClause: O.$with$whereClause,
-		body: O.$with$body,
+		visibilityModifier: W.$with$visibilityModifier,
+		name: W.$with$name,
+		typeParameters: W.$with$typeParameters,
+		whereClause: W.$with$whereClause,
+		body: W.$with$body,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
@@ -880,7 +880,7 @@ function viewEnumVariantList(data: RecordPosition, tree: TreeHandle): T.EnumVari
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { elements: O.$with$elements, [RECEIVER]: node };
+	node.$with = { elements: W.$with$elements, [RECEIVER]: node };
 	node.$trivia = {
 		leading: triviaLeading,
 		trailing: triviaTrailing,
@@ -945,10 +945,10 @@ function viewEnumVariant(data: RecordPosition, tree: TreeHandle): T.EnumVariant.
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		visibilityModifier: O.$with$visibilityModifier,
-		name: O.$with$name,
-		body: O.$with$body,
-		value: O.$with$value,
+		visibilityModifier: W.$with$visibilityModifier,
+		name: W.$with$name,
+		body: W.$with$body,
+		value: W.$with$value,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
@@ -1032,7 +1032,7 @@ function viewFieldDeclarationList(data: RecordPosition, tree: TreeHandle): T.Fie
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { elements: O.$with$elements, [RECEIVER]: node };
+	node.$with = { elements: W.$with$elements, [RECEIVER]: node };
 	node.$trivia = {
 		leading: triviaLeading,
 		trailing: triviaTrailing,
@@ -1093,9 +1093,9 @@ function viewFieldDeclaration(data: RecordPosition, tree: TreeHandle): T.FieldDe
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		visibilityModifier: O.$with$visibilityModifier,
-		name: O.$with$name,
-		type: O.$with$type,
+		visibilityModifier: W.$with$visibilityModifier,
+		name: W.$with$name,
+		type: W.$with$type,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
@@ -1181,7 +1181,7 @@ function viewOrderedFieldDeclarationList(data: RecordPosition, tree: TreeHandle)
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { elements: O.$with$elements, [RECEIVER]: node };
+	node.$with = { elements: W.$with$elements, [RECEIVER]: node };
 	node.$trivia = {
 		leading: triviaLeading,
 		trailing: triviaTrailing,
@@ -1242,9 +1242,9 @@ function viewExternCrateDeclaration(data: RecordPosition, tree: TreeHandle): T.E
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		visibilityModifier: O.$with$visibilityModifier,
-		module: O.$with$module,
-		name: O.$with$name,
+		visibilityModifier: W.$with$visibilityModifier,
+		module: W.$with$module,
+		name: W.$with$name,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
@@ -1301,10 +1301,10 @@ function viewConstItem(data: RecordPosition, tree: TreeHandle): T.ConstItem.Pars
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		visibilityModifier: O.$with$visibilityModifier,
-		name: O.$with$name,
-		type: O.$with$type,
-		value: O.$with$value,
+		visibilityModifier: W.$with$visibilityModifier,
+		name: W.$with$name,
+		type: W.$with$type,
+		value: W.$with$value,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
@@ -1377,14 +1377,14 @@ function viewStaticItem(data: RecordPosition, tree: TreeHandle): T.StaticItem.Pa
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		visibilityModifier: O.$with$visibilityModifier,
-		unsafe: O.$with$unsafe,
-		safe: O.$with$safe,
-		byReference: O.$with$byReference,
-		mutable: O.$with$mutable,
-		name: O.$with$name,
-		type: O.$with$type,
-		value: O.$with$value,
+		visibilityModifier: W.$with$visibilityModifier,
+		unsafe: W.$with$unsafe,
+		safe: W.$with$safe,
+		byReference: W.$with$byReference,
+		mutable: W.$with$mutable,
+		name: W.$with$name,
+		type: W.$with$type,
+		value: W.$with$value,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
@@ -1458,12 +1458,12 @@ function viewTypeItem(data: RecordPosition, tree: TreeHandle): T.TypeItem.Parsed
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		visibilityModifier: O.$with$visibilityModifier,
-		name: O.$with$name,
-		typeParameters: O.$with$typeParameters,
-		whereClause: O.$with$whereClause,
-		value: O.$with$value,
-		trailingWhereClause: O.$with$trailingWhereClause,
+		visibilityModifier: W.$with$visibilityModifier,
+		name: W.$with$name,
+		typeParameters: W.$with$typeParameters,
+		whereClause: W.$with$whereClause,
+		value: W.$with$value,
+		trailingWhereClause: W.$with$trailingWhereClause,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
@@ -1570,18 +1570,18 @@ function viewFunctionItem(data: RecordPosition, tree: TreeHandle): T.FunctionIte
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		visibilityModifier: O.$with$visibilityModifier,
-		defaultness: O.$with$defaultness,
-		const: O.$with$const,
-		async: O.$with$async,
-		unsafe: O.$with$unsafe,
-		extern: O.$with$extern,
-		name: O.$with$name,
-		typeParameters: O.$with$typeParameters,
-		parameters: O.$with$parameters,
-		returnType: O.$with$returnType,
-		whereClause: O.$with$whereClause,
-		body: O.$with$body,
+		visibilityModifier: W.$with$visibilityModifier,
+		defaultness: W.$with$defaultness,
+		const: W.$with$const,
+		async: W.$with$async,
+		unsafe: W.$with$unsafe,
+		extern: W.$with$extern,
+		name: W.$with$name,
+		typeParameters: W.$with$typeParameters,
+		parameters: W.$with$parameters,
+		returnType: W.$with$returnType,
+		whereClause: W.$with$whereClause,
+		body: W.$with$body,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
@@ -1688,18 +1688,18 @@ function viewFunctionSignatureItem(data: RecordPosition, tree: TreeHandle): T.Fu
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		visibilityModifier: O.$with$visibilityModifier,
-		defaultness: O.$with$defaultness,
-		const: O.$with$const,
-		async: O.$with$async,
-		unsafe: O.$with$unsafe,
-		safe: O.$with$safe,
-		extern: O.$with$extern,
-		name: O.$with$name,
-		typeParameters: O.$with$typeParameters,
-		parameters: O.$with$parameters,
-		returnType: O.$with$returnType,
-		whereClause: O.$with$whereClause,
+		visibilityModifier: W.$with$visibilityModifier,
+		defaultness: W.$with$defaultness,
+		const: W.$with$const,
+		async: W.$with$async,
+		unsafe: W.$with$unsafe,
+		safe: W.$with$safe,
+		extern: W.$with$extern,
+		name: W.$with$name,
+		typeParameters: W.$with$typeParameters,
+		parameters: W.$with$parameters,
+		returnType: W.$with$returnType,
+		whereClause: W.$with$whereClause,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
@@ -1778,7 +1778,7 @@ function viewWhereClause(data: RecordPosition, tree: TreeHandle): T.WhereClause.
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { wherePredicates: O.$with$wherePredicates, [RECEIVER]: node };
+	node.$with = { wherePredicates: W.$with$wherePredicates, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
 	node.length = listView.length ?? 0;
@@ -1854,12 +1854,12 @@ function viewImplItem(data: RecordPosition, tree: TreeHandle): T.ImplItem.Parsed
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		unsafe: O.$with$unsafe,
-		typeParameters: O.$with$typeParameters,
-		trait: O.$with$trait,
-		type: O.$with$type,
-		whereClause: O.$with$whereClause,
-		body: O.$with$body,
+		unsafe: W.$with$unsafe,
+		typeParameters: W.$with$typeParameters,
+		trait: W.$with$trait,
+		type: W.$with$type,
+		whereClause: W.$with$whereClause,
+		body: W.$with$body,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
@@ -1964,13 +1964,13 @@ function viewTraitItem(data: RecordPosition, tree: TreeHandle): T.TraitItem.Pars
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		visibilityModifier: O.$with$visibilityModifier,
-		unsafe: O.$with$unsafe,
-		name: O.$with$name,
-		typeParameters: O.$with$typeParameters,
-		bounds: O.$with$bounds,
-		whereClause: O.$with$whereClause,
-		body: O.$with$body,
+		visibilityModifier: W.$with$visibilityModifier,
+		unsafe: W.$with$unsafe,
+		name: W.$with$name,
+		typeParameters: W.$with$typeParameters,
+		bounds: W.$with$bounds,
+		whereClause: W.$with$whereClause,
+		body: W.$with$body,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
@@ -2041,10 +2041,10 @@ function viewAssociatedType(data: RecordPosition, tree: TreeHandle): T.Associate
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		name: O.$with$name,
-		typeParameters: O.$with$typeParameters,
-		bounds: O.$with$bounds,
-		whereClause: O.$with$whereClause,
+		name: W.$with$name,
+		typeParameters: W.$with$typeParameters,
+		bounds: W.$with$bounds,
+		whereClause: W.$with$whereClause,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
@@ -2081,7 +2081,7 @@ function viewTraitBounds(data: RecordPosition, tree: TreeHandle): T.TraitBounds.
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { bounds: O.$with$bounds, [RECEIVER]: node };
+	node.$with = { bounds: W.$with$bounds, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.TraitBounds.Parsed;
 }
@@ -2127,7 +2127,7 @@ function viewHigherRankedTraitBound(data: RecordPosition, tree: TreeHandle): T.H
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { typeParameters: O.$with$typeParameters, type: O.$with$type, [RECEIVER]: node };
+	node.$with = { typeParameters: W.$with$typeParameters, type: W.$with$type, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.HigherRankedTraitBound.Parsed;
 }
@@ -2160,7 +2160,7 @@ function viewRemovedTraitBound(data: RecordPosition, tree: TreeHandle): T.Remove
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { type: O.$with$type, [RECEIVER]: node };
+	node.$with = { type: W.$with$type, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.RemovedTraitBound.Parsed;
 }
@@ -2242,7 +2242,7 @@ function viewTypeParameters(data: RecordPosition, tree: TreeHandle): T.TypeParam
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { elements: O.$with$elements, [RECEIVER]: node };
+	node.$with = { elements: W.$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
 	node.length = listView.length ?? 0;
@@ -2287,7 +2287,7 @@ function viewConstParameter(data: RecordPosition, tree: TreeHandle): T.ConstPara
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { name: O.$with$name, type: O.$with$type, default: O.$with$default, [RECEIVER]: node };
+	node.$with = { name: W.$with$name, type: W.$with$type, default: W.$with$default, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.ConstParameter.Parsed;
 }
@@ -2342,7 +2342,7 @@ function viewTypeParameter(data: RecordPosition, tree: TreeHandle): T.TypeParame
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { name: O.$with$name, bounds: O.$with$bounds, default: O.$with$default, [RECEIVER]: node };
+	node.$with = { name: W.$with$name, bounds: W.$with$bounds, default: W.$with$default, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.TypeParameter.Parsed;
 }
@@ -2393,7 +2393,7 @@ function viewLifetimeParameter(data: RecordPosition, tree: TreeHandle): T.Lifeti
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { name: O.$with$name, bounds: O.$with$bounds, [RECEIVER]: node };
+	node.$with = { name: W.$with$name, bounds: W.$with$bounds, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.LifetimeParameter.Parsed;
 }
@@ -2443,11 +2443,11 @@ function viewLetDeclaration(data: RecordPosition, tree: TreeHandle): T.LetDeclar
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		mutable: O.$with$mutable,
-		name: O.$with$name,
-		type: O.$with$type,
-		value: O.$with$value,
-		alternative: O.$with$alternative,
+		mutable: W.$with$mutable,
+		name: W.$with$name,
+		type: W.$with$type,
+		value: W.$with$value,
+		alternative: W.$with$alternative,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
@@ -2505,7 +2505,7 @@ function viewUseDeclaration(data: RecordPosition, tree: TreeHandle): T.UseDeclar
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { visibilityModifier: O.$with$visibilityModifier, argument: O.$with$argument, [RECEIVER]: node };
+	node.$with = { visibilityModifier: W.$with$visibilityModifier, argument: W.$with$argument, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.UseDeclaration.Parsed;
 }
@@ -2553,7 +2553,7 @@ function viewScopedUseList(data: RecordPosition, tree: TreeHandle): T.ScopedUseL
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { path: O.$with$path, list: O.$with$list, [RECEIVER]: node };
+	node.$with = { path: W.$with$path, list: W.$with$list, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.ScopedUseList.Parsed;
 }
@@ -2630,7 +2630,7 @@ function viewUseList(data: RecordPosition, tree: TreeHandle): T.UseList.Parsed {
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { useClauses: O.$with$useClauses, [RECEIVER]: node };
+	node.$with = { useClauses: W.$with$useClauses, [RECEIVER]: node };
 	node.$trivia = {
 		leading: triviaLeading,
 		trailing: triviaTrailing,
@@ -2680,7 +2680,7 @@ function viewUseAsClause(data: RecordPosition, tree: TreeHandle): T.UseAsClause.
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { path: O.$with$path, name: O.$with$name, [RECEIVER]: node };
+	node.$with = { path: W.$with$path, name: W.$with$name, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.UseAsClause.Parsed;
 }
@@ -2718,7 +2718,7 @@ function viewUseWildcard(data: RecordPosition, tree: TreeHandle): T.UseWildcard.
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { useWildcardGroup: O.$with$useWildcardGroup, path: O.$with$path, [RECEIVER]: node };
+	node.$with = { useWildcardGroup: W.$with$useWildcardGroup, path: W.$with$path, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.path = recordPresent(node, 2) ? viewUseWildcard$path : undefined;
 	return node as unknown as T.UseWildcard.Parsed;
@@ -2752,7 +2752,7 @@ function viewParameters(data: RecordPosition, tree: TreeHandle): T.Parameters.Pa
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { elements: O.$with$elements, [RECEIVER]: node };
+	node.$with = { elements: W.$with$elements, [RECEIVER]: node };
 	node.$trivia = {
 		leading: triviaLeading,
 		trailing: triviaTrailing,
@@ -2799,7 +2799,7 @@ function viewSelfParameter(data: RecordPosition, tree: TreeHandle): T.SelfParame
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { reference: O.$with$reference, lifetime: O.$with$lifetime, mutable: O.$with$mutable, [RECEIVER]: node };
+	node.$with = { reference: W.$with$reference, lifetime: W.$with$lifetime, mutable: W.$with$mutable, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.SelfParameter.Parsed;
 }
@@ -2836,7 +2836,7 @@ function viewVariadicParameter(data: RecordPosition, tree: TreeHandle): T.Variad
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { mutable: O.$with$mutable, pattern: O.$with$pattern, [RECEIVER]: node };
+	node.$with = { mutable: W.$with$mutable, pattern: W.$with$pattern, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.VariadicParameter.Parsed;
 }
@@ -2877,7 +2877,7 @@ function viewParameter(data: RecordPosition, tree: TreeHandle): T.Parameter.Pars
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { mutable: O.$with$mutable, name: O.$with$name, type: O.$with$type, [RECEIVER]: node };
+	node.$with = { mutable: W.$with$mutable, name: W.$with$name, type: W.$with$type, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.Parameter.Parsed;
 }
@@ -2910,7 +2910,7 @@ function viewExternModifier(data: RecordPosition, tree: TreeHandle): T.ExternMod
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { abi: O.$with$abi, [RECEIVER]: node };
+	node.$with = { abi: W.$with$abi, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.ExternModifier.Parsed;
 }
@@ -2943,7 +2943,7 @@ function viewVisibilityModifier(data: RecordPosition, tree: TreeHandle): T.Visib
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { content: O.$with$content, [RECEIVER]: node };
+	node.$with = { content: W.$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.VisibilityModifier.Parsed;
 }
@@ -2980,7 +2980,7 @@ function viewBracketedType(data: RecordPosition, tree: TreeHandle): T.BracketedT
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { type: O.$with$type, trait: O.$with$trait, [RECEIVER]: node };
+	node.$with = { type: W.$with$type, trait: W.$with$trait, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.BracketedType.Parsed;
 }
@@ -3013,7 +3013,7 @@ function viewLifetime(data: RecordPosition, tree: TreeHandle): T.Lifetime.Parsed
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { name: O.$with$name, [RECEIVER]: node };
+	node.$with = { name: W.$with$name, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.Lifetime.Parsed;
 }
@@ -3050,7 +3050,7 @@ function viewArrayType(data: RecordPosition, tree: TreeHandle): T.ArrayType.Pars
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { element: O.$with$element, length: O.$with$length, [RECEIVER]: node };
+	node.$with = { element: W.$with$element, length: W.$with$length, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.ArrayType.Parsed;
 }
@@ -3127,7 +3127,7 @@ function viewTupleType(data: RecordPosition, tree: TreeHandle): T.TupleType.Pars
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { elements: O.$with$elements, [RECEIVER]: node };
+	node.$with = { elements: W.$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
 	node.length = listView.length ?? 0;
@@ -3177,7 +3177,7 @@ function viewGenericFunction(data: RecordPosition, tree: TreeHandle): T.GenericF
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { function: O.$with$function, typeArguments: O.$with$typeArguments, [RECEIVER]: node };
+	node.$with = { function: W.$with$function, typeArguments: W.$with$typeArguments, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.GenericFunction.Parsed;
 }
@@ -3223,7 +3223,7 @@ function viewGenericType(data: RecordPosition, tree: TreeHandle): T.GenericType.
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { type: O.$with$type, typeArguments: O.$with$typeArguments, [RECEIVER]: node };
+	node.$with = { type: W.$with$type, typeArguments: W.$with$typeArguments, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.GenericType.Parsed;
 }
@@ -3269,7 +3269,7 @@ function viewGenericTypeWithTurbofish(data: RecordPosition, tree: TreeHandle): T
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { type: O.$with$type, typeArguments: O.$with$typeArguments, [RECEIVER]: node };
+	node.$with = { type: W.$with$type, typeArguments: W.$with$typeArguments, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.GenericTypeWithTurbofish.Parsed;
 }
@@ -3321,7 +3321,7 @@ function viewBoundedType(data: RecordPosition, tree: TreeHandle): T.BoundedType.
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { elements: O.$with$elements, [RECEIVER]: node };
+	node.$with = { elements: W.$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.BoundedType.Parsed;
 }
@@ -3398,7 +3398,7 @@ function viewUseBounds(data: RecordPosition, tree: TreeHandle): T.UseBounds.Pars
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { bounds: O.$with$bounds, [RECEIVER]: node };
+	node.$with = { bounds: W.$with$bounds, [RECEIVER]: node };
 	node.$trivia = {
 		leading: triviaLeading,
 		trailing: triviaTrailing,
@@ -3490,7 +3490,7 @@ function viewTypeArguments(data: RecordPosition, tree: TreeHandle): T.TypeArgume
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { elements: O.$with$elements, [RECEIVER]: node };
+	node.$with = { elements: W.$with$elements, [RECEIVER]: node };
 	node.$trivia = {
 		leading: triviaLeading,
 		trailing: triviaTrailing,
@@ -3542,9 +3542,9 @@ function viewTypeBinding(data: RecordPosition, tree: TreeHandle): T.TypeBinding.
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		associatedType: O.$with$associatedType,
-		typeArguments: O.$with$typeArguments,
-		type: O.$with$type,
+		associatedType: W.$with$associatedType,
+		typeArguments: W.$with$typeArguments,
+		type: W.$with$type,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
@@ -3587,7 +3587,7 @@ function viewReferenceType(data: RecordPosition, tree: TreeHandle): T.ReferenceT
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { lifetime: O.$with$lifetime, exclusive: O.$with$exclusive, type: O.$with$type, [RECEIVER]: node };
+	node.$with = { lifetime: W.$with$lifetime, exclusive: W.$with$exclusive, type: W.$with$type, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.ReferenceType.Parsed;
 }
@@ -3639,7 +3639,7 @@ function viewAbstractType(data: RecordPosition, tree: TreeHandle): T.AbstractTyp
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { elements: O.$with$elements, [RECEIVER]: node };
+	node.$with = { elements: W.$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.AbstractType.Parsed;
 }
@@ -3691,7 +3691,7 @@ function viewDynamicType(data: RecordPosition, tree: TreeHandle): T.DynamicType.
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { elements: O.$with$elements, [RECEIVER]: node };
+	node.$with = { elements: W.$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.DynamicType.Parsed;
 }
@@ -3728,7 +3728,7 @@ function viewMacroInvocation(data: RecordPosition, tree: TreeHandle): T.MacroInv
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { callee: O.$with$callee, arguments: O.$with$arguments, [RECEIVER]: node };
+	node.$with = { callee: W.$with$callee, arguments: W.$with$arguments, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.MacroInvocation.Parsed;
 }
@@ -3765,7 +3765,7 @@ function viewUnaryExpression(data: RecordPosition, tree: TreeHandle): T.UnaryExp
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { operator: O.$with$operator, argument: O.$with$argument, [RECEIVER]: node };
+	node.$with = { operator: W.$with$operator, argument: W.$with$argument, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.UnaryExpression.Parsed;
 }
@@ -3798,7 +3798,7 @@ function viewTryExpression(data: RecordPosition, tree: TreeHandle): T.TryExpress
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { argument: O.$with$argument, [RECEIVER]: node };
+	node.$with = { argument: W.$with$argument, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.TryExpression.Parsed;
 }
@@ -3839,7 +3839,7 @@ function viewBinaryExpression(data: RecordPosition, tree: TreeHandle): T.BinaryE
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { left: O.$with$left, operator: O.$with$operator, right: O.$with$right, [RECEIVER]: node };
+	node.$with = { left: W.$with$left, operator: W.$with$operator, right: W.$with$right, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.BinaryExpression.Parsed;
 }
@@ -3876,7 +3876,7 @@ function viewAssignmentExpression(data: RecordPosition, tree: TreeHandle): T.Ass
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { left: O.$with$left, right: O.$with$right, [RECEIVER]: node };
+	node.$with = { left: W.$with$left, right: W.$with$right, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.AssignmentExpression.Parsed;
 }
@@ -3917,7 +3917,7 @@ function viewCompoundAssignmentExpr(data: RecordPosition, tree: TreeHandle): T.C
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { left: O.$with$left, operator: O.$with$operator, right: O.$with$right, [RECEIVER]: node };
+	node.$with = { left: W.$with$left, operator: W.$with$operator, right: W.$with$right, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.CompoundAssignmentExpr.Parsed;
 }
@@ -3954,7 +3954,7 @@ function viewTypeCastExpression(data: RecordPosition, tree: TreeHandle): T.TypeC
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { expression: O.$with$expression, type: O.$with$type, [RECEIVER]: node };
+	node.$with = { expression: W.$with$expression, type: W.$with$type, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.TypeCastExpression.Parsed;
 }
@@ -3987,7 +3987,7 @@ function viewReturnExpression(data: RecordPosition, tree: TreeHandle): T.ReturnE
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { expression: O.$with$expression, [RECEIVER]: node };
+	node.$with = { expression: W.$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.ReturnExpression.Parsed;
 }
@@ -4020,7 +4020,7 @@ function viewYieldExpression(data: RecordPosition, tree: TreeHandle): T.YieldExp
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { expression: O.$with$expression, [RECEIVER]: node };
+	node.$with = { expression: W.$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.YieldExpression.Parsed;
 }
@@ -4106,7 +4106,7 @@ function viewCallExpression(data: RecordPosition, tree: TreeHandle): T.CallExpre
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { function: O.$with$function, arguments: O.$with$arguments, [RECEIVER]: node };
+	node.$with = { function: W.$with$function, arguments: W.$with$arguments, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.CallExpression.Parsed;
 }
@@ -4188,7 +4188,7 @@ function viewArguments(data: RecordPosition, tree: TreeHandle): T.Arguments.Pars
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { elements: O.$with$elements, [RECEIVER]: node };
+	node.$with = { elements: W.$with$elements, [RECEIVER]: node };
 	node.$trivia = {
 		leading: triviaLeading,
 		trailing: triviaTrailing,
@@ -4231,7 +4231,7 @@ function viewParenthesizedExpression(data: RecordPosition, tree: TreeHandle): T.
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { expression: O.$with$expression, [RECEIVER]: node };
+	node.$with = { expression: W.$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.ParenthesizedExpression.Parsed;
 }
@@ -4308,7 +4308,7 @@ function viewTupleExpression(data: RecordPosition, tree: TreeHandle): T.TupleExp
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { elements: O.$with$elements, [RECEIVER]: node };
+	node.$with = { elements: W.$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
 	node.length = listView.length ?? 0;
@@ -4360,7 +4360,7 @@ function viewStructExpression(data: RecordPosition, tree: TreeHandle): T.StructE
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { type: O.$with$type, body: O.$with$body, [RECEIVER]: node };
+	node.$with = { type: W.$with$type, body: W.$with$body, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.StructExpression.Parsed;
 }
@@ -4437,7 +4437,7 @@ function viewFieldInitializerList(data: RecordPosition, tree: TreeHandle): T.Fie
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { initializers: O.$with$initializers, [RECEIVER]: node };
+	node.$with = { initializers: W.$with$initializers, [RECEIVER]: node };
 	node.$trivia = {
 		leading: triviaLeading,
 		trailing: triviaTrailing,
@@ -4493,7 +4493,7 @@ function viewShorthandFieldInitializer(data: RecordPosition, tree: TreeHandle): 
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { attributes: O.$with$attributes, name: O.$with$name, [RECEIVER]: node };
+	node.$with = { attributes: W.$with$attributes, name: W.$with$name, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.ShorthandFieldInitializer.Parsed;
 }
@@ -4543,7 +4543,7 @@ function viewFieldInitializer(data: RecordPosition, tree: TreeHandle): T.FieldIn
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { attributes: O.$with$attributes, name: O.$with$name, value: O.$with$value, [RECEIVER]: node };
+	node.$with = { attributes: W.$with$attributes, name: W.$with$name, value: W.$with$value, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.FieldInitializer.Parsed;
 }
@@ -4576,7 +4576,7 @@ function viewBaseFieldInitializer(data: RecordPosition, tree: TreeHandle): T.Bas
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { value: O.$with$value, [RECEIVER]: node };
+	node.$with = { value: W.$with$value, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.BaseFieldInitializer.Parsed;
 }
@@ -4627,9 +4627,9 @@ function viewIfExpression(data: RecordPosition, tree: TreeHandle): T.IfExpressio
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		condition: O.$with$condition,
-		consequence: O.$with$consequence,
-		alternative: O.$with$alternative,
+		condition: W.$with$condition,
+		consequence: W.$with$consequence,
+		alternative: W.$with$alternative,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
@@ -4668,7 +4668,7 @@ function viewLetCondition(data: RecordPosition, tree: TreeHandle): T.LetConditio
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { pattern: O.$with$pattern, value: O.$with$value, [RECEIVER]: node };
+	node.$with = { pattern: W.$with$pattern, value: W.$with$value, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.LetCondition.Parsed;
 }
@@ -4705,7 +4705,7 @@ function viewLetChain(data: RecordPosition, tree: TreeHandle): T.LetChain.Parsed
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { left: O.$with$left, rights: O.$with$rights, [RECEIVER]: node };
+	node.$with = { left: W.$with$left, rights: W.$with$rights, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.LetChain.Parsed;
 }
@@ -4738,7 +4738,7 @@ function viewElseClause(data: RecordPosition, tree: TreeHandle): T.ElseClause.Pa
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { body: O.$with$body, [RECEIVER]: node };
+	node.$with = { body: W.$with$body, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.ElseClause.Parsed;
 }
@@ -4786,7 +4786,7 @@ function viewMatchExpression(data: RecordPosition, tree: TreeHandle): T.MatchExp
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { subject: O.$with$subject, body: O.$with$body, [RECEIVER]: node };
+	node.$with = { subject: W.$with$subject, body: W.$with$body, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.MatchExpression.Parsed;
 }
@@ -4828,7 +4828,7 @@ function viewMatchBlock(data: RecordPosition, tree: TreeHandle): T.MatchBlock.Pa
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { matchBlockArms: O.$with$matchBlockArms, [RECEIVER]: node };
+	node.$with = { matchBlockArms: W.$with$matchBlockArms, [RECEIVER]: node };
 	node.$trivia = {
 		leading: triviaLeading,
 		trailing: triviaTrailing,
@@ -4889,12 +4889,12 @@ function viewLastMatchArm(data: RecordPosition, tree: TreeHandle): T.LastMatchAr
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		attributes: O.$with$attributes,
-		match: O.$with$match,
-		body: O.$with$body,
-		trailingComma: O.$with$trailingComma,
-		pattern: O.$with$pattern,
-		condition: O.$with$condition,
+		attributes: W.$with$attributes,
+		match: W.$with$match,
+		body: W.$with$body,
+		trailingComma: W.$with$trailingComma,
+		pattern: W.$with$pattern,
+		condition: W.$with$condition,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
@@ -4935,7 +4935,7 @@ function viewMatchPattern(data: RecordPosition, tree: TreeHandle): T.MatchPatter
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { pattern: O.$with$pattern, condition: O.$with$condition, [RECEIVER]: node };
+	node.$with = { pattern: W.$with$pattern, condition: W.$with$condition, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.MatchPattern.Parsed;
 }
@@ -4976,7 +4976,7 @@ function viewWhileExpression(data: RecordPosition, tree: TreeHandle): T.WhileExp
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { label: O.$with$label, condition: O.$with$condition, body: O.$with$body, [RECEIVER]: node };
+	node.$with = { label: W.$with$label, condition: W.$with$condition, body: W.$with$body, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.WhileExpression.Parsed;
 }
@@ -5013,7 +5013,7 @@ function viewLoopExpression(data: RecordPosition, tree: TreeHandle): T.LoopExpre
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { label: O.$with$label, body: O.$with$body, [RECEIVER]: node };
+	node.$with = { label: W.$with$label, body: W.$with$body, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.LoopExpression.Parsed;
 }
@@ -5059,10 +5059,10 @@ function viewForExpression(data: RecordPosition, tree: TreeHandle): T.ForExpress
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		label: O.$with$label,
-		target: O.$with$target,
-		iterable: O.$with$iterable,
-		body: O.$with$body,
+		label: W.$with$label,
+		target: W.$with$target,
+		iterable: W.$with$iterable,
+		body: W.$with$body,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
@@ -5097,7 +5097,7 @@ function viewConstBlock(data: RecordPosition, tree: TreeHandle): T.ConstBlock.Pa
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { body: O.$with$body, [RECEIVER]: node };
+	node.$with = { body: W.$with$body, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.ConstBlock.Parsed;
 }
@@ -5174,7 +5174,7 @@ function viewClosureParameters(data: RecordPosition, tree: TreeHandle): T.Closur
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { parameters: O.$with$parameters, [RECEIVER]: node };
+	node.$with = { parameters: W.$with$parameters, [RECEIVER]: node };
 	node.$trivia = {
 		leading: triviaLeading,
 		trailing: triviaTrailing,
@@ -5217,7 +5217,7 @@ function viewLabel(data: RecordPosition, tree: TreeHandle): T.Label.Parsed {
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { name: O.$with$name, [RECEIVER]: node };
+	node.$with = { name: W.$with$name, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.Label.Parsed;
 }
@@ -5254,7 +5254,7 @@ function viewBreakExpression(data: RecordPosition, tree: TreeHandle): T.BreakExp
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { label: O.$with$label, expression: O.$with$expression, [RECEIVER]: node };
+	node.$with = { label: W.$with$label, expression: W.$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.BreakExpression.Parsed;
 }
@@ -5287,7 +5287,7 @@ function viewContinueExpression(data: RecordPosition, tree: TreeHandle): T.Conti
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { label: O.$with$label, [RECEIVER]: node };
+	node.$with = { label: W.$with$label, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.ContinueExpression.Parsed;
 }
@@ -5324,7 +5324,7 @@ function viewIndexExpression(data: RecordPosition, tree: TreeHandle): T.IndexExp
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { object: O.$with$object, index: O.$with$index, [RECEIVER]: node };
+	node.$with = { object: W.$with$object, index: W.$with$index, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.IndexExpression.Parsed;
 }
@@ -5357,7 +5357,7 @@ function viewAwaitExpression(data: RecordPosition, tree: TreeHandle): T.AwaitExp
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { expression: O.$with$expression, [RECEIVER]: node };
+	node.$with = { expression: W.$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.AwaitExpression.Parsed;
 }
@@ -5394,7 +5394,7 @@ function viewFieldExpression(data: RecordPosition, tree: TreeHandle): T.FieldExp
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { object: O.$with$object, property: O.$with$property, [RECEIVER]: node };
+	node.$with = { object: W.$with$object, property: W.$with$property, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.FieldExpression.Parsed;
 }
@@ -5427,7 +5427,7 @@ function viewUnsafeBlock(data: RecordPosition, tree: TreeHandle): T.UnsafeBlock.
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { body: O.$with$body, [RECEIVER]: node };
+	node.$with = { body: W.$with$body, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.UnsafeBlock.Parsed;
 }
@@ -5464,7 +5464,7 @@ function viewAsyncBlock(data: RecordPosition, tree: TreeHandle): T.AsyncBlock.Pa
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { move: O.$with$move, body: O.$with$body, [RECEIVER]: node };
+	node.$with = { move: W.$with$move, body: W.$with$body, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.AsyncBlock.Parsed;
 }
@@ -5501,7 +5501,7 @@ function viewGenBlock(data: RecordPosition, tree: TreeHandle): T.GenBlock.Parsed
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { move: O.$with$move, body: O.$with$body, [RECEIVER]: node };
+	node.$with = { move: W.$with$move, body: W.$with$body, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.GenBlock.Parsed;
 }
@@ -5534,7 +5534,7 @@ function viewTryBlock(data: RecordPosition, tree: TreeHandle): T.TryBlock.Parsed
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { body: O.$with$body, [RECEIVER]: node };
+	node.$with = { body: W.$with$body, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.TryBlock.Parsed;
 }
@@ -5571,7 +5571,7 @@ function viewBlock(data: RecordPosition, tree: TreeHandle): T.Block.Parsed {
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { statements: O.$with$statements, trailingExpression: O.$with$trailingExpression, [RECEIVER]: node };
+	node.$with = { statements: W.$with$statements, trailingExpression: W.$with$trailingExpression, [RECEIVER]: node };
 	node.$trivia = {
 		leading: triviaLeading,
 		trailing: triviaTrailing,
@@ -5623,7 +5623,7 @@ function viewGenericPattern(data: RecordPosition, tree: TreeHandle): T.GenericPa
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { type: O.$with$type, typeArguments: O.$with$typeArguments, [RECEIVER]: node };
+	node.$with = { type: W.$with$type, typeArguments: W.$with$typeArguments, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.GenericPattern.Parsed;
 }
@@ -5700,7 +5700,7 @@ function viewTuplePattern(data: RecordPosition, tree: TreeHandle): T.TuplePatter
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { elements: O.$with$elements, [RECEIVER]: node };
+	node.$with = { elements: W.$with$elements, [RECEIVER]: node };
 	node.$trivia = {
 		leading: triviaLeading,
 		trailing: triviaTrailing,
@@ -5787,7 +5787,7 @@ function viewSlicePattern(data: RecordPosition, tree: TreeHandle): T.SlicePatter
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { elements: O.$with$elements, [RECEIVER]: node };
+	node.$with = { elements: W.$with$elements, [RECEIVER]: node };
 	node.$trivia = {
 		leading: triviaLeading,
 		trailing: triviaTrailing,
@@ -5843,7 +5843,7 @@ function viewTupleStructPattern(data: RecordPosition, tree: TreeHandle): T.Tuple
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { type: O.$with$type, arguments: O.$with$arguments, [RECEIVER]: node };
+	node.$with = { type: W.$with$type, arguments: W.$with$arguments, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.TupleStructPattern.Parsed;
 }
@@ -5889,7 +5889,7 @@ function viewStructPattern(data: RecordPosition, tree: TreeHandle): T.StructPatt
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { type: O.$with$type, fields: O.$with$fields, [RECEIVER]: node };
+	node.$with = { type: W.$with$type, fields: W.$with$fields, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.StructPattern.Parsed;
 }
@@ -5926,7 +5926,7 @@ function viewMutPattern(data: RecordPosition, tree: TreeHandle): T.MutPattern.Pa
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { name: O.$with$name, pattern: O.$with$pattern, [RECEIVER]: node };
+	node.$with = { name: W.$with$name, pattern: W.$with$pattern, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.MutPattern.Parsed;
 }
@@ -5967,7 +5967,7 @@ function viewRefPattern(data: RecordPosition, tree: TreeHandle): T.RefPattern.Pa
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { exclusive: O.$with$exclusive, name: O.$with$name, pattern: O.$with$pattern, [RECEIVER]: node };
+	node.$with = { exclusive: W.$with$exclusive, name: W.$with$name, pattern: W.$with$pattern, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.RefPattern.Parsed;
 }
@@ -6004,7 +6004,7 @@ function viewCapturedPattern(data: RecordPosition, tree: TreeHandle): T.Captured
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { name: O.$with$name, pattern: O.$with$pattern, [RECEIVER]: node };
+	node.$with = { name: W.$with$name, pattern: W.$with$pattern, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.CapturedPattern.Parsed;
 }
@@ -6041,7 +6041,7 @@ function viewReferencePattern(data: RecordPosition, tree: TreeHandle): T.Referen
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { exclusive: O.$with$exclusive, pattern: O.$with$pattern, [RECEIVER]: node };
+	node.$with = { exclusive: W.$with$exclusive, pattern: W.$with$pattern, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.ReferencePattern.Parsed;
 }
@@ -6074,7 +6074,7 @@ function viewNegativeLiteral(data: RecordPosition, tree: TreeHandle): T.Negative
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { value: O.$with$value, [RECEIVER]: node };
+	node.$with = { value: W.$with$value, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.NegativeLiteral.Parsed;
 }
@@ -6111,7 +6111,7 @@ function viewStringLiteral(data: RecordPosition, tree: TreeHandle): T.StringLite
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { stringOpen: O.$with$stringOpen, elements: O.$with$elements, [RECEIVER]: node };
+	node.$with = { stringOpen: W.$with$stringOpen, elements: W.$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.StringLiteral.Parsed;
 }
@@ -6158,10 +6158,10 @@ function viewRawStringLiteral(data: RecordPosition, tree: TreeHandle): T.RawStri
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		rawStringLiteralStart: O.$with$rawStringLiteralStart,
-		stringContent: O.$with$stringContent,
-		rawStringLiteralEnd: O.$with$rawStringLiteralEnd,
-		prefix: O.$with$prefix,
+		rawStringLiteralStart: W.$with$rawStringLiteralStart,
+		stringContent: W.$with$stringContent,
+		rawStringLiteralEnd: W.$with$rawStringLiteralEnd,
+		prefix: W.$with$prefix,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
@@ -6199,7 +6199,7 @@ function viewLineComment(data: RecordPosition, tree: TreeHandle): T.LineComment.
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { content: O.$with$content, [RECEIVER]: node };
+	node.$with = { content: W.$with$content, [RECEIVER]: node };
 	(node as { [SELF]?: object })[SELF] = node;
 	return node as unknown as T.LineComment.Parsed;
 }
@@ -6231,7 +6231,7 @@ function viewBlockComment(data: RecordPosition, tree: TreeHandle): T.BlockCommen
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { content: O.$with$content, [RECEIVER]: node };
+	node.$with = { content: W.$with$content, [RECEIVER]: node };
 	(node as { [SELF]?: object })[SELF] = node;
 	return node as unknown as T.BlockComment.Parsed;
 }
@@ -6265,7 +6265,7 @@ function viewShebang(data: RecordPosition, tree: TreeHandle): T.Shebang.Parsed {
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { content: O.$with$content, [RECEIVER]: node };
+	node.$with = { content: W.$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.$verbatim = opaqueTextOf(node, 2);
 	return node as unknown as T.Shebang.Parsed;
@@ -6300,7 +6300,7 @@ function viewMetavariable(data: RecordPosition, tree: TreeHandle): T.Metavariabl
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { name: O.$with$name, [RECEIVER]: node };
+	node.$with = { name: W.$with$name, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.$verbatim = opaqueTextOf(node, 2);
 	return node as unknown as T.Metavariable.Parsed;
@@ -6369,7 +6369,7 @@ function viewMacroRules(data: RecordPosition, tree: TreeHandle): T.MacroRules.Pa
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { items: O.$with$items, delimiter: O.$with$delimiter, [RECEIVER]: node };
+	node.$with = { items: W.$with$items, delimiter: W.$with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.length = recordLength(node, 2, true);
 	node.delimiter = recordDelimiter(node) ?? undefined;
@@ -6445,7 +6445,7 @@ function viewEnumVariantListElements(data: RecordPosition, tree: TreeHandle): T.
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { items: O.$with$items, delimiter: O.$with$delimiter, [RECEIVER]: node };
+	node.$with = { items: W.$with$items, delimiter: W.$with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.length = recordLength(node, 2, true);
 	node.delimiter = recordDelimiter(node) ?? undefined;
@@ -6524,7 +6524,7 @@ function viewFieldDeclarationListElements(
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { items: O.$with$items, delimiter: O.$with$delimiter, [RECEIVER]: node };
+	node.$with = { items: W.$with$items, delimiter: W.$with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.length = recordLength(node, 2, true);
 	node.delimiter = recordDelimiter(node) ?? undefined;
@@ -6605,7 +6605,7 @@ function viewOrderedFieldDeclarationListElements(
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { items: O.$with$items, delimiter: O.$with$delimiter, [RECEIVER]: node };
+	node.$with = { items: W.$with$items, delimiter: W.$with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.length = recordLength(node, 2, true);
 	node.delimiter = recordDelimiter(node) ?? undefined;
@@ -6676,7 +6676,7 @@ function viewWherePredicates(data: RecordPosition, tree: TreeHandle): T.WherePre
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { items: O.$with$items, delimiter: O.$with$delimiter, [RECEIVER]: node };
+	node.$with = { items: W.$with$items, delimiter: W.$with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.length = recordLength(node, 2, true);
 	node.delimiter = recordDelimiter(node) ?? undefined;
@@ -6752,7 +6752,7 @@ function viewTypeParametersElements(data: RecordPosition, tree: TreeHandle): T.T
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { items: O.$with$items, delimiter: O.$with$delimiter, [RECEIVER]: node };
+	node.$with = { items: W.$with$items, delimiter: W.$with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.length = recordLength(node, 2, true);
 	node.delimiter = recordDelimiter(node) ?? undefined;
@@ -6833,7 +6833,7 @@ function viewUseClauses(data: RecordPosition, tree: TreeHandle): T.UseClauses.Pa
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { items: O.$with$items, delimiter: O.$with$delimiter, [RECEIVER]: node };
+	node.$with = { items: W.$with$items, delimiter: W.$with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.length = recordLength(node, 2, true);
 	node.delimiter = recordDelimiter(node) ?? undefined;
@@ -6909,7 +6909,7 @@ function viewParametersElements(data: RecordPosition, tree: TreeHandle): T.Param
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { items: O.$with$items, delimiter: O.$with$delimiter, [RECEIVER]: node };
+	node.$with = { items: W.$with$items, delimiter: W.$with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.length = recordLength(node, 2, true);
 	node.delimiter = recordDelimiter(node) ?? undefined;
@@ -6980,7 +6980,7 @@ function viewUseBoundsElements(data: RecordPosition, tree: TreeHandle): T.UseBou
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { items: O.$with$items, delimiter: O.$with$delimiter, [RECEIVER]: node };
+	node.$with = { items: W.$with$items, delimiter: W.$with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.length = recordLength(node, 2, true);
 	node.delimiter = recordDelimiter(node) ?? undefined;
@@ -7056,7 +7056,7 @@ function viewTypeArgumentsElements(data: RecordPosition, tree: TreeHandle): T.Ty
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { items: O.$with$items, delimiter: O.$with$delimiter, [RECEIVER]: node };
+	node.$with = { items: W.$with$items, delimiter: W.$with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.length = recordLength(node, 2, true);
 	node.delimiter = recordDelimiter(node) ?? undefined;
@@ -7132,7 +7132,7 @@ function viewArgumentsElements(data: RecordPosition, tree: TreeHandle): T.Argume
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { items: O.$with$items, delimiter: O.$with$delimiter, [RECEIVER]: node };
+	node.$with = { items: W.$with$items, delimiter: W.$with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.length = recordLength(node, 2, true);
 	node.delimiter = recordDelimiter(node) ?? undefined;
@@ -7206,7 +7206,7 @@ function viewFieldInitializerListElements(
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { items: O.$with$items, delimiter: O.$with$delimiter, [RECEIVER]: node };
+	node.$with = { items: W.$with$items, delimiter: W.$with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.length = recordLength(node, 2, true);
 	node.delimiter = recordDelimiter(node) ?? undefined;
@@ -7277,7 +7277,7 @@ function viewPatterns(data: RecordPosition, tree: TreeHandle): T.Patterns.Parsed
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { items: O.$with$items, delimiter: O.$with$delimiter, [RECEIVER]: node };
+	node.$with = { items: W.$with$items, delimiter: W.$with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.length = recordLength(node, 2, true);
 	node.delimiter = recordDelimiter(node) ?? undefined;
@@ -7348,7 +7348,7 @@ function viewStructPatternElements(data: RecordPosition, tree: TreeHandle): T.St
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { items: O.$with$items, delimiter: O.$with$delimiter, [RECEIVER]: node };
+	node.$with = { items: W.$with$items, delimiter: W.$with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.length = recordLength(node, 2, true);
 	node.delimiter = recordDelimiter(node) ?? undefined;
@@ -7386,7 +7386,7 @@ function viewUseWildcardGroup(data: RecordPosition, tree: TreeHandle): T.UseWild
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { path: O.$with$path, [RECEIVER]: node };
+	node.$with = { path: W.$with$path, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.UseWildcardGroup.Parsed;
 }
@@ -7419,7 +7419,7 @@ function viewOrPatternElements(data: RecordPosition, tree: TreeHandle): T.OrPatt
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { items: O.$with$items, [RECEIVER]: node };
+	node.$with = { items: W.$with$items, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.OrPatternElements.Parsed;
 }
@@ -7462,7 +7462,7 @@ function viewDynamicTypeElements(data: RecordPosition, tree: TreeHandle): T.Dyna
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { items: O.$with$items, [RECEIVER]: node };
+	node.$with = { items: W.$with$items, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.DynamicTypeElements.Parsed;
 }
@@ -7505,7 +7505,7 @@ function viewAbstractTypeElements(data: RecordPosition, tree: TreeHandle): T.Abs
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { items: O.$with$items, [RECEIVER]: node };
+	node.$with = { items: W.$with$items, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.AbstractTypeElements.Parsed;
 }
@@ -7548,7 +7548,7 @@ function viewBoundedTypeElements(data: RecordPosition, tree: TreeHandle): T.Boun
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { items: O.$with$items, [RECEIVER]: node };
+	node.$with = { items: W.$with$items, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.BoundedTypeElements.Parsed;
 }
@@ -7581,7 +7581,7 @@ function viewParenthesizedType(data: RecordPosition, tree: TreeHandle): T.Parent
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { type: O.$with$type, [RECEIVER]: node };
+	node.$with = { type: W.$with$type, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.ParenthesizedType.Parsed;
 }
@@ -7649,7 +7649,7 @@ function viewTupleTypeElements(data: RecordPosition, tree: TreeHandle): T.TupleT
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { items: O.$with$items, delimiter: O.$with$delimiter, [RECEIVER]: node };
+	node.$with = { items: W.$with$items, delimiter: W.$with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.length = recordLength(node, 2, true);
 	node.delimiter = recordDelimiter(node) ?? undefined;
@@ -7685,7 +7685,7 @@ function viewSliceType(data: RecordPosition, tree: TreeHandle): T.SliceType.Pars
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { element: O.$with$element, [RECEIVER]: node };
+	node.$with = { element: W.$with$element, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.SliceType.Parsed;
 }
@@ -7753,7 +7753,7 @@ function viewClosureParametersElements(data: RecordPosition, tree: TreeHandle): 
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { items: O.$with$items, delimiter: O.$with$delimiter, [RECEIVER]: node };
+	node.$with = { items: W.$with$items, delimiter: W.$with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.length = recordLength(node, 2, true);
 	node.delimiter = recordDelimiter(node) ?? undefined;
@@ -7793,7 +7793,7 @@ function viewLabeledBlock(data: RecordPosition, tree: TreeHandle): T.LabeledBloc
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { label: O.$with$label, body: O.$with$body, [RECEIVER]: node };
+	node.$with = { label: W.$with$label, body: W.$with$body, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.LabeledBlock.Parsed;
 }
@@ -7839,7 +7839,7 @@ function viewAttributedElement(data: RecordPosition, tree: TreeHandle): T.Attrib
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { attributes: O.$with$attributes, expression: O.$with$expression, [RECEIVER]: node };
+	node.$with = { attributes: W.$with$attributes, expression: W.$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.AttributedElement.Parsed;
 }
@@ -7907,7 +7907,7 @@ function viewArrayExpressionListElements(data: RecordPosition, tree: TreeHandle)
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { items: O.$with$items, delimiter: O.$with$delimiter, [RECEIVER]: node };
+	node.$with = { items: W.$with$items, delimiter: W.$with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.length = recordLength(node, 2, true);
 	node.delimiter = recordDelimiter(node) ?? undefined;
@@ -7978,7 +7978,7 @@ function viewTupleExpressionElements(data: RecordPosition, tree: TreeHandle): T.
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { items: O.$with$items, delimiter: O.$with$delimiter, [RECEIVER]: node };
+	node.$with = { items: W.$with$items, delimiter: W.$with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.length = recordLength(node, 2, true);
 	node.delimiter = recordDelimiter(node) ?? undefined;
@@ -8027,7 +8027,7 @@ function viewAttributedParameter(data: RecordPosition, tree: TreeHandle): T.Attr
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { attributes: O.$with$attributes, content: O.$with$content, [RECEIVER]: node };
+	node.$with = { attributes: W.$with$attributes, content: W.$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.AttributedParameter.Parsed;
 }
@@ -8081,7 +8081,7 @@ function viewIntegerLiteralDecimal(data: RecordPosition, tree: TreeHandle): T.In
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { content: O.$with$content, suffix: O.$with$suffix, [RECEIVER]: node };
+	node.$with = { content: W.$with$content, suffix: W.$with$suffix, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.$verbatim = opaqueTextOf(node, 2);
 	return node as unknown as T.IntegerLiteralDecimal.Parsed;
@@ -8136,7 +8136,7 @@ function viewIntegerLiteralHex(data: RecordPosition, tree: TreeHandle): T.Intege
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { content: O.$with$content, suffix: O.$with$suffix, [RECEIVER]: node };
+	node.$with = { content: W.$with$content, suffix: W.$with$suffix, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.$verbatim = opaqueTextOf(node, 2);
 	return node as unknown as T.IntegerLiteralHex.Parsed;
@@ -8191,7 +8191,7 @@ function viewIntegerLiteralBinary(data: RecordPosition, tree: TreeHandle): T.Int
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { content: O.$with$content, suffix: O.$with$suffix, [RECEIVER]: node };
+	node.$with = { content: W.$with$content, suffix: W.$with$suffix, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.$verbatim = opaqueTextOf(node, 2);
 	return node as unknown as T.IntegerLiteralBinary.Parsed;
@@ -8246,7 +8246,7 @@ function viewIntegerLiteralOctal(data: RecordPosition, tree: TreeHandle): T.Inte
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { content: O.$with$content, suffix: O.$with$suffix, [RECEIVER]: node };
+	node.$with = { content: W.$with$content, suffix: W.$with$suffix, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.$verbatim = opaqueTextOf(node, 2);
 	return node as unknown as T.IntegerLiteralOctal.Parsed;
@@ -8285,7 +8285,7 @@ function viewCharLiteralPlain(data: RecordPosition, tree: TreeHandle): T.CharLit
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { byte: O.$with$byte, content: O.$with$content, [RECEIVER]: node };
+	node.$with = { byte: W.$with$byte, content: W.$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.$verbatim = opaqueTextOf(node, 3);
 	return node as unknown as T.CharLiteralPlain.Parsed;
@@ -8324,7 +8324,7 @@ function viewCharLiteralEscapedSimple(data: RecordPosition, tree: TreeHandle): T
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { byte: O.$with$byte, content: O.$with$content, [RECEIVER]: node };
+	node.$with = { byte: W.$with$byte, content: W.$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.$verbatim = opaqueTextOf(node, 3);
 	return node as unknown as T.CharLiteralEscapedSimple.Parsed;
@@ -8366,7 +8366,7 @@ function viewCharLiteralEscapedUnicodeFixed(
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { byte: O.$with$byte, content: O.$with$content, [RECEIVER]: node };
+	node.$with = { byte: W.$with$byte, content: W.$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.$verbatim = opaqueTextOf(node, 3);
 	return node as unknown as T.CharLiteralEscapedUnicodeFixed.Parsed;
@@ -8408,7 +8408,7 @@ function viewCharLiteralEscapedUnicodeBraced(
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { byte: O.$with$byte, content: O.$with$content, [RECEIVER]: node };
+	node.$with = { byte: W.$with$byte, content: W.$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.$verbatim = opaqueTextOf(node, 3);
 	return node as unknown as T.CharLiteralEscapedUnicodeBraced.Parsed;
@@ -8447,7 +8447,7 @@ function viewCharLiteralEscapedHex(data: RecordPosition, tree: TreeHandle): T.Ch
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { byte: O.$with$byte, content: O.$with$content, [RECEIVER]: node };
+	node.$with = { byte: W.$with$byte, content: W.$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.$verbatim = opaqueTextOf(node, 3);
 	return node as unknown as T.CharLiteralEscapedHex.Parsed;
@@ -8482,7 +8482,7 @@ function viewEscapeSequenceSimple(data: RecordPosition, tree: TreeHandle): T.Esc
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { content: O.$with$content, [RECEIVER]: node };
+	node.$with = { content: W.$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.$verbatim = opaqueTextOf(node, 2);
 	return node as unknown as T.EscapeSequenceSimple.Parsed;
@@ -8517,7 +8517,7 @@ function viewEscapeSequenceUnicodeFixed(data: RecordPosition, tree: TreeHandle):
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { content: O.$with$content, [RECEIVER]: node };
+	node.$with = { content: W.$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.$verbatim = opaqueTextOf(node, 2);
 	return node as unknown as T.EscapeSequenceUnicodeFixed.Parsed;
@@ -8552,7 +8552,7 @@ function viewEscapeSequenceUnicodeBraced(data: RecordPosition, tree: TreeHandle)
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { content: O.$with$content, [RECEIVER]: node };
+	node.$with = { content: W.$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.$verbatim = opaqueTextOf(node, 2);
 	return node as unknown as T.EscapeSequenceUnicodeBraced.Parsed;
@@ -8587,7 +8587,7 @@ function viewEscapeSequenceHex(data: RecordPosition, tree: TreeHandle): T.Escape
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { content: O.$with$content, [RECEIVER]: node };
+	node.$with = { content: W.$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.$verbatim = opaqueTextOf(node, 2);
 	return node as unknown as T.EscapeSequenceHex.Parsed;
@@ -8625,7 +8625,7 @@ function viewAttributeInput(data: RecordPosition, tree: TreeHandle): T.Attribute
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { value: O.$with$value, arguments: O.$with$arguments, [RECEIVER]: node };
+	node.$with = { value: W.$with$value, arguments: W.$with$arguments, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.AttributeInput.Parsed;
 }
@@ -8688,12 +8688,12 @@ function viewClosureExpressionBlock(data: RecordPosition, tree: TreeHandle): T.C
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		static: O.$with$static,
-		async: O.$with$async,
-		move: O.$with$move,
-		parameters: O.$with$parameters,
-		returnType: O.$with$returnType,
-		body: O.$with$body,
+		static: W.$with$static,
+		async: W.$with$async,
+		move: W.$with$move,
+		parameters: W.$with$parameters,
+		returnType: W.$with$returnType,
+		body: W.$with$body,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
@@ -8754,11 +8754,11 @@ function viewClosureExpressionExpr(data: RecordPosition, tree: TreeHandle): T.Cl
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		static: O.$with$static,
-		async: O.$with$async,
-		move: O.$with$move,
-		parameters: O.$with$parameters,
-		body: O.$with$body,
+		static: W.$with$static,
+		async: W.$with$async,
+		move: W.$with$move,
+		parameters: W.$with$parameters,
+		body: W.$with$body,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
@@ -8793,7 +8793,7 @@ function viewReferenceExpressionRaw(data: RecordPosition, tree: TreeHandle): T.R
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { argument: O.$with$argument, [RECEIVER]: node };
+	node.$with = { argument: W.$with$argument, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.ReferenceExpressionRaw.Parsed;
 }
@@ -8829,7 +8829,7 @@ function viewReferenceExpressionRawMutable(
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { argument: O.$with$argument, [RECEIVER]: node };
+	node.$with = { argument: W.$with$argument, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.ReferenceExpressionRawMutable.Parsed;
 }
@@ -8862,7 +8862,7 @@ function viewReferenceExpressionMutable(data: RecordPosition, tree: TreeHandle):
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { argument: O.$with$argument, [RECEIVER]: node };
+	node.$with = { argument: W.$with$argument, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.ReferenceExpressionMutable.Parsed;
 }
@@ -8895,7 +8895,7 @@ function viewReferenceExpressionBare(data: RecordPosition, tree: TreeHandle): T.
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { argument: O.$with$argument, [RECEIVER]: node };
+	node.$with = { argument: W.$with$argument, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.ReferenceExpressionBare.Parsed;
 }
@@ -8928,7 +8928,7 @@ function viewImplItemPositiveClause(data: RecordPosition, tree: TreeHandle): T.I
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { trait: O.$with$trait, [RECEIVER]: node };
+	node.$with = { trait: W.$with$trait, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.ImplItemPositiveClause.Parsed;
 }
@@ -8961,7 +8961,7 @@ function viewImplItemNegativeClause(data: RecordPosition, tree: TreeHandle): T.I
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { trait: O.$with$trait, [RECEIVER]: node };
+	node.$with = { trait: W.$with$trait, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.ImplItemNegativeClause.Parsed;
 }
@@ -9000,7 +9000,7 @@ function viewVisibilityModifierPublicScopePath(
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { path: O.$with$path, [RECEIVER]: node };
+	node.$with = { path: W.$with$path, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.VisibilityModifierPublicScopePath.Parsed;
 }
@@ -9036,7 +9036,7 @@ function viewVisibilityModifierPublicScope(
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { content: O.$with$content, [RECEIVER]: node };
+	node.$with = { content: W.$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.VisibilityModifierPublicScope.Parsed;
 }
@@ -9081,7 +9081,7 @@ function viewVisibilityModifierPublic(data: RecordPosition, tree: TreeHandle): T
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { visibilityModifierPublicScope: O.$with$visibilityModifierPublicScope, [RECEIVER]: node };
+	node.$with = { visibilityModifierPublicScope: W.$with$visibilityModifierPublicScope, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.VisibilityModifierPublic.Parsed;
 }
@@ -9138,9 +9138,9 @@ function viewFunctionTypeTrait(data: RecordPosition, tree: TreeHandle): T.Functi
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		trait: O.$with$trait,
-		parameters: O.$with$parameters,
-		returnType: O.$with$returnType,
+		trait: W.$with$trait,
+		parameters: W.$with$parameters,
+		returnType: W.$with$returnType,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
@@ -9216,11 +9216,11 @@ function viewFunctionTypePointer(data: RecordPosition, tree: TreeHandle): T.Func
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		typeParameters: O.$with$typeParameters,
-		unsafe: O.$with$unsafe,
-		extern: O.$with$extern,
-		parameters: O.$with$parameters,
-		returnType: O.$with$returnType,
+		typeParameters: W.$with$typeParameters,
+		unsafe: W.$with$unsafe,
+		extern: W.$with$extern,
+		parameters: W.$with$parameters,
+		returnType: W.$with$returnType,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
@@ -9273,7 +9273,7 @@ function viewWherePredicateLifetime(data: RecordPosition, tree: TreeHandle): T.W
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { bounded: O.$with$bounded, bounds: O.$with$bounds, [RECEIVER]: node };
+	node.$with = { bounded: W.$with$bounded, bounds: W.$with$bounds, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.WherePredicateLifetime.Parsed;
 }
@@ -9338,9 +9338,9 @@ function viewWherePredicateTypeBound(data: RecordPosition, tree: TreeHandle): T.
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		typeParameters: O.$with$typeParameters,
-		bounded: O.$with$bounded,
-		bounds: O.$with$bounds,
+		typeParameters: W.$with$typeParameters,
+		bounded: W.$with$bounded,
+		bounds: W.$with$bounds,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
@@ -9388,7 +9388,7 @@ function viewModItemExternal(data: RecordPosition, tree: TreeHandle): T.ModItemE
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { visibilityModifier: O.$with$visibilityModifier, name: O.$with$name, [RECEIVER]: node };
+	node.$with = { visibilityModifier: W.$with$visibilityModifier, name: W.$with$name, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.ModItemExternal.Parsed;
 }
@@ -9448,9 +9448,9 @@ function viewModItemInline(data: RecordPosition, tree: TreeHandle): T.ModItemInl
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		visibilityModifier: O.$with$visibilityModifier,
-		name: O.$with$name,
-		body: O.$with$body,
+		visibilityModifier: W.$with$visibilityModifier,
+		name: W.$with$name,
+		body: W.$with$body,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
@@ -9485,7 +9485,7 @@ function viewPointerTypeImmutable(data: RecordPosition, tree: TreeHandle): T.Poi
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { type: O.$with$type, [RECEIVER]: node };
+	node.$with = { type: W.$with$type, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.PointerTypeImmutable.Parsed;
 }
@@ -9518,7 +9518,7 @@ function viewPointerTypeMutable(data: RecordPosition, tree: TreeHandle): T.Point
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { type: O.$with$type, [RECEIVER]: node };
+	node.$with = { type: W.$with$type, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.PointerTypeMutable.Parsed;
 }
@@ -9559,7 +9559,7 @@ function viewRangeExpressionBounded(data: RecordPosition, tree: TreeHandle): T.R
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { start: O.$with$start, end: O.$with$end, [RECEIVER]: node };
+	node.$with = { start: W.$with$start, end: W.$with$end, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.RangeExpressionBounded.Parsed;
 }
@@ -9592,7 +9592,7 @@ function viewRangeExpressionLowerBounded(data: RecordPosition, tree: TreeHandle)
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { start: O.$with$start, [RECEIVER]: node };
+	node.$with = { start: W.$with$start, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.RangeExpressionLowerBounded.Parsed;
 }
@@ -9629,7 +9629,7 @@ function viewRangeExpressionUpperBounded(data: RecordPosition, tree: TreeHandle)
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { end: O.$with$end, [RECEIVER]: node };
+	node.$with = { end: W.$with$end, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.RangeExpressionUpperBounded.Parsed;
 }
@@ -9694,7 +9694,7 @@ function viewExpressionStatementTerminated(
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { expression: O.$with$expression, [RECEIVER]: node };
+	node.$with = { expression: W.$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.ExpressionStatementTerminated.Parsed;
 }
@@ -9745,11 +9745,11 @@ function viewMatchArmExpression(data: RecordPosition, tree: TreeHandle): T.Match
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		attributes: O.$with$attributes,
-		match: O.$with$match,
-		body: O.$with$body,
-		pattern: O.$with$pattern,
-		condition: O.$with$condition,
+		attributes: W.$with$attributes,
+		match: W.$with$match,
+		body: W.$with$body,
+		pattern: W.$with$pattern,
+		condition: W.$with$condition,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
@@ -9815,11 +9815,11 @@ function viewMatchArmBlock(data: RecordPosition, tree: TreeHandle): T.MatchArmBl
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		attributes: O.$with$attributes,
-		match: O.$with$match,
-		body: O.$with$body,
-		pattern: O.$with$pattern,
-		condition: O.$with$condition,
+		attributes: W.$with$attributes,
+		match: W.$with$match,
+		body: W.$with$body,
+		pattern: W.$with$pattern,
+		condition: W.$with$condition,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
@@ -9855,7 +9855,7 @@ function viewLineCommentDocOuter(data: RecordPosition, tree: TreeHandle): T.Line
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { doc: O.$with$doc, [RECEIVER]: node };
+	node.$with = { doc: W.$with$doc, [RECEIVER]: node };
 	(node as { [SELF]?: object })[SELF] = node;
 	return node as unknown as T.LineCommentDocOuter.Parsed;
 }
@@ -9887,7 +9887,7 @@ function viewLineCommentDocInner(data: RecordPosition, tree: TreeHandle): T.Line
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { doc: O.$with$doc, [RECEIVER]: node };
+	node.$with = { doc: W.$with$doc, [RECEIVER]: node };
 	(node as { [SELF]?: object })[SELF] = node;
 	return node as unknown as T.LineCommentDocInner.Parsed;
 }
@@ -9919,7 +9919,7 @@ function viewBlockCommentDocOuter(data: RecordPosition, tree: TreeHandle): T.Blo
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { doc: O.$with$doc, [RECEIVER]: node };
+	node.$with = { doc: W.$with$doc, [RECEIVER]: node };
 	(node as { [SELF]?: object })[SELF] = node;
 	return node as unknown as T.BlockCommentDocOuter.Parsed;
 }
@@ -9951,7 +9951,7 @@ function viewBlockCommentDocInner(data: RecordPosition, tree: TreeHandle): T.Blo
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { doc: O.$with$doc, [RECEIVER]: node };
+	node.$with = { doc: W.$with$doc, [RECEIVER]: node };
 	(node as { [SELF]?: object })[SELF] = node;
 	return node as unknown as T.BlockCommentDocInner.Parsed;
 }
@@ -9984,7 +9984,7 @@ function viewDelimTokenTreeParen(data: RecordPosition, tree: TreeHandle): T.Deli
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { tokens: O.$with$tokens, [RECEIVER]: node };
+	node.$with = { tokens: W.$with$tokens, [RECEIVER]: node };
 	node.$trivia = {
 		leading: triviaLeading,
 		trailing: triviaTrailing,
@@ -10023,7 +10023,7 @@ function viewDelimTokenTreeBracket(data: RecordPosition, tree: TreeHandle): T.De
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { tokens: O.$with$tokens, [RECEIVER]: node };
+	node.$with = { tokens: W.$with$tokens, [RECEIVER]: node };
 	node.$trivia = {
 		leading: triviaLeading,
 		trailing: triviaTrailing,
@@ -10062,7 +10062,7 @@ function viewDelimTokenTreeBrace(data: RecordPosition, tree: TreeHandle): T.Deli
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { tokens: O.$with$tokens, [RECEIVER]: node };
+	node.$with = { tokens: W.$with$tokens, [RECEIVER]: node };
 	node.$trivia = {
 		leading: triviaLeading,
 		trailing: triviaTrailing,
@@ -10123,10 +10123,10 @@ function viewFieldPatternShorthand(data: RecordPosition, tree: TreeHandle): T.Fi
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		attributes: O.$with$attributes,
-		byReference: O.$with$byReference,
-		mutable: O.$with$mutable,
-		member: O.$with$member,
+		attributes: W.$with$attributes,
+		byReference: W.$with$byReference,
+		mutable: W.$with$mutable,
+		member: W.$with$member,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
@@ -10187,11 +10187,11 @@ function viewFieldPatternNamed(data: RecordPosition, tree: TreeHandle): T.FieldP
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		attributes: O.$with$attributes,
-		byReference: O.$with$byReference,
-		mutable: O.$with$mutable,
-		member: O.$with$member,
-		pattern: O.$with$pattern,
+		attributes: W.$with$attributes,
+		byReference: W.$with$byReference,
+		mutable: W.$with$mutable,
+		member: W.$with$member,
+		pattern: W.$with$pattern,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
@@ -10239,7 +10239,7 @@ function viewMacroDefinitionParen(data: RecordPosition, tree: TreeHandle): T.Mac
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { name: O.$with$name, macroRules: O.$with$macroRules, [RECEIVER]: node };
+	node.$with = { name: W.$with$name, macroRules: W.$with$macroRules, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.MacroDefinitionParen.Parsed;
 }
@@ -10285,7 +10285,7 @@ function viewMacroDefinitionBracket(data: RecordPosition, tree: TreeHandle): T.M
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { name: O.$with$name, macroRules: O.$with$macroRules, [RECEIVER]: node };
+	node.$with = { name: W.$with$name, macroRules: W.$with$macroRules, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.MacroDefinitionBracket.Parsed;
 }
@@ -10331,7 +10331,7 @@ function viewMacroDefinitionBrace(data: RecordPosition, tree: TreeHandle): T.Mac
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { name: O.$with$name, macroRules: O.$with$macroRules, [RECEIVER]: node };
+	node.$with = { name: W.$with$name, macroRules: W.$with$macroRules, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.MacroDefinitionBrace.Parsed;
 }
@@ -10370,7 +10370,7 @@ function viewRangePatternUpperBounded(data: RecordPosition, tree: TreeHandle): T
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { end: O.$with$end, [RECEIVER]: node };
+	node.$with = { end: W.$with$end, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.RangePatternUpperBounded.Parsed;
 }
@@ -10415,7 +10415,7 @@ function viewRangePatternBounded(data: RecordPosition, tree: TreeHandle): T.Rang
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { start: O.$with$start, end: O.$with$end, [RECEIVER]: node };
+	node.$with = { start: W.$with$start, end: W.$with$end, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.RangePatternBounded.Parsed;
 }
@@ -10450,7 +10450,7 @@ function viewRangePatternLowerBounded(data: RecordPosition, tree: TreeHandle): T
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { start: O.$with$start, [RECEIVER]: node };
+	node.$with = { start: W.$with$start, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.RangePatternLowerBounded.Parsed;
 }
@@ -10496,7 +10496,7 @@ function viewAttributedFieldDeclaration(data: RecordPosition, tree: TreeHandle):
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { attributeItems: O.$with$attributeItems, fieldDeclaration: O.$with$fieldDeclaration, [RECEIVER]: node };
+	node.$with = { attributeItems: W.$with$attributeItems, fieldDeclaration: W.$with$fieldDeclaration, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.AttributedFieldDeclaration.Parsed;
 }
@@ -10542,7 +10542,7 @@ function viewAttributedEnumVariant(data: RecordPosition, tree: TreeHandle): T.At
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { attributeItems: O.$with$attributeItems, enumVariant: O.$with$enumVariant, [RECEIVER]: node };
+	node.$with = { attributeItems: W.$with$attributeItems, enumVariant: W.$with$enumVariant, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.AttributedEnumVariant.Parsed;
 }
@@ -10588,7 +10588,7 @@ function viewArgument(data: RecordPosition, tree: TreeHandle): T.Argument.Parsed
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { attributeItems: O.$with$attributeItems, expression: O.$with$expression, [RECEIVER]: node };
+	node.$with = { attributeItems: W.$with$attributeItems, expression: W.$with$expression, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.Argument.Parsed;
 }
@@ -10648,9 +10648,9 @@ function viewAttributedOrderedField(data: RecordPosition, tree: TreeHandle): T.A
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		attributeItems: O.$with$attributeItems,
-		visibilityModifier: O.$with$visibilityModifier,
-		type: O.$with$type,
+		attributeItems: W.$with$attributeItems,
+		visibilityModifier: W.$with$visibilityModifier,
+		type: W.$with$type,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
@@ -10703,7 +10703,7 @@ function viewTypeArgument(data: RecordPosition, tree: TreeHandle): T.TypeArgumen
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { content: O.$with$content, traitBounds: O.$with$traitBounds, [RECEIVER]: node };
+	node.$with = { content: W.$with$content, traitBounds: W.$with$traitBounds, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.TypeArgument.Parsed;
 }
@@ -10736,7 +10736,7 @@ function viewMatchBlockArms(data: RecordPosition, tree: TreeHandle): T.MatchBloc
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { arms: O.$with$arms, [RECEIVER]: node };
+	node.$with = { arms: W.$with$arms, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.MatchBlockArms.Parsed;
 }
@@ -10772,7 +10772,7 @@ function viewParenthesizedTraitBound(data: RecordPosition, tree: TreeHandle): T.
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { type: O.$with$type, [RECEIVER]: node };
+	node.$with = { type: W.$with$type, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.ParenthesizedTraitBound.Parsed;
 }
@@ -10805,7 +10805,7 @@ function viewParenthesizedPattern(data: RecordPosition, tree: TreeHandle): T.Par
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { pattern: O.$with$pattern, [RECEIVER]: node };
+	node.$with = { pattern: W.$with$pattern, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.ParenthesizedPattern.Parsed;
 }
@@ -10851,7 +10851,7 @@ function viewOrPatternList(data: RecordPosition, tree: TreeHandle): T.OrPatternL
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { leadingVert: O.$with$leadingVert, elements: O.$with$elements, [RECEIVER]: node };
+	node.$with = { leadingVert: W.$with$leadingVert, elements: W.$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.OrPatternList.Parsed;
 }
@@ -10884,7 +10884,7 @@ function viewOrPatternPrefix(data: RecordPosition, tree: TreeHandle): T.OrPatter
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { pattern: O.$with$pattern, [RECEIVER]: node };
+	node.$with = { pattern: W.$with$pattern, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.OrPatternPrefix.Parsed;
 }
@@ -10952,7 +10952,7 @@ function viewTuplePatternElements(data: RecordPosition, tree: TreeHandle): T.Tup
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { items: O.$with$items, delimiter: O.$with$delimiter, [RECEIVER]: node };
+	node.$with = { items: W.$with$items, delimiter: W.$with$delimiter, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.length = recordLength(node, 2, true);
 	node.delimiter = recordDelimiter(node) ?? undefined;
@@ -10992,7 +10992,7 @@ function viewArrayExpressionRepeat(data: RecordPosition, tree: TreeHandle): T.Ar
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { element: O.$with$element, length: O.$with$length, [RECEIVER]: node };
+	node.$with = { element: W.$with$element, length: W.$with$length, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.ArrayExpressionRepeat.Parsed;
 }
@@ -11069,7 +11069,7 @@ function viewArrayExpressionList(data: RecordPosition, tree: TreeHandle): T.Arra
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { elements: O.$with$elements, [RECEIVER]: node };
+	node.$with = { elements: W.$with$elements, [RECEIVER]: node };
 	node.$trivia = {
 		leading: triviaLeading,
 		trailing: triviaTrailing,
@@ -11156,11 +11156,11 @@ function viewStructItemNamed(data: RecordPosition, tree: TreeHandle): T.StructIt
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		visibilityModifier: O.$with$visibilityModifier,
-		name: O.$with$name,
-		typeParameters: O.$with$typeParameters,
-		whereClause: O.$with$whereClause,
-		body: O.$with$body,
+		visibilityModifier: W.$with$visibilityModifier,
+		name: W.$with$name,
+		typeParameters: W.$with$typeParameters,
+		whereClause: W.$with$whereClause,
+		body: W.$with$body,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
@@ -11239,11 +11239,11 @@ function viewStructItemTuple(data: RecordPosition, tree: TreeHandle): T.StructIt
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		visibilityModifier: O.$with$visibilityModifier,
-		name: O.$with$name,
-		typeParameters: O.$with$typeParameters,
-		body: O.$with$body,
-		whereClause: O.$with$whereClause,
+		visibilityModifier: W.$with$visibilityModifier,
+		name: W.$with$name,
+		typeParameters: W.$with$typeParameters,
+		body: W.$with$body,
+		whereClause: W.$with$whereClause,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
@@ -11309,10 +11309,10 @@ function viewStructItemUnit(data: RecordPosition, tree: TreeHandle): T.StructIte
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		visibilityModifier: O.$with$visibilityModifier,
-		name: O.$with$name,
-		typeParameters: O.$with$typeParameters,
-		whereClause: O.$with$whereClause,
+		visibilityModifier: W.$with$visibilityModifier,
+		name: W.$with$name,
+		typeParameters: W.$with$typeParameters,
+		whereClause: W.$with$whereClause,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
@@ -11360,7 +11360,7 @@ function viewAttributedTypeParameter(data: RecordPosition, tree: TreeHandle): T.
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { attributeItems: O.$with$attributeItems, content: O.$with$content, [RECEIVER]: node };
+	node.$with = { attributeItems: W.$with$attributeItems, content: W.$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.AttributedTypeParameter.Parsed;
 }
@@ -11398,7 +11398,7 @@ function viewFloatLiteral(data: RecordPosition, tree: TreeHandle): T.FloatLitera
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { content: O.$with$content, suffix: O.$with$suffix, [RECEIVER]: node };
+	node.$with = { content: W.$with$content, suffix: W.$with$suffix, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.$verbatim = opaqueTextOf(node, 2);
 	return node as unknown as T.FloatLiteral.Parsed;
@@ -11437,7 +11437,7 @@ function viewRawStringLiteralStart(data: RecordPosition, tree: TreeHandle): T.Ra
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { prefix: O.$with$prefix, hashes: O.$with$hashes, [RECEIVER]: node };
+	node.$with = { prefix: W.$with$prefix, hashes: W.$with$hashes, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.$verbatim = opaqueTextOf(node, 2);
 	return node as unknown as T.RawStringLiteralStart.Parsed;
@@ -11472,7 +11472,7 @@ function viewRawStringLiteralEnd(data: RecordPosition, tree: TreeHandle): T.RawS
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { hashes: O.$with$hashes, [RECEIVER]: node };
+	node.$with = { hashes: W.$with$hashes, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.$verbatim = opaqueTextOf(node, 2);
 	return node as unknown as T.RawStringLiteralEnd.Parsed;
@@ -11513,7 +11513,7 @@ function viewTraitInterfaceDeclarationBody(
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { declarations: O.$with$declarations, [RECEIVER]: node };
+	node.$with = { declarations: W.$with$declarations, [RECEIVER]: node };
 	node.$trivia = {
 		leading: triviaLeading,
 		trailing: triviaTrailing,
@@ -11552,7 +11552,7 @@ function viewExtensionDeclarationBody(data: RecordPosition, tree: TreeHandle): T
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { declarations: O.$with$declarations, [RECEIVER]: node };
+	node.$with = { declarations: W.$with$declarations, [RECEIVER]: node };
 	node.$trivia = {
 		leading: triviaLeading,
 		trailing: triviaTrailing,
@@ -11598,7 +11598,7 @@ function viewReceiverParameterDeclaration(
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { mutable: O.$with$mutable, type: O.$with$type, [RECEIVER]: node };
+	node.$with = { mutable: W.$with$mutable, type: W.$with$type, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.ReceiverParameterDeclaration.Parsed;
 }
@@ -11644,7 +11644,7 @@ function viewAttributedParameterReceiver(data: RecordPosition, tree: TreeHandle)
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { attributes: O.$with$attributes, content: O.$with$content, [RECEIVER]: node };
+	node.$with = { attributes: W.$with$attributes, content: W.$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.AttributedParameterReceiver.Parsed;
 }
@@ -11691,10 +11691,10 @@ function viewParametersElementsReceiver(data: RecordPosition, tree: TreeHandle):
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		receiver: O.$with$receiver,
-		parametersElementsReceiverGroup: O.$with$parametersElementsReceiverGroup,
-		attributes: O.$with$attributes,
-		content: O.$with$content,
+		receiver: W.$with$receiver,
+		parametersElementsReceiverGroup: W.$with$parametersElementsReceiverGroup,
+		attributes: W.$with$attributes,
+		content: W.$with$content,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
@@ -11783,7 +11783,7 @@ function viewParametersElementsReceiverGroup(
 		[Symbol.isConcatSpreadable]: true,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { elements: O.$with$elements, [RECEIVER]: node };
+	node.$with = { elements: W.$with$elements, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	const listView = ownerView(childSlot(node, 2, _wrap), '_item', (list) => hydrate(list, tree));
 	node.length = listView.length ?? 0;
@@ -11828,7 +11828,7 @@ function viewParenTokenTreeMacro(data: RecordPosition, tree: TreeHandle): T.Pare
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { tokens: O.$with$tokens, [RECEIVER]: node };
+	node.$with = { tokens: W.$with$tokens, [RECEIVER]: node };
 	node.$trivia = {
 		leading: triviaLeading,
 		trailing: triviaTrailing,
@@ -11875,7 +11875,7 @@ function viewBracketTokenTreeMacro(data: RecordPosition, tree: TreeHandle): T.Br
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { tokens: O.$with$tokens, [RECEIVER]: node };
+	node.$with = { tokens: W.$with$tokens, [RECEIVER]: node };
 	node.$trivia = {
 		leading: triviaLeading,
 		trailing: triviaTrailing,
@@ -11922,7 +11922,7 @@ function viewBraceTokenTreeMacro(data: RecordPosition, tree: TreeHandle): T.Brac
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { tokens: O.$with$tokens, [RECEIVER]: node };
+	node.$with = { tokens: W.$with$tokens, [RECEIVER]: node };
 	node.$trivia = {
 		leading: triviaLeading,
 		trailing: triviaTrailing,
@@ -11975,7 +11975,7 @@ function viewQualifiedIdentifier(data: RecordPosition, tree: TreeHandle): T.Qual
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { qualifier: O.$with$qualifier, name: O.$with$name, [RECEIVER]: node };
+	node.$with = { qualifier: W.$with$qualifier, name: W.$with$name, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.QualifiedIdentifier.Parsed;
 }
@@ -12012,7 +12012,7 @@ function viewMacroType(data: RecordPosition, tree: TreeHandle): T.MacroType.Pars
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { callee: O.$with$callee, arguments: O.$with$arguments, [RECEIVER]: node };
+	node.$with = { callee: W.$with$callee, arguments: W.$with$arguments, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.MacroType.Parsed;
 }
@@ -12045,7 +12045,7 @@ function viewClosureParameter(data: RecordPosition, tree: TreeHandle): T.Closure
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { content: O.$with$content, [RECEIVER]: node };
+	node.$with = { content: W.$with$content, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.ClosureParameter.Parsed;
 }
@@ -12078,7 +12078,7 @@ function viewConstPattern(data: RecordPosition, tree: TreeHandle): T.ConstPatter
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { body: O.$with$body, [RECEIVER]: node };
+	node.$with = { body: W.$with$body, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.ConstPattern.Parsed;
 }
@@ -12115,7 +12115,7 @@ function viewMacroPattern(data: RecordPosition, tree: TreeHandle): T.MacroPatter
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { callee: O.$with$callee, arguments: O.$with$arguments, [RECEIVER]: node };
+	node.$with = { callee: W.$with$callee, arguments: W.$with$arguments, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.MacroPattern.Parsed;
 }
@@ -12220,18 +12220,18 @@ function viewMethodDeclaration(data: RecordPosition, tree: TreeHandle): T.Method
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		visibilityModifier: O.$with$visibilityModifier,
-		defaultness: O.$with$defaultness,
-		const: O.$with$const,
-		async: O.$with$async,
-		unsafe: O.$with$unsafe,
-		extern: O.$with$extern,
-		name: O.$with$name,
-		typeParameters: O.$with$typeParameters,
-		parameters: O.$with$parameters,
-		returnType: O.$with$returnType,
-		whereClause: O.$with$whereClause,
-		body: O.$with$body,
+		visibilityModifier: W.$with$visibilityModifier,
+		defaultness: W.$with$defaultness,
+		const: W.$with$const,
+		async: W.$with$async,
+		unsafe: W.$with$unsafe,
+		extern: W.$with$extern,
+		name: W.$with$name,
+		typeParameters: W.$with$typeParameters,
+		parameters: W.$with$parameters,
+		returnType: W.$with$returnType,
+		whereClause: W.$with$whereClause,
+		body: W.$with$body,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
@@ -12338,18 +12338,18 @@ function viewSignatureMethodDeclaration(data: RecordPosition, tree: TreeHandle):
 		[Symbol.dispose]: handleDispose
 	};
 	node.$with = {
-		visibilityModifier: O.$with$visibilityModifier,
-		defaultness: O.$with$defaultness,
-		const: O.$with$const,
-		async: O.$with$async,
-		unsafe: O.$with$unsafe,
-		safe: O.$with$safe,
-		extern: O.$with$extern,
-		name: O.$with$name,
-		typeParameters: O.$with$typeParameters,
-		parameters: O.$with$parameters,
-		returnType: O.$with$returnType,
-		whereClause: O.$with$whereClause,
+		visibilityModifier: W.$with$visibilityModifier,
+		defaultness: W.$with$defaultness,
+		const: W.$with$const,
+		async: W.$with$async,
+		unsafe: W.$with$unsafe,
+		safe: W.$with$safe,
+		extern: W.$with$extern,
+		name: W.$with$name,
+		typeParameters: W.$with$typeParameters,
+		parameters: W.$with$parameters,
+		returnType: W.$with$returnType,
+		whereClause: W.$with$whereClause,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
@@ -13370,6 +13370,6 @@ export function wrapNode(data: _UntypedNode, tree: TreeHandle): unknown {
 	return inTreeEngine(tree, () =>
 		isRecordPosition(data)
 			? (viewRecord(data, tree) ?? wrapNode(rowData(data) as _UntypedNode, tree))
-			: O.viewNode(data as NodeData, currentHandle(), null)
+			: viewInScope(data as NodeData)
 	);
 }

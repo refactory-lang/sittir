@@ -4346,6 +4346,11 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		return this.#module('data', this.#data.lines());
 	}
 
+	/** `factories/with.ts`: the `$with` setter functions, which the node views of both storages name. */
+	finalizeWith(): string {
+		return [GENERATED_HEADER, '', "import { callSetter, type WithMembers } from '@sittir/common/utils';", '', ...this.#objectViews.setterFunctionLines(), ''].join('\n');
+	}
+
 	finalizeDispatch(objects: string): string {
 		const builders = [...objects.matchAll(/^export (function|const) (build\w+)/gm)];
 		const dispatched = new Map(builders.map(([, form, name]) => [name!, form === 'function']));
@@ -4402,7 +4407,8 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		const placers = this.#placers();
 		if (module !== 'data') lines.splice(this.#shared.from, this.#shared.to - this.#shared.from, ...this.#sharedImportLines(module));
 		const utils = [...this.#utilsImports, ...(MODULE_UTILS[module] ?? [])];
-		lines.splice(this.#utilsImportAt, 1, utilsImportLine(utils), ...MODULE_IMPORTS[module], ...(module === 'setters' ? childBuilderImports(output, placers) : []));
+		const setterFunctions = module === 'objects' ? this.#objectViews.setterFunctionNames() : [];
+		lines.splice(this.#utilsImportAt, 1, utilsImportLine(utils), ...MODULE_IMPORTS[module], ...(setterFunctions.length === 0 ? [] : [`import { ${setterFunctions.join(', ')} } from './with.js';`]), ...(module === 'setters' ? childBuilderImports(output, placers) : []));
 		for (const source of output) {
 			lines.push(source);
 			lines.push('');

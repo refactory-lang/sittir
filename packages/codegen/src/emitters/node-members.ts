@@ -262,6 +262,24 @@ export class ObjectViewTable {
 		return view.setters;
 	}
 
+	/** The name of each setter function a node's `$with` names, in order. */
+	setterFunctionNames(): readonly string[] {
+		return this.#setterNames().map(setterMember);
+	}
+
+	/** The setter functions themselves, one for each setter name, whatever kinds have it. */
+	setterFunctionLines(): string[] {
+		return this.#setterNames().flatMap((name) => [
+			`export function ${setterMember(name)}(this: WithMembers, ...args: unknown[]): unknown {`,
+			`  return callSetter(this, ${asciiJson(name)}, args);`,
+			'}'
+		]);
+	}
+
+	#setterNames(): readonly string[] {
+		return [...new Set([...this.#views.values()].flatMap(({ setters }) => setters))].sort();
+	}
+
 	lines({ nodes, leaves }: ViewedKinds): string[] {
 		const labels = new Map<string, string[]>();
 		const label = (call: string, { id }: KindEnumEntry, name: string): void => {
@@ -274,11 +292,6 @@ export class ObjectViewTable {
 		for (const { entry, interior } of leaves) label(`${interior ? 'interiorLeafView' : 'leafView'}(${VIEW_ARGUMENTS.join(', ')})`, entry, entry.member);
 		const given = [...new Set([...this.#views.values()].flatMap((view) => view.given))];
 		return [
-			...[...new Set([...this.#views.values()].flatMap(({ setters }) => setters))].sort().flatMap((name) => [
-				`export function ${setterMember(name)}(this: WithMembers, ...args: unknown[]): unknown {`,
-				`  return callSetter(this, ${asciiJson(name)}, args);`,
-				'}'
-			]),
 			`export function viewNode(${[...VIEW_PARAMETERS, ...givenParameters(given)].join(', ')}): object {`,
 			'  switch (data.$type) {',
 			...[...labels].flatMap(([call, cases]) => [...cases, `      return ${call};`]),

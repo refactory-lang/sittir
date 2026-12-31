@@ -64,6 +64,7 @@ export interface EmitAllResult {
 	factoriesRecords: string;
 	factoriesSetters: string;
 	factoriesData: string;
+	factoriesWith: string;
 	factoriesDrafts: string;
 	factoriesDispatch: string;
 	factoriesCounts: string;
@@ -199,6 +200,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 	const factoriesRecords = collector.guard(() => factoryEmitter.finalizeRecords());
 	const factoriesSetters = collector.guard(() => factoryEmitter.finalizeSetters());
 	const factoriesData = collector.guard(() => factoryEmitter.finalizeData());
+	const factoriesWith = collector.guard(() => factoryEmitter.finalizeWith());
 	const factoriesDrafts = collector.guard(() => factoryEmitter.finalizeDrafts());
 	const factoriesDispatch = factories === undefined ? undefined : collector.guard(() => factoryEmitter.finalizeDispatch(factories));
 	const from = collector.guard(() => fromEmitter.finalize());
@@ -237,6 +239,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 		factoriesRecords === undefined ||
 		factoriesSetters === undefined ||
 		factoriesData === undefined ||
+		factoriesWith === undefined ||
 		factoriesDrafts === undefined ||
 		factoriesDispatch === undefined ||
 		from === undefined ||
@@ -260,6 +263,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 		factoriesRecords,
 		factoriesSetters,
 		factoriesData,
+		factoriesWith,
 		factoriesDrafts,
 		factoriesDispatch,
 		factoriesCounts,

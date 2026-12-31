@@ -69,7 +69,7 @@ describe('a record handle', () => {
 
 	it('is picked by a switch over the kind id, and data an object engine stores goes to its view', () => {
 		expect(functionBody(source, 'viewRecord')).toMatch(/case \d+ \/\* CallExpression \*\/:\s+return viewCallExpression\(data, tree\);/);
-		expect(source).toContain('O.viewNode(data as NodeData, currentHandle(), null)');
+		expect(source).toContain('viewInScope(data as NodeData)');
 	});
 });
 

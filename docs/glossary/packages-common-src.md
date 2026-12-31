@@ -536,6 +536,10 @@ The spellings `unmatchedNatively` tells apart, one named group a construct. An e
 
 Runs a call inside the handle of the engine that read a tree, or plainly when the tree is bound to none. Every wrap of a read node goes through it, so a child hydrated long after the parse returned, outside any engine call, is stamped with the reading engine.
 
+### `packages/common/src/engine-scope.ts::viewInScope`
+
+The view of a read node's unwrapped data, made by the engine in scope: its handle's `view`, which its storage chose. A generated read module calls it for data that no record view shows, so it names no storage's views itself. Throws outside an engine, where no storage is known.
+
 ### `packages/common/src/engine-scope.ts::currentHandle`
 
 The handle in scope, or `undefined` outside any engine call. A node built with none has no engine.

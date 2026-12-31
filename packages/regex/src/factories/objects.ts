@@ -13,7 +13,7 @@ import type {
 	RefuseUndeclared,
 	RefusingConfig
 } from '@sittir/types';
-import type { Held, EngineHandle, NodeData, ObjectLink, WithMembers } from '@sittir/common/utils';
+import type { Held, EngineHandle, NodeData, ObjectLink } from '@sittir/common/utils';
 import {
 	currentHandle,
 	hoistRead,
@@ -25,7 +25,6 @@ import {
 	ERROR_KIND_ID,
 	startOf,
 	placeSlot,
-	callSetter,
 	objectSlot,
 	objectSlots,
 	readInterior,
@@ -48,6 +47,32 @@ import {
 	restItems
 } from '@sittir/common/utils';
 import * as D from './data.js';
+import {
+	$with$characterClassEscapeText2,
+	$with$classAtoms,
+	$with$content,
+	$with$countQuantifierGroup,
+	$with$decimalDigits,
+	$with$disabled,
+	$with$enabled,
+	$with$end,
+	$with$groupName,
+	$with$lazy,
+	$with$leading,
+	$with$negation,
+	$with$operator,
+	$with$pattern,
+	$with$posixClassName,
+	$with$quantifier,
+	$with$start,
+	$with$termGroups,
+	$with$terms,
+	$with$trailing,
+	$with$unicodePropertyName,
+	$with$unicodePropertyValue,
+	$with$unicodePropertyValueExpression,
+	$with$unicodePropertyValueExpressionGroup
+} from './with.js';
 
 import {
 	_leafRe_buildPatternCharacter,
@@ -2004,78 +2029,6 @@ export type FluentKindMap = {
 	unicode_property_name: T.UnicodePropertyName;
 };
 
-export function $with$characterClassEscapeText2(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'characterClassEscapeText2', args);
-}
-export function $with$classAtoms(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'classAtoms', args);
-}
-export function $with$content(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'content', args);
-}
-export function $with$countQuantifierGroup(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'countQuantifierGroup', args);
-}
-export function $with$decimalDigits(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'decimalDigits', args);
-}
-export function $with$disabled(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'disabled', args);
-}
-export function $with$enabled(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'enabled', args);
-}
-export function $with$end(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'end', args);
-}
-export function $with$groupName(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'groupName', args);
-}
-export function $with$lazy(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'lazy', args);
-}
-export function $with$leading(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'leading', args);
-}
-export function $with$negation(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'negation', args);
-}
-export function $with$operator(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'operator', args);
-}
-export function $with$pattern(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'pattern', args);
-}
-export function $with$posixClassName(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'posixClassName', args);
-}
-export function $with$quantifier(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'quantifier', args);
-}
-export function $with$start(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'start', args);
-}
-export function $with$termGroups(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'termGroups', args);
-}
-export function $with$terms(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'terms', args);
-}
-export function $with$trailing(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'trailing', args);
-}
-export function $with$unicodePropertyName(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'unicodePropertyName', args);
-}
-export function $with$unicodePropertyValue(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'unicodePropertyValue', args);
-}
-export function $with$unicodePropertyValueExpression(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'unicodePropertyValueExpression', args);
-}
-export function $with$unicodePropertyValueExpressionGroup(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'unicodePropertyValueExpressionGroup', args);
-}
 export function viewNode(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	switch (data.$type) {
 		case 51 /* Pattern */:
