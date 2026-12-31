@@ -176,6 +176,13 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			compilation.diagnostics.fail({ code: 'join-seam-unmapped', message: `${cfg.grammar}: join seam ${unmapped}` });
 		}
 
+		const nodeModelData = buildNodeModel(nodeMap, generatedIdTables);
+		const nodeModel = printNodeModel(nodeModelData);
+		const vocabulary = await readVocabulary(VOCABULARY_DIR);
+		const routesInput = await grammarInput(cfg.grammar, raw, nodeModelData, bindingsPathIn(pkg.dir), vocabulary);
+		const vocabularyRecords = routesInput === undefined ? [] : vocabularyDiagnostics(routesInput);
+		assertGatePasses(vocabularyRecords, undefined, cfg.allowDiagnostics);
+
 		const emitted = emitAll({
 			grammar: cfg.grammar,
 			...(cfg.allowDiagnostics === undefined ? {} : { allowDiagnostics: cfg.allowDiagnostics }),
@@ -198,12 +205,6 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 
 		assertCompilation(compilation);
 
-		const nodeModelData = buildNodeModel(nodeMap, generatedIdTables);
-		const nodeModel = printNodeModel(nodeModelData);
-		const vocabulary = await readVocabulary(VOCABULARY_DIR);
-		const routesInput = await grammarInput(cfg.grammar, raw, nodeModelData, bindingsPathIn(pkg.dir), vocabulary);
-		const vocabularyRecords = routesInput === undefined ? [] : vocabularyDiagnostics(routesInput);
-		assertGatePasses(vocabularyRecords, undefined, cfg.allowDiagnostics);
 		const misplaced = foldPlaceDiagnostics(nodeMap, cfg.grammar, emitted.kindEntries);
 		if (misplaced.length > 0) throw new GrammarDiagnosticError(misplaced, misplaced);
 		const portable = routesInput === undefined ? undefined : emitPortable(routesInput, nodeMap, emitted.kindEntries, emitted.templates.bodies);
