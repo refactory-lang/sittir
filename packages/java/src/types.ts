@@ -8450,7 +8450,7 @@ export interface BlockComment {
 export interface Resources {
 	readonly $type: TSKindId.Resources;
 	readonly _item: NonEmptyArray<Resource>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -8489,7 +8489,7 @@ export interface Resources {
 export interface ElementValues {
 	readonly $type: TSKindId.ElementValues;
 	readonly _item: NonEmptyArray<Expression | ElementValueArrayInitializer | MarkerAnnotation | Annotation>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -8535,7 +8535,7 @@ export interface ElementValues {
 export interface EnumConstants {
 	readonly $type: TSKindId.EnumConstants;
 	readonly _item: NonEmptyArray<EnumConstant>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -8565,7 +8565,7 @@ export interface EnumConstants {
 export interface VariableInitializers {
 	readonly $type: TSKindId.VariableInitializers;
 	readonly _item: NonEmptyArray<Expression | ArrayInitializer>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};

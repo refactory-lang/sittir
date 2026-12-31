@@ -2740,7 +2740,8 @@ export const structure: StructureTable = Object.freeze({
 		nonEmpty: [['_item', 'statement_list.elements']],
 		final: [['_item', 'statement_list.elements', [188], [188, 199]]],
 		nodeOnly: [['_item', 'StatementList.items', 'a built Statement / EmptyLabeledStatement', [188, 199]]],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['separator', 'delimiter']
 	},
 	191: {
 		kind: 'expression_statement',
@@ -3394,13 +3395,15 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'import_specs',
 		nonEmpty: [['_item', 'import_specs.elements']],
 		nodeOnly: [['_item', 'ImportSpecs.items', 'a built ImportSpec', [148, 239, 240]]],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['separator', 'delimiter']
 	},
 	251: {
 		kind: 'type_parameter_declarations',
 		nonEmpty: [['_item', 'type_parameter_declarations.elements']],
 		nodeOnly: [['_item', 'TypeParameterDeclarations.items', 'a built TypeParameterDeclaration', [160]]],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	252: {
 		kind: 'parameter_list_elements',
@@ -3439,31 +3442,36 @@ export const structure: StructureTable = Object.freeze({
 				]
 			]
 		],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	253: {
 		kind: 'type_elems',
 		nonEmpty: [['_item', 'type_elems.elements']],
 		nodeOnly: [['_item', 'TypeElems.items', 'a built TypeElem', [182]]],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	254: {
 		kind: 'field_declarations',
 		nonEmpty: [['_item', 'field_declarations.elements']],
 		nodeOnly: [['_item', 'FieldDeclarations.items', 'a built FieldDeclaration', [179]]],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['separator', 'delimiter']
 	},
 	255: {
 		kind: 'interface_elems',
 		nonEmpty: [['_item', 'interface_elems.elements']],
 		nodeOnly: [['_item', 'InterfaceElems.items', 'a built MethodElem / TypeElem', [181, 182]]],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['separator', 'delimiter']
 	},
 	256: {
 		kind: 'argument_list_elements',
 		nonEmpty: [['_item', 'argument_list_elements.elements']],
 		nodeOnly: [['_item', 'ArgumentListElements.items', 'a built Expression / VariadicArgument', [219, 222]]],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	257: {
 		kind: 'types',
@@ -3479,13 +3487,15 @@ export const structure: StructureTable = Object.freeze({
 				]
 			]
 		],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	258: {
 		kind: 'literal_value_elements',
 		nonEmpty: [['_item', 'literal_value_elements.elements']],
 		nodeOnly: [['_item', 'LiteralValueElements.items', 'a built LiteralElement / KeyedElement', [233, 234]]],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	259: {
 		kind: 'special_argument_list_group',
@@ -3522,7 +3532,8 @@ export const structure: StructureTable = Object.freeze({
 				[147, 157, 158, 188]
 			]
 		],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['separator', 'delimiter']
 	},
 	261: {
 		kind: 'const_spec_list',
@@ -3535,13 +3546,15 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'const_specs',
 		nonEmpty: [['_item', 'const_specs.elements']],
 		nodeOnly: [['_item', 'ConstSpecs.items', 'a built ConstSpec', [153]]],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['separator', 'delimiter']
 	},
 	263: {
 		kind: 'var_specs',
 		nonEmpty: [['_item', 'var_specs.elements']],
 		nodeOnly: [['_item', 'VarSpecs.items', 'a built VarSpec', [155]]],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['separator', 'delimiter']
 	},
 	264: {
 		kind: 'type_spec_list',
@@ -3554,7 +3567,8 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'type_specs',
 		nonEmpty: [['_item', 'type_specs.elements']],
 		nodeOnly: [['_item', 'TypeSpecs.items', 'a built TypeSpec / TypeAlias', [164, 166]]],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['separator', 'delimiter']
 	},
 	266: {
 		kind: 'identifier_list',

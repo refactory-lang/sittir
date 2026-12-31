@@ -4133,7 +4133,8 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'resources',
 		nonEmpty: [['_item', 'resources.elements']],
 		nodeOnly: [['_item', 'Resources.items', 'a built Resource', [221]]],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	301: {
 		kind: 'element_values',
@@ -4146,19 +4147,22 @@ export const structure: StructureTable = Object.freeze({
 				[167, 227, 228, 232]
 			]
 		],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	302: {
 		kind: 'enum_constants',
 		nonEmpty: [['_item', 'enum_constants.elements']],
 		nodeOnly: [['_item', 'EnumConstants.items', 'a built EnumConstant', [1, 249]]],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	303: {
 		kind: 'variable_initializers',
 		nonEmpty: [['_item', 'variable_initializers.elements']],
 		nodeOnly: [['_item', 'VariableInitializers.items', 'a built Expression / ArrayInitializer', [167, 279]]],
-		lists: [['items', false, 0]]
+		lists: [['items', false, 0]],
+		options: ['delimiter']
 	},
 	306: {
 		kind: 'switch_expression_rule',

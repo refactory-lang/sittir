@@ -4246,8 +4246,8 @@ export interface Block {
 export interface StatementList {
 	readonly $type: TSKindId.StatementList;
 	readonly _item: NonEmptyArray<Statement> | readonly [...Statement[], Statement | EmptyLabeledStatement];
-	readonly _separator?: number;
-	readonly _delimiter?: Delimiter;
+	readonly _separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -6318,8 +6318,8 @@ export interface InterpretedStringLiteral {
 export interface ImportSpecs {
 	readonly $type: TSKindId.ImportSpecs;
 	readonly _item: NonEmptyArray<ImportSpec>;
-	readonly _separator?: number;
-	readonly _delimiter?: Delimiter;
+	readonly _separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -6355,7 +6355,7 @@ export interface ImportSpecs {
 export interface TypeParameterDeclarations {
 	readonly $type: TSKindId.TypeParameterDeclarations;
 	readonly _item: NonEmptyArray<TypeParameterDeclaration>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -6378,7 +6378,7 @@ export interface ParameterListElements {
 	readonly _item:
 		| NonEmptyArray<ParameterDeclaration>
 		| readonly [...ParameterDeclaration[], ParameterDeclaration | VariadicParameterDeclaration];
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -6418,7 +6418,7 @@ export interface ParameterListElements {
 export interface TypeElems {
 	readonly $type: TSKindId.TypeElems;
 	readonly _item: NonEmptyArray<TypeElem>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -6460,8 +6460,8 @@ export interface TypeElems {
 export interface FieldDeclarations {
 	readonly $type: TSKindId.FieldDeclarations;
 	readonly _item: NonEmptyArray<FieldDeclaration>;
-	readonly _separator?: number;
-	readonly _delimiter?: Delimiter;
+	readonly _separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -6496,8 +6496,8 @@ export interface FieldDeclarations {
 export interface InterfaceElems {
 	readonly $type: TSKindId.InterfaceElems;
 	readonly _item: NonEmptyArray<MethodElem | TypeElem>;
-	readonly _separator?: number;
-	readonly _delimiter?: Delimiter;
+	readonly _separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -6532,7 +6532,7 @@ export interface InterfaceElems {
 export interface ArgumentListElements {
 	readonly $type: TSKindId.ArgumentListElements;
 	readonly _item: NonEmptyArray<Expression | VariadicArgument>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -6562,7 +6562,7 @@ export interface ArgumentListElements {
 export interface Types {
 	readonly $type: TSKindId.Types;
 	readonly _item: NonEmptyArray<Type>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -6592,7 +6592,7 @@ export interface Types {
 export interface LiteralValueElements {
 	readonly $type: TSKindId.LiteralValueElements;
 	readonly _item: NonEmptyArray<LiteralElement | KeyedElement>;
-	readonly _delimiter?: Delimiter;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -6708,8 +6708,8 @@ export interface SpecialArgumentListGroup {
 export interface SourceFileStatements {
 	readonly $type: TSKindId.SourceFileStatements;
 	readonly _item: NonEmptyArray<Statement | FunctionDeclaration | MethodDeclaration | ImportDeclaration>;
-	readonly _separator?: number;
-	readonly _delimiter?: Delimiter;
+	readonly _separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -6786,8 +6786,8 @@ export interface ConstSpecList {
 export interface ConstSpecs {
 	readonly $type: TSKindId.ConstSpecs;
 	readonly _item: NonEmptyArray<ConstSpec>;
-	readonly _separator?: number;
-	readonly _delimiter?: Delimiter;
+	readonly _separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -6813,8 +6813,8 @@ export interface ConstSpecs {
 export interface VarSpecs {
 	readonly $type: TSKindId.VarSpecs;
 	readonly _item: NonEmptyArray<VarSpec>;
-	readonly _separator?: number;
-	readonly _delimiter?: Delimiter;
+	readonly _separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
@@ -6878,8 +6878,8 @@ export interface TypeSpecList {
 export interface TypeSpecs {
 	readonly $type: TSKindId.TypeSpecs;
 	readonly _item: NonEmptyArray<TypeSpec | TypeAlias>;
-	readonly _separator?: number;
-	readonly _delimiter?: Delimiter;
+	readonly _separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+	readonly _delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	readonly __slotNames__?: {
 		readonly _item: 'items';
 	};
