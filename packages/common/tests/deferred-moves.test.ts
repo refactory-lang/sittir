@@ -354,6 +354,39 @@ describe('what a published print left unchanged', () => {
 		expect(String(root)).toBe(RENAMED);
 	});
 
+	it('moves for the leaves a new node takes the item that holds them alone, asked for once', async () => {
+		const finishes = vi.spyOn(native, 'arenaFinishMoves');
+		using engine = await opened();
+		const items = Array.from({ length: 50 }, (_, n) => `a${n}`);
+		const root = engine.parse(`fn f() {}\n\nfn g() { [${items.join(',  ')}]; }\n\nfn h() { k; }\n`);
+		const source = entryOf(root)!;
+		rename(root, 0, 'z');
+		String(root);
+		const on = (node: any): number => textEntriesOf(node).get(source) ?? 0;
+		expect([on(fn(root, 1)), on(fn(root, 2))].every((count) => count > 0)).toBe(true);
+		finishes.mockClear();
+		const made = engine.build.arrayExpression({ elements: [...fn(root, 1).body().statements()[0].content().expression().elements()] });
+		expect(finishes).toHaveBeenCalledTimes(1);
+		expect([on(made), on(fn(root, 1)), on(fn(root, 2)) > 0]).toEqual([0, 0, true]);
+		expect(String(made)).toBe(`[${items.join(', ')}]`);
+	});
+
+	it.each<[string, (draft: any) => void]>([
+		['in place of the item that held it', (draft) => void (draft.statements[1] = draft.statements[1].body[0])],
+		['beside the items of its new list', (draft) => void draft.statements.splice(1, 1, ...draft.statements[1].body)]
+	])('lets go of the old text, with no print after it, where an edit puts a node of an item that waits %s', async (_where, edit) => {
+		using engine = await opened();
+		const root = engine.parse('fn f() {}\n\nmod m {\n    fn g() { a( ) ; }\n}\n\nfn h() { k; }\n');
+		const source = entryOf(root)!;
+		rename(root, 0, 'z');
+		const fresh = engine.parse(String(root));
+		for (const tree of [root, fresh]) tree.$update(edit);
+		await turn();
+		await turn();
+		expect(textEntriesOf(root).has(source)).toBe(false);
+		expect([String(root), textsOf(root)]).toEqual([String(fresh), textsOf(fresh)]);
+	});
+
 	it('holds no more texts however many edits and prints one turn makes', async () => {
 		using engine = await opened();
 		const { root } = printed(engine);

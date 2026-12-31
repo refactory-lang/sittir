@@ -711,6 +711,7 @@ module.exports.arenaMoveToOutput = nativeBinding.arenaMoveToOutput
 module.exports.arenaPlanHolds = nativeBinding.arenaPlanHolds
 module.exports.arenaPublish = nativeBinding.arenaPublish
 module.exports.arenaPublishToFile = nativeBinding.arenaPublishToFile
+module.exports.arenaReach = nativeBinding.arenaReach
 module.exports.arenaRelease = nativeBinding.arenaRelease
 module.exports.arenaRender = nativeBinding.arenaRender
 module.exports.arenaRenderAt = nativeBinding.arenaRenderAt

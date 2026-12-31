@@ -2,6 +2,7 @@
 // from: the tree then prints, and takes its next edit, as a read of that print
 // would.
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import go from '@sittir/go';
 import java from '@sittir/java';
 import python from '@sittir/python';
 import rust from '@sittir/rust';
@@ -11,7 +12,7 @@ import { publication } from '../src/built-arena.ts';
 import { arenaRefOf } from '../src/built-ref.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-const LANGUAGES: Record<string, any> = { java, python, rust, typescript };
+const LANGUAGES: Record<string, any> = { go, java, python, rust, typescript };
 const opened = async (language: string): Promise<any> => LANGUAGES[language].createEngine({ nodeStorage: 'arena' });
 const standsAsRead = (node: object): boolean => {
 	const { arena, at } = arenaRefOf(node)!;
@@ -324,6 +325,33 @@ describe('a tree whose print was published', () => {
 			expect(standsAsRead(root)).toBe(true);
 			expect(texts(root)).toEqual(before);
 			expect(before).toEqual(texts(engine.parse(printed)));
+		});
+
+		it.each<[string, string, string, string, (draft: any, name: string) => void]>([
+			['behind its last value', 'python', 'b # bye\nc\n', 'bx # bye\nc\n', (draft, name) => void (draft.statements[0].statements.items[0].content = name)],
+			['behind the last value of its last value', 'python', 'if a:\n    b # bye\nc\n', 'if a:\n    bx # bye\nc\n', (draft, name) => void (draft.statements[0].consequence.block[0].statements.items[0].content = name)],
+			['before its first value', 'go', 'package p\n\ntype t struct {\n\t// first\n\tb int\n\tc int\n}\n', 'package p\n\ntype t struct {\n\t// first\n\tbx int\n\tc int\n}\n', (draft, name) => void (draft.statements[0].declarators.value.members[0].names[0] = name)],
+			['between its last value and a token', 'rust', 'fn f() { g(b) /* c */ }\n', 'fn f() { g(bx) /* c */ }\n', (draft, name) => void (draft.statements[0].body.trailingExpression.arguments[0] = name)]
+		])('by the text of a node with a comment %s, which a read leaves out of it or not', async (_where, language, source, printed, edit) => {
+			using engine = await opened(language);
+			const ownTexts = (root: any): (string | undefined)[] => [root, ...root.$query().$descendants].flatMap((node) => { const ref = typeof node === 'object' ? arenaRefOf(node) : undefined; return ref?.at === undefined ? [] : [ref.arena.standingText(ref.at)]; });
+			const root = ['by', 'bx'].reduce((tree, name) => edited(tree, (draft) => edit(draft, name)), engine.parse(source));
+			for (let print = 0; print < 2; print++) {
+				expect(String(root)).toBe(printed);
+				expect(standsAsRead(root)).toBe(true);
+				const read = ownTexts(engine.parse(printed));
+				expect(ownTexts(root).map((text, n) => text ?? read[n])).toEqual(read);
+			}
+		});
+
+		it.each(['leading', 'trailing'])('and prints a comment written on the %s side of its value at that edge each time', async (side) => {
+			using engine = await opened('rust');
+			const sum = engine.parse('fn f() { [a] + [b]; }\n').statements()[0].body().statements()[0].content().expression();
+			const [note] = engine.parse('/* n */').$trivia.inner();
+			const made = edited(sum.$withEdits((draft: any) => void draft.left.elements.push(engine.build.identifier('c'))), (draft) => void (draft[side === 'leading' ? 'left' : 'right'].$trivia[side] = [note]));
+			const printed = side === 'leading' ? '/* n */ [a, c] + [b]' : '[a, c] + [b] /* n */';
+			for (let print = 0; print < 3; print++) expect(String(made)).toBe(printed);
+			expect(standsAsRead(made)).toBe(true);
 		});
 
 		it('by the text of a part whose bytes are still to move', async () => {

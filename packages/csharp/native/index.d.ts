@@ -268,6 +268,15 @@ export declare function arenaPublish(engine: object, address: number, leading: b
 export declare function arenaPublishToFile(engine: object, address: number, leading: boolean, trailing: boolean, path: string, create: boolean): [wrote: boolean, words: number[], slots: string[]]
 
 /**
+ * r" The bytes of the record at `at` from where its first value
+ * r" starts to where its last one ends, in the text its own bytes
+ * r" are of: on a side where a token of the record's own stands past
+ * r" that value, the record's own edge. Refuses an engine already
+ * r" disposed, and a record that names no bytes.
+ */
+export declare function arenaReach(engine: object, at: number): Array<number>
+
+/**
  * r" Releases each entry `batch` names, as pairs of its address,
  * r" a builder's or a read's, and its form: a record (`held` 0), a
  * r" run (1), a side record (2) or a `TextRef` or pool entry (3), with
@@ -340,7 +349,9 @@ export declare function arenaSnapshotLayouts(engine: object, node: number, holde
 /**
  * r" Where what the sides of the record at `at` hold stands in the
  * r" text its own bytes are of, each found by its text: the first and
- * r" last byte its template writes, then for each part the word and
+ * r" last byte its template writes; for the leading and the
+ * r" trailing side, 1 where a read leaves out of its bytes what its
+ * r" first or last value holds there, else 0; then for each part the word and
  * r" item of its site, both 0 for the record's own side, 0 for the
  * r" leading side, 1 for a value and 2 for the trailing side, and its
  * r" first and last byte. A side that a token of the value's holder

@@ -41,7 +41,7 @@ pub(in crate::arena) fn node(bytes: Range<u32>, under: Vec<Under>) -> Node {
 /// An entry `parse_with` places on a side: one of the source's records, by
 /// its number in document order, or a layout member.
 #[derive(Clone, Copy)]
-enum Entry {
+pub(in crate::arena) enum Entry {
     Record(usize),
     Member,
 }
@@ -120,7 +120,7 @@ fn write_node(writer: &mut ParsedWriter<'_>, text: &str, node: &Node, own: Optio
 
 /// `text` parsed as `root`, each of `sides` placed on a record by its
 /// number: the one owner of each comment and error it holds.
-fn parse_with(arena: &mut ArenaChunks, text: &str, root: &Node, sides: &[(usize, TriviaSide, &[Entry])]) -> Parsed {
+pub(in crate::arena) fn parse_with(arena: &mut ArenaChunks, text: &str, root: &Node, sides: &[(usize, TriviaSide, &[Entry])]) -> Parsed {
     let source = arena.intern(text).expect("a source");
     let mut writer = ParsedWriter::new(arena);
     let read = writer.open_read(source).expect("its side record");
@@ -598,6 +598,20 @@ fn what_a_built_record_holds_that_a_print_copied_in_two_pieces_moves_onto_a_text
     arena.release(Held::Record(copy), false).expect("released");
     arena.release(Held::Text(to), false).expect("the caller's hold");
     assert_eq!(live(&arena), (0, 0, 0));
+}
+
+#[test]
+fn the_values_of_a_record_reach_as_far_as_the_first_and_last_do_where_only_what_those_hold_stands_past_them() {
+    let sides: &[(usize, TriviaSide, &[Entry])] = &[(2, TriviaSide::Leading, &[Entry::Record(1)]), (3, TriviaSide::Trailing, &[Entry::Record(4)])];
+    for (bytes, reach) in [(5..20, 10..18), (4..20, 4..18), (5..21, 10..21), (4..21, 4..21)] {
+        let mut arena = Builder::new().arena;
+        let under = vec![Comment(node(5..9, vec![])), Item(node(10..14, vec![])), Item(node(15..18, vec![])), Comment(node(19..20, vec![]))];
+        let tree = parse_with(&mut arena, TEXT, &node(bytes.clone(), under), sides);
+        let found = super::standing::value_reach(&arena, shape_of(&arena), tree.records[0], None);
+        assert_eq!(found, Ok(Span { start: reach.start, end: reach.end }), "{bytes:?}");
+        let ends = [bytes.start == reach.start, bytes.end == reach.end];
+        assert_eq!(super::standing::standing(&arena, shape_of(&arena), tree.records[0], false).map(|found| found.value_ends), Ok(ends));
+    }
 }
 
 #[test]

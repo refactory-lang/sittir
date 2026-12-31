@@ -210,8 +210,10 @@ export interface NativeEngineLike<TNode = unknown> {
 	arenaCopy?(batch: WritableWords): number;
 	/** The changed records the last {@link arenaCopy} copied, each one's address and then its copy's. Present when the addon carries the record codec. */
 	arenaCopiedChanged?(): number[];
-	/** Where what the sides of the record at `at` hold stands in the text its own bytes are of: the first and last byte its template writes, then for each part the word and item of its site, both 0 for the record's own side, 0 for its leading side, 1 for a value and 2 for its trailing side, and its first and last byte. A side that a token of the value's holder divides is one part for each stretch of it, in the order they stand in. A value is there with `values` alone, one that has a text of its own. Present when the addon carries the record codec. */
+	/** Where what the sides of the record at `at` hold stands in the text its own bytes are of: the first and last byte its template writes; for the leading and the trailing side, 1 where a read leaves out of its bytes what its first or last value holds there, else 0; then for each part the word and item of its site, both 0 for the record's own side, 0 for its leading side, 1 for a value and 2 for its trailing side, and its first and last byte. A side that a token of the value's holder divides is one part for each stretch of it, in the order they stand in. A value is there with `values` alone, one that has a text of its own. Present when the addon carries the record codec. */
 	arenaStanding?(at: number, values: boolean): number[];
+	/** The bytes of the record at `at` from where its first value starts to where its last one ends, in the text its own bytes are of: on a side where a token of the record's own stands past that value, the record's own edge. */
+	arenaReach?(at: number): number[];
 	/** One more count of the built entry at `address`, whose count saturated, told to native before the next engine function runs. Present when the addon carries the record codec. */
 	holdSaturated?(address: number): void;
 	/** Releases a count of the entry at `address` of form `held`, a builder's or a read's, whose count the caller already dropped to zero when `held` carries the format's `dropped` tag. The releases cross to native in one call before the next engine function runs, at the end of the microtask, or when the engine is disposed, whichever comes first, and a refusal surfaces on that engine function or on dispose. Present when the addon carries the record codec. */
@@ -379,6 +381,7 @@ const ENGINE_FUNCTIONS = [
 	'arenaCopy',
 	'arenaCopiedChanged',
 	'arenaStanding',
+	'arenaReach',
 	'parseRecords',
 	'readWords',
 	'readEntryText',
@@ -1001,7 +1004,7 @@ export function nativeArenaRecords(native: object): ArenaRecords | undefined {
 }
 
 function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: KindView): ArenaRecords {
-	const { arenaPublish, arenaPublishToFile, arenaMoveToOutput, arenaFinishMoves } = engine;
+	const { arenaPublish, arenaPublishToFile, arenaMoveToOutput, arenaFinishMoves, arenaReach } = engine;
 	const { arenaWords, arenaTextRefs, arenaCopy, arenaCopiedChanged, arenaStanding, holdSaturated, arenaRelease, crossReleases, crossKeepingFailure, onFreed, drainLater: drain, parseRecords, readWords, readEntryText, arenaDescendants, arenaDescendantsOfEach, arenaPlanHolds, arenaSnapshotLayouts, arenaSlotLayouts, arenaSlotSeparator } = engine;
 	const arenaBytes = builderBytes.get(engine);
 	const reserve = releaseRoom.get(engine);
@@ -1049,6 +1052,7 @@ function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: Kin
 			moveToOutput: arenaMoveToOutput && ((owner, to, { holders, records, leaves, beside, builtRecords, builtLeaves }, written) => arenaMoveToOutput.call(engine, owner, to, holders, records, leaves, beside, builtRecords, builtLeaves, written)),
 			finishMoves: arenaFinishMoves && ((owner, parts, holders) => arenaFinishMoves.call(engine, owner, parts, holders)),
 			standing: (at, values) => arenaStanding.call(engine, at, values),
+			reach: arenaReach && ((at) => arenaReach.call(engine, at)),
 			bump: (at) => holdSaturated.call(engine, at),
 			release: (at, held) => arenaRelease.call(engine, at, held),
 			reserve,

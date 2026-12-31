@@ -87,6 +87,11 @@ export class BaseRows {
 	#under: BaseRows | undefined;
 	#spans = new Map<number, SideStands | undefined>();
 	#lists = new Map<number, KeptList | undefined>();
+	readonly valueEnds: readonly OuterSide[];
+
+	constructor(valueEnds: readonly OuterSide[] = []) {
+		this.valueEnds = valueEnds;
+	}
 
 	#at(key: number): SideStands | undefined {
 		if (this.#under === undefined || this.#spans.has(key)) return this.#spans.get(key);
@@ -159,14 +164,14 @@ export class BaseRows {
 	}
 
 	copy(): BaseRows {
-		const copy = new BaseRows();
+		const copy = new BaseRows(this.valueEnds);
 		for (const [key, span] of this.#held()) copy.#spans.set(key, span);
 		for (const [word, list] of this.#heldLists()) copy.#lists.set(word, list);
 		return copy;
 	}
 
 	staged(): BaseRows {
-		const staged = new BaseRows();
+		const staged = new BaseRows(this.valueEnds);
 		staged.#under = this;
 		return staged;
 	}

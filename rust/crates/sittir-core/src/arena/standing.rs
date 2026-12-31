@@ -37,10 +37,13 @@ pub struct Stands {
 
 /// What stands where in the bytes of a record: the bytes its template
 /// writes, which are its own and those of the entries that the items at its
-/// edges hold past them; and each of `parts` (`standing`).
+/// edges hold past them; the sides, the leading one first, on which its own
+/// bytes end where its values do (`value_reach`); and each of `parts`
+/// (`standing`).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Standing {
     pub written: Span,
+    pub value_ends: [bool; 2],
     pub parts: Vec<Stands>,
 }
 
@@ -61,9 +64,9 @@ pub fn standing(arena: &dyn ArenaRead, shape: ReadShape, at: Address, values: bo
 /// to tell where that one ends: it takes them to lie in the text the record
 /// does.
 pub(super) fn standing_through(arena: &dyn ArenaRead, shape: ReadShape, at: Address, values: bool, entered: Option<&RefCell<Vec<Address>>>) -> Result<Standing, ArenaError> {
-    let (own, keeps_text) = bytes_and_kept(arena, at)?;
-    let text = Text { arena, shape, entry: own.entry, bytes: arena.entry_text(own.entry)?, entered };
-    let held = Held { at, keeps_text };
+    let (text, held, own) = text_of(arena, shape, at, entered)?;
+    let reach = text.reach(held, own.span)?;
+    let value_ends = [reach.start == own.span.start, reach.end == own.span.end];
     let written = Span { start: text.edge(held, own.span, Side::Before)?, end: text.edge(held, own.span, Side::After)? };
     let (_, _, rows) = RowFields::of_record(arena, at)?;
     let rows = rows.unwrap_or_default();
@@ -71,7 +74,28 @@ pub(super) fn standing_through(arena: &dyn ArenaRead, shape: ReadShape, at: Addr
     for (part, side, row) in [(Part::Leading, Side::Before, rows.leading), (Part::Trailing, Side::After, rows.trailing)] {
         parts.extend(text.beside(row, edge_of(written, side), side)?.into_iter().map(|span| Stands { site: None, part, span }));
     }
-    Ok(Standing { written, parts })
+    Ok(Standing { written, value_ends, parts })
+}
+
+/// The bytes of the record at `at` from where its first value starts to where
+/// its last one ends, on a side where no more stands between that value and
+/// the record's edge than the entries the value holds there; on any other
+/// side, as where a token of the record's own ends it, the record's own edge.
+/// Adds to `entered` as `standing_through` does.
+///
+/// # Errors
+///
+/// What reading the record refuses.
+pub(super) fn value_reach(arena: &dyn ArenaRead, shape: ReadShape, at: Address, entered: Option<&RefCell<Vec<Address>>>) -> Result<Span, ArenaError> {
+    let (text, held, own) = text_of(arena, shape, at, entered)?;
+    text.reach(held, own.span)
+}
+
+/// The text the bytes of the record at `at` are of, the record, and those
+/// bytes.
+fn text_of<'a>(arena: &'a dyn ArenaRead, shape: ReadShape, at: Address, entered: Option<&'a RefCell<Vec<Address>>>) -> Result<(Text<'a>, Held, Bytes), ArenaError> {
+    let (own, keeps_text) = bytes_and_kept(arena, at)?;
+    Ok((Text { arena, shape, entry: own.entry, bytes: arena.entry_text(own.entry)?, entered }, Held { at, keeps_text }, own))
 }
 
 /// What a value of a record says of its bytes: that they are `Of` the text
@@ -239,6 +263,48 @@ impl Text<'_> {
         from_edge(self.arena, at, shape, side, |site, held| self.value(&rows, own, site, held.map(|(_, cell)| cell))?.map_or(Ok(None), &mut visit))
     }
 
+    /// Whether the value at the edge on `side` of the record at `at` holds an
+    /// entry on that side, or the one at that value's own edge does, however
+    /// deep. With none, nothing stands past the record's own bytes there. The
+    /// records alone tell, whatever text the bytes of each lie in.
+    fn holds_past(&self, at: Address, side: Side) -> Result<bool, ArenaError> {
+        let of = if side == Side::Before { crate::trivia_table::TriviaSide::Leading } else { crate::trivia_table::TriviaSide::Trailing };
+        let (shape_of, _) = self.shape;
+        let mut next = Some(at);
+        while let Some(at) = next.take() {
+            let Some(shape) = shape_of(self.arena.header_kind(at)?) else { break };
+            let rows = RowFields::of_record(self.arena, at)?.2.unwrap_or_default();
+            let entries = |rows: &RowFields, site: CellSite| rows.at_site(site.word, site.item, of).is_some_and(|row| row.0 != 0);
+            let edge = from_edge(self.arena, at, shape, side, |site, held| {
+                if entries(&rows, site) {
+                    return Ok(Some(None));
+                }
+                Ok(match held {
+                    Some((_, Cell::Child { at, .. })) => {
+                        let rows = RowFields::of_record(self.arena, at)?.2;
+                        let row = rows.and_then(|rows| if side == Side::Before { rows.leading } else { rows.trailing });
+                        if row.is_some_and(|row| row.0 != 0) {
+                            Some(None)
+                        } else {
+                            (!record_bytes(self.arena, at).is_ok_and(|bytes| bytes.span.start == bytes.span.end)).then_some(Some(at))
+                        }
+                    }
+                    Some((_, Cell::Leaf { text, .. } | Cell::Text { text })) => {
+                        let bytes = leaf_bytes(self.arena, text)?.span;
+                        (bytes.start < bytes.end).then_some(Some(Address::NONE))
+                    }
+                    _ => None,
+                })
+            })?;
+            match edge {
+                Some(None) => return Ok(true),
+                Some(Some(at)) => next = Some(at).filter(|&at| at != Address::NONE),
+                None => {}
+            }
+        }
+        Ok(false)
+    }
+
     /// Where the bytes that the template of the record `held`, over `span`,
     /// writes end on `side`: past the entries the items at that edge hold. A
     /// record that keeps a text is written as that text alone, which its
@@ -246,6 +312,9 @@ impl Text<'_> {
     fn edge(&self, held: Held, span: Span, side: Side) -> Result<u32, ArenaError> {
         let edge = edge_of(span, side);
         let Held { at, keeps_text: false } = held else { return Ok(edge) };
+        if !self.holds_past(at, side)? {
+            return Ok(edge);
+        }
         if let Some(entered) = self.entered {
             entered.borrow_mut().push(at);
         }
@@ -267,6 +336,27 @@ impl Text<'_> {
             })
         })?;
         Ok(found.unwrap_or(edge))
+    }
+
+    /// `value_reach` for the record `held`, over `span`.
+    fn reach(&self, held: Held, span: Span) -> Result<Span, ArenaError> {
+        let end = |side: Side| {
+            let edge = edge_of(span, side);
+            let Held { at, keeps_text: false } = held else { return Ok(edge) };
+            let found = self.values(at, side, |value| {
+                Ok(match value.says {
+                    Says::Of(of, _) if of.start == of.end => None,
+                    Says::Of(of, record) => {
+                        let own = edge_of(of, side);
+                        Some(if own == edge || self.outer(&value, of, record, side).is_ok_and(|outer| outer == edge) { own } else { edge })
+                    }
+                    Says::Kind if value.row(side).is_none_or(|row| row.0 == 0) => None,
+                    Says::Kind | Says::Own(_) => Some(edge),
+                })
+            })?;
+            Ok(found.unwrap_or(edge))
+        };
+        Ok(Span { start: end(Side::Before)?, end: end(Side::After)? })
     }
 
     /// Where all that `value` holds ends on `side`: past what its record

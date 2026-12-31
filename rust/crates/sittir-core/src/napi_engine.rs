@@ -1553,7 +1553,9 @@ macro_rules! napi_engine {
 
             /// Where what the sides of the record at `at` hold stands in the
             /// text its own bytes are of, each found by its text: the first and
-            /// last byte its template writes, then for each part the word and
+            /// last byte its template writes; for the leading and the
+            /// trailing side, 1 where a read leaves out of its bytes what its
+            /// first or last value holds there, else 0; then for each part the word and
             /// item of its site, both 0 for the record's own side, 0 for the
             /// leading side, 1 for a value and 2 for the trailing side, and its
             /// first and last byte. A side that a token of the value's holder
@@ -1566,6 +1568,17 @@ macro_rules! napi_engine {
                 let at = $crate::arena::Address($crate::napi_engine::checked_whole(at, "record")?);
                 let mut engine = engine.enter("arenaStanding")?;
                 engine.standing_words(at, values).map_err(|e| ::napi::Error::from_reason(e.to_string()))
+            }
+
+            /// The bytes of the record at `at` from where its first value
+            /// starts to where its last one ends, in the text its own bytes
+            /// are of: on a side where a token of the record's own stands past
+            /// that value, the record's own edge. Refuses an engine already
+            /// disposed, and a record that names no bytes.
+            #[::napi_derive::napi]
+            pub fn arena_reach(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineHandle>, at: f64) -> ::napi::Result<Vec<u32>> {
+                let at = $crate::arena::Address($crate::napi_engine::checked_whole(at, "record")?);
+                engine.enter("arenaReach")?.reach_words(at).map_err(|e| ::napi::Error::from_reason(e.to_string()))
             }
 
             /// The bytes the built arena's chunks take, of them the bytes

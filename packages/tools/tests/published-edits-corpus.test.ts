@@ -4,6 +4,8 @@
 // storage: a second edit made after such a print writes what the same edit of
 // a fresh read of the output does, or, where the two differ because a read
 // tells less than the edited tree knows, what it writes with publication off;
+// each node names the bytes such a read gives it, where that read gives it the
+// comments the edited tree has there;
 // a run of edits, each printed, writes and leaves the same whether what a print
 // left unchanged moved onto its output at once or still waits to; and printing
 // again changes nothing, for a tree and for a copy of a part of one.
@@ -13,6 +15,7 @@ import { allGrammars } from '@sittir/codegen/grammars';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { publication } from '../../common/src/built-arena.ts';
 import { arenaRefOf } from '../../common/src/built-ref.ts';
+import { textEntriesOf } from '../../common/tests/text-entries.ts';
 import { loadCorpusEntries, loadStorageKindNameFromId } from '../src/validate/common.ts';
 import { languageByName } from '../src/languages.ts';
 
@@ -65,6 +68,17 @@ const nodeAt = (root: Node, path: Path): Node =>
 		return (item === undefined ? held : itemsOf(held)![item]) as Node;
 	}, root);
 const shapeOf = (root: Node): string => [...nodesOf(root)].map(([node, path]) => `${node.$type} ${JSON.stringify(path)}`).join('\n');
+
+/** The bytes each node names as its own, as text; `undefined` for one with none, or with a text it keeps. */
+const ownTextsOf = (root: Node): readonly (string | undefined)[] =>
+	[...nodesOf(root)].map(([node]) => {
+		const ref = arenaRefOf(node);
+		return ref?.at === undefined ? undefined : ref.arena.standingText(ref.at);
+	});
+
+/** How many comments each node holds on each of its sides. */
+const commentsOf = (root: Node): string =>
+	JSON.stringify([...nodesOf(root)].map(([node]) => ['leading', 'trailing', 'inner'].map((side) => itemsOf((node.$trivia as Record<string, Read | undefined> | undefined)?.[side]?.call(node.$trivia))?.length ?? 0)));
 
 function numbers(seed: number): (below: number) => number {
 	let state = seed;
@@ -168,6 +182,8 @@ describe.each(allGrammars())('the %s corpus', (grammar) => {
 				if (String(root) !== printed) differ.set(label, { printed, again: String(root) });
 				const fresh = tried(() => parse(printed));
 				if (fresh === undefined || shapeOf(fresh) !== shapeOf(root)) continue;
+				const [own, read] = [ownTextsOf(root), ownTextsOf(fresh)];
+				if (commentsOf(root) === commentsOf(fresh)) for (const [n, text] of own.entries()) if (text !== undefined && read[n] !== undefined && text !== read[n]) differ.set(`${label}: the text of node ${n}`, { printed, text, read: read[n] });
 				const second = anEditOf(root);
 				if (second === undefined) continue;
 				compared++;
@@ -188,7 +204,7 @@ describe.each(allGrammars())('the %s corpus', (grammar) => {
 			const random = numbers(SEED);
 			const { apply, anEditOf } = editsOf(engine.build, await loadStorageKindNameFromId(grammar), random);
 			const entries = loadCorpusEntries(grammar).filter(({ source }) => source.length < LONGEST);
-			const textsOf = (root: Node): readonly string[] => [...nodesOf(root)].map(([node]) => (node.$text as Read).call(node) as string);
+			const stateOf = (root: Node): string => JSON.stringify([[...nodesOf(root)].map(([node]) => String(node)), ownTextsOf(root), shapeOf(root)]);
 			const differ = new Map<string, unknown>();
 			let printed = 0;
 			for (let attempt = 0; attempt < ATTEMPTS / 4; attempt++) {
@@ -204,14 +220,20 @@ describe.each(allGrammars())('the %s corpus', (grammar) => {
 					const [got, wanted] = trees.map((tree) => answer(() => apply(tree, edit)));
 					const { arena } = arenaRefOf(moved)!;
 					arena.finishMoves(moved);
-					const [left, stands] = trees.map((tree) => answer(() => JSON.stringify([textsOf(tree), shapeOf(tree)])));
+					const refused = wanted!.startsWith('refused: ');
+					const [left, stands] = refused ? [] : trees.map(stateOf);
 					if (got !== wanted || left !== stands) {
 						differ.set(`${name}: ${JSON.stringify(edits)}`, { source, got, wanted, left, stands });
 						break;
 					}
-					if (got!.startsWith('refused: ')) break;
+					if (refused) break;
 					if (n > 1) printed++;
 					if (random(4) === 0) await new Promise<void>((done) => void setImmediate(done));
+				}
+				if (tried(() => String(waiting)) !== undefined && tried(() => String(moved)) !== undefined) {
+					for (const tree of trees) arenaRefOf(tree)!.arena.finishMoves(tree);
+					const [left, stands] = trees.map((tree) => [...textEntriesOf(tree).values()].sort((one, other) => other - one));
+					if (JSON.stringify(left) !== JSON.stringify(stands)) differ.set(`${name}: ${JSON.stringify(edits)}: texts it stands on`, { source, printed: String(waiting), left, stands });
 				}
 				for (const tree of trees) tried(() => engine.release(tree as never));
 			}

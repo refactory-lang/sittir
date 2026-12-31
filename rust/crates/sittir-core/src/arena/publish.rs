@@ -18,7 +18,7 @@ use std::cell::RefCell;
 use super::cell::{record_cells, ListCell, Lists};
 use super::count::Held;
 use super::side::{span_place, RowFields};
-use super::standing::{standing, standing_through, Standing};
+use super::standing::{standing_through, value_reach, Standing};
 use super::{Address, ArenaChunks, ArenaError, ArenaRead, Cell, CellWord, ReadShape, TextRef};
 use crate::byte_facts::ByteFacts;
 use crate::line_endings::BreakSpelling;
@@ -721,16 +721,32 @@ impl ArenaChunks {
     ///
     /// What `standing` and `finish_moves` refuse.
     pub fn settled_standing(&mut self, shape: ReadShape, at: Address, values: bool) -> Result<Standing, ArenaError> {
+        self.settled(at, |arena, entered| standing_through(arena, shape, at, values, entered))
+    }
+
+    /// `value_reach` for the record at `at`, as `settled_standing` answers
+    /// `standing`.
+    ///
+    /// # Errors
+    ///
+    /// What `value_reach` and `finish_moves` refuse.
+    pub fn settled_reach(&mut self, shape: ReadShape, at: Address) -> Result<Span, ArenaError> {
+        self.settled(at, |arena, entered| value_reach(arena, shape, at, entered))
+    }
+
+    /// What `read` answers for the record at `at` once no subtree whose inside
+    /// it reads waits, those it adds to the list it is given.
+    fn settled<T>(&mut self, at: Address, read: impl Fn(&Self, Option<&RefCell<Vec<Address>>>) -> Result<T, ArenaError>) -> Result<T, ArenaError> {
         while self.moves_wait() {
             let entered = RefCell::new(vec![at]);
-            let found = standing_through(self, shape, at, values, Some(&entered));
+            let found = read(self, Some(&entered));
             let waiting: Vec<Address> = entered.into_inner().into_iter().filter(|&at| self.moves.iter().any(|moves| moves.waits(at))).collect();
             if waiting.is_empty() {
                 return found;
             }
             waiting.into_iter().try_for_each(|at| self.finish_inside(at))?;
         }
-        standing(self, shape, at, values)
+        read(self, None)
     }
 
     /// Takes the subtree at `at`, which is released, out of what waits.
@@ -1105,9 +1121,11 @@ mod tests {
     use super::super::cell::header;
     use super::super::count::tests::{Builder, PAIR};
     use super::super::count::OWNED;
-    use super::super::read_copies::{cell, copied_to, copy_all, inside_lies_in, live, move_whole, node, parse, parsed, parts, printed_copy, shape_of, slices, texts, Under::{Child, Item, Leaf}, LAST, NODE, TEXT};
+    use super::super::read_copies::{cell, copied_to, copy_all, inside_lies_in, live, move_whole, node, parse, parse_with, parsed, parts, printed_copy, shape_of, slices, texts, Entry, Under::{Child, Comment, Item, Leaf}, LAST, NODE, TEXT};
     use super::super::side::read_source;
+    use super::super::standing::standing;
     use super::*;
+    use crate::trivia_table::TriviaSide;
     use crate::types::KindId;
 
     #[test]
@@ -1377,25 +1395,29 @@ mod tests {
     }
 
     #[test]
-    fn what_tells_where_a_record_stands_finishes_the_subtrees_it_reads_the_inside_of_alone() {
-        let mut arena = Builder::new().arena;
-        let inner = |from: u32| Item(node(from..from + 4, vec![Child(node(from + 1..from + 3, vec![]))]));
-        let tree = parse(&mut arena, TEXT, &node(0..14, vec![inner(0), inner(5), inner(10)]));
-        let source = read_source(&arena, tree.side).expect("its source");
-        let copy = copy_all(&mut arena, &[tree.records[0]]).expect("copied")[0];
-        let items = |arena: &ArenaChunks, at: Address| {
-            let list = ListCell::of_word(CellWord(arena.words(at, 4).expect("the record")[3]), arena).expect("a list");
-            list.cells(arena).expect("its items").map(CellWord::address).collect::<Vec<_>>()
-        };
-        let held = items(&arena, copy);
-        assert_eq!(held.len(), 3);
-        let to = print_onto(&mut arena, copy, source, &format!("xx{TEXT}"), &[(0, 2, 44)], &held);
-        move_root(&mut arena, copy, TextRef::Slice { kind: KindId::BLANK, entry: to, offset: 2, len: 14 });
-        let stood = arena.settled_standing(shape_of(&arena), copy, false);
-        assert!(stood.is_ok());
-        assert_eq!(held.iter().map(|&at| inside_lies_in(&arena, at, source)).collect::<Vec<_>>(), [false, true, false]);
-        assert_eq!((arena.finish_inside(held[1]), arena.moves_wait()), (Ok(()), false));
-        assert_eq!(standing(&arena, shape_of(&arena), copy, false), stood);
+    fn what_tells_where_a_record_stands_finishes_the_subtrees_with_comments_at_its_edges_alone() {
+        let sides: &[(usize, TriviaSide, &[Entry])] = &[(3, TriviaSide::Leading, &[Entry::Record(2)]), (7, TriviaSide::Trailing, &[Entry::Record(8)])];
+        for commented in [true, false] {
+            let mut arena = Builder::new().arena;
+            let under = vec![
+                Item(node(4..8, vec![Comment(node(0..3, vec![])), Item(node(4..7, vec![]))])),
+                Item(node(10..14, vec![Item(node(10..14, vec![]))])),
+                Item(node(20..24, vec![Item(node(21..24, vec![])), Comment(node(26..28, vec![]))])),
+            ];
+            let tree = parse_with(&mut arena, TEXT, &node(4..24, under), if commented { sides } else { &[] });
+            let source = read_source(&arena, tree.side).expect("its source");
+            let copy = copy_all(&mut arena, &[tree.records[0]]).expect("copied")[0];
+            let list = ListCell::of_word(CellWord(arena.words(copy, 4).expect("the record")[3]), &arena).expect("a list");
+            let held: Vec<Address> = list.cells(&arena).expect("its items").map(CellWord::address).collect();
+            let to = print_onto(&mut arena, copy, source, &format!("xx{TEXT}"), &[(0, 2, 44)], &held);
+            move_root(&mut arena, copy, TextRef::Slice { kind: KindId::BLANK, entry: to, offset: 6, len: 20 });
+            let stood = arena.settled_standing(shape_of(&arena), copy, false);
+            let written = if commented { Span { start: 2, end: 30 } } else { Span { start: 6, end: 26 } };
+            assert_eq!(stood.as_ref().map(|found| found.written), Ok(written));
+            assert_eq!(held.iter().map(|&at| inside_lies_in(&arena, at, source)).collect::<Vec<_>>(), [!commented, true, !commented], "{commented}");
+            assert_eq!(arena.finish_moves(copy, None), Ok(true));
+            assert_eq!(standing(&arena, shape_of(&arena), copy, false), stood);
+        }
     }
 
     #[test]

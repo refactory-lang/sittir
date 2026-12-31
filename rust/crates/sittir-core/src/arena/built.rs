@@ -16,24 +16,44 @@ use crate::types::{KindId, NodeIndex};
 impl<G: RecordGrammar> Engine<G> {
     /// Where what the sides of the record at `at` hold stands in its text,
     /// and with `values` each value with a text of its own (`standing`), as
-    /// one array: the first and last byte its template writes, then for each
-    /// part the word and item of its site, both 0 for the record's own side,
-    /// the part's code (`Part`), and its first and last byte.
+    /// one array: the first and last byte its template writes; for the
+    /// leading and the trailing side, 1 where a read leaves out of its bytes
+    /// what its first or last value holds there, else 0: a read gives an
+    /// extra at the edge of a node the surface exposes in its place
+    /// (`SurfaceKinds::exposes_in_place`) to the node's item, and prints the
+    /// node with it; at the edge of any other, to the node itself. Then
+    /// for each part the word and item of its site, both 0 for the record's
+    /// own side, the part's code (`Part`), and its first and last byte.
     ///
     /// # Errors
     ///
     /// What `settled_standing` refuses.
     pub fn standing_words(&mut self, at: Address, values: bool) -> Result<Vec<u32>, ArenaError> {
+        let surface = self.grammar().surface_kinds();
         let built = self.built_mut();
         built.readable()?;
         let found = built.settled_standing(G::read_shape(), at, values)?;
-        let mut words = Vec::with_capacity(2 + 5 * found.parts.len());
-        words.extend([found.written.start, found.written.end]);
+        let exposes = surface.exposes_in_place(built.header_kind(at)?);
+        let leaves_out = found.value_ends.map(|ends| u32::from(exposes && ends));
+        let mut words = Vec::with_capacity(4 + 5 * found.parts.len());
+        words.extend([found.written.start, found.written.end, leaves_out[0], leaves_out[1]]);
         for Stands { site, part, span } in found.parts {
             let (word, item) = site.map_or((0, 0), |site| (site.word, site.item));
             words.extend([word, item, part as u32, span.start, span.end]);
         }
         Ok(words)
+    }
+
+    /// How far the values of the record at `at` reach in its text
+    /// (`ArenaChunks::settled_reach`): the first and the last byte.
+    ///
+    /// # Errors
+    ///
+    /// What `settled_reach` refuses.
+    pub fn reach_words(&mut self, at: Address) -> Result<Vec<u32>, ArenaError> {
+        let built = self.built_mut();
+        built.readable()?;
+        built.settled_reach(G::read_shape(), at).map(|reach| vec![reach.start, reach.end])
     }
 
     /// What `f` answers of the node the read `read` left a record of at

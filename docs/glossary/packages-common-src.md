@@ -1656,6 +1656,10 @@ Whether each node addressed satisfies a `where` plan, all of them nodes of the o
 
 Bound as `TreeHandle.nodeLayout` of a tree in object storage, which gives each entry it answers the tree it is read through (`readOwnEntries`, `readOwnUnits`). Native only puts together what `triviaSide`, `unitSides` and `slotLayouts` answer, through one set of lookups, so the four can't differ.
 
+### `packages/common/src/engine.ts::NativeEngineLike::arenaReach`
+
+Bound as `ArenaRecords.reach`. A print knows where all that a record's template wrote starts and ends, the comments of its first and last value among it. A read ends a list or a wrapper before those, unless a token of the grammar that takes no bytes, such as python's newline or dedent, stands behind them. This tells where that is; whether it holds for a record is what its read showed (`BaseRows.valueEnds`).
+
 ### `packages/common/src/engine.ts::NativeEngineLike::arenaStanding`
 
 Bound as `ArenaRecords.standing`. The answer is a flat list of numbers, since a list of objects would cost the arena a wrapper for each of them.
@@ -4246,7 +4250,7 @@ Copies records and runs with everything under them (`NativeEngineLike.arenaCopy`
 
 ### `packages/common/src/built-arena.ts::ArenaRecords::standing`
 
-Where the comments a record's sides hold stand in the bytes the record was read with, and the bytes its template writes (`NativeEngineLike.arenaStanding`). A comment has a text of its own and its record says nothing of the place, so native code finds it by its text, going out from the value the comment belongs to. The arena asks once in an edit for each record the edit changes, when it makes the changed record's base slice. With `values` it asks again, for the place of a value that has a text of its own itself.
+Where the comments a record's sides hold stand in the bytes the record was read with, the bytes its template writes, and how far its values reach in them (`NativeEngineLike.arenaStanding`). A comment has a text of its own and its record says nothing of the place, so native code finds it by its text, going out from the value the comment belongs to. The arena asks once in an edit for each record the edit changes, when it makes the changed record's base slice. With `values` it asks again, for the place of a value that has a text of its own itself.
 
 One case is found wrong. A comment inside a token that is held as its kind alone, as in `(/*x*/) /*x*/`, is held nowhere, so a comment of the same spelling right after that token is found at the one inside it.
 
@@ -4522,6 +4526,10 @@ An open edit doesn't write to the ranges of the node it changes. It gets a layer
 
 The ranges a render writes, in no order. A value that had comments and was replaced with them gives three, one for each side and one for itself. That tells the writer which of the two gaps beside a comment that is gone is the one to keep. Leading comments that a token of the node divides give one more for each stretch before that token. A list whose items changed in number gives at most two for each place where they did (`added` and `kept` of `REPLACED_PARTS`).
 
+### `packages/common/src/base-slice.ts::BaseRows::valueEnds`
+
+The sides on which the record's read ended its bytes at its first or last value, whatever that value holds there. Only a list or a wrapper has any: a read gives a comment at its edge to its item there, and prints the node with it. A comment at the edge of any other node is the node's own, so one an edit gave to such a node's first value has to stay in the node's bytes, or its next print would lose it. They stay with the record's rows through each edit, since the record's base slice, which is all its template writes, no longer tells.
+
 ### `packages/common/src/base-slice.ts::BaseRows::staged`
 
 A layer over these ranges for an edit that is open. It reads through to them and writes only to itself.
@@ -4778,7 +4786,7 @@ Whether a print publishes (`Arena.publish`, `Arena.publishToFile`), and whether 
 
 Prints the root `node`, whose record is at `at`, through the native call that also keeps the output as a text of the pool, and has the tree stand in that text, so that it no longer needs the text it was read from: the text printed, or `undefined` where nothing is published and the caller prints as before. That is so while an edit or a build is under way, which also prints a string it wrote to read it back while the records it changes still share their side records with the tree, for a node that is not the root of its tree, for a root no edit changed, and for a file that holds a comment of its own, whose output holds more than the file's own bytes.
 
-A publication is all or nothing. What it needs is made first: the new side record of each changed record and of each built one a changed one holds, then, in the native call, the TextRefs of the leaves written anew. A failure up to there gives back what was made and leaves the tree as it was. After it only words are written. Each changed record, one a built node holds too, then stands as a read left it, over its own bytes in the output (each of those is told by its own place there; one that holds something the output gives no place, or two within its bytes, is left out with what lies under it and keeps its text, and the rest is published); a built record one of them holds keeps its bytes there as the text it keeps, so its holder finds it and it is still written from its slots, and each record above it is marked (`readsInOneText`). The views that share a leaf the print wrote anew name its new TextRef, so a leaf held over the print still takes an edit.
+A publication is all or nothing. What it needs is made first: the new side record of each changed record and of each built one a changed one holds, then, in the native call, the TextRefs of the leaves written anew. A failure up to there gives back what was made and leaves the tree as it was. After it only words are written. Each changed record, one a built node holds too, then stands as a read left it, over its own bytes in the output (each of those is told by its own place there; one that holds something the output gives no place, or two within its bytes, is left out with what lies under it and keeps its text, and the rest is published); a list or a wrapper that a read ends at its last value, or starts at its first, does so there too, and leaves out the comments that value holds past it (`BaseRows.valueEnds`); a built record one of them holds keeps its bytes there as the text it keeps, so its holder finds it and it is still written from its slots, and each record above it is marked (`readsInOneText`). The views that share a leaf the print wrote anew name its new TextRef, so a leaf held over the print still takes an edit.
 
 The root of each subtree no edit touched moves here too, by the displacement of the copy that holds it, with the entries of the same text on its sides. So a changed record and all it holds directly stand in one text, and an edit finds each child's place there. What lies inside such a subtree moves in later turns of the engine's cleanup (`drainLater`) and reads the same bytes where it was until then. An edit or a copy that goes into the subtree moves the inside first (`finishMoves`), and the next print has what still waits move from where it stands straight to its own output. However many edits and prints one turn makes, what waits stands on one text more than after the first of them at most, not counting the texts of parts put in from other trees. The caller asks `publication` before anything else, so a print costs nothing more while it is off.
 
@@ -4791,6 +4799,10 @@ The tree stays as it is when the print can't say where one of its parts stands: 
 ### `packages/common/src/built-arena.ts::Arena::finishMoves`
 
 Finishes the moves that `node` waits for since the print of its tree was published: those of what it holds and of the unchanged subtree it lies in. The rest of the tree goes on waiting, a subtree some of whose cells were visited too. The records that hold `node`, along its route, tell the subtree it lies in; its bytes would not, since an equal node can stand beside it. Native code walks what `node` holds. Called before a copy of `node` (`placeCopy`) and a print of it with options of its own; `copyingAhead` asks for all the nodes of a list at once; the placement of a tree in a holder finishes those of the whole tree. An edit that writes over a tree's records finishes those of the unchanged subtrees it goes into, once in an edit each, and leaves the others to wait; one that puts another record in the place of the root finishes them all. Each of them finds a part by the bytes its holder names, so without this what they give would depend on whether the event loop had turned. A failure is thrown before the caller changes anything, and the moves left wait for the next call or turn. Costs a look-up when no tree waits.
+
+### `packages/common/src/built-arena.ts::Arena::finishMovesAround`
+
+`finishMoves` for a leaf, whose route `link` ends at the record that holds it: finishes the unchanged subtree that record lies in. Called before a leaf is placed in another record, whose cell names the text the leaf stands in; the bytes of a leaf that still waits would keep the old text for good. Asked once for all the leaves of one holder.
 
 ### `packages/common/src/built-arena.ts::Arena::finishMovesUnder`
 
@@ -4811,6 +4823,10 @@ Bound to `NativeEngineLike.arenaMoveToOutput`.
 ### `packages/common/src/built-arena.ts::ArenaRecords::publishToFile`
 
 Bound to `NativeEngineLike.arenaPublishToFile`. `undefined` on an addon without it, and then a print to a file publishes nothing.
+
+### `packages/common/src/built-arena.ts::ArenaRecords::reach`
+
+Bound to `NativeEngineLike.arenaReach`. `undefined` on an addon without it, and then a published record's bytes hold the comments at its edges.
 
 ### `packages/common/src/built-arena.ts::ArenaRecords::finishMoves`
 
