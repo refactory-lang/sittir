@@ -10,7 +10,7 @@ const storages = {
 
 describe.each(Object.entries(storages))('a comment that ends its line, in %s storage', (_, rs) => {
 	const { build } = rs;
-	const called = (name: string, ...values: unknown[]) => build.callExpression({ function: build.identifier(name), arguments: build.arguments(...(values as never[])) } as never);
+	const called = (name: string, ...values: unknown[]) => build.callExpression({ function: build.identifier(name), arguments: build.arguments({ elements: values as never }) } as never);
 	const noted = (name: string, comment: unknown) => called(name).$trivia.with({ trailing: [comment] as never });
 	const printed = (node: unknown): string => String((node as { $render(): string }).$render());
 	const after = (comment: unknown) => printed(called('f', build.identifier('a'), noted('b', comment)));

@@ -63,13 +63,13 @@ describe('loose from() — kind-tagged object dispatch (T052d-ii)', () => {
 
 describe('loose from() — a supertype kind tag', () => {
 	it('is refused, naming what the slot takes', () => {
-		expect(() => py.build.expressionStatement({ $type: py.kinds.PrimaryExpression, text: '1' } as any)).toThrow(
+		expect(() => py.build.expressionStatement({ $type: py.kinds.PrimaryExpression, text: '1' } as never)).toThrow(
 			/^ExpressionStatement\.content: takes expression, .*\byield, not primary_expression$/
 		);
 	});
 
 	it('is refused when it is a name string', () => {
-		expect(() => py.build.expressionStatement({ $type: 'integer_decimal', text: '1' } as any)).toThrow(
+		expect(() => py.build.expressionStatement({ $type: 'integer_decimal', text: '1' } as never)).toThrow(
 			/^ExpressionStatement\.content: takes expression, .*\byield, not \{"\$type":"integer_decimal","text":"1"\}$/
 		);
 	});
@@ -83,7 +83,7 @@ describe('loose from() — supertype subtype (T052d-iii)', () => {
 		const result = py.build.expressionStatement({
 			$type: py.kinds.IntegerDecimalPlain,
 			text: '1'
-		} as any) as any;
+		} as never) as any;
 		expect(result.$type).toBe(py.kinds.ExpressionStatement);
 		expect(result.content().$type).toBe(py.kinds.IntegerDecimalPlain);
 	});

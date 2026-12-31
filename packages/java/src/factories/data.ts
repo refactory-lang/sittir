@@ -11,6 +11,7 @@ import {
 	wrapHoistedEach,
 	isNodeOfKind,
 	hydrateStored,
+	refuseSetting,
 	describeValue,
 	toElement,
 	kindIdStorage,
@@ -1816,6 +1817,13 @@ export function buildResources$data(
 ): Pick<T.Resources, '_item' | '_delimiter'> {
 	const _item = rejectBareText(elements, 'Resources.items', 'a built Resource');
 	const _delimiter = options.delimiter;
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting('Resources.delimiter', 'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken', _delimiter);
 	return { _item, _delimiter } as unknown as Pick<T.Resources, '_item' | '_delimiter'>;
 }
 
@@ -1829,6 +1837,17 @@ export function buildElementValues$data(
 		'a built Expression / ElementValueArrayInitializer / MarkerAnnotation / Annotation'
 	);
 	const _delimiter = options.delimiter;
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting(
+			'ElementValues.delimiter',
+			'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+			_delimiter
+		);
 	return { _item, _delimiter } as unknown as Pick<T.ElementValues, '_item' | '_delimiter'>;
 }
 
@@ -1846,6 +1865,17 @@ export function buildEnumConstants$data(
 	);
 	const _item = _mapped;
 	const _delimiter = options.delimiter;
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting(
+			'EnumConstants.delimiter',
+			'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+			_delimiter
+		);
 	return { _item, _delimiter } as unknown as Pick<T.EnumConstants, '_item' | '_delimiter'>;
 }
 
@@ -1855,6 +1885,17 @@ export function buildVariableInitializers$data(
 ): Pick<T.VariableInitializers, '_item' | '_delimiter'> {
 	const _item = rejectBareText(elements, 'VariableInitializers.items', 'a built Expression / ArrayInitializer');
 	const _delimiter = options.delimiter;
+	if (
+		_delimiter !== undefined &&
+		_delimiter !== Delimiter.None &&
+		_delimiter !== Delimiter.Trailing &&
+		_delimiter !== Delimiter.TrailingIfBroken
+	)
+		refuseSetting(
+			'VariableInitializers.delimiter',
+			'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+			_delimiter
+		);
 	return { _item, _delimiter } as unknown as Pick<T.VariableInitializers, '_item' | '_delimiter'>;
 }
 
