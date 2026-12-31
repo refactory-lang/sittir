@@ -1,7 +1,8 @@
 // Usage: node built-tree-query.mjs <tree> <grammar> <object|arena> <source file>
 // What a query costs, in ms, on a tree that was built, on one with one edit in
 // it, and on the same code as it was read: a walk that finds nothing, a walk
-// that makes every node, and a condition. Prints a line of JSON. A tree that
+// that makes every node, a condition and the first hit; and what building that
+// tree costs, with no query. Prints a line of JSON. A tree that
 // can't search built nodes gives the numbers of the read tree alone.
 // FROM=src reads a tree's sources instead of its build.
 import { readFileSync } from 'node:fs';
@@ -28,6 +29,7 @@ const under = (node) => node.$query().$descendants;
 const asks = {
 	nothing: (node) => count(under(node).ofType(cases.none)),
 	every: (node) => count(under(node)),
+	first: (node) => (under(node).ofType(cases.call).find() === undefined ? 0 : 1),
 	condition: (node) => count(under(node).ofType(cases.call).where(cases.where))
 };
 const read = engine.parse(source);
@@ -39,6 +41,18 @@ const trees = { read, edited, built: cases.made() };
 const PASSES = 60;
 const WARMUP = 20;
 const result = { grammar, storage };
+const timed = (run) => {
+	const times = [];
+	let hits = 0;
+	for (let i = 0; i < PASSES; i++) {
+		const t = performance.now();
+		hits = run();
+		if (i >= WARMUP) times.push(performance.now() - t);
+	}
+	times.sort((x, y) => x - y);
+	return { hits, min: +times[0].toFixed(3), median: +times[times.length >> 1].toFixed(3) };
+};
+result.build = { alone: timed(() => (cases.made(), STATEMENTS)) };
 for (const [tree, node] of Object.entries(trees)) {
 	if (tree !== 'read') {
 		try { under(node); } catch { continue; }
@@ -46,15 +60,7 @@ for (const [tree, node] of Object.entries(trees)) {
 	}
 	result[tree] = {};
 	for (const [ask, run] of Object.entries(asks)) {
-		const times = [];
-		let hits = 0;
-		for (let i = 0; i < PASSES; i++) {
-			const t = performance.now();
-			hits = run(node);
-			if (i >= WARMUP) times.push(performance.now() - t);
-		}
-		times.sort((x, y) => x - y);
-		result[tree][ask] = { hits, min: +times[0].toFixed(3), median: +times[times.length >> 1].toFixed(3) };
+		result[tree][ask] = timed(() => run(node));
 	}
 }
 console.log(JSON.stringify(result));

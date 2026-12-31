@@ -10,7 +10,7 @@ const PLACE_VISITORS = ['cell', 'list', 'flag', 'count'] as const;
 interface PlaceVisit {
 	readonly visitor: (typeof PLACE_VISITORS)[number];
 	readonly at: readonly number[];
-	readonly words?: string;
+	readonly shown?: string | number;
 }
 
 export function emitUtils(builders: B, input: UtilsEmitInput, pin: string, kinds: PinnedKinds): EmitBuilt {
@@ -57,10 +57,14 @@ export function emitUtils(builders: B, input: UtilsEmitInput, pin: string, kinds
 	const paths = slotFact('path', ({ through }) => through, () => id('undefined'));
 	const held = slotFact('kinds', ({ held }) => held, () => t.array());
 	const wordLists = new Map(alike(input.querySlots.flatMap(([, slots]) => slots.flatMap(({ keyword, named }) => (keyword === undefined && named !== undefined ? [['', named] as const] : [])))).map(([, named], i) => [JSON.stringify(named), { name: `words${i}`, named }]));
+	const shownAt = ({ keyword, keywordKind, named }: QuerySlotInput): string | number | undefined => {
+		if (keyword === undefined) return named === undefined ? 'NO_WORDS' : wordLists.get(JSON.stringify(named))!.name;
+		return keywordKind !== undefined && named?.includes(keywordKind) === true ? keywordKind : undefined;
+	};
 	const visits = input.querySlots.flatMap(([kindId, slots]) => {
-		const parts = slots.flatMap(({ keyword, keywordKind, named, storageKey }): (readonly [storageKey: string, shown: string | number])[] => {
-			if (keyword === undefined) return [[storageKey, named === undefined ? 'NO_WORDS' : wordLists.get(JSON.stringify(named))!.name]];
-			return keywordKind === undefined || named?.includes(keywordKind) !== true ? [] : [[storageKey, keywordKind]];
+		const parts = slots.flatMap((slot): (readonly [storageKey: string, shown: string | number])[] => {
+			const shown = shownAt(slot);
+			return shown === undefined ? [] : [[slot.storageKey, shown]];
 		});
 		return parts.length === 0 ? [] : [[kindId, parts] as const];
 	});
@@ -71,11 +75,16 @@ export function emitUtils(builders: B, input: UtilsEmitInput, pin: string, kinds
 			: block(switched('kind', alike(visits).map(([labels, parts]) => [labels, ret(and(parts.map(([storageKey, shown]) => call(id(typeof shown === 'number' ? 'word' : 'slot'), str(storageKey), dot(id('stored'), storageKey), typeof shown === 'number' ? num(shown) : id(shown))))!)]), num, t.true))
 	);
 	const placed = input.querySlots.flatMap(([kindId, slots]) => {
-		const parts = slots.flatMap(({ slot, place, keywordKind, named }): PlaceVisit[] => {
+		const parts = slots.flatMap((held): PlaceVisit[] => {
+			const { slot, place } = held;
 			if (place === undefined) return [];
-			if ('run' in place) return [{ visitor: place.run ? 'list' : 'cell', at: [slot, place.word], words: named === undefined ? 'NO_WORDS' : wordLists.get(JSON.stringify(named))!.name }];
-			const shown = keywordKind !== undefined && named?.includes(keywordKind) === true ? [keywordKind] : [];
-			return ['bit' in place ? { visitor: 'flag', at: [slot, place.word, place.bit, ...shown] } : { visitor: 'count', at: [slot, place.word, ...shown] }];
+			const shown = shownAt(held);
+			if ('run' in place) {
+				if (typeof shown !== 'string') throw new Error(`utils: slot ${held.accessor} holds a keyword, and its record holds a value there`);
+				return [{ visitor: place.run ? 'list' : 'cell', at: [slot, place.word], shown }];
+			}
+			const at = [slot, place.word, ...('bit' in place ? [place.bit] : [])];
+			return [{ visitor: 'bit' in place ? 'flag' : 'count', at, ...(shown === undefined ? {} : { shown }) }];
 		});
 		return parts.length === 0 ? [] : [[kindId, parts] as const];
 	});
@@ -84,7 +93,7 @@ export function emitUtils(builders: B, input: UtilsEmitInput, pin: string, kinds
 		placed.length === 0 ? [] : ['kind', ...PLACE_VISITORS.slice(0, visitorsUsed.lastIndexOf(true) + 1).map((visitor, i) => (visitorsUsed[i] ? visitor : `_${visitor}`))],
 		placed.length === 0
 			? t.true
-			: block(switched('kind', alike(placed).map(([labels, parts]) => [labels, ret(and(parts.map(({ visitor, at, words }) => call(id(visitor), ...at.map(num), ...(words === undefined ? [] : [id(words)]))))!)]), num, t.true))
+			: block(switched('kind', alike(placed).map(([labels, parts]) => [labels, ret(and(parts.map(({ visitor, at, shown }) => call(id(visitor), ...at.map(num), ...(shown === undefined ? [] : [typeof shown === 'number' ? num(shown) : id(shown)]))))!)]), num, t.true))
 	);
 	const { trivia } = input;
 	const kindName = t.arrowFunction.callSignature({
@@ -135,7 +144,7 @@ export function emitUtils(builders: B, input: UtilsEmitInput, pin: string, kinds
 			exported('querySlotPaths', paths.answer, 'QuerySlotPaths'),
 			...held.named.map(({ name, fact }) => declared(name, numbers(fact), typeNodeOf(t, kinds, readonlyType(arrayType(predefinedType('number')))) as never)),
 			exported('querySlotKinds', held.answer, 'QuerySlotKinds'),
-			...(visits.some(([, parts]) => parts.some(([, shown]) => shown === 'NO_WORDS')) || placed.some(([, parts]) => parts.some(({ words }) => words === 'NO_WORDS')) ? [declared('NO_WORDS', numbers([]), typeNodeOf(t, kinds, readonlyType(arrayType(predefinedType('number')))) as never)] : []),
+			...(visits.some(([, parts]) => parts.some(([, shown]) => shown === 'NO_WORDS')) || placed.some(([, parts]) => parts.some(({ shown }) => shown === 'NO_WORDS')) ? [declared('NO_WORDS', numbers([]), typeNodeOf(t, kinds, readonlyType(arrayType(predefinedType('number')))) as never)] : []),
 			...[...wordLists.values()].map(({ name, named }) => declared(name, numbers(named), typeNodeOf(t, kinds, readonlyType(arrayType(predefinedType('number')))) as never)),
 			exported('visitStored', visitStored, 'VisitStored'),
 			exported('visitPlaces', visitPlaces, 'VisitPlaces'),
