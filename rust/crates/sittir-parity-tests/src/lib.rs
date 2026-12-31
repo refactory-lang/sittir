@@ -957,7 +957,7 @@ impl PlacedTrivia {
     pub fn of<G: sittir_core::engine::EngineGrammar>(tree: &tree_sitter::Tree, source: &str, grammar: G) -> Self {
         let placement = sittir_core::trivia_table::Placement::new(grammar.surface_kinds());
         let routes = |nodes: &mut dyn sittir_core::nodes::Nodes<'_>, at: &sittir_core::nodes::Kid| grammar.slot_routes(nodes, at);
-        placement.place_all(sittir_core::trivia_table::Source { nodes: &mut sittir_core::nodes::TreeNodes::new(tree, source.as_bytes(), &sittir_core::layout::LayoutWorkCounter::default()), routes: &routes });
+        placement.place_all(sittir_core::trivia_table::Source { nodes: &mut sittir_core::nodes::TreeNodes::new(tree, source.as_bytes(), &sittir_core::layout::LayoutWorkCounter::default()), routes: &routes, separates: &|list: &sittir_core::nodes::Kid, child: &sittir_core::nodes::Kid| grammar.separates(list, child) });
         let sides = placement.tables().flat_map(|table| table.sides().map(|(key, entries)| (key, entries.to_vec())).collect::<Vec<_>>()).collect();
         Self { placement, sides }
     }
