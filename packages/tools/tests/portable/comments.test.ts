@@ -97,7 +97,7 @@ describe('a portable build writes the comments a structure carries', () => {
 			$path: 'file',
 			statements: [{ $path: 'expression.call', callee: 'f', arguments: [], $trivia: { leading: [{ $path: 'comment.block.doc', $value: ' a\n b ' }] } }]
 		});
-		expect(String(python.render(built))).toBe('# a\n# b \nf()\n');
+		expect(String(python.render(built))).toBe('# a\n# b\nf()\n');
 	});
 });
 
@@ -398,7 +398,7 @@ describe("a doc comment's text stands between its marks", () => {
 
 	it.each([
 		['comment.line.doc', { typescript: '/** d */', rust: '/// d ', python: '# d ', go: '// d ', csharp: '/// d ' }],
-		['comment.block.doc', { typescript: '/** d */', rust: '/** d */', python: '# d ', go: '// d ' }]
+		['comment.block.doc', { typescript: '/** d */', rust: '/** d */', python: '# d\n', go: '// d\n' }]
 	])('writes a %s in every language', async (path, written) => {
 		for (const [grammar, text] of Object.entries(written)) {
 			const engine = await engineOf(grammar);
@@ -410,12 +410,12 @@ describe("a doc comment's text stands between its marks", () => {
 
 	it.each([
 		['comment.line', ' n', ['// n', '// n', '# n', '// n', '// n', '// n']],
-		['comment.block', ' n ', ['/* n */', '/* n */', '# n ', '/* n */', '/* n */', '/* n */']],
-		['comment.line.doc', ' n', ['/** n*/', '/// n', '# n', '// n', '/** n*/', '/// n']],
-		['comment.block.doc', ' n ', ['/** n */', '/** n */', '# n ', '// n ', '/** n */', '/** n */']],
-		['comment.line.doc.inner', ' n', ['/** n*/', '//! n', '# n', '// n', '/** n*/', '/// n']],
-		['comment.block.doc.inner', ' n ', ['/** n */', '/*! n */', '# n ', '// n ', '/** n */', '/** n */']],
-		['comment.html', '<!-- n', ['<!-- n', '//<!-- n', '#<!-- n', '//<!-- n', '//<!-- n', '//<!-- n']]
+		['comment.block', ' n ', ['/* n */', '/* n */', '# n', '/* n */', '/* n */', '/* n */']],
+		['comment.line.doc', ' n', ['/** n */', '/// n', '# n', '// n', '/** n */', '/// n']],
+		['comment.block.doc', ' n ', ['/** n */', '/** n */', '# n', '// n', '/** n */', '/** n */']],
+		['comment.line.doc.inner', ' n', ['/** n */', '//! n', '# n', '// n', '/** n */', '/// n']],
+		['comment.block.doc.inner', ' n ', ['/** n */', '/*! n */', '# n', '// n', '/** n */', '/** n */']],
+		['comment.html', '<!-- n', ['<!-- n', '// n', '# n', '// n', '// n', '// n']]
 	])('lowers a %s into each language, which reads it back', async (path, value, written) => {
 		for (const [at, grammar] of LANGUAGES.entries()) {
 			const engine = await engineOf(grammar);
@@ -426,9 +426,9 @@ describe("a doc comment's text stands between its marks", () => {
 	});
 
 	it.each([
-		['typescript', 'comment.block', ' a /* x */ b ', '// a /* x */ b '],
-		['typescript', 'comment.block', ' a */ b ', '// a */ b '],
-		['go', 'comment.block', ' x /* y */\n z ', '// x /* y */\n// z '],
+		['typescript', 'comment.block', ' a /* x */ b ', '// a /* x */ b'],
+		['typescript', 'comment.block', ' a */ b ', '// a */ b'],
+		['go', 'comment.block', ' x /* y */\n z ', '// x /* y */\n// z'],
 		['typescript', 'comment.line.doc', ' see /*/x', '// see /*/x'],
 		['typescript', 'comment.html', ' n', '// n'],
 		['go', 'comment.line.doc', '/x', '// /x'],
@@ -437,6 +437,30 @@ describe("a doc comment's text stands between its marks", () => {
 	])('writes in %s a %s of %j with the form that can hold it', async (grammar, path, value, written) => {
 		const engine = await engineOf(grammar);
 		expect(String(engine.render(engine.build.file(call({ $path: path, $value: value }))))).toContain(written);
+	});
+
+	const written = async (grammar: string, ...comments: readonly object[]): Promise<string> => {
+		const engine = await engineOf(grammar);
+		return String(engine.render(engine.build.file({ $path: 'file', statements: [], $trivia: { inner: comments } }))).replace(/\n$/, '');
+	};
+
+	it.each([
+		['python', 'comment.block', '\n * a\n * b\n ', '# a\n# b'],
+		['python', 'comment.block', '\nplain\n  deeper\n', '#plain\n#  deeper'],
+		['python', 'comment.block', '\n * a\n b\n ', '# * a\n# b'],
+		['python', 'comment.block', '\n\n * a\n * b\n ', '# a\n# b'],
+		['python', 'comment.block', '\n *a\n * b\n ', '#*a\n# b'],
+		['go', 'comment.block.doc', '\n * a\n * b\n ', '// a\n// b'],
+		['typescript', 'comment.line.doc', ' see */x', '// see */x']
+	])('writes in %s the lines of a %s of %j', async (grammar, path, value, text) => {
+		expect(await written(grammar, { $path: path, $value: value })).toBe(text);
+	});
+
+	it.each(['typescript', 'java'])('writes a run of doc lines as one block in %s, which a plain comment ends', async (grammar) => {
+		const doc = (value: string) => ({ $path: 'comment.line.doc', $value: value });
+		expect(await written(grammar, doc(' a'), doc(' b'))).toBe('/**\n * a\n * b\n */');
+		const broken = await written(grammar, doc(' a'), { $path: 'comment.line', $value: ' x' }, doc(' b'));
+		for (const part of ['/** a */', '// x', '/** b */']) expect(broken).toContain(part);
 	});
 
 	it.each(['typescript', 'rust'])('takes a doc comment with no $value in %s as one with no text', async (grammar) => {

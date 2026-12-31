@@ -29,6 +29,7 @@ import {
 	admittedStructure,
 	admittedWord,
 	atLeast,
+	blockLines,
 	commentLines,
 	commentedAround,
 	commentedBuild,
@@ -47,6 +48,7 @@ import {
 	textIsOneOf,
 	textMatches,
 	unbuilt,
+	unmarkedHtml,
 	unset
 } from '@sittir/common/portable/utils';
 import type { SeatAgain } from '@sittir/common/portable/utils';
@@ -98665,23 +98667,27 @@ const commentNodes = (comment: any) => {
 		case 'comment.line':
 			return [comment_line(comment)];
 		case 'comment.block':
-			return commentLines(comment.$value).map((line: string) => {
+			return blockLines(comment.$value).map((line: string) => {
 				return comment_line({ $path: 'comment.line', $value: line });
 			});
 		case 'comment.line.doc':
-			return [comment_line({ $path: 'comment.line', $value: comment.$value })];
-		case 'comment.block.doc':
 			return commentLines(comment.$value).map((line: string) => {
+				return comment_line({ $path: 'comment.line', $value: line });
+			});
+		case 'comment.block.doc':
+			return blockLines(comment.$value).map((line: string) => {
 				return comment_line({ $path: 'comment.line', $value: line });
 			});
 		case 'comment.line.doc.inner':
-			return [comment_line({ $path: 'comment.line', $value: comment.$value })];
-		case 'comment.block.doc.inner':
 			return commentLines(comment.$value).map((line: string) => {
 				return comment_line({ $path: 'comment.line', $value: line });
 			});
+		case 'comment.block.doc.inner':
+			return blockLines(comment.$value).map((line: string) => {
+				return comment_line({ $path: 'comment.line', $value: line });
+			});
 		case 'comment.html':
-			return [comment_line({ $path: 'comment.line', $value: comment.$value })];
+			return [comment_line({ $path: 'comment.line', $value: unmarkedHtml(comment.$value) })];
 		default:
 			return unbuilt('$trivia', comment);
 	}

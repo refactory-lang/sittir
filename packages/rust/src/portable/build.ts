@@ -27,10 +27,12 @@ import {
 	admittedStructure,
 	admittedWord,
 	atLeast,
+	blockLines,
 	commentLines,
 	commentedAround,
 	commentedBuild,
 	counted,
+	docBlock,
 	firstWritten,
 	holdsNone,
 	literalValueIs,
@@ -45,6 +47,7 @@ import {
 	statesOnly,
 	textIsOneOf,
 	unbuilt,
+	unmarkedHtml,
 	unrouted
 } from '@sittir/common/portable/utils';
 import type { SeatAgain } from '@sittir/common/portable/utils';
@@ -216811,21 +216814,24 @@ const commentNodes = (comment: any) => {
 			return firstWritten(
 				() => [comment_block(comment)],
 				() =>
-					commentLines(comment.$value).map((line: string) => {
+					blockLines(comment.$value).map((line: string) => {
 						return comment_line({ $path: 'comment.line', $value: line });
 					})
 			);
 		case 'comment.line.doc':
 			return firstWritten(
 				() => [comment_line_doc(comment)],
-				() => [comment_block_doc({ $path: 'comment.block.doc', $value: comment.$value })],
-				() => [comment_line({ $path: 'comment.line', $value: comment.$value })]
+				() => [comment_block_doc({ $path: 'comment.block.doc', $value: docBlock(comment.$value) })],
+				() =>
+					commentLines(comment.$value).map((line: string) => {
+						return comment_line({ $path: 'comment.line', $value: line });
+					})
 			);
 		case 'comment.block.doc':
 			return firstWritten(
 				() => [comment_block_doc(comment)],
 				() =>
-					commentLines(comment.$value).map((line: string) => {
+					blockLines(comment.$value).map((line: string) => {
 						return comment_line({ $path: 'comment.line', $value: line });
 					})
 			);
@@ -216833,20 +216839,23 @@ const commentNodes = (comment: any) => {
 			return firstWritten(
 				() => [comment_line_doc_inner(comment)],
 				() => [comment_line_doc({ $path: 'comment.line.doc', $value: comment.$value })],
-				() => [comment_block_doc({ $path: 'comment.block.doc', $value: comment.$value })],
-				() => [comment_line({ $path: 'comment.line', $value: comment.$value })]
+				() => [comment_block_doc({ $path: 'comment.block.doc', $value: docBlock(comment.$value) })],
+				() =>
+					commentLines(comment.$value).map((line: string) => {
+						return comment_line({ $path: 'comment.line', $value: line });
+					})
 			);
 		case 'comment.block.doc.inner':
 			return firstWritten(
 				() => [comment_block_doc_inner(comment)],
 				() => [comment_block_doc({ $path: 'comment.block.doc', $value: comment.$value })],
 				() =>
-					commentLines(comment.$value).map((line: string) => {
+					blockLines(comment.$value).map((line: string) => {
 						return comment_line({ $path: 'comment.line', $value: line });
 					})
 			);
 		case 'comment.html':
-			return [comment_line({ $path: 'comment.line', $value: comment.$value })];
+			return [comment_line({ $path: 'comment.line', $value: unmarkedHtml(comment.$value) })];
 		default:
 			return unbuilt('$trivia', comment);
 	}

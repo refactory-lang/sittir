@@ -9,6 +9,7 @@ import {
 	admittedStructure,
 	admittedWord,
 	atLeast,
+	blockLines,
 	commentLines,
 	commentedBuild,
 	counted,
@@ -24,7 +25,8 @@ import {
 	spelledValueIs,
 	statesOnly,
 	textMatches,
-	unbuilt
+	unbuilt,
+	unmarkedHtml
 } from '@sittir/common/portable/utils';
 import { refusedWords0 } from '../refused-words.js';
 import type { GoNode } from '../types.js';
@@ -86670,24 +86672,28 @@ const commentNodes = (comment: any) => {
 			return firstWritten(
 				() => [comment_block(comment)],
 				() =>
-					commentLines(comment.$value).map((line: string) => {
+					blockLines(comment.$value).map((line: string) => {
 						return comment_line({ $path: 'comment.line', $value: spacedLine(line) });
 					})
 			);
 		case 'comment.line.doc':
-			return [comment_line({ $path: 'comment.line', $value: spacedLine(comment.$value) })];
-		case 'comment.block.doc':
 			return commentLines(comment.$value).map((line: string) => {
+				return comment_line({ $path: 'comment.line', $value: spacedLine(line) });
+			});
+		case 'comment.block.doc':
+			return blockLines(comment.$value).map((line: string) => {
 				return comment_line({ $path: 'comment.line', $value: spacedLine(line) });
 			});
 		case 'comment.line.doc.inner':
-			return [comment_line({ $path: 'comment.line', $value: spacedLine(comment.$value) })];
-		case 'comment.block.doc.inner':
 			return commentLines(comment.$value).map((line: string) => {
 				return comment_line({ $path: 'comment.line', $value: spacedLine(line) });
 			});
+		case 'comment.block.doc.inner':
+			return blockLines(comment.$value).map((line: string) => {
+				return comment_line({ $path: 'comment.line', $value: spacedLine(line) });
+			});
 		case 'comment.html':
-			return [comment_line({ $path: 'comment.line', $value: spacedLine(comment.$value) })];
+			return [comment_line({ $path: 'comment.line', $value: spacedLine(unmarkedHtml(comment.$value)) })];
 		default:
 			return unbuilt('$trivia', comment);
 	}

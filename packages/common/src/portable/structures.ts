@@ -123,7 +123,7 @@ export function refuseUnheld(
 
 type Sides = Partial<Record<TriviaSideName, readonly unknown[]>>;
 type Built = { readonly $type: number };
-type CommentNodes = (comment: unknown) => readonly unknown[];
+type CommentNodes = ((comment: unknown) => readonly unknown[]) & { readonly joined?: readonly string[] };
 
 const childrenOf = (node: Built): readonly Built[] => rowsOf(node).flatMap((row) => itemsAt(node, row).filter(hasKind));
 
@@ -149,7 +149,33 @@ export const marked = <T>(text: T, mark: string): T => (typeof text === 'string'
 
 export const commentLines = (text: string | undefined): readonly string[] => (text ?? '').split(/\r?\n/);
 
+const STARRED = /^[ \t]*(?=\*)/;
+
+export const blockLines = (text: string | undefined): readonly string[] => {
+	const [first, ...rest] = commentLines(text);
+	while (rest.length > 0 && rest.at(-1)!.trim() === '') rest.pop();
+	const body = rest.slice(rest.findIndex((line) => line.trim() !== ''));
+	const column = STARRED.exec(body[0] ?? '')?.[0];
+	const starred = column !== undefined && body.every((line) => STARRED.exec(line)?.[0] === column);
+	const unstarred = (line: string): string => {
+		if (!line.startsWith(column!)) return line;
+		const kept = line.slice(column!.length);
+		return kept === '*' || kept.startsWith('* ') || kept.startsWith('**') ? kept.slice(1) : kept;
+	};
+	const lines = [first!, ...(starred ? rest.map(unstarred) : rest)].map((line) => line.trimEnd());
+	while (lines.length > 0 && lines[0] === '') lines.shift();
+	while (lines.at(-1) === '') lines.pop();
+	return lines.length === 0 ? [''] : lines;
+};
+
+export const docBlock = (text: string | undefined): string => {
+	const lines = commentLines(text).map((line) => line.trimEnd());
+	return lines.length === 1 ? lines[0]! + ' ' : `\n${lines.map((line) => ` *${line}`).join('\n')}\n `;
+};
+
 export const spacedLine = <T>(text: T): T => (typeof text === 'string' && text.startsWith('/') ? ((' ' + text) as T) : text);
+
+export const unmarkedHtml = <T>(text: T): T => (typeof text === 'string' ? (text.replace(/^\s*(?:<!--|-->)/, '') as T) : text);
 
 export const firstWritten = (...forms: readonly (() => readonly unknown[])[]): readonly unknown[] => {
 	let refused: { readonly cause: unknown } | undefined;
@@ -196,11 +222,25 @@ const sidesGiven = (trivia: unknown): Sides => {
 	return trivia as Sides;
 };
 
+export const joiningRuns = (joined: readonly string[], nodes: (comment: any) => readonly unknown[]): CommentNodes => Object.assign(nodes, { joined });
+
+const runsOf = (entries: readonly unknown[], joined: readonly string[] | undefined): readonly unknown[] => {
+	if (joined === undefined) return entries;
+	const runs: unknown[] = [];
+	for (const entry of entries) {
+		const { $path, $value = '' } = entry as { readonly $path?: string; readonly $value?: string };
+		const last = runs.at(-1) as { readonly $path?: string; readonly $value?: string } | undefined;
+		if ($path !== undefined && joined.includes($path) && last?.$path === $path) runs[runs.length - 1] = { $path, $value: `${last.$value ?? ''}\n${$value}` };
+		else runs.push(entry);
+	}
+	return runs;
+};
+
 export const commentedBuild = <N>(node: N, input: unknown, comment: CommentNodes, structures: readonly number[]): N => {
 	const given = typeof input === 'object' && input !== null ? (input as { readonly $trivia?: unknown }).$trivia : undefined;
 	if (given === undefined) return node;
 	const trivia = sidesGiven(given);
-	const nodesOf = (side: TriviaSideName): unknown[] => (trivia[side] ?? []).flatMap((entry) => written(comment, entry));
+	const nodesOf = (side: TriviaSideName): unknown[] => runsOf(trivia[side] ?? [], comment.joined).flatMap((entry) => written(comment, entry));
 	if (isLeafLiteral(node)) {
 		const leading = [...nodesOf('leading'), ...nodesOf('inner')];
 		const trailing = nodesOf('trailing');

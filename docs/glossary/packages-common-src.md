@@ -2485,13 +2485,29 @@ Whether a structure states a comment on a side that lies outside its node, `lead
 
 Builds a structure through a seat that can wrap it in a node with its own terminator, such as an expression statement's `;`, with the structure's `leading` and `trailing` on the node the seat returns, so a trailing comment comes after the terminator. Where the seat wraps nothing, that node is the structure's own. It runs the seat again on the structure without those two sides and writes them on what the seat returns. It returns `never` so that the seat's inferred type is the node its own cases return.
 
+### `packages/common/src/portable/structures.ts::joiningRuns`
+
+Marks the comment builder of a language without line doc comments with the paths it lowers to a doc block, so `commentedBuild` joins each run of one such path on one side into one comment before building it. Such a language takes only the last block before a declaration as its documentation, so one block for each line would lose the others.
+
 ### `packages/common/src/portable/structures.ts::commentedBuild`
 
-Writes the comments a structure carries in `$trivia` onto the node a build arm made from it, and returns that node. A comment structure is checked first: its path is a comment's, its `$value`, where it has one, is text, and it states nothing else, so no form fallback accepts what its own form would refuse. A missing `$value` is the empty text. `comment` builds each comment in the node's language, which may take several comments for one. `leading` and `trailing` go on the node itself. `inner` goes on the node itself where it has an inner site, so a file that holds statements refuses it as the direct API does. Else it goes on the shallowest node under it that has nothing under it, an inner site and no inner comment yet, the last of that depth, so a body's comments come back into the body a function's structure holds. The search never passes a node with an inner site, nor enters a node another structure could have built (`structures`, the kinds the build's arms make), so it writes into no call or block the caller gave; where no node takes it, it is written before the node. A structure without `$trivia` costs one property read. A built leaf holds no comments until it is placed, so a leaf's are written after the outermost build returns (`commentOncePlaced`), `inner` before the leaf as `leading`; a commented leaf that no build places is refused then, as the direct API refuses it.
+Writes the comments a structure carries in `$trivia` onto the node a build arm made from it, and returns that node. A comment structure is checked first: its path is a comment's, its `$value`, where it has one, is text, and it states nothing else, so no form fallback accepts what its own form would refuse. A missing `$value` is the empty text. `comment` builds each comment in the node's language, which may take several comments for one, or one for a run of them (`joiningRuns`). `leading` and `trailing` go on the node itself. `inner` goes on the node itself where it has an inner site, so a file that holds statements refuses it as the direct API does. Else it goes on the shallowest node under it that has nothing under it, an inner site and no inner comment yet, the last of that depth, so a body's comments come back into the body a function's structure holds. The search never passes a node with an inner site, nor enters a node another structure could have built (`structures`, the kinds the build's arms make), so it writes into no call or block the caller gave; where no node takes it, it is written before the node. A structure without `$trivia` costs one property read. A built leaf holds no comments until it is placed, so a leaf's are written after the outermost build returns (`commentOncePlaced`), `inner` before the leaf as `leading`; a commented leaf that no build places is refused then, as the direct API refuses it.
 
 ### `packages/common/src/portable/structures.ts::commentLines`
 
-The lines of a block comment's text, for a language that has only line comments to write it as: one comment a line, each line's text kept as it stands.
+The lines of a comment's text, each as it stands: a line doc comment lowered to line comments keeps its text.
+
+### `packages/common/src/portable/structures.ts::blockLines`
+
+The lines of a block comment's text, for a language that has only line comments to write it as: one comment a line. Blank lines at the start and the end go, and so do spaces at a line's end. The column of `*` goes where every line after the first has it at one place, by the rule of rustc's `beautify_doc_string`: blank lines before the column are passed over while looking for it, the indent up to the column goes, and the `*` goes with it only where it stands alone, before a space, or before another `*`. A text with nothing left is one empty line.
+
+### `packages/common/src/portable/structures.ts::docBlock`
+
+The content of a doc block that says what a line doc comment says, for a language without line doc comments. One line is that line with a space before the closing mark; several are written as a column of `*`. Spaces at a line's end go.
+
+### `packages/common/src/portable/structures.ts::unmarkedHtml`
+
+The text of an HTML comment without its `<!--` or `-->`: the path `comment.html` stands for both, so its text holds the mark, which a line comment doesn't take.
 
 ### `packages/common/src/portable/structures.ts::spacedLine`
 

@@ -84,7 +84,7 @@ const COMMENT_FORMS: Readonly<Record<string, readonly string[]>> = {
 	'comment.html': ['comment.html', 'comment.line']
 };
 
-const VALUE_HELPERS = ['admittedStructure', 'admittedWord', 'atLeast', 'commentLines', 'commentedAround', 'commentedBuild', 'counted', 'decimalSpelling', 'firstWritten', 'holdsNone', 'literalValueIs', 'marked', 'noFormBuildsError', 'partIs', 'refuseOtherPath', 'refuseOtherValue', 'refuseUnheld', 'respelled', 'spelledFrom', 'spacedLine', 'spelledValueIs', 'standsBeside', 'statedTextOf', 'statesOnly', 'textIsOneOf', 'textMatches', 'unbuilt', 'unrouted', 'unset'];
+const VALUE_HELPERS = ['admittedStructure', 'admittedWord', 'atLeast', 'blockLines', 'commentLines', 'commentedAround', 'commentedBuild', 'counted', 'decimalSpelling', 'docBlock', 'firstWritten', 'holdsNone', 'joiningRuns', 'literalValueIs', 'marked', 'noFormBuildsError', 'partIs', 'refuseOtherPath', 'refuseOtherValue', 'refuseUnheld', 'respelled', 'spelledFrom', 'spacedLine', 'spelledValueIs', 'standsBeside', 'statedTextOf', 'statesOnly', 'textIsOneOf', 'textMatches', 'unbuilt', 'unmarkedHtml', 'unrouted', 'unset'];
 
 export function emitPortableModule(builders: B, input: PortableEmitInput<PortableBuildTable>, pin: string, kinds: PinnedKinds): { readonly program: Built<B['program']>; readonly diagnostics: readonly PortableEmitDiagnostic[] } {
 	const t = pinnedGapsOf(builders, pin);
@@ -2451,15 +2451,22 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			const unnamed = Object.entries(COMMENT_FORMS).flatMap(([form, chain]) => [form, ...chain]).find((path) => !input.vocabularyPaths.includes(path));
 			if (unnamed !== undefined) throw new Error(`portable build: the comment forms name ${unnamed}, which is no path of the vocabulary`);
 			const slashed = Object.values(table.commentTexts?.['comment.line'] ?? {}).some((text) => text.open?.endsWith('/') === true);
+			const joined: string[] = [];
 			const cases = Object.entries(COMMENT_FORMS).flatMap(([form, chain]) => {
 				const targets = chain.filter((path) => roots.includes(identifierOf(path)));
+				if (form.startsWith('comment.line.doc') && targets[0] === 'comment.block.doc') joined.push(form);
 				const nodesAs = (target: string): Expression => {
 					if (target === form) return t.array(call(id(uses(identifierOf(target))), comment));
 					const built = (value: Expression) => call(id(uses(identifierOf(target))), obj([['$path', str(target)], ['$value', value]]));
-					if (target !== 'comment.line') return t.array(built(dot(comment, '$value')));
-					const lined = (value: Expression) => built(slashed ? call(id(uses('spacedLine')), value) : value);
-					if (!form.startsWith('comment.block')) return t.array(lined(dot(comment, '$value')));
-					return call(dot(call(id(uses('commentLines')), dot(comment, '$value')), 'map'), arrow('line', stringType, block(ret(lined(id('line'))))));
+					const value = dot(comment, '$value');
+					if (target === 'comment.block.doc' && form.startsWith('comment.line')) return t.array(built(call(id(uses('docBlock')), value)));
+					if (target !== 'comment.line') return t.array(built(value));
+					if (form === 'comment.html') {
+						const unmarked = call(id(uses('unmarkedHtml')), value);
+						return t.array(built(slashed ? call(id(uses('spacedLine')), unmarked) : unmarked));
+					}
+					const lines = call(id(uses(form.startsWith('comment.block') ? 'blockLines' : 'commentLines')), value);
+					return call(dot(lines, 'map'), arrow('line', stringType, block(ret(built(slashed ? call(id(uses('spacedLine')), id('line')) : id('line'))))));
 				};
 				if (targets.length === 0) return [];
 				const nodes = targets.length === 1 ? nodesAs(targets[0]!) : call(id(uses('firstWritten')), ...targets.map((target) => untyped([], nodesAs(target))));
@@ -2468,7 +2475,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			const choice = t.switchStatement({ value: paren(dot(comment, '$path')), body: t.switchBody(...cases, t.switchDefault({ statements: [unbuilt('$trivia', comment)] })) });
 			const built = [...new Set([...armsByKind].flatMap(([kind, arms]) => arms.flatMap(([path, arm]) => (path.startsWith('comment') ? [] : [kind, ...(arm.mounted === undefined ? [] : [arm.mounted.holder])]))))];
 			commentNodes.push(constant('structureKinds', t.array(...built.sort((a, b) => a - b).map((kind) => num(kind)))));
-			commentNodes.push(constant('commentNodes', arrow('comment', kinds.AnyKeyword as never, block(when(binary(dot(comment, '$path'), '===', id('undefined')), ret(t.array(comment))), choice))));
+			const nodesOf = arrow('comment', kinds.AnyKeyword as never, block(when(binary(dot(comment, '$path'), '===', id('undefined')), ret(t.array(comment))), choice));
+			commentNodes.push(constant('commentNodes', joined.length === 0 ? nodesOf : call(id(uses('joiningRuns')), t.array(...joined.map((form) => str(form))), nodesOf)));
 		});
 	for (const [key, slots] of settled) deps.set(`${key}$Slots`, new Set([...slots].flatMap((slot) => [...(slotItems.get(key)?.get(slot) ?? []), ...[unheld.get(key)?.get(slot) ?? []].flat().map((group) => `${group}$Slots`)])));
 	const live = new Set(pathFunctions.length === 0 ? roots : [...roots, 'counted']);
