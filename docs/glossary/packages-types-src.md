@@ -597,7 +597,7 @@ From type-fest, the walk takes `KeysOfUnion` for a union's keys (`KeyRefusals`).
 
 ### `packages/types/src/node-surface.ts::AdmitsOne`
 
-A function that admits one value: generic over it, so `RefuseUndeclared` can read what the caller passed and check it against `Declared`, the slot's words (`RefusedWordsAt`). Every single-value setter of the node surface (a slot, a flat key, a seat) is one; when its parameters are inferred from outside, as `FormsHolding` does, the value takes its constraint and the check is `unknown`.
+A function that admits one value: generic over the argument list that holds it (`WholeAny`), so `RefuseUndeclared` can read what the caller passed and check it against `Declared`, the slot's words (`RefusedWordsAt`), and a value typed `any` is refused. Every single-value setter of the node surface (a slot, a flat key, a seat) is one; when its parameters are inferred from outside, as `FormsHolding` does, the value takes its constraint and the check is `unknown`.
 
 ### `packages/types/src/node-surface.ts::AdmitsEach`
 
@@ -1256,7 +1256,19 @@ The `$has` of a node with an optional branch, declared once for both shapes. Nam
 
 ### `packages/types/src/node-surface.ts::RefusingInput`
 
-A seat's parameter, and the one place its refusals are composed: the value intersected with `RefuseUndeclared` against the declared input, and with `RowRefusals` when the input is a row. `RefuseUndeclared` reads the value without `undefined`, so a value left out refuses nothing and an optional config is judged as the config it holds. `Seat`, `ConfigSeat` and `OptionalConfigSeat` take it, and a coercer's declaration (`declaredOverload`) prints the same signatures over it, so a coercer's type is its seat alias's type.
+A seat's parameter, and the one place its refusals are composed: the value intersected with `RefuseUndeclared` against the declared input, and with `RowRefusals` when the input is a row. `RefuseUndeclared` reads the value without `undefined`, so a value left out refuses nothing and an optional config is judged as the config it holds. `Seat` takes it, `ConfigSeat` and `OptionalConfigSeat` take the same refusals through `RefusingArgument`, and a coercer's declaration (`declaredOverload`) prints the same signatures, so a coercer's type is its seat alias's type.
+
+### `packages/types/src/node-surface.ts::InputRefusals`
+
+The refusals `RefusingInput` intersects with the value, without the value, so that `RefusingArgument` can carry them on an argument list.
+
+### `packages/types/src/node-surface.ts::WholeAny`
+
+Refuses a whole value typed `any` and otherwise gives what else is refused. It can only refuse on an argument list: `any` is assignable to every parameter type, the refusal included, while the list `[any]` is not assignable to a list intersected with the refusal. A call of one argument is therefore declared as `<const A extends [x: T]>(...x: A & …)`. The type parameter has to be the list itself: a `const` parameter inferred as the list's element, or through the refusal, widens literals, and the reserved-word refusals read them. `ReturnType` and `Parameters` of such a function are unchanged, where refusing a whole argument on a plain parameter made `ReturnType` `any`.
+
+### `packages/types/src/node-surface.ts::RefusingArgument`
+
+What a config seat's argument list refuses: a whole value typed `any`, and otherwise what `RefusingInput` refuses of the one value, with the same paths.
 
 ### `packages/types/src/node-surface.ts::RowRefusals`
 
