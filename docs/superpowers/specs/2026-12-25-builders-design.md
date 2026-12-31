@@ -203,7 +203,7 @@ Each name is a text or a node of `identifier.simple`. The language writes its ow
 - **On its own** it is the kind whose binding says so, one for each language: typescript's `nested_identifier`, java's `scoped_identifier`, rust's `scoped_identifier`, python's `dotted_name`. The vocabulary marks the default form of a family with `DefaultForm`; this is the same mark for a path of several kinds, in the bindings.
 - **At a slot that holds another kind of the same path,** it becomes that kind, with the same parts, on both surfaces that take a name this way. The slot's own code does it, by one more `case` for the kind id, so a slot that fits pays nothing. Only a name of plain parts changes its kind. One with type arguments that the slot's kind has no place for is refused, as now.
 - *Today* the direct API lets such a node in, and the render throws: java's `fieldDeclaration({ type: scopedIdentifier(…) })` says `unknown kind id 265 (scoped_identifier) in UnannotatedTypeNode`.
-- **In an expression** `a.b` is no qualified name in typescript, python, go and java, but a member access, `build.expression.member`. There the slot refuses the name, and the error says so. Rust's and c#'s slots take it.
+- **In an expression** `a.b` is no qualified name in typescript, python, go, java and c#, but a member access, `build.expression.member`. There the slot refuses the name, as today: `expression.binary.arithmetic.add.left takes no identifier.qualified`. Rust's slots take it.
 
 **`names.map(build.identifier)`** builds each name today, because the index is ignored. With several names allowed, the index would arrive as a second one:
 
