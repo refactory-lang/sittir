@@ -3368,3 +3368,17 @@ export function triviaInterior(kind: number): boolean {
 	}
 	return false;
 }
+
+export function refusedComments(kind: number, _side: 'leading' | 'trailing'): readonly number[] {
+	switch (kind) {
+		case 86 /* RawStringLiteralContent */:
+		case 87 /* InterpretedStringLiteralContent */:
+		case 105 /* EscapeSequenceSimple */:
+		case 106 /* EscapeSequenceOctal */:
+		case 107 /* EscapeSequenceHex */:
+		case 108 /* EscapeSequenceUnicodeFixed */:
+		case 109 /* EscapeSequenceUnicodeWide */:
+			return [102 /* CommentLine */, 103 /* CommentBlock */];
+	}
+	return [];
+}

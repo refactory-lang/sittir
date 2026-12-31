@@ -1,6 +1,6 @@
 import { asciiJson } from '../util/generated-source.ts';
 import { storageNodeOf } from '../compiler/model/node-map.ts';
-import type { AssembledAlias, AssembledList, AssembledNonterminal, AuthoredCompound } from '../compiler/model/node-map.ts';
+import type { AssembledAlias, AssembledList, AssembledNode, AssembledNonterminal, AuthoredCompound } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { oneValueSetters, triviaMembers, UPDATE_MEMBER_LINE, withLines, type HeldRead, type SetterEntry, type TriviaPositions } from './node-members.ts';
 
@@ -32,10 +32,7 @@ export const RECORD_CONSTRUCTION_IMPORTS = [
 
 export const RECORD_VIEW_TYPES = ['BuiltText', 'BuiltViews', 'LeafSite', 'Link', 'RecordHandle', 'TreeHandle'] as const;
 
-export function recordPlacesOf(
-	node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>,
-	nodeMap: NodeMap
-): ReadonlyMap<string, RecordPlace> | undefined {
+export function recordPlacesOf(node: AssembledNode, nodeMap: NodeMap): ReadonlyMap<string, RecordPlace> | undefined {
 	const layout = nodeRecordLayout(node, nodeMap);
 	if (layout === undefined) return undefined;
 	const fields = new Map(layout.places.map((place) => [place.field, place]));

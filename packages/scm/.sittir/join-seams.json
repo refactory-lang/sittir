@@ -163,6 +163,18 @@
 		"identifier"
 	],
 	"blocked": [],
+	"commentKinds": [
+		"comment"
+	],
+	"commentTrials": [
+		{"seam":"_immediate_string:members.1/members.0","reads":[]},
+		{"seam":"_immediate_string:members.1","reads":[]},
+		{"seam":"_immediate_string:members.2","reads":[]},
+		{"seam":"string:members.1/members.0","reads":[]},
+		{"seam":"string:members.1","after":"string:members.0","reads":[]},
+		{"seam":"string:members.2","after":"string:members.1","reads":[]},
+		{"seam":"string_content:content","reads":[]}
+	],
 	"tight": [
 		{"seam":"_immediate_string:members.1/members.0","previous":"\"","next":"anonymous subtype","witness":"corpus","reason":"the space lexes into the next token"},
 		{"seam":"_immediate_string:members.1","previous":"\"","next":"anonymous subtype","witness":"corpus","reason":"the space lexes into the next token"},

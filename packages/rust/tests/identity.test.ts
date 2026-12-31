@@ -424,10 +424,10 @@ describe.each([
 		expect(parse().$errors).toEqual([]);
 	});
 
-	it('$query on a built node is undefined, and engine.query refuses it as today', () => {
+	it('a query on a built node gives the nodes its accessors give', () => {
 		const built = rs.build.sourceFile({ statements: [statement()] });
-		expect((built as { readonly $query?: unknown }).$query).toBeUndefined();
-		expect(() => rs.query(built)).toThrow();
+		const [child] = rs.query(built).$children;
+		expect((child as { $equals(other: unknown): boolean }).$equals(built.statements()[0])).toBe(true);
 	});
 
 	if (storage === 'arena') {

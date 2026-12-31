@@ -2521,49 +2521,9 @@ Each of a kind's read entries with the paths it refines (`ReadEntry.refines`): t
 
 The paths of the kind's other read entries this one refines: where both hold, this one reads. Stamped once by `stampRefinements`; every consumer reads it and none re-derives it from the paths: the read table carries it as `PortableReadEntry.refines` for `readableEntries` and `entriesHolding`, and the emitters' exact sets (`refinedBy`), family coverage, build forms, projection guards and the surface's exact check take it from here.
 
-### `packages/codegen/src/bindings/plan-holds.ts::holds`
-
-The JavaScript evaluation of a plan over what its `PlanSubjects` read: the texts, the node types for an `is` leaf, and the child subjects for a `child` step. A presence leaf (`present`) holds when the slot holds any item, by the caller's `count`, or by its texts for a caller that counts none. An absence leaf (`absent`) holds when a reached node has the slot and the slot holds nothing, so on a node without the slot both fail. A `child` step takes the nodes and units its slot holds, narrows them by its anchor (`anchoredValues`), and holds when its condition holds on one of them, evaluated with that child as the node. A hole of a list keeps its place among them, and no condition holds on it; an anchor skips it, as tree-sitter's names a node. It is the oracle the native evaluator is tested against. The classifier runs a portable read test's plans, whose subject may be the node itself, through it; the reader codegen generates for a grammar evaluates the same plans in its own code.
-
-### `packages/codegen/src/bindings/plan-holds.ts::PlanSubjects`
-
-What a caller of `holds` reads for a node: the texts a subject holds, the node types (`$type`) it holds, and the subjects of the values a slot holds, nodes and units, `undefined` for a hole of a list. A caller that reads no types or no children leaves them out, and an `is` leaf or a `child` step is refused there (`NO_TYPES`, `NO_CHILDREN`).
-
-### `packages/codegen/src/bindings/plan-holds.ts::NO_TYPES`
-
-The node-type reader of a caller that reads none: an `is` plan is refused there rather than read as holding nowhere.
-
-### `packages/codegen/src/bindings/plan-holds.ts::NO_CHILDREN`
-
-The child reader of a caller that reads none: a `child` step is refused there rather than read as holding nowhere.
-
-### `packages/codegen/src/bindings/plan-holds.ts::PlanSubjects::empty`
-
-Whether a node the plan reaches has the subject's slot and holds nothing there. A caller that can't tell a slot that holds nothing from one the node doesn't have leaves it out, and an `absent` leaf is refused there.
-
-### `packages/codegen/src/bindings/plan-holds.ts::PlanSubjects::count`
-
-How many values a slot holds, over the reached nodes that have it, or `undefined` when none of them has it: a `count` leaf fails there, whatever its bounds.
-
-### `packages/codegen/src/bindings/plan-holds.ts::PlanSubjects::delimiters`
-
-The delimiter subjects a query plan reads through.
-
-### `packages/codegen/src/bindings/read-entries.ts::PlanItems`
-
-How a caller of `planSubjects` reads the items a plan reaches: which items are nodes, which a `child` step reaches (`isChild`: a node or a unit, and not the part of a token), a node's items in the slot a subject numbers for its kind (`undefined` where the kind has no such slot, which an `absent` leaf tells from a slot that holds nothing), an item's text, its node types, and its delimiter flags. The path of a bare kind id (`id-paths.ts::idPathOf`) reads the id alone through it, and the family coverage check (`covered.ts::familyCoverageOf`) reads the cases a kind's slots allow through it, and its readers throw for a text, a type or a delimiter the grammar does not fix, so such a case is never taken as decided.
-
 ### `packages/codegen/src/bindings/read-entries.ts::reachedBy`
 
 The items a condition's `via` steps reach from the given items: each step keeps the nodes among them (`PlanItems.isNode`) and reads each one's items in the slot the step numbers, narrowed by the step's anchor (`anchoredValues`).
-
-### `packages/codegen/src/bindings/read-entries.ts::itemsAt`
-
-A slot's values as a text comparison at a place reads them (`ItemPlace`): the one at that place, none past either end, and all of them without one.
-
-### `packages/codegen/src/bindings/read-entries.ts::planSubjects`
-
-The `PlanSubjects` of reached items, read through `PlanItems`: a subject reads the items themselves (`self`) or the items of the slot it numbers on each reached node, and from those their texts, their node types, the subjects of each node or unit a `child` step reaches, and how many there are, over the reached nodes that have the slot; a `child` step does not reach the part of a token (`PlanItems.isChild`), which `eq`, `match` and `present` read, and a hole of a list (`null`) counts as an item and keeps its place, with no text, no type and no subject; the delimiter flags are the reached items' own.
 
 ### `packages/codegen/src/bindings/read-entries.ts::conditionHolds`
 

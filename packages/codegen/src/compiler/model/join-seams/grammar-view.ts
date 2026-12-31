@@ -92,6 +92,7 @@ export class GrammarView {
 	readonly conflicted: ReadonlySet<string>;
 	readonly externals: ReadonlySet<string>;
 	readonly extrasOnly: ReadonlySet<string>;
+	readonly namedExtras: ReadonlySet<string>;
 	readonly sentinels: ReadonlySet<string>;
 	readonly lookaheads: ReadonlySet<string>;
 	readonly keyOf = new Map<GrammarRule, string>();
@@ -149,6 +150,7 @@ export class GrammarView {
 		for (const [id, rule] of tokenRules) if (rule.type === 'SYMBOL') this.push(this.tokenIdsByRule, rule.name, id);
 		const fromStart = this.reachable([this.startRule]);
 		const extraRoots = (grammar.extras ?? []).flatMap((rule) => (rule.type === 'SYMBOL' ? [rule.name] : []));
+		this.namedExtras = new Set(extraRoots);
 		this.extrasOnly = new Set([...this.reachable(extraRoots)].filter((name) => !fromStart.has(name)));
 		for (let id = 0; id < tables.symbolCount; id++) {
 			const name = tables.names[id]!;
@@ -230,6 +232,7 @@ export class GrammarView {
 			ids = (tables.idsByName.get(name) ?? []).filter(
 				(id) => (tables.named[id] === 1 || tables.visible[id] === 0) && tables.moves[id] === 1
 			);
+			if (ids.length === 0) ids = (this.tokenIdsByRule.get(name) ?? []).filter((id) => tables.moves[id] === 1);
 			this.namedIdsCache.set(name, ids);
 		}
 		return ids;

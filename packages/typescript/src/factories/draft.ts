@@ -5426,3 +5426,19 @@ export function triviaInterior(kind: number): boolean {
 	}
 	return false;
 }
+
+export function refusedComments(kind: number, side: 'leading' | 'trailing'): readonly number[] {
+	switch (kind) {
+		case 107 /* UnescapedDoubleStringFragment */:
+		case 108 /* UnescapedSingleStringFragment */:
+		case 109 /* EscapeSequence */:
+		case 114 /* RegexPattern */:
+		case 171 /* TemplateChars */:
+		case 280 /* TemplateSubstitution */:
+		case 344 /* TemplateType */:
+			return [133 /* CommentLine */, 134 /* CommentBlock */, 173 /* HtmlComment */];
+		case 115 /* RegexFlags */:
+			return side === 'leading' ? [133 /* CommentLine */, 134 /* CommentBlock */, 173 /* HtmlComment */] : [];
+	}
+	return [];
+}

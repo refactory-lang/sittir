@@ -2,8 +2,8 @@
  * Type-level pins for the query facet: the recorder of a narrowed view has
  * exactly the kind's slots, a union's recorder only the slots every member
  * has, a condition is neither callable nor a predicate, `where` keeps the
- * narrowed type, slot views carry the accessor's item type, and a built node
- * or a draft has no `$query`.
+ * narrowed type, slot views carry the accessor's item type, a built node and a
+ * copy from `$with` are searched like a parsed one, and a draft has no `$query`.
  *
  * Compile-time only: `pnpm --filter @sittir/python type-check`.
  */
@@ -55,7 +55,7 @@ export function recorder(): unknown[] {
 		// @ts-expect-error a boolean slot has no match
 		defs.where((c) => c.async.match(/async/)),
 		// @ts-expect-error a slot the kind does not have
-		defs.where((c) => c.function.eq('print')),
+		defs.where((c) => c.callee.eq('print')),
 		// @ts-expect-error over every kind, `name` is not a slot they all share
 		descendants.where((c) => c.name.eq('main')),
 		[...either.where((c) => c.name.eq('main').and(c.body.some()))],
@@ -90,14 +90,35 @@ export function narrowing(): void {
 	expectTrue<Equals<ItemOf<ReturnType<typeof engine.query<typeof leaf>>['$descendants']>, never>>();
 }
 
-export function onlyParsedNodesQuery(): void {
+export function builtNodesQuery(bound: T.FunctionDefinition.Bound): void {
 	const built = engine.build.parameters();
-	// @ts-expect-error a built node has no query facet
-	built.$query();
-	const fn = defs.find()!;
-	const draft = fn.$with.name(engine.build.identifier('z'));
-	// @ts-expect-error a draft has no query facet
-	draft.$query();
+	const held: T.Parameters.Bound = built;
+	void held;
+	expectTrue<Equals<ItemOf<ReturnType<typeof built.$query>['elements']>, ItemOf<ReturnType<T.Parameters.Bound['$query']>['elements']>>>();
+	const parsed = defs.find()!;
+	const copy = parsed.$with.name(engine.build.identifier('z'));
+	expectTrue<Equals<ReturnType<typeof copy.$query>, ReturnType<T.FunctionDefinition.Bound['$query']>>>();
+	const again = copy.$with.name(engine.build.identifier('y'));
+	expectTrue<Equals<ReturnType<typeof again.$query>, ReturnType<T.FunctionDefinition.Bound['$query']>>>();
+	const [parameter] = bound.$query().parameters;
+	expectTrue<Equals<ItemOf<ReturnType<typeof bound.$query>['parameters']>, T.Parameter.Bound>>();
+	void parameter;
+	const call = bound
+		.$query()
+		.$descendants.ofType(engine.kinds.Call)
+		.where((c) => c.callee.eq('print'))
+		.find();
+	expectTrue<Equals<typeof call, T.Call.Bound | undefined>>();
+	expectTrue<Equals<ReturnType<typeof engine.query<typeof bound>>, ReturnType<typeof bound.$query>>>();
+	// @ts-expect-error a built node has no tree to take a snapshot of
+	bound.$snapshot();
+	const leaf = engine.build.identifier('z');
+	// @ts-expect-error a built leaf has no $query member
+	leaf.$query();
+	parsed.$withEdits((draft) => {
+		// @ts-expect-error a draft has no query facet: the node it was opened on is searched
+		draft.$query();
+	});
 }
 
 export function repeatedKeyword(): void {

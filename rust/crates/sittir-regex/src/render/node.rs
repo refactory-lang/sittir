@@ -7279,6 +7279,7 @@ const _: () = assert!(::core::mem::size_of::<CharacterClassEscapeText1Node>() <=
 const _: () = assert!(::core::mem::size_of::<CharacterClassEscapeText2Node>() <= 256, "CharacterClassEscapeText2Node is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<CharacterClassNode>() <= 256, "CharacterClassNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ClassCharacterNode>() <= 256, "ClassCharacterNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ClassRangeNode>()> 256, "ClassRangeNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<ControlEscapeNode>() <= 256, "ControlEscapeNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ControlLetterEscapeNode>() <= 256, "ControlLetterEscapeNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -7305,6 +7306,7 @@ const _: () = assert!(::core::mem::size_of::<PatternCharacterNode>() <= 256, "Pa
 const _: () = assert!(::core::mem::size_of::<PatternNode>() <= 256, "PatternNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<PosixCharacterClassNode>() <= 256, "PosixCharacterClassNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<PosixClassNameNode>() <= 256, "PosixClassNameNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+#[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TermGroupNode>()> 256, "TermGroupNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<TermNode>() <= 256, "TermNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<UnicodeCharacterEscapeNode>() <= 256, "UnicodeCharacterEscapeNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");

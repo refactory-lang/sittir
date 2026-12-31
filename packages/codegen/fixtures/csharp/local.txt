@@ -246,3 +246,113 @@ var c = b is not 1 and not 2 or > 3 and < 5;
                   right: (integer_literal_decimal))
                 patterns: (relational_pattern
                   right: (integer_literal_decimal))))))))))
+
+================================================================================
+verbatim and raw interpolated strings
+================================================================================
+
+var a = $@"one{name}{other}two";
+var b = $"""one{name}{other}two""";
+
+--------------------------------------------------------------------------------
+
+(compilation_unit
+  statements: (global_statement
+    (local_declaration_statement
+      variable_declaration: (variable_declaration
+        type: (implicit_type)
+        declarators: (variable_declarator
+          name: (identifier)
+          expression: (interpolated_string_expression_verbatim
+            (interpolation_start)
+            elements: (string_content)
+            elements: (interpolation
+              (interpolation_brace)
+              expression: (identifier)
+              (interpolation_brace))
+            elements: (interpolation
+              (interpolation_brace)
+              expression: (identifier)
+              (interpolation_brace))
+            elements: (string_content))))))
+  statements: (global_statement
+    (local_declaration_statement
+      variable_declaration: (variable_declaration
+        type: (implicit_type)
+        declarators: (variable_declarator
+          name: (identifier)
+          expression: (interpolated_string_expression_raw
+            (interpolation_start)
+            (interpolation_quote)
+            elements: (string_content)
+            elements: (interpolation
+              (interpolation_brace)
+              expression: (identifier)
+              (interpolation_brace))
+            elements: (interpolation
+              (interpolation_brace)
+              expression: (identifier)
+              (interpolation_brace))
+            elements: (string_content)
+            (interpolation_quote)))))))
+
+================================================================================
+a raw string
+================================================================================
+
+var a = """one""";
+
+--------------------------------------------------------------------------------
+
+(compilation_unit
+  statements: (global_statement
+    (local_declaration_statement
+      variable_declaration: (variable_declaration
+        type: (implicit_type)
+        declarators: (variable_declarator
+          name: (identifier)
+          expression: (raw_string_literal
+            raw_string_start: (raw_string_start)
+            raw_string_content: (raw_string_content)
+            raw_string_end: (raw_string_end)))))))
+
+================================================================================
+an interpolation with a width and a format
+================================================================================
+
+var a = $"{b,3:x2}";
+var c = $"{d,3}";
+
+--------------------------------------------------------------------------------
+
+(compilation_unit
+  statements: (global_statement
+    (local_declaration_statement
+      variable_declaration: (variable_declaration
+        type: (implicit_type)
+        declarators: (variable_declarator
+          name: (identifier)
+          expression: (interpolated_string_expression_regular
+            (interpolation_start)
+            elements: (interpolation
+              (interpolation_brace)
+              expression: (identifier)
+              interpolation_alignment_clause: (interpolation_alignment_clause
+                expression: (integer_literal_decimal))
+              format_spec: (interpolation_format_clause
+                elements: (interpolation_format_clause_text))
+              (interpolation_brace)))))))
+  statements: (global_statement
+    (local_declaration_statement
+      variable_declaration: (variable_declaration
+        type: (implicit_type)
+        declarators: (variable_declarator
+          name: (identifier)
+          expression: (interpolated_string_expression_regular
+            (interpolation_start)
+            elements: (interpolation
+              (interpolation_brace)
+              expression: (identifier)
+              interpolation_alignment_clause: (interpolation_alignment_clause
+                expression: (integer_literal_decimal))
+              (interpolation_brace))))))))

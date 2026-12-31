@@ -150,6 +150,17 @@
 		"plus"
 	],
 	"blocked": [],
+	"commentKinds": [
+		"comment_block",
+		"comment_line"
+	],
+	"commentTrials": [
+		{"seam":"interpreted_string_literal:members.1/content","reads":[]},
+		{"seam":"interpreted_string_literal:members.1","after":"interpreted_string_literal:members.0","reads":[]},
+		{"seam":"interpreted_string_literal:members.2","after":"interpreted_string_literal:members.1","reads":[]},
+		{"seam":"raw_string_literal:members.1","after":"raw_string_literal:members.0","reads":[]},
+		{"seam":"raw_string_literal:members.2","after":"raw_string_literal:members.1","reads":[]}
+	],
 	"tight": [
 		{"seam":"interpreted_string_literal:members.1/content","previous":"\"","next":"hi","witness":"corpus","reason":"the space lexes into the next token"},
 		{"seam":"interpreted_string_literal:members.1","previous":"\"","next":"hi","witness":"corpus","reason":"the space lexes into the next token"},

@@ -10,7 +10,7 @@ import { Delimiter } from '@sittir/model/delimiter';
 import { isParserHiddenName } from '@sittir/model/rule-patterns';
 import { modifierFormOf } from '@sittir/model/portable-forms';
 import { buildsOnlyItem, holdsList, reachApart } from '@sittir/model/portable-seats';
-import { holds } from '../../../bindings/plan-holds.ts';
+import { holds } from '@sittir/model/plan-holds';
 import { portablePathHasFacts, readableEntries } from '../../../bindings/read-entries.ts';
 import type { ChildTest, GrammarRoutes, SlotRoute, ReadEntry, UnreadTokens } from '../../../bindings/routes.ts';
 import type { SlotStep } from '@sittir/model/node-model-portable';

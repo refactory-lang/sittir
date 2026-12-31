@@ -388,6 +388,38 @@
 		{"seam":"token_tree_pattern_bracket:members.1/content","pair":"''","states":[330,338,432,433,434,435,437,438,439,441,442,443,444,445,446,450,451,457,458,459,462,463,464,465,466],"reasons":["seam tokens not where built","the tight text does not parse as built"]},
 		{"seam":"token_tree_pattern_paren:members.1/content","pair":"''","states":[329,334,432,433,434,435,437,438,439,441,442,443,444,445,446,450,451,457,458,459,462,463,464,465,466],"reasons":["seam tokens not where built","the tight text does not parse as built"]}
 	],
+	"commentKinds": [
+		"block_comment",
+		"line_comment"
+	],
+	"commentTrials": [
+		{"seam":"raw_string_literal:members.1","after":"raw_string_literal:members.0","reads":[]},
+		{"seam":"raw_string_literal:members.2","after":"raw_string_literal:members.1","reads":[]},
+		{"seam":"string_literal:members.1/content","reads":[]},
+		{"seam":"string_literal:members.1","reads":[]},
+		{"seam":"string_literal:members.1","after":"string_literal:members.0","reads":[]},
+		{"seam":"string_literal:members.2","reads":[]},
+		{"seam":"string_literal:members.2","after":"string_literal:members.0","reads":[]},
+		{"seam":"string_literal:members.2","after":"string_literal:members.1","reads":[]},
+		{"seam":"token_repetition:members.4/members.0","reads":["block_comment"]},
+		{"seam":"token_repetition:members.4","reads":["block_comment"]},
+		{"seam":"token_repetition:members.4","after":"token_repetition:members.3","reads":["block_comment"]},
+		{"seam":"token_repetition:members.5/members.0","reads":["block_comment"]},
+		{"seam":"token_repetition:members.5/members.1","reads":["block_comment"]},
+		{"seam":"token_repetition:members.5/members.2","reads":["block_comment"]},
+		{"seam":"token_repetition:members.5","reads":[]},
+		{"seam":"token_repetition:members.5","after":"token_repetition:members.3","reads":["block_comment"]},
+		{"seam":"token_repetition:members.5","after":"token_repetition:members.4","reads":[]},
+		{"seam":"token_repetition_pattern:members.4/members.0","reads":["block_comment"]},
+		{"seam":"token_repetition_pattern:members.4","reads":["block_comment"]},
+		{"seam":"token_repetition_pattern:members.4","after":"token_repetition_pattern:members.3","reads":["block_comment"]},
+		{"seam":"token_repetition_pattern:members.5/members.0","reads":["block_comment"]},
+		{"seam":"token_repetition_pattern:members.5/members.1","reads":["block_comment"]},
+		{"seam":"token_repetition_pattern:members.5/members.2","reads":["block_comment"]},
+		{"seam":"token_repetition_pattern:members.5","reads":[]},
+		{"seam":"token_repetition_pattern:members.5","after":"token_repetition_pattern:members.3","reads":["block_comment"]},
+		{"seam":"token_repetition_pattern:members.5","after":"token_repetition_pattern:members.4","reads":[]}
+	],
 	"tight": [
 		{"seam":"raw_string_literal:members.1","previous":"r#\"","next":"abc","witness":"corpus","reason":"the space lexes into the next token"},
 		{"seam":"raw_string_literal:members.2","previous":"abc","next":"\"#","witness":"corpus","reason":"the space lexes into the previous token"},

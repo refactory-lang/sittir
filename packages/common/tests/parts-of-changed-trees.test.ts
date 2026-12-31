@@ -1,6 +1,7 @@
-// What was read can be asked for its place in the file and searched. A part of a
-// tree a builder or an edit made was read somewhere else, or before the edit, so
-// it answers neither, as a built node, also where nobody changed it.
+// What was read can be asked for its place in the file and for a snapshot. A
+// part of a tree a builder or an edit made was read somewhere else, or before the
+// edit, so it answers neither, as a built node, also where nobody changed it. A
+// query it answers all the same.
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { snapshotOf, spanOf } from '../src/utils.ts';
@@ -34,13 +35,15 @@ describe.each(['object', 'arena'] as const)('a node of a tree that was read, in 
 		expect(rs.diagnostics.renderTemplates(fn)).toContain('fn f(a: T) {\n    let a = b; // x\n}');
 	});
 
-	it.each(PARTS)('has none of them as %s, and prints as it was written', async (_, part) => {
+	it.each(PARTS)('has the query alone as %s, and prints as it was written', async (_, part) => {
 		using rs: any = await createEngine(rust, { nodeStorage });
 		const root = rs.parse(SOURCE);
 		const kept = part(rs, root);
 		expect(spanOf(kept)).toBeUndefined();
-		expect(askedOf(kept)).toEqual([]);
-		expect(() => rs.query(kept)).toThrow(/holds no parsed tree/);
+		expect(askedOf(kept)).toEqual(['$query']);
+		const kindsUnder = (node: any): readonly number[] => Array.from(rs.query(node).$descendants, (hit: any) => (typeof hit === 'number' ? hit : hit.$type));
+		const [fn] = rs.parse(SOURCE).statements();
+		expect(kindsUnder(kept)).toEqual(kindsUnder(kept.$type === fn.$type ? fn : fn.body()));
 		expect(() => rs.diagnostics.renderTemplates(kept)).toThrow(/as a read gave it/);
 		expect(spansIn(snapshotOf(kept))).toBe(0);
 		expect(SOURCE).toContain(String(kept));
