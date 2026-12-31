@@ -164,11 +164,23 @@ export function inEngine<T>(handle: EngineHandle, fn: () => T): T {
 	}
 }
 
-export type PendingLeaf = readonly [leaf: object, sides: TriviaSides<unknown>];
+type PendingLeaf = readonly [leaf: object, sides: TriviaSides<unknown>, storage: object];
+
+export const pendingLeaves: PendingLeaf[] = [];
 
 export function commentOncePlaced(leaf: object, sides: TriviaSides<unknown>): void {
-	const storage = (active!.arena ?? active!.objects)!;
-	(storage.commented ??= []).push([leaf, sides]);
+	pendingLeaves.push([leaf, sides, (active!.arena ?? active!.objects)!]);
+}
+
+export function takePendingLeaves(storage: object): readonly (readonly [leaf: object, sides: TriviaSides<unknown>])[] {
+	const own: [leaf: object, sides: TriviaSides<unknown>][] = [];
+	let kept = 0;
+	for (const entry of pendingLeaves) {
+		if (entry[2] === storage) own.push([entry[0], entry[1]]);
+		else pendingLeaves[kept++] = entry;
+	}
+	pendingLeaves.length = kept;
+	return own;
 }
 
 export function currentHandle(): EngineHandle | undefined {

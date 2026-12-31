@@ -29,7 +29,7 @@ import type {
 } from '@sittir/types';
 import { engineClosed, engineOpened } from './engine-census.ts';
 import { ParseErrors } from './parse-errors.ts';
-import { bindTree, builderCountOf, rootKindOf, engineOf, foreignEngine, hydrateStored, inEngine, nodeStorageOf, stampEngineStorage, type EngineHandle, type OpenDraft, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';
+import { bindTree, builderCountOf, rootKindOf, engineOf, foreignEngine, hydrateStored, inEngine, nodeStorageOf, pendingLeaves, takePendingLeaves, stampEngineStorage, type EngineHandle, type OpenDraft, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';
 import { DraftSession, type TextCheck } from './draft.ts';
 import type { DraftFunctions } from './draft-kinds.ts';
 import { commentPlacedLeaves, draftCopy, draftUpdate } from './with-draft.ts';
@@ -136,11 +136,7 @@ function engineCall(handle: EngineHandle): BuilderCall {
 		inEngine(handle, () => {
 			const storage = storageOf(handle);
 			const built = storage.call((): unknown => handle.settle(Reflect.apply(builder, self, args)));
-			if (storage.commented !== undefined && !storage.building) {
-				const pending = storage.commented;
-				storage.commented = undefined;
-				commentPlacedLeaves(pending);
-			}
+			if (pendingLeaves.length !== 0 && !storage.building) commentPlacedLeaves(takePendingLeaves(storage));
 			return built;
 		});
 }

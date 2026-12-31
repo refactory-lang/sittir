@@ -72,6 +72,7 @@ type FactsAt<G extends GrammarMap, P> = P extends keyof G['facts'] ? G['facts'][
 export interface CommentStructure {
 	readonly $path: 'comment' | `comment.${string}`;
 	readonly $value?: string;
+	readonly $trivia?: never;
 }
 
 /**
@@ -93,7 +94,7 @@ type Named<T, D extends string, N extends string, F> = [D | N | keyof F] extends
 export type NamedModifiers<G extends GrammarMap, T> = T extends readonly unknown[]
 	? { readonly [I in keyof T]: NamedModifiers<G, T[I]> }
 	: T extends CommentStructure
-		? T
+		? T & { readonly $trivia?: never }
 		: T extends { readonly $path: infer P }
 			? Commented<Named<T, FeatureModifiersAt<G, P>, ModifiersAt<G, P>, FactsAt<G, P>>>
 			: T;

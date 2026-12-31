@@ -2801,9 +2801,17 @@ The engine check of one slot's value. A child of another language's engine, or o
 
 The kind a refusal message names: a name as given, or an id resolved through the engine's kind names (its digits when the engine has no name for it).
 
+### `packages/common/src/engine-scope.ts::pendingLeaves`
+
+The built leaves that carry comments and aren't placed yet, each with the storage of the engine that built it. It is one list and not one for each engine, so that a build that fails can cut off everything added while it ran, also what another engine's build inside it added to this engine.
+
 ### `packages/common/src/engine-scope.ts::commentOncePlaced`
 
-Holds a built leaf's comments until the leaf is placed: they go on the list of the current engine's storage (`commented`), and the engine places them when that storage's outermost build ends (`engineCall`). A build that throws drops what it added. Each storage has its own list, so another engine's build, also one a getter starts meanwhile, neither places nor drops them.
+Holds a built leaf's comments until the leaf is placed (`pendingLeaves`); the engine places them when its storage's outermost build ends (`engineCall`).
+
+### `packages/common/src/engine-scope.ts::takePendingLeaves`
+
+Takes one storage's leaves off `pendingLeaves` and leaves the others', so another engine's build, also one a getter starts meanwhile, neither places nor drops them.
 
 ### `packages/common/src/utils.ts::hoistedWith`
 

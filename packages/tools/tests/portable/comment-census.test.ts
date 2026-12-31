@@ -83,9 +83,14 @@ describe("a comment holds no comments", () => {
 		const source = [
 			`import { portableBuild as build } from '${join(dir, 'src/portable/build.ts')}';`,
 			`build.comment.line({ $path: 'comment.line', $value: 'x', $trivia: {} });`,
-			`build.comment.line({ $path: 'comment.line', $value: 'x' });`
+			`build.comment.line({ $path: 'comment.line', $value: 'x' });`,
+			`const held = { $path: 'comment.line' as const, $value: 'x', $trivia: {} };`,
+			`build.comment.line(held);`,
+			`build.file({ $path: 'file', statements: [], $trivia: { inner: [held] } });`,
+			`const plain = { $path: 'comment.line' as const, $value: 'x' };`,
+			`build.file({ $path: 'file', statements: [], $trivia: { inner: [plain] } });`
 		].join('\n');
 		const refused = [...probeDiagnostics({ extends: join(dir, 'tsconfig.json'), sources: { 'inputs.ts': source } }, REPO_ROOT)];
-		expect(refused.map(({ line, message }) => [line, message.includes("'$trivia' does not exist")])).toEqual([[2, true]]);
+		expect(refused.map(({ line }) => line)).toEqual([2, 5, 6]);
 	}, 150_000);
 });

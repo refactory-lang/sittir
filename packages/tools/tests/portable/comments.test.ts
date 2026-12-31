@@ -368,6 +368,26 @@ describe.each(['arena', 'object'] as const)('comments stay with the value they b
 		expect(String(typescript.render(typescript.build.file({ $path: 'file', statements: ['g'] })))).toBe('g;\n');
 	});
 
+	it('places no comment of a build that failed, when another engine stood between it and its caller', () => {
+		const commented = { $path: 'identifier', $value: 'x', $trivia: { leading: [{ $path: 'comment.block', $value: ' lost ' }] } };
+		const failing = {
+			$path: 'file',
+			get statements(): never {
+				(typescript.build as unknown as { identifier(structure: object): unknown }).identifier(commented);
+				throw new Error('the inner build failed');
+			}
+		};
+		const call = {
+			$path: 'expression.call',
+			callee: 'f',
+			get arguments() {
+				expect(() => other.build.file(failing)).toThrow('the inner build failed');
+				return ['y'];
+			}
+		};
+		expect(String(typescript.render(typescript.build.file({ $path: 'file', statements: [call] })))).toBe('f(y);\n');
+	});
+
 	it.each([
 		[{ $path: 'comment.block', $value: null }, 'comment.block.$value takes text, not null'],
 		[{ $path: 'comment.line', $value: 7 }, 'comment.line.$value takes text, not 7'],
