@@ -276,16 +276,15 @@ describe.each(['arena', 'object'] as const)('comments stay with the value they b
 	it.each([
 		['if x:\n    break  # c\nelse:\n    g()\n', '# c\nif x:\n    break\nelse:\n    g()\n'],
 		['if x:\n    pass  # c\nelif y:\n    g()\n', '# c\nif x:\n    pass\nelif y:\n    g()\n'],
-		['if x:\n    a()\nelif y:\n    pass  # c\nelse:\n    g()\n', '# c'],
+		['if x:\n    a()\nelif y:\n    pass  # c\nelse:\n    g()\n', 'if x:\n    a()\n# c\nelif y:\n    pass\nelse:\n    g()\n'],
+		['if x:\n    a()\nelif y:\n    pass  # c\n', 'if x:\n    a()\nelif y:\n    pass # c\n'],
 		['try:\n    pass  # c\nexcept E:\n    g()\n', '# c\ntry:\n    pass\nexcept E:\n    g()\n'],
 		['try:\n    g()\nexcept E:\n    pass  # c\nfinally:\n    h()\n', 'try:\n    g()\nexcept E:\n    pass # c\nfinally:\n    h()\n'],
 		['for i in x:\n    pass  # c\nelse:\n    g()\n', '# c\nfor i in x:\n    pass\nelse:\n    g()\n'],
 		['while x:\n    continue  # c\nelse:\n    g()\n', '# c\nwhile x:\n    continue\nelse:\n    g()\n'],
 		['if x:\n    break  # c\ny = 1\n', 'if x:\n    break # c\ny = 1\n']
 	])('writes a comment on a bare word before no later statement, in %j', (source, written) => {
-		const out = rebuilt(other, source);
-		if (written === '# c') expect(out.indexOf('# c')).toBeLessThan(out.indexOf('g()'));
-		else expect(out).toBe(written);
+		expect(rebuilt(other, source)).toBe(written);
 	});
 
 	it('carries no comment past a bare name that opens a block', () => {
