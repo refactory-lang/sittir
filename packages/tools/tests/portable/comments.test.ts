@@ -13,6 +13,7 @@ interface Engine extends Disposable {
 	parse(source: string): { readonly statements: readonly unknown[] };
 	project(node: Built): unknown;
 	render(node: Built): { toString(): string };
+	release(node: unknown): void;
 }
 
 const line = (text: string) => ({ $path: 'comment.line', $value: text });
@@ -232,6 +233,19 @@ describe.each(['arena', 'object'] as const)('comments stay with the value they b
 		const built = expression.call({ ...structure, arguments: structure.arguments.map((argument) => argument ?? given) });
 		expect(() => given.$update(() => {})).not.toThrow();
 		expect(String(typescript.render(built as unknown as Built))).toBe(written);
+	});
+
+	it('refuses a comment whose holder was released before the build ended', () => {
+		const call = {
+			$path: 'expression.call',
+			callee: 'f',
+			get arguments() {
+				const { expression } = typescript.build as unknown as Calls;
+				typescript.release(expression.call(calling('g', noted)));
+				return ['y'];
+			}
+		};
+		expect(() => typescript.build.file({ $path: 'file', statements: [call] })).toThrow(/released|read before an edit|place/);
 	});
 
 	it("refuses a file's inner comment where the file has statements, and writes it in no call", () => {

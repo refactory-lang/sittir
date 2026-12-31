@@ -2197,7 +2197,9 @@ export class Arena {
 	}
 
 	/** Gives the unit at a leaf's first place the sides `sides` gives, leaving the record's other units as they are. */
-	writePlacedSides({ holder, at, item }: LeafPlace, sides: TriviaSides<WireNode>): void {
+	writePlacedSides(place: LeafPlace, sides: TriviaSides<WireNode>): void {
+		this.leafRoute(place);
+		const { holder, at, item } = place;
 		const link = holder as RouteRoot;
 		const written = SITE_SIDE_NAMES.flatMap((side) => {
 			const entries = sides[side];

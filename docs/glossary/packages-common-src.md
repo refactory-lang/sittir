@@ -1873,7 +1873,7 @@ Replaces a side of the placed leaf at one site: the cell at `word` and `item` of
 
 ### `packages/common/src/built-arena.ts::Arena::writePlacedSides`
 
-Writes the rows of one unit, the place a build first put a leaf, named by the record's cell word and item. The record's other unit rows stay, unlike `writeUnitSides`, so two commented leaves of one record each keep theirs.
+Writes the rows of one unit, the place a build first put a leaf, named by the record's cell word and item. The place is first refused as `leafRoute` refuses it, since a build can release the holder before its comments are written. The record's other unit rows stay, unlike `writeUnitSides`, so two commented leaves of one record each keep theirs.
 
 ### `packages/common/src/built-arena.ts::Arena::writeUnitSides`
 
