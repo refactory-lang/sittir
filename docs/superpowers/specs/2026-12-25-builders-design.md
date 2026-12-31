@@ -7,7 +7,7 @@ What a builder takes, what a node gives back, and what neither lets you write.
 | section | state |
 | --- | --- |
 | [1. A builder never writes wrong code](#1-a-builder-never-writes-wrong-code) | the principle. Keys, slots and texts are checked today |
-| [2. What a builder is given](#2-what-a-builder-is-given) | built, except most of [what a kind may write around a node](#what-a-kind-may-write-around-it), [what the vocabulary gives a builder](#what-the-vocabulary-gives-a-builder), [comments](#comments), and the slots of a draft, which still take what a setter takes ([issue 1726](https://github.com/refactory-lang/sittir/issues/1726)) |
+| [2. What a builder is given](#2-what-a-builder-is-given) | built, except most of [what a kind may write around a node](#what-a-kind-may-write-around-it), [what the vocabulary gives a builder](#what-the-vocabulary-gives-a-builder), and the slots of a draft, which still take what a setter takes ([issue 1726](https://github.com/refactory-lang/sittir/issues/1726)) |
 | [3. Groups sit on their parent](#3-groups-sit-on-their-parent) | built |
 | [4. Optional branches and arms](#4-optional-branches-and-arms) | built, except [a node's type knows its arm](#a-nodes-type-knows-its-arm) ([plan](../plans/2026-12-02-arm-shapes.md)) |
 | [5. A parent that is only a choice](#5-a-parent-that-is-only-a-choice) | built |
