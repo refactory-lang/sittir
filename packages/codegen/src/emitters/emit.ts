@@ -66,6 +66,7 @@ export interface EmitAllResult {
 	factoriesData: string;
 	factoriesDrafts: string;
 	factoriesDispatch: string;
+	factoriesCounts: string;
 	overlayModules: Readonly<Record<OverlayModulePath, TypesEmitInput>>;
 	from: CoerceEmitDraft;
 	wrap: string;
@@ -201,6 +202,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 	const factoriesDrafts = collector.guard(() => factoryEmitter.finalizeDrafts());
 	const factoriesDispatch = factories === undefined ? undefined : collector.guard(() => factoryEmitter.finalizeDispatch(factories));
 	const from = collector.guard(() => fromEmitter.finalize());
+	const factoriesCounts = collector.guard(() => factoryEmitter.finalizeCounts(fromEmitter.counted));
 	const wrap = collector.guard(() => wrapEmitter.finalize());
 	const templates = collector.guard(() => templateEmitter.finalize());
 	const renderModule = templates === undefined ? undefined : collector.guard(() => renderModuleEmitterInst?.finalize(templates));
@@ -238,6 +240,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 		factoriesDrafts === undefined ||
 		factoriesDispatch === undefined ||
 		from === undefined ||
+		factoriesCounts === undefined ||
 		wrap === undefined ||
 		templates === undefined ||
 		namespaceFiles === undefined ||
@@ -259,6 +262,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 		factoriesData,
 		factoriesDrafts,
 		factoriesDispatch,
+		factoriesCounts,
 		overlayModules: namespaceFiles.modules,
 		from,
 		wrap,

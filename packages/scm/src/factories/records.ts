@@ -25,7 +25,7 @@ import {
 	handleEngine,
 	handleDispose
 } from '@sittir/common/utils';
-import type { BuiltText, BuiltViews, ChunkWords, LeafSite, Link, TreeHandle } from '@sittir/common/utils';
+import type { BuiltText, BuiltViews, LeafSite, Link, TreeHandle } from '@sittir/common/utils';
 import * as D from './data.js';
 
 export function buildProgram(): T.EmptyProgram;
@@ -75,7 +75,7 @@ function leafIdentifier(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -84,7 +84,7 @@ function leafIdentifier(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -113,7 +113,7 @@ function leafImmediateIdentifier(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -122,7 +122,7 @@ function leafImmediateIdentifier(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,
@@ -302,7 +302,7 @@ function leafStringContentText(
 	tree: TreeHandle,
 	textRef: BuiltText,
 	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
+	allocation: number | undefined,
 	releaseCount: number,
 	link: Link | null
 ): object {
@@ -311,7 +311,7 @@ function leafStringContentText(
 		$tree: tree,
 		$textRef: textRef,
 		$site: site,
-		$words: words,
+		$allocation: allocation,
 		$link: link,
 		[RELEASE_COUNT]: releaseCount,
 		$_layout: undefined,

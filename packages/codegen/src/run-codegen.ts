@@ -325,6 +325,7 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 	await writeFile(join(factoriesDir, 'data.ts'), result.factoriesData);
 	await writeFile(join(factoriesDir, 'draft.ts'), result.factoriesDrafts);
 	await writeFile(join(factoriesDir, 'coerce.ts'), result.from);
+	await writeFile(join(factoriesDir, 'counts.ts'), result.factoriesCounts);
 	for (const [path, text] of Object.entries(result.builderNamespaceFiles)) await writeFile(join(outDir, path), text);
 	await writeFile(join(outDir, 'wrap.ts'), result.wrap);
 	await writeFile(join(outDir, 'utils.ts'), result.utils);

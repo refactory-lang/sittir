@@ -35,7 +35,6 @@ export type {
 	JsBackendStatusLike,
 	NativeBackendStatusLike,
 	EngineHandle,
-	NativeEngineInstance,
 	NativeEngineLike,
 	NativeModuleLike,
 	ParseAndReadResult,

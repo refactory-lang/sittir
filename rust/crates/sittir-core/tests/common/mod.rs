@@ -150,16 +150,15 @@ fn relative(src: &Path, path: &Path) -> String {
 }
 
 /// The `mod` item starting at `at`, past its attributes and visibility, or `None` when none starts there.
+/// It is a test module under `#[cfg(test)]` and under a `#[cfg(all(test, …))]`, which only narrows it.
 fn module_item(tokens: &[(usize, String)], at: usize) -> Option<ModuleItem> {
     let text = |index: usize| tokens.get(index).map(|(_, text)| text.as_str());
     let mut next = at;
     let mut test = false;
     while text(next) == Some("#") && text(next + 1) == Some("[") {
         let end = past_group(tokens, next + 1, "[", "]");
-        test |= tokens[next..end]
-            .iter()
-            .map(|(_, text)| text.as_str())
-            .eq(["#", "[", "cfg", "(", "test", ")", "]"]);
+        let attribute: Vec<&str> = tokens[next..end].iter().map(|(_, text)| text.as_str()).collect();
+        test |= matches!(attribute[..], ["#", "[", "cfg", "(", "test", ")", "]"] | ["#", "[", "cfg", "(", "all", "(", "test", ",", ..]);
         next = end;
     }
     if text(next) == Some("pub") {

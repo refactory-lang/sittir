@@ -94,8 +94,8 @@ fn answers_of<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(name: &str,
         refused(&mut answers, "no root record");
         return (answers, exceptions);
     };
-    let built = engine.written().built();
-    let records = match sittir_parity_tests::records_of(&engine, &built, parsed.identity(), root) {
+    let built = engine.built();
+    let records = match sittir_parity_tests::records_of(&engine, built, parsed.identity(), root) {
         Ok(records) => records,
         Err(why) => {
             refused(&mut answers, &format!("{why:?}"));
@@ -200,7 +200,7 @@ fn answers_of<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(name: &str,
     }
     answers.insert("placed", placed_text);
 
-    let (found, holders) = field_and_named_exceptions::<G, N>(name, language, &*built, root, &records);
+    let (found, holders) = field_and_named_exceptions::<G, N>(name, language, built, root, &records);
     exceptions.extend(found);
     answers.insert("node-facts", format!("holders visited: {holders}\n{}", exceptions.join("\n")));
     (answers, exceptions)

@@ -104,7 +104,7 @@ impl<'a, T: Clone> RecordSink<'a, T> {
 
     fn kept_entry(&mut self, entry: &TriviaEntry<T>) -> Result<CompactEntry, ArenaError> {
         let value = match entry {
-            TriviaEntry::Record(record) => return Ok(CompactEntry::Record { kind: record.record.kind, at: record.record.at }),
+            TriviaEntry::Record(record) => return Ok(CompactEntry::Record { kind: record.kind, at: record.at }),
             TriviaEntry::Value(SlotValue::Node(value)) => value,
             TriviaEntry::Value(SlotValue::Coord(coordinate)) => return self.read_record(coordinate).ok_or(ArenaError::Unwritable("a coordinate in a side naming no record a read left")),
         };
@@ -119,7 +119,7 @@ impl<'a, T: Clone> RecordSink<'a, T> {
     fn read_record(&self, coordinate: &NodeCoordinate) -> Option<CompactEntry> {
         let kind = coordinate.kind?;
         let at = Address(coordinate.name()?.as_record()?);
-        super::ArenaRead::read_entry(&self.writer, at).then_some(CompactEntry::Record { kind, at })
+        super::ArenaRead::entry_at(&self.writer, at).then_some(CompactEntry::Record { kind, at })
     }
 
     /// Moves a built record's trivia, its units' and its leaves' into the
@@ -270,10 +270,11 @@ impl<T: Clone> WriteCell<T> for TriviaText {
 }
 
 /// The cell of an untouched node a coordinate names, with the edges whose
-/// neighbour the holder changed: its record itself when a read left it in
-/// the arena the sink writes, of its record's kind; else, for a node with no
-/// record of its own that the coordinate names past the call, the `TextRef`
-/// of its cell, its sides copied to its site in its holder (`read_text_ref`).
+/// neighbour the holder changed: its record itself when an entry not yet
+/// released starts at its address in the arena the sink writes; and, for a
+/// node with no record of its own in a holder that stands as its read left
+/// it, the `TextRef` of its cell, its sides copied to its site in its holder
+/// (`read_text_ref`).
 ///
 /// # Errors
 ///
@@ -285,19 +286,19 @@ pub fn coordinate_cell<T: Clone>(sink: &mut RecordSink<'_, T>, coord: &NodeCoord
     let changed = coord.changed();
     if let Some(name) = coord.name() {
         let holder = Address(name.address());
-        let read = super::ArenaRead::read_entry(sink.writer.chunks_mut(), holder);
+        let read = super::ArenaRead::entry_at(sink.writer.chunks_mut(), holder) && super::stands_as_read(sink.writer.chunks_mut(), holder)?;
         if read && (name.site().is_some() || super::ArenaRead::header_kind(sink.writer.chunks_mut(), holder)? != kind) {
             return CellWord::of(read_text_ref(sink, kind, name, coord.span)?, changed);
         }
-        if sink.writer.hold_read(holder)? {
-            return CellWord::of(holder, changed);
-        }
         if name.site().is_some() {
-            return Err(ArenaError::Unwritable("a site of a record no read left"));
+            return Err(ArenaError::Unwritable("a site of a record that does not stand as its read left it"));
+        }
+        if sink.writer.hold_entry(holder)? {
+            return CellWord::of(holder, changed);
         }
     }
     match (sink.link)(coord)? {
-        Linked::Record(record) if sink.writer.hold_read(record)? => CellWord::of(record, changed),
+        Linked::Record(record) if sink.writer.hold_entry(record)? => CellWord::of(record, changed),
         Linked::Record(_) => Err(ArenaError::Unwritable("a node of a tree in a built record: a built record names only nodes whose records outlive their tree")),
         Linked::Leaf(_) => Err(ArenaError::Unwritable("a parsed leaf in a built record, which only a builder places")),
     }

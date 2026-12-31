@@ -320,9 +320,8 @@ pub trait SourceTable {
         matches!(at, crate::slot::NodeIdOrCoordinate::Coordinate(coord) if coord.index == crate::types::NodeIndex::ROOT)
     }
 
-    /// Renders the built record `record`, which the store `held` answered,
-    /// into `w` as a trivia entry in the side that holds it, from the arena
-    /// that wrote it, under `options`. A table that reaches no arena
+    /// Renders the built record `record` into `w` as a trivia entry in the
+    /// side that holds it, from the arena that wrote it, under `options`. A table that reaches no arena
     /// refuses.
     ///
     /// # Errors
@@ -330,8 +329,8 @@ pub trait SourceTable {
     /// What the record's render refuses, and `RenderError::Record` when no
     /// arena is reachable from here.
     #[cfg(feature = "arena")]
-    fn render_record_entry(&self, record: crate::trivia::RecordRef, held: &dyn std::any::Any, options: &crate::options::ResolvedOptions, w: &mut dyn RenderSink) -> RenderResult {
-        let _ = (record, held, options, w);
+    fn render_record_entry(&self, record: crate::trivia::RecordRef, options: &crate::options::ResolvedOptions, w: &mut dyn RenderSink) -> RenderResult {
+        let _ = (record, options, w);
         Err(RenderError::Record(NO_ARENA))
     }
 
@@ -450,8 +449,8 @@ impl SourceTable for ThroughTemplates<'_> {
     }
 
     #[cfg(feature = "arena")]
-    fn render_record_entry(&self, record: crate::trivia::RecordRef, held: &dyn std::any::Any, options: &crate::options::ResolvedOptions, w: &mut dyn RenderSink) -> RenderResult {
-        self.0.render_record_entry(record, held, options, w)
+    fn render_record_entry(&self, record: crate::trivia::RecordRef, options: &crate::options::ResolvedOptions, w: &mut dyn RenderSink) -> RenderResult {
+        self.0.render_record_entry(record, options, w)
     }
 
     fn is_built(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
@@ -867,8 +866,7 @@ pub trait RenderSink {
         let _ = coord;
         Ok(crate::trivia::Frames::default())
     }
-    /// Writes the built record `record`, which the store `held` answered, as
-    /// a trivia entry here, through this sink's tree table
+    /// Writes the built record `record` as a trivia entry here, through this sink's tree table
     /// (`SourceTable::render_record_entry`). Refuses a sink that holds no
     /// table or no options.
     ///
@@ -877,8 +875,8 @@ pub trait RenderSink {
     /// `RenderError::Record` for a sink that cannot reach the record's
     /// arena, and what the table refuses.
     #[cfg(feature = "arena")]
-    fn render_record_entry(&mut self, record: crate::trivia::RecordRef, held: &dyn std::any::Any) -> RenderResult {
-        let _ = (record, held);
+    fn render_record_entry(&mut self, record: crate::trivia::RecordRef) -> RenderResult {
+        let _ = record;
         Err(RenderError::Record(NO_ARENA))
     }
     /// Writes the parsed node `at` names through its template, through this

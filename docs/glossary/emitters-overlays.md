@@ -532,6 +532,28 @@ A slot's function belongs to one route. Where an arm has several routes for a sl
 
 A route with `reads` places only what its read keeps. Before a route's steps become the containers it is wrapped in, each seat not inside a container of its own keeps only the kinds, leaf and tokens the route reads: the read walks the steps to the value itself. So python's docstring places a string and refuses a text, a number or another node. A seat inside a container narrows the same way unless the route reads its outer container whole (`readsWhole`): python's `statement.if` refuses a block on its elif route's else seat.
 
+After each path's function it marks it as taking one argument (`counted`), which is what its type declares. The mark is made by the module itself, as it loads, so a table any engine scopes carries it (`scopeBuilders` hands the table to a strict engine that never loads the portable surface); the mark costs a property per path, and only code that loads the module pays it. The function itself is unchanged by it.
+
+### `packages/codegen/src/emitters/overlays/polymorphs.ts::RouteParent`
+
+What a route needs of the kind it builds: the kind's name, and whether its builder has an options place.
+
+### `packages/codegen/src/emitters/overlays/polymorphs.ts::routeParentOf`
+
+`parent` as a `RouteParent`. Only a builder that takes exactly one argument has no options place; one that takes any number keeps it.
+
+### `packages/codegen/src/emitters/overlays/polymorphs.ts::wrappedArrow`
+
+The lines of an arrow with `helper(` before it and `, given)` after it. The arrow's own text is untouched, so a route's function is the same with or without a mark.
+
+### `packages/codegen/src/emitters/overlays/polymorphs.ts::countedArrow`
+
+A route with fixed places, marked with `required` places of its own plus the parent's options place.
+
+### `packages/codegen/src/emitters/overlays/polymorphs.ts::forwardingArrow`
+
+A route that passes every argument on to `target`, so it takes what `target` takes (`countedLike`). Without the mark nothing would refuse its extra arguments, since a call one builder makes to another is not checked.
+
 ### `packages/codegen/src/emitters/pinned/portable-frames.ts::Frame`
 
 One holder of an arm's build as the emitter writes it: its builder, and by key what fills it, a `Filling` or another `Frame`. The tree of an arm is made while its function is generated and is gone once the calls are written; the generated code holds only calls and conditions. It holds the expressions the build is generated from. `mount` is the deepest mount a step entered on the holder, and it is the builder then; `optionalMount` holds what goes through a mount that may be left out, so the holder is built through it only where something in it is present. An optional group whose slots lie flat in its holder is held there too and marked `group`: it has no builder of its own, and its keys are filled together or not at all. A frame with a `form` stands for the input a keyed mount takes under its key, and `holder` is the frame it was entered from. `kept` marks a holder that is built whatever its slots hold, since a preset is in it. `step` keeps what the step that made the frame says of its key: that it may be left out, the builder of the form that holds nothing, that its kind gives its holder arguments, that it is one item of a list.
