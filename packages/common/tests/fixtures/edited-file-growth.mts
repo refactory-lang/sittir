@@ -19,11 +19,11 @@ type Program = (engine: any, root: any) => unknown;
 const PROGRAMS: Readonly<Record<string, Program>> = {
 	'a comment on each function, which is then copied': (engine, root) =>
 		Array.from({ length: root.statements().length }, (_, n) => {
-			root.statements()[n].$update((draft: any) => draft.$trivia.with({ leading: [`/* ${n} */`] }));
+			root.statements()[n].$update((draft: any) => void (draft.$trivia.leading = [`/* ${n} */`]));
 			return root.statements()[n].$with.name(engine.build.identifier(`g${n}`));
 		}),
 	'a comment on each function, then one print': (engine, root) => {
-		for (let n = root.statements().length - 1; n >= 0; n--) root.statements()[n].$update((draft: any) => draft.$trivia.with({ leading: [`/* ${n} */`] }));
+		for (let n = root.statements().length - 1; n >= 0; n--) root.statements()[n].$update((draft: any) => void (draft.$trivia.leading = [`/* ${n} */`]));
 		return String(engine.render(root)).length;
 	}
 };

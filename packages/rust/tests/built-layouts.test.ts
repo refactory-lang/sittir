@@ -18,12 +18,12 @@ describe.skipIf(!onV8)('a built object node keeps the layout of its kind', () =>
 		const statement = () => rs.build.expressionStatement.terminated(rs.build.identifier('x'));
 		const commented = statement();
 		commented.$update((draft) => {
-			draft.$trivia.with({ leading: [rs.build.lineComment(' c')] });
+			draft.$trivia.leading = [rs.build.lineComment(' c')];
 		});
 		expect(haveSameMap(statement(), commented)).toBe(true);
 		const holder = holding(rs, 'y');
 		holder.name().$update((draft) => {
-			draft.$trivia.with({ trailing: [rs.build.lineComment(' d')] });
+			draft.$trivia.trailing = [rs.build.lineComment(' d')];
 		});
 		expect(haveSameMap(placedIn(rs, 'z'), holder.name())).toBe(true);
 	});
@@ -47,7 +47,7 @@ describe.skipIf(!onV8)('a built arena leaf keeps the layout of its kind', async 
 	it('when trivia is written through it, read from its holder', () => {
 		const commented = placedIn(ra, 'z');
 		commented.$update((draft) => {
-			draft.$trivia.with({ leading: [ra.build.lineComment(' c')] });
+			draft.$trivia.leading = [ra.build.lineComment(' c')];
 		});
 		expect(haveSameMap(placedIn(ra, 'w'), commented)).toBe(true);
 	});

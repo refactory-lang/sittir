@@ -27,6 +27,8 @@ import {
 	elementsWith,
 	rebuilt,
 	applySetter,
+	refuseSeparator,
+	refuseSetting,
 	describeValue,
 	restItems,
 	blankArmStored,
@@ -12842,6 +12844,17 @@ function _buildExportSpecifiers$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'ExportSpecifiers.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.ExportSpecifiers as const,
@@ -12971,6 +12984,17 @@ function _buildImportSpecifiers$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'ImportSpecifiers.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.ImportSpecifiers as const,
@@ -13093,6 +13117,17 @@ function _buildFormalParametersElements$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'FormalParametersElements.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.FormalParametersElements as const,
@@ -13239,6 +13274,17 @@ function _buildEnumBodyElements$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'EnumBodyElements.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.EnumBodyElements as const,
@@ -13339,6 +13385,13 @@ function _buildTypes$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting('Types.delimiter', 'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken', _delimiter);
 			return setListOptions(source, TSKindId.Types as const, _delimiter, undefined) as unknown as T.Types.Bound;
 		}
 	}
@@ -13446,6 +13499,17 @@ function _buildTypeParametersElements$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'TypeParametersElements.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.TypeParametersElements as const,
@@ -13573,6 +13637,17 @@ function _buildTupleTypeMembers$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'TupleTypeMembers.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.TupleTypeMembers as const,
@@ -14010,6 +14085,17 @@ function _buildImportAttributeElements$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'ImportAttributeElements.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.ImportAttributeElements as const,
@@ -14257,6 +14343,17 @@ function _buildReexportSpecifiers$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'ReexportSpecifiers.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.ReexportSpecifiers as const,
@@ -15637,6 +15734,26 @@ function _buildObjectTypeContent$set(
 			};
 			const _separator = options.separator;
 			const _delimiter = options.delimiter;
+			if (
+				_separator !== undefined &&
+				_separator !== TSKindId.Comma &&
+				_separator !== TSKindId.Semi &&
+				_separator !== TSKindId.AutomaticSemicolon
+			)
+				refuseSeparator('ObjectTypeContent.separator', 'kinds.Comma, kinds.Semi, kinds.AutomaticSemicolon', _separator);
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Leading &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.Both &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'ObjectTypeContent.delimiter',
+					'Delimiter.None, Delimiter.Leading, Delimiter.Trailing, Delimiter.Both, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.ObjectTypeContent as const,
@@ -22847,6 +22964,17 @@ function _buildObjectProperties$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'ObjectProperties.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.ObjectProperties as const,
@@ -22963,6 +23091,17 @@ function _buildObjectPatternProperties$set(
 				...input
 			};
 			const _delimiter = options.delimiter;
+			if (
+				_delimiter !== undefined &&
+				_delimiter !== Delimiter.None &&
+				_delimiter !== Delimiter.Trailing &&
+				_delimiter !== Delimiter.TrailingIfBroken
+			)
+				refuseSetting(
+					'ObjectPatternProperties.delimiter',
+					'Delimiter.None, Delimiter.Trailing, Delimiter.TrailingIfBroken',
+					_delimiter
+				);
 			return setListOptions(
 				source,
 				TSKindId.ObjectPatternProperties as const,

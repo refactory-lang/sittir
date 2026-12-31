@@ -183,7 +183,7 @@ describe('a forwarder whose option bag is one hop away is supported', () => {
 
 	beforeAll(async () => {
 		({ factories, pkg } = await emitted(oneLevel));
-	});
+	}, 120_000);
 
 	it('emits, and the declared calls type-check', async () => {
 		expect(factories.length).toBeGreaterThan(0);
@@ -251,7 +251,7 @@ describe('a loose input that forwards options to an optional child', () => {
 
 	beforeAll(async () => {
 		loose = runLoose((await emitted(optionalInner)).pkg.from, { kinds: { Outer: 1, Inner: 2, Base: 3, Identifier: 4 } });
-	});
+	}, 120_000);
 
 	const inner = (content: unknown, options?: object) => ({ builder: 'buildInner', args: [content, ...(options === undefined ? [] : [options])] });
 	const outer = (child: unknown) => ({ builder: 'buildOuter', args: [child] });

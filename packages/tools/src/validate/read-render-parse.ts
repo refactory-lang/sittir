@@ -788,7 +788,7 @@ export function candidateData(data: AnyUntypedNode, triviaOf: (node: object) => 
 	const trivia = triviaOf(data);
 	if (trivia?.leading === undefined && trivia?.trailing === undefined) return data;
 	if (record) {
-		(data as unknown as BuiltSided).$update((draft) => void draft.$trivia.with({ leading: [], trailing: [] }));
+		(data as unknown as BuiltSided).$update((draft) => void Object.assign(draft.$trivia, { leading: [], trailing: [] }));
 		return data;
 	}
 	const stored = dataOf(data) as AnyUntypedNode;

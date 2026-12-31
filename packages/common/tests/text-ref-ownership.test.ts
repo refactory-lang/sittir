@@ -86,7 +86,7 @@ describe('a TextRef held across holders', () => {
 		const round = (): void => {
 			const root = rs.parse('fn f() {}\n');
 			functionItemOf(root).$update((draft) => {
-				draft.$trivia.with({ leading: [rs.build.lineComment(` ${NAME}`)] });
+				draft.$trivia.leading = [rs.build.lineComment(` ${NAME}`)];
 			});
 			expect(root.$render()).toBe(`// ${NAME}\nfn f() {}\n`);
 			rs.release(root);

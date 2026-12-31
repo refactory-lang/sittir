@@ -11,7 +11,7 @@ describe.each(['object', 'arena'] as const)('a comment added after an untouched 
 		const [definition] = root.statements();
 		if (definition === undefined || typeof definition === 'number') throw new Error('expected a definition');
 		definition.$update((draft) => {
-			draft.$trivia.with({ trailing: ['# five'] });
+			draft.$trivia.trailing = ['# five'];
 		});
 		expect(root.$render()).toBe('def a():\n    if b:\n        b # comment\n    b # comment\n# five\n');
 	});
@@ -21,7 +21,7 @@ describe.each(['object', 'arena'] as const)('a comment added after an untouched 
 		const root = engine.parse(source) as any;
 		const last = root.statements()[0].body().block().at(-1);
 		last.$update((draft: any) => {
-			draft.$trivia.with({ trailing: [...last.$trivia.trailing(), '# five'] });
+			draft.$trivia.trailing = [...last.$trivia.trailing(), '# five'];
 		});
 		expect(root.$with.statements(...root.statements()).$render()).toBe('def a():\n    if b:\n        b # comment\n    b # comment\n    # five\n');
 	});

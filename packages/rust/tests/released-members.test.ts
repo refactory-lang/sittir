@@ -44,7 +44,7 @@ function callsOf(node: Node): Call[] {
 				calls.push({ member: '$trivia.with(sides)', run: (stale) => stale.$trivia.with({ leading: [COMMENT] }) });
 			} else if (facet === '$trivia') {
 				calls.push({ member: `$trivia.${key}()`, run: (stale) => stale.$trivia[key]() });
-				calls.push({ member: `$update(${key})`, run: (stale) => stale.$update((draft: Node) => void draft.$trivia.with({ [key]: [COMMENT] })) });
+				calls.push({ member: `$update(${key})`, run: (stale) => stale.$update((draft: Node) => void (draft.$trivia[key] = [COMMENT])) });
 			} else {
 				const value: unknown = node[key]?.();
 				const args = Array.isArray(value) ? value : [value];

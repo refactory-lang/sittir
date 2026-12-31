@@ -103,7 +103,7 @@ describe('a portable build writes the comments a structure carries', () => {
 
 describe.each(['arena', 'object'] as const)('a portable read of a parsed node edited since, in %s storage', (nodeStorage) => {
 	interface Node {
-		$update(change: (draft: { readonly $trivia: { with(sides: { readonly leading: readonly string[] }): void }; readonly statements: unknown[] }) => void): void;
+		$update(change: (draft: { readonly $trivia: { leading: readonly string[] }; readonly statements: unknown[] }) => void): void;
 		readonly $trivia: { with(sides: { readonly leading: readonly string[] }): Node };
 		$query(): { readonly $descendants: { ofType(kind: number): { at(index: number): Node } } };
 		statements(): readonly Node[];
@@ -130,7 +130,7 @@ describe.each(['arena', 'object'] as const)('a portable read of a parsed node ed
 	it('finds a comment added to one of its descendants', () => {
 		const file = direct.parse(source);
 		const inside = file.$query().$descendants.ofType(direct.kinds['ExpressionStatement']!).at(0);
-		inside.$update((draft) => void draft.$trivia.with({ leading: ['// added'] }));
+		inside.$update((draft) => void (draft.$trivia.leading = ['// added']));
 		expect(portable.project(file as unknown as Built)).toMatchObject({ statements: [{ statements: [{ $trivia: added }] }] });
 	});
 
@@ -150,7 +150,7 @@ describe.each(['arena', 'object'] as const)('a portable read of a parsed node ed
 		const file = direct.parse('function f() {\n  // old\n  a();\n}\n');
 		expect(JSON.stringify(portable.project(file as unknown as Built))).toContain(' old');
 		const inside = file.$query().$descendants.ofType(direct.kinds['ExpressionStatement']!).at(0);
-		inside.$update((draft) => void draft.$trivia.with({ leading: [] }));
+		inside.$update((draft) => void (draft.$trivia.leading = []));
 		expect(JSON.stringify(portable.project(file as unknown as Built))).not.toContain('$trivia');
 	});
 
@@ -171,7 +171,7 @@ describe.each(['arena', 'object'] as const)('a portable read of a parsed node ed
 		const file = direct.parse('a();\n// two\nb();\n');
 		const second = { leading: [{ $path: 'comment.line', $value: ' two' }] };
 		expect(portable.project(file.statements()[1] as unknown as Built)).toMatchObject({ $trivia: second });
-		file.statements()[0]!.$update((draft) => void draft.$trivia.with({ leading: ['// added'] }));
+		file.statements()[0]!.$update((draft) => void (draft.$trivia.leading = ['// added']));
 		expect(portable.project(file.statements()[1] as unknown as Built)).toMatchObject({ $trivia: second });
 		expect(portable.project(file.statements()[0] as unknown as Built)).toMatchObject({ $trivia: added });
 	});

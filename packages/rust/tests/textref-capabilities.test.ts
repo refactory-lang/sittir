@@ -311,7 +311,8 @@ describe('the route a view carries, in arena storage', () => {
 		expect([routeOf(own).$link!.read, routeOf(own).$cellWord! < -1, routeOf(own).$item]).toEqual([routeOf(one).$link!.read, true, 0]);
 		const [foreign] = letOf(other).$trivia.trailing();
 		letOf(one).$update((draft) => {
-			draft.$trivia.with({ trailing: [own!, foreign!], leading: [own!] });
+			draft.$trivia.trailing = [own!, foreign!];
+			draft.$trivia.leading = [own!];
 		});
 		const [left, placed] = letOf(one).$trivia.trailing();
 		const [copied] = letOf(one).$trivia.leading();
@@ -454,7 +455,7 @@ describe("the check of a view's route, in arena storage", () => {
 		const edited = engine.parse(source);
 		for (const owner of [functionIn(edited), shared])
 			owner.name().$update((draft) => {
-				draft.$trivia.with({ trailing: [engine.build.lineComment(' n')] });
+				draft.$trivia.trailing = [engine.build.lineComment(' n')];
 			});
 		const sided = new Set<string>();
 		let checked = 0;
@@ -536,7 +537,8 @@ describe("the check of a view's route, in arena storage", () => {
 		const [comment] = letIn(root).$trivia.trailing();
 		expect(() => check(comment)).not.toThrow();
 		letIn(root).$update((draft) => {
-			draft.$trivia.with({ leading: [comment!], trailing: [engine.build.lineComment(' y')] });
+			draft.$trivia.leading = [comment!];
+			draft.$trivia.trailing = [engine.build.lineComment(' y')];
 		});
 		expect(() => check(comment)).toThrow(/read before an edit changed its tree/);
 		const [item] = root.statements();
@@ -637,7 +639,7 @@ describe('the read a native entry is given, in arena storage', async () => {
 			walk(root);
 			for (const hit of root.$query().$descendants) if (typeof hit === 'object' && routeOf(hit).$at !== undefined) askEach(hit);
 			letIn(root).$update((draft) => {
-				draft.$trivia.with({ leading: [engine.build.lineComment(' w')] });
+				draft.$trivia.leading = [engine.build.lineComment(' w')];
 			});
 		});
 		expect(asked).toBeGreaterThan(10);
@@ -660,7 +662,7 @@ describe('the read a native entry is given, in arena storage', async () => {
 			for (const hit of item.$query().$descendants) {
 				if (!isNode(hit) || ++hits !== 3) continue;
 				item.$update((draft) => {
-					draft.$trivia.with({ leading: [engine.build.lineComment(' start')] });
+					draft.$trivia.leading = [engine.build.lineComment(' start')];
 				});
 			}
 		};
@@ -771,7 +773,7 @@ describe('the read a native entry is given, in arena storage', async () => {
 		const [first] = holder.statements();
 		if (first === undefined || !engine.is.letDeclaration(first)) throw new Error('expected a declaration');
 		first.$update((draft) => {
-			draft.$trivia.with({ leading: [comment!] });
+			draft.$trivia.leading = [comment!];
 		});
 		engine.release(donor);
 		expect(asked).toThrow(/released/);

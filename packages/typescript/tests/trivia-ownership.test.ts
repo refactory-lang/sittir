@@ -14,7 +14,7 @@ function leadLastStatementOfFirstBody(root: ReturnType<typeof ts.parse>): void {
 	const last = body.statements().at(-1);
 	if (last === undefined || typeof last === 'number') throw new Error('expected a statement');
 	(last as ReturnType<typeof ts.build.expressionStatement>).$update((draft) => {
-		draft.$trivia.with({ leading: ['// lead'] });
+		draft.$trivia.leading = ['// lead'];
 	});
 }
 

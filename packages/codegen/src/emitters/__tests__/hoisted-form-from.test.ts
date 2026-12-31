@@ -74,7 +74,7 @@ describe('from() for a hoisted form', () => {
 		const src = emitFrom({ generatedIdTables, grammar: 'synth', nodeMap });
 
 		expect(coercer).toBe('coerceToImplPositive');
-		expect(src).toMatch(new RegExp(`export function ${coercer}<const I extends [^>]+>\\(input: RefusingInput<I, `));
+		expect(src).toMatch(new RegExp(`export function ${coercer}<const A extends \\[input: [^>]+\\]>\\(\\.\\.\\.input: A & RefusingArgument<A, `));
 	});
 
 	it('keeps the form off the top level of the ir namespace', () => {

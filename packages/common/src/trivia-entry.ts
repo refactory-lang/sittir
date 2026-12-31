@@ -1,7 +1,8 @@
 import type { EngineIdentity, TriviaEntry, TriviaFacts } from '@sittir/types';
 import { refuseForeignEntry } from './built-arena.ts';
 import { spelledForm } from './interior.ts';
-import { isErrorNode, isNode } from './utils.ts';
+import { ERROR_KIND_ID } from './error-kind.ts';
+import { isNode } from './utils.ts';
 
 export function refuseInnerSide(facts: TriviaFacts, kind: string): void {
 	if (!facts.innerKinds.has(kind)) throw new Error(`trivia: ${kind} has no inner site; attach to a child with leading/trailing`);
@@ -25,11 +26,14 @@ export function triviaEntryOf(item: unknown, holder: EngineIdentity): TriviaEntr
 		throw new Error(`trivia: an entry is a node, a whitespace kind or a comment's text, not ${JSON.stringify(item)}`);
 	}
 	if (typeof item !== 'number') refuseForeignEntry(item, holder);
-	if (isErrorNode(item)) return item;
-	const type = typeof item === 'number' ? item : item.$type;
+	refuseNoExtra(typeof item === 'number' ? item : item.$type, facts);
+	return item as TriviaEntry;
+}
+
+export function refuseNoExtra(type: number, facts: TriviaFacts): void {
+	if (type === ERROR_KIND_ID) return;
 	const kind = facts.kindName(type);
 	if (kind === undefined || !facts.kinds.has(kind)) throw new Error(`trivia: ${kind ?? String(type)} is not an extra`);
-	return item;
 }
 
 function textEntryOf(text: string, facts: TriviaFacts): TriviaEntry {
