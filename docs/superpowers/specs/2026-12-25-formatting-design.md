@@ -159,6 +159,7 @@ Between equals the rank decides: a space, then tight, then a line break, more br
 | --- | --- |
 | `// c` before the value of typescript's `return y;` | `return y; // c` |
 | `# c` before `y` in python's `x = y` | `x = y # c` |
+| `# c` after `a` in python's `if x: a; b` | `if x: a; b # c`: past the `;`, but the line may not end there either. No bracket is open, and on a line of its own `b` would leave the `if` |
 | `// c` before `b` in `f(a, b)`, every language | `f(a, // c⏎b)`: the line may end there, so nothing moves |
 | `// c` after `a` in `f(a, b)`, every language | `f(a, // c⏎b)`: past the `,`, and there the line may end |
 | `// c` after `b` in `f(a, b);`, with or without a trailing `,` | `f(a, b); // c`: past the `)` and the `;` |
@@ -195,7 +196,8 @@ A comment that already ends a line of a copied piece counts as the further one, 
 | python | Not one for each gap: `a +⏎b` is right inside brackets and wrong outside. A line may end while a `(`, `[` or `{` is open, and nowhere else. The writer counts the brackets it writes and copies. Python's `layout.newline` tells it to, and no other language pays for it. |
 
 - **The fact is only as good as the grammar.** Typescript's and go's have to refuse the breaks their compilers refuse before it is derived from them. Python's rule doesn't wait for its grammar.
-- **Rust, java and c#** take a line break nearly everywhere, so there almost nothing moves. Until their fact is derived, a comment stays where it was set, as today. Question 1 needs no fact and holds in every language from the start.
+- **Rust, java and c#** take a line break nearly everywhere, so there almost nothing moves. Until their fact is derived, a comment stays where it was set, as today. Question 1 holds there from the start.
+- **Question 1 needs the fact elsewhere,** since the line has to end somewhere behind the text a comment passes. Without it, typescript's `(a) => b` becomes `(a) // c⏎=> b`, which is refused, and python's `x = f(a), b` becomes `x = f(a), # c⏎b`, which says something else. Until typescript and go have the fact, a comment passes only `;` and `,` there, and until python counts its brackets, nothing.
 - **A gap without such a comment pays nothing.** The questions are asked where one is set.
 
 **A doc comment never moves.** It says by its place what it documents: past the `,` of `a: u8 /// d⏎, b: u8`, rust reads it as the documentation of `b`. Rust's and c#'s `///` stay where they were set. Typescript, go and python have no doc comment that ends its line.
