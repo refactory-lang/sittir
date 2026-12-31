@@ -145,13 +145,13 @@ Between equals the rank decides: a space, then tight, then a line break, more br
 
 ### A comment that ends its line
 
-*Approved: its place is the end of the line, past a following `;` or `,` (the user, 2026-12-31). Not built. Today it is written where it was set, so `return // c⏎x` returns nothing.*
+*Approved (the user, 2026-12-31): its place is the end of the line, past a following `;` or `,`. In a list it stays beside its item where the line may end behind the `,`, and one on the last item goes to the end. A doc comment never moves. Not built. Today it is written where it was set, so `return // c⏎x` returns nothing.*
 
 `// c` and `# c` run to the end of their line, so whatever follows one stands on the next. The writer decides at the gap the comment was set in, when it knows the text that comes next. Three questions, in this order:
 
 | at the gap | what happens |
 | --- | --- |
-| 1. Is the next text a `;` or a `,`, with no line break asked for before it? | That text is written first, as often as one follows. Then question 2 is asked of the gap behind it. |
+| 1. Is the next text a `;`, a `,` or a closing `)`, `]` or `}`, with no line break asked for before it? | That text is written first, as often as one follows. Then question 2 is asked of the gap behind it. |
 | 2. Does the line end here anyway, or may it? | The comment stays, and its line ends. |
 | 3. Otherwise | The comment is **held**, and written where the line ends. |
 
@@ -161,8 +161,9 @@ Between equals the rank decides: a space, then tight, then a line break, more br
 | `# c` before `y` in python's `x = y` | `x = y # c` |
 | `// c` before `b` in `f(a, b)`, every language | `f(a, // c⏎b)`: the line may end there, so nothing moves |
 | `// c` after `a` in `f(a, b)`, every language | `f(a, // c⏎b)`: past the `,`, and there the line may end |
-| `// c` after `b` in `f(a, b)` | typescript `f(a, b // c⏎)`, go `f(a, b) // c`: go's line may not end before the `)` |
-| the same with a trailing `,` | `f(a, b, // c⏎)` |
+| `// c` after `b` in `f(a, b);`, with or without a trailing `,` | `f(a, b); // c`: past the `)` and the `;` |
+| the same where the list has a line for each item | `b, // c⏎)`: a line break is asked for before the `)`, so the comment stays with its item |
+| `// c` after `y` in `{ return y; }` on one line | `{ return y; } // c` |
 | `// c` after the `T` of typescript's `interface I { a: T; }` | `a: T; // c` |
 
 **A line ends anyway** where the gap has a line break that the comment didn't bring itself, as between two statements, and at the start and the end of what is rendered. So a comment above a statement stays there, in python too.
@@ -172,9 +173,10 @@ Between equals the rank decides: a space, then tight, then a line break, more br
 - **A statement over several lines** has the comment on its first line: `return {⏎    a: 1,⏎};` becomes `return { // c⏎    a: 1,⏎};`.
 - **A line break inside a token** isn't one: a template or a string over several lines, a block comment, python's `\` with its line break. The comment goes on to the next.
 - **A copied piece of source** counts with its own line breaks. `return ` before a copied `{⏎a: 1⏎}` puts the comment behind the `{`.
-- **With no line break left,** it stands at the end of what is rendered. A block on one line has it behind its bracket: `function f() { return y; } // c`.
+- **With no line break left,** it stands at the end of what is rendered.
+- **Nothing else releases it.** It passes the end of the node it was set in and of every node around that one, and a copied piece of source is no end either.
 
-**Several on one line.** Two of them after each other would read as one comment. The first to be set takes the end of the line, and each further one a line of its own below, at the deeper of the two depths around it:
+**Several on one line** stand as they do today, only further along: the first ends the line, and each further one has a line of its own below. Today `// c1` and `// c2` after the value of `return y;` print `return y // c1⏎// c2⏎;`. Each brings the line break behind it, so two never read as one comment. Those below stand at the deeper of the two depths around them:
 
 | edit | written |
 | --- | --- |
@@ -196,7 +198,7 @@ A comment that already ends a line of a copied piece counts as the further one, 
 - **Rust, java and c#** take a line break nearly everywhere, so there almost nothing moves. Until their fact is derived, a comment stays where it was set, as today. Question 1 needs no fact and holds in every language from the start.
 - **A gap without such a comment pays nothing.** The questions are asked where one is set.
 
-**A doc comment never moves.** It says by its place what it documents: past the `,` of `a: u8 /// d⏎, b: u8`, rust reads it as the documentation of `b`. Rust's and c#'s `///` stay where they were set. Typescript, go and python have no doc comment that ends its line. *Proposed.*
+**A doc comment never moves.** It says by its place what it documents: past the `,` of `a: u8 /// d⏎, b: u8`, rust reads it as the documentation of `b`. Rust's and c#'s `///` stay where they were set. Typescript, go and python have no doc comment that ends its line.
 
 **What it costs:** read back, a moved comment belongs to the statement or to the next item, no longer to the value it was set on.
 
