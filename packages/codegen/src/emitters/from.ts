@@ -1,7 +1,9 @@
 import { referencesOf, usedImports } from './type-references.ts';
 import type { TypeParameter, FunctionItem, ModuleImport, TextBlockItem } from './inputs/types.ts';
 import type { TypeExpression } from './inputs/type-expression.ts';
-import { arrayType, genericType, intersectionType, predefinedType, printTypeExpression, literalType, qualifiedIdentifier, stringUnionType, tupleType, typeIdentifier, typeofType, unionType, verbatimType } from './type-expression.ts';
+import { arrayType, genericType, intersectionType, predefinedType, printTypeExpression, literalType, qualifiedIdentifier, stringUnionType, tupleType, typeIdentifier, typeofType, unionType, verbatimType, wordsOf } from './type-expression.ts';
+import { spelledTriviaBuilders } from './engine.ts';
+import { defaultTriviaForm } from '../compiler/model/spelled-trivia.ts';
 import { asciiJson } from '../util/generated-source.ts';
 import type { AssembledAlias } from '../compiler/model/node-map.ts';
 import { findOwnKindEntry } from '@sittir/model/symbol-table';
@@ -1091,9 +1093,24 @@ const LOOSE_CONFIG_GUARD = [
 export interface CoerceEmitDraft {
 	readonly items: CoerceEmitInput['items'];
 	readonly words: readonly Words[];
+	/** The coercers a comment string is built by, emitted apart so that an engine loads them without the rest. */
+	readonly comments?: CoerceEmitDraft;
+}
+
+function commentCoercerNames(nodeMap: NodeMap): readonly string[] {
+	const comment = defaultTriviaForm(nodeMap)?.coercer;
+	const spelled = spelledTriviaBuilders(nodeMap).flatMap(({ module, builder }) => (module === 'comments' ? [builder] : []));
+	return [...new Set([...(comment === undefined ? [] : [comment]), ...spelled])];
+}
+
+function wordsIn(value: unknown): readonly string[] {
+	if (typeof value === 'string') return wordsOf(value);
+	return typeof value === 'object' && value !== null ? Object.values(value).flatMap(wordsIn) : [];
 }
 
 export class FromEmitter implements CodegenEmitter<CoerceEmitDraft> {
+	readonly #config: EmitFromConfig;
+	readonly #replays = new Map<string, (into: FromEmitter) => void>();
 	readonly #ctx: EmitFromConfig & CoercerCtx;
 	readonly #kindEntries: readonly KindEnumEntry[];
 	readonly #functions: SlotFunctions;
@@ -1101,21 +1118,25 @@ export class FromEmitter implements CodegenEmitter<CoerceEmitDraft> {
 	readonly #slotted: SlottedForFrom[] = [];
 
 	constructor(config: EmitFromConfig) {
+		this.#config = config;
 		this.#kindEntries = collectKindEntries(config.nodeMap, config.generatedIdTables);
 		this.#ctx = { ...config, kindEntries: this.#kindEntries, counted: new Map() };
 		this.#functions = new SlotFunctions(config, this.#kindEntries);
 	}
 
 	emitLeaf(node: AssembledPattern | AssembledEnum | AssembledKeyword | AssembledPunctuation | AssembledAlias<AssembledPattern | AssembledEnum | AssembledKeyword | AssembledPunctuation>): void {
+		this.#replayable(node, (into) => into.emitLeaf(node));
 		from.leaf(this.#output, node, this.#ctx, this.#kindEntries);
 	}
 
 	emitBranch(node: BranchLikeForFrom): void {
+		this.#replayable(node, (into) => into.emitBranch(node));
 		this.#slotted.push(node);
 		from.branch(this.#output, node, this.#ctx, this.#functions, this.#kindEntries);
 	}
 
 	emitSeparatedList(node: AssembledList | AssembledAlias<AssembledList>): void {
+		this.#replayable(node, (into) => into.emitSeparatedList(node));
 		this.#slotted.push(node);
 		from.separatedList(this.#output, node, this.#ctx, this.#functions, this.#kindEntries);
 	}
@@ -1148,18 +1169,47 @@ export class FromEmitter implements CodegenEmitter<CoerceEmitDraft> {
 		return this.#ctx.counted;
 	}
 
+	#replayable({ fromFunctionName }: { readonly fromFunctionName?: string }, replay: (into: FromEmitter) => void): void {
+		if (fromFunctionName !== undefined) this.#replays.set(fromFunctionName, replay);
+	}
+
+	/** The comment coercers and every coercer they name, each replayed into a module of their own. */
+	#commentPart(): { readonly names: readonly [string, ...string[]]; readonly draft: CoerceEmitDraft } | undefined {
+		let [first, ...rest] = commentCoercerNames(this.#ctx.nodeMap).filter((name) => this.#replays.has(name));
+		if (first === undefined) return undefined;
+		for (;;) {
+			const names: readonly [string, ...string[]] = [first, ...rest];
+			const part = new FromEmitter(this.#config);
+			for (const name of names) this.#replays.get(name)!(part);
+			const draft = part.#assembled(part.#output, [], []);
+			const more = [...new Set(wordsIn(draft.items))].filter((word) => this.#replays.has(word) && !names.includes(word));
+			if (more.length === 0) return { names, draft };
+			rest = [...rest, ...more];
+		}
+	}
+
 	finalize(): CoerceEmitDraft {
 		const resolver = slotResolver(this.#slotted, this.#kindEntries, this.#functions);
+		const comments = this.#commentPart();
+		if (comments === undefined) return this.#assembled(this.#output, [resolver], []);
+		const apart = new Set<string>(comments.names);
+		const own = this.#output.filter((block) => typeof block === 'string' || !apart.has(block.name));
+		const [first, ...rest] = comments.names;
+		return { ...this.#assembled(own, [resolver], [{ ...importsOf('./comments.js', false, [first, ...rest]), reexport: true } as ModuleImport]), comments: comments.draft };
+	}
+
+	#assembled(output: readonly CoercerBlock[], after: readonly FunctionItem[], imports: readonly ModuleImport[]): CoerceEmitDraft {
 		const functions = this.#functions.functions;
 		const optioned = [...this.#functions.withoutCoercer].map(([kind, name]) => optionedBuilder(kind, name, this.#ctx.nodeMap));
 		const textItem = (text: string): TextBlockItem => ({ kind: 'text', site: 'coercer text', text });
-		const coercers = this.#output.map((block) => (typeof block === 'string' ? textItem(block) : block));
-		const code = [textItem(LOOSE_CONFIG_GUARD), ...optioned, ...coercers, resolver];
+		const coercers = output.map((block) => (typeof block === 'string' ? textItem(block) : block));
+		const written = [...optioned, ...coercers, ...after];
+		const code = [...(referencesOf(written).names.has('_isLooseConfig') ? [textItem(LOOSE_CONFIG_GUARD)] : []), ...written];
 		const args = referencesOf(code).names.has('_Args') ? [textItem(ARGS_HELPER)] : [];
 		const helpers = this.#functions.helpers(referencesOf(code).names);
 		const read = referencesOf([...args, ...code]);
 		const used = { names: new Set([...read.names, ...helpers.references]), qualifiers: new Set([...read.qualifiers, ...helpers.references]) };
 		const { words } = this.#functions;
-		return { items: [...usedImports(IMPORT_CANDIDATES, used), ...(words.length === 0 ? [] : [{ kind: 'refusedWordsImport' as const }]), ...args, ...helpers.items, ...functions, ...code], words };
+		return { items: [...usedImports(IMPORT_CANDIDATES, used), ...imports, ...(words.length === 0 ? [] : [{ kind: 'refusedWordsImport' as const }]), ...args, ...helpers.items, ...functions, ...code], words };
 	}
 }

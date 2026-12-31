@@ -19,18 +19,21 @@ export interface LooseScope {
 	readonly patterns?: Readonly<Record<string, RegExp>>;
 	readonly handle?: unknown;
 	readonly place?: (value: unknown, name: string) => unknown;
+	readonly comments?: LooseBuilders;
 }
 
 const IMPORT = /^import\s+(?:\*\s+as\s+(\w+)|\{([^}]*)\})\s+from\s+["']([^"']+)["'];?/gm;
+const REEXPORT = /^export\s+\{[^}]*\}\s+from\s+["'][^"']+["'];?/gm;
 
 /** Runs the text of a loose module against builders that record their calls. A placement function gives its value back unless `place` says otherwise. */
-export function runLooseText(text: string, refusedWords: Readonly<Record<string, unknown>>, { kinds, patterns, handle, place = (value) => value }: LooseScope = {}): LooseBuilders {
+export function runLooseText(text: string, refusedWords: Readonly<Record<string, unknown>>, { kinds, patterns, handle, place = (value) => value, comments = {} }: LooseScope = {}): LooseBuilders {
 	const source = stripTypes(text);
 	const builders = new Proxy({} as Record<string, unknown>, {
 		get: (_target, name: string) => patterns?.[name] ?? (name.startsWith('place') ? (value: unknown) => place(value, name) : (...args: unknown[]): BuilderCall => ({ builder: name, args }))
 	});
 	const modules: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
 		'./raw.js': builders,
+		'./comments.js': comments,
 		'../kinds.js': { TSKindId: kinds ?? new Proxy({}, { get: (_target, member) => String(member) }) },
 		'../refused-words.js': refusedWords,
 		'@sittir/common/utils': { ...utils, currentHandle: () => handle }
@@ -41,13 +44,15 @@ export function runLooseText(text: string, refusedWords: Readonly<Record<string,
 		else for (const name of names!.split(',').map((part) => part.trim())) if (name !== '') scope[name] = modules[from!]![name];
 	}
 	const exported = [...source.matchAll(/^export function (\w+)/gm)].map(([, name]) => name!);
-	const body = source.replace(IMPORT, '').replace(/^export (?=function)/gm, '');
+	const body = source.replace(IMPORT, '').replace(REEXPORT, '').replace(/^export (?=function)/gm, '');
 	return new Function(...Object.keys(scope), `${body}\nreturn { ${[...new Set(exported)].join(', ')} };`)(...Object.values(scope)) as LooseBuilders;
 }
 
+/** The loose builders of a draft: those of its comment module, and those of its own, which imports them. */
 export function runLoose(draft: CoerceEmitDraft, scope: LooseScope = {}): LooseBuilders {
+	const comments = draft.comments === undefined ? {} : runLoose(draft.comments, scope);
 	const { named } = nameRefusedWords(draft.words, []);
-	return runLooseText(coerceText(draft), Object.fromEntries(named.map(({ name }, i) => [name, (text: string) => new Map(draft.words[i]!).get(text)])), scope);
+	return { ...comments, ...runLooseText(coerceText(draft), Object.fromEntries(named.map(({ name }, i) => [name, (text: string) => new Map(draft.words[i]!).get(text)])), { ...scope, comments }) };
 }
 
 export interface LooseModule {

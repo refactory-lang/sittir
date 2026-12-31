@@ -17,7 +17,7 @@ import {
 	structure,
 	triviaFacts
 } from './utils.js';
-import { coerceToComment } from './factories/coerce.js';
+import { coerceToComment } from './factories/comments.js';
 import { viewNode } from './factories/objects.js';
 import { RENDER_MODULE_HASH } from './hash.js';
 import { createRenderEngine, type ProgramRoot } from './render-engine.js';

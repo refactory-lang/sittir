@@ -14,7 +14,6 @@ import type {
 	RefuseUndeclared,
 	RefusingArgument,
 	RefusingInput,
-	SiblingLeadRefusal,
 	FoldItems,
 	FoldGiven,
 	FoldBuilt
@@ -34,6 +33,22 @@ import {
 	taggedContent,
 	withOptions
 } from '@sittir/common/utils';
+import {
+	coerceToLineComment,
+	coerceToBlockComment,
+	coerceToLineCommentDocOuter,
+	coerceToLineCommentDocInner,
+	coerceToBlockCommentDocOuter,
+	coerceToBlockCommentDocInner
+} from './comments.js';
+export {
+	coerceToLineComment,
+	coerceToBlockComment,
+	coerceToLineCommentDocOuter,
+	coerceToLineCommentDocInner,
+	coerceToBlockCommentDocOuter,
+	coerceToBlockCommentDocInner
+} from './comments.js';
 import {
 	refusedWords6,
 	refusedWords7,
@@ -13074,27 +13089,6 @@ export function coerceToRawStringLiteral(input: T.RawStringLiteral.Loose): Retur
 	});
 }
 
-export function coerceToLineComment<const A extends [input: T.LineComment.Loose]>(
-	...input: A & RefusingArgument<A, T.LineComment.Loose>
-): ReturnType<typeof F.buildLineComment>;
-
-export function coerceToLineComment(input: T.LineComment.Loose): ReturnType<typeof F.buildLineComment> {
-	if (isNodeOfKind(input, TSKindId.LineComment)) return input as unknown as ReturnType<typeof F.buildLineComment>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.LineComment))
-		currentHandle()?.admit?.(TSKindId.LineComment, [input], undefined, true);
-	return F.buildLineComment(
-		_resolve34(
-			configFieldOr(
-				input,
-				'content',
-				() => (typeof input === 'string' ? _lead_line_comment(spelledInterior(input, '//', '')) : input),
-				TSKindId.LineComment
-			),
-			'LineComment.content'
-		)
-	);
-}
-
 export function coerceToInnerLineDocCommentMarker(
 	_input?: T.InnerLineDocCommentMarker.Loose
 ): typeof F.buildInnerLineDocCommentMarker {
@@ -13105,34 +13099,6 @@ export function coerceToOuterLineDocCommentMarker(
 	_input?: T.OuterLineDocCommentMarker.Loose
 ): typeof F.buildOuterLineDocCommentMarker {
 	return F.buildOuterLineDocCommentMarker;
-}
-
-export function coerceToBlockComment<const I extends T.BlockComment.Loose>(
-	...input: [
-		input?: I &
-			SiblingLeadRefusal<I, '/*', '*/', [['*', 'ir.blockComment.docOuter'], ['!', 'ir.blockComment.docInner']]>
-	] &
-		RefuseUndeclared<I, T.BlockComment.Loose>
-): ReturnType<typeof F.buildBlockComment>;
-
-export function coerceToBlockComment<const I extends T.BlockComment.Loose>(
-	input?: I & SiblingLeadRefusal<I, '/*', '*/', [['*', 'ir.blockComment.docOuter'], ['!', 'ir.blockComment.docInner']]>
-): ReturnType<typeof F.buildBlockComment> {
-	if (input !== undefined && isNodeOfKind(input, TSKindId.BlockComment))
-		return input as unknown as ReturnType<typeof F.buildBlockComment>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.BlockComment))
-		currentHandle()?.admit?.(TSKindId.BlockComment, [input], undefined, true);
-	return F.buildBlockComment(
-		_resolve35(
-			configFieldOr(
-				input,
-				'content',
-				() => (typeof input === 'string' ? _lead_block_comment(spelledInterior(input, '/*', '*/')) : input),
-				TSKindId.BlockComment
-			),
-			'BlockComment.content'
-		)
-	);
 }
 
 export function coerceToIdentifier<const A extends [input: T.Identifier.Loose]>(
@@ -15243,54 +15209,6 @@ export function coerceToLineCommentExtraSlashes(
 	return F.buildLineCommentExtraSlashes(input as Parameters<typeof F.buildLineCommentExtraSlashes>[0]);
 }
 
-export function coerceToLineCommentDocOuter<const A extends [input: T.LineCommentDocOuter.Loose]>(
-	...input: A & RefusingArgument<A, T.LineCommentDocOuter.Loose>
-): ReturnType<typeof F.buildLineCommentDocOuter>;
-
-export function coerceToLineCommentDocOuter(
-	input: T.LineCommentDocOuter.Loose
-): ReturnType<typeof F.buildLineCommentDocOuter> {
-	if (isNodeOfKind(input, TSKindId.LineCommentDocOuter))
-		return input as unknown as ReturnType<typeof F.buildLineCommentDocOuter>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'doc', TSKindId.LineCommentDocOuter))
-		currentHandle()?.admit?.(TSKindId.LineCommentDocOuter, [input], undefined, true);
-	return F.buildLineCommentDocOuter(
-		_resolve_doc_comment(
-			configFieldOr(
-				input,
-				'doc',
-				() => (typeof input === 'string' ? spelledInterior(input, '/', '') : input),
-				TSKindId.LineCommentDocOuter
-			),
-			'LineCommentDocOuter.doc'
-		)
-	);
-}
-
-export function coerceToLineCommentDocInner<const A extends [input: T.LineCommentDocInner.Loose]>(
-	...input: A & RefusingArgument<A, T.LineCommentDocInner.Loose>
-): ReturnType<typeof F.buildLineCommentDocInner>;
-
-export function coerceToLineCommentDocInner(
-	input: T.LineCommentDocInner.Loose
-): ReturnType<typeof F.buildLineCommentDocInner> {
-	if (isNodeOfKind(input, TSKindId.LineCommentDocInner))
-		return input as unknown as ReturnType<typeof F.buildLineCommentDocInner>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'doc', TSKindId.LineCommentDocInner))
-		currentHandle()?.admit?.(TSKindId.LineCommentDocInner, [input], undefined, true);
-	return F.buildLineCommentDocInner(
-		_resolve_doc_comment(
-			configFieldOr(
-				input,
-				'doc',
-				() => (typeof input === 'string' ? spelledInterior(input, '!', '') : input),
-				TSKindId.LineCommentDocInner
-			),
-			'LineCommentDocInner.doc'
-		)
-	);
-}
-
 export function coerceToLineCommentRegular<const A extends [input: T.LineCommentRegular.Loose]>(
 	...input: A & RefusingArgument<A, T.LineCommentRegular.Loose>
 ): ReturnType<typeof F.buildLineCommentRegular>;
@@ -15303,54 +15221,6 @@ export function coerceToLineCommentRegular(
 		return input as unknown as ReturnType<typeof F.buildLineCommentRegular>;
 	}
 	return F.buildLineCommentRegular(input as Parameters<typeof F.buildLineCommentRegular>[0]);
-}
-
-export function coerceToBlockCommentDocOuter<const A extends [input?: T.BlockCommentDocOuter.Loose | undefined]>(
-	...input: A & RefusingArgument<A, T.BlockCommentDocOuter.Loose>
-): ReturnType<typeof F.buildBlockCommentDocOuter>;
-
-export function coerceToBlockCommentDocOuter(
-	input?: T.BlockCommentDocOuter.Loose
-): ReturnType<typeof F.buildBlockCommentDocOuter> {
-	if (input !== undefined && isNodeOfKind(input, TSKindId.BlockCommentDocOuter))
-		return input as unknown as ReturnType<typeof F.buildBlockCommentDocOuter>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'doc', TSKindId.BlockCommentDocOuter))
-		currentHandle()?.admit?.(TSKindId.BlockCommentDocOuter, [input], undefined, true);
-	return F.buildBlockCommentDocOuter(
-		_resolve_block_comment_content(
-			configFieldOr(
-				input,
-				'doc',
-				() => (typeof input === 'string' ? spelledInterior(input, '*', '') : input),
-				TSKindId.BlockCommentDocOuter
-			),
-			'BlockCommentDocOuter.doc'
-		)
-	);
-}
-
-export function coerceToBlockCommentDocInner<const A extends [input?: T.BlockCommentDocInner.Loose | undefined]>(
-	...input: A & RefusingArgument<A, T.BlockCommentDocInner.Loose>
-): ReturnType<typeof F.buildBlockCommentDocInner>;
-
-export function coerceToBlockCommentDocInner(
-	input?: T.BlockCommentDocInner.Loose
-): ReturnType<typeof F.buildBlockCommentDocInner> {
-	if (input !== undefined && isNodeOfKind(input, TSKindId.BlockCommentDocInner))
-		return input as unknown as ReturnType<typeof F.buildBlockCommentDocInner>;
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'doc', TSKindId.BlockCommentDocInner))
-		currentHandle()?.admit?.(TSKindId.BlockCommentDocInner, [input], undefined, true);
-	return F.buildBlockCommentDocInner(
-		_resolve_block_comment_content(
-			configFieldOr(
-				input,
-				'doc',
-				() => (typeof input === 'string' ? spelledInterior(input, '!', '') : input),
-				TSKindId.BlockCommentDocInner
-			),
-			'BlockCommentDocInner.doc'
-		)
-	);
 }
 
 export function coerceToBlockCommentRegular<const A extends [input: T.BlockCommentRegular.Loose]>(

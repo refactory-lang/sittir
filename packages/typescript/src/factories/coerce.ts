@@ -35,6 +35,8 @@ import {
 	taggedContent,
 	withOptions
 } from '@sittir/common/utils';
+import { coerceToCommentLine } from './comments.js';
+export { coerceToCommentLine } from './comments.js';
 import { refusedWords5, refusedWords0, refusedWords6, refusedWords7, refusedWords8 } from '../refused-words.js';
 function _refuse(v: unknown, where: string, takes: string): never {
 	throw new Error(`${where}: takes ${takes}, not ${typeof v === 'string' ? JSON.stringify(v) : describeValue(v)}`);
@@ -13616,31 +13618,6 @@ export function coerceToObjectTypeContent(
 	return F.buildObjectTypeContent(
 		options,
 		...(_each(_elems, _resolve61, 'ObjectTypeContent.items') as Admit<NonNullable<T.ObjectTypeContent['_item']>>)
-	);
-}
-
-export function coerceToCommentLine<const A extends [input: T.CommentLine.Loose]>(
-	...input: A & RefusingArgument<A, T.CommentLine.Loose>
-): ReturnType<typeof F.buildCommentLine>;
-
-export function coerceToCommentLine(input: T.CommentLine.Loose): ReturnType<typeof F.buildCommentLine> {
-	if (isNodeValue(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.CommentLine, input);
-		return input as unknown as ReturnType<typeof F.buildCommentLine>;
-	}
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.CommentLine))
-		currentHandle()?.admit?.(TSKindId.CommentLine, [input], undefined, true);
-	return F.buildCommentLine(
-		_resolve0(
-			configFieldOr(
-				input,
-				'content',
-				() =>
-					typeof input === 'string' ? spelledInterior(input, '//', '', F._slotRe_buildCommentLine_content) : input,
-				TSKindId.CommentLine
-			),
-			'CommentLine.content'
-		)
 	);
 }
 

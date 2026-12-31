@@ -15,6 +15,8 @@ import {
 	isWrapperConfig,
 	restItems
 } from '@sittir/common/utils';
+import { coerceToComment } from './comments.js';
+export { coerceToComment } from './comments.js';
 function _refuse(v: unknown, where: string, takes: string): never {
 	throw new Error(`${where}: takes ${takes}, not ${typeof v === 'string' ? JSON.stringify(v) : describeValue(v)}`);
 }
@@ -890,30 +892,6 @@ export function coerceToParameters(...input: T.Parameters.LooseArgs): ReturnType
 	const _elems = restItems(input);
 	return F.buildParameters(
 		...(_each(_elems, _resolve2, 'Parameters.elements') as Admit<NonNullable<T.Parameters['_elements']>>)
-	);
-}
-
-export function coerceToComment<const A extends [input: T.Comment.Loose]>(
-	...input: A & RefusingArgument<A, T.Comment.Loose>
-): ReturnType<typeof F.buildComment>;
-
-export function coerceToComment(input: T.Comment.Loose): ReturnType<typeof F.buildComment> {
-	if (isNodeValue(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.Comment, input);
-		return input as unknown as ReturnType<typeof F.buildComment>;
-	}
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.Comment))
-		currentHandle()?.admit?.(TSKindId.Comment, [input], undefined, true);
-	return F.buildComment(
-		_resolve0(
-			configFieldOr(
-				input,
-				'content',
-				() => (typeof input === 'string' ? spelledInterior(input, ';', '', F._slotRe_buildComment_content) : input),
-				TSKindId.Comment
-			),
-			'Comment.content'
-		)
 	);
 }
 

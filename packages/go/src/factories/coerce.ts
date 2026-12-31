@@ -34,6 +34,8 @@ import {
 	restItems,
 	withOptions
 } from '@sittir/common/utils';
+import { coerceToCommentLine } from './comments.js';
+export { coerceToCommentLine } from './comments.js';
 import { refusedWords0, refusedWords1, refusedWords2 } from '../refused-words.js';
 function _refuse(v: unknown, where: string, takes: string): never {
 	throw new Error(`${where}: takes ${takes}, not ${typeof v === 'string' ? JSON.stringify(v) : describeValue(v)}`);
@@ -8373,31 +8375,6 @@ export function coerceToChannelTypeReceiveOnly(
 		_resolve_type(
 			configFieldOr(input, 'element', () => input, TSKindId.ChannelTypeReceiveOnly),
 			'ChannelTypeReceiveOnly.element'
-		)
-	);
-}
-
-export function coerceToCommentLine<const A extends [input: T.CommentLine.Loose]>(
-	...input: A & RefusingArgument<A, T.CommentLine.Loose>
-): ReturnType<typeof F.buildCommentLine>;
-
-export function coerceToCommentLine(input: T.CommentLine.Loose): ReturnType<typeof F.buildCommentLine> {
-	if (isNodeValue(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.CommentLine, input);
-		return input as unknown as ReturnType<typeof F.buildCommentLine>;
-	}
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.CommentLine))
-		currentHandle()?.admit?.(TSKindId.CommentLine, [input], undefined, true);
-	return F.buildCommentLine(
-		_resolve29(
-			configFieldOr(
-				input,
-				'content',
-				() =>
-					typeof input === 'string' ? spelledInterior(input, '//', '', F._slotRe_buildCommentLine_content) : input,
-				TSKindId.CommentLine
-			),
-			'CommentLine.content'
 		)
 	);
 }

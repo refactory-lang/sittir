@@ -30,6 +30,8 @@ import {
 	restItems,
 	withOptions
 } from '@sittir/common/utils';
+import { coerceToCommentArm1 } from './comments.js';
+export { coerceToCommentArm1 } from './comments.js';
 import {
 	refusedWords0,
 	refusedWords4,
@@ -14617,31 +14619,6 @@ export function coerceToShebangDirective(input: T.ShebangDirective.Loose): Retur
 				TSKindId.ShebangDirective
 			),
 			'ShebangDirective.content'
-		)
-	);
-}
-
-export function coerceToCommentArm1<const A extends [input: T.CommentArm1.Loose]>(
-	...input: A & RefusingArgument<A, T.CommentArm1.Loose>
-): ReturnType<typeof F.buildCommentArm1>;
-
-export function coerceToCommentArm1(input: T.CommentArm1.Loose): ReturnType<typeof F.buildCommentArm1> {
-	if (isNodeValue(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.CommentArm1, input);
-		return input as unknown as ReturnType<typeof F.buildCommentArm1>;
-	}
-	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.CommentArm1))
-		currentHandle()?.admit?.(TSKindId.CommentArm1, [input], undefined, true);
-	return F.buildCommentArm1(
-		_resolve60(
-			configFieldOr(
-				input,
-				'content',
-				() =>
-					typeof input === 'string' ? spelledInterior(input, '//', '', F._slotRe_buildCommentArm1_content) : input,
-				TSKindId.CommentArm1
-			),
-			'CommentArm1.content'
 		)
 	);
 }

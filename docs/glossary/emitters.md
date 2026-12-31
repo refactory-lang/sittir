@@ -8800,6 +8800,10 @@ The place of the word lists' import among the declarations.
 
 What `FromEmitter` hands over before the word lists have names: the module's declarations and the lists themselves. The names come from `nameRefusedWords`, because the portable table shares equal lists.
 
+### `packages/codegen/src/emitters/from.ts::CoerceEmitDraft::comments`
+
+A second module, `factories/comments.ts`, holding the coercers a comment string is built by: `ir.comment`'s, each spelled form that has no strict builder of its own, and every coercer those name. Every engine needs them at its start, to take a comment given as text, and none of the other loose builders: the engine's hooks import them from here, and `factories/coerce.ts` imports and re-exports them, so each is declared once. A slot function or helper both modules need is written in both, private to each. Absent where the grammar has no comment coercer.
+
 ### `packages/codegen/src/emitters/shared.ts::slotStoredIds`
 
 The kind ids a slot can store: its members' in the slot's order, those of the kinds it holds that are stored by id, and those of its fixed tokens. The types and the loose builders both read it, so a kind constant the types take is one the builder takes.
