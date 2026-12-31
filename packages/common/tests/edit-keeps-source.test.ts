@@ -7,6 +7,7 @@ import { dataOf, isObjectNode } from '../src/handle.ts';
 import { rowsOf, type NodeBase } from '../src/node-base.ts';
 import { arenaOf } from '../src/node-data.ts';
 import { decodeBuiltSide, sideUnderRows, wordOf } from '../src/record-cell.ts';
+import { recordWordsOf } from '../src/built-arena.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Edit = (at: (kind: string, index?: number) => any, engine: any) => unknown;
@@ -185,9 +186,9 @@ function rowsUnder(node: unknown): number {
 const rowsHeld = (root: any): number => {
 	const arena = arenaOf(root);
 	if (arena === undefined) return rowsUnder(root);
-	const wordAt = (address: number, n: number): number => arena.words(address, n + 1)[wordOf(address, arena.format) + n]!;
-	const side = sideUnderRows(arena, wordAt(root.$at, 1));
-	const { base } = decodeBuiltSide(arena.words(side, 1), wordOf(side, arena.format), arena.format);
+	const wordAt = (address: number, n: number): number => recordWordsOf(arena).words(address, n + 1)[wordOf(address, arena.format) + n]!;
+	const side = sideUnderRows(recordWordsOf(arena), wordAt(root.$at, 1));
+	const { base } = decodeBuiltSide(recordWordsOf(arena).words(side, 1), wordOf(side, arena.format), arena.format);
 	return wordAt(wordAt(base!.table, 0), 0);
 };
 

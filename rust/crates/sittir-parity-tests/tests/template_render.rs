@@ -64,8 +64,8 @@ impl<G: RecordGrammar, N: ReadNode + HydrateNode + RecordCells> Renders<G, N> {
         let mut engine = Engine::new(self.grammar, (self.options)()).expect("an engine");
         let options = engine.options().clone();
         let Some(root) = engine.parse_records::<N>(source)?.root else { return Ok(None) };
-        let built = engine.written().built();
-        engine.render_at(&built, root, ChangedEdges::default(), &options, true, |_| Ok(())).map(|bytes| Some(sittir_parity_tests::rendered_text(bytes))).map_err(|e| e.to_string())
+        let built = engine.built();
+        engine.render_at(built, root, ChangedEdges::default(), &options, true, |_| Ok(())).map(|bytes| Some(sittir_parity_tests::rendered_text(bytes))).map_err(|e| e.to_string())
     }
 
     /// Whether `arena` is `object` less what lies inside a unit of several
@@ -137,8 +137,8 @@ impl<G: RecordGrammar, N: ReadNode + HydrateNode + RecordCells> Renders<G, N> {
         let object_through = ThroughTemplates(&object_sources);
         let mut engine = Engine::new(self.grammar, (self.options)()).expect("an engine");
         let root = engine.parse_records::<N>(source)?.root.ok_or("records: no root")?;
-        let built = engine.written().built();
-        let trees = SourceRecords::new(&engine, &built, |_| Ok(()));
+        let built = engine.built();
+        let trees = SourceRecords::new(&engine, built, |_| Ok(()));
         let arena_sources = ReadSources::over(&trees);
         let arena_through = ThroughTemplates(&arena_sources);
         let records = trees.holding(NodeIdOrCoordinate::of(NodeId::record(root.0))).ok_or("records: no tree over the root")?;
@@ -260,8 +260,8 @@ fn holders_have_records<G: RecordGrammar, N: ReadNode + HydrateNode + RecordCell
         let ParityFixture::RoundTrip(fixture) = fixture else { continue };
         let mut engine = Engine::new(grammar.grammar, (grammar.options)()).expect("an engine");
         let Some(root) = engine.parse_records::<N>(&fixture.source_in).expect("a parse").root else { continue };
-        let built = engine.written().built();
-        let trees = SourceRecords::new(&engine, &built, |_| Ok(()));
+        let built = engine.built();
+        let trees = SourceRecords::new(&engine, built, |_| Ok(()));
         let records = trees.holding(NodeIdOrCoordinate::of(NodeId::record(root.0))).expect("records over the root");
         let mut nodes = records.nodes();
         let mut pending = vec![nodes.kid(records.index_named(NodeId::record(root.0)).expect("a root index"))];

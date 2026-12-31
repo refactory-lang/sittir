@@ -26,10 +26,10 @@ fn a_record_s_span_is_a_blank_slice_of_its_read_s_source_entry() {
     let mut engine = Engine::new(sittir_rust::RustGrammar, options::defaults()).expect("an engine");
     let parsed = engine.parse_records::<AnyNode>(&source).expect("a read");
     let root = parsed.root.expect("a root record");
-    let built = engine.written().built();
+    let built = engine.built();
     let len = u32::try_from(source.len()).expect("a length");
-    assert_eq!(span_words(&*built, root), vec![0xFFFE, parsed.source.0, 0, len], "the root spans its whole source, past the longest slice");
-    let spans: Vec<Vec<u32>> = sittir_parity_tests::records_under(&*built, root, sittir_rust::render::AnyNode::shape)[1..].iter().map(|&at| span_words(&*built, at)).collect();
+    assert_eq!(span_words(built, root), vec![0xFFFE, parsed.source.0, 0, len], "the root spans its whole source, past the longest slice");
+    let spans: Vec<Vec<u32>> = sittir_parity_tests::records_under(built, root, sittir_rust::render::AnyNode::shape)[1..].iter().map(|&at| span_words(built, at)).collect();
     for words in &spans {
         assert_eq!((words[0] >> 16, words[1]), (0, parsed.source.0), "{words:?}: a slice of the blank kind naming the read's source entry");
         let (offset, length) = if words.len() == 4 { (words[2], words[3]) } else { (words[2], words[0] & 0xFFFF) };

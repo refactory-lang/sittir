@@ -2,7 +2,7 @@
 
 A lowering rewrites a construct that a language lacks into one it has. Rust's `/// n` becomes `/** n */` in TypeScript, and `// n` in Go.
 
-**Status:** the model is approved by the user (2026-12-30: "For lowerings, yes but we should have a proper lowerings spec"): [sections 2 to 5](#2-what-a-lowering-is) and the table in [section 7](#7-the-lowerings-for-comments). What is still a proposal is marked so where it stands. Nothing is built.
+**Status:** the model is approved by the user (2026-12-30: "For lowerings, yes but we should have a proper lowerings spec"): [sections 2 to 5](#2-what-a-lowering-is) and the table in [section 7](#7-the-lowerings-for-comments). That a build lowers comments by itself was approved with the table (2026-12-28, [issue 1033](https://github.com/refactory-lang/sittir/issues/1033#issuecomment-8169216971)). What is still a proposal is marked so where it stands.
 
 The user's words behind it (2026-12-30):
 
@@ -88,10 +88,8 @@ The builder's own check decides. A lowering doesn't test the text a second time.
 
 ## 6. When it runs
 
-*Proposed, not decided by the user:*
-
-- **Comments are lowered by the build itself.** A comment runs nothing, so writing it in another form can't change what the code does. `python.build.file(typescript.parse(source))` works without a further call. Only structures that carry `$trivia` are looked at. In `$trivia`, a build's types take every comment path in every language, since each has a lowering that ends in a form the language has.
-- **Code is lowered when the caller asks.** Two lowerings of code can differ in what they mean: for `a?.b`, `conditional` gives `a.b` when `a` is `0`, and `and` (`a && a.b`) gives `0`. Without the call, the build refuses the structure and names the feature.
+- **Comments are lowered by the build itself.** *Approved.* A comment runs nothing, so writing it in another form can't change what the code does. `python.build.file(typescript.parse(source))` works without a further call. Only structures that carry `$trivia` are looked at. In `$trivia`, a build's types take every comment path in every language, since each has a lowering that ends in a form the language has.
+- **Code is lowered when the caller asks.** *Proposed, not decided by the user.* Two lowerings of code can differ in what they mean: for `a?.b`, `conditional` gives `a.b` when `a` is `0`, and `and` (`a && a.b`) gives `0`. Without the call, the build refuses the structure and names the feature.
 
 Where a comment stands is not a lowering's business. A structure has no lines, so the writer decides that ([formatting, section 5](2026-12-25-formatting-design.md#5-where-several-marks-meet)).
 
@@ -125,17 +123,15 @@ What comes out for each language:
 
 ### The text of a comment
 
-*Proposed, not decided by the user.* The table can't be built as approved without the first of these.
+**A comment's text never holds the mark its path stands for.** *Approved:* TypeScript's `/** doc */` is `{ $path: 'comment.block.doc', $value: ' doc ' }`. A language's bindings that find the form by matching the whole comment would give the mark with the text, which fits no other language's builder:
 
-**A comment's text never holds the mark its path stands for.** Today it does in three languages, so the same text doesn't fit another language's builder:
-
-| source | `$value` today | proposed |
+| source | matched as a whole | the text |
 | --- | --- | --- |
 | Rust `/** n */` | ` n ` | ` n ` |
 | TypeScript, Java, C# `/** n */` | `* n ` | ` n ` |
 | C# `/// n` | `/ n` | ` n` |
 
-**A text that would read as another path gets a space in front.** This happens without any lowering, since source and target both have the path. The builder of the plain comment takes the text today and prints a doc comment:
+**A text that would read as another path gets a space in front.** *Proposed, not decided by the user.* This happens without any lowering, since source and target both have the path. The builder of the plain comment takes the text today and prints a doc comment:
 
 | source | target | printed today | proposed |
 | --- | --- | --- | --- |
@@ -145,13 +141,13 @@ What comes out for each language:
 
 The target's own bindings say what a text reads as, so there is no list of characters.
 
-**Several `///` in a row become one block.** TypeScript and Java count only the last `/** */` before a declaration, so one block for each line would lose all the others:
+**Several `///` in a row become one block.** *Proposed, not decided by the user.* TypeScript and Java count only the last `/** */` before a declaration, so one block for each line would lose all the others:
 
 | source | one block for each | proposed |
 | --- | --- | --- |
 | `/// a⏎/// b` | `/** a */⏎/** b */`, of which only `b` counts | `/**⏎ * a⏎ * b⏎ */` |
 
-**Not settled:** the other direction. `/**⏎ * a⏎ * b⏎ */` as line comments, one for each line of text, gives `# * a` in Python. Whether the column of `*` is dropped is open.
+*Not settled:* the other direction. `/**⏎ * a⏎ * b⏎ */` as line comments, one for each line of text, gives `# * a` in Python. Whether the column of `*` is dropped is open.
 
 ## 8. Lowerings for code
 

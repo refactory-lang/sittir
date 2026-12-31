@@ -33,8 +33,8 @@ fn read<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, optio
     let resolved = engine.options().clone();
     let records = engine.parse_records::<N>(source).expect("a read");
     let root = records.root.expect("a root record");
-    let built = engine.written().built();
-    let render = |templates| engine.render_at(&built, root, ChangedEdges::default(), &resolved, templates, |_| Ok(())).map(rendered_text).map_err(|why| format!("{why:?}"));
+    let built = engine.built();
+    let render = |templates| engine.render_at(built, root, ChangedEdges::default(), &resolved, templates, |_| Ok(())).map(rendered_text).map_err(|why| format!("{why:?}"));
     let root_is_error = tree.nodes().kid(NodeIndex::ROOT).error();
     Read { tree: tree.error_regions(), kept: records.errors, root_is_error, from_source: render(false), through_templates: render(true) }
 }

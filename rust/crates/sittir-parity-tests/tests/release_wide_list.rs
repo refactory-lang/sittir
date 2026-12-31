@@ -21,7 +21,7 @@ fn release_time(items: usize) -> Duration {
     let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
     let parsed = engine.parse_records::<sittir_rust::render::AnyNode>(&source).expect("a parse");
     let start = Instant::now();
-    sittir_parity_tests::release_parsed(&engine, &parsed);
+    sittir_parity_tests::release_parsed(&mut engine, &parsed);
     start.elapsed()
 }
 

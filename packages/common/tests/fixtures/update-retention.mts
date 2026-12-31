@@ -68,7 +68,7 @@ function readHeld(root: any): () => boolean {
 	const at = recordOf(root);
 	return () => {
 		try {
-			arena.refuseReleasedRead(at, arena.words(at, 1));
+			arena.refuseReleasedRead(at, arena.allocationOf(at));
 			return true;
 		} catch {
 			return false;

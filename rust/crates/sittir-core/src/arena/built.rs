@@ -24,9 +24,9 @@ impl<G: RecordGrammar> Engine<G> {
     ///
     /// What `standing` refuses.
     pub fn standing_words(&self, at: Address, values: bool) -> Result<Vec<u32>, ArenaError> {
-        let built = self.written().built();
+        let built = self.built();
         built.readable()?;
-        let found = standing(&*built, G::read_shape(), at, values)?;
+        let found = standing(built, G::read_shape(), at, values)?;
         let mut words = Vec::with_capacity(2 + 5 * found.parts.len());
         words.extend([found.written.start, found.written.end]);
         for Stands { site, part, span } in found.parts {
@@ -57,10 +57,10 @@ impl<G: RecordGrammar> Engine<G> {
     /// chunk was freed or handed out again; what making the tree refuses;
     /// `ArenaError::Malformed` for a name its read's records hold no node of.
     pub fn read_named<R>(&self, read: crate::arena::ReadIdentity, name: crate::types::NodeId, f: impl FnOnce(&crate::engine::Records<'_, G>, NodeIndex) -> R) -> Result<Option<R>, ArenaError> {
-        let built = self.written().built();
+        let built = self.built();
         built.readable()?;
         let record = Address(name.address());
-        let Some(tree) = crate::engine::Records::in_read(self, &built, read, record)? else { return Ok(None) };
+        let Some(tree) = crate::engine::Records::in_read(self, built, read, record)? else { return Ok(None) };
         let index = tree.index_named(name).ok_or(ArenaError::Malformed { what: "node name", word: record.0 })?;
         Ok(Some(f(&tree, index)))
     }
@@ -89,9 +89,9 @@ impl<G: RecordGrammar> Engine<G> {
         depth: Option<u32>,
     ) -> Result<crate::query::NamedBatch, String> {
         use crate::query::{NamedBatch, NamedCoordinate, NamedItem, NamedLeaf, NamedRecord};
-        let built = self.written().built();
+        let built = self.built();
         built.readable().map_err(|e| e.to_string())?;
-        let tree = self.records_of(&built, read, from.name())?;
+        let tree = self.records_of(built, read, from.name())?;
         let mut nodes = crate::engine::Backing::nodes(&tree);
         let index = tree.address_index(&mut nodes, from)?;
         let (found, resume) = crate::engine::Backing::descendants_under(&tree, &mut nodes, index, kinds, plan, resume, limit, depth)?;
@@ -106,7 +106,7 @@ impl<G: RecordGrammar> Engine<G> {
                     let name = named(kid.index)?;
                     routes.node(kid.index, name).map_err(|e| e.to_string())?;
                     let kind = ctx.stamped_kind(kid.grammar, kid.display);
-                    Ok(match super::cell::site_text_ref(&*built, name).map_err(|e| e.to_string())? {
+                    Ok(match super::cell::site_text_ref(built, name).map_err(|e| e.to_string())? {
                         Some(text) => NamedItem::Leaf(NamedLeaf { name, text_ref: text.0 }),
                         None if name.site().is_none() => NamedItem::Record(NamedRecord { name, kind }),
                         None => NamedItem::Node(NamedCoordinate { name, span: kid.span(), kind }),
@@ -140,9 +140,9 @@ impl<G: RecordGrammar> Engine<G> {
     /// (`Records::address_index`).
     pub fn plan_holds_of(&self, read: crate::arena::ReadIdentity, addresses: &[crate::query::NamedAddress], plan: &crate::query::Plan) -> Result<Vec<bool>, String> {
         let Some(first) = addresses.first() else { return Ok(Vec::new()) };
-        let built = self.written().built();
+        let built = self.built();
         built.readable().map_err(|e| e.to_string())?;
-        let tree = self.records_of(&built, read, first.name())?;
+        let tree = self.records_of(built, read, first.name())?;
         crate::engine::Backing::plan_holds_over(&tree, addresses, |nodes, address| tree.address_index(nodes, address), plan)
     }
 
@@ -301,18 +301,17 @@ pub(crate) fn named_root<G: RecordGrammar>(built: &super::ArenaChunks, id: crate
 
 /// The record at `at` of the engine's built arena `built` as a render root
 /// whose `changed` edges have no neighbour: a record that stands as its read
-/// left it is read in the text it names, and any other is admitted. Every
-/// record a read wrote names its bytes, so a word of a read's chunk that
-/// reads as one without a side record is none.
+/// left it is read in the text it names, and any other is admitted, at an
+/// address an entry not yet released starts at.
 fn root_at<G: RecordGrammar>(built: &super::ArenaChunks, at: Address, changed: ChangedEdges) -> Result<CellAt, RenderError> {
     let kind = built.header_kind(at).map_err(RenderError::Record)?;
     let node = if super::side::stands_as_read(built, at).map_err(RenderError::Record)? {
         Some(crate::types::NodeId::record(at.0))
     } else {
-        if built.parsed_chunk(at.chunk()) && super::side_of(built, at).map_err(RenderError::Record)? == Address::NONE {
+        admit(built, at, G::shape).map_err(RenderError::Record)?;
+        if !built.entry_at(at) {
             return Err(RenderError::Record(ArenaError::Malformed { what: "record address", word: at.0 }));
         }
-        admit(built, at, G::shape).map_err(RenderError::Record)?;
         None
     };
     Ok(CellAt { cell: Cell::Child { kind, at, changed }, node, site: None })
