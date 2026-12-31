@@ -90,6 +90,10 @@ The builder's own check decides. A lowering doesn't test the text a second time.
 
 ## 6. When it runs
 
+**Import or attachment triggers the [destination rebuild](2026-12-25-portable-api-design.md#moving-between-engines) for a foreign node. An unsupported form triggers the lowering.** The distinction keeps the common case cheap. There is no preliminary scan for lowerings, no translation pass over the host file and no per-language import handler. A compatible cross-engine transfer can run zero lowerings. A fully materialized portable value supplied directly has the same build behavior without a transfer.
+
+For example, attach two arguments to an existing call. The local identifier uses normal placement. A foreign raw multiline string is projected once and rebuilt in the argument slot. Only that second value can need the [nested string calls](#nested-calls-and-cycles). Reattaching the rebuilt string in that engine follows the local rules. Reusing the original foreign node for a later operation must observe its current value.
+
 - **Comments are lowered by the build itself.** *Approved.* A comment runs nothing, so writing it in another form can't change what the code does. `python.build.file(typescript.parse(source))` works without a further call. Only structures that carry `$trivia` are looked at. In `$trivia`, a build's types take every comment path in every language, since each has a lowering that ends in a form the language has.
 - **Code lowers automatically when the build can establish that the rewrite preserves meaning.** *Approved.* Try the direct build first. When it lacks a form, use the [selection rules](#3-which-one-applies) and check the chosen lowering at this occurrence. The caller need not enable it separately.
 

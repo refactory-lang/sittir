@@ -60,7 +60,7 @@ Review native stack growth in `rust/crates/sittir-core/src/stack.rs`, recursive 
 | One module with the selected grammars | Compare shared runtime and allocator savings against first-load size, idle grammars and rebuild coupling. |
 | Shared core plus grammar modules | Consider only with a demonstrated language registration ABI, compatible memory, allocator, table, relocation and lifecycle guarantees. Include scanner costs. |
 
-Keep native packaging intact. The native design shares runtime state between addons. A browser artifact with separate instances must reject foreign values even if both issue the same numeric identifier. Do not settle the published artifact layout until the comparison is recorded and reviewed.
+Keep native packaging intact. The native design shares runtime state between addons. A browser artifact with separate instances must reject raw foreign handles even if both issue the same numeric identifier. Public import and attachment transfer materialized values through the destination build. Do not settle the published artifact layout until the comparison is recorded and reviewed.
 
 ## Memory and ownership
 
