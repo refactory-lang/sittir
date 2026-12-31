@@ -9,18 +9,19 @@ import { pathReader, type PathReader } from '../../../codegen/src/emitters/pinne
 import { slotSubjects } from '../../../common/tests/support/slot-subjects.ts';
 import typescript from '../../../typescript/src/index.ts';
 import { TSKindId } from '../../../typescript/src/types.ts';
-import { querySlots } from '../../../typescript/src/utils.ts';
+import * as slots from '../../../typescript/src/slots.ts';
+import { slotTableOf } from '@sittir/model/slot-rows';
 
 const ts = await sharedEngine(() => createEngine(typescript));
 
-const slotOf = slotSubjects(querySlots);
+const slotOf = slotSubjects(slots);
 const elements = slotOf(TSKindId.Array, 'elements');
 const PROPERTIES: QueryPlan = { op: 'present', ...slotOf(TSKindId.Object, 'properties') };
 
 const arrayIn = (source: string) => [...ts.parse(source).$query().$descendants.ofType(ts.kinds.Array)][0]!;
 
 const readThrough = (anchor: StepAnchor): Promise<PathReader> =>
-	pathReader({ fixedText: {}, entries: { [TSKindId.Array]: [{ path: 'probe', within: [], test: [{ up: 0, via: [{ ...elements, anchor }], plan: PROPERTIES }] }] } }, querySlots);
+	pathReader({ fixedText: {}, entries: { [TSKindId.Array]: [{ path: 'probe', within: [], test: [{ up: 0, via: [{ ...elements, anchor }], plan: PROPERTIES }] }] } }, slotTableOf(slots));
 
 const holdsNatively = (anchor: StepAnchor, node: ReturnType<typeof arrayIn>): boolean | undefined =>
 	treeOf(node)!.query!.planHolds([nodeAddressOf(node)!], { op: 'child', ...elements, anchor, of: PROPERTIES }, routeReadOf(node))[0];

@@ -10,7 +10,7 @@
 // as another form than a call of any other name, so that name is not the one
 // edited.
 import { expect, it } from 'vitest';
-import type { QueryPlan, QuerySlotEntry, SlotSubject } from '@sittir/types';
+import type { QueryPlan, SlotSubject } from '@sittir/types';
 import { createEngine } from '@sittir/common';
 import { allGrammars } from '@sittir/codegen/grammars';
 import { holds, planSubjects, type PlanSubjects } from '@sittir/model/plan-holds';
@@ -23,6 +23,7 @@ import { treeOf } from '../../common/src/tree-token.ts';
 import { nodeAddressOf } from '../../common/src/utils.ts';
 import { languageByName } from '../src/languages.ts';
 import { loadCorpusEntries } from '../src/validate/common.ts';
+import { slotRowsOf } from '@sittir/model/slot-rows';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const ANCHORS = [undefined, 'first', 'last', 'only', 'rest'] as const;
@@ -74,7 +75,7 @@ async function askingOf(grammar: string, nodeStorage: Storage) {
 	const engine: any = await createEngine(await languageByName(grammar), { nodeStorage });
 	const { hooks } = await import(`../../${grammar}/src/api.ts`);
 	const kindNames = new Map(Object.entries(engine.kinds).map(([name, kind]) => [kind, name]));
-	const slotsOf = (kind: number): readonly SlotSubject[] => (hooks.querySlots[kind] ?? []).map(([, slot]: QuerySlotEntry) => ({ slots: { [kind]: slot } }));
+	const slotsOf = (kind: number): readonly SlotSubject[] => slotRowsOf(hooks.slots, kind).map(([, slot]) => ({ slots: { [kind]: slot } }));
 	const differing = new Map<string, string>();
 	let asked = 0;
 	const subjectsOf = (nodes: readonly Node[]): readonly PlanSubjects[] => nodes.map((node) => (nodeStorage === 'object' ? planSubjects([storedNodeOf(node)], storedItems(hooks, node[HANDLE])) : planSubjects([storedRecordOf(node)], recordItems(hooks, handleArenaOf(node)!))));
@@ -93,7 +94,7 @@ async function askingOf(grammar: string, nodeStorage: Storage) {
 						if (holds(plan, held) === native[i]) return;
 						if ((plan.op === 'eq' || plan.op === 'match') && !held.texts(slot).every(textCompared)) return;
 						const { slots: _, ...shown } = plan as any;
-						const key = `${kindNames.get(kind)}.${hooks.querySlots[kind]![at]![0]} ${plan.op}`;
+						const key = `${kindNames.get(kind)}.${slotRowsOf(hooks.slots, kind)[at]![0]} ${plan.op}`;
 						if (!differing.has(key)) differing.set(key, `${name}: ${JSON.stringify(shown)}: Rust ${native[i]}, JavaScript holds ${JSON.stringify(held.texts(slot))}`);
 					});
 				}

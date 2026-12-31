@@ -10,7 +10,7 @@ import { Delimiter, nodeAddressOf, treeOf } from '../src/utils.ts';
 import { conditionReads, readRowsOf, type ReadRows } from './support/probed.ts';
 import { slotSubjects } from './support/slot-subjects.ts';
 
-const [pythonRows, rustRows] = [readRowsOf('python', pythonHooks.querySlots), readRowsOf('rust', rustHooks.querySlots)];
+const [pythonRows, rustRows] = [readRowsOf('python', pythonHooks.slots), readRowsOf('rust', rustHooks.slots)];
 
 // The cases where the native evaluator and the JavaScript one answer a plan
 // differently today. Each test states today's answers, so the change that
@@ -47,7 +47,7 @@ describe.each(['arena', 'object'] as const)('where the evaluators still differ, 
 
 	it('a word the grammar spells in more than one way is read as written natively, and in JavaScript as the spelling its accessor returns', () => {
 		const node = firstOf(py.parse("UR'a'\n"), py.kinds.StringStart);
-		const prefix = slotSubjects(pythonHooks.querySlots)(py.kinds.StringStart, 'prefix');
+		const prefix = slotSubjects(pythonHooks.slots)(py.kinds.StringStart, 'prefix');
 		expect(answersOf(pythonRows, node, { op: 'eq', ...prefix, text: 'UR' })).toEqual({ native: true, javascript: false });
 		expect(answersOf(pythonRows, node, { op: 'eq', ...prefix, text: 'ur' })).toEqual({ native: false, javascript: true });
 	});

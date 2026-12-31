@@ -5,7 +5,8 @@ import { valueText } from '@sittir/common/portable/utils';
 import { keywordsRead } from '../../src/portable/slot-values.ts';
 import { slotItems } from '../../src/record-view.ts';
 import type { PortableReadTable } from '@sittir/model/portable-read-table';
-import type { QuerySlots, SlotSubject } from '@sittir/types';
+import type { LanguageSlots, SlotSubject } from '@sittir/types';
+import { slotRowsOf } from '@sittir/model/slot-rows';
 
 type Node = { readonly $type: number };
 
@@ -17,11 +18,13 @@ class Keyword {
 }
 
 /** Reads a parsed node by a language's read table itself, one condition after the other: what the generated path functions are checked against. */
-export function tableReader({ entries, fixedText }: PortableReadTable, querySlots: QuerySlots): (node: Node) => string | undefined {
+export function tableReader({ entries, fixedText }: PortableReadTable, language: LanguageSlots): (node: Node) => string | undefined {
 	const itemsIn = (node: Node, { slots }: SlotSubject): readonly unknown[] | undefined => {
-		const slot = querySlots[node.$type]?.find(([, number]) => number === slots[node.$type]);
+		const slot = slots[node.$type];
 		if (slot === undefined) return undefined;
-		const [accessor, , keyword, , kind] = slot;
+		const row = slotRowsOf(language, node.$type).find(([, number]) => number === slot);
+		if (row === undefined) return undefined;
+		const [accessor, , keyword, , kind] = row;
 		// A hole of a list is an item; a slot that holds null alone holds nothing.
 		const items = slotItems(node, accessor).filter((item, _, all) => item !== null || all.length > 1);
 		return keyword === undefined ? items : items.flatMap((item) => Array.from({ length: keywordsRead(item) }, () => new Keyword(keyword, kind)));

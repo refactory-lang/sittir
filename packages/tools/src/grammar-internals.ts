@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { grammarPackageDir, isGrammar } from '@sittir/codegen/grammars';
 import type { BackendStatusLike } from '@sittir/common/engine';
 import type { TreeHandle } from '@sittir/common/utils';
-import type { LanguageSlots, QuerySlots, TriviaFacts } from '@sittir/types';
+import type { LanguageSlots, TriviaFacts } from '@sittir/types';
 import { runsBuilt } from './built.ts';
 
 export type FactoryEntry = ((...args: any[]) => unknown) | number | object;
@@ -25,7 +25,7 @@ export interface GrammarModules {
 		readonly hydrate: Hydrate;
 	};
 	'ir-strict.ts': { readonly ir: Record<string, unknown> };
-	'utils.ts': { readonly triviaFacts: TriviaFacts; readonly querySlots: QuerySlots };
+	'utils.ts': { readonly triviaFacts: TriviaFacts };
 	'slots.ts': LanguageSlots;
 	'backend.ts': { getActiveBackend(): BackendStatusLike };
 	'portable/paths.ts': Readonly<Record<string, (node: unknown) => string | undefined>>;
@@ -38,7 +38,7 @@ const DECLARED_EXPORTS = {
 	'factories/coerce.ts': [],
 	'wrap.ts': ['wrapNode', 'hydrate'],
 	'ir-strict.ts': ['ir'],
-	'utils.ts': ['triviaFacts', 'querySlots'],
+	'utils.ts': ['triviaFacts'],
 	'slots.ts': ['visitSlots', 'slotNamed', 'slotKey', 'slotKeyword', 'slotKeywordKind', 'slotHasBlank', 'slotMember', 'isSlotName', 'slotNames'],
 	'backend.ts': ['getActiveBackend'],
 	'portable/paths.ts': ['fixedText']

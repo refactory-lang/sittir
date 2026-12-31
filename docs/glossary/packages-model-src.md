@@ -3242,3 +3242,11 @@ A slot's values as a text comparison at a place reads them (`ItemPlace`): the on
 The `PlanSubjects` of reached items, read through `PlanItems`: a subject reads the items themselves (`self`) or the items of the slot it numbers on each reached node, and from those their texts, their node types, the subjects of each node or unit a `child` step reaches, and how many there are, over the reached nodes that have the slot; a `child` step does not reach the part of a token (`PlanItems.isChild`), which `eq`, `match` and `present` read, and a hole of a list (`null`) counts as an item and keeps its place, with no text, no type and no subject; the delimiter flags are the reached items' own.
 
 A query over a built or changed node reads the stored data through it (`query.ts::storedItems`), and the portable tools read a node through its rows.
+
+### `packages/model/src/slot-rows.ts::slotRowsOf`
+
+The slots of a kind as rows (`QuerySlotEntry`), collected from the language's slot functions (`LanguageSlots`), for the generator, the tools and the tests, which want all facts of a slot together. An engine asks the functions themselves.
+
+### `packages/model/src/slot-rows.ts::slotTableOf`
+
+`slotRowsOf` for every kind that has slots, by kind id. It asks each id there can be, a kind id being 16 bits: no list of a language's kinds names them all, since neither the node model nor `KIND_NAMES` has the copies the generator makes of some kinds.

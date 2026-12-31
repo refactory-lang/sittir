@@ -1,6 +1,7 @@
-import type { QuerySlots } from '@sittir/types';
+import type { LanguageSlots } from '@sittir/types';
 import { slotItems } from '../../src/record-view.ts';
 import { spanOf } from '../../src/utils.ts';
+import { slotRowsOf } from '@sittir/model/slot-rows';
 
 /** One expected occurrence: where its accessors reach it, its kind, and what it spells. */
 export interface Occurrence {
@@ -45,12 +46,12 @@ export function occurrences(outline: string): readonly Occurrence[] {
 /** Reads one parsed source's nodes through their accessors alone, and names what a query returned by the labels they give. */
 export class Labelled {
 	readonly #kinds: ReadonlyMap<number, string>;
-	readonly #slots: QuerySlots;
+	readonly #slots: LanguageSlots;
 	readonly #root: object;
 
-	constructor(read: { readonly kinds: Readonly<Record<string, number>>; readonly querySlots: QuerySlots; readonly root: object }) {
+	constructor(read: { readonly kinds: Readonly<Record<string, number>>; readonly slots: LanguageSlots; readonly root: object }) {
 		this.#kinds = new Map(Object.entries(read.kinds).map(([name, id]) => [id, name]));
-		this.#slots = read.querySlots;
+		this.#slots = read.slots;
 		this.#root = read.root;
 	}
 
@@ -59,7 +60,7 @@ export class Labelled {
 	 * that is set is one unit of its keyword's kind, and a count is that many. A flag whose keyword has no kind holds none.
 	 */
 	valuesIn(holder: object, accessor: string): readonly (object | number | string)[] {
-		const row = this.#slots[(holder as Typed).$type]?.find(([name]) => name === accessor);
+		const row = slotRowsOf(this.#slots, (holder as Typed).$type).find(([name]) => name === accessor);
 		if (row === undefined) throw new Error(`${this.kindOf(holder)} has no slot ${accessor}`);
 		const [, , keyword, , keywordKind] = row;
 		return slotItems(holder, accessor).flatMap((value) => {
@@ -102,7 +103,7 @@ export class Labelled {
 
 	/** The nodes and units a holder's slots hold, slot by slot in the order its kind lists them. */
 	childrenOf(holder: object): readonly (object | number)[] {
-		return (this.#slots[(holder as Typed).$type] ?? []).flatMap(([accessor]) => this.valuesIn(holder, accessor).filter(isHeld));
+		return slotRowsOf(this.#slots, (holder as Typed).$type).flatMap(([accessor]) => this.valuesIn(holder, accessor).filter(isHeld));
 	}
 
 	/** Every node and unit under `holder`, each before what it holds. */

@@ -43,6 +43,11 @@
 			"import": "./src/plan-holds.ts",
 			"default": "./src/plan-holds.ts"
 		},
+		"./slot-rows": {
+			"types": "./src/slot-rows.ts",
+			"import": "./src/slot-rows.ts",
+			"default": "./src/slot-rows.ts"
+		},
 		"./diagnostics": {
 			"types": "./src/diagnostics.ts",
 			"import": "./src/diagnostics.ts",
@@ -277,6 +282,11 @@
 				"types": "./dist/plan-holds.d.ts",
 				"import": "./dist/plan-holds.js",
 				"default": "./dist/plan-holds.js"
+			},
+			"./slot-rows": {
+				"types": "./dist/slot-rows.d.ts",
+				"import": "./dist/slot-rows.js",
+				"default": "./dist/slot-rows.js"
 			},
 			"./error-kind": {
 				"types": "./dist/error-kind.d.ts",

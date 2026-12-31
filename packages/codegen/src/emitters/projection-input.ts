@@ -9,7 +9,7 @@ import { NODE_MODEL_FILE } from '@sittir/model/grammars';
 import type { NodeModelRecord } from '@sittir/model/node-model';
 import { slotClaimsOf } from '@sittir/model/portable-unread';
 import type { PortableReadTable } from '@sittir/model/portable-read-table';
-import type { QuerySlots } from '@sittir/types';
+import type { LanguageSlots, QuerySlots } from '@sittir/types';
 import { resolvedModelNodes } from '../bindings/input.ts';
 import type { PathsEmitInput, PortableReadInput, ProjectionEmitInput } from './inputs/portable-project.ts';
 import type { PortableIsEmitInput } from './inputs/portable-is.ts';
@@ -18,6 +18,7 @@ import type { PortableStructuresEmitInput } from './inputs/portable-structures.t
 import { readsStating, structurePathsAt } from './overlays/portable/namespaces.ts';
 import { claimedTextsOf, guardedPathsOf, textKindsOf } from './overlays/portable/guarded-paths.ts';
 import { idPathOf } from './overlays/portable/id-paths.ts';
+import { slotTableOf } from '@sittir/model/slot-rows';
 
 const distinct = <T>(items: readonly T[]): T[] => [...new Map(items.map((item) => [JSON.stringify(item), item] as const)).values()];
 
@@ -111,7 +112,7 @@ const containersOf = (querySlots: QuerySlots, table: PortableBuildTable): Projec
 
 const slotFactsOf = async (grammar: string, outDir: string, sittirDir: string): Promise<Pick<ProjectionEmitInput, 'hoisted' | 'querySlots' | 'root' | 'kindNames'>> => {
 	const { nativeSlots } = (await importFresh(join(outDir, 'wrap.ts'))) as { nativeSlots: Readonly<Record<number, object>> };
-	const { querySlots } = (await importFresh(join(outDir, 'utils.ts'))) as { querySlots: QuerySlots };
+	const querySlots = slotTableOf((await importFresh(join(outDir, 'slots.ts'))) as LanguageSlots);
 	const record = JSON.parse(readFileSync(join(sittirDir, NODE_MODEL_FILE), 'utf8')) as NodeModelRecord;
 	const root = resolvedModelNodes(record.nodes).find((node) => node.kind === record.root)?.kindId;
 	if (root === undefined) throw new Error(`portable projection: the root kind ${record.root} of ${grammar} has no kind id`);

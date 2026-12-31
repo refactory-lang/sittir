@@ -53,7 +53,7 @@ describe.each(allGrammars())('a query walks what the accessors return: %s', (gra
 	it.each(['arena', 'object'] as const)('every node of the parsed corpus, in %s storage', async (nodeStorage) => {
 		using engine = await createEngine(await languageByName(grammar), { nodeStorage });
 		using parser = treeParser(await loadLanguageForGrammar(grammar));
-		const { querySlots } = await requireGrammarModule(grammar, 'utils.ts');
+		const language = await requireGrammarModule(grammar, 'slots.ts');
 		const listedApart = new Set<string>();
 		const apart: string[] = [];
 		let holders = 0;
@@ -61,7 +61,7 @@ describe.each(allGrammars())('a query walks what the accessors return: %s', (gra
 			const root = engine.parse(source) as object;
 			using tree = parser.parse(source);
 			const tokens = tokensOf(tree.root, source);
-			const labelled = new Labelled({ kinds: engine.kinds as Record<string, number>, querySlots, root });
+			const labelled = new Labelled({ kinds: engine.kinds as Record<string, number>, slots: language, root });
 			const named = (items: readonly Item[]): string => items.map((item) => labelled.identityOf(item)).join(' ');
 			for (const node of [root, ...labelled.under(root)]) {
 				if (!isHolder(node)) {

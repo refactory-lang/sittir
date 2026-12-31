@@ -46,8 +46,8 @@ const K = TSKindId as unknown as Record<string, number>;
 
 type PortableStep = PortableCondition['via'][number];
 
-const rows = readRowsOf('rust', hooks.querySlots);
-const subject = slotSubjects(hooks.querySlots);
+const rows = readRowsOf('rust', hooks.slots);
+const subject = slotSubjects(hooks.slots);
 const slotOf = (kind: KindName, accessor: string): SlotSubject => subject(K[kind]!, accessor);
 
 /** Whether a condition holds on a node in JavaScript, which reads rust's nodes through its portable rows. */
@@ -315,7 +315,7 @@ describe.each(['arena', 'object'] as const)('what a query selects in %s storage'
 
 	const read = (source: string) => {
 		const root = engine.parse(source);
-		const labelled = new Labelled({ kinds: engine.kinds as unknown as Record<string, number>, querySlots: hooks.querySlots, root });
+		const labelled = new Labelled({ kinds: engine.kinds as unknown as Record<string, number>, slots: hooks.slots, root });
 		const facetOf = (node: unknown) => (node as { $query(): unknown }).$query() as Facet;
 		return { root, labelled, facetOf, facet: facetOf(root) };
 	};

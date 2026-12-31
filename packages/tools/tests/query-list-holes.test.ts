@@ -65,8 +65,8 @@ describe.each(['arena', 'object'] as const)('a hole in a list is an item, in %s 
 			const [node] = (parse(source) as { $query(): { readonly $descendants: Views } }).$query().$descendants.ofType(kinds.Array!) as unknown as Iterable<{ readonly $type: number }>;
 			return node!;
 		};
-		const elements = slotSubjects(hooks.querySlots)(kinds.Array!, 'elements');
-		const rows = readRowsOf('typescript', hooks.querySlots);
+		const elements = slotSubjects(hooks.slots)(kinds.Array!, 'elements');
+		const rows = readRowsOf('typescript', hooks.slots);
 		const holds = (node: { readonly $type: number }, plan: QueryPlan) => ({
 			rust: treeOf(node)!.query!.planHolds([nodeAddressOf(node as never)!], plan, routeReadOf(node))[0],
 			javascript: conditionReads(rows, node, { up: 0, via: [], plan })

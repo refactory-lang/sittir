@@ -19,6 +19,7 @@ import { routeReadOf } from '../../common/src/record-view.ts';
 import { nodeAddressOf, treeOf } from '../../common/src/utils.ts';
 import { languageByName } from '../src/languages.ts';
 import { emittedReader, projectionInputFor } from './helpers/emitted-reader.ts';
+import { languageSlotsOf } from '../../common/tests/support/language-slots.ts';
 
 type Node = { readonly $type: number };
 type Project = (value: unknown, carried?: (node: Node, carry: unknown) => void) => unknown;
@@ -33,7 +34,7 @@ mkdirSync(join(REPO_ROOT, 'packages/tools/node_modules/.cache'), { recursive: tr
 const dir = mkdtempSync(join(REPO_ROOT, 'packages/tools/node_modules/.cache/portable-projection-gaps-'));
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
-const rowsOf = async (grammar: Grammar): Promise<ReadRows> => readRowsOf(grammar, (await projectionInputFor(grammar)).querySlots);
+const rowsOf = async (grammar: Grammar): Promise<ReadRows> => readRowsOf(grammar, languageSlotsOf((await projectionInputFor(grammar)).querySlots));
 
 /** What a kind's nodes read as when a condition is the only thing they are read by, in the generated path functions. */
 const probedPath = async (grammar: Grammar, kind: number, condition: PortableCondition): Promise<(node: { readonly $type: number }) => string | undefined> => {
@@ -334,7 +335,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(Object.entries(TESTED) as 
 		using engine = await createEngine(language);
 		return engine.kinds as unknown as Readonly<Record<string, number>>;
 	})();
-	const conditionOf = ({ plan }: Tested): PortableCondition => ({ up: 0, via: [], plan: plan(slotSubjects(rows.querySlots), kinds) });
+	const conditionOf = ({ plan }: Tested): PortableCondition => ({ up: 0, via: [], plan: plan(slotSubjects(rows.slots), kinds) });
 	const pathOf = (each: Tested) => probedPath(grammar, kinds[each.kind]!, conditionOf(each));
 	const generated = new Map<Tested, ReturnType<typeof pathOf>>();
 	const generatedPath = (each: Tested) => generated.get(each) ?? generated.set(each, pathOf(each)).get(each)!;
@@ -397,7 +398,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir())).each(['arena', 'object'] as con
 		const rows = await rowsOf('rust');
 		using engine = await createEngine(rust, { nodeStorage });
 		const kinds = engine.kinds as unknown as Readonly<Record<string, number>>;
-		const condition = conditionOf(slotSubjects(rows.querySlots), kinds);
+		const condition = conditionOf(slotSubjects(rows.slots), kinds);
 		const pathOf = await probedPath('rust', kinds[kind]!, condition);
 		for (const [source, expected] of sources) {
 			const [node] = engine.query(engine.parse(source)).$descendants.ofType(kinds[kind] as never) as Iterable<{ readonly $type: number }>;
@@ -438,7 +439,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('a generated reader whose facts
 		const rows = await rowsOf('rust');
 		using engine = await createEngine(rust, { nodeStorage: 'object' });
 		const kinds = engine.kinds as unknown as Readonly<Record<string, number>>;
-		const subject = slotSubjects(rows.querySlots);
+		const subject = slotSubjects(rows.slots);
 		const container = kinds.FieldInitializerListElements!;
 		const tests = testsOf((kind, slot) => subject(kinds[kind]!, slot).slots);
 		const input = await projectionInputFor('rust');

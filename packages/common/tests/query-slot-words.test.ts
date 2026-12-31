@@ -38,9 +38,9 @@ const answersOf = (rows: ReadRows, node: Node, plan: QueryPlan) => ({
 });
 
 const [rustRows, typescriptRows, goRows] = [
-	readRowsOf('rust', rustHooks.querySlots),
-	readRowsOf('typescript', typescriptHooks.querySlots),
-	readRowsOf('go', goHooks.querySlots)
+	readRowsOf('rust', rustHooks.slots),
+	readRowsOf('typescript', typescriptHooks.slots),
+	readRowsOf('go', goHooks.slots)
 ];
 
 describe.each(STORAGES)('a word in a slot, in %s storage', async (nodeStorage) => {
@@ -50,19 +50,19 @@ describe.each(STORAGES)('a word in a slot, in %s storage', async (nodeStorage) =
 	afterAll(() => [ts, gos, rs].forEach((engine) => engine.dispose()));
 
 	const unwritten = [
-		{ grammar: 'typescript', source: 'foo()\nbar();\n', kind: () => ts.kinds.ExpressionStatement as number, slot: 'terminator', text: '\n', rows: typescriptRows, querySlots: typescriptHooks.querySlots, engine: () => ts as unknown as Engine },
-		{ grammar: 'go', source: 'package main\n\nvar x = 0\n', kind: () => gos.kinds.PackageClause as number, slot: 'terminator', text: '\n', rows: goRows, querySlots: goHooks.querySlots, engine: () => gos as unknown as Engine }
+		{ grammar: 'typescript', source: 'foo()\nbar();\n', kind: () => ts.kinds.ExpressionStatement as number, slot: 'terminator', text: '\n', rows: typescriptRows, slots: typescriptHooks.slots, engine: () => ts as unknown as Engine },
+		{ grammar: 'go', source: 'package main\n\nvar x = 0\n', kind: () => gos.kinds.PackageClause as number, slot: 'terminator', text: '\n', rows: goRows, slots: goHooks.slots, engine: () => gos as unknown as Engine }
 	];
 
-	it.each(unwritten)("a word $grammar's source does not spell out as its kind does has its kind's own text, natively and in JavaScript", ({ source, kind, slot, text, rows, querySlots, engine }) => {
+	it.each(unwritten)("a word $grammar's source does not spell out as its kind does has its kind's own text, natively and in JavaScript", ({ source, kind, slot, text, rows, slots, engine }) => {
 		const node = nthOf(engine().parse(source), kind());
-		const subject = slotSubjects(querySlots)(kind(), slot);
+		const subject = slotSubjects(slots)(kind(), slot);
 		expect(answersOf(rows, node, { op: 'eq', ...subject, text })).toEqual({ native: true, javascript: true });
 		expect(answersOf(rows, node, { op: 'eq', ...subject, text: '' })).toEqual({ native: false, javascript: false });
 	});
 
 	it('a built statement whose terminator is the automatic semicolon answers as the parsed one', () => {
-		const terminator = slotSubjects(typescriptHooks.querySlots)(ts.kinds.ExpressionStatement, 'terminator');
+		const terminator = slotSubjects(typescriptHooks.slots)(ts.kinds.ExpressionStatement, 'terminator');
 		const build = ts.build as unknown as {
 			expressionStatement(expression: unknown, options: { terminator: string }): Node;
 			callExpression: { call(fields: { callee: string; arguments: unknown }): unknown };
@@ -80,7 +80,7 @@ describe.each(STORAGES)('a word in a slot, in %s storage', async (nodeStorage) =
 
 	it("a word the parser adds to broken code has its kind's own text, and the root lists it as missing", () => {
 		const root = ts.parse('{type} from "./a"') as unknown as Node & { readonly $errors: readonly { readonly kind: string; readonly span: { readonly start: number; readonly end: number } }[] };
-		const terminator = slotSubjects(typescriptHooks.querySlots)(ts.kinds.ExpressionStatement, 'terminator');
+		const terminator = slotSubjects(typescriptHooks.slots)(ts.kinds.ExpressionStatement, 'terminator');
 		const repaired = nthOf(root, ts.kinds.ExpressionStatement, 1);
 		expect(answersOf(typescriptRows, repaired, { op: 'eq', ...terminator, text: ';' })).toEqual({ native: true, javascript: true });
 		expect(answersOf(typescriptRows, repaired, { op: 'eq', ...terminator, text: '' })).toEqual({ native: false, javascript: false });
@@ -97,14 +97,14 @@ describe.each(STORAGES)('a word in a slot, in %s storage', async (nodeStorage) =
 
 	it("a word with broken code between its tokens has its kind's own text", () => {
 		const returned = nthOf(rs.parse('fn f() { return ( @ ); }\n'), rs.kinds.ReturnExpression);
-		const expression = slotSubjects(rustHooks.querySlots)(rs.kinds.ReturnExpression, 'expression');
+		const expression = slotSubjects(rustHooks.slots)(rs.kinds.ReturnExpression, 'expression');
 		expect(answersOf(rustRows, returned, { op: 'eq', ...expression, text: '()' })).toEqual({ native: true, javascript: true });
 		expect(answersOf(rustRows, returned, { op: 'eq', ...expression, text: '( @ )' })).toEqual({ native: false, javascript: false });
 	});
 
 	it('a node of parts the parser adds to broken code has no text of its own', () => {
 		const declared = nthOf(gos.parse('package p\n\nfunc f() { x := }\n'), gos.kinds.ShortVarDeclaration);
-		const values = slotSubjects(goHooks.querySlots)(gos.kinds.ShortVarDeclaration, 'values');
+		const values = slotSubjects(goHooks.slots)(gos.kinds.ShortVarDeclaration, 'values');
 		expect(answersOf(goRows, declared, { op: 'eq', ...values, text: '' })).toEqual({ native: true, javascript: true });
 	});
 });

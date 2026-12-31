@@ -5,6 +5,7 @@ import type { QuerySlotEntry, QuerySlots } from '@sittir/types';
 import { requireGrammarModule } from '../src/grammar-internals.ts';
 import { readRust } from '../src/rust-source.ts';
 import { readNodeModelFile } from '../src/validate/common.ts';
+import { slotTableOf } from '@sittir/model/slot-rows';
 
 type Cardinality = 'one' | 'optional' | 'list' | 'list of one or more' | 'keyword' | 'counted keyword';
 
@@ -174,17 +175,26 @@ function disagreements({ slots, textOf }: Model, javascript: QuerySlots, rust: R
 
 const factsOf = async (grammar: string) => {
 	const { nodes } = JSON.parse(readNodeModelFile(grammar)!) as { readonly nodes: readonly ModelNode[] };
-	const { querySlots } = await requireGrammarModule(grammar, 'utils.ts');
+	const slots = await requireGrammarModule(grammar, 'slots.ts');
 	const names = new Map(nodes.map(({ kind, kindId }) => [kindId, kind]));
-	return { model: modelOf(nodes), javascript: querySlots as QuerySlots, nameOf: (kind: number) => names.get(kind) ?? `kind ${kind}` };
+	return { model: modelOf(nodes), javascript: slotTableOf(slots), slots, nameOf: (kind: number) => names.get(kind) ?? `kind ${kind}` };
 };
 
 describe.each(allGrammars())('the slot facts of %s', (grammar) => {
-	it('are the same in the model, the JavaScript slot table and the Rust node structs', async () => {
+	it('are the same in the model, the generated slot functions and the Rust node structs', async () => {
 		const { model, javascript, nameOf } = await factsOf(grammar);
 		const rust = await rustSlotsOf(rustSource(grammar, 'node.rs'), rustSource(grammar, 'kind_ids.rs'));
 		expect(rust.slots.size).toBeGreaterThan(0);
 		expect(disagreements(model, javascript, rust, nameOf)).toEqual([]);
+	});
+
+	it('name each slot by its accessor alone, and no other name', async () => {
+		const { javascript, slots } = await factsOf(grammar);
+		const rows = Object.entries(javascript).flatMap(([kind, held]) => held.map((row) => [Number(kind), row] as const));
+		for (const [kind, [accessor, slot, , key]] of rows) expect([slots.slotNamed(kind, accessor), slots.slotNamed(kind, key), slots.slotKey(kind, slot)]).toEqual([slot, undefined, key]);
+		const names = new Set(rows.map(([, [accessor]]) => accessor));
+		expect(new Set(slots.slotNames())).toEqual(names);
+		expect([...names, 'toString', ''].filter((name) => !slots.isSlotName(name))).toEqual(['toString', '']);
 	});
 });
 
