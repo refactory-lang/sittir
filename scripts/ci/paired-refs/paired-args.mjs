@@ -8,7 +8,8 @@
 // its code equals master's, master, feature and the candidates) as a version
 // of <trees-dir>/<tree>, in object storage and, with ARENA, as <tree>-arena in
 // arena storage too (with ARENA_ONLY, in arena storage alone); the comparisons
-// the paired-refs summary reports (--versus); the versions held to the arena
+// the paired-refs summary reports (--versus), those of arena storage first, so
+// that a run cut off has them; the versions held to the arena
 // memory ceilings, feature and the candidates (--ceilings); the identity tree, base meaning
 // master when master stands for the merge base, read in object storage when
 // that is measured; the cargo profile; the rows, or with none the named
@@ -46,7 +47,9 @@ export function pairedArgs({ refs, trees, arena, arenaOnly, identity, rows, kind
 		])
 	];
 	const crossStorage = [['feature-arena', 'feature'], ...candidates.map((tree) => [`${tree}-arena`, tree])];
-	const versus = [...new Set([...likeForLike, ...crossStorage].filter(([other, against]) => measured.has(other) && measured.has(against)).map(([other, against]) => `${other}/${against}`))];
+	const inArena = (comparison) => comparison.every((version) => version.endsWith('-arena'));
+	const arenaFirst = [...likeForLike.filter(inArena), ...likeForLike.filter((comparison) => !inArena(comparison))];
+	const versus = [...new Set([...arenaFirst, ...crossStorage].filter(([other, against]) => measured.has(other) && measured.has(against)).map(([other, against]) => `${other}/${against}`))];
 	const named = identity === 'base' ? base : identity;
 	if (![...refTrees, ...candidates].includes(named)) throw new Error(`identity ${identity} is none of ${[...refTrees, ...candidates].join(', ')}`);
 	return [

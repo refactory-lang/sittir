@@ -7309,7 +7309,7 @@ static const TSFieldMapEntry ts_field_map_entries[] = {
     {field_default, 3},
     {field_name, 1},
   [989] =
-    {field_source, 2},
+    {field_module, 2},
   [990] =
     {field_const, 2},
     {field_contravariant, 0},
@@ -8649,14 +8649,14 @@ static const TSFieldMapEntry ts_field_map_entries[] = {
   [2071] =
     {field_attributes, 1},
   [2072] =
-    {field_source, 2},
+    {field_module, 2},
     {field_type_arguments, 4},
   [2074] =
+    {field_module, 2},
     {field_qualifier, 4, .inherited = true},
-    {field_source, 2},
   [2076] =
     {field_attributes, 3, .inherited = true},
-    {field_source, 2},
+    {field_module, 2},
   [2078] =
     {field_const, 2},
     {field_contravariant, 0},
@@ -10892,17 +10892,17 @@ static const TSFieldMapEntry ts_field_map_entries[] = {
     {field_qualifier, 1},
     {field_qualifier, 1, .inherited = true},
   [3950] =
+    {field_module, 2},
     {field_qualifier, 4, .inherited = true},
-    {field_source, 2},
     {field_type_arguments, 5},
   [3953] =
     {field_attributes, 3, .inherited = true},
-    {field_source, 2},
+    {field_module, 2},
     {field_type_arguments, 5},
   [3956] =
     {field_attributes, 3, .inherited = true},
+    {field_module, 2},
     {field_qualifier, 5, .inherited = true},
-    {field_source, 2},
   [3959] =
     {field_const, 2},
     {field_constraint, 4},
@@ -13541,8 +13541,8 @@ static const TSFieldMapEntry ts_field_map_entries[] = {
     {field_type_parameter, 3},
   [6219] =
     {field_attributes, 3, .inherited = true},
+    {field_module, 2},
     {field_qualifier, 5, .inherited = true},
-    {field_source, 2},
     {field_type_arguments, 6},
   [6223] =
     {field_alternative, 6},

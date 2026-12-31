@@ -59,6 +59,22 @@ For every peer, again:
 20. **Two native builds may run at the same time, each in its own worktree** (the user, 2026-12-28, asked "can we run builds in parallel btw?"). Never two in one worktree: a second cargo build waits for the first, and a regeneration rewrites files that builds and tests read. Check the free disk before a tree's first build. Two is a suggestion, not a measured limit.
 21. **A timing run holds the whole machine.** The session that measures says "start" and "end" to every other session; in between nobody builds, tests, regenerates or commits (a commit runs hooks). Rule 20 doesn't apply during a hold. A timing that decides a merge is still taken on CI's ARM64 runners (rule 9); a run here is for type-check time and for finding a cause.
 22. **No subagents, in any session** (the user, 2026-12-29: "now that codex is back, no more subagents"; before that 2026-12-25: "stop using subagents going forward"). No Agent tool and no Workflow: do the work inline, and take the independent review of a PR from Codex. The earlier allowance of agents for reviews ended with it.
+23. **A draft PR opens when work on an issue starts** (the user, 2026-12-30: "can we open Draft PRs as soon as an issue starts to be worked on? it's hard to keep track of which numbers are issues and which are PRs").
+    - When you move an entry to In progress, push its branch and open the draft. The first commit is what you have: the failing test, a plan step, or an empty commit. While there is nothing to test, put `[skip ci]` in its message.
+    - The title says in plain words what will change. The body starts with `Owner: sittir-<role>`, then `Closes #N` for each issue the PR finishes and `Part of #N` for one it only advances.
+    - Several issues done together have one draft, as in the grammar bundle (rule 16).
+    - Checks may be red on a draft. Its owner marks it ready, or says it is, when they are green.
+    - No draft for a throwaway test branch, for docs that go straight to `master`, or while you only investigate and may change nothing.
+    - In a message or a report, a number has its word: "issue 1835", "PR 1844".
+
+For `sittir-design`:
+
+24. **Prior art first: adapt an approach that exists before you design one** (the user, 2026-12-30: "explicit instructions to look at prior art first? I.e. use an existing approach to solve a problem"; the same day, on where a line may end in Go: "we should simply adapt whatever we did for automatic semicolon"). Before you propose a key, a marker, a rule, a fact or a name, look for the same problem already solved, in this order:
+    1. **In this repo:** another language's grammar, bindings or scanner, the shared grammar rules, the generator, the direct API. Start with the language that has the closest construct.
+    2. **In upstream grammars:** the language's own tree-sitter grammar, then those of related languages.
+    3. **In the language's compiler, its formatter, and the common tools for the task** (oxfmt, Prettier, gofmt, Black, rustfmt). Run them on your examples instead of quoting them from memory.
+
+    A proposal names what it adapts. One that brings something new says where you looked, what came closest, and why it can't be adapted. `sittir-brainstorm` sends back a proposal without that before it reaches the user.
 
 ## Bindings
 

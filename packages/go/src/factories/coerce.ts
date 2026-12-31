@@ -5934,7 +5934,7 @@ export function coerceToParameterList(): T.EmptyParameterList;
 
 export function coerceToParameterList<const A extends T.ParameterListElements.LooseArgs>(
 	...args: RefusingInput<A, T.ParameterListElements.LooseArgs | ShadowedTextsAt<T.ParameterListElements, 'items'>>
-): FoldBuilt<FoldItems<A, TSKindId.ParameterList, 'elements', true, true>, TSKindId.ParameterList, T.FoldFacts>;
+): FoldBuilt<FoldItems<A, TSKindId.ParameterList, 'elements', 'delimiter', true>, TSKindId.ParameterList, T.FoldFacts>;
 
 export function coerceToParameterList<const I extends T.ParameterList.Loose>(
 	...input: [input?: I] & RefuseUndeclared<I, T.ParameterList.Loose | ShadowedTextsAt<T.ParameterList, 'elements'>>
@@ -7610,7 +7610,7 @@ export function coerceToTypeParameterDeclarations(
 export function coerceToParameterListElements<const A extends T.ParameterListElements.LooseArgs>(
 	...input: A & RefuseUndeclared<A, T.ParameterListElements.LooseArgs>
 ): FoldBuilt<
-	FoldItems<A, TSKindId.ParameterListElements, 'items', true, true>,
+	FoldItems<A, TSKindId.ParameterListElements, 'items', 'delimiter', true>,
 	TSKindId.ParameterListElements,
 	T.FoldFacts
 >;
@@ -8421,7 +8421,7 @@ export function coerceToCommentBlock(input: T.CommentBlock.Loose): ReturnType<ty
 				input,
 				'content',
 				() =>
-					typeof input === 'string' ? spelledInterior(input, '/*', '/', F._slotRe_buildCommentBlock_content) : input,
+					typeof input === 'string' ? spelledInterior(input, '/*', '*/', F._slotRe_buildCommentBlock_content) : input,
 				TSKindId.CommentBlock
 			),
 			'CommentBlock.content'

@@ -2,6 +2,7 @@
 import base from './base.ts';
 import resolutions from './.sittir/resolutions.json' with { type: 'json' };
 import type { FieldRule, GrammarRule, SymbolRule } from '@sittir/model/grammar-json';
+import { blockCommentEnd, blockCommentText } from '../codegen/src/dsl/shared-comments.ts';
 import { decimalExponent } from '../codegen/src/dsl/shared-numbers.ts';
 import { sharedPunctuation } from '../codegen/src/dsl/shared-punctuation.ts';
 import { alias, arm, copy, edit, enrich, field, match, narrow, prec, preference, reauthored, replace, role, token, variant, vocabulary, wire } from '../codegen/src/dsl/dsl-authoring.ts';
@@ -487,7 +488,7 @@ export default grammar(enrich(base), wire({
 			{ '0/1': field('element'), '1/2': field('element'), '2/2': field('element') },
 			{ 0: variant('bidirectional', { default: true }), 1: variant('send_only'), 2: variant('receive_only') }
 		],
-		comment: { 0: variant('line', { default: true }), 1: variant('block') },
+		comment: { '1/0/1': blockCommentText, '1/0/2': blockCommentEnd, 0: variant('line', { default: true }), 1: variant('block') },
 		const_declaration: { 'declarators:/(const_spec_list)': arm.default },
 		const_spec: [{ 'value:': field('values') }, { '1/0': variant('explicit', { default: true }), 1: variant('implicit', { absent: true }) }],
 		block: { 'statement_list:': field('statements') },

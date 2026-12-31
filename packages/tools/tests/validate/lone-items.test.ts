@@ -1,4 +1,5 @@
 import { createEngine } from '@sittir/common';
+import { ERROR_KIND_ID } from '@sittir/model/error-kind';
 import { describe, expect, it } from 'vitest';
 import { loadCorpusEntries } from '../../src/validate/common.ts';
 import { calleeOf, GRAMMARS, isNode, outcomeOf, refusals, slotsBeside, slotsOf, takenSlots, type Builder, type Call, type Node, type Root } from './typed-calls.ts';
@@ -30,7 +31,7 @@ function corpusOf(grammar: string, engine: Engine): Corpus {
 		const root = engine.parse(entry.source) as Root;
 		for (const holder of [root, ...root.$query().$descendants]) {
 			const name = names.get(holder.$type);
-			if (name === undefined) continue;
+			if (name === undefined || holder.$type === ERROR_KIND_ID) continue;
 			if (!nodes.has(name)) nodes.set(name, holder);
 			const build = builders[calleeOf(name)];
 			if (typeof build !== 'function') continue;

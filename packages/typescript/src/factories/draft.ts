@@ -2075,13 +2075,13 @@ function _buildImportTypeAttributes(
 }
 
 export function buildImportType(config: T.ImportType.Config): T.ImportType.Bound {
-	const { _source, _attributes, _qualifier, _type_arguments } = D.buildImportType$data(
+	const { _module, _attributes, _qualifier, _type_arguments } = D.buildImportType$data(
 		config,
 		buildTypeArguments,
 		buildTypes
 	);
 	return stageNode(TSKindId.ImportType as const, {
-		_source,
+		_module,
 		_attributes,
 		_qualifier,
 		_type_arguments
@@ -3901,7 +3901,7 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 			);
 		case 402 /* ImportType */:
 			return R.buildImportType({
-				source: slots._source,
+				module: slots._module,
 				attributes: slots._attributes,
 				qualifier: slots._qualifier,
 				typeArguments: slots._type_arguments
@@ -5069,7 +5069,7 @@ export function listAt(kind: number, slot: string): number | undefined {
 		case 392 /* ReexportSpecifier */:
 			return slot === 'export' || slot === 'name' ? 436 /* StringDouble */ : undefined;
 		case 402 /* ImportType */:
-			return slot === 'source'
+			return slot === 'module'
 				? 436 /* StringDouble */
 				: slot === 'attributes'
 					? 399 /* ImportTypeAttributes */

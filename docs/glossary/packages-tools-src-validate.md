@@ -147,7 +147,7 @@ The kind view a validator crosses data through (`KindView`), built from the engi
 
 ### `packages/tools/src/validate/common.ts::createPortableNativeEngine`
 
-A validator's portable engine, on the node storage and render options the run is given, with every built node's structure checked.
+A validator's portable surface, on the node storage and render options the run is given, with every built node's structure checked.
 
 ### `packages/tools/src/validate/common.ts::loadNativeRender`
 
@@ -1220,9 +1220,13 @@ Why a kind without a host is excluded from a rendering row: `hidden-kind` when t
 
 The reparsed node of a kind at the splice offset. The kind is a grammar id wherever the source node is known, since a named rule and the keyword token it wraps share a name and a range but not an id; a name stands in only where there is no source node. Lookups run in order: past the candidate's own leading trivia (mapped through the indentation the host added to the lines before it), at the splice offset itself (a list kind's leading trivia belongs to its first element), and last at a node of the kind that starts inside the whitespace run just before the hole and spans it (a block node starts at the line break before its first line). Each requires the kind.
 
+### `packages/tools/src/validate/common.ts::LoadedNodeModel::besideSourceKindIds`
+
+The kind ids of the copies the node model marks `standsBesideSource`: copies shown as their source that stand beside it in every place that holds them. A node the parser reads by such a rule is a node of its source, as the engine's `decided_kind` has it, so `read-render-parse.ts::readIdentityOf` gives it its display id. Rust's brace macro that ends a statement is one: built and printed alone, it is read back by the source's rule.
+
 ### `packages/tools/src/validate/read-render-parse.ts::readIdentityOf`
 
-The id a parsed node reads as: its display id where the model's relaxation table says the node is a relaxed keyword or is shown as an alias of the word rule, else its grammar id. Host derivation, the reparse lookup and the structural AST compare use it, so a relaxed keyword equals its target and two spellings of one name share a host.
+The id a parsed node reads as: its display id where the model's relaxation table says the node is a relaxed keyword or is shown as an alias of the word rule, where its display is a fold, or where its grammar kind is a copy that stands beside its source (`common.ts::LoadedNodeModel::besideSourceKindIds`), else its grammar id. Host derivation, the reparse lookup and the structural AST compare use it, so a relaxed keyword equals its target and two spellings of one name share a host.
 
 ### `packages/tools/src/validate/common.ts::relaxesOf`
 
@@ -1946,7 +1950,7 @@ The tokens of a parse tree that a differing tree must keep, in order (see `runPo
 
 ### `packages/tools/src/validate/portable-round-trip.ts::runPortableRoundTrip`
 
-Runs the round trip over a grammar's corpus entries and returns the result. The portable engine parses what it builds back: under arena storage a built record holds only nodes of its own engine, and a structure can keep a node. A strict engine parses each entry too, for the source's errors and to hear why a node is kept, which a portable parse doesn't say.
+Runs the round trip over a grammar's corpus entries and returns the result. The portable surface parses what it builds back: under arena storage a built record holds only nodes of its own engine, and a structure can keep a node. A strict engine parses each entry too, for the source's errors and to hear why a node is kept, which a portable parse doesn't say.
 
 An entry's tree matches when the reparsed render gives the same tree, or when a differing tree reads as an equal portable structure and has the same tokens in the same order; the second kind counts as spelling-normalized too. The tokens are the leaves of each parse tree with their exact text, a whitespace or line-break leaf included and a zero-width one not, without the grammar's unnamed `,` and `;` tokens and without the quote characters of a delimiter pair, which is a node's first and last token carrying the same quote; a prefix stays, and a quote that opens no pair, such as a rust lifetime's, stays. A token gained counts against the match as a lost one does, since a change of spelling such as rust's `crate` built as `pub(crate)` loses none. Comments are tokens, so a dropped or moved comment counts.
 

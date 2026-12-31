@@ -10,7 +10,7 @@ const UPSTREAM = {
 	rules: "source: ($) => repeat(choice($.word, $.pair)), pair: ($) => seq('(', optional($._here), $.word, ')')"
 };
 
-describe('a sentinel: an external the scanner never emits, read for where it is valid', () => {
+describe('the zero-width externals: a sentinel the scanner never emits, and a lookahead it does', () => {
 	it('leaves no kind, reference or diagnostic in the model', async () => {
 		const raw = await evaluateTempGrammar(UPSTREAM, "externals: ($, previous) => { role($._here, 'sentinel'); return previous; }");
 		const collected = diagnosePredicted(raw);
@@ -41,6 +41,19 @@ describe('a sentinel: an external the scanner never emits, read for where it is 
 		expect(linked).toContain('"!"');
 	}, 60_000);
 
+	it('models what holds a lookahead, an external the scanner does emit, without the token', async () => {
+		const raw = await evaluateTempGrammar(
+			{ extras: '/\\s/', externals: '$._ahead', rules: "source: ($) => repeat(choice($.word, $.group)), group: ($) => seq('(', $.word, ')')" },
+			"externals: ($, previous) => { role($._ahead, 'lookahead'); return previous; }, rules: { source: ($) => repeat(choice($.word, seq($.group, $._ahead))) }"
+		);
+		const collected = diagnosePredicted(raw);
+		completeNodeMap(collected, raw.name);
+
+		expect(JSON.stringify(collected.linked.rules['source'])).toContain('"group"');
+		expect(JSON.stringify(collected.linked.rules)).not.toContain('_ahead');
+		expect(collected.nodeMap.nodes.has('_ahead')).toBe(false);
+	}, 60_000);
+
 	it('keeps the empty match of a repetition that can repeat nothing', async () => {
 		const raw = await evaluateTempGrammar(
 			{ extras: '/\\s/', externals: '$._never', rules: "source: ($) => repeat(choice($.word, $.group)), group: ($) => seq('(', choice(repeat(seq('+', $._never)), '-'), ')')" },
@@ -50,5 +63,34 @@ describe('a sentinel: an external the scanner never emits, read for where it is 
 
 		expect(linked).not.toContain('"+"');
 		expect(linked).toContain('"OPTIONAL"');
+	}, 60_000);
+
+	it('keeps the empty match of a choice arm that is a lookahead alone, which the scanner emits over no text, and none for a sentinel arm, which no parse takes', async () => {
+		const groupWith = async (role: string): Promise<string> => {
+			const raw = await evaluateTempGrammar(
+				{ extras: '/\\s/', externals: '$._mark', rules: "source: ($) => repeat(choice($.word, $.group)), group: ($) => seq('(', $.word, ')')" },
+				`externals: ($, previous) => { role($._mark, '${role}'); return previous; }, rules: { group: ($) => seq('(', choice($._mark, $.word), ')') }`
+			);
+			return JSON.stringify(diagnosePredicted(raw).linked.rules['group']);
+		};
+		const [ahead, never] = [await groupWith('lookahead'), await groupWith('sentinel')];
+
+		expect([ahead.includes('_mark'), ahead.includes('"OPTIONAL"')]).toEqual([false, true]);
+		expect([never.includes('_mark'), never.includes('"OPTIONAL"')]).toEqual([false, false]);
+	}, 60_000);
+
+	it('drops a choice arm that differs from a kind its supertype arm holds only by a lookahead, since the supertype arm reads it', async () => {
+		const raw = await evaluateTempGrammar(
+			{
+				extras: '/\\s/',
+				externals: '$._ahead',
+				supertypes: '$.either',
+				rules: "source: ($) => repeat($.either), either: ($) => choice($.group, $.other), group: ($) => seq('(', $.word, ')'), other: ($) => seq('o', $.word)"
+			},
+			"externals: ($, previous) => { role($._ahead, 'lookahead'); return previous; }, rules: { source: ($) => repeat(choice($.either, seq($.group, $._ahead), seq($.word, $._ahead))) }"
+		);
+		const linked = JSON.stringify(diagnosePredicted(raw).linked.rules['source']);
+
+		expect([linked.includes('"either"'), linked.includes('"group"'), linked.includes('"word"'), linked.includes('_ahead')]).toEqual([true, false, true, false]);
 	}, 60_000);
 });

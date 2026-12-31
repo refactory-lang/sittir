@@ -13,7 +13,7 @@ export namespace Expression {
 				G,
 				K,
 				'type',
-				| V.Identifier<G>
+				| V.Identifier.Simple<G>
 				| V.Type.Any<G>
 				| V.Identifier.Any<G>
 			>;

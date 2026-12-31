@@ -24,7 +24,7 @@ The engine object and its `EngineIdentity` are frozen, so no member can be reass
 
 ### `packages/common/src/create-engine.ts::scopeBuilders`
 
-A builder namespace run through an engine's own build scope: the same `scopedBuild` proxy, handle, `settle` and build middleware the engine's `build` has. Tooling that holds builder namespaces `build` does not expose (a grammar's raw factory map, the `ir` module's entries) scopes them here, so there is one scope and a `'runtime'` engine checks what they build. It throws for an object `createEngine` did not make.
+A builder namespace run through an engine's own build scope: the same `scopedBuild` proxy, handle, `settle` and build middleware the engine's `build` has. Tooling that holds builder namespaces `build` does not expose (a grammar's raw factory map, the `ir` module's entries) scopes them here, so there is one scope and a `'runtime'` engine checks what they build. It throws for an object `createEngine` did not make. The call it scopes them with is the engine's own, the one closure `build` uses. A second closure of the same function at the wrapper's one call site keeps V8 from specialising that call on either, and every builder the engine hands out then costs more once both have run.
 
 ### `packages/common/src/testing.ts::portableOn`
 
@@ -70,11 +70,15 @@ The handle's `admit`, chosen once at assembly like `settle`: `undefined` in the 
 
 The handle's `admitOwn`, chosen once at assembly: `undefined` in the default mode, and in `'runtime'` mode a check that throws for a node of another kind, naming the builder's kind and the node's.
 
+### `packages/common/src/create-engine.ts::HeldMembers`
+
+The wrappers one holder keeps for the members read under it, each with the member it wraps, when `scopedBuild` keeps one per path.
+
 ### `packages/common/src/create-engine.ts::scopedBuild`
 
-The builder namespace with every call made through `call` (`BuilderCall`): for the engine's own `build` that runs it, including its build middleware, inside the engine's handle (`engineCall`), and for a callback's `build` inside the callback's own (`DraftSession.build`). Each function and namespace it reaches through an own property is wrapped once, so nested variant builders and their `strict` and `coerce` flavours are scoped like the top-level ones, and a builder that calls another builder keeps the same handle. The result of each call, after its middleware, passes through the handle's `settle`.
+The builder namespace with every call made through `call` (`BuilderCall`): for the engine's own `build` that runs it, including its build middleware, inside the engine's handle (`engineCall`), and for a callback's `build` inside the callback's own (`DraftSession.build`). Each function and namespace it reaches through an own property is wrapped, so nested variant builders and their `strict` and `coerce` flavours are scoped like the top-level ones, and a builder that calls another builder keeps the same handle. The result of each call, after its middleware, passes through the handle's `settle`.
 
-A wrapper is made once for each function or namespace and kept, so repeated access returns the same one and two names of one builder share it. It tells `call` the path it was first reached by, as the caller writes it (`build.string`), which a callback's session names when it refuses an option later. The path is made with the wrapper, so a call to a builder already reached costs nothing more.
+A wrapper is made when its path is first read and kept while that path holds the same member, so the same path returns the same one, and a member replaced in the table is wrapped anew. It tells `call` that path, as the caller writes it (`build.string`), which a callback's session names when it refuses an option later and a refusal of extra arguments names. Without `perPath` one wrapper is kept per value, so two names of one builder share it. With `checking`, which an engine under `verifyStructure: 'runtime'` gives, each holder keeps its own, so two paths to one builder are two functions and each knows its own path, and each makes its call through the `BuilderCall` that `checking` gives for its `NameRoot`. The first read of a path then also makes that call, its name root where the path starts a new one, and a map for the members read under it. Without it every wrapper calls `call`, so the check adds nothing to a call.
 
 ### `packages/common/src/create-engine.ts::Builder`
 
@@ -100,9 +104,9 @@ Captures the active hooks of one operation and composes them in registration ord
 
 A lazy output handle whose text is produced through render middleware. The hook receives the resolved node and engine render options overlaid by per-call options. The native output handle is created at the original render boundary, preserving the native node snapshot taken there; its text stays lazy. `next` materializes that handle through the supplied continuation, which also measures native rendering when metrics are enabled. Capture alone does not format text or record metrics; a short circuit bypasses both. Saving the output writes its materialized text through `writeText`, the native writer, so a save writes what `toString` returns. Disposing the outer handle disposes both handles, including an inner handle that was never materialized. The outer handle caches successful transformed text once, so `toString`, `print` and `save` share the same bytes; a short circuit never materializes the native output. Disposal retains the existing output refusal.
 
-### `packages/common/src/create-engine.ts::assemblePortableEngine`
+### `packages/common/src/create-engine.ts::assemblePortableSurface`
 
-The portable engine: the language's identity; its portable `kinds` and guards, the same objects as the descriptor's `kinds.portable` and `is.portable` (`guardsOf`, so an engine of a copied descriptor gets the copy's); the generated build functions and projection, loaded with it; and the parse, render and release of the strict engine it is built on. A language whose hooks carry no portable modules (its grammar has no bindings) is refused with its name.
+The portable surface: the language's identity; its portable `kinds` and guards, made by the language's structures module from the descriptor's `kinds.portable` and `is.portable` (`guardsOf`, so an engine of a copied descriptor gets the copy's). The module's guards also take structures, and it adds a guard and a kind for each vocabulary path the language never reads, so neither object is the descriptor's; the generated build functions and projection, loaded with it; and the parse, render and release of the strict engine it is built on. A language whose hooks carry no portable modules (its grammar has no bindings) is refused with its name.
 
 ### `packages/common/src/create-engine.ts::mergeRenderOptions`
 
@@ -110,7 +114,7 @@ The options a render interceptor sees: the engine's render options with the call
 
 ### `packages/common/src/create-engine.ts::createEngine`
 
-The entry point. `{ api: 'portable' }` loads the language and assembles a portable engine (`assemblePortableEngine`); otherwise it refuses unimplemented options, loads the language (once per descriptor), and assembles an engine. Engines share no state: each owns its native engine and its options. Its `render` option is inferred `const` and checked by `RenderOptionsCheck`, so an indent unit outside the language's indent characters, or a key the language's options do not declare, fails to compile.
+The entry point. `{ api: 'portable' }` loads the language and assembles a portable surface (`assemblePortableSurface`); otherwise it refuses unimplemented options, loads the language (once per descriptor), and assembles an engine. Engines share no state: each owns its native engine and its options. Its `render` option is inferred `const` and checked by `RenderOptionsCheck`, so an indent unit outside the language's indent characters, or a key the language's options do not declare, fails to compile.
 
 ### `packages/common/src/engine-scope.ts::LiveEngine`
 
@@ -318,11 +322,11 @@ The `where` step: the plan its callback records for each kind, kept with the ste
 
 ### `packages/common/src/query.ts::run`
 
-Iterates a view. It splits the plan, runs the early steps over entries (a kind, an address and a way to hydrate) from the source, and hydrates only what survives them. It then runs the late steps over nodes. Being a generator, it stops pulling as soon as the consumer stops.
+Iterates a view. It splits the plan, runs the early steps over entries (a kind, an address and a way to hydrate) from the source, and hydrates only what survives them. It then runs the late steps over nodes. An edit of the tree ends the view: each hit is refused once the tree the query began in was changed (`hydrated`), also one its batch had fetched. Being a generator, it stops pulling as soon as the consumer stops.
 
 ### `packages/common/src/query.ts::slotEntries`
 
-The entries of a slot source (`viewedItems`). A slot's items are already read with their node, so the early steps run over them in memory, and `where` runs as one native call per kind.
+The entries of a slot source (`viewedItems`). A slot's items are already read with their node, so the early steps run over them in memory, and `where` runs as one native call per kind. Refused, as a walk is, once the tree the query began in was changed.
 
 ### `packages/common/src/query.ts::viewedItems`
 
@@ -338,7 +342,7 @@ The leading run of `ofKinds` and `where` steps that can go into the native walk.
 
 ### `packages/common/src/query.ts::batches`
 
-Calls the native walk repeatedly, for one node and then for `BATCH_GROWTH` times as many at each call up to `LARGEST_BATCH`, resuming from the cursor each call returns. One batch of entries is yielded per call, so a terminal that has its answer makes no further calls. Each batch becomes entries through `entriesOf`. In arena storage a call is refused once the tree the query began in was changed (`refuseExpiredLink`), before any record of it is read; in object storage the walk goes on over the tree as it was, whose nodes no `$update` takes.
+Calls the native walk repeatedly, for one node and then for `BATCH_GROWTH` times as many at each call up to `LARGEST_BATCH`, resuming from the cursor each call returns. One batch of entries is yielded per call, so a terminal that has its answer makes no further calls. Each batch becomes entries through `entriesOf`. A call is refused once the tree the query began in was changed (`refuseEnded`), before any node of it is read. In arena storage a release refuses it too, since the records are gone.
 
 ### `packages/common/src/query.ts::entriesOf`
 
@@ -1490,7 +1494,7 @@ Writes one slot's cell into a fresh record at the literal word offset a generate
 
 ### `packages/common/src/built-arena.ts::storeList`
 
-Writes a list slot's cell: a run of the items' cells, each `stride` words, and the run's address and length. An empty list writes nothing, the absent list cell. A leaf at an item a node's name cannot hold, whether a literal, a placed leaf's view or a read's node a `TextRef` would name there (`placesLeaf`), is refused before the list is written (`leafItemPastNames`).
+Writes a list slot's cell: a run of the items' cells, each `stride` words, and the run's address and length. An empty list writes nothing, the absent list cell. A leaf at an item a node's name cannot hold, whether a literal, a placed leaf's view or a read's node a `TextRef` would name there (`placesLeaf`), is refused before the list is written (`leafItemPastNames`). The records it copies are copied together (`Arena::copyingAhead`).
 
 ### `packages/common/src/built-arena.ts::storeListOptions`
 
@@ -1574,7 +1578,7 @@ Notes one more hold of the built entry at `address`, whose count byte has satura
 
 ### `packages/common/src/engine.ts::NativeEngineLike::arenaRelease`
 
-Queues one release of the built entry at `address` in form `held`, without crossing to native. `held` carries the format's `dropped` tag when the arena already dropped the entry's count to zero in its count view: native then releases what the entry holds without dropping its count again. Any other entry gives back one count natively. The queued releases cross in one addon call, a `Float64Array` of address and form pairs, after the holds `holdSaturated` gathered. They cross before the next engine function runs, at the end of the microtask, or when `crossReleases` asks, whichever comes first. The addon call answers the chunks native freed since JavaScript was last told, a read's or a builder's, and the crossing hands them to the function `onFreed` named, so the arena forgets each one whatever freed it; a refused batch answers none and leaves them to the next crossing or the next built chunk. A refusal the native release meets is thrown by the engine function that crossed it; one met at the end of the microtask is kept and thrown by the next engine function. Disposing the engine crosses the releases still waiting before it disposes, and throws a refusal that crossing met or that one at the end of the microtask kept; holds told by `holdSaturated` with no release behind them go with the engine. Present only when the addon carries `arenaRelease`.
+Queues one release of the built entry at `address` in form `held`, without crossing to native. `held` carries the format's `dropped` tag when the arena already dropped the entry's count to zero in its count view: native then releases what the entry holds without dropping its count again. Any other entry gives back one count natively. The queued releases cross in one addon call, a `Float64Array` of address and form pairs, after the holds `holdSaturated` gathered. They cross before the next engine function runs, at the end of the microtask, or when `crossReleases` asks, whichever comes first. The queue has room for 2,048 releases and grows for a turn that queues more; the crossing at the end of the microtask gives the extra room back. No other crossing does, since an `$update` reserves room before its commit (`ArenaRecords::reserve`). The addon call answers the chunks native freed since JavaScript was last told, a read's or a builder's, and the crossing hands them to the function `onFreed` named, so the arena forgets each one whatever freed it; a refused batch answers none and leaves them to the next crossing or the next built chunk. A refusal the native release meets is thrown by the engine function that crossed it; one met at the end of the microtask is kept and thrown by the next engine function. Disposing the engine crosses the releases still waiting before it disposes, and throws a refusal that crossing met or that one at the end of the microtask kept; holds told by `holdSaturated` with no release behind them go with the engine. Present only when the addon carries `arenaRelease`.
 
 ### `packages/common/src/engine.ts::NativeEngineLike::crossReleases`
 
@@ -1735,7 +1739,13 @@ Notes the cell a leaf literal of this engine is written to as the leaf's first p
 
 ### `packages/common/src/built-arena.ts::Arena::placeCopy`
 
-The address of a copy of the record at `at`, parsed or built, made with everything below it, for a cell or a root that is to own it.
+The address of a copy of the record at `at`, parsed or built, made with everything below it, for a cell or a root that is to own it: the next of those `copyingAhead` made, if it is that record's and nothing was released since, else one made now.
+
+### `packages/common/src/built-arena.ts::Arena::copyingAhead`
+
+Runs `place`, which puts `items` in a record one after another, with the copies it needs made already, in one native call. Each crossing to native code costs about as much as copying a small record, and an edit that adds one item to a parsed list copies all the others.
+
+The copies are of the records `place` is sure to copy: none that moves (a root at its first placement), none of the tree an `$update` changes, and no leaf. It is done for a list of 16 items or more whose first or last item is such a record, so a list of new nodes pays for two questions, and not at all for a list with a value that is no node of this arena and no primitive, since reading such a value can run a caller's code, which could edit or release what was copied. What `place` did not take, because it threw, is given back.
 
 ### `packages/common/src/built-arena.ts::recordWordsOf`
 
@@ -2289,9 +2299,89 @@ Admits a value against a spliced envelope, refusing with a message that names th
 
 Wraps a shared builder that also carries members, so the result keeps the builder's type.
 
+The result is a new function, so it takes over the builder's count (`countedLike`).
+
+### `packages/common/src/engine-scope.ts::BuilderCount`
+
+What a mark on a builder says: the number of arguments it takes, and, where it is that kind's own builder, the kind it is named by.
+
+### `packages/common/src/engine-scope.ts::counted`
+
+Marks a builder with its `BuilderCount` and returns it. Generated modules call it as they load, so the count sits with the builder and no table is looked up by name. The mark is a property under a symbol of this module, and a second for the kind, which no key listing of a builder namespace shows. A route is given no kind: its name is the path it is reached by.
+
+### `packages/common/src/engine-scope.ts::builderCountOf`
+
+What a builder takes: its own mark, or, for one that forwards (`countedLike`), the mark of the builder it forwards to, followed when asked. `undefined` for one that takes any number.
+
+### `packages/common/src/engine-scope.ts::countedLike`
+
+Records that `wrapper` passes every argument on to `builder` and so takes what it takes, at least `least`. It records the builder and not the count, because the wrapper is made when a namespace is built, which may be before `factories/counts.ts` has marked the builder.
+
+### `packages/common/src/engine-scope.ts::FORWARDS_TO`
+
+The builder a forwarding wrapper passes its arguments to.
+
+### `packages/common/src/engine-scope.ts::TAKES_AT_LEAST`
+
+The fewest a forwarding wrapper takes, where it has places of its own beside the builder's.
+
+### `packages/common/src/engine-scope.ts::rootKinds`
+
+The kind each namespace of a builder module stands for. A `WeakMap` and not a property, since a namespace is frozen when it is made.
+
+### `packages/common/src/engine-scope.ts::namedRoot`
+
+Records that `root`, a member of a builder table, is the builder of `kind`, and returns it. A refusal at a route under it names `kind` first.
+
+### `packages/common/src/engine-scope.ts::rootKindOf`
+
+The kind `namedRoot` recorded for `root`, or `undefined`.
+
+### `packages/common/src/create-engine.ts::kindNamerOf`
+
+How an engine under `verifyStructure: 'runtime'` names a kind in a refusal, and `undefined` in the default mode, which is how the rest of the engine knows whether to count arguments at all. It is chosen once at assembly and closes over the static structure and trivia tables only.
+
+### `packages/common/src/create-engine.ts::SetterCounts`
+
+The setters module's `setterTakes`: how many values the `$with` setter of a kind takes, or `undefined` where it takes any number.
+
+### `packages/common/src/create-engine.ts::KindNamer`
+
+The name of a kind given by id or already by name.
+
+### `packages/common/src/create-engine.ts::excessOf`
+
+The number of arguments `args` gives a builder that takes `takes`, when that is more, and `undefined` otherwise. Arguments are counted up to the last one that isn't `undefined`, so a caller that forwards an optional it didn't get, or names one the types accept, is not refused.
+
+### `packages/common/src/create-engine.ts::extraArguments`
+
+The refusal of extra arguments: the builder's name and both counts (`parameters: takes 1 argument, not 2`).
+
+### `packages/common/src/create-engine.ts::NameRoot`
+
+Where a refusal's name for a builder starts. It is taken when the builder's wrapper is made, only under `perPath`, so a refusal reads nothing from the table: a member replaced or computed by an accessor after that cannot rename the wrapper or raise its own error in place of the refusal. `from` is the table itself (`at` 0) where the table is a family, which `namedRoot` marked, and otherwise the member of the table the path goes through (`at` 1).
+
+### `packages/common/src/create-engine.ts::builderName`
+
+The name a refusal gives the builder at `path`: the kind of `NameRoot::from`, then the rest of the path as the caller took it (`global_statement.return`; `attribute_list.targeted` when the family alone is scoped). The kind is the one `namedRoot` recorded, else its mark's; a member of neither, such as a portable namespace, keeps its key. It runs only when a call is refused.
+
+### `packages/common/src/create-engine.ts::countingTrivia`
+
+The engine's `trivia` with its builders refusing a second argument, each type declaring one text. Under the default mode it is `trivia` itself. The names are the paths a caller takes (`trivia.comment`, `trivia.spelled`).
+
+### `packages/common/src/create-engine.ts::countingCall`
+
+The call an engine makes a handed-out builder with: under `'runtime'` it checks the builder's mark first and names it by `builderName`, and otherwise it is `call` itself, so the check adds nothing when off.
+
+### `packages/common/src/create-engine.ts::countingSetters`
+
+`withNode`, through which every `$with` setter is called: under `'runtime'` it asks the setters module's `setterTakes` and checks first, and otherwise it is the module's own function.
+
 ### `packages/common/src/runtime.ts::choiceBuilder`
 
 The builder a choice goes by, over its default form's. On the loose side a builder gives back a node of its own kind, and a node of any of a choice's forms is the choice's own: python's `build.float` takes the node of a scientific float, though it builds a plain one. The default form's own builder (`build.floatPoint`) still refuses it, which is why the choice needs a function of its own. `isOtherForm` is generated code, one `switch` on the kind id that holds for the other forms, so no list of kinds is kept and an argument that is none of them costs one test. On the strict side it is `delegate`.
+
+Either way the result takes over the default form's builder's count (`countedLike`).
 
 ### `packages/common/src/runtime.ts::withEmptyForm`
 
@@ -2316,6 +2406,8 @@ The refusal of a structure that no form of a path builds, in the one wording eve
 ### `packages/common/src/portable/structures.ts::refuseUnheld`
 
 Refuses a structure that states something its builder doesn't place: a slot, a modifier in `$modifiers`, or a fact in `$at`. A key that holds a `null` is refused too, a list's and a `$` key's alike (`unbuilt`). What this check doesn't look at, a list's items and a slot left out, the slot functions refuse: each asks for `null` and `undefined` once a value is neither text, number nor node. A generated build calls it first, with the three lists of what the function it stands in places, so a misspelled name is an error that names it and not a detail missing from the output. The lists are the function's and not the path's: a holder that writes a modifier itself (python's class, for `override`) takes it off the structure before it calls the function for what it holds. Every other key counts as a slot, `$value` and a misspelled `$modifers` too; only `$path` is left to the caller. A key whose value is `undefined` is not stated. `$modifiers` given as one text, which only untyped code can do, is read as a list of one. A text or a number has nothing to refuse.
+
+`lacked` answers for a key the form doesn't hold, and is asked for no other: `undefined` where the key is no list the path lacks, else why a list with items is refused there, or `null` where there is nothing to name. Such a list, empty, states nothing and passes. The generated build writes one per path, a `switch` on the slot, for the lists a surrounding node holds and the lists the language's build lacks.
 
 ### `packages/common/src/portable/structures.ts::refuseOtherPath`
 
@@ -2409,6 +2501,10 @@ Whether a value is an object with a numeric `$type`, the shape of a node. The po
 
 Whether a kind reads at or under one path, given the kind and, for a node, the node itself. A generated guards module (`portable/is.ts`) has one per path. A path the kind decides ignores the node; the others ask the kind's path function about it, and answer for a bare kind id by what the id alone reads as.
 
+### `packages/common/src/portable/guards.ts::StructureTest`
+
+Whether a structure with this `$path` reads as a path. The generator writes each from the `$path`s the guard holds for (`structurePathsAt`): a path and what lies under it by `liesUnder`, and the rest by equality.
+
 ### `packages/common/src/portable/guards.ts::TextTest`
 
 Whether a text reads at or under one path though no kind is fixed to it: the whole text of a node with slots that a claim reads there (python's `str` in an annotation is `type.primitive.string`). Only a path with such a text has one.
@@ -2417,13 +2513,37 @@ Whether a text reads at or under one path though no kind is fixed to it: the who
 
 A language's vocabulary paths nested by segment, as a function of what makes the entry of a kind's path and of a namespace's. The kinds and the guards are built from one such function, so they have the same paths at the same places, and the paths are written once.
 
+### `packages/common/src/portable/guards.ts::pathKind`
+
+The entry of a kind's path in a tree of kinds: its `$path`, over the entries beneath it. `pathKinds` and the generated structures module make every such entry with it.
+
+### `packages/common/src/portable/guards.ts::namespaceKind`
+
+The entry of a namespace's path in a tree of kinds: its `$namespace`, over the entries beneath it.
+
 ### `packages/common/src/portable/guards.ts::pathKinds`
 
 A language's portable kinds: at each path an object with its `$path`, or its `$namespace` for a namespace, holding the paths under it. The descriptor exposes it as `kinds.portable`.
 
+### `packages/common/src/portable/guards.ts::liesUnder`
+
+Whether a `$path` is a path or lies under it, by whole segments: `statement.returns` does not lie under `statement.return`.
+
+### `packages/common/src/portable/guards.ts::pathsUnder`
+
+The test of a `$path` that is one path or lies under it, which is what most guards of a portable surface hold for. One call each, since a surface has a guard at every path of the contract's tree.
+
+### `packages/common/src/portable/guards.ts::structureGuard`
+
+One guard of a portable surface: the language's guard, then, where that refuses, the test of a structure's `$path`. A node is answered by the language's guard alone, so it costs no more on the surface. The child guards are own properties of the result, as `pathGuards` makes them.
+
+### `packages/common/src/portable/guards.ts::unreadGuard`
+
+The guard of a contract path whose facts a language reads nowhere: no node, kind id or text answers it, and a structure answers by its `$path`, as on every language. The contract's `is` has a guard at every path of the tree, so a surface has to have one too; calling an absent one would throw.
+
 ### `packages/common/src/portable/guards.ts::pathGuards`
 
-A language's portable guards: at each path a function of one value, holding the guards under it. A kind id is tested by its kind, a text by each kind it spells and by the path's own test of texts where it has one (`TextTest`), and a node by its kind and itself, once it carries a kind and an engine of `language` stamped it (`inLanguage`). Any other value, and a node of another language, is refused. The guard's child paths are defined as own properties, so a segment such as `call` or `constructor` names its guard and not a member of `Function.prototype`. The descriptor calls it with itself, and `guardsOf` calls it again for a copied descriptor.
+A language's portable guards: at each path a function of one value, holding the guards under it. A kind id is tested by its kind, a text by each kind it spells and by the path's own test of texts where it has one (`TextTest`), and a node by its kind and itself, once it carries a kind and an engine of `language` stamped it (`inLanguage`). A value with no kind and a `$path` is a structure, tested by the path's `StructureTest`; a structure carries no language, so it is not checked for one. Any other value, and a node of another language, is refused. The guard's child paths are defined as own properties, so a segment such as `call` or `constructor` names its guard and not a member of `Function.prototype`. The descriptor calls it with itself, and `guardsOf` calls it again for a copied descriptor.
 
 ### `packages/common/src/portable/slot-values.ts::module`
 
@@ -2977,9 +3097,17 @@ The root of the tree a link belongs to: up from the link's own root through ever
 
 Whether the view a link reached was read before an edit changed its tree, or the tree of a holder its root was placed in since. It looks at no link while no root was replaced (`giveOwner`).
 
+### `packages/common/src/handle.ts::refuseEditedLink`
+
+Refuses a route of object storage once an edit replaced the root it leads to, and lets one through whose tree was only released: such a tree's nodes still hold their data, so a query over it goes on (`query.ts::refuseEnded`). The start of a released tree is marked by `born`, and one an edit replaced keeps the count it was made at.
+
 ### `packages/common/src/handle.ts::refuseExpiredLink`
 
 Refuses a view reached by `link` once its tree changed, or ended, in the words its owner has for that (`TreeOwner`). An arena read asks it where it already checks for a release, and only when the release count moved, which an update makes it do, so a read with nothing released since costs nothing more. An object-storage read never asks it: such a view reads on from the data it holds, and only an edit refuses it.
+
+### `packages/common/src/handle.ts::rootChanges`
+
+How many roots an edit has replaced and how many have ended since the process started, over all trees. It never falls. A walk that saw no change of it since its last check knows that its own tree has not been edited, so a hit costs one comparison (`query.ts::hydrated`).
 
 ### `packages/common/src/handle.ts::refuseExpired`
 

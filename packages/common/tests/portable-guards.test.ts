@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pathGuards, pathKinds, type PathTree } from '../src/portable/guards.ts';
+import { pathGuards, pathKinds, structureGuard, type PathTree } from '../src/portable/guards.ts';
 
 type Tree = Record<string, unknown>;
 type Guard = (value: unknown) => boolean;
@@ -88,5 +88,19 @@ describe('pathGuards', () => {
 	it('refuses a node of another language, one no engine stamped, and any other value', () => {
 		const guard = guardAt(is, 'expression');
 		expect([node(CALL, {}, {}), { $type: CALL }, {}, null, undefined, true].map(guard)).toEqual([false, false, false, false, false, false]);
+	});
+});
+
+describe('structureGuard', () => {
+	const call = guardAt(is, 'expression.call');
+	const held = structureGuard(call, (path) => path === 'expression.call' || path === 'expression.call.member', { member: guardAt(is, 'expression.call.member') });
+
+	it('answers as its guard does for a node, a kind id and any other value', () => {
+		expect([node(CALL), CALL, node(PLUS), {}, null].map((value) => held(value))).toEqual([true, true, false, false, false]);
+	});
+
+	it('tests a structure by its $path, which needs no engine', () => {
+		expect([{ $path: 'expression.call.member' }, { $path: 'expression' }, { $path: 7 }].map((value) => held(value))).toEqual([true, false, false]);
+		expect((held as unknown as Record<string, Guard>).member!(MEMBER_CALL)).toBe(true);
 	});
 });

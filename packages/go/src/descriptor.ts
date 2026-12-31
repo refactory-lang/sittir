@@ -4,8 +4,8 @@ import type {
 	BuilderMode,
 	CreateEngineOptions,
 	Engine as EngineOf,
-	PortableEngine,
-	PortableEngineOptions,
+	PortableSurface,
+	PortableSurfaceOptions,
 	PortableLanguage
 } from '@sittir/types';
 import type { GoAPI } from './api.js';
@@ -41,13 +41,13 @@ export function createEngine<
 >(options?: CreateEngineOptions<GoAPI, R, M>): Promise<EngineOf<GoAPI, M>>;
 
 export function createEngine<const R extends GoAPI['options'] = GoAPI['options']>(
-	options: PortableEngineOptions<GoAPI, R>
-): Promise<PortableEngine<GoAPI>>;
+	options: PortableSurfaceOptions<GoAPI, R>
+): Promise<PortableSurface<GoAPI>>;
 
 export function createEngine(
-	options?: CreateEngineOptions<GoAPI, GoAPI['options'], BuilderMode> | PortableEngineOptions<GoAPI>
-): Promise<EngineOf<GoAPI, BuilderMode> | PortableEngine<GoAPI>> {
-	return import('@sittir/common').then<EngineOf<GoAPI, BuilderMode> | PortableEngine<GoAPI>>((m) =>
+	options?: CreateEngineOptions<GoAPI, GoAPI['options'], BuilderMode> | PortableSurfaceOptions<GoAPI>
+): Promise<EngineOf<GoAPI, BuilderMode> | PortableSurface<GoAPI>> {
+	return import('@sittir/common').then<EngineOf<GoAPI, BuilderMode> | PortableSurface<GoAPI>>((m) =>
 		options?.api === 'portable' ? m.createEngine(go, options) : m.createEngine(go, options)
 	);
 }

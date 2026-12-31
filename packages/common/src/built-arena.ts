@@ -54,12 +54,19 @@ export interface BuiltPlace extends BuiltWords {
 	readonly at: number;
 }
 
+/** A row a build gives a side: its key, its entries' cells, and the row of the live record they may already be. */
+interface PlacedSide {
+	readonly key: number;
+	readonly cells: readonly number[];
+	readonly row: number | undefined;
+}
+
 export interface BuiltDraft extends BuiltPlace {
 	readonly copyOf: number | undefined;
 	readonly live: number | undefined;
 	readonly kept: Readonly<Record<number, unknown>> | undefined;
 	patched: (readonly [word: number, given: unknown, known?: (() => KnownOrigins) | undefined])[] | undefined;
-	placedSides: { readonly key: number; readonly cells: readonly number[]; readonly row: number | undefined }[] | undefined;
+	placedSides: PlacedSide[] | undefined;
 	start: RouteRoot | undefined;
 	holds: boolean;
 	keeps: boolean;
@@ -156,6 +163,7 @@ const TEXT_REF_BITS_WORD = 2;
 const ENTRY_MIN_BYTES = 8;
 const LONGEST_TEXT_BY_UNIT = 32;
 const COPIED_AT = 4;
+const COPIES_AHEAD = 16;
 const SHORTEST_SLICED_STRING = process.versions.bun === undefined ? 13 : 2;
 const SPACE = 0x20;
 const EXACT_SPAN_READS = 3;
@@ -520,6 +528,13 @@ interface RecordSides {
 	readonly rows: EditableRows;
 }
 
+interface CopiesAhead {
+	readonly asked: readonly number[];
+	readonly made: ArrayLike<number>;
+	readonly releases: number;
+	next: number;
+}
+
 interface LeafHolder {
 	readonly holder: number;
 	readonly rows: SideRowsHead | undefined;
@@ -553,11 +568,12 @@ export class Arena {
 		chunksOf = (arena) => arena.#chunksWritten();
 		standingOf = (arena, at) => {
 			const chunk = chunkOf(at, arena.format);
-			return (arena.#parsedChunks[chunk] ?? arena.#words.chunks[chunk]) as ChunkWords;
+			return arena.#recordWords[chunk]!;
 		};
 	}
 
 	#placing = 0;
+	#ahead: CopiesAhead | undefined;
 	#leafHolder: LeafHolder | undefined;
 	readonly format: CellFormat;
 	readonly owner: object;
@@ -596,6 +612,8 @@ export class Arena {
 	readonly #roots = new Map<number, RouteRoot>();
 	readonly #errors = new Map<number, readonly unknown[]>();
 	readonly #allocations: number[] = [];
+	/** The words of each chunk that holds records, a read's or a builder's. */
+	readonly #recordWords: (ChunkWords | undefined)[] = [];
 	readonly #reader: RecordWords;
 	readonly #pool = new Map<string, number>();
 	readonly #poolTexts: (string[] | undefined)[] = [];
@@ -704,6 +722,7 @@ export class Arena {
 			(chunk, data, meta, allocation) => {
 				this.#parsedChunks[chunk] = undefined;
 				this.#allocations[chunk] = allocation;
+				this.#recordWords[chunk] = data as ChunkWords;
 				this.#tables[chunk] = { ...countViews(meta, data.length), ranked: 0 };
 			},
 			freed,
@@ -724,6 +743,7 @@ export class Arena {
 			bytes,
 			(chunk, data, meta) => {
 				this.#parsedChunks[chunk] = undefined;
+				this.#recordWords[chunk] = undefined;
 				const cells = (this.#cells[chunk] = metaWords(meta));
 				this.#holds[chunk] = entryHolds(meta, cells);
 				this.#heads[chunk] = new Uint32Array(data.buffer, data.byteOffset, data.byteLength >>> 2);
@@ -738,6 +758,7 @@ export class Arena {
 
 	#keepTextRefs(chunk: number, read: TextRefChunk, allocation: number): TextRefChunk {
 		this.#parsedChunks[chunk] = undefined;
+		this.#recordWords[chunk] = undefined;
 		this.#allocations[chunk] = allocation;
 		this.#cells[chunk] = metaWords(read.meta);
 		return (this.#textRefChunks[chunk] = read);
@@ -757,6 +778,7 @@ export class Arena {
 			this.#tables[chunk] = undefined;
 			this.#replacements[chunk] = undefined;
 			this.#allocations[chunk] = 0;
+			this.#recordWords[chunk] = undefined;
 			const read = this.#parsedChunks[chunk];
 			if (read !== undefined) this.#parsedChunks[chunk] = read instanceof Uint8Array ? RELEASED_BYTES : RELEASED_WORDS;
 			this.#cells[chunk] = undefined;
@@ -1138,7 +1160,46 @@ export class Arena {
 	}
 
 	placeCopy(at: number): number {
-		return this.#ownCell(builtCell(at), false) >>> 2;
+		const ahead = this.#ahead;
+		if (ahead === undefined || ahead.asked[ahead.next] !== builtCell(at) || ahead.releases !== this.#releaseCount) return this.#ownCell(builtCell(at), false) >>> 2;
+		ahead.next += 2;
+		return ahead.made[ahead.next - 2]! >>> 2;
+	}
+
+	copyingAhead<T>(items: readonly unknown[], place: (items: readonly unknown[]) => T): T {
+		const copies = this.#copiesOf(items);
+		if (copies === undefined) return place(items);
+		const { read, asked } = copies;
+		const outer = this.#ahead;
+		const ahead = (this.#ahead = { asked, made: this.#ownCells(asked).slice(COPIED_AT), next: 0, releases: this.#releaseCount });
+		try {
+			return place(read);
+		} finally {
+			this.#ahead = outer;
+			for (let n = ahead.next; n < asked.length; n += 2) this.dropCell(ahead.made[n]!, false);
+		}
+	}
+
+	/** `items`, each read once by its place, and the cell and the form of each record among them that `place` copies, in order; `undefined` for a list too short to gain from it, one whose ends are no such record, and one with a value whose reading can run a caller's code. */
+	#copiesOf(items: readonly unknown[]): { readonly read: readonly unknown[]; readonly asked: readonly number[] } | undefined {
+		const { length } = items;
+		if (length < COPIES_AHEAD || !(this.#isCopied(items[0]) || this.#isCopied(items[length - 1]))) return undefined;
+		const read: unknown[] = [];
+		for (let n = 0; n < length; n++) read.push(items[n]);
+		const { record } = this.format.held;
+		const asked: number[] = [];
+		for (let n = 0; n < length; n++) {
+			const item = read[n];
+			if (typeof item === 'object' && item !== null && arenaRefOf(item)?.arena !== this) return undefined;
+			if (this.#isCopied(item)) asked.push(builtCell((item as RecordHandle).$at), record);
+		}
+		return { read, asked };
+	}
+
+	#isCopied(item: unknown): boolean {
+		if (typeof item !== 'object' || item === null) return false;
+		const ref = arenaRefOf(item);
+		return ref?.arena === this && ref.at !== undefined && !this.#pairOf.has(ref.at) && !this.#survives(item as RecordHandle) && this.#movable(item as RecordHandle) === undefined;
 	}
 
 	#ownCell(cell: number, run: boolean): number {
@@ -1646,7 +1707,7 @@ export class Arena {
 		if (!isRecordPosition(node)) return;
 		const view = node as RecordHandle;
 		resolveRoot(view);
-		if (this.#standsIn(view.$at, view.$allocation) !== undefined && (view.$link == null || !isExpired(view.$link))) this.release(view.$at);
+		if (this.#standsIn(view.$at, view.$allocation) && (view.$link == null || !isExpired(view.$link))) this.release(view.$at);
 		view.$cache = undefined;
 	}
 
@@ -1677,7 +1738,7 @@ export class Arena {
 	refuseReleasedRead(at: number, allocation: number): void {
 		this.#crossReleases();
 		if (this.#heldIn(at, allocation)) return;
-		throw new Error(this.#standsIn(at, allocation) === undefined ? freedRecord(at) : releasedRecord(at));
+		throw new Error(this.#standsIn(at, allocation) ? releasedRecord(at) : freedRecord(at));
 	}
 
 	refuseReleasedView(link: Link | null | undefined, at: number, allocation: number, passed: { [RELEASE_COUNT]?: number } | undefined): void {
@@ -1694,16 +1755,15 @@ export class Arena {
 		Object.assign(view, { $at: start.at, $allocation: this.allocationOf(start.at), $cache: undefined, $_layout: undefined, $link: start });
 	}
 
-	#standsIn(at: number, allocation: number): ChunkWords | undefined {
+	#standsIn(at: number, allocation: number): boolean {
 		const chunk = chunkOf(at, this.format);
-		if (this.#allocations[chunk] !== allocation) return undefined;
-		const words = this.#parsedChunks[chunk] ?? this.#words.chunks[chunk];
-		return words === undefined || words.length === 0 ? undefined : (words as ChunkWords);
+		return this.#allocations[chunk] === allocation && (this.#recordWords[chunk]?.length ?? 0) !== 0;
 	}
 
 	#heldIn(at: number, allocation: number): boolean {
-		const words = this.#standsIn(at, allocation);
-		return words !== undefined && (words[at & this.#wordMask]! & this.#releasedBit) === 0;
+		const chunk = chunkOf(at, this.format);
+		const words = this.#recordWords[chunk];
+		return words !== undefined && words.length !== 0 && this.#allocations[chunk] === allocation && (words[at & this.#wordMask]! & this.#releasedBit) === 0;
 	}
 
 	/** Refuses the record at `at` once it is released. */
@@ -2217,28 +2277,63 @@ export class Arena {
 		return { cell: builtCell(at), counted: true };
 	};
 
-	/** A row of the entries `cells` are: with `keeps` each is held once more, for a holder that stands for the one the row lies in, and else copied. */
-	#rowCopy(cells: ArrayLike<number>, keeps = false): number {
-		if (cells.length === 0) return 0;
-		const run = this.run(cells.length);
-		const own: number[] = [];
+	/** Adds to `made` a row of the entries each of `rows` is, 0 for one that has none: with `keeps` each entry is held once more, for a holder that stands for the one the rows lie in, and else copied, the records of all of them in one call. A row is in `made` before its entries are, so a caller that fails gives back what it finds there. */
+	#rowCopies(rows: readonly ArrayLike<number>[], keeps: boolean, made: number[]): void {
 		const { record } = this.format.held;
-		if (!keeps) for (let n = 0; n < cells.length; n++) if (this.#namesRecords(cells[n]!)) own.push(cells[n]!, record);
-		const copied = own.length === 0 ? undefined : this.#ownCells(own);
-		let next = COPIED_AT;
-		for (let n = 0; n < cells.length; n++) {
-			if (keeps || !this.#namesRecords(cells[n]!)) run.data[run.base + 1 + n] = this.holdCell(cells[n]!);
-			else {
-				run.data[run.base + 1 + n] = copied![next]!;
-				next += 2;
+		const own: number[] = [];
+		if (!keeps)
+			for (let at = 0; at < rows.length; at++) {
+				const cells = rows[at]!;
+				for (let n = 0; n < cells.length; n++) if (this.#namesRecords(cells[n]!)) own.push(cells[n]!, record);
 			}
+		const copied = own.length === 0 ? undefined : this.#ownCells(own);
+		let next = 0;
+		try {
+			for (let at = 0; at < rows.length; at++) {
+				const cells = rows[at]!;
+				const run = cells.length === 0 ? undefined : this.run(cells.length);
+				made.push(run === undefined ? 0 : builtCell(run.at));
+				for (let n = 0; n < cells.length; n++) {
+					if (keeps || !this.#namesRecords(cells[n]!)) run!.data[run!.base + 1 + n] = this.holdCell(cells[n]!);
+					else {
+						run!.data[run!.base + 1 + n] = copied![COPIED_AT + next]!;
+						next += 2;
+					}
+				}
+			}
+		} catch (error) {
+			for (; next < own.length; next += 2) this.dropCell(copied![COPIED_AT + next]!, false);
+			throw error;
 		}
-		return builtCell(run.at);
 	}
 
-	#copyRows(rows: EditableRows, keeps = false): void {
-		for (const side of TRIVIA_SIDES) if (rows[side] !== undefined) rows[side] = this.#rowCopy(this.#rowCells(rows[side]), keeps);
-		rows.sites = rows.sites.map(([key, row]) => [key, this.#rowCopy(this.#rowCells(row), keeps)] as const);
+	/** Puts a copy in the place of each of `rows` (`#rowCopies`), a side's on its own and those of the sites together, and adds the copies to `made`. */
+	#copyRows(rows: EditableRows, keeps: boolean, made: number[]): void {
+		for (const side of TRIVIA_SIDES) {
+			const row = rows[side];
+			if (row === undefined) continue;
+			this.#rowCopies([this.#rowCells(row)], keeps, made);
+			rows[side] = made[made.length - 1]!;
+		}
+		if (rows.sites.length === 0) return;
+		const first = made.length;
+		this.#rowCopies(rows.sites.map(([, row]) => this.#rowCells(row)), keeps, made);
+		rows.sites = rows.sites.map(([key], n) => [key, made[first + n]!] as const);
+	}
+
+	/** Puts each of `placed` in `rows` under its key: the row itself where it is one of `movable`, which it is taken out of, and else a copy (`#rowCopies`), which it adds to `made`. */
+	#placeRows(rows: EditableRows, placed: readonly PlacedSide[], movable: Set<number> | undefined, made: number[]): void {
+		const cells: ArrayLike<number>[] = [];
+		const moved: (number | undefined)[] = [];
+		for (let n = 0; n < placed.length; n++) {
+			const { row, cells: entries } = placed[n]!;
+			const moves = row !== undefined && movable?.delete(row) === true;
+			moved.push(moves ? row : undefined);
+			if (!moves) cells.push(entries);
+		}
+		let next = made.length;
+		this.#rowCopies(cells, false, made);
+		for (let n = 0; n < placed.length; n++) setRowAt(rows, placed[n]!.key, moved[n] ?? made[next++]!);
 	}
 
 	#placeSides({ data, base, at }: BuiltPlace, layout: number, rows: EditableRows): void {
@@ -2552,6 +2647,7 @@ export class Arena {
 			this.#keepTextRefs(chunk, read, read.allocation);
 			return undefined;
 		}
+		this.#recordWords[chunk] = 'data' in read ? (read.data as ChunkWords) : undefined;
 		if (!('data' in read)) return (this.#parsedChunks[chunk] = read.meta);
 		this.#tables[chunk] = { ...countViews(read.meta, read.data.length), ranked: 0 };
 		this.#allocations[chunk] = read.allocation;
@@ -2939,11 +3035,17 @@ export class Arena {
 
 	#writeCarried(record: BuiltDraft, kind: number): void {
 		const { layout, rows } = record.copyOf === undefined ? { layout: 0, rows: editableRows(undefined) } : this.#carriedSides(record, record.copyOf, kind);
-		if (record.live === undefined) this.#copyRows(rows, record.keeps);
-		else if (record.placedSides === undefined && this.#keepLiveSide(record, layout, rows)) return;
-		const movable = record.live === undefined || record.placedSides === undefined ? undefined : this.#movableRows(record.live, rows);
-		for (const { key, cells, row } of record.placedSides ?? []) setRowAt(rows, key, row !== undefined && movable?.delete(row) === true ? row : this.#rowCopy(cells));
-		this.#placeSides(record, layout, rows);
+		if (record.live !== undefined && record.placedSides === undefined && this.#keepLiveSide(record, layout, rows)) return;
+		const { live, placedSides } = record;
+		const made: number[] = [];
+		try {
+			if (live === undefined) this.#copyRows(rows, record.keeps, made);
+			if (placedSides !== undefined) this.#placeRows(rows, placedSides, live === undefined ? undefined : this.#movableRows(live, rows), made);
+			this.#placeSides(record, layout, rows);
+		} catch (error) {
+			for (const row of made) this.dropCell(row, true);
+			throw error;
+		}
 	}
 
 	#movableRows(live: number, rows: EditableRows): Set<number> {
@@ -3088,8 +3190,9 @@ export class Arena {
 	}
 
 	allocationOf(at: number): number {
-		this.#chunk(at, 1);
-		return this.#allocations[chunkOf(at, this.format)]!;
+		const chunk = chunkOf(at, this.format);
+		if ((this.#recordWords[chunk]?.length ?? 0) === 0) this.#chunk(at, 1);
+		return this.#allocations[chunk]!;
 	}
 
 	#linkOfView(view: object): Link | null {
@@ -4048,11 +4151,13 @@ function unchangedRun(change: ListChange, items: ChunkWords, values: readonly nu
 export function storeList(arena: Arena, record: BuiltDraft, cell: number, items: readonly unknown[]): void {
 	if (items.length === 0) return;
 	for (let item = 2 ** arena.format.nodeId.itemBits; item < items.length; item++) if (placesLeaf(arena, items[item])) throw new Error(leafItemPastNames(item, arena.format.nodeId));
-	const run = arena.run(items.length);
-	record.data[record.base + cell] = builtCell(run.at);
-	arena.placingLeaves(() => {
-		for (let n = 0; n < items.length; n++) run.data[run.base + 1 + n] = cellOf(arena, items[n], record, cell, n);
-	});
+	arena.placingLeaves(() =>
+		arena.copyingAhead(items, (items) => {
+			const run = arena.run(items.length);
+			record.data[record.base + cell] = builtCell(run.at);
+			for (let n = 0; n < items.length; n++) run.data[run.base + 1 + n] = cellOf(arena, items[n], record, cell, n);
+		})
+	);
 }
 
 export function storeListOptions(arena: Arena, record: BuiltDraft, delimiter: number | undefined, separator: number | undefined): void {

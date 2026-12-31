@@ -81,7 +81,7 @@ scratch/
 /scratchpad/
 
 # Rust workspace (spec 012)
-/target/
+/target
 
 # napi-rs build outputs: platform-specific .node binaries, written into the
 # grammar package's native/ folder with the engine and Rust std libraries each

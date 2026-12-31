@@ -64,6 +64,7 @@ interface ModelNode {
 	readonly kind: string;
 	readonly kindId?: number;
 	readonly text?: string;
+	readonly standsBesideSource?: true;
 	readonly slots?: readonly ModelSlot[];
 }
 
@@ -95,7 +96,7 @@ function modelOf(nodes: readonly ModelNode[]): Model {
 			blank: slot.blank === true
 		};
 	};
-	return { textOf, slots: new Map(nodes.flatMap(({ kindId, slots = [] }) => (kindId === undefined || slots.length === 0 ? [] : [[kindId, slots.map(factsOf)] as const]))) };
+	return { textOf, slots: new Map(nodes.flatMap(({ kindId, standsBesideSource, slots = [] }) => (kindId === undefined || standsBesideSource === true || slots.length === 0 ? [] : [[kindId, slots.map(factsOf)] as const]))) };
 }
 
 const CARDINALITY_OF_TYPE: Readonly<Record<string, Cardinality>> = { bool: 'keyword', u32: 'counted keyword', Vec: 'list', NonEmptyVec: 'list of one or more', Option: 'optional' };

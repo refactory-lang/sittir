@@ -610,7 +610,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['trailingComma', 1, undefined, '_trailing_comma', undefined, true]
 	],
 	402: [
-		['source', 0, undefined, '_source'],
+		['module', 0, undefined, '_module'],
 		['attributes', 1, undefined, '_attributes'],
 		['qualifier', 2, undefined, '_qualifier'],
 		['typeArguments', 3, undefined, '_type_arguments']
@@ -2789,7 +2789,7 @@ export const querySlotKinds: QuerySlotKinds = (kind, slot) => {
 			}
 		case 402:
 			switch (slot) {
-				case 'source':
+				case 'module':
 					return kinds93;
 				case 'attributes':
 					return kinds94;
@@ -6027,15 +6027,15 @@ export const structure: StructureTable = Object.freeze({
 	},
 	402: {
 		kind: 'import_type',
-		required: [['_source', 'source']],
+		required: [['_module', 'module']],
 		single: [
-			['_source', 'ImportType.source'],
+			['_module', 'ImportType.module'],
 			['_attributes', 'ImportType.attributes'],
 			['_qualifier', 'ImportType.qualifier'],
 			['_type_arguments', 'ImportType.typeArguments']
 		],
 		nodeOnly: [
-			['_source', 'ImportType.source', 'a built String', [275]],
+			['_module', 'ImportType.module', 'a built String', [275]],
 			['_attributes', 'ImportType.attributes', 'a built ImportTypeAttributes', [399]],
 			['_qualifier', 'ImportType.qualifier', 'buildIdentifier(\u2026)', [1, 246]],
 			['_type_arguments', 'ImportType.typeArguments', 'a built TypeArguments', [358]]
@@ -6048,7 +6048,7 @@ export const structure: StructureTable = Object.freeze({
 				[117, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 283, 284, 285, 333, 358, 381, 420, 436, 437]
 			]
 		],
-		config: ['source', 'attributes', 'qualifier', 'typeArguments']
+		config: ['module', 'attributes', 'qualifier', 'typeArguments']
 	},
 	403: {
 		kind: 'mapped_type_type_parameter',

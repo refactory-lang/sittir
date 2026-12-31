@@ -4362,15 +4362,19 @@ function objectQualifiedName$view(data: NodeData, handle: EngineHandle | undefin
 }
 
 export function buildGenericName<
-	TypeSlot extends T.GenericName.Config['type'],
-	TypeArgumentListSlot extends T.GenericName.Config['typeArgumentList']
+	TypeSlot extends T.GenericName.Config['type'] = T.GenericName.Config['type'],
+	TypeArgumentListSlot extends T.GenericName.Config['typeArgumentList'] = T.GenericName.Config['typeArgumentList']
 >(
 	config: RefusingConfig<
 		T.GenericName.Config,
 		{ type: TypeSlot; typeArgumentList: TypeArgumentListSlot },
 		T.GenericName
 	>
-): T.GenericName.Bound;
+): FoldBuilt<
+	{ readonly type: TypeSlot; readonly typeArgumentList: TypeArgumentListSlot },
+	TSKindId.GenericName,
+	T.FoldFacts
+>;
 export function buildGenericName(config: T.GenericName.Config): T.GenericName.Bound {
 	currentHandle()?.admit?.(TSKindId.GenericName, [config]);
 	const { _type, _type_argument_list } = D.buildGenericName$data(config, buildTypeArgumentList);
@@ -4435,10 +4439,10 @@ function objectGenericName$view(data: NodeData, handle: EngineHandle | undefined
 export function buildTypeArgumentList(): T.EmptyTypeArgumentList;
 export function buildTypeArgumentList<A extends Admit<(T.Type | null)[]>>(
 	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.TypeArgumentList, 'types'>>
-): T.TypeArgumentList.Bound;
+): FoldBuilt<{ readonly types: A }, TSKindId.TypeArgumentList, T.FoldFacts>;
 export function buildTypeArgumentList<V extends ListItems<Admit<(T.Type | null)[]>>>(
 	children: V & RefuseUndeclared<V, RefusedWordsAt<T.TypeArgumentList, 'types'>>
-): T.TypeArgumentList.Bound;
+): FoldBuilt<{ readonly types: V }, TSKindId.TypeArgumentList, T.FoldFacts>;
 export function buildTypeArgumentList(...args: unknown[]): T.TypeArgumentList.Bound {
 	const children = restItems(args) as unknown as Admit<(T.Type | null)[]>;
 	currentHandle()?.admit?.(TSKindId.TypeArgumentList, children);
@@ -14286,7 +14290,7 @@ function objectCommentArm1$view(data: NodeData, handle: EngineHandle | undefined
 }
 
 export function buildCommentArm2(content: string, affix?: true): T.CommentArm2.Bound;
-export function buildCommentArm2(text: `/*${string}/`, affix: false): T.CommentArm2.Bound;
+export function buildCommentArm2(text: `/*${string}*/`, affix: false): T.CommentArm2.Bound;
 export function buildCommentArm2(input: string, affix: boolean = true): T.CommentArm2.Bound {
 	const { _content } = D.buildCommentArm2$data(input, affix);
 	const handle = currentHandle();
@@ -21428,8 +21432,10 @@ export function viewNode(
 		case 327 /* QualifiedName */:
 			return objectQualifiedName$view(data, handle, route);
 		case 328 /* GenericName */:
+		case 586 /* GenericName */:
 			return objectGenericName$view(data, handle, route);
 		case 329 /* TypeArgumentList */:
+		case 585 /* TypeArgumentList */:
 			return objectTypeArgumentList$view(data, handle, route);
 		case 332 /* ArrayType */:
 			return objectArrayType$view(data, handle, route);
@@ -21745,35 +21751,35 @@ export function viewNode(
 			return objectCallingConventionArm$view(data, handle, route);
 		case 529 /* AnonymousObjectMemberDeclaratorArm */:
 			return objectAnonymousObjectMemberDeclaratorArm$view(data, handle, route);
-		case 536 /* SlicePattern */:
+		case 537 /* SlicePattern */:
 			return objectSlicePattern$view(data, handle, route);
-		case 539 /* NamedArgument */:
+		case 540 /* NamedArgument */:
 			return objectNamedArgument$view(data, handle, route);
-		case 540 /* ReferenceArgument */:
+		case 541 /* ReferenceArgument */:
 			return objectReferenceArgument$view(data, handle, route);
-		case 541 /* NamedAttributeArgument */:
+		case 542 /* NamedAttributeArgument */:
 			return objectNamedAttributeArgument$view(data, handle, route);
-		case 542 /* PositionalAttributeArgument */:
+		case 543 /* PositionalAttributeArgument */:
 			return objectPositionalAttributeArgument$view(data, handle, route);
-		case 544 /* Modifiers */:
+		case 545 /* Modifiers */:
 			return objectModifiers$view(data, handle, route);
-		case 545 /* QueryContinuation */:
+		case 546 /* QueryContinuation */:
 			return objectQueryContinuation$view(data, handle, route);
-		case 546 /* ForeachVariableDeclaration */:
+		case 547 /* ForeachVariableDeclaration */:
 			return objectForeachVariableDeclaration$view(data, handle, route);
-		case 547 /* UsingDirectiveAlias */:
+		case 548 /* UsingDirectiveAlias */:
 			return objectUsingDirectiveAlias$view(data, handle, route);
-		case 548 /* UsingDirectiveNamespace */:
+		case 549 /* UsingDirectiveNamespace */:
 			return objectUsingDirectiveNamespace$view(data, handle, route);
-		case 550 /* Ordering */:
+		case 551 /* Ordering */:
 			return objectOrdering$view(data, handle, route);
-		case 551 /* SwitchStatementParenthesized */:
+		case 552 /* SwitchStatementParenthesized */:
 			return objectSwitchStatementParenthesized$view(data, handle, route);
-		case 552 /* SwitchStatementTuple */:
+		case 553 /* SwitchStatementTuple */:
 			return objectSwitchStatementTuple$view(data, handle, route);
-		case 553 /* TypeParameterConstraintClass */:
+		case 554 /* TypeParameterConstraintClass */:
 			return objectTypeParameterConstraintClass$view(data, handle, route);
-		case 557 /* TypeParameterConstraintDefault */:
+		case 558 /* TypeParameterConstraintDefault */:
 			return objectTypeParameterConstraintDefault$view(data, handle, route);
 		case 210 /* IntegerLiteralDecimal */:
 			return objectIntegerLiteralDecimal$view(data, handle, route);
@@ -21789,25 +21795,25 @@ export function viewNode(
 			return objectRealLiteralScientific$view(data, handle, route);
 		case 216 /* RealLiteralSuffixed */:
 			return objectRealLiteralSuffixed$view(data, handle, route);
-		case 558 /* InterpolatedStringExpressionRegular */:
+		case 559 /* InterpolatedStringExpressionRegular */:
 			return objectInterpolatedStringExpressionRegular$view(data, handle, route);
-		case 559 /* InterpolatedStringExpressionVerbatim */:
+		case 560 /* InterpolatedStringExpressionVerbatim */:
 			return objectInterpolatedStringExpressionVerbatim$view(data, handle, route);
-		case 560 /* InterpolatedStringExpressionRaw */:
+		case 561 /* InterpolatedStringExpressionRaw */:
 			return objectInterpolatedStringExpressionRaw$view(data, handle, route);
-		case 561 /* PostfixUnaryExpressionUpdate */:
+		case 562 /* PostfixUnaryExpressionUpdate */:
 			return objectPostfixUnaryExpressionUpdate$view(data, handle, route);
-		case 562 /* PostfixUnaryExpressionNonNull */:
+		case 563 /* PostfixUnaryExpressionNonNull */:
 			return objectPostfixUnaryExpressionNonNull$view(data, handle, route);
-		case 563 /* PrefixUnaryExpressionOperator */:
+		case 564 /* PrefixUnaryExpressionOperator */:
 			return objectPrefixUnaryExpressionOperator$view(data, handle, route);
-		case 564 /* PrefixUnaryExpressionUpdate */:
+		case 565 /* PrefixUnaryExpressionUpdate */:
 			return objectPrefixUnaryExpressionUpdate$view(data, handle, route);
-		case 565 /* PrefixUnaryExpressionReference */:
+		case 566 /* PrefixUnaryExpressionReference */:
 			return objectPrefixUnaryExpressionReference$view(data, handle, route);
-		case 566 /* AttributeListPlain */:
+		case 567 /* AttributeListPlain */:
 			return objectAttributeListPlain$view(data, handle, route);
-		case 568 /* YieldStatementReturn */:
+		case 569 /* YieldStatementReturn */:
 			return objectYieldStatementReturn$view(data, handle, route);
 		case 223 /* CharacterLiteralPlain */:
 			return objectCharacterLiteralPlain$view(data, handle, route);
@@ -21831,27 +21837,27 @@ export function viewNode(
 			return objectVerbatimStringLiteralText$view(data, handle, route);
 		case 233 /* VerbatimStringLiteralBytes */:
 			return objectVerbatimStringLiteralBytes$view(data, handle, route);
-		case 571 /* EnumDeclarationWithBody */:
+		case 572 /* EnumDeclarationWithBody */:
 			return objectEnumDeclarationWithBody$view(data, handle, route);
-		case 572 /* EnumDeclarationWithoutBody */:
+		case 573 /* EnumDeclarationWithoutBody */:
 			return objectEnumDeclarationWithoutBody$view(data, handle, route);
-		case 573 /* DeclarationListBodyWithBody */:
+		case 574 /* DeclarationListBodyWithBody */:
 			return objectDeclarationListBodyWithBody$view(data, handle, route);
-		case 575 /* RecordDeclarationClass */:
+		case 576 /* RecordDeclarationClass */:
 			return objectRecordDeclarationClass$view(data, handle, route);
-		case 576 /* RecordDeclarationStruct */:
+		case 577 /* RecordDeclarationStruct */:
 			return objectRecordDeclarationStruct$view(data, handle, route);
-		case 577 /* ConditionalAccessExpressionMember */:
+		case 578 /* ConditionalAccessExpressionMember */:
 			return objectConditionalAccessExpressionMember$view(data, handle, route);
-		case 578 /* ConditionalAccessExpressionSubscript */:
+		case 579 /* ConditionalAccessExpressionSubscript */:
 			return objectConditionalAccessExpressionSubscript$view(data, handle, route);
-		case 579 /* SwitchSectionCase */:
+		case 580 /* SwitchSectionCase */:
 			return objectSwitchSectionCase$view(data, handle, route);
-		case 580 /* SwitchSectionDefault */:
+		case 581 /* SwitchSectionDefault */:
 			return objectSwitchSectionDefault$view(data, handle, route);
-		case 581 /* GotoStatementLabel */:
+		case 582 /* GotoStatementLabel */:
 			return objectGotoStatementLabel$view(data, handle, route);
-		case 582 /* GotoStatementCase */:
+		case 583 /* GotoStatementCase */:
 			return objectGotoStatementCase$view(data, handle, route);
 		case 238 /* InterpolationVerbatimStart */:
 			return objectInterpolationVerbatimStart$view(data, handle, route);
@@ -21870,11 +21876,11 @@ export function viewNode(
 		case 246 /* RawStringEnd */:
 			return objectRawStringEnd$view(data, handle, route);
 		case 261 /* ListAttribute */:
-		case 567 /* ListAttribute */:
+		case 568 /* ListAttribute */:
 			return objectListAttribute$view(data, handle, route);
-		case 633 /* ElementBindingExpression */:
+		case 637 /* ElementBindingExpression */:
 			return objectElementBindingExpression$view(data, handle, route);
-		case 634 /* InterpolationQuote */:
+		case 638 /* InterpolationQuote */:
 			return objectInterpolationQuote$view(data, handle, route);
 		case 124 /* InterpolationFormatClauseText */:
 		case 137 /* StringLiteralContent */:

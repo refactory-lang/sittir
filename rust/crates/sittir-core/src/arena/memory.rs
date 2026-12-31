@@ -169,33 +169,55 @@ impl<T: ChunkUnit> MemAt<T> {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct BufferId(pub u32);
 
-/// The native calls an arena was entered for, counted, and whether a buffer
-/// over its memory was found gone. Memory a buffer is over asks its pin
-/// where the buffer stands on its first use in each call.
-#[derive(Debug, Default)]
+/// The call an arena was entered for: the chunks some of whose memory a
+/// buffer was found standing over in it, and whether a buffer was ever found
+/// gone. Memory a buffer is over asks its pin where the buffer stands on its
+/// first use in each call.
+#[derive(Default)]
 pub struct Calls {
-    now: Cell<u32>,
+    found: Cell<Vec<u32>>,
     gone: Cell<bool>,
 }
 
-impl Calls {
-    /// Counts a call that enters the arena. False once a buffer over the
-    /// arena's memory was found detached or over other memory: nothing
-    /// keeps that memory, so the arena is entered no more.
-    pub fn begin(&self) -> bool {
-        self.now.set(self.now.get().wrapping_add(1));
-        !self.gone.get()
+impl std::fmt::Debug for Calls {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Calls").field("gone", &self.gone).finish_non_exhaustive()
     }
 }
 
-/// An arena's `Calls`, by address: the arena keeps them in a box for its
-/// life, and only its own memory holds this.
+impl Calls {
+    /// Begins a call that enters the arena: `forget` gets each chunk whose
+    /// memory was found in the last one, which is to be found anew
+    /// (`Mem::forget`). False once a buffer over the arena's memory was
+    /// found detached or over other memory: nothing keeps that memory, so
+    /// the arena is entered no more.
+    pub fn begin(&self, forget: impl FnMut(u32)) -> bool {
+        let mut found = self.found.take();
+        found.drain(..).for_each(forget);
+        self.found.set(found);
+        !self.gone.get()
+    }
+
+    /// Notes that memory of chunk `chunk` was found in the call that runs.
+    fn note(&self, chunk: u32) {
+        let mut found = self.found.take();
+        found.push(chunk);
+        self.found.set(found);
+    }
+}
+
+/// An arena's `Calls`, by address, and the chunk they name the memory that
+/// holds this by, none for memory that waits for a chunk. The arena keeps
+/// its calls in a box for its life, and only its own memory holds this.
 #[derive(Debug, Clone, Copy)]
-pub struct CallsAt(NonNull<Calls>);
+pub struct CallsAt {
+    calls: NonNull<Calls>,
+    chunk: Option<u32>,
+}
 
 impl CallsAt {
-    pub(super) fn of(calls: &Calls) -> Self {
-        Self(NonNull::from(calls))
+    pub(super) fn of(calls: &Calls, chunk: u32) -> Self {
+        Self { calls: NonNull::from(calls), chunk: Some(chunk) }
     }
 }
 
@@ -213,10 +235,11 @@ pub struct Pinned {
 #[derive(Debug)]
 pub struct Exported<T: ChunkUnit> {
     at: MemAt<T>,
+    /// The elements a use in the call that now runs may reach: all of them
+    /// once the buffer was found standing over them in it, else none.
+    found: Cell<usize>,
     buffer: BufferId,
     pin: Option<(Pinned, CallsAt)>,
-    /// The call the buffer was last found standing over the memory in.
-    seen: Cell<u32>,
 }
 
 // SAFETY: as `ChunkMem`: the address, the reference and the arena's calls
@@ -229,25 +252,47 @@ impl<T: ChunkUnit> Exported<T> {
     /// call the pin is asked, and for a buffer detached or over other
     /// memory the answer is empty and the arena's calls are marked.
     fn at(&self) -> MemAt<T> {
-        let Some((pin, calls)) = self.pin else { return self.at };
-        // SAFETY: the arena that holds this memory holds the calls.
-        let calls = unsafe { calls.0.as_ref() };
-        if self.seen.get() == calls.now.get() {
-            return self.at;
+        match self.found.get() {
+            0 => self.find(),
+            len => MemAt { ptr: self.at.ptr, len },
         }
-        self.resolved(pin, calls)
     }
 
+    /// Asks the pin where the buffer stands. Memory whose chunk the calls
+    /// can't name is asked for again at its next use, since nothing would
+    /// have the next call forget it.
     #[cold]
-    fn resolved(&self, pin: Pinned, calls: &Calls) -> MemAt<T> {
+    fn find(&self) -> MemAt<T> {
+        let Some((pin, CallsAt { calls, chunk })) = self.pin else { return self.at };
+        // SAFETY: the arena that holds this memory holds the calls.
+        let calls = unsafe { calls.as_ref() };
         // SAFETY: the reference is held while this memory names it.
         let stands = self.at.is_empty() || unsafe { (pin.extent)(pin.reference) } == Some((self.at.as_ptr().cast(), self.at.byte_len()));
         if !stands {
             calls.gone.set(true);
             return MemAt { ptr: NonNull::dangling(), len: 0 };
         }
-        self.seen.set(calls.now.get());
+        if let Some(chunk) = chunk {
+            self.found.set(self.at.len);
+            calls.note(chunk);
+        }
         self.at
+    }
+
+    /// Has the next use ask the pin.
+    fn forget(&self) {
+        if self.pin.is_some() {
+            self.found.set(0);
+        }
+    }
+
+    /// Names the memory by `chunk` in the arena's calls, which have not
+    /// found it under that name.
+    fn name(&mut self, chunk: Option<u32>) {
+        self.forget();
+        if let Some((_, calls)) = &mut self.pin {
+            calls.chunk = chunk;
+        }
     }
 }
 
@@ -338,7 +383,7 @@ impl<T: ChunkUnit> Mem<T> {
             Self::Private(mem) => mem.at(),
             Self::Exported(_) => return None,
         };
-        match std::mem::replace(self, Self::Exported(Exported { at, buffer, pin: None, seen: Cell::new(0) })) {
+        match std::mem::replace(self, Self::Exported(Exported { at, found: Cell::new(at.len), buffer, pin: None })) {
             Self::Private(mem) => Some(mem),
             Self::Exported(_) => None,
         }
@@ -356,13 +401,27 @@ impl<T: ChunkUnit> Mem<T> {
     }
 
     /// Names the pin taken on the buffer made over the memory, under the
-    /// arena's `calls`: from the next call on, each call's first use asks
-    /// it where the buffer stands.
+    /// arena's `calls`: each call's first use from here on asks it where
+    /// the buffer stands.
     pub fn pin(&mut self, pinned: Pinned, calls: CallsAt) {
         if let Self::Exported(exported) = self {
-            // SAFETY: the arena that holds this memory holds the calls.
-            exported.seen.set(unsafe { calls.0.as_ref() }.now.get());
             exported.pin = Some((pinned, calls));
+            exported.forget();
+        }
+    }
+
+    /// Has the next use ask where the buffer over the memory stands: for the
+    /// memory of a chunk found in a call that ended (`Calls::begin`).
+    pub(super) fn forget(&self) {
+        if let Self::Exported(exported) = self {
+            exported.forget();
+        }
+    }
+
+    /// Names the memory by `chunk`, which takes it, in the arena's calls.
+    pub(super) fn belongs_to(&mut self, chunk: u32) {
+        if let Self::Exported(exported) = self {
+            exported.name(Some(chunk));
         }
     }
 }
@@ -417,7 +476,8 @@ impl<T: ChunkUnit> SpareMem<T> {
     /// of its length, and any other is freed here.
     pub(super) fn put(&mut self, freed: Mem<T>) {
         match freed {
-            Mem::Exported(mem) => {
+            Mem::Exported(mut mem) => {
+                mem.name(None);
                 self.bytes += mem.at.byte_len();
                 self.puts += 1;
                 self.waiting.entry(mem.at.len()).or_default().push(Waiting { mem, put: self.puts });
@@ -537,27 +597,55 @@ mod tests {
         static ASKED: Cell<u32> = const { Cell::new(0) };
     }
 
+    unsafe fn extent(_: *mut std::ffi::c_void) -> Option<(*mut u8, usize)> {
+        ASKED.set(ASKED.get() + 1);
+        STANDS.get()
+    }
+
     #[test]
     fn memory_under_a_pin_asks_it_once_a_call_and_reads_as_empty_once_its_buffer_is_gone() {
-        fn extent(_: *mut std::ffi::c_void) -> Option<(*mut u8, usize)> {
-            ASKED.set(ASKED.get() + 1);
-            STANDS.get()
-        }
         let asked = || ASKED.get();
         let calls = Calls::default();
         let mut chunk = Mem::<u32>::zeroed(8);
         let _owner = chunk.export(BufferId(1)).expect("its owner");
         let at = chunk.at().as_ptr();
         STANDS.set(Some((at.cast(), 32)));
-        chunk.pin(Pinned { reference: std::ptr::null_mut(), extent }, CallsAt::of(&calls));
-        assert_eq!((chunk.at().as_ptr(), asked()), (at, 0), "the call it was pinned in");
-        assert!(calls.begin());
-        assert_eq!((chunk.at().as_ptr(), chunk.at().as_ptr(), asked()), (at, at, 1), "once in a call");
+        chunk.pin(Pinned { reference: std::ptr::null_mut(), extent }, CallsAt::of(&calls, 4));
+        let begin = |chunk: &Mem<u32>| {
+            calls.begin(|named| {
+                assert_eq!(named, 4);
+                chunk.forget();
+            })
+        };
+        assert_eq!((chunk.at().as_ptr(), chunk.at().as_ptr(), asked()), (at, at, 1), "the call it was pinned in");
+        assert!(begin(&chunk));
+        assert_eq!((chunk.at().as_ptr(), chunk.at().as_ptr(), asked()), (at, at, 2), "once in a call");
         STANDS.set(Some((at.cast(), 16)));
-        assert_eq!((chunk.at().len(), asked()), (8, 1), "not asked again in that call");
-        assert!(calls.begin());
+        assert_eq!((chunk.at().len(), asked()), (8, 2), "not asked again in that call");
+        assert!(begin(&chunk));
         assert_eq!((chunk.at().len(), chunk.len()), (0, 8), "a buffer of another length");
-        assert!(!calls.begin(), "the arena is entered no more");
+        assert!(!begin(&chunk), "the arena is entered no more");
+    }
+
+    #[test]
+    fn memory_that_waits_for_a_chunk_is_asked_for_at_each_use_until_one_takes_it() {
+        let calls = Calls::default();
+        let mut mem = Mem::<u32>::zeroed(8);
+        let _owner = mem.export(BufferId(1)).expect("its owner");
+        STANDS.set(Some((mem.at().as_ptr().cast(), 32)));
+        mem.pin(Pinned { reference: std::ptr::null_mut(), extent }, CallsAt::of(&calls, 4));
+        assert_eq!(mem.at().len(), 8);
+        let mut spares = SpareMem::default();
+        spares.put(mem);
+        let mut mem = spares.zeroed(8);
+        assert!(calls.begin(|_| {}));
+        let from = ASKED.get();
+        assert_eq!((mem.at().len(), mem.at().len(), ASKED.get() - from), (8, 8, 2), "no call would forget it");
+        mem.belongs_to(9);
+        assert_eq!((mem.at().len(), mem.at().len(), ASKED.get() - from), (8, 8, 3));
+        let mut named = Vec::new();
+        assert!(calls.begin(|chunk| named.push(chunk)));
+        assert_eq!(named, [9]);
     }
 
     #[test]

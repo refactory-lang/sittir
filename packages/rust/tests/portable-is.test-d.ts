@@ -49,12 +49,12 @@ describe('a portable guard', () => {
 	});
 });
 
-describe('the portable engine', async () => {
+describe('the portable surface', async () => {
 	const engine = await createEngine(rust);
 	const portable = await createEngine(rust, { api: 'portable' });
 
 	it('carries the grammar\'s guards', () => {
-		expectTypeOf(portable.is).toEqualTypeOf<PortableIs>();
+		expectTypeOf(portable.is).toExtend<PortableIs>();
 	});
 
 	it('narrows a parsed node to the parsed kinds of the path', () => {

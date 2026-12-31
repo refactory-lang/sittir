@@ -94,6 +94,11 @@ pub trait EngineGrammar: Copy {
         let _ = (nodes, at);
         None
     }
+    /// Whether the read of `list` takes its child `child` for a separator
+    /// (`Router::separates`).
+    fn separates(self, list: &Kid, child: &Kid) -> bool {
+        self.router(list.grammar, list.display).is_some_and(|router| router.separates(child))
+    }
     /// How a node with these ids finds its slots, as its read does
     /// (`ReadNode::router`); none for a node read without slots, or a
     /// grammar with no nodes.
@@ -1102,7 +1107,7 @@ impl<G: EngineGrammar> Backing<G> for ParsedTree<G> {
 
     fn cover_side<'t>(&'t self, nodes: &mut Navigation<'t>, index: NodeIndex, side: TriviaSide) -> Option<&'t crate::trivia_table::Table> {
         let grammar = self.grammar;
-        self.trivia.cover(crate::trivia_table::Source { nodes, routes: &|nodes: &mut dyn Nodes<'_>, at: &Kid| grammar.slot_routes(nodes, at) }, index, side)
+        self.trivia.cover(crate::trivia_table::Source { nodes, routes: &|nodes: &mut dyn Nodes<'_>, at: &Kid| grammar.slot_routes(nodes, at), separates: &|list: &Kid, child: &Kid| grammar.separates(list, child) }, index, side)
     }
 
     fn depth_members(&self, nodes: &mut Navigation<'_>) -> Option<&crate::trivia_table::DepthMembers> {
@@ -1684,7 +1689,7 @@ impl<G: EngineGrammar> ParsedTree<G> {
     #[must_use]
     pub fn placed_trivia(&self) -> &Placement {
         let grammar = self.grammar;
-        self.trivia.place_all(crate::trivia_table::Source { nodes: &mut self.nodes(), routes: &|nodes: &mut dyn Nodes<'_>, at: &Kid| grammar.slot_routes(nodes, at) });
+        self.trivia.place_all(crate::trivia_table::Source { nodes: &mut self.nodes(), routes: &|nodes: &mut dyn Nodes<'_>, at: &Kid| grammar.slot_routes(nodes, at), separates: &|list: &Kid, child: &Kid| grammar.separates(list, child) });
         &self.trivia
     }
 }
@@ -2212,8 +2217,8 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
             return None;
         }
         let list = self.kid(index)?;
-        let kinds = self.tree.grammar().surface_kinds();
-        crate::trivia_table::edge_item(&mut self.nodes, &list, kinds, side).map(|item| item.index)
+        let grammar = self.tree.grammar();
+        crate::trivia_table::edge_item(&mut self.nodes, &list, grammar.surface_kinds(), side, &|list, child| grammar.separates(list, child)).map(|item| item.index)
     }
 
     /// The sides `at` renders between, as the tree gives each node's
