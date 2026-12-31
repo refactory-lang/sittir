@@ -11721,6 +11721,10 @@ The functions declared so far, in the order the builders were emitted: the body 
 
 The builders a piece of generated code calls or passes on, each once, in the order it names them. A name inside a quoted string, as in a refusal's message, does not count.
 
+### `packages/codegen/src/emitters/factories.ts::FactoryEmitter::finalizeWith`
+
+`factories/with.ts`: the `$with` setter functions of every kind, one for each setter name. The node views of both storages name them, so they stand in neither storage's own module.
+
 ### `packages/codegen/src/emitters/factories.ts::FactoryEmitter::finalizeRecords`
 
 The text of `factories/records.ts`: the record backend's builders, with the same preamble and maps as `objects.ts` and the shared record stores added to its imports. Its table of views names each kind's setters from `setters.ts`. Only an engine that builds records loads it (`useRecordConstruction`).
@@ -13487,6 +13491,14 @@ What makes a view read as an array: the slot an owner keeps its list in (`owns`)
 ### `packages/codegen/src/emitters/node-members.ts::ObjectViewTable`
 
 The object views of one pass, by kind.
+
+### `packages/codegen/src/emitters/node-members.ts::ObjectViewTable::setterFunctionNames`
+
+The name of each setter function a node's `$with` names, in order: what a module that writes the views imports.
+
+### `packages/codegen/src/emitters/node-members.ts::ObjectViewTable::setterFunctionLines`
+
+The setter functions themselves, one for each setter name whatever kinds have it: each takes its arguments to `callSetter` under that name.
 
 ### `packages/codegen/src/emitters/node-members.ts::ObjectViewTable::add`
 

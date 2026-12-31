@@ -21,7 +21,7 @@ describe('utils runtime binding emission', () => {
 		expect(factoriesSrc).toMatch(/import \{ currentHandle[^}]*\} from '@sittir\/common\/utils';/);
 		expect(factoriesSrc).not.toContain('methodsEngine');
 		expect(wrapSrc).not.toContain('withMethods');
-		expect(wrapSrc).toContain('currentHandle');
+		expect(wrapSrc).toContain('viewInScope');
 		expect(wrapSrc).not.toContain('_treeEngine');
 		expect(wrapSrc).toContain('inTreeEngine(tree, ');
 	});

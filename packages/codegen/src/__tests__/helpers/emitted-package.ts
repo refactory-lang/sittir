@@ -44,6 +44,7 @@ export async function typeProbe(pkg: EmittedPackage, probe: string): Promise<Typ
 				'is.ts': flatSpecifiers(emitThroughPin('src/is.ts', pkg.is).text!),
 				'objects.ts': flatSpecifiers(pkg.factories),
 				'data.ts': flatSpecifiers(pkg.factoriesData),
+				'with.ts': flatSpecifiers(pkg.factoriesWith),
 				'factories.ts': "export * from './objects.ts';",
 				...(pkg.optionSlots === undefined ? {} : { 'option-slots.ts': flatSpecifiers(pkg.optionSlots) }),
 				'from.ts': flatSpecifiers(coerceText(pkg.from)),
