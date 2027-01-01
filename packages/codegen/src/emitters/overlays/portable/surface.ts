@@ -13,6 +13,7 @@ export interface PortableSurfaceConfig {
 	readonly aliases: readonly VocabularyAlias[];
 	readonly root: NamespaceNode;
 	readonly kindIdOf: (kind: string) => string;
+	readonly isTested: (path: string, kind: string) => boolean;
 	readonly textsOf: TextsOf;
 	readonly modifierTypes: readonly (readonly [typeName: string, flags: readonly string[]])[];
 	readonly slotModifierTypes: readonly (readonly [typeName: string, slots: readonly (readonly [accessor: string, flags: readonly string[]])[]])[];
@@ -24,7 +25,7 @@ export function fixedTextsOf(fixedText: Iterable<readonly [kind: string, text: s
 	return ({ path, kinds, targets }) => [...new Set([...kinds.flatMap((kind) => textById.get(kindIdOf(kind)) ?? []), ...textsClaimedAt(claimed, path, targets)])].sort();
 }
 
-export function emitPortableSurface({ nodeType, namespaces, aliases, root, kindIdOf, textsOf, modifierTypes: flagTypes, slotModifierTypes: slotFlagTypes }: PortableSurfaceConfig): string {
+export function emitPortableSurface({ nodeType, namespaces, aliases, root, kindIdOf, isTested, textsOf, modifierTypes: flagTypes, slotModifierTypes: slotFlagTypes }: PortableSurfaceConfig): string {
 	const aliasPaths = new Set(aliases.map((alias) => alias.path));
 	const nodes = descendants(root);
 	const byPath = new Map([root, ...nodes].map((n) => [n.path, n]));
@@ -32,16 +33,24 @@ export function emitPortableSurface({ nodeType, namespaces, aliases, root, kindI
 	const members = (under: string, at: string): string[] =>
 		[...byPath.get(under)!.children].map(([name, child]) => `readonly ${q(name)}: ${at}[${q(child.path)}]`);
 	const structurePathsOf = ({ structurePaths: { under, also } }: NamespaceNode): string => [...under.flatMap((root) => [q(root), `\`${root}.\${string}\``]), ...also.map(q)].join(' | ');
-	const idsOf = (kinds: readonly string[]): string[] => [...new Set(kinds.map(kindIdOf))];
+	const idsOf = (kinds: readonly string[]): string => [...new Set(kinds.map(kindIdOf))].join(' | ');
+	const tested = nodes.flatMap(({ path, kinds }) => {
+		const among = kinds.filter((kind) => isTested(path, kind));
+		return among.length === 0 ? [] : [`\t${q(path)}: ${idsOf(among)};`];
+	});
 	return [
 		GENERATED_HEADER,
 		'',
-		"import type { PortableGuard } from '@semmetree/types';",
+		"import type { PortableGuardAt } from '@semmetree/types';",
 		`import type { TSKindId } from '${moduleSpecifier(PORTABLE_SURFACE_FILE, 'kinds.ts')}';`,
 		`import type { ${nodeType} } from '${moduleSpecifier(PORTABLE_SURFACE_FILE, 'types.ts')}';`,
 		'',
 		'export interface PortableIds {',
-		...nodes.map((n) => `\t${q(n.path)}: ${idsOf(n.kinds).join(' | ')};`),
+		...nodes.map((n) => `\t${q(n.path)}: ${idsOf(n.kinds)};`),
+		'}',
+		'',
+		'export interface PortableTested {',
+		...tested,
 		'}',
 		'',
 		'export interface PortableTexts {',
@@ -56,8 +65,21 @@ export function emitPortableSurface({ nodeType, namespaces, aliases, root, kindI
 		...nodes.map((n) => `\t${q(n.path)}: ${braces([namespaces.has(n.path) || aliasPaths.has(n.path) ? `readonly $namespace: ${q(n.path)}` : `readonly $path: ${q(n.path)}`, ...members(n.path, 'PortableKindsAt')])};`),
 		'}',
 		'',
+		'export interface NodeGuardTypes {',
+		'\treadonly ids: PortableIds;',
+		'\treadonly tested: PortableTested;',
+		'\treadonly texts: PortableTexts;',
+		'\treadonly structures: {};',
+		`\treadonly node: ${nodeType};`,
+		'\treadonly kind: TSKindId;',
+		'}',
+		'',
+		'export interface SurfaceGuardTypes extends NodeGuardTypes {',
+		'\treadonly structures: PortableStructurePaths;',
+		'}',
+		'',
 		'export interface PortableIsAt {',
-		...nodes.map((n) => `\t${q(n.path)}: PortableGuard<PortableIds[${q(n.path)}], ${nodeType}, TSKindId, PortableTexts[${q(n.path)}]> & ${braces(members(n.path, 'PortableIsAt'))};`),
+		...nodes.map((n) => `\t${q(n.path)}: PortableGuardAt<NodeGuardTypes, ${q(n.path)}> & ${braces(members(n.path, 'PortableIsAt'))};`),
 		'}',
 		'',
 		`export interface PortableKinds ${braces(members('', 'PortableKindsAt'))}`,

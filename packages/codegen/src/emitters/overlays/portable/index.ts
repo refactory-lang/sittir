@@ -19,7 +19,7 @@ import { uncoveredListPresets } from './list-presets.ts';
 import type { Body } from '@semmetree/model/render-body';
 import { ownTextClaimsOf, portableFactOf, presenceKeywordOf, readTestOf, slotsTestedPresent, slotSubjectOf } from './read-tests.ts';
 import { emitPortableSurface, fixedTextsOf } from './surface.ts';
-import { claimedTextsOf } from './guarded-paths.ts';
+import { claimedTextsOf, guardedPathsOf } from './guarded-paths.ts';
 import { descendants, namespaceTree } from './namespaces.ts';
 import { portableReadTable } from './read-table.ts';
 import type { PortableReadTable } from '@semmetree/model/portable-read-table';
@@ -145,6 +145,20 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 	const coverage = familyCoverageOf({ routes, nodeMap, table: build.table, readTest, kindEntries });
 	const map = emitPortableMap({ routes, input, nodeMap, kindEntries, readTest, table: build.table, claims: build.claims, holes: build.holes, presetCarried: build.presetCarried, covered: new Set([...coverage.map(({ entry }) => entry), ...[...routes.readEntries].flatMap(([kind, list]) => list.filter((entry) => !holdsChildTests(input.model, kind, entry.claim)))]), totalIntegerReads: build.totalIntegerReads, freeTextClosedBy: build.freeTextClosedBy, modifiers: new Map([...plansByKind].map(([kind, plans]) => [kind, [...plans.keys()]])) });
 	const table = withHeldSlots(build.table, map.slots);
+	const read = portableReadTable({
+		root,
+		namespaces: input.vocabulary.namespaces,
+		aliases: input.vocabulary.aliases,
+		routes,
+		readTest,
+		factOf,
+		typeOf,
+		fixedText,
+		literals,
+		modifiers: flags,
+		slotModifiers: new Map([...slotFlags].map(([id, { slots }]) => [id, slots]))
+	});
+	const testedKinds = new Map(guardedPathsOf(read, []).map(({ path, tested }) => [path, new Set<number | undefined>(tested.map(({ kind }) => kind))]));
 	return {
 		emit: {
 			grammar: input.grammar,
@@ -210,23 +224,12 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 			aliases: input.vocabulary.aliases,
 			root,
 			kindIdOf,
+			isTested: (path, kind) => testedKinds.get(path)?.has(typeOf(kind)) === true,
 			textsOf,
 			modifierTypes: flagTypes,
 			slotModifierTypes: slotFlagTypes
 		}),
-		read: portableReadTable({
-			root,
-			namespaces: input.vocabulary.namespaces,
-			aliases: input.vocabulary.aliases,
-			routes,
-			readTest,
-			factOf,
-			typeOf,
-			fixedText,
-			literals,
-			modifiers: flags,
-			slotModifiers: new Map([...slotFlags].map(([id, { slots }]) => [id, slots]))
-		})
+		read
 	};
 }
 

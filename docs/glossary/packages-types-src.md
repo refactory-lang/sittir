@@ -2962,6 +2962,18 @@ The string input accepted for path `P`: the string members of its input type, or
 
 What a grammar's map states for a member of a path, in a one-element tuple, or the empty tuple where it states nothing. The tuple keeps a stated `never` apart from nothing stated.
 
+### `packages/types/src/portable.ts::ReadsAs`
+
+The mark a guard leaves on what it had to look into, in a property no value has. TypeScript drops a type from the branch of a failed guard where that type fits what the guard narrows to. A kind id fits a union of kind ids, so a guard for `declaration.member.method.private` that narrows a node to "a method" would drop every method when it fails, and not only the private ones. No type fits the marked one until a guard gave it the mark, so the node stays. The names are the keys of an object type, since two guards that both pass leave two marks, and two different texts would meet in `never`.
+
+### `packages/types/src/portable.ts::PortableGuardTypes`
+
+What the generator states about a language's guards, in one place for both of its guard trees (`emitPortableSurface`): the language's own, which take no structures, and those of a portable surface.
+
+### `packages/types/src/portable.ts::PortableGuardAt`
+
+A path's guard from what the language states at it. The kinds the path's test has to look into (`tested`) get the path's mark (`ReadsAs`), and the others stay as they are, so a guard that the kind alone decides still rules its kinds out. The marks are made here and not in the ids, because a query reads the ids too, as the kinds to look for.
+
 ### `packages/types/src/portable.ts::PortableSurfaceGuards`
 
 The type of a portable surface's `is`: the language's guard tree with each guard also taking structures. It is a mapped type over the interfaces the language's own guards already have, so it is instantiated only where a surface's `is` is read.

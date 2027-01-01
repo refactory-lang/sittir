@@ -48,7 +48,10 @@ export type {
 	PortableModules,
 	ModifierSteps,
 	PortableGuard,
+	PortableGuardAt,
+	PortableGuardTypes,
 	PortableSurfaceGuards,
+	ReadsAs,
 	PortableKind,
 	PortableNamespace,
 	PortableTypes

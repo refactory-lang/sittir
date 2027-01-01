@@ -713,7 +713,7 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: Pi
 						record(
 							member('map', map.name),
 							member('kinds', 'PortableKinds'),
-							member('is', typeRef('PortableSurfaceGuards', 'PortableIs', 'PortableIds', 'PortableTexts', 'PortableStructurePaths', nodeType, 'TSKindId')),
+							member('is', typeRef('PortableSurfaceGuards', 'PortableIs', 'SurfaceGuardTypes')),
 							member('build', typeQuery('portableBuild'))
 						)
 					)
@@ -785,7 +785,7 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: Pi
 			imported('./is.js', specifier('isMember'), specifier('membersOf'), typeSpecifier('is')),
 			...bound.flatMap(({ surface, query, build, map }) => [
 				values(query, 'queryPaths', 'queryModifiers', 'querySlotModifiers'),
-				types(surface, 'PortableIds', 'PortableIs', 'PortableKinds', 'PortableStructurePaths', 'PortableTexts'),
+				types(surface, 'PortableIs', 'PortableKinds', 'SurfaceGuardTypes'),
 				types(build, 'portableBuild'),
 				types(map.module, map.name)
 			]),

@@ -5,13 +5,7 @@ import type { ir as looseIr } from './ir.js';
 import type { ir as strictIr } from './ir-strict.js';
 import { isMember, membersOf, type is } from './is.js';
 import { queryPaths, queryModifiers, querySlotModifiers } from './portable/query.js';
-import type {
-	PortableIds,
-	PortableIs,
-	PortableKinds,
-	PortableStructurePaths,
-	PortableTexts
-} from './portable/index.js';
+import type { PortableIs, PortableKinds, SurfaceGuardTypes } from './portable/index.js';
 import type { portableBuild } from './portable/build.js';
 import type { TypeScriptMap } from './portable/map.js';
 import type { TSKindId } from './kinds.js';
@@ -54,14 +48,7 @@ export interface TypescriptAPI extends LanguageAPI {
 	readonly portable: {
 		readonly map: TypeScriptMap;
 		readonly kinds: PortableKinds;
-		readonly is: PortableSurfaceGuards<
-			PortableIs,
-			PortableIds,
-			PortableTexts,
-			PortableStructurePaths,
-			TypescriptNode,
-			TSKindId
-		>;
+		readonly is: PortableSurfaceGuards<PortableIs, SurfaceGuardTypes>;
 		readonly build: typeof portableBuild;
 	};
 }

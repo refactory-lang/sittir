@@ -16,7 +16,12 @@ describe('a portable guard', () => {
 	});
 
 	it('narrows by a namespace to every kind read under it', () => {
-		if (is.declaration(node)) expectTypeOf(node.$type).toEqualTypeOf<NodeKindsOf<PortableIds['declaration']>>();
+		if (is.declaration(node)) expectTypeOf(node.$type).toExtend<NodeKindsOf<PortableIds['declaration']>>();
+	});
+
+	it('keeps a kind it has to look into, where it fails: a parameter with attributes may hold no declaration', () => {
+		if (is.declaration(node)) return;
+		expectTypeOf<Extract<(typeof node)['$type'], PortableIds['declaration']>>().toEqualTypeOf<TSKindId.AttributedParameter>();
 	});
 
 	it('keeps the node\'s own type', () => {

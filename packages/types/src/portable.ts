@@ -52,7 +52,7 @@ type PathsMayMeet<A extends string, B extends string> = A extends unknown ? (B e
 /**
  * Whether `value` reads as a vocabulary path or one under it, narrowing it to the grammar kinds read there, or to their texts.
  *
- * @typeParam Ids - The grammar kinds read at or under the path.
+ * @typeParam Ids - The grammar kinds read at or under the path, marked (`ReadsAs`) where the kind alone doesn't decide it.
  * @typeParam Node - The grammar's node union; a node of another language, or one whose language is unknown, is refused.
  * @typeParam Kind - The grammar's kind-id enum: a bare kind id of the language is read by its kind and fixed text. A value typed as
  * a plain `number` is still admitted by the type, since a numeric enum accepts one.
@@ -83,22 +83,59 @@ export type PortableGuard<
 					: never
 				: T & { readonly $type: Ids };
 
+declare const readsAs: unique symbol;
+
 /**
- * The guards of a language's portable surface: at each path of `Is`, the language's guard, which also takes a structure and narrows it to
- * the `$path`s of `Paths` the guard holds for. It is computed where it is read, so a program that never looks at a surface's `is` pays
- * nothing for it.
+ * Marks a value that a guard had to look into: what it is can't be told from its type alone. A guard that fails keeps such a value's type,
+ * since one of the same type may have passed.
+ *
+ * @typeParam Names - What the guards that passed found: the paths, each with its own mark, so that one guard doesn't answer for another.
+ */
+export type ReadsAs<Names extends string> = { readonly [readsAs]: { readonly [N in Names]: true } };
+
+/** What types a language's guards, each but the last two by vocabulary path. */
+export interface PortableGuardTypes {
+	/** The grammar kinds read at or under the path. */
+	readonly ids: object;
+	/** Those of them that are read as the path only where the node itself says so. */
+	readonly tested: object;
+	/** The fixed texts of the tokens read at or under the path. */
+	readonly texts: object;
+	/** The `$path`s of the structures the guard holds for. */
+	readonly structures: object;
+	/** The grammar's node union. */
+	readonly node: { readonly $type: number };
+	/** The grammar's kind-id enum. */
+	readonly kind: number;
+}
+
+type HeldAt<ByPath, P> = P extends keyof ByPath ? ByPath[P] : never;
+
+type GuardedIds<Ids, Tested, P extends string> = [Tested] extends [never] ? Ids : Exclude<Ids, Tested> | (Tested & ReadsAs<P>);
+
+/**
+ * The guard of a path.
+ *
+ * @typeParam G - What types the language's guards.
+ * @typeParam P - The path.
+ */
+export type PortableGuardAt<G extends PortableGuardTypes, P extends string> = PortableGuard<
+	GuardedIds<HeldAt<G['ids'], P>, HeldAt<G['tested'], P>, P> & number,
+	G['node'],
+	G['kind'],
+	HeldAt<G['texts'], P> & string,
+	HeldAt<G['structures'], P> & string
+>;
+
+/**
+ * The guards of a language's portable surface: at each path of `Is`, the guard of that path. It is computed where it is read, so a program
+ * that never looks at a surface's `is` pays nothing for it.
  *
  * @typeParam Is - The language's guards, whose segments are the paths.
- * @typeParam Ids - Per path, the grammar kinds read at or under it.
- * @typeParam Texts - Per path, the fixed texts of the tokens read at or under it.
- * @typeParam Paths - Per path, the `$path`s of the structures its guard holds for.
- * @typeParam Node - The grammar's node union.
- * @typeParam Kind - The grammar's kind-id enum.
+ * @typeParam G - What types them.
  */
-export type PortableSurfaceGuards<Is, Ids, Texts, Paths, Node extends { readonly $type: number }, Kind extends number, At extends string = ''> = (At extends keyof Ids & keyof Texts & keyof Paths
-	? PortableGuard<Ids[At] & number, Node, Kind, Texts[At] & string, Paths[At] & string>
-	: unknown) & {
-	readonly [K in keyof Is & string]: PortableSurfaceGuards<Is[K], Ids, Texts, Paths, Node, Kind, At extends '' ? K : `${At}.${K}`>;
+export type PortableSurfaceGuards<Is, G extends PortableGuardTypes, At extends string = ''> = (At extends keyof G['ids'] ? PortableGuardAt<G, At> : unknown) & {
+	readonly [K in keyof Is & string]: PortableSurfaceGuards<Is[K], G, At extends '' ? K : `${At}.${K}`>;
 };
 
 /** A language's portable types: its grammar map, which types a parse's projection, its vocabulary namespaces of kind ids and of guards, and its build functions. */

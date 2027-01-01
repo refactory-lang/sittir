@@ -35,6 +35,7 @@ const emit = async (scm: string, changed: Partial<PortableSurfaceConfig> = {}) =
 		aliases: [],
 		root: namespaceTree(readEntries, [], []),
 		kindIdOf,
+		isTested: () => false,
 		textsOf: fixedTextsOf([], [], kindIdOf),
 		modifierTypes: [],
 		slotModifierTypes: [],
@@ -70,7 +71,7 @@ describe('emitPortableSurface', () => {
 			'\t"expression": { readonly $path: "expression"; readonly "assignment": PortableKindsAt["expression.assignment"]; readonly "binary": PortableKindsAt["expression.binary"]; readonly "call": PortableKindsAt["expression.call"] };'
 		);
 		expect(text).toContain(
-			'\t"expression.call": PortableGuard<PortableIds["expression.call"], TestNode, TSKindId, PortableTexts["expression.call"]> & { readonly "nested": PortableIsAt["expression.call.nested"] };'
+			'\t"expression.call": PortableGuardAt<NodeGuardTypes, "expression.call"> & { readonly "nested": PortableIsAt["expression.call.nested"] };'
 		);
 		expect(text).toContain('export interface PortableIs { readonly "expression": PortableIsAt["expression"] }');
 		expect(text).toContain('\t"expression.call": "expression.call" | `expression.call.${string}`;');
@@ -83,8 +84,20 @@ describe('emitPortableSurface', () => {
 		expect(text).toContain('\t"expression.assignment": { readonly $namespace: "expression.assignment"; readonly "add": PortableKindsAt["expression.assignment.add"] };');
 		expect(text).toContain('\t"expression.assignment.add": { readonly $path: "expression.assignment.add" };');
 		expect(text).toContain(
-			'\t"expression.assignment": PortableGuard<PortableIds["expression.assignment"], TestNode, TSKindId, PortableTexts["expression.assignment"]> & { readonly "add": PortableIsAt["expression.assignment.add"] };'
+			'\t"expression.assignment": PortableGuardAt<NodeGuardTypes, "expression.assignment"> & { readonly "add": PortableIsAt["expression.assignment.add"] };'
 		);
+	});
+
+	it('names the kinds a guard has to look into, which a guard that fails keeps in the type', async () => {
+		const text = await emit(SCM, { isTested: (path, kind) => path === 'expression.binary.add' && kind === 'binary' });
+		expect(text).toContain('export interface PortableTested {\n\t"expression.binary.add": TSKindId.Binary;\n}');
+		expect(await emit(SCM)).toContain('export interface PortableTested {\n}');
+	});
+
+	it('types a surface\'s guards as the language\'s own and by the structures they hold for', async () => {
+		const text = await emit(SCM);
+		expect(text).toContain('\treadonly tested: PortableTested;\n\treadonly texts: PortableTexts;\n\treadonly structures: {};\n\treadonly node: TestNode;\n\treadonly kind: TSKindId;\n}');
+		expect(text).toContain('export interface SurfaceGuardTypes extends NodeGuardTypes {\n\treadonly structures: PortableStructurePaths;\n}');
 	});
 
 	it('types a path by the fixed texts of the kinds read at or under it, but not by a literal kind\'s', async () => {
