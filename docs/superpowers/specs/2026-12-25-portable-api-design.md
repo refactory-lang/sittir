@@ -211,7 +211,7 @@ A path can have several forms in a grammar: a struct with fields or with positio
 4. the slots that are given: everything the form needs, nothing it doesn't have;
 5. the kinds of the values in a slot. Of two forms where one takes less, that one first;
 6. the grammar's default (`variant(…, { default: true })`, `arm.default`, `preference()`), written only where a tie needs it (the user, 2026-10-28);
-7. the place. A form that one place alone takes is built there, and by itself it is refused, unless it is the path's default form ([bindings spec, section 3.2](2026-09-13-bindings-and-vocabulary-design.md#32-path-and-kind-set)). Python writes `expression.assignment` as `x = a` where a statement stands and at the right of another `=`, and as `x := a` inside an expression. By itself it is `x = a` (the user, 2026-12-31). That node is a statement's, so a call refuses it as an argument, and the structure gives `f(x := a)`. *Python's two forms aren't built ([plan](../plans/2026-11-13-portable-generated-builders.md), Task 14).*
+7. the place. A form that one place alone takes is built there, and by itself it is refused, unless it is the path's default form ([bindings spec, section 3.2](2026-09-13-bindings-and-vocabulary-design.md#32-path-and-kind-set)). Python writes `expression.binary.assignment` as `x = a` where a statement stands and at the right of another `=`, and as `x := a` inside an expression. By itself it is `x = a` (the user, 2026-12-31). That node is a statement's, so a call refuses it as an argument, and the structure gives `f(x := a)`. *Python's two forms aren't built ([plan](../plans/2026-11-13-portable-generated-builders.md), Task 14).*
 
 A tie that remains stops the generation. Nothing is guessed at run time.
 

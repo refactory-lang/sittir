@@ -4,17 +4,17 @@
 
 **Goal:** A portable slot's type no longer names a kind that its builder can't place, so a call that compiles doesn't throw.
 
-**Architecture:** C#'s statements are corrected in the grammar. The operand of `++` and the left side of an assignment get a smaller set in the vocabulary, and the generator keeps of a slot only what both the grammar and that set hold. A modifier can name the one path whose slot it stands in. Go's embedded field gets a path of its own.
+**Architecture:** C#'s statements are corrected in the grammar. In every grammar the operand of `++` and the left side of an assignment name one hidden rule, the set of what can be assigned to, and assignment becomes a form of `binary_expression`. A modifier can name the one path whose slot it stands in. Go's embedded field gets a path of its own.
 
 **Tech Stack:** the grammar layers and `bindings.scm` of c#, go and typescript, the vocabulary (`packages/types/src/vocabulary`), the bindings generator (`packages/codegen/src/bindings`), the portable emitters (`packages/codegen/src/emitters/overlays/portable`), vitest.
 
 **Spec:** [bindings](../specs/2026-09-13-bindings-and-vocabulary-design.md): Decided (2027-01-01), 3.3 (a modifier names its slot's path), 4.3 (`struct-embedding`), 4.5 (`V.Expression.Target`). [Shared grammar rules](../specs/2026-12-25-grammar-rules-design.md), section 1, for c#.
 
-**Status:** not started. Reviewer: smtree-design. It answers [issue 1813](https://github.com/refactory-lang/sittir/issues/1813). Tasks 2 and 3 change the emitter that also lists a map's refused words, so they start after that change is on master.
+**Status:** not started. Reviewer: smtree-design. It answers [issue 1813](https://github.com/refactory-lang/sittir/issues/1813). Task 3 changes the emitter that also lists a map's refused words, so it starts after that change is on master. Task 2 is a pull request of its own across the six grammars.
 
 ## Global Constraints
 
-- Only Task 1 changes a parser. `f()++` keeps parsing in every language.
+- Tasks 1 and 2 change parsers. Task 2 changes all six, and code that compiles parses to the same tree as before, but for the names of the kinds it renames.
 - A read of a path goes into that path's build: `reads-fit.portable.test-d.ts` and `map-fits.portable.test-d.ts` stay as they are and pass in every language.
 - The rows of "the type names a path whose kind the slot's build has no route for" leave `packages/tools/portable-input-exceptions.json`: c# 157, java 26, go 10, typescript 1. No row is added to the file.
 - A type never takes less than the compiler does. Where the two can't agree, it takes more.
@@ -55,21 +55,42 @@
 
 Tried in a throwaway clone: `'.': narrow.except(match('parenthesized_expression'))` takes the parentheses out of every statement slot. Not tried: the unary forms. Roslyn also refuses `for (i++; i < 3; (i))`, whose parts are statement expressions in the standard, while the grammar takes any expression there. Include it if the same rule can stand there without a new conflict; otherwise write what stopped it in the pull request.
 
-### Task 2: What can be assigned to
+### Task 2: What can be assigned to, and assignment as a binary expression
 
-**Status:** on hold, don't start. The user decided on 2027-01-01 that a hidden kind in each grammar states the set, not the types alone ([bindings spec](../specs/2026-09-13-bindings-and-vocabulary-design.md), Decided). smtree-design rewrites this task.
-
-96 rows of c#, 26 of java.
+96 rows of c#, 26 of java. The user decided the shape on 2027-01-01 ([bindings spec, section 4.5](../specs/2026-09-13-bindings-and-vocabulary-design.md#45-slots-are-typed-by-kind-sets)).
 
 **Files:**
-- Modify: `packages/types/src/vocabulary/expression.ts` (`Target`, `Assignment`, `Compound`), `packages/types/src/vocabulary/pattern.ts` (`AnyWithTarget` in place of `AnyWithExpression`), `features/increment-decrement/expression.ts`, `features/go-expressions/expression.ts` (`targets`), and every other slot typed `V.Pattern.AnyWithExpression`
-- Modify: `packages/codegen/src/bindings/pinned-vocabulary.ts`, `packages/codegen/src/bindings/vocabulary.ts` (`VocabularySlot`), `packages/codegen/src/emitters/overlays/portable/exact.ts`, `packages/codegen/src/emitters/overlays/portable/build.ts`
-- Test: `packages/codegen/src/bindings/__tests__/vocabulary.test.ts`, `packages/codegen/src/emitters/overlays/portable/__tests__/exact.test.ts`, `packages/<lang>/tests/targets.portable.test-d.ts` for the six languages
+- Modify: `packages/<lang>/grammar.smtree.ts` and `packages/<lang>/bindings.scm` for c#, go, java, python, rust and typescript
+- Modify: `packages/types/src/vocabulary/expression.ts` (`Target`, `Binary.Assignment`, `ExpressionShortened`, the alias `Assignment`), `packages/types/src/vocabulary/pattern.ts` (`AnyWithTarget` in place of `AnyWithExpression`), `features/increment-decrement/expression.ts`, `features/go-expressions/expression.ts` (`targets`), and every file that names `expression.assignment` or `V.Pattern.AnyWithExpression`
+- Modify: `packages/codegen/src/bindings` (a claim on a kind-set's rule)
+- Test: `packages/<lang>/tests/targets.test.ts` and `targets.portable.test-d.ts` for the six languages
 
 **Interfaces:**
-- Produces: `V.Expression.Target<G>` and `V.Pattern.AnyWithTarget<G>`, unions written with `gate.In<G, features.X, …>` for what a feature adds (the spec's table). `VocabularySlot.target?: readonly string[]`, the paths of the set for a slot whose declared type names one of the two, for a given composition. It stands beside `admitsNull` and is read the same way, from the fourth argument of `Slot`.
+- Produces: the hidden rule `_target_expression` in each grammar, claimed `(_target_expression) @expression.target`. `V.Expression.Target<G>` and `V.Pattern.AnyWithTarget<G>`, unions written with `gate.In<G, features.X, …>` for what a feature adds. The path `expression.binary.assignment` with `.compound.<operator>` beneath it, and its alias `expression.assignment`.
 
-- [ ] **Step 1: The types, failing tests first.** For java:
+- [ ] **Step 1: Samples, failing first.** Per language, what its compiler takes must parse without an error and what it refuses must not. Each list goes through the compiler too.
+
+| | parses | is refused |
+|---|---|---|
+| c# | `(a)++;` `*(int*)p = 5;` `a?.b = c;` `a?[0] = c;` `(var a, b) = t;` `f() = 1;` `checked(a)++;` `a!++;` `x = -a++;` `x = y = z;` `g(e => e.x += null);` `x = a ? b : c = d;` | `(a, b) += t;` `1++;` `++1;` `a + b = c;` `-a = 1;` `new A() = 1;` `typeof(A)++;` |
+| rust | `*p -= 1;` `**a = b;` `*a.b() = c;` `(a, b) = t;` `[a, b] = t;` `U(a, b) = u;` `_ = f();` `self.x = y;` `g(\|x\| *x = 0);` `return a = b;` | `-a = 1;` `a + b = c;` `f() += 1;` `1 = a;` `(a, b) += t;` `&a = b;` `a as u8 = b;` |
+| go | `*p--` `a, b.c, d[i] = 1, 2, 3` `for k, v = range m {}` `f().x = 1` `for iota := 0; ; iota++ {}` | `f()++` `a, g() = 1, 2` `-a += 1` `f(a = b)` |
+| java | `--a.b;` `(a)++;` `a[i] += 1;` `@B(c = 1)` | `f()++;` `++1;` `a.f() += 1;` |
+| typescript | `--a.b;` `(a)++;` `a!++;` `f().x++;` `await++;` `x = a++ + b;` | `f()++;` `++1;` |
+| python | `a.b += 1` `a[0] += 1` `(a) += 1` `a, b = t` | `a, b += 1` `f() += 1` |
+
+- [ ] **Step 2: The rule `_target_expression`,** a supertype, and the slots that name it: the operand of `++` and `--`, the left side of `+=`, and of `=` beside what the language takes apart.
+	- **Typescript and python** have it already under other names: `_augmented_assignment_lhs` takes the new name and `++` uses it, and `augmented_assignment` takes it instead of `_left_hand_side`, which also holds `a, b`.
+	- **Java** names it in both update forms and in `assignment_expression`.
+	- **Go and rust** split `unary_expression` first, so that `*p` is a form of its own. Go's `targets` are a list of it in a plain assignment, a receive and a range clause.
+	- **C#** splits `assignment_expression` into `=` and the compound operators. `this`, a name, a member, a subscript and a parenthesized one of these go into one hidden group that `lvalue_expression`, `_primary_expression` and the operand of postfix `++` all name. Without that group the table grows by half for the postfix form alone. `a?.b` and `a?[0]` stand beside the target under `=` and `+=`, not under `++`.
+- [ ] **Step 3: C# and rust refuse an operator's result on the left.** Two parts belong together:
+	- Each arm of `_target_expression` has the precedence -1, and in rust so has each form that `=` takes apart. In `*a = b` the parser then finishes `*a` before it looks at `=`. Without it rust reads `*(a = b)`.
+	- Each assignment rule has a second arm that never completes, as go's and python's rules with `_refused` have: an expression closed by its operator, then `=` or the compound operator, then `_refused`. In c# that is a binary, prefix, cast, `await`, `is`, `as`, range, `switch` and `with` expression, in rust a unary expression but `*p`, a binary, cast, reference and range expression. Nothing that can end in an assignment stands there: no lambda, closure, conditional, `return`, or assignment. Without this arm every operand can hold an assignment, and c#'s table doubles.
+	- C#'s `spread_element` gets the dynamic precedence 1. Otherwise `[.. a]` reads as a range.
+- [ ] **Step 4: Assignment is a form of `binary_expression`.** The rule is a supertype of its forms, assignment and compound assignment among them. In go and python the expression rule names the other forms, and the statement rule names the two.
+- [ ] **Step 5: The vocabulary and the claims.** `expression.assignment` and all beneath it move to `expression.binary.assignment`; the alias and `ExpressionShortened` keep the short names. A claim on a hidden rule whose path is a kind-set makes no kind. It checks that the rule has the kind-set's name and that the claims of its members are the vocabulary's set for the language, in both directions.
+- [ ] **Step 6: Types.** For java:
 
 ```ts
 type Increment = V.PathInput<JavaMap, 'expression.update.increment'>;
@@ -77,17 +98,26 @@ export const name: Increment = { $path: 'expression.update.increment', argument:
 export const member: Increment = { $path: 'expression.update.increment', argument: { $path: 'expression.member', object: 'a', property: 'b' } };
 // @ts-expect-error a sum can't be assigned to
 export const sum: Increment = { $path: 'expression.update.increment', argument: { $path: 'expression.binary.arithmetic.add', left: 'a', right: 'b' } };
-// @ts-expect-error nor by its short path
-export const short: Increment = { $path: 'expression.update.increment', argument: { $path: 'arithmetic.add', left: 'a', right: 'b' } };
 ```
 
-	The other languages have the same four and their own: c# takes `expression.call` and refuses a tuple for `+=`; typescript takes `expression.cast.non_null` and refuses `expression.call`; go refuses `expression.cast.assertion`; rust takes `expression.collection.tuple` for `=` and refuses it for `+=`; python takes a pattern for `=` and refuses it for `+=`.
-- [ ] **Step 2: The set,** in the vocabulary, as the spec's table has it. A pattern pair's `key` spells `V.Pattern.Any<G> | V.Expression.Any<G>`.
-- [ ] **Step 3: The narrowing.** In `exactSetsOf`, a slot with `target` keeps the paths that lie at one of its paths or beneath it, and with them their readers, narrowings, raw arms and texts. Test: a slot without `target` is unchanged, and a path that the grammar has and the declared type lacks is still a misfit there.
-- [ ] **Step 4: The builders' places.** The same set leaves the slot's seats in `build.ts`, so a value of another kind, a number and a boolean meet the refusal that exists: `expression.update.increment.argument takes no number`. No test is added to a call that succeeds.
-- [ ] **Step 5:** Regenerate the six languages. The census shows the 122 rows gone and no new one on either side. Commit.
+	The other languages have the same three and their own: c# takes `expression.call` and refuses a tuple for `+=`; typescript takes `expression.cast.non_null` and refuses `expression.call`; go refuses `expression.cast.assertion`; rust takes `expression.collection.tuple` for `=` and refuses it for `+=`; python takes a pattern for `=` and refuses it for `+=`. In each, `is.expression.binary` and `is.expression.assignment` hold for a read `a = b`, and `1++` is refused by the build.
+- [ ] **Step 7:** Regenerate the six languages. The census shows the 122 rows gone and no new one. Compare trees with the parser before, on real code, as below. Full gate once, for the whole change.
 
-Tried in a throwaway clone, for `expression.update` in java and typescript: Steps 2 and 3 with the paths written by hand. Java's operand went from about 70 kinds to 4, every type test passed, the generated files lost about 2,600 lines, and java's 26 rows were gone. Without Step 4 the census had 4 new rows, `1++` and `true++` in both positions. Not tried: Step 4, `=`, and the other languages. Narrowing only what a build takes was tried too: it breaks `reads-fit`.
+**Tried** on copies of the generated `grammar.json`, without the generator, the vocabulary or the validators. Trees were compared with today's parser, kind names aside. Steps 2 and 3 together:
+
+| | states | added conflicts | compared | different |
+|---|---|---|---|---|
+| c# | 9,455 → 11,495 | 0 | 1,200 files of Jellyfin, 8,766 assignments | 0 |
+| rust | 5,139 → 5,643 | 6 | 1,200 files of crates, 4,877 assignments | 0 |
+| go | 2,064 → 2,112 | 5 | 800 files of the standard library | 1, a test of the compiler's error for `<-c = 0` |
+| java | 1,218 → 1,278 | 2 | 600 files of the JDK | 0 |
+| typescript | 9,262 → 9,273 | 2 | 300 files of the generator | 0 |
+| python | 2,395 → 2,400 | 0 | 500 files of the standard library | 0 |
+
+- C#'s compiled parser grows from 8.0 to 9.3 MB. Without the precedence of Step 3 it has 10,683 states and still takes `-a = 1`.
+- Step 4 generates for all but c#, where it wasn't tried, with no conflict beyond these. Its trees weren't compared.
+- If go and python take assignment wherever an expression stands, go needs 14 conflicts and python 21, and python's table grows to 6,803 states. So they don't.
+- Rust's `S { a, .. } = s;` is valid and doesn't parse today either. Put it right here if it is small, otherwise it is an issue.
 
 ### Task 3: A modifier that stands in one path's slot
 
@@ -163,4 +193,3 @@ Tried in a throwaway clone: Step 2, which the generator accepts. Not tried: Step
 ## What this leaves out
 
 - What stands in parentheses: `(a + b)++` still passes by type.
-- The direct builders: `build.updateExpression` takes what the grammar takes. Their rule is the builders spec's section 1, and `'runtime'` doesn't test operands yet.
