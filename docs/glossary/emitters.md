@@ -5622,7 +5622,7 @@ The expression that places each item of an array at a slot, or the array itself 
 
 ### `packages/codegen/src/emitters/place.ts::renamerText`
 
-The generated function that turns a node of the default qualified name into another kind of name (`NodePlacement.renames`), such as java's `nameScopedIdentifierAsScopedTypeIdentifier`. It builds the other kind from the node's own parts and keeps the comments beside the name (`withSidesOf`). The left end goes through the placement function of its slot, so a name of several parts changes at each level. Every placement function of the grammar with such a case calls the same one.
+The generated function that turns a node of the default qualified name into another kind of name (`NodePlacement.renames`), such as java's `nameScopedIdentifierAsScopedTypeIdentifier`. It builds the other kind from the node's own parts, read as a node's methods or, where the name is a part of a draft, as its properties, and keeps the comments beside the name (`withSidesOf`). The left end goes through the placement function of its slot, so a name of several parts changes at each level. Every placement function of the grammar with such a case calls the same one.
 
 ### `packages/codegen/src/emitters/place.ts::placedInText`
 

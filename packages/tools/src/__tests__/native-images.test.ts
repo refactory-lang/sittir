@@ -79,11 +79,11 @@ describe('machoBinds', () => {
 			'',
 			'Bind table:',
 			'segment  section            address    type       addend dylib            symbol',
-			'__DATA_CONST __got              0x00784EF8 pointer         0 libsemmetree_engine __RNvNtCsgVoQTOcMGm4_13semmetree_engine5stamp6LOADED',
+			'__DATA_CONST __got              0x00784EF8 pointer         0 libsemmetree_engine __RNvNtCsgVoQTOcMGm4_16semmetree_engine5stamp6LOADED',
 			'__DATA_CONST __const            0x00762A98 pointer         0 libsemmetree_engine _ts_current_free',
 			'__DATA_CONST __got              0x00784F08 pointer         0 libSystem        _dladdr (weak_import)'
 		].join('\n');
-		expect(machoBinds(listing)).toEqual(['_RNvNtCsgVoQTOcMGm4_13semmetree_engine5stamp6LOADED', 'dladdr', 'ts_current_free']);
+		expect(machoBinds(listing)).toEqual(['_RNvNtCsgVoQTOcMGm4_16semmetree_engine5stamp6LOADED', 'dladdr', 'ts_current_free']);
 	});
 });
 
@@ -93,7 +93,7 @@ describe('elfDataRelocations', () => {
 			'Relocations [',
 			'  Section (8) .rela.dyn {',
 			'    0x3DF8 R_X86_64_RELATIVE - 0x1130',
-			'    0x3FD8 R_X86_64_GLOB_DAT _RNvNtCs1_13semmetree_engine5stamp6LOADED 0x0',
+			'    0x3FD8 R_X86_64_GLOB_DAT _RNvNtCs1_16semmetree_engine5stamp6LOADED 0x0',
 			'    0x3FE0 R_AARCH64_GLOB_DAT __cxa_finalize@GLIBC_2.2.5 0x0',
 			'  }',
 			'  Section (9) .rela.plt {',
@@ -101,7 +101,7 @@ describe('elfDataRelocations', () => {
 			'  }',
 			']'
 		].join('\n');
-		expect(elfDataRelocations(listing)).toEqual(['_RNvNtCs1_13semmetree_engine5stamp6LOADED', '__cxa_finalize']);
+		expect(elfDataRelocations(listing)).toEqual(['_RNvNtCs1_16semmetree_engine5stamp6LOADED', '__cxa_finalize']);
 	});
 });
 

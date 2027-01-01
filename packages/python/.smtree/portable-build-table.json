@@ -46971,8 +46971,7 @@
 				"plain": "identifier.simple",
 				"kinds": [
 					1
-				],
-				"wrapsFirst": true
+				]
 			}
 		},
 		"literal": {

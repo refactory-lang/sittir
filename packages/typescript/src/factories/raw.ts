@@ -3,7 +3,6 @@
 import * as O from './objects.js';
 import { dispatched, recordBuilders, withSidesOf } from '@semmetree/common/utils';
 import { TSKindId } from '../kinds.js';
-import type { AnyUntypedNode } from '@semmetree/types';
 
 export * from './objects.js';
 
@@ -666,12 +665,12 @@ export function placeEach<A extends readonly unknown[]>(items: A, place: (item: 
 }
 
 function nameQualifiedIdentifierAsTypeQueryMemberExpression(value: unknown): unknown {
-	const name = value as AnyUntypedNode & { readonly qualifier: () => unknown; readonly name: () => unknown };
+	const name = value as { readonly qualifier: unknown; readonly name: unknown };
 	return withSidesOf(
 		buildTypeQueryMemberExpression({
-			object: place48(name.qualifier()),
+			object: place48(typeof name.qualifier === 'function' ? name.qualifier() : name.qualifier),
 			operator: TSKindId.Dot,
-			property: name.name()
+			property: typeof name.name === 'function' ? name.name() : name.name
 		} as never),
 		name
 	);

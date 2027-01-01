@@ -7456,7 +7456,7 @@ export function coerceNamesToIdentifier(
 			[text, ...more],
 			[TSKindId.Identifier],
 			(qualifier, name) => coerceToQualifiedType({ qualifier: qualifier, name: name } as never),
-			{ most: 2 }
+			2
 		);
 	return F.buildIdentifier(text as string);
 }

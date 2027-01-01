@@ -84,6 +84,12 @@ const seated = <
 			readonly $type: T[number];
 	  }
 > => kinds.includes(typeof value === 'number' ? value : value.$type);
+const qualifierOf = (value: any): any => {
+	return typeof value.qualifier === 'function' ? value.qualifier() : value.qualifier;
+};
+const nameOf = (value: any): any => {
+	return typeof value.name === 'function' ? value.name() : value.name;
+};
 const listed = <V>(
 	value: V
 ): value is [
@@ -131765,7 +131771,7 @@ const expression_instantiation$353_function = (value: expression_instantiation$3
 	if (isNode(value)) {
 		if (seated(value, [1, 351, 352])) return value;
 		if (seated(value, [249]))
-			return withSidesOf(identifier_qualified$351({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(identifier_qualified$351({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('expression.instantiation.function', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.instantiation.function', value);
@@ -140968,7 +140974,7 @@ const identifier_qualified$351_qualifier = (value: identifier_qualified$351_qual
 	if (isNode(value)) {
 		if (seated(value, [1, 284, 351, 352])) return value;
 		if (seated(value, [249]))
-			return withSidesOf(identifier_qualified$351({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(identifier_qualified$351({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('identifier.qualified.qualifier', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.qualifier', value);
@@ -164634,7 +164640,7 @@ const type_expression_unary_typeof$354_expression = (value: type_expression_unar
 	if (isNode(value)) {
 		if (seated(value, [1, 284, 351, 352, 353, 405])) return value;
 		if (seated(value, [249]))
-			return withSidesOf(identifier_qualified$351({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(identifier_qualified$351({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('type.expression.unary.typeof.expression', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.unary.typeof.expression', value);

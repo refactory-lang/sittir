@@ -62,7 +62,7 @@ describe('a grammar addon links the shared engine', () => {
 	});
 
 	it('reaches each slot the engine exports through its import on MSVC', () => {
-		expect(buildScript).toContain('std::env::var("DEP_SMTREE_ENGINE_ALLOCATOR_SLOTS")');
+		expect(buildScript).toContain('std::env::var("DEP_SEMMETREE_ENGINE_ALLOCATOR_SLOTS")');
 		expect(buildScript).toContain('build.define(slot, format!("(*__imp_{slot})").as_str());');
 	});
 

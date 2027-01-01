@@ -13,7 +13,7 @@ import { languageByName } from '../src/languages.ts';
 import { imageSymbols, mappedImages } from '../src/native-images.ts';
 
 const ENGINE = engineLibraryName(platformSuffix(hostPlatform()));
-const ENGINE_LOADED_STATIC = /13semmetree_engine5stamp6LOADED/;
+const ENGINE_LOADED_STATIC = /16semmetree_engine5stamp6LOADED/;
 
 const run = (command: string, args: readonly string[]): string =>
 	execFileSync(command, args, { encoding: 'utf8', maxBuffer: 1 << 28 });

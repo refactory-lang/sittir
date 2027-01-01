@@ -2323,8 +2323,7 @@ function namePartsOf(paths: Readonly<Record<string, PortableBuildPath>>, nodeMap
 		...QUALIFIED_SLOTS,
 		plain: SIMPLE,
 		kinds: sortedIds(parts.plain.flatMap(({ kind }) => typeOf(kind) ?? [])),
-		...(parts.most === undefined ? {} : { most: parts.most }),
-		...(parts.alone === 'the name' ? { wrapsFirst: true } : {})
+		...(parts.most === undefined ? {} : { most: parts.most })
 	};
 }
 

@@ -392,7 +392,7 @@ export function emitBuildRs(
 												function: t.fieldExpression({
 													object: t.callExpression({
 														function: path3('std', 'env', 'var'),
-														arguments: str('DEP_SMTREE_ENGINE_ALLOCATOR_SLOTS')
+														arguments: str('DEP_SEMMETREE_ENGINE_ALLOCATOR_SLOTS')
 													}),
 													property: 'expect'
 												}),

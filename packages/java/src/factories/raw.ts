@@ -3,7 +3,6 @@
 import * as O from './objects.js';
 import { dispatched, recordBuilders, withSidesOf } from '@semmetree/common/utils';
 import { TSKindId } from '../kinds.js';
-import type { AnyUntypedNode } from '@semmetree/types';
 
 export * from './objects.js';
 
@@ -476,9 +475,12 @@ export function placeEach<A extends readonly unknown[]>(items: A, place: (item: 
 }
 
 function nameScopedIdentifierAsScopedTypeIdentifier(value: unknown): unknown {
-	const name = value as AnyUntypedNode & { readonly qualifier: () => unknown; readonly name: () => unknown };
+	const name = value as { readonly qualifier: unknown; readonly name: unknown };
 	return withSidesOf(
-		buildScopedTypeIdentifier({ qualifier: place51(name.qualifier()), name: name.name() } as never),
+		buildScopedTypeIdentifier({
+			qualifier: place51(typeof name.qualifier === 'function' ? name.qualifier() : name.qualifier),
+			name: typeof name.name === 'function' ? name.name() : name.name
+		} as never),
 		name
 	);
 }

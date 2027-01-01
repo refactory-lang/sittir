@@ -51,7 +51,7 @@ fn main() {
 fn allocate_through_runtime(build: &mut cc::Build) {
     build.define("TREE_SITTER_REUSE_ALLOCATOR", None);
     if std::env::var("CARGO_CFG_TARGET_ENV").as_deref() == Ok("msvc") {
-        let slots = std::env::var("DEP_SMTREE_ENGINE_ALLOCATOR_SLOTS").expect("the engine names its allocator slots");
+        let slots = std::env::var("DEP_SEMMETREE_ENGINE_ALLOCATOR_SLOTS").expect("the engine names its allocator slots");
         for slot in slots.split(',') {
             build.define(slot, format!("(*__imp_{slot})").as_str());
         }

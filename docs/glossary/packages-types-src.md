@@ -1480,7 +1480,7 @@ The arguments that build a qualified name from its parts, two names or more, or 
 
 ### `packages/types/src/node-surface.ts::NamesFromText`
 
-The arguments a spread gives, one name or several. The first is a text, because a plain name on its own is built from text.
+The arguments a spread gives, one name or several. The first is a text, because a plain name on its own is built from text. Where two names are the most, these are two lists and not one with an optional name, which would take `undefined` for a name.
 
 ### `packages/types/src/node-surface.ts::SpreadNames`
 
@@ -4842,11 +4842,11 @@ A leaf's builder as a callback's `build` offers it. Reading a generic builder's 
 
 ### `packages/types/src/draft-surface.ts::DraftSeat`
 
-One builder as a callback's `build` offers it. A builder of a text keeps its own refusals (`TextSeat`). The builder of names has overloads, which no single signature stands for, so it gets its own pair (`NamesSeat`); it is told by what may follow its one name (`NoMoreNames`). Any other builder takes what it takes, with drafts in the place of nodes.
+One builder as a callback's `build` offers it. A builder of a text keeps its own refusals (`TextSeat`). The builder of names has overloads, which no single signature stands for, so it gets its own (`NamesSeat`); it is told by what may follow its one name (`NoMoreNames`). Any other builder takes what it takes, with drafts in the place of nodes.
 
 ### `packages/types/src/draft-surface.ts::NamesSeat`
 
-The builder of names as an edit offers it: several names, each a text or a draft node of a plain name, or one text that is no reserved word.
+The builder of names as an edit offers it, with the three calls of the engine's own: several names, each a text or a draft node of a plain name; a spread of at least one, the first of them a text; or one text that is no reserved word. A text typed as several words is refused where one of them is reserved. The reserved words stay in the box they come in (`AfterOneName`), and the spread's list is made outside and passed in: each saves the compiler types, which every program that imports the vocabulary would pay for.
 
 ### `packages/types/src/draft-surface.ts::DraftBuilders`
 

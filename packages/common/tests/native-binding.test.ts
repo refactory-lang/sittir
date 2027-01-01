@@ -278,9 +278,9 @@ describe('nativeLoadFailure across engine releases', () => {
 	});
 
 	const symbolFailures: readonly [string, HostPlatform, (path: string) => string][] = [
-		['macOS', darwin, (path) => `dlopen(${path}, 0x0001): Symbol not found: __RNvNtCs1_13semmetree_engine5stamp6LOADED`],
-		['glibc', { platform: 'linux', arch: 'x64', libc: 'gnu' }, (path) => `${path}: undefined symbol: _RNvNtCs1_13semmetree_engine5stamp6LOADED`],
-		['musl', { platform: 'linux', arch: 'x64', libc: 'musl' }, (path) => `Error relocating ${path}: _RNvNtCs1_13semmetree_engine5stamp6LOADED: symbol not found`],
+		['macOS', darwin, (path) => `dlopen(${path}, 0x0001): Symbol not found: __RNvNtCs1_16semmetree_engine5stamp6LOADED`],
+		['glibc', { platform: 'linux', arch: 'x64', libc: 'gnu' }, (path) => `${path}: undefined symbol: _RNvNtCs1_16semmetree_engine5stamp6LOADED`],
+		['musl', { platform: 'linux', arch: 'x64', libc: 'musl' }, (path) => `Error relocating ${path}: _RNvNtCs1_16semmetree_engine5stamp6LOADED: symbol not found`],
 		['Windows', { platform: 'win32', arch: 'x64' }, (path) => `The specified procedure could not be found.\r\n\\\\?\\${path}`]
 	];
 

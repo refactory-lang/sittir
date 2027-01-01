@@ -9900,12 +9900,8 @@ export function coerceNamesToIdentifier(
 	...more: unknown[]
 ): ReturnType<typeof F.buildIdentifier> | T.DottedName.Bound {
 	if (more.length > 0)
-		return nameOfParts(
-			'Identifier',
-			[text, ...more],
-			[TSKindId.Identifier],
-			(qualifier, name) => coerceToDottedName({ qualifier: qualifier, name: name } as never),
-			{ wrapsFirst: true }
+		return nameOfParts('Identifier', [text, ...more], [TSKindId.Identifier], (qualifier, name) =>
+			coerceToDottedName({ qualifier: qualifier, name: name } as never)
 		);
 	return F.buildIdentifier(text as string);
 }

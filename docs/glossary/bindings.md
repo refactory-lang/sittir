@@ -2377,6 +2377,10 @@ The path whose part the claimed kind's text reads as, from the pattern's `#set! 
 
 Set by `#set! default` at the top of the pattern: of the kinds that claim one path, this is the one a structure of the path builds where no slot decides the kind (`build.identifier.qualified({ … })` on its own). The other kinds stay with the slots that hold them. A path has at most one, and only where several kinds claim it (`routes.ts::refuseDefaults`).
 
+### `packages/codegen/src/bindings/pinned-reader.ts::refuseUncarried`
+
+Refuses `#set! default`, `#set! part` or `#set! value` on a pattern with no top-level claim, naming the line: the claim carries the mark, so without one it would say nothing. Such a pattern names only members, marks a kind as `@unclaimed`, gives a container's elements, or claims a node below its top.
+
 ### `packages/codegen/src/bindings/pinned-reader.ts::defaultOf`
 
 Whether a pattern carries `(#set! default)`. It refuses a value after the word, and the mark on anything but a top-level claim of one kind, naming the line.

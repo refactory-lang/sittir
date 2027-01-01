@@ -1029,12 +1029,12 @@ describe('PE images', () => {
 
 	it('appends a symbol table of the functions the linker map names', () => {
 		const bytes = peImage();
-		const long = '_RNvCs1_6semmetree12long_name_fn';
+		const long = '_RNvCs1_9semmetree12long_name_fn';
 		const map = [
 			' 0000:00000000       ___safe_se_handler_count   0000000000000000     <absolute>',
 			` 0001:00000010       ${long} 0000000180001010 f   semmetree.o`,
 			' 0001:00000020       short                      0000000180001020 f i semmetree.o',
-			' 0002:00000000       _RNvCs1_6semmetree4DATA       0000000180002000     semmetree.o'
+			' 0002:00000000       _RNvCs1_9semmetree4DATA       0000000180002000     semmetree.o'
 		].join('\r\n');
 		const named = namedCopy(bytes, map);
 		const coff = 0x44;

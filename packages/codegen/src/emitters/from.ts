@@ -1006,11 +1006,10 @@ function emitNamesFrom(node: LeafFromNode, ctx: CoercerCtx): FunctionItem | unde
 	});
 }
 
-function nameOfPartsCall(node: LeafFromNode, { node: qualified, name, qualifier, markSlot, mark, plain, alone, most }: NameParts, { nodeMap, kindEntries }: CoercerCtx): string {
+function nameOfPartsCall(node: LeafFromNode, { node: qualified, name, qualifier, markSlot, mark, plain, most }: NameParts, { nodeMap, kindEntries }: CoercerCtx): string {
 	const parts = [`${quoteKey(qualifier.propertyName)}: qualifier`, ...(markSlot === undefined ? [] : [`${quoteKey(markSlot.propertyName)}: ${asciiJson(mark)}`]), `${quoteKey(name.propertyName)}: name`];
 	const kinds = plain.map(({ kind }) => kindDiscriminantExpr(kind, nodeMap, kindEntries));
-	const options = [...(most === undefined ? [] : [`most: ${most}`]), ...(alone === 'the name' ? ['wrapsFirst: true'] : [])];
-	return `nameOfParts(${[asciiJson(node.typeName), '[text, ...more]', `[${kinds.join(', ')}]`, `(qualifier, name) => ${qualified.fromFunctionName!}({ ${parts.join(', ')} } as never)`, ...(options.length === 0 ? [] : [`{ ${options.join(', ')} }`])].join(', ')})`;
+	return `nameOfParts(${[asciiJson(node.typeName), '[text, ...more]', `[${kinds.join(', ')}]`, `(qualifier, name) => ${qualified.fromFunctionName!}({ ${parts.join(', ')} } as never)`, ...(most === undefined ? [] : [String(most)])].join(', ')})`;
 }
 
 function emitKeywordFrom(node: LeafFromNode, ctx: CoercerCtx): FunctionItem {

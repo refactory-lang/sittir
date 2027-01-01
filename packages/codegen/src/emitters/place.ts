@@ -124,7 +124,7 @@ const renamerOf = (from: string, to: string, nodeMap: NodeMap): string => `name$
 function renamerText(from: string, to: string, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
 	const [given, taken] = [nodeMap.nodes.get(from)!, nodeMap.nodes.get(to)!].map((node) => nameTextOf(node, nodeMap)!);
 	const { qualifier, name, mark, markSlot } = taken!;
-	const read = (slot: AssembledNonterminal): string => `name.${slot.propertyName}()`;
+	const read = ({ propertyName }: AssembledNonterminal): string => `(typeof name.${propertyName} === 'function' ? name.${propertyName}() : name.${propertyName})`;
 	const marked = markSlot === undefined ? undefined : findKindEntryForLiteral(kindEntries, mark);
 	if (markSlot !== undefined && marked === undefined) throw new Error(`place: '${mark}' stands between the parts of '${to}' and has no kind id for its slot '${markSlot.name}'`);
 	const parts = [
@@ -132,10 +132,10 @@ function renamerText(from: string, to: string, nodeMap: NodeMap, kindEntries: re
 		...(marked === undefined ? [] : [`${quoteKey(markSlot!.propertyName)}: ${kindIdRef(marked)}`]),
 		`${quoteKey(name.propertyName)}: ${placedIn(name, read(given!.name), nodeMap)}`
 	];
-	const type = [given!.qualifier, given!.name].map((slot) => `readonly ${slot.propertyName}: () => unknown`).join('; ');
+	const type = [given!.qualifier, given!.name].map((slot) => `readonly ${slot.propertyName}: unknown`).join('; ');
 	return [
 		`function ${renamerOf(from, to, nodeMap)}(value: unknown): unknown {`,
-		`  const name = value as AnyUntypedNode & { ${type} };`,
+		`  const name = value as { ${type} };`,
 		`  return withSidesOf(${nodeMap.nodes.get(to)!.rawFactoryName!}({ ${parts.join(', ')} } as never), name);`,
 		'}'
 	].join('\n');

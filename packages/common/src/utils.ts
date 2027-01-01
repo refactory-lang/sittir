@@ -1,6 +1,6 @@
 import type { CellSite } from './record-cell.ts';
 import type { AnyUntypedNode, ErrorNode, NodeMarker, NodeCoordinate, Pending, TriviaEntry } from '@semmetree/types';
-import { mapTriviaEntries, TRIVIA_SIDES } from './trivia.ts';
+import { mapTriviaEntries } from './trivia.ts';
 import { arenaOf, coordinateOf, couldHold, inOwnWrappers, isSameItem, nameEdit, nodeText, PLAIN_KINDS, refuseReleasedCoordinate, sideOf, sidesOf, slotOf, slotSeparatorOf, textOf, toDetachedNodeData, toNodeData, treeHandleOf, writtenSides } from './node-data.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { engineArenaOf as handleArena, currentHandle, editorOf, engineOf, handleOf, hydrateStored, inEngine, isLive, NO_ENGINE, renderText, type EngineHandle, type Part, type ViewNode, admitEngines } from './engine-scope.ts';
@@ -13,7 +13,7 @@ import { objectDispose, objectsOf, type NodeData, type SlotChange } from './obje
 import { TREE, treeOf, treeStandsAsRead, treeTokenOf } from './tree-token.ts';
 import { NODE_BRAND } from './node-brand.ts';
 import { spelledForm } from './interior.ts';
-import { hydrateTriviaEntry, sideRead, writeTrivia } from './sides.ts';
+import { hydrateTriviaEntry, sideRead, sidesRead, writeTrivia } from './sides.ts';
 import { readingStored, spelledMember } from './spelled.ts';
 import { snapshotOf } from './snapshot.ts';
 import { refuseJSON } from './json-refusal.ts';
@@ -107,10 +107,10 @@ export function triviaWith(this: Received<object> | undefined, sides: unknown): 
 }
 
 export function withSidesOf<T extends object>(built: T, from: object): T {
-	const given = sidesOf(from);
-	if (given === undefined) return built;
-	const sides = Object.fromEntries(TRIVIA_SIDES.flatMap((side) => (given[side] === undefined ? [] : [[side, sideRead(from, handleOf(from), side)]])));
-	return editorOf(built).withDraft(built, (draft: Part) => draft.$engine().setSides(draft, sides)) as T;
+	const draft = draftInScope();
+	if (draft !== undefined) return draft.withSidesOf(built, from) as T;
+	const sides = sidesRead(from);
+	return sides === undefined ? built : editorOf(built).withDraft(built, (draft: Part) => draft.$engine().setSides(draft, sides)) as T;
 }
 
 function readerOf(side: TriviaSideName): (this: Received<object> | undefined, ...given: unknown[]) => readonly TriviaEntry[] {

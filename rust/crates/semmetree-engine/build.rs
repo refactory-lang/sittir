@@ -21,7 +21,7 @@
 //!   image this crate links, its test executables included, holds the
 //!   runtime. Apple's ld and link.exe fetch what their export lists name.
 //! - Slot names: every crate that depends on the engine directly reads them
-//!   from `DEP_SMTREE_ENGINE_ALLOCATOR_SLOTS`, so a grammar's build defines
+//!   from `DEP_SEMMETREE_ENGINE_ALLOCATOR_SLOTS`, so a grammar's build defines
 //!   each slot's import without a list of its own.
 //! - Stamp: the commit comes from `SMTREE_ENGINE_COMMIT`, `local` when unset
 //!   or empty. It takes letters, digits, `.`, `_` and `-` only: the shape a

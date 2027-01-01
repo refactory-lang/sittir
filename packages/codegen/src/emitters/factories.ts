@@ -4388,7 +4388,6 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 			"import * as O from './objects.js';",
 			`import { ${['dispatched', 'recordBuilders', ...['hasLeading', 'withSidesOf'].filter((helper) => placers.some((placer) => placer.includes(`${helper}(`)))].join(', ')} } from '@semmetree/common/utils';`,
 			...(placers.length === 0 ? [] : ["import { TSKindId } from '../kinds.js';"]),
-			...(placers.some((placer) => placer.includes('AnyUntypedNode')) ? ["import type { AnyUntypedNode } from '@semmetree/types';"] : []),
 			'',
 			"export * from './objects.js';",
 			'',

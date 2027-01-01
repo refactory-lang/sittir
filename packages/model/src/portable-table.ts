@@ -217,7 +217,6 @@ export interface PortableNameParts {
 	readonly plain: string;
 	readonly kinds: readonly number[];
 	readonly most?: number;
-	readonly wrapsFirst?: true;
 }
 
 export interface PortableDelimiterToken {

@@ -85384,7 +85384,7 @@ function identifier(input: PathInput<GoMap, 'identifier'> | identifier$Name, ...
 			[input, ...more],
 			[1],
 			(qualifier, name) => identifier_qualified({ qualifier: qualifier, name: name }),
-			{ most: 2 }
+			2
 		);
 	const one = input as PathInput<GoMap, 'identifier'>;
 	refuseOtherPath('identifier', one, true);
