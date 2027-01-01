@@ -66,8 +66,8 @@ export interface RustAPI extends LanguageAPI {
 }
 
 /**
- * The hooks `createEngine` loads this language by. A builder taken from `namespaces` directly runs outside an engine,
- * so nothing it is given is checked at run time.
+ * The hooks `createEngine` loads this language by. A builder taken from `namespaces` runs only inside an engine:
+ * called outside one, it throws.
  */
 export const hooks: LanguageHooks<RustAPI> = Object.freeze<LanguageHooks<RustAPI>>({
 	name: 'rust',

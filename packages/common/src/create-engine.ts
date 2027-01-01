@@ -31,7 +31,7 @@ import type {
 } from '@semmetree/types';
 import { engineClosed, engineOpened } from './engine-census.ts';
 import { ParseErrors } from './parse-errors.ts';
-import { currentHandle, bindTree, builderCountOf, rootKindOf, engineOf, foreignEngine, hydrateStored, inEngine, nodeStorageOf, stampEngineStorage, type EngineHandle, type OpenDraft, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';
+import { bindTree, builderCountOf, rootKindOf, engineOf, foreignEngine, hydrateStored, inEngine, nodeStorageOf, stampEngineStorage, type EngineHandle, type OpenDraft, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';
 import { DraftSession, type TextCheck } from './draft.ts';
 import { draftCopy, draftUpdate } from './with-draft.ts';
 import { keepLayout, layoutShell } from './exemplars.ts';
@@ -195,10 +195,10 @@ function countingTrivia<T extends LanguageHooks<LanguageAPI>['trivia']>(trivia: 
 	});
 }
 
-function scopedTrivia<T extends LanguageHooks<LanguageAPI>['trivia']>(trivia: T, own: EngineHandle, call: BuilderCall): T {
+function scopedTrivia<T extends LanguageHooks<LanguageAPI>['trivia']>(trivia: T, call: BuilderCall): T {
 	const inScope =
 		<F extends (...args: never[]) => unknown>(build: F): F =>
-		((...args: unknown[]) => (currentHandle()?.current === own.current ? Reflect.apply(build, undefined, args) : call(build as unknown as Builder, undefined, args, ''))) as unknown as F;
+		((...args: unknown[]) => call(build as unknown as Builder, undefined, args, '')) as unknown as F;
 	const { comment, spelled } = trivia;
 	return Object.freeze({
 		...trivia,
@@ -581,7 +581,7 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 	};
 	const engine: Engine<API, M> = {
 		...identity,
-		trivia: scopedTrivia(identity.trivia, handle, call),
+		trivia: scopedTrivia(identity.trivia, call),
 		build,
 		is: guardsOf(language),
 		kinds: language.kinds,

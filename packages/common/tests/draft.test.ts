@@ -126,6 +126,20 @@ describe.each(storages)("a callback's builders, in %s storage", (nodeStorage) =>
 		expect(dataOf(slot(parameter, '_type'))).toMatchObject({ text: 'T' });
 	});
 
+	it('build an ordinary comment for engine.trivia when a getter of a config calls it', () => {
+		const { build } = draftOf(engine);
+		let inside: unknown;
+		build.parameter({
+			get name() {
+				inside = engine.trivia.comment!('// c');
+				return 'x';
+			},
+			type: 'T'
+		});
+		expect(inside).not.toBeInstanceOf(DraftNode);
+		expect(String(inside).trim()).toBe('// c');
+	});
+
 	it('build an ordinary node for engine.build when the iterator of a list they spread calls it', () => {
 		const { build, dataOf, slot } = draftOf(engine);
 		const made: unknown[] = [];
