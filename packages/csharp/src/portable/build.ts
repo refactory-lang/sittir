@@ -360632,7 +360632,8 @@ function identifier<A extends NamesFromText<identifier$Name>>(
 		RefuseNames<
 			A,
 			PathWords<CsharpMap, 'identifier.qualified', 'qualifier'>,
-			PathWords<CsharpMap, 'identifier.qualified', 'name'>
+			PathWords<CsharpMap, 'identifier.qualified', 'name'>,
+			PathWords<CsharpMap, 'identifier.simple', '$value'>
 		>
 ): ReturnType<typeof identifier_simple> | ReturnType<typeof identifier_qualified>;
 function identifier<const I>(

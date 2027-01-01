@@ -92527,7 +92527,8 @@ function identifier<A extends NamesFromText<identifier$Name>>(
 		RefuseNames<
 			A,
 			PathWords<JavaMap, 'identifier.qualified', 'qualifier'>,
-			PathWords<JavaMap, 'identifier.qualified', 'name'>
+			PathWords<JavaMap, 'identifier.qualified', 'name'>,
+			PathWords<JavaMap, 'identifier.simple', '$value'>
 		>
 ): ReturnType<typeof identifier_simple> | ReturnType<typeof identifier_qualified>;
 function identifier<const I>(

@@ -49,5 +49,9 @@ expectTypeOf(py.build.dottedName('a.b').qualifier().qualifier()).toEqualTypeOf<u
 expectTypeOf(rs.build.qualifiedIdentifier(text)).toEqualTypeOf<QualifiedIdentifier.Bound>();
 expectTypeOf(rs.build.qualifiedIdentifier('::a::b')).toEqualTypeOf<QualifiedIdentifier.Bound>();
 
+// A literal text may have many parts.
+py.build.dottedName('a.b.c.d.e.f.g.h.i.j.k.l.m.n.o.p.q.r.s.t.a.b.c.d.e.f.g.h.i.j.k.l.m.n.o.p.q.r.s.t.a.b.c.d.e.f.g.h.i.j');
+rs.build.qualifiedIdentifier('a::b::c::d::e::f::g::h::i::j::k::l::m::n::o::p::q::r::s::t::a::b::c::d::e::f::g::h::i::j::k::l::m::n::o::p::q::r::s::t::a::b::c');
+
 // The parts of a literal text are read where each end is a name.
 expectTypeOf(rs.build.qualifiedIdentifier('a::b::c').qualifier().$type).toEqualTypeOf<QualifiedIdentifier.Bound['$type']>();

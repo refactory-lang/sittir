@@ -1514,9 +1514,13 @@ The two names of a portable structure `{ qualifier, name }` as a list for `Names
 
 The words that refuse a name at one slot of a qualified name, whether it comes as a text or as a leaf node. The tables are the slot's own (`ShadowedTextsAt`, `RefusedWordsAt`), so a word is refused among several names exactly where it is refused in the config of the qualified name: rust's `crate` starts a path, and typescript's `class` ends one.
 
+### `packages/types/src/node-surface.ts::NamedWords`
+
+A list of words in the form in which the types refuse a name: as a text, and as a leaf node that holds it. `RefuseNames` reads it where the words come as a plain list: those of a name on its own, and those of the portable map.
+
 ### `packages/types/src/node-surface.ts::RefuseNames`
 
-Refuses a reserved word among several names, in any place. It walks the arguments as `RefuseUndeclared` walks a list, with the first name's words at index `0` and the later names' words everywhere else, so a spread is read as far as its type names the texts.
+Refuses a reserved word among several names, in any place. It walks the arguments as `RefuseUndeclared` walks a list, with the first name's words at index `0` and the later names' words everywhere else, so a spread is read as far as its type names the texts. A spread of one name or several builds one of two kinds, so its two lengths are checked apart: typescript's `['class'] | ['a', 'b']` passes, because `class` is refused as a first name and taken as a name on its own.
 
 ### `packages/types/src/node-surface.ts::RefusedWord`
 
@@ -2888,7 +2892,7 @@ The lists of inputs in a slot type `V`: its list members, less those that hold o
 
 The parameter type of a portable build function: `T`, with the argument's own type inferred as `I`. TypeScript infers into both branches of a conditional type before it evaluates it, so `I` takes the argument's type and the parameter then is `T` itself. An argument is therefore checked against `T` alone, and its errors read as those of a builder that takes `T`. An intersection with `I` would let an unknown member through, and a type parameter that extends `T` would too.
 
-A reserved word is found by comparing `I` with a mirror of it (`Refusing`) that has the refusal in the word's place and `unknown` in every other. Only when they differ is the mirror the parameter, so the error stands at the word, and an input without one pays for the comparison alone. The comparison goes property by property, so it has no depth limit. A type that collected the refusals would count every level towards the compiler's limit on nested types, and refused a valid structure ten calls deep.
+A reserved word is found by comparing `I` with a mirror of it (`Refusing`) that has the refusal in the word's place and the input's own type in every other. Only when they differ is the mirror the parameter, so the error stands at the word, and an input without one pays for the comparison alone. The comparison goes property by property, so it has no depth limit. A type that collected the refusals would count every level towards the compiler's limit on nested types, and refused a valid structure ten calls deep.
 
 `NoInfer` keeps the compiler from inferring `I` from `T` as well, where nothing is to be inferred. It walked all of `T` for that, and `Parameters<typeof build.file>` went over its limit.
 
@@ -2906,11 +2910,11 @@ The words a slot of a path refuses, in the form `RefuseNames` reads, for `build.
 
 ### `packages/types/src/vocabulary/input.ts::Refusing`
 
-The mirror of an input that `StatedInput` compares it with: the refusal where a text is one of `Words`, a list or a structure mirrored item by item, and `unknown` for everything else. The words come from the map by path and slot. A structure's path is its own `$path`, a short form of one, or what the slot decides for a structure without one. A structure that may have one of several paths isn't read, and neither is a built node, whose builder has checked its words. A plain name's leaf is read for its text (`NameText`), since another place may refuse what its builder took.
+The mirror of an input that `StatedInput` compares it with: the refusal where a text is one of `Words`, a list or a structure mirrored item by item, and the value's own type for everything else. Each member of a union is mirrored on its own, so `'ok' | ['class']` is refused for its list. The words come from the map by path and slot. A structure's path is its own `$path`, a short form of one, or what the slot decides for a structure without one. Structures of several paths in one union aren't read: each path brings its own slots and words, which costs the compiler far more than one path does, and the builder still refuses the word when it is called. A built node isn't read either, since its builder has checked its words, except a plain name's leaf: its text is read (`RefusingText`), since another place may refuse what its builder took. A plain name given as a structure refuses the words of its own text as well as those of its slot: java's `return` takes `'this'`, and `{ $path: 'identifier.simple', $value: 'this' }` says it is a name.
 
 ### `packages/types/src/vocabulary/input.ts::WordsUnless`
 
-A slot's words without those a modifier of the structure lifts: python's `property: 'class'` is a word, and with `privateName` it is `__class`.
+A slot's words without those a modifier of the structure lifts: python's `property: 'class'` is a word, and with `privateName` it is `__class`. The modifier lifts them only where the structure's type says that it is given, in every member of a union (`SurelyGives`). A list that may leave it out lifts nothing.
 
 ### `packages/types/src/vocabulary/input.ts::WrappedBuild`
 

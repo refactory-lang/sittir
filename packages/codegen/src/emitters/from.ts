@@ -98,7 +98,7 @@ const ARGS_HELPER = [
 ].join('\n');
 
 const TYPES_IMPORT_ALWAYS = 'AnyUntypedNode';
-const TYPES_IMPORT_OPTIONAL = ['Admit', 'BareArray', 'BareNodesAt', 'LooseValue', ...LIST_ROW_TYPES, 'RefusedWordsAt', 'ShadowedTextsAt', 'NonEmptyArray', 'NumberBeside', 'NumericInput', 'PlainBuilders', 'RefuseUndeclared', 'RefusingArgument', 'RefusingInput', 'WidenSlots', 'SiblingLeadRefusal', 'ShadowsTexts', 'StartingWith', 'CoercedSpelling', 'WithSpelling', 'SupertypeSurface', 'FoldItems', 'FoldGiven', 'FoldBuilt', 'NameTextHeld', 'NamesBuilt', 'NamesInParts', 'LeafLiteral', 'NamesFromText', 'NameWordsAt', 'NoMoreNames', 'RefuseNames', 'SeveralNames', 'SpreadNames'] as const;
+const TYPES_IMPORT_OPTIONAL = ['Admit', 'BareArray', 'BareNodesAt', 'LooseValue', ...LIST_ROW_TYPES, 'RefusedWordsAt', 'ShadowedTextsAt', 'NonEmptyArray', 'NumberBeside', 'NumericInput', 'PlainBuilders', 'RefuseUndeclared', 'RefusingArgument', 'RefusingInput', 'WidenSlots', 'SiblingLeadRefusal', 'ShadowsTexts', 'StartingWith', 'CoercedSpelling', 'WithSpelling', 'SupertypeSurface', 'FoldItems', 'FoldGiven', 'FoldBuilt', 'NameTextHeld', 'NamesBuilt', 'NamesInParts', 'LeafLiteral', 'NamesFromText', 'NamedWords', 'NameWordsAt', 'NoMoreNames', 'RefuseNames', 'SeveralNames', 'SpreadNames'] as const;
 
 export function importsOf(source: string, typeOnly: boolean, names: readonly [string, ...string[]]): ModuleImport {
 	const [first, ...rest] = names;
@@ -984,13 +984,14 @@ function emitNamesFrom(node: LeafFromNode, ctx: CoercerCtx): FunctionItem | unde
 	const several = foldSlotsOf(names.node, ctx.nodeMap).length === 0 ? built : verbatimType(`NamesBuilt<A, ${printTypeExpression(built)}, ${nameSlotsType(names, id)}>`);
 	const refusedWords = reserved === undefined ? undefined : qualifiedIdentifier('F', reserved);
 	const [firstWords, laterWords] = nameWordTypesOf(names, (typeName) => qualifiedIdentifier('T', typeName));
-	const refusal = genericType('RefuseNames', typeIdentifier('A'), firstWords, laterWords);
+	const refusal = (...alone: readonly TypeExpression[]): TypeExpression => genericType('RefuseNames', typeIdentifier('A'), firstWords, laterWords, ...alone);
+	const aloneWords = refusedWords === undefined ? [] : [genericType('NamedWords', refusedWords)];
 	countCoercer(ctx, name, node.kind, Infinity);
 	return functionItem('leaf text', {
 		name,
 		overloads: [
-			{ typeParams: [{ name: 'A', constraint: namesType('SeveralNames') }], params: [{ label: 'names', rest: true, type: typeIdentifier('A'), refusal }], returnType: several },
-			{ typeParams: [{ name: 'A', constraint: namesType('NamesFromText') }], params: [{ label: 'names', rest: true, type: typeIdentifier('A'), refusal: intersectionType(genericType('SpreadNames', typeIdentifier('A')), refusal) }], returnType: either },
+			{ typeParams: [{ name: 'A', constraint: namesType('SeveralNames') }], params: [{ label: 'names', rest: true, type: typeIdentifier('A'), refusal: refusal() }], returnType: several },
+			{ typeParams: [{ name: 'A', constraint: namesType('NamesFromText') }], params: [{ label: 'names', rest: true, type: typeIdentifier('A'), refusal: intersectionType(genericType('SpreadNames', typeIdentifier('A')), refusal(...aloneWords)) }], returnType: either },
 			{
 				typeParams: [{ name: 'W', const: true, constraint: predefinedType('string') }],
 				params: [

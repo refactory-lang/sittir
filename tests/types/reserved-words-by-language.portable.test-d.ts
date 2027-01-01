@@ -24,6 +24,15 @@ ts.build.expression.member({ object: 'class', property: 'a' });
 // @ts-expect-error
 ts.build.expression.call({ callee: 'class', arguments: [] });
 
+// Names spread from a list are checked at each length it may have: a word may be a name on its own where it is no first name.
+declare const aloneOrTwo: readonly ['class'] | readonly ['a', 'b'];
+declare const oneOrReserved: readonly ['a'] | readonly ['class', 'b'];
+ts.build.identifier(...aloneOrTwo);
+// @ts-expect-error
+ts.build.identifier(...oneOrReserved);
+// @ts-expect-error
+py.build.identifier(...aloneOrTwo);
+
 // A word that stands for a form of its own is no name.
 ts.build.clause.case.switch({ labels: ['default'], statements: [] });
 // @ts-expect-error
@@ -36,6 +45,13 @@ py.build.expression.member({ object: 'a', property: 'class', $modifiers: ['priva
 py.build.expression.call({ callee: 'print', arguments: [] });
 // @ts-expect-error
 py.build.expression.member({ object: 'a', property: 'class' });
+// A modifier that may be missing allows no word.
+declare const anyPrivate: readonly 'privateName'[];
+declare const maybePrivate: readonly [] | readonly ['privateName'];
+// @ts-expect-error
+py.build.expression.member({ object: 'a', property: 'class', $modifiers: anyPrivate });
+// @ts-expect-error
+py.build.expression.member({ object: 'a', property: 'class', $modifiers: maybePrivate });
 // @ts-expect-error
 py.build.identifier('a', 'class');
 // @ts-expect-error

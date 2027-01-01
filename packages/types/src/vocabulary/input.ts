@@ -1,5 +1,5 @@
 import type { AtMostOneArray } from '../index.ts';
-import type { LeafLiteral, RefusedWord, RefusesWords, ShadowsTexts } from '../node-surface.ts';
+import type { LeafLiteral, NamedWords, NodeMarker, RefusedWord } from '../node-surface.ts';
 import type { DefaultForms } from './contract.ts';
 import type { Formed, FormsRead, GrammarMap, NodeInput, NodesAt, OnlyText, Paths, Read, Valued } from './map.ts';
 import type { Missing, NamedModifiers } from './utils.ts';
@@ -92,8 +92,6 @@ type WordsAt<G extends GrammarMap, P, M> = WordsIn<G['refusedWords'], P, M>;
 
 type RootWordsAt<G extends GrammarMap, P, M> = [WordsIn<G['rootRefusedWords'], P, M>] extends [never] ? WordsAt<G, P, M> : WordsIn<G['rootRefusedWords'], P, M>;
 
-type MarkedWords<Words> = [Words] extends [never] ? never : RefusesWords<Words & string> | ShadowsTexts<Words & string>;
-
 /**
  * The words a slot of a path refuses of a name that a build of the path itself is given, for a builder that takes the slot's name as an argument.
  *
@@ -101,7 +99,7 @@ type MarkedWords<Words> = [Words] extends [never] ? never : RefusesWords<Words &
  * @typeParam P - the path.
  * @typeParam M - its slot.
  */
-export type PathWords<G extends GrammarMap, P extends keyof Paths<G>, M extends string> = MarkedWords<RootWordsAt<G, P, M>>;
+export type PathWords<G extends GrammarMap, P extends keyof Paths<G>, M extends string> = NamedWords<RootWordsAt<G, P, M>>;
 
 type IsUnion<T, Each = T> = [T] extends [never] ? false : Each extends unknown ? ([T] extends [Each] ? false : true) : never;
 
@@ -113,40 +111,36 @@ type StatedPath<G extends GrammarMap, P, M, S> = IsUnion<S> extends true ? never
 
 type PathGiven<G extends GrammarMap, P, M, V> = [V] extends [{ readonly $path: infer S }] ? StatedPath<G, P, M, S> : WordsIn<G['decided'], P, M>;
 
-type WordsUnless<Words, V> = Words extends { readonly words: infer W; readonly unless: infer Flag }
-	? V extends { readonly $modifiers: readonly (infer Set)[] }
-		? Flag extends Set
-			? never
-			: W
-		: W
-	: Words;
+type Gives<Flags, Flag> = Flags extends readonly [infer First, ...infer Rest] ? ([First] extends [Flag] ? true : Gives<Rest, Flag>) : false;
 
-type RefusedText<V, Words> = V extends string ? (string extends V ? never : V extends Words ? RefusedWord<V, ''> : never) : never;
+type SurelyGives<V, Flag> = V extends { readonly $modifiers: infer Flags } ? Gives<Flags, Flag> : false;
+
+type WordsUnless<Words, V> = Words extends { readonly words: infer W; readonly unless: infer Flag } ? (false extends SurelyGives<V, Flag> ? W : never) : Words;
 
 type NameText<V, G extends GrammarMap> = V extends LeafLiteral<NodesAt<G, PlainName>['$type' & keyof NodesAt<G, PlainName>] & number, infer Text> ? Text : V;
 
-type Refusing<V, G extends GrammarMap, Words, Path, Root extends boolean = false> = 0 extends 1 & V
-	? unknown
-	: [RefusedText<NameText<V, G>, Words>] extends [never]
-		? [V] extends [{ readonly $type: unknown }]
-			? unknown
-			: [V] extends [object]
-				? RefusingWithin<V, G, Path, Words, Root>
-				: unknown
-		: RefusedText<NameText<V, G>, Words>;
+type RefusingText<V, G extends GrammarMap, Words> = V extends unknown ? (NameText<V, G> extends infer Text extends string ? (string extends Text ? V : Text extends Words ? RefusedWord<Text, ''> : V) : V) : never;
 
-type RefusingAt<V, G extends GrammarMap, P, M, Words> = [V] extends [readonly unknown[]] ? { readonly [I in keyof V]: RefusingAt<V[I], G, P, M, Words> } : Refusing<V, G, Words, PathGiven<G, P, M, V>>;
+type PathsOf<V> = V extends { readonly $path: infer S } ? S : never;
+
+type Refusing<V, G extends GrammarMap, Words, Path, Root extends boolean = false> = 0 extends 1 & V ? V : V extends string | NodeMarker ? RefusingText<V, G, Words> : V extends object ? RefusingWithin<V, G, Path, Words, Root> : V;
+
+type RefusingAt<V, G extends GrammarMap, P, M, Words, Several = IsUnion<PathsOf<V>>> = 0 extends 1 & V
+	? V
+	: V extends readonly unknown[]
+		? { readonly [I in keyof V]: RefusingAt<V[I], G, P, M, Words> }
+		: Refusing<V, G, Words, Several extends true ? never : PathGiven<G, P, M, V>>;
 
 type RefusingWithin<V, G extends GrammarMap, P, Words, Root extends boolean> = [P] extends [never]
-	? unknown
+	? V
 	: {
 			readonly [M in keyof V]: M extends '$value'
 				? P extends PlainName
-					? Refusing<V[M], G, Words, never>
-					: unknown
+					? RefusingText<V[M], G, Words | WordsAt<G, P, '$value'>>
+					: V[M]
 				: M extends `$${string}`
-					? unknown
-					: RefusingAt<Exclude<V[M], undefined>, G, P, M, WordsUnless<Root extends true ? RootWordsAt<G, P, M> : WordsAt<G, P, M>, V>> | Extract<V[M], undefined>;
+					? V[M]
+					: RefusingAt<V[M], G, P, M, WordsUnless<Root extends true ? RootWordsAt<G, P, M> : WordsAt<G, P, M>, V>>;
 		};
 
 type RefusingBuild<I, G extends GrammarMap, P> = P extends keyof DefaultForms ? RefusingBuild<I, G, DefaultForms[P]> : Refusing<I, G, RootWordsAt<G, P, '$value'>, P, true>;
@@ -154,7 +148,7 @@ type RefusingBuild<I, G extends GrammarMap, P> = P extends keyof DefaultForms ? 
 /**
  * A build's parameter: `T`, for an input `I` that is inferred as it is written. A reserved word in it, as the text of a name at any depth, is
  * refused where it stands if the language's builder refuses it when it is called. A text whose type doesn't say what it is passes, and is
- * checked then. So is a structure that may be one of several.
+ * checked then. So is a structure whose type allows several paths.
  *
  * @typeParam I - the input as inferred.
  * @typeParam T - what the path's build takes.

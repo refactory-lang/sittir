@@ -62,9 +62,23 @@ build.statement.return({ expression: { $path: 'expression.call', callee: 'f', ar
 // @ts-expect-error
 build.statement.block({ statements: [{ $path: 'statement.return', expression: 'x' }, { $path: 'statement.return', expression: 'class' }] });
 
+// Where a value may be one of several, refused when one of them is a word there.
+declare const oneOrList: 'ok' | readonly ['class'];
+// @ts-expect-error
+build.expression.call({ callee: 'f', arguments: oneOrList });
+declare const textOrList: 'ok' | readonly ['fine', string];
+build.expression.call({ callee: 'f', arguments: textOrList });
+declare const either: { type: 'A'; name: 'ok' } | { type: 'A'; name: 'class' };
+// @ts-expect-error
+build.declaration.parameter(either);
+declare const both: { type: 'A'; name: 'ok' } | { type: 'A'; name: 'fine' };
+build.declaration.parameter(both);
+
 // A word that is a text of another kind is no name there.
 build.statement.return({ expression: { $path: 'literal.string', elements: ['class'] } });
 build.statement.return({ expression: 'this' });
+// @ts-expect-error a structure of a plain name says it is a name, and `this` is none
+build.statement.return({ expression: { $path: 'identifier.simple', $value: 'this' } });
 
 // What was refused before stays refused, and what was taken stays taken.
 // @ts-expect-error an unknown key

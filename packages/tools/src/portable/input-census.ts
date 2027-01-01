@@ -171,19 +171,26 @@ function* swappedCases(path: string, reads: readonly Structure[], pool: readonly
 
 interface LeafPlace {
 	readonly at: string;
+	readonly holder?: string;
 	readonly held: string | Structure;
-	readonly put: (value: unknown) => Structure;
+	readonly text?: true;
+	readonly put: (value: unknown) => unknown;
 }
 
-function* leafPlaces(structure: Structure, path: string): Iterable<LeafPlace> {
+function* leafPlaces(structure: Structure, path: string, holder?: string): Iterable<LeafPlace> {
+	const { $value: text } = structure;
+	if (typeof text === 'string') {
+		if (holder === undefined) yield { at: path, held: text, text: true, put: (item) => item };
+		yield { at: `${path}.$value`, holder, held: text, text: true, put: ($value) => ({ ...structure, $value }) };
+	}
 	for (const [slot, value] of Object.entries(structure)) {
 		if (slot.startsWith('$')) continue;
+		const at = `${path}.${slot}`;
 		const list = Array.isArray(value);
 		for (const [i, held] of (list ? value : [value]).entries()) {
-			const at = `${path}.${slot}`;
 			const put = (item: unknown): Structure => ({ ...structure, [slot]: list ? value.with(i, item) : item });
-			if (typeof held === 'string' || (isStructure(held) && '$value' in held)) yield { at, held, put };
-			if (isStructure(held)) for (const inner of leafPlaces(held, held.$path)) yield { ...inner, put: (item) => put(inner.put(item)) };
+			if (typeof held === 'string' || (isStructure(held) && '$value' in held)) yield { at, holder, held, put };
+			if (isStructure(held)) for (const inner of leafPlaces(held, held.$path, at)) yield { ...inner, put: (item) => put(inner.put(item)) };
 		}
 	}
 }
@@ -193,14 +200,14 @@ const callOf = (path: string, input: unknown): string => `build${path.split('.')
 function* leafCases(path: string, built: readonly Structure[], functions: ReadonlyMap<string, BuildFunction>, words: readonly string[], everyWord: boolean, tried: Set<string>): Iterable<InputCase> {
 	const build = functions.get(path)!;
 	for (const read of built)
-		for (const { at, held, put } of leafPlaces(read, path)) {
-			const place = at.startsWith(`${path}.`) ? at : `a structure's ${at}`;
+		for (const { at, holder, held, text, put } of leafPlaces(read, path)) {
+			const place = holder === undefined ? at : `a structure's ${at}`;
 			const name = typeof held === 'string';
 			const leaf = name ? { path: NAME_PATH, input: NAME } : { path: held.$path, input: held };
-			const key = `${place} ${leaf.path}`;
+			const key = `${holder} ${at} ${leaf.path}`;
 			if (tried.has(key) || (name && !('node' in builtFrom(build, put(NAME))))) continue;
 			tried.add(key);
-			const made = functions.has(leaf.path) ? builtFrom(functions.get(leaf.path)!, leaf.input) : undefined;
+			const made = text === undefined && functions.has(leaf.path) ? builtFrom(functions.get(leaf.path)!, leaf.input) : undefined;
 			if (made !== undefined && 'node' in made && isObject(made.node)) yield { path, at: place, how: `a built ${leaf.path}`, input: put(made.node), source: sourceOf(put({ [CALL]: callOf(leaf.path, leaf.input) })) };
 			if (!name) continue;
 			const refused = words.filter((word) => !('node' in builtFrom(build, put(word))));

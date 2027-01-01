@@ -2353,8 +2353,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const taking = (type: string): TypeNode => typeRef(uses(type), nameType, ...(most === undefined ? [] : [t.literalType(num(most))]));
 		const parameter = (label: string | ReturnType<typeof t.restPattern>, type: TypeNode) => t.requiredParameter({ name: label, type: t.typeAnnotation(type) });
 		const names = (type: TypeNode) => t.formalParameters(t.formalParametersElements(parameter(t.restPattern('names'), type)));
-		const words = (slot: string): TypeNode => typeRef(uses('PathWords'), input.map, t.literalType(str(qualified)), t.literalType(str(slot)));
-		const refusing = typeRef(uses('RefuseNames'), 'A', words(qualifier), words(name));
+		const words = (at: string, slot: string): TypeNode => typeRef(uses('PathWords'), input.map, t.literalType(str(at)), t.literalType(str(slot)));
+		const refusing = (...alone: readonly TypeNode[]) => typeRef(uses('RefuseNames'), 'A', words(qualified, qualifier), words(qualified, name), ...alone);
 		const joinedType = namesBuilt(nameParts!, 'A', several!);
 		const overload = (parameter: ReturnType<typeof t.typeParameter>, parameters: ReturnType<typeof names>, returned: TypeNode) =>
 			t.functionSignature({ name: own, typeParameters: t.typeParameters(t.typeParametersElements(parameter)), parameters, returnType: t.typeAnnotation(returned), terminator: ';' });
@@ -2363,8 +2363,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const built = call(id(uses('nameOfParts')), str(path), t.array(id('input'), t.spreadElement(id('more'))), t.array(...plainKinds.map(num)), joined, ...(most === undefined ? [] : [num(most)]));
 		pathFunctions.push(
 			t.typeAliasDeclaration({ name: nameType, value: union([stringType, nodesType(plain)]) }),
-			overload(namesTaking('SeveralNames'), names(t.andTypeExpression('A', refusing)), joinedType),
-			overload(namesTaking('NamesFromText'), names(t.andTypeExpression('A', typeRef(uses('SpreadNames'), 'A'), refusing)), union([one!, several!])),
+			overload(namesTaking('SeveralNames'), names(t.andTypeExpression('A', refusing())), joinedType),
+			overload(namesTaking('NamesFromText'), names(t.andTypeExpression('A', typeRef(uses('SpreadNames'), 'A'), refusing(words(plain, '$value')))), union([one!, several!])),
 			overload(t.typeParameter({ const: true, name: 'I' }), t.formalParameters(t.formalParametersElements(parameter('input', statedInput(pathInputType(path), path)), parameter(t.restPattern('none'), t.arrayType(neverType)))), typeRef(uses('StatedLeaf'), 'I', one!)),
 			t.functionDeclaration({ name: own, parameters: t.formalParameters(t.formalParametersElements(parameter('input', union([pathInputType(path), nameType])), parameter(t.restPattern('more'), t.arrayType(anyType)))), body: block(when(binary(dot(id('more'), 'length'), '>', num(0)), ret(built)), constant('one', t.asExpression({ expression: id('input'), type: pathInputType(path) })), ...statements) })
 		);
