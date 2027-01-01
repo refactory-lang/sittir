@@ -2168,8 +2168,26 @@
           "content": {
             "type": "REPEAT1",
             "content": {
-              "type": "SYMBOL",
-              "name": "decorator"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "decorator"
+                },
+                {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "_line_start"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "_refused"
+                    }
+                  ]
+                }
+              ]
             }
           },
           "annotations": {
@@ -11685,8 +11703,26 @@
           "content": {
             "type": "REPEAT1",
             "content": {
-              "type": "SYMBOL",
-              "name": "decorator"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "decorator"
+                },
+                {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "_line_start"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "_refused"
+                    }
+                  ]
+                }
+              ]
             }
           },
           "annotations": {
@@ -11885,6 +11921,26 @@
     {
       "type": "SYMBOL",
       "name": "_double_blankline"
+    },
+    {
+      "type": "STRING",
+      "value": "("
+    },
+    {
+      "type": "STRING",
+      "value": "["
+    },
+    {
+      "type": "STRING",
+      "value": "{"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_line_start"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_refused"
     }
   ],
   "inline": [

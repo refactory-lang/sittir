@@ -888,15 +888,15 @@ export function buildAsPattern$data(
 	const _expression = kindIdStorage<NonNullable<T.AsPattern['_expression']>>(config.expression);
 	const _alias = admitAliasContent<NonNullable<T.AsPattern['_alias']>>(config.alias, (kind, v) => {
 		switch (kind) {
-			case 217:
-			case 211:
-			case 212:
-			case 218:
-			case 260:
+			case 219:
 			case 213:
+			case 214:
+			case 220:
+			case 262:
+			case 215:
 			case 1:
-			case 251:
-			case 250:
+			case 253:
+			case 252:
 			case 91:
 			case 92:
 			case 93:
@@ -914,22 +914,22 @@ export function buildAsPattern$data(
 			case 69:
 			case 70:
 			case 71:
-			case 214:
-			case 224:
-			case 225:
+			case 216:
+			case 226:
 			case 227:
-			case 236:
-			case 241:
-			case 239:
-			case 242:
-			case 237:
-			case 243:
+			case 229:
 			case 238:
-			case 245:
+			case 243:
+			case 241:
 			case 244:
+			case 239:
+			case 245:
+			case 240:
+			case 247:
+			case 246:
 			case 63:
-			case 249:
-			case 149:
+			case 251:
+			case 151:
 				return buildAsPatternTarget(v as never);
 			default:
 				return v;

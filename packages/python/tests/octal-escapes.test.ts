@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
+import { sharedEngine } from '@sittir/common/testing';
 import python from '../src/index.ts';
 
 // An octal escape holds one to three of the digits 0 to 7. CPython 3.15 reads
@@ -15,14 +16,14 @@ const READS: readonly (readonly [string, readonly (readonly [string, string])[]]
 ];
 
 describe.each(['arena', 'object'] as const)("python's octal escapes, in %s storage", async (nodeStorage) => {
-	const py = await createEngine(python, { nodeStorage });
+	const py = await sharedEngine(() => createEngine(python, { nodeStorage }));
 
 	it.each(READS)('reads "%s" as CPython does, and writes it back', (text, parts) => {
 		const source = `x = "${text}"\n`;
 		const tree = py.parse(source);
 		expect(py.isErrorNode(tree)).toBe(false);
 		const [content] = Array.from(tree.$query().$descendants.ofType(py.kinds.StringContent));
-		expect(content!.elements().map((part) => [py.kinds[part.$type as never] ?? part.$type, String(py.render(part as never))])).toEqual(parts);
+		expect(content!.elements().map((part) => (typeof part === 'number' ? [py.kinds[part], '\\'] : [py.kinds[part.$type], String(py.render(part))]))).toEqual(parts);
 		expect(String(py.render(tree))).toBe(source);
 	});
 

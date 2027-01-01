@@ -5261,15 +5261,15 @@ function buildAsPattern$set(
 			const config = input;
 			const _alias = admitAliasContent<NonNullable<T.AsPattern['_alias']>>(config.alias, (kind, v) => {
 				switch (kind) {
-					case 217:
-					case 211:
-					case 212:
-					case 218:
-					case 260:
+					case 219:
 					case 213:
+					case 214:
+					case 220:
+					case 262:
+					case 215:
 					case 1:
-					case 251:
-					case 250:
+					case 253:
+					case 252:
 					case 91:
 					case 92:
 					case 93:
@@ -5287,22 +5287,22 @@ function buildAsPattern$set(
 					case 69:
 					case 70:
 					case 71:
-					case 214:
-					case 224:
-					case 225:
+					case 216:
+					case 226:
 					case 227:
-					case 236:
-					case 241:
-					case 239:
-					case 242:
-					case 237:
-					case 243:
+					case 229:
 					case 238:
-					case 245:
+					case 243:
+					case 241:
 					case 244:
+					case 239:
+					case 245:
+					case 240:
+					case 247:
+					case 246:
 					case 63:
-					case 249:
-					case 149:
+					case 251:
+					case 151:
 						return buildAsPatternTarget(v as never);
 					default:
 						return v;
@@ -14980,329 +14980,329 @@ export function withNode(node: object, setter: string, args: readonly unknown[])
 			return withStringStart(node, setter, args);
 		case 128 /* StringEnd */:
 			return withStringEnd(node, setter, args);
-		case 134 /* Module */:
+		case 136 /* Module */:
 			return withModule(node, setter, args);
-		case 136 /* SimpleStatements */:
+		case 138 /* SimpleStatements */:
 			return withSimpleStatements(node, setter, args);
-		case 137 /* ImportStatement */:
+		case 139 /* ImportStatement */:
 			return withImportStatement(node, setter, args);
-		case 138 /* ImportPrefix */:
+		case 140 /* ImportPrefix */:
 			return withImportPrefix(node, setter, args);
-		case 139 /* RelativeImport */:
+		case 141 /* RelativeImport */:
 			return withRelativeImport(node, setter, args);
-		case 140 /* FutureImportStatement */:
+		case 142 /* FutureImportStatement */:
 			return withFutureImportStatement(node, setter, args);
-		case 141 /* ImportFromStatement */:
+		case 143 /* ImportFromStatement */:
 			return withImportFromStatement(node, setter, args);
-		case 142 /* ImportList */:
+		case 144 /* ImportList */:
 			return withImportList(node, setter, args);
-		case 143 /* AliasedImport */:
+		case 145 /* AliasedImport */:
 			return withAliasedImport(node, setter, args);
-		case 145 /* PrintStatement */:
+		case 147 /* PrintStatement */:
 			return withPrintStatement(node, setter, args);
-		case 146 /* Chevron */:
+		case 148 /* Chevron */:
 			return withChevron(node, setter, args);
-		case 147 /* AssertStatement */:
+		case 149 /* AssertStatement */:
 			return withAssertStatement(node, setter, args);
-		case 148 /* ExpressionStatement */:
+		case 150 /* ExpressionStatement */:
 			return withExpressionStatement(node, setter, args);
-		case 149 /* NamedExpression */:
+		case 151 /* NamedExpression */:
 			return withNamedExpression(node, setter, args);
-		case 150 /* NamedExpressionLhs */:
+		case 152 /* NamedExpressionLhs */:
 			return withNamedExpressionLhs(node, setter, args);
-		case 151 /* ReturnStatement */:
+		case 153 /* ReturnStatement */:
 			return withReturnStatement(node, setter, args);
-		case 152 /* DeleteStatement */:
+		case 154 /* DeleteStatement */:
 			return withDeleteStatement(node, setter, args);
-		case 153 /* RaiseStatement */:
+		case 155 /* RaiseStatement */:
 			return withRaiseStatement(node, setter, args);
-		case 157 /* IfStatement */:
+		case 159 /* IfStatement */:
 			return withIfStatement(node, setter, args);
-		case 158 /* ElifClause */:
+		case 160 /* ElifClause */:
 			return withElifClause(node, setter, args);
-		case 159 /* ElseClause */:
+		case 161 /* ElseClause */:
 			return withElseClause(node, setter, args);
-		case 160 /* MatchStatement */:
+		case 162 /* MatchStatement */:
 			return withMatchStatement(node, setter, args);
-		case 161 /* MatchBlock */:
+		case 163 /* MatchBlock */:
 			return withMatchBlock(node, setter, args);
-		case 162 /* CaseClause */:
+		case 164 /* CaseClause */:
 			return withCaseClause(node, setter, args);
-		case 163 /* ForStatement */:
+		case 165 /* ForStatement */:
 			return withForStatement(node, setter, args);
-		case 164 /* WhileStatement */:
+		case 166 /* WhileStatement */:
 			return withWhileStatement(node, setter, args);
-		case 165 /* TryStatement */:
+		case 167 /* TryStatement */:
 			return withTryStatement(node, setter, args);
-		case 166 /* ExceptClause */:
+		case 168 /* ExceptClause */:
 			return withExceptClause(node, setter, args);
-		case 167 /* FinallyClause */:
+		case 169 /* FinallyClause */:
 			return withFinallyClause(node, setter, args);
-		case 168 /* WithStatement */:
+		case 170 /* WithStatement */:
 			return withWithStatement(node, setter, args);
-		case 170 /* WithItem */:
+		case 172 /* WithItem */:
 			return withWithItem(node, setter, args);
-		case 171 /* FunctionDefinition */:
+		case 173 /* FunctionDefinition */:
 			return withFunctionDefinition(node, setter, args);
-		case 172 /* Parameters */:
+		case 174 /* Parameters */:
 			return withParameters(node, setter, args);
-		case 173 /* LambdaParameters */:
+		case 175 /* LambdaParameters */:
 			return withLambdaParameters(node, setter, args);
-		case 174 /* ListSplat */:
+		case 176 /* ListSplat */:
 			return withListSplat(node, setter, args);
-		case 175 /* DictionarySplat */:
+		case 177 /* DictionarySplat */:
 			return withDictionarySplat(node, setter, args);
-		case 176 /* GlobalStatement */:
+		case 178 /* GlobalStatement */:
 			return withGlobalStatement(node, setter, args);
-		case 177 /* NonlocalStatement */:
+		case 179 /* NonlocalStatement */:
 			return withNonlocalStatement(node, setter, args);
-		case 178 /* ExecStatement */:
+		case 180 /* ExecStatement */:
 			return withExecStatement(node, setter, args);
-		case 179 /* TypeAliasStatement */:
+		case 181 /* TypeAliasStatement */:
 			return withTypeAliasStatement(node, setter, args);
-		case 180 /* ClassDefinition */:
+		case 182 /* ClassDefinition */:
 			return withClassDefinition(node, setter, args);
-		case 181 /* TypeParameter */:
+		case 183 /* TypeParameter */:
 			return withTypeParameter(node, setter, args);
-		case 182 /* ParenthesizedListSplat */:
+		case 184 /* ParenthesizedListSplat */:
 			return withParenthesizedListSplat(node, setter, args);
-		case 183 /* ArgumentList */:
+		case 185 /* ArgumentList */:
 			return withArgumentList(node, setter, args);
-		case 184 /* DecoratedDefinition */:
+		case 186 /* DecoratedDefinition */:
 			return withDecoratedDefinition(node, setter, args);
-		case 186 /* Block */:
+		case 188 /* Block */:
 			return withBlock(node, setter, args);
-		case 187 /* ExpressionList */:
+		case 189 /* ExpressionList */:
 			return withExpressionList(node, setter, args);
-		case 188 /* DottedName */:
+		case 190 /* DottedName */:
 			return withDottedName(node, setter, args);
-		case 189 /* CasePattern */:
+		case 191 /* CasePattern */:
 			return withCasePattern(node, setter, args);
-		case 190 /* SimplePattern */:
+		case 192 /* SimplePattern */:
 			return withSimplePattern(node, setter, args);
-		case 191 /* CaseAsPattern */:
+		case 193 /* CaseAsPattern */:
 			return withCaseAsPattern(node, setter, args);
-		case 192 /* UnionPattern */:
+		case 194 /* UnionPattern */:
 			return withUnionPattern(node, setter, args);
-		case 193 /* DictPattern */:
+		case 195 /* DictPattern */:
 			return withDictPattern(node, setter, args);
-		case 194 /* KeyValuePattern */:
+		case 196 /* KeyValuePattern */:
 			return withKeyValuePattern(node, setter, args);
-		case 195 /* KeywordPattern */:
+		case 197 /* KeywordPattern */:
 			return withKeywordPattern(node, setter, args);
-		case 196 /* ClassPattern */:
+		case 198 /* ClassPattern */:
 			return withClassPattern(node, setter, args);
-		case 197 /* ComplexPattern */:
+		case 199 /* ComplexPattern */:
 			return withComplexPattern(node, setter, args);
-		case 198 /* ParametersElements */:
+		case 200 /* ParametersElements */:
 			return withParametersElements(node, setter, args);
-		case 199 /* Patterns */:
+		case 201 /* Patterns */:
 			return withPatterns(node, setter, args);
-		case 202 /* TuplePattern */:
+		case 204 /* TuplePattern */:
 			return withTuplePattern(node, setter, args);
-		case 203 /* ListPattern */:
+		case 205 /* ListPattern */:
 			return withListPattern(node, setter, args);
-		case 204 /* DefaultParameter */:
+		case 206 /* DefaultParameter */:
 			return withDefaultParameter(node, setter, args);
-		case 205 /* TypedDefaultParameter */:
+		case 207 /* TypedDefaultParameter */:
 			return withTypedDefaultParameter(node, setter, args);
-		case 206 /* SpreadPattern */:
+		case 208 /* SpreadPattern */:
 			return withSpreadPattern(node, setter, args);
-		case 207 /* MapSpreadPattern */:
+		case 209 /* MapSpreadPattern */:
 			return withMapSpreadPattern(node, setter, args);
-		case 208 /* AsPattern */:
+		case 210 /* AsPattern */:
 			return withAsPattern(node, setter, args);
-		case 211 /* NotOperator */:
+		case 213 /* NotOperator */:
 			return withNotOperator(node, setter, args);
-		case 212 /* BooleanOperator */:
+		case 214 /* BooleanOperator */:
 			return withBooleanOperator(node, setter, args);
-		case 213 /* BinaryOperator */:
+		case 215 /* BinaryOperator */:
 			return withBinaryOperator(node, setter, args);
-		case 214 /* UnaryOperator */:
+		case 216 /* UnaryOperator */:
 			return withUnaryOperator(node, setter, args);
-		case 217 /* ComparisonOperator */:
+		case 219 /* ComparisonOperator */:
 			return withComparisonOperator(node, setter, args);
-		case 218 /* Lambda */:
+		case 220 /* Lambda */:
 			return withLambda(node, setter, args);
-		case 220 /* AugmentedAssignment */:
+		case 222 /* AugmentedAssignment */:
 			return withAugmentedAssignment(node, setter, args);
-		case 221 /* BareTuplePattern */:
+		case 223 /* BareTuplePattern */:
 			return withBareTuplePattern(node, setter, args);
-		case 223 /* Yield */:
+		case 225 /* Yield */:
 			return withYield(node, setter, args);
-		case 224 /* Attribute */:
+		case 226 /* Attribute */:
 			return withAttribute(node, setter, args);
-		case 225 /* Subscript */:
+		case 227 /* Subscript */:
 			return withSubscript(node, setter, args);
-		case 226 /* Slice */:
+		case 228 /* Slice */:
 			return withSlice(node, setter, args);
-		case 227 /* Call */:
+		case 229 /* Call */:
 			return withCall(node, setter, args);
-		case 228 /* TypedParameter */:
+		case 230 /* TypedParameter */:
 			return withTypedParameter(node, setter, args);
-		case 229 /* Type */:
+		case 231 /* Type */:
 			return withType(node, setter, args);
-		case 230 /* SplatType */:
+		case 232 /* SplatType */:
 			return withSplatType(node, setter, args);
-		case 231 /* GenericType */:
+		case 233 /* GenericType */:
 			return withGenericType(node, setter, args);
-		case 232 /* UnionType */:
+		case 234 /* UnionType */:
 			return withUnionType(node, setter, args);
-		case 233 /* ConstrainedType */:
+		case 235 /* ConstrainedType */:
 			return withConstrainedType(node, setter, args);
-		case 234 /* MemberType */:
+		case 236 /* MemberType */:
 			return withMemberType(node, setter, args);
-		case 235 /* KeywordArgument */:
+		case 237 /* KeywordArgument */:
 			return withKeywordArgument(node, setter, args);
-		case 236 /* List */:
+		case 238 /* List */:
 			return withList(node, setter, args);
-		case 237 /* Set */:
+		case 239 /* Set */:
 			return withSet(node, setter, args);
-		case 238 /* Tuple */:
+		case 240 /* Tuple */:
 			return withTuple(node, setter, args);
-		case 239 /* Dictionary */:
+		case 241 /* Dictionary */:
 			return withDictionary(node, setter, args);
-		case 240 /* Pair */:
+		case 242 /* Pair */:
 			return withPair(node, setter, args);
-		case 241 /* ListComprehension */:
+		case 243 /* ListComprehension */:
 			return withListComprehension(node, setter, args);
-		case 242 /* DictionaryComprehension */:
+		case 244 /* DictionaryComprehension */:
 			return withDictionaryComprehension(node, setter, args);
-		case 243 /* SetComprehension */:
+		case 245 /* SetComprehension */:
 			return withSetComprehension(node, setter, args);
-		case 244 /* GeneratorExpression */:
+		case 246 /* GeneratorExpression */:
 			return withGeneratorExpression(node, setter, args);
-		case 245 /* ParenthesizedExpression */:
+		case 247 /* ParenthesizedExpression */:
 			return withParenthesizedExpression(node, setter, args);
-		case 246 /* CollectionElements */:
+		case 248 /* CollectionElements */:
 			return withCollectionElements(node, setter, args);
-		case 247 /* ForInClause */:
+		case 249 /* ForInClause */:
 			return withForInClause(node, setter, args);
-		case 248 /* IfClause */:
+		case 250 /* IfClause */:
 			return withIfClause(node, setter, args);
-		case 249 /* ConditionalExpression */:
+		case 251 /* ConditionalExpression */:
 			return withConditionalExpression(node, setter, args);
-		case 250 /* ConcatenatedString */:
+		case 252 /* ConcatenatedString */:
 			return withConcatenatedString(node, setter, args);
-		case 251 /* String */:
+		case 253 /* String */:
 			return withString(node, setter, args);
-		case 252 /* StringContent */:
+		case 254 /* StringContent */:
 			return withStringContent(node, setter, args);
-		case 253 /* Interpolation */:
+		case 255 /* Interpolation */:
 			return withInterpolation(node, setter, args);
-		case 257 /* FormatSpecifier */:
+		case 259 /* FormatSpecifier */:
 			return withFormatSpecifier(node, setter, args);
-		case 260 /* Await */:
+		case 262 /* Await */:
 			return withAwait(node, setter, args);
-		case 263 /* SimpleStatementsElements */:
+		case 265 /* SimpleStatementsElements */:
 			return withSimpleStatementsElements(node, setter, args);
-		case 264 /* WithClauseWithItems */:
+		case 266 /* WithClauseWithItems */:
 			return withWithClauseWithItems(node, setter, args);
-		case 265 /* Types */:
+		case 267 /* Types */:
 			return withTypes(node, setter, args);
-		case 266 /* ArgumentListElements */:
+		case 268 /* ArgumentListElements */:
 			return withArgumentListElements(node, setter, args);
-		case 267 /* ListPatternCasePatterns */:
+		case 269 /* ListPatternCasePatterns */:
 			return withListPatternCasePatterns(node, setter, args);
-		case 268 /* DictPatternElements */:
+		case 270 /* DictPatternElements */:
 			return withDictPatternElements(node, setter, args);
-		case 269 /* Subscripts */:
+		case 271 /* Subscripts */:
 			return withSubscripts(node, setter, args);
-		case 270 /* DictionaryElements */:
+		case 272 /* DictionaryElements */:
 			return withDictionaryElements(node, setter, args);
-		case 271 /* SliceGroup */:
+		case 273 /* SliceGroup */:
 			return withSliceGroup(node, setter, args);
-		case 277 /* TypeParams */:
+		case 279 /* TypeParams */:
 			return withTypeParams(node, setter, args);
-		case 278 /* TypeParamsItems */:
+		case 280 /* TypeParamsItems */:
 			return withTypeParamsItems(node, setter, args);
-		case 279 /* TuplePatternElements */:
+		case 281 /* TuplePatternElements */:
 			return withTuplePatternElements(node, setter, args);
-		case 281 /* TupleElements */:
+		case 283 /* TupleElements */:
 			return withTupleElements(node, setter, args);
-		case 282 /* CaseTuplePatternElements */:
+		case 284 /* CaseTuplePatternElements */:
 			return withCaseTuplePatternElements(node, setter, args);
-		case 283 /* PrintArguments */:
+		case 285 /* PrintArguments */:
 			return withPrintArguments(node, setter, args);
-		case 284 /* PrintChevronArguments */:
+		case 286 /* PrintChevronArguments */:
 			return withPrintChevronArguments(node, setter, args);
-		case 285 /* PrintStatementChevron */:
+		case 287 /* PrintStatementChevron */:
 			return withPrintStatementChevron(node, setter, args);
-		case 286 /* PrintStatementPlain */:
+		case 288 /* PrintStatementPlain */:
 			return withPrintStatementPlain(node, setter, args);
-		case 288 /* ClassPatternArguments */:
+		case 290 /* ClassPatternArguments */:
 			return withClassPatternArguments(node, setter, args);
-		case 289 /* ComprehensionClauses */:
+		case 291 /* ComprehensionClauses */:
 			return withComprehensionClauses(node, setter, args);
-		case 295 /* SimplePatternNegative */:
+		case 297 /* SimplePatternNegative */:
 			return withSimplePatternNegative(node, setter, args);
-		case 296 /* ExceptClauseExceptionNamed */:
+		case 298 /* ExceptClauseExceptionNamed */:
 			return withExceptClauseExceptionNamed(node, setter, args);
-		case 297 /* ExceptClauseExceptionList */:
+		case 299 /* ExceptClauseExceptionList */:
 			return withExceptClauseExceptionList(node, setter, args);
-		case 298 /* ExceptClauseException */:
+		case 300 /* ExceptClauseException */:
 			return withExceptClauseException(node, setter, args);
-		case 299 /* ParenthesizedImportList */:
+		case 301 /* ParenthesizedImportList */:
 			return withParenthesizedImportList(node, setter, args);
-		case 302 /* AssignmentUntyped */:
+		case 304 /* AssignmentUntyped */:
 			return withAssignmentUntyped(node, setter, args);
-		case 303 /* AssignmentUninitialized */:
+		case 305 /* AssignmentUninitialized */:
 			return withAssignmentUninitialized(node, setter, args);
-		case 304 /* AssignmentTyped */:
+		case 306 /* AssignmentTyped */:
 			return withAssignmentTyped(node, setter, args);
-		case 305 /* ExpressionStatementTuple */:
+		case 307 /* ExpressionStatementTuple */:
 			return withExpressionStatementTuple(node, setter, args);
-		case 306 /* WithClauseBare */:
+		case 308 /* WithClauseBare */:
 			return withWithClauseBare(node, setter, args);
-		case 307 /* WithClauseParenthesized */:
+		case 309 /* WithClauseParenthesized */:
 			return withWithClauseParenthesized(node, setter, args);
-		case 308 /* SuiteInline */:
+		case 310 /* SuiteInline */:
 			return withSuiteInline(node, setter, args);
-		case 309 /* SuiteBlock */:
+		case 311 /* SuiteBlock */:
 			return withSuiteBlock(node, setter, args);
-		case 310 /* SuiteEmpty */:
+		case 312 /* SuiteEmpty */:
 			return withSuiteEmpty(node, setter, args);
-		case 311 /* NamespaceImportDeclaration */:
+		case 313 /* NamespaceImportDeclaration */:
 			return withNamespaceImportDeclaration(node, setter, args);
-		case 312 /* ComparisonOperatorComparator */:
+		case 314 /* ComparisonOperatorComparator */:
 			return withComparisonOperatorComparator(node, setter, args);
-		case 313 /* YieldFromClause */:
+		case 315 /* YieldFromClause */:
 			return withYieldFromClause(node, setter, args);
-		case 321 /* CaseListPattern */:
+		case 323 /* CaseListPattern */:
 			return withCaseListPattern(node, setter, args);
-		case 322 /* CaseTuplePattern */:
+		case 324 /* CaseTuplePattern */:
 			return withCaseTuplePattern(node, setter, args);
-		case 323 /* CaseParenthesizedPattern */:
+		case 325 /* CaseParenthesizedPattern */:
 			return withCaseParenthesizedPattern(node, setter, args);
-		case 326 /* DecoratorPlain */:
+		case 328 /* DecoratorPlain */:
 			return withDecoratorPlain(node, setter, args);
-		case 327 /* DecoratorCall */:
+		case 329 /* DecoratorCall */:
 			return withDecoratorCall(node, setter, args);
-		case 328 /* DecoratorExpression */:
+		case 330 /* DecoratorExpression */:
 			return withDecoratorExpression(node, setter, args);
-		case 329 /* Names */:
+		case 331 /* Names */:
 			return withNames(node, setter, args);
-		case 331 /* TypeParamTypeVar */:
+		case 333 /* TypeParamTypeVar */:
 			return withTypeParamTypeVar(node, setter, args);
-		case 332 /* TypeParamTypeVarTuple */:
+		case 334 /* TypeParamTypeVarTuple */:
 			return withTypeParamTypeVarTuple(node, setter, args);
-		case 333 /* TypeParamParamSpec */:
+		case 335 /* TypeParamParamSpec */:
 			return withTypeParamParamSpec(node, setter, args);
-		case 334 /* ParenthesizedPattern */:
+		case 336 /* ParenthesizedPattern */:
 			return withParenthesizedPattern(node, setter, args);
-		case 335 /* ConstructorDeclaration */:
+		case 337 /* ConstructorDeclaration */:
 			return withConstructorDeclaration(node, setter, args);
-		case 337 /* BlockClassDeclaration */:
+		case 339 /* BlockClassDeclaration */:
 			return withBlockClassDeclaration(node, setter, args);
-		case 338 /* SuiteBlockClassDeclaration */:
+		case 340 /* SuiteBlockClassDeclaration */:
 			return withSuiteBlockClassDeclaration(node, setter, args);
-		case 339 /* DecoratedDefinitionClassDeclaration */:
+		case 341 /* DecoratedDefinitionClassDeclaration */:
 			return withDecoratedDefinitionClassDeclaration(node, setter, args);
-		case 378 /* AsPatternTarget */:
+		case 380 /* AsPatternTarget */:
 			return withAsPatternTarget(node, setter, args);
-		case 379 /* FormatExpression */:
+		case 381 /* FormatExpression */:
 			return withFormatExpression(node, setter, args);
-		case 380 /* MethodDeclaration */:
+		case 382 /* MethodDeclaration */:
 			return withMethodDeclaration(node, setter, args);
 	}
 	throw new Error(`no builder writes kind ${kind}, so a node of that kind has no $with`);
@@ -15376,251 +15376,251 @@ export function setterTakes(kind: number, setter: string): number | undefined {
 			return setter === 'prefix' || setter === 'quote' ? 1 : undefined;
 		case 128 /* StringEnd */:
 			return setter === 'content' || setter === 'quote' ? 1 : undefined;
-		case 137 /* ImportStatement */:
+		case 139 /* ImportStatement */:
 			return setter === 'lazy' ? 1 : undefined;
-		case 138 /* ImportPrefix */:
+		case 140 /* ImportPrefix */:
 			return setter === 'dots' ? 1 : undefined;
-		case 139 /* RelativeImport */:
+		case 141 /* RelativeImport */:
 			return setter === 'level' || setter === 'module' ? 1 : undefined;
-		case 140 /* FutureImportStatement */:
+		case 142 /* FutureImportStatement */:
 			return setter === 'content' ? 1 : undefined;
-		case 141 /* ImportFromStatement */:
+		case 143 /* ImportFromStatement */:
 			return setter === 'lazy' || setter === 'module' || setter === 'content' ? 1 : undefined;
-		case 142 /* ImportList */:
+		case 144 /* ImportList */:
 			return setter === 'delimiter' ? 1 : undefined;
-		case 143 /* AliasedImport */:
+		case 145 /* AliasedImport */:
 			return setter === 'export' || setter === 'name' ? 1 : undefined;
-		case 146 /* Chevron */:
+		case 148 /* Chevron */:
 			return setter === 'expression' ? 1 : undefined;
-		case 147 /* AssertStatement */:
+		case 149 /* AssertStatement */:
 			return setter === 'condition' || setter === 'message' ? 1 : undefined;
-		case 148 /* ExpressionStatement */:
+		case 150 /* ExpressionStatement */:
 			return setter === 'content' ? 1 : undefined;
-		case 149 /* NamedExpression */:
+		case 151 /* NamedExpression */:
 			return setter === 'left' || setter === 'right' ? 1 : undefined;
-		case 150 /* NamedExpressionLhs */:
+		case 152 /* NamedExpressionLhs */:
 			return setter === 'identifier' ? 1 : undefined;
-		case 151 /* ReturnStatement */:
+		case 153 /* ReturnStatement */:
 			return setter === 'expressions' ? 1 : undefined;
-		case 152 /* DeleteStatement */:
+		case 154 /* DeleteStatement */:
 			return setter === 'expressions' ? 1 : undefined;
-		case 153 /* RaiseStatement */:
+		case 155 /* RaiseStatement */:
 			return setter === 'expressions' || setter === 'cause' ? 1 : undefined;
-		case 157 /* IfStatement */:
+		case 159 /* IfStatement */:
 			return setter === 'condition' ? 1 : undefined;
-		case 158 /* ElifClause */:
+		case 160 /* ElifClause */:
 			return setter === 'condition' ? 1 : undefined;
-		case 160 /* MatchStatement */:
+		case 162 /* MatchStatement */:
 			return setter === 'subject' ? 1 : undefined;
-		case 162 /* CaseClause */:
+		case 164 /* CaseClause */:
 			return setter === 'pattern' || setter === 'guard' ? 1 : undefined;
-		case 163 /* ForStatement */:
+		case 165 /* ForStatement */:
 			return setter === 'async' || setter === 'target' || setter === 'iterable' ? 1 : undefined;
-		case 164 /* WhileStatement */:
+		case 166 /* WhileStatement */:
 			return setter === 'condition' ? 1 : undefined;
-		case 166 /* ExceptClause */:
+		case 168 /* ExceptClause */:
 			return setter === 'group' || setter === 'exception' ? 1 : undefined;
-		case 168 /* WithStatement */:
+		case 170 /* WithStatement */:
 			return setter === 'async' ? 1 : undefined;
-		case 170 /* WithItem */:
+		case 172 /* WithItem */:
 			return setter === 'value' ? 1 : undefined;
-		case 171 /* FunctionDefinition */:
+		case 173 /* FunctionDefinition */:
 			return setter === 'async' || setter === 'name' || setter === 'returnType' ? 1 : undefined;
-		case 174 /* ListSplat */:
+		case 176 /* ListSplat */:
 			return setter === 'expression' ? 1 : undefined;
-		case 175 /* DictionarySplat */:
+		case 177 /* DictionarySplat */:
 			return setter === 'expression' ? 1 : undefined;
-		case 178 /* ExecStatement */:
+		case 180 /* ExecStatement */:
 			return setter === 'code' || setter === 'globals' || setter === 'locals' ? 1 : undefined;
-		case 179 /* TypeAliasStatement */:
+		case 181 /* TypeAliasStatement */:
 			return setter === 'name' || setter === 'value' ? 1 : undefined;
-		case 180 /* ClassDefinition */:
+		case 182 /* ClassDefinition */:
 			return setter === 'name' ? 1 : undefined;
-		case 182 /* ParenthesizedListSplat */:
+		case 184 /* ParenthesizedListSplat */:
 			return setter === 'expression' ? 1 : undefined;
-		case 184 /* DecoratedDefinition */:
+		case 186 /* DecoratedDefinition */:
 			return setter === 'definition' ? 1 : undefined;
-		case 187 /* ExpressionList */:
+		case 189 /* ExpressionList */:
 			return setter === 'delimiter' ? 1 : undefined;
-		case 188 /* DottedName */:
+		case 190 /* DottedName */:
 			return setter === 'qualifier' || setter === 'name' ? 1 : undefined;
-		case 189 /* CasePattern */:
+		case 191 /* CasePattern */:
 			return setter === 'content' ? 1 : undefined;
-		case 190 /* SimplePattern */:
+		case 192 /* SimplePattern */:
 			return setter === 'content' ? 1 : undefined;
-		case 191 /* CaseAsPattern */:
+		case 193 /* CaseAsPattern */:
 			return setter === 'casePattern' || setter === 'identifier' ? 1 : undefined;
-		case 194 /* KeyValuePattern */:
+		case 196 /* KeyValuePattern */:
 			return setter === 'key' || setter === 'value' ? 1 : undefined;
-		case 195 /* KeywordPattern */:
+		case 197 /* KeywordPattern */:
 			return setter === 'member' || setter === 'pattern' ? 1 : undefined;
-		case 196 /* ClassPattern */:
+		case 198 /* ClassPattern */:
 			return setter === 'type' ? 1 : undefined;
-		case 197 /* ComplexPattern */:
+		case 199 /* ComplexPattern */:
 			return setter === 'negative' || setter === 'left' || setter === 'operator' || setter === 'right' ? 1 : undefined;
-		case 198 /* ParametersElements */:
+		case 200 /* ParametersElements */:
 			return setter === 'delimiter' ? 1 : undefined;
-		case 199 /* Patterns */:
+		case 201 /* Patterns */:
 			return setter === 'delimiter' ? 1 : undefined;
-		case 204 /* DefaultParameter */:
+		case 206 /* DefaultParameter */:
 			return setter === 'default' ? 1 : undefined;
-		case 205 /* TypedDefaultParameter */:
+		case 207 /* TypedDefaultParameter */:
 			return setter === 'name' || setter === 'type' || setter === 'default' ? 1 : undefined;
-		case 206 /* SpreadPattern */:
+		case 208 /* SpreadPattern */:
 			return setter === 'pattern' ? 1 : undefined;
-		case 207 /* MapSpreadPattern */:
+		case 209 /* MapSpreadPattern */:
 			return setter === 'pattern' ? 1 : undefined;
-		case 208 /* AsPattern */:
+		case 210 /* AsPattern */:
 			return setter === 'expression' || setter === 'alias' ? 1 : undefined;
-		case 211 /* NotOperator */:
+		case 213 /* NotOperator */:
 			return setter === 'argument' ? 1 : undefined;
-		case 212 /* BooleanOperator */:
+		case 214 /* BooleanOperator */:
 			return setter === 'left' || setter === 'operator' || setter === 'right' ? 1 : undefined;
-		case 213 /* BinaryOperator */:
+		case 215 /* BinaryOperator */:
 			return setter === 'left' || setter === 'operator' || setter === 'right' ? 1 : undefined;
-		case 214 /* UnaryOperator */:
+		case 216 /* UnaryOperator */:
 			return setter === 'operator' || setter === 'argument' ? 1 : undefined;
-		case 217 /* ComparisonOperator */:
+		case 219 /* ComparisonOperator */:
 			return setter === 'left' ? 1 : undefined;
-		case 218 /* Lambda */:
+		case 220 /* Lambda */:
 			return setter === 'body' ? 1 : undefined;
-		case 220 /* AugmentedAssignment */:
+		case 222 /* AugmentedAssignment */:
 			return setter === 'left' || setter === 'operator' || setter === 'right' ? 1 : undefined;
-		case 221 /* BareTuplePattern */:
+		case 223 /* BareTuplePattern */:
 			return setter === 'delimiter' ? 1 : undefined;
-		case 223 /* Yield */:
+		case 225 /* Yield */:
 			return setter === 'content' ? 1 : undefined;
-		case 224 /* Attribute */:
+		case 226 /* Attribute */:
 			return setter === 'object' || setter === 'property' ? 1 : undefined;
-		case 225 /* Subscript */:
+		case 227 /* Subscript */:
 			return setter === 'object' ? 1 : undefined;
-		case 226 /* Slice */:
+		case 228 /* Slice */:
 			return setter === 'start' || setter === 'stop' || setter === 'step' || setter === 'expression' ? 1 : undefined;
-		case 227 /* Call */:
+		case 229 /* Call */:
 			return setter === 'callee' ? 1 : undefined;
-		case 228 /* TypedParameter */:
+		case 230 /* TypedParameter */:
 			return setter === 'name' || setter === 'type' ? 1 : undefined;
-		case 229 /* Type */:
+		case 231 /* Type */:
 			return setter === 'content' ? 1 : undefined;
-		case 230 /* SplatType */:
+		case 232 /* SplatType */:
 			return setter === 'type' ? 1 : undefined;
-		case 231 /* GenericType */:
+		case 233 /* GenericType */:
 			return setter === 'type' ? 1 : undefined;
-		case 233 /* ConstrainedType */:
+		case 235 /* ConstrainedType */:
 			return setter === 'baseType' || setter === 'constraint' ? 1 : undefined;
-		case 234 /* MemberType */:
+		case 236 /* MemberType */:
 			return setter === 'qualifier' || setter === 'name' ? 1 : undefined;
-		case 235 /* KeywordArgument */:
+		case 237 /* KeywordArgument */:
 			return setter === 'parameter' || setter === 'value' ? 1 : undefined;
-		case 240 /* Pair */:
+		case 242 /* Pair */:
 			return setter === 'key' || setter === 'value' ? 1 : undefined;
-		case 241 /* ListComprehension */:
+		case 243 /* ListComprehension */:
 			return setter === 'body' ? 1 : undefined;
-		case 242 /* DictionaryComprehension */:
+		case 244 /* DictionaryComprehension */:
 			return setter === 'body' ? 1 : undefined;
-		case 243 /* SetComprehension */:
+		case 245 /* SetComprehension */:
 			return setter === 'body' ? 1 : undefined;
-		case 244 /* GeneratorExpression */:
+		case 246 /* GeneratorExpression */:
 			return setter === 'body' ? 1 : undefined;
-		case 245 /* ParenthesizedExpression */:
+		case 247 /* ParenthesizedExpression */:
 			return setter === 'expression' ? 1 : undefined;
-		case 246 /* CollectionElements */:
+		case 248 /* CollectionElements */:
 			return setter === 'delimiter' ? 1 : undefined;
-		case 247 /* ForInClause */:
+		case 249 /* ForInClause */:
 			return setter === 'async' || setter === 'target' || setter === 'iterable' ? 1 : undefined;
-		case 248 /* IfClause */:
+		case 250 /* IfClause */:
 			return setter === 'condition' ? 1 : undefined;
-		case 249 /* ConditionalExpression */:
+		case 251 /* ConditionalExpression */:
 			return setter === 'consequence' || setter === 'condition' || setter === 'alternative' ? 1 : undefined;
-		case 251 /* String */:
+		case 253 /* String */:
 			return setter === 'stringStart' || setter === 'stringEnd' || setter === 'prefix' ? 1 : undefined;
-		case 253 /* Interpolation */:
+		case 255 /* Interpolation */:
 			return setter === 'expression' || setter === 'debug' || setter === 'conversion' ? 1 : undefined;
-		case 260 /* Await */:
+		case 262 /* Await */:
 			return setter === 'expression' ? 1 : undefined;
-		case 263 /* SimpleStatementsElements */:
+		case 265 /* SimpleStatementsElements */:
 			return setter === 'delimiter' ? 1 : undefined;
-		case 264 /* WithClauseWithItems */:
+		case 266 /* WithClauseWithItems */:
 			return setter === 'delimiter' ? 1 : undefined;
-		case 265 /* Types */:
+		case 267 /* Types */:
 			return setter === 'delimiter' ? 1 : undefined;
-		case 266 /* ArgumentListElements */:
+		case 268 /* ArgumentListElements */:
 			return setter === 'delimiter' ? 1 : undefined;
-		case 267 /* ListPatternCasePatterns */:
+		case 269 /* ListPatternCasePatterns */:
 			return setter === 'delimiter' ? 1 : undefined;
-		case 268 /* DictPatternElements */:
+		case 270 /* DictPatternElements */:
 			return setter === 'delimiter' ? 1 : undefined;
-		case 269 /* Subscripts */:
+		case 271 /* Subscripts */:
 			return setter === 'delimiter' ? 1 : undefined;
-		case 270 /* DictionaryElements */:
+		case 272 /* DictionaryElements */:
 			return setter === 'delimiter' ? 1 : undefined;
-		case 271 /* SliceGroup */:
+		case 273 /* SliceGroup */:
 			return setter === 'expression' ? 1 : undefined;
-		case 278 /* TypeParamsItems */:
+		case 280 /* TypeParamsItems */:
 			return setter === 'delimiter' ? 1 : undefined;
-		case 279 /* TuplePatternElements */:
+		case 281 /* TuplePatternElements */:
 			return setter === 'delimiter' ? 1 : undefined;
-		case 281 /* TupleElements */:
+		case 283 /* TupleElements */:
 			return setter === 'delimiter' ? 1 : undefined;
-		case 282 /* CaseTuplePatternElements */:
+		case 284 /* CaseTuplePatternElements */:
 			return setter === 'delimiter' ? 1 : undefined;
-		case 283 /* PrintArguments */:
+		case 285 /* PrintArguments */:
 			return setter === 'delimiter' ? 1 : undefined;
-		case 284 /* PrintChevronArguments */:
+		case 286 /* PrintChevronArguments */:
 			return setter === 'delimiter' ? 1 : undefined;
-		case 285 /* PrintStatementChevron */:
+		case 287 /* PrintStatementChevron */:
 			return setter === 'chevron' ? 1 : undefined;
-		case 288 /* ClassPatternArguments */:
+		case 290 /* ClassPatternArguments */:
 			return setter === 'delimiter' ? 1 : undefined;
-		case 295 /* SimplePatternNegative */:
+		case 297 /* SimplePatternNegative */:
 			return setter === 'value' ? 1 : undefined;
-		case 296 /* ExceptClauseExceptionNamed */:
+		case 298 /* ExceptClauseExceptionNamed */:
 			return setter === 'value' || setter === 'alias' ? 1 : undefined;
-		case 298 /* ExceptClauseException */:
+		case 300 /* ExceptClauseException */:
 			return setter === 'content' ? 1 : undefined;
-		case 302 /* AssignmentUntyped */:
+		case 304 /* AssignmentUntyped */:
 			return setter === 'name' || setter === 'value' ? 1 : undefined;
-		case 303 /* AssignmentUninitialized */:
+		case 305 /* AssignmentUninitialized */:
 			return setter === 'name' || setter === 'type' ? 1 : undefined;
-		case 304 /* AssignmentTyped */:
+		case 306 /* AssignmentTyped */:
 			return setter === 'name' || setter === 'type' || setter === 'value' ? 1 : undefined;
-		case 305 /* ExpressionStatementTuple */:
+		case 307 /* ExpressionStatementTuple */:
 			return setter === 'delimiter' ? 1 : undefined;
-		case 306 /* WithClauseBare */:
+		case 308 /* WithClauseBare */:
 			return setter === 'delimiter' ? 1 : undefined;
-		case 311 /* NamespaceImportDeclaration */:
+		case 313 /* NamespaceImportDeclaration */:
 			return setter === 'module' || setter === 'name' ? 1 : undefined;
-		case 312 /* ComparisonOperatorComparator */:
+		case 314 /* ComparisonOperatorComparator */:
 			return setter === 'operators' || setter === 'primaryExpression' ? 1 : undefined;
-		case 313 /* YieldFromClause */:
+		case 315 /* YieldFromClause */:
 			return setter === 'expression' ? 1 : undefined;
-		case 323 /* CaseParenthesizedPattern */:
+		case 325 /* CaseParenthesizedPattern */:
 			return setter === 'pattern' ? 1 : undefined;
-		case 326 /* DecoratorPlain */:
+		case 328 /* DecoratorPlain */:
 			return setter === 'path' ? 1 : undefined;
-		case 327 /* DecoratorCall */:
+		case 329 /* DecoratorCall */:
 			return setter === 'path' ? 1 : undefined;
-		case 328 /* DecoratorExpression */:
+		case 330 /* DecoratorExpression */:
 			return setter === 'expression' ? 1 : undefined;
-		case 329 /* Names */:
+		case 331 /* Names */:
 			return setter === 'delimiter' ? 1 : undefined;
-		case 331 /* TypeParamTypeVar */:
+		case 333 /* TypeParamTypeVar */:
 			return setter === 'name' || setter === 'bounds' || setter === 'default' ? 1 : undefined;
-		case 332 /* TypeParamTypeVarTuple */:
+		case 334 /* TypeParamTypeVarTuple */:
 			return setter === 'name' || setter === 'default' ? 1 : undefined;
-		case 333 /* TypeParamParamSpec */:
+		case 335 /* TypeParamParamSpec */:
 			return setter === 'name' || setter === 'default' ? 1 : undefined;
-		case 334 /* ParenthesizedPattern */:
+		case 336 /* ParenthesizedPattern */:
 			return setter === 'pattern' ? 1 : undefined;
-		case 335 /* ConstructorDeclaration */:
+		case 337 /* ConstructorDeclaration */:
 			return setter === 'async' || setter === 'returnType' ? 1 : undefined;
-		case 339 /* DecoratedDefinitionClassDeclaration */:
+		case 341 /* DecoratedDefinitionClassDeclaration */:
 			return setter === 'definition' ? 1 : undefined;
-		case 378 /* AsPatternTarget */:
+		case 380 /* AsPatternTarget */:
 			return setter === 'content' ? 1 : undefined;
-		case 379 /* FormatExpression */:
+		case 381 /* FormatExpression */:
 			return setter === 'expression' || setter === 'debug' || setter === 'conversion' ? 1 : undefined;
-		case 380 /* MethodDeclaration */:
+		case 382 /* MethodDeclaration */:
 			return setter === 'async' || setter === 'name' || setter === 'returnType' ? 1 : undefined;
 	}
 	return undefined;

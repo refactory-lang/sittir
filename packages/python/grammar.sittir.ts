@@ -258,6 +258,17 @@ const OCTAL_ESCAPE_MISREAD = [
 	{ text: 'x = "\\8"\n', form: ['\\', '8'], kind: 'escape_sequence', nodeText: '\\8' }
 ] as const;
 
+const LINE_PRODUCTION =
+	'Python language reference, Explicit and Implicit line joining: a line break inside parentheses, brackets or braces is white space, wherever the next line starts; any other one ends the statement or needs a backslash before it';
+const LINE_BREAK_WITNESSES = [
+	{ text: 'x = 1 +\n2\n', form: [{ symbol: 'primary_expression' }, '+', { symbol: 'primary_expression' }], kind: 'binary_operator', production: LINE_PRODUCTION, counterpart: 'x = 1 + 2\n' },
+	{ text: 'x = a.\nb\n', form: [{ symbol: 'primary_expression' }, '.', { symbol: 'identifier' }], kind: 'attribute', production: LINE_PRODUCTION, counterpart: 'x = a.b\n' }
+] as const;
+const BRACKETED_LINE_BREAK_WITNESSES = [
+	{ text: 'if c:\n    x = (a +\nb)\n', form: ['(', { symbol: 'expression' }, ')'], kind: 'parenthesized_expression' },
+	{ text: 'if c:\n    x = f(lambda:\n1)\n', form: [{ symbol: 'primary_expression' }, { symbol: 'argument_list' }], kind: 'call' }
+] as const;
+
 const DECIMAL_INTEGER_PRODUCTION =
 	'Python 3 decinteger: nonzerodigit (["_"] digit)* | "0"+ (["_"] "0")*; Python 2 decimalinteger: nonzerodigit digit* | "0": a decimal integer that starts with a zero holds only zeros, and an underscore stands between two digits';
 const DECIMAL_INTEGER_WITNESSES = [
@@ -303,7 +314,7 @@ export default grammar(enrich(base), wire({
 		role($._indent, 'indent');
 		role($._dedent, 'dedent');
 		role($._newline, 'newline');
-		return prev ?? [];
+		return [...(prev ?? []), '(', '[', '{', role($._line_start, 'sentinel'), role($._refused, 'sentinel')];
 	},
 
 	// See docs/python-grammar-sittir-glossary.md::renderAs
@@ -701,6 +712,14 @@ export default grammar(enrich(base), wire({
 			}
 		),
 		escape_sequence: reauthored('misreads-valid-syntax', OCTAL_ESCAPE_MISREAD, (_$, original) => edit(original, { '0/1/3': /[0-7]{1,3}/ })),
+		// See docs/python-grammar-sittir-glossary.md::decorated_definition
+		decorated_definition: reauthored(
+			[
+				['accepts-invalid-syntax', LINE_BREAK_WITNESSES],
+				['rejects-valid-syntax', BRACKETED_LINE_BREAK_WITNESSES]
+			],
+			($, original) => edit(original, { '0/0': ($$, decorator) => choice(decorator as GrammarRule, seq($$._line_start, $$._refused)) })
+		),
 		_exec_statement_optional1: reauthored('accepts-invalid-syntax', EXEC_WITNESSES, ($) => seq('in', field('globals', $.expression), optional($.__exec_statement_optional1_optional1))),
 		__exec_statement_optional1_optional1: vocabulary(($) => seq(',', field('locals', $.expression))),
 		assert_statement: reauthored('accepts-invalid-syntax', ASSERT_WITNESSES, ($) =>

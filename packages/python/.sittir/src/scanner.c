@@ -1,3 +1,26 @@
+/*
+ * tree-sitter-python 0.25.0 src/scanner.c, MIT licence,
+ * Copyright (c) 2016 Max Brunsfeld.
+ *
+ * Each change states its cause:
+ *
+ * 1. accepts-invalid-syntax, `x = 1 +\n2` (an assignment), and
+ *    rejects-valid-syntax, `if c:\n    x = (a +\nb)` (an if_statement):
+ *    upstream takes a line break for white space wherever no newline token is
+ *    expected, and ends the block at a line further left unless a closing
+ *    bracket could follow. Python goes by the brackets that are open. The
+ *    scanner gives all six brackets and counts them: inside them a line break
+ *    is white space, outside them it ends the line, and the text is refused
+ *    where no line may end. The grammar places the never-emitted externals
+ *    `_line_start` where a statement may start and `_refused` in the arms that
+ *    no text completes. While the parser recovers from an error, a line that
+ *    starts no further right than its block leaves the brackets.
+ *
+ * 2. accepts-invalid-syntax, `x = 'a\nb'` (a string): upstream goes on with a
+ *    string in single quotes on the next line. It ends on its line here.
+ *
+ * 3. The saved state holds only the indents that fit whole in its buffer.
+ */
 #include "tree_sitter/array.h"
 #include "tree_sitter/parser.h"
 
@@ -15,10 +38,20 @@ enum TokenType {
     ESCAPE_INTERPOLATION,
     STRING_END,
     COMMENT,
-    CLOSE_PAREN,
     CLOSE_BRACKET,
+    CLOSE_PAREN,
     CLOSE_BRACE,
     EXCEPT,
+    TIGHT,
+    SPACE,
+    TAB,
+    BLANKLINE,
+    DOUBLE_BLANKLINE,
+    OPEN_PAREN,
+    OPEN_BRACKET,
+    OPEN_BRACE,
+    LINE_START,
+    REFUSED,
 };
 
 typedef enum {
@@ -86,17 +119,53 @@ typedef struct {
     Array(uint16_t) indents;
     Array(Delimiter) delimiters;
     bool inside_interpolated_string;
+    uint8_t depth;
 } Scanner;
 
 static inline void advance(TSLexer *lexer) { lexer->advance(lexer, false); }
 
 static inline void skip(TSLexer *lexer) { lexer->advance(lexer, true); }
 
+static enum TokenType bracket_of(int32_t character) {
+    switch (character) {
+        case '(':
+            return OPEN_PAREN;
+        case '[':
+            return OPEN_BRACKET;
+        case '{':
+            return OPEN_BRACE;
+        case ')':
+            return CLOSE_PAREN;
+        case ']':
+            return CLOSE_BRACKET;
+        case '}':
+            return CLOSE_BRACE;
+        default:
+            return REFUSED;
+    }
+}
+
+// The bracket the lexer stands after. The scanner gives every bracket, to know
+// whether a line break lies between two.
+static bool give_bracket(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols, enum TokenType bracket) {
+    if (bracket == REFUSED || !valid_symbols[bracket]) {
+        return false;
+    }
+    lexer->mark_end(lexer);
+    lexer->result_symbol = bracket;
+    bool opens = bracket == OPEN_PAREN || bracket == OPEN_BRACKET || bracket == OPEN_BRACE;
+    if (opens && scanner->depth < UINT8_MAX) {
+        scanner->depth++;
+    } else if (!opens && scanner->depth > 0) {
+        scanner->depth--;
+    }
+    return true;
+}
+
 bool tree_sitter_python_external_scanner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols) {
     Scanner *scanner = (Scanner *)payload;
 
-    bool error_recovery_mode = valid_symbols[STRING_CONTENT] && valid_symbols[INDENT];
-    bool within_brackets = valid_symbols[CLOSE_BRACE] || valid_symbols[CLOSE_PAREN] || valid_symbols[CLOSE_BRACKET];
+    bool error_recovery_mode = valid_symbols[REFUSED];
 
     bool advanced_once = false;
     if (valid_symbols[ESCAPE_INTERPOLATION] && scanner->delimiters.size > 0 &&
@@ -105,6 +174,7 @@ bool tree_sitter_python_external_scanner_scan(void *payload, TSLexer *lexer, con
         if (is_format(delimiter)) {
             lexer->mark_end(lexer);
             bool is_left_brace = lexer->lookahead == '{';
+            enum TokenType brace = bracket_of(lexer->lookahead);
             advance(lexer);
             advanced_once = true;
             if ((lexer->lookahead == '{' && is_left_brace) || (lexer->lookahead == '}' && !is_left_brace)) {
@@ -113,7 +183,7 @@ bool tree_sitter_python_external_scanner_scan(void *payload, TSLexer *lexer, con
                 lexer->result_symbol = ESCAPE_INTERPOLATION;
                 return true;
             }
-            return false;
+            return give_bracket(scanner, lexer, valid_symbols, brace);
         }
     }
 
@@ -200,8 +270,10 @@ bool tree_sitter_python_external_scanner_scan(void *payload, TSLexer *lexer, con
                 lexer->mark_end(lexer);
                 return true;
 
-            } else if (lexer->lookahead == '\n' && has_content && !is_triple(delimiter)) {
-                return false;
+            } else if (lexer->lookahead == '\n' && !is_triple(delimiter)) {
+                // A string in single quotes ends on its line, so the text is refused.
+                lexer->result_symbol = NEWLINE;
+                return true;
             }
             advance(lexer);
             has_content = true;
@@ -210,9 +282,16 @@ bool tree_sitter_python_external_scanner_scan(void *payload, TSLexer *lexer, con
 
     lexer->mark_end(lexer);
 
+    // In a format (`{x: >5}`) a space is text, and only a brace may follow it.
+    if (valid_symbols[OPEN_BRACE] && valid_symbols[CLOSE_BRACE] && !valid_symbols[OPEN_PAREN] &&
+        bracket_of(lexer->lookahead) == REFUSED) {
+        return false;
+    }
+
     bool found_end_of_line = false;
     uint16_t indent_length = 0;
     int32_t first_comment_indent_length = -1;
+    bool passed_extra = false;
     for (;;) {
         if (lexer->lookahead == '\n') {
             found_end_of_line = true;
@@ -237,6 +316,7 @@ bool tree_sitter_python_external_scanner_scan(void *payload, TSLexer *lexer, con
             if (!found_end_of_line) {
                 return false;
             }
+            passed_extra = true;
             if (first_comment_indent_length == -1) {
                 first_comment_indent_length = (int32_t)indent_length;
             }
@@ -246,6 +326,7 @@ bool tree_sitter_python_external_scanner_scan(void *payload, TSLexer *lexer, con
             skip(lexer);
             indent_length = 0;
         } else if (lexer->lookahead == '\\') {
+            passed_extra = true;
             skip(lexer);
             if (lexer->lookahead == '\r') {
                 skip(lexer);
@@ -264,38 +345,54 @@ bool tree_sitter_python_external_scanner_scan(void *payload, TSLexer *lexer, con
         }
     }
 
-    if (found_end_of_line) {
-        if (scanner->indents.size > 0) {
-            uint16_t current_indent_length = *array_back(&scanner->indents);
+    uint16_t current_indent_length = *array_back(&scanner->indents);
+    // Where a line or a block may start or end, the parser stands in no bracket:
+    // recovery has gone back to before the one that was left open. While it
+    // recovers, the first line that starts no further right than the block
+    // leaves the brackets.
+    bool line_starts = valid_symbols[LINE_START] || valid_symbols[INDENT] || valid_symbols[DEDENT];
+    bool leaves_brackets =
+        error_recovery_mode ? indent_length <= current_indent_length : line_starts || valid_symbols[NEWLINE];
 
-            if (valid_symbols[INDENT] && indent_length > current_indent_length) {
-                array_push(&scanner->indents, indent_length);
-                lexer->result_symbol = INDENT;
-                return true;
-            }
+    // Inside brackets a line break is white space.
+    if (found_end_of_line && (scanner->depth == 0 || leaves_brackets)) {
+        bool was_in_brackets = scanner->depth > 0;
+        scanner->depth = 0;
 
-            bool next_tok_is_string_start =
-                lexer->lookahead == '\"' || lexer->lookahead == '\'' || lexer->lookahead == '`';
-
-            if ((valid_symbols[DEDENT] ||
-                 (!valid_symbols[NEWLINE] && !(valid_symbols[STRING_START] && next_tok_is_string_start) &&
-                  !within_brackets)) &&
-                indent_length < current_indent_length && !scanner->inside_interpolated_string &&
-
-                // Wait to create a dedent token until we've consumed any
-                // comments
-                // whose indentation matches the current block.
-                first_comment_indent_length < (int32_t)current_indent_length) {
-                array_pop(&scanner->indents);
-                lexer->result_symbol = DEDENT;
-                return true;
-            }
+        if (valid_symbols[INDENT] && indent_length > current_indent_length) {
+            array_push(&scanner->indents, indent_length);
+            lexer->result_symbol = INDENT;
+            return true;
         }
 
-        if (valid_symbols[NEWLINE] && !error_recovery_mode) {
+        // Where neither a line nor a block can end, the end of the block tells
+        // the parser that the statement broke off.
+        bool ends_block = valid_symbols[DEDENT] || !valid_symbols[NEWLINE];
+        if (ends_block && indent_length < current_indent_length && !scanner->inside_interpolated_string &&
+            // Wait to create a dedent token until we've consumed any comments
+            // whose indentation matches the current block.
+            first_comment_indent_length < (int32_t)current_indent_length) {
+            array_pop(&scanner->indents);
+            lexer->result_symbol = DEDENT;
+            return true;
+        }
+
+        if (!error_recovery_mode) {
+            if (valid_symbols[NEWLINE] || (!line_starts && !lexer->eof(lexer))) {
+                lexer->result_symbol = NEWLINE;
+                return true;
+            }
+        } else if (was_in_brackets && leaves_brackets) {
             lexer->result_symbol = NEWLINE;
             return true;
         }
+    }
+
+    // A comment or a joined line before the bracket is a token of its own.
+    enum TokenType bracket = passed_extra ? REFUSED : bracket_of(lexer->lookahead);
+    if (bracket != REFUSED && valid_symbols[bracket]) {
+        advance(lexer);
+        return give_bracket(scanner, lexer, valid_symbols, bracket);
     }
 
     if (first_comment_indent_length == -1 && valid_symbols[STRING_START]) {
@@ -367,6 +464,7 @@ unsigned tree_sitter_python_external_scanner_serialize(void *payload, char *buff
     size_t size = 0;
 
     buffer[size++] = (char)scanner->inside_interpolated_string;
+    buffer[size++] = (char)scanner->depth;
 
     size_t delimiter_count = scanner->delimiters.size;
     if (delimiter_count > UINT8_MAX) {
@@ -380,7 +478,7 @@ unsigned tree_sitter_python_external_scanner_serialize(void *payload, char *buff
     size += delimiter_count;
 
     uint32_t iter = 1;
-    for (; iter < scanner->indents.size && size < TREE_SITTER_SERIALIZATION_BUFFER_SIZE; ++iter) {
+    for (; iter < scanner->indents.size && size + 1 < TREE_SITTER_SERIALIZATION_BUFFER_SIZE; ++iter) {
         uint16_t indent_value = *array_get(&scanner->indents, iter);
         buffer[size++] = (char)(indent_value & 0xFF);
         buffer[size++] = (char)((indent_value >> 8) & 0xFF);
@@ -395,11 +493,13 @@ void tree_sitter_python_external_scanner_deserialize(void *payload, const char *
     array_delete(&scanner->delimiters);
     array_delete(&scanner->indents);
     array_push(&scanner->indents, 0);
+    scanner->depth = 0;
 
     if (length > 0) {
         size_t size = 0;
 
         scanner->inside_interpolated_string = (bool)buffer[size++];
+        scanner->depth = (uint8_t)buffer[size++];
 
         size_t delimiter_count = (uint8_t)buffer[size++];
         if (delimiter_count > 0) {
