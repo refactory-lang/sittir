@@ -422,16 +422,18 @@ const declaration_member_method$steps = (values: number, names: readonly string[
 
 `values` has one bit per segment of a value kept in the path. `steps` defines a getter per entry, which keeps what it made. Under an engine a path's builder is wrapped when it is read, and a getter is read like any member (`Reflect.get` in `create-engine.ts`); that a step's function is scoped, counted and refused under `'runtime'` like its path's is not checked.
 
-**Measured** in a prototype on typescript's `build.ts`, for `declaration.member.method`: every order builds the same node as today's call, `static.private.async` takes 0.54 µs as today's `static.private` with `$modifiers: ['async']` does, and a plain build 0.39 against 0.40 µs. The types below compile and refuse what they should.
+**Measured** in a prototype on typescript's `build.ts`, for `declaration.member.method`: every order builds the same node as today's call, `static.private.async` takes 0.54 µs as today's `static.private` with `$modifiers: ['async']` does, and a plain build 0.39 against 0.40 µs. That is with the chain's function kept in a variable. A chain written out in a loop costs about 0.05 µs more per step. The types below compile and refuse what they should.
 
 | language | kinds with steps | getters | cases |
 | --- | --- | --- | --- |
-| typescript | 48 | 142 | 124 |
-| python | 22 | 29 | 27 |
-| rust | 24 | 80 | 89 |
+| typescript | 45 | 132 | 118 |
+| python | 21 | 28 | 26 |
+| rust | 23 | 79 | 88 |
 | go | 5 | 5 | 5 |
-| java | 15 | 64 | 57 |
-| c# | 117 | 775 | 349 |
+| java | 13 | 56 | 46 |
+| c# | 73 | 503 | 355 |
+
+The numbers are those of the generated files. A path that only has a builder for one place, as typescript's `declaration.variable`, has no build function of its own and so no steps.
 
 **Files:**
 - Modify: the vocabulary's declarations of `Static`, `Class`, `Optional` and `Definite` beneath `declaration.member` (`ModifierOf`), `packages/types/src/vocabulary/utils.ts`, `packages/codegen/src/bindings/pinned-vocabulary.ts`
@@ -447,7 +449,7 @@ export type ModifierSteps<F, L, G extends GrammarMap, P, N = never> = F[P & keyo
 	& { readonly [S in keyof L[P & keyof L]]: ModifierSteps<F, L, G, L[P & keyof L][S], N> };
 ```
 
-- [ ] **Step 1: The marks, test first.** `ModifierOf<'receiver'>` on a method's `static` and `class`, `ModifierOf<'presence'>` on a field's and an auto-accessor's `optional` and `definite`. The generator lists each kind's modifiers from the marks, the facts and `$modifiers`. Expected: typescript's `declaration.member.method` lists `static`, `public`, `protected`, `private`, `private_name`, and its names in `$modifiers`; rust's `declaration.function` has `restricted` beneath `public`; `signature`, `record`, `init` and `abstract` beneath `signature` are in no list. The fact's name `presence` is a proposal for the pull request's rows: the vocabulary has none for `?` and `!`.
+- [ ] **Step 1: The marks, test first.** `ModifierOf<'receiver'>` on a method's `static` and `class`, `ModifierOf<'presence'>` on a field's and an auto-accessor's `optional` and `definite`. The generator lists each kind's modifiers from the marks, the facts and `$modifiers`. Expected: typescript's `declaration.member.method` lists `static`, `public`, `protected`, `private`, `private_name`, and its names in `$modifiers`; rust's `declaration.function` has `restricted` beneath `public`; `signature`, `record`, `init` and `abstract` beneath `signature` are in no list. The fact's name is the user's choice (2027-01-01: "presence (Recommended)").
 - [ ] **Step 2: The steps, test first.** On typescript: `method.private.static(m)` and `method.static.private(m)` give equal nodes that read back with `$path: 'declaration.member.method.static.private'`; `method.async.private.override.static(m)` reads back with `async` and `override`; a structure that states `$modifiers: ['override']` and a step `.async` give both. On rust: `function.public.restricted({ path: …, … })` writes `pub(in …)`. Untyped `method.private.public(m)` is refused by the names of both. Every path's own function is byte-identical.
 - [ ] **Step 3: The types, test first.**
 
@@ -463,8 +465,8 @@ build.declaration.member.method.async.static({ name: 'm' });
 
 	Thirteen builders return another node where a modifier is stated (`WrappedBuild` with `ambient`, `override` or `terminated`). After such a step the result is the wrapper's node. How the types say it is not tried.
 - [ ] **Step 4: Three-way verification,** the generated size per language, and the pull request. Rows: each kind's builder gains a step per modifier, `ModifierOf`, `ModifierSteps`.
-- [ ] **Step 5: The guards' steps, test first.** `is.<kind>.<a>.<b>(x)` holds where the kind's guard and each modifier's holds, so an order needs no case of its own. A structure answers by its `$path` and its `$modifiers`. For a node, what the reader computes for `$modifiers` becomes one generated function per grammar kind, which the reader and the guard both call. Expected: on a corpus file, `method.private.static` and `method.static.private` agree on every method, parsed, built or read, and agree with the read's `$path` and `$modifiers`.
-- [ ] **Step 6: What a failed guard says.** The type a guard narrows to is narrower than the kind, so that the other branch keeps it: a structure's `$modifiers` is a list with at least one item, and a node's `$type` carries a mark of the path. This also repairs today's guards of a path that a look at the node decides: after `if (!is.declaration.member.method.private(node))`, TypeScript takes `node` for no method at all ([issue 1972](https://github.com/refactory-lang/sittir/issues/1972)).
+- [ ] **Step 5: The guards' steps, test first.** `is.<kind>.<a>.<b>(x)` holds where the kind's guard and each modifier's holds, so an order needs no case of its own. A structure answers by its `$path` and its `$modifiers`. For a node, the generator writes the guard's test from `portable-read-table.json`, where the reader's `$modifiers` and a query's `m.is('async')` come from already, so the three have one source and the reader stays as it is. Expected: on a corpus file, `method.private.static` and `method.static.private` agree on every method, parsed, built or read, and agree with the read's `$path` and `$modifiers`.
+- [ ] **Step 6: What a failed guard says.** The type a guard narrows to is narrower than the kind, so that the other branch keeps it: a structure's `$modifiers` carries a mark of the modifier, and a node's `$type` one of the path. A list with at least one item isn't enough: every modifier would narrow to the same type, and in `if (async(m)) { if (!override(m)) m }` the inner `m` would be `never`. This also repairs today's guards of a path that a look at the node decides: after `if (!is.declaration.member.method.private(node))`, TypeScript takes `node` for no method at all ([issue 1972](https://github.com/refactory-lang/sittir/issues/1972)).
 
 ```ts
 if (!is.declaration.member.method.private(node)) {
@@ -473,7 +475,7 @@ if (!is.declaration.member.method.private(node)) {
 }
 ```
 
-	Both forms were tried on typescript's types and compile. A guard that the kind alone decides, `is.statement.return`, keeps ruling its kind out.
+	The mark on `$type` was tried on typescript's types and compiles. A guard that the kind alone decides, `is.statement.return`, keeps ruling its kind out.
 - [ ] **Step 7: Conditions.** After a portable path, `m.is('static')` takes a value kept in the path, by the test the claim has. Expected: `ofType(kinds.declaration.member.method).where((m) => m.is('static'))` finds what `is.declaration.member.method.static` holds for. Then three-way verification and the second pull request, with the guards' rows.
 
 ### Task 11: An expression that can't stand bare in its place
