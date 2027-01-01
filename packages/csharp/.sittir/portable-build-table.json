@@ -249,11 +249,26 @@
 		"enumDeclarationWithBody": [
 			"terminator"
 		],
+		"integerLiteralBinary": [
+			"radixPrefix"
+		],
+		"integerLiteralHex": [
+			"radixPrefix"
+		],
 		"namespaceDeclaration": [
 			"terminator"
 		],
 		"rawStringLiteralText": [
 			"suffix"
+		],
+		"realLiteralLeadingPoint": [
+			"marker"
+		],
+		"realLiteralPoint": [
+			"marker"
+		],
+		"realLiteralScientific": [
+			"marker"
 		],
 		"stringLiteralEncoding": [
 			"suffix"
@@ -265,27 +280,27 @@
 	"branches": {
 		"realLiteralLeadingPoint": {
 			"keys": [
-				"marker",
 				"exponentSign",
 				"exponent"
 			],
 			"needed": [
-				"marker",
 				"exponent"
 			],
-			"options": []
+			"options": [
+				"marker"
+			]
 		},
 		"realLiteralPoint": {
 			"keys": [
-				"marker",
 				"exponentSign",
 				"exponent"
 			],
 			"needed": [
-				"marker",
 				"exponent"
 			],
-			"options": []
+			"options": [
+				"marker"
+			]
 		}
 	},
 	"paths": {
@@ -207156,7 +207171,6 @@
 					"numeric": {
 						"integer": "integer",
 						"fraction": "fraction",
-						"marker": "marker",
 						"exponentSign": "exponentSign",
 						"exponent": "exponent"
 					},
@@ -207197,6 +207211,9 @@
 								"$value"
 							]
 						}
+					],
+					"options": [
+						"marker"
 					]
 				},
 				{
@@ -207262,7 +207279,6 @@
 					"builder": "realLiteralLeadingPoint",
 					"numeric": {
 						"fraction": "fraction",
-						"marker": "marker",
 						"exponentSign": "exponentSign",
 						"exponent": "exponent"
 					},
@@ -207303,6 +207319,9 @@
 								"$value"
 							]
 						}
+					],
+					"options": [
+						"marker"
 					]
 				}
 			],
@@ -207319,7 +207338,6 @@
 					"builder": "realLiteralScientific",
 					"numeric": {
 						"integer": "integer",
-						"marker": "marker",
 						"exponentSign": "exponentSign",
 						"exponent": "exponent"
 					},
@@ -207361,6 +207379,9 @@
 								"$value"
 							]
 						}
+					],
+					"options": [
+						"marker"
 					]
 				}
 			],
@@ -207434,12 +207455,11 @@
 					"kind": 212,
 					"builder": "integerLiteralBinary",
 					"numeric": [
-						"radixPrefix",
 						"content"
 					],
 					"digits": {
 						"base": 2,
-						"affix": "0b"
+						"affix": ""
 					},
 					"slots": [
 						{
@@ -207478,6 +207498,9 @@
 								"$value"
 							]
 						}
+					],
+					"options": [
+						"radixPrefix"
 					]
 				}
 			],
@@ -207493,12 +207516,11 @@
 					"kind": 211,
 					"builder": "integerLiteralHex",
 					"numeric": [
-						"radixPrefix",
 						"content"
 					],
 					"digits": {
 						"base": 16,
-						"affix": "0x"
+						"affix": ""
 					},
 					"slots": [
 						{
@@ -207537,6 +207559,9 @@
 								"$value"
 							]
 						}
+					],
+					"options": [
+						"radixPrefix"
 					]
 				}
 			],

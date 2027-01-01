@@ -5919,6 +5919,14 @@ One evidence gap: a seam and a joined character pair (`pair`, the previous token
 
 What a token's pattern says about a space at a seam (`GrammarView.readsSpace`): `space`, the pattern accepts some text that goes on with the space after the given prefix; `other`, it accepts none, or the symbol is a nonterminal, the end of input or an external with a layout role; `unknown`, the token comes from the external scanner and has no pattern to ask. One predicate serves both sides of a seam: the next token with an empty prefix, the previous token with its own text as the prefix.
 
+### `packages/codegen/src/compiler/model/join-seams/grammar-view.ts::GrammarView::literalIds`
+
+The parser's token ids for a literal text in a rule. Another token can have the same name in the parser: typescript's conditional has a `?` of its own, the external `_ternary_qmark`, which the grammar shows as `?`. A literal is never that token, so an id that belongs to a rule's token (`tokenRules`) is left out wherever the literal has one of its own. Otherwise a check of the conditional's `?` would count for every optional mark whose state takes both.
+
+### `packages/codegen/src/compiler/model/join-seams/grammar-view.ts::GrammarView::tokenIdsOf`
+
+The parser's token ids for a grammar rule: those under the rule's name, and those `tokenRules` stamps for it where the parser names the token by its alias.
+
 ### `packages/codegen/src/compiler/model/join-seams/grammar-view.ts::GrammarView::nodeTypesOf`
 
 The names a parse tree can give a token of grammar rule `name`: the rule name, then the parser's node type for each token id the generated kind entries stamp for that rule (`tokenRules`). tree-sitter renames a token that is aliased the same way at every use, so the tree shows the alias where the rule is named: C#'s `interpolation_start_quote` is `"`, typescript's `_template_chars` is `string_fragment`. The corpus witnesses index seams by these names; matching on the rule name alone never reaches such a token's seams.

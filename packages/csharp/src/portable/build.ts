@@ -360448,16 +360448,15 @@ const literal_number_float$213$body = (
 	if (typeof input.$value === 'bigint') return unnumbered('literal.number.float', 'bigint');
 	const parts = decimalSpelling(
 		input.$value,
-		{ integer: 'integer', fraction: 'fraction', marker: 'marker', exponentSign: 'exponentSign', exponent: 'exponent' },
+		{ integer: 'integer', fraction: 'fraction', exponentSign: 'exponentSign', exponent: 'exponent' },
 		false
 	);
 	if (parts === undefined) return unspelled('literal.number.float', input.$value);
-	if (parts.marker === undefined || parts.exponent === undefined)
+	if (parts.exponent === undefined)
 		return b.realLiteralPoint({
 			suffix: input.suffix === undefined ? undefined : literal_number_float$213_suffix(input.suffix),
 			integer: parts.integer,
 			fraction: parts.fraction,
-			marker: undefined,
 			exponentSign: undefined,
 			exponent: undefined
 		});
@@ -360465,7 +360464,6 @@ const literal_number_float$213$body = (
 		suffix: input.suffix === undefined ? undefined : literal_number_float$213_suffix(input.suffix),
 		integer: parts.integer,
 		fraction: parts.fraction,
-		marker: parts.marker,
 		exponentSign: parts.exponentSign,
 		exponent: parts.exponent
 	});
@@ -360499,22 +360497,20 @@ const literal_number_float_leading_point$214$body = (
 	if (typeof input.$value === 'bigint') return unnumbered('literal.number.float.leading_point', 'bigint');
 	const parts = decimalSpelling(
 		input.$value,
-		{ fraction: 'fraction', marker: 'marker', exponentSign: 'exponentSign', exponent: 'exponent' },
+		{ fraction: 'fraction', exponentSign: 'exponentSign', exponent: 'exponent' },
 		false
 	);
 	if (parts === undefined) return unspelled('literal.number.float.leading_point', input.$value);
-	if (parts.marker === undefined || parts.exponent === undefined)
+	if (parts.exponent === undefined)
 		return b.realLiteralLeadingPoint({
 			suffix: input.suffix === undefined ? undefined : literal_number_float_leading_point$214_suffix(input.suffix),
 			fraction: parts.fraction,
-			marker: undefined,
 			exponentSign: undefined,
 			exponent: undefined
 		});
 	return b.realLiteralLeadingPoint({
 		suffix: input.suffix === undefined ? undefined : literal_number_float_leading_point$214_suffix(input.suffix),
 		fraction: parts.fraction,
-		marker: parts.marker,
 		exponentSign: parts.exponentSign,
 		exponent: parts.exponent
 	});
@@ -360531,14 +360527,13 @@ const literal_number_float_scientific$215$body = (
 	if (typeof input.$value === 'bigint') return unnumbered('literal.number.float.scientific', 'bigint');
 	const parts = decimalSpelling(
 		input.$value,
-		{ integer: 'integer', marker: 'marker', exponentSign: 'exponentSign', exponent: 'exponent' },
+		{ integer: 'integer', exponentSign: 'exponentSign', exponent: 'exponent' },
 		true
 	);
 	if (parts === undefined) return unspelled('literal.number.float.scientific', input.$value);
 	return b.realLiteralScientific({
 		suffix: input.suffix === undefined ? undefined : literal_number_float_scientific$215_suffix(input.suffix),
 		integer: parts.integer,
-		marker: parts.marker,
 		exponentSign: parts.exponentSign,
 		exponent: parts.exponent
 	});
@@ -360568,7 +360563,6 @@ const literal_number_integer_binary$212$body = (
 	refuseUnheld('literal.number.integer.binary', input, ['$value', 'suffix']);
 	return b.integerLiteralBinary({
 		suffix: input.suffix === undefined ? undefined : literal_number_integer_binary$212_suffix(input.suffix),
-		radixPrefix: '0b',
 		content: input.$value
 	});
 };
@@ -360583,7 +360577,6 @@ const literal_number_integer_hex$211$body = (
 	refuseUnheld('literal.number.integer.hex', input, ['$value', 'suffix']);
 	return b.integerLiteralHex({
 		suffix: input.suffix === undefined ? undefined : literal_number_integer_hex$211_suffix(input.suffix),
-		radixPrefix: '0x',
 		content: input.$value
 	});
 };

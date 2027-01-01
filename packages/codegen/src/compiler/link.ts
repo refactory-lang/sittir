@@ -410,7 +410,7 @@ function withoutReferences(raw: RawGrammar, zeroWidth: ReadonlySet<string>, sent
 			return [name, kept];
 		})
 	);
-	return { ...raw, rules: rules as RawGrammar['rules'] };
+	return { ...raw, rules: rules as RawGrammar['rules'], references: collectReferences(rules, { ruleCatalog: raw.ruleCatalog }) };
 }
 
 interface SupertypeCtx {

@@ -383,19 +383,11 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	);
 	const importAttribute$with: Overlay.Routes<Builders>['importAttribute$with'] = K.importAttribute$with(
 		$at('buildImportAttribute'),
-		$at('buildImportAttributeElements'),
-		TSKindId.ImportAttributeElements,
-		TSKindId.ImportAttribute,
-		{ operator: TSKindId.WithKeyword },
-		$loose
+		TSKindId.WithKeyword
 	);
 	const importAttribute$assert: Overlay.Routes<Builders>['importAttribute$assert'] = K.importAttribute$assert(
 		$at('buildImportAttribute'),
-		$at('buildImportAttributeElements'),
-		TSKindId.ImportAttributeElements,
-		TSKindId.ImportAttribute,
-		{ operator: TSKindId.AssertKeyword },
-		$loose
+		TSKindId.AssertKeyword
 	);
 	const importAttribute: Overlay.Routes<Builders>['importAttribute'] = Object.freeze(
 		Object.assign(delegate($at('buildImportAttribute')), {

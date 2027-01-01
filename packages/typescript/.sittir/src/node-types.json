@@ -1423,7 +1423,7 @@
       },
       "body": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "class_body",
@@ -1443,7 +1443,7 @@
       },
       "name": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "identifier",
@@ -1849,7 +1849,7 @@
     "fields": {
       "element": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "primary_type",
@@ -1857,6 +1857,16 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "primary_type",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -1875,7 +1885,7 @@
       },
       "body": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "expression",
@@ -1955,7 +1965,7 @@
     "fields": {
       "asserts": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "asserts",
@@ -1966,7 +1976,7 @@
     },
     "children": {
       "multiple": false,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "identifier",
@@ -2947,7 +2957,7 @@
     "fields": {
       "alternative": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "type",
@@ -2957,7 +2967,7 @@
       },
       "check_type": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "type",
@@ -2967,7 +2977,7 @@
       },
       "consequence": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "type",
@@ -2977,7 +2987,7 @@
       },
       "extends_type": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "type",
@@ -2985,6 +2995,16 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "type",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -4069,7 +4089,7 @@
     "fields": {
       "type": {
         "multiple": true,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "generic_type",
@@ -4085,6 +4105,20 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "qualified_identifier",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -4496,13 +4530,39 @@
     "type": "formal_parameters_elements",
     "named": true,
     "fields": {
+      "decorator": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "decorator",
+            "named": true
+          }
+        ]
+      },
       "item": {
         "multiple": true,
         "required": true,
         "types": [
           {
+            "type": "accessibility_modifier",
+            "named": true
+          },
+          {
+            "type": "decorator",
+            "named": true
+          },
+          {
             "type": "optional_parameter",
             "named": true
+          },
+          {
+            "type": "override_modifier",
+            "named": true
+          },
+          {
+            "type": "readonly",
+            "named": false
           },
           {
             "type": "required_parameter",
@@ -4728,7 +4788,7 @@
       },
       "name": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "identifier",
@@ -4738,7 +4798,7 @@
       },
       "parameters": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "formal_parameters",
@@ -4766,7 +4826,7 @@
       },
       "terminator": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": ";",
@@ -5104,7 +5164,7 @@
     "fields": {
       "type": {
         "multiple": true,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "type",
@@ -5112,6 +5172,20 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "qualified_identifier",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -5608,7 +5682,7 @@
       },
       "name": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "identifier",
@@ -5616,6 +5690,16 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -5804,7 +5888,7 @@
     "fields": {
       "declarators": {
         "multiple": true,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "variable_declarator",
@@ -5814,7 +5898,7 @@
       },
       "kind": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "const",
@@ -5828,7 +5912,7 @@
       },
       "terminator": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": ";",
@@ -8006,7 +8090,7 @@
     "fields": {
       "type": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "infer_type",
@@ -8361,7 +8445,7 @@
       },
       "terminator": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": ";",
@@ -8882,7 +8966,7 @@
     "fields": {
       "expression": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "expression",
@@ -8896,7 +8980,7 @@
       },
       "terminator": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": ";",
@@ -9044,7 +9128,7 @@
     "fields": {
       "name": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "identifier",
@@ -9054,7 +9138,7 @@
       },
       "terminator": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": ";",
@@ -9078,7 +9162,7 @@
       },
       "value": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "type",
@@ -9201,7 +9285,7 @@
       },
       "name": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "identifier",
@@ -9209,6 +9293,20 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "out_modifier",
+          "named": true
+        }
+      ]
     }
   },
   {
