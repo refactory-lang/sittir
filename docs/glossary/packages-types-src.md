@@ -4846,7 +4846,7 @@ One builder as a callback's `build` offers it. A builder of a text keeps its own
 
 ### `packages/types/src/draft-surface.ts::NamesSeat`
 
-The builder of names as an edit offers it, with the three calls of the engine's own: several names, each a text or a draft node of a plain name; a spread of at least one, the first of them a text; or one text that is no reserved word. A text typed as several words is refused where one of them is reserved.
+The builder of names as an edit offers it, with the three calls of the engine's own: several names, each a text or a draft node of a plain name; a spread of at least one, the first of them a text; or one text that is no reserved word. A text typed as several words is refused where one of them is reserved. The reserved words stay in the box they come in (`AfterOneName`), and the spread's list is made outside and passed in: each saves the compiler types, which every program that imports the vocabulary would pay for.
 
 ### `packages/types/src/draft-surface.ts::DraftBuilders`
 

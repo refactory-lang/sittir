@@ -79,6 +79,8 @@ edit.identifier(word, 'b');
 expectTypeOf(edit.identifier(...parts)).toEqualTypeOf<typeof word | DraftNode<QualifiedIdentifier.Bound['$type']>>();
 // @ts-expect-error a list that may be empty names nothing
 edit.identifier(...names);
+declare const withNodes: readonly [string, ...(typeof word)[]];
+edit.identifier(...withNodes);
 declare const fromNode: readonly [typeof word, ...string[]];
 // @ts-expect-error a name on its own is built from text
 edit.identifier(...fromNode);
