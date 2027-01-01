@@ -58,7 +58,7 @@ The same `getter({ … })` on a typescript engine writes `get x() {⏎  return 1
 
 ```ts
 { $path: 'file', statements: [
-	{ $path: 'declaration.type.class', name: 'C', bases: [], members: [
+	{ $path: 'declaration.type.class', name: 'C', extends: [], members: [
 		{ $path: 'declaration.member.accessor.getter', name: 'x', …,
 		  statements: [{ $path: 'statement.return', expression: { $path: 'literal.number.integer', $value: 1 } }] }] }] }
 ```

@@ -29,7 +29,7 @@ import { execFileSync } from 'node:child_process';
 import { parseArgs } from 'node:util';
 
 const ORGANIZATION = 'refactory-lang';
-const REPOSITORY = 'semmetree';
+const REPOSITORY = 'sittir';
 const PROJECT = 2;
 const EPIC = 'epic';
 const PULL_REQUEST_HAS_NO_EPIC = "A pull request can't be a sub-issue. It belongs to the epic whose text links its spec or plan: set its --spec.";
