@@ -59,6 +59,14 @@ describe('feature guard', () => {
 		expect(rowsAt([path])).toEqual([{ feature: 'AutoAccessors', path, side: 'claimed-not-composed' }]);
 	});
 
+	it("asks for no feature of a slot a kind declares itself: java's `yield` has a value without the feature of breaks with one", () => {
+		const java = vocabulary.featuresOf('JavaFeatures');
+		expect(java.has('ValuedBreaks')).toBe(false);
+		const claimed = ['statement.break.yield.expression', 'statement.break.expression'];
+		const rows = guardRows(p, vocabulary, java, { paths: new Set(), slots: new Set(claimed) }).filter((row) => row.side === 'claimed-not-composed');
+		expect(rows).toEqual([{ feature: 'ValuedBreaks', path: 'statement.break', slot: 'expression', side: 'claimed-not-composed' }]);
+	});
+
 	it("holds the split count a path's reads divide a list by, and not where no read counts one", async () => {
 		const splits = async (grammar: 'python' | 'rust') => [...(await heldBy(grammar)).slots].filter((key) => key.endsWith('.split')).sort();
 		expect(await splits('rust')).toContain('declaration.type.alias.split');

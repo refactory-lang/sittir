@@ -39,8 +39,8 @@ const splitCountsOf = (table: PortableBuildTable): string[] =>
 export function guardRows(p: Plan, vocabulary: Pick<Vocabulary, 'slots'>, composed: ReadonlySet<string>, held: Held): GuardRow[] {
 	const rows: GuardRow[] = [];
 	const ownerOf = (path: string, slot: string): string | undefined => {
-		const at = lineageOf(path, (line) => p.kinds.get(line)).find((line) => p.owned.get(line)?.has(slot));
-		return at === undefined ? undefined : p.owned.get(at)!.get(slot)!.feature.name;
+		const at = lineageOf(path, (line) => p.kinds.get(line)).find((line) => p.owned.get(line)?.has(slot) === true || p.kinds.get(line)?.restated.includes(slot) === true);
+		return at === undefined ? undefined : p.owned.get(at)?.get(slot)?.feature.name;
 	};
 	for (const path of [...held.paths].sort(byCodepoint)) {
 		for (const { name: feature } of p.kinds.get(path)?.gates ?? []) if (!composed.has(feature)) rows.push({ feature, path, side: 'claimed-not-composed' });

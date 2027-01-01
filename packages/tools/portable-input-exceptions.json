@@ -608,6 +608,11 @@
 		},
 		"everyRead": {
 			"onlyType": {
+				"an export keeps a class's decorators beside it, and no wrapper names the path of the declaration it holds (issue 1757)": {
+					"statement.export.attributes, attribute": [
+						"statement.export.attributes takes no attribute"
+					]
+				},
 				"the path's modifiers decide which slots it takes, and a type that said so would make every read of the path a union": {
 					"clause.case.switch.statements, declaration.import.alias": [
 						"portable build: declaration.import.alias needs ambient in its $modifiers"
@@ -693,9 +698,6 @@
 					],
 					"expression.lambda.typeParameters, declaration.type_parameter": [
 						"portable build: no typescript form of expression.lambda builds this structure (slots body, parameters, typeParameters)"
-					],
-					"statement.export.attributes, attribute": [
-						"statement.export.attributes takes no attribute"
 					],
 					"statement.export.names, declaration.export.namespace": [
 						"statement.export.names takes no declaration.export.namespace"
