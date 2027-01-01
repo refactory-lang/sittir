@@ -1,4 +1,4 @@
-import { CHOICE, STRING } from '@sittir/model/rule-types'; // @rule-type-consts
+import { CHOICE, STRING } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
 import { AssembledEnum } from '../node-map.ts';
 

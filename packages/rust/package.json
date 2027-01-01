@@ -1,5 +1,5 @@
 {
-	"name": "@sittir/rust",
+	"name": "@semmetree/rust",
 	"version": "0.1.0",
 	"description": "Typed Rust IR builder — 134 node kinds from tree-sitter-rust grammar",
 	"keywords": [
@@ -41,14 +41,14 @@
 		"test": "vitest run",
 		"test:coverage": "vitest run --coverage",
 		"type-check": "tsrs --noEmit",
-		"type-check:grammar": "tsrs -p tsconfig.grammar-sittir.json"
+		"type-check:grammar": "tsrs -p tsconfig.grammar-smtree.json"
 	},
 	"dependencies": {
-		"@sittir/types": "workspace:*",
-		"@sittir/common": "workspace:*"
+		"@semmetree/types": "workspace:*",
+		"@semmetree/common": "workspace:*"
 	},
 	"devDependencies": {
-		"@sittir/model": "workspace:*",
+		"@semmetree/model": "workspace:*",
 		"@types/node": "^25.6.0",
 		"tree-sitter-rust": "github:tree-sitter/tree-sitter-rust#v0.24.2"
 	},
@@ -56,8 +56,8 @@
 		"bun": ">=1.5.0",
 		"node": ">=26.0.0"
 	},
-	"//native": "Native artifacts are grammar-local implementation details for @sittir/rust, built from rust/crates/sittir-rust: native/ holds the loader and its typings, and each platform's binary ships in its own sittir-rust-<platform> package with the engine and std it links.",
-	"sittir": {
+	"//native": "Native artifacts are grammar-local implementation details for @semmetree/rust, built from rust/crates/semmetree-rust: native/ holds the loader and its typings, and each platform's binary ships in its own semmetree-rust-<platform> package with the engine and std it links.",
+	"semmetree": {
 		"stable": true
 	}
 }

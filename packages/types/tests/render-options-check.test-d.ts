@@ -4,7 +4,7 @@
  * language still rejects an undeclared key or an indent unit outside its
  * indent characters, literal or not.
  *
- * Compile-time only: `pnpm --filter @sittir/types type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/types type-check`.
  */
 
 import type { Engine, LanguageAPI, ParsedRoot, RenderOptionsCheck } from '../src/index.ts';

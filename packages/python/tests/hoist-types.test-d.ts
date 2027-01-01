@@ -3,11 +3,11 @@
  * every single-slot wrapper it meets, and a wrapper's own slot reads through
  * the rest of its chain.
  *
- * Compile-time only: `pnpm --filter @sittir/python type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/python type-check`.
  */
 
 import type * as T from '../src/types.ts';
-import type { NonEmptyArray } from '@sittir/types';
+import type { NonEmptyArray } from '@semmetree/types';
 
 type Equals<A, B> = (<X>() => X extends A ? 1 : 2) extends <X>() => X extends B ? 1 : 2 ? true : false;
 function expectTrue<_T extends true>(): void {}

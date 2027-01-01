@@ -6,14 +6,14 @@
 
 **Architecture:**
 - **The generator** computes each module's emit input: plain data, from the NodeMap.
-- **The pinned child** gets a new mode, `emit`. It picks the module's emitter from a table typed by module key, builds the module through `@sittir/typescript`'s or `@sittir/rust`'s builders from the pinned build, renders it with the pinned engine, and returns the text.
-- **Order of work:** modules move over one group per PR, smallest first. Rust comes after `@sittir/rust` joins the pin. Before any of that, two censuses report the files and the constructs the builders can't yet express.
+- **The pinned child** gets a new mode, `emit`. It picks the module's emitter from a table typed by module key, builds the module through `@semmetree/typescript`'s or `@semmetree/rust`'s builders from the pinned build, renders it with the pinned engine, and returns the text.
+- **Order of work:** modules move over one group per PR, smallest first. Rust comes after `@semmetree/rust` joins the pin. Before any of that, two censuses report the files and the constructs the builders can't yet express.
 
-**Tech Stack:** TypeScript (ESM, `.ts` imports), tsx, the pinned child process (`bindings/read.ts`, `bindings/pinned-reader.child.ts`), the pinned build (`bootstrap.json`, `sittir bootstrap`), oxfmt, vitest, tsrs.
+**Tech Stack:** TypeScript (ESM, `.ts` imports), tsx, the pinned child process (`bindings/read.ts`, `bindings/pinned-reader.child.ts`), the pinned build (`bootstrap.json`, `semmetree bootstrap`), oxfmt, vitest, tsrs.
 
 **Spec:** `docs/superpowers/specs/2026-12-09-emitters-on-pinned-builders-design.md` (approved by the user, 2026-12-09).
 
-**Status:** Task 1 done (2026-12-10): its census is in Task 1 notes, and it added Task 22b. Task 22 is out: the vocabulary generator isn't migrated (the user, 2026-12-10, "Leave it out"). Task 5 done: the `emit` mode, with the portable build as its first module. Task 6 done: the four small modules. Task 7 done: the three engine modules. Task 8 done: the consts and options modules. Task 9 done: the type guards. Task 10 done: the three type modules are built from emit inputs through the pinned builders, with text only at the factory-sourced fields that Task 10 names. Task 11 done: the client utils module. Task 16 done: the node tests. Task 21 done: the grammar shapes. The other tasks from 2 on keep their own checkboxes. Executor: sittir-implement, one task per PR unless a task says otherwise. They start once the model package plan's Part 2 merges (the user, 2026-12-11: "After model Part 2"), with that plan's Part 3 fitted in between them. Each PR ticks its task and this line. Task 18 done: the five small Rust modules. Task 19 done: the render options. Task 20 done: the render module. Task 22b done: the bindings modules. Task 23 done: the factory-source rebuilds.
+**Status:** Task 1 done (2026-12-10): its census is in Task 1 notes, and it added Task 22b. Task 22 is out: the vocabulary generator isn't migrated (the user, 2026-12-10, "Leave it out"). Task 5 done: the `emit` mode, with the portable build as its first module. Task 6 done: the four small modules. Task 7 done: the three engine modules. Task 8 done: the consts and options modules. Task 9 done: the type guards. Task 10 done: the three type modules are built from emit inputs through the pinned builders, with text only at the factory-sourced fields that Task 10 names. Task 11 done: the client utils module. Task 16 done: the node tests. Task 21 done: the grammar shapes. The other tasks from 2 on keep their own checkboxes. Executor: smtree-implement, one task per PR unless a task says otherwise. They start once the model package plan's Part 2 merges (the user, 2026-12-11: "After model Part 2"), with that plan's Part 3 fitted in between them. Each PR ticks its task and this line. Task 18 done: the five small Rust modules. Task 19 done: the render options. Task 20 done: the render module. Task 22b done: the bindings modules. Task 23 done: the factory-source rebuilds.
 
 ## Global Constraints
 
@@ -32,7 +32,7 @@
 **Emit inputs**
 - Emit inputs are plain data: strings, numbers, booleans, arrays and plain objects.
 - They never hold the source text of a construct: a type, an expression or a statement.
-- Their modules take shared types from `@sittir/model` and from the files `EMITTER_INPUTS` lists (`packages/codegen/src/bootstrap/pinned-types.ts`), such as `@sittir/types/query-plan`. The pinned type check reads those from the workspace, as it reads codegen's own files (model package spec, "The end state"). It reads every other `@sittir/*` type from the pinned build, so an input takes one only for a value the emitter writes out as it comes, as it does a `StructureRow`.
+- Their modules take shared types from `@semmetree/model` and from the files `EMITTER_INPUTS` lists (`packages/codegen/src/bootstrap/pinned-types.ts`), such as `@semmetree/types/query-plan`. The pinned type check reads those from the workspace, as it reads codegen's own files (model package spec, "The end state"). It reads every other `@semmetree/*` type from the pinned build, so an input takes one only for a value the emitter writes out as it comes, as it does a `StructureRow`.
 
 **Gaps**
 - A construct the pinned builders can't express is `emit-pinned-gap`. It halts generation. A layout of today's text that no render option of the pinned renderer reproduces is a layout gap, which the census finds (Task 4).
@@ -45,7 +45,7 @@
 
 **Repo rules**
 - Hand-written source under `packages/codegen/src/` and `packages/tools/src/` carries no explanatory comments.
-- Every new exported declaration gets its `docs/glossary/` entry in the same PR, and `sittir tool glossary-keys` must not rise.
+- Every new exported declaration gets its `docs/glossary/` entry in the same PR, and `semmetree tool glossary-keys` must not rise.
 - No spec, plan, PR or task numbers in code, comments or docs.
 - Generated files are never hand-edited.
 
@@ -66,7 +66,7 @@
 Tasks 6–23 each move one group of modules. Each follows these steps, with the names its task gives.
 
 - [ ] **Step 1: Baseline.** From the branch base:
-  - Run `SITTIR_REGEN_FORCE=1 pnpm run regen:all`, then `git status --porcelain -- packages rust`. Expected: empty.
+  - Run `SMTREE_REGEN_FORCE=1 pnpm run regen:all`, then `git status --porcelain -- packages rust`. Expected: empty.
   - For each of the eight grammars, time a cold run: `/usr/bin/time -p pnpm exec tsx packages/cli/src/cli.ts gen --grammar <g> --all --output packages/<g>/src`.
   - Run `pnpm run validate:native` for the `validate:history` baseline.
 - [ ] **Step 2: The emit input type.** In `packages/codegen/src/emitters/inputs/<group>.ts`, declare `<Name>EmitInput` for each module, following the split rule. Add each module key to `EmitInputs` (Task 5).
@@ -95,7 +95,7 @@ Tasks 6–23 each move one group of modules. Each follows these steps, with the 
   - Time each grammar's cold run as in step 1, and record both times per grammar in the PR body.
   - `pnpm exec tsx packages/cli/src/cli.ts tool glossary-keys`: no rise.
 - [ ] **Step 9: A gap stops the task.** If step 8 halts on `emit-pinned-gap`:
-  - Leave the branch as it is and report the module, the construct and the pin to sittir-brainstorm.
+  - Leave the branch as it is and report the module, the construct and the pin to smtree-brainstorm.
   - The fix lands upstream in its own PR, then a pin bump as in Task 4. The task resumes on the new pin.
 - [ ] **Step 10: Commit and PR.**
   - Commit: `refactor(codegen): <group> through the pinned builders`.
@@ -110,7 +110,7 @@ A fact one module's emit input needs from another module's emitter (Task 1 notes
 
 ### Task 1: Census of the generated files
 
-Report only, before any code. The report goes to sittir-brainstorm and into this task's notes.
+Report only, before any code. The report goes to smtree-brainstorm and into this task's notes.
 
 **Files:**
 - Modify: this plan (Task 1's notes)
@@ -124,11 +124,11 @@ Report only, before any code. The report goes to sittir-brainstorm and into this
   - `src/factories/raw.ts` needs `src/factories/objects.ts`'s builder names;
   - `src/render/hash.rs` and `src/hash.ts` need `src/render/node.rs` and `src/render/options.rs`;
   - any other the census finds.
-- [x] **Step 4: Report.** Send the table to sittir-brainstorm, and paste it here under "Task 1 notes".
+- [x] **Step 4: Report.** Send the table to smtree-brainstorm, and paste it here under "Task 1 notes".
 
 ### Task 1 notes
 
-Taken at master `70489f2d3`. `<g>` is `packages/<grammar>`, `<crate>` is `rust/crates/sittir-<grammar>`. Cells are line counts; `-` means the grammar has no such file. 40 module paths, 304 files, 1995398 lines.
+Taken at master `70489f2d3`. `<g>` is `packages/<grammar>`, `<crate>` is `rust/crates/semmetree-<grammar>`. Cells are line counts; `-` means the grammar has no such file. 40 module paths, 304 files, 1995398 lines.
 
 | file | writer (`emitters/`) | task | csharp | go | java | python | regex | rust | scm | typescript |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -189,8 +189,8 @@ Taken at master `70489f2d3`. `<g>` is `packages/<grammar>`, `<crate>` is `rust/c
 |---|---|---|
 | `<crate>/build.rs` | `native-crate.ts::nativeCrateFiles` | 18 |
 | `<g>/tests/map-fits.portable.test-d.ts` (go, java, python, rust, typescript) | `overlays/portable/typed.ts` | 17 |
-| `<g>/.sittir/portable.typed.ts` (git-ignored) | the same | 17 |
-| `<g>/grammar.bindings.ts` (go, java, python, rust, typescript; 657 lines) | `sittir tool bindings-inventory --write` | **none** |
+| `<g>/.smtree/portable.typed.ts` (git-ignored) | the same | 17 |
+| `<g>/grammar.bindings.ts` (go, java, python, rust, typescript; 657 lines) | `semmetree tool bindings-inventory --write` | **none** |
 
 `native/index.d.ts` is left out, as Step 1 says.
 
@@ -214,23 +214,23 @@ For the rows whose task comes before the task of the module they need, the fact 
 2. 204 of the vocabulary generator's 209 files are hand-written files in which it rewrites heritage clauses in place (`restatedSources`). An emitter that builds the whole module would have to carry the hand-written content in its emit input, which the emit-input rules forbid (no source text of a construct). Task 22 needs a ruling: it builds only the clauses, or these files stay as they are. **Ruled** (the user, 2026-12-10, "Leave it out"): the vocabulary generator stays as it is, all 209 files, outside the migration.
 3. Tasks 6 and 12 both name `ir.ts`, `ir-strict.ts`, `factories/loose.ts` and `factories/strict.ts`. Their one writer is `builderNamespaceFiles`, so the table puts them in 12. **Agreed** (brainstorm, 2026-12-10); Task 6 no longer names them.
 
-### Task 2: The pin moves to master and holds `@sittir/rust`
+### Task 2: The pin moves to master and holds `@semmetree/rust`
 
 Its own PR, gated as a pin bump.
 
 **Files:**
 - Modify: `bootstrap.json` (`sha`: the PR's base commit on master, full 40 digits)
 - Modify: `packages/codegen/src/bootstrap/bootstrap.ts` (`BOOTSTRAP_PACKAGES = ['scm', 'typescript', 'rust'] as const`)
-- Modify: `packages/codegen/src/bootstrap/pinned.ts` (`PinnedBuild.rust: typeof import('@sittir/rust')`, imported from `packages/rust/dist/index.js`)
+- Modify: `packages/codegen/src/bootstrap/pinned.ts` (`PinnedBuild.rust: typeof import('@semmetree/rust')`, imported from `packages/rust/dist/index.js`)
 - Modify: `.github/actions/bootstrap/action.yml` (the description names the three packages)
 - Modify: `docs/glossary/bootstrap.md` (`BOOTSTRAP_PACKAGES`, `PinnedBuild`)
 - Test: `packages/codegen/src/bootstrap/__tests__/bootstrap.test.ts`, `packages/codegen/src/bootstrap/__tests__/pinned.test.ts`
 
 **Interfaces:**
-- Produces: `PinnedBuild.rust`, which later tasks use for `@sittir/rust`'s pinned engine.
+- Produces: `PinnedBuild.rust`, which later tasks use for `@semmetree/rust`'s pinned engine.
 
 - [x] **Step 1: Write the failing tests.**
-  - `bootstrapSteps(sha, dir)` includes `pnpm -C packages/rust run build` and `pnpm -C rust/crates/sittir-rust run build`.
+  - `bootstrapSteps(sha, dir)` includes `pnpm -C packages/rust run build` and `pnpm -C rust/crates/semmetree-rust run build`.
   - `isBootstrapped(dir)` is false for a marker naming only `scm typescript`.
   - In `pinned.test.ts`, the probe loads `pinned.rust`.
 - [x] **Step 2: Run them.** `pnpm exec vitest run packages/codegen/src/bootstrap`. Expected: FAIL on all three.
@@ -239,8 +239,8 @@ Its own PR, gated as a pin bump.
   - `pnpm exec tsx packages/cli/src/cli.ts bootstrap`: it builds the new pin.
   - The bootstrap tests pass.
   - `pnpm exec vitest run packages/codegen/src/bindings` passes. The bindings read to the same facts, patterns and round trip.
-  - `SITTIR_REGEN_FORCE=1 pnpm run regen:all` leaves `git status --porcelain -- packages rust` empty.
-- [x] **Step 5: Commit and PR.** `build(bootstrap): the pin moves to master and holds @sittir/rust`. Removing the old pin's tree under `scratchpad/bootstrap/` is the user's call. Say so in the PR body.
+  - `SMTREE_REGEN_FORCE=1 pnpm run regen:all` leaves `git status --porcelain -- packages rust` empty.
+- [x] **Step 5: Commit and PR.** `build(bootstrap): the pin moves to master and holds @semmetree/rust`. Removing the old pin's tree under `scratchpad/bootstrap/` is the user's call. Say so in the PR body.
 
 **Status:** done. Since 2026-12-24 the pin is dd69e2f711dfdda6a68bfef5cc9d9000666ad659, which has the first vocabulary PR; the emitters use its builder, form and slot names, and the cast at `genericTypesIn` is gone. The first pin was 7a088b4923bada884603e9a60a7b281b460d28fc. Its tree under `scratchpad/bootstrap/` stays until every open branch has merged the new pin, and removing it is the user's call. The first pin's generated surface reads a list slot as its items and renames some kinds and slots, so the pinned vocabulary and facts readers and the portable emitter follow it in this change; a forced regeneration leaves every generated file unchanged.
 
@@ -277,14 +277,14 @@ A diagnostic tool plus its report, before any emitter is written.
 - [x] **Step 4: Run the tests.** Expected: PASS. Then the tools build, lint, glossary keys and CLI glossary.
 - [x] **Step 5: Run the census.** Run `pnpm exec tsx packages/cli/src/cli.ts tool rebuild-gaps --grammar <g> --json` for all eight grammars, on this task's branch (based on master after Task 2 merged).
   - The report names the workspace commit and the pin.
-  - It lists any change to `packages/{common,typescript,rust}` or `rust/crates/sittir-{core,typescript,rust}` between them (`git diff --stat <pin>..HEAD -- …`).
-- [x] **Step 6: Report.** Send sittir-brainstorm the gaps grouped by construct, with item counts and files, and the Rust layout differences grouped by construct. Paste the summary under "Task 3 notes". Commit and PR the tool: `feat(tools): rebuild-gaps census`.
+  - It lists any change to `packages/{common,typescript,rust}` or `rust/crates/semmetree-{core,typescript,rust}` between them (`git diff --stat <pin>..HEAD -- …`).
+- [x] **Step 6: Report.** Send smtree-brainstorm the gaps grouped by construct, with item counts and files, and the Rust layout differences grouped by construct. Paste the summary under "Task 3 notes". Commit and PR the tool: `feat(tools): rebuild-gaps census`.
 
-**Status:** done, in its PR. The tool is `sittir tool rebuild-gaps`; the rebuild runs in the pinned child as the `rebuildFile` mode, since the pinned build's engine returns typed arena nodes that the wrapped-tree dispatch of `buildFactoryNodeFromReference` cannot read.
+**Status:** done, in its PR. The tool is `semmetree tool rebuild-gaps`; the rebuild runs in the pinned child as the `rebuildFile` mode, since the pinned build's engine returns typed arena nodes that the wrapped-tree dispatch of `buildFactoryNodeFromReference` cannot read.
 
 ### Task 3 notes
 
-Taken at the pin `7a088b492`, workspace `02a7bebbe` plus this task; no change to `packages/{common,typescript,rust}` or `rust/crates/sittir-{core,typescript,rust}` since the pin. 296 generated files, 73,612 top-level items: equal 20,218, refused 50,248, differing 3,146. The walker reads each item's slots by the pinned `querySlots` accessors and builds from the children built the same way; a kind with no slots is built from its source text, a list node from its items as arguments. Counts below are items.
+Taken at the pin `7a088b492`, workspace `02a7bebbe` plus this task; no change to `packages/{common,typescript,rust}` or `rust/crates/semmetree-{core,typescript,rust}` since the pin. 296 generated files, 73,612 top-level items: equal 20,218, refused 50,248, differing 3,146. The walker reads each item's slots by the pinned `querySlots` accessors and builds from the children built the same way; a kind with no slots is built from its source text, a list node from its items as arguments. Counts below are items.
 
 Refused, by cause:
 
@@ -317,27 +317,27 @@ Not measured: trivia. The rebuild passes none of the item's comments or blank li
 
 ### Task 4: Close the census's gaps upstream
 
-Scoped by Task 3's report: sittir-brainstorm adds one step per gap class here when the report lands.
+Scoped by Task 3's report: smtree-brainstorm adds one step per gap class here when the report lands.
 - Each fix lands in the grammar package on master (a builder, the renderer or a render option), through the grammar workflow, with its own gates.
 - **Layout** (the user, 2026-12-12: "i'm okay if the format of the emitted code changes"): emitters write the renderer's defaults and pass no render options, except typescript's one-line object-type sites (Step 5). A default that is wrong against the reference (rustfmt, tsc's printer) is fixed at the default, as an API row. The census keeps one render-option table per grammar and renders each differing item a second time with it. An item equal under the table is reproduced and listed with the options it needed; `differing` counts only the gaps.
-- **A broken struct literal or pattern's trailing comma** (after the layout PR). rustfmt writes the comma in a broken struct expression or struct pattern unless its last element is the base (`..b`) or rest (`..`), after which rustc refuses one. The layout PR defaults those field lists to `None`. To reach rustfmt, the base and rest become the list's final seat in rust's grammar. That's a design row, `accepts-invalid-syntax` if upstream takes `S { ..b, }` (not checked), and the list mechanism's final-seat stamp tells the render to write no trailing separator after a final-seat element. Then the default returns to `TrailingIfBroken`, and an explicit `Trailing` is refused after a base or rest. Owners: sittir-design for the row, sittir-engine-api for the stamp, after the tooling PR that builds the final-seat list merges.
+- **A broken struct literal or pattern's trailing comma** (after the layout PR). rustfmt writes the comma in a broken struct expression or struct pattern unless its last element is the base (`..b`) or rest (`..`), after which rustc refuses one. The layout PR defaults those field lists to `None`. To reach rustfmt, the base and rest become the list's final seat in rust's grammar. That's a design row, `accepts-invalid-syntax` if upstream takes `S { ..b, }` (not checked), and the list mechanism's final-seat stamp tells the render to write no trailing separator after a final-seat element. Then the default returns to `TrailingIfBroken`, and an explicit `Trailing` is refused after a base or rest. Owners: smtree-design for the row, smtree-engine-api for the stamp, after the tooling PR that builds the final-seat list merges.
 - **Width and run defaults, after the layout PR** (2026-12-13). The layout PR's census found no width and no run default that lower `differing`: rust has 2,475 differing items with no width, 4,008 at 120, 4,403 at 100 and 5,043 at 80; typescript has 2,495 with none and 2,811 at 100. Its rust references are the emitters' own unwrapped output, and it compares one top-level item at a time. So emitters pass no width yet. A step here first bumps the census's pin to references a width can be judged against: today the pin can't take a width without losing whole files. Then rust's width is chosen starting from rustfmt's `max_width` (100), and run defaults against a comparison of whole modules. Not checked: whether width 100 output is closer to rustfmt than output with no width.
-- **Layout options and token-tree content** (the user, 2026-12-13). The layout the census can't reproduce with existing sites gets render options from one design written from today's model (now the [formatting spec](../specs/2026-12-25-formatting-design.md), approved 2026-12-13), for built output only ("Fresh design from today's code"; "Let's not worry about reformat. Or layout deviations"): run options and width for lists, while typescript object types take the one-line sites (Step 5). A macro body's whitespace is content, not layout ("Content, like string text"; `specs/2026-10-09-trivia-table-design.md` § 1): the emitter states it inline among a token tree's tokens, from its template, only where it differs from the seam default, in the form sittir-design gives it (the user, 2026-12-13: "built in-line with the other tokens"). A module whose census needs one of these waits until the pinned renderer has it.
+- **Layout options and token-tree content** (the user, 2026-12-13). The layout the census can't reproduce with existing sites gets render options from one design written from today's model (now the [formatting spec](../specs/2026-12-25-formatting-design.md), approved 2026-12-13), for built output only ("Fresh design from today's code"; "Let's not worry about reformat. Or layout deviations"): run options and width for lists, while typescript object types take the one-line sites (Step 5). A macro body's whitespace is content, not layout ("Content, like string text"; `specs/2026-10-09-trivia-table-design.md` § 1): the emitter states it inline among a token tree's tokens, from its template, only where it differs from the seam default, in the form smtree-design gives it (the user, 2026-12-13: "built in-line with the other tokens"). A module whose census needs one of these waits until the pinned renderer has it.
 - Two rebuilds stay, one per build they check (the user, 2026-12-14: "Drop the step"). The typed walker (`bindings/pinned-rebuild.ts`) rebuilds typescript and rust through the pinned build, for the census. The wrapped-tree dispatch in `packages/tools/src/validate/common.ts` rebuilds through the workspace's factories in every grammar, for the factory-storage validator, `exercise` and `emit-factory-source`.
 - A builder form that leaves one slot takes that slot's value directly (the user's rule; [builders](../specs/2026-12-25-builders-design.md#6-forms)). The pin bump that takes it also migrates the emitters' calls to those forms.
 - After the last fix, one pin bump as in Task 2, without the package-list change.
 - A gap whose upstream fix the user rules out is recorded here, and its module stays out of the migration until it is ruled on.
 
 - [x] **Step 1: Rule each "no builder" kind.** Every one is the walker's: the pinned `build` has no entry for an arm kind, and the parent's builder resolves an arm from a bag tagged with its kind id (`{ $type: <kind id>, ...slots }`), so `bindings/pinned-rebuild.ts` hands the parent that bag, or the kind's text when it has no slots, and a builder whose only slot is text takes that text. No builder goes upstream. Refused items fall from 50,248 to 1,803 and equal items rise from 20,218 to 47,933 (see Task 4 notes).
-- [x] **Step 2: A typescript grammar patch for the 21 files.** Witness: `tsc` accepts `` `\\${string}` ``. Red: those 21 files parse in the pinned typescript parser. Gates: the typescript grammar workflow's. The cause was `template_literal_type`, whose repeat omitted `escape_sequence` although `template_string` has it: any escape in a template literal type was an error (`` `\\` `` too). The patch is `reauthored('rejects-valid-syntax', ...)` in `packages/typescript/grammar.sittir.ts`, with three witnesses. Red first: `packages/typescript/tests/template-literal-type-escape.test.ts` (four sources fail before it). The patch moves two counts: typescript's claimed kinds with a per-value raw arm rise from 65 to 66 (`template_literal_type` is now claimed through an opaque raw arm as `template_string` and the two quoted strings already are, since it holds an `escape_sequence`, which the typed portable module doesn't read; the user granted the rise). Its retirement: the engine-api item that reads a string's escapes portably takes the opaque arm off all four kinds, so the count falls below 65 (owner: engine-api), and the delimited census's `guard-excludes-closer` from 9 to 10 (the leaf is the escape sequence's content, closer a backtick, `unguarded` still 0). After it, all 21 files parse in the workspace parser; the census reads the pinned build, so its 21 parse failures stay until the pin bumps.
+- [x] **Step 2: A typescript grammar patch for the 21 files.** Witness: `tsc` accepts `` `\\${string}` ``. Red: those 21 files parse in the pinned typescript parser. Gates: the typescript grammar workflow's. The cause was `template_literal_type`, whose repeat omitted `escape_sequence` although `template_string` has it: any escape in a template literal type was an error (`` `\\` `` too). The patch is `reauthored('rejects-valid-syntax', ...)` in `packages/typescript/grammar.smtree.ts`, with three witnesses. Red first: `packages/typescript/tests/template-literal-type-escape.test.ts` (four sources fail before it). The patch moves two counts: typescript's claimed kinds with a per-value raw arm rise from 65 to 66 (`template_literal_type` is now claimed through an opaque raw arm as `template_string` and the two quoted strings already are, since it holds an `escape_sequence`, which the typed portable module doesn't read; the user granted the rise). Its retirement: the engine-api item that reads a string's escapes portably takes the opaque arm off all four kinds, so the count falls below 65 (owner: engine-api), and the delimited census's `guard-excludes-closer` from 9 to 10 (the leaf is the escape sequence's content, closer a backtick, `unguarded` still 0). After it, all 21 files parse in the workspace parser; the census reads the pinned build, so its 21 parse failures stay until the pin bumps.
 - [x] **Step 3: A leading `::` takes the space before it** (19,986 items in 32 files). The space is the one after `use`, `impl` or `=` (the user, 2026-12-12: "that can be recorded as the space after use"). A literal token that can be its kind's first writes its literal default at cascade strength, stamped by codegen, so that declared space wins and the `::` joining two segments stays tight (the user: "D: edge strength"). Keyword word defaults and explicit preference rows stay declared. Red: `packages/rust/tests/leading-path-separator.test.ts`. The qualifying sites of all eight grammars: rust's `::` in `qualified_identifier`, `scoped_use_list` and `use_wildcard_group`, each an API row; typescript's leading `|` in `union_type` and `&` in `intersection_type`, whose default is `space` and moves no render. Workspace census: rust's `differing` 22,348 → 8,926.
 - [ ] **Step 4: The Rust layout of a macro invocation's token tree** (1,923 items), **a bracketed list** (380), **a call** (24), the derive list's `, ::a` and the 35 others the census leaves. A token tree's body is built as token nodes, never handed over as text. Probed: no strength or per-kind site reproduces them. A token tree's gaps share one separator space, so `, ::b` and `clippy::u` can't be told apart, and a bracketed list breaks by width (14 of 6,704 nodes byte-identical with existing sites). A token tree's whitespace becomes content the emitter states, and a bracketed list takes the layout design's width option.
 - [ ] **Step 5: The typescript layout of an object type or literal** (1,461 items in 87 files) and the 67 others, probed against the existing sites after oxfmt. Probed: one-line sites reproduce 4,469 of 4,766 differing items and break 1,080 that match, since today's emitters choose per node. No rule produces today's choice, which follows which type each template writes, so object types render with the existing one-line sites, which the emitters supply. The 1,377 items whose template expanded a type that fits become one line, accepted (the user, 2026-12-13: "One option, accept the rest").
-- [x] **Step 6: `_template_chars` takes a `$` that no `{` follows** (1,766 items in 18 files): the builder refuses the text of a template string such as `the $type tag`. The source was `renderAs`'s declaration of the external token in `packages/typescript/grammar.sittir.ts`, which excluded every `$`; it now excludes only a `$` that opens a substitution. The census reads the pinned build, so these items stay refused until the pin bumps; `packages/typescript/tests/template-chars-dollar.test.ts` is the red and the green.
+- [x] **Step 6: `_template_chars` takes a `$` that no `{` follows** (1,766 items in 18 files): the builder refuses the text of a template string such as `the $type tag`. The source was `renderAs`'s declaration of the external token in `packages/typescript/grammar.smtree.ts`, which excluded every `$`; it now excludes only a `$` that opens a substitution. The census reads the pinned build, so these items stay refused until the pin bumps; `packages/typescript/tests/template-chars-dollar.test.ts` is the red and the green.
 - [x] **Step 7: A `UseWildcard`'s arm group** (16 items): the parent's builder takes the arm as its argument, not under a key named for the group; the walker does that for a node whose only slot holds an arm. Eight of the sixteen items then render; the other eight reach `raw_string_literal_start.prefix: text must be a string: undefined`, a Rust raw string whose `prefix` is empty.
 - [x] **Step 8: Withdrawn** (the user, 2026-12-14: "Drop the step"). The walker can't take the wrapped-tree dispatch's place: it reads the pinned build in two grammars and returns text, and the dispatch's callers check the workspace's factories, whose factory-storage rows are baselined validator rows.
-- [x] **Step 9: A raw string keeps its leading whitespace.** tree-sitter-rust's scanner skips whitespace before it scans `RAW_STRING_LITERAL_CONTENT`, so the content read from `br"  lead"` is `lead` and the rebuild writes `br"lead"`, another value. The fix scans a raw string's content before that skip, as a patch the rust grammar package carries. The patch path follows typescript's `common/scanner.h`. The package keeps a tracked copy of upstream's scanner, `packages/rust/scanner.c`, whose header names the upstream package and version it was copied from and lists each change, with its cause word and witness. `copyExternalScannerSources` takes the package's copy in place of upstream's when one exists. Gen refuses, naming both versions, when a tracked copy's header names a version other than the installed upstream's; that covers typescript's copy too. Upstream's package stays unpatched, because it is the judge every witness is read against. Red: a rust test that reads `br"  lead"` and rebuilds it equal. Owner: sittir-implement, after the model package's Part 4.
-- [ ] **Step 10: A one-element tuple keeps its comma.** `(u8,)` rebuilds as `(u8)` and `let (y,)` as `let (y)`, which changes the type and the pattern. Types close with the vocabulary plan's Y18 row, part (3) (the user, 2026-12-13: "(a) (T) is type.parenthesized"; a one-element tuple keeps its comma). Patterns need the same row, `(p)` read as a parenthesized pattern (rustc's `PatKind::Paren`), an API row sittir-design brings to the user. Both reach the census at the pin bump that takes the vocabulary PR.
+- [x] **Step 9: A raw string keeps its leading whitespace.** tree-sitter-rust's scanner skips whitespace before it scans `RAW_STRING_LITERAL_CONTENT`, so the content read from `br"  lead"` is `lead` and the rebuild writes `br"lead"`, another value. The fix scans a raw string's content before that skip, as a patch the rust grammar package carries. The patch path follows typescript's `common/scanner.h`. The package keeps a tracked copy of upstream's scanner, `packages/rust/scanner.c`, whose header names the upstream package and version it was copied from and lists each change, with its cause word and witness. `copyExternalScannerSources` takes the package's copy in place of upstream's when one exists. Gen refuses, naming both versions, when a tracked copy's header names a version other than the installed upstream's; that covers typescript's copy too. Upstream's package stays unpatched, because it is the judge every witness is read against. Red: a rust test that reads `br"  lead"` and rebuilds it equal. Owner: smtree-implement, after the model package's Part 4.
+- [ ] **Step 10: A one-element tuple keeps its comma.** `(u8,)` rebuilds as `(u8)` and `let (y,)` as `let (y)`, which changes the type and the pattern. Types close with the vocabulary plan's Y18 row, part (3) (the user, 2026-12-13: "(a) (T) is type.parenthesized"; a one-element tuple keeps its comma). Patterns need the same row, `(p)` read as a parenthesized pattern (rustc's `PatKind::Paren`), an API row smtree-design brings to the user. Both reach the census at the pin bump that takes the vocabulary PR.
 
 
 ### Task 4 notes
@@ -478,7 +478,7 @@ The recipe, for `src/utils.ts` (`emitters/client-utils.ts`).
 ### Task 12: The builder namespace and the builder modules
 
 The recipe, for every file `overlays/builder-namespace.ts` returns: `src/factories/overlays/{routes,groups,ir}.ts`, the builder modules `src/factories/loose.ts` and `strict.ts`, and `src/ir.ts` and `src/ir-strict.ts`. Their writers are `overlays/builder-namespace.ts`, `overlays/polymorphs.ts`, `overlays/refines.ts`, `overlays/module.ts` and `ir.ts` (`irEntryModule`).
-**Status:** the wiring references (`Ref`, `Decl`, the seat parents) hold a value expression and a type expression, with the names each refers to (`refs`); reachability follows those names. `routes.ts`, `groups.ts` and `ir.ts` are emit inputs: imports derived from the names the declarations and combinator text refer to, interfaces and aliases with type parameters, a `builderNamespace` item for the function in `ir.ts`, and `export type { … }`. Left as text: in the three overlay modules, the sub-builder function types (`verbatimType` at `Routes` members), the verbatim values of the `ir.ts` locals (from `valueStorageExpr`) and the combinator bodies (`combinators`). Task 14 converts those with the factory modules, and the none-remains test for these modules names each site and then asserts none. `loose.ts`, `strict.ts`, `ir.ts` and `ir-strict.ts` are emit inputs too: an export from the coercers or the raw factories, imports derived from the names the seated builder text refers to, an exported constant item with a type and a value expression for the two entries, and type-only import specifiers. The seated builder text of the loose and strict modules stays one named text field, listed beside the combinator bodies in the none-remains test; Task 14 converts both. The text import filters (`usedImports`, `sittirTypesImport`) are deleted.
+**Status:** the wiring references (`Ref`, `Decl`, the seat parents) hold a value expression and a type expression, with the names each refers to (`refs`); reachability follows those names. `routes.ts`, `groups.ts` and `ir.ts` are emit inputs: imports derived from the names the declarations and combinator text refer to, interfaces and aliases with type parameters, a `builderNamespace` item for the function in `ir.ts`, and `export type { … }`. Left as text: in the three overlay modules, the sub-builder function types (`verbatimType` at `Routes` members), the verbatim values of the `ir.ts` locals (from `valueStorageExpr`) and the combinator bodies (`combinators`). Task 14 converts those with the factory modules, and the none-remains test for these modules names each site and then asserts none. `loose.ts`, `strict.ts`, `ir.ts` and `ir-strict.ts` are emit inputs too: an export from the coercers or the raw factories, imports derived from the names the seated builder text refers to, an exported constant item with a type and a value expression for the two entries, and type-only import specifiers. The seated builder text of the loose and strict modules stays one named text field, listed beside the combinator bodies in the none-remains test; Task 14 converts both. The text import filters (`usedImports`, `semmetreeTypesImport`) are deleted.
 
 - **Facts from text, replaced:** each declaration's emit input carries `refs: readonly string[]`, the names its value refers to, set where the value is decided.
 - `referencedDecls` and `tokens` compute reachability over `refs`. The `REFERENCE` scans of emitted lines are deleted.
@@ -508,7 +508,7 @@ The recipe, for:
 - `raw.ts`'s emit input lists the builder names and forms (`function` or `const`) from `objects.ts`'s emit input. `finalizeDispatch` no longer reads `objects`.
 - Each builder's parameters are structured: `{ name, type, optional, default? }`. Whether a body reads `config` is a field, so `renameUnusedConfigParam`, `declarationParams`, `relax` and the signature `.replace` calls are deleted. The same goes for the optional rewrite in `shared.ts`.
 
-- **The fixed coercer helpers leave text** with Task 14b, which replaces most of them. They were first written once in `@sittir/common`, taking each module's tables, at 2.1 to 2.6 kB more per grammar and loose builds 1.3 to 1.4 % slower (two equal trees differed by 0.6 to 0.8 %). The user closed that change, since it kept the tables (2026-12-23).
+- **The fixed coercer helpers leave text** with Task 14b, which replaces most of them. They were first written once in `@semmetree/common`, taking each module's tables, at 2.1 to 2.6 kB more per grammar and loose builds 1.3 to 1.4 % slower (two equal trees differed by 0.6 to 0.8 %). The user closed that change, since it kept the tables (2026-12-23).
 
 - **The coercer signatures.** The shared signature helpers (`refusingParam`, `declaredOverload`, `withEmptyOverload`, `seatFunction`) return a structured signature (name, type parameters, overloads, parameters, return type) that every caller prints: 37 calls (`from.ts` 12, `factories.ts` 14, `polymorphs.ts` 5, `shared.ts` 6). Each constraint, parameter type and return type a text helper writes is a `verbatimType` leaf until that helper is converted; a type that is already plain is structured at once. The none-remains test lists the coercer functions as text until they are converted, and counts the leaves by helper; the counts only fall, and Task 14 is done when they reach zero. The helpers' own change, Task 14b, comes after the structured signatures.
 
@@ -537,7 +537,7 @@ May split into two PRs (objects and records, then raw) if the diff passes review
 - **Numbers and booleans** go through one function per module, which calls the literal builders directly.
 - **Refused words** become one function per distinct list, a `switch` on the text that returns the reason, in a module the package doesn't export (`src/refused-words.ts`). The portable builders import the same functions: the removal of the portable build table wrote the module, for the words `src/portable/build.ts` refuses, and this task adds the lists only the loose builders have.
 - **No table from another module either** (the user asked for it again, 2026-12-25). `coerce.ts` doesn't import `TOKEN_INTERIORS`: a kind's coercer matches its own regular expression and hands the named groups to its builder. The pairs of text and kind id that a helper searches on each call become `case`s, and a coercer reads its option keys by name. `KIND_NAMES` stays for error texts, read only once a call has failed, until the user decides about the tables that are left.
-- **No new export,** here or in `@sittir/common`.
+- **No new export,** here or in `@semmetree/common`.
 - **A bundle holds what it reaches.** Today it holds everything, for three reasons, and only the first is a table. `_fromOptioned` is built by a call at the top level, which a bundler must keep, with every coercer it names. `coerce.ts` holds the whole of `raw.ts` in one constant (`const F = RawBuilders as PlainBuilders<…>`), so it keeps every builder. And each builder in `raw.ts` is picked from the whole storage module (`backend().buildModule`), inside a top-level call. So `coerce.ts` calls the builders through its import, each `raw.ts` builder names its own object-storage function, and its top-level call is marked `/* @__PURE__ */`.
 
 Sizes on `master` at 98bdbfd90, distinct slots out of all calls:
@@ -553,7 +553,7 @@ Sizes on `master` at 98bdbfd90, distinct slots out of all calls:
 | scm | 10 of 28 | 4 of 7 | 4 of 11 | 5 of 58 |
 | regex | 9 of 15 | 7 of 15 | 7 of 18 | 9 of 80 |
 
-**Time today.** One text given where an expression goes, against a node of the same name, in object storage, on a build of the tree merged as 09205e1a9 (µs per call, `sittir-evidence/loose-builders/text-cost.mjs`):
+**Time today.** One text given where an expression goes, against a node of the same name, in object storage, on a build of the tree merged as 09205e1a9 (µs per call, `semmetree-evidence/loose-builders/text-cost.mjs`):
 
 | | csharp | rust | typescript | python | go | java |
 |---|---|---|---|---|---|---|
@@ -579,7 +579,7 @@ Nearly all of the text's time goes to `_resolveBareText`, which tries every text
 - [x] **Step 5: A bundle holds what it reaches,** in a commit of its own, tests first. In each grammar, a bundle of one strict builder and a bundle of one coercer hold no builder and no coercer the first one doesn't reach. For python today, minified: `buildGlobalStatement` alone is 334 kB, 268 of them `objects.ts`, and `coerceToGlobalStatement` alone is 517 kB, where all coercers together are 538 kB. `.claude/architecture.md` calls the IR namespaces tree-shakeable, which is true only from here on.
   - **The builder half is done, in a PR of its own, ahead of the task.** Each `raw.ts` builder names its own object-storage function and its call is marked pure; `packages/tools/tests/builder-tree-shake.test.ts` holds it in every grammar. The builder constants (kind ids, one short line each) stay in a bundle, because reading a member of the kind-id enum isn't provably free of effects.
   - **The coercer half is done with the task.** The same test bundles one coercer in every grammar.
-- [x] **Step 6: Measure, for the PR text.** Per grammar, the built module minified and gzipped, and step 5's two bundles. Loose builds in both storages against `master`, beside `master` against itself. If a grammar's module grows or a loose build is slower than two equal trees differ, the numbers go to sittir-brainstorm before the PR.
+- [x] **Step 6: Measure, for the PR text.** Per grammar, the built module minified and gzipped, and step 5's two bundles. Loose builds in both storages against `master`, beside `master` against itself. If a grammar's module grows or a loose build is slower than two equal trees differ, the numbers go to smtree-brainstorm before the PR.
 
 ### Task 15: Wrap
 
@@ -601,7 +601,7 @@ The recipe, for `tests/nodes.test.ts` (`emitters/test.ts::emitTests`).
 The recipe, for:
 - `src/portable/index.ts` (`overlays/portable/surface.ts`);
 - `src/portable/table.ts` (the build table, `overlays/portable/index.ts`);
-- `src/portable/map.ts`, `.sittir/portable.typed.ts` and the fits test (`overlays/portable/typed.ts`, `overlays/portable/grammar-map.ts`).
+- `src/portable/map.ts`, `.smtree/portable.typed.ts` and the fits test (`overlays/portable/typed.ts`, `overlays/portable/grammar-map.ts`).
 
 Review Focus 5: a grammar without bindings requests no portable emit, and its portable files are removed as `run-codegen.ts` removes them today. A test runs `generate()` for such a grammar and asserts no `emit` request names a portable module.
 
@@ -609,7 +609,7 @@ Review Focus 5: a grammar without bindings requests no portable emit, and its po
 
 **Status:** done, in its PR. `field_ids.rs` and `mod.rs` are byte-identical; `kind_ids.rs`, `build.rs` and `src/lib.rs` hold the same tokens and comments, with the renderer's layout. In `src/lib.rs` the blank lines inside `records_codec!{…}` are lost with its line breaks (Task 4, Step 4), `#![recursion_limit= "256"]` is issue 1532, and a parameterless closure is written `| |`. No native build ran locally: the tokens match, so CI compiles the crates.
 
-The recipe, on `@sittir/rust`'s pinned builders, for:
+The recipe, on `@semmetree/rust`'s pinned builders, for:
 - `src/render/kind_ids.rs` (`emitters/kind-id-rust.ts`);
 - `src/render/field_ids.rs` (`emitters/field-id-rust.ts`);
 - `src/render/mod.rs` (`render-module.ts::libRsContents`);
@@ -621,14 +621,14 @@ Each spelling test compares tokens, comments, inner attributes and blank lines. 
 
 | items | file | difference | closes with |
 |---|---|---|---|
-| 3 | `field_ids.rs`, `kind_ids.rs` | no space before a leading `::` (`use::sittir_core`) | the bump: `master` writes the space (Task 4, Step 3) |
+| 3 | `field_ids.rs`, `kind_ids.rs` | no space before a leading `::` (`use::semmetree_core`) | the bump: `master` writes the space (Task 4, Step 3) |
 | 1 | `src/lib.rs` | `#![recursion_limit= "256"]` | rust's attribute, still wrong on `master`, `#[a = "x"]` as well once edited. The `=` leads a choice arm, and such a token has no address before it to declare a space on, so the way seams are placed changes first (an issue of its own) |
 | 1 | `kind_ids.rs` | the comment after `1 => "identifier",` | nothing: the builders write it, and the census attaches no comments |
 | 1 | `build.rs` | a blank line | nothing, for the same reason |
 | 4 | `build.rs`, `src/lib.rs` | line breaks in a parameter list, `unsafe { … }`, a method chain and `napi_engine!(…)` | layout, which may differ |
 | 1 | `src/lib.rs` | the body of `records_codec!{…}` on one line | Task 4, Step 4 |
 
-The first Rust emitter adds rust's red case in `emitters/pinned/__tests__/rust-builders.test-d.ts`: a misspelled slot in an `@sittir/rust` builder call is a type error under `pnpm run type-check:pinned-types`.
+The first Rust emitter adds rust's red case in `emitters/pinned/__tests__/rust-builders.test-d.ts`: a misspelled slot in an `@semmetree/rust` builder call is a type error under `pnpm run type-check:pinned-types`.
 
 ### Task 19: Render options
 
@@ -663,8 +663,8 @@ Done. The eight shapes hold the same tokens as before; the render writes a short
 
 **Status:** done, in its PR. The five files are formatted like every other generated module (ruled 2026-12-25): the builders break lines in other places than the old writer did, so the unformatted text could not stay byte-identical at any width. Old and new, both formatted, differ by one blank line after the imports, and all eight grammars regenerate with no change.
 
-The recipe, for `packages/<g>/grammar.bindings.ts` in go, java, python, rust and typescript (`packages/tools/src/inventory/index.ts::bindingsModule`, run by `sittir tool bindings-inventory --write`). Module key: `grammar.bindings.ts`. The tool calls `emitModule`, which this task exports from `packages/codegen/src/bindings/index.ts` (`@sittir/codegen/bindings`).
-- tree-sitter's CLI runs the file through `.sittir/grammar.js`, with Node stripping its types, so it keeps to erasable syntax. Byte-identical output already holds it there.
+The recipe, for `packages/<g>/grammar.bindings.ts` in go, java, python, rust and typescript (`packages/tools/src/inventory/index.ts::bindingsModule`, run by `semmetree tool bindings-inventory --write`). Module key: `grammar.bindings.ts`. The tool calls `emitModule`, which this task exports from `packages/codegen/src/bindings/index.ts` (`@semmetree/codegen/bindings`).
+- tree-sitter's CLI runs the file through `.smtree/grammar.js`, with Node stripping its types, so it keeps to erasable syntax. Byte-identical output already holds it there.
 - The gate is `pnpm exec tsx packages/cli/src/cli.ts tool bindings-inventory --write` leaving the five files byte-identical, then the recipe's step 8.
 - **Waits for the pin bump with Tasks 18 to 20** (brainstorm, 2026-12-23). The files are written unformatted, and on today's pin `renames` and the default export come out on one line, about forty entries long in go. The new pin's width option breaks them; what still differs then is ruled with the task.
 

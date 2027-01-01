@@ -44,6 +44,6 @@ after both merge.
   `dsl/runtime-shapes.ts` are a SEPARATE, sanctioned layer (AGENTS.md "DSL layer
   exception") — **do not touch them.**
 
-**Gate:** tsgo-green + `env -u SITTIR_NATIVE_DEBUG pnpm validate:native` holds at
+**Gate:** tsgo-green + `env -u SMTREE_NATIVE_DEBUG pnpm validate:native` holds at
 floor (rust 111 / ts 69 / py 74). No codegen output should change — this is a
 source-only identifier substitution.

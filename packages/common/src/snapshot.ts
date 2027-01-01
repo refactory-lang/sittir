@@ -1,4 +1,4 @@
-import type { Snapshot } from '@sittir/types';
+import type { Snapshot } from '@semmetree/types';
 import { isCoordinate, readNode, type TreeHandle } from './read.ts';
 import { coordinateIndex, coordinateOf, enterPath, holdParsedCoordinate, isDataKey, isStorageKey, mapSideEntries, mapUnitSides, nodeText, sidesOf, slotsOf, unitSidesOf } from './node-data.ts';
 import { readChild } from './stored-slot.ts';

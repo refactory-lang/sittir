@@ -1,11 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { nodeModelPath } from '../../codegen/src/grammars.ts';
-import { NODE_MODEL_FILE } from '@sittir/model/grammars';
+import { NODE_MODEL_FILE } from '@semmetree/model/grammars';
 import { describe, expect, it } from 'vitest';
-import { Delimiter } from '@sittir/common/utils';
+import { Delimiter } from '@semmetree/common/utils';
 import type { GenericType } from '../src/types.ts';
 import rust from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const rs = await createEngine(rust);
 const rsStrict = await createEngine(rust, { api: 'strict' });

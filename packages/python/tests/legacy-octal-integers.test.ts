@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { portableOn, sharedEngine } from '@sittir/common/testing';
+import { createEngine } from '@semmetree/common';
+import { portableOn, sharedEngine } from '@semmetree/common/testing';
 import python from '../src/index.ts';
 
 type Read = { readonly $path: string; readonly [slot: string]: unknown };
@@ -26,7 +26,7 @@ function kindsOf(source: string, kind: number, node: unknown, out: string[] = []
 
 describe('legacy octal integers', () => {
 	it('are an integer arm the parser lexes ahead of decimal, split into long and plain', () => {
-		const grammar = JSON.parse(readFileSync(new URL('../.sittir/src/grammar.json', import.meta.url), 'utf8')) as {
+		const grammar = JSON.parse(readFileSync(new URL('../.smtree/src/grammar.json', import.meta.url), 'utf8')) as {
 			readonly rules: Record<string, { readonly members?: readonly { readonly name?: string }[] }>;
 		};
 		expect(grammar.rules.integer!.members!.map((arm) => arm.name)).toEqual(['integer_hex', 'integer_octal', 'integer_binary', 'integer_legacy_octal', 'integer_decimal']);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cellFormatOf, createNativeEngine } from '@sittir/common/engine';
+import { cellFormatOf, createNativeEngine } from '@semmetree/common/engine';
 import { getActiveBackend } from '../../rust/src/backend.ts';
 
 const backend = getActiveBackend();

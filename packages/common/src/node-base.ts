@@ -1,4 +1,4 @@
-import type { ByteSpan, NodeCoordinate } from '@sittir/types';
+import type { ByteSpan, NodeCoordinate } from '@semmetree/types';
 import { BaseRows, OUTER_SIDES, spanOver } from './base-slice.ts';
 import { coordinateOf, type CarriedLayout } from './node-data.ts';
 import { decodeTree } from './read.ts';

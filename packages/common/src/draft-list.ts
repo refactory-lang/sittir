@@ -17,7 +17,7 @@ export interface DraftPlace {
 	readonly value: unknown;
 }
 
-export const UNREAD: unique symbol = Symbol('sittir.unread');
+export const UNREAD: unique symbol = Symbol('semmetree.unread');
 
 export interface KeptRun {
 	readonly start: number;

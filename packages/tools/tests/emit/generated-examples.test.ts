@@ -7,7 +7,7 @@ import { expectWithinTypecheckCeiling, typeCheckErrorLines } from '../../../code
 import { releaseTrackedEngines } from '../helpers/track-engines.ts';
 import { withoutLayout } from './expect-printed.ts';
 
-vi.mock('@sittir/common', async (importOriginal) => (await import('../helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@sittir/common')>()));
+vi.mock('@semmetree/common', async (importOriginal) => (await import('../helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@semmetree/common')>()));
 afterAll(releaseTrackedEngines);
 
 const ROOT = fileURLToPath(new URL('../../../../', import.meta.url));

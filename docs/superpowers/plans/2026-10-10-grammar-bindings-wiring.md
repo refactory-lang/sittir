@@ -14,7 +14,7 @@ Each stage starts with a census, sent to brainstorm before any code: the sites t
 
 ## Where things are today
 
-- `grammar.bindings.ts`, the grammar bindings, is generated and hash-checked for rust, typescript and python, but no `grammar.sittir.ts` passes it to `sittirGrammar` (`bindings:` is unset). The parser and the node model are upstream's plus the authored overrides: no renamed or split kind exists in any node model, and `renamedFrom` and `splitFrom` are never written.
+- `grammar.bindings.ts`, the grammar bindings, is generated and hash-checked for rust, typescript and python, but no `grammar.smtree.ts` passes it to `semmetreeGrammar` (`bindings:` is unset). The parser and the node model are upstream's plus the authored overrides: no renamed or split kind exists in any node model, and `renamedFrom` and `splitFrom` are never written.
 - Route derivation runs against the unbound model. Claims resolve through kind renames (`bindFacts` maps base names to bound names) but not yet through field renames.
 - `fieldAliasMap` (node model) holds a parser alias of a visible kind, the same table as `type_identifier` over `identifier`. Such an alias kind has no builder, wrap or native node.
 - `formsOf` reaches a supertype's owned variants (`variantOf`). A split clone (`splitFrom`) is not yet a form.
@@ -53,7 +53,7 @@ Each gets its own red test before its fix:
 
 ### 2b. Wire the grammar bindings, minus kind renames
 
-- `grammar.sittir.ts` passes the generated grammar bindings to `sittirGrammar` for each bound grammar; `bindGrammar` applies everything but `renames` and `splits`. Rust passes its bindings with `splits: []`: a split turns on only together with the claim-following that keeps its base kind's claims reading on the split kind (2c with 2e).
+- `grammar.smtree.ts` passes the generated grammar bindings to `semmetreeGrammar` for each bound grammar; `bindGrammar` applies everything but `renames` and `splits`. Rust passes its bindings with `splits: []`: a split turns on only together with the claim-following that keeps its base kind's claims reading on the split kind (2c with 2e).
 - `bindFacts` maps field names through the grammar bindings' field renames, so claims and member routes resolve against the bound fields.
 - **The receiver split** (bindings spec §9, "A receiver is no parameter"). The edit, its shape and every ruling on it are in the receiver-split probe, `docs/superpowers/probes/2026-10-12-receiver-split/README.md` ("The edit", "Proposal", "Questions"). In short:
   - A claim that anchors a parameter list's first element as `@receiver` derives a `lead` (the derivation is on `feat/bindings`); every owner captures the rest as `@parameters` against the grammar's own list.
@@ -153,7 +153,7 @@ The runtime bindings are what the portable engine runs, generated per grammar fr
 - the pick: per path, a table codegen derives from the routes (which members are present, the kinds of their values, and the flags stated), emitted into the rows. A pick the table cannot decide is a codegen diagnostic. A form told apart only by a spelling (delimiters, quotes) is picked by the render options, the grammar's default when none are given;
 - the builder-chain steps and their guards: an `is` guard per segment carries the segment's read test and its flag bits;
 - no exclusions: the steps ship unnarrowed. Exclusions are each grammar's authored `exclusions:` block, never derived from its rule ([builders](../specs/2026-12-25-builders-design.md#9-what-one-node-may-hold-exclusions)). When they are built, the step types read the `exclusionGroups` stamps, and the check under `'runtime'` is the grammar builder's own, which the portable build reaches by building through it;
-- the flags runtime object, `Flags`, which `bindings-inventory --write` writes into `packages/common/src/portable/flags.ts`, beside the vocabulary path list, so `@sittir/types` stays type-only. It is never emitted here; its member names are spelled through `tsname`, so the two agree by construction.
+- the flags runtime object, `Flags`, which `bindings-inventory --write` writes into `packages/common/src/portable/flags.ts`, beside the vocabulary path list, so `@semmetree/types` stays type-only. It is never emitted here; its member names are spelled through `tsname`, so the two agree by construction.
 
 - **Tasks:** `docs/archive/superpowers/plans/2026-10-27-runtime-bindings.md`, five PRs.
 - **Census:** taken (`docs/superpowers/probes/2026-10-25-runtime-bindings-census/`): per grammar, the build, `is` and `kinds` entries and the flags each guard tests, compared with the routes.

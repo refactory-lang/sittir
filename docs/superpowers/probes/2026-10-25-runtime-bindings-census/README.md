@@ -19,7 +19,7 @@ Rerun at `801aa76b7`, after the renames and the closure-parameter envelope; `res
 | build | **Not shipped.** The routes carry what a build reads: each read entry's literal pins, each member's slot path. Two ratchets pin the gaps: members with no build path (python 3, rust 1, typescript 0; `unbuildable-routes.test.ts`) and wildcard-claimed kinds missing a required member's route (0; `wildcard-unrouted.test.ts`). |
 | scalar contracts | **Vocabulary side shipped**: `Literal.Number` is `number \| bigint`, `.Float` `number`, the big-integer feature's kinds `bigint`; `Literal.Boolean` is `boolean`, `.True` and `.False` their literals. The runtime adaptation belongs to build and crossing and has not shipped. |
 | crossing (`attach`) | **Not shipped.** |
-| the `Flags` enum | **Shipped**: `packages/types/src/vocabulary/flags.ts`, 28 bits, written and checked by `bindings-inventory`. One type test reads it; no runtime code imports it, and `@sittir/types` exports no path to it. |
+| the `Flags` enum | **Shipped**: `packages/types/src/vocabulary/flags.ts`, 28 bits, written and checked by `bindings-inventory`. One type test reads it; no runtime code imports it, and `@semmetree/types` exports no path to it. |
 | exclusions | **Not shipped in either form**: no rule-derived pairs, and none of the builder exclusions spec's `exclusions:` block, stamps or `excludedBy`. Builder contexts are unshipped too. |
 
 Against the wiring plan's items: `kinds` and `is` per path, keyed by `$type`, are shipped; `build`, the chain steps and their flag guards, `$exclusions`, the imported flags object and the runtime scalar contracts are not.
@@ -78,8 +78,8 @@ Recommendation: (b). It is the only reading under which both plans hold, and the
 
 Recommendation: both, once confirmed.
 
-**3. Where the `Flags` object lives.** The bindings spec (§3.4) puts the generated enum in the vocabulary's `flags.ts`, and the wiring plan has the runtime import it from there. The portable surface plan keeps `@sittir/types` type-only, which is why the path list was emitted into `@sittir/common/portable`. `Flags` is the only runtime declaration in `@sittir/types/src`, and nothing exports it.
-- (a) Export it from `@sittir/types` (`./vocabulary/flags`), so the package is no longer type-only.
+**3. Where the `Flags` object lives.** The bindings spec (§3.4) puts the generated enum in the vocabulary's `flags.ts`, and the wiring plan has the runtime import it from there. The portable surface plan keeps `@semmetree/types` type-only, which is why the path list was emitted into `@semmetree/common/portable`. `Flags` is the only runtime declaration in `@semmetree/types/src`, and nothing exports it.
+- (a) Export it from `@semmetree/types` (`./vocabulary/flags`), so the package is no longer type-only.
 - (b) The inventory writes it to `packages/common/src/portable/flags.ts`, beside the path list, and §3.4 is restated. Its only type-level reader is one test.
 
 Recommendation: (b), the path list's precedent.

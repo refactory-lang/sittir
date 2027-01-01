@@ -3,7 +3,7 @@
  * `$has`, named by its seat or by the group's one required key. A name that is
  * an optional key of the group answers a boolean and narrows nothing.
  *
- * Compile-time only: `pnpm --filter @sittir/python type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/python type-check`.
  */
 
 import type * as T from '../src/types.ts';

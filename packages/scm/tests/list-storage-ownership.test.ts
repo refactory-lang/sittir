@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { scopeBuilders } from '@sittir/common/engine';
+import { createEngine } from '@semmetree/common';
+import { scopeBuilders } from '@semmetree/common/engine';
 import * as raw from '../src/factories/raw.ts';
 import scm from '../src/index.ts';
-import { sharedEngine } from '@sittir/common/testing';
+import { sharedEngine } from '@semmetree/common/testing';
 
 type Built = { $render(): string };
 type Read = Built & Record<string, () => unknown>;

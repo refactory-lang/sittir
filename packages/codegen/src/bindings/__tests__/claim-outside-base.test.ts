@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { ModelSlot } from '@sittir/model/node-model-portable';
+import type { ModelSlot } from '@semmetree/model/node-model-portable';
 import { type GrammarInput, type ModelNode, readBindings, resolveRoutes } from '../index.ts';
 import { EMPTY_VOCABULARY } from '../../__tests__/helpers/vocabulary.ts';
 

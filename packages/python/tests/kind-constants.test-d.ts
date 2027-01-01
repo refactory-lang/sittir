@@ -3,11 +3,11 @@
  * the same value when the program runs, so the types alone tell them apart: a constant the slot holds is that kind, any
  * other constant is refused, and a number is a number, whatever kind has the same value.
  *
- * Compile-time only: `pnpm --filter @sittir/python type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/python type-check`.
  */
 
 import python from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const { build, kinds } = await createEngine(python);
 

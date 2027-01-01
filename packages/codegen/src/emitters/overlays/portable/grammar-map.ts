@@ -2,10 +2,10 @@ import { GENERATED_HEADER } from '../../../util/generated-source.ts';
 import { byCodepoint, compositionOf, headOf, lineageOf, takesLists, textKind, textValued } from '../../../bindings/vocabulary.ts';
 import { posix } from 'node:path';
 import { PORTABLE_FITS_TEST, PORTABLE_SURFACE_FILE, grammarDisplayName, moduleSpecifier } from '../../../grammars.ts';
-import { PORTABLE_MAP_FILE, type GrammarName } from '@sittir/model/grammars';
+import { PORTABLE_MAP_FILE, type GrammarName } from '@semmetree/model/grammars';
 import { stringLiteral as q } from '../../../util/string-literal.ts';
-import { type PortableBuildArm, type PortableBuildTable, type PortablePickTest, type PortableSlotRoute, builtModifiers, containerLists, containerSetModifiers, textBuilt } from '@sittir/model/portable-table';
-import { holdsList, kindsWithWrappers } from '@sittir/model/portable-seats';
+import { type PortableBuildArm, type PortableBuildTable, type PortablePickTest, type PortableSlotRoute, builtModifiers, containerLists, containerSetModifiers, textBuilt } from '@semmetree/model/portable-table';
+import { holdsList, kindsWithWrappers } from '@semmetree/model/portable-seats';
 import type { NodeMap } from '../../../compiler/types.ts';
 import type { AssembledNode } from '../../../compiler/model/node-map.ts';
 import { isFoldedCopy, surfaceNodeOf } from '../../../compiler/model/node-map.ts';
@@ -16,7 +16,7 @@ import { exactReadsOf, type ExactArms, type ExactReads, type ExactSet, type Exac
 import type { PortableMapInput } from './portable-map.ts';
 import { foldMemberNameOf, foldMemberTypeText, foldNarrowingNameOf, foldNarrowingsOf } from '../../types.ts';
 
-export const VOCABULARY_MODULE = '@sittir/types/vocabulary';
+export const VOCABULARY_MODULE = '@semmetree/types/vocabulary';
 
 export const grammarMapName = (grammar: string): string => `${grammarDisplayName(grammar as GrammarName)}Map`;
 
@@ -747,7 +747,7 @@ export function emitGrammarMap(mapInput: PortableMapInput, exact: ExactSets): Gr
 	lines.splice(
 		lines.indexOf(''),
 		0,
-		...(surfaces.length === 0 ? [] : [`import type { ${surfaces.join(', ')} } from '@sittir/types';`]),
+		...(surfaces.length === 0 ? [] : [`import type { ${surfaces.join(', ')} } from '@semmetree/types';`]),
 		...(imported.length === 0 ? [] : [`import type { ${imported.join(', ')} } from '${moduleSpecifier(PORTABLE_MAP_FILE, 'types-internal.ts')}';`])
 	);
 	lines.splice(

@@ -20,7 +20,7 @@ SYMBOL_TOKENS = {'override_modifier': 'override', 'mutable_specifier': 'mut',
 NAME_RULE = re.compile(r'name|identifier|reserved|keyword|pattern|expression|type')
 
 grammar = sys.argv[1]
-rules = json.load(open(f'packages/{grammar}/.sittir/src/grammar.json'))['rules']
+rules = json.load(open(f'packages/{grammar}/.smtree/src/grammar.json'))['rules']
 
 
 def walk(rule, seen):

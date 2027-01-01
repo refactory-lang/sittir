@@ -1,12 +1,12 @@
-import type { RenderRule } from '@sittir/model/rule';
+import type { RenderRule } from '@semmetree/model/rule';
 import type { ModelTrees, RenderTable } from './delimited.ts';
-import { CHOICE, PATTERN, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { CHOICE, PATTERN, SEQ, STRING, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { isSoleEnumContent } from '../token-interior.ts';
 import { ruleToRegexSource } from '../../util/word-matcher.ts';
 import { RuleWalker } from '../../dsl/rule-walker.ts';
 import { acceptsSomeEndingWith, acceptsSomeStartingWith, patternDfa } from './pattern-automaton.ts';
 import { AbstractAssembledCompound, AssembledLexedPattern, AssembledPattern, AssembledPolymorph, charEdgeClass, edgeClassesOfKind, isFixedTextLeaf, patternLeadingEdgeClass, patternTrailingEdgeClass, seamNeedsSpace, uniformEdgeClass, wordCharPredicate, type AssembledNode, type EdgeClassCtx, type KindEdgeClasses, type SeamEdgeClass, storageNodeOf } from './node-map.ts';
-import { type FullForm, type FullFormAffix } from '@sittir/model/node-model-members';
+import { type FullForm, type FullFormAffix } from '@semmetree/model/node-model-members';
 import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 
 function affixOf(member: RenderRule, forms: FullForms): FullFormAffix | undefined {

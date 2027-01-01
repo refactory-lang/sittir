@@ -1,4 +1,4 @@
-import type { DelimiterMode } from '@sittir/model/rule';
+import type { DelimiterMode } from '@semmetree/model/rule';
 import type { LayoutKindsRef } from '../../compiler/model/layout-kinds.ts';
 
 export interface RenderHashEmitInput {
@@ -8,7 +8,7 @@ export interface RenderHashEmitInput {
 }
 
 export interface RustTypeInput {
-	readonly path?: readonly ['sittir_core'] | readonly ['sittir_core', string];
+	readonly path?: readonly ['semmetree_core'] | readonly ['semmetree_core', string];
 	readonly name: string;
 	readonly args: readonly (RustTypeInput | true)[];
 }

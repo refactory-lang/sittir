@@ -1,7 +1,7 @@
 /**
- * Reusable command implementations for @sittir/tools' validation facade.
+ * Reusable command implementations for @semmetree/tools' validation facade.
  *
- * Extracted from cli.ts so that @sittir/cli (and other consumers) can import
+ * Extracted from cli.ts so that @semmetree/cli (and other consumers) can import
  * the run*Cli entry points without pulling in the commander-entry side-effect block.
  */
 
@@ -13,12 +13,12 @@ import { runFrom, runRt, runCoverage, runFactory, type Backend, type FactorySurf
 import { combineBuiltRender, type BuiltRenderResult } from './validate/built-render.ts';
 import { runStoredLayout, type StoredLayoutResult } from './validate/stored-layout.ts';
 import { runPortableRoundTrip, type PortableRoundTripFailure, type PortableRoundTripResult } from './validate/portable-round-trip.ts';
-import { assertGrammar, stableGrammars } from '@sittir/codegen/grammars';
-import type { GrammarName } from '@sittir/model/grammars';
+import { assertGrammar, stableGrammars } from '@semmetree/codegen/grammars';
+import type { GrammarName } from '@semmetree/model/grammars';
 import { appendHistory, commitHistory, readHistory, type ValidationRun } from './history.ts';
 import { readTestHistory } from './test-history.ts';
 import { warnIfNativeBinaryStale } from './native-staleness.ts';
-import type { NodeStorage } from '@sittir/types';
+import type { NodeStorage } from '@semmetree/types';
 import { cachedNativeEngineProfile, unvalidatedBuild, useValidationNodeStorage, useValidationRenderOptions, validationStorage, type ValidationRenderOptions, type ValidatorSkip } from './validate/common.ts';
 import type { ReadRenderParseFailure } from './validate/read-render-parse.ts';
 import { readGrammarDiagnostics } from './validate/grammar-diagnostics-file.ts';
@@ -193,7 +193,7 @@ export function formatGrammarCounts(counts: GrammarCounts): string {
 export function formatFirstFailures(
 	stage: string,
 	failures: ReadonlyArray<{ label: string; message: string }>,
-	max = process.env.SITTIR_VALIDATOR_MAX_FAILURES ? Number(process.env.SITTIR_VALIDATOR_MAX_FAILURES) : 5
+	max = process.env.SMTREE_VALIDATOR_MAX_FAILURES ? Number(process.env.SMTREE_VALIDATOR_MAX_FAILURES) : 5
 ): string | null {
 	if (failures.length === 0) return null;
 	const shown = failures.slice(0, max);
@@ -349,7 +349,7 @@ export async function spawnIsolatedGrammarWorker(
 	return new Promise((resolve) => {
 		const childEnv: NodeJS.ProcessEnv = {
 			...process.env,
-			SITTIR_ISOLATE_WORKER: '1'
+			SMTREE_ISOLATE_WORKER: '1'
 		};
 		const child = spawn(command, childArgs, {
 			env: childEnv,
@@ -388,7 +388,7 @@ export async function spawnIsolatedGrammarWorker(
 /**
  * Collect every stage's FULL (unbounded) failure list from a `GrammarCounts`
  * result — i.e. before `formatFirstFailures` truncates to
- * `SITTIR_VALIDATOR_MAX_FAILURES` for the stdout printout — tagged per stage
+ * `SMTREE_VALIDATOR_MAX_FAILURES` for the stdout printout — tagged per stage
  * for the unified validation report.
  *
  * Each pushed entry carries its own real `code` (one distinct code per
@@ -660,7 +660,7 @@ export async function runCountsCli(
 	// When running as an isolation worker, activate the progress breadcrumb
 	// env var so that read-render-parse.ts emits per-kind lines to stderr.
 	if (isolateWorker) {
-		process.env['SITTIR_ISOLATE_WORKER'] = '1';
+		process.env['SMTREE_ISOLATE_WORKER'] = '1';
 	}
 
 	const grammars = resolveGrammars(args);
@@ -850,7 +850,7 @@ export function runTestHistoryCli(args: string[]): void {
 	const n = parseInt(args.find((a) => /^\d+$/.test(a)) ?? '10', 10);
 	const runs = readTestHistory().slice(-n);
 	if (runs.length === 0) {
-		console.log('No test history found. Run `sittir tool test-history --record` to create the first entry.');
+		console.log('No test history found. Run `semmetree tool test-history --record` to create the first entry.');
 		return;
 	}
 	console.log(`Last ${runs.length} recorded test run(s):\n`);

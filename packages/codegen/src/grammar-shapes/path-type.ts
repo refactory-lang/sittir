@@ -1,4 +1,4 @@
-import type { GrammarRule } from '@sittir/model/grammar-json';
+import type { GrammarRule } from '@semmetree/model/grammar-json';
 import type { FieldPlaceholder } from '../dsl/primitives/field.ts';
 import type { VariantPlaceholder } from '../dsl/primitives/variant.ts';
 import type { AliasPlaceholder } from '../dsl/primitives/alias.ts';
@@ -13,8 +13,8 @@ import type { MergePlaceholder } from '../dsl/primitives/merge.ts';
 import type { RenamePlaceholder } from '../dsl/primitives/rename.ts';
 import type { RefinePlaceholder } from '../dsl/primitives/refine.ts';
 import type { FieldLike } from '../types/runtime-shapes.ts';
-import type { ReplacingFn } from '@sittir/model/transform';
-import type { ParserHiddenName } from '@sittir/model/rule-patterns';
+import type { ReplacingFn } from '@semmetree/model/transform';
+import type { ParserHiddenName } from '@semmetree/model/rule-patterns';
 
 type Prec = { readonly type: 'PREC' | 'PREC_LEFT' | 'PREC_RIGHT' | 'PREC_DYNAMIC'; readonly content: unknown };
 type Container = { readonly type: 'SEQ' | 'CHOICE'; readonly members: readonly unknown[] };

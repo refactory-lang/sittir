@@ -302,7 +302,7 @@ A rule-name list (`inline`, `supertypes`) without the entries that name a dead r
 
 ### `packages/codegen/src/dsl/wire/derivation-records.ts::DerivationRecords`
 
-What the conflict loop needs from the reshaping: `upstreamConflicts`, the conflict sets the upstream grammar declared itself (its own `conflicts`, never sittir's), and `sourceEdges`, one step from a reshaped rule's name toward the upstream rule it came from. `derive-conflicts.ts::sourceChain` follows the edges to a fixpoint. With them travel the facts the conflict diagnostics report (`ConflictConfig`), and `upstreamDynamicPrecedence` and `dynamicPrecedence`: for every rule of the upstream grammar and of the wired grammar that has any, its `prec.dynamic` values (`dynamicPrecedenceOf`).
+What the conflict loop needs from the reshaping: `upstreamConflicts`, the conflict sets the upstream grammar declared itself (its own `conflicts`, never semmetree's), and `sourceEdges`, one step from a reshaped rule's name toward the upstream rule it came from. `derive-conflicts.ts::sourceChain` follows the edges to a fixpoint. With them travel the facts the conflict diagnostics report (`ConflictConfig`), and `upstreamDynamicPrecedence` and `dynamicPrecedence`: for every rule of the upstream grammar and of the wired grammar that has any, its `prec.dynamic` values (`dynamicPrecedenceOf`).
 
 ### `packages/codegen/src/dsl/wire/derivation-records.ts::dynamicPrecedenceOf`
 
@@ -405,7 +405,7 @@ pruning removes the empty rule in both pipelines.
 ### `packages/codegen/src/dsl/wire/wire.ts::declaredRuleFn`
 
 The rule function a `rule(name, body)` installs: it builds `body($)` from the
-`$` the executing pipeline hands this rule (tree-sitter's CLI, then sittir's
+`$` the executing pipeline hands this rule (tree-sitter's CLI, then semmetree's
 evaluate). The body's references are therefore checked by that pipeline's
 own undefined-rule check and attributed to `name`, not to any parent that
 patched a reference to it in.
@@ -417,7 +417,7 @@ patched a reference to it in.
  * Build the deferred-content placeholder for a single hidden rule.
  *
  * @remarks
- * The returned fn is invoked by tree-sitter (or sittir's grammarFn)
+ * The returned fn is invoked by tree-sitter (or semmetree's grammarFn)
  * during rule iteration. Resolution order — first match wins:
  *
  *   1. **Wire deposit** — content captured at `transform()` /
@@ -527,7 +527,7 @@ The callback records the names of the list it returns, renamed and with the laye
  * Resolve an inline entry through the runtime's native symbol constructor.
  *
  * @remarks
- * Sittir's evaluator injects `symbol(name)` as part of the baseline DSL
+ * Semmetree's evaluator injects `symbol(name)` as part of the baseline DSL
  * globals; tree-sitter metadata callbacks always receive the `$` proxy, so
  * falling back to `$[name]` keeps the callback native-shaped there too.
  */
@@ -565,9 +565,9 @@ The callback records the names of the list it returns, renamed and with the laye
 /**
  * Build a minimal `$` proxy that returns `{ type: 'SYMBOL', name }` for any
  * property lookup. Used to eagerly evaluate pattern-candidate rule fns so we
- * can inspect their bodies without requiring the full sittir evaluate pipeline.
+ * can inspect their bodies without requiring the full semmetree evaluate pipeline.
  *
- * The proxy works in both the sittir runtime and tree-sitter's CLI runtime
+ * The proxy works in both the semmetree runtime and tree-sitter's CLI runtime
  * (where `$.<name>` normally returns a CLI-native object) — both now agree on
  * UPPERCASE discriminants, so the explicit `SYMBOL` here matches either path.
  * Eagerly evaluated bodies are only compared structurally — they don't enter
@@ -585,7 +585,7 @@ The callback records the names of the list it returns, renamed and with the laye
  *
  * Always emits a bare tree-sitter-native `{type:'SYMBOL', name}`. The layer
  * pass runs it (via `applyWirePatternReplacement`) under both runtimes, and
- * sittir's compile boundary canonicalizes the reference like every rule body.
+ * semmetree's compile boundary canonicalizes the reference like every rule body.
  *
  * @param rule - The rule body to search (RuntimeRule, any shape).
  * @param candidates - The list of detected pattern candidates.
@@ -637,13 +637,13 @@ The `groups:` entries whose hidden rule (`_<key>`) no rule of a layer's final ru
  *
  * Tree-sitter's own CLI runtime provides `blank`/`alias`/`sym`/`seq`/etc. as
  * globals (see `tree-sitter-cli`'s `dsl.d.ts`) but NOT `string` — that's a
- * sittir-only extension `evaluate.ts`'s `saveAndInjectDslGlobals` injects for
- * the sittir-pipeline path only. `visibleExternals:` config bodies are
+ * semmetree-only extension `evaluate.ts`'s `saveAndInjectDslGlobals` injects for
+ * the semmetree-pipeline path only. `visibleExternals:` config bodies are
  * evaluated from BOTH runtimes (this file needs the hidden-name KEYS to
  * build the SYMBOL→ALIAS rewrite map), and the config's prescribed value
  * shape (`string(lit)`, matching `renderAs:`) calls `string(...)` — under
  * the tree-sitter-CLI runtime that would throw `ReferenceError: string is
- * not defined` with no shim. Injected only when absent so sittir's own
+ * not defined` with no shim. Injected only when absent so semmetree's own
  * evaluate.ts-provided `string` (identical shape) is never shadowed.
  */
 ```
@@ -679,7 +679,7 @@ A rule fn whose result records its authored aliases of externals (`recordAuthore
 Wrap a `groups:` rule fn so its body carries `annotations.hoisted`. A
 `groups:` entry is a declaration that the minted rule is a form of its parent;
 the stamp is made where the body is produced so it reaches both executions of
-the grammar (tree-sitter's CLI and sittir's `evaluate()`). An authored hidden
+the grammar (tree-sitter's CLI and semmetree's `evaluate()`). An authored hidden
 rule that serves as a pattern is an ordinary rule, and is not stamped.
 
 
@@ -759,9 +759,9 @@ pattern-replacing wrappers read its automatic-variant record.
 ```text
 /**
  * A function taking the grammar's `$` proxy and returning a record from
- * external-symbol-name to a sittir DSL rule body.
+ * external-symbol-name to a semmetree DSL rule body.
  *
- * The returned bodies are used by sittir's slot/render/factory pipeline
+ * The returned bodies are used by semmetree's slot/render/factory pipeline
  * AS IF they were regular author-written rules. They are stripped from
  * the grammar that reaches tree-sitter (the external scanner still
  * produces the symbol). Supported body forms include `string(lit)` for
@@ -778,13 +778,13 @@ pattern-replacing wrappers read its automatic-variant record.
 
 ```text
 // ---------------------------------------------------------------------------
-// RenderAsConfig — sittir-side rule bodies for external scanner symbols
+// RenderAsConfig — semmetree-side rule bodies for external scanner symbols
 // ---------------------------------------------------------------------------
 ```
 
 ```text
 /**
- * External-scanner symbol → nominal render body, sittir-side ONLY. The parser
+ * External-scanner symbol → nominal render body, semmetree-side ONLY. The parser
  * is untouched: the symbol keeps its CST visibility exactly as the base
  * grammar declares it. Bodies are nominal shapes — read-produced leaves render
  * verbatim from wire text; the body's job is to give factory-built nodes a
@@ -1190,11 +1190,11 @@ their mint names (`declaredGroupMintName`).
 ### `packages/codegen/src/dsl/wire/wire.ts::renderAs`
 
 ```text
-/** Sittir-side rule bodies for external scanner symbols, as the
+/** Semmetree-side rule bodies for external scanner symbols, as the
 	 *  config's `renderAs:` callback evaluated to them (`evaluatedConfig`).
-	 *  Each gives sittir's slot/render/factory pipeline a structural body
+	 *  Each gives semmetree's slot/render/factory pipeline a structural body
 	 *  for a symbol produced by the C external scanner. The body is used
-	 *  sittir-side only; tree-sitter's grammar never holds it (the
+	 *  semmetree-side only; tree-sitter's grammar never holds it (the
 	 *  external scanner still produces the symbol). */
 ```
 
@@ -1243,7 +1243,7 @@ their mint names (`declaredGroupMintName`).
 ```text
 /** @internal — extract the rule-kind string union from a base grammar.
  *  Handles both shapes: `{ rules: { … } }` (tree-sitter native) and
- *  flat top-level keys (sittir-emitted `<Lang>Grammar`). */
+ *  flat top-level keys (semmetree-emitted `<Lang>Grammar`). */
 ```
 
 ```text
@@ -1257,7 +1257,7 @@ their mint names (`declaredGroupMintName`).
  * Shape of the type parameter to `wire()` / `transform()` / the
  * polymorph & transform config interfaces. Two shapes accepted:
  *
- * 1. **Flat sittir-emitted grammar type** (preferred) — the
+ * 1. **Flat semmetree-emitted grammar type** (preferred) — the
  *    `RustGrammar` / `TypeScriptGrammar` / `PythonGrammar` types
  *    emitted at `packages/{lang}/src/grammar.ts`. Top-level keys are
  *    the kind names (visible AND hidden, e.g. `_expression`,
@@ -1408,7 +1408,7 @@ are what the shape-free half of the load-time check can promise.
  * index signature, so `$.x` does NOT leak `| undefined` under
  * `noUncheckedIndexedAccess` — unlike tree-sitter's `GrammarSymbols`, whose
  * index-signature leak makes `$.x: SymbolRule<'evaluate'> | undefined` and breaks
- * composition (`undefined ⊄ AuthoringRule`) in grammar.sittir.ts authoring.
+ * composition (`undefined ⊄ AuthoringRule`) in grammar.smtree.ts authoring.
  */
 ```
 
@@ -1441,12 +1441,12 @@ The body patterns (`GroupsConfig`), with the same `$` typing as `rules`: each en
 
 ```text
 /**
-	 * Sittir-side render bodies for external scanner symbols.
+	 * Semmetree-side render bodies for external scanner symbols.
 	 * Takes the grammar's `$` proxy and returns a record from external-
-	 * symbol-name to a sittir DSL rule body. Supported body forms include
+	 * symbol-name to a semmetree DSL rule body. Supported body forms include
 	 * `string(lit)` for literal stamping and `blank()` for zero-width
 	 * markers that collapse the surrounding `choice(...)` into
-	 * `optional(...)`. Bodies enter sittir's slot/render/factory pipeline
+	 * `optional(...)`. Bodies enter semmetree's slot/render/factory pipeline
 	 * as regular rules and are stripped from the tree-sitter grammar
 	 * output.
 	 *
@@ -1497,7 +1497,7 @@ The body patterns (`GroupsConfig`), with the same `$` typing as `rules`: each en
 
 ```text
 /**
-	 * Attached so sittir's compiler pipeline (evaluate → link) can read
+	 * Attached so semmetree's compiler pipeline (evaluate → link) can read
 	 * the polymorph metadata without driving rule evaluation a second
 	 * time. Non-enumerable on the returned object so tree-sitter's
 	 * own iteration doesn't trip on it.
@@ -1558,7 +1558,7 @@ The body patterns (`GroupsConfig`), with the same `$` typing as `rules`: each en
 /**
  * dsl/wire.ts — opts-wrapping helper for grammar() invocations.
  *
- * Every rule sittir adds has to be in the options before `grammar()` runs:
+ * Every rule semmetree adds has to be in the options before `grammar()` runs:
  * tree-sitter snapshots `Object.keys(options.rules)` at entry and resolves
  * `$._name` against that list, so a rule registered while the rules are
  * being evaluated throws `ReferenceError` where it is referenced. That is
@@ -1601,7 +1601,7 @@ The body patterns (`GroupsConfig`), with the same `$` typing as `rules`: each en
 
 ### `packages/codegen/src/dsl/wire/wire.ts::WireConfig::rules`
 
-The per-rule `Rule<'evaluate'>` bodies, built with clean `$` builders. `previous` and `original` are typed per rule as `B['rules'][K]`, the input rule's exact shape, preserved rather than flattened. A grammar file's `B` is the enriched shape (`dsl/enrich.ts::EnrichedGrammar`). The keys range over the schema's concrete rule names: mapping over `NewRules` would widen to `string` and lose per-key precision. The return is loose (`unknown`) so it accepts sittir DSL outputs.
+The per-rule `Rule<'evaluate'>` bodies, built with clean `$` builders. `previous` and `original` are typed per rule as `B['rules'][K]`, the input rule's exact shape, preserved rather than flattened. A grammar file's `B` is the enriched shape (`dsl/enrich.ts::EnrichedGrammar`). The keys range over the schema's concrete rule names: mapping over `NewRules` would widen to `string` and lose per-key precision. The return is loose (`unknown`) so it accepts semmetree DSL outputs.
 
 #### body
 
@@ -1688,7 +1688,7 @@ Replaces every rule callback with one that returns the body the entry evaluated,
 
 ### `packages/codegen/src/dsl/wire/wire.ts::evaluateWireLists`
 
-Evaluates the config's `extras`, `supertypes` and `precedences` callbacks once, each with the entry's `$` and the base's list (empty when the base has none), takes the base's list where the config gives no callback, and stores the three on `WireContext.lists`. It stores `precedences` with each entry read through `precedenceEntryOf`, the form tree-sitter's `grammar()` gives them. That way both runtimes copy levels for mints (`mintRankedLevels`) and rename the same entries: a base list of sittir's run and a layer's bare string are named levels, as they are in tree-sitter's run. From the lists it fills the extra rule names the rule wrappers read (`extraRuleNamesOf`).
+Evaluates the config's `extras`, `supertypes` and `precedences` callbacks once, each with the entry's `$` and the base's list (empty when the base has none), takes the base's list where the config gives no callback, and stores the three on `WireContext.lists`. It stores `precedences` with each entry read through `precedenceEntryOf`, the form tree-sitter's `grammar()` gives them. That way both runtimes copy levels for mints (`mintRankedLevels`) and rename the same entries: a base list of semmetree's run and a layer's bare string are named levels, as they are in tree-sitter's run. From the lists it fills the extra rule names the rule wrappers read (`extraRuleNamesOf`).
 
 ### `packages/codegen/src/dsl/wire/wire.ts::evaluatedList`
 
@@ -1823,7 +1823,7 @@ built it, the same object the upstream diagnostic stage reads.
 ```text
 // `outRules` holds rule-authoring FUNCTIONS (tree-sitter invokes each with
 // `$`/`previous` to produce the rule body at grammar-compile time), not
-// `Rule<'evaluate'>` data nodes — see the SittirRuleFn "LOOSE-INTERNAL /
+// `Rule<'evaluate'>` data nodes — see the SemmetreeRuleFn "LOOSE-INTERNAL /
 // NARROW-PUBLIC" note above. It is not a `Record<string, Rule<'evaluate'>>`,
 // which doesn't structurally overlap with the function-map shape
 // `cfg.rules` actually has.
@@ -2105,7 +2105,7 @@ not exist.
 
 ### `packages/codegen/src/dsl/wire/lift-names.ts::resolveLiftNames`
 
-Resolves every reference to a renamed enrich lift through `liftNames`, over the bodies of every rule: it is a whole-grammar operation of the rule hook (`wrapRuleHook`), run once after every rule callback has been called. A patch names a lift at one site, but a shared lift is referenced from owners no patch reaches, and from rules evaluated before the renaming site; resolving over all bodies is independent of that order, and both the tree-sitter run and sittir's evaluate see the final name. It rewrites references in rule bodies only (`renameRule`); the site registered the rule under its final name. The name lists and `word` are renamed by wire's own callbacks (`renamingCallback`, `renamingWord`), which both runtimes call after the rules.
+Resolves every reference to a renamed enrich lift through `liftNames`, over the bodies of every rule: it is a whole-grammar operation of the rule hook (`wrapRuleHook`), run once after every rule callback has been called. A patch names a lift at one site, but a shared lift is referenced from owners no patch reaches, and from rules evaluated before the renaming site; resolving over all bodies is independent of that order, and both the tree-sitter run and semmetree's evaluate see the final name. It rewrites references in rule bodies only (`renameRule`); the site registered the rule under its final name. The name lists and `word` are renamed by wire's own callbacks (`renamingCallback`, `renamingWord`), which both runtimes call after the rules.
 
 Every `liftNames` key must be a rule enrich minted, else it throws. A renamed lift that is an external throws, naming the lift (`assertNoRenamedExternal`): both runtimes read `externals` before any rule runs, so that list cannot follow the rename. The externals checked are the effective list, the names the grammar's `externals` callback returned (`WireContext.evaluatedExternals`), not the base's: a config may add an external or remove one. A reference is matched by name alone, so a reference that lost its lift metadata is still resolved. A lift whose variant was hoisted (`LiftName.hoisted`) is not a pure rename: a rule that still references it throws, naming the lift and the rule, because giving that reference the variant's name would change what the rule matches.
 
@@ -2216,7 +2216,7 @@ The value of every named `ALIAS` in `bodies`: each kind name that some rule pres
 
 ### `packages/codegen/src/dsl/wire/wire.ts::dropFlattenedParentAliases`
 
-Replaces every alias whose content is a listed flattened parent, bare or under precedence wrappers (`unwrapPrec`), with that content, wrappers kept, in the evaluated grammar, so the slot holds the parent's variants directly, as any supertype slot does, and a flattened parent is never shown as a node. The parents are the registered flattened parents that the evaluated `supertypes` list holds, so the drop and the listing come from one place. Sittir's evaluator strips precedence wrappers and tree-sitter keeps them, so the drop looks through them in both pipelines alike, or `alias(prec(1, $.parent), $.shown)` would survive in the parser's grammar alone. It runs after `grammar()` returns, in both pipelines, because the patches register a flattened parent only when its own rule evaluates, and a rule that references it can evaluate first (python's `match_statement` before `_match_block`). python's `match_statement` body, upstream's `alias($._match_block, $.block)`, is the case: the body holds `match_block_block` or `match_block_empty`.
+Replaces every alias whose content is a listed flattened parent, bare or under precedence wrappers (`unwrapPrec`), with that content, wrappers kept, in the evaluated grammar, so the slot holds the parent's variants directly, as any supertype slot does, and a flattened parent is never shown as a node. The parents are the registered flattened parents that the evaluated `supertypes` list holds, so the drop and the listing come from one place. Semmetree's evaluator strips precedence wrappers and tree-sitter keeps them, so the drop looks through them in both pipelines alike, or `alias(prec(1, $.parent), $.shown)` would survive in the parser's grammar alone. It runs after `grammar()` returns, in both pipelines, because the patches register a flattened parent only when its own rule evaluates, and a rule that references it can evaluate first (python's `match_statement` before `_match_block`). python's `match_statement` body, upstream's `alias($._match_block, $.block)`, is the case: the body holds `match_block_block` or `match_block_empty`.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::SITE_EDITS_KEY`
 
@@ -2546,7 +2546,7 @@ The rule a queued edit entry (a `narrow`, a `lead`, a `rename`) applies to: the 
 
 ### `packages/codegen/src/dsl/wire/wire.ts::WireConfig`
 
-The config `wire()` takes over a base `B`: tree-sitter's grammar options with the list callbacks typed over `B`'s symbols (`ShapedSymbols`) and `rules:` callbacks whose `previous` is `B`'s own body, plus the sittir blocks: `groups`, `edits`, `options`, `layout`, `renderAs`, `expectDiagnostics`, `expectTestFailures` and `reparseHosts`.
+The config `wire()` takes over a base `B`: tree-sitter's grammar options with the list callbacks typed over `B`'s symbols (`ShapedSymbols`) and `rules:` callbacks whose `previous` is `B`'s own body, plus the semmetree blocks: `groups`, `edits`, `options`, `layout`, `renderAs`, `expectDiagnostics`, `expectTestFailures` and `reparseHosts`.
 
 ### `packages/codegen/src/dsl/wire/wire.ts::RunsFlat`
 

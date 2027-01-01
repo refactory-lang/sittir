@@ -17,7 +17,7 @@ import {
 	type BuilderSurface,
 	type Ref
 } from './module.ts';
-import { emitPolymorphsOverlay, ERASED_HELPERS, SITTIR_TYPES, builderKeyOf, keyedRefOf, leafRefOf, type Decl, type WiringChunk } from './polymorphs.ts';
+import { emitPolymorphsOverlay, ERASED_HELPERS, SMTREE_TYPES, builderKeyOf, keyedRefOf, leafRefOf, type Decl, type WiringChunk } from './polymorphs.ts';
 import type { PolymorphWires } from '../../compiler/model/polymorphs.ts';
 import { genericType, keyofType, lookupType, propertyName, typeIdentifier, typeofType, unionType } from '../type-expression.ts';
 import type { PropertySignature, TypeExpression } from '../inputs/type-expression.ts';
@@ -75,7 +75,7 @@ function writeBuilderNamespaceFiles(config: BuilderNamespaceConfig): Pick<Builde
 	const combinatorLines = inModules.flatMap((chunk) => (chunk.combinators.length === 0 ? [] : [...chunk.combinators, '']));
 	const combinatorBody = combinatorLines.length === 0 ? [] : [...ERASED_HELPERS, ...combinatorLines];
 
-	const sittirTypes: ModuleImport = { kind: 'import', source: '@sittir/types', typeOnly: true, specifiers: SITTIR_TYPES.map((name) => ({ name })) as [ImportSpecifierInput, ...ImportSpecifierInput[]] };
+	const semmetreeTypes: ModuleImport = { kind: 'import', source: '@semmetree/types', typeOnly: true, specifiers: SMTREE_TYPES.map((name) => ({ name })) as [ImportSpecifierInput, ...ImportSpecifierInput[]] };
 	const namespaceOf = (name: string, source: string, typeOnly = true): ModuleImport => ({ kind: 'namespaceImport', source, name, typeOnly });
 	const namedOf = (names: readonly string[], source: string, typeOnly = true): ModuleImport => ({
 		kind: 'import',
@@ -93,8 +93,8 @@ function writeBuilderNamespaceFiles(config: BuilderNamespaceConfig): Pick<Builde
 	const routes = moduleOf(
 		[
 			namespaceOf('F', '../raw.js'),
-			sittirTypes,
-			namedOf(COMBINATOR_UTILS, '@sittir/common/utils', false),
+			semmetreeTypes,
+			namedOf(COMBINATOR_UTILS, '@semmetree/common/utils', false),
 			namedOf(['TSKindId'], '../../types.js', false),
 			namespaceOf('T', '../../types-internal.js'),
 			namespaceOf(OVERLAY_NAMESPACE, './groups.js'),
@@ -127,7 +127,7 @@ function writeBuilderNamespaceFiles(config: BuilderNamespaceConfig): Pick<Builde
 	const groupsFile = moduleOf(
 		[
 			namespaceOf('F', '../raw.js'),
-			sittirTypes,
+			semmetreeTypes,
 			namespaceOf('T', '../../types.js'),
 			namedOf([ANY_BUILDERS_TYPE, ROUTES_TYPE], './routes.js'),
 			namespaceOf(OVERLAY_NAMESPACE, './routes.js'),
@@ -142,8 +142,8 @@ function writeBuilderNamespaceFiles(config: BuilderNamespaceConfig): Pick<Builde
 		[
 			namespaceOf('F', '../raw.js', false),
 			namespaceOf('K', './routes.js', false),
-			namedOf(['choiceBuilder', 'delegate', 'namedRoot'], '@sittir/common/utils', false),
-			sittirTypes,
+			namedOf(['choiceBuilder', 'delegate', 'namedRoot'], '@semmetree/common/utils', false),
+			semmetreeTypes,
 			namedOf(['TSKindId'], '../../types.js', false),
 			namespaceOf('T', '../../types.js'),
 			namespaceOf(OVERLAY_NAMESPACE, './groups.js'),
@@ -162,7 +162,7 @@ function writeBuilderNamespaceFiles(config: BuilderNamespaceConfig): Pick<Builde
 			surface === 'loose'
 				? { kind: 'exportFrom', source: './coerce.js', specifiers: keyed.map((node) => ({ name: namePartsAt(node, nodeMap) === undefined ? node.fromFunctionName : namesFunctionOf(node), local: builderKeyOf(node) })) as [ImportSpecifierInput, ...ImportSpecifierInput[]] }
 				: { kind: 'exportFrom', source: './raw.js', specifiers: keyed.map((node) => ({ name: builderKeyOf(node) })) as [ImportSpecifierInput, ...ImportSpecifierInput[]] };
-		return moduleOf([namespaceOf('F', './raw.js', false), namespaceOf('C', './coerce.js', false), namespaceOf('K', './overlays/routes.js', false), namedOf(['withEmptyForm'], '@sittir/common/utils', false), sittirTypes, namedOf(['TSKindId'], '../types.js', false), namespaceOf('T', '../types-internal.js'), exported], [], { site: 'seated builders', lines: seated });
+		return moduleOf([namespaceOf('F', './raw.js', false), namespaceOf('C', './coerce.js', false), namespaceOf('K', './overlays/routes.js', false), namedOf(['withEmptyForm'], '@semmetree/common/utils', false), semmetreeTypes, namedOf(['TSKindId'], '../types.js', false), namespaceOf('T', '../types-internal.js'), exported], [], { site: 'seated builders', lines: seated });
 	};
 
 	const asksSurface = readsLooseParam(namespaceItem);

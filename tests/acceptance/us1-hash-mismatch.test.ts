@@ -8,7 +8,7 @@
  *     hashMatch: false }`.
  *   - no exception propagates to the consumer; the fallback is
  *     silent by default (visible only via `getActiveBackend()` or
- *     `SITTIR_BACKEND_DEBUG=1`).
+ *     `SMTREE_BACKEND_DEBUG=1`).
  *
  * Tamper mechanism: vitest's `vi.doMock` is module-graph based, so
  * it cannot intercept `createRequire(import.meta.url)` calls (which
@@ -20,7 +20,7 @@
  * branch as a real template-bundle hash drift between TS-codegen
  * output and the baked-in Rust const.
  *
- * On platforms where `sittir-rust` doesn't load at all (no
+ * On platforms where `semmetree-rust` doesn't load at all (no
  * `.node` artifact built), the fallback reason is "native binary not
  * available for this platform", not "hash mismatch" — the test
  * detects that case and soft-passes via the `hashMatch` undefined
@@ -35,7 +35,7 @@ import { fileURLToPath } from 'node:url';
 // Vite's module graph entirely). This test specifically exercises the
 // BUILT dist package's internal wiring (backend.js's relative
 // `./hash.js` import, which the mock below targets), so it must
-// resolve to the real dist entry, not the bare `@sittir/rust`
+// resolve to the real dist entry, not the bare `@semmetree/rust`
 // specifier — the root vitest config aliases that to source for other
 // root-level tests (tests/format-roundtrip/*) that don't care about
 // dist-specific behavior, and source's `backend.ts` imports
@@ -45,7 +45,7 @@ import { fileURLToPath } from 'node:url';
 // condition this ESM-only package doesn't declare) stays correct
 // regardless of where dist actually resolves to, unlike a hardcoded
 // relative path from this file to packages/rust/dist.
-const RUST_DIST_ENTRY = fileURLToPath(import.meta.resolve('@sittir/rust'));
+const RUST_DIST_ENTRY = fileURLToPath(import.meta.resolve('@semmetree/rust'));
 const HASH_MODULE = join(dirname(RUST_DIST_ENTRY), 'hash.js');
 const BACKEND_MODULE = join(dirname(RUST_DIST_ENTRY), 'backend.js');
 

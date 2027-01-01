@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { sharedEngine } from '@sittir/common/testing';
+import { sharedEngine } from '@semmetree/common/testing';
 import regex from '../src/index.ts';
 
 const engines = {

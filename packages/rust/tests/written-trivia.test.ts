@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { createEngine, snapshotOf } from '@sittir/common';
+import { createEngine, snapshotOf } from '@semmetree/common';
 import rust from '../src/index.ts';
 
 const engine = await createEngine(rust);
@@ -20,7 +20,7 @@ describe('a parsed comment written into another tree is held there as data of it
 		const out = execFileSync(process.execPath, ['--expose-gc', '--import', 'tsx', fixture], {
 			cwd: fileURLToPath(new URL('..', import.meta.url)),
 			encoding: 'utf8',
-			env: { ...process.env, SITTIR_BACKEND: 'native' }
+			env: { ...process.env, SMTREE_BACKEND: 'native' }
 		});
 		const printed = (live: number): object => ({ before: '// c\nfn r() {}\n', after: '// c\nfn r() {}\n', live });
 		expect(JSON.parse(out.trim().split('\n').at(-1) ?? '')).toEqual({

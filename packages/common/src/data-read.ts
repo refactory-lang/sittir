@@ -1,8 +1,8 @@
-import type { NodeCoordinate } from '@sittir/types';
+import type { NodeCoordinate } from '@semmetree/types';
 import { isCoordinate } from './read.ts';
 import { holdTreeOn, TREE, treeTokenOf, type TreeToken } from './tree-token.ts';
 
-export const DATA_READ: unique symbol = Symbol('sittir.dataRead');
+export const DATA_READ: unique symbol = Symbol('semmetree.dataRead');
 
 interface DataRead {
 	readonly owner: object;

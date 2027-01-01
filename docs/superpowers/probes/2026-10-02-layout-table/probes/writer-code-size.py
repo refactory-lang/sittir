@@ -4,7 +4,7 @@
   symbol's size is taken as the gap to the next symbol in address order.
   Shows what a second instantiation of the writer (one per output type)
   costs, which a symbol count alone does not.
-Run:    python3 writer-code-size.py <libsittir_<grammar>.dylib>...
+Run:    python3 writer-code-size.py <libsemmetree_<grammar>.dylib>...
         on an unstripped library: target/release/ after `cargo build
         --release`, or target/<triple>/release/ after a napi build.
         Needs llvm-nm (LLVM_NM, default the Homebrew path).
@@ -29,7 +29,7 @@ def group_of(name):
                 if depth == 0:
                     return 'writer' + name[at + len('SpacingWriter'):k + 1]
         return None
-    return 'layout module' if 'sittir_core::layout::' in name else None
+    return 'layout module' if 'semmetree_core::layout::' in name else None
 
 
 for dylib in sys.argv[1:]:

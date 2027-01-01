@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { allGrammars } from '@sittir/codegen/grammars';
-import type { QuerySlotEntry, QuerySlots } from '@sittir/types';
+import { allGrammars } from '@semmetree/codegen/grammars';
+import type { QuerySlotEntry, QuerySlots } from '@semmetree/types';
 import { requireGrammarModule } from '../src/grammar-internals.ts';
 import { readRust } from '../src/rust-source.ts';
 import { readNodeModelFile } from '../src/validate/common.ts';
@@ -68,7 +68,7 @@ interface ModelNode {
 	readonly slots?: readonly ModelSlot[];
 }
 
-const rustSource = (grammar: string, file: string): string => readFileSync(new URL(`../../../rust/crates/sittir-${grammar}/src/render/${file}`, import.meta.url), 'utf8');
+const rustSource = (grammar: string, file: string): string => readFileSync(new URL(`../../../rust/crates/semmetree-${grammar}/src/render/${file}`, import.meta.url), 'utf8');
 
 function cardinalityOf({ storageInfo, multiple, nonEmpty, required }: ModelSlot): Cardinality {
 	if (storageInfo === 'boolean') return 'keyword';
@@ -121,7 +121,7 @@ async function rustSlotsOf(source: string, kindIds: string): Promise<RustSlots> 
 					const [, storageKey] = /#\[wire\(key = "(_\w+)"\)\]/.exec(field) ?? [];
 					const [, args] = /#\[slot(?:\((.*)\))?\]/.exec(field) ?? [undefined, undefined];
 					if (storageKey === undefined || !field.includes('#[slot')) return [];
-					const type = /^pub (?:r#)?\w+: (?:::sittir_core::)?(\w+)/m.exec(field)![1]!;
+					const type = /^pub (?:r#)?\w+: (?:::semmetree_core::)?(\w+)/m.exec(field)![1]!;
 					const presence = /\bpresence = (.*?)(?:, word|$)/.exec(args ?? '')?.[1] ?? '';
 					return [{ storageKey, number: Number(/\bnumber = (\d+)/.exec(args ?? '')?.[1]), keywordKinds: kindsIn(presence), cardinality: CARDINALITY_OF_TYPE[type] ?? 'one' }];
 				});
@@ -227,7 +227,7 @@ describe('a slot fact that no longer matches the model', async () => {
 		["a keyword's kind", 'presence = kind::ASYNC_KEYWORD', 'presence = kind::STAR', /^function_definition\._async: Rust reads kind 8 as the keyword, which is "\*"$/],
 		['a keyword read as a node', 'pub async_: bool', 'pub async_: Option<Node>', /^function_definition\._async: the cardinality is "keyword" in the model and "optional" in Rust$/],
 		['a count read as a flag', 'pub dot: u32', 'pub dot: bool', /^import_prefix\._dot: the cardinality is "counted keyword" in the model and "keyword" in Rust$/],
-		['a list that may be empty', '::sittir_core::NonEmptyVec<', 'Vec<', /^decorated_definition\._decorators: the cardinality is "list of one or more" in the model and "list" in Rust$/]
+		['a list that may be empty', '::semmetree_core::NonEmptyVec<', 'Vec<', /^decorated_definition\._decorators: the cardinality is "list of one or more" in the model and "list" in Rust$/]
 	] as const)('is reported when the Rust struct has another: %s', async (_, from, to, report) => {
 		const changed = source.replace(from, to);
 		expect(changed).not.toBe(source);

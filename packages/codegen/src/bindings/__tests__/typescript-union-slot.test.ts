@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { grammarPackage, nodeModelPath } from '../../grammars.ts';
-import { PORTABLE_NODE_MODEL_FILE } from '@sittir/model/grammars';
+import { PORTABLE_NODE_MODEL_FILE } from '@semmetree/model/grammars';
 
 const dir = grammarPackage('typescript').dir;
 const read = (...parts: string[]): string => readFileSync(join(dir, ...parts), 'utf8');
@@ -19,12 +19,12 @@ describe('the TypeScript import clause, a union slot', () => {
 	});
 
 	it('has no specifiers field in the generated rule', () => {
-		const grammar = JSON.parse(read('.sittir', 'src', 'grammar.json')) as { rules: Record<string, unknown> };
+		const grammar = JSON.parse(read('.smtree', 'src', 'grammar.json')) as { rules: Record<string, unknown> };
 		expect(JSON.stringify(grammar.rules.import_clause)).not.toContain('"type":"FIELD"');
 	});
 
 	it('reports no union-slot-routed diagnostic', () => {
-		expect(read('.sittir', 'grammar-diagnostics.json')).not.toContain('union-slot-routed');
+		expect(read('.smtree', 'grammar-diagnostics.json')).not.toContain('union-slot-routed');
 	});
 
 	it('routes the specifiers to the content grammar slot, except the default import', () => {

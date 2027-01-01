@@ -63,8 +63,8 @@ import {
 	resolveFieldStorageInfo,
 	valueStorageOf
 } from '../compiler/model/field-storage.ts';
-import { findOwnKindEntry } from '@sittir/model/symbol-table';
-import type { DelimiterMode } from '@sittir/model/rule';
+import { findOwnKindEntry } from '@semmetree/model/symbol-table';
+import type { DelimiterMode } from '@semmetree/model/rule';
 
 export { isAuthoredCompound, canonicalSeparatedListField };
 
@@ -905,7 +905,7 @@ export function escForSource(s: string): string {
 		.replace(/\t/g, '\\t');
 }
 
-export const DELIMITER_IMPORT = "import { Delimiter } from '@sittir/common/utils';";
+export const DELIMITER_IMPORT = "import { Delimiter } from '@semmetree/common/utils';";
 
 const NAMED_IMPORT = /^(import (?:type )?)\{ (.*) \}( from .*)$/;
 const NAMESPACE_IMPORT = /^import \* as (\w+) from /;

@@ -1,5 +1,5 @@
-import type { Program, TypescriptAPI } from '@sittir/typescript';
-import type { Engine } from '@sittir/types';
+import type { Program, TypescriptAPI } from '@semmetree/typescript';
+import type { Engine } from '@semmetree/types';
 import { loadPinnedBuild, type PinnedBuild } from '../bootstrap/pinned.ts';
 
 export type Kinds = Engine<TypescriptAPI>['kinds'];

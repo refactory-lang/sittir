@@ -16,13 +16,13 @@ LEADS = {
     ('typescript', 'lead'): "lead('formal_parameters_elements', 'item', 'receiver', match('required_parameter', { pattern: [match('this')] }, 'this_parameter'))",
 }
 assert mode == 'base' or (grammar, mode) in LEADS, (grammar, mode)
-rel = f'packages/{grammar}/grammar.sittir.ts'
+rel = f'packages/{grammar}/grammar.smtree.ts'
 subprocess.run(['git', '-C', wt, 'checkout', '--', rel], check=True)
 if mode != 'base':
     path = os.path.join(wt, rel)
     t = open(path).read()
     dsl = "\n} from '../codegen/src/dsl/dsl-authoring.ts';"
-    call = 'sittirGrammar(base, {\n\tresolutions,\n'
+    call = 'semmetreeGrammar(base, {\n\tresolutions,\n'
     assert t.count(dsl) == 1 and t.count(call) == 1
     t = t.replace(dsl, ',\n\tbindings,\n\tlead,\n\tmatch' + dsl, 1)
     t = t.replace(call, call + f'\tbindings: bindings({{ leads: [{LEADS[(grammar, mode)]}] }}),\n', 1)

@@ -3,13 +3,13 @@ import { describe, expect, it } from 'vitest';
 import { readOptionsBlock } from '../options-block.ts';
 import { preference } from '../../primitives/preference.ts';
 import { indentUnitOf } from '../../../compiler/model/layout-kinds.ts';
-import { indentProblemOf } from '@sittir/model/layout-kinds';
+import { indentProblemOf } from '@semmetree/model/layout-kinds';
 import { indentDiagnostics } from '../../../compiler/diagnostics/grammar-diagnostics.ts';
-import { BOOTSTRAP_INDENT_UNIT } from '@sittir/model/grammars';
+import { BOOTSTRAP_INDENT_UNIT } from '@semmetree/model/grammars';
 import { AssembledKeyword, AssembledSupertype } from '../../../compiler/model/node-map.ts';
 import type { AssembledNode } from '../../../compiler/model/node-map.ts';
 import { makeNodeMapWith, withGeneratedIdTables } from '../../../__tests__/helpers/node-map-fixtures.ts';
-import { CHOICE, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { CHOICE, STRING, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 
 const kinds = new Set(['body']);
 

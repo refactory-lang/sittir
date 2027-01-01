@@ -19,10 +19,10 @@ import {
 import type { AssembledAlias, AssembledKeyword, AssembledPunctuation, AuthoredCompound } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { compileAnchoredPattern, samplePattern } from '../types/runtime-shapes.ts';
-import { CHOICE, SEQ } from '@sittir/model/rule-types'; // @rule-type-consts
-import type { Multiplicity } from '@sittir/model/multiplicity';
-import type { RenderRule } from '@sittir/model/rule';
-import { guaranteesOne } from '@sittir/model/multiplicity';
+import { CHOICE, SEQ } from '@semmetree/model/rule-types'; // @rule-type-consts
+import type { Multiplicity } from '@semmetree/model/multiplicity';
+import type { RenderRule } from '@semmetree/model/rule';
+import { guaranteesOne } from '@semmetree/model/multiplicity';
 import { isSeamChoice } from '../compiler/model/render-rules.ts';
 import { wrapperChainOfSlot } from '../compiler/model/wrapper-chain.ts';
 import { isDelimiterToken, isFixedTextLeaf, isPatternValue, storageNodeOf } from '../compiler/model/node-map.ts';
@@ -45,7 +45,7 @@ import { canonicalSeparatedListField, testConstructsWithChildren, isRequired, is
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { resolveDirectFactorySlot } from '../compiler/model/shared.ts';
 import { refersTo, writesText } from './render-body.ts';
-import { type Body } from '@sittir/model/render-body';
+import { type Body } from '@semmetree/model/render-body';
 import { builtFromText } from './built-from-text.ts';
 import { valueStorageValue, kindEnumTextValue } from './factories.ts';
 import { exclusiveArmsOfNode } from '../compiler/model/factories.ts';

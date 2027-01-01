@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { emptyListsKeptApart, type PortableBuildArm, type PortableSlotRoute } from '@sittir/model/portable-table';
+import { emptyListsKeptApart, type PortableBuildArm, type PortableSlotRoute } from '@semmetree/model/portable-table';
 
 const route = (name: string, stamps: Partial<PortableSlotRoute> = {}): PortableSlotRoute => ({ name, steps: [], multiple: true, list: true, seats: [], ...stamps });
 const one = (name: string, ...kinds: number[]): PortableSlotRoute => route(name, { list: false, multiple: false, seats: kinds.length === 0 ? [] : [{ at: [1, name], kinds }] });

@@ -1,8 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { hasKind } from '@sittir/common/portable';
-import { nodeText } from '@sittir/common/utils';
-import { loadCorpusEntries } from '@sittir/codegen/corpus';
+import { createEngine } from '@semmetree/common';
+import { hasKind } from '@semmetree/common/portable';
+import { nodeText } from '@semmetree/common/utils';
+import { loadCorpusEntries } from '@semmetree/codegen/corpus';
 import { languageByName } from '../src/languages.ts';
 
 type Node = { readonly $type: number; $query(): { readonly $descendants: Iterable<unknown> } };

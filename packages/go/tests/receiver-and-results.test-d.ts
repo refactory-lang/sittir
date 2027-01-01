@@ -3,11 +3,11 @@
  * `parameter_list` that hold no variadic parameter, and one result with no
  * name also stands without parentheses.
  *
- * Compile-time only: `pnpm --filter @sittir/go type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/go type-check`.
  */
 
 import go from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const { build: ir, kinds } = await createEngine(go);
 const direct = (await createEngine(go, { api: 'strict' })).build;

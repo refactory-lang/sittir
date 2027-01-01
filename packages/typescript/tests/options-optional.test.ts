@@ -1,5 +1,5 @@
 import { afterAll, describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import typescript from '../src/index.ts';
 
 type Build = Record<string, (...args: unknown[]) => { $render(): string }>;

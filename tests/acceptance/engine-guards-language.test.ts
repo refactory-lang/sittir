@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { is as rustIs } from '../../packages/rust/src/is.ts';
-import rust from '@sittir/rust';
-import typescript from '@sittir/typescript';
+import rust from '@semmetree/rust';
+import typescript from '@semmetree/typescript';
 
 describe('the kind guards of an engine, across languages', () => {
 	it('reject a node of another grammar whose kind id the guard would accept', async () => {

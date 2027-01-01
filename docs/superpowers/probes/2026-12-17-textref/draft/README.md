@@ -77,7 +77,7 @@ From the repo root, use a built checkout with the JS packages and arena-enabled 
 
 ```sh
 D=docs/superpowers/probes/2026-12-17-textref/draft
-export SITTIR_ALLOW_DEBUG_VALIDATE=1
+export SMTREE_ALLOW_DEBUG_VALIDATE=1
 node --test "$D"/*.test.mjs
 node "$D/compare.mjs"
 ```

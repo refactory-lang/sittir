@@ -1,9 +1,9 @@
 /**
  * The layout wire across commits: measure-rebuilt.mts's two stages over the parity render
- * fixtures, plus controlled populations, for the checkout in SITTIR_ROOT. Run it through
+ * fixtures, plus controlled populations, for the checkout in SMTREE_ROOT. Run it through
  * layout-rounds.sh, which alternates checkouts, and read the rounds with layout-report.py.
  *
- *   SITTIR_ROOT=<checkout> BASE_ROOT=<base checkout> pnpm exec tsx measure-layout.mts <grammar>
+ *   SMTREE_ROOT=<checkout> BASE_ROOT=<base checkout> pnpm exec tsx measure-layout.mts <grammar>
  *
  * Populations (slot values counted as measure-rebuilt.mts counts them; layout keys are not slots):
  *   own          the commit's own fixture inputs (measure-rebuilt.mts as written)
@@ -20,20 +20,20 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { performance } from 'node:perf_hooks';
 
-const REPO = process.env.SITTIR_ROOT!;
+const REPO = process.env.SMTREE_ROOT!;
 const BASE = process.env.BASE_ROOT!;
 const [grammar = 'rust'] = process.argv.slice(2);
 const N = Number(process.env.N ?? 40);
 process.env.NODE_ENV ??= 'production';
 const req = createRequire(import.meta.url);
 const native = req(`${REPO}/packages/${grammar}/native/index.cjs`);
-const raw = new native.SittirEngine();
+const raw = new native.SemmetreeEngine();
 const { toTransportData: toTransportDataWith, STORED_TRIVIA } = await import(`${REPO}/packages/common/src/transport-data.ts`);
 const toTransportData = (node: unknown) => toTransportDataWith(node, STORED_TRIVIA);
 
 type Fixture = { kind: string; input: unknown; expectedOutput: string };
 const load = (root: string) =>
-	(JSON.parse(readFileSync(`${root}/rust/crates/sittir-${grammar}/test-fixtures.json`, 'utf8')) as Fixture[]).filter(
+	(JSON.parse(readFileSync(`${root}/rust/crates/semmetree-${grammar}/test-fixtures.json`, 'utf8')) as Fixture[]).filter(
 		(f) => f.kind === 'render'
 	);
 const fixtures = load(REPO);

@@ -6,21 +6,21 @@
  * runtime-injected globals (`globalThis.seq`, `globalThis.choice`,
  * `globalThis.optional`, `globalThis.repeat`, `globalThis.repeat1`,
  * `globalThis.field`, `globalThis.prec`, `globalThis.alias`). In
- * production sittir's `evaluate.ts` and tree-sitter's CLI both inject
+ * production semmetree's `evaluate.ts` and tree-sitter's CLI both inject
  * these before any DSL call runs. Unit tests that import DSL
  * functions directly bypass that injection, so they have to install
  * fake globals themselves.
  *
  * Use `installFakeDsl()` in a `beforeAll` and `restoreFakeDsl()` in
- * the corresponding `afterAll`. The globals are sittir's own builders
+ * the corresponding `afterAll`. The globals are semmetree's own builders
  * (`structuralBuilder`), which build what tree-sitter's DSL builds, so a
  * test reads the shapes both runtimes give the layer.
  */
 
-import type { Rule, SymbolRule } from '@sittir/model/rule';
+import type { Rule, SymbolRule } from '@semmetree/model/rule';
 import { structuralBuilder } from '../builders.ts';
-import { isRecord } from '@sittir/model/rule-patterns';
-import type { RuntimeRule } from '@sittir/model/runtime-shapes';
+import { isRecord } from '@semmetree/model/rule-patterns';
+import type { RuntimeRule } from '@semmetree/model/runtime-shapes';
 import { transform } from '../transform/transform.ts';
 import { withWireContext } from '../wire/wire.ts';
 
@@ -31,7 +31,7 @@ const DSL_KEYS = ['seq', 'choice', 'optional', 'repeat', 'repeat1', 'field', 'al
 let savedGlobals: Globals | null = null;
 
 /**
- * Install minimal sittir-shape DSL fakes on `globalThis`. Call this
+ * Install minimal semmetree-shape DSL fakes on `globalThis`. Call this
  * in `beforeAll`. Safe to nest — the saved-globals snapshot stacks.
  * (This is unusual in practice; prefer `afterAll` cleanup per file.)
  */

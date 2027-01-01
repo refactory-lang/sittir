@@ -10,7 +10,7 @@ const grammars = readdirSync(join(root, 'packages'))
 function inspect(base, name) {
   const dir = join(base, 'packages', name);
   const read = path => readFileSync(join(dir, path), 'utf8');
-  const { paths } = JSON.parse(read('.sittir/portable-read-table.json'));
+  const { paths } = JSON.parse(read('.smtree/portable-read-table.json'));
   const body = read('src/portable/query.ts').split('export const queryPaths:')[1]?.split('\n};')[0];
   assert(body, name + ': expected a generated queryPaths switch');
   const entries = [...body.matchAll(/case '([^']+)':\s*return \{\s*kinds:\s*\[([\s\d,]*)\]([^}]*)\}/g)];

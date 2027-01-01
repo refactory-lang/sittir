@@ -10,7 +10,7 @@ export const triviaTiming: CommandModule = {
 			.option('-r, --rounds <n>', 'Rounds to run; the best is reported', '3')
 			.option('--json', 'Print the timing as JSON')
 			.action(async (opts: { grammar?: string; file: string; rounds: string; json?: boolean }) => {
-				const { triviaTiming: runTriviaTiming } = await import('@sittir/tools');
+				const { triviaTiming: runTriviaTiming } = await import('@semmetree/tools');
 				const code = await runTriviaTiming({
 					grammar: opts.grammar ?? 'rust',
 					file: opts.file,

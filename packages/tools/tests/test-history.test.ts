@@ -26,7 +26,7 @@ function makeEntry(overrides: Partial<TestRun> = {}): TestRun {
 	};
 }
 
-describe('@sittir/tools test-history surface', () => {
+describe('@semmetree/tools test-history surface', () => {
 	it('testHistoryPath returns a string ending in .jsonl', () => {
 		expect(typeof REAL_HISTORY).toBe('string');
 		expect(REAL_HISTORY.endsWith('.jsonl')).toBe(true);
@@ -47,14 +47,14 @@ describe('@sittir/tools test-history surface', () => {
 	});
 });
 
-describe('@sittir/tools test-history round-trip (scratch file)', () => {
+describe('@semmetree/tools test-history round-trip (scratch file)', () => {
 	beforeEach(() => {
-		process.env['SITTIR_TEST_HISTORY_PATH'] = SCRATCH;
+		process.env['SMTREE_TEST_HISTORY_PATH'] = SCRATCH;
 		writeFileSync(SCRATCH, '');
 	});
 
 	afterEach(() => {
-		delete process.env['SITTIR_TEST_HISTORY_PATH'];
+		delete process.env['SMTREE_TEST_HISTORY_PATH'];
 		if (existsSync(SCRATCH)) unlinkSync(SCRATCH);
 	});
 
@@ -86,7 +86,7 @@ describe('@sittir/tools test-history round-trip (scratch file)', () => {
 	it('readTestHistory skips schema/header lines', () => {
 		const schemaLine = JSON.stringify({
 			schema: 'v1',
-			description: 'sittir vitest test-run history',
+			description: 'semmetree vitest test-run history',
 			fields: ['ts', 'branch']
 		});
 		writeFileSync(SCRATCH, schemaLine + '\n');

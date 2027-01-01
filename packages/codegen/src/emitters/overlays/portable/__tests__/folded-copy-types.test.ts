@@ -79,7 +79,7 @@ describe('a claimed kind one slot holds by a copy that narrows it', () => {
 			slots: { 'element.names': ['items'] }
 		});
 		expect(map.source).toContain('NonEmptyArray<T.Word>');
-		expect(map.source).toContain("import type { NonEmptyArray } from '@sittir/types';");
+		expect(map.source).toContain("import type { NonEmptyArray } from '@semmetree/types';");
 	});
 
 	const taggedIn = (placed: readonly string[], slots: Slots) => {

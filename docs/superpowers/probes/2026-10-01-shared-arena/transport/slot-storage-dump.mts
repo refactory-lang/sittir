@@ -2,11 +2,11 @@
 // transport.rs: owner typeName and kind, slot name and storage name, the field storage class
 // (`slot.storageInfo.kind`), the primitive classification the transport field uses, and each
 // value's storage (`via` + kind).
-// Usage: SITTIR_ROOT=<checkout> tsx slot-storage-dump.mts <grammar>
+// Usage: SMTREE_ROOT=<checkout> tsx slot-storage-dump.mts <grammar>
 import { pathToFileURL } from 'node:url';
 import { join } from 'node:path';
 
-const root = process.env.SITTIR_ROOT ?? process.cwd();
+const root = process.env.SMTREE_ROOT ?? process.cwd();
 const grammar = process.argv[2] ?? 'rust';
 const surface = await import(pathToFileURL(join(root, 'packages/tools/src/codegen-surface.ts')).href);
 const shared = await import(pathToFileURL(join(root, 'packages/codegen/src/emitters/shared.ts')).href);

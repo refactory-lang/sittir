@@ -1,9 +1,9 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { REPO_ROOT, grammarDisplayName, grammarPackageDir, nativeCrateDir } from '@sittir/codegen/grammars';
-import { BOOTSTRAP_COMMAND, bootstrapDir, isBootstrapped } from '@sittir/codegen/bootstrap';
-import { BOOTSTRAP_INDENT_UNIT, GRAMMAR_ENTRY, GRAMMAR_SHAPE_EMIT_SCRIPT, languageApiName, upstreamPackage } from '@sittir/model/grammars';
+import { REPO_ROOT, grammarDisplayName, grammarPackageDir, nativeCrateDir } from '@semmetree/codegen/grammars';
+import { BOOTSTRAP_COMMAND, bootstrapDir, isBootstrapped } from '@semmetree/codegen/bootstrap';
+import { BOOTSTRAP_INDENT_UNIT, GRAMMAR_ENTRY, GRAMMAR_SHAPE_EMIT_SCRIPT, languageApiName, upstreamPackage } from '@semmetree/model/grammars';
 import { fetchUpstreamCorpus } from '../corpus/fetch.ts';
 import { grammarPackageFiles, type GrammarTemplateVars, type TemplateFile } from './templates.ts';
 
@@ -62,12 +62,12 @@ export function addTsconfigReference(name: string, source: string): string {
 
 export function addWorkspaceDependency(name: string, source: string): string {
 	const manifest = JSON.parse(source) as { dependencies?: Record<string, string> };
-	const dependencies = { ...manifest.dependencies, [`@sittir/${name}`]: 'workspace:*' };
+	const dependencies = { ...manifest.dependencies, [`@semmetree/${name}`]: 'workspace:*' };
 	manifest.dependencies = Object.fromEntries(Object.entries(dependencies).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
 	return `${JSON.stringify(manifest, null, '\t')}\n`;
 }
 
-const API_IMPORT = /^import type \{ \w+ \} from '@sittir\/[a-z0-9_]+';\n/gm;
+const API_IMPORT = /^import type \{ \w+ \} from '@semmetree\/[a-z0-9_]+';\n/gm;
 const LANGUAGE_APIS = /(export interface LanguageApis \{\n)((?:\treadonly [a-z0-9_]+: \w+;\n)*)(\})/;
 
 function sortedLines(lines: readonly string[]): string {
@@ -81,7 +81,7 @@ export function addLanguageApi(name: string, source: string): string {
 	if (imports.length === 0 || !members) throw new Error('bootstrap-grammar: languages.ts has no grammar API imports or LanguageApis map to extend');
 	const first = imports[0]!.index;
 	const last = imports.at(-1)!;
-	const importBlock = sortedLines([...imports.map((m) => m[0]), `import type { ${api} } from '@sittir/${name}';\n`]);
+	const importBlock = sortedLines([...imports.map((m) => m[0]), `import type { ${api} } from '@semmetree/${name}';\n`]);
 	const withImports = `${source.slice(0, first)}${importBlock}${source.slice(last.index + last[0].length)}`;
 	return withImports.replace(LANGUAGE_APIS, (_, open: string, body: string, close: string) =>
 		`${open}${sortedLines([...body.split(/(?<=\n)/).filter(Boolean), `\treadonly ${name}: ${api};\n`])}${close}`

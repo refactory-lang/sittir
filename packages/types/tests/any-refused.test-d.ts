@@ -1,7 +1,7 @@
 /**
  * A value typed `any` is refused inside a config and in an argument list, by its place, and passes as the whole value.
  *
- * Compile-time only: `pnpm --filter @sittir/types type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/types type-check`.
  */
 
 import type { FormsHolding } from '../src/node-surface.ts';

@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
 const root = vi.hoisted(() => ({ dir: '' }));
-vi.mock('@sittir/codegen/corpus', () => ({
+vi.mock('@semmetree/codegen/corpus', () => ({
 	get CORPUS_ROOT() {
 		return root.dir;
 	},
@@ -73,7 +73,7 @@ function seedCorpus(version: string): void {
 describe('fetchUpstreamCorpus', () => {
 	let fetchMock: ReturnType<typeof vi.fn>;
 	beforeEach(() => {
-		root.dir = mkdtempSync(join(tmpdir(), 'sittir-corpus-test-'));
+		root.dir = mkdtempSync(join(tmpdir(), 'semmetree-corpus-test-'));
 		fetchMock = vi.fn();
 		vi.stubGlobal('fetch', fetchMock);
 	});

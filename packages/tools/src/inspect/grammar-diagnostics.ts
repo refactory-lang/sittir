@@ -19,10 +19,10 @@
  *   2  --stage and no stages were evaluated
  */
 
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
-import { grammarPackage } from '@sittir/codegen/grammars';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
+import { grammarPackage } from '@semmetree/codegen/grammars';
 import { evaluateGrammar, invoke, type GeneratedIdTables, type RawGrammar } from '../codegen-surface.ts';
-import { formatGrammarDiagnostics } from '@sittir/model/grammar-diagnostics';
+import { formatGrammarDiagnostics } from '@semmetree/model/grammar-diagnostics';
 
 export type DiagnosedStage = 'raw' | 'enriched';
 

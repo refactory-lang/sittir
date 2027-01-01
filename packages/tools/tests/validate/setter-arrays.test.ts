@@ -1,4 +1,4 @@
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { describe, expect, it } from 'vitest';
 import { loadCorpusEntries } from '../../src/validate/common.ts';
 import { calleeOf, GRAMMARS, isNode, itemsWithin, outcomeOf, refusals, slotsBeside, slotsOf, typedSlot, written, type Builder, type Call, type Node, type Root } from './typed-calls.ts';

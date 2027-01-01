@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import regex from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const reStrict = await createEngine(regex, { api: 'strict' });
 const checkedStrict = await createEngine(regex, { verifyStructure: 'runtime', api: 'strict' });

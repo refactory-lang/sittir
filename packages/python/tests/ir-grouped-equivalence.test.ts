@@ -3,8 +3,8 @@
  * output to flat access. Mirrors the rust counterpart.
  */
 import { describe, expect, it } from 'vitest';
-import python from '@sittir/python';
-import { createEngine } from '@sittir/common';
+import python from '@semmetree/python';
+import { createEngine } from '@semmetree/common';
 
 const py = await createEngine(python);
 const pyStrict = await createEngine(python, { api: 'strict' });

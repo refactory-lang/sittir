@@ -46,8 +46,8 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the options module through the
 
 	it('writes the aliases, the character unions, the label options and Options', async () => {
 		const text = await written(input);
-		expect(text).toContain("import type { DerivedOptions } from '@sittir/types';");
-		expect(text).toContain("import { Delimiter } from '@sittir/common/utils';");
+		expect(text).toContain("import type { DerivedOptions } from '@semmetree/types';");
+		expect(text).toContain("import { Delimiter } from '@semmetree/common/utils';");
 		expect(text).toContain("import type { TSKindId, WhitespaceKindId, LayoutKindId } from './types.js';");
 		expect(text).toContain("import type * as T from './types.js';");
 		expect(text).toContain('export type { WhitespaceKindId, LayoutKindId };');

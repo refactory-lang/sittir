@@ -1,9 +1,9 @@
 import { describe, it, expect, vi } from 'vitest';
 import { Command } from 'commander';
 
-vi.mock('@sittir/tools', () => ({ grammarDiagnostics: vi.fn().mockResolvedValue(0) }));
+vi.mock('@semmetree/tools', () => ({ grammarDiagnostics: vi.fn().mockResolvedValue(0) }));
 import { grammarDiagnostics as grammarDiagnosticsCmd } from '../../../src/commands/tool/grammar-diagnostics.ts';
-import { grammarDiagnostics as runGrammarDiagnostics } from '@sittir/tools';
+import { grammarDiagnostics as runGrammarDiagnostics } from '@semmetree/tools';
 
 describe('tool grammar-diagnostics command', () => {
 	it('registers with --grammar', () => {

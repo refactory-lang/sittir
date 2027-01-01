@@ -2,9 +2,9 @@
 // `*`, `/*!`'s `!`), spelled by the kind's own template: the read skips it as
 // layout, so the comment reads whole at any depth and renders its source.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { portableOn } from '@sittir/common/testing';
-import { treeOf } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { portableOn } from '@semmetree/common/testing';
+import { treeOf } from '@semmetree/common/utils';
 import { coordinateOf } from '../../common/src/node-data.ts';
 import { readNode } from '../../common/src/read.ts';
 import rust from '../src/index.ts';

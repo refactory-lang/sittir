@@ -1,4 +1,4 @@
-import type { AnyUntypedNode, ErrorNode, HoldsTrivia, NodeMethods, GrammarTypeMap, NodeNs } from '@sittir/types';
+import type { AnyUntypedNode, ErrorNode, HoldsTrivia, NodeMethods, GrammarTypeMap, NodeNs } from '@semmetree/types';
 import { bindRuntime } from '../../packages/common/src/utils.ts';
 
 interface List {

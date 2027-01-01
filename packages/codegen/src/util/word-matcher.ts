@@ -1,8 +1,8 @@
-import { ALIAS, CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT, REPEAT1, SEQ, STRING } from '@sittir/model/rule-types'; // @rule-type-consts
-import type { AnyRule } from '@sittir/model/rule';
+import { ALIAS, CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT, REPEAT1, SEQ, STRING } from '@semmetree/model/rule-types'; // @rule-type-consts
+import type { AnyRule } from '@semmetree/model/rule';
 import { compileAnchoredPattern, isTokenWrapperType } from '../types/runtime-shapes.ts';
-import { isPrecWrapperType } from '@sittir/model/runtime-shapes';
-import { type RuntimeRule } from '@sittir/model/runtime-shapes';
+import { isPrecWrapperType } from '@semmetree/model/runtime-shapes';
+import { type RuntimeRule } from '@semmetree/model/runtime-shapes';
 import { unboundedLoop } from './pattern-loop.ts';
 
 export function compileWordMatcher(

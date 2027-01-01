@@ -21,11 +21,11 @@
 
 import { DiagnosticSink } from '../../types/diagnostics.ts';
 import { inlineRefs, type InlineRefsCtx } from '../../dsl/rule-transforms.ts';
-import { SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
 import { computeSimplifiedRules, SimplifyCtx, makeNormalizedGrammar } from '../simplify.ts';
 import { flattenRules } from '../flatten.ts';
-import type { Rule } from '@sittir/model/rule';
+import type { Rule } from '@semmetree/model/rule';
 
 // ---------------------------------------------------------------------------
 // Helpers

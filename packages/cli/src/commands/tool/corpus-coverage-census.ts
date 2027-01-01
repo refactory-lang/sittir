@@ -9,7 +9,7 @@ export const corpusCoverageCensus: CommandModule = {
 			.option('--all-grammars', 'Run every stable grammar')
 			.option('--format <fmt>', 'Output format: list | json', 'list')
 			.action(async (opts: { grammar?: string; allGrammars?: boolean; format?: string }) => {
-				const { corpusCoverageCensus: runCorpusCoverageCensus } = await import('@sittir/tools');
+				const { corpusCoverageCensus: runCorpusCoverageCensus } = await import('@semmetree/tools');
 				const code = await runCorpusCoverageCensus({
 					grammar: opts.grammar ?? 'rust',
 					allGrammars: opts.allGrammars ?? false,

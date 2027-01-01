@@ -10,7 +10,7 @@ const METHOD = 2;
 const FUNCTION = 3;
 
 const input: PortableIsEmitInput = {
-	imports: { values: '@sittir/common/portable/guards', paths: './paths.js' },
+	imports: { values: '@semmetree/common/portable/guards', paths: './paths.js' },
 	paths: [
 		{ path: 'declaration', namespace: true, kinds: [METHOD, FUNCTION], tested: [] },
 		{ path: 'declaration.function', namespace: false, kinds: [FUNCTION], tested: [] },

@@ -1,17 +1,17 @@
-import type { SittirRuleFn } from '@sittir/model/wire';
+import type { SemmetreeRuleFn } from '@semmetree/model/wire';
 import { renameRefs, type AliasSite, type CopyEffect, type Effect, type Lead, type RecordedAlias, type RecordedBindingEffect } from '../verbs/effects.ts';
 import { copyNameOf, enlistWholeCopies, mintLists, VerbRefusal } from '../verbs/copy.ts';
 import { emptyChoicesAt, emptyChoicesWithin, withEmptyChoicesWithin, withHoistedAnnotation } from '../annotations.ts';
-import { isPrecWrapperType } from '@sittir/model/runtime-shapes';
-import { type RuntimeRule } from '@sittir/model/runtime-shapes';
-import type { AnyRule } from '@sittir/model/rule';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import { isPrecWrapperType } from '@semmetree/model/runtime-shapes';
+import { type RuntimeRule } from '@semmetree/model/runtime-shapes';
+import type { AnyRule } from '@semmetree/model/rule';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
 import { RuleWalker } from '../rule-walker.ts';
 import { transform as transformFn, withDirectVariants } from '../transform/transform.ts';
 import type { PATH_MODE_PLACEHOLDERS } from '../transform/transform.ts';
 import { isPreference, type PreferencePlaceholder } from '../primitives/preference.ts';
 import { INDENT_KEY, LABELS_KEY, type OptionsConfig, type LayoutConfig } from './options-block.ts';
-import type { ReparseHostsConfig } from '@sittir/model/reparse-hosts';
+import type { ReparseHostsConfig } from '@semmetree/model/reparse-hosts';
 import type { IsPreferencePath } from '../primitives/preference-path.ts';
 import { parseSpacingAddress } from '../primitives/spacing.ts';
 import { isFieldPlaceholder } from '../primitives/field.ts';
@@ -38,7 +38,7 @@ import { divergeSharedLifts, holdsLift, liftEditorsOf, liftHoldersOf, liftVersio
 import { foldedDisplays } from './hidden-displays.ts';
 import { keywordRuleName, resolveKeywordNames, spelledKeywordRuleName } from './keyword-names.ts';
 import { aliasOf, isBlank, isComplexBody, isEmptyChoice, onlyAliasedSymbols, rulesEqual, splicedCounterparts, withBareSequencesSpliced, precedenceEntryOf, ruleOf, symbolNames, unwrapPrec, type SymbolSource } from '../rule-patterns.ts';
-import { isParserHiddenName } from '@sittir/model/rule-patterns';
+import { isParserHiddenName } from '@semmetree/model/rule-patterns';
 import { predictedSymbolSourceOf } from '../symbol-table.ts';
 import { getEnrichElementSupertypes, getEnrichFieldBackings, getEnrichHiddenSubsequences, getEnrichMints, getEnrichRuleOrigins, getEnrichTextTokens, getEnrichVisibleSubsequenceSources, getEnrichWhitespace, nativeRuleFn, type AuthoredFieldSite, type GrammarResult } from '../enrich.ts';
 import type { WhitespaceCollision } from '../whitespace.ts';
@@ -57,12 +57,12 @@ import { relabelledArm, seedAutomaticVariants, withoutAutomaticVariants, without
 import { polymorphVisibleName } from '../arm-names.ts';
 import { extrasClosure } from '../extras.ts';
 import { collectSymbolRefs } from '../../util/reachable-rules.ts';
-import type { GrammarJson, GrammarRule, SymbolRule } from '@sittir/model/grammar-json';
+import type { GrammarJson, GrammarRule, SymbolRule } from '@semmetree/model/grammar-json';
 import type { AuthoringRule } from '../../grammar-shapes/authoring-rule.ts';
 import type { IsPath, PeelPrec, TransformPatchMap } from '../../grammar-shapes/path-type.ts';
 import { ruleCauseOf, type RuleCauseDeclaration } from '../primitives/rule-cause.ts';
 import { baseRulesOf, VERIFIED_TREE_SITTER } from '../shared.ts';
-import { STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { STRING, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 
 export type RenderAsConfig = ($: Record<string, AuthoringRule>) => Record<string, unknown>;
 
@@ -1225,7 +1225,7 @@ export type PatchMap = Record<string, unknown>;
 
 type RulesOf<B> = B extends { readonly rules: infer R } ? R : never;
 
-type PathModeValue = ((...args: never[]) => unknown) | { readonly __sittirPlaceholder: (typeof PATH_MODE_PLACEHOLDERS)[number] };
+type PathModeValue = ((...args: never[]) => unknown) | { readonly __semmetreePlaceholder: (typeof PATH_MODE_PLACEHOLDERS)[number] };
 
 type RunsFlat<M> = true extends {
 	readonly [K in keyof M]: `${K & (string | number)}` extends `-${string}`
@@ -1269,7 +1269,7 @@ type ReplacedKeys<M> = M extends unknown
 type MintedLabels<M> = M extends unknown
 	? {
 			readonly [K in keyof M]: M[K] extends { readonly name: infer N extends string }
-				? M[K] extends { readonly __sittirPlaceholder: 'field' } | { readonly type: 'FIELD' }
+				? M[K] extends { readonly __semmetreePlaceholder: 'field' } | { readonly type: 'FIELD' }
 					? N
 					: never
 				: never;
@@ -1389,7 +1389,7 @@ export interface WiredOpts {
 	readonly __wireContext__?: WireContext;
 }
 
-type RuleFn = SittirRuleFn;
+type RuleFn = SemmetreeRuleFn;
 type DollarFn<T> = (this: unknown, $: unknown, previous?: T) => T;
 
 export function wire<B extends GrammarJson = any, const P = EditsConfig<B>, const O = OptionsConfig, const Reauthored extends string = never>(
@@ -2230,9 +2230,9 @@ function composeOrSynthesizePatchedParents(
 function buildPatchedParentFn(
 	kind: string,
 	patchSets: readonly PatchMap[],
-	userFn: SittirRuleFn | undefined,
+	userFn: SemmetreeRuleFn | undefined,
 	context: WireContext
-): SittirRuleFn {
+): SemmetreeRuleFn {
 	return function wiredPatchedParent($, original) {
 		const base = userFn ? userFn($, original) : (context.deposits.get(kind) ?? original);
 		return withDirectVariants(base, ...(patchSets as readonly Parameters<typeof transformFn>[1][]));
@@ -2384,13 +2384,13 @@ function defaultAbsentVariantName(kind: string, patchMap: PatchMap): string | un
 	return throughOptional ? polymorphVisibleName(kind, ABSENT_VARIANT_NAME) : undefined;
 }
 
-function declaredRuleFn(placeholder: RulePlaceholder): SittirRuleFn {
+function declaredRuleFn(placeholder: RulePlaceholder): SemmetreeRuleFn {
 	return function declaredRule($) {
 		return placeholder.body($);
 	};
 }
 
-function makeDeferredContentFn(context: WireContext, hiddenName: string): SittirRuleFn {
+function makeDeferredContentFn(context: WireContext, hiddenName: string): SemmetreeRuleFn {
 	return function deferredHiddenRule(_$, previous) {
 		const body = context.deposits.get(hiddenName);
 		if (body) return body;
@@ -2534,7 +2534,7 @@ function symbolizeRef(_$: unknown, name: string): unknown {
 	return { type: 'SYMBOL', name };
 }
 
-const passthroughBaseRuleFn: SittirRuleFn = function passthroughBaseRuleFn(_$, previous) {
+const passthroughBaseRuleFn: SemmetreeRuleFn = function passthroughBaseRuleFn(_$, previous) {
 	return previous;
 };
 

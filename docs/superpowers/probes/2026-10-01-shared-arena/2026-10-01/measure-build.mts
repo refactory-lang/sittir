@@ -1,7 +1,7 @@
 /** What constructing a built node costs today: per factory call, loose and strict. */
 import { performance } from 'node:perf_hooks';
 
-const REPO = process.env.SITTIR_ROOT ?? process.cwd();
+const REPO = process.env.SMTREE_ROOT ?? process.cwd();
 process.env.NODE_ENV ??= 'production';
 const { createEngine } = (await import(`${REPO}/packages/common/src/index.ts`)) as {
 	createEngine: (language: unknown, options?: unknown) => Promise<any>;

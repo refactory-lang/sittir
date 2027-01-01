@@ -1,0 +1,25 @@
+{
+    "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+    "grammars": [
+        {
+            "name": "rust",
+            "camelcase": "Rust",
+            "scope": "source.rust",
+            "path": ".",
+            "file-types": [
+                "rs"
+            ]
+        }
+    ],
+    "metadata": {
+        "version": "0.0.1",
+        "license": "MIT",
+        "description": "Semmetree-bundled rust grammar",
+        "authors": [
+            {
+                "name": "semmetree",
+                "email": "noreply@example.com"
+            }
+        ]
+    }
+}

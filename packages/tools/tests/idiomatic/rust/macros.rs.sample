@@ -1,4 +1,4 @@
-//! Exported macros for the sittir render pipeline.
+//! Exported macros for the semmetree render pipeline.
 //!
 //! `render_with_trivia!` is the canonical way to wrap a transport's
 //! render call with leading/trailing trivia text. Used by every
@@ -16,8 +16,8 @@
 /// In every struct-based `Render` impl, with the transport's own kind:
 ///
 /// ```rust,ignore
-/// fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-///     render_with_trivia!(self, w, Some(::sittir_core::types::KindId(7)), render_xxx(self, w))
+/// fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
+///     render_with_trivia!(self, w, Some(::semmetree_core::types::KindId(7)), render_xxx(self, w))
 /// }
 /// ```
 ///

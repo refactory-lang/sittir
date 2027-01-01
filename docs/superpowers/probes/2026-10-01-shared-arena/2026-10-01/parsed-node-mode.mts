@@ -3,12 +3,12 @@ import v8 from 'node:v8';
 import { readFileSync } from 'node:fs';
 v8.setFlagsFromString('--allow-natives-syntax');
 const fast = new Function('o', 'return %HasFastProperties(o)') as (o: object) => boolean;
-const WT = process.env.SITTIR_ROOT ?? process.cwd();
+const WT = process.env.SMTREE_ROOT ?? process.cwd();
 process.env.NODE_ENV ??= 'production';
 const { createEngine } = (await import(`${WT}/packages/common/src/index.ts`)) as { createEngine: (l: unknown, o?: unknown) => Promise<any> };
 const language = ((await import(`${WT}/packages/rust/src/index.ts`)) as { default: unknown }).default;
 const engine = await createEngine(language);
-const source = readFileSync(`${WT}/rust/crates/sittir-core/src/engine.rs`, 'utf8');
+const source = readFileSync(`${WT}/rust/crates/semmetree-core/src/engine.rs`, 'utf8');
 const camel = (slot: string) => slot.replace(/^_/, '').replace(/_([a-z0-9])/g, (_, c: string) => c.toUpperCase());
 const seen = new Set<object>();
 const walk = (node: any): void => {

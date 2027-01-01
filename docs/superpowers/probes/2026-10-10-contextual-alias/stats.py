@@ -1,4 +1,4 @@
-"""Parser and node-types facts for one generated package: python3 stats.py <label> <packages/<grammar>/.sittir/src> [<node-model.json5>]."""
+"""Parser and node-types facts for one generated package: python3 stats.py <label> <packages/<grammar>/.smtree/src> [<node-model.json5>]."""
 import json, re, sys
 label, src = sys.argv[1], sys.argv[2]
 parts = src.replace('\\', '/').split('/')

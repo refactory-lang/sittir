@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Usage: run.sh <out.jsonl> [<corpora dir>...]
-# Runs the read census (rust/crates/sittir-parity-tests/tests/read_census.rs)
+# Runs the read census (rust/crates/semmetree-parity-tests/tests/read_census.rs)
 # over every paired-run corpus, then over each corpus a corpora dir holds:
 # what fetch-corpora.mts (scripts/ci/paired-refs/reference/fetch-corpora.mts)
 # or halve.mjs wrote, a <name>.json manifest beside a <name>/ directory, read
@@ -13,12 +13,12 @@ set -euo pipefail
 out=$(cd "$(dirname "$1")" && pwd)/$(basename "$1")
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && pwd)
 rss=${out%.jsonl}.rss.jsonl
-(cd "$root/rust" && cargo test -q -p sittir-parity-tests --no-default-features --features arena --test read_census --no-run)
+(cd "$root/rust" && cargo test -q -p semmetree-parity-tests --no-default-features --features arena --test read_census --no-run)
 census() {
 	local times
 	times=$(mktemp)
-	(cd "$root/rust" && SITTIR_CENSUS_GRAMMAR=$1 SITTIR_CENSUS_CORPUS=$2 SITTIR_CENSUS_SOURCES=$3 SITTIR_CENSUS_OUT=$out \
-		/usr/bin/time -l -o "$times" cargo test -q -p sittir-parity-tests --no-default-features --features arena --test read_census -- --ignored --exact read_census)
+	(cd "$root/rust" && SMTREE_CENSUS_GRAMMAR=$1 SMTREE_CENSUS_CORPUS=$2 SMTREE_CENSUS_SOURCES=$3 SMTREE_CENSUS_OUT=$out \
+		/usr/bin/time -l -o "$times" cargo test -q -p semmetree-parity-tests --no-default-features --features arena --test read_census -- --ignored --exact read_census)
 	printf '{"grammar":"%s","corpus":"%s","max_rss":%s}\n' "$1" "$2" "$(awk '/maximum resident set size/ {print $1}' "$times")" >> "$rss"
 	rm -f "$times"
 }

@@ -1,5 +1,5 @@
-import { armAdmits } from '@sittir/model/arms';
-import type { StructureRow } from '@sittir/types';
+import { armAdmits } from '@semmetree/model/arms';
+import type { StructureRow } from '@semmetree/types';
 
 type Arms = NonNullable<StructureRow['arms']>;
 

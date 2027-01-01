@@ -19,7 +19,7 @@
  * fails the build if any are absent from the matching grammar's fixtures.
  *
  * Runs from `cli.ts --all` after TS + native render artifacts are emitted;
- * produces `rust/crates/sittir-{lang}/test-fixtures.json` per grammar.
+ * produces `rust/crates/semmetree-{lang}/test-fixtures.json` per grammar.
  */
 
 import {
@@ -30,7 +30,7 @@ import {
 } from './read-render-parse.ts';
 import { load } from '../codegen-surface.ts';
 import { fixtureReplayOf, loadBoundNameOf, loadNativeEngine } from './common.ts';
-import type { AnyUntypedNode } from '@sittir/types';
+import type { AnyUntypedNode } from '@semmetree/types';
 
 const { renderModuleFixturesPath, renderModuleLeftOutPath } = await load('renderModulePaths');
 

@@ -1,5 +1,5 @@
-import { isParserHiddenName } from '@sittir/model/rule-patterns';
-import { textCheckAccepts, type TextKindCheck } from '@sittir/model/from';
+import { isParserHiddenName } from '@semmetree/model/rule-patterns';
+import { textCheckAccepts, type TextKindCheck } from '@semmetree/model/from';
 import type { NodeMap } from '../compiler/types.ts';
 import type { InnerSideCtx } from '../compiler/model/trivia.ts';
 import type { KindRefInput } from './inputs/guards.ts';

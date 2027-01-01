@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url';
 
-import { createEngine } from '@sittir/common';
-import { spanOf } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { spanOf } from '@semmetree/common/utils';
 import { describe, expect, it } from 'vitest';
 
 import { languageByName } from '../languages.ts';

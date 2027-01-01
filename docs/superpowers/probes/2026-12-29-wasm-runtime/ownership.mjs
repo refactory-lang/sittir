@@ -13,8 +13,8 @@ const { native } = getActiveBackend();
 const addon = createRequire(import.meta.url)(resolve(root, 'packages/regex/native/index.cjs'));
 
 function open(binding) {
-  if (binding.SittirEngine) {
-    const engine = new binding.SittirEngine();
+  if (binding.SemmetreeEngine) {
+    const engine = new binding.SemmetreeEngine();
     return { handle: engine.handle, dispose: () => engine.dispose() };
   }
   const handle = binding.createEngine();
@@ -60,7 +60,7 @@ for (const binding of [addon, native]) {
     if (previous) {
       assert.notEqual(previous.allocation, next.allocation);
       // The pooled native API may retain its internal buffer after notification.
-      if (binding === native || binding.SittirEngine) {
+      if (binding === native || binding.SemmetreeEngine) {
         detached(previous.sub, previous.direct, previous.meta);
         assert.equal(aliases.direct[0], aliases.marker, 'stale write reached a new chunk');
       }

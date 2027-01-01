@@ -3,8 +3,8 @@ import { join } from 'node:path';
 import { existsSync } from 'node:fs';
 import { languageAt, treeParser } from '../validate/common.ts';
 
-const pythonSittirDir = join(__dirname, '../../../python/.sittir');
-const wasmPath = join(pythonSittirDir, 'parser.wasm');
+const pythonSemmetreeDir = join(__dirname, '../../../python/.smtree');
+const wasmPath = join(pythonSemmetreeDir, 'parser.wasm');
 
 describe('spike: override-compiled parser', () => {
 	it.skipIf(!existsSync(wasmPath))('loads override WASM and parses python', async () => {

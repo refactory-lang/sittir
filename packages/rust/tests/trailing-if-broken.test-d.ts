@@ -1,6 +1,6 @@
-import { Delimiter } from '@sittir/common/utils';
+import { Delimiter } from '@semmetree/common/utils';
 import rust from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const rs = await createEngine(rust);
 const name = rs.build.identifier('a');

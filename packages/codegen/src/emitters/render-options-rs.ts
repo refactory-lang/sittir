@@ -1,9 +1,9 @@
-import type { SeamOrigin } from '@sittir/model/rule';
+import type { SeamOrigin } from '@semmetree/model/rule';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
-import { ERROR_KIND_ID, ERROR_KIND_NAME } from '@sittir/model/error-kind';
-import type { KindEntryLike } from '@sittir/model/symbol-table';
-import { findEntryForKindName, modelKindOfEntry } from '@sittir/model/symbol-table';
-import { Delimiter } from '@sittir/model/delimiter';
+import { ERROR_KIND_ID, ERROR_KIND_NAME } from '@semmetree/model/error-kind';
+import type { KindEntryLike } from '@semmetree/model/symbol-table';
+import { findEntryForKindName, modelKindOfEntry } from '@semmetree/model/symbol-table';
+import { Delimiter } from '@semmetree/model/delimiter';
 import { AssembledLeaf, admittedIdsOf, separatorTextOfArm, storageNodeOf } from '../compiler/model/node-map.ts';
 import { isOwnText } from '../compiler/model/interior.ts';
 import {
@@ -15,7 +15,7 @@ import {
 import { type SitePreference } from '../compiler/model/site-preferences.ts';
 import type { RunSite } from '../compiler/model/site-preferences.ts';
 import type { NodeMap } from '../compiler/types.ts';
-import type { DisplayUnions, DisplayUnionMember } from '@sittir/model/node-model-members';
+import type { DisplayUnions, DisplayUnionMember } from '@semmetree/model/node-model-members';
 import { displayNameOf } from '../compiler/model/display-name.ts';
 import { admitsDepth, type EdgeArm } from '../compiler/model/render-rules.ts';
 import type { LayoutKindsRef } from '../compiler/model/layout-kinds.ts';
@@ -27,8 +27,8 @@ import type {
 	SeatPathInput
 } from './inputs/render-options.ts';
 import { depthBreakOf, siteKey } from '../dsl/primitives/spacing.ts';
-import { DEDENT_TEXT, INDENT_TEXT } from '@sittir/model/spacing';
-import type { SeamAddress, SeparatorSide, SpacingAddress } from '@sittir/model/spacing';
+import { DEDENT_TEXT, INDENT_TEXT } from '@semmetree/model/spacing';
+import type { SeamAddress, SeparatorSide, SpacingAddress } from '@semmetree/model/spacing';
 import { pathOf } from '../compiler/model/site-addresses.ts';
 import {
 	comparePreferencePaths,
@@ -40,7 +40,7 @@ import type { KindBoundary } from './boundary-arms.ts';
 import { childIndexOf, optionKey, type AddressLeafEntry, type AddressTables, type ChildIndex } from './options.ts';
 import { carriageReturnKinds, isLineBreakText, layoutBreakKinds, lineBreakTerminatedKinds, lineTerminatedKinds, triviaWithoutFullForm } from '../compiler/model/trivia.ts';
 import { PREFERRED_NEWLINE, indentChars, indentUnitOf, newlineArms } from '../compiler/model/layout-kinds.ts';
-import type { JoinFacts } from '@sittir/model/join-seams';
+import type { JoinFacts } from '@semmetree/model/join-seams';
 import { armIdOf, idOf, type IdEntry } from '../compiler/model/render-options-rs.ts';
 import type { DocOpening } from './inputs/render-options.ts';
 

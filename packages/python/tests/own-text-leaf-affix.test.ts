@@ -3,7 +3,7 @@
 // caller says the affixes are in it; it never reads the text to tell which.
 import { describe, expect, it } from 'vitest';
 import python from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const ir = (await createEngine(python)).build;
 

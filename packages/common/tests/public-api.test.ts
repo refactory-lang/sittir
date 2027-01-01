@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-describe('@sittir/common public API', () => {
+describe('@semmetree/common public API', () => {
 	it('exports backend-neutral runtime primitives', async () => {
 		const mod = await import('../src/index.ts');
 

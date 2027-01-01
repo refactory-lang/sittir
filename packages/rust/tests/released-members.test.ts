@@ -1,8 +1,8 @@
 import { setImmediate as nextTurn } from 'node:timers/promises';
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { cellFormatOf } from '@sittir/common/engine';
-import { recordOf } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { cellFormatOf } from '@semmetree/common/engine';
+import { recordOf } from '@semmetree/common/utils';
 import { getActiveBackend } from '../src/backend.ts';
 import rust from '../src/index.ts';
 import { TSKindId } from '../src/kinds.ts';

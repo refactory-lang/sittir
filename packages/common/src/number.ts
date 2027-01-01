@@ -1,4 +1,4 @@
-import type { PortableDecimalParts } from '@sittir/types';
+import type { PortableDecimalParts } from '@semmetree/types';
 
 export type NumberBase = 'float' | 'hex-float' | 2 | 8 | 10 | 16;
 

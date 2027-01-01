@@ -2,8 +2,8 @@ import { describe, expect, expectTypeOf, it } from 'vitest';
 import type { ir } from '../src/ir.ts';
 import type { Blankline, BlockComment, Dedent, DoubleBlankline, Indent, LineComment, Newline, RustTypeMap, Space, Tab, Tight } from '../src/types.ts';
 import rust from '../src/index.ts';
-import { createEngine } from '@sittir/common';
-import { snapshotOf } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { snapshotOf } from '@semmetree/common/utils';
 
 const rs = await createEngine(rust);
 const placed = (name: string) => rs.build.functionItem({ name: rs.build.identifier(name), parameters: rs.build.parameters(), body: rs.build.block() }).name();

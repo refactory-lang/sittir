@@ -9,5 +9,5 @@ import { traceRt } from './trace-rt.ts';
 export const validateModules: readonly CommandModule[] = [counts, probeFactory, history, traceRt];
 
 export function registerValidate(program: Command): void {
-	registerNamespace(program, 'validate', 'Validation utilities for sittir grammar packages', validateModules);
+	registerNamespace(program, 'validate', 'Validation utilities for semmetree grammar packages', validateModules);
 }

@@ -1,4 +1,4 @@
-import type { AnyUntypedNode, EngineIdentity, Rendered, TriviaFacts } from '@sittir/types';
+import type { AnyUntypedNode, EngineIdentity, Rendered, TriviaFacts } from '@semmetree/types';
 import type { EngineHandle, LiveEngine } from '../../src/engine-scope.ts';
 import { asReadOutput, holdParsedTree } from '../../src/node-data.ts';
 import { mintTreeToken } from '../../src/tree-token.ts';

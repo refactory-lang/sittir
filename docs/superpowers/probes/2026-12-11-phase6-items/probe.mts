@@ -8,12 +8,12 @@
 //
 // Usage, from the repository root, with the grammar packages built:
 //   pnpm exec tsx docs/superpowers/probes/2026-12-11-phase6-items/probe.mts [<grammar>...]
-// SITTIR_TREE=<another checkout> measures that checkout's built packages instead.
+// SMTREE_TREE=<another checkout> measures that checkout's built packages instead.
 
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-const TREE = pathToFileURL(`${process.env.SITTIR_TREE ?? new URL('../../../../', import.meta.url).pathname}/`);
+const TREE = pathToFileURL(`${process.env.SMTREE_TREE ?? new URL('../../../../', import.meta.url).pathname}/`);
 const load = async (path: string) => import(new URL(path, TREE).href);
 const { default: python } = await load('packages/python/dist/index.js');
 const { default: rust } = await load('packages/rust/dist/index.js');

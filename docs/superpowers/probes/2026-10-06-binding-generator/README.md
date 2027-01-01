@@ -26,7 +26,7 @@ Its views have the shape of a portable node (an object literal of closures), so 
 | `demo.mts` | Reads a rust function through the views, builds a structure and the view back, renders both, and times the views against the low-level reader. It is type-checked with the module, so it also shows the consumer's typing. |
 | `tsconfig.json` | Type-checks `out/*.ts` and the `.mts` files. |
 
-`out/` and `locked/` are generated and not committed. The generator's modules are counted by cause with `sittir tool portable-conformance`.
+`out/` and `locked/` are generated and not committed. The generator's modules are counted by cause with `semmetree tool portable-conformance`.
 
 ## Commands
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import python from '../src/index.ts';
-import { createEngine } from '@sittir/common';
-import { portableOn, sharedEngine } from '@sittir/common/testing';
+import { createEngine } from '@semmetree/common';
+import { portableOn, sharedEngine } from '@semmetree/common/testing';
 
 const withDebug = (value: unknown): unknown => {
 	if (Array.isArray(value)) return value.map(withDebug);

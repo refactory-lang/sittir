@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { sharedEngine } from '@sittir/common/testing';
-import { createEngine } from '@sittir/common';
+import { sharedEngine } from '@semmetree/common/testing';
+import { createEngine } from '@semmetree/common';
 import { languageByName } from '../src/languages.ts';
 
 const rust = await sharedEngine(async () => createEngine(await languageByName('rust')));

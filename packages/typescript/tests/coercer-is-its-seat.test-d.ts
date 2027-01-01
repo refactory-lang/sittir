@@ -3,10 +3,10 @@
  * exactly what the alias does, for each of the three seats: a config (`else_clause`), a config that may be left out
  * (`yield_expression`) and a row call (`switch_default`, the largest loose input among this grammar's coercers).
  *
- * Compile-time only: `pnpm --filter @sittir/typescript type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/typescript type-check`.
  */
 
-import type { ConfigSeat, OptionalConfigSeat, RefusedWordsAt, Seat, ShadowedTextsAt } from '@sittir/types';
+import type { ConfigSeat, OptionalConfigSeat, RefusedWordsAt, Seat, ShadowedTextsAt } from '@semmetree/types';
 import type { Expect, Identical } from '../../types/tests/support/coercer-is-its-seat.ts';
 import type { coerceToElseClause, coerceToSwitchDefault, coerceToYieldExpression } from '../src/factories/coerce.ts';
 import type * as T from '../src/types.ts';

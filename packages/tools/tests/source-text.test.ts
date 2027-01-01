@@ -2,9 +2,9 @@
 // read through the tree's native text call. A built or edited compound has
 // neither and has no source text: its rendered text is not source text.
 import { describe, expect, it } from 'vitest';
-import { sharedEngine } from '@sittir/common/testing';
-import { createEngine } from '@sittir/common';
-import { sourceTextOf } from '@sittir/common/utils';
+import { sharedEngine } from '@semmetree/common/testing';
+import { createEngine } from '@semmetree/common';
+import { sourceTextOf } from '@semmetree/common/utils';
 import { languageByName } from '../src/languages.ts';
 
 interface FunctionItem {

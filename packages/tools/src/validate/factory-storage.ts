@@ -20,11 +20,11 @@
  *    render defect each fail on their own.
  */
 
-import type { AnyUntypedNode, NodeTrivia } from '@sittir/types';
-import { coordinateOf, dataOf, isNode, listSeparatorOf, nodeText, spanOf, spelledMember, treeTokenOf } from '@sittir/common/utils';
-import type { TreeHandle } from '@sittir/common/utils';
+import type { AnyUntypedNode, NodeTrivia } from '@semmetree/types';
+import { coordinateOf, dataOf, isNode, listSeparatorOf, nodeText, spanOf, spelledMember, treeTokenOf } from '@semmetree/common/utils';
+import type { TreeHandle } from '@semmetree/common/utils';
 import type { FactorySlotMeta } from '../codegen-surface.ts';
-import type { FactoryShape } from '@sittir/model/node-model-members';
+import type { FactoryShape } from '@semmetree/model/node-model-members';
 import { load } from '../codegen-surface.ts';
 
 import type { FactoryEntry } from '../grammar-internals.ts';
@@ -75,9 +75,9 @@ import {
 } from './built-render.ts';
 import { KindCases, type CasesByKind } from './kind-cases.ts';
 import { leafTextDiff, leafTextsOf } from './leaf-text.ts';
-import { sourceSpans } from '@sittir/common';
+import { sourceSpans } from '@semmetree/common';
 import { measureRoundtrip, type RoundtripProfile } from './roundtrip-profile.ts';
-import { storageKeyOf } from '@sittir/model/node-map';
+import { storageKeyOf } from '@semmetree/model/node-map';
 
 /**
  * Which factory surface a run builds through: `raw` calls each kind's raw

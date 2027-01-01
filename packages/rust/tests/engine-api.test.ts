@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import type { Engine } from '@sittir/types';
+import { createEngine } from '@semmetree/common';
+import type { Engine } from '@semmetree/types';
 import rust, { type RustAPI } from '../src/index.ts';
 
 const fn = (rs: Engine<RustAPI>) =>

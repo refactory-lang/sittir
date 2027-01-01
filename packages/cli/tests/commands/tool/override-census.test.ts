@@ -1,9 +1,9 @@
 import { describe, it, expect, vi } from 'vitest';
 import { Command } from 'commander';
 
-vi.mock('@sittir/tools', () => ({ overrideCensus: vi.fn().mockResolvedValue(0) }));
+vi.mock('@semmetree/tools', () => ({ overrideCensus: vi.fn().mockResolvedValue(0) }));
 import { overrideCensus as overrideCensusCmd } from '../../../src/commands/tool/override-census.ts';
-import { overrideCensus as runOverrideCensus } from '@sittir/tools';
+import { overrideCensus as runOverrideCensus } from '@semmetree/tools';
 
 describe('tool override-census command', () => {
 	it('registers with --grammar/--json', () => {

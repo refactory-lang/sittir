@@ -56,7 +56,7 @@ const cycle = (engine: Engine, kept: string, script: string): unknown => {
 };
 
 const measure = async (storage: string, kept: string, script: string): Promise<number> => {
-	const { createEngine } = await import('@sittir/common');
+	const { createEngine } = await import('@semmetree/common');
 	const grammar = (await import(fileURLToPath(new URL('../../../../packages/typescript/src/index.ts', import.meta.url)))).default;
 	using made = await createEngine(grammar, { nodeStorage: storage as 'object' | 'arena' });
 	const engine = made as unknown as Engine;

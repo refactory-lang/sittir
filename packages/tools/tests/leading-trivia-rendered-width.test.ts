@@ -1,8 +1,8 @@
 import { afterAll, describe, expect, it } from 'vitest';
-import { sharedEngine } from '@sittir/common/testing';
-import { createEngine } from '@sittir/common';
-import { sidesOf } from '@sittir/common/utils';
-import type { AnyUntypedNode } from '@sittir/types';
+import { sharedEngine } from '@semmetree/common/testing';
+import { createEngine } from '@semmetree/common';
+import { sidesOf } from '@semmetree/common/utils';
+import type { AnyUntypedNode } from '@semmetree/types';
 import python from '../../python/src/index.ts';
 import typescript from '../../typescript/src/index.ts';
 import { fixtureReplayOf, loadNativeEngine, loadSlotAccessorOf, materializeDetached, disposeNativeEngines } from '../src/validate/common.ts';

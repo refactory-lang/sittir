@@ -15,7 +15,7 @@
  * mis-counted) when a grammar's rrp/factory pass count looks low.
  */
 
-import { assertGrammar, stableGrammars } from '@sittir/codegen/grammars';
+import { assertGrammar, stableGrammars } from '@semmetree/codegen/grammars';
 import { loadCorpusEntries, loadLanguageForGrammar, collectKinds, treeParser } from './common.ts';
 import { deriveRuleKinds } from './render-bodies.ts';
 

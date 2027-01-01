@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { createEngine } from '../src/create-engine.ts';
-import rust from '@sittir/rust';
-import python from '@sittir/python';
-import typescript from '@sittir/typescript';
+import rust from '@semmetree/rust';
+import python from '@semmetree/python';
+import typescript from '@semmetree/typescript';
 
 const FUNCTION_OWN = new Set(['length', 'name', 'prototype', 'arguments', 'caller']);
 

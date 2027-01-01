@@ -21,7 +21,7 @@ const subpathImports = (): ReadonlySet<string> => {
 		.filter((f) => f !== '');
 	const out = new Set<string>();
 	for (const file of files)
-		for (const m of readFileSync(`${ROOT}${file}`, 'utf8').matchAll(/(?:from|import\()\s*['"](@sittir\/[a-z-]+\/[^'"]+)['"]/g)) out.add(m[1]!);
+		for (const m of readFileSync(`${ROOT}${file}`, 'utf8').matchAll(/(?:from|import\()\s*['"](@semmetree\/[a-z-]+\/[^'"]+)['"]/g)) out.add(m[1]!);
 	return out;
 };
 

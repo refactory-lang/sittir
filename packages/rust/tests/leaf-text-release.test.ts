@@ -8,7 +8,7 @@ describe('a parsed leaf read before its root is released, then held', () => {
 		const out = execFileSync(process.execPath, ['--expose-gc', '--import', 'tsx', fixture], {
 			cwd: fileURLToPath(new URL('..', import.meta.url)),
 			encoding: 'utf8',
-			env: { ...process.env, SITTIR_BACKEND: 'native' }
+			env: { ...process.env, SMTREE_BACKEND: 'native' }
 		});
 		const kept = JSON.parse(out.trim().split('\n').at(-1) ?? '') as Record<string, number>;
 		expect(Object.entries(kept).filter(([, mb]) => mb >= 5)).toEqual([]);

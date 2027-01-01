@@ -10,8 +10,8 @@
 
 import { writeSync } from 'node:fs';
 
-import type { AnyUntypedNode, NodeTrivia } from '@sittir/types';
-import { sourceSpans, type TriviaSides } from '@sittir/common';
+import type { AnyUntypedNode, NodeTrivia } from '@semmetree/types';
+import { sourceSpans, type TriviaSides } from '@semmetree/common';
 import {
 	dataOf,
 	nodeText,
@@ -28,7 +28,7 @@ import {
 	toDetachedNodeData,
 	type KindView,
 	type NodeDataLayout
-} from '@sittir/common/utils';
+} from '@semmetree/common/utils';
 import { deriveRuleKinds } from './render-bodies.ts';
 import { load } from '../codegen-surface.ts';
 
@@ -85,7 +85,7 @@ import { measureRoundtrip, type RoundtripProfile } from './roundtrip-profile.ts'
  * Owner-kind → visible variant child kinds, from the node model's
  * `polymorphVariants` (the same stamped fact `loadVariantAdoptedKinds`
  * reads). `call_expression` → {call_expression_call, …} etc. Used by
- * {@link astStructuralDiff} to treat sittir's own group-lift layer as
+ * {@link astStructuralDiff} to treat semmetree's own group-lift layer as
  * transparent when the ORIGINAL parse came through an upstream
  * variant-aliased context that never had it.
  */
@@ -332,7 +332,7 @@ function structuralDiff(
 	}
 	const aChildren = collectVisibleChildren(a);
 	let bChildren = collectVisibleChildren(b);
-	// Group-lift transparency: sittir's enrich lifts choice arms of canonical
+	// Group-lift transparency: semmetree's enrich lifts choice arms of canonical
 	// rules into visible variant children (`call_expression` parses as
 	// `(call_expression (call_expression_call …))`; `parenthesized_expression`
 	// keeps its parens and carries the lifted arm BETWEEN them). Upstream
@@ -684,7 +684,7 @@ export interface ValidateReadRenderParseOptions {
 	 *  fixture capture (zero added cost). */
 	onFixture?: (fx: ParityFixture) => void;
 	/** Backend to use for `buildReadHandle`. When provided, takes
-	 *  precedence over `process.env.SITTIR_BACKEND`. */
+	 *  precedence over `process.env.SMTREE_BACKEND`. */
 	backend?: 'native';
 	/** When true, deep-read ALL named kinds (not just variant-adopted).
 	 *  Exercises full recursive materialization before render. */
@@ -1059,7 +1059,7 @@ export async function validateReadRenderParse(
 		const spans = sourceSpans(entry.source);
 			if (tree1.root.hasError) {
 				skips.push({ entry: entry.name, reason: 'parse-error', input: entry.source });
-				if (process.env.SITTIR_VALIDATOR_ENTRY_LOG) {
+				if (process.env.SMTREE_VALIDATOR_ENTRY_LOG) {
 					console.log(`ENTRY\t${recursive ? 'deep' : 'shallow'}\t${entry.name}\tskip-parse-error\tast-fail`);
 				}
 				continue; // Corpus entries with parse errors (intentional error tests)
@@ -1108,7 +1108,7 @@ export async function validateReadRenderParse(
 			if (testableKinds.length === 0) {
 				if (refusals.length > 0) continue;
 				skips.push({ entry: entry.name, reason: 'no-testable-kind', input: entry.source });
-				if (process.env.SITTIR_VALIDATOR_ENTRY_LOG) {
+				if (process.env.SMTREE_VALIDATOR_ENTRY_LOG) {
 					console.log(`ENTRY\t${recursive ? 'deep' : 'shallow'}\t${entry.name}\tskip-no-testable\tast-fail`);
 				}
 				continue;
@@ -1173,18 +1173,18 @@ export async function validateReadRenderParse(
 					const targetKind = tsVisibleKind ?? cand.displayKind;
 
 					// Emit a per-kind progress breadcrumb to stderr when running as
-					// an isolation worker (SITTIR_ISOLATE_WORKER=1). MUST use
+					// an isolation worker (SMTREE_ISOLATE_WORKER=1). MUST use
 					// fs.writeSync(2, …) — `process.stderr.write` is BUFFERED for a
 					// piped stderr (the child case), so an unflushed breadcrumb is
 					// LOST on SIGSEGV and the parent mis-attributes the crash to an
 					// earlier kind. writeSync bypasses the stream buffer so the
 					// breadcrumb is on the fd before render() can fault.
-					if (process.env['SITTIR_ISOLATE_WORKER'] === '1') {
+					if (process.env['SMTREE_ISOLATE_WORKER'] === '1') {
 						writeSync(2, `[isolate-progress] ${grammar} ${String(kind)}\n`);
 					}
 					try {
 						const dumpLabel =
-							process.env['SITTIR_VALIDATOR_DUMP_RENDER'] && entry.name === process.env['SITTIR_VALIDATOR_DUMP_RENDER']
+							process.env['SMTREE_VALIDATOR_DUMP_RENDER'] && entry.name === process.env['SMTREE_VALIDATOR_DUMP_RENDER']
 								? `mode=${recursive ? 'deep' : 'shallow'} entry=${entry.name} kind=${String(kind)}`
 								: undefined;
 						const reparse = (step: AnyUntypedNode | OwnRender, tolerance: AstTolerance) =>
@@ -1321,7 +1321,7 @@ export async function validateReadRenderParse(
 				// counts when EVERY candidate node that round-tripped
 				// also matched structurally — surfacing partial AST
 				// regressions even when entry-pass survives.
-				if (process.env.SITTIR_VALIDATOR_KIND_LOG) {
+				if (process.env.SMTREE_VALIDATOR_KIND_LOG) {
 					const outcome = kindHadCandidate ? (kindOk ? 'pass' : 'fail') : kindErrors.length > 0 ? 'fail' : 'neutral';
 					console.log(`KIND\t${recursive ? 'deep' : 'shallow'}\t${entry.name}\t${kind}\t${outcome}`);
 				}
@@ -1374,7 +1374,7 @@ export async function validateReadRenderParse(
 				if (entryOk) pass++;
 				if (entryAstMatch) astMatchPass++;
 			}
-			if (process.env.SITTIR_VALIDATOR_ENTRY_LOG) {
+			if (process.env.SMTREE_VALIDATOR_ENTRY_LOG) {
 				const outcome = !entryHadAnyCandidate ? 'skip' : entryOk ? 'pass' : 'fail';
 				const ast = entryHadAnyCandidate && entryAstMatch ? 'ast-pass' : 'ast-fail';
 				console.log(`ENTRY\t${recursive ? 'deep' : 'shallow'}\t${entry.name}\t${outcome}\t${ast}`);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import csharp from '../src/index.ts';
 
 const base = { name: { $type: csharp.kinds.Identifier, text: 'test' } as never, members: csharp.kinds.DeclarationListBodyWithoutBody as never };

@@ -2,22 +2,22 @@
 
 Measurements behind `docs/superpowers/specs/2026-10-01-shared-arena-design.md`, taken at master
 `69b821c18`; release native build, Apple M4 Pro, Node 26.10. Run from the root of a checkout at
-`69b821c18` whose natives are built: each script measures the checkout in `SITTIR_ROOT`, or else the
+`69b821c18` whose natives are built: each script measures the checkout in `SMTREE_ROOT`, or else the
 current directory. Commands that load a checkout name this folder by its path in the repo; the
 plain-node probes (`*.mjs`) run from this folder.
 
 **Refreshed 2026-10-04 at master `106475358`:** see `../transport/README.md` — this baseline re-taken
 on the same input bytes, plus the transport-macro probe and build-cost probes. The scripts here are
 kept as they were run, for the `69b821c18` numbers; only their checkout paths now come from
-`SITTIR_ROOT` or the current directory. The timings below did not reproduce at `69b821c18` on
+`SMTREE_ROOT` or the current directory. The timings below did not reproduce at `69b821c18` on
 2026-10-05 (the deep read of `engine.rs`: 42.9 ms here, 18.2 ms then); for comparisons across
 commits use the pairs in `../transport/README.md`, measured back to back.
 
 ## Baseline (current master)
 
 ```bash
-pnpm exec tsx --expose-gc docs/superpowers/probes/2026-10-01-shared-arena/2026-10-01/measure-boundary.mts rust rust/crates/sittir-core/src/engine.rs
-pnpm exec tsx --expose-gc docs/superpowers/probes/2026-10-01-shared-arena/2026-10-01/measure-boundary.mts rust rust/crates/sittir-core/src/spacing.rs
+pnpm exec tsx --expose-gc docs/superpowers/probes/2026-10-01-shared-arena/2026-10-01/measure-boundary.mts rust rust/crates/semmetree-core/src/engine.rs
+pnpm exec tsx --expose-gc docs/superpowers/probes/2026-10-01-shared-arena/2026-10-01/measure-boundary.mts rust rust/crates/semmetree-core/src/spacing.rs
 pnpm exec tsx --expose-gc docs/superpowers/probes/2026-10-01-shared-arena/2026-10-01/measure-boundary.mts typescript packages/common/src/create-engine.ts
 pnpm exec tsx docs/superpowers/probes/2026-10-01-shared-arena/2026-10-01/measure-rebuilt.mts rust        # also typescript, python
 pnpm exec tsx docs/superpowers/probes/2026-10-01-shared-arena/2026-10-01/measure-build.mts               # factory construction cost
@@ -31,9 +31,9 @@ Profiles (`profile-*.top.txt`) are the "top of stack" section of macOS `sample`,
 6 s at 1 ms, taken while `loop-deep-read.mts` loops one native call:
 
 ```bash
-pnpm exec tsx docs/superpowers/probes/2026-10-01-shared-arena/2026-10-01/loop-deep-read.mts rust rust/crates/sittir-core/src/engine.rs deep-read 14 &
+pnpm exec tsx docs/superpowers/probes/2026-10-01-shared-arena/2026-10-01/loop-deep-read.mts rust rust/crates/semmetree-core/src/engine.rs deep-read 14 &
 sample <pid> 6 1 -file out.txt
-pnpm exec tsx docs/superpowers/probes/2026-10-01-shared-arena/2026-10-01/loop-deep-read.mts rust rust/crates/sittir-core/src/engine.rs render-fixtures 16 &
+pnpm exec tsx docs/superpowers/probes/2026-10-01-shared-arena/2026-10-01/loop-deep-read.mts rust rust/crates/semmetree-core/src/engine.rs render-fixtures 16 &
 ```
 
 | | rust engine.rs 24.8 KB | rust spacing.rs 48.9 KB | ts create-engine.ts 8.9 KB |
@@ -54,12 +54,12 @@ pnpm exec tsx docs/superpowers/probes/2026-10-01-shared-arena/2026-10-01/loop-de
 The accessor walk in `measure-boundary.mts` guesses accessor names from storage keys and
 misses some, so "visited" is a lower bound; the per-visited-node costs stand.
 
-Deep-read profile (rust): tree-sitter navigation 85.0 %, sittir reader 4.5 %, malloc/free 3.3 %,
+Deep-read profile (rust): tree-sitter navigation 85.0 %, semmetree reader 4.5 %, malloc/free 3.3 %,
 V8 2.8 %, serde_json 2.7 %.
 
 Rebuilt render over the parity render fixtures (per slot value): rust 276 ns projection +
 371 ns native; typescript 276 + 434; python 273 + 393. Profile of the native call (rust):
-V8 and napi 71.0 %, napi-rs glue 6.4 %, sittir prepare and render 10.6 %, memmove 7.1 %,
+V8 and napi 71.0 %, napi-rs glue 6.4 %, semmetree prepare and render 10.6 %, memmove 7.1 %,
 malloc/free 4.1 %.
 
 Factory construction (rust): `identifier('x')` 0.9–1.4 µs; `binaryExpression` from built
@@ -75,9 +75,9 @@ regex 11 096 (56.3 %).
 ```bash
 cd docs/superpowers/probes/2026-10-01-shared-arena/2026-10-01/arena-proto
 CARGO_TARGET_DIR=$PWD/target ${CARGO:-cargo} build --release
-./target/release/arena-proto ../../../../../../rust/crates/sittir-core/src/engine.rs /tmp/engine.rs.image
+./target/release/arena-proto ../../../../../../rust/crates/semmetree-core/src/engine.rs /tmp/engine.rs.image
 node ../view-proto.mjs /tmp/engine.rs.image
-SITTIR_ROOT=$(git rev-parse --show-toplevel) pnpm exec tsx ../encode-proto.mts rust
+SMTREE_ROOT=$(git rev-parse --show-toplevel) pnpm exec tsx ../encode-proto.mts rust
 ```
 
 `arena-proto` uses the upstream tree-sitter grammars, not the generated parsers.

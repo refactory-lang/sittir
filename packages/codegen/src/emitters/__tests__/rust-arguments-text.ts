@@ -12,7 +12,7 @@ function argumentText(arg: RustArgumentInput): string {
 		case 'text':
 			return rustStringLiteral(arg.text);
 		case 'kindIds':
-			return `&[${arg.ids.map((id) => `::sittir_core::types::KindId(${id})`).join(', ')}]`;
+			return `&[${arg.ids.map((id) => `::semmetree_core::types::KindId(${id})`).join(', ')}]`;
 		case 'list':
 			return `[${argumentsText(arg.items)}]`;
 		case 'tuple':

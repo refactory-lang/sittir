@@ -12,7 +12,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { languageByName } from '../src/languages.ts';
 import { structureOf } from '../../../examples/helpers.ts';
 
@@ -33,7 +33,7 @@ const CASES: ReadonlyArray<{
 }> = [
 	// Mostly `//!` module documentation — the comments live between and around
 	// the root's children, which is exactly what a canonical re-spelling loses.
-	{ file: 'rust/crates/sittir-core/src/lib.rs', grammar: 'rust' },
+	{ file: 'rust/crates/semmetree-core/src/lib.rs', grammar: 'rust' },
 	// `#[...]` attribute arguments: a delimited token tree whose content the
 	// reader collapses to bare text, in a slot with no kind to route it by.
 	{ file: 'packages/tools/tests/emit/__fixtures__/dogfood-rust.rs', grammar: 'rust' },

@@ -1,10 +1,10 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import { allGrammars, grammarPackage } from '../grammars.ts';
 import { evaluatePackage } from '../dsl/evaluate-package.ts';
-import { isParserHiddenName } from '@sittir/model/rule-patterns';
+import { isParserHiddenName } from '@semmetree/model/rule-patterns';
 import { kindTypeName, lowerCamelCase } from '../compiler/model/casing.ts';
 
 const escaped = (text: string): string => text.replace(/[$]/g, '\\$&');
@@ -40,7 +40,7 @@ describe('a hidden copy', () => {
 		it(`${grammar}: names nothing in the generated code`, async () => {
 			const pkg = grammarPackage(grammar);
 			const { splitFrom = {} } = await evaluatePackage(pkg);
-			const carried = aliasedSymbols(JSON.parse(readFileSync(join(pkg.dir, '.sittir', 'src', 'grammar.json'), 'utf8')).rules, new Set());
+			const carried = aliasedSymbols(JSON.parse(readFileSync(join(pkg.dir, '.smtree', 'src', 'grammar.json'), 'utf8')).rules, new Set());
 			const copies = Object.keys(splitFrom).filter(isParserHiddenName);
 			const named = generatedSources(join(pkg.dir, 'src')).flatMap((file) => {
 				const text = readFileSync(file, 'utf8');

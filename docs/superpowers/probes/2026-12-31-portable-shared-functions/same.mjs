@@ -1,6 +1,6 @@
 // Reads and builds every source file through one built language package, puts seven odd values into each
 // slot once, and writes what came out. Two packages behave the same when their two files are equal.
-// node same.mjs <built package> <built @sittir/common> <folder of sources> <extension> <object|arena> <output file>
+// node same.mjs <built package> <built @semmetree/common> <folder of sources> <extension> <object|arena> <output file>
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';

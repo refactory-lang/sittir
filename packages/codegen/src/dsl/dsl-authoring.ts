@@ -7,7 +7,7 @@ import { refine as refineImpl, type FormMap, type RefineOptions, type RefinePlac
 import { edit as editImpl, replace as replaceImpl } from './transform/transform.ts';
 import { copy as copyImpl, type CopyOptions } from './primitives/copy.ts';
 import { spellings as spellingsImpl, type SpellingOptions, type SpellingRule } from './primitives/spellings.ts';
-import type { FieldRule, AliasRule, GrammarRule, SymbolRule, PrecRule, PrecLeftRule, PrecRightRule, PrecDynamicRule, ReservedRule, TokenRule, ImmediateTokenRule } from '@sittir/model/grammar-json';
+import type { FieldRule, AliasRule, GrammarRule, SymbolRule, PrecRule, PrecLeftRule, PrecRightRule, PrecDynamicRule, ReservedRule, TokenRule, ImmediateTokenRule } from '@semmetree/model/grammar-json';
 import type { AuthoringRule, ToGrammarRule } from '../grammar-shapes/authoring-rule.ts';
 import type { ExternalRole } from '../types/ir.ts';
 

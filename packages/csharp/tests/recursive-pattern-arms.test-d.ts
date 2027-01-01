@@ -1,7 +1,7 @@
 /**
  * Type-level pins: every arm of a recursive pattern that holds a designation builds, whichever clauses it holds.
  *
- * Compile-time only: `pnpm --filter @sittir/csharp type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/csharp type-check`.
  */
 
 import type * as T from '../src/types.ts';

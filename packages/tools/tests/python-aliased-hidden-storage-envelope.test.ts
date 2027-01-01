@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { sharedEngine } from '@sittir/common/testing';
+import { sharedEngine } from '@semmetree/common/testing';
 import python from '../../python/src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { loadSlotAccessorOf } from '../src/validate/common.ts';
 
 const py = await sharedEngine(() => createEngine(python, { nodeStorage: 'object' }));

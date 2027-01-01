@@ -11,7 +11,7 @@ export const comparePublicNames: CommandModule = {
 			.option('--limit <names>', 'Names shown per row', '14')
 			.option('--json <path>', 'Also write the whole comparison as JSON')
 			.action(async (grammars: string[], opts: { base: string; head?: string; limit: string; json?: string }) => {
-				const { runComparePublicNames, resolveGrammars } = await import('@sittir/tools');
+				const { runComparePublicNames, resolveGrammars } = await import('@semmetree/tools');
 				const code = await runComparePublicNames({ grammars: resolveGrammars(grammars), base: opts.base, head: opts.head, limit: Number(opts.limit), json: opts.json });
 				if (code !== 0) process.exitCode = code;
 			});

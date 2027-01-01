@@ -1,5 +1,5 @@
 /**
- * Type-level convergence assertion for @sittir/typescript (spec 008 SC-010).
+ * Type-level convergence assertion for @semmetree/typescript (spec 008 SC-010).
  * See the rust package's version for the rationale.
  */
 
@@ -21,7 +21,7 @@ import type {
 	SwitchBody
 } from '../src/index.ts';
 import type { buildFormalParametersElements } from '../src/factories/raw.ts';
-import type { Admit } from '@sittir/types';
+import type { Admit } from '@semmetree/types';
 
 type Equals<A, B> = (<T>() => T extends A ? 1 : 2) extends <T>() => T extends B ? 1 : 2 ? true : false;
 

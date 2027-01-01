@@ -11,7 +11,7 @@
 // placement. An allocation longer than a chunk takes a chunk of its own,
 // sized to it, and leaves the shared one open, as the engine's writer does;
 // such allocations (error regions' side records, long lists) are the same
-// under every placement. Each read's words come from the census (SITTIR_CENSUS_READS),
+// under every placement. Each read's words come from the census (SMTREE_CENSUS_READS),
 // less the navigation every option removes (leaf rows, record entries, run
 // lengths no kept run needs, the kind of the side record's at, node facts
 // outside aliased, extra and error records) and with the side record's

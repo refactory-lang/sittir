@@ -17,7 +17,7 @@ const exportTarget = (specifier: string): string | undefined => {
 it("loads every workspace module the pinned reader's child runs from its package's source, never its build", () => {
 	const built = moduleClosure(REPO_ROOT, [relative(REPO_ROOT, CHILD_ENTRY)]).flatMap((file) =>
 		runtimeSpecifiers(readFileSync(join(REPO_ROOT, file), 'utf8'))
-			.filter((specifier) => specifier.startsWith('@sittir/') && exportTarget(specifier)?.startsWith('./src/') !== true)
+			.filter((specifier) => specifier.startsWith('@semmetree/') && exportTarget(specifier)?.startsWith('./src/') !== true)
 			.map((specifier) => `${file}: ${specifier} -> ${exportTarget(specifier)}`)
 	);
 	expect(built).toEqual([]);

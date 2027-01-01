@@ -3,7 +3,7 @@
  * lambda, and the operand of a postfix `++` or `--` a primary or another postfix expression. A looser
  * expression stands there only in parentheses.
  *
- * Compile-time only: `pnpm --filter @sittir/java type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/java type-check`.
  */
 
 import type * as T from '../src/types.ts';

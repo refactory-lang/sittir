@@ -1,4 +1,4 @@
-import type { RuntimeRule } from '@sittir/model/runtime-shapes';
+import type { RuntimeRule } from '@semmetree/model/runtime-shapes';
 import { wireGetCurrentRuleKind, wireRegisterRefineForms } from '../wire/wire.ts';
 import type { RefineForm } from '../wire/wire.ts';
 
@@ -9,13 +9,13 @@ export interface RefineOptions {
 }
 
 export interface RefinePlaceholder {
-	readonly __sittirPlaceholder: 'refine';
+	readonly __semmetreePlaceholder: 'refine';
 	readonly forms: FormMap;
 	readonly default?: string;
 }
 
 export function isRefinePlaceholder(v: unknown): v is RefinePlaceholder {
-	return !!v && typeof v === 'object' && (v as { __sittirPlaceholder?: unknown }).__sittirPlaceholder === 'refine';
+	return !!v && typeof v === 'object' && (v as { __semmetreePlaceholder?: unknown }).__semmetreePlaceholder === 'refine';
 }
 
 function isRefineOptions(v: unknown): v is RefineOptions {
@@ -31,7 +31,7 @@ export function refine(
 	maybeOptions?: RefineOptions
 ): RuntimeRule | RefinePlaceholder {
 	if (formsOrOptions === undefined || (maybeOptions === undefined && isRefineOptions(formsOrOptions))) {
-		const placeholder = { __sittirPlaceholder: 'refine' as const, forms: originalOrForms as FormMap };
+		const placeholder = { __semmetreePlaceholder: 'refine' as const, forms: originalOrForms as FormMap };
 		return formsOrOptions === undefined ? placeholder : { ...placeholder, default: (formsOrOptions as RefineOptions).default };
 	}
 	const original = originalOrForms as RuntimeRule;

@@ -10,9 +10,9 @@
 // given back alone. And an edit that copies the parts it keeps prints what the
 // same edit that leaves them where they are does.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { allGrammars } from '@sittir/codegen/grammars';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { createEngine } from '@semmetree/common';
+import { allGrammars } from '@semmetree/codegen/grammars';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import { loadCorpusEntries, loadStorageKindNameFromId } from '../src/validate/common.ts';
 import { languageByName } from '../src/languages.ts';
 

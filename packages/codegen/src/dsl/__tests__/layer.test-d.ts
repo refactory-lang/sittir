@@ -1,5 +1,5 @@
 import { describe, expectTypeOf, it } from 'vitest';
-import type { FieldRule, PatternRule, SeqRule, StringRule, SymbolRule, TokenRule } from '@sittir/model/grammar-json';
+import type { FieldRule, PatternRule, SeqRule, StringRule, SymbolRule, TokenRule } from '@semmetree/model/grammar-json';
 import { enrich, field, wire } from '../dsl-authoring.ts';
 import type { WithEnrichedShape } from '../enrich.ts';
 import type { LayerConfig } from '../layer.ts';

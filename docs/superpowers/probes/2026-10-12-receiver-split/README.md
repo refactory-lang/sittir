@@ -7,7 +7,7 @@ grammar edit, `lead`. What does the edit cost rust's `parameters` and typescript
 erasable in both executions of the grammar? What does `@receiver` capture: the list item, or the
 `self_parameter` inside it?
 
-The edit was first measured splitting the list's first position (the container form). sittir's
+The edit was first measured splitting the list's first position (the container form). semmetree's
 model refused that list, so the maintainer asked for two rules instead: a receiver form, in which
 the receiver leads the rest of the list, and the plain list. Which shape of the two rules does the
 model accept as is? What does the edit name, and how do `()`, `(&self)`, `(&self,)`, `(&self, a)`
@@ -21,7 +21,7 @@ split by themselves, with no group from enrich?
   `seq(field('receiver', LEAD), optional(seq(',', optional(field('elements', <list>)))))`.
   - enrich lifts the receiver form's `,` and the list after it into a group, `<receiver
     form>_group`, which holds the list. The edit runs after enrich, so enrich runs again, whole,
-    over every rule the edit creates (question 22). With the group, sittir's model accepts the
+    over every rule the edit creates (question 22). With the group, semmetree's model accepts the
     shape in both grammars as is, and every validation row passes.
   - Every case round-trips byte for byte, `(&self,)` included, except that typescript's `this: T`
     renders `this : T`. Without the group, a lone comma after the receiver is dropped.
@@ -129,11 +129,11 @@ prototype maps only the list's name; the probe's grammars carry no renames.
 **Both executions.** `grammar.bindings.ts` holds only calls of the DSL's functions on literals,
 and the prototype adds only interfaces and functions to `bind.ts`, so Node's type stripping runs
 both unchanged. Every lead run below exercises both executions: tree-sitter generated the edited
-grammar through Node, and sittir's codegen evaluated it.
-- Tree-sitter's CLI runs `grammar.sittir.ts` through `.sittir/grammar.js`, and sittir's
+grammar through Node, and semmetree's codegen evaluated it.
+- Tree-sitter's CLI runs `grammar.smtree.ts` through `.smtree/grammar.js`, and semmetree's
   `evaluate()` runs it with its own DSL.
-- Each calls `sittirGrammar`, and so the same `bindGrammar` and `leadGrammar`. The parser and
-  sittir's model see one edit, and `this_parameter` is a parser kind, not a phantom.
+- Each calls `semmetreeGrammar`, and so the same `bindGrammar` and `leadGrammar`. The parser and
+  semmetree's model see one edit, and `this_parameter` is a parser kind, not a phantom.
 - The two DSLs spell an optional differently: `OPTIONAL` against `CHOICE[x, BLANK]`.
   `leadGrammar` reads a list's trailing separator in either spelling, and writes the choice it
   builds in the list's own.
@@ -198,17 +198,17 @@ grammar through Node, and sittir's codegen evaluated it.
   - applies `leadGrammar` in `bindGrammar`;
   - exports the two builders from `dsl-authoring.ts`;
   - has six measurement hooks, each an environment variable:
-    - `SITTIR_SCRATCH_LEAD_FORM` picks the form: `container` (the default), `two-rules-repeat`,
+    - `SMTREE_SCRATCH_LEAD_FORM` picks the form: `container` (the default), `two-rules-repeat`,
       `two-rules`, `two-rules-tail`, `two-rules-plain`, `two-rules-plain-group`,
       `two-rules-items` or `two-arms`;
-    - `SITTIR_SCRATCH_LEAD_REST_IN_PLACE` narrows the rest's shared visible kinds in place;
-    - `SITTIR_SCRATCH_LEAD_CONFLICTS` names a JSON list of conflict sets, which `leadGrammar`
+    - `SMTREE_SCRATCH_LEAD_REST_IN_PLACE` narrows the rest's shared visible kinds in place;
+    - `SMTREE_SCRATCH_LEAD_CONFLICTS` names a JSON list of conflict sets, which `leadGrammar`
       appends to the grammar's conflicts;
-    - `SITTIR_SCRATCH_PINS` names a JSON list of transports, which replaces the grammar's boxed
+    - `SMTREE_SCRATCH_PINS` names a JSON list of transports, which replaces the grammar's boxed
       payloads (`render-module.ts`);
-    - `SITTIR_SCRATCH_PAYLOADS` names a file, where the payload ceiling check writes the pinned
+    - `SMTREE_SCRATCH_PAYLOADS` names a file, where the payload ceiling check writes the pinned
       and payload transports; the check then drops the pins no choice holds;
-    - `SITTIR_SCRATCH_LENIENT_READ_TESTS` turns a portable read test's refusal into a
+    - `SMTREE_SCRATCH_LENIENT_READ_TESTS` turns a portable read test's refusal into a
       `[scratch]` warning (`read-tests.ts`).
 - `WT=<worktree> [FORM=<form>] [INPLACE=1] [ALLOW=<code>] [CONFLICTS=] run.sh <grammar> <mode> [out]`
   sets the mode (`configure.py`), regenerates the grammar (`gen --all`) and records:
@@ -480,7 +480,7 @@ Typescript (`typescript-samples-*.txt`):
    - Typescript's item is the parameter itself.
    - Capturing the `self_parameter` instead would put the field inside the item, where only a
      list position could reach it.
-3. **sittir's model has no list with a leading element.** It models a list as one slot of like
+3. **semmetree's model has no list with a leading element.** It models a list as one slot of like
    elements: the head and the repeated element must be one field of one shape. The container
    form's head is a choice of two fields, so the list is modeled as a compound of two slots
    instead.
@@ -746,7 +746,7 @@ Typescript (`typescript-samples-*.txt`):
     `statement.import.type` refinement. A refinement could not hold it: `export type * from` is
     one node with the `type` keyword and the `*`, so it would be `statement.export.all` and a
     type refinement at once. Flow's `import typeof` stays `statement.import.typeof`.
-22. **How the edit's output meets enrich's group synthesis.** **Superseded by Q-S15 (2026-10-13):** complete grammar.sittir enrich→wire, require the configured bindings layer's enrich to be a strict no-op, then wire binding edits. There is no enrich after those edits. Reuse the canonical wire/group primitive when minting receiver groups; preserve one naming derivation. Automatic variant stamping runs in the shared DSL on grammar()'s final result. The earlier ruling below is historical evidence, not the implementation order.
+22. **How the edit's output meets enrich's group synthesis.** **Superseded by Q-S15 (2026-10-13):** complete grammar.smtree enrich→wire, require the configured bindings layer's enrich to be a strict no-op, then wire binding edits. There is no enrich after those edits. Reuse the canonical wire/group primitive when minting receiver groups; preserve one naming derivation. Automatic variant stamping runs in the shared DSL on grammar()'s final result. The earlier ruling below is historical evidence, not the implementation order.
 
     Earlier ruling by the maintainer: enrich
     runs again, whole, over every rule a grammar-bindings edit newly creates, "pretty much splits

@@ -3,7 +3,7 @@
  * the cases it must report as a difference, and the one spelling
  * difference it must not.
  *
- * Compile-time only: `pnpm --filter @sittir/types type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/types type-check`.
  */
 
 import type { Expect, IsNever, RowDiffersFromCall, SameArguments } from './support/row-is-the-call.ts';

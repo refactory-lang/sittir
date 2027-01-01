@@ -1,6 +1,6 @@
-# @sittir/go
+# @semmetree/go
 
-Typed Go IR builders generated from the `tree-sitter-go` grammar by `@sittir/codegen`.
+Typed Go IR builders generated from the `tree-sitter-go` grammar by `@semmetree/codegen`.
 
 Regenerate:
 
@@ -9,4 +9,4 @@ pnpm exec tsx packages/cli/src/cli.ts gen --grammar go --all --output packages/g
 ```
 
 This grammar is not yet part of the default validation gates. Once it matures, add
-`"sittir": { "stable": true }` to `package.json`.
+`"semmetree": { "stable": true }` to `package.json`.

@@ -2,7 +2,7 @@
 //!
 //! Grammar crates provide a small [`EngineGrammar`] adapter for parser setup,
 //! template hash lookup, and render dispatch. This module owns the generic
-//! parse/read/render/edit state machine so `sittir-{lang}` crates stay
+//! parse/read/render/edit state machine so `semmetree-{lang}` crates stay
 //! thin and grammar-owned.
 //!
 //! ## Engine / ParsedTree split

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { GRAMMAR_ENTRY } from '@sittir/model/grammars';
+import { GRAMMAR_ENTRY } from '@semmetree/model/grammars';
 import { grammarPackages } from '../../grammars.ts';
 import { evaluateDsl } from '../../dsl/evaluate.ts';
 import { ENRICHED_SHAPE_FILE, emitEnrichedShapeSource, enrichedShapeFile } from '../emit-grammar-shape.ts';

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import rust from '../src/index.ts';
 
 type List = Iterable<unknown> & { $with: { items(...items: unknown[]): { $render(): string } } };

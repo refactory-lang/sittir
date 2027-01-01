@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs';
 import { grammarPackage, layerPath, packageRequire, type GrammarPackage } from '../grammars.ts';
-import { upstreamPackage } from '@sittir/model/grammars';
+import { upstreamPackage } from '@semmetree/model/grammars';
 
 const GRAMMAR_JS_SUBPATHS: Record<string, string> = {
 	typescript: 'typescript/grammar.js'
@@ -16,7 +16,7 @@ export interface PackageSourceOptions {
 }
 
 export function packageSourceEntry(pkg: GrammarPackage, { base = false, unbound = false }: PackageSourceOptions = {}): string {
-	const entry = layerPath(pkg, unbound ? 'sittir' : 'top');
+	const entry = layerPath(pkg, unbound ? 'semmetree' : 'top');
 	return !base && existsSync(entry) ? entry : packageGrammarJsPath(pkg);
 }
 

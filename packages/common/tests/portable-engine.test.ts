@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import python from '@sittir/python';
-import rust from '@sittir/rust';
-import typescript from '@sittir/typescript';
+import python from '@semmetree/python';
+import rust from '@semmetree/rust';
+import typescript from '@semmetree/typescript';
 import { createEngine } from '../src/create-engine.ts';
 import { ParseErrors } from '../src/parse-errors.ts';
 import { recordOf } from '../src/utils.ts';

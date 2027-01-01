@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { AnyUntypedNode } from '@sittir/types';
+import type { AnyUntypedNode } from '@semmetree/types';
 import { inEngine } from '../src/engine-scope.ts';
 import { factoryNode } from './support/factory-node.ts';
 import { liveHandle } from './support/fake-engine.ts';

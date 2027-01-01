@@ -1,6 +1,6 @@
-import { isParserHiddenName } from '@sittir/model/rule-patterns';
-import { CHOICE, OPTIONAL, REPEAT, REPEAT1, SEQ, SYMBOL } from '@sittir/model/rule-types';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import { isParserHiddenName } from '@semmetree/model/rule-patterns';
+import { CHOICE, OPTIONAL, REPEAT, REPEAT1, SEQ, SYMBOL } from '@semmetree/model/rule-types';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
 import { isBlank, separatedListBodyInfo, symbolFactsOf, type SymbolSource } from '../../dsl/rule-patterns.ts';
 import { catalogSymbolSource, predictedEntriesOf } from '../../dsl/symbol-table.ts';
 import type { RawGrammar } from '../types.ts';

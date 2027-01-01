@@ -32,7 +32,7 @@ The [binding reader](../../../../packages/codegen/src/bindings/pinned-vocabulary
 
 ### Names in TypeScript
 
-The [grammar](../../../../packages/typescript/grammar.sittir.ts#L1281-L1297) and [regression cases](../../../../packages/typescript/tests/portable-compiler-names.test.ts#L140-L153) already distinguish the declaration from what it references. Preserve those names.
+The [grammar](../../../../packages/typescript/grammar.smtree.ts#L1281-L1297) and [regression cases](../../../../packages/typescript/tests/portable-compiler-names.test.ts#L140-L153) already distinguish the declaration from what it references. Preserve those names.
 
 | Source | Declared identity | Separate fact |
 | --- | --- | --- |

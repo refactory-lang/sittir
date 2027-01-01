@@ -1,8 +1,8 @@
 import { breakingKindsRefOfText, layoutKindsRefOfText } from '../compiler/model/layout-kinds.ts';
 import { isDepthText, DEPTH_BREAK } from '../dsl/primitives/spacing.ts';
-import { DEDENT_TEXT, INDENT_TEXT } from '@sittir/model/spacing';
-import type { JoinArm, TextNode, SlotNode, SeamNode, TokenSeamNode, IfArm, IfNode, RepeatNode, BodyNode, Body } from '@sittir/model/render-body';
-import { armOf, bothArms, concat, text } from '@sittir/model/render-body';
+import { DEDENT_TEXT, INDENT_TEXT } from '@semmetree/model/spacing';
+import type { JoinArm, TextNode, SlotNode, SeamNode, TokenSeamNode, IfArm, IfNode, RepeatNode, BodyNode, Body } from '@semmetree/model/render-body';
+import { armOf, bothArms, concat, text } from '@semmetree/model/render-body';
 import type { JoinArmInput, RenderStatementInput, RenderTestInput } from './inputs/render-module.ts';
 
 export function isWhitespaceOnly(text: string): boolean {

@@ -1,6 +1,6 @@
-# @sittir/codegen
+# @semmetree/codegen
 
-The grammar DSL, compiler model, and emitters that derive Sittir's language APIs and native render modules.
+The grammar DSL, compiler model, and emitters that derive Semmetree's language APIs and native render modules.
 
 The compiler consumes the grammar entry plus tree-sitter's generated metadata, then evaluates, links, normalizes, simplifies, and assembles a canonical model. Emitters derive the TypeScript and Rust artifacts from that model. The active renderer is generated Rust, not a template engine.
 

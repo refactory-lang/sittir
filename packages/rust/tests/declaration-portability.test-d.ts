@@ -4,12 +4,12 @@
  * setters is exported without an annotation, so the program's declaration emit
  * must name every type its hover shows (TS2883 or TS4023 otherwise).
  *
- * Compile-time only: `pnpm --filter @sittir/rust type-check` reports TS2883, and
+ * Compile-time only: `pnpm --filter @semmetree/rust type-check` reports TS2883, and
  * `declaration-emit.test.ts` writes the declarations, which is what reports TS4023.
  */
 
 import rust from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const rs = await createEngine(rust);
 const rsStrict = await createEngine(rust, { api: 'strict' });

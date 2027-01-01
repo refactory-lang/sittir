@@ -14,7 +14,7 @@ import type {
 	QuerySlots,
 	Rendered,
 	StructureTable
-} from '@sittir/types';
+} from '@semmetree/types';
 import { HANDLE, isLeafLiteral, isObjectNode, NOT_EDITABLE, type ObjectLink } from './handle.ts';
 import type { NodeData, ObjectStorage } from './object-storage.ts';
 import { assertHoldsTree, treeOf } from './tree-token.ts';
@@ -175,10 +175,10 @@ export function renderText(handle: EngineHandle | undefined, node: object): stri
 	return handle.current.render(node as AnyUntypedNode).toString();
 }
 
-const BUILDER_KIND = Symbol('sittir.builderKind');
-const BUILDER_TAKES = Symbol('sittir.builderTakes');
-const FORWARDS_TO: unique symbol = Symbol('sittir.builderForwardsTo');
-const TAKES_AT_LEAST: unique symbol = Symbol('sittir.builderTakesAtLeast');
+const BUILDER_KIND = Symbol('semmetree.builderKind');
+const BUILDER_TAKES = Symbol('semmetree.builderTakes');
+const FORWARDS_TO: unique symbol = Symbol('semmetree.builderForwardsTo');
+const TAKES_AT_LEAST: unique symbol = Symbol('semmetree.builderTakesAtLeast');
 
 export interface BuilderCount {
 	readonly kind?: number | string | undefined;

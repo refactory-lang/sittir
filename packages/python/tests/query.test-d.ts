@@ -5,13 +5,13 @@
  * narrowed type, slot views carry the accessor's item type, a built node and a
  * copy from `$with` are searched like a parsed one, and a draft has no `$query`.
  *
- * Compile-time only: `pnpm --filter @sittir/python type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/python type-check`.
  */
 
 import type * as T from '../src/types.ts';
 import python from '../src/index.ts';
-import { createEngine } from '@sittir/common';
-import type { View } from '@sittir/types';
+import { createEngine } from '@semmetree/common';
+import type { View } from '@semmetree/types';
 
 type Equals<A, B> = (<X>() => X extends A ? 1 : 2) extends <X>() => X extends B ? 1 : 2 ? true : false;
 function expectTrue<_T extends true>(): void {}

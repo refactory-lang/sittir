@@ -34,7 +34,7 @@ model treats a token as opaque. And where a token is one regex — `shebang`
 `/#!.*/`, `metavariable` `/\$[a-zA-Z_]\w*/` — the regex has structure the
 author could name and nothing reads.
 
-Meanwhile `renderAs` gives an external symbol a sittir-side rule body because
+Meanwhile `renderAs` gives an external symbol a semmetree-side rule body because
 the parser has none. It is the right idea applied only where it was forced.
 
 ## Decision
@@ -125,7 +125,7 @@ exactly the literals the template writes — one rule, read by both. Hence:
 
 ## Where it applies
 
-The census is `.sittir/src/grammar.json`: a `token(seq(…))` whose first or
+The census is `.smtree/src/grammar.json`: a `token(seq(…))` whose first or
 last member is a string, or a single pattern whose regex opens or closes on
 a literal. Nine kinds across the three grammars:
 
@@ -357,7 +357,7 @@ for the reader.
 
 A string's delimiters are mostly spelling. The one part that carries meaning is a Python string's prefix. Python's
 `string_start` and `string_end` and Rust's `raw_string_literal_start` and `_end` are scanner tokens, so their
-`renderAs` bodies are sittir-only. Each body is a structured token whose fields name the facets:
+`renderAs` bodies are semmetree-only. Each body is a structured token whose fields name the facets:
 
 | token | facets |
 | --- | --- |
@@ -442,7 +442,7 @@ start's `quote` member. A string has one content fact on the portable surface, w
 
 A delimiter facet that is neither input nor derivable is a compile-time diagnostic.
 
-**Native Prepare fills every derived facet, and JS computes none.** One generic validator in `sittir-core`, driven
+**Native Prepare fills every derived facet, and JS computes none.** One generic validator in `semmetree-core`, driven
 by the stamped facts, checks every delimiter against the content, whether the delimiter was filled or carried from a
 read.
 

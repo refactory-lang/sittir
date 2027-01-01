@@ -2,11 +2,11 @@
  * Type-level pins for a slot's hints: they take the element type its read
  * gives, a fold's narrowing included.
  *
- * Compile-time only: `pnpm --filter @sittir/rust type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/rust type-check`.
  */
 
 import rust from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import type * as T from '../src/types.ts';
 
 const rs = await createEngine(rust);

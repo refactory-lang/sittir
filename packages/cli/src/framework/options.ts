@@ -1,5 +1,5 @@
 import { type Command, Option } from 'commander';
-import { allGrammars } from '@sittir/codegen/grammars';
+import { allGrammars } from '@semmetree/codegen/grammars';
 
 /** Add `-g, --grammar <name>` (choices: every grammar package on disk). Returns the command for chaining. */
 export function withGrammar(cmd: Command): Command {

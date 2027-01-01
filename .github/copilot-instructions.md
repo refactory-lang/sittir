@@ -1,4 +1,4 @@
-# Copilot instructions for `sittir`
+# Copilot instructions for `semmetree`
 
 Use [`CLAUDE.md`](../CLAUDE.md) as the single source of truth for repository-specific commands, architecture, conventions, and workflow rules.
 

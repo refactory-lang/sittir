@@ -1,7 +1,7 @@
 import { afterAll, describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { sharedEngine } from '@sittir/common/testing';
-import { PLAIN_KINDS } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { sharedEngine } from '@semmetree/common/testing';
+import { PLAIN_KINDS } from '@semmetree/common/utils';
 import python from '../../../../python/src/index.ts';
 import { disposeNativeEngines, kindViewOf, loadNativeEngine, loadSlotAccessorOf, materializeDetached, parseNativeTree, readNodeOf } from '../common.ts';
 import { selfContainedRenderInput } from '../read-render-parse.ts';

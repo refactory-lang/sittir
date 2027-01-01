@@ -2,7 +2,7 @@ interface Census {
 	live: number;
 }
 
-const KEY = Symbol.for('sittir.engineCensus');
+const KEY = Symbol.for('semmetree.engineCensus');
 
 const census = ((globalThis as Record<symbol, Census | undefined>)[KEY] ??= { live: 0 });
 

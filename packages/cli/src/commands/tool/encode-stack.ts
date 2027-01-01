@@ -7,7 +7,7 @@ export const encodeStack: CommandModule = {
 	register: (program) => {
 		defineCommand(program, encodeStack)
 			.argument('[grammars...]', 'Grammars whose built addons to check (default: every stable grammar)', [])
-			.option('--addon <paths...>', 'Unstripped addon files to check instead of the copy each release build keeps (sittir-<grammar>.<platform>.node)')
+			.option('--addon <paths...>', 'Unstripped addon files to check instead of the copy each release build keeps (semmetree-<grammar>.<platform>.node)')
 			.option(
 				'--objdump <path>',
 				"llvm-objdump to disassemble with (default: $LLVM_OBJDUMP, then the pinned Rust toolchain's llvm-tools, then xcrun on macOS)"
@@ -16,7 +16,7 @@ export const encodeStack: CommandModule = {
 			.option('--json', 'Print the measurements as JSON')
 			.action(
 				async (grammars: string[], opts: { addon?: string[]; objdump?: string; paths?: boolean; json?: boolean }) => {
-					const { encodeStack: runEncodeStack } = await import('@sittir/tools');
+					const { encodeStack: runEncodeStack } = await import('@semmetree/tools');
 					const code = await runEncodeStack({
 						grammars,
 						addons: opts.addon,

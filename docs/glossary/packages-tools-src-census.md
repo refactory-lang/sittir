@@ -1,6 +1,6 @@
 # `packages/tools/src/census` — Function Glossary
 
-Grammar-wide censuses run as `sittir tool <name>`.
+Grammar-wide censuses run as `semmetree tool <name>`.
 
 ---
 
@@ -8,7 +8,7 @@ Grammar-wide censuses run as `sittir tool <name>`.
 
 The loose surface builds a bare string as the first text kind, in lexical rank order, that a slot admits and whose check accepts it. This census lists where that order decides between two kinds: for every slot's candidate text kinds (`slotResolverKinds` over `leafTextChecks`, the checks the emitted registry prints), each ranked pair reports the texts of the lower-ranked kind that the higher-ranked kind also accepts — a string the loose surface builds as the winner. A fixed-text loser is tested by its values exactly; a pattern loser is tested by the texts its kind has in the parsed corpus.
 
-Known limit: corpus samples come from the tree-sitter tree, so a loser the tree never names — a sittir mint such as a number variant or `char_literal_empty` — has no samples. Such a pair is listed as `UNSAMPLED` rather than counted clean.
+Known limit: corpus samples come from the tree-sitter tree, so a loser the tree never names — a semmetree mint such as a number variant or `char_literal_empty` — has no samples. Such a pair is listed as `UNSAMPLED` rather than counted clean.
 
 ### `packages/tools/src/census/text-kind-overlap.ts::corpusTextsByKind`
 

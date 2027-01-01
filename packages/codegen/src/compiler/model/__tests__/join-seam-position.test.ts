@@ -5,9 +5,9 @@ import { languageAt } from '../../../engine-loader.ts';
 import { grammarPackage } from '../../../grammars.ts';
 import { leavesOf, ParseOracle, standsAtSeam } from '../join-seams/oracle.ts';
 
-const sittir = join(grammarPackage('rust').dir, '.sittir');
-const { rules } = JSON.parse(readFileSync(join(sittir, 'src/grammar.json'), 'utf8'));
-const oracle = new ParseOracle(await languageAt(join(sittir, 'parser.wasm')));
+const semmetree = join(grammarPackage('rust').dir, '.smtree');
+const { rules } = JSON.parse(readFileSync(join(semmetree, 'src/grammar.json'), 'utf8'));
+const oracle = new ParseOracle(await languageAt(join(semmetree, 'parser.wasm')));
 afterAll(() => oracle[Symbol.dispose]());
 
 const seamsAt = (source: string, previous: string, next: string, nth: number, seams: readonly string[]): readonly string[] => {

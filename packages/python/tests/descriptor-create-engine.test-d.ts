@@ -1,6 +1,6 @@
-import { createEngine } from '@sittir/common';
-import type { Engine } from '@sittir/types';
-import python, { type PythonAPI } from '@sittir/python';
+import { createEngine } from '@semmetree/common';
+import type { Engine } from '@semmetree/types';
+import python, { type PythonAPI } from '@semmetree/python';
 
 // The descriptor's createEngine takes exactly what createEngine(python, …) takes.
 const viaDescriptor: Promise<Engine<PythonAPI>> = python.createEngine();

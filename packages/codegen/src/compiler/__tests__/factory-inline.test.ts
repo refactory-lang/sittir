@@ -13,12 +13,12 @@ import { wire } from '../../dsl/wire/wire.ts';
 import type { AssembledNodeMap } from '../assemble.ts';
 import { emptyBase } from '../../__tests__/helpers/empty-base.ts';
 import { grammarPackage } from '../../grammars.ts';
-import { NO_FILE_TYPES } from '@sittir/model/upstream-file-types';
+import { NO_FILE_TYPES } from '@semmetree/model/upstream-file-types';
 
 // evaluate() reads a module from disk, so an inline grammar has to become a
 // real file. The chain below mirrors generate()'s own phase order.
 async function compileGrammarSource(source: string): Promise<AssembledNodeMap> {
-	const dir = mkdtempSync(resolve(tmpdir(), 'sittir-factory-inline-'));
+	const dir = mkdtempSync(resolve(tmpdir(), 'semmetree-factory-inline-'));
 	const entry = resolve(dir, 'grammar.js');
 	writeFileSync(entry, source, 'utf8');
 	try {
@@ -49,7 +49,7 @@ async function compileGrammarSource(source: string): Promise<AssembledNodeMap> {
 }
 
 async function diagnoseGrammarSource(source: string) {
-	const dir = mkdtempSync(resolve(tmpdir(), 'sittir-factory-inline-'));
+	const dir = mkdtempSync(resolve(tmpdir(), 'semmetree-factory-inline-'));
 	const entry = resolve(dir, 'grammar.js');
 	writeFileSync(entry, source, 'utf8');
 	try {
@@ -79,7 +79,7 @@ describe('factoryInline', () => {
 	});
 
 	it('collects the declared names onto the raw grammar', async () => {
-		const dir = mkdtempSync(resolve(tmpdir(), 'sittir-factory-inline-raw-'));
+		const dir = mkdtempSync(resolve(tmpdir(), 'semmetree-factory-inline-raw-'));
 		const entry = resolve(dir, 'grammar.js');
 		writeFileSync(entry, nestableGrammar(',\n  factoryInline: ($) => [$.in_path]'), 'utf8');
 		try {

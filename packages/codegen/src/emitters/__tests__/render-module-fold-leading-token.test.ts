@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { NO_JOINS } from '@sittir/model/join-seams';
-import { slot } from '@sittir/model/render-body';
+import { NO_JOINS } from '@semmetree/model/join-seams';
+import { slot } from '@semmetree/model/render-body';
 import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../../__tests__/helpers/linked.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';

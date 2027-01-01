@@ -22,13 +22,13 @@ Apply it concretely:
 
 ## Fix the generator, not the generated output
 
-Generated files are derived artifacts. If they are wrong, fix `packages/codegen/src/` or `packages/<lang>/grammar.sittir.ts`, then regenerate.
+Generated files are derived artifacts. If they are wrong, fix `packages/codegen/src/` or `packages/<lang>/grammar.smtree.ts`, then regenerate.
 
 Never hand-edit, in any grammar package (`pnpm exec tsx packages/tools/src/scripts/list-grammars.ts all` lists them):
 
 - `packages/<lang>/src/*`
-- `packages/<lang>/.sittir/*`
-- `packages/<lang>/overrides.suggested.ts` (written next to `grammar.sittir.ts` only when there are suggestions)
+- `packages/<lang>/.smtree/*`
+- `packages/<lang>/overrides.suggested.ts` (written next to `grammar.smtree.ts` only when there are suggestions)
 
 ## Generated-output hygiene
 
@@ -36,7 +36,7 @@ When touching emitters or generated-TS-facing helpers:
 
 1. Do not emit `Object.defineProperty`; use inline object-literal methods/properties plus `withMethods<T>`.
 2. Do not use `Record<string, unknown>` bridges when a typed property access or generic preserves the shape.
-3. Grammar-specific shared helpers belong in per-grammar `utils.ts`, not `@sittir/common`.
+3. Grammar-specific shared helpers belong in per-grammar `utils.ts`, not `@semmetree/common`.
 4. Shared helpers must preserve caller types with generics; do not widen public helper inputs to `object`.
 5. Avoid `AnyUntypedNode` in factory/wrap/from code except in genuinely generic shared infrastructure.
 6. Do not spread shared method objects into factory literals; use `withMethods<T>(literal)` instead.
@@ -48,7 +48,7 @@ When touching emitters or generated-TS-facing helpers:
 - Do not use type-escape hatches (`as any`, `as unknown`, `@ts-ignore`, `@ts-nocheck`, `eslint-disable`) as workaround fixes.
 - Allowed exceptions:
   - `as const`
-  - `@ts-nocheck` in `grammar.sittir.ts`
+  - `@ts-nocheck` in `grammar.smtree.ts`
   - narrow `as unknown as Foo` bridges inside `packages/codegen/src/dsl/*` when guarded by `types/runtime-shapes.ts`, with a one-line reason
 
 ## Rule discrimination

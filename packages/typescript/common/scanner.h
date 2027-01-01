@@ -102,7 +102,7 @@ enum TokenType {
     JSX_TEXT,
     FUNCTION_SIGNATURE_AUTOMATIC_SEMICOLON,
     ERROR_RECOVERY,
-    // The enum mirrors the grammar's externals list, where sittir's layout
+    // The enum mirrors the grammar's externals list, where semmetree's layout
     // kinds, never scanned, precede the markers this copy reads.
     TIGHT,
     SPACE,

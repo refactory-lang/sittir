@@ -7,7 +7,7 @@ import { field } from '../primitives/field.ts';
 import { alias } from '../primitives/alias.ts';
 import { enterWired, evaluateWired, installFakeDsl, restoreFakeDsl } from './_test-helpers.ts';
 import type { AuthoringRule } from '../../grammar-shapes/authoring-rule.ts';
-import type { GrammarJson } from '@sittir/model/grammar-json';
+import type { GrammarJson } from '@semmetree/model/grammar-json';
 import { baseOf, emptyBase } from '../../__tests__/helpers/empty-base.ts';
 
 type RuleFn = (this: unknown, $: unknown, previous?: unknown) => unknown;
@@ -580,7 +580,7 @@ describe('wire()', () => {
 		// already-evaluated array is accepted too.
 		// Three shapes reach wire as a base: tree-sitter's `$`-callback, its
 		// evaluated symbol list, and the name list an already-evaluated
-		// sittir grammar carries.
+		// semmetree grammar carries.
 		for (const externals of [
 			($: Record<string, unknown>) => [$._raw_start],
 			[{ type: 'SYMBOL', name: '_raw_start' }],

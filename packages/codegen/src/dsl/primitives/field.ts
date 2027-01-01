@@ -1,10 +1,10 @@
-import type { Rule } from '@sittir/model/rule';
+import type { Rule } from '@semmetree/model/rule';
 import type { FieldLike } from '../../types/runtime-shapes.ts';
 import { wireGetCurrentRuleKind, wireIsApplyingEntries, wireMintKeyword, wireRefuse } from '../wire/wire.ts';
 import { VerbRefusal } from '../verbs/copy.ts';
 import { isStringType } from '../../types/runtime-shapes.ts';
 import { optionalContentOf, withOptionalContent } from '../rule-patterns.ts';
-import type { RuntimeRule } from '@sittir/model/runtime-shapes';
+import type { RuntimeRule } from '@semmetree/model/runtime-shapes';
 
 export function maybeKeywordSymbol(fieldName: string, content: unknown): unknown {
 	const c = content as { type?: string; value?: string };
@@ -50,25 +50,25 @@ function keywordSymbolOrRefusal(fieldName: string, content: unknown): unknown {
 type Input = string | RegExp | Rule;
 
 export interface FieldPlaceholder<N extends string = string> {
-	readonly __sittirPlaceholder: 'field';
+	readonly __semmetreePlaceholder: 'field';
 	readonly name: N;
 }
 
 export function isFieldPlaceholder(v: unknown): v is FieldPlaceholder {
-	return !!v && typeof v === 'object' && (v as { __sittirPlaceholder?: unknown }).__sittirPlaceholder === 'field';
+	return !!v && typeof v === 'object' && (v as { __semmetreePlaceholder?: unknown }).__semmetreePlaceholder === 'field';
 }
 
 export function field(name: string, content?: Input): FieldPlaceholder | FieldLike {
 	if (content === undefined) {
 		return {
-			__sittirPlaceholder: 'field' as const,
+			__semmetreePlaceholder: 'field' as const,
 			name
 		} satisfies FieldPlaceholder;
 	}
 	const native = (globalThis as { field?: (n: string, c: Input) => unknown }).field;
 	if (typeof native !== 'function') {
 		throw new Error(
-			'field(): no global field() found — must be called inside a runtime that injects field() (sittir evaluate.ts or tree-sitter CLI)'
+			'field(): no global field() found — must be called inside a runtime that injects field() (semmetree evaluate.ts or tree-sitter CLI)'
 		);
 	}
 	return buildTwoArgFieldResult(native, name, content);

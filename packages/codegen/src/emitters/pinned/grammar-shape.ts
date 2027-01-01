@@ -20,7 +20,7 @@ export function emitGrammarShape(builders: B, input: GrammarShapeEmitInput, pin:
 	});
 	const root = t.program({
 		statements: [
-			typeImported('@sittir/model/grammar-json', specifier('GrammarJson')),
+			typeImported('@semmetree/model/grammar-json', specifier('GrammarJson')),
 			t.exportStatementDefaultDeclaration({ content: t.lexicalDeclaration({ kind: 'const', declarators: [declarator] }) }),
 			t.exportStatementDefaultDeclaration({ content: t.typeAliasDeclaration({ name: input.typeName, value: t.typeQuery({ expression: id(input.constName) }) }) })
 		]

@@ -3,7 +3,7 @@
 // as its content.
 import { describe, expect, it } from 'vitest';
 import python from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const engine = await createEngine(python);
 const ir = engine.build;

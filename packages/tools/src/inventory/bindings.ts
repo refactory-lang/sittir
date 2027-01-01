@@ -1,5 +1,5 @@
-import { type BindingPattern, BindingsSyntaxError, bindingPatterns } from '@sittir/codegen/bindings';
-import { grammarPackage } from '@sittir/codegen/grammars';
+import { type BindingPattern, BindingsSyntaxError, bindingPatterns } from '@semmetree/codegen/bindings';
+import { grammarPackage } from '@semmetree/codegen/grammars';
 import type { Language, Query } from 'web-tree-sitter';
 import { evaluateGrammar, load } from '../codegen-surface.ts';
 import { languageOf } from '../validate/common.ts';
