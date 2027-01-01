@@ -15,6 +15,7 @@ import type {
 import type { JavaMap, AnnotatedType$340 } from './map.js';
 import type {
 	NarrowingMember,
+	ModifierSteps,
 	NamesFromText,
 	RefuseNames,
 	SeveralNames,
@@ -30,6 +31,7 @@ import {
 	counted,
 	decimalSpelling,
 	holdsNone,
+	listing,
 	nameOfParts,
 	noFormBuildsError,
 	partIs,
@@ -38,8 +40,11 @@ import {
 	refuseUnheld,
 	spelledValueIs,
 	statesOnly,
-	unbuilt
+	steps,
+	unbuilt,
+	unstepped
 } from '@semmetree/common/portable/utils';
+import type { PathBuild } from '@semmetree/common/portable/utils';
 import { refusedWords0, refusedWords1, refusedWords2, refusedWords3 } from '../refused-words.js';
 import type { JavaNode } from '../types.js';
 import { isNode as isAnyNode, withSidesOf } from '@semmetree/common/utils';
@@ -92566,6 +92571,623 @@ const literal_number = (input: PathInput<JavaMap, 'literal.number'>) => {
 	throw noFormBuildsError('java', 'literal.number', input, []);
 };
 counted(literal_number, 1);
+interface Builds {
+	readonly 'clause.catch': StatedBuild<typeof clause_catch, JavaMap, 'clause.catch'>;
+	readonly 'clause.module.requires': StatedBuild<typeof clause_module_requires, JavaMap, 'clause.module.requires'>;
+	readonly 'declaration.member.field': StatedBuild<
+		typeof declaration_member_field,
+		JavaMap,
+		'declaration.member.field'
+	>;
+	readonly 'declaration.member.field.private': StatedBuild<
+		typeof declaration_member_field_private,
+		JavaMap,
+		'declaration.member.field.private'
+	>;
+	readonly 'declaration.member.field.protected.internal': StatedBuild<
+		typeof declaration_member_field_protected_internal,
+		JavaMap,
+		'declaration.member.field.protected.internal'
+	>;
+	readonly 'declaration.member.field.public': StatedBuild<
+		typeof declaration_member_field_public,
+		JavaMap,
+		'declaration.member.field.public'
+	>;
+	readonly 'declaration.member.method': StatedBuild<
+		typeof declaration_member_method,
+		JavaMap,
+		'declaration.member.method'
+	>;
+	readonly 'declaration.member.method.private': StatedBuild<
+		typeof declaration_member_method_private,
+		JavaMap,
+		'declaration.member.method.private'
+	>;
+	readonly 'declaration.member.method.protected.internal': StatedBuild<
+		typeof declaration_member_method_protected_internal,
+		JavaMap,
+		'declaration.member.method.protected.internal'
+	>;
+	readonly 'declaration.member.method.public': StatedBuild<
+		typeof declaration_member_method_public,
+		JavaMap,
+		'declaration.member.method.public'
+	>;
+	readonly 'declaration.member.method.static': StatedBuild<
+		typeof declaration_member_method_static,
+		JavaMap,
+		'declaration.member.method.static'
+	>;
+	readonly 'declaration.member.method.static.private': StatedBuild<
+		typeof declaration_member_method_static_private,
+		JavaMap,
+		'declaration.member.method.static.private'
+	>;
+	readonly 'declaration.member.method.static.protected.internal': StatedBuild<
+		typeof declaration_member_method_static_protected_internal,
+		JavaMap,
+		'declaration.member.method.static.protected.internal'
+	>;
+	readonly 'declaration.member.method.static.public': StatedBuild<
+		typeof declaration_member_method_static_public,
+		JavaMap,
+		'declaration.member.method.static.public'
+	>;
+	readonly 'declaration.module': StatedBuild<typeof declaration_module, JavaMap, 'declaration.module'>;
+	readonly 'declaration.type.class': StatedBuild<typeof declaration_type_class, JavaMap, 'declaration.type.class'>;
+	readonly 'declaration.type.class.private': StatedBuild<
+		typeof declaration_type_class_private,
+		JavaMap,
+		'declaration.type.class.private'
+	>;
+	readonly 'declaration.type.class.protected.internal': StatedBuild<
+		typeof declaration_type_class_protected_internal,
+		JavaMap,
+		'declaration.type.class.protected.internal'
+	>;
+	readonly 'declaration.type.class.public': StatedBuild<
+		typeof declaration_type_class_public,
+		JavaMap,
+		'declaration.type.class.public'
+	>;
+	readonly 'declaration.type.class.record': StatedBuild<
+		typeof declaration_type_class_record,
+		JavaMap,
+		'declaration.type.class.record'
+	>;
+	readonly 'declaration.type.class.record.private': StatedBuild<
+		typeof declaration_type_class_record_private,
+		JavaMap,
+		'declaration.type.class.record.private'
+	>;
+	readonly 'declaration.type.class.record.protected.internal': StatedBuild<
+		typeof declaration_type_class_record_protected_internal,
+		JavaMap,
+		'declaration.type.class.record.protected.internal'
+	>;
+	readonly 'declaration.type.class.record.public': StatedBuild<
+		typeof declaration_type_class_record_public,
+		JavaMap,
+		'declaration.type.class.record.public'
+	>;
+	readonly 'declaration.type.enum': StatedBuild<typeof declaration_type_enum, JavaMap, 'declaration.type.enum'>;
+	readonly 'declaration.type.enum.private': StatedBuild<
+		typeof declaration_type_enum_private,
+		JavaMap,
+		'declaration.type.enum.private'
+	>;
+	readonly 'declaration.type.enum.protected.internal': StatedBuild<
+		typeof declaration_type_enum_protected_internal,
+		JavaMap,
+		'declaration.type.enum.protected.internal'
+	>;
+	readonly 'declaration.type.enum.public': StatedBuild<
+		typeof declaration_type_enum_public,
+		JavaMap,
+		'declaration.type.enum.public'
+	>;
+	readonly 'declaration.type.interface': StatedBuild<
+		typeof declaration_type_interface,
+		JavaMap,
+		'declaration.type.interface'
+	>;
+	readonly 'declaration.type.interface.private': StatedBuild<
+		typeof declaration_type_interface_private,
+		JavaMap,
+		'declaration.type.interface.private'
+	>;
+	readonly 'declaration.type.interface.protected.internal': StatedBuild<
+		typeof declaration_type_interface_protected_internal,
+		JavaMap,
+		'declaration.type.interface.protected.internal'
+	>;
+	readonly 'declaration.type.interface.public': StatedBuild<
+		typeof declaration_type_interface_public,
+		JavaMap,
+		'declaration.type.interface.public'
+	>;
+	readonly 'declaration.type.interface.annotation': StatedBuild<
+		typeof declaration_type_interface_annotation,
+		JavaMap,
+		'declaration.type.interface.annotation'
+	>;
+	readonly 'declaration.type.interface.annotation.private': StatedBuild<
+		typeof declaration_type_interface_annotation_private,
+		JavaMap,
+		'declaration.type.interface.annotation.private'
+	>;
+	readonly 'declaration.type.interface.annotation.protected.internal': StatedBuild<
+		typeof declaration_type_interface_annotation_protected_internal,
+		JavaMap,
+		'declaration.type.interface.annotation.protected.internal'
+	>;
+	readonly 'declaration.type.interface.annotation.public': StatedBuild<
+		typeof declaration_type_interface_annotation_public,
+		JavaMap,
+		'declaration.type.interface.annotation.public'
+	>;
+	readonly 'expression.update.decrement': StatedBuild<
+		typeof expression_update_decrement,
+		JavaMap,
+		'expression.update.decrement'
+	>;
+	readonly 'expression.update.increment': StatedBuild<
+		typeof expression_update_increment,
+		JavaMap,
+		'expression.update.increment'
+	>;
+	readonly 'statement.import': StatedBuild<typeof statement_import, JavaMap, 'statement.import'>;
+}
+
+interface Leads {
+	readonly 'clause.catch': {};
+	readonly 'clause.module.requires': {};
+	readonly 'declaration.member.field': {
+		readonly private: 'declaration.member.field.private';
+		readonly protected: 'declaration.member.field.protected';
+		readonly public: 'declaration.member.field.public';
+	};
+	readonly 'declaration.member.field.private': {};
+	readonly 'declaration.member.field.protected.internal': {};
+	readonly 'declaration.member.field.public': {};
+	readonly 'declaration.member.field.protected': {
+		readonly internal: 'declaration.member.field.protected.internal';
+	};
+	readonly 'declaration.member.method': {
+		readonly private: 'declaration.member.method.private';
+		readonly protected: 'declaration.member.method.protected';
+		readonly public: 'declaration.member.method.public';
+		readonly static: 'declaration.member.method.static';
+	};
+	readonly 'declaration.member.method.private': {
+		readonly static: 'declaration.member.method.static.private';
+	};
+	readonly 'declaration.member.method.protected.internal': {
+		readonly static: 'declaration.member.method.static.protected.internal';
+	};
+	readonly 'declaration.member.method.public': {
+		readonly static: 'declaration.member.method.static.public';
+	};
+	readonly 'declaration.member.method.static': {
+		readonly private: 'declaration.member.method.static.private';
+		readonly protected: 'declaration.member.method.static.protected';
+		readonly public: 'declaration.member.method.static.public';
+	};
+	readonly 'declaration.member.method.static.private': {};
+	readonly 'declaration.member.method.static.protected.internal': {};
+	readonly 'declaration.member.method.static.public': {};
+	readonly 'declaration.member.method.protected': {
+		readonly internal: 'declaration.member.method.protected.internal';
+		readonly static: 'declaration.member.method.static.protected';
+	};
+	readonly 'declaration.member.method.static.protected': {
+		readonly internal: 'declaration.member.method.static.protected.internal';
+	};
+	readonly 'declaration.module': {};
+	readonly 'declaration.type.class': {
+		readonly private: 'declaration.type.class.private';
+		readonly protected: 'declaration.type.class.protected';
+		readonly public: 'declaration.type.class.public';
+	};
+	readonly 'declaration.type.class.private': {};
+	readonly 'declaration.type.class.protected.internal': {};
+	readonly 'declaration.type.class.public': {};
+	readonly 'declaration.type.class.protected': {
+		readonly internal: 'declaration.type.class.protected.internal';
+	};
+	readonly 'declaration.type.class.record': {
+		readonly private: 'declaration.type.class.record.private';
+		readonly protected: 'declaration.type.class.record.protected';
+		readonly public: 'declaration.type.class.record.public';
+	};
+	readonly 'declaration.type.class.record.private': {};
+	readonly 'declaration.type.class.record.protected.internal': {};
+	readonly 'declaration.type.class.record.public': {};
+	readonly 'declaration.type.class.record.protected': {
+		readonly internal: 'declaration.type.class.record.protected.internal';
+	};
+	readonly 'declaration.type.enum': {
+		readonly private: 'declaration.type.enum.private';
+		readonly protected: 'declaration.type.enum.protected';
+		readonly public: 'declaration.type.enum.public';
+	};
+	readonly 'declaration.type.enum.private': {};
+	readonly 'declaration.type.enum.protected.internal': {};
+	readonly 'declaration.type.enum.public': {};
+	readonly 'declaration.type.enum.protected': {
+		readonly internal: 'declaration.type.enum.protected.internal';
+	};
+	readonly 'declaration.type.interface': {
+		readonly private: 'declaration.type.interface.private';
+		readonly protected: 'declaration.type.interface.protected';
+		readonly public: 'declaration.type.interface.public';
+	};
+	readonly 'declaration.type.interface.private': {};
+	readonly 'declaration.type.interface.protected.internal': {};
+	readonly 'declaration.type.interface.public': {};
+	readonly 'declaration.type.interface.protected': {
+		readonly internal: 'declaration.type.interface.protected.internal';
+	};
+	readonly 'declaration.type.interface.annotation': {
+		readonly private: 'declaration.type.interface.annotation.private';
+		readonly protected: 'declaration.type.interface.annotation.protected';
+		readonly public: 'declaration.type.interface.annotation.public';
+	};
+	readonly 'declaration.type.interface.annotation.private': {};
+	readonly 'declaration.type.interface.annotation.protected.internal': {};
+	readonly 'declaration.type.interface.annotation.public': {};
+	readonly 'declaration.type.interface.annotation.protected': {
+		readonly internal: 'declaration.type.interface.annotation.protected.internal';
+	};
+	readonly 'expression.update.decrement': {};
+	readonly 'expression.update.increment': {};
+	readonly 'statement.import': {};
+}
+
+interface Wraps {}
+
+const clause_catch$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return clause_catch;
+		default:
+			return unstepped('clause.catch', values, []);
+	}
+};
+const clause_catch$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, { final: () => clause_catch$step(values, [...names, 'final']) });
+};
+const clause_catch$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = clause_catch$path(values);
+	return names.length === 0 ? build : clause_catch$steps(listing(build, names), values, names);
+};
+const clause_module_requires$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return clause_module_requires;
+		default:
+			return unstepped('clause.module.requires', values, []);
+	}
+};
+const clause_module_requires$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, {
+		static: () => clause_module_requires$step(values, [...names, 'static']),
+		transitive: () => clause_module_requires$step(values, [...names, 'transitive'])
+	});
+};
+const clause_module_requires$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = clause_module_requires$path(values);
+	return names.length === 0 ? build : clause_module_requires$steps(listing(build, names), values, names);
+};
+const declaration_member_field_protected = {};
+const declaration_member_field$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_field;
+		case 1:
+			return declaration_member_field_private;
+		case 6:
+			return declaration_member_field_protected_internal;
+		case 8:
+			return declaration_member_field_public;
+		case 2:
+			return declaration_member_field_protected;
+		default:
+			return unstepped('declaration.member.field', values, [['private', 'protected', 'protected.internal', 'public']]);
+	}
+};
+const declaration_member_field$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, {
+		internal: () => declaration_member_field$step(values | 4, names),
+		private: () => declaration_member_field$step(values | 1, names),
+		protected: () => declaration_member_field$step(values | 2, names),
+		public: () => declaration_member_field$step(values | 8, names),
+		readonly: () => declaration_member_field$step(values, [...names, 'readonly']),
+		static: () => declaration_member_field$step(values, [...names, 'static']),
+		transient: () => declaration_member_field$step(values, [...names, 'transient']),
+		volatile: () => declaration_member_field$step(values, [...names, 'volatile'])
+	});
+};
+const declaration_member_field$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_field$path(values);
+	return names.length === 0 ? build : declaration_member_field$steps(listing(build, names), values, names);
+};
+const declaration_member_method_protected = {};
+const declaration_member_method_static_protected = {};
+const declaration_member_method$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_method;
+		case 1:
+			return declaration_member_method_private;
+		case 6:
+			return declaration_member_method_protected_internal;
+		case 8:
+			return declaration_member_method_public;
+		case 16:
+			return declaration_member_method_static;
+		case 17:
+			return declaration_member_method_static_private;
+		case 22:
+			return declaration_member_method_static_protected_internal;
+		case 24:
+			return declaration_member_method_static_public;
+		case 2:
+			return declaration_member_method_protected;
+		case 18:
+			return declaration_member_method_static_protected;
+		default:
+			return unstepped('declaration.member.method', values, [
+				['private', 'protected', 'protected.internal', 'public'],
+				['static']
+			]);
+	}
+};
+const declaration_member_method$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, {
+		internal: () => declaration_member_method$step(values | 4, names),
+		private: () => declaration_member_method$step(values | 1, names),
+		protected: () => declaration_member_method$step(values | 2, names),
+		public: () => declaration_member_method$step(values | 8, names),
+		static: () => declaration_member_method$step(values | 16, names),
+		default: () => declaration_member_method$step(values, [...names, 'default']),
+		final: () => declaration_member_method$step(values, [...names, 'final']),
+		strictfp: () => declaration_member_method$step(values, [...names, 'strictfp']),
+		synchronized: () => declaration_member_method$step(values, [...names, 'synchronized'])
+	});
+};
+const declaration_member_method$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_method$path(values);
+	return names.length === 0 ? build : declaration_member_method$steps(listing(build, names), values, names);
+};
+const declaration_module$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_module;
+		default:
+			return unstepped('declaration.module', values, []);
+	}
+};
+const declaration_module$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, { reflective: () => declaration_module$step(values, [...names, 'reflective']) });
+};
+const declaration_module$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_module$path(values);
+	return names.length === 0 ? build : declaration_module$steps(listing(build, names), values, names);
+};
+const declaration_type_class_protected = {};
+const declaration_type_class$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_type_class;
+		case 1:
+			return declaration_type_class_private;
+		case 6:
+			return declaration_type_class_protected_internal;
+		case 8:
+			return declaration_type_class_public;
+		case 2:
+			return declaration_type_class_protected;
+		default:
+			return unstepped('declaration.type.class', values, [['private', 'protected', 'protected.internal', 'public']]);
+	}
+};
+const declaration_type_class$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, {
+		internal: () => declaration_type_class$step(values | 4, names),
+		private: () => declaration_type_class$step(values | 1, names),
+		protected: () => declaration_type_class$step(values | 2, names),
+		public: () => declaration_type_class$step(values | 8, names),
+		abstract: () => declaration_type_class$step(values, [...names, 'abstract']),
+		final: () => declaration_type_class$step(values, [...names, 'final']),
+		nonSealed: () => declaration_type_class$step(values, [...names, 'nonSealed']),
+		sealed: () => declaration_type_class$step(values, [...names, 'sealed']),
+		static: () => declaration_type_class$step(values, [...names, 'static']),
+		strictfp: () => declaration_type_class$step(values, [...names, 'strictfp'])
+	});
+};
+const declaration_type_class$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_type_class$path(values);
+	return names.length === 0 ? build : declaration_type_class$steps(listing(build, names), values, names);
+};
+const declaration_type_class_record_protected = {};
+const declaration_type_class_record$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_type_class_record;
+		case 1:
+			return declaration_type_class_record_private;
+		case 6:
+			return declaration_type_class_record_protected_internal;
+		case 8:
+			return declaration_type_class_record_public;
+		case 2:
+			return declaration_type_class_record_protected;
+		default:
+			return unstepped('declaration.type.class.record', values, [
+				['private', 'protected', 'protected.internal', 'public']
+			]);
+	}
+};
+const declaration_type_class_record$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, {
+		internal: () => declaration_type_class_record$step(values | 4, names),
+		private: () => declaration_type_class_record$step(values | 1, names),
+		protected: () => declaration_type_class_record$step(values | 2, names),
+		public: () => declaration_type_class_record$step(values | 8, names),
+		strictfp: () => declaration_type_class_record$step(values, [...names, 'strictfp'])
+	});
+};
+const declaration_type_class_record$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_type_class_record$path(values);
+	return names.length === 0 ? build : declaration_type_class_record$steps(listing(build, names), values, names);
+};
+const declaration_type_enum_protected = {};
+const declaration_type_enum$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_type_enum;
+		case 1:
+			return declaration_type_enum_private;
+		case 6:
+			return declaration_type_enum_protected_internal;
+		case 8:
+			return declaration_type_enum_public;
+		case 2:
+			return declaration_type_enum_protected;
+		default:
+			return unstepped('declaration.type.enum', values, [['private', 'protected', 'protected.internal', 'public']]);
+	}
+};
+const declaration_type_enum$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, {
+		internal: () => declaration_type_enum$step(values | 4, names),
+		private: () => declaration_type_enum$step(values | 1, names),
+		protected: () => declaration_type_enum$step(values | 2, names),
+		public: () => declaration_type_enum$step(values | 8, names),
+		strictfp: () => declaration_type_enum$step(values, [...names, 'strictfp'])
+	});
+};
+const declaration_type_enum$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_type_enum$path(values);
+	return names.length === 0 ? build : declaration_type_enum$steps(listing(build, names), values, names);
+};
+const declaration_type_interface_protected = {};
+const declaration_type_interface$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_type_interface;
+		case 1:
+			return declaration_type_interface_private;
+		case 6:
+			return declaration_type_interface_protected_internal;
+		case 8:
+			return declaration_type_interface_public;
+		case 2:
+			return declaration_type_interface_protected;
+		default:
+			return unstepped('declaration.type.interface', values, [
+				['private', 'protected', 'protected.internal', 'public']
+			]);
+	}
+};
+const declaration_type_interface$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, {
+		internal: () => declaration_type_interface$step(values | 4, names),
+		private: () => declaration_type_interface$step(values | 1, names),
+		protected: () => declaration_type_interface$step(values | 2, names),
+		public: () => declaration_type_interface$step(values | 8, names),
+		nonSealed: () => declaration_type_interface$step(values, [...names, 'nonSealed']),
+		sealed: () => declaration_type_interface$step(values, [...names, 'sealed']),
+		strictfp: () => declaration_type_interface$step(values, [...names, 'strictfp'])
+	});
+};
+const declaration_type_interface$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_type_interface$path(values);
+	return names.length === 0 ? build : declaration_type_interface$steps(listing(build, names), values, names);
+};
+const declaration_type_interface_annotation_protected = {};
+const declaration_type_interface_annotation$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_type_interface_annotation;
+		case 1:
+			return declaration_type_interface_annotation_private;
+		case 6:
+			return declaration_type_interface_annotation_protected_internal;
+		case 8:
+			return declaration_type_interface_annotation_public;
+		case 2:
+			return declaration_type_interface_annotation_protected;
+		default:
+			return unstepped('declaration.type.interface.annotation', values, [
+				['private', 'protected', 'protected.internal', 'public']
+			]);
+	}
+};
+const declaration_type_interface_annotation$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		internal: () => declaration_type_interface_annotation$step(values | 4, names),
+		private: () => declaration_type_interface_annotation$step(values | 1, names),
+		protected: () => declaration_type_interface_annotation$step(values | 2, names),
+		public: () => declaration_type_interface_annotation$step(values | 8, names),
+		strictfp: () => declaration_type_interface_annotation$step(values, [...names, 'strictfp'])
+	});
+};
+const declaration_type_interface_annotation$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_type_interface_annotation$path(values);
+	return names.length === 0 ? build : declaration_type_interface_annotation$steps(listing(build, names), values, names);
+};
+const expression_update_decrement$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return expression_update_decrement;
+		default:
+			return unstepped('expression.update.decrement', values, []);
+	}
+};
+const expression_update_decrement$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, { prefix: () => expression_update_decrement$step(values, [...names, 'prefix']) });
+};
+const expression_update_decrement$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = expression_update_decrement$path(values);
+	return names.length === 0 ? build : expression_update_decrement$steps(listing(build, names), values, names);
+};
+const expression_update_increment$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return expression_update_increment;
+		default:
+			return unstepped('expression.update.increment', values, []);
+	}
+};
+const expression_update_increment$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, { prefix: () => expression_update_increment$step(values, [...names, 'prefix']) });
+};
+const expression_update_increment$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = expression_update_increment$path(values);
+	return names.length === 0 ? build : expression_update_increment$steps(listing(build, names), values, names);
+};
+const statement_import$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return statement_import;
+		default:
+			return unstepped('statement.import', values, []);
+	}
+};
+const statement_import$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, { static: () => statement_import$step(values, [...names, 'static']) });
+};
+const statement_import$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = statement_import$path(values);
+	return names.length === 0 ? build : statement_import$steps(listing(build, names), values, names);
+};
 export const portableBuild = {
 	argument: { named: argument_named as StatedBuild<typeof argument_named, JavaMap, 'argument.named'> },
 	attribute: attribute as StatedBuild<typeof attribute, JavaMap, 'attribute'>,
@@ -92574,7 +93196,7 @@ export const portableBuild = {
 			label: { default: clause_case_label_default },
 			switch: clause_case_switch as StatedBuild<typeof clause_case_switch, JavaMap, 'clause.case.switch'>
 		},
-		catch: clause_catch as StatedBuild<typeof clause_catch, JavaMap, 'clause.catch'>,
+		catch: clause_catch$steps(clause_catch, 0, []) as ModifierSteps<Builds, Leads, Wraps, JavaMap, 'clause.catch'>,
 		import: {
 			wildcard: clause_import_wildcard as StatedBuild<typeof clause_import_wildcard, JavaMap, 'clause.import.wildcard'>
 		},
@@ -92582,7 +93204,13 @@ export const portableBuild = {
 			exports: clause_module_exports as StatedBuild<typeof clause_module_exports, JavaMap, 'clause.module.exports'>,
 			opens: clause_module_opens as StatedBuild<typeof clause_module_opens, JavaMap, 'clause.module.opens'>,
 			provides: clause_module_provides as StatedBuild<typeof clause_module_provides, JavaMap, 'clause.module.provides'>,
-			requires: clause_module_requires as StatedBuild<typeof clause_module_requires, JavaMap, 'clause.module.requires'>,
+			requires: clause_module_requires$steps(clause_module_requires, 0, []) as ModifierSteps<
+				Builds,
+				Leads,
+				Wraps,
+				JavaMap,
+				'clause.module.requires'
+			>,
 			uses: clause_module_uses as StatedBuild<typeof clause_module_uses, JavaMap, 'clause.module.uses'>
 		}
 	},
@@ -92661,52 +93289,57 @@ export const portableBuild = {
 				JavaMap,
 				'declaration.member.enum_member'
 			>,
-			field: Object.assign(
-				declaration_member_field as StatedBuild<typeof declaration_member_field, JavaMap, 'declaration.member.field'>,
-				{
-					private: declaration_member_field_private as StatedBuild<
-						typeof declaration_member_field_private,
-						JavaMap,
-						'declaration.member.field.private'
-					>,
-					protected: {
-						internal: declaration_member_field_protected_internal as StatedBuild<
-							typeof declaration_member_field_protected_internal,
-							JavaMap,
-							'declaration.member.field.protected.internal'
-						>
-					},
-					public: declaration_member_field_public as StatedBuild<
-						typeof declaration_member_field_public,
-						JavaMap,
-						'declaration.member.field.public'
-					>
-				}
-			),
+			field: declaration_member_field$steps(
+				Object.assign(declaration_member_field, {
+					private: declaration_member_field$steps(declaration_member_field_private, 1, []),
+					protected: declaration_member_field$steps(
+						Object.assign(declaration_member_field_protected, {
+							internal: declaration_member_field$steps(declaration_member_field_protected_internal, 6, [])
+						}),
+						2,
+						[]
+					),
+					public: declaration_member_field$steps(declaration_member_field_public, 8, [])
+				}),
+				0,
+				[]
+			) as ModifierSteps<Builds, Leads, Wraps, JavaMap, 'declaration.member.field'>,
 			method: Object.assign(
-				declaration_member_method as StatedBuild<
-					typeof declaration_member_method,
-					JavaMap,
-					'declaration.member.method'
-				>,
+				declaration_member_method$steps(
+					Object.assign(declaration_member_method, {
+						private: declaration_member_method$steps(declaration_member_method_private, 1, []),
+						protected: declaration_member_method$steps(
+							Object.assign(declaration_member_method_protected, {
+								internal: declaration_member_method$steps(declaration_member_method_protected_internal, 6, [])
+							}),
+							2,
+							[]
+						),
+						public: declaration_member_method$steps(declaration_member_method_public, 8, []),
+						static: declaration_member_method$steps(
+							Object.assign(declaration_member_method_static, {
+								private: declaration_member_method$steps(declaration_member_method_static_private, 17, []),
+								protected: declaration_member_method$steps(
+									Object.assign(declaration_member_method_static_protected, {
+										internal: declaration_member_method$steps(
+											declaration_member_method_static_protected_internal,
+											22,
+											[]
+										)
+									}),
+									18,
+									[]
+								),
+								public: declaration_member_method$steps(declaration_member_method_static_public, 24, [])
+							}),
+							16,
+							[]
+						)
+					}),
+					0,
+					[]
+				) as ModifierSteps<Builds, Leads, Wraps, JavaMap, 'declaration.member.method'>,
 				{
-					private: declaration_member_method_private as StatedBuild<
-						typeof declaration_member_method_private,
-						JavaMap,
-						'declaration.member.method.private'
-					>,
-					protected: {
-						internal: declaration_member_method_protected_internal as StatedBuild<
-							typeof declaration_member_method_protected_internal,
-							JavaMap,
-							'declaration.member.method.protected.internal'
-						>
-					},
-					public: declaration_member_method_public as StatedBuild<
-						typeof declaration_member_method_public,
-						JavaMap,
-						'declaration.member.method.public'
-					>,
 					signature: {
 						abstract: {
 							protected: {
@@ -92807,33 +93440,7 @@ export const portableBuild = {
 								>
 							}
 						)
-					},
-					static: Object.assign(
-						declaration_member_method_static as StatedBuild<
-							typeof declaration_member_method_static,
-							JavaMap,
-							'declaration.member.method.static'
-						>,
-						{
-							private: declaration_member_method_static_private as StatedBuild<
-								typeof declaration_member_method_static_private,
-								JavaMap,
-								'declaration.member.method.static.private'
-							>,
-							protected: {
-								internal: declaration_member_method_static_protected_internal as StatedBuild<
-									typeof declaration_member_method_static_protected_internal,
-									JavaMap,
-									'declaration.member.method.static.protected.internal'
-								>
-							},
-							public: declaration_member_method_static_public as StatedBuild<
-								typeof declaration_member_method_static_public,
-								JavaMap,
-								'declaration.member.method.static.public'
-							>
-						}
-					)
+					}
 				}
 			),
 			static_block: declaration_member_static_block as StatedBuild<
@@ -92842,7 +93449,13 @@ export const portableBuild = {
 				'declaration.member.static_block'
 			>
 		},
-		module: declaration_module as StatedBuild<typeof declaration_module, JavaMap, 'declaration.module'>,
+		module: declaration_module$steps(declaration_module, 0, []) as ModifierSteps<
+			Builds,
+			Leads,
+			Wraps,
+			JavaMap,
+			'declaration.module'
+		>,
 		parameter: Object.assign(
 			declaration_parameter as StatedBuild<typeof declaration_parameter, JavaMap, 'declaration.parameter'>,
 			{
@@ -92874,125 +93487,94 @@ export const portableBuild = {
 		),
 		type: {
 			class: Object.assign(
-				declaration_type_class as StatedBuild<typeof declaration_type_class, JavaMap, 'declaration.type.class'>,
+				declaration_type_class$steps(
+					Object.assign(declaration_type_class, {
+						private: declaration_type_class$steps(declaration_type_class_private, 1, []),
+						protected: declaration_type_class$steps(
+							Object.assign(declaration_type_class_protected, {
+								internal: declaration_type_class$steps(declaration_type_class_protected_internal, 6, [])
+							}),
+							2,
+							[]
+						),
+						public: declaration_type_class$steps(declaration_type_class_public, 8, [])
+					}),
+					0,
+					[]
+				) as ModifierSteps<Builds, Leads, Wraps, JavaMap, 'declaration.type.class'>,
 				{
-					private: declaration_type_class_private as StatedBuild<
-						typeof declaration_type_class_private,
-						JavaMap,
-						'declaration.type.class.private'
-					>,
-					protected: {
-						internal: declaration_type_class_protected_internal as StatedBuild<
-							typeof declaration_type_class_protected_internal,
-							JavaMap,
-							'declaration.type.class.protected.internal'
-						>
-					},
-					public: declaration_type_class_public as StatedBuild<
-						typeof declaration_type_class_public,
-						JavaMap,
-						'declaration.type.class.public'
-					>,
-					record: Object.assign(
-						declaration_type_class_record as StatedBuild<
-							typeof declaration_type_class_record,
-							JavaMap,
-							'declaration.type.class.record'
-						>,
-						{
-							private: declaration_type_class_record_private as StatedBuild<
-								typeof declaration_type_class_record_private,
-								JavaMap,
-								'declaration.type.class.record.private'
-							>,
-							protected: {
-								internal: declaration_type_class_record_protected_internal as StatedBuild<
-									typeof declaration_type_class_record_protected_internal,
-									JavaMap,
-									'declaration.type.class.record.protected.internal'
-								>
-							},
-							public: declaration_type_class_record_public as StatedBuild<
-								typeof declaration_type_class_record_public,
-								JavaMap,
-								'declaration.type.class.record.public'
-							>
-						}
-					)
+					record: declaration_type_class_record$steps(
+						Object.assign(declaration_type_class_record, {
+							private: declaration_type_class_record$steps(declaration_type_class_record_private, 1, []),
+							protected: declaration_type_class_record$steps(
+								Object.assign(declaration_type_class_record_protected, {
+									internal: declaration_type_class_record$steps(declaration_type_class_record_protected_internal, 6, [])
+								}),
+								2,
+								[]
+							),
+							public: declaration_type_class_record$steps(declaration_type_class_record_public, 8, [])
+						}),
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, JavaMap, 'declaration.type.class.record'>
 				}
 			),
-			enum: Object.assign(
-				declaration_type_enum as StatedBuild<typeof declaration_type_enum, JavaMap, 'declaration.type.enum'>,
-				{
-					private: declaration_type_enum_private as StatedBuild<
-						typeof declaration_type_enum_private,
-						JavaMap,
-						'declaration.type.enum.private'
-					>,
-					protected: {
-						internal: declaration_type_enum_protected_internal as StatedBuild<
-							typeof declaration_type_enum_protected_internal,
-							JavaMap,
-							'declaration.type.enum.protected.internal'
-						>
-					},
-					public: declaration_type_enum_public as StatedBuild<
-						typeof declaration_type_enum_public,
-						JavaMap,
-						'declaration.type.enum.public'
-					>
-				}
-			),
-			interface: Object.assign(
-				declaration_type_interface as StatedBuild<
-					typeof declaration_type_interface,
-					JavaMap,
-					'declaration.type.interface'
-				>,
-				{
-					annotation: Object.assign(
-						declaration_type_interface_annotation as StatedBuild<
-							typeof declaration_type_interface_annotation,
-							JavaMap,
-							'declaration.type.interface.annotation'
-						>,
-						{
-							private: declaration_type_interface_annotation_private as StatedBuild<
-								typeof declaration_type_interface_annotation_private,
-								JavaMap,
-								'declaration.type.interface.annotation.private'
-							>,
-							protected: {
-								internal: declaration_type_interface_annotation_protected_internal as StatedBuild<
-									typeof declaration_type_interface_annotation_protected_internal,
-									JavaMap,
-									'declaration.type.interface.annotation.protected.internal'
-								>
-							},
-							public: declaration_type_interface_annotation_public as StatedBuild<
-								typeof declaration_type_interface_annotation_public,
-								JavaMap,
-								'declaration.type.interface.annotation.public'
-							>
-						}
+			enum: declaration_type_enum$steps(
+				Object.assign(declaration_type_enum, {
+					private: declaration_type_enum$steps(declaration_type_enum_private, 1, []),
+					protected: declaration_type_enum$steps(
+						Object.assign(declaration_type_enum_protected, {
+							internal: declaration_type_enum$steps(declaration_type_enum_protected_internal, 6, [])
+						}),
+						2,
+						[]
 					),
-					private: declaration_type_interface_private as StatedBuild<
-						typeof declaration_type_interface_private,
-						JavaMap,
-						'declaration.type.interface.private'
-					>,
-					protected: {
-						internal: declaration_type_interface_protected_internal as StatedBuild<
-							typeof declaration_type_interface_protected_internal,
-							JavaMap,
-							'declaration.type.interface.protected.internal'
-						>
-					},
-					public: declaration_type_interface_public as StatedBuild<
-						typeof declaration_type_interface_public,
-						JavaMap,
-						'declaration.type.interface.public'
-					>
+					public: declaration_type_enum$steps(declaration_type_enum_public, 8, [])
+				}),
+				0,
+				[]
+			) as ModifierSteps<Builds, Leads, Wraps, JavaMap, 'declaration.type.enum'>,
+			interface: Object.assign(
+				declaration_type_interface$steps(
+					Object.assign(declaration_type_interface, {
+						private: declaration_type_interface$steps(declaration_type_interface_private, 1, []),
+						protected: declaration_type_interface$steps(
+							Object.assign(declaration_type_interface_protected, {
+								internal: declaration_type_interface$steps(declaration_type_interface_protected_internal, 6, [])
+							}),
+							2,
+							[]
+						),
+						public: declaration_type_interface$steps(declaration_type_interface_public, 8, [])
+					}),
+					0,
+					[]
+				) as ModifierSteps<Builds, Leads, Wraps, JavaMap, 'declaration.type.interface'>,
+				{
+					annotation: declaration_type_interface_annotation$steps(
+						Object.assign(declaration_type_interface_annotation, {
+							private: declaration_type_interface_annotation$steps(
+								declaration_type_interface_annotation_private,
+								1,
+								[]
+							),
+							protected: declaration_type_interface_annotation$steps(
+								Object.assign(declaration_type_interface_annotation_protected, {
+									internal: declaration_type_interface_annotation$steps(
+										declaration_type_interface_annotation_protected_internal,
+										6,
+										[]
+									)
+								}),
+								2,
+								[]
+							),
+							public: declaration_type_interface_annotation$steps(declaration_type_interface_annotation_public, 8, [])
+						}),
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, JavaMap, 'declaration.type.interface.annotation'>
 				}
 			)
 		},
@@ -93232,13 +93814,17 @@ export const portableBuild = {
 			plus: expression_unary_plus as StatedBuild<typeof expression_unary_plus, JavaMap, 'expression.unary.plus'>
 		},
 		update: {
-			decrement: expression_update_decrement as StatedBuild<
-				typeof expression_update_decrement,
+			decrement: expression_update_decrement$steps(expression_update_decrement, 0, []) as ModifierSteps<
+				Builds,
+				Leads,
+				Wraps,
 				JavaMap,
 				'expression.update.decrement'
 			>,
-			increment: expression_update_increment as StatedBuild<
-				typeof expression_update_increment,
+			increment: expression_update_increment$steps(expression_update_increment, 0, []) as ModifierSteps<
+				Builds,
+				Leads,
+				Wraps,
 				JavaMap,
 				'expression.update.increment'
 			>
@@ -93342,9 +93928,22 @@ export const portableBuild = {
 		continue: statement_continue as StatedBuild<typeof statement_continue, JavaMap, 'statement.continue'>,
 		empty: statement_empty,
 		if: statement_if as StatedBuild<typeof statement_if, JavaMap, 'statement.if'>,
-		import: Object.assign(statement_import as StatedBuild<typeof statement_import, JavaMap, 'statement.import'>, {
-			module: statement_import_module as StatedBuild<typeof statement_import_module, JavaMap, 'statement.import.module'>
-		}),
+		import: Object.assign(
+			statement_import$steps(statement_import, 0, []) as ModifierSteps<
+				Builds,
+				Leads,
+				Wraps,
+				JavaMap,
+				'statement.import'
+			>,
+			{
+				module: statement_import_module as StatedBuild<
+					typeof statement_import_module,
+					JavaMap,
+					'statement.import.module'
+				>
+			}
+		),
 		labeled: statement_labeled as StatedBuild<typeof statement_labeled, JavaMap, 'statement.labeled'>,
 		lock: statement_lock as StatedBuild<typeof statement_lock, JavaMap, 'statement.lock'>,
 		loop: {

@@ -15,6 +15,7 @@ import type {
 import type { GoMap, ParameterDeclaration$299, PointerType$305 } from './map.js';
 import type {
 	NarrowingMember,
+	ModifierSteps,
 	NamesFromText,
 	RefuseNames,
 	SeveralNames,
@@ -30,6 +31,7 @@ import {
 	counted,
 	decimalSpelling,
 	holdsNone,
+	listing,
 	nameOfParts,
 	noFormBuildsError,
 	partIs,
@@ -38,9 +40,12 @@ import {
 	refuseUnheld,
 	spelledValueIs,
 	statesOnly,
+	steps,
 	textMatches,
-	unbuilt
+	unbuilt,
+	unstepped
 } from '@semmetree/common/portable/utils';
+import type { PathBuild } from '@semmetree/common/portable/utils';
 import { refusedWords0 } from '../refused-words.js';
 import type { GoNode } from '../types.js';
 import { isNode as isAnyNode } from '@semmetree/common/utils';
@@ -85451,6 +85456,107 @@ const literal_number = (input: PathInput<GoMap, 'literal.number'>) => {
 	throw noFormBuildsError('go', 'literal.number', input, []);
 };
 counted(literal_number, 1);
+interface Builds {
+	readonly 'literal.number.float': typeof literal_number_float;
+	readonly 'literal.number.float.hex': typeof literal_number_float_hex;
+	readonly 'literal.number.float.leading_point': typeof literal_number_float_leading_point;
+	readonly 'literal.number.float.scientific': typeof literal_number_float_scientific;
+	readonly 'statement.loop.for_each': StatedBuild<typeof statement_loop_for_each, GoMap, 'statement.loop.for_each'>;
+}
+
+interface Leads {
+	readonly 'literal.number.float': {};
+	readonly 'literal.number.float.hex': {};
+	readonly 'literal.number.float.leading_point': {};
+	readonly 'literal.number.float.scientific': {};
+	readonly 'statement.loop.for_each': {};
+}
+
+interface Wraps {}
+
+const literal_number_float$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return literal_number_float;
+		default:
+			return unstepped('literal.number.float', values, []);
+	}
+};
+const literal_number_float$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, { imaginary: () => literal_number_float$step(values, [...names, 'imaginary']) });
+};
+const literal_number_float$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = literal_number_float$path(values);
+	return names.length === 0 ? build : literal_number_float$steps(listing(build, names), values, names);
+};
+const literal_number_float_hex$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return literal_number_float_hex;
+		default:
+			return unstepped('literal.number.float.hex', values, []);
+	}
+};
+const literal_number_float_hex$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, { imaginary: () => literal_number_float_hex$step(values, [...names, 'imaginary']) });
+};
+const literal_number_float_hex$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = literal_number_float_hex$path(values);
+	return names.length === 0 ? build : literal_number_float_hex$steps(listing(build, names), values, names);
+};
+const literal_number_float_leading_point$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return literal_number_float_leading_point;
+		default:
+			return unstepped('literal.number.float.leading_point', values, []);
+	}
+};
+const literal_number_float_leading_point$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, { imaginary: () => literal_number_float_leading_point$step(values, [...names, 'imaginary']) });
+};
+const literal_number_float_leading_point$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = literal_number_float_leading_point$path(values);
+	return names.length === 0 ? build : literal_number_float_leading_point$steps(listing(build, names), values, names);
+};
+const literal_number_float_scientific$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return literal_number_float_scientific;
+		default:
+			return unstepped('literal.number.float.scientific', values, []);
+	}
+};
+const literal_number_float_scientific$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, { imaginary: () => literal_number_float_scientific$step(values, [...names, 'imaginary']) });
+};
+const literal_number_float_scientific$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = literal_number_float_scientific$path(values);
+	return names.length === 0 ? build : literal_number_float_scientific$steps(listing(build, names), values, names);
+};
+const statement_loop_for_each$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return statement_loop_for_each;
+		default:
+			return unstepped('statement.loop.for_each', values, []);
+	}
+};
+const statement_loop_for_each$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, { define: () => statement_loop_for_each$step(values, [...names, 'define']) });
+};
+const statement_loop_for_each$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = statement_loop_for_each$path(values);
+	return names.length === 0 ? build : statement_loop_for_each$steps(listing(build, names), values, names);
+};
 export const portableBuild = {
 	clause: {
 		case: {
@@ -85921,11 +86027,36 @@ export const portableBuild = {
 		character: literal_character as StatedBuild<typeof literal_character, GoMap, 'literal.character'>,
 		null: literal_null,
 		number: Object.assign(literal_number, {
-			float: Object.assign(literal_number_float, {
-				hex: literal_number_float_hex,
-				leading_point: literal_number_float_leading_point,
-				scientific: literal_number_float_scientific
-			}),
+			float: Object.assign(
+				literal_number_float$steps(literal_number_float, 0, []) as ModifierSteps<
+					Builds,
+					Leads,
+					Wraps,
+					GoMap,
+					'literal.number.float'
+				>,
+				{
+					hex: literal_number_float_hex$steps(literal_number_float_hex, 0, []) as ModifierSteps<
+						Builds,
+						Leads,
+						Wraps,
+						GoMap,
+						'literal.number.float.hex'
+					>,
+					leading_point: literal_number_float_leading_point$steps(
+						literal_number_float_leading_point,
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, GoMap, 'literal.number.float.leading_point'>,
+					scientific: literal_number_float_scientific$steps(literal_number_float_scientific, 0, []) as ModifierSteps<
+						Builds,
+						Leads,
+						Wraps,
+						GoMap,
+						'literal.number.float.scientific'
+					>
+				}
+			),
 			integer: Object.assign(literal_number_integer, {
 				binary: literal_number_integer_binary,
 				hex: literal_number_integer_hex,
@@ -85957,8 +86088,10 @@ export const portableBuild = {
 		labeled: statement_labeled as StatedBuild<typeof statement_labeled, GoMap, 'statement.labeled'>,
 		loop: Object.assign(statement_loop as StatedBuild<typeof statement_loop, GoMap, 'statement.loop'>, {
 			counted: statement_loop_counted as StatedBuild<typeof statement_loop_counted, GoMap, 'statement.loop.counted'>,
-			for_each: statement_loop_for_each as StatedBuild<
-				typeof statement_loop_for_each,
+			for_each: statement_loop_for_each$steps(statement_loop_for_each, 0, []) as ModifierSteps<
+				Builds,
+				Leads,
+				Wraps,
 				GoMap,
 				'statement.loop.for_each'
 			>,

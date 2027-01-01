@@ -8,6 +8,7 @@ import type { PinnedKinds } from './engine.ts';
 import { modifierFormOf } from '@semmetree/model/portable-forms';
 import { buildsOnlyItem, holdsList, containersKey, kindsWithWrappers, modifierSeatsOf, mountHolderOf, readsWhole, seatsOfBuilt, setsOn } from '@semmetree/model/portable-seats';
 import type { PortableEmitDiagnostic, PortableEmitInput, PortableEmitSlot, PortableOwnTextClaim } from '../inputs/portable-build.ts';
+import type { KindModifiers, PathValue } from '../../bindings/kind-modifiers.ts';
 import type { EmitBuilt } from './index.ts';
 
 type Presence = Extract<PortablePickTest, { readonly absent: readonly string[] }>;
@@ -76,7 +77,7 @@ const pathsOf = ({ path, children }: Trie): readonly string[] => [...(path === u
 const sameSlots = (a: NarrowedSlots, b: NarrowedSlots): boolean =>
 	a.size === b.size && [...a].every(([key, slots]) => b.get(key)?.size === slots.size && [...slots].every((slot) => b.get(key)!.has(slot)));
 
-const VALUE_HELPERS = ['admittedStructure', 'admittedWord', 'atLeast', 'counted', 'decimalSpelling', 'holdsNone', 'literalValueIs', 'nameOfParts', 'noFormBuildsError', 'partIs', 'refuseOtherPath', 'refuseOtherValue', 'refuseUnheld', 'respelled', 'spelledFrom', 'spelledValueIs', 'statedTextOf', 'statesOnly', 'textIsOneOf', 'textMatches', 'unbuilt', 'unrouted', 'unset'];
+const VALUE_HELPERS = ['admittedStructure', 'admittedWord', 'atLeast', 'counted', 'decimalSpelling', 'holdsNone', 'literalValueIs', 'listing', 'nameOfParts', 'noFormBuildsError', 'partIs', 'refuseOtherPath', 'refuseOtherValue', 'refuseUnheld', 'respelled', 'spelledFrom', 'spelledValueIs', 'statedTextOf', 'statesOnly', 'steps', 'textIsOneOf', 'textMatches', 'unbuilt', 'unrouted', 'unset', 'unstepped'];
 
 export function emitPortableModule(builders: B, input: PortableEmitInput<PortableBuildTable>, pin: string, kinds: PinnedKinds): { readonly program: Built<B['program']>; readonly diagnostics: readonly PortableEmitDiagnostic[] } {
 	const t = pinnedGapsOf(builders, pin);
@@ -2285,6 +2286,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	let pathFunctions: (Statement | Built<B['functionSignature']> | Built<B['functionDeclaration']>)[];
 	let roots: string[];
 	let root: Trie;
+	const wraps = new Map<string, readonly (readonly [modifier: string, wrapper: TypeNode])[]>();
 	const narrowedSlots = (): NarrowedSlots => {
 		const narrowing = new Map<string, Set<string>>();
 		const narrow = (key: string, slot: string): Set<string> => (narrowing.get(key) ?? narrowing.set(key, new Set()).get(key)!).add(slot);
@@ -2306,7 +2308,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		return !sameSlots(settled, written);
 	};
 	const slotsWithin = ({ within }: Placing): ReadonlySet<string> => new Set(within.flatMap((container) => (container.slots ?? []).map((route) => route.name)));
-	const rootReturnType = (path: string, arm: PortableBuildArm): { readonly type: TypeNode; readonly stated: boolean } | undefined => {
+	const rootReturnType = (path: string, arm: PortableBuildArm): { readonly type: TypeNode; readonly stated: boolean; readonly wraps: readonly (readonly [modifier: string, wrapper: TypeNode])[] } | undefined => {
 		const names = ownedNames(path, arm);
 		const always = names.filter((name) => factsIn(arm, name).some((fact) => fact.modifier === undefined));
 		const every = rootPlacingsOf(path, arm);
@@ -2330,7 +2332,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			if (key !== JSON.stringify(stating[last]) && !wrappers.has(key)) wrappers.set(key, { ...stating[i]!, wrapper: typeOf(placing) });
 		}
 		const type = [...wrappers.values()].reduceRight<TypeNode>((inner, { slots, flags, wrapper }) => typeRef(uses('WrappedBuild'), 'I', literals(slots), literals(flags), inner, wrapper), typeOf(placings[last]!));
-		return { type, stated: wrappers.size > 0 };
+		return { type, stated: wrappers.size > 0, wraps: [...wrappers.values()].flatMap(({ flags, wrapper }) => flags.map((flag) => [flag, wrapper] as const)) };
 	};
 	const placeRoot = (path: string): void => {
 		roots.push(identifierOf(path));
@@ -2444,6 +2446,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 					returns = undefined;
 					if (results.every((result) => result !== undefined)) {
 						const stated = results.some((result) => result.stated);
+						wraps.set(path, results.flatMap((result) => result.wraps));
 						const whole = union(results.map((result) => result.type));
 						const names = nameParts?.path === path && nameParts.fold !== undefined ? nameParts : undefined;
 						const plain = nameParts?.plain === path;
@@ -2502,6 +2505,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	for (const [key, slots] of settled) deps.set(`${key}$Slots`, new Set([...slots].flatMap((slot) => [...(slotItems.get(key)?.get(slot) ?? []), ...[unheld.get(key)?.get(slot) ?? []].flat().map((group) => `${group}$Slots`)])));
 	const live = new Set(pathFunctions.length === 0 ? roots : [...roots, 'counted']);
 	for (const name of live) for (const next of deps.get(name) ?? []) live.add(next);
+	if (Object.keys(input.modifierSteps ?? {}).some((kind) => roots.includes(identifierOf(kind)))) for (const name of ['listing', 'steps', 'unstepped', 'ModifierSteps', 'PathBuild']) live.add(name);
 	if (pathsOf(root).some((path) => !statedRoots.has(path) && takesNames(path))) live.add('StatedBuild');
 	const slotsDeclarations = sorted([...settled].filter(([key]) => live.has(`${key}$Slots`)), ([key]) => key).map(([key, slots]) => slotsDeclaration(key, slots));
 	const unions = new InternedUnions<TypeNode>('_I', String);
@@ -2530,11 +2534,104 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		['noSpelling', noSpellingHelper]
 	];
 
-	const surface = (node: Trie): Expression => {
-		const children = obj(sorted(node.children, ([segment]) => segment).map(([segment, child]) => [segment, surface(child)] as const));
+	const stepsOf = (kind: string, { values, cases, unbuilt, listed }: KindModifiers): readonly Statement[] => {
+		const own = identifierOf(kind);
+		const facts = [...Map.groupBy(values, ({ fact }) => fact).values()];
+		const bitOf = (value: PathValue): number => 2 ** values.indexOf(value);
+		const bitsOf = (held: readonly number[]): number => held.reduce((bits, at) => bits + 2 ** at, 0);
+		const [state, names, build] = ['values', 'names', 'build'].map(id) as [Built<B['identifier']>, Built<B['identifier']>, Built<B['identifier']>];
+		const parameters = { values: numberType, names: t.readonlyType(t.arrayType(stringType)), build: 'PathBuild' } as const;
+		const taking = (body: Built<B['statementBlock']>, ...taken: (keyof typeof parameters)[]) => {
+			const [first, ...more] = taken;
+			return arrow(first!, parameters[first!], body, 'PathBuild', more.map((name) => [name, parameters[name]] as const));
+		};
+		const step = (next: Expression, listing: Expression): Expression => t.arrowFunction.callSignature({ parameters: t.formalParameters(), body: call(id(`${own}$step`), next, listing) });
+		const withValue = (value: PathValue): Expression => binary(state, '|', num(bitOf(value)));
+		const widerOf = (value: PathValue): PathValue => values.find((wider) => wider.fact === value.fact && wider.beneath === undefined && wider.segment === value.beneath)!;
+		const valueStep = ([value, ...others]: readonly PathValue[]): Expression =>
+			others.length === 0 ? withValue(value!) : ternary(binary(paren(binary(state, '&', num(bitOf(widerOf(value!))))), '!==', num(0)), withValue(value!), valueStep(others));
+		const bySegment = Map.groupBy(values.toSorted((a, b) => Number(a.beneath === undefined) - Number(b.beneath === undefined)), ({ segment }) => segment);
+		const built = [...cases.filter(({ path }) => roots.includes(identifierOf(path))), ...unbuilt];
+		for (const { path, held } of built) stepped.set(path, { kind, bits: bitsOf(held) });
+		return [
+			...unbuilt.map(({ path }) => constant(identifierOf(path), t.object())),
+			constant(
+				`${own}$path`,
+				taking(
+					block(
+						t.switchStatement({
+							value: paren(state),
+							body: t.switchBody(
+								...built.map(({ path, held }) => t.switchCase({ labels: num(bitsOf(held)), statements: [ret(id(identifierOf(path)))] })),
+								t.switchDefault({ statements: [ret(call(id('unstepped'), str(kind), state, t.array(...facts.map((fact) => t.array(...fact.map((value) => str(value.beneath === undefined ? value.segment : `${value.beneath}.${value.segment}`)))))))] })
+							)
+						})
+					),
+					'values'
+				)
+			),
+			constant(
+				`${own}$steps`,
+				taking(
+					block(ret(call(id('steps'), build, obj([...[...bySegment].map(([segment, held]) => [segment, step(valueStep(held), names)] as const), ...listed.map((name) => [name, step(state, t.array(t.spreadElement(names), str(name)))] as const)])))),
+					'build',
+					'values',
+					'names'
+				)
+			),
+			constant(
+				`${own}$step`,
+				taking(
+					block(
+						constant('build', call(id(`${own}$path`), state)),
+						ret(ternary(binary(dot(names, 'length'), '===', num(0)), build, call(id(`${own}$steps`), call(id('listing'), build, names), state, names)))
+					),
+					'values',
+					'names'
+				)
+			)
+		];
+	};
+	const stepped = new Map<string, { readonly kind: string; readonly bits: number }>();
+	const steppedKinds = Object.entries(input.modifierSteps ?? {}).filter(([kind]) => roots.includes(identifierOf(kind)));
+	const stepFunctions = steppedKinds.flatMap(([kind, modifiers]) => stepsOf(kind, modifiers));
+	const byPath = (name: string, rows: readonly (readonly [path: string, type: TypeNode])[]) =>
+		t.interfaceDeclaration({ name, body: t.interfaceBody.curly({ members: rows.map(([path, type]) => t.propertySignature({ readonly: true, name: str(path), type: t.typeAnnotation(type) })) }) });
+	const stepTypes = () => {
+		const rows = steppedKinds.flatMap(([, { values, cases: built, unbuilt }]) => [...built, ...unbuilt].filter(({ path }) => stepped.has(path)).map((at, _, cases) => ({ ...at, values, cases })));
+		const wrapped = (path: string): readonly (readonly [string, TypeNode])[] => {
+			const byModifier = Map.groupBy(wraps.get(path) ?? [], ([modifier]) => modifier);
+			return byModifier.size === 0 ? [] : [[path, objectTypeOf(sorted(byModifier, ([modifier]) => modifier).map(([modifier, held]) => [modifier, union([...new Map(held.map(([, wrapper]) => [String(wrapper), wrapper])).values()])]))]];
+		};
+		const leads = ({ held, values, cases }: (typeof rows)[number]): TypeNode => {
+			const next = cases.flatMap((other) => {
+				const added = other.held.filter((value) => !held.includes(value));
+				return stepped.has(other.path) && added.length === 1 && other.held.length === held.length + 1 ? [[values[added[0]!]!.segment, t.literalType(str(other.path))] as const] : [];
+			});
+			return next.length === 0 ? t.objectType() : objectTypeOf(sorted(next, ([segment]) => segment));
+		};
+		return [byPath('Builds', rows.filter(({ path }) => roots.includes(identifierOf(path))).map(({ path }) => [path, builtTypeOf(path) ?? t.typeQuery(id(identifierOf(path)))])), byPath('Leads', rows.map((row) => [row.path, leads(row)])), byPath('Wraps', rows.flatMap(({ path }) => wrapped(path)))];
+	};
+	const beneath = (path: string, segment: string): string => (path === '' ? segment : `${path}.${segment}`);
+	const members = (path: string, children: Iterable<readonly [string, Trie]>) => obj(sorted(children, ([segment]) => segment).map(([segment, child]) => [segment, surface(child, beneath(path, segment))] as const));
+	const builtTypeOf = (path: string): TypeNode | undefined =>
+		statedRoots.has(path) || !takesNames(path) ? undefined : typeRef('StatedBuild', t.typeQuery(id(identifierOf(path))), input.map, t.literalType(str(path)));
+	const surfaceStepped = (path: string, { children }: Trie, { kind, bits }: { readonly kind: string; readonly bits: number }): Expression => {
+		const [values, kinds] = [true, false].map((held) => [...children].filter(([segment]) => (stepped.get(beneath(path, segment))?.kind === kind) === held)) as [[string, Trie][], [string, Trie][]];
+		const own = id(identifierOf(path));
+		const built = call(id(`${identifierOf(kind)}$steps`), values.length === 0 ? own : call(dot(id('Object'), 'assign'), own, members(path, values)), num(bits), t.array());
+		if (path !== kind) return kinds.length === 0 ? built : call(dot(id('Object'), 'assign'), built, members(path, kinds));
+		const typed = paren(t.asExpression({ expression: built, type: typeRef('ModifierSteps', 'Builds', 'Leads', 'Wraps', input.map, t.literalType(str(path))) }));
+		return kinds.length === 0 ? typed : call(dot(id('Object'), 'assign'), typed, members(path, kinds));
+	};
+	const surface = (node: Trie, path = ''): Expression => {
+		const steps = stepped.get(path);
+		if (steps !== undefined) return surfaceStepped(path, node, steps);
+		const children = members(path, node.children);
 		if (node.path === undefined) return children;
 		const own = id(identifierOf(node.path));
-		const built = statedRoots.has(node.path) || !takesNames(node.path) ? own : paren(t.asExpression({ expression: own, type: typeRef('StatedBuild', t.typeQuery(own), input.map, t.literalType(str(node.path))) }));
+		const type = builtTypeOf(node.path);
+		const built = type === undefined ? own : paren(t.asExpression({ expression: own, type }));
 		return node.children.size === 0 ? built : call(dot(id('Object'), 'assign'), built, children);
 	};
 	const clauseOf = (names: readonly string[]) => {
@@ -2550,7 +2647,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const narrowedNames = [...new Set(Object.values(input.narrowings))].filter((name) => live.has(name)).sort();
 	const copyNames = narrowedNames.filter((name) => input.copies?.includes(name) === true);
 	const memberNames = [...(live.has('FoldFacts') ? ['FoldFacts'] : []), ...narrowedNames.filter((name) => !copyNames.includes(name))];
-	const surfaceNames = [...(Object.keys(input.narrowings).length === 0 ? [] : ['NarrowingMember']), ...['NamesBuilt', 'NamesFromText', 'NamesStated', 'RefuseNames', 'SeveralNames', 'SpreadNames', 'SupertypeSurface'].filter((name) => live.has(name))];
+	const surfaceNames = [...(Object.keys(input.narrowings).length === 0 ? [] : ['NarrowingMember']), ...['ModifierSteps', 'NamesBuilt', 'NamesFromText', 'NamesStated', 'RefuseNames', 'SeveralNames', 'SpreadNames', 'SupertypeSurface'].filter((name) => live.has(name))];
 	const utilNames = VALUE_HELPERS.filter((name) => live.has(name));
 	const wordNames = [...new Set(refusedWords.flatMap((list) => list?.name ?? []))].filter((name) => live.has(name));
 	const valueImport = (names: readonly string[], source: string) => t.importStatement.clauseFrom({ importClause: clauseOf(names), source: str(source) });
@@ -2571,6 +2668,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 							? []
 							: [t.importStatement.clauseFrom({ typeOnly: true, importClause: aliasedClause(foldNames), source: str(input.imports.types) })]),
 						...(utilNames.length === 0 ? [] : [valueImport(utilNames, input.imports.utils)]),
+						...(live.has('PathBuild') ? [typeImport(['PathBuild'], input.imports.utils)] : []),
 						...(wordNames.length === 0 ? [] : [valueImport(wordNames, input.imports.words)]),
 						...(live.has('isNode')
 							? [
@@ -2585,6 +2683,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 						...kept(lackedFunctions),
 						...kept(armFunctions),
 						...pathFunctions,
+						...(stepFunctions.length === 0 ? [] : [...stepTypes(), ...stepFunctions]),
 						exported
 					]
 	});

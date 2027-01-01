@@ -6,3 +6,4 @@ export { Carrying, anchoredValues, asList, delimitersOf, isNode, keywordItems, P
 export { storedSlotRead } from '../stored-slot.ts';
 export { counted } from '../engine-scope.ts';
 export { nameOfParts } from '../name-parts.ts';
+export { listing, type PathBuild, steps, unstepped } from './steps.ts';

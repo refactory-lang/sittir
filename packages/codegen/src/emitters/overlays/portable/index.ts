@@ -1,4 +1,5 @@
 import { holdsChildTests, resolveRoutes, uncapturedKinds, unreadClaims, unreadTokens, valueTokensOf, wrappedSlots, type GrammarInput, type GrammarRoutes, type ReadEntry } from '../../../bindings/routes.ts';
+import { kindModifiersOf, needsSteps } from '../../../bindings/kind-modifiers.ts';
 import { byCodepoint, compositionOf, declaredModifiers, headOf, isDefaultForm, takesLists, textKind, type VocabularySlot, writtenPath } from '../../../bindings/vocabulary.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
 import { fixedTextKinds, kindDiscriminantExpr } from '../../kind-discriminant.ts';
@@ -25,7 +26,7 @@ import type { PortableReadTable } from '@semmetree/model/portable-read-table';
 import { emitPortableMap, type PortableMapOutput } from './portable-map.ts';
 import { grammarMapName, scalarInputsOf, VOCABULARY_MODULE, spellingsOf } from './grammar-map.ts';
 import type { ExactSlots } from './exact.ts';
-import { builtSlots, type PortableBuildArm, type PortableBuildTable, readsEmptyWhenAbsent, tableSeats, writtenModifiers } from '@semmetree/model/portable-table';
+import { builtSlots, modifiersByPath, type PortableBuildArm, type PortableBuildTable, readsEmptyWhenAbsent, tableSeats, writtenModifiers } from '@semmetree/model/portable-table';
 import type { PortableEmitInput, PortableEmitSlot } from '../../inputs/portable-build.ts';
 import { foldNarrowingNameOf, foldNarrowingsOf } from '../../types.ts';
 
@@ -171,6 +172,7 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 			valueBuilds: Object.fromEntries(
 				Object.entries(build.table.values ?? {}).filter(([path, { text }]) => input.vocabulary.kinds.has(path) && (text !== undefined || input.vocabulary.slots(path).has('$value')))
 			),
+			modifierSteps: Object.fromEntries([...kindModifiersOf(input.vocabulary, modifiersByPath(build.table))].filter(([, kind]) => needsSteps(kind))),
 			ownTextClaims: ownTextClaimsOf(routes.readEntries, readTest, nodeMap),
 			decided: Object.fromEntries(map.decided.map(([path, slotKinds]) => [path, Object.fromEntries(slotKinds)])),
 			narrowings: Object.fromEntries([...foldNarrowingsOf(nodeMap, kindEntries).keys()].flatMap((member) => (member.kindId === undefined ? [] : [[member.kindId, foldNarrowingNameOf(member)] as const]))),

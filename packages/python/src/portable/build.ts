@@ -17,6 +17,7 @@ import type {
 import type { PythonMap, DottedName$316, DottedName$318, DottedName$327 } from './map.js';
 import type {
 	NarrowingMember,
+	ModifierSteps,
 	NamesBuilt,
 	NamesFromText,
 	NamesStated,
@@ -46,6 +47,7 @@ import {
 	counted,
 	decimalSpelling,
 	holdsNone,
+	listing,
 	nameOfParts,
 	noFormBuildsError,
 	refuseOtherPath,
@@ -55,11 +57,14 @@ import {
 	spelledFrom,
 	spelledValueIs,
 	statesOnly,
+	steps,
 	textIsOneOf,
 	textMatches,
 	unbuilt,
-	unset
+	unset,
+	unstepped
 } from '@semmetree/common/portable/utils';
+import type { PathBuild } from '@semmetree/common/portable/utils';
 import { refusedWords0, refusedWords1 } from '../refused-words.js';
 import type { PythonNode } from '../types.js';
 import { isNode as isAnyNode } from '@semmetree/common/utils';
@@ -97175,15 +97180,536 @@ const literal_number = (input: PathInput<PythonMap, 'literal.number'>) => {
 	throw noFormBuildsError('python', 'literal.number', input, []);
 };
 counted(literal_number, 1);
+interface Builds {
+	readonly 'clause.catch': StatedBuild<typeof clause_catch, PythonMap, 'clause.catch'>;
+	readonly 'clause.comprehension.for': StatedBuild<
+		typeof clause_comprehension_for,
+		PythonMap,
+		'clause.comprehension.for'
+	>;
+	readonly 'declaration.function': typeof declaration_function;
+	readonly 'declaration.member.accessor.getter': StatedBuild<
+		typeof declaration_member_accessor_getter,
+		PythonMap,
+		'declaration.member.accessor.getter'
+	>;
+	readonly 'declaration.member.accessor.setter': StatedBuild<
+		typeof declaration_member_accessor_setter,
+		PythonMap,
+		'declaration.member.accessor.setter'
+	>;
+	readonly 'declaration.member.constructor': typeof declaration_member_constructor;
+	readonly 'declaration.member.method': typeof declaration_member_method;
+	readonly 'declaration.member.method.class': StatedBuild<
+		typeof declaration_member_method_class,
+		PythonMap,
+		'declaration.member.method.class'
+	>;
+	readonly 'declaration.member.method.class.private_name': StatedBuild<
+		typeof declaration_member_method_class_private_name,
+		PythonMap,
+		'declaration.member.method.class.private_name'
+	>;
+	readonly 'declaration.member.method.private_name': typeof declaration_member_method_private_name;
+	readonly 'declaration.member.method.static': StatedBuild<
+		typeof declaration_member_method_static,
+		PythonMap,
+		'declaration.member.method.static'
+	>;
+	readonly 'declaration.member.method.static.private_name': StatedBuild<
+		typeof declaration_member_method_static_private_name,
+		PythonMap,
+		'declaration.member.method.static.private_name'
+	>;
+	readonly 'declaration.member.method.special': typeof declaration_member_method_special;
+	readonly 'expression.collection.tuple.bare': StatedBuild<
+		typeof expression_collection_tuple_bare,
+		PythonMap,
+		'expression.collection.tuple.bare'
+	>;
+	readonly 'expression.member': StatedBuild<typeof expression_member, PythonMap, 'expression.member'>;
+	readonly 'literal.number.float': typeof literal_number_float;
+	readonly 'literal.number.float.leading_point': typeof literal_number_float_leading_point;
+	readonly 'literal.number.float.scientific': typeof literal_number_float_scientific;
+	readonly 'pattern.expression.binary.arithmetic.add': StatedBuild<
+		typeof pattern_expression_binary_arithmetic_add,
+		PythonMap,
+		'pattern.expression.binary.arithmetic.add'
+	>;
+	readonly 'pattern.expression.binary.arithmetic.subtract': StatedBuild<
+		typeof pattern_expression_binary_arithmetic_subtract,
+		PythonMap,
+		'pattern.expression.binary.arithmetic.subtract'
+	>;
+	readonly 'pattern.expression.collection.tuple.bare': StatedBuild<
+		typeof pattern_expression_collection_tuple_bare,
+		PythonMap,
+		'pattern.expression.collection.tuple.bare'
+	>;
+	readonly 'statement.import': StatedBuild<typeof statement_import, PythonMap, 'statement.import'>;
+	readonly 'statement.import.from': StatedBuild<typeof statement_import_from, PythonMap, 'statement.import.from'>;
+	readonly 'statement.loop.for_each': StatedBuild<typeof statement_loop_for_each, PythonMap, 'statement.loop.for_each'>;
+	readonly 'statement.print': StatedBuild<typeof statement_print, PythonMap, 'statement.print'>;
+	readonly 'statement.resource': StatedBuild<typeof statement_resource, PythonMap, 'statement.resource'>;
+}
+
+interface Leads {
+	readonly 'clause.catch': {};
+	readonly 'clause.comprehension.for': {};
+	readonly 'declaration.function': {};
+	readonly 'declaration.member.accessor.getter': {};
+	readonly 'declaration.member.accessor.setter': {};
+	readonly 'declaration.member.constructor': {};
+	readonly 'declaration.member.method': {
+		readonly class: 'declaration.member.method.class';
+		readonly private_name: 'declaration.member.method.private_name';
+		readonly static: 'declaration.member.method.static';
+	};
+	readonly 'declaration.member.method.class': {
+		readonly private_name: 'declaration.member.method.class.private_name';
+	};
+	readonly 'declaration.member.method.class.private_name': {};
+	readonly 'declaration.member.method.private_name': {
+		readonly class: 'declaration.member.method.class.private_name';
+		readonly static: 'declaration.member.method.static.private_name';
+	};
+	readonly 'declaration.member.method.static': {
+		readonly private_name: 'declaration.member.method.static.private_name';
+	};
+	readonly 'declaration.member.method.static.private_name': {};
+	readonly 'declaration.member.method.special': {};
+	readonly 'expression.collection.tuple.bare': {};
+	readonly 'expression.member': {};
+	readonly 'literal.number.float': {};
+	readonly 'literal.number.float.leading_point': {};
+	readonly 'literal.number.float.scientific': {};
+	readonly 'pattern.expression.binary.arithmetic.add': {};
+	readonly 'pattern.expression.binary.arithmetic.subtract': {};
+	readonly 'pattern.expression.collection.tuple.bare': {};
+	readonly 'statement.import': {};
+	readonly 'statement.import.from': {};
+	readonly 'statement.loop.for_each': {};
+	readonly 'statement.print': {};
+	readonly 'statement.resource': {};
+}
+
+interface Wraps {
+	readonly 'declaration.member.method': {
+		readonly override: ReturnType<typeof b.decoratedDefinitionClassDeclaration>;
+	};
+	readonly 'declaration.member.method.private_name': {
+		readonly override: ReturnType<typeof b.decoratedDefinitionClassDeclaration>;
+	};
+	readonly 'declaration.member.method.special': {
+		readonly override: ReturnType<typeof b.decoratedDefinitionClassDeclaration>;
+	};
+}
+
+const clause_catch$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return clause_catch;
+		default:
+			return unstepped('clause.catch', values, []);
+	}
+};
+const clause_catch$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, { group: () => clause_catch$step(values, [...names, 'group']) });
+};
+const clause_catch$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = clause_catch$path(values);
+	return names.length === 0 ? build : clause_catch$steps(listing(build, names), values, names);
+};
+const clause_comprehension_for$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return clause_comprehension_for;
+		default:
+			return unstepped('clause.comprehension.for', values, []);
+	}
+};
+const clause_comprehension_for$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, { async: () => clause_comprehension_for$step(values, [...names, 'async']) });
+};
+const clause_comprehension_for$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = clause_comprehension_for$path(values);
+	return names.length === 0 ? build : clause_comprehension_for$steps(listing(build, names), values, names);
+};
+const declaration_function$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_function;
+		default:
+			return unstepped('declaration.function', values, []);
+	}
+};
+const declaration_function$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, { async: () => declaration_function$step(values, [...names, 'async']) });
+};
+const declaration_function$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_function$path(values);
+	return names.length === 0 ? build : declaration_function$steps(listing(build, names), values, names);
+};
+const declaration_member_accessor_getter$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_accessor_getter;
+		default:
+			return unstepped('declaration.member.accessor.getter', values, []);
+	}
+};
+const declaration_member_accessor_getter$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		async: () => declaration_member_accessor_getter$step(values, [...names, 'async']),
+		override: () => declaration_member_accessor_getter$step(values, [...names, 'override'])
+	});
+};
+const declaration_member_accessor_getter$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_accessor_getter$path(values);
+	return names.length === 0 ? build : declaration_member_accessor_getter$steps(listing(build, names), values, names);
+};
+const declaration_member_accessor_setter$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_accessor_setter;
+		default:
+			return unstepped('declaration.member.accessor.setter', values, []);
+	}
+};
+const declaration_member_accessor_setter$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		async: () => declaration_member_accessor_setter$step(values, [...names, 'async']),
+		override: () => declaration_member_accessor_setter$step(values, [...names, 'override'])
+	});
+};
+const declaration_member_accessor_setter$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_accessor_setter$path(values);
+	return names.length === 0 ? build : declaration_member_accessor_setter$steps(listing(build, names), values, names);
+};
+const declaration_member_constructor$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_constructor;
+		default:
+			return unstepped('declaration.member.constructor', values, []);
+	}
+};
+const declaration_member_constructor$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, { async: () => declaration_member_constructor$step(values, [...names, 'async']) });
+};
+const declaration_member_constructor$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_constructor$path(values);
+	return names.length === 0 ? build : declaration_member_constructor$steps(listing(build, names), values, names);
+};
+const declaration_member_method$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_method;
+		case 2:
+			return declaration_member_method_class;
+		case 3:
+			return declaration_member_method_class_private_name;
+		case 1:
+			return declaration_member_method_private_name;
+		case 4:
+			return declaration_member_method_static;
+		case 5:
+			return declaration_member_method_static_private_name;
+		default:
+			return unstepped('declaration.member.method', values, [['private_name'], ['class', 'static']]);
+	}
+};
+const declaration_member_method$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, {
+		private_name: () => declaration_member_method$step(values | 1, names),
+		class: () => declaration_member_method$step(values | 2, names),
+		static: () => declaration_member_method$step(values | 4, names),
+		async: () => declaration_member_method$step(values, [...names, 'async']),
+		override: () => declaration_member_method$step(values, [...names, 'override'])
+	});
+};
+const declaration_member_method$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_method$path(values);
+	return names.length === 0 ? build : declaration_member_method$steps(listing(build, names), values, names);
+};
+const declaration_member_method_special$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_method_special;
+		default:
+			return unstepped('declaration.member.method.special', values, []);
+	}
+};
+const declaration_member_method_special$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		async: () => declaration_member_method_special$step(values, [...names, 'async']),
+		override: () => declaration_member_method_special$step(values, [...names, 'override'])
+	});
+};
+const declaration_member_method_special$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_method_special$path(values);
+	return names.length === 0 ? build : declaration_member_method_special$steps(listing(build, names), values, names);
+};
+const expression_collection_tuple_bare$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return expression_collection_tuple_bare;
+		default:
+			return unstepped('expression.collection.tuple.bare', values, []);
+	}
+};
+const expression_collection_tuple_bare$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		trailingComma: () => expression_collection_tuple_bare$step(values, [...names, 'trailingComma'])
+	});
+};
+const expression_collection_tuple_bare$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = expression_collection_tuple_bare$path(values);
+	return names.length === 0 ? build : expression_collection_tuple_bare$steps(listing(build, names), values, names);
+};
+const expression_member$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return expression_member;
+		default:
+			return unstepped('expression.member', values, []);
+	}
+};
+const expression_member$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, { privateName: () => expression_member$step(values, [...names, 'privateName']) });
+};
+const expression_member$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = expression_member$path(values);
+	return names.length === 0 ? build : expression_member$steps(listing(build, names), values, names);
+};
+const literal_number_float$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return literal_number_float;
+		default:
+			return unstepped('literal.number.float', values, []);
+	}
+};
+const literal_number_float$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, { imaginary: () => literal_number_float$step(values, [...names, 'imaginary']) });
+};
+const literal_number_float$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = literal_number_float$path(values);
+	return names.length === 0 ? build : literal_number_float$steps(listing(build, names), values, names);
+};
+const literal_number_float_leading_point$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return literal_number_float_leading_point;
+		default:
+			return unstepped('literal.number.float.leading_point', values, []);
+	}
+};
+const literal_number_float_leading_point$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, { imaginary: () => literal_number_float_leading_point$step(values, [...names, 'imaginary']) });
+};
+const literal_number_float_leading_point$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = literal_number_float_leading_point$path(values);
+	return names.length === 0 ? build : literal_number_float_leading_point$steps(listing(build, names), values, names);
+};
+const literal_number_float_scientific$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return literal_number_float_scientific;
+		default:
+			return unstepped('literal.number.float.scientific', values, []);
+	}
+};
+const literal_number_float_scientific$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, { imaginary: () => literal_number_float_scientific$step(values, [...names, 'imaginary']) });
+};
+const literal_number_float_scientific$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = literal_number_float_scientific$path(values);
+	return names.length === 0 ? build : literal_number_float_scientific$steps(listing(build, names), values, names);
+};
+const pattern_expression_binary_arithmetic_add$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return pattern_expression_binary_arithmetic_add;
+		default:
+			return unstepped('pattern.expression.binary.arithmetic.add', values, []);
+	}
+};
+const pattern_expression_binary_arithmetic_add$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		negative: () => pattern_expression_binary_arithmetic_add$step(values, [...names, 'negative'])
+	});
+};
+const pattern_expression_binary_arithmetic_add$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = pattern_expression_binary_arithmetic_add$path(values);
+	return names.length === 0
+		? build
+		: pattern_expression_binary_arithmetic_add$steps(listing(build, names), values, names);
+};
+const pattern_expression_binary_arithmetic_subtract$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return pattern_expression_binary_arithmetic_subtract;
+		default:
+			return unstepped('pattern.expression.binary.arithmetic.subtract', values, []);
+	}
+};
+const pattern_expression_binary_arithmetic_subtract$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		negative: () => pattern_expression_binary_arithmetic_subtract$step(values, [...names, 'negative'])
+	});
+};
+const pattern_expression_binary_arithmetic_subtract$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = pattern_expression_binary_arithmetic_subtract$path(values);
+	return names.length === 0
+		? build
+		: pattern_expression_binary_arithmetic_subtract$steps(listing(build, names), values, names);
+};
+const pattern_expression_collection_tuple_bare$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return pattern_expression_collection_tuple_bare;
+		default:
+			return unstepped('pattern.expression.collection.tuple.bare', values, []);
+	}
+};
+const pattern_expression_collection_tuple_bare$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		trailingComma: () => pattern_expression_collection_tuple_bare$step(values, [...names, 'trailingComma'])
+	});
+};
+const pattern_expression_collection_tuple_bare$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = pattern_expression_collection_tuple_bare$path(values);
+	return names.length === 0
+		? build
+		: pattern_expression_collection_tuple_bare$steps(listing(build, names), values, names);
+};
+const statement_import$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return statement_import;
+		default:
+			return unstepped('statement.import', values, []);
+	}
+};
+const statement_import$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, { lazy: () => statement_import$step(values, [...names, 'lazy']) });
+};
+const statement_import$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = statement_import$path(values);
+	return names.length === 0 ? build : statement_import$steps(listing(build, names), values, names);
+};
+const statement_import_from$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return statement_import_from;
+		default:
+			return unstepped('statement.import.from', values, []);
+	}
+};
+const statement_import_from$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, { lazy: () => statement_import_from$step(values, [...names, 'lazy']) });
+};
+const statement_import_from$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = statement_import_from$path(values);
+	return names.length === 0 ? build : statement_import_from$steps(listing(build, names), values, names);
+};
+const statement_loop_for_each$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return statement_loop_for_each;
+		default:
+			return unstepped('statement.loop.for_each', values, []);
+	}
+};
+const statement_loop_for_each$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, { async: () => statement_loop_for_each$step(values, [...names, 'async']) });
+};
+const statement_loop_for_each$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = statement_loop_for_each$path(values);
+	return names.length === 0 ? build : statement_loop_for_each$steps(listing(build, names), values, names);
+};
+const statement_print$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return statement_print;
+		default:
+			return unstepped('statement.print', values, []);
+	}
+};
+const statement_print$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, { suppressNewline: () => statement_print$step(values, [...names, 'suppressNewline']) });
+};
+const statement_print$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = statement_print$path(values);
+	return names.length === 0 ? build : statement_print$steps(listing(build, names), values, names);
+};
+const statement_resource$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return statement_resource;
+		default:
+			return unstepped('statement.resource', values, []);
+	}
+};
+const statement_resource$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, { async: () => statement_resource$step(values, [...names, 'async']) });
+};
+const statement_resource$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = statement_resource$path(values);
+	return names.length === 0 ? build : statement_resource$steps(listing(build, names), values, names);
+};
 export const portableBuild = {
 	argument: { named: argument_named as StatedBuild<typeof argument_named, PythonMap, 'argument.named'> },
 	attribute: attribute as StatedBuild<typeof attribute, PythonMap, 'attribute'>,
 	clause: {
 		case: { match: clause_case_match as StatedBuild<typeof clause_case_match, PythonMap, 'clause.case.match'> },
-		catch: clause_catch as StatedBuild<typeof clause_catch, PythonMap, 'clause.catch'>,
+		catch: clause_catch$steps(clause_catch, 0, []) as ModifierSteps<Builds, Leads, Wraps, PythonMap, 'clause.catch'>,
 		comprehension: {
-			for: clause_comprehension_for as StatedBuild<
-				typeof clause_comprehension_for,
+			for: clause_comprehension_for$steps(clause_comprehension_for, 0, []) as ModifierSteps<
+				Builds,
+				Leads,
+				Wraps,
 				PythonMap,
 				'clause.comprehension.for'
 			>,
@@ -97201,7 +97727,13 @@ export const portableBuild = {
 	comment: { line: comment_line },
 	declaration: {
 		constant: declaration_constant as StatedBuild<typeof declaration_constant, PythonMap, 'declaration.constant'>,
-		function: declaration_function,
+		function: declaration_function$steps(declaration_function, 0, []) as ModifierSteps<
+			Builds,
+			Leads,
+			Wraps,
+			PythonMap,
+			'declaration.function'
+		>,
 		import: {
 			namespace: declaration_import_namespace as StatedBuild<
 				typeof declaration_import_namespace,
@@ -97216,50 +97748,60 @@ export const portableBuild = {
 		},
 		member: {
 			accessor: {
-				getter: declaration_member_accessor_getter as StatedBuild<
-					typeof declaration_member_accessor_getter,
+				getter: declaration_member_accessor_getter$steps(declaration_member_accessor_getter, 0, []) as ModifierSteps<
+					Builds,
+					Leads,
+					Wraps,
 					PythonMap,
 					'declaration.member.accessor.getter'
 				>,
-				setter: declaration_member_accessor_setter as StatedBuild<
-					typeof declaration_member_accessor_setter,
+				setter: declaration_member_accessor_setter$steps(declaration_member_accessor_setter, 0, []) as ModifierSteps<
+					Builds,
+					Leads,
+					Wraps,
 					PythonMap,
 					'declaration.member.accessor.setter'
 				>
 			},
-			constructor: declaration_member_constructor,
-			method: Object.assign(declaration_member_method, {
-				class: Object.assign(
-					declaration_member_method_class as StatedBuild<
-						typeof declaration_member_method_class,
+			constructor: declaration_member_constructor$steps(declaration_member_constructor, 0, []) as ModifierSteps<
+				Builds,
+				Leads,
+				Wraps,
+				PythonMap,
+				'declaration.member.constructor'
+			>,
+			method: Object.assign(
+				declaration_member_method$steps(
+					Object.assign(declaration_member_method, {
+						class: declaration_member_method$steps(
+							Object.assign(declaration_member_method_class, {
+								private_name: declaration_member_method$steps(declaration_member_method_class_private_name, 3, [])
+							}),
+							2,
+							[]
+						),
+						private_name: declaration_member_method$steps(declaration_member_method_private_name, 1, []),
+						static: declaration_member_method$steps(
+							Object.assign(declaration_member_method_static, {
+								private_name: declaration_member_method$steps(declaration_member_method_static_private_name, 5, [])
+							}),
+							4,
+							[]
+						)
+					}),
+					0,
+					[]
+				) as ModifierSteps<Builds, Leads, Wraps, PythonMap, 'declaration.member.method'>,
+				{
+					special: declaration_member_method_special$steps(declaration_member_method_special, 0, []) as ModifierSteps<
+						Builds,
+						Leads,
+						Wraps,
 						PythonMap,
-						'declaration.member.method.class'
-					>,
-					{
-						private_name: declaration_member_method_class_private_name as StatedBuild<
-							typeof declaration_member_method_class_private_name,
-							PythonMap,
-							'declaration.member.method.class.private_name'
-						>
-					}
-				),
-				private_name: declaration_member_method_private_name,
-				special: declaration_member_method_special,
-				static: Object.assign(
-					declaration_member_method_static as StatedBuild<
-						typeof declaration_member_method_static,
-						PythonMap,
-						'declaration.member.method.static'
-					>,
-					{
-						private_name: declaration_member_method_static_private_name as StatedBuild<
-							typeof declaration_member_method_static_private_name,
-							PythonMap,
-							'declaration.member.method.static.private_name'
-						>
-					}
-				)
-			})
+						'declaration.member.method.special'
+					>
+				}
+			)
 		},
 		parameter: declaration_parameter as StatedBuild<typeof declaration_parameter, PythonMap, 'declaration.parameter'>,
 		type: {
@@ -97558,8 +98100,10 @@ export const portableBuild = {
 					'expression.collection.tuple'
 				>,
 				{
-					bare: expression_collection_tuple_bare as StatedBuild<
-						typeof expression_collection_tuple_bare,
+					bare: expression_collection_tuple_bare$steps(expression_collection_tuple_bare, 0, []) as ModifierSteps<
+						Builds,
+						Leads,
+						Wraps,
 						PythonMap,
 						'expression.collection.tuple.bare'
 					>
@@ -97602,7 +98146,13 @@ export const portableBuild = {
 			>
 		},
 		lambda: expression_lambda as StatedBuild<typeof expression_lambda, PythonMap, 'expression.lambda'>,
-		member: expression_member as StatedBuild<typeof expression_member, PythonMap, 'expression.member'>,
+		member: expression_member$steps(expression_member, 0, []) as ModifierSteps<
+			Builds,
+			Leads,
+			Wraps,
+			PythonMap,
+			'expression.member'
+		>,
 		parenthesized: expression_parenthesized as StatedBuild<
 			typeof expression_parenthesized,
 			PythonMap,
@@ -97639,10 +98189,29 @@ export const portableBuild = {
 		ellipsis: literal_ellipsis,
 		null: literal_null,
 		number: Object.assign(literal_number, {
-			float: Object.assign(literal_number_float, {
-				leading_point: literal_number_float_leading_point,
-				scientific: literal_number_float_scientific
-			}),
+			float: Object.assign(
+				literal_number_float$steps(literal_number_float, 0, []) as ModifierSteps<
+					Builds,
+					Leads,
+					Wraps,
+					PythonMap,
+					'literal.number.float'
+				>,
+				{
+					leading_point: literal_number_float_leading_point$steps(
+						literal_number_float_leading_point,
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, PythonMap, 'literal.number.float.leading_point'>,
+					scientific: literal_number_float_scientific$steps(literal_number_float_scientific, 0, []) as ModifierSteps<
+						Builds,
+						Leads,
+						Wraps,
+						PythonMap,
+						'literal.number.float.scientific'
+					>
+				}
+			),
 			integer: Object.assign(literal_number_integer, {
 				big: Object.assign(literal_number_integer_big, {
 					binary: literal_number_integer_big_binary,
@@ -97767,16 +98336,16 @@ export const portableBuild = {
 		expression: {
 			binary: {
 				arithmetic: {
-					add: pattern_expression_binary_arithmetic_add as StatedBuild<
-						typeof pattern_expression_binary_arithmetic_add,
-						PythonMap,
-						'pattern.expression.binary.arithmetic.add'
-					>,
-					subtract: pattern_expression_binary_arithmetic_subtract as StatedBuild<
-						typeof pattern_expression_binary_arithmetic_subtract,
-						PythonMap,
-						'pattern.expression.binary.arithmetic.subtract'
-					>
+					add: pattern_expression_binary_arithmetic_add$steps(
+						pattern_expression_binary_arithmetic_add,
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, PythonMap, 'pattern.expression.binary.arithmetic.add'>,
+					subtract: pattern_expression_binary_arithmetic_subtract$steps(
+						pattern_expression_binary_arithmetic_subtract,
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, PythonMap, 'pattern.expression.binary.arithmetic.subtract'>
 				},
 				logical: {
 					or: pattern_expression_binary_logical_or as StatedBuild<
@@ -97800,11 +98369,11 @@ export const portableBuild = {
 					'pattern.expression.collection.map'
 				>,
 				tuple: {
-					bare: pattern_expression_collection_tuple_bare as StatedBuild<
-						typeof pattern_expression_collection_tuple_bare,
-						PythonMap,
-						'pattern.expression.collection.tuple.bare'
-					>
+					bare: pattern_expression_collection_tuple_bare$steps(
+						pattern_expression_collection_tuple_bare,
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, PythonMap, 'pattern.expression.collection.tuple.bare'>
 				}
 			},
 			parenthesized: pattern_expression_parenthesized as StatedBuild<
@@ -97824,17 +98393,34 @@ export const portableBuild = {
 		exec: statement_exec as StatedBuild<typeof statement_exec, PythonMap, 'statement.exec'>,
 		global: statement_global as StatedBuild<typeof statement_global, PythonMap, 'statement.global'>,
 		if: statement_if as StatedBuild<typeof statement_if, PythonMap, 'statement.if'>,
-		import: Object.assign(statement_import as StatedBuild<typeof statement_import, PythonMap, 'statement.import'>, {
-			from: statement_import_from as StatedBuild<typeof statement_import_from, PythonMap, 'statement.import.from'>,
-			future: statement_import_future as StatedBuild<
-				typeof statement_import_future,
+		import: Object.assign(
+			statement_import$steps(statement_import, 0, []) as ModifierSteps<
+				Builds,
+				Leads,
+				Wraps,
 				PythonMap,
-				'statement.import.future'
-			>
-		}),
+				'statement.import'
+			>,
+			{
+				from: statement_import_from$steps(statement_import_from, 0, []) as ModifierSteps<
+					Builds,
+					Leads,
+					Wraps,
+					PythonMap,
+					'statement.import.from'
+				>,
+				future: statement_import_future as StatedBuild<
+					typeof statement_import_future,
+					PythonMap,
+					'statement.import.future'
+				>
+			}
+		),
 		loop: {
-			for_each: statement_loop_for_each as StatedBuild<
-				typeof statement_loop_for_each,
+			for_each: statement_loop_for_each$steps(statement_loop_for_each, 0, []) as ModifierSteps<
+				Builds,
+				Leads,
+				Wraps,
 				PythonMap,
 				'statement.loop.for_each'
 			>,
@@ -97842,8 +98428,20 @@ export const portableBuild = {
 		},
 		match: statement_match as StatedBuild<typeof statement_match, PythonMap, 'statement.match'>,
 		nonlocal: statement_nonlocal as StatedBuild<typeof statement_nonlocal, PythonMap, 'statement.nonlocal'>,
-		print: statement_print as StatedBuild<typeof statement_print, PythonMap, 'statement.print'>,
-		resource: statement_resource as StatedBuild<typeof statement_resource, PythonMap, 'statement.resource'>,
+		print: statement_print$steps(statement_print, 0, []) as ModifierSteps<
+			Builds,
+			Leads,
+			Wraps,
+			PythonMap,
+			'statement.print'
+		>,
+		resource: statement_resource$steps(statement_resource, 0, []) as ModifierSteps<
+			Builds,
+			Leads,
+			Wraps,
+			PythonMap,
+			'statement.resource'
+		>,
 		return: statement_return as StatedBuild<typeof statement_return, PythonMap, 'statement.return'>,
 		throw: statement_throw as StatedBuild<typeof statement_throw, PythonMap, 'statement.throw'>,
 		try: statement_try as StatedBuild<typeof statement_try, PythonMap, 'statement.try'>

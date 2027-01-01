@@ -1,4 +1,5 @@
 import type { PortableValueBuild } from '@semmetree/model/portable-table';
+import type { KindModifiers } from '../../bindings/kind-modifiers.ts';
 
 export interface PortableEmitSlot {
 	readonly paths: readonly string[];
@@ -41,6 +42,7 @@ export interface PortableEmitInput<Table> {
 	readonly lackedLists?: Readonly<Record<string, Readonly<Record<string, string | null>>>>;
 	readonly textChoices?: Readonly<Record<string, readonly string[]>>;
 	readonly valueBuilds?: Readonly<Record<string, PortableValueBuild>>;
+	readonly modifierSteps?: Readonly<Record<string, KindModifiers>>;
 	readonly ownTextClaims?: Readonly<Record<string, Readonly<Record<number, PortableOwnTextClaim>>>>;
 	readonly decided: Readonly<Record<string, Readonly<Record<string, string>>>>;
 	readonly narrowings: Readonly<Record<number, string>>;

@@ -62,7 +62,8 @@ type FeatureModifiersAt<G extends GrammarMap, P> = P extends keyof ModifierFeatu
 	? { readonly [N in keyof ModifierFeatures[P]]-?: Has<G['features'], ModifierFeatures[P][N], N> }[keyof ModifierFeatures[P]] & string
 	: never;
 
-type ModifiersAt<G extends GrammarMap, P> = P extends keyof G['modifiers'] ? G['modifiers'][P] & string : FeatureModifiersAt<G, P>;
+/** The modifiers a path's `$modifiers` may list: what the grammar map `G` lists for it, or what its features declare. */
+export type ModifiersAt<G extends GrammarMap, P> = P extends keyof G['modifiers'] ? G['modifiers'][P] & string : FeatureModifiersAt<G, P>;
 
 type Dropped<T, N> = { readonly [M in keyof T as M extends N ? never : M]: T[M] };
 

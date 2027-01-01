@@ -558,6 +558,10 @@ Marks a modifier. `readonly async?: Modifier` declares one that a node's `$modif
 
 No value satisfies the marker, so a structure can only leave the member out.
 
+### `packages/types/src/vocabulary/utils.ts::ModifiersAt`
+
+The names a path's `$modifiers` may list. A language's map says it where it has the path, since the vocabulary declares some that a language has no form for.
+
 ### `packages/types/src/vocabulary/utils.ts::ModifierOf`
 
 Marks a kind beneath another as a value of a fact that its path keeps, by the fact's name: a static method and python's class method are values of `receiver`, a field's `?` and `!` of `presence`. Values of one fact exclude each other, and a value of one stands with a value of another in any order of steps. A kind without the mark keeps its place in the path, as `signature` does. Access levels and `extern` need no mark, since their paths are derived from the fact itself (`PathFacts`).
@@ -1599,6 +1603,14 @@ A root that saves itself. `$save(path)` returns the pending write of the root th
 ### `packages/types/src/engine-api.ts::StructureRow::arms`
 
 The arms of a kind's one required choice of arms, emitted from the arm stamps that also type the builder's `ArmRows` (`armRowsOf`). `checkArms` reads it on each built node in `'runtime'` mode, so the refusal and the types agree on which slots go together.
+
+### `packages/types/src/portable.ts::ModifierSteps`
+
+The type of a kind's build function with its modifiers as steps. It is one type for all languages and every state of a chain: the path the steps have led to, and the listed names chosen so far. A step for a value the path keeps goes by `Leads`, which has an entry only where a path holds both, so a second access level has none. A step for a listed name leaves itself out. The build at each state is the path's own (`Builds`), so it asks for what the path asks for and refuses the words it refuses.
+
+Where a node around the kind writes a modifier (typescript's `declare`, rust's `m!();`), a structure that states it builds that node, and `WrappedBuild` reads this from the input. A step states it without the input, so `Wraps` names the node, and the build behind such a step returns it.
+
+A value that no form has on its own (java's `protected`, which stands only as `protected.internal`) is in `Leads` and not in `Builds`: it has steps and can't be called.
 
 ### `packages/types/src/portable.ts::PortableNamespace`
 

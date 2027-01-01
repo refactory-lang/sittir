@@ -107,6 +107,8 @@ function functionsByPath(functions: object): ReadonlyMap<string, BuildFunction> 
 	return found;
 }
 
+const functionAt = (functions: object, path: string): BuildFunction | undefined => path.split('.').reduce<unknown>((at, name) => (at as Readonly<Record<string, unknown>> | undefined)?.[name], functions) as BuildFunction | undefined;
+
 type Change = readonly [how: string, value: unknown];
 
 const valueChanges = (value: unknown): readonly Change[] => [
@@ -151,6 +153,8 @@ function* ownCases(path: string, reads: readonly Structure[], built: readonly St
 	for (const read of reads.slice(0, READS_PER_PATH)) {
 		yield { path, at: path, how: 'a read', input: read };
 		if (!built.includes(read)) continue;
+		const listed = read['$modifiers'];
+		if (Array.isArray(listed) && listed.length > 0) yield { path: [path, ...listed].join('.'), at: `${path}.$modifiers`, how: 'as steps', input: without(read, '$modifiers') };
 		if (!('$value' in read)) yield { path, at: `${path}.$value`, how: 'a text beside the slots', input: { ...read, $value: 'a' } };
 		for (const [slot, value] of Object.entries(read)) {
 			if (slot === '$path' || slot === '$at') continue;
@@ -261,7 +265,7 @@ export async function inputCensus(grammar: string, given: readonly Given[] = [])
 	const tried = new Set<string>();
 	for (const [path, built] of buildable)
 		for (const made of [...ownCases(path, reads.get(path) ?? [], built), ...swappedCases(path, built, pool), ...leafCases(path, built, functions, words, given.includes('everyWord'), tried)]) {
-			const text = `${path} ${made.source ?? sourceOf(made.input)}`;
+			const text = `${made.path} ${made.source ?? sourceOf(made.input)}`;
 			if (text.length <= LONGEST_INPUT && !cases.has(text)) cases.set(text, made);
 		}
 	const made = [...cases.values()];
@@ -269,7 +273,8 @@ export async function inputCensus(grammar: string, given: readonly Given[] = [])
 	const rows: Record<Side, InputRow[]> = { onlyType: [], onlyBuild: [] };
 	const counts = { taken: 0, refused: 0 };
 	for (const [i, { path, at, how, input, source = sourceOf(input) }] of made.entries()) {
-		const [type, built] = [byType.get(i), builtFrom(functions.get(path)!, input)];
+		const build = functionAt(portable.build, path);
+		const [type, built] = [byType.get(i), build === undefined ? { refusal: `no step leads to ${path}` } : builtFrom(build, input)];
 		if ('node' in built) {
 			if (type === undefined) counts.taken++;
 			else rows.onlyBuild.push({ at, how, input: source, refusal: type, outcome: String(portable.render(built.node as never)) });

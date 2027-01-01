@@ -46,6 +46,7 @@ export type {
 	PortableCarried,
 	PortableCarry,
 	PortableModules,
+	ModifierSteps,
 	PortableGuard,
 	PortableSurfaceGuards,
 	PortableKind,

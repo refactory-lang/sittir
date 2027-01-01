@@ -16,6 +16,7 @@ import type {
 import type { RustMap } from './map.js';
 import type {
 	NarrowingMember,
+	ModifierSteps,
 	NamesBuilt,
 	NamesFromText,
 	NamesStated,
@@ -44,6 +45,7 @@ import {
 	counted,
 	holdsNone,
 	literalValueIs,
+	listing,
 	nameOfParts,
 	noFormBuildsError,
 	partIs,
@@ -53,10 +55,13 @@ import {
 	spelledValueIs,
 	statedTextOf,
 	statesOnly,
+	steps,
 	textIsOneOf,
 	unbuilt,
-	unrouted
+	unrouted,
+	unstepped
 } from '@semmetree/common/portable/utils';
+import type { PathBuild } from '@semmetree/common/portable/utils';
 import {
 	refusedWords0,
 	refusedWords1,
@@ -214703,8 +214708,1268 @@ const literal_number = (input: PathInput<RustMap, 'literal.number'>) => {
 	throw noFormBuildsError('rust', 'literal.number', input, []);
 };
 counted(literal_number, 1);
+interface Builds {
+	readonly attribute: typeof attribute;
+	readonly 'declaration.extension': StatedBuild<typeof declaration_extension, RustMap, 'declaration.extension'>;
+	readonly 'declaration.function': StatedBuild<typeof declaration_function, RustMap, 'declaration.function'>;
+	readonly 'declaration.function.extern': StatedBuild<
+		typeof declaration_function_extern,
+		RustMap,
+		'declaration.function.extern'
+	>;
+	readonly 'declaration.function.extern.private': StatedBuild<
+		typeof declaration_function_extern_private,
+		RustMap,
+		'declaration.function.extern.private'
+	>;
+	readonly 'declaration.function.extern.public': StatedBuild<
+		typeof declaration_function_extern_public,
+		RustMap,
+		'declaration.function.extern.public'
+	>;
+	readonly 'declaration.function.extern.public.internal': StatedBuild<
+		typeof declaration_function_extern_public_internal,
+		RustMap,
+		'declaration.function.extern.public.internal'
+	>;
+	readonly 'declaration.function.extern.public.restricted': StatedBuild<
+		typeof declaration_function_extern_public_restricted,
+		RustMap,
+		'declaration.function.extern.public.restricted'
+	>;
+	readonly 'declaration.function.private': StatedBuild<
+		typeof declaration_function_private,
+		RustMap,
+		'declaration.function.private'
+	>;
+	readonly 'declaration.function.public': StatedBuild<
+		typeof declaration_function_public,
+		RustMap,
+		'declaration.function.public'
+	>;
+	readonly 'declaration.function.public.internal': StatedBuild<
+		typeof declaration_function_public_internal,
+		RustMap,
+		'declaration.function.public.internal'
+	>;
+	readonly 'declaration.function.public.restricted': StatedBuild<
+		typeof declaration_function_public_restricted,
+		RustMap,
+		'declaration.function.public.restricted'
+	>;
+	readonly 'declaration.function.signature': StatedBuild<
+		typeof declaration_function_signature,
+		RustMap,
+		'declaration.function.signature'
+	>;
+	readonly 'declaration.function.signature.extern': StatedBuild<
+		typeof declaration_function_signature_extern,
+		RustMap,
+		'declaration.function.signature.extern'
+	>;
+	readonly 'declaration.function.signature.extern.private': StatedBuild<
+		typeof declaration_function_signature_extern_private,
+		RustMap,
+		'declaration.function.signature.extern.private'
+	>;
+	readonly 'declaration.function.signature.extern.public': StatedBuild<
+		typeof declaration_function_signature_extern_public,
+		RustMap,
+		'declaration.function.signature.extern.public'
+	>;
+	readonly 'declaration.function.signature.extern.public.internal': StatedBuild<
+		typeof declaration_function_signature_extern_public_internal,
+		RustMap,
+		'declaration.function.signature.extern.public.internal'
+	>;
+	readonly 'declaration.function.signature.extern.public.restricted': StatedBuild<
+		typeof declaration_function_signature_extern_public_restricted,
+		RustMap,
+		'declaration.function.signature.extern.public.restricted'
+	>;
+	readonly 'declaration.function.signature.private': StatedBuild<
+		typeof declaration_function_signature_private,
+		RustMap,
+		'declaration.function.signature.private'
+	>;
+	readonly 'declaration.function.signature.public': StatedBuild<
+		typeof declaration_function_signature_public,
+		RustMap,
+		'declaration.function.signature.public'
+	>;
+	readonly 'declaration.function.signature.public.internal': StatedBuild<
+		typeof declaration_function_signature_public_internal,
+		RustMap,
+		'declaration.function.signature.public.internal'
+	>;
+	readonly 'declaration.function.signature.public.restricted': StatedBuild<
+		typeof declaration_function_signature_public_restricted,
+		RustMap,
+		'declaration.function.signature.public.restricted'
+	>;
+	readonly 'declaration.member.method': StatedBuild<
+		typeof declaration_member_method,
+		RustMap,
+		'declaration.member.method'
+	>;
+	readonly 'declaration.member.method.extern': StatedBuild<
+		typeof declaration_member_method_extern,
+		RustMap,
+		'declaration.member.method.extern'
+	>;
+	readonly 'declaration.member.method.extern.private': StatedBuild<
+		typeof declaration_member_method_extern_private,
+		RustMap,
+		'declaration.member.method.extern.private'
+	>;
+	readonly 'declaration.member.method.extern.public': StatedBuild<
+		typeof declaration_member_method_extern_public,
+		RustMap,
+		'declaration.member.method.extern.public'
+	>;
+	readonly 'declaration.member.method.extern.public.internal': StatedBuild<
+		typeof declaration_member_method_extern_public_internal,
+		RustMap,
+		'declaration.member.method.extern.public.internal'
+	>;
+	readonly 'declaration.member.method.extern.public.restricted': StatedBuild<
+		typeof declaration_member_method_extern_public_restricted,
+		RustMap,
+		'declaration.member.method.extern.public.restricted'
+	>;
+	readonly 'declaration.member.method.private': StatedBuild<
+		typeof declaration_member_method_private,
+		RustMap,
+		'declaration.member.method.private'
+	>;
+	readonly 'declaration.member.method.public': StatedBuild<
+		typeof declaration_member_method_public,
+		RustMap,
+		'declaration.member.method.public'
+	>;
+	readonly 'declaration.member.method.public.internal': StatedBuild<
+		typeof declaration_member_method_public_internal,
+		RustMap,
+		'declaration.member.method.public.internal'
+	>;
+	readonly 'declaration.member.method.public.restricted': StatedBuild<
+		typeof declaration_member_method_public_restricted,
+		RustMap,
+		'declaration.member.method.public.restricted'
+	>;
+	readonly 'declaration.member.method.static': StatedBuild<
+		typeof declaration_member_method_static,
+		RustMap,
+		'declaration.member.method.static'
+	>;
+	readonly 'declaration.member.method.static.extern': StatedBuild<
+		typeof declaration_member_method_static_extern,
+		RustMap,
+		'declaration.member.method.static.extern'
+	>;
+	readonly 'declaration.member.method.static.extern.private': StatedBuild<
+		typeof declaration_member_method_static_extern_private,
+		RustMap,
+		'declaration.member.method.static.extern.private'
+	>;
+	readonly 'declaration.member.method.static.extern.public': StatedBuild<
+		typeof declaration_member_method_static_extern_public,
+		RustMap,
+		'declaration.member.method.static.extern.public'
+	>;
+	readonly 'declaration.member.method.static.extern.public.internal': StatedBuild<
+		typeof declaration_member_method_static_extern_public_internal,
+		RustMap,
+		'declaration.member.method.static.extern.public.internal'
+	>;
+	readonly 'declaration.member.method.static.extern.public.restricted': StatedBuild<
+		typeof declaration_member_method_static_extern_public_restricted,
+		RustMap,
+		'declaration.member.method.static.extern.public.restricted'
+	>;
+	readonly 'declaration.member.method.static.private': StatedBuild<
+		typeof declaration_member_method_static_private,
+		RustMap,
+		'declaration.member.method.static.private'
+	>;
+	readonly 'declaration.member.method.static.public': StatedBuild<
+		typeof declaration_member_method_static_public,
+		RustMap,
+		'declaration.member.method.static.public'
+	>;
+	readonly 'declaration.member.method.static.public.internal': StatedBuild<
+		typeof declaration_member_method_static_public_internal,
+		RustMap,
+		'declaration.member.method.static.public.internal'
+	>;
+	readonly 'declaration.member.method.static.public.restricted': StatedBuild<
+		typeof declaration_member_method_static_public_restricted,
+		RustMap,
+		'declaration.member.method.static.public.restricted'
+	>;
+	readonly 'declaration.member.method.signature': StatedBuild<
+		typeof declaration_member_method_signature,
+		RustMap,
+		'declaration.member.method.signature'
+	>;
+	readonly 'declaration.member.method.signature.extern': StatedBuild<
+		typeof declaration_member_method_signature_extern,
+		RustMap,
+		'declaration.member.method.signature.extern'
+	>;
+	readonly 'declaration.member.method.signature.extern.private': StatedBuild<
+		typeof declaration_member_method_signature_extern_private,
+		RustMap,
+		'declaration.member.method.signature.extern.private'
+	>;
+	readonly 'declaration.member.method.signature.extern.public': StatedBuild<
+		typeof declaration_member_method_signature_extern_public,
+		RustMap,
+		'declaration.member.method.signature.extern.public'
+	>;
+	readonly 'declaration.member.method.signature.extern.public.internal': StatedBuild<
+		typeof declaration_member_method_signature_extern_public_internal,
+		RustMap,
+		'declaration.member.method.signature.extern.public.internal'
+	>;
+	readonly 'declaration.member.method.signature.extern.public.restricted': StatedBuild<
+		typeof declaration_member_method_signature_extern_public_restricted,
+		RustMap,
+		'declaration.member.method.signature.extern.public.restricted'
+	>;
+	readonly 'declaration.member.method.signature.private': StatedBuild<
+		typeof declaration_member_method_signature_private,
+		RustMap,
+		'declaration.member.method.signature.private'
+	>;
+	readonly 'declaration.member.method.signature.public': StatedBuild<
+		typeof declaration_member_method_signature_public,
+		RustMap,
+		'declaration.member.method.signature.public'
+	>;
+	readonly 'declaration.member.method.signature.public.internal': StatedBuild<
+		typeof declaration_member_method_signature_public_internal,
+		RustMap,
+		'declaration.member.method.signature.public.internal'
+	>;
+	readonly 'declaration.member.method.signature.public.restricted': StatedBuild<
+		typeof declaration_member_method_signature_public_restricted,
+		RustMap,
+		'declaration.member.method.signature.public.restricted'
+	>;
+	readonly 'declaration.member.method.signature.static': StatedBuild<
+		typeof declaration_member_method_signature_static,
+		RustMap,
+		'declaration.member.method.signature.static'
+	>;
+	readonly 'declaration.member.method.signature.static.extern': StatedBuild<
+		typeof declaration_member_method_signature_static_extern,
+		RustMap,
+		'declaration.member.method.signature.static.extern'
+	>;
+	readonly 'declaration.member.method.signature.static.extern.private': StatedBuild<
+		typeof declaration_member_method_signature_static_extern_private,
+		RustMap,
+		'declaration.member.method.signature.static.extern.private'
+	>;
+	readonly 'declaration.member.method.signature.static.extern.public': StatedBuild<
+		typeof declaration_member_method_signature_static_extern_public,
+		RustMap,
+		'declaration.member.method.signature.static.extern.public'
+	>;
+	readonly 'declaration.member.method.signature.static.extern.public.internal': StatedBuild<
+		typeof declaration_member_method_signature_static_extern_public_internal,
+		RustMap,
+		'declaration.member.method.signature.static.extern.public.internal'
+	>;
+	readonly 'declaration.member.method.signature.static.extern.public.restricted': StatedBuild<
+		typeof declaration_member_method_signature_static_extern_public_restricted,
+		RustMap,
+		'declaration.member.method.signature.static.extern.public.restricted'
+	>;
+	readonly 'declaration.member.method.signature.static.private': StatedBuild<
+		typeof declaration_member_method_signature_static_private,
+		RustMap,
+		'declaration.member.method.signature.static.private'
+	>;
+	readonly 'declaration.member.method.signature.static.public': StatedBuild<
+		typeof declaration_member_method_signature_static_public,
+		RustMap,
+		'declaration.member.method.signature.static.public'
+	>;
+	readonly 'declaration.member.method.signature.static.public.internal': StatedBuild<
+		typeof declaration_member_method_signature_static_public_internal,
+		RustMap,
+		'declaration.member.method.signature.static.public.internal'
+	>;
+	readonly 'declaration.member.method.signature.static.public.restricted': StatedBuild<
+		typeof declaration_member_method_signature_static_public_restricted,
+		RustMap,
+		'declaration.member.method.signature.static.public.restricted'
+	>;
+	readonly 'declaration.module.foreign': StatedBuild<
+		typeof declaration_module_foreign,
+		RustMap,
+		'declaration.module.foreign'
+	>;
+	readonly 'declaration.parameter.receiver': StatedBuild<
+		typeof declaration_parameter_receiver,
+		RustMap,
+		'declaration.parameter.receiver'
+	>;
+	readonly 'declaration.parameter.variadic': StatedBuild<
+		typeof declaration_parameter_variadic,
+		RustMap,
+		'declaration.parameter.variadic'
+	>;
+	readonly 'declaration.type.interface.trait': StatedBuild<
+		typeof declaration_type_interface_trait,
+		RustMap,
+		'declaration.type.interface.trait'
+	>;
+	readonly 'declaration.type.interface.trait.private': StatedBuild<
+		typeof declaration_type_interface_trait_private,
+		RustMap,
+		'declaration.type.interface.trait.private'
+	>;
+	readonly 'declaration.type.interface.trait.public': StatedBuild<
+		typeof declaration_type_interface_trait_public,
+		RustMap,
+		'declaration.type.interface.trait.public'
+	>;
+	readonly 'declaration.type.interface.trait.public.internal': StatedBuild<
+		typeof declaration_type_interface_trait_public_internal,
+		RustMap,
+		'declaration.type.interface.trait.public.internal'
+	>;
+	readonly 'declaration.type.interface.trait.public.restricted': StatedBuild<
+		typeof declaration_type_interface_trait_public_restricted,
+		RustMap,
+		'declaration.type.interface.trait.public.restricted'
+	>;
+	readonly 'declaration.variable': StatedBuild<typeof declaration_variable, RustMap, 'declaration.variable'>;
+	readonly 'declaration.variable.private': StatedBuild<
+		typeof declaration_variable_private,
+		RustMap,
+		'declaration.variable.private'
+	>;
+	readonly 'declaration.variable.public': StatedBuild<
+		typeof declaration_variable_public,
+		RustMap,
+		'declaration.variable.public'
+	>;
+	readonly 'declaration.variable.public.internal': StatedBuild<
+		typeof declaration_variable_public_internal,
+		RustMap,
+		'declaration.variable.public.internal'
+	>;
+	readonly 'declaration.variable.public.restricted': StatedBuild<
+		typeof declaration_variable_public_restricted,
+		RustMap,
+		'declaration.variable.public.restricted'
+	>;
+	readonly 'expression.call.macro': typeof expression_call_macro;
+	readonly 'expression.lambda': StatedBuild<typeof expression_lambda, RustMap, 'expression.lambda'>;
+	readonly 'expression.reference': StatedBuild<typeof expression_reference, RustMap, 'expression.reference'>;
+	readonly 'literal.character': StatedBuild<typeof literal_character, RustMap, 'literal.character'>;
+	readonly 'pattern.declaration.variable': StatedBuild<
+		typeof pattern_declaration_variable,
+		RustMap,
+		'pattern.declaration.variable'
+	>;
+	readonly 'pattern.element.struct.field': StatedBuild<
+		typeof pattern_element_struct_field,
+		RustMap,
+		'pattern.element.struct.field'
+	>;
+	readonly 'pattern.expression.reference': StatedBuild<
+		typeof pattern_expression_reference,
+		RustMap,
+		'pattern.expression.reference'
+	>;
+	readonly 'statement.block.async': StatedBuild<typeof statement_block_async, RustMap, 'statement.block.async'>;
+	readonly 'statement.block.generator': StatedBuild<
+		typeof statement_block_generator,
+		RustMap,
+		'statement.block.generator'
+	>;
+	readonly 'type.expression.function': StatedBuild<
+		typeof type_expression_function,
+		RustMap,
+		'type.expression.function'
+	>;
+	readonly 'type.expression.function.extern': StatedBuild<
+		typeof type_expression_function_extern,
+		RustMap,
+		'type.expression.function.extern'
+	>;
+	readonly 'type.expression.reference': StatedBuild<
+		typeof type_expression_reference,
+		RustMap,
+		'type.expression.reference'
+	>;
+	readonly 'type.expression.reference.raw': StatedBuild<
+		typeof type_expression_reference_raw,
+		RustMap,
+		'type.expression.reference.raw'
+	>;
+}
+
+interface Leads {
+	readonly attribute: {};
+	readonly 'declaration.extension': {};
+	readonly 'declaration.function': {
+		readonly extern: 'declaration.function.extern';
+		readonly private: 'declaration.function.private';
+		readonly public: 'declaration.function.public';
+	};
+	readonly 'declaration.function.extern': {
+		readonly private: 'declaration.function.extern.private';
+		readonly public: 'declaration.function.extern.public';
+	};
+	readonly 'declaration.function.extern.private': {};
+	readonly 'declaration.function.extern.public': {
+		readonly internal: 'declaration.function.extern.public.internal';
+		readonly restricted: 'declaration.function.extern.public.restricted';
+	};
+	readonly 'declaration.function.extern.public.internal': {};
+	readonly 'declaration.function.extern.public.restricted': {};
+	readonly 'declaration.function.private': {
+		readonly extern: 'declaration.function.extern.private';
+	};
+	readonly 'declaration.function.public': {
+		readonly extern: 'declaration.function.extern.public';
+		readonly internal: 'declaration.function.public.internal';
+		readonly restricted: 'declaration.function.public.restricted';
+	};
+	readonly 'declaration.function.public.internal': {
+		readonly extern: 'declaration.function.extern.public.internal';
+	};
+	readonly 'declaration.function.public.restricted': {
+		readonly extern: 'declaration.function.extern.public.restricted';
+	};
+	readonly 'declaration.function.signature': {
+		readonly extern: 'declaration.function.signature.extern';
+		readonly private: 'declaration.function.signature.private';
+		readonly public: 'declaration.function.signature.public';
+	};
+	readonly 'declaration.function.signature.extern': {
+		readonly private: 'declaration.function.signature.extern.private';
+		readonly public: 'declaration.function.signature.extern.public';
+	};
+	readonly 'declaration.function.signature.extern.private': {};
+	readonly 'declaration.function.signature.extern.public': {
+		readonly internal: 'declaration.function.signature.extern.public.internal';
+		readonly restricted: 'declaration.function.signature.extern.public.restricted';
+	};
+	readonly 'declaration.function.signature.extern.public.internal': {};
+	readonly 'declaration.function.signature.extern.public.restricted': {};
+	readonly 'declaration.function.signature.private': {
+		readonly extern: 'declaration.function.signature.extern.private';
+	};
+	readonly 'declaration.function.signature.public': {
+		readonly extern: 'declaration.function.signature.extern.public';
+		readonly internal: 'declaration.function.signature.public.internal';
+		readonly restricted: 'declaration.function.signature.public.restricted';
+	};
+	readonly 'declaration.function.signature.public.internal': {
+		readonly extern: 'declaration.function.signature.extern.public.internal';
+	};
+	readonly 'declaration.function.signature.public.restricted': {
+		readonly extern: 'declaration.function.signature.extern.public.restricted';
+	};
+	readonly 'declaration.member.method': {
+		readonly extern: 'declaration.member.method.extern';
+		readonly private: 'declaration.member.method.private';
+		readonly public: 'declaration.member.method.public';
+		readonly static: 'declaration.member.method.static';
+	};
+	readonly 'declaration.member.method.extern': {
+		readonly private: 'declaration.member.method.extern.private';
+		readonly public: 'declaration.member.method.extern.public';
+		readonly static: 'declaration.member.method.static.extern';
+	};
+	readonly 'declaration.member.method.extern.private': {
+		readonly static: 'declaration.member.method.static.extern.private';
+	};
+	readonly 'declaration.member.method.extern.public': {
+		readonly internal: 'declaration.member.method.extern.public.internal';
+		readonly restricted: 'declaration.member.method.extern.public.restricted';
+		readonly static: 'declaration.member.method.static.extern.public';
+	};
+	readonly 'declaration.member.method.extern.public.internal': {
+		readonly static: 'declaration.member.method.static.extern.public.internal';
+	};
+	readonly 'declaration.member.method.extern.public.restricted': {
+		readonly static: 'declaration.member.method.static.extern.public.restricted';
+	};
+	readonly 'declaration.member.method.private': {
+		readonly extern: 'declaration.member.method.extern.private';
+		readonly static: 'declaration.member.method.static.private';
+	};
+	readonly 'declaration.member.method.public': {
+		readonly extern: 'declaration.member.method.extern.public';
+		readonly internal: 'declaration.member.method.public.internal';
+		readonly restricted: 'declaration.member.method.public.restricted';
+		readonly static: 'declaration.member.method.static.public';
+	};
+	readonly 'declaration.member.method.public.internal': {
+		readonly extern: 'declaration.member.method.extern.public.internal';
+		readonly static: 'declaration.member.method.static.public.internal';
+	};
+	readonly 'declaration.member.method.public.restricted': {
+		readonly extern: 'declaration.member.method.extern.public.restricted';
+		readonly static: 'declaration.member.method.static.public.restricted';
+	};
+	readonly 'declaration.member.method.static': {
+		readonly extern: 'declaration.member.method.static.extern';
+		readonly private: 'declaration.member.method.static.private';
+		readonly public: 'declaration.member.method.static.public';
+	};
+	readonly 'declaration.member.method.static.extern': {
+		readonly private: 'declaration.member.method.static.extern.private';
+		readonly public: 'declaration.member.method.static.extern.public';
+	};
+	readonly 'declaration.member.method.static.extern.private': {};
+	readonly 'declaration.member.method.static.extern.public': {
+		readonly internal: 'declaration.member.method.static.extern.public.internal';
+		readonly restricted: 'declaration.member.method.static.extern.public.restricted';
+	};
+	readonly 'declaration.member.method.static.extern.public.internal': {};
+	readonly 'declaration.member.method.static.extern.public.restricted': {};
+	readonly 'declaration.member.method.static.private': {
+		readonly extern: 'declaration.member.method.static.extern.private';
+	};
+	readonly 'declaration.member.method.static.public': {
+		readonly extern: 'declaration.member.method.static.extern.public';
+		readonly internal: 'declaration.member.method.static.public.internal';
+		readonly restricted: 'declaration.member.method.static.public.restricted';
+	};
+	readonly 'declaration.member.method.static.public.internal': {
+		readonly extern: 'declaration.member.method.static.extern.public.internal';
+	};
+	readonly 'declaration.member.method.static.public.restricted': {
+		readonly extern: 'declaration.member.method.static.extern.public.restricted';
+	};
+	readonly 'declaration.member.method.signature': {
+		readonly extern: 'declaration.member.method.signature.extern';
+		readonly private: 'declaration.member.method.signature.private';
+		readonly public: 'declaration.member.method.signature.public';
+		readonly static: 'declaration.member.method.signature.static';
+	};
+	readonly 'declaration.member.method.signature.extern': {
+		readonly private: 'declaration.member.method.signature.extern.private';
+		readonly public: 'declaration.member.method.signature.extern.public';
+		readonly static: 'declaration.member.method.signature.static.extern';
+	};
+	readonly 'declaration.member.method.signature.extern.private': {
+		readonly static: 'declaration.member.method.signature.static.extern.private';
+	};
+	readonly 'declaration.member.method.signature.extern.public': {
+		readonly internal: 'declaration.member.method.signature.extern.public.internal';
+		readonly restricted: 'declaration.member.method.signature.extern.public.restricted';
+		readonly static: 'declaration.member.method.signature.static.extern.public';
+	};
+	readonly 'declaration.member.method.signature.extern.public.internal': {
+		readonly static: 'declaration.member.method.signature.static.extern.public.internal';
+	};
+	readonly 'declaration.member.method.signature.extern.public.restricted': {
+		readonly static: 'declaration.member.method.signature.static.extern.public.restricted';
+	};
+	readonly 'declaration.member.method.signature.private': {
+		readonly extern: 'declaration.member.method.signature.extern.private';
+		readonly static: 'declaration.member.method.signature.static.private';
+	};
+	readonly 'declaration.member.method.signature.public': {
+		readonly extern: 'declaration.member.method.signature.extern.public';
+		readonly internal: 'declaration.member.method.signature.public.internal';
+		readonly restricted: 'declaration.member.method.signature.public.restricted';
+		readonly static: 'declaration.member.method.signature.static.public';
+	};
+	readonly 'declaration.member.method.signature.public.internal': {
+		readonly extern: 'declaration.member.method.signature.extern.public.internal';
+		readonly static: 'declaration.member.method.signature.static.public.internal';
+	};
+	readonly 'declaration.member.method.signature.public.restricted': {
+		readonly extern: 'declaration.member.method.signature.extern.public.restricted';
+		readonly static: 'declaration.member.method.signature.static.public.restricted';
+	};
+	readonly 'declaration.member.method.signature.static': {
+		readonly extern: 'declaration.member.method.signature.static.extern';
+		readonly private: 'declaration.member.method.signature.static.private';
+		readonly public: 'declaration.member.method.signature.static.public';
+	};
+	readonly 'declaration.member.method.signature.static.extern': {
+		readonly private: 'declaration.member.method.signature.static.extern.private';
+		readonly public: 'declaration.member.method.signature.static.extern.public';
+	};
+	readonly 'declaration.member.method.signature.static.extern.private': {};
+	readonly 'declaration.member.method.signature.static.extern.public': {
+		readonly internal: 'declaration.member.method.signature.static.extern.public.internal';
+		readonly restricted: 'declaration.member.method.signature.static.extern.public.restricted';
+	};
+	readonly 'declaration.member.method.signature.static.extern.public.internal': {};
+	readonly 'declaration.member.method.signature.static.extern.public.restricted': {};
+	readonly 'declaration.member.method.signature.static.private': {
+		readonly extern: 'declaration.member.method.signature.static.extern.private';
+	};
+	readonly 'declaration.member.method.signature.static.public': {
+		readonly extern: 'declaration.member.method.signature.static.extern.public';
+		readonly internal: 'declaration.member.method.signature.static.public.internal';
+		readonly restricted: 'declaration.member.method.signature.static.public.restricted';
+	};
+	readonly 'declaration.member.method.signature.static.public.internal': {
+		readonly extern: 'declaration.member.method.signature.static.extern.public.internal';
+	};
+	readonly 'declaration.member.method.signature.static.public.restricted': {
+		readonly extern: 'declaration.member.method.signature.static.extern.public.restricted';
+	};
+	readonly 'declaration.module.foreign': {};
+	readonly 'declaration.parameter.receiver': {};
+	readonly 'declaration.parameter.variadic': {};
+	readonly 'declaration.type.interface.trait': {
+		readonly private: 'declaration.type.interface.trait.private';
+		readonly public: 'declaration.type.interface.trait.public';
+	};
+	readonly 'declaration.type.interface.trait.private': {};
+	readonly 'declaration.type.interface.trait.public': {
+		readonly internal: 'declaration.type.interface.trait.public.internal';
+		readonly restricted: 'declaration.type.interface.trait.public.restricted';
+	};
+	readonly 'declaration.type.interface.trait.public.internal': {};
+	readonly 'declaration.type.interface.trait.public.restricted': {};
+	readonly 'declaration.variable': {
+		readonly private: 'declaration.variable.private';
+		readonly public: 'declaration.variable.public';
+	};
+	readonly 'declaration.variable.private': {};
+	readonly 'declaration.variable.public': {
+		readonly internal: 'declaration.variable.public.internal';
+		readonly restricted: 'declaration.variable.public.restricted';
+	};
+	readonly 'declaration.variable.public.internal': {};
+	readonly 'declaration.variable.public.restricted': {};
+	readonly 'expression.call.macro': {};
+	readonly 'expression.lambda': {};
+	readonly 'expression.reference': {};
+	readonly 'literal.character': {};
+	readonly 'pattern.declaration.variable': {};
+	readonly 'pattern.element.struct.field': {};
+	readonly 'pattern.expression.reference': {};
+	readonly 'statement.block.async': {};
+	readonly 'statement.block.generator': {};
+	readonly 'type.expression.function': {
+		readonly extern: 'type.expression.function.extern';
+	};
+	readonly 'type.expression.function.extern': {};
+	readonly 'type.expression.reference': {};
+	readonly 'type.expression.reference.raw': {};
+}
+
+interface Wraps {
+	readonly attribute: {
+		readonly inner: ReturnType<typeof b.innerAttributeItem>;
+	};
+	readonly 'expression.call.macro': {
+		readonly terminated: ReturnType<typeof b.expressionStatement.terminated>;
+	};
+}
+
+const attribute$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return attribute;
+		default:
+			return unstepped('attribute', values, []);
+	}
+};
+const attribute$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, { inner: () => attribute$step(values, [...names, 'inner']) });
+};
+const attribute$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = attribute$path(values);
+	return names.length === 0 ? build : attribute$steps(listing(build, names), values, names);
+};
+const declaration_extension$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_extension;
+		default:
+			return unstepped('declaration.extension', values, []);
+	}
+};
+const declaration_extension$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, {
+		negative: () => declaration_extension$step(values, [...names, 'negative']),
+		unsafe: () => declaration_extension$step(values, [...names, 'unsafe'])
+	});
+};
+const declaration_extension$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_extension$path(values);
+	return names.length === 0 ? build : declaration_extension$steps(listing(build, names), values, names);
+};
+const declaration_function$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_function;
+		case 16:
+			return declaration_function_extern;
+		case 17:
+			return declaration_function_extern_private;
+		case 18:
+			return declaration_function_extern_public;
+		case 22:
+			return declaration_function_extern_public_internal;
+		case 26:
+			return declaration_function_extern_public_restricted;
+		case 1:
+			return declaration_function_private;
+		case 2:
+			return declaration_function_public;
+		case 6:
+			return declaration_function_public_internal;
+		case 10:
+			return declaration_function_public_restricted;
+		default:
+			return unstepped('declaration.function', values, [
+				['private', 'public', 'public.internal', 'public.restricted'],
+				['extern']
+			]);
+	}
+};
+const declaration_function$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, {
+		internal: () => declaration_function$step(values | 4, names),
+		restricted: () => declaration_function$step(values | 8, names),
+		private: () => declaration_function$step(values | 1, names),
+		public: () => declaration_function$step(values | 2, names),
+		extern: () => declaration_function$step(values | 16, names),
+		async: () => declaration_function$step(values, [...names, 'async']),
+		const: () => declaration_function$step(values, [...names, 'const']),
+		unsafe: () => declaration_function$step(values, [...names, 'unsafe'])
+	});
+};
+const declaration_function$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_function$path(values);
+	return names.length === 0 ? build : declaration_function$steps(listing(build, names), values, names);
+};
+const declaration_function_signature$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_function_signature;
+		case 16:
+			return declaration_function_signature_extern;
+		case 17:
+			return declaration_function_signature_extern_private;
+		case 18:
+			return declaration_function_signature_extern_public;
+		case 22:
+			return declaration_function_signature_extern_public_internal;
+		case 26:
+			return declaration_function_signature_extern_public_restricted;
+		case 1:
+			return declaration_function_signature_private;
+		case 2:
+			return declaration_function_signature_public;
+		case 6:
+			return declaration_function_signature_public_internal;
+		case 10:
+			return declaration_function_signature_public_restricted;
+		default:
+			return unstepped('declaration.function.signature', values, [
+				['private', 'public', 'public.internal', 'public.restricted'],
+				['extern']
+			]);
+	}
+};
+const declaration_function_signature$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		internal: () => declaration_function_signature$step(values | 4, names),
+		restricted: () => declaration_function_signature$step(values | 8, names),
+		private: () => declaration_function_signature$step(values | 1, names),
+		public: () => declaration_function_signature$step(values | 2, names),
+		extern: () => declaration_function_signature$step(values | 16, names),
+		async: () => declaration_function_signature$step(values, [...names, 'async']),
+		const: () => declaration_function_signature$step(values, [...names, 'const']),
+		safe: () => declaration_function_signature$step(values, [...names, 'safe']),
+		unsafe: () => declaration_function_signature$step(values, [...names, 'unsafe'])
+	});
+};
+const declaration_function_signature$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_function_signature$path(values);
+	return names.length === 0 ? build : declaration_function_signature$steps(listing(build, names), values, names);
+};
+const declaration_member_method$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_method;
+		case 16:
+			return declaration_member_method_extern;
+		case 17:
+			return declaration_member_method_extern_private;
+		case 18:
+			return declaration_member_method_extern_public;
+		case 22:
+			return declaration_member_method_extern_public_internal;
+		case 26:
+			return declaration_member_method_extern_public_restricted;
+		case 1:
+			return declaration_member_method_private;
+		case 2:
+			return declaration_member_method_public;
+		case 6:
+			return declaration_member_method_public_internal;
+		case 10:
+			return declaration_member_method_public_restricted;
+		case 32:
+			return declaration_member_method_static;
+		case 48:
+			return declaration_member_method_static_extern;
+		case 49:
+			return declaration_member_method_static_extern_private;
+		case 50:
+			return declaration_member_method_static_extern_public;
+		case 54:
+			return declaration_member_method_static_extern_public_internal;
+		case 58:
+			return declaration_member_method_static_extern_public_restricted;
+		case 33:
+			return declaration_member_method_static_private;
+		case 34:
+			return declaration_member_method_static_public;
+		case 38:
+			return declaration_member_method_static_public_internal;
+		case 42:
+			return declaration_member_method_static_public_restricted;
+		default:
+			return unstepped('declaration.member.method', values, [
+				['private', 'public', 'public.internal', 'public.restricted'],
+				['extern'],
+				['static']
+			]);
+	}
+};
+const declaration_member_method$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, {
+		internal: () => declaration_member_method$step(values | 4, names),
+		restricted: () => declaration_member_method$step(values | 8, names),
+		private: () => declaration_member_method$step(values | 1, names),
+		public: () => declaration_member_method$step(values | 2, names),
+		extern: () => declaration_member_method$step(values | 16, names),
+		static: () => declaration_member_method$step(values | 32, names),
+		async: () => declaration_member_method$step(values, [...names, 'async']),
+		const: () => declaration_member_method$step(values, [...names, 'const']),
+		default: () => declaration_member_method$step(values, [...names, 'default']),
+		unsafe: () => declaration_member_method$step(values, [...names, 'unsafe'])
+	});
+};
+const declaration_member_method$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_method$path(values);
+	return names.length === 0 ? build : declaration_member_method$steps(listing(build, names), values, names);
+};
+const declaration_member_method_signature$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_method_signature;
+		case 16:
+			return declaration_member_method_signature_extern;
+		case 17:
+			return declaration_member_method_signature_extern_private;
+		case 18:
+			return declaration_member_method_signature_extern_public;
+		case 22:
+			return declaration_member_method_signature_extern_public_internal;
+		case 26:
+			return declaration_member_method_signature_extern_public_restricted;
+		case 1:
+			return declaration_member_method_signature_private;
+		case 2:
+			return declaration_member_method_signature_public;
+		case 6:
+			return declaration_member_method_signature_public_internal;
+		case 10:
+			return declaration_member_method_signature_public_restricted;
+		case 32:
+			return declaration_member_method_signature_static;
+		case 48:
+			return declaration_member_method_signature_static_extern;
+		case 49:
+			return declaration_member_method_signature_static_extern_private;
+		case 50:
+			return declaration_member_method_signature_static_extern_public;
+		case 54:
+			return declaration_member_method_signature_static_extern_public_internal;
+		case 58:
+			return declaration_member_method_signature_static_extern_public_restricted;
+		case 33:
+			return declaration_member_method_signature_static_private;
+		case 34:
+			return declaration_member_method_signature_static_public;
+		case 38:
+			return declaration_member_method_signature_static_public_internal;
+		case 42:
+			return declaration_member_method_signature_static_public_restricted;
+		default:
+			return unstepped('declaration.member.method.signature', values, [
+				['private', 'public', 'public.internal', 'public.restricted'],
+				['extern'],
+				['static']
+			]);
+	}
+};
+const declaration_member_method_signature$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		internal: () => declaration_member_method_signature$step(values | 4, names),
+		restricted: () => declaration_member_method_signature$step(values | 8, names),
+		private: () => declaration_member_method_signature$step(values | 1, names),
+		public: () => declaration_member_method_signature$step(values | 2, names),
+		extern: () => declaration_member_method_signature$step(values | 16, names),
+		static: () => declaration_member_method_signature$step(values | 32, names),
+		async: () => declaration_member_method_signature$step(values, [...names, 'async']),
+		const: () => declaration_member_method_signature$step(values, [...names, 'const']),
+		default: () => declaration_member_method_signature$step(values, [...names, 'default']),
+		safe: () => declaration_member_method_signature$step(values, [...names, 'safe']),
+		unsafe: () => declaration_member_method_signature$step(values, [...names, 'unsafe'])
+	});
+};
+const declaration_member_method_signature$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_method_signature$path(values);
+	return names.length === 0 ? build : declaration_member_method_signature$steps(listing(build, names), values, names);
+};
+const declaration_module_foreign$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_module_foreign;
+		default:
+			return unstepped('declaration.module.foreign', values, []);
+	}
+};
+const declaration_module_foreign$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, { unsafe: () => declaration_module_foreign$step(values, [...names, 'unsafe']) });
+};
+const declaration_module_foreign$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_module_foreign$path(values);
+	return names.length === 0 ? build : declaration_module_foreign$steps(listing(build, names), values, names);
+};
+const declaration_parameter_receiver$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_parameter_receiver;
+		default:
+			return unstepped('declaration.parameter.receiver', values, []);
+	}
+};
+const declaration_parameter_receiver$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		mutable: () => declaration_parameter_receiver$step(values, [...names, 'mutable']),
+		reference: () => declaration_parameter_receiver$step(values, [...names, 'reference'])
+	});
+};
+const declaration_parameter_receiver$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_parameter_receiver$path(values);
+	return names.length === 0 ? build : declaration_parameter_receiver$steps(listing(build, names), values, names);
+};
+const declaration_parameter_variadic$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_parameter_variadic;
+		default:
+			return unstepped('declaration.parameter.variadic', values, []);
+	}
+};
+const declaration_parameter_variadic$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, { mutable: () => declaration_parameter_variadic$step(values, [...names, 'mutable']) });
+};
+const declaration_parameter_variadic$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_parameter_variadic$path(values);
+	return names.length === 0 ? build : declaration_parameter_variadic$steps(listing(build, names), values, names);
+};
+const declaration_type_interface_trait$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_type_interface_trait;
+		case 1:
+			return declaration_type_interface_trait_private;
+		case 2:
+			return declaration_type_interface_trait_public;
+		case 6:
+			return declaration_type_interface_trait_public_internal;
+		case 10:
+			return declaration_type_interface_trait_public_restricted;
+		default:
+			return unstepped('declaration.type.interface.trait', values, [
+				['private', 'public', 'public.internal', 'public.restricted']
+			]);
+	}
+};
+const declaration_type_interface_trait$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		internal: () => declaration_type_interface_trait$step(values | 4, names),
+		restricted: () => declaration_type_interface_trait$step(values | 8, names),
+		private: () => declaration_type_interface_trait$step(values | 1, names),
+		public: () => declaration_type_interface_trait$step(values | 2, names),
+		unsafe: () => declaration_type_interface_trait$step(values, [...names, 'unsafe'])
+	});
+};
+const declaration_type_interface_trait$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_type_interface_trait$path(values);
+	return names.length === 0 ? build : declaration_type_interface_trait$steps(listing(build, names), values, names);
+};
+const declaration_variable$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_variable;
+		case 1:
+			return declaration_variable_private;
+		case 2:
+			return declaration_variable_public;
+		case 6:
+			return declaration_variable_public_internal;
+		case 10:
+			return declaration_variable_public_restricted;
+		default:
+			return unstepped('declaration.variable', values, [['private', 'public', 'public.internal', 'public.restricted']]);
+	}
+};
+const declaration_variable$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, {
+		internal: () => declaration_variable$step(values | 4, names),
+		restricted: () => declaration_variable$step(values | 8, names),
+		private: () => declaration_variable$step(values | 1, names),
+		public: () => declaration_variable$step(values | 2, names),
+		byReference: () => declaration_variable$step(values, [...names, 'byReference']),
+		mutable: () => declaration_variable$step(values, [...names, 'mutable']),
+		safe: () => declaration_variable$step(values, [...names, 'safe']),
+		static: () => declaration_variable$step(values, [...names, 'static']),
+		unsafe: () => declaration_variable$step(values, [...names, 'unsafe'])
+	});
+};
+const declaration_variable$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_variable$path(values);
+	return names.length === 0 ? build : declaration_variable$steps(listing(build, names), values, names);
+};
+const expression_call_macro$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return expression_call_macro;
+		default:
+			return unstepped('expression.call.macro', values, []);
+	}
+};
+const expression_call_macro$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, { terminated: () => expression_call_macro$step(values, [...names, 'terminated']) });
+};
+const expression_call_macro$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = expression_call_macro$path(values);
+	return names.length === 0 ? build : expression_call_macro$steps(listing(build, names), values, names);
+};
+const expression_lambda$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return expression_lambda;
+		default:
+			return unstepped('expression.lambda', values, []);
+	}
+};
+const expression_lambda$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, {
+		async: () => expression_lambda$step(values, [...names, 'async']),
+		move: () => expression_lambda$step(values, [...names, 'move']),
+		static: () => expression_lambda$step(values, [...names, 'static'])
+	});
+};
+const expression_lambda$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = expression_lambda$path(values);
+	return names.length === 0 ? build : expression_lambda$steps(listing(build, names), values, names);
+};
+const expression_reference$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return expression_reference;
+		default:
+			return unstepped('expression.reference', values, []);
+	}
+};
+const expression_reference$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, {
+		exclusive: () => expression_reference$step(values, [...names, 'exclusive']),
+		raw: () => expression_reference$step(values, [...names, 'raw']),
+		writable: () => expression_reference$step(values, [...names, 'writable'])
+	});
+};
+const expression_reference$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = expression_reference$path(values);
+	return names.length === 0 ? build : expression_reference$steps(listing(build, names), values, names);
+};
+const literal_character$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return literal_character;
+		default:
+			return unstepped('literal.character', values, []);
+	}
+};
+const literal_character$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, { byte: () => literal_character$step(values, [...names, 'byte']) });
+};
+const literal_character$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = literal_character$path(values);
+	return names.length === 0 ? build : literal_character$steps(listing(build, names), values, names);
+};
+const pattern_declaration_variable$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return pattern_declaration_variable;
+		default:
+			return unstepped('pattern.declaration.variable', values, []);
+	}
+};
+const pattern_declaration_variable$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, {
+		byReference: () => pattern_declaration_variable$step(values, [...names, 'byReference']),
+		exclusive: () => pattern_declaration_variable$step(values, [...names, 'exclusive']),
+		mutable: () => pattern_declaration_variable$step(values, [...names, 'mutable'])
+	});
+};
+const pattern_declaration_variable$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = pattern_declaration_variable$path(values);
+	return names.length === 0 ? build : pattern_declaration_variable$steps(listing(build, names), values, names);
+};
+const pattern_element_struct_field$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return pattern_element_struct_field;
+		default:
+			return unstepped('pattern.element.struct.field', values, []);
+	}
+};
+const pattern_element_struct_field$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, {
+		byReference: () => pattern_element_struct_field$step(values, [...names, 'byReference']),
+		mutable: () => pattern_element_struct_field$step(values, [...names, 'mutable'])
+	});
+};
+const pattern_element_struct_field$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = pattern_element_struct_field$path(values);
+	return names.length === 0 ? build : pattern_element_struct_field$steps(listing(build, names), values, names);
+};
+const pattern_expression_reference$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return pattern_expression_reference;
+		default:
+			return unstepped('pattern.expression.reference', values, []);
+	}
+};
+const pattern_expression_reference$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, { exclusive: () => pattern_expression_reference$step(values, [...names, 'exclusive']) });
+};
+const pattern_expression_reference$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = pattern_expression_reference$path(values);
+	return names.length === 0 ? build : pattern_expression_reference$steps(listing(build, names), values, names);
+};
+const statement_block_async$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return statement_block_async;
+		default:
+			return unstepped('statement.block.async', values, []);
+	}
+};
+const statement_block_async$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, { move: () => statement_block_async$step(values, [...names, 'move']) });
+};
+const statement_block_async$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = statement_block_async$path(values);
+	return names.length === 0 ? build : statement_block_async$steps(listing(build, names), values, names);
+};
+const statement_block_generator$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return statement_block_generator;
+		default:
+			return unstepped('statement.block.generator', values, []);
+	}
+};
+const statement_block_generator$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, { move: () => statement_block_generator$step(values, [...names, 'move']) });
+};
+const statement_block_generator$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = statement_block_generator$path(values);
+	return names.length === 0 ? build : statement_block_generator$steps(listing(build, names), values, names);
+};
+const type_expression_function$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return type_expression_function;
+		case 1:
+			return type_expression_function_extern;
+		default:
+			return unstepped('type.expression.function', values, [['extern']]);
+	}
+};
+const type_expression_function$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, {
+		extern: () => type_expression_function$step(values | 1, names),
+		unsafe: () => type_expression_function$step(values, [...names, 'unsafe'])
+	});
+};
+const type_expression_function$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = type_expression_function$path(values);
+	return names.length === 0 ? build : type_expression_function$steps(listing(build, names), values, names);
+};
+const type_expression_reference$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return type_expression_reference;
+		default:
+			return unstepped('type.expression.reference', values, []);
+	}
+};
+const type_expression_reference$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, { exclusive: () => type_expression_reference$step(values, [...names, 'exclusive']) });
+};
+const type_expression_reference$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = type_expression_reference$path(values);
+	return names.length === 0 ? build : type_expression_reference$steps(listing(build, names), values, names);
+};
+const type_expression_reference_raw$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return type_expression_reference_raw;
+		default:
+			return unstepped('type.expression.reference.raw', values, []);
+	}
+};
+const type_expression_reference_raw$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, { writable: () => type_expression_reference_raw$step(values, [...names, 'writable']) });
+};
+const type_expression_reference_raw$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = type_expression_reference_raw$path(values);
+	return names.length === 0 ? build : type_expression_reference_raw$steps(listing(build, names), values, names);
+};
 export const portableBuild = {
-	attribute: attribute,
+	attribute: attribute$steps(attribute, 0, []) as ModifierSteps<Builds, Leads, Wraps, RustMap, 'attribute'>,
 	clause: {
 		bounds: {
 			higher_ranked: clause_bounds_higher_ranked as StatedBuild<
@@ -214764,133 +216029,87 @@ export const portableBuild = {
 				)
 			}
 		),
-		extension: declaration_extension as StatedBuild<typeof declaration_extension, RustMap, 'declaration.extension'>,
+		extension: declaration_extension$steps(declaration_extension, 0, []) as ModifierSteps<
+			Builds,
+			Leads,
+			Wraps,
+			RustMap,
+			'declaration.extension'
+		>,
 		function: Object.assign(
-			declaration_function as StatedBuild<typeof declaration_function, RustMap, 'declaration.function'>,
+			declaration_function$steps(
+				Object.assign(declaration_function, {
+					extern: declaration_function$steps(
+						Object.assign(declaration_function_extern, {
+							private: declaration_function$steps(declaration_function_extern_private, 17, []),
+							public: declaration_function$steps(
+								Object.assign(declaration_function_extern_public, {
+									internal: declaration_function$steps(declaration_function_extern_public_internal, 22, []),
+									restricted: declaration_function$steps(declaration_function_extern_public_restricted, 26, [])
+								}),
+								18,
+								[]
+							)
+						}),
+						16,
+						[]
+					),
+					private: declaration_function$steps(declaration_function_private, 1, []),
+					public: declaration_function$steps(
+						Object.assign(declaration_function_public, {
+							internal: declaration_function$steps(declaration_function_public_internal, 6, []),
+							restricted: declaration_function$steps(declaration_function_public_restricted, 10, [])
+						}),
+						2,
+						[]
+					)
+				}),
+				0,
+				[]
+			) as ModifierSteps<Builds, Leads, Wraps, RustMap, 'declaration.function'>,
 			{
-				extern: Object.assign(
-					declaration_function_extern as StatedBuild<
-						typeof declaration_function_extern,
-						RustMap,
-						'declaration.function.extern'
-					>,
-					{
-						private: declaration_function_extern_private as StatedBuild<
-							typeof declaration_function_extern_private,
-							RustMap,
-							'declaration.function.extern.private'
-						>,
-						public: Object.assign(
-							declaration_function_extern_public as StatedBuild<
-								typeof declaration_function_extern_public,
-								RustMap,
-								'declaration.function.extern.public'
-							>,
-							{
-								internal: declaration_function_extern_public_internal as StatedBuild<
-									typeof declaration_function_extern_public_internal,
-									RustMap,
-									'declaration.function.extern.public.internal'
-								>,
-								restricted: declaration_function_extern_public_restricted as StatedBuild<
-									typeof declaration_function_extern_public_restricted,
-									RustMap,
-									'declaration.function.extern.public.restricted'
-								>
-							}
-						)
-					}
-				),
-				private: declaration_function_private as StatedBuild<
-					typeof declaration_function_private,
-					RustMap,
-					'declaration.function.private'
-				>,
-				public: Object.assign(
-					declaration_function_public as StatedBuild<
-						typeof declaration_function_public,
-						RustMap,
-						'declaration.function.public'
-					>,
-					{
-						internal: declaration_function_public_internal as StatedBuild<
-							typeof declaration_function_public_internal,
-							RustMap,
-							'declaration.function.public.internal'
-						>,
-						restricted: declaration_function_public_restricted as StatedBuild<
-							typeof declaration_function_public_restricted,
-							RustMap,
-							'declaration.function.public.restricted'
-						>
-					}
-				),
-				signature: Object.assign(
-					declaration_function_signature as StatedBuild<
-						typeof declaration_function_signature,
-						RustMap,
-						'declaration.function.signature'
-					>,
-					{
-						extern: Object.assign(
-							declaration_function_signature_extern as StatedBuild<
-								typeof declaration_function_signature_extern,
-								RustMap,
-								'declaration.function.signature.extern'
-							>,
-							{
-								private: declaration_function_signature_extern_private as StatedBuild<
-									typeof declaration_function_signature_extern_private,
-									RustMap,
-									'declaration.function.signature.extern.private'
-								>,
-								public: Object.assign(
-									declaration_function_signature_extern_public as StatedBuild<
-										typeof declaration_function_signature_extern_public,
-										RustMap,
-										'declaration.function.signature.extern.public'
-									>,
-									{
-										internal: declaration_function_signature_extern_public_internal as StatedBuild<
-											typeof declaration_function_signature_extern_public_internal,
-											RustMap,
-											'declaration.function.signature.extern.public.internal'
-										>,
-										restricted: declaration_function_signature_extern_public_restricted as StatedBuild<
-											typeof declaration_function_signature_extern_public_restricted,
-											RustMap,
-											'declaration.function.signature.extern.public.restricted'
-										>
-									}
+				signature: declaration_function_signature$steps(
+					Object.assign(declaration_function_signature, {
+						extern: declaration_function_signature$steps(
+							Object.assign(declaration_function_signature_extern, {
+								private: declaration_function_signature$steps(declaration_function_signature_extern_private, 17, []),
+								public: declaration_function_signature$steps(
+									Object.assign(declaration_function_signature_extern_public, {
+										internal: declaration_function_signature$steps(
+											declaration_function_signature_extern_public_internal,
+											22,
+											[]
+										),
+										restricted: declaration_function_signature$steps(
+											declaration_function_signature_extern_public_restricted,
+											26,
+											[]
+										)
+									}),
+									18,
+									[]
 								)
-							}
+							}),
+							16,
+							[]
 						),
-						private: declaration_function_signature_private as StatedBuild<
-							typeof declaration_function_signature_private,
-							RustMap,
-							'declaration.function.signature.private'
-						>,
-						public: Object.assign(
-							declaration_function_signature_public as StatedBuild<
-								typeof declaration_function_signature_public,
-								RustMap,
-								'declaration.function.signature.public'
-							>,
-							{
-								internal: declaration_function_signature_public_internal as StatedBuild<
-									typeof declaration_function_signature_public_internal,
-									RustMap,
-									'declaration.function.signature.public.internal'
-								>,
-								restricted: declaration_function_signature_public_restricted as StatedBuild<
-									typeof declaration_function_signature_public_restricted,
-									RustMap,
-									'declaration.function.signature.public.restricted'
-								>
-							}
+						private: declaration_function_signature$steps(declaration_function_signature_private, 1, []),
+						public: declaration_function_signature$steps(
+							Object.assign(declaration_function_signature_public, {
+								internal: declaration_function_signature$steps(declaration_function_signature_public_internal, 6, []),
+								restricted: declaration_function_signature$steps(
+									declaration_function_signature_public_restricted,
+									10,
+									[]
+								)
+							}),
+							2,
+							[]
 						)
-					}
-				)
+					}),
+					0,
+					[]
+				) as ModifierSteps<Builds, Leads, Wraps, RustMap, 'declaration.function.signature'>
 			}
 		),
 		import: {
@@ -215043,274 +216262,195 @@ export const portableBuild = {
 				}
 			),
 			method: Object.assign(
-				declaration_member_method as StatedBuild<
-					typeof declaration_member_method,
-					RustMap,
-					'declaration.member.method'
-				>,
+				declaration_member_method$steps(
+					Object.assign(declaration_member_method, {
+						extern: declaration_member_method$steps(
+							Object.assign(declaration_member_method_extern, {
+								private: declaration_member_method$steps(declaration_member_method_extern_private, 17, []),
+								public: declaration_member_method$steps(
+									Object.assign(declaration_member_method_extern_public, {
+										internal: declaration_member_method$steps(declaration_member_method_extern_public_internal, 22, []),
+										restricted: declaration_member_method$steps(
+											declaration_member_method_extern_public_restricted,
+											26,
+											[]
+										)
+									}),
+									18,
+									[]
+								)
+							}),
+							16,
+							[]
+						),
+						private: declaration_member_method$steps(declaration_member_method_private, 1, []),
+						public: declaration_member_method$steps(
+							Object.assign(declaration_member_method_public, {
+								internal: declaration_member_method$steps(declaration_member_method_public_internal, 6, []),
+								restricted: declaration_member_method$steps(declaration_member_method_public_restricted, 10, [])
+							}),
+							2,
+							[]
+						),
+						static: declaration_member_method$steps(
+							Object.assign(declaration_member_method_static, {
+								extern: declaration_member_method$steps(
+									Object.assign(declaration_member_method_static_extern, {
+										private: declaration_member_method$steps(declaration_member_method_static_extern_private, 49, []),
+										public: declaration_member_method$steps(
+											Object.assign(declaration_member_method_static_extern_public, {
+												internal: declaration_member_method$steps(
+													declaration_member_method_static_extern_public_internal,
+													54,
+													[]
+												),
+												restricted: declaration_member_method$steps(
+													declaration_member_method_static_extern_public_restricted,
+													58,
+													[]
+												)
+											}),
+											50,
+											[]
+										)
+									}),
+									48,
+									[]
+								),
+								private: declaration_member_method$steps(declaration_member_method_static_private, 33, []),
+								public: declaration_member_method$steps(
+									Object.assign(declaration_member_method_static_public, {
+										internal: declaration_member_method$steps(declaration_member_method_static_public_internal, 38, []),
+										restricted: declaration_member_method$steps(
+											declaration_member_method_static_public_restricted,
+											42,
+											[]
+										)
+									}),
+									34,
+									[]
+								)
+							}),
+							32,
+							[]
+						)
+					}),
+					0,
+					[]
+				) as ModifierSteps<Builds, Leads, Wraps, RustMap, 'declaration.member.method'>,
 				{
-					extern: Object.assign(
-						declaration_member_method_extern as StatedBuild<
-							typeof declaration_member_method_extern,
-							RustMap,
-							'declaration.member.method.extern'
-						>,
-						{
-							private: declaration_member_method_extern_private as StatedBuild<
-								typeof declaration_member_method_extern_private,
-								RustMap,
-								'declaration.member.method.extern.private'
-							>,
-							public: Object.assign(
-								declaration_member_method_extern_public as StatedBuild<
-									typeof declaration_member_method_extern_public,
-									RustMap,
-									'declaration.member.method.extern.public'
-								>,
-								{
-									internal: declaration_member_method_extern_public_internal as StatedBuild<
-										typeof declaration_member_method_extern_public_internal,
-										RustMap,
-										'declaration.member.method.extern.public.internal'
-									>,
-									restricted: declaration_member_method_extern_public_restricted as StatedBuild<
-										typeof declaration_member_method_extern_public_restricted,
-										RustMap,
-										'declaration.member.method.extern.public.restricted'
-									>
-								}
-							)
-						}
-					),
-					private: declaration_member_method_private as StatedBuild<
-						typeof declaration_member_method_private,
-						RustMap,
-						'declaration.member.method.private'
-					>,
-					public: Object.assign(
-						declaration_member_method_public as StatedBuild<
-							typeof declaration_member_method_public,
-							RustMap,
-							'declaration.member.method.public'
-						>,
-						{
-							internal: declaration_member_method_public_internal as StatedBuild<
-								typeof declaration_member_method_public_internal,
-								RustMap,
-								'declaration.member.method.public.internal'
-							>,
-							restricted: declaration_member_method_public_restricted as StatedBuild<
-								typeof declaration_member_method_public_restricted,
-								RustMap,
-								'declaration.member.method.public.restricted'
-							>
-						}
-					),
-					signature: Object.assign(
-						declaration_member_method_signature as StatedBuild<
-							typeof declaration_member_method_signature,
-							RustMap,
-							'declaration.member.method.signature'
-						>,
-						{
-							extern: Object.assign(
-								declaration_member_method_signature_extern as StatedBuild<
-									typeof declaration_member_method_signature_extern,
-									RustMap,
-									'declaration.member.method.signature.extern'
-								>,
-								{
-									private: declaration_member_method_signature_extern_private as StatedBuild<
-										typeof declaration_member_method_signature_extern_private,
-										RustMap,
-										'declaration.member.method.signature.extern.private'
-									>,
-									public: Object.assign(
-										declaration_member_method_signature_extern_public as StatedBuild<
-											typeof declaration_member_method_signature_extern_public,
-											RustMap,
-											'declaration.member.method.signature.extern.public'
-										>,
-										{
-											internal: declaration_member_method_signature_extern_public_internal as StatedBuild<
-												typeof declaration_member_method_signature_extern_public_internal,
-												RustMap,
-												'declaration.member.method.signature.extern.public.internal'
-											>,
-											restricted: declaration_member_method_signature_extern_public_restricted as StatedBuild<
-												typeof declaration_member_method_signature_extern_public_restricted,
-												RustMap,
-												'declaration.member.method.signature.extern.public.restricted'
-											>
-										}
-									)
-								}
-							),
-							private: declaration_member_method_signature_private as StatedBuild<
-								typeof declaration_member_method_signature_private,
-								RustMap,
-								'declaration.member.method.signature.private'
-							>,
-							public: Object.assign(
-								declaration_member_method_signature_public as StatedBuild<
-									typeof declaration_member_method_signature_public,
-									RustMap,
-									'declaration.member.method.signature.public'
-								>,
-								{
-									internal: declaration_member_method_signature_public_internal as StatedBuild<
-										typeof declaration_member_method_signature_public_internal,
-										RustMap,
-										'declaration.member.method.signature.public.internal'
-									>,
-									restricted: declaration_member_method_signature_public_restricted as StatedBuild<
-										typeof declaration_member_method_signature_public_restricted,
-										RustMap,
-										'declaration.member.method.signature.public.restricted'
-									>
-								}
-							),
-							static: Object.assign(
-								declaration_member_method_signature_static as StatedBuild<
-									typeof declaration_member_method_signature_static,
-									RustMap,
-									'declaration.member.method.signature.static'
-								>,
-								{
-									extern: Object.assign(
-										declaration_member_method_signature_static_extern as StatedBuild<
-											typeof declaration_member_method_signature_static_extern,
-											RustMap,
-											'declaration.member.method.signature.static.extern'
-										>,
-										{
-											private: declaration_member_method_signature_static_extern_private as StatedBuild<
-												typeof declaration_member_method_signature_static_extern_private,
-												RustMap,
-												'declaration.member.method.signature.static.extern.private'
-											>,
-											public: Object.assign(
-												declaration_member_method_signature_static_extern_public as StatedBuild<
-													typeof declaration_member_method_signature_static_extern_public,
-													RustMap,
-													'declaration.member.method.signature.static.extern.public'
-												>,
-												{
-													internal: declaration_member_method_signature_static_extern_public_internal as StatedBuild<
-														typeof declaration_member_method_signature_static_extern_public_internal,
-														RustMap,
-														'declaration.member.method.signature.static.extern.public.internal'
-													>,
-													restricted:
-														declaration_member_method_signature_static_extern_public_restricted as StatedBuild<
-															typeof declaration_member_method_signature_static_extern_public_restricted,
-															RustMap,
-															'declaration.member.method.signature.static.extern.public.restricted'
-														>
-												}
-											)
-										}
+					signature: declaration_member_method_signature$steps(
+						Object.assign(declaration_member_method_signature, {
+							extern: declaration_member_method_signature$steps(
+								Object.assign(declaration_member_method_signature_extern, {
+									private: declaration_member_method_signature$steps(
+										declaration_member_method_signature_extern_private,
+										17,
+										[]
 									),
-									private: declaration_member_method_signature_static_private as StatedBuild<
-										typeof declaration_member_method_signature_static_private,
-										RustMap,
-										'declaration.member.method.signature.static.private'
-									>,
-									public: Object.assign(
-										declaration_member_method_signature_static_public as StatedBuild<
-											typeof declaration_member_method_signature_static_public,
-											RustMap,
-											'declaration.member.method.signature.static.public'
-										>,
-										{
-											internal: declaration_member_method_signature_static_public_internal as StatedBuild<
-												typeof declaration_member_method_signature_static_public_internal,
-												RustMap,
-												'declaration.member.method.signature.static.public.internal'
-											>,
-											restricted: declaration_member_method_signature_static_public_restricted as StatedBuild<
-												typeof declaration_member_method_signature_static_public_restricted,
-												RustMap,
-												'declaration.member.method.signature.static.public.restricted'
-											>
-										}
+									public: declaration_member_method_signature$steps(
+										Object.assign(declaration_member_method_signature_extern_public, {
+											internal: declaration_member_method_signature$steps(
+												declaration_member_method_signature_extern_public_internal,
+												22,
+												[]
+											),
+											restricted: declaration_member_method_signature$steps(
+												declaration_member_method_signature_extern_public_restricted,
+												26,
+												[]
+											)
+										}),
+										18,
+										[]
 									)
-								}
-							)
-						}
-					),
-					static: Object.assign(
-						declaration_member_method_static as StatedBuild<
-							typeof declaration_member_method_static,
-							RustMap,
-							'declaration.member.method.static'
-						>,
-						{
-							extern: Object.assign(
-								declaration_member_method_static_extern as StatedBuild<
-									typeof declaration_member_method_static_extern,
-									RustMap,
-									'declaration.member.method.static.extern'
-								>,
-								{
-									private: declaration_member_method_static_extern_private as StatedBuild<
-										typeof declaration_member_method_static_extern_private,
-										RustMap,
-										'declaration.member.method.static.extern.private'
-									>,
-									public: Object.assign(
-										declaration_member_method_static_extern_public as StatedBuild<
-											typeof declaration_member_method_static_extern_public,
-											RustMap,
-											'declaration.member.method.static.extern.public'
-										>,
-										{
-											internal: declaration_member_method_static_extern_public_internal as StatedBuild<
-												typeof declaration_member_method_static_extern_public_internal,
-												RustMap,
-												'declaration.member.method.static.extern.public.internal'
-											>,
-											restricted: declaration_member_method_static_extern_public_restricted as StatedBuild<
-												typeof declaration_member_method_static_extern_public_restricted,
-												RustMap,
-												'declaration.member.method.static.extern.public.restricted'
-											>
-										}
-									)
-								}
+								}),
+								16,
+								[]
 							),
-							private: declaration_member_method_static_private as StatedBuild<
-								typeof declaration_member_method_static_private,
-								RustMap,
-								'declaration.member.method.static.private'
-							>,
-							public: Object.assign(
-								declaration_member_method_static_public as StatedBuild<
-									typeof declaration_member_method_static_public,
-									RustMap,
-									'declaration.member.method.static.public'
-								>,
-								{
-									internal: declaration_member_method_static_public_internal as StatedBuild<
-										typeof declaration_member_method_static_public_internal,
-										RustMap,
-										'declaration.member.method.static.public.internal'
-									>,
-									restricted: declaration_member_method_static_public_restricted as StatedBuild<
-										typeof declaration_member_method_static_public_restricted,
-										RustMap,
-										'declaration.member.method.static.public.restricted'
-									>
-								}
+							private: declaration_member_method_signature$steps(declaration_member_method_signature_private, 1, []),
+							public: declaration_member_method_signature$steps(
+								Object.assign(declaration_member_method_signature_public, {
+									internal: declaration_member_method_signature$steps(
+										declaration_member_method_signature_public_internal,
+										6,
+										[]
+									),
+									restricted: declaration_member_method_signature$steps(
+										declaration_member_method_signature_public_restricted,
+										10,
+										[]
+									)
+								}),
+								2,
+								[]
+							),
+							static: declaration_member_method_signature$steps(
+								Object.assign(declaration_member_method_signature_static, {
+									extern: declaration_member_method_signature$steps(
+										Object.assign(declaration_member_method_signature_static_extern, {
+											private: declaration_member_method_signature$steps(
+												declaration_member_method_signature_static_extern_private,
+												49,
+												[]
+											),
+											public: declaration_member_method_signature$steps(
+												Object.assign(declaration_member_method_signature_static_extern_public, {
+													internal: declaration_member_method_signature$steps(
+														declaration_member_method_signature_static_extern_public_internal,
+														54,
+														[]
+													),
+													restricted: declaration_member_method_signature$steps(
+														declaration_member_method_signature_static_extern_public_restricted,
+														58,
+														[]
+													)
+												}),
+												50,
+												[]
+											)
+										}),
+										48,
+										[]
+									),
+									private: declaration_member_method_signature$steps(
+										declaration_member_method_signature_static_private,
+										33,
+										[]
+									),
+									public: declaration_member_method_signature$steps(
+										Object.assign(declaration_member_method_signature_static_public, {
+											internal: declaration_member_method_signature$steps(
+												declaration_member_method_signature_static_public_internal,
+												38,
+												[]
+											),
+											restricted: declaration_member_method_signature$steps(
+												declaration_member_method_signature_static_public_restricted,
+												42,
+												[]
+											)
+										}),
+										34,
+										[]
+									)
+								}),
+								32,
+								[]
 							)
-						}
-					)
+						}),
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, RustMap, 'declaration.member.method.signature'>
 				}
 			)
 		},
 		module: Object.assign(declaration_module as StatedBuild<typeof declaration_module, RustMap, 'declaration.module'>, {
-			foreign: declaration_module_foreign as StatedBuild<
-				typeof declaration_module_foreign,
+			foreign: declaration_module_foreign$steps(declaration_module_foreign, 0, []) as ModifierSteps<
+				Builds,
+				Leads,
+				Wraps,
 				RustMap,
 				'declaration.module.foreign'
 			>,
@@ -215340,13 +216480,17 @@ export const portableBuild = {
 			)
 		}),
 		parameter: {
-			receiver: declaration_parameter_receiver as StatedBuild<
-				typeof declaration_parameter_receiver,
+			receiver: declaration_parameter_receiver$steps(declaration_parameter_receiver, 0, []) as ModifierSteps<
+				Builds,
+				Leads,
+				Wraps,
 				RustMap,
 				'declaration.parameter.receiver'
 			>,
-			variadic: declaration_parameter_variadic as StatedBuild<
-				typeof declaration_parameter_variadic,
+			variadic: declaration_parameter_variadic$steps(declaration_parameter_variadic, 0, []) as ModifierSteps<
+				Builds,
+				Leads,
+				Wraps,
 				RustMap,
 				'declaration.parameter.variadic'
 			>
@@ -215382,39 +216526,29 @@ export const portableBuild = {
 				}
 			),
 			interface: {
-				trait: Object.assign(
-					declaration_type_interface_trait as StatedBuild<
-						typeof declaration_type_interface_trait,
-						RustMap,
-						'declaration.type.interface.trait'
-					>,
-					{
-						private: declaration_type_interface_trait_private as StatedBuild<
-							typeof declaration_type_interface_trait_private,
-							RustMap,
-							'declaration.type.interface.trait.private'
-						>,
-						public: Object.assign(
-							declaration_type_interface_trait_public as StatedBuild<
-								typeof declaration_type_interface_trait_public,
-								RustMap,
-								'declaration.type.interface.trait.public'
-							>,
-							{
-								internal: declaration_type_interface_trait_public_internal as StatedBuild<
-									typeof declaration_type_interface_trait_public_internal,
-									RustMap,
-									'declaration.type.interface.trait.public.internal'
-								>,
-								restricted: declaration_type_interface_trait_public_restricted as StatedBuild<
-									typeof declaration_type_interface_trait_public_restricted,
-									RustMap,
-									'declaration.type.interface.trait.public.restricted'
-								>
-							}
+				trait: declaration_type_interface_trait$steps(
+					Object.assign(declaration_type_interface_trait, {
+						private: declaration_type_interface_trait$steps(declaration_type_interface_trait_private, 1, []),
+						public: declaration_type_interface_trait$steps(
+							Object.assign(declaration_type_interface_trait_public, {
+								internal: declaration_type_interface_trait$steps(
+									declaration_type_interface_trait_public_internal,
+									6,
+									[]
+								),
+								restricted: declaration_type_interface_trait$steps(
+									declaration_type_interface_trait_public_restricted,
+									10,
+									[]
+								)
+							}),
+							2,
+							[]
 						)
-					}
-				)
+					}),
+					0,
+					[]
+				) as ModifierSteps<Builds, Leads, Wraps, RustMap, 'declaration.type.interface.trait'>
 			},
 			struct: Object.assign(
 				declaration_type_struct as StatedBuild<typeof declaration_type_struct, RustMap, 'declaration.type.struct'>,
@@ -215598,35 +216732,21 @@ export const portableBuild = {
 				>
 			}
 		),
-		variable: Object.assign(
-			declaration_variable as StatedBuild<typeof declaration_variable, RustMap, 'declaration.variable'>,
-			{
-				private: declaration_variable_private as StatedBuild<
-					typeof declaration_variable_private,
-					RustMap,
-					'declaration.variable.private'
-				>,
-				public: Object.assign(
-					declaration_variable_public as StatedBuild<
-						typeof declaration_variable_public,
-						RustMap,
-						'declaration.variable.public'
-					>,
-					{
-						internal: declaration_variable_public_internal as StatedBuild<
-							typeof declaration_variable_public_internal,
-							RustMap,
-							'declaration.variable.public.internal'
-						>,
-						restricted: declaration_variable_public_restricted as StatedBuild<
-							typeof declaration_variable_public_restricted,
-							RustMap,
-							'declaration.variable.public.restricted'
-						>
-					}
+		variable: declaration_variable$steps(
+			Object.assign(declaration_variable, {
+				private: declaration_variable$steps(declaration_variable_private, 1, []),
+				public: declaration_variable$steps(
+					Object.assign(declaration_variable_public, {
+						internal: declaration_variable$steps(declaration_variable_public_internal, 6, []),
+						restricted: declaration_variable$steps(declaration_variable_public_restricted, 10, [])
+					}),
+					2,
+					[]
 				)
-			}
-		)
+			}),
+			0,
+			[]
+		) as ModifierSteps<Builds, Leads, Wraps, RustMap, 'declaration.variable'>
 	},
 	element: {
 		attributed: element_attributed as StatedBuild<typeof element_attributed, RustMap, 'element.attributed'>,
@@ -215805,7 +216925,13 @@ export const portableBuild = {
 			}
 		},
 		call: Object.assign(expression_call as StatedBuild<typeof expression_call, RustMap, 'expression.call'>, {
-			macro: expression_call_macro,
+			macro: expression_call_macro$steps(expression_call_macro, 0, []) as ModifierSteps<
+				Builds,
+				Leads,
+				Wraps,
+				RustMap,
+				'expression.call.macro'
+			>,
 			member: expression_call_member as StatedBuild<typeof expression_call_member, RustMap, 'expression.call.member'>,
 			qualified: expression_call_qualified as StatedBuild<
 				typeof expression_call_qualified,
@@ -215851,7 +216977,13 @@ export const portableBuild = {
 			RustMap,
 			'expression.instantiation'
 		>,
-		lambda: expression_lambda as StatedBuild<typeof expression_lambda, RustMap, 'expression.lambda'>,
+		lambda: expression_lambda$steps(expression_lambda, 0, []) as ModifierSteps<
+			Builds,
+			Leads,
+			Wraps,
+			RustMap,
+			'expression.lambda'
+		>,
 		member: expression_member as StatedBuild<typeof expression_member, RustMap, 'expression.member'>,
 		parenthesized: expression_parenthesized as StatedBuild<
 			typeof expression_parenthesized,
@@ -215880,7 +217012,13 @@ export const portableBuild = {
 				}
 			)
 		}),
-		reference: expression_reference as StatedBuild<typeof expression_reference, RustMap, 'expression.reference'>,
+		reference: expression_reference$steps(expression_reference, 0, []) as ModifierSteps<
+			Builds,
+			Leads,
+			Wraps,
+			RustMap,
+			'expression.reference'
+		>,
 		subscript: expression_subscript as StatedBuild<typeof expression_subscript, RustMap, 'expression.subscript'>,
 		unary: {
 			deref: expression_unary_deref as StatedBuild<typeof expression_unary_deref, RustMap, 'expression.unary.deref'>,
@@ -215904,7 +217042,13 @@ export const portableBuild = {
 	}),
 	literal: {
 		boolean: Object.assign(literal_boolean, { false: literal_boolean_false, true: literal_boolean_true }),
-		character: literal_character as StatedBuild<typeof literal_character, RustMap, 'literal.character'>,
+		character: literal_character$steps(literal_character, 0, []) as ModifierSteps<
+			Builds,
+			Leads,
+			Wraps,
+			RustMap,
+			'literal.character'
+		>,
 		number: Object.assign(literal_number, {
 			float: literal_number_float as StatedBuild<typeof literal_number_float, RustMap, 'literal.number.float'>,
 			integer: Object.assign(
@@ -216051,8 +217195,10 @@ export const portableBuild = {
 	},
 	pattern: {
 		declaration: {
-			variable: pattern_declaration_variable as StatedBuild<
-				typeof pattern_declaration_variable,
+			variable: pattern_declaration_variable$steps(pattern_declaration_variable, 0, []) as ModifierSteps<
+				Builds,
+				Leads,
+				Wraps,
 				RustMap,
 				'pattern.declaration.variable'
 			>
@@ -216060,8 +217206,10 @@ export const portableBuild = {
 		element: {
 			struct: {
 				base: pattern_element_struct_base,
-				field: pattern_element_struct_field as StatedBuild<
-					typeof pattern_element_struct_field,
+				field: pattern_element_struct_field$steps(pattern_element_struct_field, 0, []) as ModifierSteps<
+					Builds,
+					Leads,
+					Wraps,
 					RustMap,
 					'pattern.element.struct.field'
 				>
@@ -216135,8 +217283,10 @@ export const portableBuild = {
 					)
 				}
 			),
-			reference: pattern_expression_reference as StatedBuild<
-				typeof pattern_expression_reference,
+			reference: pattern_expression_reference$steps(pattern_expression_reference, 0, []) as ModifierSteps<
+				Builds,
+				Leads,
+				Wraps,
 				RustMap,
 				'pattern.expression.reference'
 			>
@@ -216154,10 +217304,18 @@ export const portableBuild = {
 	},
 	statement: {
 		block: Object.assign(statement_block as StatedBuild<typeof statement_block, RustMap, 'statement.block'>, {
-			async: statement_block_async as StatedBuild<typeof statement_block_async, RustMap, 'statement.block.async'>,
+			async: statement_block_async$steps(statement_block_async, 0, []) as ModifierSteps<
+				Builds,
+				Leads,
+				Wraps,
+				RustMap,
+				'statement.block.async'
+			>,
 			const: statement_block_const as StatedBuild<typeof statement_block_const, RustMap, 'statement.block.const'>,
-			generator: statement_block_generator as StatedBuild<
-				typeof statement_block_generator,
+			generator: statement_block_generator$steps(statement_block_generator, 0, []) as ModifierSteps<
+				Builds,
+				Leads,
+				Wraps,
 				RustMap,
 				'statement.block.generator'
 			>,
@@ -216235,16 +217393,13 @@ export const portableBuild = {
 					'type.expression.collection.tuple'
 				>
 			},
-			function: Object.assign(
-				type_expression_function as StatedBuild<typeof type_expression_function, RustMap, 'type.expression.function'>,
-				{
-					extern: type_expression_function_extern as StatedBuild<
-						typeof type_expression_function_extern,
-						RustMap,
-						'type.expression.function.extern'
-					>
-				}
-			),
+			function: type_expression_function$steps(
+				Object.assign(type_expression_function, {
+					extern: type_expression_function$steps(type_expression_function_extern, 1, [])
+				}),
+				0,
+				[]
+			) as ModifierSteps<Builds, Leads, Wraps, RustMap, 'type.expression.function'>,
 			instantiation: Object.assign(
 				type_expression_instantiation as StatedBuild<
 					typeof type_expression_instantiation,
@@ -216261,14 +217416,18 @@ export const portableBuild = {
 			),
 			member: type_expression_member as StatedBuild<typeof type_expression_member, RustMap, 'type.expression.member'>,
 			reference: Object.assign(
-				type_expression_reference as StatedBuild<
-					typeof type_expression_reference,
+				type_expression_reference$steps(type_expression_reference, 0, []) as ModifierSteps<
+					Builds,
+					Leads,
+					Wraps,
 					RustMap,
 					'type.expression.reference'
 				>,
 				{
-					raw: type_expression_reference_raw as StatedBuild<
-						typeof type_expression_reference_raw,
+					raw: type_expression_reference_raw$steps(type_expression_reference_raw, 0, []) as ModifierSteps<
+						Builds,
+						Leads,
+						Wraps,
 						RustMap,
 						'type.expression.reference.raw'
 					>

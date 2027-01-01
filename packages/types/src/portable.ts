@@ -1,10 +1,37 @@
 import type { GrammarMap } from './vocabulary/map.ts';
+import type { StatedBuild } from './vocabulary/input.ts';
+import type { ModifiersAt } from './vocabulary/utils.ts';
 
 /** A portable kind: one vocabulary path. */
 export type PortableKind<Path extends string = string> = { readonly $path: Path };
 
 /** A portable namespace: a prefix of vocabulary paths that is no path itself; it names the kinds beneath it, with no `$path` of its own. */
 export type PortableNamespace<Path extends string = string> = { readonly $namespace: Path };
+
+type SteppedBuild<Builds, Wraps, G extends GrammarMap, P, Listed> = P extends keyof Builds
+	? P extends keyof Wraps
+		? [Listed & keyof Wraps[P]] extends [never]
+			? Builds[P]
+			: Builds[P] extends (input: infer T) => unknown
+				? StatedBuild<(input: T) => Wraps[P][Listed & keyof Wraps[P]], G, P>
+				: never
+		: Builds[P]
+	: unknown;
+
+/**
+ * A kind's build function with its modifiers as steps: `method.private.static(…)`. Each step leaves out what no longer goes with it: itself, and
+ * the other values of its fact.
+ *
+ * @typeParam Builds - The build function of each path.
+ * @typeParam Leads - For each path the values that can follow, each with the path it leads to.
+ * @typeParam Wraps - For a path whose modifier is written by a node around it, that modifier with the node's type.
+ * @typeParam G - The language's map.
+ * @typeParam P - The path the steps have led to.
+ * @typeParam Listed - The names chosen so far that the path lists in `$modifiers`.
+ */
+export type ModifierSteps<Builds, Leads, Wraps, G extends GrammarMap, P, Listed = never> = SteppedBuild<Builds, Wraps, G, P, Listed> & {
+	readonly [M in Exclude<ModifiersAt<G, P>, Listed>]: ModifierSteps<Builds, Leads, Wraps, G, P, Listed | M>;
+} & { readonly [S in keyof Leads[P & keyof Leads]]: ModifierSteps<Builds, Leads, Wraps, G, Leads[P & keyof Leads][S], Listed> };
 
 type SegmentsMayMeet<A extends string, B extends string> = [A & B] extends [never]
 	? false

@@ -18,12 +18,18 @@ describe('the modifiers of a kind', () => {
 		expect(valuesOf('typescript', 'declaration.member.method')).toEqual(['private', 'private_name', 'protected', 'public', 'static']);
 		expect(kindOf('typescript', 'declaration.member.method').listed).toEqual(expect.arrayContaining(['async', 'generator', 'override']));
 		expect(valuesOf('typescript', 'declaration.member.field')).toEqual(expect.arrayContaining(['definite', 'optional']));
-		expect(valuesOf('python', 'declaration.member.method')).toEqual(['class', 'private_name', 'static']);
+		expect(valuesOf('python', 'declaration.member.method')).toEqual(['private_name', 'class', 'static']);
 	});
 
 	it('hold a narrower value beneath its wider one', () => {
 		expect(valuesOf('rust', 'declaration.function')).toEqual(expect.arrayContaining(['public', 'public.restricted']));
 		expect(valuesOf('rust', 'declaration.function')).not.toContain('restricted');
+	});
+
+	it('name a wider value that no form has on its own, for the narrower one beneath it', () => {
+		const field = kindOf('java', 'declaration.member.field');
+		expect(field.unbuilt).toEqual([{ path: 'declaration.member.field.protected', held: [valuesOf('java', 'declaration.member.field').indexOf('protected')] }]);
+		expect(kindOf('csharp', 'declaration.member.field').unbuilt).toEqual([]);
 	});
 
 	it.each(LANGUAGES)('name no kind beneath a kind, in %s', (grammar) => {
@@ -33,9 +39,9 @@ describe('the modifiers of a kind', () => {
 
 	it.each(LANGUAGES)('give every path of a kind by its values, each path once, in %s', (grammar) => {
 		const given = [...modifiers.get(grammar)!].flatMap(([kind, { values, cases }]) =>
-			cases.map(({ held, path }) => {
+			cases.map(({ held: places, path }) => {
+				const held = places.map((at) => values[at]!);
 				expect(new Set(held.filter(({ beneath }) => beneath === undefined).map(({ fact }) => fact)).size, path).toBe(held.filter(({ beneath }) => beneath === undefined).length);
-				for (const value of held) expect(values).toContain(value);
 				expect(path.split('.').sort(), path).toEqual([...kind.split('.'), ...held.map(({ segment }) => segment)].sort());
 				return path;
 			})

@@ -1,0 +1,130 @@
+import { afterAll, describe, expect, it } from 'vitest';
+import { createEngine } from '@semmetree/common';
+import { compositionOf, type KindModifiers, kindModifiersOf, readVocabulary, VOCABULARY_DIR } from '@semmetree/codegen/bindings';
+import { type GrammarName, PORTABLE_TABLE_FILE } from '@semmetree/model/grammars';
+import { modifiersByPath, type PortableBuildTable } from '@semmetree/model/portable-table';
+import type { Language, PortableLanguageAPI } from '@semmetree/types';
+import { languageByName } from '../../src/languages.ts';
+import { generatedTable } from '../../src/vocabulary/builds.ts';
+
+const LANGUAGES: readonly GrammarName[] = ['csharp', 'go', 'java', 'python', 'rust', 'typescript'];
+const STORAGES = ['object', 'arena'] as const;
+
+const engines = new Map<string, any>(
+	await Promise.all(
+		LANGUAGES.flatMap((grammar) =>
+			STORAGES.map(async (nodeStorage) => {
+				const engine = await createEngine(await languageByName(grammar as string) as Language<PortableLanguageAPI>, { api: 'portable', nodeStorage });
+				return [`${grammar} ${nodeStorage}`, engine] as const;
+			})
+		)
+	)
+);
+afterAll(() => {
+	for (const engine of engines.values()) engine.dispose();
+});
+
+const at = (from: any, path: string): any => path.split('.').reduce((held, segment) => held?.[segment], from);
+
+describe.each(STORAGES)('the steps of a typescript method, in %s storage', (storage) => {
+	const engine = engines.get(`typescript ${storage}`);
+	const { method } = engine.build.declaration.member;
+	const given = { name: 'm', parameters: [], statements: [] };
+	const read = (node: unknown) => engine.project(node);
+	const printed = (node: unknown): string => String(engine.render(node));
+
+	it('give the same node in either order, where the path keeps both', () => {
+		const [one, other] = [method.private.static(given), method.static.private(given)];
+		expect(printed(one)).toBe('private static m() {}');
+		expect(printed(other)).toBe(printed(one));
+		expect(read(one)).toEqual(read(other));
+		expect(read(one).$path).toBe('declaration.member.method.static.private');
+	});
+
+	it('list what the path does not keep, wherever it stands among the steps', () => {
+		const expected = printed(method.static.private({ ...given, $modifiers: ['async', 'override'] }));
+		for (const build of [method.async.private.override.static, method.private.static.override.async, method.override.async.static.private]) {
+			expect(printed(build(given))).toBe(expected);
+			expect(read(build(given)).$modifiers.toSorted()).toEqual(['async', 'override']);
+		}
+	});
+
+	it('add to the modifiers the structure states', () => {
+		expect(read(method.async({ ...given, $modifiers: ['override'] })).$modifiers.toSorted()).toEqual(['async', 'override']);
+		expect(read(method.async({ ...given, $modifiers: ['async'] })).$modifiers).toEqual(['async']);
+	});
+
+	it('refuse two values of one fact by their names', () => {
+		expect(() => method.private.public(given)).toThrow('declaration.member.method takes private or public, not both');
+		expect(() => method.private.static.async.public(given)).toThrow('declaration.member.method takes private or public, not both');
+	});
+
+	it('leave the build as it was: the same function for a path, whatever led to it', () => {
+		expect(method.private.static).toBe(method.static.private);
+		expect(Object.keys(method).sort()).toEqual(['private', 'private_name', 'protected', 'public', 'signature', 'static']);
+		expect(printed(method(given))).toBe('m() {}');
+	});
+});
+
+describe.each(STORAGES)('a step under an engine that checks at run time, in %s storage', (nodeStorage) => {
+	const given = { name: 'm', parameters: [], statements: [] };
+
+	it('builds in the engine, takes one argument and refuses what the path refuses, under the name it was called by', async () => {
+		using engine: any = await createEngine(await languageByName('typescript' as string) as Language<PortableLanguageAPI>, { api: 'portable', nodeStorage, verifyStructure: 'runtime' });
+		const { method } = engine.build.declaration.member;
+		expect(String(engine.render(method.async.static(given)))).toBe('static async m() {}');
+		expect(() => method.async.static(given, 'x')).toThrow('declaration.member.method.async.static: takes 1 argument, not 2');
+		expect(() => method.private.async.static(given, 'x')).toThrow('declaration.member.method.private.async.static: takes 1 argument, not 2');
+		expect(() => method.async.static({ name: 'm' })).toThrow('declaration.member.method.static');
+		expect(() => method.async(method(given))).toThrow();
+	});
+});
+
+describe('a narrower value', () => {
+	const { build, render } = engines.get('rust object');
+	const given = { name: 'f', parameters: [], statements: [] };
+
+	it('stands behind its wider one', () => {
+		expect(String(render(build.declaration.function.public.restricted({ ...given, path: 'super' })))).toBe('pub(super) fn f() {}');
+		expect(String(render(build.declaration.function.async.public.internal(given)))).toBe('pub(crate) async fn f() {}');
+	});
+
+	it('is reached through a wider one that no form has on its own', () => {
+		const { field } = engines.get('java object').build.declaration.member;
+		const int = { attributes: [], type: 'int', declarators: [{ $path: 'declaration.variable', name: 'x', dimensions: [] }] };
+		const expected = String(engines.get('java object').render(field.protected.internal({ ...int, $modifiers: ['static'] })));
+		expect(String(engines.get('java object').render(field.static.protected.internal(int)))).toBe(expected);
+		expect(typeof field.protected).toBe('object');
+	});
+
+	it('is refused without it', () => {
+		expect(() => build.declaration.function.restricted({ ...given, path: 'super' })).toThrow('declaration.function takes restricted only after public');
+	});
+});
+
+const vocabulary = await readVocabulary(VOCABULARY_DIR);
+
+function* orders<T>(items: readonly T[]): Iterable<readonly T[]> {
+	if (items.length < 2) yield items;
+	else for (const [i, item] of items.entries()) for (const rest of orders(items.toSpliced(i, 1))) yield [item, ...rest];
+}
+
+describe.each(LANGUAGES)('the steps of %s', (grammar) => {
+	const every = kindModifiersOf(vocabulary.composedAs(compositionOf(grammar)), modifiersByPath(generatedTable<PortableBuildTable>(grammar, PORTABLE_TABLE_FILE)));
+	const { build } = engines.get(`${grammar} object`);
+	const kinds = [...every].filter(([kind]) => typeof at(build, kind) === 'function');
+	const inOrder = (order: KindModifiers['values']): boolean => order.every(({ fact, beneath }, i) => beneath === undefined || order.slice(0, i).some((value) => value.fact === fact && value.segment === beneath));
+
+	it('lead to every path of a kind, in every order of its values', () => {
+		for (const [kind, { values, cases }] of kinds)
+			for (const { held, path } of cases) {
+				const own = at(build, path);
+				if (own === undefined) continue;
+				for (const order of orders(held.map((place) => values[place]!))) if (inOrder(order)) expect(order.reduce((from: any, { segment }) => from[segment], at(build, kind)), `${kind}: ${order.map(({ segment }) => segment).join('.')}`).toBe(own);
+			}
+	});
+
+	it('offer every name a path lists', () => {
+		for (const [kind, { listed }] of kinds) for (const name of listed) expect(typeof at(build, kind)[name], `${kind}.${name}`).toBe('function');
+	});
+});

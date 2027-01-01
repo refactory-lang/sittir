@@ -16,6 +16,7 @@ import type {
 import type { CsharpMap } from './map.js';
 import type {
 	NarrowingMember,
+	ModifierSteps,
 	NamesFromText,
 	RefuseNames,
 	SeveralNames,
@@ -32,6 +33,7 @@ import {
 	counted,
 	decimalSpelling,
 	holdsNone,
+	listing,
 	nameOfParts,
 	noFormBuildsError,
 	partIs,
@@ -40,8 +42,11 @@ import {
 	refuseUnheld,
 	spelledValueIs,
 	statesOnly,
-	unbuilt
+	steps,
+	unbuilt,
+	unstepped
 } from '@semmetree/common/portable/utils';
+import type { PathBuild } from '@semmetree/common/portable/utils';
 import { refusedWords0, refusedWords1, refusedWords2, refusedWords3 } from '../refused-words.js';
 import type { CsharpNode } from '../types.js';
 import { isNode as isAnyNode } from '@semmetree/common/utils';
@@ -360671,6 +360676,5172 @@ const literal_number = (input: PathInput<CsharpMap, 'literal.number'>) => {
 	throw noFormBuildsError('csharp', 'literal.number', input, []);
 };
 counted(literal_number, 1);
+interface Builds {
+	readonly 'clause.bounds.reference_type': typeof clause_bounds_reference_type;
+	readonly 'declaration.constant': StatedBuild<typeof declaration_constant, CsharpMap, 'declaration.constant'>;
+	readonly 'declaration.constant.private': StatedBuild<
+		typeof declaration_constant_private,
+		CsharpMap,
+		'declaration.constant.private'
+	>;
+	readonly 'declaration.constant.private.protected': StatedBuild<
+		typeof declaration_constant_private_protected,
+		CsharpMap,
+		'declaration.constant.private.protected'
+	>;
+	readonly 'declaration.constant.protected': StatedBuild<
+		typeof declaration_constant_protected,
+		CsharpMap,
+		'declaration.constant.protected'
+	>;
+	readonly 'declaration.constant.protected.internal': StatedBuild<
+		typeof declaration_constant_protected_internal,
+		CsharpMap,
+		'declaration.constant.protected.internal'
+	>;
+	readonly 'declaration.constant.public': StatedBuild<
+		typeof declaration_constant_public,
+		CsharpMap,
+		'declaration.constant.public'
+	>;
+	readonly 'declaration.constant.public.internal': StatedBuild<
+		typeof declaration_constant_public_internal,
+		CsharpMap,
+		'declaration.constant.public.internal'
+	>;
+	readonly 'declaration.function': StatedBuild<typeof declaration_function, CsharpMap, 'declaration.function'>;
+	readonly 'declaration.function.signature': StatedBuild<
+		typeof declaration_function_signature,
+		CsharpMap,
+		'declaration.function.signature'
+	>;
+	readonly 'declaration.function.signature.extern': StatedBuild<
+		typeof declaration_function_signature_extern,
+		CsharpMap,
+		'declaration.function.signature.extern'
+	>;
+	readonly 'declaration.member.accessor.adder': StatedBuild<
+		typeof declaration_member_accessor_adder,
+		CsharpMap,
+		'declaration.member.accessor.adder'
+	>;
+	readonly 'declaration.member.accessor.adder.private': StatedBuild<
+		typeof declaration_member_accessor_adder_private,
+		CsharpMap,
+		'declaration.member.accessor.adder.private'
+	>;
+	readonly 'declaration.member.accessor.adder.private.protected': StatedBuild<
+		typeof declaration_member_accessor_adder_private_protected,
+		CsharpMap,
+		'declaration.member.accessor.adder.private.protected'
+	>;
+	readonly 'declaration.member.accessor.adder.protected': StatedBuild<
+		typeof declaration_member_accessor_adder_protected,
+		CsharpMap,
+		'declaration.member.accessor.adder.protected'
+	>;
+	readonly 'declaration.member.accessor.adder.protected.internal': StatedBuild<
+		typeof declaration_member_accessor_adder_protected_internal,
+		CsharpMap,
+		'declaration.member.accessor.adder.protected.internal'
+	>;
+	readonly 'declaration.member.accessor.adder.public.internal': StatedBuild<
+		typeof declaration_member_accessor_adder_public_internal,
+		CsharpMap,
+		'declaration.member.accessor.adder.public.internal'
+	>;
+	readonly 'declaration.member.accessor.adder.signature': StatedBuild<
+		typeof declaration_member_accessor_adder_signature,
+		CsharpMap,
+		'declaration.member.accessor.adder.signature'
+	>;
+	readonly 'declaration.member.accessor.adder.signature.private': StatedBuild<
+		typeof declaration_member_accessor_adder_signature_private,
+		CsharpMap,
+		'declaration.member.accessor.adder.signature.private'
+	>;
+	readonly 'declaration.member.accessor.adder.signature.private.protected': StatedBuild<
+		typeof declaration_member_accessor_adder_signature_private_protected,
+		CsharpMap,
+		'declaration.member.accessor.adder.signature.private.protected'
+	>;
+	readonly 'declaration.member.accessor.adder.signature.protected': StatedBuild<
+		typeof declaration_member_accessor_adder_signature_protected,
+		CsharpMap,
+		'declaration.member.accessor.adder.signature.protected'
+	>;
+	readonly 'declaration.member.accessor.adder.signature.protected.internal': StatedBuild<
+		typeof declaration_member_accessor_adder_signature_protected_internal,
+		CsharpMap,
+		'declaration.member.accessor.adder.signature.protected.internal'
+	>;
+	readonly 'declaration.member.accessor.adder.signature.public.internal': StatedBuild<
+		typeof declaration_member_accessor_adder_signature_public_internal,
+		CsharpMap,
+		'declaration.member.accessor.adder.signature.public.internal'
+	>;
+	readonly 'declaration.member.accessor.getter': StatedBuild<
+		typeof declaration_member_accessor_getter,
+		CsharpMap,
+		'declaration.member.accessor.getter'
+	>;
+	readonly 'declaration.member.accessor.getter.private': StatedBuild<
+		typeof declaration_member_accessor_getter_private,
+		CsharpMap,
+		'declaration.member.accessor.getter.private'
+	>;
+	readonly 'declaration.member.accessor.getter.private.protected': StatedBuild<
+		typeof declaration_member_accessor_getter_private_protected,
+		CsharpMap,
+		'declaration.member.accessor.getter.private.protected'
+	>;
+	readonly 'declaration.member.accessor.getter.protected': StatedBuild<
+		typeof declaration_member_accessor_getter_protected,
+		CsharpMap,
+		'declaration.member.accessor.getter.protected'
+	>;
+	readonly 'declaration.member.accessor.getter.protected.internal': StatedBuild<
+		typeof declaration_member_accessor_getter_protected_internal,
+		CsharpMap,
+		'declaration.member.accessor.getter.protected.internal'
+	>;
+	readonly 'declaration.member.accessor.getter.public.internal': StatedBuild<
+		typeof declaration_member_accessor_getter_public_internal,
+		CsharpMap,
+		'declaration.member.accessor.getter.public.internal'
+	>;
+	readonly 'declaration.member.accessor.getter.signature': StatedBuild<
+		typeof declaration_member_accessor_getter_signature,
+		CsharpMap,
+		'declaration.member.accessor.getter.signature'
+	>;
+	readonly 'declaration.member.accessor.getter.signature.private': StatedBuild<
+		typeof declaration_member_accessor_getter_signature_private,
+		CsharpMap,
+		'declaration.member.accessor.getter.signature.private'
+	>;
+	readonly 'declaration.member.accessor.getter.signature.private.protected': StatedBuild<
+		typeof declaration_member_accessor_getter_signature_private_protected,
+		CsharpMap,
+		'declaration.member.accessor.getter.signature.private.protected'
+	>;
+	readonly 'declaration.member.accessor.getter.signature.protected': StatedBuild<
+		typeof declaration_member_accessor_getter_signature_protected,
+		CsharpMap,
+		'declaration.member.accessor.getter.signature.protected'
+	>;
+	readonly 'declaration.member.accessor.getter.signature.protected.internal': StatedBuild<
+		typeof declaration_member_accessor_getter_signature_protected_internal,
+		CsharpMap,
+		'declaration.member.accessor.getter.signature.protected.internal'
+	>;
+	readonly 'declaration.member.accessor.getter.signature.public.internal': StatedBuild<
+		typeof declaration_member_accessor_getter_signature_public_internal,
+		CsharpMap,
+		'declaration.member.accessor.getter.signature.public.internal'
+	>;
+	readonly 'declaration.member.accessor.remover': StatedBuild<
+		typeof declaration_member_accessor_remover,
+		CsharpMap,
+		'declaration.member.accessor.remover'
+	>;
+	readonly 'declaration.member.accessor.remover.private': StatedBuild<
+		typeof declaration_member_accessor_remover_private,
+		CsharpMap,
+		'declaration.member.accessor.remover.private'
+	>;
+	readonly 'declaration.member.accessor.remover.private.protected': StatedBuild<
+		typeof declaration_member_accessor_remover_private_protected,
+		CsharpMap,
+		'declaration.member.accessor.remover.private.protected'
+	>;
+	readonly 'declaration.member.accessor.remover.protected': StatedBuild<
+		typeof declaration_member_accessor_remover_protected,
+		CsharpMap,
+		'declaration.member.accessor.remover.protected'
+	>;
+	readonly 'declaration.member.accessor.remover.protected.internal': StatedBuild<
+		typeof declaration_member_accessor_remover_protected_internal,
+		CsharpMap,
+		'declaration.member.accessor.remover.protected.internal'
+	>;
+	readonly 'declaration.member.accessor.remover.public.internal': StatedBuild<
+		typeof declaration_member_accessor_remover_public_internal,
+		CsharpMap,
+		'declaration.member.accessor.remover.public.internal'
+	>;
+	readonly 'declaration.member.accessor.remover.signature': StatedBuild<
+		typeof declaration_member_accessor_remover_signature,
+		CsharpMap,
+		'declaration.member.accessor.remover.signature'
+	>;
+	readonly 'declaration.member.accessor.remover.signature.private': StatedBuild<
+		typeof declaration_member_accessor_remover_signature_private,
+		CsharpMap,
+		'declaration.member.accessor.remover.signature.private'
+	>;
+	readonly 'declaration.member.accessor.remover.signature.private.protected': StatedBuild<
+		typeof declaration_member_accessor_remover_signature_private_protected,
+		CsharpMap,
+		'declaration.member.accessor.remover.signature.private.protected'
+	>;
+	readonly 'declaration.member.accessor.remover.signature.protected': StatedBuild<
+		typeof declaration_member_accessor_remover_signature_protected,
+		CsharpMap,
+		'declaration.member.accessor.remover.signature.protected'
+	>;
+	readonly 'declaration.member.accessor.remover.signature.protected.internal': StatedBuild<
+		typeof declaration_member_accessor_remover_signature_protected_internal,
+		CsharpMap,
+		'declaration.member.accessor.remover.signature.protected.internal'
+	>;
+	readonly 'declaration.member.accessor.remover.signature.public.internal': StatedBuild<
+		typeof declaration_member_accessor_remover_signature_public_internal,
+		CsharpMap,
+		'declaration.member.accessor.remover.signature.public.internal'
+	>;
+	readonly 'declaration.member.accessor.setter': StatedBuild<
+		typeof declaration_member_accessor_setter,
+		CsharpMap,
+		'declaration.member.accessor.setter'
+	>;
+	readonly 'declaration.member.accessor.setter.private': StatedBuild<
+		typeof declaration_member_accessor_setter_private,
+		CsharpMap,
+		'declaration.member.accessor.setter.private'
+	>;
+	readonly 'declaration.member.accessor.setter.private.protected': StatedBuild<
+		typeof declaration_member_accessor_setter_private_protected,
+		CsharpMap,
+		'declaration.member.accessor.setter.private.protected'
+	>;
+	readonly 'declaration.member.accessor.setter.protected': StatedBuild<
+		typeof declaration_member_accessor_setter_protected,
+		CsharpMap,
+		'declaration.member.accessor.setter.protected'
+	>;
+	readonly 'declaration.member.accessor.setter.protected.internal': StatedBuild<
+		typeof declaration_member_accessor_setter_protected_internal,
+		CsharpMap,
+		'declaration.member.accessor.setter.protected.internal'
+	>;
+	readonly 'declaration.member.accessor.setter.public.internal': StatedBuild<
+		typeof declaration_member_accessor_setter_public_internal,
+		CsharpMap,
+		'declaration.member.accessor.setter.public.internal'
+	>;
+	readonly 'declaration.member.accessor.setter.init': StatedBuild<
+		typeof declaration_member_accessor_setter_init,
+		CsharpMap,
+		'declaration.member.accessor.setter.init'
+	>;
+	readonly 'declaration.member.accessor.setter.init.private': StatedBuild<
+		typeof declaration_member_accessor_setter_init_private,
+		CsharpMap,
+		'declaration.member.accessor.setter.init.private'
+	>;
+	readonly 'declaration.member.accessor.setter.init.private.protected': StatedBuild<
+		typeof declaration_member_accessor_setter_init_private_protected,
+		CsharpMap,
+		'declaration.member.accessor.setter.init.private.protected'
+	>;
+	readonly 'declaration.member.accessor.setter.init.protected': StatedBuild<
+		typeof declaration_member_accessor_setter_init_protected,
+		CsharpMap,
+		'declaration.member.accessor.setter.init.protected'
+	>;
+	readonly 'declaration.member.accessor.setter.init.protected.internal': StatedBuild<
+		typeof declaration_member_accessor_setter_init_protected_internal,
+		CsharpMap,
+		'declaration.member.accessor.setter.init.protected.internal'
+	>;
+	readonly 'declaration.member.accessor.setter.init.public.internal': StatedBuild<
+		typeof declaration_member_accessor_setter_init_public_internal,
+		CsharpMap,
+		'declaration.member.accessor.setter.init.public.internal'
+	>;
+	readonly 'declaration.member.accessor.setter.init.signature': StatedBuild<
+		typeof declaration_member_accessor_setter_init_signature,
+		CsharpMap,
+		'declaration.member.accessor.setter.init.signature'
+	>;
+	readonly 'declaration.member.accessor.setter.init.signature.private': StatedBuild<
+		typeof declaration_member_accessor_setter_init_signature_private,
+		CsharpMap,
+		'declaration.member.accessor.setter.init.signature.private'
+	>;
+	readonly 'declaration.member.accessor.setter.init.signature.private.protected': StatedBuild<
+		typeof declaration_member_accessor_setter_init_signature_private_protected,
+		CsharpMap,
+		'declaration.member.accessor.setter.init.signature.private.protected'
+	>;
+	readonly 'declaration.member.accessor.setter.init.signature.protected': StatedBuild<
+		typeof declaration_member_accessor_setter_init_signature_protected,
+		CsharpMap,
+		'declaration.member.accessor.setter.init.signature.protected'
+	>;
+	readonly 'declaration.member.accessor.setter.init.signature.protected.internal': StatedBuild<
+		typeof declaration_member_accessor_setter_init_signature_protected_internal,
+		CsharpMap,
+		'declaration.member.accessor.setter.init.signature.protected.internal'
+	>;
+	readonly 'declaration.member.accessor.setter.init.signature.public.internal': StatedBuild<
+		typeof declaration_member_accessor_setter_init_signature_public_internal,
+		CsharpMap,
+		'declaration.member.accessor.setter.init.signature.public.internal'
+	>;
+	readonly 'declaration.member.accessor.setter.signature': StatedBuild<
+		typeof declaration_member_accessor_setter_signature,
+		CsharpMap,
+		'declaration.member.accessor.setter.signature'
+	>;
+	readonly 'declaration.member.accessor.setter.signature.private': StatedBuild<
+		typeof declaration_member_accessor_setter_signature_private,
+		CsharpMap,
+		'declaration.member.accessor.setter.signature.private'
+	>;
+	readonly 'declaration.member.accessor.setter.signature.private.protected': StatedBuild<
+		typeof declaration_member_accessor_setter_signature_private_protected,
+		CsharpMap,
+		'declaration.member.accessor.setter.signature.private.protected'
+	>;
+	readonly 'declaration.member.accessor.setter.signature.protected': StatedBuild<
+		typeof declaration_member_accessor_setter_signature_protected,
+		CsharpMap,
+		'declaration.member.accessor.setter.signature.protected'
+	>;
+	readonly 'declaration.member.accessor.setter.signature.protected.internal': StatedBuild<
+		typeof declaration_member_accessor_setter_signature_protected_internal,
+		CsharpMap,
+		'declaration.member.accessor.setter.signature.protected.internal'
+	>;
+	readonly 'declaration.member.accessor.setter.signature.public.internal': StatedBuild<
+		typeof declaration_member_accessor_setter_signature_public_internal,
+		CsharpMap,
+		'declaration.member.accessor.setter.signature.public.internal'
+	>;
+	readonly 'declaration.member.constructor': StatedBuild<
+		typeof declaration_member_constructor,
+		CsharpMap,
+		'declaration.member.constructor'
+	>;
+	readonly 'declaration.member.constructor.private': StatedBuild<
+		typeof declaration_member_constructor_private,
+		CsharpMap,
+		'declaration.member.constructor.private'
+	>;
+	readonly 'declaration.member.constructor.private.protected': StatedBuild<
+		typeof declaration_member_constructor_private_protected,
+		CsharpMap,
+		'declaration.member.constructor.private.protected'
+	>;
+	readonly 'declaration.member.constructor.protected': StatedBuild<
+		typeof declaration_member_constructor_protected,
+		CsharpMap,
+		'declaration.member.constructor.protected'
+	>;
+	readonly 'declaration.member.constructor.protected.internal': StatedBuild<
+		typeof declaration_member_constructor_protected_internal,
+		CsharpMap,
+		'declaration.member.constructor.protected.internal'
+	>;
+	readonly 'declaration.member.constructor.public': StatedBuild<
+		typeof declaration_member_constructor_public,
+		CsharpMap,
+		'declaration.member.constructor.public'
+	>;
+	readonly 'declaration.member.constructor.public.internal': StatedBuild<
+		typeof declaration_member_constructor_public_internal,
+		CsharpMap,
+		'declaration.member.constructor.public.internal'
+	>;
+	readonly 'declaration.member.constructor.signature': StatedBuild<
+		typeof declaration_member_constructor_signature,
+		CsharpMap,
+		'declaration.member.constructor.signature'
+	>;
+	readonly 'declaration.member.constructor.signature.extern': StatedBuild<
+		typeof declaration_member_constructor_signature_extern,
+		CsharpMap,
+		'declaration.member.constructor.signature.extern'
+	>;
+	readonly 'declaration.member.constructor.signature.extern.private': StatedBuild<
+		typeof declaration_member_constructor_signature_extern_private,
+		CsharpMap,
+		'declaration.member.constructor.signature.extern.private'
+	>;
+	readonly 'declaration.member.constructor.signature.extern.private.protected': StatedBuild<
+		typeof declaration_member_constructor_signature_extern_private_protected,
+		CsharpMap,
+		'declaration.member.constructor.signature.extern.private.protected'
+	>;
+	readonly 'declaration.member.constructor.signature.extern.protected': StatedBuild<
+		typeof declaration_member_constructor_signature_extern_protected,
+		CsharpMap,
+		'declaration.member.constructor.signature.extern.protected'
+	>;
+	readonly 'declaration.member.constructor.signature.extern.protected.internal': StatedBuild<
+		typeof declaration_member_constructor_signature_extern_protected_internal,
+		CsharpMap,
+		'declaration.member.constructor.signature.extern.protected.internal'
+	>;
+	readonly 'declaration.member.constructor.signature.extern.public': StatedBuild<
+		typeof declaration_member_constructor_signature_extern_public,
+		CsharpMap,
+		'declaration.member.constructor.signature.extern.public'
+	>;
+	readonly 'declaration.member.constructor.signature.extern.public.internal': StatedBuild<
+		typeof declaration_member_constructor_signature_extern_public_internal,
+		CsharpMap,
+		'declaration.member.constructor.signature.extern.public.internal'
+	>;
+	readonly 'declaration.member.constructor.signature.private': StatedBuild<
+		typeof declaration_member_constructor_signature_private,
+		CsharpMap,
+		'declaration.member.constructor.signature.private'
+	>;
+	readonly 'declaration.member.constructor.signature.private.protected': StatedBuild<
+		typeof declaration_member_constructor_signature_private_protected,
+		CsharpMap,
+		'declaration.member.constructor.signature.private.protected'
+	>;
+	readonly 'declaration.member.constructor.signature.protected': StatedBuild<
+		typeof declaration_member_constructor_signature_protected,
+		CsharpMap,
+		'declaration.member.constructor.signature.protected'
+	>;
+	readonly 'declaration.member.constructor.signature.protected.internal': StatedBuild<
+		typeof declaration_member_constructor_signature_protected_internal,
+		CsharpMap,
+		'declaration.member.constructor.signature.protected.internal'
+	>;
+	readonly 'declaration.member.constructor.signature.public': StatedBuild<
+		typeof declaration_member_constructor_signature_public,
+		CsharpMap,
+		'declaration.member.constructor.signature.public'
+	>;
+	readonly 'declaration.member.constructor.signature.public.internal': StatedBuild<
+		typeof declaration_member_constructor_signature_public_internal,
+		CsharpMap,
+		'declaration.member.constructor.signature.public.internal'
+	>;
+	readonly 'declaration.member.event': StatedBuild<
+		typeof declaration_member_event,
+		CsharpMap,
+		'declaration.member.event'
+	>;
+	readonly 'declaration.member.event.extern': StatedBuild<
+		typeof declaration_member_event_extern,
+		CsharpMap,
+		'declaration.member.event.extern'
+	>;
+	readonly 'declaration.member.event.extern.private': StatedBuild<
+		typeof declaration_member_event_extern_private,
+		CsharpMap,
+		'declaration.member.event.extern.private'
+	>;
+	readonly 'declaration.member.event.extern.private.protected': StatedBuild<
+		typeof declaration_member_event_extern_private_protected,
+		CsharpMap,
+		'declaration.member.event.extern.private.protected'
+	>;
+	readonly 'declaration.member.event.extern.protected': StatedBuild<
+		typeof declaration_member_event_extern_protected,
+		CsharpMap,
+		'declaration.member.event.extern.protected'
+	>;
+	readonly 'declaration.member.event.extern.protected.internal': StatedBuild<
+		typeof declaration_member_event_extern_protected_internal,
+		CsharpMap,
+		'declaration.member.event.extern.protected.internal'
+	>;
+	readonly 'declaration.member.event.extern.public': StatedBuild<
+		typeof declaration_member_event_extern_public,
+		CsharpMap,
+		'declaration.member.event.extern.public'
+	>;
+	readonly 'declaration.member.event.extern.public.internal': StatedBuild<
+		typeof declaration_member_event_extern_public_internal,
+		CsharpMap,
+		'declaration.member.event.extern.public.internal'
+	>;
+	readonly 'declaration.member.event.private': StatedBuild<
+		typeof declaration_member_event_private,
+		CsharpMap,
+		'declaration.member.event.private'
+	>;
+	readonly 'declaration.member.event.private.protected': StatedBuild<
+		typeof declaration_member_event_private_protected,
+		CsharpMap,
+		'declaration.member.event.private.protected'
+	>;
+	readonly 'declaration.member.event.protected': StatedBuild<
+		typeof declaration_member_event_protected,
+		CsharpMap,
+		'declaration.member.event.protected'
+	>;
+	readonly 'declaration.member.event.protected.internal': StatedBuild<
+		typeof declaration_member_event_protected_internal,
+		CsharpMap,
+		'declaration.member.event.protected.internal'
+	>;
+	readonly 'declaration.member.event.public': StatedBuild<
+		typeof declaration_member_event_public,
+		CsharpMap,
+		'declaration.member.event.public'
+	>;
+	readonly 'declaration.member.event.public.internal': StatedBuild<
+		typeof declaration_member_event_public_internal,
+		CsharpMap,
+		'declaration.member.event.public.internal'
+	>;
+	readonly 'declaration.member.event.signature.abstract': StatedBuild<
+		typeof declaration_member_event_signature_abstract,
+		CsharpMap,
+		'declaration.member.event.signature.abstract'
+	>;
+	readonly 'declaration.member.event.signature.abstract.private': StatedBuild<
+		typeof declaration_member_event_signature_abstract_private,
+		CsharpMap,
+		'declaration.member.event.signature.abstract.private'
+	>;
+	readonly 'declaration.member.event.signature.abstract.private.protected': StatedBuild<
+		typeof declaration_member_event_signature_abstract_private_protected,
+		CsharpMap,
+		'declaration.member.event.signature.abstract.private.protected'
+	>;
+	readonly 'declaration.member.event.signature.abstract.protected': StatedBuild<
+		typeof declaration_member_event_signature_abstract_protected,
+		CsharpMap,
+		'declaration.member.event.signature.abstract.protected'
+	>;
+	readonly 'declaration.member.event.signature.abstract.protected.internal': StatedBuild<
+		typeof declaration_member_event_signature_abstract_protected_internal,
+		CsharpMap,
+		'declaration.member.event.signature.abstract.protected.internal'
+	>;
+	readonly 'declaration.member.event.signature.abstract.public': StatedBuild<
+		typeof declaration_member_event_signature_abstract_public,
+		CsharpMap,
+		'declaration.member.event.signature.abstract.public'
+	>;
+	readonly 'declaration.member.event.signature.abstract.public.internal': StatedBuild<
+		typeof declaration_member_event_signature_abstract_public_internal,
+		CsharpMap,
+		'declaration.member.event.signature.abstract.public.internal'
+	>;
+	readonly 'declaration.member.field': StatedBuild<
+		typeof declaration_member_field,
+		CsharpMap,
+		'declaration.member.field'
+	>;
+	readonly 'declaration.member.field.private': StatedBuild<
+		typeof declaration_member_field_private,
+		CsharpMap,
+		'declaration.member.field.private'
+	>;
+	readonly 'declaration.member.field.private.protected': StatedBuild<
+		typeof declaration_member_field_private_protected,
+		CsharpMap,
+		'declaration.member.field.private.protected'
+	>;
+	readonly 'declaration.member.field.protected': StatedBuild<
+		typeof declaration_member_field_protected,
+		CsharpMap,
+		'declaration.member.field.protected'
+	>;
+	readonly 'declaration.member.field.protected.internal': StatedBuild<
+		typeof declaration_member_field_protected_internal,
+		CsharpMap,
+		'declaration.member.field.protected.internal'
+	>;
+	readonly 'declaration.member.field.public': StatedBuild<
+		typeof declaration_member_field_public,
+		CsharpMap,
+		'declaration.member.field.public'
+	>;
+	readonly 'declaration.member.field.public.internal': StatedBuild<
+		typeof declaration_member_field_public_internal,
+		CsharpMap,
+		'declaration.member.field.public.internal'
+	>;
+	readonly 'declaration.member.field.event': StatedBuild<
+		typeof declaration_member_field_event,
+		CsharpMap,
+		'declaration.member.field.event'
+	>;
+	readonly 'declaration.member.field.event.extern': StatedBuild<
+		typeof declaration_member_field_event_extern,
+		CsharpMap,
+		'declaration.member.field.event.extern'
+	>;
+	readonly 'declaration.member.field.event.extern.private': StatedBuild<
+		typeof declaration_member_field_event_extern_private,
+		CsharpMap,
+		'declaration.member.field.event.extern.private'
+	>;
+	readonly 'declaration.member.field.event.extern.private.protected': StatedBuild<
+		typeof declaration_member_field_event_extern_private_protected,
+		CsharpMap,
+		'declaration.member.field.event.extern.private.protected'
+	>;
+	readonly 'declaration.member.field.event.extern.protected': StatedBuild<
+		typeof declaration_member_field_event_extern_protected,
+		CsharpMap,
+		'declaration.member.field.event.extern.protected'
+	>;
+	readonly 'declaration.member.field.event.extern.protected.internal': StatedBuild<
+		typeof declaration_member_field_event_extern_protected_internal,
+		CsharpMap,
+		'declaration.member.field.event.extern.protected.internal'
+	>;
+	readonly 'declaration.member.field.event.extern.public': StatedBuild<
+		typeof declaration_member_field_event_extern_public,
+		CsharpMap,
+		'declaration.member.field.event.extern.public'
+	>;
+	readonly 'declaration.member.field.event.extern.public.internal': StatedBuild<
+		typeof declaration_member_field_event_extern_public_internal,
+		CsharpMap,
+		'declaration.member.field.event.extern.public.internal'
+	>;
+	readonly 'declaration.member.field.event.private': StatedBuild<
+		typeof declaration_member_field_event_private,
+		CsharpMap,
+		'declaration.member.field.event.private'
+	>;
+	readonly 'declaration.member.field.event.private.protected': StatedBuild<
+		typeof declaration_member_field_event_private_protected,
+		CsharpMap,
+		'declaration.member.field.event.private.protected'
+	>;
+	readonly 'declaration.member.field.event.protected': StatedBuild<
+		typeof declaration_member_field_event_protected,
+		CsharpMap,
+		'declaration.member.field.event.protected'
+	>;
+	readonly 'declaration.member.field.event.protected.internal': StatedBuild<
+		typeof declaration_member_field_event_protected_internal,
+		CsharpMap,
+		'declaration.member.field.event.protected.internal'
+	>;
+	readonly 'declaration.member.field.event.public': StatedBuild<
+		typeof declaration_member_field_event_public,
+		CsharpMap,
+		'declaration.member.field.event.public'
+	>;
+	readonly 'declaration.member.field.event.public.internal': StatedBuild<
+		typeof declaration_member_field_event_public_internal,
+		CsharpMap,
+		'declaration.member.field.event.public.internal'
+	>;
+	readonly 'declaration.member.index': StatedBuild<
+		typeof declaration_member_index,
+		CsharpMap,
+		'declaration.member.index'
+	>;
+	readonly 'declaration.member.index.extern': StatedBuild<
+		typeof declaration_member_index_extern,
+		CsharpMap,
+		'declaration.member.index.extern'
+	>;
+	readonly 'declaration.member.index.extern.private': StatedBuild<
+		typeof declaration_member_index_extern_private,
+		CsharpMap,
+		'declaration.member.index.extern.private'
+	>;
+	readonly 'declaration.member.index.extern.private.protected': StatedBuild<
+		typeof declaration_member_index_extern_private_protected,
+		CsharpMap,
+		'declaration.member.index.extern.private.protected'
+	>;
+	readonly 'declaration.member.index.extern.protected': StatedBuild<
+		typeof declaration_member_index_extern_protected,
+		CsharpMap,
+		'declaration.member.index.extern.protected'
+	>;
+	readonly 'declaration.member.index.extern.protected.internal': StatedBuild<
+		typeof declaration_member_index_extern_protected_internal,
+		CsharpMap,
+		'declaration.member.index.extern.protected.internal'
+	>;
+	readonly 'declaration.member.index.extern.public': StatedBuild<
+		typeof declaration_member_index_extern_public,
+		CsharpMap,
+		'declaration.member.index.extern.public'
+	>;
+	readonly 'declaration.member.index.extern.public.internal': StatedBuild<
+		typeof declaration_member_index_extern_public_internal,
+		CsharpMap,
+		'declaration.member.index.extern.public.internal'
+	>;
+	readonly 'declaration.member.index.private': StatedBuild<
+		typeof declaration_member_index_private,
+		CsharpMap,
+		'declaration.member.index.private'
+	>;
+	readonly 'declaration.member.index.private.protected': StatedBuild<
+		typeof declaration_member_index_private_protected,
+		CsharpMap,
+		'declaration.member.index.private.protected'
+	>;
+	readonly 'declaration.member.index.protected': StatedBuild<
+		typeof declaration_member_index_protected,
+		CsharpMap,
+		'declaration.member.index.protected'
+	>;
+	readonly 'declaration.member.index.protected.internal': StatedBuild<
+		typeof declaration_member_index_protected_internal,
+		CsharpMap,
+		'declaration.member.index.protected.internal'
+	>;
+	readonly 'declaration.member.index.public': StatedBuild<
+		typeof declaration_member_index_public,
+		CsharpMap,
+		'declaration.member.index.public'
+	>;
+	readonly 'declaration.member.index.public.internal': StatedBuild<
+		typeof declaration_member_index_public_internal,
+		CsharpMap,
+		'declaration.member.index.public.internal'
+	>;
+	readonly 'declaration.member.index.signature.abstract': StatedBuild<
+		typeof declaration_member_index_signature_abstract,
+		CsharpMap,
+		'declaration.member.index.signature.abstract'
+	>;
+	readonly 'declaration.member.index.signature.abstract.private': StatedBuild<
+		typeof declaration_member_index_signature_abstract_private,
+		CsharpMap,
+		'declaration.member.index.signature.abstract.private'
+	>;
+	readonly 'declaration.member.index.signature.abstract.private.protected': StatedBuild<
+		typeof declaration_member_index_signature_abstract_private_protected,
+		CsharpMap,
+		'declaration.member.index.signature.abstract.private.protected'
+	>;
+	readonly 'declaration.member.index.signature.abstract.protected': StatedBuild<
+		typeof declaration_member_index_signature_abstract_protected,
+		CsharpMap,
+		'declaration.member.index.signature.abstract.protected'
+	>;
+	readonly 'declaration.member.index.signature.abstract.protected.internal': StatedBuild<
+		typeof declaration_member_index_signature_abstract_protected_internal,
+		CsharpMap,
+		'declaration.member.index.signature.abstract.protected.internal'
+	>;
+	readonly 'declaration.member.index.signature.abstract.public': StatedBuild<
+		typeof declaration_member_index_signature_abstract_public,
+		CsharpMap,
+		'declaration.member.index.signature.abstract.public'
+	>;
+	readonly 'declaration.member.index.signature.abstract.public.internal': StatedBuild<
+		typeof declaration_member_index_signature_abstract_public_internal,
+		CsharpMap,
+		'declaration.member.index.signature.abstract.public.internal'
+	>;
+	readonly 'declaration.member.method': StatedBuild<
+		typeof declaration_member_method,
+		CsharpMap,
+		'declaration.member.method'
+	>;
+	readonly 'declaration.member.method.private': StatedBuild<
+		typeof declaration_member_method_private,
+		CsharpMap,
+		'declaration.member.method.private'
+	>;
+	readonly 'declaration.member.method.private.protected': StatedBuild<
+		typeof declaration_member_method_private_protected,
+		CsharpMap,
+		'declaration.member.method.private.protected'
+	>;
+	readonly 'declaration.member.method.protected': StatedBuild<
+		typeof declaration_member_method_protected,
+		CsharpMap,
+		'declaration.member.method.protected'
+	>;
+	readonly 'declaration.member.method.protected.internal': StatedBuild<
+		typeof declaration_member_method_protected_internal,
+		CsharpMap,
+		'declaration.member.method.protected.internal'
+	>;
+	readonly 'declaration.member.method.public': StatedBuild<
+		typeof declaration_member_method_public,
+		CsharpMap,
+		'declaration.member.method.public'
+	>;
+	readonly 'declaration.member.method.public.internal': StatedBuild<
+		typeof declaration_member_method_public_internal,
+		CsharpMap,
+		'declaration.member.method.public.internal'
+	>;
+	readonly 'declaration.member.method.static': StatedBuild<
+		typeof declaration_member_method_static,
+		CsharpMap,
+		'declaration.member.method.static'
+	>;
+	readonly 'declaration.member.method.static.private': StatedBuild<
+		typeof declaration_member_method_static_private,
+		CsharpMap,
+		'declaration.member.method.static.private'
+	>;
+	readonly 'declaration.member.method.static.private.protected': StatedBuild<
+		typeof declaration_member_method_static_private_protected,
+		CsharpMap,
+		'declaration.member.method.static.private.protected'
+	>;
+	readonly 'declaration.member.method.static.protected': StatedBuild<
+		typeof declaration_member_method_static_protected,
+		CsharpMap,
+		'declaration.member.method.static.protected'
+	>;
+	readonly 'declaration.member.method.static.protected.internal': StatedBuild<
+		typeof declaration_member_method_static_protected_internal,
+		CsharpMap,
+		'declaration.member.method.static.protected.internal'
+	>;
+	readonly 'declaration.member.method.static.public': StatedBuild<
+		typeof declaration_member_method_static_public,
+		CsharpMap,
+		'declaration.member.method.static.public'
+	>;
+	readonly 'declaration.member.method.static.public.internal': StatedBuild<
+		typeof declaration_member_method_static_public_internal,
+		CsharpMap,
+		'declaration.member.method.static.public.internal'
+	>;
+	readonly 'declaration.member.method.signature': StatedBuild<
+		typeof declaration_member_method_signature,
+		CsharpMap,
+		'declaration.member.method.signature'
+	>;
+	readonly 'declaration.member.method.signature.extern': StatedBuild<
+		typeof declaration_member_method_signature_extern,
+		CsharpMap,
+		'declaration.member.method.signature.extern'
+	>;
+	readonly 'declaration.member.method.signature.extern.private': StatedBuild<
+		typeof declaration_member_method_signature_extern_private,
+		CsharpMap,
+		'declaration.member.method.signature.extern.private'
+	>;
+	readonly 'declaration.member.method.signature.extern.private.protected': StatedBuild<
+		typeof declaration_member_method_signature_extern_private_protected,
+		CsharpMap,
+		'declaration.member.method.signature.extern.private.protected'
+	>;
+	readonly 'declaration.member.method.signature.extern.protected': StatedBuild<
+		typeof declaration_member_method_signature_extern_protected,
+		CsharpMap,
+		'declaration.member.method.signature.extern.protected'
+	>;
+	readonly 'declaration.member.method.signature.extern.protected.internal': StatedBuild<
+		typeof declaration_member_method_signature_extern_protected_internal,
+		CsharpMap,
+		'declaration.member.method.signature.extern.protected.internal'
+	>;
+	readonly 'declaration.member.method.signature.extern.public': StatedBuild<
+		typeof declaration_member_method_signature_extern_public,
+		CsharpMap,
+		'declaration.member.method.signature.extern.public'
+	>;
+	readonly 'declaration.member.method.signature.extern.public.internal': StatedBuild<
+		typeof declaration_member_method_signature_extern_public_internal,
+		CsharpMap,
+		'declaration.member.method.signature.extern.public.internal'
+	>;
+	readonly 'declaration.member.method.signature.private': StatedBuild<
+		typeof declaration_member_method_signature_private,
+		CsharpMap,
+		'declaration.member.method.signature.private'
+	>;
+	readonly 'declaration.member.method.signature.private.protected': StatedBuild<
+		typeof declaration_member_method_signature_private_protected,
+		CsharpMap,
+		'declaration.member.method.signature.private.protected'
+	>;
+	readonly 'declaration.member.method.signature.protected': StatedBuild<
+		typeof declaration_member_method_signature_protected,
+		CsharpMap,
+		'declaration.member.method.signature.protected'
+	>;
+	readonly 'declaration.member.method.signature.protected.internal': StatedBuild<
+		typeof declaration_member_method_signature_protected_internal,
+		CsharpMap,
+		'declaration.member.method.signature.protected.internal'
+	>;
+	readonly 'declaration.member.method.signature.public': StatedBuild<
+		typeof declaration_member_method_signature_public,
+		CsharpMap,
+		'declaration.member.method.signature.public'
+	>;
+	readonly 'declaration.member.method.signature.public.internal': StatedBuild<
+		typeof declaration_member_method_signature_public_internal,
+		CsharpMap,
+		'declaration.member.method.signature.public.internal'
+	>;
+	readonly 'declaration.member.method.signature.static': StatedBuild<
+		typeof declaration_member_method_signature_static,
+		CsharpMap,
+		'declaration.member.method.signature.static'
+	>;
+	readonly 'declaration.member.method.signature.static.extern': StatedBuild<
+		typeof declaration_member_method_signature_static_extern,
+		CsharpMap,
+		'declaration.member.method.signature.static.extern'
+	>;
+	readonly 'declaration.member.method.signature.static.extern.private': StatedBuild<
+		typeof declaration_member_method_signature_static_extern_private,
+		CsharpMap,
+		'declaration.member.method.signature.static.extern.private'
+	>;
+	readonly 'declaration.member.method.signature.static.extern.private.protected': StatedBuild<
+		typeof declaration_member_method_signature_static_extern_private_protected,
+		CsharpMap,
+		'declaration.member.method.signature.static.extern.private.protected'
+	>;
+	readonly 'declaration.member.method.signature.static.extern.protected': StatedBuild<
+		typeof declaration_member_method_signature_static_extern_protected,
+		CsharpMap,
+		'declaration.member.method.signature.static.extern.protected'
+	>;
+	readonly 'declaration.member.method.signature.static.extern.protected.internal': StatedBuild<
+		typeof declaration_member_method_signature_static_extern_protected_internal,
+		CsharpMap,
+		'declaration.member.method.signature.static.extern.protected.internal'
+	>;
+	readonly 'declaration.member.method.signature.static.extern.public': StatedBuild<
+		typeof declaration_member_method_signature_static_extern_public,
+		CsharpMap,
+		'declaration.member.method.signature.static.extern.public'
+	>;
+	readonly 'declaration.member.method.signature.static.extern.public.internal': StatedBuild<
+		typeof declaration_member_method_signature_static_extern_public_internal,
+		CsharpMap,
+		'declaration.member.method.signature.static.extern.public.internal'
+	>;
+	readonly 'declaration.member.method.signature.static.private': StatedBuild<
+		typeof declaration_member_method_signature_static_private,
+		CsharpMap,
+		'declaration.member.method.signature.static.private'
+	>;
+	readonly 'declaration.member.method.signature.static.private.protected': StatedBuild<
+		typeof declaration_member_method_signature_static_private_protected,
+		CsharpMap,
+		'declaration.member.method.signature.static.private.protected'
+	>;
+	readonly 'declaration.member.method.signature.static.protected': StatedBuild<
+		typeof declaration_member_method_signature_static_protected,
+		CsharpMap,
+		'declaration.member.method.signature.static.protected'
+	>;
+	readonly 'declaration.member.method.signature.static.protected.internal': StatedBuild<
+		typeof declaration_member_method_signature_static_protected_internal,
+		CsharpMap,
+		'declaration.member.method.signature.static.protected.internal'
+	>;
+	readonly 'declaration.member.method.signature.static.public': StatedBuild<
+		typeof declaration_member_method_signature_static_public,
+		CsharpMap,
+		'declaration.member.method.signature.static.public'
+	>;
+	readonly 'declaration.member.method.signature.static.public.internal': StatedBuild<
+		typeof declaration_member_method_signature_static_public_internal,
+		CsharpMap,
+		'declaration.member.method.signature.static.public.internal'
+	>;
+	readonly 'declaration.member.method.signature.abstract': StatedBuild<
+		typeof declaration_member_method_signature_abstract,
+		CsharpMap,
+		'declaration.member.method.signature.abstract'
+	>;
+	readonly 'declaration.member.method.signature.abstract.private': StatedBuild<
+		typeof declaration_member_method_signature_abstract_private,
+		CsharpMap,
+		'declaration.member.method.signature.abstract.private'
+	>;
+	readonly 'declaration.member.method.signature.abstract.private.protected': StatedBuild<
+		typeof declaration_member_method_signature_abstract_private_protected,
+		CsharpMap,
+		'declaration.member.method.signature.abstract.private.protected'
+	>;
+	readonly 'declaration.member.method.signature.abstract.protected': StatedBuild<
+		typeof declaration_member_method_signature_abstract_protected,
+		CsharpMap,
+		'declaration.member.method.signature.abstract.protected'
+	>;
+	readonly 'declaration.member.method.signature.abstract.protected.internal': StatedBuild<
+		typeof declaration_member_method_signature_abstract_protected_internal,
+		CsharpMap,
+		'declaration.member.method.signature.abstract.protected.internal'
+	>;
+	readonly 'declaration.member.method.signature.abstract.public': StatedBuild<
+		typeof declaration_member_method_signature_abstract_public,
+		CsharpMap,
+		'declaration.member.method.signature.abstract.public'
+	>;
+	readonly 'declaration.member.method.signature.abstract.public.internal': StatedBuild<
+		typeof declaration_member_method_signature_abstract_public_internal,
+		CsharpMap,
+		'declaration.member.method.signature.abstract.public.internal'
+	>;
+	readonly 'declaration.member.operator.arithmetic.add': StatedBuild<
+		typeof declaration_member_operator_arithmetic_add,
+		CsharpMap,
+		'declaration.member.operator.arithmetic.add'
+	>;
+	readonly 'declaration.member.operator.arithmetic.add.public': StatedBuild<
+		typeof declaration_member_operator_arithmetic_add_public,
+		CsharpMap,
+		'declaration.member.operator.arithmetic.add.public'
+	>;
+	readonly 'declaration.member.operator.arithmetic.divide': StatedBuild<
+		typeof declaration_member_operator_arithmetic_divide,
+		CsharpMap,
+		'declaration.member.operator.arithmetic.divide'
+	>;
+	readonly 'declaration.member.operator.arithmetic.divide.public': StatedBuild<
+		typeof declaration_member_operator_arithmetic_divide_public,
+		CsharpMap,
+		'declaration.member.operator.arithmetic.divide.public'
+	>;
+	readonly 'declaration.member.operator.arithmetic.modulo': StatedBuild<
+		typeof declaration_member_operator_arithmetic_modulo,
+		CsharpMap,
+		'declaration.member.operator.arithmetic.modulo'
+	>;
+	readonly 'declaration.member.operator.arithmetic.modulo.public': StatedBuild<
+		typeof declaration_member_operator_arithmetic_modulo_public,
+		CsharpMap,
+		'declaration.member.operator.arithmetic.modulo.public'
+	>;
+	readonly 'declaration.member.operator.arithmetic.multiply': StatedBuild<
+		typeof declaration_member_operator_arithmetic_multiply,
+		CsharpMap,
+		'declaration.member.operator.arithmetic.multiply'
+	>;
+	readonly 'declaration.member.operator.arithmetic.multiply.public': StatedBuild<
+		typeof declaration_member_operator_arithmetic_multiply_public,
+		CsharpMap,
+		'declaration.member.operator.arithmetic.multiply.public'
+	>;
+	readonly 'declaration.member.operator.arithmetic.subtract': StatedBuild<
+		typeof declaration_member_operator_arithmetic_subtract,
+		CsharpMap,
+		'declaration.member.operator.arithmetic.subtract'
+	>;
+	readonly 'declaration.member.operator.arithmetic.subtract.public': StatedBuild<
+		typeof declaration_member_operator_arithmetic_subtract_public,
+		CsharpMap,
+		'declaration.member.operator.arithmetic.subtract.public'
+	>;
+	readonly 'declaration.member.operator.bitwise.and': StatedBuild<
+		typeof declaration_member_operator_bitwise_and,
+		CsharpMap,
+		'declaration.member.operator.bitwise.and'
+	>;
+	readonly 'declaration.member.operator.bitwise.and.public': StatedBuild<
+		typeof declaration_member_operator_bitwise_and_public,
+		CsharpMap,
+		'declaration.member.operator.bitwise.and.public'
+	>;
+	readonly 'declaration.member.operator.bitwise.or': StatedBuild<
+		typeof declaration_member_operator_bitwise_or,
+		CsharpMap,
+		'declaration.member.operator.bitwise.or'
+	>;
+	readonly 'declaration.member.operator.bitwise.or.public': StatedBuild<
+		typeof declaration_member_operator_bitwise_or_public,
+		CsharpMap,
+		'declaration.member.operator.bitwise.or.public'
+	>;
+	readonly 'declaration.member.operator.bitwise.xor': StatedBuild<
+		typeof declaration_member_operator_bitwise_xor,
+		CsharpMap,
+		'declaration.member.operator.bitwise.xor'
+	>;
+	readonly 'declaration.member.operator.bitwise.xor.public': StatedBuild<
+		typeof declaration_member_operator_bitwise_xor_public,
+		CsharpMap,
+		'declaration.member.operator.bitwise.xor.public'
+	>;
+	readonly 'declaration.member.operator.boolean.false': StatedBuild<
+		typeof declaration_member_operator_boolean_false,
+		CsharpMap,
+		'declaration.member.operator.boolean.false'
+	>;
+	readonly 'declaration.member.operator.boolean.false.public': StatedBuild<
+		typeof declaration_member_operator_boolean_false_public,
+		CsharpMap,
+		'declaration.member.operator.boolean.false.public'
+	>;
+	readonly 'declaration.member.operator.boolean.true': StatedBuild<
+		typeof declaration_member_operator_boolean_true,
+		CsharpMap,
+		'declaration.member.operator.boolean.true'
+	>;
+	readonly 'declaration.member.operator.boolean.true.public': StatedBuild<
+		typeof declaration_member_operator_boolean_true_public,
+		CsharpMap,
+		'declaration.member.operator.boolean.true.public'
+	>;
+	readonly 'declaration.member.operator.comparison.equal': StatedBuild<
+		typeof declaration_member_operator_comparison_equal,
+		CsharpMap,
+		'declaration.member.operator.comparison.equal'
+	>;
+	readonly 'declaration.member.operator.comparison.equal.public': StatedBuild<
+		typeof declaration_member_operator_comparison_equal_public,
+		CsharpMap,
+		'declaration.member.operator.comparison.equal.public'
+	>;
+	readonly 'declaration.member.operator.comparison.greater': StatedBuild<
+		typeof declaration_member_operator_comparison_greater,
+		CsharpMap,
+		'declaration.member.operator.comparison.greater'
+	>;
+	readonly 'declaration.member.operator.comparison.greater.public': StatedBuild<
+		typeof declaration_member_operator_comparison_greater_public,
+		CsharpMap,
+		'declaration.member.operator.comparison.greater.public'
+	>;
+	readonly 'declaration.member.operator.comparison.greater_equal': StatedBuild<
+		typeof declaration_member_operator_comparison_greater_equal,
+		CsharpMap,
+		'declaration.member.operator.comparison.greater_equal'
+	>;
+	readonly 'declaration.member.operator.comparison.greater_equal.public': StatedBuild<
+		typeof declaration_member_operator_comparison_greater_equal_public,
+		CsharpMap,
+		'declaration.member.operator.comparison.greater_equal.public'
+	>;
+	readonly 'declaration.member.operator.comparison.less': StatedBuild<
+		typeof declaration_member_operator_comparison_less,
+		CsharpMap,
+		'declaration.member.operator.comparison.less'
+	>;
+	readonly 'declaration.member.operator.comparison.less.public': StatedBuild<
+		typeof declaration_member_operator_comparison_less_public,
+		CsharpMap,
+		'declaration.member.operator.comparison.less.public'
+	>;
+	readonly 'declaration.member.operator.comparison.less_equal': StatedBuild<
+		typeof declaration_member_operator_comparison_less_equal,
+		CsharpMap,
+		'declaration.member.operator.comparison.less_equal'
+	>;
+	readonly 'declaration.member.operator.comparison.less_equal.public': StatedBuild<
+		typeof declaration_member_operator_comparison_less_equal_public,
+		CsharpMap,
+		'declaration.member.operator.comparison.less_equal.public'
+	>;
+	readonly 'declaration.member.operator.comparison.not_equal': StatedBuild<
+		typeof declaration_member_operator_comparison_not_equal,
+		CsharpMap,
+		'declaration.member.operator.comparison.not_equal'
+	>;
+	readonly 'declaration.member.operator.comparison.not_equal.public': StatedBuild<
+		typeof declaration_member_operator_comparison_not_equal_public,
+		CsharpMap,
+		'declaration.member.operator.comparison.not_equal.public'
+	>;
+	readonly 'declaration.member.operator.conversion.explicit': StatedBuild<
+		typeof declaration_member_operator_conversion_explicit,
+		CsharpMap,
+		'declaration.member.operator.conversion.explicit'
+	>;
+	readonly 'declaration.member.operator.conversion.explicit.public': StatedBuild<
+		typeof declaration_member_operator_conversion_explicit_public,
+		CsharpMap,
+		'declaration.member.operator.conversion.explicit.public'
+	>;
+	readonly 'declaration.member.operator.conversion.implicit': StatedBuild<
+		typeof declaration_member_operator_conversion_implicit,
+		CsharpMap,
+		'declaration.member.operator.conversion.implicit'
+	>;
+	readonly 'declaration.member.operator.conversion.implicit.public': StatedBuild<
+		typeof declaration_member_operator_conversion_implicit_public,
+		CsharpMap,
+		'declaration.member.operator.conversion.implicit.public'
+	>;
+	readonly 'declaration.member.operator.shift.left': StatedBuild<
+		typeof declaration_member_operator_shift_left,
+		CsharpMap,
+		'declaration.member.operator.shift.left'
+	>;
+	readonly 'declaration.member.operator.shift.left.public': StatedBuild<
+		typeof declaration_member_operator_shift_left_public,
+		CsharpMap,
+		'declaration.member.operator.shift.left.public'
+	>;
+	readonly 'declaration.member.operator.shift.right': StatedBuild<
+		typeof declaration_member_operator_shift_right,
+		CsharpMap,
+		'declaration.member.operator.shift.right'
+	>;
+	readonly 'declaration.member.operator.shift.right.public': StatedBuild<
+		typeof declaration_member_operator_shift_right_public,
+		CsharpMap,
+		'declaration.member.operator.shift.right.public'
+	>;
+	readonly 'declaration.member.operator.shift.right_unsigned': StatedBuild<
+		typeof declaration_member_operator_shift_right_unsigned,
+		CsharpMap,
+		'declaration.member.operator.shift.right_unsigned'
+	>;
+	readonly 'declaration.member.operator.shift.right_unsigned.public': StatedBuild<
+		typeof declaration_member_operator_shift_right_unsigned_public,
+		CsharpMap,
+		'declaration.member.operator.shift.right_unsigned.public'
+	>;
+	readonly 'declaration.member.operator.unary.bitwise_not': StatedBuild<
+		typeof declaration_member_operator_unary_bitwise_not,
+		CsharpMap,
+		'declaration.member.operator.unary.bitwise_not'
+	>;
+	readonly 'declaration.member.operator.unary.bitwise_not.public': StatedBuild<
+		typeof declaration_member_operator_unary_bitwise_not_public,
+		CsharpMap,
+		'declaration.member.operator.unary.bitwise_not.public'
+	>;
+	readonly 'declaration.member.operator.unary.not': StatedBuild<
+		typeof declaration_member_operator_unary_not,
+		CsharpMap,
+		'declaration.member.operator.unary.not'
+	>;
+	readonly 'declaration.member.operator.unary.not.public': StatedBuild<
+		typeof declaration_member_operator_unary_not_public,
+		CsharpMap,
+		'declaration.member.operator.unary.not.public'
+	>;
+	readonly 'declaration.member.operator.update.decrement': StatedBuild<
+		typeof declaration_member_operator_update_decrement,
+		CsharpMap,
+		'declaration.member.operator.update.decrement'
+	>;
+	readonly 'declaration.member.operator.update.decrement.public': StatedBuild<
+		typeof declaration_member_operator_update_decrement_public,
+		CsharpMap,
+		'declaration.member.operator.update.decrement.public'
+	>;
+	readonly 'declaration.member.operator.update.increment': StatedBuild<
+		typeof declaration_member_operator_update_increment,
+		CsharpMap,
+		'declaration.member.operator.update.increment'
+	>;
+	readonly 'declaration.member.operator.update.increment.public': StatedBuild<
+		typeof declaration_member_operator_update_increment_public,
+		CsharpMap,
+		'declaration.member.operator.update.increment.public'
+	>;
+	readonly 'declaration.member.property': StatedBuild<
+		typeof declaration_member_property,
+		CsharpMap,
+		'declaration.member.property'
+	>;
+	readonly 'declaration.member.property.extern': StatedBuild<
+		typeof declaration_member_property_extern,
+		CsharpMap,
+		'declaration.member.property.extern'
+	>;
+	readonly 'declaration.member.property.extern.private': StatedBuild<
+		typeof declaration_member_property_extern_private,
+		CsharpMap,
+		'declaration.member.property.extern.private'
+	>;
+	readonly 'declaration.member.property.extern.private.protected': StatedBuild<
+		typeof declaration_member_property_extern_private_protected,
+		CsharpMap,
+		'declaration.member.property.extern.private.protected'
+	>;
+	readonly 'declaration.member.property.extern.protected': StatedBuild<
+		typeof declaration_member_property_extern_protected,
+		CsharpMap,
+		'declaration.member.property.extern.protected'
+	>;
+	readonly 'declaration.member.property.extern.protected.internal': StatedBuild<
+		typeof declaration_member_property_extern_protected_internal,
+		CsharpMap,
+		'declaration.member.property.extern.protected.internal'
+	>;
+	readonly 'declaration.member.property.extern.public': StatedBuild<
+		typeof declaration_member_property_extern_public,
+		CsharpMap,
+		'declaration.member.property.extern.public'
+	>;
+	readonly 'declaration.member.property.extern.public.internal': StatedBuild<
+		typeof declaration_member_property_extern_public_internal,
+		CsharpMap,
+		'declaration.member.property.extern.public.internal'
+	>;
+	readonly 'declaration.member.property.private': StatedBuild<
+		typeof declaration_member_property_private,
+		CsharpMap,
+		'declaration.member.property.private'
+	>;
+	readonly 'declaration.member.property.private.protected': StatedBuild<
+		typeof declaration_member_property_private_protected,
+		CsharpMap,
+		'declaration.member.property.private.protected'
+	>;
+	readonly 'declaration.member.property.protected': StatedBuild<
+		typeof declaration_member_property_protected,
+		CsharpMap,
+		'declaration.member.property.protected'
+	>;
+	readonly 'declaration.member.property.protected.internal': StatedBuild<
+		typeof declaration_member_property_protected_internal,
+		CsharpMap,
+		'declaration.member.property.protected.internal'
+	>;
+	readonly 'declaration.member.property.public': StatedBuild<
+		typeof declaration_member_property_public,
+		CsharpMap,
+		'declaration.member.property.public'
+	>;
+	readonly 'declaration.member.property.public.internal': StatedBuild<
+		typeof declaration_member_property_public_internal,
+		CsharpMap,
+		'declaration.member.property.public.internal'
+	>;
+	readonly 'declaration.member.property.signature.abstract': StatedBuild<
+		typeof declaration_member_property_signature_abstract,
+		CsharpMap,
+		'declaration.member.property.signature.abstract'
+	>;
+	readonly 'declaration.member.property.signature.abstract.private': StatedBuild<
+		typeof declaration_member_property_signature_abstract_private,
+		CsharpMap,
+		'declaration.member.property.signature.abstract.private'
+	>;
+	readonly 'declaration.member.property.signature.abstract.private.protected': StatedBuild<
+		typeof declaration_member_property_signature_abstract_private_protected,
+		CsharpMap,
+		'declaration.member.property.signature.abstract.private.protected'
+	>;
+	readonly 'declaration.member.property.signature.abstract.protected': StatedBuild<
+		typeof declaration_member_property_signature_abstract_protected,
+		CsharpMap,
+		'declaration.member.property.signature.abstract.protected'
+	>;
+	readonly 'declaration.member.property.signature.abstract.protected.internal': StatedBuild<
+		typeof declaration_member_property_signature_abstract_protected_internal,
+		CsharpMap,
+		'declaration.member.property.signature.abstract.protected.internal'
+	>;
+	readonly 'declaration.member.property.signature.abstract.public': StatedBuild<
+		typeof declaration_member_property_signature_abstract_public,
+		CsharpMap,
+		'declaration.member.property.signature.abstract.public'
+	>;
+	readonly 'declaration.member.property.signature.abstract.public.internal': StatedBuild<
+		typeof declaration_member_property_signature_abstract_public_internal,
+		CsharpMap,
+		'declaration.member.property.signature.abstract.public.internal'
+	>;
+	readonly 'declaration.parameter.input.variable': StatedBuild<
+		typeof declaration_parameter_input_variable,
+		CsharpMap,
+		'declaration.parameter.input.variable'
+	>;
+	readonly 'declaration.type.class': StatedBuild<typeof declaration_type_class, CsharpMap, 'declaration.type.class'>;
+	readonly 'declaration.type.class.private': StatedBuild<
+		typeof declaration_type_class_private,
+		CsharpMap,
+		'declaration.type.class.private'
+	>;
+	readonly 'declaration.type.class.private.file': StatedBuild<
+		typeof declaration_type_class_private_file,
+		CsharpMap,
+		'declaration.type.class.private.file'
+	>;
+	readonly 'declaration.type.class.private.protected': StatedBuild<
+		typeof declaration_type_class_private_protected,
+		CsharpMap,
+		'declaration.type.class.private.protected'
+	>;
+	readonly 'declaration.type.class.protected': StatedBuild<
+		typeof declaration_type_class_protected,
+		CsharpMap,
+		'declaration.type.class.protected'
+	>;
+	readonly 'declaration.type.class.protected.internal': StatedBuild<
+		typeof declaration_type_class_protected_internal,
+		CsharpMap,
+		'declaration.type.class.protected.internal'
+	>;
+	readonly 'declaration.type.class.public': StatedBuild<
+		typeof declaration_type_class_public,
+		CsharpMap,
+		'declaration.type.class.public'
+	>;
+	readonly 'declaration.type.class.public.internal': StatedBuild<
+		typeof declaration_type_class_public_internal,
+		CsharpMap,
+		'declaration.type.class.public.internal'
+	>;
+	readonly 'declaration.type.class.record': StatedBuild<
+		typeof declaration_type_class_record,
+		CsharpMap,
+		'declaration.type.class.record'
+	>;
+	readonly 'declaration.type.class.record.private': StatedBuild<
+		typeof declaration_type_class_record_private,
+		CsharpMap,
+		'declaration.type.class.record.private'
+	>;
+	readonly 'declaration.type.class.record.private.file': StatedBuild<
+		typeof declaration_type_class_record_private_file,
+		CsharpMap,
+		'declaration.type.class.record.private.file'
+	>;
+	readonly 'declaration.type.class.record.private.protected': StatedBuild<
+		typeof declaration_type_class_record_private_protected,
+		CsharpMap,
+		'declaration.type.class.record.private.protected'
+	>;
+	readonly 'declaration.type.class.record.protected': StatedBuild<
+		typeof declaration_type_class_record_protected,
+		CsharpMap,
+		'declaration.type.class.record.protected'
+	>;
+	readonly 'declaration.type.class.record.protected.internal': StatedBuild<
+		typeof declaration_type_class_record_protected_internal,
+		CsharpMap,
+		'declaration.type.class.record.protected.internal'
+	>;
+	readonly 'declaration.type.class.record.public': StatedBuild<
+		typeof declaration_type_class_record_public,
+		CsharpMap,
+		'declaration.type.class.record.public'
+	>;
+	readonly 'declaration.type.class.record.public.internal': StatedBuild<
+		typeof declaration_type_class_record_public_internal,
+		CsharpMap,
+		'declaration.type.class.record.public.internal'
+	>;
+	readonly 'declaration.type.delegate': StatedBuild<
+		typeof declaration_type_delegate,
+		CsharpMap,
+		'declaration.type.delegate'
+	>;
+	readonly 'declaration.type.delegate.private': StatedBuild<
+		typeof declaration_type_delegate_private,
+		CsharpMap,
+		'declaration.type.delegate.private'
+	>;
+	readonly 'declaration.type.delegate.private.file': StatedBuild<
+		typeof declaration_type_delegate_private_file,
+		CsharpMap,
+		'declaration.type.delegate.private.file'
+	>;
+	readonly 'declaration.type.delegate.private.protected': StatedBuild<
+		typeof declaration_type_delegate_private_protected,
+		CsharpMap,
+		'declaration.type.delegate.private.protected'
+	>;
+	readonly 'declaration.type.delegate.protected': StatedBuild<
+		typeof declaration_type_delegate_protected,
+		CsharpMap,
+		'declaration.type.delegate.protected'
+	>;
+	readonly 'declaration.type.delegate.protected.internal': StatedBuild<
+		typeof declaration_type_delegate_protected_internal,
+		CsharpMap,
+		'declaration.type.delegate.protected.internal'
+	>;
+	readonly 'declaration.type.delegate.public': StatedBuild<
+		typeof declaration_type_delegate_public,
+		CsharpMap,
+		'declaration.type.delegate.public'
+	>;
+	readonly 'declaration.type.delegate.public.internal': StatedBuild<
+		typeof declaration_type_delegate_public_internal,
+		CsharpMap,
+		'declaration.type.delegate.public.internal'
+	>;
+	readonly 'declaration.type.enum': StatedBuild<typeof declaration_type_enum, CsharpMap, 'declaration.type.enum'>;
+	readonly 'declaration.type.enum.private': StatedBuild<
+		typeof declaration_type_enum_private,
+		CsharpMap,
+		'declaration.type.enum.private'
+	>;
+	readonly 'declaration.type.enum.private.file': StatedBuild<
+		typeof declaration_type_enum_private_file,
+		CsharpMap,
+		'declaration.type.enum.private.file'
+	>;
+	readonly 'declaration.type.enum.private.protected': StatedBuild<
+		typeof declaration_type_enum_private_protected,
+		CsharpMap,
+		'declaration.type.enum.private.protected'
+	>;
+	readonly 'declaration.type.enum.protected': StatedBuild<
+		typeof declaration_type_enum_protected,
+		CsharpMap,
+		'declaration.type.enum.protected'
+	>;
+	readonly 'declaration.type.enum.protected.internal': StatedBuild<
+		typeof declaration_type_enum_protected_internal,
+		CsharpMap,
+		'declaration.type.enum.protected.internal'
+	>;
+	readonly 'declaration.type.enum.public': StatedBuild<
+		typeof declaration_type_enum_public,
+		CsharpMap,
+		'declaration.type.enum.public'
+	>;
+	readonly 'declaration.type.enum.public.internal': StatedBuild<
+		typeof declaration_type_enum_public_internal,
+		CsharpMap,
+		'declaration.type.enum.public.internal'
+	>;
+	readonly 'declaration.type.interface': StatedBuild<
+		typeof declaration_type_interface,
+		CsharpMap,
+		'declaration.type.interface'
+	>;
+	readonly 'declaration.type.interface.private': StatedBuild<
+		typeof declaration_type_interface_private,
+		CsharpMap,
+		'declaration.type.interface.private'
+	>;
+	readonly 'declaration.type.interface.private.file': StatedBuild<
+		typeof declaration_type_interface_private_file,
+		CsharpMap,
+		'declaration.type.interface.private.file'
+	>;
+	readonly 'declaration.type.interface.private.protected': StatedBuild<
+		typeof declaration_type_interface_private_protected,
+		CsharpMap,
+		'declaration.type.interface.private.protected'
+	>;
+	readonly 'declaration.type.interface.protected': StatedBuild<
+		typeof declaration_type_interface_protected,
+		CsharpMap,
+		'declaration.type.interface.protected'
+	>;
+	readonly 'declaration.type.interface.protected.internal': StatedBuild<
+		typeof declaration_type_interface_protected_internal,
+		CsharpMap,
+		'declaration.type.interface.protected.internal'
+	>;
+	readonly 'declaration.type.interface.public': StatedBuild<
+		typeof declaration_type_interface_public,
+		CsharpMap,
+		'declaration.type.interface.public'
+	>;
+	readonly 'declaration.type.interface.public.internal': StatedBuild<
+		typeof declaration_type_interface_public_internal,
+		CsharpMap,
+		'declaration.type.interface.public.internal'
+	>;
+	readonly 'declaration.type.struct': StatedBuild<typeof declaration_type_struct, CsharpMap, 'declaration.type.struct'>;
+	readonly 'declaration.type.struct.private': StatedBuild<
+		typeof declaration_type_struct_private,
+		CsharpMap,
+		'declaration.type.struct.private'
+	>;
+	readonly 'declaration.type.struct.private.file': StatedBuild<
+		typeof declaration_type_struct_private_file,
+		CsharpMap,
+		'declaration.type.struct.private.file'
+	>;
+	readonly 'declaration.type.struct.private.protected': StatedBuild<
+		typeof declaration_type_struct_private_protected,
+		CsharpMap,
+		'declaration.type.struct.private.protected'
+	>;
+	readonly 'declaration.type.struct.protected': StatedBuild<
+		typeof declaration_type_struct_protected,
+		CsharpMap,
+		'declaration.type.struct.protected'
+	>;
+	readonly 'declaration.type.struct.protected.internal': StatedBuild<
+		typeof declaration_type_struct_protected_internal,
+		CsharpMap,
+		'declaration.type.struct.protected.internal'
+	>;
+	readonly 'declaration.type.struct.public': StatedBuild<
+		typeof declaration_type_struct_public,
+		CsharpMap,
+		'declaration.type.struct.public'
+	>;
+	readonly 'declaration.type.struct.public.internal': StatedBuild<
+		typeof declaration_type_struct_public_internal,
+		CsharpMap,
+		'declaration.type.struct.public.internal'
+	>;
+	readonly 'declaration.type.struct.record': StatedBuild<
+		typeof declaration_type_struct_record,
+		CsharpMap,
+		'declaration.type.struct.record'
+	>;
+	readonly 'declaration.type.struct.record.private': StatedBuild<
+		typeof declaration_type_struct_record_private,
+		CsharpMap,
+		'declaration.type.struct.record.private'
+	>;
+	readonly 'declaration.type.struct.record.private.file': StatedBuild<
+		typeof declaration_type_struct_record_private_file,
+		CsharpMap,
+		'declaration.type.struct.record.private.file'
+	>;
+	readonly 'declaration.type.struct.record.private.protected': StatedBuild<
+		typeof declaration_type_struct_record_private_protected,
+		CsharpMap,
+		'declaration.type.struct.record.private.protected'
+	>;
+	readonly 'declaration.type.struct.record.protected': StatedBuild<
+		typeof declaration_type_struct_record_protected,
+		CsharpMap,
+		'declaration.type.struct.record.protected'
+	>;
+	readonly 'declaration.type.struct.record.protected.internal': StatedBuild<
+		typeof declaration_type_struct_record_protected_internal,
+		CsharpMap,
+		'declaration.type.struct.record.protected.internal'
+	>;
+	readonly 'declaration.type.struct.record.public': StatedBuild<
+		typeof declaration_type_struct_record_public,
+		CsharpMap,
+		'declaration.type.struct.record.public'
+	>;
+	readonly 'declaration.type.struct.record.public.internal': StatedBuild<
+		typeof declaration_type_struct_record_public_internal,
+		CsharpMap,
+		'declaration.type.struct.record.public.internal'
+	>;
+	readonly 'declaration.type_parameter': StatedBuild<
+		typeof declaration_type_parameter,
+		CsharpMap,
+		'declaration.type_parameter'
+	>;
+	readonly 'declaration.variable.constant': StatedBuild<
+		typeof declaration_variable_constant,
+		CsharpMap,
+		'declaration.variable.constant'
+	>;
+	readonly 'expression.function': StatedBuild<typeof expression_function, CsharpMap, 'expression.function'>;
+	readonly 'expression.lambda': StatedBuild<typeof expression_lambda, CsharpMap, 'expression.lambda'>;
+	readonly 'expression.member': StatedBuild<typeof expression_member, CsharpMap, 'expression.member'>;
+	readonly 'expression.reference': StatedBuild<typeof expression_reference, CsharpMap, 'expression.reference'>;
+	readonly 'expression.subscript': StatedBuild<typeof expression_subscript, CsharpMap, 'expression.subscript'>;
+	readonly 'expression.update.decrement': StatedBuild<
+		typeof expression_update_decrement,
+		CsharpMap,
+		'expression.update.decrement'
+	>;
+	readonly 'expression.update.increment': StatedBuild<
+		typeof expression_update_increment,
+		CsharpMap,
+		'expression.update.increment'
+	>;
+	readonly 'statement.import': StatedBuild<typeof statement_import, CsharpMap, 'statement.import'>;
+	readonly 'statement.loop.for_each': StatedBuild<typeof statement_loop_for_each, CsharpMap, 'statement.loop.for_each'>;
+	readonly 'statement.resource': StatedBuild<typeof statement_resource, CsharpMap, 'statement.resource'>;
+	readonly 'type.expression.reference': StatedBuild<
+		typeof type_expression_reference,
+		CsharpMap,
+		'type.expression.reference'
+	>;
+}
+
+interface Leads {
+	readonly 'clause.bounds.reference_type': {};
+	readonly 'declaration.constant': {
+		readonly private: 'declaration.constant.private';
+		readonly protected: 'declaration.constant.protected';
+		readonly public: 'declaration.constant.public';
+	};
+	readonly 'declaration.constant.private': {
+		readonly protected: 'declaration.constant.private.protected';
+	};
+	readonly 'declaration.constant.private.protected': {};
+	readonly 'declaration.constant.protected': {
+		readonly internal: 'declaration.constant.protected.internal';
+	};
+	readonly 'declaration.constant.protected.internal': {};
+	readonly 'declaration.constant.public': {
+		readonly internal: 'declaration.constant.public.internal';
+	};
+	readonly 'declaration.constant.public.internal': {};
+	readonly 'declaration.function': {};
+	readonly 'declaration.function.signature': {
+		readonly extern: 'declaration.function.signature.extern';
+	};
+	readonly 'declaration.function.signature.extern': {};
+	readonly 'declaration.member.accessor.adder': {
+		readonly private: 'declaration.member.accessor.adder.private';
+		readonly protected: 'declaration.member.accessor.adder.protected';
+		readonly public: 'declaration.member.accessor.adder.public';
+	};
+	readonly 'declaration.member.accessor.adder.private': {
+		readonly protected: 'declaration.member.accessor.adder.private.protected';
+	};
+	readonly 'declaration.member.accessor.adder.private.protected': {};
+	readonly 'declaration.member.accessor.adder.protected': {
+		readonly internal: 'declaration.member.accessor.adder.protected.internal';
+	};
+	readonly 'declaration.member.accessor.adder.protected.internal': {};
+	readonly 'declaration.member.accessor.adder.public.internal': {};
+	readonly 'declaration.member.accessor.adder.public': {
+		readonly internal: 'declaration.member.accessor.adder.public.internal';
+	};
+	readonly 'declaration.member.accessor.adder.signature': {
+		readonly private: 'declaration.member.accessor.adder.signature.private';
+		readonly protected: 'declaration.member.accessor.adder.signature.protected';
+		readonly public: 'declaration.member.accessor.adder.signature.public';
+	};
+	readonly 'declaration.member.accessor.adder.signature.private': {
+		readonly protected: 'declaration.member.accessor.adder.signature.private.protected';
+	};
+	readonly 'declaration.member.accessor.adder.signature.private.protected': {};
+	readonly 'declaration.member.accessor.adder.signature.protected': {
+		readonly internal: 'declaration.member.accessor.adder.signature.protected.internal';
+	};
+	readonly 'declaration.member.accessor.adder.signature.protected.internal': {};
+	readonly 'declaration.member.accessor.adder.signature.public.internal': {};
+	readonly 'declaration.member.accessor.adder.signature.public': {
+		readonly internal: 'declaration.member.accessor.adder.signature.public.internal';
+	};
+	readonly 'declaration.member.accessor.getter': {
+		readonly private: 'declaration.member.accessor.getter.private';
+		readonly protected: 'declaration.member.accessor.getter.protected';
+		readonly public: 'declaration.member.accessor.getter.public';
+	};
+	readonly 'declaration.member.accessor.getter.private': {
+		readonly protected: 'declaration.member.accessor.getter.private.protected';
+	};
+	readonly 'declaration.member.accessor.getter.private.protected': {};
+	readonly 'declaration.member.accessor.getter.protected': {
+		readonly internal: 'declaration.member.accessor.getter.protected.internal';
+	};
+	readonly 'declaration.member.accessor.getter.protected.internal': {};
+	readonly 'declaration.member.accessor.getter.public.internal': {};
+	readonly 'declaration.member.accessor.getter.public': {
+		readonly internal: 'declaration.member.accessor.getter.public.internal';
+	};
+	readonly 'declaration.member.accessor.getter.signature': {
+		readonly private: 'declaration.member.accessor.getter.signature.private';
+		readonly protected: 'declaration.member.accessor.getter.signature.protected';
+		readonly public: 'declaration.member.accessor.getter.signature.public';
+	};
+	readonly 'declaration.member.accessor.getter.signature.private': {
+		readonly protected: 'declaration.member.accessor.getter.signature.private.protected';
+	};
+	readonly 'declaration.member.accessor.getter.signature.private.protected': {};
+	readonly 'declaration.member.accessor.getter.signature.protected': {
+		readonly internal: 'declaration.member.accessor.getter.signature.protected.internal';
+	};
+	readonly 'declaration.member.accessor.getter.signature.protected.internal': {};
+	readonly 'declaration.member.accessor.getter.signature.public.internal': {};
+	readonly 'declaration.member.accessor.getter.signature.public': {
+		readonly internal: 'declaration.member.accessor.getter.signature.public.internal';
+	};
+	readonly 'declaration.member.accessor.remover': {
+		readonly private: 'declaration.member.accessor.remover.private';
+		readonly protected: 'declaration.member.accessor.remover.protected';
+		readonly public: 'declaration.member.accessor.remover.public';
+	};
+	readonly 'declaration.member.accessor.remover.private': {
+		readonly protected: 'declaration.member.accessor.remover.private.protected';
+	};
+	readonly 'declaration.member.accessor.remover.private.protected': {};
+	readonly 'declaration.member.accessor.remover.protected': {
+		readonly internal: 'declaration.member.accessor.remover.protected.internal';
+	};
+	readonly 'declaration.member.accessor.remover.protected.internal': {};
+	readonly 'declaration.member.accessor.remover.public.internal': {};
+	readonly 'declaration.member.accessor.remover.public': {
+		readonly internal: 'declaration.member.accessor.remover.public.internal';
+	};
+	readonly 'declaration.member.accessor.remover.signature': {
+		readonly private: 'declaration.member.accessor.remover.signature.private';
+		readonly protected: 'declaration.member.accessor.remover.signature.protected';
+		readonly public: 'declaration.member.accessor.remover.signature.public';
+	};
+	readonly 'declaration.member.accessor.remover.signature.private': {
+		readonly protected: 'declaration.member.accessor.remover.signature.private.protected';
+	};
+	readonly 'declaration.member.accessor.remover.signature.private.protected': {};
+	readonly 'declaration.member.accessor.remover.signature.protected': {
+		readonly internal: 'declaration.member.accessor.remover.signature.protected.internal';
+	};
+	readonly 'declaration.member.accessor.remover.signature.protected.internal': {};
+	readonly 'declaration.member.accessor.remover.signature.public.internal': {};
+	readonly 'declaration.member.accessor.remover.signature.public': {
+		readonly internal: 'declaration.member.accessor.remover.signature.public.internal';
+	};
+	readonly 'declaration.member.accessor.setter': {
+		readonly private: 'declaration.member.accessor.setter.private';
+		readonly protected: 'declaration.member.accessor.setter.protected';
+		readonly public: 'declaration.member.accessor.setter.public';
+	};
+	readonly 'declaration.member.accessor.setter.private': {
+		readonly protected: 'declaration.member.accessor.setter.private.protected';
+	};
+	readonly 'declaration.member.accessor.setter.private.protected': {};
+	readonly 'declaration.member.accessor.setter.protected': {
+		readonly internal: 'declaration.member.accessor.setter.protected.internal';
+	};
+	readonly 'declaration.member.accessor.setter.protected.internal': {};
+	readonly 'declaration.member.accessor.setter.public.internal': {};
+	readonly 'declaration.member.accessor.setter.public': {
+		readonly internal: 'declaration.member.accessor.setter.public.internal';
+	};
+	readonly 'declaration.member.accessor.setter.init': {
+		readonly private: 'declaration.member.accessor.setter.init.private';
+		readonly protected: 'declaration.member.accessor.setter.init.protected';
+		readonly public: 'declaration.member.accessor.setter.init.public';
+	};
+	readonly 'declaration.member.accessor.setter.init.private': {
+		readonly protected: 'declaration.member.accessor.setter.init.private.protected';
+	};
+	readonly 'declaration.member.accessor.setter.init.private.protected': {};
+	readonly 'declaration.member.accessor.setter.init.protected': {
+		readonly internal: 'declaration.member.accessor.setter.init.protected.internal';
+	};
+	readonly 'declaration.member.accessor.setter.init.protected.internal': {};
+	readonly 'declaration.member.accessor.setter.init.public.internal': {};
+	readonly 'declaration.member.accessor.setter.init.public': {
+		readonly internal: 'declaration.member.accessor.setter.init.public.internal';
+	};
+	readonly 'declaration.member.accessor.setter.init.signature': {
+		readonly private: 'declaration.member.accessor.setter.init.signature.private';
+		readonly protected: 'declaration.member.accessor.setter.init.signature.protected';
+		readonly public: 'declaration.member.accessor.setter.init.signature.public';
+	};
+	readonly 'declaration.member.accessor.setter.init.signature.private': {
+		readonly protected: 'declaration.member.accessor.setter.init.signature.private.protected';
+	};
+	readonly 'declaration.member.accessor.setter.init.signature.private.protected': {};
+	readonly 'declaration.member.accessor.setter.init.signature.protected': {
+		readonly internal: 'declaration.member.accessor.setter.init.signature.protected.internal';
+	};
+	readonly 'declaration.member.accessor.setter.init.signature.protected.internal': {};
+	readonly 'declaration.member.accessor.setter.init.signature.public.internal': {};
+	readonly 'declaration.member.accessor.setter.init.signature.public': {
+		readonly internal: 'declaration.member.accessor.setter.init.signature.public.internal';
+	};
+	readonly 'declaration.member.accessor.setter.signature': {
+		readonly private: 'declaration.member.accessor.setter.signature.private';
+		readonly protected: 'declaration.member.accessor.setter.signature.protected';
+		readonly public: 'declaration.member.accessor.setter.signature.public';
+	};
+	readonly 'declaration.member.accessor.setter.signature.private': {
+		readonly protected: 'declaration.member.accessor.setter.signature.private.protected';
+	};
+	readonly 'declaration.member.accessor.setter.signature.private.protected': {};
+	readonly 'declaration.member.accessor.setter.signature.protected': {
+		readonly internal: 'declaration.member.accessor.setter.signature.protected.internal';
+	};
+	readonly 'declaration.member.accessor.setter.signature.protected.internal': {};
+	readonly 'declaration.member.accessor.setter.signature.public.internal': {};
+	readonly 'declaration.member.accessor.setter.signature.public': {
+		readonly internal: 'declaration.member.accessor.setter.signature.public.internal';
+	};
+	readonly 'declaration.member.constructor': {
+		readonly private: 'declaration.member.constructor.private';
+		readonly protected: 'declaration.member.constructor.protected';
+		readonly public: 'declaration.member.constructor.public';
+	};
+	readonly 'declaration.member.constructor.private': {
+		readonly protected: 'declaration.member.constructor.private.protected';
+	};
+	readonly 'declaration.member.constructor.private.protected': {};
+	readonly 'declaration.member.constructor.protected': {
+		readonly internal: 'declaration.member.constructor.protected.internal';
+	};
+	readonly 'declaration.member.constructor.protected.internal': {};
+	readonly 'declaration.member.constructor.public': {
+		readonly internal: 'declaration.member.constructor.public.internal';
+	};
+	readonly 'declaration.member.constructor.public.internal': {};
+	readonly 'declaration.member.constructor.signature': {
+		readonly extern: 'declaration.member.constructor.signature.extern';
+		readonly private: 'declaration.member.constructor.signature.private';
+		readonly protected: 'declaration.member.constructor.signature.protected';
+		readonly public: 'declaration.member.constructor.signature.public';
+	};
+	readonly 'declaration.member.constructor.signature.extern': {
+		readonly private: 'declaration.member.constructor.signature.extern.private';
+		readonly protected: 'declaration.member.constructor.signature.extern.protected';
+		readonly public: 'declaration.member.constructor.signature.extern.public';
+	};
+	readonly 'declaration.member.constructor.signature.extern.private': {
+		readonly protected: 'declaration.member.constructor.signature.extern.private.protected';
+	};
+	readonly 'declaration.member.constructor.signature.extern.private.protected': {};
+	readonly 'declaration.member.constructor.signature.extern.protected': {
+		readonly internal: 'declaration.member.constructor.signature.extern.protected.internal';
+	};
+	readonly 'declaration.member.constructor.signature.extern.protected.internal': {};
+	readonly 'declaration.member.constructor.signature.extern.public': {
+		readonly internal: 'declaration.member.constructor.signature.extern.public.internal';
+	};
+	readonly 'declaration.member.constructor.signature.extern.public.internal': {};
+	readonly 'declaration.member.constructor.signature.private': {
+		readonly extern: 'declaration.member.constructor.signature.extern.private';
+		readonly protected: 'declaration.member.constructor.signature.private.protected';
+	};
+	readonly 'declaration.member.constructor.signature.private.protected': {
+		readonly extern: 'declaration.member.constructor.signature.extern.private.protected';
+	};
+	readonly 'declaration.member.constructor.signature.protected': {
+		readonly extern: 'declaration.member.constructor.signature.extern.protected';
+		readonly internal: 'declaration.member.constructor.signature.protected.internal';
+	};
+	readonly 'declaration.member.constructor.signature.protected.internal': {
+		readonly extern: 'declaration.member.constructor.signature.extern.protected.internal';
+	};
+	readonly 'declaration.member.constructor.signature.public': {
+		readonly extern: 'declaration.member.constructor.signature.extern.public';
+		readonly internal: 'declaration.member.constructor.signature.public.internal';
+	};
+	readonly 'declaration.member.constructor.signature.public.internal': {
+		readonly extern: 'declaration.member.constructor.signature.extern.public.internal';
+	};
+	readonly 'declaration.member.event': {
+		readonly extern: 'declaration.member.event.extern';
+		readonly private: 'declaration.member.event.private';
+		readonly protected: 'declaration.member.event.protected';
+		readonly public: 'declaration.member.event.public';
+	};
+	readonly 'declaration.member.event.extern': {
+		readonly private: 'declaration.member.event.extern.private';
+		readonly protected: 'declaration.member.event.extern.protected';
+		readonly public: 'declaration.member.event.extern.public';
+	};
+	readonly 'declaration.member.event.extern.private': {
+		readonly protected: 'declaration.member.event.extern.private.protected';
+	};
+	readonly 'declaration.member.event.extern.private.protected': {};
+	readonly 'declaration.member.event.extern.protected': {
+		readonly internal: 'declaration.member.event.extern.protected.internal';
+	};
+	readonly 'declaration.member.event.extern.protected.internal': {};
+	readonly 'declaration.member.event.extern.public': {
+		readonly internal: 'declaration.member.event.extern.public.internal';
+	};
+	readonly 'declaration.member.event.extern.public.internal': {};
+	readonly 'declaration.member.event.private': {
+		readonly extern: 'declaration.member.event.extern.private';
+		readonly protected: 'declaration.member.event.private.protected';
+	};
+	readonly 'declaration.member.event.private.protected': {
+		readonly extern: 'declaration.member.event.extern.private.protected';
+	};
+	readonly 'declaration.member.event.protected': {
+		readonly extern: 'declaration.member.event.extern.protected';
+		readonly internal: 'declaration.member.event.protected.internal';
+	};
+	readonly 'declaration.member.event.protected.internal': {
+		readonly extern: 'declaration.member.event.extern.protected.internal';
+	};
+	readonly 'declaration.member.event.public': {
+		readonly extern: 'declaration.member.event.extern.public';
+		readonly internal: 'declaration.member.event.public.internal';
+	};
+	readonly 'declaration.member.event.public.internal': {
+		readonly extern: 'declaration.member.event.extern.public.internal';
+	};
+	readonly 'declaration.member.event.signature.abstract': {
+		readonly private: 'declaration.member.event.signature.abstract.private';
+		readonly protected: 'declaration.member.event.signature.abstract.protected';
+		readonly public: 'declaration.member.event.signature.abstract.public';
+	};
+	readonly 'declaration.member.event.signature.abstract.private': {
+		readonly protected: 'declaration.member.event.signature.abstract.private.protected';
+	};
+	readonly 'declaration.member.event.signature.abstract.private.protected': {};
+	readonly 'declaration.member.event.signature.abstract.protected': {
+		readonly internal: 'declaration.member.event.signature.abstract.protected.internal';
+	};
+	readonly 'declaration.member.event.signature.abstract.protected.internal': {};
+	readonly 'declaration.member.event.signature.abstract.public': {
+		readonly internal: 'declaration.member.event.signature.abstract.public.internal';
+	};
+	readonly 'declaration.member.event.signature.abstract.public.internal': {};
+	readonly 'declaration.member.field': {
+		readonly private: 'declaration.member.field.private';
+		readonly protected: 'declaration.member.field.protected';
+		readonly public: 'declaration.member.field.public';
+	};
+	readonly 'declaration.member.field.private': {
+		readonly protected: 'declaration.member.field.private.protected';
+	};
+	readonly 'declaration.member.field.private.protected': {};
+	readonly 'declaration.member.field.protected': {
+		readonly internal: 'declaration.member.field.protected.internal';
+	};
+	readonly 'declaration.member.field.protected.internal': {};
+	readonly 'declaration.member.field.public': {
+		readonly internal: 'declaration.member.field.public.internal';
+	};
+	readonly 'declaration.member.field.public.internal': {};
+	readonly 'declaration.member.field.event': {
+		readonly extern: 'declaration.member.field.event.extern';
+		readonly private: 'declaration.member.field.event.private';
+		readonly protected: 'declaration.member.field.event.protected';
+		readonly public: 'declaration.member.field.event.public';
+	};
+	readonly 'declaration.member.field.event.extern': {
+		readonly private: 'declaration.member.field.event.extern.private';
+		readonly protected: 'declaration.member.field.event.extern.protected';
+		readonly public: 'declaration.member.field.event.extern.public';
+	};
+	readonly 'declaration.member.field.event.extern.private': {
+		readonly protected: 'declaration.member.field.event.extern.private.protected';
+	};
+	readonly 'declaration.member.field.event.extern.private.protected': {};
+	readonly 'declaration.member.field.event.extern.protected': {
+		readonly internal: 'declaration.member.field.event.extern.protected.internal';
+	};
+	readonly 'declaration.member.field.event.extern.protected.internal': {};
+	readonly 'declaration.member.field.event.extern.public': {
+		readonly internal: 'declaration.member.field.event.extern.public.internal';
+	};
+	readonly 'declaration.member.field.event.extern.public.internal': {};
+	readonly 'declaration.member.field.event.private': {
+		readonly extern: 'declaration.member.field.event.extern.private';
+		readonly protected: 'declaration.member.field.event.private.protected';
+	};
+	readonly 'declaration.member.field.event.private.protected': {
+		readonly extern: 'declaration.member.field.event.extern.private.protected';
+	};
+	readonly 'declaration.member.field.event.protected': {
+		readonly extern: 'declaration.member.field.event.extern.protected';
+		readonly internal: 'declaration.member.field.event.protected.internal';
+	};
+	readonly 'declaration.member.field.event.protected.internal': {
+		readonly extern: 'declaration.member.field.event.extern.protected.internal';
+	};
+	readonly 'declaration.member.field.event.public': {
+		readonly extern: 'declaration.member.field.event.extern.public';
+		readonly internal: 'declaration.member.field.event.public.internal';
+	};
+	readonly 'declaration.member.field.event.public.internal': {
+		readonly extern: 'declaration.member.field.event.extern.public.internal';
+	};
+	readonly 'declaration.member.index': {
+		readonly extern: 'declaration.member.index.extern';
+		readonly private: 'declaration.member.index.private';
+		readonly protected: 'declaration.member.index.protected';
+		readonly public: 'declaration.member.index.public';
+	};
+	readonly 'declaration.member.index.extern': {
+		readonly private: 'declaration.member.index.extern.private';
+		readonly protected: 'declaration.member.index.extern.protected';
+		readonly public: 'declaration.member.index.extern.public';
+	};
+	readonly 'declaration.member.index.extern.private': {
+		readonly protected: 'declaration.member.index.extern.private.protected';
+	};
+	readonly 'declaration.member.index.extern.private.protected': {};
+	readonly 'declaration.member.index.extern.protected': {
+		readonly internal: 'declaration.member.index.extern.protected.internal';
+	};
+	readonly 'declaration.member.index.extern.protected.internal': {};
+	readonly 'declaration.member.index.extern.public': {
+		readonly internal: 'declaration.member.index.extern.public.internal';
+	};
+	readonly 'declaration.member.index.extern.public.internal': {};
+	readonly 'declaration.member.index.private': {
+		readonly extern: 'declaration.member.index.extern.private';
+		readonly protected: 'declaration.member.index.private.protected';
+	};
+	readonly 'declaration.member.index.private.protected': {
+		readonly extern: 'declaration.member.index.extern.private.protected';
+	};
+	readonly 'declaration.member.index.protected': {
+		readonly extern: 'declaration.member.index.extern.protected';
+		readonly internal: 'declaration.member.index.protected.internal';
+	};
+	readonly 'declaration.member.index.protected.internal': {
+		readonly extern: 'declaration.member.index.extern.protected.internal';
+	};
+	readonly 'declaration.member.index.public': {
+		readonly extern: 'declaration.member.index.extern.public';
+		readonly internal: 'declaration.member.index.public.internal';
+	};
+	readonly 'declaration.member.index.public.internal': {
+		readonly extern: 'declaration.member.index.extern.public.internal';
+	};
+	readonly 'declaration.member.index.signature.abstract': {
+		readonly private: 'declaration.member.index.signature.abstract.private';
+		readonly protected: 'declaration.member.index.signature.abstract.protected';
+		readonly public: 'declaration.member.index.signature.abstract.public';
+	};
+	readonly 'declaration.member.index.signature.abstract.private': {
+		readonly protected: 'declaration.member.index.signature.abstract.private.protected';
+	};
+	readonly 'declaration.member.index.signature.abstract.private.protected': {};
+	readonly 'declaration.member.index.signature.abstract.protected': {
+		readonly internal: 'declaration.member.index.signature.abstract.protected.internal';
+	};
+	readonly 'declaration.member.index.signature.abstract.protected.internal': {};
+	readonly 'declaration.member.index.signature.abstract.public': {
+		readonly internal: 'declaration.member.index.signature.abstract.public.internal';
+	};
+	readonly 'declaration.member.index.signature.abstract.public.internal': {};
+	readonly 'declaration.member.method': {
+		readonly private: 'declaration.member.method.private';
+		readonly protected: 'declaration.member.method.protected';
+		readonly public: 'declaration.member.method.public';
+		readonly static: 'declaration.member.method.static';
+	};
+	readonly 'declaration.member.method.private': {
+		readonly protected: 'declaration.member.method.private.protected';
+		readonly static: 'declaration.member.method.static.private';
+	};
+	readonly 'declaration.member.method.private.protected': {
+		readonly static: 'declaration.member.method.static.private.protected';
+	};
+	readonly 'declaration.member.method.protected': {
+		readonly internal: 'declaration.member.method.protected.internal';
+		readonly static: 'declaration.member.method.static.protected';
+	};
+	readonly 'declaration.member.method.protected.internal': {
+		readonly static: 'declaration.member.method.static.protected.internal';
+	};
+	readonly 'declaration.member.method.public': {
+		readonly internal: 'declaration.member.method.public.internal';
+		readonly static: 'declaration.member.method.static.public';
+	};
+	readonly 'declaration.member.method.public.internal': {
+		readonly static: 'declaration.member.method.static.public.internal';
+	};
+	readonly 'declaration.member.method.static': {
+		readonly private: 'declaration.member.method.static.private';
+		readonly protected: 'declaration.member.method.static.protected';
+		readonly public: 'declaration.member.method.static.public';
+	};
+	readonly 'declaration.member.method.static.private': {
+		readonly protected: 'declaration.member.method.static.private.protected';
+	};
+	readonly 'declaration.member.method.static.private.protected': {};
+	readonly 'declaration.member.method.static.protected': {
+		readonly internal: 'declaration.member.method.static.protected.internal';
+	};
+	readonly 'declaration.member.method.static.protected.internal': {};
+	readonly 'declaration.member.method.static.public': {
+		readonly internal: 'declaration.member.method.static.public.internal';
+	};
+	readonly 'declaration.member.method.static.public.internal': {};
+	readonly 'declaration.member.method.signature': {
+		readonly extern: 'declaration.member.method.signature.extern';
+		readonly private: 'declaration.member.method.signature.private';
+		readonly protected: 'declaration.member.method.signature.protected';
+		readonly public: 'declaration.member.method.signature.public';
+		readonly static: 'declaration.member.method.signature.static';
+	};
+	readonly 'declaration.member.method.signature.extern': {
+		readonly private: 'declaration.member.method.signature.extern.private';
+		readonly protected: 'declaration.member.method.signature.extern.protected';
+		readonly public: 'declaration.member.method.signature.extern.public';
+		readonly static: 'declaration.member.method.signature.static.extern';
+	};
+	readonly 'declaration.member.method.signature.extern.private': {
+		readonly protected: 'declaration.member.method.signature.extern.private.protected';
+		readonly static: 'declaration.member.method.signature.static.extern.private';
+	};
+	readonly 'declaration.member.method.signature.extern.private.protected': {
+		readonly static: 'declaration.member.method.signature.static.extern.private.protected';
+	};
+	readonly 'declaration.member.method.signature.extern.protected': {
+		readonly internal: 'declaration.member.method.signature.extern.protected.internal';
+		readonly static: 'declaration.member.method.signature.static.extern.protected';
+	};
+	readonly 'declaration.member.method.signature.extern.protected.internal': {
+		readonly static: 'declaration.member.method.signature.static.extern.protected.internal';
+	};
+	readonly 'declaration.member.method.signature.extern.public': {
+		readonly internal: 'declaration.member.method.signature.extern.public.internal';
+		readonly static: 'declaration.member.method.signature.static.extern.public';
+	};
+	readonly 'declaration.member.method.signature.extern.public.internal': {
+		readonly static: 'declaration.member.method.signature.static.extern.public.internal';
+	};
+	readonly 'declaration.member.method.signature.private': {
+		readonly extern: 'declaration.member.method.signature.extern.private';
+		readonly protected: 'declaration.member.method.signature.private.protected';
+		readonly static: 'declaration.member.method.signature.static.private';
+	};
+	readonly 'declaration.member.method.signature.private.protected': {
+		readonly extern: 'declaration.member.method.signature.extern.private.protected';
+		readonly static: 'declaration.member.method.signature.static.private.protected';
+	};
+	readonly 'declaration.member.method.signature.protected': {
+		readonly extern: 'declaration.member.method.signature.extern.protected';
+		readonly internal: 'declaration.member.method.signature.protected.internal';
+		readonly static: 'declaration.member.method.signature.static.protected';
+	};
+	readonly 'declaration.member.method.signature.protected.internal': {
+		readonly extern: 'declaration.member.method.signature.extern.protected.internal';
+		readonly static: 'declaration.member.method.signature.static.protected.internal';
+	};
+	readonly 'declaration.member.method.signature.public': {
+		readonly extern: 'declaration.member.method.signature.extern.public';
+		readonly internal: 'declaration.member.method.signature.public.internal';
+		readonly static: 'declaration.member.method.signature.static.public';
+	};
+	readonly 'declaration.member.method.signature.public.internal': {
+		readonly extern: 'declaration.member.method.signature.extern.public.internal';
+		readonly static: 'declaration.member.method.signature.static.public.internal';
+	};
+	readonly 'declaration.member.method.signature.static': {
+		readonly extern: 'declaration.member.method.signature.static.extern';
+		readonly private: 'declaration.member.method.signature.static.private';
+		readonly protected: 'declaration.member.method.signature.static.protected';
+		readonly public: 'declaration.member.method.signature.static.public';
+	};
+	readonly 'declaration.member.method.signature.static.extern': {
+		readonly private: 'declaration.member.method.signature.static.extern.private';
+		readonly protected: 'declaration.member.method.signature.static.extern.protected';
+		readonly public: 'declaration.member.method.signature.static.extern.public';
+	};
+	readonly 'declaration.member.method.signature.static.extern.private': {
+		readonly protected: 'declaration.member.method.signature.static.extern.private.protected';
+	};
+	readonly 'declaration.member.method.signature.static.extern.private.protected': {};
+	readonly 'declaration.member.method.signature.static.extern.protected': {
+		readonly internal: 'declaration.member.method.signature.static.extern.protected.internal';
+	};
+	readonly 'declaration.member.method.signature.static.extern.protected.internal': {};
+	readonly 'declaration.member.method.signature.static.extern.public': {
+		readonly internal: 'declaration.member.method.signature.static.extern.public.internal';
+	};
+	readonly 'declaration.member.method.signature.static.extern.public.internal': {};
+	readonly 'declaration.member.method.signature.static.private': {
+		readonly extern: 'declaration.member.method.signature.static.extern.private';
+		readonly protected: 'declaration.member.method.signature.static.private.protected';
+	};
+	readonly 'declaration.member.method.signature.static.private.protected': {
+		readonly extern: 'declaration.member.method.signature.static.extern.private.protected';
+	};
+	readonly 'declaration.member.method.signature.static.protected': {
+		readonly extern: 'declaration.member.method.signature.static.extern.protected';
+		readonly internal: 'declaration.member.method.signature.static.protected.internal';
+	};
+	readonly 'declaration.member.method.signature.static.protected.internal': {
+		readonly extern: 'declaration.member.method.signature.static.extern.protected.internal';
+	};
+	readonly 'declaration.member.method.signature.static.public': {
+		readonly extern: 'declaration.member.method.signature.static.extern.public';
+		readonly internal: 'declaration.member.method.signature.static.public.internal';
+	};
+	readonly 'declaration.member.method.signature.static.public.internal': {
+		readonly extern: 'declaration.member.method.signature.static.extern.public.internal';
+	};
+	readonly 'declaration.member.method.signature.abstract': {
+		readonly private: 'declaration.member.method.signature.abstract.private';
+		readonly protected: 'declaration.member.method.signature.abstract.protected';
+		readonly public: 'declaration.member.method.signature.abstract.public';
+	};
+	readonly 'declaration.member.method.signature.abstract.private': {
+		readonly protected: 'declaration.member.method.signature.abstract.private.protected';
+	};
+	readonly 'declaration.member.method.signature.abstract.private.protected': {};
+	readonly 'declaration.member.method.signature.abstract.protected': {
+		readonly internal: 'declaration.member.method.signature.abstract.protected.internal';
+	};
+	readonly 'declaration.member.method.signature.abstract.protected.internal': {};
+	readonly 'declaration.member.method.signature.abstract.public': {
+		readonly internal: 'declaration.member.method.signature.abstract.public.internal';
+	};
+	readonly 'declaration.member.method.signature.abstract.public.internal': {};
+	readonly 'declaration.member.operator.arithmetic.add': {
+		readonly public: 'declaration.member.operator.arithmetic.add.public';
+	};
+	readonly 'declaration.member.operator.arithmetic.add.public': {};
+	readonly 'declaration.member.operator.arithmetic.divide': {
+		readonly public: 'declaration.member.operator.arithmetic.divide.public';
+	};
+	readonly 'declaration.member.operator.arithmetic.divide.public': {};
+	readonly 'declaration.member.operator.arithmetic.modulo': {
+		readonly public: 'declaration.member.operator.arithmetic.modulo.public';
+	};
+	readonly 'declaration.member.operator.arithmetic.modulo.public': {};
+	readonly 'declaration.member.operator.arithmetic.multiply': {
+		readonly public: 'declaration.member.operator.arithmetic.multiply.public';
+	};
+	readonly 'declaration.member.operator.arithmetic.multiply.public': {};
+	readonly 'declaration.member.operator.arithmetic.subtract': {
+		readonly public: 'declaration.member.operator.arithmetic.subtract.public';
+	};
+	readonly 'declaration.member.operator.arithmetic.subtract.public': {};
+	readonly 'declaration.member.operator.bitwise.and': {
+		readonly public: 'declaration.member.operator.bitwise.and.public';
+	};
+	readonly 'declaration.member.operator.bitwise.and.public': {};
+	readonly 'declaration.member.operator.bitwise.or': {
+		readonly public: 'declaration.member.operator.bitwise.or.public';
+	};
+	readonly 'declaration.member.operator.bitwise.or.public': {};
+	readonly 'declaration.member.operator.bitwise.xor': {
+		readonly public: 'declaration.member.operator.bitwise.xor.public';
+	};
+	readonly 'declaration.member.operator.bitwise.xor.public': {};
+	readonly 'declaration.member.operator.boolean.false': {
+		readonly public: 'declaration.member.operator.boolean.false.public';
+	};
+	readonly 'declaration.member.operator.boolean.false.public': {};
+	readonly 'declaration.member.operator.boolean.true': {
+		readonly public: 'declaration.member.operator.boolean.true.public';
+	};
+	readonly 'declaration.member.operator.boolean.true.public': {};
+	readonly 'declaration.member.operator.comparison.equal': {
+		readonly public: 'declaration.member.operator.comparison.equal.public';
+	};
+	readonly 'declaration.member.operator.comparison.equal.public': {};
+	readonly 'declaration.member.operator.comparison.greater': {
+		readonly public: 'declaration.member.operator.comparison.greater.public';
+	};
+	readonly 'declaration.member.operator.comparison.greater.public': {};
+	readonly 'declaration.member.operator.comparison.greater_equal': {
+		readonly public: 'declaration.member.operator.comparison.greater_equal.public';
+	};
+	readonly 'declaration.member.operator.comparison.greater_equal.public': {};
+	readonly 'declaration.member.operator.comparison.less': {
+		readonly public: 'declaration.member.operator.comparison.less.public';
+	};
+	readonly 'declaration.member.operator.comparison.less.public': {};
+	readonly 'declaration.member.operator.comparison.less_equal': {
+		readonly public: 'declaration.member.operator.comparison.less_equal.public';
+	};
+	readonly 'declaration.member.operator.comparison.less_equal.public': {};
+	readonly 'declaration.member.operator.comparison.not_equal': {
+		readonly public: 'declaration.member.operator.comparison.not_equal.public';
+	};
+	readonly 'declaration.member.operator.comparison.not_equal.public': {};
+	readonly 'declaration.member.operator.conversion.explicit': {
+		readonly public: 'declaration.member.operator.conversion.explicit.public';
+	};
+	readonly 'declaration.member.operator.conversion.explicit.public': {};
+	readonly 'declaration.member.operator.conversion.implicit': {
+		readonly public: 'declaration.member.operator.conversion.implicit.public';
+	};
+	readonly 'declaration.member.operator.conversion.implicit.public': {};
+	readonly 'declaration.member.operator.shift.left': {
+		readonly public: 'declaration.member.operator.shift.left.public';
+	};
+	readonly 'declaration.member.operator.shift.left.public': {};
+	readonly 'declaration.member.operator.shift.right': {
+		readonly public: 'declaration.member.operator.shift.right.public';
+	};
+	readonly 'declaration.member.operator.shift.right.public': {};
+	readonly 'declaration.member.operator.shift.right_unsigned': {
+		readonly public: 'declaration.member.operator.shift.right_unsigned.public';
+	};
+	readonly 'declaration.member.operator.shift.right_unsigned.public': {};
+	readonly 'declaration.member.operator.unary.bitwise_not': {
+		readonly public: 'declaration.member.operator.unary.bitwise_not.public';
+	};
+	readonly 'declaration.member.operator.unary.bitwise_not.public': {};
+	readonly 'declaration.member.operator.unary.not': {
+		readonly public: 'declaration.member.operator.unary.not.public';
+	};
+	readonly 'declaration.member.operator.unary.not.public': {};
+	readonly 'declaration.member.operator.update.decrement': {
+		readonly public: 'declaration.member.operator.update.decrement.public';
+	};
+	readonly 'declaration.member.operator.update.decrement.public': {};
+	readonly 'declaration.member.operator.update.increment': {
+		readonly public: 'declaration.member.operator.update.increment.public';
+	};
+	readonly 'declaration.member.operator.update.increment.public': {};
+	readonly 'declaration.member.property': {
+		readonly extern: 'declaration.member.property.extern';
+		readonly private: 'declaration.member.property.private';
+		readonly protected: 'declaration.member.property.protected';
+		readonly public: 'declaration.member.property.public';
+	};
+	readonly 'declaration.member.property.extern': {
+		readonly private: 'declaration.member.property.extern.private';
+		readonly protected: 'declaration.member.property.extern.protected';
+		readonly public: 'declaration.member.property.extern.public';
+	};
+	readonly 'declaration.member.property.extern.private': {
+		readonly protected: 'declaration.member.property.extern.private.protected';
+	};
+	readonly 'declaration.member.property.extern.private.protected': {};
+	readonly 'declaration.member.property.extern.protected': {
+		readonly internal: 'declaration.member.property.extern.protected.internal';
+	};
+	readonly 'declaration.member.property.extern.protected.internal': {};
+	readonly 'declaration.member.property.extern.public': {
+		readonly internal: 'declaration.member.property.extern.public.internal';
+	};
+	readonly 'declaration.member.property.extern.public.internal': {};
+	readonly 'declaration.member.property.private': {
+		readonly extern: 'declaration.member.property.extern.private';
+		readonly protected: 'declaration.member.property.private.protected';
+	};
+	readonly 'declaration.member.property.private.protected': {
+		readonly extern: 'declaration.member.property.extern.private.protected';
+	};
+	readonly 'declaration.member.property.protected': {
+		readonly extern: 'declaration.member.property.extern.protected';
+		readonly internal: 'declaration.member.property.protected.internal';
+	};
+	readonly 'declaration.member.property.protected.internal': {
+		readonly extern: 'declaration.member.property.extern.protected.internal';
+	};
+	readonly 'declaration.member.property.public': {
+		readonly extern: 'declaration.member.property.extern.public';
+		readonly internal: 'declaration.member.property.public.internal';
+	};
+	readonly 'declaration.member.property.public.internal': {
+		readonly extern: 'declaration.member.property.extern.public.internal';
+	};
+	readonly 'declaration.member.property.signature.abstract': {
+		readonly private: 'declaration.member.property.signature.abstract.private';
+		readonly protected: 'declaration.member.property.signature.abstract.protected';
+		readonly public: 'declaration.member.property.signature.abstract.public';
+	};
+	readonly 'declaration.member.property.signature.abstract.private': {
+		readonly protected: 'declaration.member.property.signature.abstract.private.protected';
+	};
+	readonly 'declaration.member.property.signature.abstract.private.protected': {};
+	readonly 'declaration.member.property.signature.abstract.protected': {
+		readonly internal: 'declaration.member.property.signature.abstract.protected.internal';
+	};
+	readonly 'declaration.member.property.signature.abstract.protected.internal': {};
+	readonly 'declaration.member.property.signature.abstract.public': {
+		readonly internal: 'declaration.member.property.signature.abstract.public.internal';
+	};
+	readonly 'declaration.member.property.signature.abstract.public.internal': {};
+	readonly 'declaration.parameter.input.variable': {};
+	readonly 'declaration.type.class': {
+		readonly private: 'declaration.type.class.private';
+		readonly protected: 'declaration.type.class.protected';
+		readonly public: 'declaration.type.class.public';
+	};
+	readonly 'declaration.type.class.private': {
+		readonly file: 'declaration.type.class.private.file';
+		readonly protected: 'declaration.type.class.private.protected';
+	};
+	readonly 'declaration.type.class.private.file': {};
+	readonly 'declaration.type.class.private.protected': {};
+	readonly 'declaration.type.class.protected': {
+		readonly internal: 'declaration.type.class.protected.internal';
+	};
+	readonly 'declaration.type.class.protected.internal': {};
+	readonly 'declaration.type.class.public': {
+		readonly internal: 'declaration.type.class.public.internal';
+	};
+	readonly 'declaration.type.class.public.internal': {};
+	readonly 'declaration.type.class.record': {
+		readonly private: 'declaration.type.class.record.private';
+		readonly protected: 'declaration.type.class.record.protected';
+		readonly public: 'declaration.type.class.record.public';
+	};
+	readonly 'declaration.type.class.record.private': {
+		readonly file: 'declaration.type.class.record.private.file';
+		readonly protected: 'declaration.type.class.record.private.protected';
+	};
+	readonly 'declaration.type.class.record.private.file': {};
+	readonly 'declaration.type.class.record.private.protected': {};
+	readonly 'declaration.type.class.record.protected': {
+		readonly internal: 'declaration.type.class.record.protected.internal';
+	};
+	readonly 'declaration.type.class.record.protected.internal': {};
+	readonly 'declaration.type.class.record.public': {
+		readonly internal: 'declaration.type.class.record.public.internal';
+	};
+	readonly 'declaration.type.class.record.public.internal': {};
+	readonly 'declaration.type.delegate': {
+		readonly private: 'declaration.type.delegate.private';
+		readonly protected: 'declaration.type.delegate.protected';
+		readonly public: 'declaration.type.delegate.public';
+	};
+	readonly 'declaration.type.delegate.private': {
+		readonly file: 'declaration.type.delegate.private.file';
+		readonly protected: 'declaration.type.delegate.private.protected';
+	};
+	readonly 'declaration.type.delegate.private.file': {};
+	readonly 'declaration.type.delegate.private.protected': {};
+	readonly 'declaration.type.delegate.protected': {
+		readonly internal: 'declaration.type.delegate.protected.internal';
+	};
+	readonly 'declaration.type.delegate.protected.internal': {};
+	readonly 'declaration.type.delegate.public': {
+		readonly internal: 'declaration.type.delegate.public.internal';
+	};
+	readonly 'declaration.type.delegate.public.internal': {};
+	readonly 'declaration.type.enum': {
+		readonly private: 'declaration.type.enum.private';
+		readonly protected: 'declaration.type.enum.protected';
+		readonly public: 'declaration.type.enum.public';
+	};
+	readonly 'declaration.type.enum.private': {
+		readonly file: 'declaration.type.enum.private.file';
+		readonly protected: 'declaration.type.enum.private.protected';
+	};
+	readonly 'declaration.type.enum.private.file': {};
+	readonly 'declaration.type.enum.private.protected': {};
+	readonly 'declaration.type.enum.protected': {
+		readonly internal: 'declaration.type.enum.protected.internal';
+	};
+	readonly 'declaration.type.enum.protected.internal': {};
+	readonly 'declaration.type.enum.public': {
+		readonly internal: 'declaration.type.enum.public.internal';
+	};
+	readonly 'declaration.type.enum.public.internal': {};
+	readonly 'declaration.type.interface': {
+		readonly private: 'declaration.type.interface.private';
+		readonly protected: 'declaration.type.interface.protected';
+		readonly public: 'declaration.type.interface.public';
+	};
+	readonly 'declaration.type.interface.private': {
+		readonly file: 'declaration.type.interface.private.file';
+		readonly protected: 'declaration.type.interface.private.protected';
+	};
+	readonly 'declaration.type.interface.private.file': {};
+	readonly 'declaration.type.interface.private.protected': {};
+	readonly 'declaration.type.interface.protected': {
+		readonly internal: 'declaration.type.interface.protected.internal';
+	};
+	readonly 'declaration.type.interface.protected.internal': {};
+	readonly 'declaration.type.interface.public': {
+		readonly internal: 'declaration.type.interface.public.internal';
+	};
+	readonly 'declaration.type.interface.public.internal': {};
+	readonly 'declaration.type.struct': {
+		readonly private: 'declaration.type.struct.private';
+		readonly protected: 'declaration.type.struct.protected';
+		readonly public: 'declaration.type.struct.public';
+	};
+	readonly 'declaration.type.struct.private': {
+		readonly file: 'declaration.type.struct.private.file';
+		readonly protected: 'declaration.type.struct.private.protected';
+	};
+	readonly 'declaration.type.struct.private.file': {};
+	readonly 'declaration.type.struct.private.protected': {};
+	readonly 'declaration.type.struct.protected': {
+		readonly internal: 'declaration.type.struct.protected.internal';
+	};
+	readonly 'declaration.type.struct.protected.internal': {};
+	readonly 'declaration.type.struct.public': {
+		readonly internal: 'declaration.type.struct.public.internal';
+	};
+	readonly 'declaration.type.struct.public.internal': {};
+	readonly 'declaration.type.struct.record': {
+		readonly private: 'declaration.type.struct.record.private';
+		readonly protected: 'declaration.type.struct.record.protected';
+		readonly public: 'declaration.type.struct.record.public';
+	};
+	readonly 'declaration.type.struct.record.private': {
+		readonly file: 'declaration.type.struct.record.private.file';
+		readonly protected: 'declaration.type.struct.record.private.protected';
+	};
+	readonly 'declaration.type.struct.record.private.file': {};
+	readonly 'declaration.type.struct.record.private.protected': {};
+	readonly 'declaration.type.struct.record.protected': {
+		readonly internal: 'declaration.type.struct.record.protected.internal';
+	};
+	readonly 'declaration.type.struct.record.protected.internal': {};
+	readonly 'declaration.type.struct.record.public': {
+		readonly internal: 'declaration.type.struct.record.public.internal';
+	};
+	readonly 'declaration.type.struct.record.public.internal': {};
+	readonly 'declaration.type_parameter': {};
+	readonly 'declaration.variable.constant': {};
+	readonly 'expression.function': {};
+	readonly 'expression.lambda': {};
+	readonly 'expression.member': {};
+	readonly 'expression.reference': {};
+	readonly 'expression.subscript': {};
+	readonly 'expression.update.decrement': {};
+	readonly 'expression.update.increment': {};
+	readonly 'statement.import': {};
+	readonly 'statement.loop.for_each': {};
+	readonly 'statement.resource': {};
+	readonly 'type.expression.reference': {};
+}
+
+interface Wraps {}
+
+const clause_bounds_reference_type$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return clause_bounds_reference_type;
+		default:
+			return unstepped('clause.bounds.reference_type', values, []);
+	}
+};
+const clause_bounds_reference_type$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, { nullable: () => clause_bounds_reference_type$step(values, [...names, 'nullable']) });
+};
+const clause_bounds_reference_type$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = clause_bounds_reference_type$path(values);
+	return names.length === 0 ? build : clause_bounds_reference_type$steps(listing(build, names), values, names);
+};
+const declaration_constant$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_constant;
+		case 1:
+			return declaration_constant_private;
+		case 3:
+			return declaration_constant_private_protected;
+		case 4:
+			return declaration_constant_protected;
+		case 12:
+			return declaration_constant_protected_internal;
+		case 16:
+			return declaration_constant_public;
+		case 48:
+			return declaration_constant_public_internal;
+		default:
+			return unstepped('declaration.constant', values, [
+				['private', 'private.protected', 'protected', 'protected.internal', 'public', 'public.internal']
+			]);
+	}
+};
+const declaration_constant$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, {
+		protected: () => declaration_constant$step((values & 1) !== 0 ? values | 2 : values | 4, names),
+		internal: () => declaration_constant$step((values & 4) !== 0 ? values | 8 : values | 32, names),
+		private: () => declaration_constant$step(values | 1, names),
+		public: () => declaration_constant$step(values | 16, names),
+		fixed: () => declaration_constant$step(values, [...names, 'fixed']),
+		hiding: () => declaration_constant$step(values, [...names, 'hiding']),
+		readonly: () => declaration_constant$step(values, [...names, 'readonly']),
+		required: () => declaration_constant$step(values, [...names, 'required']),
+		static: () => declaration_constant$step(values, [...names, 'static']),
+		unsafe: () => declaration_constant$step(values, [...names, 'unsafe']),
+		volatile: () => declaration_constant$step(values, [...names, 'volatile'])
+	});
+};
+const declaration_constant$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_constant$path(values);
+	return names.length === 0 ? build : declaration_constant$steps(listing(build, names), values, names);
+};
+const declaration_function$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_function;
+		default:
+			return unstepped('declaration.function', values, []);
+	}
+};
+const declaration_function$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, {
+		async: () => declaration_function$step(values, [...names, 'async']),
+		static: () => declaration_function$step(values, [...names, 'static']),
+		unsafe: () => declaration_function$step(values, [...names, 'unsafe'])
+	});
+};
+const declaration_function$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_function$path(values);
+	return names.length === 0 ? build : declaration_function$steps(listing(build, names), values, names);
+};
+const declaration_function_signature$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_function_signature;
+		case 1:
+			return declaration_function_signature_extern;
+		default:
+			return unstepped('declaration.function.signature', values, [['extern']]);
+	}
+};
+const declaration_function_signature$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		extern: () => declaration_function_signature$step(values | 1, names),
+		async: () => declaration_function_signature$step(values, [...names, 'async']),
+		static: () => declaration_function_signature$step(values, [...names, 'static']),
+		unsafe: () => declaration_function_signature$step(values, [...names, 'unsafe'])
+	});
+};
+const declaration_function_signature$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_function_signature$path(values);
+	return names.length === 0 ? build : declaration_function_signature$steps(listing(build, names), values, names);
+};
+const declaration_member_accessor_adder_public = {};
+const declaration_member_accessor_adder$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_accessor_adder;
+		case 1:
+			return declaration_member_accessor_adder_private;
+		case 3:
+			return declaration_member_accessor_adder_private_protected;
+		case 4:
+			return declaration_member_accessor_adder_protected;
+		case 12:
+			return declaration_member_accessor_adder_protected_internal;
+		case 48:
+			return declaration_member_accessor_adder_public_internal;
+		case 16:
+			return declaration_member_accessor_adder_public;
+		default:
+			return unstepped('declaration.member.accessor.adder', values, [
+				['private', 'private.protected', 'protected', 'protected.internal', 'public', 'public.internal']
+			]);
+	}
+};
+const declaration_member_accessor_adder$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		protected: () => declaration_member_accessor_adder$step((values & 1) !== 0 ? values | 2 : values | 4, names),
+		internal: () => declaration_member_accessor_adder$step((values & 4) !== 0 ? values | 8 : values | 32, names),
+		private: () => declaration_member_accessor_adder$step(values | 1, names),
+		public: () => declaration_member_accessor_adder$step(values | 16, names),
+		readonly: () => declaration_member_accessor_adder$step(values, [...names, 'readonly'])
+	});
+};
+const declaration_member_accessor_adder$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_accessor_adder$path(values);
+	return names.length === 0 ? build : declaration_member_accessor_adder$steps(listing(build, names), values, names);
+};
+const declaration_member_accessor_adder_signature_public = {};
+const declaration_member_accessor_adder_signature$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_accessor_adder_signature;
+		case 1:
+			return declaration_member_accessor_adder_signature_private;
+		case 3:
+			return declaration_member_accessor_adder_signature_private_protected;
+		case 4:
+			return declaration_member_accessor_adder_signature_protected;
+		case 12:
+			return declaration_member_accessor_adder_signature_protected_internal;
+		case 48:
+			return declaration_member_accessor_adder_signature_public_internal;
+		case 16:
+			return declaration_member_accessor_adder_signature_public;
+		default:
+			return unstepped('declaration.member.accessor.adder.signature', values, [
+				['private', 'private.protected', 'protected', 'protected.internal', 'public', 'public.internal']
+			]);
+	}
+};
+const declaration_member_accessor_adder_signature$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		protected: () =>
+			declaration_member_accessor_adder_signature$step((values & 1) !== 0 ? values | 2 : values | 4, names),
+		internal: () =>
+			declaration_member_accessor_adder_signature$step((values & 4) !== 0 ? values | 8 : values | 32, names),
+		private: () => declaration_member_accessor_adder_signature$step(values | 1, names),
+		public: () => declaration_member_accessor_adder_signature$step(values | 16, names),
+		readonly: () => declaration_member_accessor_adder_signature$step(values, [...names, 'readonly'])
+	});
+};
+const declaration_member_accessor_adder_signature$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_accessor_adder_signature$path(values);
+	return names.length === 0
+		? build
+		: declaration_member_accessor_adder_signature$steps(listing(build, names), values, names);
+};
+const declaration_member_accessor_getter_public = {};
+const declaration_member_accessor_getter$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_accessor_getter;
+		case 1:
+			return declaration_member_accessor_getter_private;
+		case 3:
+			return declaration_member_accessor_getter_private_protected;
+		case 4:
+			return declaration_member_accessor_getter_protected;
+		case 12:
+			return declaration_member_accessor_getter_protected_internal;
+		case 48:
+			return declaration_member_accessor_getter_public_internal;
+		case 16:
+			return declaration_member_accessor_getter_public;
+		default:
+			return unstepped('declaration.member.accessor.getter', values, [
+				['private', 'private.protected', 'protected', 'protected.internal', 'public', 'public.internal']
+			]);
+	}
+};
+const declaration_member_accessor_getter$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		protected: () => declaration_member_accessor_getter$step((values & 1) !== 0 ? values | 2 : values | 4, names),
+		internal: () => declaration_member_accessor_getter$step((values & 4) !== 0 ? values | 8 : values | 32, names),
+		private: () => declaration_member_accessor_getter$step(values | 1, names),
+		public: () => declaration_member_accessor_getter$step(values | 16, names),
+		readonly: () => declaration_member_accessor_getter$step(values, [...names, 'readonly'])
+	});
+};
+const declaration_member_accessor_getter$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_accessor_getter$path(values);
+	return names.length === 0 ? build : declaration_member_accessor_getter$steps(listing(build, names), values, names);
+};
+const declaration_member_accessor_getter_signature_public = {};
+const declaration_member_accessor_getter_signature$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_accessor_getter_signature;
+		case 1:
+			return declaration_member_accessor_getter_signature_private;
+		case 3:
+			return declaration_member_accessor_getter_signature_private_protected;
+		case 4:
+			return declaration_member_accessor_getter_signature_protected;
+		case 12:
+			return declaration_member_accessor_getter_signature_protected_internal;
+		case 48:
+			return declaration_member_accessor_getter_signature_public_internal;
+		case 16:
+			return declaration_member_accessor_getter_signature_public;
+		default:
+			return unstepped('declaration.member.accessor.getter.signature', values, [
+				['private', 'private.protected', 'protected', 'protected.internal', 'public', 'public.internal']
+			]);
+	}
+};
+const declaration_member_accessor_getter_signature$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		protected: () =>
+			declaration_member_accessor_getter_signature$step((values & 1) !== 0 ? values | 2 : values | 4, names),
+		internal: () =>
+			declaration_member_accessor_getter_signature$step((values & 4) !== 0 ? values | 8 : values | 32, names),
+		private: () => declaration_member_accessor_getter_signature$step(values | 1, names),
+		public: () => declaration_member_accessor_getter_signature$step(values | 16, names),
+		readonly: () => declaration_member_accessor_getter_signature$step(values, [...names, 'readonly'])
+	});
+};
+const declaration_member_accessor_getter_signature$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_accessor_getter_signature$path(values);
+	return names.length === 0
+		? build
+		: declaration_member_accessor_getter_signature$steps(listing(build, names), values, names);
+};
+const declaration_member_accessor_remover_public = {};
+const declaration_member_accessor_remover$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_accessor_remover;
+		case 1:
+			return declaration_member_accessor_remover_private;
+		case 3:
+			return declaration_member_accessor_remover_private_protected;
+		case 4:
+			return declaration_member_accessor_remover_protected;
+		case 12:
+			return declaration_member_accessor_remover_protected_internal;
+		case 48:
+			return declaration_member_accessor_remover_public_internal;
+		case 16:
+			return declaration_member_accessor_remover_public;
+		default:
+			return unstepped('declaration.member.accessor.remover', values, [
+				['private', 'private.protected', 'protected', 'protected.internal', 'public', 'public.internal']
+			]);
+	}
+};
+const declaration_member_accessor_remover$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		protected: () => declaration_member_accessor_remover$step((values & 1) !== 0 ? values | 2 : values | 4, names),
+		internal: () => declaration_member_accessor_remover$step((values & 4) !== 0 ? values | 8 : values | 32, names),
+		private: () => declaration_member_accessor_remover$step(values | 1, names),
+		public: () => declaration_member_accessor_remover$step(values | 16, names),
+		readonly: () => declaration_member_accessor_remover$step(values, [...names, 'readonly'])
+	});
+};
+const declaration_member_accessor_remover$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_accessor_remover$path(values);
+	return names.length === 0 ? build : declaration_member_accessor_remover$steps(listing(build, names), values, names);
+};
+const declaration_member_accessor_remover_signature_public = {};
+const declaration_member_accessor_remover_signature$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_accessor_remover_signature;
+		case 1:
+			return declaration_member_accessor_remover_signature_private;
+		case 3:
+			return declaration_member_accessor_remover_signature_private_protected;
+		case 4:
+			return declaration_member_accessor_remover_signature_protected;
+		case 12:
+			return declaration_member_accessor_remover_signature_protected_internal;
+		case 48:
+			return declaration_member_accessor_remover_signature_public_internal;
+		case 16:
+			return declaration_member_accessor_remover_signature_public;
+		default:
+			return unstepped('declaration.member.accessor.remover.signature', values, [
+				['private', 'private.protected', 'protected', 'protected.internal', 'public', 'public.internal']
+			]);
+	}
+};
+const declaration_member_accessor_remover_signature$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		protected: () =>
+			declaration_member_accessor_remover_signature$step((values & 1) !== 0 ? values | 2 : values | 4, names),
+		internal: () =>
+			declaration_member_accessor_remover_signature$step((values & 4) !== 0 ? values | 8 : values | 32, names),
+		private: () => declaration_member_accessor_remover_signature$step(values | 1, names),
+		public: () => declaration_member_accessor_remover_signature$step(values | 16, names),
+		readonly: () => declaration_member_accessor_remover_signature$step(values, [...names, 'readonly'])
+	});
+};
+const declaration_member_accessor_remover_signature$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_accessor_remover_signature$path(values);
+	return names.length === 0
+		? build
+		: declaration_member_accessor_remover_signature$steps(listing(build, names), values, names);
+};
+const declaration_member_accessor_setter_public = {};
+const declaration_member_accessor_setter$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_accessor_setter;
+		case 1:
+			return declaration_member_accessor_setter_private;
+		case 3:
+			return declaration_member_accessor_setter_private_protected;
+		case 4:
+			return declaration_member_accessor_setter_protected;
+		case 12:
+			return declaration_member_accessor_setter_protected_internal;
+		case 48:
+			return declaration_member_accessor_setter_public_internal;
+		case 16:
+			return declaration_member_accessor_setter_public;
+		default:
+			return unstepped('declaration.member.accessor.setter', values, [
+				['private', 'private.protected', 'protected', 'protected.internal', 'public', 'public.internal']
+			]);
+	}
+};
+const declaration_member_accessor_setter$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		protected: () => declaration_member_accessor_setter$step((values & 1) !== 0 ? values | 2 : values | 4, names),
+		internal: () => declaration_member_accessor_setter$step((values & 4) !== 0 ? values | 8 : values | 32, names),
+		private: () => declaration_member_accessor_setter$step(values | 1, names),
+		public: () => declaration_member_accessor_setter$step(values | 16, names),
+		readonly: () => declaration_member_accessor_setter$step(values, [...names, 'readonly'])
+	});
+};
+const declaration_member_accessor_setter$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_accessor_setter$path(values);
+	return names.length === 0 ? build : declaration_member_accessor_setter$steps(listing(build, names), values, names);
+};
+const declaration_member_accessor_setter_init_public = {};
+const declaration_member_accessor_setter_init$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_accessor_setter_init;
+		case 1:
+			return declaration_member_accessor_setter_init_private;
+		case 3:
+			return declaration_member_accessor_setter_init_private_protected;
+		case 4:
+			return declaration_member_accessor_setter_init_protected;
+		case 12:
+			return declaration_member_accessor_setter_init_protected_internal;
+		case 48:
+			return declaration_member_accessor_setter_init_public_internal;
+		case 16:
+			return declaration_member_accessor_setter_init_public;
+		default:
+			return unstepped('declaration.member.accessor.setter.init', values, [
+				['private', 'private.protected', 'protected', 'protected.internal', 'public', 'public.internal']
+			]);
+	}
+};
+const declaration_member_accessor_setter_init$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		protected: () => declaration_member_accessor_setter_init$step((values & 1) !== 0 ? values | 2 : values | 4, names),
+		internal: () => declaration_member_accessor_setter_init$step((values & 4) !== 0 ? values | 8 : values | 32, names),
+		private: () => declaration_member_accessor_setter_init$step(values | 1, names),
+		public: () => declaration_member_accessor_setter_init$step(values | 16, names),
+		readonly: () => declaration_member_accessor_setter_init$step(values, [...names, 'readonly'])
+	});
+};
+const declaration_member_accessor_setter_init$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_accessor_setter_init$path(values);
+	return names.length === 0
+		? build
+		: declaration_member_accessor_setter_init$steps(listing(build, names), values, names);
+};
+const declaration_member_accessor_setter_init_signature_public = {};
+const declaration_member_accessor_setter_init_signature$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_accessor_setter_init_signature;
+		case 1:
+			return declaration_member_accessor_setter_init_signature_private;
+		case 3:
+			return declaration_member_accessor_setter_init_signature_private_protected;
+		case 4:
+			return declaration_member_accessor_setter_init_signature_protected;
+		case 12:
+			return declaration_member_accessor_setter_init_signature_protected_internal;
+		case 48:
+			return declaration_member_accessor_setter_init_signature_public_internal;
+		case 16:
+			return declaration_member_accessor_setter_init_signature_public;
+		default:
+			return unstepped('declaration.member.accessor.setter.init.signature', values, [
+				['private', 'private.protected', 'protected', 'protected.internal', 'public', 'public.internal']
+			]);
+	}
+};
+const declaration_member_accessor_setter_init_signature$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		protected: () =>
+			declaration_member_accessor_setter_init_signature$step((values & 1) !== 0 ? values | 2 : values | 4, names),
+		internal: () =>
+			declaration_member_accessor_setter_init_signature$step((values & 4) !== 0 ? values | 8 : values | 32, names),
+		private: () => declaration_member_accessor_setter_init_signature$step(values | 1, names),
+		public: () => declaration_member_accessor_setter_init_signature$step(values | 16, names),
+		readonly: () => declaration_member_accessor_setter_init_signature$step(values, [...names, 'readonly'])
+	});
+};
+const declaration_member_accessor_setter_init_signature$step = (
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	const build = declaration_member_accessor_setter_init_signature$path(values);
+	return names.length === 0
+		? build
+		: declaration_member_accessor_setter_init_signature$steps(listing(build, names), values, names);
+};
+const declaration_member_accessor_setter_signature_public = {};
+const declaration_member_accessor_setter_signature$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_accessor_setter_signature;
+		case 1:
+			return declaration_member_accessor_setter_signature_private;
+		case 3:
+			return declaration_member_accessor_setter_signature_private_protected;
+		case 4:
+			return declaration_member_accessor_setter_signature_protected;
+		case 12:
+			return declaration_member_accessor_setter_signature_protected_internal;
+		case 48:
+			return declaration_member_accessor_setter_signature_public_internal;
+		case 16:
+			return declaration_member_accessor_setter_signature_public;
+		default:
+			return unstepped('declaration.member.accessor.setter.signature', values, [
+				['private', 'private.protected', 'protected', 'protected.internal', 'public', 'public.internal']
+			]);
+	}
+};
+const declaration_member_accessor_setter_signature$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		protected: () =>
+			declaration_member_accessor_setter_signature$step((values & 1) !== 0 ? values | 2 : values | 4, names),
+		internal: () =>
+			declaration_member_accessor_setter_signature$step((values & 4) !== 0 ? values | 8 : values | 32, names),
+		private: () => declaration_member_accessor_setter_signature$step(values | 1, names),
+		public: () => declaration_member_accessor_setter_signature$step(values | 16, names),
+		readonly: () => declaration_member_accessor_setter_signature$step(values, [...names, 'readonly'])
+	});
+};
+const declaration_member_accessor_setter_signature$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_accessor_setter_signature$path(values);
+	return names.length === 0
+		? build
+		: declaration_member_accessor_setter_signature$steps(listing(build, names), values, names);
+};
+const declaration_member_constructor$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_constructor;
+		case 1:
+			return declaration_member_constructor_private;
+		case 3:
+			return declaration_member_constructor_private_protected;
+		case 4:
+			return declaration_member_constructor_protected;
+		case 12:
+			return declaration_member_constructor_protected_internal;
+		case 16:
+			return declaration_member_constructor_public;
+		case 48:
+			return declaration_member_constructor_public_internal;
+		default:
+			return unstepped('declaration.member.constructor', values, [
+				['private', 'private.protected', 'protected', 'protected.internal', 'public', 'public.internal']
+			]);
+	}
+};
+const declaration_member_constructor$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		protected: () => declaration_member_constructor$step((values & 1) !== 0 ? values | 2 : values | 4, names),
+		internal: () => declaration_member_constructor$step((values & 4) !== 0 ? values | 8 : values | 32, names),
+		private: () => declaration_member_constructor$step(values | 1, names),
+		public: () => declaration_member_constructor$step(values | 16, names),
+		static: () => declaration_member_constructor$step(values, [...names, 'static']),
+		unsafe: () => declaration_member_constructor$step(values, [...names, 'unsafe'])
+	});
+};
+const declaration_member_constructor$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_constructor$path(values);
+	return names.length === 0 ? build : declaration_member_constructor$steps(listing(build, names), values, names);
+};
+const declaration_member_constructor_signature$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_constructor_signature;
+		case 64:
+			return declaration_member_constructor_signature_extern;
+		case 65:
+			return declaration_member_constructor_signature_extern_private;
+		case 67:
+			return declaration_member_constructor_signature_extern_private_protected;
+		case 68:
+			return declaration_member_constructor_signature_extern_protected;
+		case 76:
+			return declaration_member_constructor_signature_extern_protected_internal;
+		case 80:
+			return declaration_member_constructor_signature_extern_public;
+		case 112:
+			return declaration_member_constructor_signature_extern_public_internal;
+		case 1:
+			return declaration_member_constructor_signature_private;
+		case 3:
+			return declaration_member_constructor_signature_private_protected;
+		case 4:
+			return declaration_member_constructor_signature_protected;
+		case 12:
+			return declaration_member_constructor_signature_protected_internal;
+		case 16:
+			return declaration_member_constructor_signature_public;
+		case 48:
+			return declaration_member_constructor_signature_public_internal;
+		default:
+			return unstepped('declaration.member.constructor.signature', values, [
+				['private', 'private.protected', 'protected', 'protected.internal', 'public', 'public.internal'],
+				['extern']
+			]);
+	}
+};
+const declaration_member_constructor_signature$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		protected: () => declaration_member_constructor_signature$step((values & 1) !== 0 ? values | 2 : values | 4, names),
+		internal: () => declaration_member_constructor_signature$step((values & 4) !== 0 ? values | 8 : values | 32, names),
+		private: () => declaration_member_constructor_signature$step(values | 1, names),
+		public: () => declaration_member_constructor_signature$step(values | 16, names),
+		extern: () => declaration_member_constructor_signature$step(values | 64, names),
+		static: () => declaration_member_constructor_signature$step(values, [...names, 'static']),
+		unsafe: () => declaration_member_constructor_signature$step(values, [...names, 'unsafe'])
+	});
+};
+const declaration_member_constructor_signature$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_constructor_signature$path(values);
+	return names.length === 0
+		? build
+		: declaration_member_constructor_signature$steps(listing(build, names), values, names);
+};
+const declaration_member_event$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_event;
+		case 64:
+			return declaration_member_event_extern;
+		case 65:
+			return declaration_member_event_extern_private;
+		case 67:
+			return declaration_member_event_extern_private_protected;
+		case 68:
+			return declaration_member_event_extern_protected;
+		case 76:
+			return declaration_member_event_extern_protected_internal;
+		case 80:
+			return declaration_member_event_extern_public;
+		case 112:
+			return declaration_member_event_extern_public_internal;
+		case 1:
+			return declaration_member_event_private;
+		case 3:
+			return declaration_member_event_private_protected;
+		case 4:
+			return declaration_member_event_protected;
+		case 12:
+			return declaration_member_event_protected_internal;
+		case 16:
+			return declaration_member_event_public;
+		case 48:
+			return declaration_member_event_public_internal;
+		default:
+			return unstepped('declaration.member.event', values, [
+				['private', 'private.protected', 'protected', 'protected.internal', 'public', 'public.internal'],
+				['extern']
+			]);
+	}
+};
+const declaration_member_event$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, {
+		protected: () => declaration_member_event$step((values & 1) !== 0 ? values | 2 : values | 4, names),
+		internal: () => declaration_member_event$step((values & 4) !== 0 ? values | 8 : values | 32, names),
+		private: () => declaration_member_event$step(values | 1, names),
+		public: () => declaration_member_event$step(values | 16, names),
+		extern: () => declaration_member_event$step(values | 64, names),
+		final: () => declaration_member_event$step(values, [...names, 'final']),
+		hiding: () => declaration_member_event$step(values, [...names, 'hiding']),
+		override: () => declaration_member_event$step(values, [...names, 'override']),
+		partial: () => declaration_member_event$step(values, [...names, 'partial']),
+		readonly: () => declaration_member_event$step(values, [...names, 'readonly']),
+		static: () => declaration_member_event$step(values, [...names, 'static']),
+		unsafe: () => declaration_member_event$step(values, [...names, 'unsafe']),
+		virtual: () => declaration_member_event$step(values, [...names, 'virtual'])
+	});
+};
+const declaration_member_event$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_event$path(values);
+	return names.length === 0 ? build : declaration_member_event$steps(listing(build, names), values, names);
+};
+const declaration_member_event_signature_abstract$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_event_signature_abstract;
+		case 1:
+			return declaration_member_event_signature_abstract_private;
+		case 3:
+			return declaration_member_event_signature_abstract_private_protected;
+		case 4:
+			return declaration_member_event_signature_abstract_protected;
+		case 12:
+			return declaration_member_event_signature_abstract_protected_internal;
+		case 16:
+			return declaration_member_event_signature_abstract_public;
+		case 48:
+			return declaration_member_event_signature_abstract_public_internal;
+		default:
+			return unstepped('declaration.member.event.signature.abstract', values, [
+				['private', 'private.protected', 'protected', 'protected.internal', 'public', 'public.internal']
+			]);
+	}
+};
+const declaration_member_event_signature_abstract$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		protected: () =>
+			declaration_member_event_signature_abstract$step((values & 1) !== 0 ? values | 2 : values | 4, names),
+		internal: () =>
+			declaration_member_event_signature_abstract$step((values & 4) !== 0 ? values | 8 : values | 32, names),
+		private: () => declaration_member_event_signature_abstract$step(values | 1, names),
+		public: () => declaration_member_event_signature_abstract$step(values | 16, names),
+		final: () => declaration_member_event_signature_abstract$step(values, [...names, 'final']),
+		hiding: () => declaration_member_event_signature_abstract$step(values, [...names, 'hiding']),
+		override: () => declaration_member_event_signature_abstract$step(values, [...names, 'override']),
+		partial: () => declaration_member_event_signature_abstract$step(values, [...names, 'partial']),
+		readonly: () => declaration_member_event_signature_abstract$step(values, [...names, 'readonly']),
+		static: () => declaration_member_event_signature_abstract$step(values, [...names, 'static']),
+		unsafe: () => declaration_member_event_signature_abstract$step(values, [...names, 'unsafe']),
+		virtual: () => declaration_member_event_signature_abstract$step(values, [...names, 'virtual'])
+	});
+};
+const declaration_member_event_signature_abstract$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_event_signature_abstract$path(values);
+	return names.length === 0
+		? build
+		: declaration_member_event_signature_abstract$steps(listing(build, names), values, names);
+};
+const declaration_member_field$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_field;
+		case 1:
+			return declaration_member_field_private;
+		case 3:
+			return declaration_member_field_private_protected;
+		case 4:
+			return declaration_member_field_protected;
+		case 12:
+			return declaration_member_field_protected_internal;
+		case 16:
+			return declaration_member_field_public;
+		case 48:
+			return declaration_member_field_public_internal;
+		default:
+			return unstepped('declaration.member.field', values, [
+				['private', 'private.protected', 'protected', 'protected.internal', 'public', 'public.internal']
+			]);
+	}
+};
+const declaration_member_field$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, {
+		protected: () => declaration_member_field$step((values & 1) !== 0 ? values | 2 : values | 4, names),
+		internal: () => declaration_member_field$step((values & 4) !== 0 ? values | 8 : values | 32, names),
+		private: () => declaration_member_field$step(values | 1, names),
+		public: () => declaration_member_field$step(values | 16, names),
+		fixed: () => declaration_member_field$step(values, [...names, 'fixed']),
+		hiding: () => declaration_member_field$step(values, [...names, 'hiding']),
+		readonly: () => declaration_member_field$step(values, [...names, 'readonly']),
+		required: () => declaration_member_field$step(values, [...names, 'required']),
+		static: () => declaration_member_field$step(values, [...names, 'static']),
+		unsafe: () => declaration_member_field$step(values, [...names, 'unsafe']),
+		volatile: () => declaration_member_field$step(values, [...names, 'volatile'])
+	});
+};
+const declaration_member_field$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_field$path(values);
+	return names.length === 0 ? build : declaration_member_field$steps(listing(build, names), values, names);
+};
+const declaration_member_field_event$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_field_event;
+		case 64:
+			return declaration_member_field_event_extern;
+		case 65:
+			return declaration_member_field_event_extern_private;
+		case 67:
+			return declaration_member_field_event_extern_private_protected;
+		case 68:
+			return declaration_member_field_event_extern_protected;
+		case 76:
+			return declaration_member_field_event_extern_protected_internal;
+		case 80:
+			return declaration_member_field_event_extern_public;
+		case 112:
+			return declaration_member_field_event_extern_public_internal;
+		case 1:
+			return declaration_member_field_event_private;
+		case 3:
+			return declaration_member_field_event_private_protected;
+		case 4:
+			return declaration_member_field_event_protected;
+		case 12:
+			return declaration_member_field_event_protected_internal;
+		case 16:
+			return declaration_member_field_event_public;
+		case 48:
+			return declaration_member_field_event_public_internal;
+		default:
+			return unstepped('declaration.member.field.event', values, [
+				['private', 'private.protected', 'protected', 'protected.internal', 'public', 'public.internal'],
+				['extern']
+			]);
+	}
+};
+const declaration_member_field_event$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		protected: () => declaration_member_field_event$step((values & 1) !== 0 ? values | 2 : values | 4, names),
+		internal: () => declaration_member_field_event$step((values & 4) !== 0 ? values | 8 : values | 32, names),
+		private: () => declaration_member_field_event$step(values | 1, names),
+		public: () => declaration_member_field_event$step(values | 16, names),
+		extern: () => declaration_member_field_event$step(values | 64, names),
+		abstract: () => declaration_member_field_event$step(values, [...names, 'abstract']),
+		final: () => declaration_member_field_event$step(values, [...names, 'final']),
+		hiding: () => declaration_member_field_event$step(values, [...names, 'hiding']),
+		override: () => declaration_member_field_event$step(values, [...names, 'override']),
+		partial: () => declaration_member_field_event$step(values, [...names, 'partial']),
+		readonly: () => declaration_member_field_event$step(values, [...names, 'readonly']),
+		static: () => declaration_member_field_event$step(values, [...names, 'static']),
+		unsafe: () => declaration_member_field_event$step(values, [...names, 'unsafe']),
+		virtual: () => declaration_member_field_event$step(values, [...names, 'virtual'])
+	});
+};
+const declaration_member_field_event$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_field_event$path(values);
+	return names.length === 0 ? build : declaration_member_field_event$steps(listing(build, names), values, names);
+};
+const declaration_member_index$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_index;
+		case 64:
+			return declaration_member_index_extern;
+		case 65:
+			return declaration_member_index_extern_private;
+		case 67:
+			return declaration_member_index_extern_private_protected;
+		case 68:
+			return declaration_member_index_extern_protected;
+		case 76:
+			return declaration_member_index_extern_protected_internal;
+		case 80:
+			return declaration_member_index_extern_public;
+		case 112:
+			return declaration_member_index_extern_public_internal;
+		case 1:
+			return declaration_member_index_private;
+		case 3:
+			return declaration_member_index_private_protected;
+		case 4:
+			return declaration_member_index_protected;
+		case 12:
+			return declaration_member_index_protected_internal;
+		case 16:
+			return declaration_member_index_public;
+		case 48:
+			return declaration_member_index_public_internal;
+		default:
+			return unstepped('declaration.member.index', values, [
+				['private', 'private.protected', 'protected', 'protected.internal', 'public', 'public.internal'],
+				['extern']
+			]);
+	}
+};
+const declaration_member_index$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, {
+		protected: () => declaration_member_index$step((values & 1) !== 0 ? values | 2 : values | 4, names),
+		internal: () => declaration_member_index$step((values & 4) !== 0 ? values | 8 : values | 32, names),
+		private: () => declaration_member_index$step(values | 1, names),
+		public: () => declaration_member_index$step(values | 16, names),
+		extern: () => declaration_member_index$step(values | 64, names),
+		final: () => declaration_member_index$step(values, [...names, 'final']),
+		hiding: () => declaration_member_index$step(values, [...names, 'hiding']),
+		override: () => declaration_member_index$step(values, [...names, 'override']),
+		partial: () => declaration_member_index$step(values, [...names, 'partial']),
+		readonly: () => declaration_member_index$step(values, [...names, 'readonly']),
+		unsafe: () => declaration_member_index$step(values, [...names, 'unsafe']),
+		virtual: () => declaration_member_index$step(values, [...names, 'virtual'])
+	});
+};
+const declaration_member_index$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_index$path(values);
+	return names.length === 0 ? build : declaration_member_index$steps(listing(build, names), values, names);
+};
+const declaration_member_index_signature_abstract$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_index_signature_abstract;
+		case 1:
+			return declaration_member_index_signature_abstract_private;
+		case 3:
+			return declaration_member_index_signature_abstract_private_protected;
+		case 4:
+			return declaration_member_index_signature_abstract_protected;
+		case 12:
+			return declaration_member_index_signature_abstract_protected_internal;
+		case 16:
+			return declaration_member_index_signature_abstract_public;
+		case 48:
+			return declaration_member_index_signature_abstract_public_internal;
+		default:
+			return unstepped('declaration.member.index.signature.abstract', values, [
+				['private', 'private.protected', 'protected', 'protected.internal', 'public', 'public.internal']
+			]);
+	}
+};
+const declaration_member_index_signature_abstract$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		protected: () =>
+			declaration_member_index_signature_abstract$step((values & 1) !== 0 ? values | 2 : values | 4, names),
+		internal: () =>
+			declaration_member_index_signature_abstract$step((values & 4) !== 0 ? values | 8 : values | 32, names),
+		private: () => declaration_member_index_signature_abstract$step(values | 1, names),
+		public: () => declaration_member_index_signature_abstract$step(values | 16, names),
+		final: () => declaration_member_index_signature_abstract$step(values, [...names, 'final']),
+		hiding: () => declaration_member_index_signature_abstract$step(values, [...names, 'hiding']),
+		override: () => declaration_member_index_signature_abstract$step(values, [...names, 'override']),
+		partial: () => declaration_member_index_signature_abstract$step(values, [...names, 'partial']),
+		readonly: () => declaration_member_index_signature_abstract$step(values, [...names, 'readonly']),
+		unsafe: () => declaration_member_index_signature_abstract$step(values, [...names, 'unsafe']),
+		virtual: () => declaration_member_index_signature_abstract$step(values, [...names, 'virtual'])
+	});
+};
+const declaration_member_index_signature_abstract$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_index_signature_abstract$path(values);
+	return names.length === 0
+		? build
+		: declaration_member_index_signature_abstract$steps(listing(build, names), values, names);
+};
+const declaration_member_method$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_method;
+		case 1:
+			return declaration_member_method_private;
+		case 3:
+			return declaration_member_method_private_protected;
+		case 4:
+			return declaration_member_method_protected;
+		case 12:
+			return declaration_member_method_protected_internal;
+		case 16:
+			return declaration_member_method_public;
+		case 48:
+			return declaration_member_method_public_internal;
+		case 64:
+			return declaration_member_method_static;
+		case 65:
+			return declaration_member_method_static_private;
+		case 67:
+			return declaration_member_method_static_private_protected;
+		case 68:
+			return declaration_member_method_static_protected;
+		case 76:
+			return declaration_member_method_static_protected_internal;
+		case 80:
+			return declaration_member_method_static_public;
+		case 112:
+			return declaration_member_method_static_public_internal;
+		default:
+			return unstepped('declaration.member.method', values, [
+				['private', 'private.protected', 'protected', 'protected.internal', 'public', 'public.internal'],
+				['static']
+			]);
+	}
+};
+const declaration_member_method$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, {
+		protected: () => declaration_member_method$step((values & 1) !== 0 ? values | 2 : values | 4, names),
+		internal: () => declaration_member_method$step((values & 4) !== 0 ? values | 8 : values | 32, names),
+		private: () => declaration_member_method$step(values | 1, names),
+		public: () => declaration_member_method$step(values | 16, names),
+		static: () => declaration_member_method$step(values | 64, names),
+		async: () => declaration_member_method$step(values, [...names, 'async']),
+		final: () => declaration_member_method$step(values, [...names, 'final']),
+		hiding: () => declaration_member_method$step(values, [...names, 'hiding']),
+		override: () => declaration_member_method$step(values, [...names, 'override']),
+		partial: () => declaration_member_method$step(values, [...names, 'partial']),
+		readonly: () => declaration_member_method$step(values, [...names, 'readonly']),
+		unsafe: () => declaration_member_method$step(values, [...names, 'unsafe']),
+		virtual: () => declaration_member_method$step(values, [...names, 'virtual'])
+	});
+};
+const declaration_member_method$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_method$path(values);
+	return names.length === 0 ? build : declaration_member_method$steps(listing(build, names), values, names);
+};
+const declaration_member_method_signature$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_method_signature;
+		case 64:
+			return declaration_member_method_signature_extern;
+		case 65:
+			return declaration_member_method_signature_extern_private;
+		case 67:
+			return declaration_member_method_signature_extern_private_protected;
+		case 68:
+			return declaration_member_method_signature_extern_protected;
+		case 76:
+			return declaration_member_method_signature_extern_protected_internal;
+		case 80:
+			return declaration_member_method_signature_extern_public;
+		case 112:
+			return declaration_member_method_signature_extern_public_internal;
+		case 1:
+			return declaration_member_method_signature_private;
+		case 3:
+			return declaration_member_method_signature_private_protected;
+		case 4:
+			return declaration_member_method_signature_protected;
+		case 12:
+			return declaration_member_method_signature_protected_internal;
+		case 16:
+			return declaration_member_method_signature_public;
+		case 48:
+			return declaration_member_method_signature_public_internal;
+		case 128:
+			return declaration_member_method_signature_static;
+		case 192:
+			return declaration_member_method_signature_static_extern;
+		case 193:
+			return declaration_member_method_signature_static_extern_private;
+		case 195:
+			return declaration_member_method_signature_static_extern_private_protected;
+		case 196:
+			return declaration_member_method_signature_static_extern_protected;
+		case 204:
+			return declaration_member_method_signature_static_extern_protected_internal;
+		case 208:
+			return declaration_member_method_signature_static_extern_public;
+		case 240:
+			return declaration_member_method_signature_static_extern_public_internal;
+		case 129:
+			return declaration_member_method_signature_static_private;
+		case 131:
+			return declaration_member_method_signature_static_private_protected;
+		case 132:
+			return declaration_member_method_signature_static_protected;
+		case 140:
+			return declaration_member_method_signature_static_protected_internal;
+		case 144:
+			return declaration_member_method_signature_static_public;
+		case 176:
+			return declaration_member_method_signature_static_public_internal;
+		default:
+			return unstepped('declaration.member.method.signature', values, [
+				['private', 'private.protected', 'protected', 'protected.internal', 'public', 'public.internal'],
+				['extern'],
+				['static']
+			]);
+	}
+};
+const declaration_member_method_signature$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		protected: () => declaration_member_method_signature$step((values & 1) !== 0 ? values | 2 : values | 4, names),
+		internal: () => declaration_member_method_signature$step((values & 4) !== 0 ? values | 8 : values | 32, names),
+		private: () => declaration_member_method_signature$step(values | 1, names),
+		public: () => declaration_member_method_signature$step(values | 16, names),
+		extern: () => declaration_member_method_signature$step(values | 64, names),
+		static: () => declaration_member_method_signature$step(values | 128, names),
+		async: () => declaration_member_method_signature$step(values, [...names, 'async']),
+		final: () => declaration_member_method_signature$step(values, [...names, 'final']),
+		hiding: () => declaration_member_method_signature$step(values, [...names, 'hiding']),
+		override: () => declaration_member_method_signature$step(values, [...names, 'override']),
+		partial: () => declaration_member_method_signature$step(values, [...names, 'partial']),
+		readonly: () => declaration_member_method_signature$step(values, [...names, 'readonly']),
+		unsafe: () => declaration_member_method_signature$step(values, [...names, 'unsafe']),
+		virtual: () => declaration_member_method_signature$step(values, [...names, 'virtual'])
+	});
+};
+const declaration_member_method_signature$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_method_signature$path(values);
+	return names.length === 0 ? build : declaration_member_method_signature$steps(listing(build, names), values, names);
+};
+const declaration_member_method_signature_abstract$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_method_signature_abstract;
+		case 1:
+			return declaration_member_method_signature_abstract_private;
+		case 3:
+			return declaration_member_method_signature_abstract_private_protected;
+		case 4:
+			return declaration_member_method_signature_abstract_protected;
+		case 12:
+			return declaration_member_method_signature_abstract_protected_internal;
+		case 16:
+			return declaration_member_method_signature_abstract_public;
+		case 48:
+			return declaration_member_method_signature_abstract_public_internal;
+		default:
+			return unstepped('declaration.member.method.signature.abstract', values, [
+				['private', 'private.protected', 'protected', 'protected.internal', 'public', 'public.internal']
+			]);
+	}
+};
+const declaration_member_method_signature_abstract$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		protected: () =>
+			declaration_member_method_signature_abstract$step((values & 1) !== 0 ? values | 2 : values | 4, names),
+		internal: () =>
+			declaration_member_method_signature_abstract$step((values & 4) !== 0 ? values | 8 : values | 32, names),
+		private: () => declaration_member_method_signature_abstract$step(values | 1, names),
+		public: () => declaration_member_method_signature_abstract$step(values | 16, names),
+		async: () => declaration_member_method_signature_abstract$step(values, [...names, 'async']),
+		final: () => declaration_member_method_signature_abstract$step(values, [...names, 'final']),
+		hiding: () => declaration_member_method_signature_abstract$step(values, [...names, 'hiding']),
+		override: () => declaration_member_method_signature_abstract$step(values, [...names, 'override']),
+		partial: () => declaration_member_method_signature_abstract$step(values, [...names, 'partial']),
+		readonly: () => declaration_member_method_signature_abstract$step(values, [...names, 'readonly']),
+		unsafe: () => declaration_member_method_signature_abstract$step(values, [...names, 'unsafe']),
+		virtual: () => declaration_member_method_signature_abstract$step(values, [...names, 'virtual'])
+	});
+};
+const declaration_member_method_signature_abstract$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_method_signature_abstract$path(values);
+	return names.length === 0
+		? build
+		: declaration_member_method_signature_abstract$steps(listing(build, names), values, names);
+};
+const declaration_member_operator_arithmetic_add$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_operator_arithmetic_add;
+		case 1:
+			return declaration_member_operator_arithmetic_add_public;
+		default:
+			return unstepped('declaration.member.operator.arithmetic.add', values, [['public']]);
+	}
+};
+const declaration_member_operator_arithmetic_add$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		public: () => declaration_member_operator_arithmetic_add$step(values | 1, names),
+		abstract: () => declaration_member_operator_arithmetic_add$step(values, [...names, 'abstract']),
+		checked: () => declaration_member_operator_arithmetic_add$step(values, [...names, 'checked']),
+		final: () => declaration_member_operator_arithmetic_add$step(values, [...names, 'final']),
+		override: () => declaration_member_operator_arithmetic_add$step(values, [...names, 'override']),
+		static: () => declaration_member_operator_arithmetic_add$step(values, [...names, 'static']),
+		unsafe: () => declaration_member_operator_arithmetic_add$step(values, [...names, 'unsafe']),
+		virtual: () => declaration_member_operator_arithmetic_add$step(values, [...names, 'virtual'])
+	});
+};
+const declaration_member_operator_arithmetic_add$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_operator_arithmetic_add$path(values);
+	return names.length === 0
+		? build
+		: declaration_member_operator_arithmetic_add$steps(listing(build, names), values, names);
+};
+const declaration_member_operator_arithmetic_divide$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_operator_arithmetic_divide;
+		case 1:
+			return declaration_member_operator_arithmetic_divide_public;
+		default:
+			return unstepped('declaration.member.operator.arithmetic.divide', values, [['public']]);
+	}
+};
+const declaration_member_operator_arithmetic_divide$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		public: () => declaration_member_operator_arithmetic_divide$step(values | 1, names),
+		abstract: () => declaration_member_operator_arithmetic_divide$step(values, [...names, 'abstract']),
+		checked: () => declaration_member_operator_arithmetic_divide$step(values, [...names, 'checked']),
+		final: () => declaration_member_operator_arithmetic_divide$step(values, [...names, 'final']),
+		override: () => declaration_member_operator_arithmetic_divide$step(values, [...names, 'override']),
+		static: () => declaration_member_operator_arithmetic_divide$step(values, [...names, 'static']),
+		unsafe: () => declaration_member_operator_arithmetic_divide$step(values, [...names, 'unsafe']),
+		virtual: () => declaration_member_operator_arithmetic_divide$step(values, [...names, 'virtual'])
+	});
+};
+const declaration_member_operator_arithmetic_divide$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_operator_arithmetic_divide$path(values);
+	return names.length === 0
+		? build
+		: declaration_member_operator_arithmetic_divide$steps(listing(build, names), values, names);
+};
+const declaration_member_operator_arithmetic_modulo$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_operator_arithmetic_modulo;
+		case 1:
+			return declaration_member_operator_arithmetic_modulo_public;
+		default:
+			return unstepped('declaration.member.operator.arithmetic.modulo', values, [['public']]);
+	}
+};
+const declaration_member_operator_arithmetic_modulo$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		public: () => declaration_member_operator_arithmetic_modulo$step(values | 1, names),
+		abstract: () => declaration_member_operator_arithmetic_modulo$step(values, [...names, 'abstract']),
+		checked: () => declaration_member_operator_arithmetic_modulo$step(values, [...names, 'checked']),
+		final: () => declaration_member_operator_arithmetic_modulo$step(values, [...names, 'final']),
+		override: () => declaration_member_operator_arithmetic_modulo$step(values, [...names, 'override']),
+		static: () => declaration_member_operator_arithmetic_modulo$step(values, [...names, 'static']),
+		unsafe: () => declaration_member_operator_arithmetic_modulo$step(values, [...names, 'unsafe']),
+		virtual: () => declaration_member_operator_arithmetic_modulo$step(values, [...names, 'virtual'])
+	});
+};
+const declaration_member_operator_arithmetic_modulo$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_operator_arithmetic_modulo$path(values);
+	return names.length === 0
+		? build
+		: declaration_member_operator_arithmetic_modulo$steps(listing(build, names), values, names);
+};
+const declaration_member_operator_arithmetic_multiply$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_operator_arithmetic_multiply;
+		case 1:
+			return declaration_member_operator_arithmetic_multiply_public;
+		default:
+			return unstepped('declaration.member.operator.arithmetic.multiply', values, [['public']]);
+	}
+};
+const declaration_member_operator_arithmetic_multiply$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		public: () => declaration_member_operator_arithmetic_multiply$step(values | 1, names),
+		abstract: () => declaration_member_operator_arithmetic_multiply$step(values, [...names, 'abstract']),
+		checked: () => declaration_member_operator_arithmetic_multiply$step(values, [...names, 'checked']),
+		final: () => declaration_member_operator_arithmetic_multiply$step(values, [...names, 'final']),
+		override: () => declaration_member_operator_arithmetic_multiply$step(values, [...names, 'override']),
+		static: () => declaration_member_operator_arithmetic_multiply$step(values, [...names, 'static']),
+		unsafe: () => declaration_member_operator_arithmetic_multiply$step(values, [...names, 'unsafe']),
+		virtual: () => declaration_member_operator_arithmetic_multiply$step(values, [...names, 'virtual'])
+	});
+};
+const declaration_member_operator_arithmetic_multiply$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_operator_arithmetic_multiply$path(values);
+	return names.length === 0
+		? build
+		: declaration_member_operator_arithmetic_multiply$steps(listing(build, names), values, names);
+};
+const declaration_member_operator_arithmetic_subtract$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_operator_arithmetic_subtract;
+		case 1:
+			return declaration_member_operator_arithmetic_subtract_public;
+		default:
+			return unstepped('declaration.member.operator.arithmetic.subtract', values, [['public']]);
+	}
+};
+const declaration_member_operator_arithmetic_subtract$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		public: () => declaration_member_operator_arithmetic_subtract$step(values | 1, names),
+		abstract: () => declaration_member_operator_arithmetic_subtract$step(values, [...names, 'abstract']),
+		checked: () => declaration_member_operator_arithmetic_subtract$step(values, [...names, 'checked']),
+		final: () => declaration_member_operator_arithmetic_subtract$step(values, [...names, 'final']),
+		override: () => declaration_member_operator_arithmetic_subtract$step(values, [...names, 'override']),
+		static: () => declaration_member_operator_arithmetic_subtract$step(values, [...names, 'static']),
+		unsafe: () => declaration_member_operator_arithmetic_subtract$step(values, [...names, 'unsafe']),
+		virtual: () => declaration_member_operator_arithmetic_subtract$step(values, [...names, 'virtual'])
+	});
+};
+const declaration_member_operator_arithmetic_subtract$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_operator_arithmetic_subtract$path(values);
+	return names.length === 0
+		? build
+		: declaration_member_operator_arithmetic_subtract$steps(listing(build, names), values, names);
+};
+const declaration_member_operator_bitwise_and$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_operator_bitwise_and;
+		case 1:
+			return declaration_member_operator_bitwise_and_public;
+		default:
+			return unstepped('declaration.member.operator.bitwise.and', values, [['public']]);
+	}
+};
+const declaration_member_operator_bitwise_and$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		public: () => declaration_member_operator_bitwise_and$step(values | 1, names),
+		abstract: () => declaration_member_operator_bitwise_and$step(values, [...names, 'abstract']),
+		checked: () => declaration_member_operator_bitwise_and$step(values, [...names, 'checked']),
+		final: () => declaration_member_operator_bitwise_and$step(values, [...names, 'final']),
+		override: () => declaration_member_operator_bitwise_and$step(values, [...names, 'override']),
+		static: () => declaration_member_operator_bitwise_and$step(values, [...names, 'static']),
+		unsafe: () => declaration_member_operator_bitwise_and$step(values, [...names, 'unsafe']),
+		virtual: () => declaration_member_operator_bitwise_and$step(values, [...names, 'virtual'])
+	});
+};
+const declaration_member_operator_bitwise_and$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_operator_bitwise_and$path(values);
+	return names.length === 0
+		? build
+		: declaration_member_operator_bitwise_and$steps(listing(build, names), values, names);
+};
+const declaration_member_operator_bitwise_or$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_operator_bitwise_or;
+		case 1:
+			return declaration_member_operator_bitwise_or_public;
+		default:
+			return unstepped('declaration.member.operator.bitwise.or', values, [['public']]);
+	}
+};
+const declaration_member_operator_bitwise_or$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		public: () => declaration_member_operator_bitwise_or$step(values | 1, names),
+		abstract: () => declaration_member_operator_bitwise_or$step(values, [...names, 'abstract']),
+		checked: () => declaration_member_operator_bitwise_or$step(values, [...names, 'checked']),
+		final: () => declaration_member_operator_bitwise_or$step(values, [...names, 'final']),
+		override: () => declaration_member_operator_bitwise_or$step(values, [...names, 'override']),
+		static: () => declaration_member_operator_bitwise_or$step(values, [...names, 'static']),
+		unsafe: () => declaration_member_operator_bitwise_or$step(values, [...names, 'unsafe']),
+		virtual: () => declaration_member_operator_bitwise_or$step(values, [...names, 'virtual'])
+	});
+};
+const declaration_member_operator_bitwise_or$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_operator_bitwise_or$path(values);
+	return names.length === 0
+		? build
+		: declaration_member_operator_bitwise_or$steps(listing(build, names), values, names);
+};
+const declaration_member_operator_bitwise_xor$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_operator_bitwise_xor;
+		case 1:
+			return declaration_member_operator_bitwise_xor_public;
+		default:
+			return unstepped('declaration.member.operator.bitwise.xor', values, [['public']]);
+	}
+};
+const declaration_member_operator_bitwise_xor$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		public: () => declaration_member_operator_bitwise_xor$step(values | 1, names),
+		abstract: () => declaration_member_operator_bitwise_xor$step(values, [...names, 'abstract']),
+		checked: () => declaration_member_operator_bitwise_xor$step(values, [...names, 'checked']),
+		final: () => declaration_member_operator_bitwise_xor$step(values, [...names, 'final']),
+		override: () => declaration_member_operator_bitwise_xor$step(values, [...names, 'override']),
+		static: () => declaration_member_operator_bitwise_xor$step(values, [...names, 'static']),
+		unsafe: () => declaration_member_operator_bitwise_xor$step(values, [...names, 'unsafe']),
+		virtual: () => declaration_member_operator_bitwise_xor$step(values, [...names, 'virtual'])
+	});
+};
+const declaration_member_operator_bitwise_xor$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_operator_bitwise_xor$path(values);
+	return names.length === 0
+		? build
+		: declaration_member_operator_bitwise_xor$steps(listing(build, names), values, names);
+};
+const declaration_member_operator_boolean_false$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_operator_boolean_false;
+		case 1:
+			return declaration_member_operator_boolean_false_public;
+		default:
+			return unstepped('declaration.member.operator.boolean.false', values, [['public']]);
+	}
+};
+const declaration_member_operator_boolean_false$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		public: () => declaration_member_operator_boolean_false$step(values | 1, names),
+		abstract: () => declaration_member_operator_boolean_false$step(values, [...names, 'abstract']),
+		checked: () => declaration_member_operator_boolean_false$step(values, [...names, 'checked']),
+		final: () => declaration_member_operator_boolean_false$step(values, [...names, 'final']),
+		override: () => declaration_member_operator_boolean_false$step(values, [...names, 'override']),
+		static: () => declaration_member_operator_boolean_false$step(values, [...names, 'static']),
+		unsafe: () => declaration_member_operator_boolean_false$step(values, [...names, 'unsafe']),
+		virtual: () => declaration_member_operator_boolean_false$step(values, [...names, 'virtual'])
+	});
+};
+const declaration_member_operator_boolean_false$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_operator_boolean_false$path(values);
+	return names.length === 0
+		? build
+		: declaration_member_operator_boolean_false$steps(listing(build, names), values, names);
+};
+const declaration_member_operator_boolean_true$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_operator_boolean_true;
+		case 1:
+			return declaration_member_operator_boolean_true_public;
+		default:
+			return unstepped('declaration.member.operator.boolean.true', values, [['public']]);
+	}
+};
+const declaration_member_operator_boolean_true$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		public: () => declaration_member_operator_boolean_true$step(values | 1, names),
+		abstract: () => declaration_member_operator_boolean_true$step(values, [...names, 'abstract']),
+		checked: () => declaration_member_operator_boolean_true$step(values, [...names, 'checked']),
+		final: () => declaration_member_operator_boolean_true$step(values, [...names, 'final']),
+		override: () => declaration_member_operator_boolean_true$step(values, [...names, 'override']),
+		static: () => declaration_member_operator_boolean_true$step(values, [...names, 'static']),
+		unsafe: () => declaration_member_operator_boolean_true$step(values, [...names, 'unsafe']),
+		virtual: () => declaration_member_operator_boolean_true$step(values, [...names, 'virtual'])
+	});
+};
+const declaration_member_operator_boolean_true$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_operator_boolean_true$path(values);
+	return names.length === 0
+		? build
+		: declaration_member_operator_boolean_true$steps(listing(build, names), values, names);
+};
+const declaration_member_operator_comparison_equal$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_operator_comparison_equal;
+		case 1:
+			return declaration_member_operator_comparison_equal_public;
+		default:
+			return unstepped('declaration.member.operator.comparison.equal', values, [['public']]);
+	}
+};
+const declaration_member_operator_comparison_equal$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		public: () => declaration_member_operator_comparison_equal$step(values | 1, names),
+		abstract: () => declaration_member_operator_comparison_equal$step(values, [...names, 'abstract']),
+		checked: () => declaration_member_operator_comparison_equal$step(values, [...names, 'checked']),
+		final: () => declaration_member_operator_comparison_equal$step(values, [...names, 'final']),
+		override: () => declaration_member_operator_comparison_equal$step(values, [...names, 'override']),
+		static: () => declaration_member_operator_comparison_equal$step(values, [...names, 'static']),
+		unsafe: () => declaration_member_operator_comparison_equal$step(values, [...names, 'unsafe']),
+		virtual: () => declaration_member_operator_comparison_equal$step(values, [...names, 'virtual'])
+	});
+};
+const declaration_member_operator_comparison_equal$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_operator_comparison_equal$path(values);
+	return names.length === 0
+		? build
+		: declaration_member_operator_comparison_equal$steps(listing(build, names), values, names);
+};
+const declaration_member_operator_comparison_greater$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_operator_comparison_greater;
+		case 1:
+			return declaration_member_operator_comparison_greater_public;
+		default:
+			return unstepped('declaration.member.operator.comparison.greater', values, [['public']]);
+	}
+};
+const declaration_member_operator_comparison_greater$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		public: () => declaration_member_operator_comparison_greater$step(values | 1, names),
+		abstract: () => declaration_member_operator_comparison_greater$step(values, [...names, 'abstract']),
+		checked: () => declaration_member_operator_comparison_greater$step(values, [...names, 'checked']),
+		final: () => declaration_member_operator_comparison_greater$step(values, [...names, 'final']),
+		override: () => declaration_member_operator_comparison_greater$step(values, [...names, 'override']),
+		static: () => declaration_member_operator_comparison_greater$step(values, [...names, 'static']),
+		unsafe: () => declaration_member_operator_comparison_greater$step(values, [...names, 'unsafe']),
+		virtual: () => declaration_member_operator_comparison_greater$step(values, [...names, 'virtual'])
+	});
+};
+const declaration_member_operator_comparison_greater$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_operator_comparison_greater$path(values);
+	return names.length === 0
+		? build
+		: declaration_member_operator_comparison_greater$steps(listing(build, names), values, names);
+};
+const declaration_member_operator_comparison_greater_equal$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_operator_comparison_greater_equal;
+		case 1:
+			return declaration_member_operator_comparison_greater_equal_public;
+		default:
+			return unstepped('declaration.member.operator.comparison.greater_equal', values, [['public']]);
+	}
+};
+const declaration_member_operator_comparison_greater_equal$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		public: () => declaration_member_operator_comparison_greater_equal$step(values | 1, names),
+		abstract: () => declaration_member_operator_comparison_greater_equal$step(values, [...names, 'abstract']),
+		checked: () => declaration_member_operator_comparison_greater_equal$step(values, [...names, 'checked']),
+		final: () => declaration_member_operator_comparison_greater_equal$step(values, [...names, 'final']),
+		override: () => declaration_member_operator_comparison_greater_equal$step(values, [...names, 'override']),
+		static: () => declaration_member_operator_comparison_greater_equal$step(values, [...names, 'static']),
+		unsafe: () => declaration_member_operator_comparison_greater_equal$step(values, [...names, 'unsafe']),
+		virtual: () => declaration_member_operator_comparison_greater_equal$step(values, [...names, 'virtual'])
+	});
+};
+const declaration_member_operator_comparison_greater_equal$step = (
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	const build = declaration_member_operator_comparison_greater_equal$path(values);
+	return names.length === 0
+		? build
+		: declaration_member_operator_comparison_greater_equal$steps(listing(build, names), values, names);
+};
+const declaration_member_operator_comparison_less$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_operator_comparison_less;
+		case 1:
+			return declaration_member_operator_comparison_less_public;
+		default:
+			return unstepped('declaration.member.operator.comparison.less', values, [['public']]);
+	}
+};
+const declaration_member_operator_comparison_less$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		public: () => declaration_member_operator_comparison_less$step(values | 1, names),
+		abstract: () => declaration_member_operator_comparison_less$step(values, [...names, 'abstract']),
+		checked: () => declaration_member_operator_comparison_less$step(values, [...names, 'checked']),
+		final: () => declaration_member_operator_comparison_less$step(values, [...names, 'final']),
+		override: () => declaration_member_operator_comparison_less$step(values, [...names, 'override']),
+		static: () => declaration_member_operator_comparison_less$step(values, [...names, 'static']),
+		unsafe: () => declaration_member_operator_comparison_less$step(values, [...names, 'unsafe']),
+		virtual: () => declaration_member_operator_comparison_less$step(values, [...names, 'virtual'])
+	});
+};
+const declaration_member_operator_comparison_less$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_operator_comparison_less$path(values);
+	return names.length === 0
+		? build
+		: declaration_member_operator_comparison_less$steps(listing(build, names), values, names);
+};
+const declaration_member_operator_comparison_less_equal$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_operator_comparison_less_equal;
+		case 1:
+			return declaration_member_operator_comparison_less_equal_public;
+		default:
+			return unstepped('declaration.member.operator.comparison.less_equal', values, [['public']]);
+	}
+};
+const declaration_member_operator_comparison_less_equal$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		public: () => declaration_member_operator_comparison_less_equal$step(values | 1, names),
+		abstract: () => declaration_member_operator_comparison_less_equal$step(values, [...names, 'abstract']),
+		checked: () => declaration_member_operator_comparison_less_equal$step(values, [...names, 'checked']),
+		final: () => declaration_member_operator_comparison_less_equal$step(values, [...names, 'final']),
+		override: () => declaration_member_operator_comparison_less_equal$step(values, [...names, 'override']),
+		static: () => declaration_member_operator_comparison_less_equal$step(values, [...names, 'static']),
+		unsafe: () => declaration_member_operator_comparison_less_equal$step(values, [...names, 'unsafe']),
+		virtual: () => declaration_member_operator_comparison_less_equal$step(values, [...names, 'virtual'])
+	});
+};
+const declaration_member_operator_comparison_less_equal$step = (
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	const build = declaration_member_operator_comparison_less_equal$path(values);
+	return names.length === 0
+		? build
+		: declaration_member_operator_comparison_less_equal$steps(listing(build, names), values, names);
+};
+const declaration_member_operator_comparison_not_equal$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_operator_comparison_not_equal;
+		case 1:
+			return declaration_member_operator_comparison_not_equal_public;
+		default:
+			return unstepped('declaration.member.operator.comparison.not_equal', values, [['public']]);
+	}
+};
+const declaration_member_operator_comparison_not_equal$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		public: () => declaration_member_operator_comparison_not_equal$step(values | 1, names),
+		abstract: () => declaration_member_operator_comparison_not_equal$step(values, [...names, 'abstract']),
+		checked: () => declaration_member_operator_comparison_not_equal$step(values, [...names, 'checked']),
+		final: () => declaration_member_operator_comparison_not_equal$step(values, [...names, 'final']),
+		override: () => declaration_member_operator_comparison_not_equal$step(values, [...names, 'override']),
+		static: () => declaration_member_operator_comparison_not_equal$step(values, [...names, 'static']),
+		unsafe: () => declaration_member_operator_comparison_not_equal$step(values, [...names, 'unsafe']),
+		virtual: () => declaration_member_operator_comparison_not_equal$step(values, [...names, 'virtual'])
+	});
+};
+const declaration_member_operator_comparison_not_equal$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_operator_comparison_not_equal$path(values);
+	return names.length === 0
+		? build
+		: declaration_member_operator_comparison_not_equal$steps(listing(build, names), values, names);
+};
+const declaration_member_operator_conversion_explicit$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_operator_conversion_explicit;
+		case 1:
+			return declaration_member_operator_conversion_explicit_public;
+		default:
+			return unstepped('declaration.member.operator.conversion.explicit', values, [['public']]);
+	}
+};
+const declaration_member_operator_conversion_explicit$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		public: () => declaration_member_operator_conversion_explicit$step(values | 1, names),
+		abstract: () => declaration_member_operator_conversion_explicit$step(values, [...names, 'abstract']),
+		checked: () => declaration_member_operator_conversion_explicit$step(values, [...names, 'checked']),
+		final: () => declaration_member_operator_conversion_explicit$step(values, [...names, 'final']),
+		override: () => declaration_member_operator_conversion_explicit$step(values, [...names, 'override']),
+		static: () => declaration_member_operator_conversion_explicit$step(values, [...names, 'static']),
+		unsafe: () => declaration_member_operator_conversion_explicit$step(values, [...names, 'unsafe']),
+		virtual: () => declaration_member_operator_conversion_explicit$step(values, [...names, 'virtual'])
+	});
+};
+const declaration_member_operator_conversion_explicit$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_operator_conversion_explicit$path(values);
+	return names.length === 0
+		? build
+		: declaration_member_operator_conversion_explicit$steps(listing(build, names), values, names);
+};
+const declaration_member_operator_conversion_implicit$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_operator_conversion_implicit;
+		case 1:
+			return declaration_member_operator_conversion_implicit_public;
+		default:
+			return unstepped('declaration.member.operator.conversion.implicit', values, [['public']]);
+	}
+};
+const declaration_member_operator_conversion_implicit$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		public: () => declaration_member_operator_conversion_implicit$step(values | 1, names),
+		abstract: () => declaration_member_operator_conversion_implicit$step(values, [...names, 'abstract']),
+		checked: () => declaration_member_operator_conversion_implicit$step(values, [...names, 'checked']),
+		final: () => declaration_member_operator_conversion_implicit$step(values, [...names, 'final']),
+		override: () => declaration_member_operator_conversion_implicit$step(values, [...names, 'override']),
+		static: () => declaration_member_operator_conversion_implicit$step(values, [...names, 'static']),
+		unsafe: () => declaration_member_operator_conversion_implicit$step(values, [...names, 'unsafe']),
+		virtual: () => declaration_member_operator_conversion_implicit$step(values, [...names, 'virtual'])
+	});
+};
+const declaration_member_operator_conversion_implicit$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_operator_conversion_implicit$path(values);
+	return names.length === 0
+		? build
+		: declaration_member_operator_conversion_implicit$steps(listing(build, names), values, names);
+};
+const declaration_member_operator_shift_left$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_operator_shift_left;
+		case 1:
+			return declaration_member_operator_shift_left_public;
+		default:
+			return unstepped('declaration.member.operator.shift.left', values, [['public']]);
+	}
+};
+const declaration_member_operator_shift_left$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		public: () => declaration_member_operator_shift_left$step(values | 1, names),
+		abstract: () => declaration_member_operator_shift_left$step(values, [...names, 'abstract']),
+		checked: () => declaration_member_operator_shift_left$step(values, [...names, 'checked']),
+		final: () => declaration_member_operator_shift_left$step(values, [...names, 'final']),
+		override: () => declaration_member_operator_shift_left$step(values, [...names, 'override']),
+		static: () => declaration_member_operator_shift_left$step(values, [...names, 'static']),
+		unsafe: () => declaration_member_operator_shift_left$step(values, [...names, 'unsafe']),
+		virtual: () => declaration_member_operator_shift_left$step(values, [...names, 'virtual'])
+	});
+};
+const declaration_member_operator_shift_left$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_operator_shift_left$path(values);
+	return names.length === 0
+		? build
+		: declaration_member_operator_shift_left$steps(listing(build, names), values, names);
+};
+const declaration_member_operator_shift_right$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_operator_shift_right;
+		case 1:
+			return declaration_member_operator_shift_right_public;
+		default:
+			return unstepped('declaration.member.operator.shift.right', values, [['public']]);
+	}
+};
+const declaration_member_operator_shift_right$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		public: () => declaration_member_operator_shift_right$step(values | 1, names),
+		abstract: () => declaration_member_operator_shift_right$step(values, [...names, 'abstract']),
+		checked: () => declaration_member_operator_shift_right$step(values, [...names, 'checked']),
+		final: () => declaration_member_operator_shift_right$step(values, [...names, 'final']),
+		override: () => declaration_member_operator_shift_right$step(values, [...names, 'override']),
+		static: () => declaration_member_operator_shift_right$step(values, [...names, 'static']),
+		unsafe: () => declaration_member_operator_shift_right$step(values, [...names, 'unsafe']),
+		virtual: () => declaration_member_operator_shift_right$step(values, [...names, 'virtual'])
+	});
+};
+const declaration_member_operator_shift_right$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_operator_shift_right$path(values);
+	return names.length === 0
+		? build
+		: declaration_member_operator_shift_right$steps(listing(build, names), values, names);
+};
+const declaration_member_operator_shift_right_unsigned$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_operator_shift_right_unsigned;
+		case 1:
+			return declaration_member_operator_shift_right_unsigned_public;
+		default:
+			return unstepped('declaration.member.operator.shift.right_unsigned', values, [['public']]);
+	}
+};
+const declaration_member_operator_shift_right_unsigned$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		public: () => declaration_member_operator_shift_right_unsigned$step(values | 1, names),
+		abstract: () => declaration_member_operator_shift_right_unsigned$step(values, [...names, 'abstract']),
+		checked: () => declaration_member_operator_shift_right_unsigned$step(values, [...names, 'checked']),
+		final: () => declaration_member_operator_shift_right_unsigned$step(values, [...names, 'final']),
+		override: () => declaration_member_operator_shift_right_unsigned$step(values, [...names, 'override']),
+		static: () => declaration_member_operator_shift_right_unsigned$step(values, [...names, 'static']),
+		unsafe: () => declaration_member_operator_shift_right_unsigned$step(values, [...names, 'unsafe']),
+		virtual: () => declaration_member_operator_shift_right_unsigned$step(values, [...names, 'virtual'])
+	});
+};
+const declaration_member_operator_shift_right_unsigned$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_operator_shift_right_unsigned$path(values);
+	return names.length === 0
+		? build
+		: declaration_member_operator_shift_right_unsigned$steps(listing(build, names), values, names);
+};
+const declaration_member_operator_unary_bitwise_not$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_operator_unary_bitwise_not;
+		case 1:
+			return declaration_member_operator_unary_bitwise_not_public;
+		default:
+			return unstepped('declaration.member.operator.unary.bitwise_not', values, [['public']]);
+	}
+};
+const declaration_member_operator_unary_bitwise_not$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		public: () => declaration_member_operator_unary_bitwise_not$step(values | 1, names),
+		abstract: () => declaration_member_operator_unary_bitwise_not$step(values, [...names, 'abstract']),
+		checked: () => declaration_member_operator_unary_bitwise_not$step(values, [...names, 'checked']),
+		final: () => declaration_member_operator_unary_bitwise_not$step(values, [...names, 'final']),
+		override: () => declaration_member_operator_unary_bitwise_not$step(values, [...names, 'override']),
+		static: () => declaration_member_operator_unary_bitwise_not$step(values, [...names, 'static']),
+		unsafe: () => declaration_member_operator_unary_bitwise_not$step(values, [...names, 'unsafe']),
+		virtual: () => declaration_member_operator_unary_bitwise_not$step(values, [...names, 'virtual'])
+	});
+};
+const declaration_member_operator_unary_bitwise_not$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_operator_unary_bitwise_not$path(values);
+	return names.length === 0
+		? build
+		: declaration_member_operator_unary_bitwise_not$steps(listing(build, names), values, names);
+};
+const declaration_member_operator_unary_not$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_operator_unary_not;
+		case 1:
+			return declaration_member_operator_unary_not_public;
+		default:
+			return unstepped('declaration.member.operator.unary.not', values, [['public']]);
+	}
+};
+const declaration_member_operator_unary_not$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		public: () => declaration_member_operator_unary_not$step(values | 1, names),
+		abstract: () => declaration_member_operator_unary_not$step(values, [...names, 'abstract']),
+		checked: () => declaration_member_operator_unary_not$step(values, [...names, 'checked']),
+		final: () => declaration_member_operator_unary_not$step(values, [...names, 'final']),
+		override: () => declaration_member_operator_unary_not$step(values, [...names, 'override']),
+		static: () => declaration_member_operator_unary_not$step(values, [...names, 'static']),
+		unsafe: () => declaration_member_operator_unary_not$step(values, [...names, 'unsafe']),
+		virtual: () => declaration_member_operator_unary_not$step(values, [...names, 'virtual'])
+	});
+};
+const declaration_member_operator_unary_not$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_operator_unary_not$path(values);
+	return names.length === 0 ? build : declaration_member_operator_unary_not$steps(listing(build, names), values, names);
+};
+const declaration_member_operator_update_decrement$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_operator_update_decrement;
+		case 1:
+			return declaration_member_operator_update_decrement_public;
+		default:
+			return unstepped('declaration.member.operator.update.decrement', values, [['public']]);
+	}
+};
+const declaration_member_operator_update_decrement$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		public: () => declaration_member_operator_update_decrement$step(values | 1, names),
+		abstract: () => declaration_member_operator_update_decrement$step(values, [...names, 'abstract']),
+		checked: () => declaration_member_operator_update_decrement$step(values, [...names, 'checked']),
+		final: () => declaration_member_operator_update_decrement$step(values, [...names, 'final']),
+		override: () => declaration_member_operator_update_decrement$step(values, [...names, 'override']),
+		static: () => declaration_member_operator_update_decrement$step(values, [...names, 'static']),
+		unsafe: () => declaration_member_operator_update_decrement$step(values, [...names, 'unsafe']),
+		virtual: () => declaration_member_operator_update_decrement$step(values, [...names, 'virtual'])
+	});
+};
+const declaration_member_operator_update_decrement$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_operator_update_decrement$path(values);
+	return names.length === 0
+		? build
+		: declaration_member_operator_update_decrement$steps(listing(build, names), values, names);
+};
+const declaration_member_operator_update_increment$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_operator_update_increment;
+		case 1:
+			return declaration_member_operator_update_increment_public;
+		default:
+			return unstepped('declaration.member.operator.update.increment', values, [['public']]);
+	}
+};
+const declaration_member_operator_update_increment$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		public: () => declaration_member_operator_update_increment$step(values | 1, names),
+		abstract: () => declaration_member_operator_update_increment$step(values, [...names, 'abstract']),
+		checked: () => declaration_member_operator_update_increment$step(values, [...names, 'checked']),
+		final: () => declaration_member_operator_update_increment$step(values, [...names, 'final']),
+		override: () => declaration_member_operator_update_increment$step(values, [...names, 'override']),
+		static: () => declaration_member_operator_update_increment$step(values, [...names, 'static']),
+		unsafe: () => declaration_member_operator_update_increment$step(values, [...names, 'unsafe']),
+		virtual: () => declaration_member_operator_update_increment$step(values, [...names, 'virtual'])
+	});
+};
+const declaration_member_operator_update_increment$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_operator_update_increment$path(values);
+	return names.length === 0
+		? build
+		: declaration_member_operator_update_increment$steps(listing(build, names), values, names);
+};
+const declaration_member_property$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_property;
+		case 64:
+			return declaration_member_property_extern;
+		case 65:
+			return declaration_member_property_extern_private;
+		case 67:
+			return declaration_member_property_extern_private_protected;
+		case 68:
+			return declaration_member_property_extern_protected;
+		case 76:
+			return declaration_member_property_extern_protected_internal;
+		case 80:
+			return declaration_member_property_extern_public;
+		case 112:
+			return declaration_member_property_extern_public_internal;
+		case 1:
+			return declaration_member_property_private;
+		case 3:
+			return declaration_member_property_private_protected;
+		case 4:
+			return declaration_member_property_protected;
+		case 12:
+			return declaration_member_property_protected_internal;
+		case 16:
+			return declaration_member_property_public;
+		case 48:
+			return declaration_member_property_public_internal;
+		default:
+			return unstepped('declaration.member.property', values, [
+				['private', 'private.protected', 'protected', 'protected.internal', 'public', 'public.internal'],
+				['extern']
+			]);
+	}
+};
+const declaration_member_property$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, {
+		protected: () => declaration_member_property$step((values & 1) !== 0 ? values | 2 : values | 4, names),
+		internal: () => declaration_member_property$step((values & 4) !== 0 ? values | 8 : values | 32, names),
+		private: () => declaration_member_property$step(values | 1, names),
+		public: () => declaration_member_property$step(values | 16, names),
+		extern: () => declaration_member_property$step(values | 64, names),
+		final: () => declaration_member_property$step(values, [...names, 'final']),
+		hiding: () => declaration_member_property$step(values, [...names, 'hiding']),
+		override: () => declaration_member_property$step(values, [...names, 'override']),
+		partial: () => declaration_member_property$step(values, [...names, 'partial']),
+		readonly: () => declaration_member_property$step(values, [...names, 'readonly']),
+		required: () => declaration_member_property$step(values, [...names, 'required']),
+		static: () => declaration_member_property$step(values, [...names, 'static']),
+		unsafe: () => declaration_member_property$step(values, [...names, 'unsafe']),
+		virtual: () => declaration_member_property$step(values, [...names, 'virtual'])
+	});
+};
+const declaration_member_property$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_property$path(values);
+	return names.length === 0 ? build : declaration_member_property$steps(listing(build, names), values, names);
+};
+const declaration_member_property_signature_abstract$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_member_property_signature_abstract;
+		case 1:
+			return declaration_member_property_signature_abstract_private;
+		case 3:
+			return declaration_member_property_signature_abstract_private_protected;
+		case 4:
+			return declaration_member_property_signature_abstract_protected;
+		case 12:
+			return declaration_member_property_signature_abstract_protected_internal;
+		case 16:
+			return declaration_member_property_signature_abstract_public;
+		case 48:
+			return declaration_member_property_signature_abstract_public_internal;
+		default:
+			return unstepped('declaration.member.property.signature.abstract', values, [
+				['private', 'private.protected', 'protected', 'protected.internal', 'public', 'public.internal']
+			]);
+	}
+};
+const declaration_member_property_signature_abstract$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		protected: () =>
+			declaration_member_property_signature_abstract$step((values & 1) !== 0 ? values | 2 : values | 4, names),
+		internal: () =>
+			declaration_member_property_signature_abstract$step((values & 4) !== 0 ? values | 8 : values | 32, names),
+		private: () => declaration_member_property_signature_abstract$step(values | 1, names),
+		public: () => declaration_member_property_signature_abstract$step(values | 16, names),
+		final: () => declaration_member_property_signature_abstract$step(values, [...names, 'final']),
+		hiding: () => declaration_member_property_signature_abstract$step(values, [...names, 'hiding']),
+		override: () => declaration_member_property_signature_abstract$step(values, [...names, 'override']),
+		partial: () => declaration_member_property_signature_abstract$step(values, [...names, 'partial']),
+		readonly: () => declaration_member_property_signature_abstract$step(values, [...names, 'readonly']),
+		required: () => declaration_member_property_signature_abstract$step(values, [...names, 'required']),
+		static: () => declaration_member_property_signature_abstract$step(values, [...names, 'static']),
+		unsafe: () => declaration_member_property_signature_abstract$step(values, [...names, 'unsafe']),
+		virtual: () => declaration_member_property_signature_abstract$step(values, [...names, 'virtual'])
+	});
+};
+const declaration_member_property_signature_abstract$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_member_property_signature_abstract$path(values);
+	return names.length === 0
+		? build
+		: declaration_member_property_signature_abstract$steps(listing(build, names), values, names);
+};
+const declaration_parameter_input_variable$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_parameter_input_variable;
+		default:
+			return unstepped('declaration.parameter.input.variable', values, []);
+	}
+};
+const declaration_parameter_input_variable$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		extension: () => declaration_parameter_input_variable$step(values, [...names, 'extension']),
+		scoped: () => declaration_parameter_input_variable$step(values, [...names, 'scoped'])
+	});
+};
+const declaration_parameter_input_variable$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_parameter_input_variable$path(values);
+	return names.length === 0 ? build : declaration_parameter_input_variable$steps(listing(build, names), values, names);
+};
+const declaration_type_class$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_type_class;
+		case 1:
+			return declaration_type_class_private;
+		case 3:
+			return declaration_type_class_private_file;
+		case 5:
+			return declaration_type_class_private_protected;
+		case 8:
+			return declaration_type_class_protected;
+		case 24:
+			return declaration_type_class_protected_internal;
+		case 32:
+			return declaration_type_class_public;
+		case 96:
+			return declaration_type_class_public_internal;
+		default:
+			return unstepped('declaration.type.class', values, [
+				['private', 'private.file', 'private.protected', 'protected', 'protected.internal', 'public', 'public.internal']
+			]);
+	}
+};
+const declaration_type_class$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, {
+		file: () => declaration_type_class$step(values | 2, names),
+		protected: () => declaration_type_class$step((values & 1) !== 0 ? values | 4 : values | 8, names),
+		internal: () => declaration_type_class$step((values & 8) !== 0 ? values | 16 : values | 64, names),
+		private: () => declaration_type_class$step(values | 1, names),
+		public: () => declaration_type_class$step(values | 32, names),
+		abstract: () => declaration_type_class$step(values, [...names, 'abstract']),
+		final: () => declaration_type_class$step(values, [...names, 'final']),
+		hiding: () => declaration_type_class$step(values, [...names, 'hiding']),
+		partial: () => declaration_type_class$step(values, [...names, 'partial']),
+		static: () => declaration_type_class$step(values, [...names, 'static']),
+		unsafe: () => declaration_type_class$step(values, [...names, 'unsafe'])
+	});
+};
+const declaration_type_class$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_type_class$path(values);
+	return names.length === 0 ? build : declaration_type_class$steps(listing(build, names), values, names);
+};
+const declaration_type_class_record$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_type_class_record;
+		case 1:
+			return declaration_type_class_record_private;
+		case 3:
+			return declaration_type_class_record_private_file;
+		case 5:
+			return declaration_type_class_record_private_protected;
+		case 8:
+			return declaration_type_class_record_protected;
+		case 24:
+			return declaration_type_class_record_protected_internal;
+		case 32:
+			return declaration_type_class_record_public;
+		case 96:
+			return declaration_type_class_record_public_internal;
+		default:
+			return unstepped('declaration.type.class.record', values, [
+				['private', 'private.file', 'private.protected', 'protected', 'protected.internal', 'public', 'public.internal']
+			]);
+	}
+};
+const declaration_type_class_record$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, {
+		file: () => declaration_type_class_record$step(values | 2, names),
+		protected: () => declaration_type_class_record$step((values & 1) !== 0 ? values | 4 : values | 8, names),
+		internal: () => declaration_type_class_record$step((values & 8) !== 0 ? values | 16 : values | 64, names),
+		private: () => declaration_type_class_record$step(values | 1, names),
+		public: () => declaration_type_class_record$step(values | 32, names),
+		abstract: () => declaration_type_class_record$step(values, [...names, 'abstract']),
+		final: () => declaration_type_class_record$step(values, [...names, 'final']),
+		hiding: () => declaration_type_class_record$step(values, [...names, 'hiding']),
+		partial: () => declaration_type_class_record$step(values, [...names, 'partial']),
+		unsafe: () => declaration_type_class_record$step(values, [...names, 'unsafe'])
+	});
+};
+const declaration_type_class_record$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_type_class_record$path(values);
+	return names.length === 0 ? build : declaration_type_class_record$steps(listing(build, names), values, names);
+};
+const declaration_type_delegate$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_type_delegate;
+		case 1:
+			return declaration_type_delegate_private;
+		case 3:
+			return declaration_type_delegate_private_file;
+		case 5:
+			return declaration_type_delegate_private_protected;
+		case 8:
+			return declaration_type_delegate_protected;
+		case 24:
+			return declaration_type_delegate_protected_internal;
+		case 32:
+			return declaration_type_delegate_public;
+		case 96:
+			return declaration_type_delegate_public_internal;
+		default:
+			return unstepped('declaration.type.delegate', values, [
+				['private', 'private.file', 'private.protected', 'protected', 'protected.internal', 'public', 'public.internal']
+			]);
+	}
+};
+const declaration_type_delegate$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, {
+		file: () => declaration_type_delegate$step(values | 2, names),
+		protected: () => declaration_type_delegate$step((values & 1) !== 0 ? values | 4 : values | 8, names),
+		internal: () => declaration_type_delegate$step((values & 8) !== 0 ? values | 16 : values | 64, names),
+		private: () => declaration_type_delegate$step(values | 1, names),
+		public: () => declaration_type_delegate$step(values | 32, names),
+		hiding: () => declaration_type_delegate$step(values, [...names, 'hiding']),
+		unsafe: () => declaration_type_delegate$step(values, [...names, 'unsafe'])
+	});
+};
+const declaration_type_delegate$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_type_delegate$path(values);
+	return names.length === 0 ? build : declaration_type_delegate$steps(listing(build, names), values, names);
+};
+const declaration_type_enum$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_type_enum;
+		case 1:
+			return declaration_type_enum_private;
+		case 3:
+			return declaration_type_enum_private_file;
+		case 5:
+			return declaration_type_enum_private_protected;
+		case 8:
+			return declaration_type_enum_protected;
+		case 24:
+			return declaration_type_enum_protected_internal;
+		case 32:
+			return declaration_type_enum_public;
+		case 96:
+			return declaration_type_enum_public_internal;
+		default:
+			return unstepped('declaration.type.enum', values, [
+				['private', 'private.file', 'private.protected', 'protected', 'protected.internal', 'public', 'public.internal']
+			]);
+	}
+};
+const declaration_type_enum$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, {
+		file: () => declaration_type_enum$step(values | 2, names),
+		protected: () => declaration_type_enum$step((values & 1) !== 0 ? values | 4 : values | 8, names),
+		internal: () => declaration_type_enum$step((values & 8) !== 0 ? values | 16 : values | 64, names),
+		private: () => declaration_type_enum$step(values | 1, names),
+		public: () => declaration_type_enum$step(values | 32, names),
+		hiding: () => declaration_type_enum$step(values, [...names, 'hiding'])
+	});
+};
+const declaration_type_enum$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_type_enum$path(values);
+	return names.length === 0 ? build : declaration_type_enum$steps(listing(build, names), values, names);
+};
+const declaration_type_interface$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_type_interface;
+		case 1:
+			return declaration_type_interface_private;
+		case 3:
+			return declaration_type_interface_private_file;
+		case 5:
+			return declaration_type_interface_private_protected;
+		case 8:
+			return declaration_type_interface_protected;
+		case 24:
+			return declaration_type_interface_protected_internal;
+		case 32:
+			return declaration_type_interface_public;
+		case 96:
+			return declaration_type_interface_public_internal;
+		default:
+			return unstepped('declaration.type.interface', values, [
+				['private', 'private.file', 'private.protected', 'protected', 'protected.internal', 'public', 'public.internal']
+			]);
+	}
+};
+const declaration_type_interface$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, {
+		file: () => declaration_type_interface$step(values | 2, names),
+		protected: () => declaration_type_interface$step((values & 1) !== 0 ? values | 4 : values | 8, names),
+		internal: () => declaration_type_interface$step((values & 8) !== 0 ? values | 16 : values | 64, names),
+		private: () => declaration_type_interface$step(values | 1, names),
+		public: () => declaration_type_interface$step(values | 32, names),
+		hiding: () => declaration_type_interface$step(values, [...names, 'hiding']),
+		partial: () => declaration_type_interface$step(values, [...names, 'partial']),
+		unsafe: () => declaration_type_interface$step(values, [...names, 'unsafe'])
+	});
+};
+const declaration_type_interface$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_type_interface$path(values);
+	return names.length === 0 ? build : declaration_type_interface$steps(listing(build, names), values, names);
+};
+const declaration_type_struct$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_type_struct;
+		case 1:
+			return declaration_type_struct_private;
+		case 3:
+			return declaration_type_struct_private_file;
+		case 5:
+			return declaration_type_struct_private_protected;
+		case 8:
+			return declaration_type_struct_protected;
+		case 24:
+			return declaration_type_struct_protected_internal;
+		case 32:
+			return declaration_type_struct_public;
+		case 96:
+			return declaration_type_struct_public_internal;
+		default:
+			return unstepped('declaration.type.struct', values, [
+				['private', 'private.file', 'private.protected', 'protected', 'protected.internal', 'public', 'public.internal']
+			]);
+	}
+};
+const declaration_type_struct$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, {
+		file: () => declaration_type_struct$step(values | 2, names),
+		protected: () => declaration_type_struct$step((values & 1) !== 0 ? values | 4 : values | 8, names),
+		internal: () => declaration_type_struct$step((values & 8) !== 0 ? values | 16 : values | 64, names),
+		private: () => declaration_type_struct$step(values | 1, names),
+		public: () => declaration_type_struct$step(values | 32, names),
+		byRefLike: () => declaration_type_struct$step(values, [...names, 'byRefLike']),
+		hiding: () => declaration_type_struct$step(values, [...names, 'hiding']),
+		partial: () => declaration_type_struct$step(values, [...names, 'partial']),
+		readonly: () => declaration_type_struct$step(values, [...names, 'readonly']),
+		unsafe: () => declaration_type_struct$step(values, [...names, 'unsafe'])
+	});
+};
+const declaration_type_struct$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_type_struct$path(values);
+	return names.length === 0 ? build : declaration_type_struct$steps(listing(build, names), values, names);
+};
+const declaration_type_struct_record$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_type_struct_record;
+		case 1:
+			return declaration_type_struct_record_private;
+		case 3:
+			return declaration_type_struct_record_private_file;
+		case 5:
+			return declaration_type_struct_record_private_protected;
+		case 8:
+			return declaration_type_struct_record_protected;
+		case 24:
+			return declaration_type_struct_record_protected_internal;
+		case 32:
+			return declaration_type_struct_record_public;
+		case 96:
+			return declaration_type_struct_record_public_internal;
+		default:
+			return unstepped('declaration.type.struct.record', values, [
+				['private', 'private.file', 'private.protected', 'protected', 'protected.internal', 'public', 'public.internal']
+			]);
+	}
+};
+const declaration_type_struct_record$steps = (
+	build: PathBuild,
+	values: number,
+	names: readonly string[]
+): PathBuild => {
+	return steps(build, {
+		file: () => declaration_type_struct_record$step(values | 2, names),
+		protected: () => declaration_type_struct_record$step((values & 1) !== 0 ? values | 4 : values | 8, names),
+		internal: () => declaration_type_struct_record$step((values & 8) !== 0 ? values | 16 : values | 64, names),
+		private: () => declaration_type_struct_record$step(values | 1, names),
+		public: () => declaration_type_struct_record$step(values | 32, names),
+		hiding: () => declaration_type_struct_record$step(values, [...names, 'hiding']),
+		partial: () => declaration_type_struct_record$step(values, [...names, 'partial']),
+		readonly: () => declaration_type_struct_record$step(values, [...names, 'readonly']),
+		unsafe: () => declaration_type_struct_record$step(values, [...names, 'unsafe'])
+	});
+};
+const declaration_type_struct_record$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_type_struct_record$path(values);
+	return names.length === 0 ? build : declaration_type_struct_record$steps(listing(build, names), values, names);
+};
+const declaration_type_parameter$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_type_parameter;
+		default:
+			return unstepped('declaration.type_parameter', values, []);
+	}
+};
+const declaration_type_parameter$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, {
+		contravariant: () => declaration_type_parameter$step(values, [...names, 'contravariant']),
+		covariant: () => declaration_type_parameter$step(values, [...names, 'covariant'])
+	});
+};
+const declaration_type_parameter$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_type_parameter$path(values);
+	return names.length === 0 ? build : declaration_type_parameter$steps(listing(build, names), values, names);
+};
+const declaration_variable_constant$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return declaration_variable_constant;
+		default:
+			return unstepped('declaration.variable.constant', values, []);
+	}
+};
+const declaration_variable_constant$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, {
+		async: () => declaration_variable_constant$step(values, [...names, 'async']),
+		disposable: () => declaration_variable_constant$step(values, [...names, 'disposable'])
+	});
+};
+const declaration_variable_constant$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = declaration_variable_constant$path(values);
+	return names.length === 0 ? build : declaration_variable_constant$steps(listing(build, names), values, names);
+};
+const expression_function$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return expression_function;
+		default:
+			return unstepped('expression.function', values, []);
+	}
+};
+const expression_function$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, {
+		async: () => expression_function$step(values, [...names, 'async']),
+		static: () => expression_function$step(values, [...names, 'static'])
+	});
+};
+const expression_function$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = expression_function$path(values);
+	return names.length === 0 ? build : expression_function$steps(listing(build, names), values, names);
+};
+const expression_lambda$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return expression_lambda;
+		default:
+			return unstepped('expression.lambda', values, []);
+	}
+};
+const expression_lambda$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, {
+		async: () => expression_lambda$step(values, [...names, 'async']),
+		static: () => expression_lambda$step(values, [...names, 'static'])
+	});
+};
+const expression_lambda$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = expression_lambda$path(values);
+	return names.length === 0 ? build : expression_lambda$steps(listing(build, names), values, names);
+};
+const expression_member$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return expression_member;
+		default:
+			return unstepped('expression.member', values, []);
+	}
+};
+const expression_member$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, { optionalChain: () => expression_member$step(values, [...names, 'optionalChain']) });
+};
+const expression_member$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = expression_member$path(values);
+	return names.length === 0 ? build : expression_member$steps(listing(build, names), values, names);
+};
+const expression_reference$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return expression_reference;
+		default:
+			return unstepped('expression.reference', values, []);
+	}
+};
+const expression_reference$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, { raw: () => expression_reference$step(values, [...names, 'raw']) });
+};
+const expression_reference$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = expression_reference$path(values);
+	return names.length === 0 ? build : expression_reference$steps(listing(build, names), values, names);
+};
+const expression_subscript$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return expression_subscript;
+		default:
+			return unstepped('expression.subscript', values, []);
+	}
+};
+const expression_subscript$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, { optionalChain: () => expression_subscript$step(values, [...names, 'optionalChain']) });
+};
+const expression_subscript$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = expression_subscript$path(values);
+	return names.length === 0 ? build : expression_subscript$steps(listing(build, names), values, names);
+};
+const expression_update_decrement$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return expression_update_decrement;
+		default:
+			return unstepped('expression.update.decrement', values, []);
+	}
+};
+const expression_update_decrement$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, { prefix: () => expression_update_decrement$step(values, [...names, 'prefix']) });
+};
+const expression_update_decrement$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = expression_update_decrement$path(values);
+	return names.length === 0 ? build : expression_update_decrement$steps(listing(build, names), values, names);
+};
+const expression_update_increment$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return expression_update_increment;
+		default:
+			return unstepped('expression.update.increment', values, []);
+	}
+};
+const expression_update_increment$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, { prefix: () => expression_update_increment$step(values, [...names, 'prefix']) });
+};
+const expression_update_increment$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = expression_update_increment$path(values);
+	return names.length === 0 ? build : expression_update_increment$steps(listing(build, names), values, names);
+};
+const statement_import$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return statement_import;
+		default:
+			return unstepped('statement.import', values, []);
+	}
+};
+const statement_import$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, {
+		global: () => statement_import$step(values, [...names, 'global']),
+		static: () => statement_import$step(values, [...names, 'static']),
+		unsafe: () => statement_import$step(values, [...names, 'unsafe'])
+	});
+};
+const statement_import$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = statement_import$path(values);
+	return names.length === 0 ? build : statement_import$steps(listing(build, names), values, names);
+};
+const statement_loop_for_each$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return statement_loop_for_each;
+		default:
+			return unstepped('statement.loop.for_each', values, []);
+	}
+};
+const statement_loop_for_each$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, { async: () => statement_loop_for_each$step(values, [...names, 'async']) });
+};
+const statement_loop_for_each$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = statement_loop_for_each$path(values);
+	return names.length === 0 ? build : statement_loop_for_each$steps(listing(build, names), values, names);
+};
+const statement_resource$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return statement_resource;
+		default:
+			return unstepped('statement.resource', values, []);
+	}
+};
+const statement_resource$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, { async: () => statement_resource$step(values, [...names, 'async']) });
+};
+const statement_resource$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = statement_resource$path(values);
+	return names.length === 0 ? build : statement_resource$steps(listing(build, names), values, names);
+};
+const type_expression_reference$path = (values: number): PathBuild => {
+	switch (values) {
+		case 0:
+			return type_expression_reference;
+		default:
+			return unstepped('type.expression.reference', values, []);
+	}
+};
+const type_expression_reference$steps = (build: PathBuild, values: number, names: readonly string[]): PathBuild => {
+	return steps(build, { readonly: () => type_expression_reference$step(values, [...names, 'readonly']) });
+};
+const type_expression_reference$step = (values: number, names: readonly string[]): PathBuild => {
+	const build = type_expression_reference$path(values);
+	return names.length === 0 ? build : type_expression_reference$steps(listing(build, names), values, names);
+};
 export const portableBuild = {
 	argument: {
 		input: argument_input as StatedBuild<typeof argument_input, CsharpMap, 'argument.input'>,
@@ -360689,7 +365860,13 @@ export const portableBuild = {
 		bounds: {
 			constructor: clause_bounds_constructor,
 			non_null: clause_bounds_non_null,
-			reference_type: clause_bounds_reference_type,
+			reference_type: clause_bounds_reference_type$steps(clause_bounds_reference_type, 0, []) as ModifierSteps<
+				Builds,
+				Leads,
+				Wraps,
+				CsharpMap,
+				'clause.bounds.reference_type'
+			>,
 			unmanaged: clause_bounds_unmanaged,
 			value_type: clause_bounds_value_type
 		},
@@ -360745,70 +365922,49 @@ export const portableBuild = {
 		line: Object.assign(comment_line, { doc: comment_line_doc })
 	},
 	declaration: {
-		constant: Object.assign(
-			declaration_constant as StatedBuild<typeof declaration_constant, CsharpMap, 'declaration.constant'>,
-			{
-				private: Object.assign(
-					declaration_constant_private as StatedBuild<
-						typeof declaration_constant_private,
-						CsharpMap,
-						'declaration.constant.private'
-					>,
-					{
-						protected: declaration_constant_private_protected as StatedBuild<
-							typeof declaration_constant_private_protected,
-							CsharpMap,
-							'declaration.constant.private.protected'
-						>
-					}
+		constant: declaration_constant$steps(
+			Object.assign(declaration_constant, {
+				private: declaration_constant$steps(
+					Object.assign(declaration_constant_private, {
+						protected: declaration_constant$steps(declaration_constant_private_protected, 3, [])
+					}),
+					1,
+					[]
 				),
-				protected: Object.assign(
-					declaration_constant_protected as StatedBuild<
-						typeof declaration_constant_protected,
-						CsharpMap,
-						'declaration.constant.protected'
-					>,
-					{
-						internal: declaration_constant_protected_internal as StatedBuild<
-							typeof declaration_constant_protected_internal,
-							CsharpMap,
-							'declaration.constant.protected.internal'
-						>
-					}
+				protected: declaration_constant$steps(
+					Object.assign(declaration_constant_protected, {
+						internal: declaration_constant$steps(declaration_constant_protected_internal, 12, [])
+					}),
+					4,
+					[]
 				),
-				public: Object.assign(
-					declaration_constant_public as StatedBuild<
-						typeof declaration_constant_public,
-						CsharpMap,
-						'declaration.constant.public'
-					>,
-					{
-						internal: declaration_constant_public_internal as StatedBuild<
-							typeof declaration_constant_public_internal,
-							CsharpMap,
-							'declaration.constant.public.internal'
-						>
-					}
+				public: declaration_constant$steps(
+					Object.assign(declaration_constant_public, {
+						internal: declaration_constant$steps(declaration_constant_public_internal, 48, [])
+					}),
+					16,
+					[]
 				)
-			}
-		),
+			}),
+			0,
+			[]
+		) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.constant'>,
 		function: Object.assign(
-			declaration_function as StatedBuild<typeof declaration_function, CsharpMap, 'declaration.function'>,
+			declaration_function$steps(declaration_function, 0, []) as ModifierSteps<
+				Builds,
+				Leads,
+				Wraps,
+				CsharpMap,
+				'declaration.function'
+			>,
 			{
-				signature: Object.assign(
-					declaration_function_signature as StatedBuild<
-						typeof declaration_function_signature,
-						CsharpMap,
-						'declaration.function.signature'
-					>,
-					{
-						extern: declaration_function_signature_extern as StatedBuild<
-							typeof declaration_function_signature_extern,
-							CsharpMap,
-							'declaration.function.signature.extern'
-						>
-					}
-				)
+				signature: declaration_function_signature$steps(
+					Object.assign(declaration_function_signature, {
+						extern: declaration_function_signature$steps(declaration_function_signature_extern, 1, [])
+					}),
+					0,
+					[]
+				) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.function.signature'>
 			}
 		),
 		import: {
@@ -360826,597 +365982,527 @@ export const portableBuild = {
 		member: {
 			accessor: {
 				adder: Object.assign(
-					declaration_member_accessor_adder as StatedBuild<
-						typeof declaration_member_accessor_adder,
-						CsharpMap,
-						'declaration.member.accessor.adder'
-					>,
+					declaration_member_accessor_adder$steps(
+						Object.assign(declaration_member_accessor_adder, {
+							private: declaration_member_accessor_adder$steps(
+								Object.assign(declaration_member_accessor_adder_private, {
+									protected: declaration_member_accessor_adder$steps(
+										declaration_member_accessor_adder_private_protected,
+										3,
+										[]
+									)
+								}),
+								1,
+								[]
+							),
+							protected: declaration_member_accessor_adder$steps(
+								Object.assign(declaration_member_accessor_adder_protected, {
+									internal: declaration_member_accessor_adder$steps(
+										declaration_member_accessor_adder_protected_internal,
+										12,
+										[]
+									)
+								}),
+								4,
+								[]
+							),
+							public: declaration_member_accessor_adder$steps(
+								Object.assign(declaration_member_accessor_adder_public, {
+									internal: declaration_member_accessor_adder$steps(
+										declaration_member_accessor_adder_public_internal,
+										48,
+										[]
+									)
+								}),
+								16,
+								[]
+							)
+						}),
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.accessor.adder'>,
 					{
-						private: Object.assign(
-							declaration_member_accessor_adder_private as StatedBuild<
-								typeof declaration_member_accessor_adder_private,
-								CsharpMap,
-								'declaration.member.accessor.adder.private'
-							>,
-							{
-								protected: declaration_member_accessor_adder_private_protected as StatedBuild<
-									typeof declaration_member_accessor_adder_private_protected,
-									CsharpMap,
-									'declaration.member.accessor.adder.private.protected'
-								>
-							}
-						),
-						protected: Object.assign(
-							declaration_member_accessor_adder_protected as StatedBuild<
-								typeof declaration_member_accessor_adder_protected,
-								CsharpMap,
-								'declaration.member.accessor.adder.protected'
-							>,
-							{
-								internal: declaration_member_accessor_adder_protected_internal as StatedBuild<
-									typeof declaration_member_accessor_adder_protected_internal,
-									CsharpMap,
-									'declaration.member.accessor.adder.protected.internal'
-								>
-							}
-						),
-						public: {
-							internal: declaration_member_accessor_adder_public_internal as StatedBuild<
-								typeof declaration_member_accessor_adder_public_internal,
-								CsharpMap,
-								'declaration.member.accessor.adder.public.internal'
-							>
-						},
-						signature: Object.assign(
-							declaration_member_accessor_adder_signature as StatedBuild<
-								typeof declaration_member_accessor_adder_signature,
-								CsharpMap,
-								'declaration.member.accessor.adder.signature'
-							>,
-							{
-								private: Object.assign(
-									declaration_member_accessor_adder_signature_private as StatedBuild<
-										typeof declaration_member_accessor_adder_signature_private,
-										CsharpMap,
-										'declaration.member.accessor.adder.signature.private'
-									>,
-									{
-										protected: declaration_member_accessor_adder_signature_private_protected as StatedBuild<
-											typeof declaration_member_accessor_adder_signature_private_protected,
-											CsharpMap,
-											'declaration.member.accessor.adder.signature.private.protected'
-										>
-									}
+						signature: declaration_member_accessor_adder_signature$steps(
+							Object.assign(declaration_member_accessor_adder_signature, {
+								private: declaration_member_accessor_adder_signature$steps(
+									Object.assign(declaration_member_accessor_adder_signature_private, {
+										protected: declaration_member_accessor_adder_signature$steps(
+											declaration_member_accessor_adder_signature_private_protected,
+											3,
+											[]
+										)
+									}),
+									1,
+									[]
 								),
-								protected: Object.assign(
-									declaration_member_accessor_adder_signature_protected as StatedBuild<
-										typeof declaration_member_accessor_adder_signature_protected,
-										CsharpMap,
-										'declaration.member.accessor.adder.signature.protected'
-									>,
-									{
-										internal: declaration_member_accessor_adder_signature_protected_internal as StatedBuild<
-											typeof declaration_member_accessor_adder_signature_protected_internal,
-											CsharpMap,
-											'declaration.member.accessor.adder.signature.protected.internal'
-										>
-									}
+								protected: declaration_member_accessor_adder_signature$steps(
+									Object.assign(declaration_member_accessor_adder_signature_protected, {
+										internal: declaration_member_accessor_adder_signature$steps(
+											declaration_member_accessor_adder_signature_protected_internal,
+											12,
+											[]
+										)
+									}),
+									4,
+									[]
 								),
-								public: {
-									internal: declaration_member_accessor_adder_signature_public_internal as StatedBuild<
-										typeof declaration_member_accessor_adder_signature_public_internal,
-										CsharpMap,
-										'declaration.member.accessor.adder.signature.public.internal'
-									>
-								}
-							}
-						)
+								public: declaration_member_accessor_adder_signature$steps(
+									Object.assign(declaration_member_accessor_adder_signature_public, {
+										internal: declaration_member_accessor_adder_signature$steps(
+											declaration_member_accessor_adder_signature_public_internal,
+											48,
+											[]
+										)
+									}),
+									16,
+									[]
+								)
+							}),
+							0,
+							[]
+						) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.accessor.adder.signature'>
 					}
 				),
 				getter: Object.assign(
-					declaration_member_accessor_getter as StatedBuild<
-						typeof declaration_member_accessor_getter,
-						CsharpMap,
-						'declaration.member.accessor.getter'
-					>,
+					declaration_member_accessor_getter$steps(
+						Object.assign(declaration_member_accessor_getter, {
+							private: declaration_member_accessor_getter$steps(
+								Object.assign(declaration_member_accessor_getter_private, {
+									protected: declaration_member_accessor_getter$steps(
+										declaration_member_accessor_getter_private_protected,
+										3,
+										[]
+									)
+								}),
+								1,
+								[]
+							),
+							protected: declaration_member_accessor_getter$steps(
+								Object.assign(declaration_member_accessor_getter_protected, {
+									internal: declaration_member_accessor_getter$steps(
+										declaration_member_accessor_getter_protected_internal,
+										12,
+										[]
+									)
+								}),
+								4,
+								[]
+							),
+							public: declaration_member_accessor_getter$steps(
+								Object.assign(declaration_member_accessor_getter_public, {
+									internal: declaration_member_accessor_getter$steps(
+										declaration_member_accessor_getter_public_internal,
+										48,
+										[]
+									)
+								}),
+								16,
+								[]
+							)
+						}),
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.accessor.getter'>,
 					{
-						private: Object.assign(
-							declaration_member_accessor_getter_private as StatedBuild<
-								typeof declaration_member_accessor_getter_private,
-								CsharpMap,
-								'declaration.member.accessor.getter.private'
-							>,
-							{
-								protected: declaration_member_accessor_getter_private_protected as StatedBuild<
-									typeof declaration_member_accessor_getter_private_protected,
-									CsharpMap,
-									'declaration.member.accessor.getter.private.protected'
-								>
-							}
-						),
-						protected: Object.assign(
-							declaration_member_accessor_getter_protected as StatedBuild<
-								typeof declaration_member_accessor_getter_protected,
-								CsharpMap,
-								'declaration.member.accessor.getter.protected'
-							>,
-							{
-								internal: declaration_member_accessor_getter_protected_internal as StatedBuild<
-									typeof declaration_member_accessor_getter_protected_internal,
-									CsharpMap,
-									'declaration.member.accessor.getter.protected.internal'
-								>
-							}
-						),
-						public: {
-							internal: declaration_member_accessor_getter_public_internal as StatedBuild<
-								typeof declaration_member_accessor_getter_public_internal,
-								CsharpMap,
-								'declaration.member.accessor.getter.public.internal'
-							>
-						},
-						signature: Object.assign(
-							declaration_member_accessor_getter_signature as StatedBuild<
-								typeof declaration_member_accessor_getter_signature,
-								CsharpMap,
-								'declaration.member.accessor.getter.signature'
-							>,
-							{
-								private: Object.assign(
-									declaration_member_accessor_getter_signature_private as StatedBuild<
-										typeof declaration_member_accessor_getter_signature_private,
-										CsharpMap,
-										'declaration.member.accessor.getter.signature.private'
-									>,
-									{
-										protected: declaration_member_accessor_getter_signature_private_protected as StatedBuild<
-											typeof declaration_member_accessor_getter_signature_private_protected,
-											CsharpMap,
-											'declaration.member.accessor.getter.signature.private.protected'
-										>
-									}
+						signature: declaration_member_accessor_getter_signature$steps(
+							Object.assign(declaration_member_accessor_getter_signature, {
+								private: declaration_member_accessor_getter_signature$steps(
+									Object.assign(declaration_member_accessor_getter_signature_private, {
+										protected: declaration_member_accessor_getter_signature$steps(
+											declaration_member_accessor_getter_signature_private_protected,
+											3,
+											[]
+										)
+									}),
+									1,
+									[]
 								),
-								protected: Object.assign(
-									declaration_member_accessor_getter_signature_protected as StatedBuild<
-										typeof declaration_member_accessor_getter_signature_protected,
-										CsharpMap,
-										'declaration.member.accessor.getter.signature.protected'
-									>,
-									{
-										internal: declaration_member_accessor_getter_signature_protected_internal as StatedBuild<
-											typeof declaration_member_accessor_getter_signature_protected_internal,
-											CsharpMap,
-											'declaration.member.accessor.getter.signature.protected.internal'
-										>
-									}
+								protected: declaration_member_accessor_getter_signature$steps(
+									Object.assign(declaration_member_accessor_getter_signature_protected, {
+										internal: declaration_member_accessor_getter_signature$steps(
+											declaration_member_accessor_getter_signature_protected_internal,
+											12,
+											[]
+										)
+									}),
+									4,
+									[]
 								),
-								public: {
-									internal: declaration_member_accessor_getter_signature_public_internal as StatedBuild<
-										typeof declaration_member_accessor_getter_signature_public_internal,
-										CsharpMap,
-										'declaration.member.accessor.getter.signature.public.internal'
-									>
-								}
-							}
-						)
+								public: declaration_member_accessor_getter_signature$steps(
+									Object.assign(declaration_member_accessor_getter_signature_public, {
+										internal: declaration_member_accessor_getter_signature$steps(
+											declaration_member_accessor_getter_signature_public_internal,
+											48,
+											[]
+										)
+									}),
+									16,
+									[]
+								)
+							}),
+							0,
+							[]
+						) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.accessor.getter.signature'>
 					}
 				),
 				remover: Object.assign(
-					declaration_member_accessor_remover as StatedBuild<
-						typeof declaration_member_accessor_remover,
-						CsharpMap,
-						'declaration.member.accessor.remover'
-					>,
+					declaration_member_accessor_remover$steps(
+						Object.assign(declaration_member_accessor_remover, {
+							private: declaration_member_accessor_remover$steps(
+								Object.assign(declaration_member_accessor_remover_private, {
+									protected: declaration_member_accessor_remover$steps(
+										declaration_member_accessor_remover_private_protected,
+										3,
+										[]
+									)
+								}),
+								1,
+								[]
+							),
+							protected: declaration_member_accessor_remover$steps(
+								Object.assign(declaration_member_accessor_remover_protected, {
+									internal: declaration_member_accessor_remover$steps(
+										declaration_member_accessor_remover_protected_internal,
+										12,
+										[]
+									)
+								}),
+								4,
+								[]
+							),
+							public: declaration_member_accessor_remover$steps(
+								Object.assign(declaration_member_accessor_remover_public, {
+									internal: declaration_member_accessor_remover$steps(
+										declaration_member_accessor_remover_public_internal,
+										48,
+										[]
+									)
+								}),
+								16,
+								[]
+							)
+						}),
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.accessor.remover'>,
 					{
-						private: Object.assign(
-							declaration_member_accessor_remover_private as StatedBuild<
-								typeof declaration_member_accessor_remover_private,
-								CsharpMap,
-								'declaration.member.accessor.remover.private'
-							>,
-							{
-								protected: declaration_member_accessor_remover_private_protected as StatedBuild<
-									typeof declaration_member_accessor_remover_private_protected,
-									CsharpMap,
-									'declaration.member.accessor.remover.private.protected'
-								>
-							}
-						),
-						protected: Object.assign(
-							declaration_member_accessor_remover_protected as StatedBuild<
-								typeof declaration_member_accessor_remover_protected,
-								CsharpMap,
-								'declaration.member.accessor.remover.protected'
-							>,
-							{
-								internal: declaration_member_accessor_remover_protected_internal as StatedBuild<
-									typeof declaration_member_accessor_remover_protected_internal,
-									CsharpMap,
-									'declaration.member.accessor.remover.protected.internal'
-								>
-							}
-						),
-						public: {
-							internal: declaration_member_accessor_remover_public_internal as StatedBuild<
-								typeof declaration_member_accessor_remover_public_internal,
-								CsharpMap,
-								'declaration.member.accessor.remover.public.internal'
-							>
-						},
-						signature: Object.assign(
-							declaration_member_accessor_remover_signature as StatedBuild<
-								typeof declaration_member_accessor_remover_signature,
-								CsharpMap,
-								'declaration.member.accessor.remover.signature'
-							>,
-							{
-								private: Object.assign(
-									declaration_member_accessor_remover_signature_private as StatedBuild<
-										typeof declaration_member_accessor_remover_signature_private,
-										CsharpMap,
-										'declaration.member.accessor.remover.signature.private'
-									>,
-									{
-										protected: declaration_member_accessor_remover_signature_private_protected as StatedBuild<
-											typeof declaration_member_accessor_remover_signature_private_protected,
-											CsharpMap,
-											'declaration.member.accessor.remover.signature.private.protected'
-										>
-									}
+						signature: declaration_member_accessor_remover_signature$steps(
+							Object.assign(declaration_member_accessor_remover_signature, {
+								private: declaration_member_accessor_remover_signature$steps(
+									Object.assign(declaration_member_accessor_remover_signature_private, {
+										protected: declaration_member_accessor_remover_signature$steps(
+											declaration_member_accessor_remover_signature_private_protected,
+											3,
+											[]
+										)
+									}),
+									1,
+									[]
 								),
-								protected: Object.assign(
-									declaration_member_accessor_remover_signature_protected as StatedBuild<
-										typeof declaration_member_accessor_remover_signature_protected,
-										CsharpMap,
-										'declaration.member.accessor.remover.signature.protected'
-									>,
-									{
-										internal: declaration_member_accessor_remover_signature_protected_internal as StatedBuild<
-											typeof declaration_member_accessor_remover_signature_protected_internal,
-											CsharpMap,
-											'declaration.member.accessor.remover.signature.protected.internal'
-										>
-									}
+								protected: declaration_member_accessor_remover_signature$steps(
+									Object.assign(declaration_member_accessor_remover_signature_protected, {
+										internal: declaration_member_accessor_remover_signature$steps(
+											declaration_member_accessor_remover_signature_protected_internal,
+											12,
+											[]
+										)
+									}),
+									4,
+									[]
 								),
-								public: {
-									internal: declaration_member_accessor_remover_signature_public_internal as StatedBuild<
-										typeof declaration_member_accessor_remover_signature_public_internal,
-										CsharpMap,
-										'declaration.member.accessor.remover.signature.public.internal'
-									>
-								}
-							}
-						)
+								public: declaration_member_accessor_remover_signature$steps(
+									Object.assign(declaration_member_accessor_remover_signature_public, {
+										internal: declaration_member_accessor_remover_signature$steps(
+											declaration_member_accessor_remover_signature_public_internal,
+											48,
+											[]
+										)
+									}),
+									16,
+									[]
+								)
+							}),
+							0,
+							[]
+						) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.accessor.remover.signature'>
 					}
 				),
 				setter: Object.assign(
-					declaration_member_accessor_setter as StatedBuild<
-						typeof declaration_member_accessor_setter,
-						CsharpMap,
-						'declaration.member.accessor.setter'
-					>,
+					declaration_member_accessor_setter$steps(
+						Object.assign(declaration_member_accessor_setter, {
+							private: declaration_member_accessor_setter$steps(
+								Object.assign(declaration_member_accessor_setter_private, {
+									protected: declaration_member_accessor_setter$steps(
+										declaration_member_accessor_setter_private_protected,
+										3,
+										[]
+									)
+								}),
+								1,
+								[]
+							),
+							protected: declaration_member_accessor_setter$steps(
+								Object.assign(declaration_member_accessor_setter_protected, {
+									internal: declaration_member_accessor_setter$steps(
+										declaration_member_accessor_setter_protected_internal,
+										12,
+										[]
+									)
+								}),
+								4,
+								[]
+							),
+							public: declaration_member_accessor_setter$steps(
+								Object.assign(declaration_member_accessor_setter_public, {
+									internal: declaration_member_accessor_setter$steps(
+										declaration_member_accessor_setter_public_internal,
+										48,
+										[]
+									)
+								}),
+								16,
+								[]
+							)
+						}),
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.accessor.setter'>,
 					{
 						init: Object.assign(
-							declaration_member_accessor_setter_init as StatedBuild<
-								typeof declaration_member_accessor_setter_init,
-								CsharpMap,
-								'declaration.member.accessor.setter.init'
-							>,
+							declaration_member_accessor_setter_init$steps(
+								Object.assign(declaration_member_accessor_setter_init, {
+									private: declaration_member_accessor_setter_init$steps(
+										Object.assign(declaration_member_accessor_setter_init_private, {
+											protected: declaration_member_accessor_setter_init$steps(
+												declaration_member_accessor_setter_init_private_protected,
+												3,
+												[]
+											)
+										}),
+										1,
+										[]
+									),
+									protected: declaration_member_accessor_setter_init$steps(
+										Object.assign(declaration_member_accessor_setter_init_protected, {
+											internal: declaration_member_accessor_setter_init$steps(
+												declaration_member_accessor_setter_init_protected_internal,
+												12,
+												[]
+											)
+										}),
+										4,
+										[]
+									),
+									public: declaration_member_accessor_setter_init$steps(
+										Object.assign(declaration_member_accessor_setter_init_public, {
+											internal: declaration_member_accessor_setter_init$steps(
+												declaration_member_accessor_setter_init_public_internal,
+												48,
+												[]
+											)
+										}),
+										16,
+										[]
+									)
+								}),
+								0,
+								[]
+							) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.accessor.setter.init'>,
 							{
-								private: Object.assign(
-									declaration_member_accessor_setter_init_private as StatedBuild<
-										typeof declaration_member_accessor_setter_init_private,
-										CsharpMap,
-										'declaration.member.accessor.setter.init.private'
-									>,
-									{
-										protected: declaration_member_accessor_setter_init_private_protected as StatedBuild<
-											typeof declaration_member_accessor_setter_init_private_protected,
-											CsharpMap,
-											'declaration.member.accessor.setter.init.private.protected'
-										>
-									}
-								),
-								protected: Object.assign(
-									declaration_member_accessor_setter_init_protected as StatedBuild<
-										typeof declaration_member_accessor_setter_init_protected,
-										CsharpMap,
-										'declaration.member.accessor.setter.init.protected'
-									>,
-									{
-										internal: declaration_member_accessor_setter_init_protected_internal as StatedBuild<
-											typeof declaration_member_accessor_setter_init_protected_internal,
-											CsharpMap,
-											'declaration.member.accessor.setter.init.protected.internal'
-										>
-									}
-								),
-								public: {
-									internal: declaration_member_accessor_setter_init_public_internal as StatedBuild<
-										typeof declaration_member_accessor_setter_init_public_internal,
-										CsharpMap,
-										'declaration.member.accessor.setter.init.public.internal'
-									>
-								},
-								signature: Object.assign(
-									declaration_member_accessor_setter_init_signature as StatedBuild<
-										typeof declaration_member_accessor_setter_init_signature,
-										CsharpMap,
-										'declaration.member.accessor.setter.init.signature'
-									>,
-									{
-										private: Object.assign(
-											declaration_member_accessor_setter_init_signature_private as StatedBuild<
-												typeof declaration_member_accessor_setter_init_signature_private,
-												CsharpMap,
-												'declaration.member.accessor.setter.init.signature.private'
-											>,
-											{
-												protected: declaration_member_accessor_setter_init_signature_private_protected as StatedBuild<
-													typeof declaration_member_accessor_setter_init_signature_private_protected,
-													CsharpMap,
-													'declaration.member.accessor.setter.init.signature.private.protected'
-												>
-											}
+								signature: declaration_member_accessor_setter_init_signature$steps(
+									Object.assign(declaration_member_accessor_setter_init_signature, {
+										private: declaration_member_accessor_setter_init_signature$steps(
+											Object.assign(declaration_member_accessor_setter_init_signature_private, {
+												protected: declaration_member_accessor_setter_init_signature$steps(
+													declaration_member_accessor_setter_init_signature_private_protected,
+													3,
+													[]
+												)
+											}),
+											1,
+											[]
 										),
-										protected: Object.assign(
-											declaration_member_accessor_setter_init_signature_protected as StatedBuild<
-												typeof declaration_member_accessor_setter_init_signature_protected,
-												CsharpMap,
-												'declaration.member.accessor.setter.init.signature.protected'
-											>,
-											{
-												internal: declaration_member_accessor_setter_init_signature_protected_internal as StatedBuild<
-													typeof declaration_member_accessor_setter_init_signature_protected_internal,
-													CsharpMap,
-													'declaration.member.accessor.setter.init.signature.protected.internal'
-												>
-											}
+										protected: declaration_member_accessor_setter_init_signature$steps(
+											Object.assign(declaration_member_accessor_setter_init_signature_protected, {
+												internal: declaration_member_accessor_setter_init_signature$steps(
+													declaration_member_accessor_setter_init_signature_protected_internal,
+													12,
+													[]
+												)
+											}),
+											4,
+											[]
 										),
-										public: {
-											internal: declaration_member_accessor_setter_init_signature_public_internal as StatedBuild<
-												typeof declaration_member_accessor_setter_init_signature_public_internal,
-												CsharpMap,
-												'declaration.member.accessor.setter.init.signature.public.internal'
-											>
-										}
-									}
+										public: declaration_member_accessor_setter_init_signature$steps(
+											Object.assign(declaration_member_accessor_setter_init_signature_public, {
+												internal: declaration_member_accessor_setter_init_signature$steps(
+													declaration_member_accessor_setter_init_signature_public_internal,
+													48,
+													[]
+												)
+											}),
+											16,
+											[]
+										)
+									}),
+									0,
+									[]
+								) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.accessor.setter.init.signature'>
+							}
+						),
+						signature: declaration_member_accessor_setter_signature$steps(
+							Object.assign(declaration_member_accessor_setter_signature, {
+								private: declaration_member_accessor_setter_signature$steps(
+									Object.assign(declaration_member_accessor_setter_signature_private, {
+										protected: declaration_member_accessor_setter_signature$steps(
+											declaration_member_accessor_setter_signature_private_protected,
+											3,
+											[]
+										)
+									}),
+									1,
+									[]
+								),
+								protected: declaration_member_accessor_setter_signature$steps(
+									Object.assign(declaration_member_accessor_setter_signature_protected, {
+										internal: declaration_member_accessor_setter_signature$steps(
+											declaration_member_accessor_setter_signature_protected_internal,
+											12,
+											[]
+										)
+									}),
+									4,
+									[]
+								),
+								public: declaration_member_accessor_setter_signature$steps(
+									Object.assign(declaration_member_accessor_setter_signature_public, {
+										internal: declaration_member_accessor_setter_signature$steps(
+											declaration_member_accessor_setter_signature_public_internal,
+											48,
+											[]
+										)
+									}),
+									16,
+									[]
 								)
-							}
-						),
-						private: Object.assign(
-							declaration_member_accessor_setter_private as StatedBuild<
-								typeof declaration_member_accessor_setter_private,
-								CsharpMap,
-								'declaration.member.accessor.setter.private'
-							>,
-							{
-								protected: declaration_member_accessor_setter_private_protected as StatedBuild<
-									typeof declaration_member_accessor_setter_private_protected,
-									CsharpMap,
-									'declaration.member.accessor.setter.private.protected'
-								>
-							}
-						),
-						protected: Object.assign(
-							declaration_member_accessor_setter_protected as StatedBuild<
-								typeof declaration_member_accessor_setter_protected,
-								CsharpMap,
-								'declaration.member.accessor.setter.protected'
-							>,
-							{
-								internal: declaration_member_accessor_setter_protected_internal as StatedBuild<
-									typeof declaration_member_accessor_setter_protected_internal,
-									CsharpMap,
-									'declaration.member.accessor.setter.protected.internal'
-								>
-							}
-						),
-						public: {
-							internal: declaration_member_accessor_setter_public_internal as StatedBuild<
-								typeof declaration_member_accessor_setter_public_internal,
-								CsharpMap,
-								'declaration.member.accessor.setter.public.internal'
-							>
-						},
-						signature: Object.assign(
-							declaration_member_accessor_setter_signature as StatedBuild<
-								typeof declaration_member_accessor_setter_signature,
-								CsharpMap,
-								'declaration.member.accessor.setter.signature'
-							>,
-							{
-								private: Object.assign(
-									declaration_member_accessor_setter_signature_private as StatedBuild<
-										typeof declaration_member_accessor_setter_signature_private,
-										CsharpMap,
-										'declaration.member.accessor.setter.signature.private'
-									>,
-									{
-										protected: declaration_member_accessor_setter_signature_private_protected as StatedBuild<
-											typeof declaration_member_accessor_setter_signature_private_protected,
-											CsharpMap,
-											'declaration.member.accessor.setter.signature.private.protected'
-										>
-									}
-								),
-								protected: Object.assign(
-									declaration_member_accessor_setter_signature_protected as StatedBuild<
-										typeof declaration_member_accessor_setter_signature_protected,
-										CsharpMap,
-										'declaration.member.accessor.setter.signature.protected'
-									>,
-									{
-										internal: declaration_member_accessor_setter_signature_protected_internal as StatedBuild<
-											typeof declaration_member_accessor_setter_signature_protected_internal,
-											CsharpMap,
-											'declaration.member.accessor.setter.signature.protected.internal'
-										>
-									}
-								),
-								public: {
-									internal: declaration_member_accessor_setter_signature_public_internal as StatedBuild<
-										typeof declaration_member_accessor_setter_signature_public_internal,
-										CsharpMap,
-										'declaration.member.accessor.setter.signature.public.internal'
-									>
-								}
-							}
-						)
+							}),
+							0,
+							[]
+						) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.accessor.setter.signature'>
 					}
 				)
 			},
 			constructor: Object.assign(
-				declaration_member_constructor as StatedBuild<
-					typeof declaration_member_constructor,
-					CsharpMap,
-					'declaration.member.constructor'
-				>,
+				declaration_member_constructor$steps(
+					Object.assign(declaration_member_constructor, {
+						private: declaration_member_constructor$steps(
+							Object.assign(declaration_member_constructor_private, {
+								protected: declaration_member_constructor$steps(declaration_member_constructor_private_protected, 3, [])
+							}),
+							1,
+							[]
+						),
+						protected: declaration_member_constructor$steps(
+							Object.assign(declaration_member_constructor_protected, {
+								internal: declaration_member_constructor$steps(
+									declaration_member_constructor_protected_internal,
+									12,
+									[]
+								)
+							}),
+							4,
+							[]
+						),
+						public: declaration_member_constructor$steps(
+							Object.assign(declaration_member_constructor_public, {
+								internal: declaration_member_constructor$steps(declaration_member_constructor_public_internal, 48, [])
+							}),
+							16,
+							[]
+						)
+					}),
+					0,
+					[]
+				) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.constructor'>,
 				{
-					private: Object.assign(
-						declaration_member_constructor_private as StatedBuild<
-							typeof declaration_member_constructor_private,
-							CsharpMap,
-							'declaration.member.constructor.private'
-						>,
-						{
-							protected: declaration_member_constructor_private_protected as StatedBuild<
-								typeof declaration_member_constructor_private_protected,
-								CsharpMap,
-								'declaration.member.constructor.private.protected'
-							>
-						}
-					),
-					protected: Object.assign(
-						declaration_member_constructor_protected as StatedBuild<
-							typeof declaration_member_constructor_protected,
-							CsharpMap,
-							'declaration.member.constructor.protected'
-						>,
-						{
-							internal: declaration_member_constructor_protected_internal as StatedBuild<
-								typeof declaration_member_constructor_protected_internal,
-								CsharpMap,
-								'declaration.member.constructor.protected.internal'
-							>
-						}
-					),
-					public: Object.assign(
-						declaration_member_constructor_public as StatedBuild<
-							typeof declaration_member_constructor_public,
-							CsharpMap,
-							'declaration.member.constructor.public'
-						>,
-						{
-							internal: declaration_member_constructor_public_internal as StatedBuild<
-								typeof declaration_member_constructor_public_internal,
-								CsharpMap,
-								'declaration.member.constructor.public.internal'
-							>
-						}
-					),
-					signature: Object.assign(
-						declaration_member_constructor_signature as StatedBuild<
-							typeof declaration_member_constructor_signature,
-							CsharpMap,
-							'declaration.member.constructor.signature'
-						>,
-						{
-							extern: Object.assign(
-								declaration_member_constructor_signature_extern as StatedBuild<
-									typeof declaration_member_constructor_signature_extern,
-									CsharpMap,
-									'declaration.member.constructor.signature.extern'
-								>,
-								{
-									private: Object.assign(
-										declaration_member_constructor_signature_extern_private as StatedBuild<
-											typeof declaration_member_constructor_signature_extern_private,
-											CsharpMap,
-											'declaration.member.constructor.signature.extern.private'
-										>,
-										{
-											protected: declaration_member_constructor_signature_extern_private_protected as StatedBuild<
-												typeof declaration_member_constructor_signature_extern_private_protected,
-												CsharpMap,
-												'declaration.member.constructor.signature.extern.private.protected'
-											>
-										}
+					signature: declaration_member_constructor_signature$steps(
+						Object.assign(declaration_member_constructor_signature, {
+							extern: declaration_member_constructor_signature$steps(
+								Object.assign(declaration_member_constructor_signature_extern, {
+									private: declaration_member_constructor_signature$steps(
+										Object.assign(declaration_member_constructor_signature_extern_private, {
+											protected: declaration_member_constructor_signature$steps(
+												declaration_member_constructor_signature_extern_private_protected,
+												67,
+												[]
+											)
+										}),
+										65,
+										[]
 									),
-									protected: Object.assign(
-										declaration_member_constructor_signature_extern_protected as StatedBuild<
-											typeof declaration_member_constructor_signature_extern_protected,
-											CsharpMap,
-											'declaration.member.constructor.signature.extern.protected'
-										>,
-										{
-											internal: declaration_member_constructor_signature_extern_protected_internal as StatedBuild<
-												typeof declaration_member_constructor_signature_extern_protected_internal,
-												CsharpMap,
-												'declaration.member.constructor.signature.extern.protected.internal'
-											>
-										}
+									protected: declaration_member_constructor_signature$steps(
+										Object.assign(declaration_member_constructor_signature_extern_protected, {
+											internal: declaration_member_constructor_signature$steps(
+												declaration_member_constructor_signature_extern_protected_internal,
+												76,
+												[]
+											)
+										}),
+										68,
+										[]
 									),
-									public: Object.assign(
-										declaration_member_constructor_signature_extern_public as StatedBuild<
-											typeof declaration_member_constructor_signature_extern_public,
-											CsharpMap,
-											'declaration.member.constructor.signature.extern.public'
-										>,
-										{
-											internal: declaration_member_constructor_signature_extern_public_internal as StatedBuild<
-												typeof declaration_member_constructor_signature_extern_public_internal,
-												CsharpMap,
-												'declaration.member.constructor.signature.extern.public.internal'
-											>
-										}
+									public: declaration_member_constructor_signature$steps(
+										Object.assign(declaration_member_constructor_signature_extern_public, {
+											internal: declaration_member_constructor_signature$steps(
+												declaration_member_constructor_signature_extern_public_internal,
+												112,
+												[]
+											)
+										}),
+										80,
+										[]
 									)
-								}
+								}),
+								64,
+								[]
 							),
-							private: Object.assign(
-								declaration_member_constructor_signature_private as StatedBuild<
-									typeof declaration_member_constructor_signature_private,
-									CsharpMap,
-									'declaration.member.constructor.signature.private'
-								>,
-								{
-									protected: declaration_member_constructor_signature_private_protected as StatedBuild<
-										typeof declaration_member_constructor_signature_private_protected,
-										CsharpMap,
-										'declaration.member.constructor.signature.private.protected'
-									>
-								}
+							private: declaration_member_constructor_signature$steps(
+								Object.assign(declaration_member_constructor_signature_private, {
+									protected: declaration_member_constructor_signature$steps(
+										declaration_member_constructor_signature_private_protected,
+										3,
+										[]
+									)
+								}),
+								1,
+								[]
 							),
-							protected: Object.assign(
-								declaration_member_constructor_signature_protected as StatedBuild<
-									typeof declaration_member_constructor_signature_protected,
-									CsharpMap,
-									'declaration.member.constructor.signature.protected'
-								>,
-								{
-									internal: declaration_member_constructor_signature_protected_internal as StatedBuild<
-										typeof declaration_member_constructor_signature_protected_internal,
-										CsharpMap,
-										'declaration.member.constructor.signature.protected.internal'
-									>
-								}
+							protected: declaration_member_constructor_signature$steps(
+								Object.assign(declaration_member_constructor_signature_protected, {
+									internal: declaration_member_constructor_signature$steps(
+										declaration_member_constructor_signature_protected_internal,
+										12,
+										[]
+									)
+								}),
+								4,
+								[]
 							),
-							public: Object.assign(
-								declaration_member_constructor_signature_public as StatedBuild<
-									typeof declaration_member_constructor_signature_public,
-									CsharpMap,
-									'declaration.member.constructor.signature.public'
-								>,
-								{
-									internal: declaration_member_constructor_signature_public_internal as StatedBuild<
-										typeof declaration_member_constructor_signature_public_internal,
-										CsharpMap,
-										'declaration.member.constructor.signature.public.internal'
-									>
-								}
+							public: declaration_member_constructor_signature$steps(
+								Object.assign(declaration_member_constructor_signature_public, {
+									internal: declaration_member_constructor_signature$steps(
+										declaration_member_constructor_signature_public_internal,
+										48,
+										[]
+									)
+								}),
+								16,
+								[]
 							)
-						}
-					)
+						}),
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.constructor.signature'>
 				}
 			),
 			destructor: Object.assign(
@@ -361439,1333 +366525,962 @@ export const portableBuild = {
 				'declaration.member.enum_member'
 			>,
 			event: Object.assign(
-				declaration_member_event as StatedBuild<typeof declaration_member_event, CsharpMap, 'declaration.member.event'>,
-				{
-					extern: Object.assign(
-						declaration_member_event_extern as StatedBuild<
-							typeof declaration_member_event_extern,
-							CsharpMap,
-							'declaration.member.event.extern'
-						>,
-						{
-							private: Object.assign(
-								declaration_member_event_extern_private as StatedBuild<
-									typeof declaration_member_event_extern_private,
-									CsharpMap,
-									'declaration.member.event.extern.private'
-								>,
-								{
-									protected: declaration_member_event_extern_private_protected as StatedBuild<
-										typeof declaration_member_event_extern_private_protected,
-										CsharpMap,
-										'declaration.member.event.extern.private.protected'
-									>
-								}
-							),
-							protected: Object.assign(
-								declaration_member_event_extern_protected as StatedBuild<
-									typeof declaration_member_event_extern_protected,
-									CsharpMap,
-									'declaration.member.event.extern.protected'
-								>,
-								{
-									internal: declaration_member_event_extern_protected_internal as StatedBuild<
-										typeof declaration_member_event_extern_protected_internal,
-										CsharpMap,
-										'declaration.member.event.extern.protected.internal'
-									>
-								}
-							),
-							public: Object.assign(
-								declaration_member_event_extern_public as StatedBuild<
-									typeof declaration_member_event_extern_public,
-									CsharpMap,
-									'declaration.member.event.extern.public'
-								>,
-								{
-									internal: declaration_member_event_extern_public_internal as StatedBuild<
-										typeof declaration_member_event_extern_public_internal,
-										CsharpMap,
-										'declaration.member.event.extern.public.internal'
-									>
-								}
-							)
-						}
-					),
-					private: Object.assign(
-						declaration_member_event_private as StatedBuild<
-							typeof declaration_member_event_private,
-							CsharpMap,
-							'declaration.member.event.private'
-						>,
-						{
-							protected: declaration_member_event_private_protected as StatedBuild<
-								typeof declaration_member_event_private_protected,
-								CsharpMap,
-								'declaration.member.event.private.protected'
-							>
-						}
-					),
-					protected: Object.assign(
-						declaration_member_event_protected as StatedBuild<
-							typeof declaration_member_event_protected,
-							CsharpMap,
-							'declaration.member.event.protected'
-						>,
-						{
-							internal: declaration_member_event_protected_internal as StatedBuild<
-								typeof declaration_member_event_protected_internal,
-								CsharpMap,
-								'declaration.member.event.protected.internal'
-							>
-						}
-					),
-					public: Object.assign(
-						declaration_member_event_public as StatedBuild<
-							typeof declaration_member_event_public,
-							CsharpMap,
-							'declaration.member.event.public'
-						>,
-						{
-							internal: declaration_member_event_public_internal as StatedBuild<
-								typeof declaration_member_event_public_internal,
-								CsharpMap,
-								'declaration.member.event.public.internal'
-							>
-						}
-					),
-					signature: {
-						abstract: Object.assign(
-							declaration_member_event_signature_abstract as StatedBuild<
-								typeof declaration_member_event_signature_abstract,
-								CsharpMap,
-								'declaration.member.event.signature.abstract'
-							>,
-							{
-								private: Object.assign(
-									declaration_member_event_signature_abstract_private as StatedBuild<
-										typeof declaration_member_event_signature_abstract_private,
-										CsharpMap,
-										'declaration.member.event.signature.abstract.private'
-									>,
-									{
-										protected: declaration_member_event_signature_abstract_private_protected as StatedBuild<
-											typeof declaration_member_event_signature_abstract_private_protected,
-											CsharpMap,
-											'declaration.member.event.signature.abstract.private.protected'
-										>
-									}
+				declaration_member_event$steps(
+					Object.assign(declaration_member_event, {
+						extern: declaration_member_event$steps(
+							Object.assign(declaration_member_event_extern, {
+								private: declaration_member_event$steps(
+									Object.assign(declaration_member_event_extern_private, {
+										protected: declaration_member_event$steps(declaration_member_event_extern_private_protected, 67, [])
+									}),
+									65,
+									[]
 								),
-								protected: Object.assign(
-									declaration_member_event_signature_abstract_protected as StatedBuild<
-										typeof declaration_member_event_signature_abstract_protected,
-										CsharpMap,
-										'declaration.member.event.signature.abstract.protected'
-									>,
-									{
-										internal: declaration_member_event_signature_abstract_protected_internal as StatedBuild<
-											typeof declaration_member_event_signature_abstract_protected_internal,
-											CsharpMap,
-											'declaration.member.event.signature.abstract.protected.internal'
-										>
-									}
+								protected: declaration_member_event$steps(
+									Object.assign(declaration_member_event_extern_protected, {
+										internal: declaration_member_event$steps(declaration_member_event_extern_protected_internal, 76, [])
+									}),
+									68,
+									[]
 								),
-								public: Object.assign(
-									declaration_member_event_signature_abstract_public as StatedBuild<
-										typeof declaration_member_event_signature_abstract_public,
-										CsharpMap,
-										'declaration.member.event.signature.abstract.public'
-									>,
-									{
-										internal: declaration_member_event_signature_abstract_public_internal as StatedBuild<
-											typeof declaration_member_event_signature_abstract_public_internal,
-											CsharpMap,
-											'declaration.member.event.signature.abstract.public.internal'
-										>
-									}
+								public: declaration_member_event$steps(
+									Object.assign(declaration_member_event_extern_public, {
+										internal: declaration_member_event$steps(declaration_member_event_extern_public_internal, 112, [])
+									}),
+									80,
+									[]
 								)
-							}
+							}),
+							64,
+							[]
+						),
+						private: declaration_member_event$steps(
+							Object.assign(declaration_member_event_private, {
+								protected: declaration_member_event$steps(declaration_member_event_private_protected, 3, [])
+							}),
+							1,
+							[]
+						),
+						protected: declaration_member_event$steps(
+							Object.assign(declaration_member_event_protected, {
+								internal: declaration_member_event$steps(declaration_member_event_protected_internal, 12, [])
+							}),
+							4,
+							[]
+						),
+						public: declaration_member_event$steps(
+							Object.assign(declaration_member_event_public, {
+								internal: declaration_member_event$steps(declaration_member_event_public_internal, 48, [])
+							}),
+							16,
+							[]
 						)
+					}),
+					0,
+					[]
+				) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.event'>,
+				{
+					signature: {
+						abstract: declaration_member_event_signature_abstract$steps(
+							Object.assign(declaration_member_event_signature_abstract, {
+								private: declaration_member_event_signature_abstract$steps(
+									Object.assign(declaration_member_event_signature_abstract_private, {
+										protected: declaration_member_event_signature_abstract$steps(
+											declaration_member_event_signature_abstract_private_protected,
+											3,
+											[]
+										)
+									}),
+									1,
+									[]
+								),
+								protected: declaration_member_event_signature_abstract$steps(
+									Object.assign(declaration_member_event_signature_abstract_protected, {
+										internal: declaration_member_event_signature_abstract$steps(
+											declaration_member_event_signature_abstract_protected_internal,
+											12,
+											[]
+										)
+									}),
+									4,
+									[]
+								),
+								public: declaration_member_event_signature_abstract$steps(
+									Object.assign(declaration_member_event_signature_abstract_public, {
+										internal: declaration_member_event_signature_abstract$steps(
+											declaration_member_event_signature_abstract_public_internal,
+											48,
+											[]
+										)
+									}),
+									16,
+									[]
+								)
+							}),
+							0,
+							[]
+						) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.event.signature.abstract'>
 					}
 				}
 			),
 			field: Object.assign(
-				declaration_member_field as StatedBuild<typeof declaration_member_field, CsharpMap, 'declaration.member.field'>,
+				declaration_member_field$steps(
+					Object.assign(declaration_member_field, {
+						private: declaration_member_field$steps(
+							Object.assign(declaration_member_field_private, {
+								protected: declaration_member_field$steps(declaration_member_field_private_protected, 3, [])
+							}),
+							1,
+							[]
+						),
+						protected: declaration_member_field$steps(
+							Object.assign(declaration_member_field_protected, {
+								internal: declaration_member_field$steps(declaration_member_field_protected_internal, 12, [])
+							}),
+							4,
+							[]
+						),
+						public: declaration_member_field$steps(
+							Object.assign(declaration_member_field_public, {
+								internal: declaration_member_field$steps(declaration_member_field_public_internal, 48, [])
+							}),
+							16,
+							[]
+						)
+					}),
+					0,
+					[]
+				) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.field'>,
 				{
-					event: Object.assign(
-						declaration_member_field_event as StatedBuild<
-							typeof declaration_member_field_event,
-							CsharpMap,
-							'declaration.member.field.event'
-						>,
-						{
-							extern: Object.assign(
-								declaration_member_field_event_extern as StatedBuild<
-									typeof declaration_member_field_event_extern,
-									CsharpMap,
-									'declaration.member.field.event.extern'
-								>,
-								{
-									private: Object.assign(
-										declaration_member_field_event_extern_private as StatedBuild<
-											typeof declaration_member_field_event_extern_private,
-											CsharpMap,
-											'declaration.member.field.event.extern.private'
-										>,
-										{
-											protected: declaration_member_field_event_extern_private_protected as StatedBuild<
-												typeof declaration_member_field_event_extern_private_protected,
-												CsharpMap,
-												'declaration.member.field.event.extern.private.protected'
-											>
-										}
+					event: declaration_member_field_event$steps(
+						Object.assign(declaration_member_field_event, {
+							extern: declaration_member_field_event$steps(
+								Object.assign(declaration_member_field_event_extern, {
+									private: declaration_member_field_event$steps(
+										Object.assign(declaration_member_field_event_extern_private, {
+											protected: declaration_member_field_event$steps(
+												declaration_member_field_event_extern_private_protected,
+												67,
+												[]
+											)
+										}),
+										65,
+										[]
 									),
-									protected: Object.assign(
-										declaration_member_field_event_extern_protected as StatedBuild<
-											typeof declaration_member_field_event_extern_protected,
-											CsharpMap,
-											'declaration.member.field.event.extern.protected'
-										>,
-										{
-											internal: declaration_member_field_event_extern_protected_internal as StatedBuild<
-												typeof declaration_member_field_event_extern_protected_internal,
-												CsharpMap,
-												'declaration.member.field.event.extern.protected.internal'
-											>
-										}
+									protected: declaration_member_field_event$steps(
+										Object.assign(declaration_member_field_event_extern_protected, {
+											internal: declaration_member_field_event$steps(
+												declaration_member_field_event_extern_protected_internal,
+												76,
+												[]
+											)
+										}),
+										68,
+										[]
 									),
-									public: Object.assign(
-										declaration_member_field_event_extern_public as StatedBuild<
-											typeof declaration_member_field_event_extern_public,
-											CsharpMap,
-											'declaration.member.field.event.extern.public'
-										>,
-										{
-											internal: declaration_member_field_event_extern_public_internal as StatedBuild<
-												typeof declaration_member_field_event_extern_public_internal,
-												CsharpMap,
-												'declaration.member.field.event.extern.public.internal'
-											>
-										}
+									public: declaration_member_field_event$steps(
+										Object.assign(declaration_member_field_event_extern_public, {
+											internal: declaration_member_field_event$steps(
+												declaration_member_field_event_extern_public_internal,
+												112,
+												[]
+											)
+										}),
+										80,
+										[]
 									)
-								}
+								}),
+								64,
+								[]
 							),
-							private: Object.assign(
-								declaration_member_field_event_private as StatedBuild<
-									typeof declaration_member_field_event_private,
-									CsharpMap,
-									'declaration.member.field.event.private'
-								>,
-								{
-									protected: declaration_member_field_event_private_protected as StatedBuild<
-										typeof declaration_member_field_event_private_protected,
-										CsharpMap,
-										'declaration.member.field.event.private.protected'
-									>
-								}
+							private: declaration_member_field_event$steps(
+								Object.assign(declaration_member_field_event_private, {
+									protected: declaration_member_field_event$steps(
+										declaration_member_field_event_private_protected,
+										3,
+										[]
+									)
+								}),
+								1,
+								[]
 							),
-							protected: Object.assign(
-								declaration_member_field_event_protected as StatedBuild<
-									typeof declaration_member_field_event_protected,
-									CsharpMap,
-									'declaration.member.field.event.protected'
-								>,
-								{
-									internal: declaration_member_field_event_protected_internal as StatedBuild<
-										typeof declaration_member_field_event_protected_internal,
-										CsharpMap,
-										'declaration.member.field.event.protected.internal'
-									>
-								}
+							protected: declaration_member_field_event$steps(
+								Object.assign(declaration_member_field_event_protected, {
+									internal: declaration_member_field_event$steps(
+										declaration_member_field_event_protected_internal,
+										12,
+										[]
+									)
+								}),
+								4,
+								[]
 							),
-							public: Object.assign(
-								declaration_member_field_event_public as StatedBuild<
-									typeof declaration_member_field_event_public,
-									CsharpMap,
-									'declaration.member.field.event.public'
-								>,
-								{
-									internal: declaration_member_field_event_public_internal as StatedBuild<
-										typeof declaration_member_field_event_public_internal,
-										CsharpMap,
-										'declaration.member.field.event.public.internal'
-									>
-								}
+							public: declaration_member_field_event$steps(
+								Object.assign(declaration_member_field_event_public, {
+									internal: declaration_member_field_event$steps(declaration_member_field_event_public_internal, 48, [])
+								}),
+								16,
+								[]
 							)
-						}
-					),
-					private: Object.assign(
-						declaration_member_field_private as StatedBuild<
-							typeof declaration_member_field_private,
-							CsharpMap,
-							'declaration.member.field.private'
-						>,
-						{
-							protected: declaration_member_field_private_protected as StatedBuild<
-								typeof declaration_member_field_private_protected,
-								CsharpMap,
-								'declaration.member.field.private.protected'
-							>
-						}
-					),
-					protected: Object.assign(
-						declaration_member_field_protected as StatedBuild<
-							typeof declaration_member_field_protected,
-							CsharpMap,
-							'declaration.member.field.protected'
-						>,
-						{
-							internal: declaration_member_field_protected_internal as StatedBuild<
-								typeof declaration_member_field_protected_internal,
-								CsharpMap,
-								'declaration.member.field.protected.internal'
-							>
-						}
-					),
-					public: Object.assign(
-						declaration_member_field_public as StatedBuild<
-							typeof declaration_member_field_public,
-							CsharpMap,
-							'declaration.member.field.public'
-						>,
-						{
-							internal: declaration_member_field_public_internal as StatedBuild<
-								typeof declaration_member_field_public_internal,
-								CsharpMap,
-								'declaration.member.field.public.internal'
-							>
-						}
-					)
+						}),
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.field.event'>
 				}
 			),
 			index: Object.assign(
-				declaration_member_index as StatedBuild<typeof declaration_member_index, CsharpMap, 'declaration.member.index'>,
-				{
-					extern: Object.assign(
-						declaration_member_index_extern as StatedBuild<
-							typeof declaration_member_index_extern,
-							CsharpMap,
-							'declaration.member.index.extern'
-						>,
-						{
-							private: Object.assign(
-								declaration_member_index_extern_private as StatedBuild<
-									typeof declaration_member_index_extern_private,
-									CsharpMap,
-									'declaration.member.index.extern.private'
-								>,
-								{
-									protected: declaration_member_index_extern_private_protected as StatedBuild<
-										typeof declaration_member_index_extern_private_protected,
-										CsharpMap,
-										'declaration.member.index.extern.private.protected'
-									>
-								}
-							),
-							protected: Object.assign(
-								declaration_member_index_extern_protected as StatedBuild<
-									typeof declaration_member_index_extern_protected,
-									CsharpMap,
-									'declaration.member.index.extern.protected'
-								>,
-								{
-									internal: declaration_member_index_extern_protected_internal as StatedBuild<
-										typeof declaration_member_index_extern_protected_internal,
-										CsharpMap,
-										'declaration.member.index.extern.protected.internal'
-									>
-								}
-							),
-							public: Object.assign(
-								declaration_member_index_extern_public as StatedBuild<
-									typeof declaration_member_index_extern_public,
-									CsharpMap,
-									'declaration.member.index.extern.public'
-								>,
-								{
-									internal: declaration_member_index_extern_public_internal as StatedBuild<
-										typeof declaration_member_index_extern_public_internal,
-										CsharpMap,
-										'declaration.member.index.extern.public.internal'
-									>
-								}
-							)
-						}
-					),
-					private: Object.assign(
-						declaration_member_index_private as StatedBuild<
-							typeof declaration_member_index_private,
-							CsharpMap,
-							'declaration.member.index.private'
-						>,
-						{
-							protected: declaration_member_index_private_protected as StatedBuild<
-								typeof declaration_member_index_private_protected,
-								CsharpMap,
-								'declaration.member.index.private.protected'
-							>
-						}
-					),
-					protected: Object.assign(
-						declaration_member_index_protected as StatedBuild<
-							typeof declaration_member_index_protected,
-							CsharpMap,
-							'declaration.member.index.protected'
-						>,
-						{
-							internal: declaration_member_index_protected_internal as StatedBuild<
-								typeof declaration_member_index_protected_internal,
-								CsharpMap,
-								'declaration.member.index.protected.internal'
-							>
-						}
-					),
-					public: Object.assign(
-						declaration_member_index_public as StatedBuild<
-							typeof declaration_member_index_public,
-							CsharpMap,
-							'declaration.member.index.public'
-						>,
-						{
-							internal: declaration_member_index_public_internal as StatedBuild<
-								typeof declaration_member_index_public_internal,
-								CsharpMap,
-								'declaration.member.index.public.internal'
-							>
-						}
-					),
-					signature: {
-						abstract: Object.assign(
-							declaration_member_index_signature_abstract as StatedBuild<
-								typeof declaration_member_index_signature_abstract,
-								CsharpMap,
-								'declaration.member.index.signature.abstract'
-							>,
-							{
-								private: Object.assign(
-									declaration_member_index_signature_abstract_private as StatedBuild<
-										typeof declaration_member_index_signature_abstract_private,
-										CsharpMap,
-										'declaration.member.index.signature.abstract.private'
-									>,
-									{
-										protected: declaration_member_index_signature_abstract_private_protected as StatedBuild<
-											typeof declaration_member_index_signature_abstract_private_protected,
-											CsharpMap,
-											'declaration.member.index.signature.abstract.private.protected'
-										>
-									}
+				declaration_member_index$steps(
+					Object.assign(declaration_member_index, {
+						extern: declaration_member_index$steps(
+							Object.assign(declaration_member_index_extern, {
+								private: declaration_member_index$steps(
+									Object.assign(declaration_member_index_extern_private, {
+										protected: declaration_member_index$steps(declaration_member_index_extern_private_protected, 67, [])
+									}),
+									65,
+									[]
 								),
-								protected: Object.assign(
-									declaration_member_index_signature_abstract_protected as StatedBuild<
-										typeof declaration_member_index_signature_abstract_protected,
-										CsharpMap,
-										'declaration.member.index.signature.abstract.protected'
-									>,
-									{
-										internal: declaration_member_index_signature_abstract_protected_internal as StatedBuild<
-											typeof declaration_member_index_signature_abstract_protected_internal,
-											CsharpMap,
-											'declaration.member.index.signature.abstract.protected.internal'
-										>
-									}
+								protected: declaration_member_index$steps(
+									Object.assign(declaration_member_index_extern_protected, {
+										internal: declaration_member_index$steps(declaration_member_index_extern_protected_internal, 76, [])
+									}),
+									68,
+									[]
 								),
-								public: Object.assign(
-									declaration_member_index_signature_abstract_public as StatedBuild<
-										typeof declaration_member_index_signature_abstract_public,
-										CsharpMap,
-										'declaration.member.index.signature.abstract.public'
-									>,
-									{
-										internal: declaration_member_index_signature_abstract_public_internal as StatedBuild<
-											typeof declaration_member_index_signature_abstract_public_internal,
-											CsharpMap,
-											'declaration.member.index.signature.abstract.public.internal'
-										>
-									}
+								public: declaration_member_index$steps(
+									Object.assign(declaration_member_index_extern_public, {
+										internal: declaration_member_index$steps(declaration_member_index_extern_public_internal, 112, [])
+									}),
+									80,
+									[]
 								)
-							}
+							}),
+							64,
+							[]
+						),
+						private: declaration_member_index$steps(
+							Object.assign(declaration_member_index_private, {
+								protected: declaration_member_index$steps(declaration_member_index_private_protected, 3, [])
+							}),
+							1,
+							[]
+						),
+						protected: declaration_member_index$steps(
+							Object.assign(declaration_member_index_protected, {
+								internal: declaration_member_index$steps(declaration_member_index_protected_internal, 12, [])
+							}),
+							4,
+							[]
+						),
+						public: declaration_member_index$steps(
+							Object.assign(declaration_member_index_public, {
+								internal: declaration_member_index$steps(declaration_member_index_public_internal, 48, [])
+							}),
+							16,
+							[]
 						)
+					}),
+					0,
+					[]
+				) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.index'>,
+				{
+					signature: {
+						abstract: declaration_member_index_signature_abstract$steps(
+							Object.assign(declaration_member_index_signature_abstract, {
+								private: declaration_member_index_signature_abstract$steps(
+									Object.assign(declaration_member_index_signature_abstract_private, {
+										protected: declaration_member_index_signature_abstract$steps(
+											declaration_member_index_signature_abstract_private_protected,
+											3,
+											[]
+										)
+									}),
+									1,
+									[]
+								),
+								protected: declaration_member_index_signature_abstract$steps(
+									Object.assign(declaration_member_index_signature_abstract_protected, {
+										internal: declaration_member_index_signature_abstract$steps(
+											declaration_member_index_signature_abstract_protected_internal,
+											12,
+											[]
+										)
+									}),
+									4,
+									[]
+								),
+								public: declaration_member_index_signature_abstract$steps(
+									Object.assign(declaration_member_index_signature_abstract_public, {
+										internal: declaration_member_index_signature_abstract$steps(
+											declaration_member_index_signature_abstract_public_internal,
+											48,
+											[]
+										)
+									}),
+									16,
+									[]
+								)
+							}),
+							0,
+							[]
+						) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.index.signature.abstract'>
 					}
 				}
 			),
 			method: Object.assign(
-				declaration_member_method as StatedBuild<
-					typeof declaration_member_method,
-					CsharpMap,
-					'declaration.member.method'
-				>,
+				declaration_member_method$steps(
+					Object.assign(declaration_member_method, {
+						private: declaration_member_method$steps(
+							Object.assign(declaration_member_method_private, {
+								protected: declaration_member_method$steps(declaration_member_method_private_protected, 3, [])
+							}),
+							1,
+							[]
+						),
+						protected: declaration_member_method$steps(
+							Object.assign(declaration_member_method_protected, {
+								internal: declaration_member_method$steps(declaration_member_method_protected_internal, 12, [])
+							}),
+							4,
+							[]
+						),
+						public: declaration_member_method$steps(
+							Object.assign(declaration_member_method_public, {
+								internal: declaration_member_method$steps(declaration_member_method_public_internal, 48, [])
+							}),
+							16,
+							[]
+						),
+						static: declaration_member_method$steps(
+							Object.assign(declaration_member_method_static, {
+								private: declaration_member_method$steps(
+									Object.assign(declaration_member_method_static_private, {
+										protected: declaration_member_method$steps(
+											declaration_member_method_static_private_protected,
+											67,
+											[]
+										)
+									}),
+									65,
+									[]
+								),
+								protected: declaration_member_method$steps(
+									Object.assign(declaration_member_method_static_protected, {
+										internal: declaration_member_method$steps(
+											declaration_member_method_static_protected_internal,
+											76,
+											[]
+										)
+									}),
+									68,
+									[]
+								),
+								public: declaration_member_method$steps(
+									Object.assign(declaration_member_method_static_public, {
+										internal: declaration_member_method$steps(declaration_member_method_static_public_internal, 112, [])
+									}),
+									80,
+									[]
+								)
+							}),
+							64,
+							[]
+						)
+					}),
+					0,
+					[]
+				) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.method'>,
 				{
-					private: Object.assign(
-						declaration_member_method_private as StatedBuild<
-							typeof declaration_member_method_private,
-							CsharpMap,
-							'declaration.member.method.private'
-						>,
-						{
-							protected: declaration_member_method_private_protected as StatedBuild<
-								typeof declaration_member_method_private_protected,
-								CsharpMap,
-								'declaration.member.method.private.protected'
-							>
-						}
-					),
-					protected: Object.assign(
-						declaration_member_method_protected as StatedBuild<
-							typeof declaration_member_method_protected,
-							CsharpMap,
-							'declaration.member.method.protected'
-						>,
-						{
-							internal: declaration_member_method_protected_internal as StatedBuild<
-								typeof declaration_member_method_protected_internal,
-								CsharpMap,
-								'declaration.member.method.protected.internal'
-							>
-						}
-					),
-					public: Object.assign(
-						declaration_member_method_public as StatedBuild<
-							typeof declaration_member_method_public,
-							CsharpMap,
-							'declaration.member.method.public'
-						>,
-						{
-							internal: declaration_member_method_public_internal as StatedBuild<
-								typeof declaration_member_method_public_internal,
-								CsharpMap,
-								'declaration.member.method.public.internal'
-							>
-						}
-					),
 					signature: Object.assign(
-						declaration_member_method_signature as StatedBuild<
-							typeof declaration_member_method_signature,
-							CsharpMap,
-							'declaration.member.method.signature'
-						>,
+						declaration_member_method_signature$steps(
+							Object.assign(declaration_member_method_signature, {
+								extern: declaration_member_method_signature$steps(
+									Object.assign(declaration_member_method_signature_extern, {
+										private: declaration_member_method_signature$steps(
+											Object.assign(declaration_member_method_signature_extern_private, {
+												protected: declaration_member_method_signature$steps(
+													declaration_member_method_signature_extern_private_protected,
+													67,
+													[]
+												)
+											}),
+											65,
+											[]
+										),
+										protected: declaration_member_method_signature$steps(
+											Object.assign(declaration_member_method_signature_extern_protected, {
+												internal: declaration_member_method_signature$steps(
+													declaration_member_method_signature_extern_protected_internal,
+													76,
+													[]
+												)
+											}),
+											68,
+											[]
+										),
+										public: declaration_member_method_signature$steps(
+											Object.assign(declaration_member_method_signature_extern_public, {
+												internal: declaration_member_method_signature$steps(
+													declaration_member_method_signature_extern_public_internal,
+													112,
+													[]
+												)
+											}),
+											80,
+											[]
+										)
+									}),
+									64,
+									[]
+								),
+								private: declaration_member_method_signature$steps(
+									Object.assign(declaration_member_method_signature_private, {
+										protected: declaration_member_method_signature$steps(
+											declaration_member_method_signature_private_protected,
+											3,
+											[]
+										)
+									}),
+									1,
+									[]
+								),
+								protected: declaration_member_method_signature$steps(
+									Object.assign(declaration_member_method_signature_protected, {
+										internal: declaration_member_method_signature$steps(
+											declaration_member_method_signature_protected_internal,
+											12,
+											[]
+										)
+									}),
+									4,
+									[]
+								),
+								public: declaration_member_method_signature$steps(
+									Object.assign(declaration_member_method_signature_public, {
+										internal: declaration_member_method_signature$steps(
+											declaration_member_method_signature_public_internal,
+											48,
+											[]
+										)
+									}),
+									16,
+									[]
+								),
+								static: declaration_member_method_signature$steps(
+									Object.assign(declaration_member_method_signature_static, {
+										extern: declaration_member_method_signature$steps(
+											Object.assign(declaration_member_method_signature_static_extern, {
+												private: declaration_member_method_signature$steps(
+													Object.assign(declaration_member_method_signature_static_extern_private, {
+														protected: declaration_member_method_signature$steps(
+															declaration_member_method_signature_static_extern_private_protected,
+															195,
+															[]
+														)
+													}),
+													193,
+													[]
+												),
+												protected: declaration_member_method_signature$steps(
+													Object.assign(declaration_member_method_signature_static_extern_protected, {
+														internal: declaration_member_method_signature$steps(
+															declaration_member_method_signature_static_extern_protected_internal,
+															204,
+															[]
+														)
+													}),
+													196,
+													[]
+												),
+												public: declaration_member_method_signature$steps(
+													Object.assign(declaration_member_method_signature_static_extern_public, {
+														internal: declaration_member_method_signature$steps(
+															declaration_member_method_signature_static_extern_public_internal,
+															240,
+															[]
+														)
+													}),
+													208,
+													[]
+												)
+											}),
+											192,
+											[]
+										),
+										private: declaration_member_method_signature$steps(
+											Object.assign(declaration_member_method_signature_static_private, {
+												protected: declaration_member_method_signature$steps(
+													declaration_member_method_signature_static_private_protected,
+													131,
+													[]
+												)
+											}),
+											129,
+											[]
+										),
+										protected: declaration_member_method_signature$steps(
+											Object.assign(declaration_member_method_signature_static_protected, {
+												internal: declaration_member_method_signature$steps(
+													declaration_member_method_signature_static_protected_internal,
+													140,
+													[]
+												)
+											}),
+											132,
+											[]
+										),
+										public: declaration_member_method_signature$steps(
+											Object.assign(declaration_member_method_signature_static_public, {
+												internal: declaration_member_method_signature$steps(
+													declaration_member_method_signature_static_public_internal,
+													176,
+													[]
+												)
+											}),
+											144,
+											[]
+										)
+									}),
+									128,
+									[]
+								)
+							}),
+							0,
+							[]
+						) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.method.signature'>,
 						{
-							abstract: Object.assign(
-								declaration_member_method_signature_abstract as StatedBuild<
-									typeof declaration_member_method_signature_abstract,
-									CsharpMap,
-									'declaration.member.method.signature.abstract'
-								>,
-								{
-									private: Object.assign(
-										declaration_member_method_signature_abstract_private as StatedBuild<
-											typeof declaration_member_method_signature_abstract_private,
-											CsharpMap,
-											'declaration.member.method.signature.abstract.private'
-										>,
-										{
-											protected: declaration_member_method_signature_abstract_private_protected as StatedBuild<
-												typeof declaration_member_method_signature_abstract_private_protected,
-												CsharpMap,
-												'declaration.member.method.signature.abstract.private.protected'
-											>
-										}
-									),
-									protected: Object.assign(
-										declaration_member_method_signature_abstract_protected as StatedBuild<
-											typeof declaration_member_method_signature_abstract_protected,
-											CsharpMap,
-											'declaration.member.method.signature.abstract.protected'
-										>,
-										{
-											internal: declaration_member_method_signature_abstract_protected_internal as StatedBuild<
-												typeof declaration_member_method_signature_abstract_protected_internal,
-												CsharpMap,
-												'declaration.member.method.signature.abstract.protected.internal'
-											>
-										}
-									),
-									public: Object.assign(
-										declaration_member_method_signature_abstract_public as StatedBuild<
-											typeof declaration_member_method_signature_abstract_public,
-											CsharpMap,
-											'declaration.member.method.signature.abstract.public'
-										>,
-										{
-											internal: declaration_member_method_signature_abstract_public_internal as StatedBuild<
-												typeof declaration_member_method_signature_abstract_public_internal,
-												CsharpMap,
-												'declaration.member.method.signature.abstract.public.internal'
-											>
-										}
-									)
-								}
-							),
-							extern: Object.assign(
-								declaration_member_method_signature_extern as StatedBuild<
-									typeof declaration_member_method_signature_extern,
-									CsharpMap,
-									'declaration.member.method.signature.extern'
-								>,
-								{
-									private: Object.assign(
-										declaration_member_method_signature_extern_private as StatedBuild<
-											typeof declaration_member_method_signature_extern_private,
-											CsharpMap,
-											'declaration.member.method.signature.extern.private'
-										>,
-										{
-											protected: declaration_member_method_signature_extern_private_protected as StatedBuild<
-												typeof declaration_member_method_signature_extern_private_protected,
-												CsharpMap,
-												'declaration.member.method.signature.extern.private.protected'
-											>
-										}
-									),
-									protected: Object.assign(
-										declaration_member_method_signature_extern_protected as StatedBuild<
-											typeof declaration_member_method_signature_extern_protected,
-											CsharpMap,
-											'declaration.member.method.signature.extern.protected'
-										>,
-										{
-											internal: declaration_member_method_signature_extern_protected_internal as StatedBuild<
-												typeof declaration_member_method_signature_extern_protected_internal,
-												CsharpMap,
-												'declaration.member.method.signature.extern.protected.internal'
-											>
-										}
-									),
-									public: Object.assign(
-										declaration_member_method_signature_extern_public as StatedBuild<
-											typeof declaration_member_method_signature_extern_public,
-											CsharpMap,
-											'declaration.member.method.signature.extern.public'
-										>,
-										{
-											internal: declaration_member_method_signature_extern_public_internal as StatedBuild<
-												typeof declaration_member_method_signature_extern_public_internal,
-												CsharpMap,
-												'declaration.member.method.signature.extern.public.internal'
-											>
-										}
-									)
-								}
-							),
-							private: Object.assign(
-								declaration_member_method_signature_private as StatedBuild<
-									typeof declaration_member_method_signature_private,
-									CsharpMap,
-									'declaration.member.method.signature.private'
-								>,
-								{
-									protected: declaration_member_method_signature_private_protected as StatedBuild<
-										typeof declaration_member_method_signature_private_protected,
-										CsharpMap,
-										'declaration.member.method.signature.private.protected'
-									>
-								}
-							),
-							protected: Object.assign(
-								declaration_member_method_signature_protected as StatedBuild<
-									typeof declaration_member_method_signature_protected,
-									CsharpMap,
-									'declaration.member.method.signature.protected'
-								>,
-								{
-									internal: declaration_member_method_signature_protected_internal as StatedBuild<
-										typeof declaration_member_method_signature_protected_internal,
-										CsharpMap,
-										'declaration.member.method.signature.protected.internal'
-									>
-								}
-							),
-							public: Object.assign(
-								declaration_member_method_signature_public as StatedBuild<
-									typeof declaration_member_method_signature_public,
-									CsharpMap,
-									'declaration.member.method.signature.public'
-								>,
-								{
-									internal: declaration_member_method_signature_public_internal as StatedBuild<
-										typeof declaration_member_method_signature_public_internal,
-										CsharpMap,
-										'declaration.member.method.signature.public.internal'
-									>
-								}
-							),
-							static: Object.assign(
-								declaration_member_method_signature_static as StatedBuild<
-									typeof declaration_member_method_signature_static,
-									CsharpMap,
-									'declaration.member.method.signature.static'
-								>,
-								{
-									extern: Object.assign(
-										declaration_member_method_signature_static_extern as StatedBuild<
-											typeof declaration_member_method_signature_static_extern,
-											CsharpMap,
-											'declaration.member.method.signature.static.extern'
-										>,
-										{
-											private: Object.assign(
-												declaration_member_method_signature_static_extern_private as StatedBuild<
-													typeof declaration_member_method_signature_static_extern_private,
-													CsharpMap,
-													'declaration.member.method.signature.static.extern.private'
-												>,
-												{
-													protected: declaration_member_method_signature_static_extern_private_protected as StatedBuild<
-														typeof declaration_member_method_signature_static_extern_private_protected,
-														CsharpMap,
-														'declaration.member.method.signature.static.extern.private.protected'
-													>
-												}
-											),
-											protected: Object.assign(
-												declaration_member_method_signature_static_extern_protected as StatedBuild<
-													typeof declaration_member_method_signature_static_extern_protected,
-													CsharpMap,
-													'declaration.member.method.signature.static.extern.protected'
-												>,
-												{
-													internal: declaration_member_method_signature_static_extern_protected_internal as StatedBuild<
-														typeof declaration_member_method_signature_static_extern_protected_internal,
-														CsharpMap,
-														'declaration.member.method.signature.static.extern.protected.internal'
-													>
-												}
-											),
-											public: Object.assign(
-												declaration_member_method_signature_static_extern_public as StatedBuild<
-													typeof declaration_member_method_signature_static_extern_public,
-													CsharpMap,
-													'declaration.member.method.signature.static.extern.public'
-												>,
-												{
-													internal: declaration_member_method_signature_static_extern_public_internal as StatedBuild<
-														typeof declaration_member_method_signature_static_extern_public_internal,
-														CsharpMap,
-														'declaration.member.method.signature.static.extern.public.internal'
-													>
-												}
+							abstract: declaration_member_method_signature_abstract$steps(
+								Object.assign(declaration_member_method_signature_abstract, {
+									private: declaration_member_method_signature_abstract$steps(
+										Object.assign(declaration_member_method_signature_abstract_private, {
+											protected: declaration_member_method_signature_abstract$steps(
+												declaration_member_method_signature_abstract_private_protected,
+												3,
+												[]
 											)
-										}
+										}),
+										1,
+										[]
 									),
-									private: Object.assign(
-										declaration_member_method_signature_static_private as StatedBuild<
-											typeof declaration_member_method_signature_static_private,
-											CsharpMap,
-											'declaration.member.method.signature.static.private'
-										>,
-										{
-											protected: declaration_member_method_signature_static_private_protected as StatedBuild<
-												typeof declaration_member_method_signature_static_private_protected,
-												CsharpMap,
-												'declaration.member.method.signature.static.private.protected'
-											>
-										}
+									protected: declaration_member_method_signature_abstract$steps(
+										Object.assign(declaration_member_method_signature_abstract_protected, {
+											internal: declaration_member_method_signature_abstract$steps(
+												declaration_member_method_signature_abstract_protected_internal,
+												12,
+												[]
+											)
+										}),
+										4,
+										[]
 									),
-									protected: Object.assign(
-										declaration_member_method_signature_static_protected as StatedBuild<
-											typeof declaration_member_method_signature_static_protected,
-											CsharpMap,
-											'declaration.member.method.signature.static.protected'
-										>,
-										{
-											internal: declaration_member_method_signature_static_protected_internal as StatedBuild<
-												typeof declaration_member_method_signature_static_protected_internal,
-												CsharpMap,
-												'declaration.member.method.signature.static.protected.internal'
-											>
-										}
-									),
-									public: Object.assign(
-										declaration_member_method_signature_static_public as StatedBuild<
-											typeof declaration_member_method_signature_static_public,
-											CsharpMap,
-											'declaration.member.method.signature.static.public'
-										>,
-										{
-											internal: declaration_member_method_signature_static_public_internal as StatedBuild<
-												typeof declaration_member_method_signature_static_public_internal,
-												CsharpMap,
-												'declaration.member.method.signature.static.public.internal'
-											>
-										}
+									public: declaration_member_method_signature_abstract$steps(
+										Object.assign(declaration_member_method_signature_abstract_public, {
+											internal: declaration_member_method_signature_abstract$steps(
+												declaration_member_method_signature_abstract_public_internal,
+												48,
+												[]
+											)
+										}),
+										16,
+										[]
 									)
-								}
-							)
-						}
-					),
-					static: Object.assign(
-						declaration_member_method_static as StatedBuild<
-							typeof declaration_member_method_static,
-							CsharpMap,
-							'declaration.member.method.static'
-						>,
-						{
-							private: Object.assign(
-								declaration_member_method_static_private as StatedBuild<
-									typeof declaration_member_method_static_private,
-									CsharpMap,
-									'declaration.member.method.static.private'
-								>,
-								{
-									protected: declaration_member_method_static_private_protected as StatedBuild<
-										typeof declaration_member_method_static_private_protected,
-										CsharpMap,
-										'declaration.member.method.static.private.protected'
-									>
-								}
-							),
-							protected: Object.assign(
-								declaration_member_method_static_protected as StatedBuild<
-									typeof declaration_member_method_static_protected,
-									CsharpMap,
-									'declaration.member.method.static.protected'
-								>,
-								{
-									internal: declaration_member_method_static_protected_internal as StatedBuild<
-										typeof declaration_member_method_static_protected_internal,
-										CsharpMap,
-										'declaration.member.method.static.protected.internal'
-									>
-								}
-							),
-							public: Object.assign(
-								declaration_member_method_static_public as StatedBuild<
-									typeof declaration_member_method_static_public,
-									CsharpMap,
-									'declaration.member.method.static.public'
-								>,
-								{
-									internal: declaration_member_method_static_public_internal as StatedBuild<
-										typeof declaration_member_method_static_public_internal,
-										CsharpMap,
-										'declaration.member.method.static.public.internal'
-									>
-								}
-							)
+								}),
+								0,
+								[]
+							) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.method.signature.abstract'>
 						}
 					)
 				}
 			),
 			operator: {
 				arithmetic: {
-					add: Object.assign(
-						declaration_member_operator_arithmetic_add as StatedBuild<
-							typeof declaration_member_operator_arithmetic_add,
-							CsharpMap,
-							'declaration.member.operator.arithmetic.add'
-						>,
-						{
-							public: declaration_member_operator_arithmetic_add_public as StatedBuild<
-								typeof declaration_member_operator_arithmetic_add_public,
-								CsharpMap,
-								'declaration.member.operator.arithmetic.add.public'
-							>
-						}
-					),
-					divide: Object.assign(
-						declaration_member_operator_arithmetic_divide as StatedBuild<
-							typeof declaration_member_operator_arithmetic_divide,
-							CsharpMap,
-							'declaration.member.operator.arithmetic.divide'
-						>,
-						{
-							public: declaration_member_operator_arithmetic_divide_public as StatedBuild<
-								typeof declaration_member_operator_arithmetic_divide_public,
-								CsharpMap,
-								'declaration.member.operator.arithmetic.divide.public'
-							>
-						}
-					),
-					modulo: Object.assign(
-						declaration_member_operator_arithmetic_modulo as StatedBuild<
-							typeof declaration_member_operator_arithmetic_modulo,
-							CsharpMap,
-							'declaration.member.operator.arithmetic.modulo'
-						>,
-						{
-							public: declaration_member_operator_arithmetic_modulo_public as StatedBuild<
-								typeof declaration_member_operator_arithmetic_modulo_public,
-								CsharpMap,
-								'declaration.member.operator.arithmetic.modulo.public'
-							>
-						}
-					),
-					multiply: Object.assign(
-						declaration_member_operator_arithmetic_multiply as StatedBuild<
-							typeof declaration_member_operator_arithmetic_multiply,
-							CsharpMap,
-							'declaration.member.operator.arithmetic.multiply'
-						>,
-						{
-							public: declaration_member_operator_arithmetic_multiply_public as StatedBuild<
-								typeof declaration_member_operator_arithmetic_multiply_public,
-								CsharpMap,
-								'declaration.member.operator.arithmetic.multiply.public'
-							>
-						}
-					),
-					subtract: Object.assign(
-						declaration_member_operator_arithmetic_subtract as StatedBuild<
-							typeof declaration_member_operator_arithmetic_subtract,
-							CsharpMap,
-							'declaration.member.operator.arithmetic.subtract'
-						>,
-						{
-							public: declaration_member_operator_arithmetic_subtract_public as StatedBuild<
-								typeof declaration_member_operator_arithmetic_subtract_public,
-								CsharpMap,
-								'declaration.member.operator.arithmetic.subtract.public'
-							>
-						}
-					)
+					add: declaration_member_operator_arithmetic_add$steps(
+						Object.assign(declaration_member_operator_arithmetic_add, {
+							public: declaration_member_operator_arithmetic_add$steps(
+								declaration_member_operator_arithmetic_add_public,
+								1,
+								[]
+							)
+						}),
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.operator.arithmetic.add'>,
+					divide: declaration_member_operator_arithmetic_divide$steps(
+						Object.assign(declaration_member_operator_arithmetic_divide, {
+							public: declaration_member_operator_arithmetic_divide$steps(
+								declaration_member_operator_arithmetic_divide_public,
+								1,
+								[]
+							)
+						}),
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.operator.arithmetic.divide'>,
+					modulo: declaration_member_operator_arithmetic_modulo$steps(
+						Object.assign(declaration_member_operator_arithmetic_modulo, {
+							public: declaration_member_operator_arithmetic_modulo$steps(
+								declaration_member_operator_arithmetic_modulo_public,
+								1,
+								[]
+							)
+						}),
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.operator.arithmetic.modulo'>,
+					multiply: declaration_member_operator_arithmetic_multiply$steps(
+						Object.assign(declaration_member_operator_arithmetic_multiply, {
+							public: declaration_member_operator_arithmetic_multiply$steps(
+								declaration_member_operator_arithmetic_multiply_public,
+								1,
+								[]
+							)
+						}),
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.operator.arithmetic.multiply'>,
+					subtract: declaration_member_operator_arithmetic_subtract$steps(
+						Object.assign(declaration_member_operator_arithmetic_subtract, {
+							public: declaration_member_operator_arithmetic_subtract$steps(
+								declaration_member_operator_arithmetic_subtract_public,
+								1,
+								[]
+							)
+						}),
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.operator.arithmetic.subtract'>
 				},
 				bitwise: {
-					and: Object.assign(
-						declaration_member_operator_bitwise_and as StatedBuild<
-							typeof declaration_member_operator_bitwise_and,
-							CsharpMap,
-							'declaration.member.operator.bitwise.and'
-						>,
-						{
-							public: declaration_member_operator_bitwise_and_public as StatedBuild<
-								typeof declaration_member_operator_bitwise_and_public,
-								CsharpMap,
-								'declaration.member.operator.bitwise.and.public'
-							>
-						}
-					),
-					or: Object.assign(
-						declaration_member_operator_bitwise_or as StatedBuild<
-							typeof declaration_member_operator_bitwise_or,
-							CsharpMap,
-							'declaration.member.operator.bitwise.or'
-						>,
-						{
-							public: declaration_member_operator_bitwise_or_public as StatedBuild<
-								typeof declaration_member_operator_bitwise_or_public,
-								CsharpMap,
-								'declaration.member.operator.bitwise.or.public'
-							>
-						}
-					),
-					xor: Object.assign(
-						declaration_member_operator_bitwise_xor as StatedBuild<
-							typeof declaration_member_operator_bitwise_xor,
-							CsharpMap,
-							'declaration.member.operator.bitwise.xor'
-						>,
-						{
-							public: declaration_member_operator_bitwise_xor_public as StatedBuild<
-								typeof declaration_member_operator_bitwise_xor_public,
-								CsharpMap,
-								'declaration.member.operator.bitwise.xor.public'
-							>
-						}
-					)
+					and: declaration_member_operator_bitwise_and$steps(
+						Object.assign(declaration_member_operator_bitwise_and, {
+							public: declaration_member_operator_bitwise_and$steps(
+								declaration_member_operator_bitwise_and_public,
+								1,
+								[]
+							)
+						}),
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.operator.bitwise.and'>,
+					or: declaration_member_operator_bitwise_or$steps(
+						Object.assign(declaration_member_operator_bitwise_or, {
+							public: declaration_member_operator_bitwise_or$steps(declaration_member_operator_bitwise_or_public, 1, [])
+						}),
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.operator.bitwise.or'>,
+					xor: declaration_member_operator_bitwise_xor$steps(
+						Object.assign(declaration_member_operator_bitwise_xor, {
+							public: declaration_member_operator_bitwise_xor$steps(
+								declaration_member_operator_bitwise_xor_public,
+								1,
+								[]
+							)
+						}),
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.operator.bitwise.xor'>
 				},
 				boolean: {
-					false: Object.assign(
-						declaration_member_operator_boolean_false as StatedBuild<
-							typeof declaration_member_operator_boolean_false,
-							CsharpMap,
-							'declaration.member.operator.boolean.false'
-						>,
-						{
-							public: declaration_member_operator_boolean_false_public as StatedBuild<
-								typeof declaration_member_operator_boolean_false_public,
-								CsharpMap,
-								'declaration.member.operator.boolean.false.public'
-							>
-						}
-					),
-					true: Object.assign(
-						declaration_member_operator_boolean_true as StatedBuild<
-							typeof declaration_member_operator_boolean_true,
-							CsharpMap,
-							'declaration.member.operator.boolean.true'
-						>,
-						{
-							public: declaration_member_operator_boolean_true_public as StatedBuild<
-								typeof declaration_member_operator_boolean_true_public,
-								CsharpMap,
-								'declaration.member.operator.boolean.true.public'
-							>
-						}
-					)
+					false: declaration_member_operator_boolean_false$steps(
+						Object.assign(declaration_member_operator_boolean_false, {
+							public: declaration_member_operator_boolean_false$steps(
+								declaration_member_operator_boolean_false_public,
+								1,
+								[]
+							)
+						}),
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.operator.boolean.false'>,
+					true: declaration_member_operator_boolean_true$steps(
+						Object.assign(declaration_member_operator_boolean_true, {
+							public: declaration_member_operator_boolean_true$steps(
+								declaration_member_operator_boolean_true_public,
+								1,
+								[]
+							)
+						}),
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.operator.boolean.true'>
 				},
 				comparison: {
-					equal: Object.assign(
-						declaration_member_operator_comparison_equal as StatedBuild<
-							typeof declaration_member_operator_comparison_equal,
-							CsharpMap,
-							'declaration.member.operator.comparison.equal'
-						>,
-						{
-							public: declaration_member_operator_comparison_equal_public as StatedBuild<
-								typeof declaration_member_operator_comparison_equal_public,
-								CsharpMap,
-								'declaration.member.operator.comparison.equal.public'
-							>
-						}
-					),
-					greater: Object.assign(
-						declaration_member_operator_comparison_greater as StatedBuild<
-							typeof declaration_member_operator_comparison_greater,
-							CsharpMap,
-							'declaration.member.operator.comparison.greater'
-						>,
-						{
-							public: declaration_member_operator_comparison_greater_public as StatedBuild<
-								typeof declaration_member_operator_comparison_greater_public,
-								CsharpMap,
-								'declaration.member.operator.comparison.greater.public'
-							>
-						}
-					),
-					greater_equal: Object.assign(
-						declaration_member_operator_comparison_greater_equal as StatedBuild<
-							typeof declaration_member_operator_comparison_greater_equal,
-							CsharpMap,
-							'declaration.member.operator.comparison.greater_equal'
-						>,
-						{
-							public: declaration_member_operator_comparison_greater_equal_public as StatedBuild<
-								typeof declaration_member_operator_comparison_greater_equal_public,
-								CsharpMap,
-								'declaration.member.operator.comparison.greater_equal.public'
-							>
-						}
-					),
-					less: Object.assign(
-						declaration_member_operator_comparison_less as StatedBuild<
-							typeof declaration_member_operator_comparison_less,
-							CsharpMap,
-							'declaration.member.operator.comparison.less'
-						>,
-						{
-							public: declaration_member_operator_comparison_less_public as StatedBuild<
-								typeof declaration_member_operator_comparison_less_public,
-								CsharpMap,
-								'declaration.member.operator.comparison.less.public'
-							>
-						}
-					),
-					less_equal: Object.assign(
-						declaration_member_operator_comparison_less_equal as StatedBuild<
-							typeof declaration_member_operator_comparison_less_equal,
-							CsharpMap,
-							'declaration.member.operator.comparison.less_equal'
-						>,
-						{
-							public: declaration_member_operator_comparison_less_equal_public as StatedBuild<
-								typeof declaration_member_operator_comparison_less_equal_public,
-								CsharpMap,
-								'declaration.member.operator.comparison.less_equal.public'
-							>
-						}
-					),
-					not_equal: Object.assign(
-						declaration_member_operator_comparison_not_equal as StatedBuild<
-							typeof declaration_member_operator_comparison_not_equal,
-							CsharpMap,
-							'declaration.member.operator.comparison.not_equal'
-						>,
-						{
-							public: declaration_member_operator_comparison_not_equal_public as StatedBuild<
-								typeof declaration_member_operator_comparison_not_equal_public,
-								CsharpMap,
-								'declaration.member.operator.comparison.not_equal.public'
-							>
-						}
-					)
+					equal: declaration_member_operator_comparison_equal$steps(
+						Object.assign(declaration_member_operator_comparison_equal, {
+							public: declaration_member_operator_comparison_equal$steps(
+								declaration_member_operator_comparison_equal_public,
+								1,
+								[]
+							)
+						}),
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.operator.comparison.equal'>,
+					greater: declaration_member_operator_comparison_greater$steps(
+						Object.assign(declaration_member_operator_comparison_greater, {
+							public: declaration_member_operator_comparison_greater$steps(
+								declaration_member_operator_comparison_greater_public,
+								1,
+								[]
+							)
+						}),
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.operator.comparison.greater'>,
+					greater_equal: declaration_member_operator_comparison_greater_equal$steps(
+						Object.assign(declaration_member_operator_comparison_greater_equal, {
+							public: declaration_member_operator_comparison_greater_equal$steps(
+								declaration_member_operator_comparison_greater_equal_public,
+								1,
+								[]
+							)
+						}),
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.operator.comparison.greater_equal'>,
+					less: declaration_member_operator_comparison_less$steps(
+						Object.assign(declaration_member_operator_comparison_less, {
+							public: declaration_member_operator_comparison_less$steps(
+								declaration_member_operator_comparison_less_public,
+								1,
+								[]
+							)
+						}),
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.operator.comparison.less'>,
+					less_equal: declaration_member_operator_comparison_less_equal$steps(
+						Object.assign(declaration_member_operator_comparison_less_equal, {
+							public: declaration_member_operator_comparison_less_equal$steps(
+								declaration_member_operator_comparison_less_equal_public,
+								1,
+								[]
+							)
+						}),
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.operator.comparison.less_equal'>,
+					not_equal: declaration_member_operator_comparison_not_equal$steps(
+						Object.assign(declaration_member_operator_comparison_not_equal, {
+							public: declaration_member_operator_comparison_not_equal$steps(
+								declaration_member_operator_comparison_not_equal_public,
+								1,
+								[]
+							)
+						}),
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.operator.comparison.not_equal'>
 				},
 				conversion: {
-					explicit: Object.assign(
-						declaration_member_operator_conversion_explicit as StatedBuild<
-							typeof declaration_member_operator_conversion_explicit,
-							CsharpMap,
-							'declaration.member.operator.conversion.explicit'
-						>,
-						{
-							public: declaration_member_operator_conversion_explicit_public as StatedBuild<
-								typeof declaration_member_operator_conversion_explicit_public,
-								CsharpMap,
-								'declaration.member.operator.conversion.explicit.public'
-							>
-						}
-					),
-					implicit: Object.assign(
-						declaration_member_operator_conversion_implicit as StatedBuild<
-							typeof declaration_member_operator_conversion_implicit,
-							CsharpMap,
-							'declaration.member.operator.conversion.implicit'
-						>,
-						{
-							public: declaration_member_operator_conversion_implicit_public as StatedBuild<
-								typeof declaration_member_operator_conversion_implicit_public,
-								CsharpMap,
-								'declaration.member.operator.conversion.implicit.public'
-							>
-						}
-					)
+					explicit: declaration_member_operator_conversion_explicit$steps(
+						Object.assign(declaration_member_operator_conversion_explicit, {
+							public: declaration_member_operator_conversion_explicit$steps(
+								declaration_member_operator_conversion_explicit_public,
+								1,
+								[]
+							)
+						}),
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.operator.conversion.explicit'>,
+					implicit: declaration_member_operator_conversion_implicit$steps(
+						Object.assign(declaration_member_operator_conversion_implicit, {
+							public: declaration_member_operator_conversion_implicit$steps(
+								declaration_member_operator_conversion_implicit_public,
+								1,
+								[]
+							)
+						}),
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.operator.conversion.implicit'>
 				},
 				shift: {
-					left: Object.assign(
-						declaration_member_operator_shift_left as StatedBuild<
-							typeof declaration_member_operator_shift_left,
-							CsharpMap,
-							'declaration.member.operator.shift.left'
-						>,
-						{
-							public: declaration_member_operator_shift_left_public as StatedBuild<
-								typeof declaration_member_operator_shift_left_public,
-								CsharpMap,
-								'declaration.member.operator.shift.left.public'
-							>
-						}
-					),
-					right: Object.assign(
-						declaration_member_operator_shift_right as StatedBuild<
-							typeof declaration_member_operator_shift_right,
-							CsharpMap,
-							'declaration.member.operator.shift.right'
-						>,
-						{
-							public: declaration_member_operator_shift_right_public as StatedBuild<
-								typeof declaration_member_operator_shift_right_public,
-								CsharpMap,
-								'declaration.member.operator.shift.right.public'
-							>
-						}
-					),
-					right_unsigned: Object.assign(
-						declaration_member_operator_shift_right_unsigned as StatedBuild<
-							typeof declaration_member_operator_shift_right_unsigned,
-							CsharpMap,
-							'declaration.member.operator.shift.right_unsigned'
-						>,
-						{
-							public: declaration_member_operator_shift_right_unsigned_public as StatedBuild<
-								typeof declaration_member_operator_shift_right_unsigned_public,
-								CsharpMap,
-								'declaration.member.operator.shift.right_unsigned.public'
-							>
-						}
-					)
+					left: declaration_member_operator_shift_left$steps(
+						Object.assign(declaration_member_operator_shift_left, {
+							public: declaration_member_operator_shift_left$steps(declaration_member_operator_shift_left_public, 1, [])
+						}),
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.operator.shift.left'>,
+					right: declaration_member_operator_shift_right$steps(
+						Object.assign(declaration_member_operator_shift_right, {
+							public: declaration_member_operator_shift_right$steps(
+								declaration_member_operator_shift_right_public,
+								1,
+								[]
+							)
+						}),
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.operator.shift.right'>,
+					right_unsigned: declaration_member_operator_shift_right_unsigned$steps(
+						Object.assign(declaration_member_operator_shift_right_unsigned, {
+							public: declaration_member_operator_shift_right_unsigned$steps(
+								declaration_member_operator_shift_right_unsigned_public,
+								1,
+								[]
+							)
+						}),
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.operator.shift.right_unsigned'>
 				},
 				unary: {
-					bitwise_not: Object.assign(
-						declaration_member_operator_unary_bitwise_not as StatedBuild<
-							typeof declaration_member_operator_unary_bitwise_not,
-							CsharpMap,
-							'declaration.member.operator.unary.bitwise_not'
-						>,
-						{
-							public: declaration_member_operator_unary_bitwise_not_public as StatedBuild<
-								typeof declaration_member_operator_unary_bitwise_not_public,
-								CsharpMap,
-								'declaration.member.operator.unary.bitwise_not.public'
-							>
-						}
-					),
-					not: Object.assign(
-						declaration_member_operator_unary_not as StatedBuild<
-							typeof declaration_member_operator_unary_not,
-							CsharpMap,
-							'declaration.member.operator.unary.not'
-						>,
-						{
-							public: declaration_member_operator_unary_not_public as StatedBuild<
-								typeof declaration_member_operator_unary_not_public,
-								CsharpMap,
-								'declaration.member.operator.unary.not.public'
-							>
-						}
-					)
+					bitwise_not: declaration_member_operator_unary_bitwise_not$steps(
+						Object.assign(declaration_member_operator_unary_bitwise_not, {
+							public: declaration_member_operator_unary_bitwise_not$steps(
+								declaration_member_operator_unary_bitwise_not_public,
+								1,
+								[]
+							)
+						}),
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.operator.unary.bitwise_not'>,
+					not: declaration_member_operator_unary_not$steps(
+						Object.assign(declaration_member_operator_unary_not, {
+							public: declaration_member_operator_unary_not$steps(declaration_member_operator_unary_not_public, 1, [])
+						}),
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.operator.unary.not'>
 				},
 				update: {
-					decrement: Object.assign(
-						declaration_member_operator_update_decrement as StatedBuild<
-							typeof declaration_member_operator_update_decrement,
-							CsharpMap,
-							'declaration.member.operator.update.decrement'
-						>,
-						{
-							public: declaration_member_operator_update_decrement_public as StatedBuild<
-								typeof declaration_member_operator_update_decrement_public,
-								CsharpMap,
-								'declaration.member.operator.update.decrement.public'
-							>
-						}
-					),
-					increment: Object.assign(
-						declaration_member_operator_update_increment as StatedBuild<
-							typeof declaration_member_operator_update_increment,
-							CsharpMap,
-							'declaration.member.operator.update.increment'
-						>,
-						{
-							public: declaration_member_operator_update_increment_public as StatedBuild<
-								typeof declaration_member_operator_update_increment_public,
-								CsharpMap,
-								'declaration.member.operator.update.increment.public'
-							>
-						}
-					)
+					decrement: declaration_member_operator_update_decrement$steps(
+						Object.assign(declaration_member_operator_update_decrement, {
+							public: declaration_member_operator_update_decrement$steps(
+								declaration_member_operator_update_decrement_public,
+								1,
+								[]
+							)
+						}),
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.operator.update.decrement'>,
+					increment: declaration_member_operator_update_increment$steps(
+						Object.assign(declaration_member_operator_update_increment, {
+							public: declaration_member_operator_update_increment$steps(
+								declaration_member_operator_update_increment_public,
+								1,
+								[]
+							)
+						}),
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.operator.update.increment'>
 				}
 			},
 			property: Object.assign(
-				declaration_member_property as StatedBuild<
-					typeof declaration_member_property,
-					CsharpMap,
-					'declaration.member.property'
-				>,
-				{
-					extern: Object.assign(
-						declaration_member_property_extern as StatedBuild<
-							typeof declaration_member_property_extern,
-							CsharpMap,
-							'declaration.member.property.extern'
-						>,
-						{
-							private: Object.assign(
-								declaration_member_property_extern_private as StatedBuild<
-									typeof declaration_member_property_extern_private,
-									CsharpMap,
-									'declaration.member.property.extern.private'
-								>,
-								{
-									protected: declaration_member_property_extern_private_protected as StatedBuild<
-										typeof declaration_member_property_extern_private_protected,
-										CsharpMap,
-										'declaration.member.property.extern.private.protected'
-									>
-								}
-							),
-							protected: Object.assign(
-								declaration_member_property_extern_protected as StatedBuild<
-									typeof declaration_member_property_extern_protected,
-									CsharpMap,
-									'declaration.member.property.extern.protected'
-								>,
-								{
-									internal: declaration_member_property_extern_protected_internal as StatedBuild<
-										typeof declaration_member_property_extern_protected_internal,
-										CsharpMap,
-										'declaration.member.property.extern.protected.internal'
-									>
-								}
-							),
-							public: Object.assign(
-								declaration_member_property_extern_public as StatedBuild<
-									typeof declaration_member_property_extern_public,
-									CsharpMap,
-									'declaration.member.property.extern.public'
-								>,
-								{
-									internal: declaration_member_property_extern_public_internal as StatedBuild<
-										typeof declaration_member_property_extern_public_internal,
-										CsharpMap,
-										'declaration.member.property.extern.public.internal'
-									>
-								}
-							)
-						}
-					),
-					private: Object.assign(
-						declaration_member_property_private as StatedBuild<
-							typeof declaration_member_property_private,
-							CsharpMap,
-							'declaration.member.property.private'
-						>,
-						{
-							protected: declaration_member_property_private_protected as StatedBuild<
-								typeof declaration_member_property_private_protected,
-								CsharpMap,
-								'declaration.member.property.private.protected'
-							>
-						}
-					),
-					protected: Object.assign(
-						declaration_member_property_protected as StatedBuild<
-							typeof declaration_member_property_protected,
-							CsharpMap,
-							'declaration.member.property.protected'
-						>,
-						{
-							internal: declaration_member_property_protected_internal as StatedBuild<
-								typeof declaration_member_property_protected_internal,
-								CsharpMap,
-								'declaration.member.property.protected.internal'
-							>
-						}
-					),
-					public: Object.assign(
-						declaration_member_property_public as StatedBuild<
-							typeof declaration_member_property_public,
-							CsharpMap,
-							'declaration.member.property.public'
-						>,
-						{
-							internal: declaration_member_property_public_internal as StatedBuild<
-								typeof declaration_member_property_public_internal,
-								CsharpMap,
-								'declaration.member.property.public.internal'
-							>
-						}
-					),
-					signature: {
-						abstract: Object.assign(
-							declaration_member_property_signature_abstract as StatedBuild<
-								typeof declaration_member_property_signature_abstract,
-								CsharpMap,
-								'declaration.member.property.signature.abstract'
-							>,
-							{
-								private: Object.assign(
-									declaration_member_property_signature_abstract_private as StatedBuild<
-										typeof declaration_member_property_signature_abstract_private,
-										CsharpMap,
-										'declaration.member.property.signature.abstract.private'
-									>,
-									{
-										protected: declaration_member_property_signature_abstract_private_protected as StatedBuild<
-											typeof declaration_member_property_signature_abstract_private_protected,
-											CsharpMap,
-											'declaration.member.property.signature.abstract.private.protected'
-										>
-									}
+				declaration_member_property$steps(
+					Object.assign(declaration_member_property, {
+						extern: declaration_member_property$steps(
+							Object.assign(declaration_member_property_extern, {
+								private: declaration_member_property$steps(
+									Object.assign(declaration_member_property_extern_private, {
+										protected: declaration_member_property$steps(
+											declaration_member_property_extern_private_protected,
+											67,
+											[]
+										)
+									}),
+									65,
+									[]
 								),
-								protected: Object.assign(
-									declaration_member_property_signature_abstract_protected as StatedBuild<
-										typeof declaration_member_property_signature_abstract_protected,
-										CsharpMap,
-										'declaration.member.property.signature.abstract.protected'
-									>,
-									{
-										internal: declaration_member_property_signature_abstract_protected_internal as StatedBuild<
-											typeof declaration_member_property_signature_abstract_protected_internal,
-											CsharpMap,
-											'declaration.member.property.signature.abstract.protected.internal'
-										>
-									}
+								protected: declaration_member_property$steps(
+									Object.assign(declaration_member_property_extern_protected, {
+										internal: declaration_member_property$steps(
+											declaration_member_property_extern_protected_internal,
+											76,
+											[]
+										)
+									}),
+									68,
+									[]
 								),
-								public: Object.assign(
-									declaration_member_property_signature_abstract_public as StatedBuild<
-										typeof declaration_member_property_signature_abstract_public,
-										CsharpMap,
-										'declaration.member.property.signature.abstract.public'
-									>,
-									{
-										internal: declaration_member_property_signature_abstract_public_internal as StatedBuild<
-											typeof declaration_member_property_signature_abstract_public_internal,
-											CsharpMap,
-											'declaration.member.property.signature.abstract.public.internal'
-										>
-									}
+								public: declaration_member_property$steps(
+									Object.assign(declaration_member_property_extern_public, {
+										internal: declaration_member_property$steps(
+											declaration_member_property_extern_public_internal,
+											112,
+											[]
+										)
+									}),
+									80,
+									[]
 								)
-							}
+							}),
+							64,
+							[]
+						),
+						private: declaration_member_property$steps(
+							Object.assign(declaration_member_property_private, {
+								protected: declaration_member_property$steps(declaration_member_property_private_protected, 3, [])
+							}),
+							1,
+							[]
+						),
+						protected: declaration_member_property$steps(
+							Object.assign(declaration_member_property_protected, {
+								internal: declaration_member_property$steps(declaration_member_property_protected_internal, 12, [])
+							}),
+							4,
+							[]
+						),
+						public: declaration_member_property$steps(
+							Object.assign(declaration_member_property_public, {
+								internal: declaration_member_property$steps(declaration_member_property_public_internal, 48, [])
+							}),
+							16,
+							[]
 						)
+					}),
+					0,
+					[]
+				) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.property'>,
+				{
+					signature: {
+						abstract: declaration_member_property_signature_abstract$steps(
+							Object.assign(declaration_member_property_signature_abstract, {
+								private: declaration_member_property_signature_abstract$steps(
+									Object.assign(declaration_member_property_signature_abstract_private, {
+										protected: declaration_member_property_signature_abstract$steps(
+											declaration_member_property_signature_abstract_private_protected,
+											3,
+											[]
+										)
+									}),
+									1,
+									[]
+								),
+								protected: declaration_member_property_signature_abstract$steps(
+									Object.assign(declaration_member_property_signature_abstract_protected, {
+										internal: declaration_member_property_signature_abstract$steps(
+											declaration_member_property_signature_abstract_protected_internal,
+											12,
+											[]
+										)
+									}),
+									4,
+									[]
+								),
+								public: declaration_member_property_signature_abstract$steps(
+									Object.assign(declaration_member_property_signature_abstract_public, {
+										internal: declaration_member_property_signature_abstract$steps(
+											declaration_member_property_signature_abstract_public_internal,
+											48,
+											[]
+										)
+									}),
+									16,
+									[]
+								)
+							}),
+							0,
+							[]
+						) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.member.property.signature.abstract'>
 					}
 				}
 			)
@@ -362782,11 +367497,11 @@ export const portableBuild = {
 		),
 		parameter: {
 			input: {
-				variable: declaration_parameter_input_variable as StatedBuild<
-					typeof declaration_parameter_input_variable,
-					CsharpMap,
-					'declaration.parameter.input.variable'
-				>
+				variable: declaration_parameter_input_variable$steps(
+					declaration_parameter_input_variable,
+					0,
+					[]
+				) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.parameter.input.variable'>
 			},
 			variadic: declaration_parameter_variadic as StatedBuild<
 				typeof declaration_parameter_variadic,
@@ -362796,394 +367511,234 @@ export const portableBuild = {
 		},
 		type: {
 			class: Object.assign(
-				declaration_type_class as StatedBuild<typeof declaration_type_class, CsharpMap, 'declaration.type.class'>,
+				declaration_type_class$steps(
+					Object.assign(declaration_type_class, {
+						private: declaration_type_class$steps(
+							Object.assign(declaration_type_class_private, {
+								file: declaration_type_class$steps(declaration_type_class_private_file, 3, []),
+								protected: declaration_type_class$steps(declaration_type_class_private_protected, 5, [])
+							}),
+							1,
+							[]
+						),
+						protected: declaration_type_class$steps(
+							Object.assign(declaration_type_class_protected, {
+								internal: declaration_type_class$steps(declaration_type_class_protected_internal, 24, [])
+							}),
+							8,
+							[]
+						),
+						public: declaration_type_class$steps(
+							Object.assign(declaration_type_class_public, {
+								internal: declaration_type_class$steps(declaration_type_class_public_internal, 96, [])
+							}),
+							32,
+							[]
+						)
+					}),
+					0,
+					[]
+				) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.type.class'>,
 				{
-					private: Object.assign(
-						declaration_type_class_private as StatedBuild<
-							typeof declaration_type_class_private,
-							CsharpMap,
-							'declaration.type.class.private'
-						>,
-						{
-							file: declaration_type_class_private_file as StatedBuild<
-								typeof declaration_type_class_private_file,
-								CsharpMap,
-								'declaration.type.class.private.file'
-							>,
-							protected: declaration_type_class_private_protected as StatedBuild<
-								typeof declaration_type_class_private_protected,
-								CsharpMap,
-								'declaration.type.class.private.protected'
-							>
-						}
-					),
-					protected: Object.assign(
-						declaration_type_class_protected as StatedBuild<
-							typeof declaration_type_class_protected,
-							CsharpMap,
-							'declaration.type.class.protected'
-						>,
-						{
-							internal: declaration_type_class_protected_internal as StatedBuild<
-								typeof declaration_type_class_protected_internal,
-								CsharpMap,
-								'declaration.type.class.protected.internal'
-							>
-						}
-					),
-					public: Object.assign(
-						declaration_type_class_public as StatedBuild<
-							typeof declaration_type_class_public,
-							CsharpMap,
-							'declaration.type.class.public'
-						>,
-						{
-							internal: declaration_type_class_public_internal as StatedBuild<
-								typeof declaration_type_class_public_internal,
-								CsharpMap,
-								'declaration.type.class.public.internal'
-							>
-						}
-					),
-					record: Object.assign(
-						declaration_type_class_record as StatedBuild<
-							typeof declaration_type_class_record,
-							CsharpMap,
-							'declaration.type.class.record'
-						>,
-						{
-							private: Object.assign(
-								declaration_type_class_record_private as StatedBuild<
-									typeof declaration_type_class_record_private,
-									CsharpMap,
-									'declaration.type.class.record.private'
-								>,
-								{
-									file: declaration_type_class_record_private_file as StatedBuild<
-										typeof declaration_type_class_record_private_file,
-										CsharpMap,
-										'declaration.type.class.record.private.file'
-									>,
-									protected: declaration_type_class_record_private_protected as StatedBuild<
-										typeof declaration_type_class_record_private_protected,
-										CsharpMap,
-										'declaration.type.class.record.private.protected'
-									>
-								}
+					record: declaration_type_class_record$steps(
+						Object.assign(declaration_type_class_record, {
+							private: declaration_type_class_record$steps(
+								Object.assign(declaration_type_class_record_private, {
+									file: declaration_type_class_record$steps(declaration_type_class_record_private_file, 3, []),
+									protected: declaration_type_class_record$steps(declaration_type_class_record_private_protected, 5, [])
+								}),
+								1,
+								[]
 							),
-							protected: Object.assign(
-								declaration_type_class_record_protected as StatedBuild<
-									typeof declaration_type_class_record_protected,
-									CsharpMap,
-									'declaration.type.class.record.protected'
-								>,
-								{
-									internal: declaration_type_class_record_protected_internal as StatedBuild<
-										typeof declaration_type_class_record_protected_internal,
-										CsharpMap,
-										'declaration.type.class.record.protected.internal'
-									>
-								}
+							protected: declaration_type_class_record$steps(
+								Object.assign(declaration_type_class_record_protected, {
+									internal: declaration_type_class_record$steps(
+										declaration_type_class_record_protected_internal,
+										24,
+										[]
+									)
+								}),
+								8,
+								[]
 							),
-							public: Object.assign(
-								declaration_type_class_record_public as StatedBuild<
-									typeof declaration_type_class_record_public,
-									CsharpMap,
-									'declaration.type.class.record.public'
-								>,
-								{
-									internal: declaration_type_class_record_public_internal as StatedBuild<
-										typeof declaration_type_class_record_public_internal,
-										CsharpMap,
-										'declaration.type.class.record.public.internal'
-									>
-								}
+							public: declaration_type_class_record$steps(
+								Object.assign(declaration_type_class_record_public, {
+									internal: declaration_type_class_record$steps(declaration_type_class_record_public_internal, 96, [])
+								}),
+								32,
+								[]
 							)
-						}
-					)
+						}),
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.type.class.record'>
 				}
 			),
-			delegate: Object.assign(
-				declaration_type_delegate as StatedBuild<
-					typeof declaration_type_delegate,
-					CsharpMap,
-					'declaration.type.delegate'
-				>,
-				{
-					private: Object.assign(
-						declaration_type_delegate_private as StatedBuild<
-							typeof declaration_type_delegate_private,
-							CsharpMap,
-							'declaration.type.delegate.private'
-						>,
-						{
-							file: declaration_type_delegate_private_file as StatedBuild<
-								typeof declaration_type_delegate_private_file,
-								CsharpMap,
-								'declaration.type.delegate.private.file'
-							>,
-							protected: declaration_type_delegate_private_protected as StatedBuild<
-								typeof declaration_type_delegate_private_protected,
-								CsharpMap,
-								'declaration.type.delegate.private.protected'
-							>
-						}
+			delegate: declaration_type_delegate$steps(
+				Object.assign(declaration_type_delegate, {
+					private: declaration_type_delegate$steps(
+						Object.assign(declaration_type_delegate_private, {
+							file: declaration_type_delegate$steps(declaration_type_delegate_private_file, 3, []),
+							protected: declaration_type_delegate$steps(declaration_type_delegate_private_protected, 5, [])
+						}),
+						1,
+						[]
 					),
-					protected: Object.assign(
-						declaration_type_delegate_protected as StatedBuild<
-							typeof declaration_type_delegate_protected,
-							CsharpMap,
-							'declaration.type.delegate.protected'
-						>,
-						{
-							internal: declaration_type_delegate_protected_internal as StatedBuild<
-								typeof declaration_type_delegate_protected_internal,
-								CsharpMap,
-								'declaration.type.delegate.protected.internal'
-							>
-						}
+					protected: declaration_type_delegate$steps(
+						Object.assign(declaration_type_delegate_protected, {
+							internal: declaration_type_delegate$steps(declaration_type_delegate_protected_internal, 24, [])
+						}),
+						8,
+						[]
 					),
-					public: Object.assign(
-						declaration_type_delegate_public as StatedBuild<
-							typeof declaration_type_delegate_public,
-							CsharpMap,
-							'declaration.type.delegate.public'
-						>,
-						{
-							internal: declaration_type_delegate_public_internal as StatedBuild<
-								typeof declaration_type_delegate_public_internal,
-								CsharpMap,
-								'declaration.type.delegate.public.internal'
-							>
-						}
+					public: declaration_type_delegate$steps(
+						Object.assign(declaration_type_delegate_public, {
+							internal: declaration_type_delegate$steps(declaration_type_delegate_public_internal, 96, [])
+						}),
+						32,
+						[]
 					)
-				}
-			),
-			enum: Object.assign(
-				declaration_type_enum as StatedBuild<typeof declaration_type_enum, CsharpMap, 'declaration.type.enum'>,
-				{
-					private: Object.assign(
-						declaration_type_enum_private as StatedBuild<
-							typeof declaration_type_enum_private,
-							CsharpMap,
-							'declaration.type.enum.private'
-						>,
-						{
-							file: declaration_type_enum_private_file as StatedBuild<
-								typeof declaration_type_enum_private_file,
-								CsharpMap,
-								'declaration.type.enum.private.file'
-							>,
-							protected: declaration_type_enum_private_protected as StatedBuild<
-								typeof declaration_type_enum_private_protected,
-								CsharpMap,
-								'declaration.type.enum.private.protected'
-							>
-						}
+				}),
+				0,
+				[]
+			) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.type.delegate'>,
+			enum: declaration_type_enum$steps(
+				Object.assign(declaration_type_enum, {
+					private: declaration_type_enum$steps(
+						Object.assign(declaration_type_enum_private, {
+							file: declaration_type_enum$steps(declaration_type_enum_private_file, 3, []),
+							protected: declaration_type_enum$steps(declaration_type_enum_private_protected, 5, [])
+						}),
+						1,
+						[]
 					),
-					protected: Object.assign(
-						declaration_type_enum_protected as StatedBuild<
-							typeof declaration_type_enum_protected,
-							CsharpMap,
-							'declaration.type.enum.protected'
-						>,
-						{
-							internal: declaration_type_enum_protected_internal as StatedBuild<
-								typeof declaration_type_enum_protected_internal,
-								CsharpMap,
-								'declaration.type.enum.protected.internal'
-							>
-						}
+					protected: declaration_type_enum$steps(
+						Object.assign(declaration_type_enum_protected, {
+							internal: declaration_type_enum$steps(declaration_type_enum_protected_internal, 24, [])
+						}),
+						8,
+						[]
 					),
-					public: Object.assign(
-						declaration_type_enum_public as StatedBuild<
-							typeof declaration_type_enum_public,
-							CsharpMap,
-							'declaration.type.enum.public'
-						>,
-						{
-							internal: declaration_type_enum_public_internal as StatedBuild<
-								typeof declaration_type_enum_public_internal,
-								CsharpMap,
-								'declaration.type.enum.public.internal'
-							>
-						}
+					public: declaration_type_enum$steps(
+						Object.assign(declaration_type_enum_public, {
+							internal: declaration_type_enum$steps(declaration_type_enum_public_internal, 96, [])
+						}),
+						32,
+						[]
 					)
-				}
-			),
-			interface: Object.assign(
-				declaration_type_interface as StatedBuild<
-					typeof declaration_type_interface,
-					CsharpMap,
-					'declaration.type.interface'
-				>,
-				{
-					private: Object.assign(
-						declaration_type_interface_private as StatedBuild<
-							typeof declaration_type_interface_private,
-							CsharpMap,
-							'declaration.type.interface.private'
-						>,
-						{
-							file: declaration_type_interface_private_file as StatedBuild<
-								typeof declaration_type_interface_private_file,
-								CsharpMap,
-								'declaration.type.interface.private.file'
-							>,
-							protected: declaration_type_interface_private_protected as StatedBuild<
-								typeof declaration_type_interface_private_protected,
-								CsharpMap,
-								'declaration.type.interface.private.protected'
-							>
-						}
+				}),
+				0,
+				[]
+			) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.type.enum'>,
+			interface: declaration_type_interface$steps(
+				Object.assign(declaration_type_interface, {
+					private: declaration_type_interface$steps(
+						Object.assign(declaration_type_interface_private, {
+							file: declaration_type_interface$steps(declaration_type_interface_private_file, 3, []),
+							protected: declaration_type_interface$steps(declaration_type_interface_private_protected, 5, [])
+						}),
+						1,
+						[]
 					),
-					protected: Object.assign(
-						declaration_type_interface_protected as StatedBuild<
-							typeof declaration_type_interface_protected,
-							CsharpMap,
-							'declaration.type.interface.protected'
-						>,
-						{
-							internal: declaration_type_interface_protected_internal as StatedBuild<
-								typeof declaration_type_interface_protected_internal,
-								CsharpMap,
-								'declaration.type.interface.protected.internal'
-							>
-						}
+					protected: declaration_type_interface$steps(
+						Object.assign(declaration_type_interface_protected, {
+							internal: declaration_type_interface$steps(declaration_type_interface_protected_internal, 24, [])
+						}),
+						8,
+						[]
 					),
-					public: Object.assign(
-						declaration_type_interface_public as StatedBuild<
-							typeof declaration_type_interface_public,
-							CsharpMap,
-							'declaration.type.interface.public'
-						>,
-						{
-							internal: declaration_type_interface_public_internal as StatedBuild<
-								typeof declaration_type_interface_public_internal,
-								CsharpMap,
-								'declaration.type.interface.public.internal'
-							>
-						}
+					public: declaration_type_interface$steps(
+						Object.assign(declaration_type_interface_public, {
+							internal: declaration_type_interface$steps(declaration_type_interface_public_internal, 96, [])
+						}),
+						32,
+						[]
 					)
-				}
-			),
+				}),
+				0,
+				[]
+			) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.type.interface'>,
 			struct: Object.assign(
-				declaration_type_struct as StatedBuild<typeof declaration_type_struct, CsharpMap, 'declaration.type.struct'>,
+				declaration_type_struct$steps(
+					Object.assign(declaration_type_struct, {
+						private: declaration_type_struct$steps(
+							Object.assign(declaration_type_struct_private, {
+								file: declaration_type_struct$steps(declaration_type_struct_private_file, 3, []),
+								protected: declaration_type_struct$steps(declaration_type_struct_private_protected, 5, [])
+							}),
+							1,
+							[]
+						),
+						protected: declaration_type_struct$steps(
+							Object.assign(declaration_type_struct_protected, {
+								internal: declaration_type_struct$steps(declaration_type_struct_protected_internal, 24, [])
+							}),
+							8,
+							[]
+						),
+						public: declaration_type_struct$steps(
+							Object.assign(declaration_type_struct_public, {
+								internal: declaration_type_struct$steps(declaration_type_struct_public_internal, 96, [])
+							}),
+							32,
+							[]
+						)
+					}),
+					0,
+					[]
+				) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.type.struct'>,
 				{
-					private: Object.assign(
-						declaration_type_struct_private as StatedBuild<
-							typeof declaration_type_struct_private,
-							CsharpMap,
-							'declaration.type.struct.private'
-						>,
-						{
-							file: declaration_type_struct_private_file as StatedBuild<
-								typeof declaration_type_struct_private_file,
-								CsharpMap,
-								'declaration.type.struct.private.file'
-							>,
-							protected: declaration_type_struct_private_protected as StatedBuild<
-								typeof declaration_type_struct_private_protected,
-								CsharpMap,
-								'declaration.type.struct.private.protected'
-							>
-						}
-					),
-					protected: Object.assign(
-						declaration_type_struct_protected as StatedBuild<
-							typeof declaration_type_struct_protected,
-							CsharpMap,
-							'declaration.type.struct.protected'
-						>,
-						{
-							internal: declaration_type_struct_protected_internal as StatedBuild<
-								typeof declaration_type_struct_protected_internal,
-								CsharpMap,
-								'declaration.type.struct.protected.internal'
-							>
-						}
-					),
-					public: Object.assign(
-						declaration_type_struct_public as StatedBuild<
-							typeof declaration_type_struct_public,
-							CsharpMap,
-							'declaration.type.struct.public'
-						>,
-						{
-							internal: declaration_type_struct_public_internal as StatedBuild<
-								typeof declaration_type_struct_public_internal,
-								CsharpMap,
-								'declaration.type.struct.public.internal'
-							>
-						}
-					),
-					record: Object.assign(
-						declaration_type_struct_record as StatedBuild<
-							typeof declaration_type_struct_record,
-							CsharpMap,
-							'declaration.type.struct.record'
-						>,
-						{
-							private: Object.assign(
-								declaration_type_struct_record_private as StatedBuild<
-									typeof declaration_type_struct_record_private,
-									CsharpMap,
-									'declaration.type.struct.record.private'
-								>,
-								{
-									file: declaration_type_struct_record_private_file as StatedBuild<
-										typeof declaration_type_struct_record_private_file,
-										CsharpMap,
-										'declaration.type.struct.record.private.file'
-									>,
-									protected: declaration_type_struct_record_private_protected as StatedBuild<
-										typeof declaration_type_struct_record_private_protected,
-										CsharpMap,
-										'declaration.type.struct.record.private.protected'
-									>
-								}
+					record: declaration_type_struct_record$steps(
+						Object.assign(declaration_type_struct_record, {
+							private: declaration_type_struct_record$steps(
+								Object.assign(declaration_type_struct_record_private, {
+									file: declaration_type_struct_record$steps(declaration_type_struct_record_private_file, 3, []),
+									protected: declaration_type_struct_record$steps(
+										declaration_type_struct_record_private_protected,
+										5,
+										[]
+									)
+								}),
+								1,
+								[]
 							),
-							protected: Object.assign(
-								declaration_type_struct_record_protected as StatedBuild<
-									typeof declaration_type_struct_record_protected,
-									CsharpMap,
-									'declaration.type.struct.record.protected'
-								>,
-								{
-									internal: declaration_type_struct_record_protected_internal as StatedBuild<
-										typeof declaration_type_struct_record_protected_internal,
-										CsharpMap,
-										'declaration.type.struct.record.protected.internal'
-									>
-								}
+							protected: declaration_type_struct_record$steps(
+								Object.assign(declaration_type_struct_record_protected, {
+									internal: declaration_type_struct_record$steps(
+										declaration_type_struct_record_protected_internal,
+										24,
+										[]
+									)
+								}),
+								8,
+								[]
 							),
-							public: Object.assign(
-								declaration_type_struct_record_public as StatedBuild<
-									typeof declaration_type_struct_record_public,
-									CsharpMap,
-									'declaration.type.struct.record.public'
-								>,
-								{
-									internal: declaration_type_struct_record_public_internal as StatedBuild<
-										typeof declaration_type_struct_record_public_internal,
-										CsharpMap,
-										'declaration.type.struct.record.public.internal'
-									>
-								}
+							public: declaration_type_struct_record$steps(
+								Object.assign(declaration_type_struct_record_public, {
+									internal: declaration_type_struct_record$steps(declaration_type_struct_record_public_internal, 96, [])
+								}),
+								32,
+								[]
 							)
-						}
-					)
+						}),
+						0,
+						[]
+					) as ModifierSteps<Builds, Leads, Wraps, CsharpMap, 'declaration.type.struct.record'>
 				}
 			)
 		},
-		type_parameter: declaration_type_parameter as StatedBuild<
-			typeof declaration_type_parameter,
+		type_parameter: declaration_type_parameter$steps(declaration_type_parameter, 0, []) as ModifierSteps<
+			Builds,
+			Leads,
+			Wraps,
 			CsharpMap,
 			'declaration.type_parameter'
 		>,
 		variable: {
-			constant: declaration_variable_constant as StatedBuild<
-				typeof declaration_variable_constant,
+			constant: declaration_variable_constant$steps(declaration_variable_constant, 0, []) as ModifierSteps<
+				Builds,
+				Leads,
+				Wraps,
 				CsharpMap,
 				'declaration.variable.constant'
 			>
@@ -363473,7 +368028,13 @@ export const portableBuild = {
 			CsharpMap,
 			'expression.declaration'
 		>,
-		function: expression_function as StatedBuild<typeof expression_function, CsharpMap, 'expression.function'>,
+		function: expression_function$steps(expression_function, 0, []) as ModifierSteps<
+			Builds,
+			Leads,
+			Wraps,
+			CsharpMap,
+			'expression.function'
+		>,
 		interpolation: Object.assign(
 			expression_interpolation as StatedBuild<typeof expression_interpolation, CsharpMap, 'expression.interpolation'>,
 			{
@@ -363484,15 +368045,30 @@ export const portableBuild = {
 				>
 			}
 		),
-		lambda: expression_lambda as StatedBuild<typeof expression_lambda, CsharpMap, 'expression.lambda'>,
+		lambda: expression_lambda$steps(expression_lambda, 0, []) as ModifierSteps<
+			Builds,
+			Leads,
+			Wraps,
+			CsharpMap,
+			'expression.lambda'
+		>,
 		makeref: expression_makeref as StatedBuild<typeof expression_makeref, CsharpMap, 'expression.makeref'>,
-		member: Object.assign(expression_member as StatedBuild<typeof expression_member, CsharpMap, 'expression.member'>, {
-			pointer: expression_member_pointer as StatedBuild<
-				typeof expression_member_pointer,
+		member: Object.assign(
+			expression_member$steps(expression_member, 0, []) as ModifierSteps<
+				Builds,
+				Leads,
+				Wraps,
 				CsharpMap,
-				'expression.member.pointer'
-			>
-		}),
+				'expression.member'
+			>,
+			{
+				pointer: expression_member_pointer as StatedBuild<
+					typeof expression_member_pointer,
+					CsharpMap,
+					'expression.member.pointer'
+				>
+			}
+		),
 		parenthesized: expression_parenthesized as StatedBuild<
 			typeof expression_parenthesized,
 			CsharpMap,
@@ -363505,11 +368081,23 @@ export const portableBuild = {
 				'expression.range.exclusive'
 			>
 		},
-		reference: expression_reference as StatedBuild<typeof expression_reference, CsharpMap, 'expression.reference'>,
+		reference: expression_reference$steps(expression_reference, 0, []) as ModifierSteps<
+			Builds,
+			Leads,
+			Wraps,
+			CsharpMap,
+			'expression.reference'
+		>,
 		reftype: expression_reftype as StatedBuild<typeof expression_reftype, CsharpMap, 'expression.reftype'>,
 		refvalue: expression_refvalue as StatedBuild<typeof expression_refvalue, CsharpMap, 'expression.refvalue'>,
 		subscript: Object.assign(
-			expression_subscript as StatedBuild<typeof expression_subscript, CsharpMap, 'expression.subscript'>,
+			expression_subscript$steps(expression_subscript, 0, []) as ModifierSteps<
+				Builds,
+				Leads,
+				Wraps,
+				CsharpMap,
+				'expression.subscript'
+			>,
 			{
 				implicit: expression_subscript_implicit as StatedBuild<
 					typeof expression_subscript_implicit,
@@ -363547,13 +368135,17 @@ export const portableBuild = {
 		},
 		unchecked: expression_unchecked as StatedBuild<typeof expression_unchecked, CsharpMap, 'expression.unchecked'>,
 		update: {
-			decrement: expression_update_decrement as StatedBuild<
-				typeof expression_update_decrement,
+			decrement: expression_update_decrement$steps(expression_update_decrement, 0, []) as ModifierSteps<
+				Builds,
+				Leads,
+				Wraps,
 				CsharpMap,
 				'expression.update.decrement'
 			>,
-			increment: expression_update_increment as StatedBuild<
-				typeof expression_update_increment,
+			increment: expression_update_increment$steps(expression_update_increment, 0, []) as ModifierSteps<
+				Builds,
+				Leads,
+				Wraps,
 				CsharpMap,
 				'expression.update.increment'
 			>
@@ -363753,7 +368345,13 @@ export const portableBuild = {
 			default: statement_goto_default
 		}),
 		if: statement_if as StatedBuild<typeof statement_if, CsharpMap, 'statement.if'>,
-		import: statement_import as StatedBuild<typeof statement_import, CsharpMap, 'statement.import'>,
+		import: statement_import$steps(statement_import, 0, []) as ModifierSteps<
+			Builds,
+			Leads,
+			Wraps,
+			CsharpMap,
+			'statement.import'
+		>,
 		labeled: statement_labeled as StatedBuild<typeof statement_labeled, CsharpMap, 'statement.labeled'>,
 		lock: statement_lock as StatedBuild<typeof statement_lock, CsharpMap, 'statement.lock'>,
 		loop: {
@@ -363767,14 +368365,22 @@ export const portableBuild = {
 				CsharpMap,
 				'statement.loop.do_while'
 			>,
-			for_each: statement_loop_for_each as StatedBuild<
-				typeof statement_loop_for_each,
+			for_each: statement_loop_for_each$steps(statement_loop_for_each, 0, []) as ModifierSteps<
+				Builds,
+				Leads,
+				Wraps,
 				CsharpMap,
 				'statement.loop.for_each'
 			>,
 			while: statement_loop_while as StatedBuild<typeof statement_loop_while, CsharpMap, 'statement.loop.while'>
 		},
-		resource: statement_resource as StatedBuild<typeof statement_resource, CsharpMap, 'statement.resource'>,
+		resource: statement_resource$steps(statement_resource, 0, []) as ModifierSteps<
+			Builds,
+			Leads,
+			Wraps,
+			CsharpMap,
+			'statement.resource'
+		>,
 		return: Object.assign(statement_return as StatedBuild<typeof statement_return, CsharpMap, 'statement.return'>, {
 			generator: statement_return_generator
 		}),
@@ -363832,8 +368438,10 @@ export const portableBuild = {
 				}
 			),
 			reference: Object.assign(
-				type_expression_reference as StatedBuild<
-					typeof type_expression_reference,
+				type_expression_reference$steps(type_expression_reference, 0, []) as ModifierSteps<
+					Builds,
+					Leads,
+					Wraps,
 					CsharpMap,
 					'type.expression.reference'
 				>,

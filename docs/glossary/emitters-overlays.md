@@ -546,6 +546,8 @@ After each path's function it marks it as taking one argument (`counted`), which
 
 A node of the default qualified name given to a slot that holds another form of it is placed as that form. Where that form has a builder of its own, the node is built again from its parts, with its comments. Where both share a builder the node is passed on as it is, after a check of each part for which the slot's form has no place: in rust a path may end in `super` and a type may not. Forms that a shared builder makes count as one another's kinds in that comparison.
 
+A kind with modifiers (`PortableEmitInput::modifierSteps`) also gets its steps: three functions after the path functions, which stay as they are. `<kind>$path` is a `switch` from the values a chain has chosen, one bit each, to the path that keeps them, `<kind>$steps` has a getter per modifier, and `<kind>$step` is the build behind one. Their size grows with the modifiers and the paths, not with the orders. Every order of the same values leads to the path's own function, which the tree at the end of the module holds under the path's own order, each already given its steps. A chain that lists names builds through the path's function with those names added to its input (`listing`). Three interfaces carry the same facts for the types (`ModifierSteps`): `Builds`, `Leads` and `Wraps`.
+
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::RouteParent`
 
 What a route needs of the kind it builds: the kind's name, whether its builder has an options place, and whether that builder can be called without a value. A route that sets an option takes the builder's own value, so its value may be left out in the same cases.

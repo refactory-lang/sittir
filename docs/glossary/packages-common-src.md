@@ -2473,6 +2473,26 @@ Raises that `$at` places a fact the structure doesn't set, or one its path doesn
 
 Whether a list a build takes is empty, told by the item at one of its ends, which the generated build has already taken off it. An `undefined` at that end of a list with items is refused (`unbuilt`): read as empty, it would drop the items beside it.
 
+### `packages/common/src/portable/steps.ts::steps`
+
+Gives a build function its modifier steps: a getter for each name, which makes the build behind the step when it is first read and keeps it. A chain in a loop so costs what a plain call does. A path that stands beneath the function already keeps its place, so `method.static` is the function the path has anyway. The getters are not among the function's keys: what lists a language's builds finds each path once, and not once for every order.
+
+### `packages/common/src/portable/steps.ts::listing`
+
+The build of a path that adds the names of listed modifiers to what it is given. It takes as many arguments as the path's own build. A value with no build of its own gives an empty object, for the steps beneath it.
+
+### `packages/common/src/portable/steps.ts::withModifiers`
+
+A build's input with the modifiers of steps: added to those the structure states, each once. A bare value becomes a structure with that `$value`, and no input one with only the modifiers. A list, a node or `null` stays what it is, since the build refuses it with its own message.
+
+### `packages/common/src/portable/steps.ts::unstepped`
+
+Refuses the values a chain has chosen where no path holds them all, by their names: two values of one fact, a narrower value without its wider one, or values that no form has together. The types refuse each of these, so it is reached from untyped code. The bits of `values` stand in the order of `facts`.
+
+### `packages/common/src/portable/steps.ts::PathBuild`
+
+What stands at a path of the portable builds: its function, or an object where only longer paths build.
+
 ### `packages/common/src/portable/structures.ts::unbuilt`
 
 Raises that a slot, or a path's own build function, doesn't take what it is given: a structure, named by its `$path`, something that is no structure, named by its type, or `undefined`. A `null` gets a message of its own, since callers mean the null literal by it, or a value their JSON lacks: a null is a hole in a list that has holes, and the literal is `{ $path: 'literal.null' }`.
