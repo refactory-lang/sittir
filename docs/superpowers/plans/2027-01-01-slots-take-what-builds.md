@@ -57,6 +57,8 @@ Tried in a throwaway clone: `'.': narrow.except(match('parenthesized_expression'
 
 ### Task 2: What can be assigned to
 
+**Status:** on hold, don't start. The user decided on 2027-01-01 that a hidden kind in each grammar states the set, not the types alone ([bindings spec](../specs/2026-09-13-bindings-and-vocabulary-design.md), Decided). smtree-design rewrites this task.
+
 96 rows of c#, 26 of java.
 
 **Files:**
