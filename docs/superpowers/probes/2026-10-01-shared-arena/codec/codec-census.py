@@ -133,7 +133,7 @@ def leaf_text_of(decoder):
 
 
 def census(root, grammar):
-    crate = root / "rust" / "crates" / f"sittir-{grammar}" / "src" / "render"
+    crate = root / "rust" / "crates" / f"semmetree-{grammar}" / "src" / "render"
     consts = dict(CONST_RE.findall((crate / "kind_ids.rs").read_text()))
     consts = {k: int(v) for k, v in consts.items()}
     text = (crate / "transport.rs").read_text()

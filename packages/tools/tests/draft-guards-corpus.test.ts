@@ -4,10 +4,10 @@
 // of each kind, in both storages. The portable guards read a node by the
 // language's rows and refuse a part, so they are left out.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { isNode } from '@sittir/common/utils';
-import { allGrammars } from '@sittir/codegen/grammars';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { createEngine } from '@semmetree/common';
+import { isNode } from '@semmetree/common/utils';
+import { allGrammars } from '@semmetree/codegen/grammars';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import { languageByName } from '../src/languages.ts';
 import { loadCorpusEntries } from '../src/validate/common.ts';
 

@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { dirname, join, relative } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { REPO_ROOT } from '@sittir/codegen/grammars';
+import { REPO_ROOT } from '@semmetree/codegen/grammars';
 import { codegenModuleFiles } from '../codegen-surface.ts';
 import { fixtureInputs } from '../fixture-inputs.ts';
 
@@ -23,19 +23,19 @@ async function changedBy(change: () => void): Promise<string[]> {
 }
 
 beforeEach(() => {
-	root = mkdtempSync(join(tmpdir(), 'sittir-fixture-inputs-'));
+	root = mkdtempSync(join(tmpdir(), 'semmetree-fixture-inputs-'));
 	write('pnpm-lock.yaml', "lockfileVersion: '9.0'\n");
-	write('packages/common/package.json', JSON.stringify({ name: '@sittir/common', exports: { './utils': { import: './dist/utils.js' } } }));
+	write('packages/common/package.json', JSON.stringify({ name: '@semmetree/common', exports: { './utils': { import: './dist/utils.js' } } }));
 	write('packages/common/src/utils.ts', 'export const hydrate = 1;\n');
 	write('packages/tools/src/post-generate.ts', "export async function emitParityFixtures() {\n\tconst { extract } = await import('./validate/parity-fixtures.ts');\n\treturn extract;\n}\n");
-	write('packages/tools/src/validate/parity-fixtures.ts', "import { hydrate } from '@sittir/common/utils';\nexport const extract = hydrate;\n");
+	write('packages/tools/src/validate/parity-fixtures.ts', "import { hydrate } from '@semmetree/common/utils';\nexport const extract = hydrate;\n");
 	write('packages/tools/src/unrelated.ts', 'export const unrelated = 1;\n');
 	write('packages/codegen/src/emitters/render-module-paths.ts', 'export const paths = 1;\n');
 	write('packages/codegen/fixtures/rust/upstream/expressions.txt', '===\nadd\n===\n1 + 2;\n');
 	write('packages/codegen/fixtures/rust/local.txt', '===\nlocal\n===\nfn f() {}\n');
 	write('packages/codegen/fixtures/python/local.txt', '===\nlocal\n===\npass\n');
-	write('rust/crates/sittir-rust/test-fixtures.json', '[]\n');
-	write('rust/crates/sittir-rust/test-fixtures.left-out.json', '{}\n');
+	write('rust/crates/semmetree-rust/test-fixtures.json', '[]\n');
+	write('rust/crates/semmetree-rust/test-fixtures.left-out.json', '{}\n');
 });
 afterEach(() => rmSync(root, { recursive: true, force: true }));
 
@@ -67,9 +67,9 @@ describe('what parity fixture extraction reads and writes', () => {
 	});
 
 	it('changes when an extracted fixture file is edited or removed', async () => {
-		expect(await changedBy(() => write('rust/crates/sittir-rust/test-fixtures.json', '[{}]\n'))).toEqual(['rust/crates/sittir-rust/test-fixtures.json']);
-		expect(await changedBy(() => rmSync(join(root, 'rust/crates/sittir-rust/test-fixtures.left-out.json')))).toEqual([
-			'rust/crates/sittir-rust/test-fixtures.left-out.json'
+		expect(await changedBy(() => write('rust/crates/semmetree-rust/test-fixtures.json', '[{}]\n'))).toEqual(['rust/crates/semmetree-rust/test-fixtures.json']);
+		expect(await changedBy(() => rmSync(join(root, 'rust/crates/semmetree-rust/test-fixtures.left-out.json')))).toEqual([
+			'rust/crates/semmetree-rust/test-fixtures.left-out.json'
 		]);
 	});
 

@@ -1,4 +1,4 @@
-import type { NodeStorageOptions } from '@sittir/types';
+import type { NodeStorageOptions } from '@semmetree/types';
 
 const defaulted: NodeStorageOptions = {};
 const arena: NodeStorageOptions = { nodeStorage: 'arena' };

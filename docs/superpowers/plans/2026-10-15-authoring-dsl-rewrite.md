@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Every grammar layer becomes `grammar(enrich(base), wire(config))`, with tree-sitter's stock `grammar`, one `edits` section and one verb set. `sittirGrammar`, `bindGrammar`, the bindings record and evaluate's duplicate passes go, and every stage is byte-identical.
+**Goal:** Every grammar layer becomes `grammar(enrich(base), wire(config))`, with tree-sitter's stock `grammar`, one `edits` section and one verb set. `semmetreeGrammar`, `bindGrammar`, the bindings record and evaluate's duplicate passes go, and every stage is byte-identical.
 
 **Architecture:**
 - `enrich(base)` returns a pending base. Wire's externals callback completes it and runs the layer pass (`dsl/layer.ts`).
@@ -14,7 +14,7 @@
   - move the fixpoint check to completion;
   - add the inline verbs, paths that enter rules, and `rename`.
 
-**Tech Stack:** TypeScript (ESM, `tsx`, erasable syntax in grammar files), tree-sitter CLI 0.26.9, vitest, the sittir codegen pipeline, `validate:native`.
+**Tech Stack:** TypeScript (ESM, `tsx`, erasable syntax in grammar files), tree-sitter CLI 0.26.9, vitest, the semmetree codegen pipeline, `validate:native`.
 
 **Spec:** `docs/superpowers/specs/2026-10-15-authoring-dsl-design.md`. Read it with this plan; section numbers below (§N) are the spec's.
 
@@ -23,14 +23,14 @@
 - **Branch.**
   - `feat/authoring-dsl`, in the worktree `scratchpad/wt-dsl-authoring`, is cut from master, with the 2b head (946114382, `codex/bindings-parser-layer`) merged in (Task 0.0). `codex/bindings-parser-layer` stays as it is.
   - Stages land back to back on `feat/authoring-dsl`, with no per-stage PR and no review hold. Each stage has its own commits, passes its own gate before the next starts, and carries its gate results in its commit messages. Never rebase; master comes in by merge.
-  - One PR, `feat/authoring-dsl` → master, opens when every stage has landed. Its body starts `Owner: sittir-design` and carries a per-stage gate table, the rows compared against master, and a whole-branch Codex adversarial review. Coordinate and brainstorm review it.
+  - One PR, `feat/authoring-dsl` → master, opens when every stage has landed. Its body starts `Owner: smtree-design` and carries a per-stage gate table, the rows compared against master, and a whole-branch Codex adversarial review. Coordinate and brainstorm review it.
   - The branch merges to master on the maintainer's word, carrying 2b.
 - **Execution.** The design session executes this plan inline, with superpowers:executing-plans. It uses no subagents.
 - **Byte-identical gates.** Every stage leaves generated output byte-identical to the previous stage's commit, except the exceptions the stage names.
   - Stage 1's reference was recorded at Task 0.4 (2867fa8ed, spec §10). Its grammar-level outputs equal 946114382's with each nested alias collapsed, and its rows equal the merge's.
   - A master merge re-records the reference at the merge, and every file the merge moves must be explained by the merged commits. The current reference is 913f2cfec's: Task 1.4's switch, with the two consequences the user accepted (below Task 1.4). Task 1.5 (b2259c7da) moves no output, so it is Stage 2's reference too. The master merges re-recorded it at 777411578 (below Task 1.1) and b56cee690 (below Task 1.4), and Task 1.2 Step 1's accepted consequence at 2adb24cf3.
   - A failed gate stops the stage for review. Nothing is reverted to make a gate pass.
-- **Erasable syntax only** in `grammar.sittir.ts`, `grammar.bindings.ts` and every module they import: no enums, no namespaces with values, no parameter properties.
+- **Erasable syntax only** in `grammar.smtree.ts`, `grammar.bindings.ts` and every module they import: no enums, no namespaces with values, no parameter properties.
 - **Generated outputs are never hand-edited;** regenerate them. The generated layer is written only by `bindings-inventory --write`.
 - **Rule order.** The order of rules in `grammar.json` (symbol ids) never changes in a stage gated byte-identical.
 - **Diagnostics, not throws.** Refusals are blocking diagnostics with the codes in the spec: `layer-not-enrich-fixpoint`, `edit-site-missing`, `edit-site-conflict`, `edit-entry-invalid`, `alias-target-invalid`, `narrow-invalid`, `rename-invalid`, `rule-name-taken`.
@@ -82,7 +82,7 @@ No behaviour change. Its deliverables let every later stage prove it is byte-ide
   - three source files, resolved by hand, keeping both sides' changes: `packages/codegen/src/bindings/facts.ts`, `packages/codegen/src/bindings/input.ts` and `packages/codegen/src/bindings/__tests__/routes.test.ts`;
   - generated files under `packages/*/src`, resolved by regeneration in Step 3, never by hand.
 - [x] **Step 3: Regenerate.** Run `pnpm run validate:native`, which generates, then `bindings-inventory --check`. A failing check means master's bindings changes moved the derivation: stop and report the difference to brainstorm.
-- [x] **Step 4: Compare the grammar-level outputs with 946114382's blobs.** These are `grammar.json`, `parser.c`, `node-types.json`, `parser.wasm`, `resolutions.json`, `grammar.bindings.ts` and `.sittir/grammar.js`, for all five grammars.
+- [x] **Step 4: Compare the grammar-level outputs with 946114382's blobs.** These are `grammar.json`, `parser.c`, `node-types.json`, `parser.wasm`, `resolutions.json`, `grammar.bindings.ts` and `.smtree/grammar.js`, for all five grammars.
   - Use `git hash-object` against the manifest's blob ids.
   - Any difference stops the work and is reported.
   - The baseline is recorded (Task 0.1, Step 4) only after every one of these outputs equals its 946114382 blob.
@@ -143,7 +143,7 @@ No behaviour change. Its deliverables let every later stage prove it is byte-ide
 **Interfaces:**
 - Produces:
   ```ts
-  export type GateLayer = 'sittir' | 'top';
+  export type GateLayer = 'semmetree' | 'top';
   export const GATE_LAYERS: readonly GateLayer[];
   export async function evaluatedGrammarOf(grammar: GrammarName, layer: GateLayer): Promise<unknown>;
   export async function snapshotOf(evaluated: unknown): Promise<string>;                          // canonical JSON
@@ -157,7 +157,7 @@ No behaviour change. Its deliverables let every later stage prove it is byte-ide
 
 - [x] **Step 1: Write the failing test.** Two snapshots of one grammar and layer, taken in one process, are equal. A snapshot taken after mutating the result's `options` differs.
 - [x] **Step 2: Run it and confirm it fails.**
-- [x] **Step 3: Implement.** Until Task 1.4, "sittir" is `evaluateUnboundDsl` and "top" is `evaluateDsl`. From Task 1.4 on, the layer is chosen by module.
+- [x] **Step 3: Implement.** Until Task 1.4, "semmetree" is `evaluateUnboundDsl` and "top" is `evaluateDsl`. From Task 1.4 on, the layer is chosen by module.
 - [x] **Step 4: Record the baselines.** Write the snapshots for rust, typescript, python, scm and regex to `scratchpad/handoffs/reshape-snapshots-merge/`. Their grammars are the merge's, since Tasks 0.1 and 0.2 change no grammar. Do not commit them.
 - [x] **Step 5: Commit** the code and the test.
 
@@ -194,7 +194,7 @@ No behaviour change. Its deliverables let every later stage prove it is byte-ide
   - Accepted as consequences:
     - the generated `coerce.ts` and `raw.ts` regain the whitespace members' factory entries, which the nesting had dropped, every added line as on master;
     - `resolutions.json` moves in its grammar hashes only;
-    - python's sittir snapshot loses one nested alias in its enriched-stage record.
+    - python's semmetree snapshot loses one nested alias in its enriched-stage record.
 
 ---
 
@@ -202,8 +202,8 @@ No behaviour change. Its deliverables let every later stage prove it is byte-ide
 
 This is the reshape. Afterwards:
 - every grammar file is `export default grammar(enrich(base), wire({ … }))`;
-- grammar.bindings.ts is `export default grammar(enrich(sittir), wire({ edits }))`, beside `export const hash` and `export const renames`;
-- `sittirGrammar`, `bindGrammar` and the bindings record are gone.
+- grammar.bindings.ts is `export default grammar(enrich(semmetree), wire({ edits }))`, beside `export const hash` and `export const renames`;
+- `semmetreeGrammar`, `bindGrammar` and the bindings record are gone.
 
 In this stage, the intake over a completed layer still re-enriches its base with the record's sidecars, as today's gate does. Stage 3 moves the check to completion.
 
@@ -211,10 +211,10 @@ In this stage, the intake over a completed layer still re-enriches its base with
 ```
 tool output-gate --check scratchpad/handoffs/reshape-gate-manifest-2adb24cf3.txt \
   --except packages/rust/grammar.bindings.ts --except packages/typescript/grammar.bindings.ts --except packages/python/grammar.bindings.ts \
-  --except packages/rust/.sittir/grammar.js --except packages/typescript/.sittir/grammar.js --except packages/python/.sittir/grammar.js \
-  --except packages/rust/.sittir/src/grammar.json:splitFrom,leadFrom,bindingEffects \
-  --except packages/typescript/.sittir/src/grammar.json:splitFrom,leadFrom,bindingEffects \
-  --except packages/python/.sittir/src/grammar.json:splitFrom,bindingEffects
+  --except packages/rust/.smtree/grammar.js --except packages/typescript/.smtree/grammar.js --except packages/python/.smtree/grammar.js \
+  --except packages/rust/.smtree/src/grammar.json:splitFrom,leadFrom,bindingEffects \
+  --except packages/typescript/.smtree/src/grammar.json:splitFrom,leadFrom,bindingEffects \
+  --except packages/python/.smtree/src/grammar.json:splitFrom,bindingEffects
 ```
 Also run `tool output-gate --check-snapshot scratchpad/handoffs/reshape-snapshots-2adb24cf3/`. The rows must equal `reshape-gate-rows-2adb24cf3.txt`.
 
@@ -295,7 +295,7 @@ Also run `tool output-gate --check-snapshot scratchpad/handoffs/reshape-snapshot
 - The from check derived a display-merged node's config under its display name, which has no slot table. Python's `lambda` and `lambda_within_for_in_clause` built empty and passed, until master's `'runtime'` verifier refused them (fromPass 178/180). The check now resolves the storage kind, for the node and every child it holds.
 - The reference is re-recorded at 777411578: `scratchpad/handoffs/reshape-gate-manifest-777411578.txt` (255 files), `reshape-snapshots-777411578/` and `reshape-gate-rows-777411578.txt`. Against 2867fa8ed:
   - only rust's grammar-level outputs, its crate and its evaluated grammar move, from the pin;
-  - every grammar's emitted package moves, from the verifier and the `ir.synonym` removal, and each grammar gains `.sittir/upstream.json` and `upstream.wasm`;
+  - every grammar's emitted package moves, from the verifier and the `ir.synonym` removal, and each grammar gains `.smtree/upstream.json` and `upstream.wasm`;
   - the three bindings layers move in their hash only;
   - the rows equal 2867fa8ed's, except rust's, which add master's deltas.
 
@@ -306,10 +306,10 @@ Also run `tool output-gate --check-snapshot scratchpad/handoffs/reshape-snapshot
 - Modify: `packages/codegen/src/dsl/dsl-authoring.ts` and `packages/codegen/src/dsl/index.ts`. Grammar files get `enrich` as `layer.ts`'s `pendingBase` and `wire` as `layer.ts`'s `layerOptions`. The internal two-argument `enrich(base, authored)` in `enrich.ts` and `wireImpl` in `wire.ts` keep their names, and the pass calls them.
 - Modify: `packages/codegen/src/dsl/authoring-globals.d.ts`, which declares the global `grammar`, generic over the base (spec §1.1).
 - Modify: `packages/codegen/src/dsl/wire/wire.ts`. `wrapRuleHook` goes: the pass evaluates wire's rule callbacks in the externals callback, in `Object.entries(rules)` order.
-- Modify: `packages/codegen/src/dsl/wire/dead-mints.ts`. `blankDeadEnrichMints` splits into a pure `deadEnrichMints(rules, lists, opts)` and its application. The pass applies it through the callbacks, and `sittirGrammar` applies it to the result until Task 1.4.
+- Modify: `packages/codegen/src/dsl/wire/dead-mints.ts`. `blankDeadEnrichMints` splits into a pure `deadEnrichMints(rules, lists, opts)` and its application. The pass applies it through the callbacks, and `semmetreeGrammar` applies it to the result until Task 1.4.
 - Modify: `packages/codegen/src/compiler/evaluate.ts`. `grammarFn` reads only the base's `name` and `externals` before it calls the externals callback, and reads the rest after.
-- Modify: `packages/codegen/src/dsl/wire/wire.ts` (`PatchesConfig` → `EditsConfig`, `PatchesCheck` → `EditsCheck`), every reader of `patches` on the config (`authoredFieldSites`, `assertNoSpacingAddressPatches`, `assertNoDeclaredGroupPatches`, `departsFromBase`), and `packages/{rust,typescript,python,scm,regex}/grammar.sittir.ts` (`patches:` → `edits:`)
-- Modify: `packages/{scm,regex}/grammar.sittir.ts`, which become `export default grammar(enrich(base), wire({ … }))`
+- Modify: `packages/codegen/src/dsl/wire/wire.ts` (`PatchesConfig` → `EditsConfig`, `PatchesCheck` → `EditsCheck`), every reader of `patches` on the config (`authoredFieldSites`, `assertNoSpacingAddressPatches`, `assertNoDeclaredGroupPatches`, `departsFromBase`), and `packages/{rust,typescript,python,scm,regex}/grammar.smtree.ts` (`patches:` → `edits:`)
+- Modify: `packages/{scm,regex}/grammar.smtree.ts`, which become `export default grammar(enrich(base), wire({ … }))`
 - Modify: `packages/tools/src/bootstrap/templates.ts`. New grammars start in the stock shape.
 - Test: `packages/codegen/src/dsl/__tests__/layer.test.ts`, and a fixture chain under `packages/codegen/src/dsl/__tests__/fixtures/layer-chain/`
 
@@ -354,7 +354,7 @@ Also run `tool output-gate --check-snapshot scratchpad/handoffs/reshape-snapshot
     - the fixture's `grammar.json` from the CLI carries no trace of the record. Give the record a sentinel string and assert it is absent from the file;
     - a layer whose `rules:` overrides the start rule, and one whose entry edits the start rule, still carry the record on the result's first rule;
     - a start rule whose body is a bare string still carries it.
-  - A fixture chain (a small upstream grammar, a layer 1 with a group and an edit, and a layer 2 with a field entry) gives the same rules, rule order and lists from sittir's `evaluate()` and from the pinned CLI's `tree-sitter generate`. Compare `grammar.json` from the CLI with the evaluated grammar's parser input.
+  - A fixture chain (a small upstream grammar, a layer 1 with a group and an edit, and a layer 2 with a field entry) gives the same rules, rule order and lists from semmetree's `evaluate()` and from the pinned CLI's `tree-sitter generate`. Compare `grammar.json` from the CLI with the evaluated grammar's parser input.
   - Layer 2's record is read from the result's start rule in both runtimes.
   - `grammarFn` calls the externals callback before it reads the base's rules. Assert with a spy on a pending base.
   - **Review Focus 3:** layer 1, then layer 2, then layer 1 again give equal snapshots. A layer-2 fixture with a `reserved` set leaves layer 1's `reserved` unchanged.
@@ -371,7 +371,7 @@ Also run `tool output-gate --check-snapshot scratchpad/handoffs/reshape-snapshot
     - **Evaluation.** Wire's externals entry (`evaluatingExternals`) evaluates the rule callbacks and the `extras`, `supertypes` and `precedences` lists once, and `recordingExternals` goes with `wrapRuleHook`. The record also carries the conflict-derivation records and the pass's diagnostics. `deadEnrichMints` takes the layer's grammar view and the mints.
     - **Extras.** The authored `extras` callback runs once: at the first layer, enrich evaluates it against the base's list, and wire gets no `extras` key.
     - **Not yet once.** `groups`, `visibleExternals` and `renderAs` are still evaluated more than once per evaluation: 4, 5 and 3 times on a fixture layer. evaluate's drains account for some, and wire's own readers of the three keys account for the rest. Task 2.2 Step 2 brings each to one.
-    - **Bootstrap test.** The composition test in `bootstrap-templates.test.ts` accepts `sittirGrammar` until the switch, but the template itself must be in the stock shape.
+    - **Bootstrap test.** The composition test in `bootstrap-templates.test.ts` accepts `semmetreeGrammar` until the switch, but the template itself must be in the stock shape.
 
 ### Task 1.3: `copy`, `narrow` and the `lead` helper
 
@@ -419,45 +419,45 @@ Also run `tool output-gate --check-snapshot scratchpad/handoffs/reshape-snapshot
 ### Task 1.4: the switch: three layers, the generated layer, the entry and module selection
 
 **Files:**
-- Modify: `packages/{rust,typescript,python}/grammar.sittir.ts`. Each becomes `export default grammar(enrich(base), wire({ … }))`, and drops `bindings:` and the `grammar.bindings.ts` import.
+- Modify: `packages/{rust,typescript,python}/grammar.smtree.ts`. Each becomes `export default grammar(enrich(base), wire({ … }))`, and drops `bindings:` and the `grammar.bindings.ts` import.
 - Modify: `packages/codegen/src/bindings/module.ts`.
-  - `printBindingsModule` prints spec §2.4's layer form: `import sittir from './grammar.sittir.ts'`, `export const hash`, `export const renames` as data, and `export default grammar(enrich(sittir), wire({ edits }))` with `lead` entries.
+  - `printBindingsModule` prints spec §2.4's layer form: `import semmetree from './grammar.smtree.ts'`, `export const hash`, `export const renames` as data, and `export default grammar(enrich(semmetree), wire({ edits }))` with `lead` entries.
   - Splits are computed and reported, but not printed.
   - `loadBindingsModule` becomes `loadBindingsHash(dir): Promise<string | undefined>`, reading the named export.
 - Modify: `packages/codegen/src/bindings/hash.ts` (`assertBindingsFresh` takes the hash from `loadBindingsHash`), `packages/codegen/src/compiler/compile.ts`, and `packages/codegen/src/bindings/grammar-bindings.ts` (`GrammarBindings` loses the record shape; the inventory keeps reporting renames and splits)
-- Modify: `packages/codegen/src/grammars.ts`. Add `topLayerPath(pkg)` and `layerPath(pkg, layer: 'sittir' | 'top')`. `GRAMMAR_ENTRY` stays the layer-1 file name and the package marker.
-- Modify: `packages/codegen/src/transpile/transpile-overrides.ts` (writes `.sittir/grammar.js` from `topLayerPath`), `packages/codegen/src/compiler/resolve-grammar.ts`
-- Modify: `packages/codegen/src/compiler/evaluate.ts`. `evaluateUnboundDsl` imports `layerPath(pkg, 'sittir')`; `importUnbound` and the `?unbound` query go.
+- Modify: `packages/codegen/src/grammars.ts`. Add `topLayerPath(pkg)` and `layerPath(pkg, layer: 'semmetree' | 'top')`. `GRAMMAR_ENTRY` stays the layer-1 file name and the package marker.
+- Modify: `packages/codegen/src/transpile/transpile-overrides.ts` (writes `.smtree/grammar.js` from `topLayerPath`), `packages/codegen/src/compiler/resolve-grammar.ts`
+- Modify: `packages/codegen/src/compiler/evaluate.ts`. `evaluateUnboundDsl` imports `layerPath(pkg, 'semmetree')`; `importUnbound` and the `?unbound` query go.
 - Modify: `packages/codegen/src/transpile/conflict-driver.ts`. The base run generates from a scratch directory whose `grammar.js` re-exports layer 1. Reuse `source-parser.ts`'s scratch-entry helper, extracted, not copied.
 - Modify: `packages/codegen/src/transpile/source-parser.ts`, `packages/codegen/src/transpile/tree-sitter-cli.ts`, `packages/codegen/src/transpile/evaluate-for-derivation.ts` and its `.child.ts`, and `packages/tools/src/inventory/index.ts`. `UNBOUND_ENV` goes from all of them.
-- Delete: `packages/codegen/src/dsl/sittir-grammar.ts`
+- Delete: `packages/codegen/src/dsl/semmetree-grammar.ts`
 - Regenerate: `packages/{rust,typescript,python}/grammar.bindings.ts` with `pnpm exec tsx packages/cli/src/cli.ts tool bindings-inventory --write`
 - Test: `packages/codegen/src/bindings/__tests__/grammar-bindings.test.ts`, `packages/codegen/src/bindings/__tests__/hash.test.ts`, `packages/codegen/src/transpile/__tests__/conflict-driver.test.ts`, `packages/codegen/src/transpile/__tests__/evaluate-for-derivation.test.ts`, and a new `packages/codegen/src/compiler/__tests__/layer-selection.test.ts`
 
 - [x] **Step 1: Write the failing tests** (Review Focus 2).
   - The printed module of a fixture with one field patch, one alias patch and one lead equals an expected string in the layer form, with `renames` as data.
   - `loadBindingsHash` reads `hash`. A module with no `hash` export is `StaleBindingsError` with the regenerate command, as today.
-  - The printed module evaluates. Write it into a temp package beside a fixture `grammar.sittir.ts`, then evaluate. Port the existing record-form test at line 335.
+  - The printed module evaluates. Write it into a temp package beside a fixture `grammar.smtree.ts`, then evaluate. Port the existing record-form test at line 335.
   - Evaluating rust's layer 1 with a deliberately broken `grammar.bindings.ts` beside it succeeds, because the broken file is never imported.
   - `compile` on a package whose layer `hash` is stale throws `StaleBindingsError` before any evaluation. Spy on `runLayerPass`.
-  - `.sittir/grammar.js` for rust names `../grammar.bindings.ts`, and for scm names `../grammar.sittir.ts`.
+  - `.smtree/grammar.js` for rust names `../grammar.bindings.ts`, and for scm names `../grammar.smtree.ts`.
   - `evaluateForDerivation` returns the baseline's `base` and `bound` hashes, read from `resolutions.json`.
 - [x] **Step 2: Run them and confirm they fail.**
-- [x] **Step 3: Implement and regenerate.** A name search for `SITTIR_UNBOUND`, `UNBOUND_ENV` and `sittirGrammar` (Infigraph `search` with `regex=true`) returns no hits outside the glossary's history-free text.
+- [x] **Step 3: Implement and regenerate.** A name search for `SMTREE_UNBOUND`, `UNBOUND_ENV` and `semmetreeGrammar` (Infigraph `search` with `regex=true`) returns no hits outside the glossary's history-free text.
 - [x] **Step 4: Run the tests, `bindings-inventory --check`, and the stage gate's `output-gate` and snapshot checks.** A difference outside the named exceptions stops the task. Report the paths, and the first differing rule or key, to brainstorm.
 - [x] **Step 5: Glossary entries.** Commit the code, the tests and the three regenerated layers together.
   - **Landed:** 5c20d509e (an inheriting layer rewrites its records and projects its effects) and 913f2cfec (the switch) on `feat/authoring-dsl`, with the master merge b56cee690 between them. The switch's gates are against the b56cee690 reference. The rows, the bindings inventory, the type-check, lint and the grammar type-check ratchet are equal or green. The output gate and the snapshots differ only by the two consequences the user accepted:
-    - **The lead patch site.** rust's and typescript's top layers each record one more `patchSites` entry, the lead entry at `.`, and each one's bound `grammarHash` moves in `.sittir/resolutions.json`.
-    - **The dead JSX group.** typescript's layer 1 records `bodyPatternZeroMatches: ["_jsx_opening_element_content"]`, `.sittir/grammar-diagnostics.json` gains the `body-pattern-zero-match` warning, and typescript's base and bound `grammarHash` move. A follow-up deletes the dead group from typescript's `grammar.sittir.ts`.
+    - **The lead patch site.** rust's and typescript's top layers each record one more `patchSites` entry, the lead entry at `.`, and each one's bound `grammarHash` moves in `.smtree/resolutions.json`.
+    - **The dead JSX group.** typescript's layer 1 records `bodyPatternZeroMatches: ["_jsx_opening_element_content"]`, `.smtree/grammar-diagnostics.json` gains the `body-pattern-zero-match` warning, and typescript's base and bound `grammarHash` move. A follow-up deletes the dead group from typescript's `grammar.smtree.ts`.
 
     The reference is re-recorded at 913f2cfec: `scratchpad/handoffs/reshape-gate-manifest-913f2cfec.txt`, `reshape-snapshots-913f2cfec/` and `reshape-gate-rows-913f2cfec.txt`, whose rows equal b56cee690's. Where it differs from the steps above:
-    - **The alias-target check** moved into the alias verb here, not in Task 1.5, because deleting `sittirGrammar` removed `checkBindingPatches`' only caller. `WireLayer` carries the layer's depth. Above layer 1, an alias that flips hiddenness or names a rule of the base is the layer's `alias-target-invalid`.
+    - **The alias-target check** moved into the alias verb here, not in Task 1.5, because deleting `semmetreeGrammar` removed `checkBindingPatches`' only caller. `WireLayer` carries the layer's depth. Above layer 1, an alias that flips hiddenness or names a rule of the base is the layer's `alias-target-invalid`.
     - **The hash** is read through the pinned TypeScript reader (a new `exportedStrings` mode), not by importing the layer. The parse it shares with the vocabulary reader is `bindings/pinned-typescript.ts`.
     - **`evaluateUnboundDsl`** goes rather than being repointed: layer 1 is `evaluateDsl` of its own file.
-    - **The scratch entry** (`transpile/scratch-entry.ts::withScratchEntry`) also serves the conflict loop's base runs, which no longer generate in the package's `.sittir/`.
+    - **The scratch entry** (`transpile/scratch-entry.ts::withScratchEntry`) also serves the conflict loop's base runs, which no longer generate in the package's `.smtree/`.
     - **The spy** counts `evaluatePackage` calls, since `runLayerPass` is called inside `layer.ts`.
     - **A layer above the first is not path-checked by type.** Its base is a `grammar()` result, whose type names no kind, so `BaseEditsCheck` declines it before enriching it; otherwise an editor shows TS2589 at the generated layer's `wire({`. Type checks in a grammar layer file serve IntelliSense (the user's ruling), and evaluation checks the generated layer's paths, so the generated layer stays out of the grammar type-check.
-    - **For Task 1.5:** deleting `sittirGrammar` orphans `attachTextTokens`, `wireBindings`, `wireBindingEffects`, `blankDeadEnrichMints`, `attachDerivationRecords`, `applyConflictResolutions` and `applyBoundConflictResolutions`, and evaluate's fallbacks that read their keys (`getDeadEnrichMints`, `getDerivationRecords`, `getTextTokens`). They go with the removals.
+    - **For Task 1.5:** deleting `semmetreeGrammar` orphans `attachTextTokens`, `wireBindings`, `wireBindingEffects`, `blankDeadEnrichMints`, `attachDerivationRecords`, `applyConflictResolutions` and `applyBoundConflictResolutions`, and evaluate's fallbacks that read their keys (`getDeadEnrichMints`, `getDerivationRecords`, `getTextTokens`). They go with the removals.
 
 ### The master merge during Task 1.4
 
@@ -598,7 +598,7 @@ Ruled (maintainer): a merge a layer declares is not an overload. Enrich splits a
 
 **Files:**
 - Modify: `packages/codegen/src/dsl/transform/transform.ts`. Export `edit` as the authoring name; `transform` stays internal, as the lowering's call.
-- Modify: `packages/codegen/src/dsl/dsl-authoring.ts` (export `edit`), and `packages/python/grammar.sittir.ts`: in `tuple_pattern`, `transform(original, …)` becomes `edit(original, …)`, and the direct `transform` import goes.
+- Modify: `packages/codegen/src/dsl/dsl-authoring.ts` (export `edit`), and `packages/python/grammar.smtree.ts`: in `tuple_pattern`, `transform(original, …)` becomes `edit(original, …)`, and the direct `transform` import goes.
 - Test: `packages/codegen/src/dsl/__tests__/transform-path.test.ts`, with an `edit` case per segment form
 
 - [ ] **Step 1:** Test that an inline `edit` records the same patch sites and effects as the same entry in `edits`.
@@ -680,7 +680,7 @@ Ruled (maintainer): a merge a layer declares is not an overload. Enrich splits a
 
 **Landed** on `feat/authoring-dsl`: 3d41b7a2f merges master at 04bd0dc55, where the typed model is named `Node`, and f79b0223d merges master at b43780cd6, tree-sitter 0.27.1 and the dependency update. They are separate merges so that the rows the CLI moves are measured on their own. Both are gated against the 913f2cfec reference:
 - 3d41b7a2f: every generated file that moves is explained by the merged commits. The rename, `render/transport.rs` → `render/node.rs`, and master's new `descriptor.ts` and `kinds.ts` carry this branch's kinds and slots. The rows are unchanged. Master's two new `query-slot-is` tests read this branch's slot names (rust `let_declaration`'s `name`; typescript `member_expression`'s `optionalChain`).
-- f79b0223d: only `.sittir` parser artifacts move, and each `resolutions.json` moves in its `grammarHash` only, which includes the CLI version. python cov moves 147 → 149, 0.27.1's own: its `node-types.json` lists `as_pattern_target` and `match_block`, and leaves out the inlined supertypes. Master at b43780cd6 reads the same. `VERIFIED_TREE_SITTER` pins 0.27.1 after 0.27.1's `dsl.js` was checked to keep the call order. It moves to `dsl/shared.ts`, so `wire`'s refusals name it too.
+- f79b0223d: only `.smtree` parser artifacts move, and each `resolutions.json` moves in its `grammarHash` only, which includes the CLI version. python cov moves 147 → 149, 0.27.1's own: its `node-types.json` lists `as_pattern_target` and `match_block`, and leaves out the inlined supertypes. Master at b43780cd6 reads the same. `VERIFIED_TREE_SITTER` pins 0.27.1 after 0.27.1's `dsl.js` was checked to keep the call order. It moves to `dsl/shared.ts`, so `wire`'s refusals name it too.
 - From here, a gate against the 913f2cfec reference expects these differences, and "byte-identical to Stage 5's commit" means equal to f79b0223d.
 
 ---
@@ -845,33 +845,33 @@ Ruled (maintainer): the TypeScript grammar authors ECMAScript's productions for 
 
 A task of its own, after narrow through a supertype lands (brainstorm's ruling, 2026-11-29). **Option B is chosen** (below): it closes the class instead of keeping it open site by site, its cost is bounded, and its predicted IR change is none. Option A stays here as the costed alternative.
 
-**Why.** The layer runs in tree-sitter's runtime and in sittir's, and sittir's builders return shapes tree-sitter's `dsl.js` doesn't:
+**Why.** The layer runs in tree-sitter's runtime and in semmetree's, and semmetree's builders return shapes tree-sitter's `dsl.js` doesn't:
 - `optional(x)` is `OPTIONAL`; tree-sitter's is `CHOICE(x, BLANK)`;
 - `token.immediate(x)` is `TOKEN` marked `immediate`; tree-sitter's is `IMMEDIATE_TOKEN`;
 - a `precedences` entry is a bare name; tree-sitter's is a `STRING` (a named level) or a `SYMBOL` (a rule).
 
-Layer code that branches on the shape can therefore decide differently in the two runs. One case is found and fixed: automatic variants labelled python `yield`'s `optional($._expressions)` arm in sittir's run only (`automatic-variants.ts`, `stamp`, which now reads an arm under every optional around it through `rule-patterns.ts::optionalContentOf`). Until this task lands, the equality test guards the class: sittir's evaluated IR against `canonicalGrammar` of the committed `.sittir/src/grammar.json`, for every grammar on master.
+Layer code that branches on the shape can therefore decide differently in the two runs. One case is found and fixed: automatic variants labelled python `yield`'s `optional($._expressions)` arm in semmetree's run only (`automatic-variants.ts`, `stamp`, which now reads an arm under every optional around it through `rule-patterns.ts::optionalContentOf`). Until this task lands, the equality test guards the class: semmetree's evaluated IR against `canonicalGrammar` of the committed `.smtree/src/grammar.json`, for every grammar on master.
 
 **Option A, a census.** Read every layer site that branches on `CHOICE` or `OPTIONAL`, and either route it through `optionalContentOf` or state why its output can't diverge.
 - Size, in `packages/codegen/src/dsl` outside tests: about 60 literal `CHOICE` tests, 49 `isChoiceType` calls (which test `CHOICE` only), and 28 `OPTIONAL` lines in 9 files. About 110 sites to read; each fix red-first.
 - It leaves the class open. A new site must remember the predicate, and the equality test catches only the shapes the grammars hold.
 
-**Option B, one representation.** sittir's builders return what tree-sitter's `dsl.js` returns, and `canonicalGrammar` folds those shapes for the IR, as it already does for `grammar.json` (the equality test shows it). The layer then sees identical values in both runtimes, and no site can diverge by representation. Estimated cost, not built:
+**Option B, one representation.** semmetree's builders return what tree-sitter's `dsl.js` returns, and `canonicalGrammar` folds those shapes for the IR, as it already does for `grammar.json` (the equality test shows it). The layer then sees identical values in both runtimes, and no site can diverge by representation. Estimated cost, not built:
 - `dsl/builders.ts`: `optional` and `token.immediate`;
 - the evaluate-phase rule types (`OptionalRule`, the immediate flag in `Rule<'evaluate'>`);
 - the layer code that reads `OPTIONAL` or the flag (about 22 `OPTIONAL` lines and 3 flag lines in `dsl/`), which then sees what it already sees in tree-sitter's run;
 - about 112 lines in `dsl` tests that build or assert those shapes. Compiler and emitter tests read the IR after canonicalization and should not move (about 144 lines; not checked);
 - predicted IR change: only the sites where the two runs differ today, which the equality test lists (none once `yield` is fixed). No row move is predicted. Regen, the IR diff and the rows measure it when built.
 
-**Precedences are the same class.** sittir's run hands wire bare names where tree-sitter's hands it `STRING` and `SYMBOL` entries, so wire's ranking (`precedenceRankedNames`, which refuses a sibling-variant hoist on a ranked rule) reads a named level as a rule in sittir's run only. Measured on typescript: 79 names ranked in sittir's form against 53 in tree-sitter's, and the rules ranked on one side only are `declaration` and `object`, two named levels equal to rule names. Latent today: no hoist is attempted on them. Under Option B:
+**Precedences are the same class.** semmetree's run hands wire bare names where tree-sitter's hands it `STRING` and `SYMBOL` entries, so wire's ranking (`precedenceRankedNames`, which refuses a sibling-variant hoist on a ranked rule) reads a named level as a rule in semmetree's run only. Measured on typescript: 79 names ranked in semmetree's form against 53 in tree-sitter's, and the rules ranked on one side only are `declaration` and `object`, two named levels equal to rule names. Latent today: no hoist is attempted on them. Under Option B:
 - the layer receives `precedences` entries in tree-sitter's form in both runtimes;
 - the IR keeps the tag, named level or symbol, for the readers that take an entry as a rule: wire's ranking and link's `renameRules`. One helper maps an entry from every form a runtime hands it.
 
 **Order and owners, after narrow through a supertype lands** (brainstorm's ruling, 2026-11-29):
 1. Precedences keep their tag (engine-api), built from master starting from `rule-patterns.ts::precedenceEntryName`, which narrow through a supertype extracts from evaluate's sink. Red-first: typescript's `precedenceRankedNames` equal in both runtimes and excluding `declaration` and `object`. The equality test then compares tags.
-2. Mint fix part 2 (engine-api), which the tag unblocks: on typescript, sittir's run mints 45→46 levels against tree-sitter's 45→84, because sittir's entries are bare strings.
+2. Mint fix part 2 (engine-api), which the tag unblocks: on typescript, semmetree's run mints 45→46 levels against tree-sitter's 45→84, because semmetree's entries are bare strings.
 3. The builders return tree-sitter's shapes (design): `optional`, `token.immediate`, and the evaluate-phase rule types. Independent of 1 and 2. The equality test is its gate, and every other layer site then sees one representation.
-   - [x] **The first PR: the builders** (brainstorm's ruling, 2026-11-29). A parity test runs tree-sitter's CLI `generate` once on a fixture grammar that calls every builder, and compares the `src/grammar.json` it writes with sittir's evaluation of the same file. `token.immediate` already matches: sittir's evaluate phase builds `IMMEDIATE_TOKEN`, and `TOKEN` with `immediate` is the canonical form only. The test finds three differences, and this PR closes all three:
+   - [x] **The first PR: the builders** (brainstorm's ruling, 2026-11-29). A parity test runs tree-sitter's CLI `generate` once on a fixture grammar that calls every builder, and compares the `src/grammar.json` it writes with semmetree's evaluation of the same file. `token.immediate` already matches: semmetree's evaluate phase builds `IMMEDIATE_TOKEN`, and `TOKEN` with `immediate` is the canonical form only. The test finds three differences, and this PR closes all three:
      - `optional(x)` and `choice(…, blank())` build `CHOICE(…, BLANK)`, as planned.
      - A `SYMBOL` is `{ type, name }`. Its `inline` is link's stamp alone (`stampParserVisibility`), not a guess from a leading `_` at construction.
      - A RegExp keeps its flags on its `PATTERN`, and the canonical IR carries them. A compiler reader that builds a matcher from a pattern doesn't honour flags yet, so a flagged pattern is refused with a diagnostic rather than read as unflagged. No grammar on master uses flags. The readers learn flags, and the refusal goes, when a grammar first needs one.

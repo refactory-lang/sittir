@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { GrammarJson, GrammarRule } from '@sittir/model/grammar-json';
+import type { GrammarJson, GrammarRule } from '@semmetree/model/grammar-json';
 import type { CommentTrialRecord } from '../join-seams/file.ts';
 import { commentSidesOf } from '../join-seams/comment-sides.ts';
 

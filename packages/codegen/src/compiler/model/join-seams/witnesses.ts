@@ -1,4 +1,4 @@
-import type { GrammarRule } from '@sittir/model/grammar-json';
+import type { GrammarRule } from '@semmetree/model/grammar-json';
 import type { Token } from './grammar-view.ts';
 
 export const NONE = -1;

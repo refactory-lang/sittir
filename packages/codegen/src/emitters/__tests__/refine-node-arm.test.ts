@@ -1,7 +1,7 @@
 import { stampConfigFacts } from '../../compiler/model/node-map.ts';
 import { describe, expect, it } from 'vitest';
-import { CHOICE, FIELD, PATTERN, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
-import type { Rule } from '@sittir/model/rule';
+import { CHOICE, FIELD, PATTERN, SEQ, STRING, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
+import type { Rule } from '@semmetree/model/rule';
 import type { RawGrammar, RefineForm } from '../../compiler/types.ts';
 import { linkPredicted } from '../../__tests__/helpers/linked.ts';
 import { DiagnosticSink } from '../../types/diagnostics.ts';

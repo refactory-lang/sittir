@@ -1,6 +1,6 @@
 import { FromEmitter, type CoerceEmitDraft } from '../from.ts';
 import { describe, expect, it } from 'vitest';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import { emitReadyModel } from '../../__tests__/helpers/emit-ready-model.ts';
 import type { PropertyName, PropertySignature, TypeExpression } from '../inputs/type-expression.ts';
 import type { InterfaceItem, NamespaceMember, TypesEmitInput, TypesItem } from '../inputs/types.ts';

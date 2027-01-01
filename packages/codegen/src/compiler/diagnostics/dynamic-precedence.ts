@@ -1,5 +1,5 @@
 import { dynamicPrecedenceBySource } from '../../dsl/wire/derivation-records.ts';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
 import type { RawGrammar } from '../types.ts';
 import { authoredRuleNames } from './rule-causes.ts';
 

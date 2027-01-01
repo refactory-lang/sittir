@@ -14,7 +14,7 @@ import type {
 	SlotLayoutWire,
 	UnitSidesWire,
 	WireNode
-} from '@sittir/types';
+} from '@semmetree/types';
 import { decodeIndex, decodeTree, isCoordinate, readObject, type NodeLayoutWire, type ReadIdentity, type TreeHandle, type TriviaSideName } from './read.ts';
 import { coordinateOf, holdParsedCoordinate, holdParsedTree, indexOf, namedReads, rootEdges, toNodeData, type KindView, type ReadOutput } from './node-data.ts';
 import { mintTreeToken, registerTree, treeStandsAsRead, type TreeToken } from './tree-token.ts';
@@ -684,7 +684,7 @@ export interface ParseEngine<TTree> {
  * internals under `diagnostics`. A grammar's own engine composes this with
  * `ParseEngine<TTree>` to add the public `parse`.
  */
-export interface SittirEngine<
+export interface SemmetreeEngine<
 	TRoot extends AnyUntypedNode = AnyUntypedNode,
 	O extends object = RenderOptionValues,
 	IndentChar extends string = never
@@ -731,7 +731,7 @@ export type CreateNativeEngineResult<
 	O extends object = RenderOptionValues,
 	IndentChar extends string = never
 > =
-	| { readonly engine: SittirEngine<TRoot, O, IndentChar>; readonly reason?: undefined }
+	| { readonly engine: SemmetreeEngine<TRoot, O, IndentChar>; readonly reason?: undefined }
 	| { readonly engine: null; readonly reason: string };
 
 function parseResult<T extends NativeParseResult | ParsedRecords>(
@@ -1045,7 +1045,7 @@ function arenaRecordsOf(engine: NativeEngineLike, format: CellFormat, kinds: Kin
 }
 
 export function nativeLanguageEngine<API extends LanguageAPI, IndentChar extends string = never>(
-	engine: SittirEngine<AnyUntypedNode, API['options'], IndentChar>
+	engine: SemmetreeEngine<AnyUntypedNode, API['options'], IndentChar>
 ): NativeLanguageEngine<API> {
 	const language: NativeLanguageEngine<API> = {
 		render(node, options) {

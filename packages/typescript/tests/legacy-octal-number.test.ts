@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { portableOn, sharedEngine } from '@sittir/common/testing';
+import { createEngine } from '@semmetree/common';
+import { portableOn, sharedEngine } from '@semmetree/common/testing';
 import typescript from '../src/index.ts';
 
 type Read = { readonly $path: string; readonly [slot: string]: unknown };
@@ -26,7 +26,7 @@ function kindsOf(source: string, kind: number, node: unknown, out: string[] = []
 
 describe('legacy octal numbers', () => {
 	it('are a number arm the parser lexes ahead of decimal', () => {
-		const grammar = JSON.parse(readFileSync(new URL('../.sittir/src/grammar.json', import.meta.url), 'utf8')) as { readonly rules: Record<string, unknown> };
+		const grammar = JSON.parse(readFileSync(new URL('../.smtree/src/grammar.json', import.meta.url), 'utf8')) as { readonly rules: Record<string, unknown> };
 		const order = Object.keys(grammar.rules);
 		expect(order.indexOf('number_legacy_octal')).toBeGreaterThan(-1);
 		expect(order.indexOf('number_legacy_octal')).toBeLessThan(order.indexOf('number_decimal'));

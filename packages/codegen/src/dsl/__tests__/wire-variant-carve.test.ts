@@ -4,24 +4,24 @@ import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { evaluate } from '../evaluate.ts';
 import { EMPTY_CONFLICT_RESOLUTIONS } from '../conflict-resolutions.ts';
-import { NO_FILE_TYPES } from '@sittir/model/upstream-file-types';
+import { NO_FILE_TYPES } from '@semmetree/model/upstream-file-types';
 
 const DSL = JSON.stringify(resolve(__dirname, '../index.ts'));
 
 async function evaluateCarve(): Promise<Record<string, unknown>> {
-	const dir = mkdtempSync(join(tmpdir(), 'sittir-carve-'));
+	const dir = mkdtempSync(join(tmpdir(), 'semmetree-carve-'));
 	try {
-		mkdirSync(join(dir, '.sittir'));
-		writeFileSync(join(dir, '.sittir', 'resolutions.json'), JSON.stringify(EMPTY_CONFLICT_RESOLUTIONS));
+		mkdirSync(join(dir, '.smtree'));
+		writeFileSync(join(dir, '.smtree', 'resolutions.json'), JSON.stringify(EMPTY_CONFLICT_RESOLUTIONS));
 		writeFileSync(
 			join(dir, 'base.js'),
 			"module.exports = grammar({ name: 'demo', extras: ($) => [/\\s/], rules: { source: ($) => repeat($.stmt), word: () => /[a-z]+/, stmt: ($) => choice($.word, seq(seq($.word, repeat(seq(',', $.word))), optional(','))) } });\n"
 		);
 		writeFileSync(
-			join(dir, 'grammar.sittir.ts'),
-			`import base from './base.js';\nimport resolutions from './.sittir/resolutions.json' with { type: 'json' };\nimport { enrich, variant, wire } from ${DSL};\nexport default grammar(enrich(base), wire({ resolutions, name: 'demo', edits: { stmt: { 1: variant('tuple') } } }));\n`
+			join(dir, 'grammar.smtree.ts'),
+			`import base from './base.js';\nimport resolutions from './.smtree/resolutions.json' with { type: 'json' };\nimport { enrich, variant, wire } from ${DSL};\nexport default grammar(enrich(base), wire({ resolutions, name: 'demo', edits: { stmt: { 1: variant('tuple') } } }));\n`
 		);
-		return (await evaluate(join(dir, 'grammar.sittir.ts'), NO_FILE_TYPES)).rules as Record<string, unknown>;
+		return (await evaluate(join(dir, 'grammar.smtree.ts'), NO_FILE_TYPES)).rules as Record<string, unknown>;
 	} finally {
 		rmSync(dir, { recursive: true, force: true });
 	}

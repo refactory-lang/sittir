@@ -4,7 +4,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { evaluateDsl } from '../evaluate.ts';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import { runTreeSitterCliCapturing } from '../../transpile/tree-sitter-cli.ts';
 import { verbCtxOf } from '../verbs/copy.ts';
 import type { MergeEntry } from '../primitives/merge.ts';
@@ -110,7 +110,7 @@ describe('applyMerges refusals', () => {
 });
 
 describe('a merge in a layer above the first reaches both runtimes', () => {
-	it('sittir evaluates every reference as an alias of the display', async () => {
+	it('semmetree evaluates every reference as an alias of the display', async () => {
 		const evaluated = (await evaluateDsl(chain('merge-layer2.ts'))) as { rules: Record<string, unknown> };
 		const shown = JSON.stringify(evaluated.rules._expression);
 		expect(shown.match(/"value":"operation"/g)?.length).toBe(2);
@@ -118,7 +118,7 @@ describe('a merge in a layer above the first reaches both runtimes', () => {
 	});
 
 	it('tree-sitter generates the display as one node type over both kinds', () => {
-		const dir = mkdtempSync(join(tmpdir(), 'sittir-merge-cli-'));
+		const dir = mkdtempSync(join(tmpdir(), 'semmetree-merge-cli-'));
 		try {
 			writeFileSync(join(dir, 'grammar.js'), `export { default } from ${JSON.stringify(pathToFileURL(chain('merge-layer2.ts')).href)};\n`);
 			writeFileSync(join(dir, 'package.json'), JSON.stringify({ name: 'tree-sitter-merge', type: 'module' }));

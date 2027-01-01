@@ -8,9 +8,9 @@
 // holder stores: a node without a route is a node object storage finds in that
 // tree and the arena's records do not hold.
 import { afterAll, describe, expect, it, vi } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { isNode, nodeAddressOf, spanOf } from '@sittir/common/utils';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { createEngine } from '@semmetree/common';
+import { isNode, nodeAddressOf, spanOf } from '@semmetree/common/utils';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import type { Arena } from '../../common/src/built-arena.ts';
 import type { Held, ObjectLink, RouteStep } from '../../common/src/handle.ts';
 import { linkOf } from '../../common/src/stored-slot.ts';
@@ -18,7 +18,7 @@ import { languageByName } from '../src/languages.ts';
 import { loadCorpusEntries, loadStorageKindNameFromId } from '../src/validate/common.ts';
 import { releaseTrackedEngines } from './helpers/track-engines.ts';
 
-vi.mock('@sittir/common', async (importOriginal) => (await import('./helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@sittir/common')>()));
+vi.mock('@semmetree/common', async (importOriginal) => (await import('./helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@semmetree/common')>()));
 afterAll(releaseTrackedEngines);
 
 const STORAGES = ['object', 'arena'] as const;

@@ -1,9 +1,9 @@
 import { describe, it, expect, vi } from 'vitest';
 import { Command } from 'commander';
 
-vi.mock('@sittir/tools', () => ({ probeValidate: vi.fn().mockResolvedValue(0) }));
+vi.mock('@semmetree/tools', () => ({ probeValidate: vi.fn().mockResolvedValue(0) }));
 import { probeValidate as probeValidateCmd } from '../../../src/commands/tool/probe-validate.ts';
-import { probeValidate as runProbeValidate } from '@sittir/tools';
+import { probeValidate as runProbeValidate } from '@semmetree/tools';
 
 describe('tool probe-validate command', () => {
 	it('registers command named probe-validate with expected options', () => {

@@ -9,7 +9,7 @@ export const vocabularyFeatures: CommandModule = {
 			.option('--write', 'Write augment.ts and features/index.ts under packages/types/src/vocabulary')
 			.option('--check', 'Fail when the planner finds an issue in the feature folders, or the committed augment.ts or features/index.ts differ from what they generate')
 			.action(async (opts: { write?: boolean; check?: boolean }) => {
-				const { vocabularyFeatures: runVocabularyFeatures } = await import('@sittir/tools');
+				const { vocabularyFeatures: runVocabularyFeatures } = await import('@semmetree/tools');
 				const code = await runVocabularyFeatures({ write: opts.write ?? false, check: opts.check ?? false });
 				if (code !== 0) process.exitCode = code;
 			});

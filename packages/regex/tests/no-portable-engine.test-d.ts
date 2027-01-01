@@ -1,4 +1,4 @@
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import regex from '../src/index.ts';
 
 // @ts-expect-error regex has no bindings, so it has no portable surface

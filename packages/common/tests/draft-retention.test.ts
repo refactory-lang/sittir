@@ -7,7 +7,7 @@ function counts<T>(fixture: string): T {
 	const out = execFileSync(process.execPath, ['--expose-gc', '--import', 'tsx', fileURLToPath(new URL(`./fixtures/${fixture}`, import.meta.url))], {
 		cwd: fileURLToPath(new URL('..', import.meta.url)),
 		encoding: 'utf8',
-		env: { ...process.env, SITTIR_BACKEND: 'native' }
+		env: { ...process.env, SMTREE_BACKEND: 'native' }
 	});
 	return JSON.parse(out.trim().split('\n').at(-1) ?? '') as T;
 }

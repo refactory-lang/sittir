@@ -1,4 +1,4 @@
-import type { Engine } from '@sittir/types';
+import type { Engine } from '@semmetree/types';
 import type { GoAPI } from '../src/index.ts';
 import type * as T from '../src/types.ts';
 

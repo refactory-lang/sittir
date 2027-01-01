@@ -3,7 +3,7 @@
 // `render.layout`, per engine or per call. Every layout break of a render takes
 // it; the bytes inside a token or a comment keep their own line breaks.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import rust from '../src/index.ts';
 
 const rs = await createEngine(rust);

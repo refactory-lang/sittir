@@ -23,9 +23,9 @@ import { readFileSync, utimesSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { REPO_ROOT, nativeBindingDir } from '../../packages/codegen/src/grammars.ts';
-import { nativeBinaryName } from '@sittir/model/grammars';
+import { nativeBinaryName } from '@semmetree/model/grammars';
 import { hostBinaryName, nativeBuildStamp } from '../../packages/codegen/src/scripts/native-binary-freshness.ts';
-import { NATIVE_PROFILE_FLAGS } from '@sittir/model/native-binary-freshness';
+import { NATIVE_PROFILE_FLAGS } from '@semmetree/model/native-binary-freshness';
 import { engineLibraryName, engineStampOf, hostPlatform, platformSuffix } from '../../packages/common/src/native-binding.ts';
 import { engineRefusalGap } from '../../packages/tools/src/native-layouts.ts';
 
@@ -58,7 +58,7 @@ const build = (grammar: string, env: NodeJS.ProcessEnv = process.env, flags: rea
 	run('pnpm', ['exec', 'tsx', 'scripts/build-native.mts', grammar, ...flags], env);
 };
 
-const buildAt = (grammar: string, commit: string): void => build(grammar, { ...process.env, SITTIR_ENGINE_COMMIT: commit });
+const buildAt = (grammar: string, commit: string): void => build(grammar, { ...process.env, SMTREE_ENGINE_COMMIT: commit });
 
 const stampOf = (grammar: string): string => engineStampOf(join(nativeBindingDir(grammar), hostBinaryName(grammar)));
 
@@ -71,7 +71,7 @@ function expectRefused(name: string, built: string, loaded: string): void {
 	const [first, second] = loadBoth();
 	if (first !== 'native') throw new Error(`${name}: ${FIRST} did not load: ${first}`);
 	const gap = engineRefusalGap(second === 'native' ? undefined : second, {
-		packageName: `@sittir/${SECOND}`,
+		packageName: `@semmetree/${SECOND}`,
 		home: 'native/',
 		file: hostBinaryName(SECOND),
 		binaryName: nativeBinaryName(SECOND),
@@ -84,7 +84,7 @@ function expectRefused(name: string, built: string, loaded: string): void {
 }
 
 function withEngineVersion<T>(version: string, body: () => T): T {
-	const manifest = join(REPO_ROOT, 'rust', 'crates', 'sittir-engine', 'Cargo.toml');
+	const manifest = join(REPO_ROOT, 'rust', 'crates', 'semmetree-engine', 'Cargo.toml');
 	const lockfile = join(REPO_ROOT, 'Cargo.lock');
 	const [originalManifest, originalLock] = [readFileSync(manifest, 'utf8'), readFileSync(lockfile, 'utf8')];
 	if (!originalManifest.includes('version.workspace = true')) throw new Error(`${manifest} no longer inherits the workspace version`);
@@ -101,7 +101,7 @@ const profileBefore = new Map([FIRST, SECOND].map((grammar) => [grammar, nativeB
 
 function rebuildAsTheCallerBuilt(): void {
 	const now = new Date();
-	utimesSync(join(REPO_ROOT, 'rust', 'crates', 'sittir-engine', 'src', 'lib.rs'), now, now);
+	utimesSync(join(REPO_ROOT, 'rust', 'crates', 'semmetree-engine', 'src', 'lib.rs'), now, now);
 	for (const [grammar, profile] of profileBefore) build(grammar, process.env, NATIVE_PROFILE_FLAGS[profile]);
 }
 

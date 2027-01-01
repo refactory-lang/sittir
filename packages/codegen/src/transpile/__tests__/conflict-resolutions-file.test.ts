@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { EMPTY_CONFLICT_RESOLUTIONS } from '../../dsl/conflict-resolutions.ts';
-import { type ConflictResolutionsFile } from '@sittir/model/conflict-resolutions';
+import { type ConflictResolutionsFile } from '@semmetree/model/conflict-resolutions';
 import { REPO_ROOT, allGrammars, grammarPackage } from '../../grammars.ts';
 import { generatedRootsFor, worktreeSource } from '../../scripts/generated-manifest.ts';
 import {
@@ -30,7 +30,7 @@ const derived: ConflictResolutionsFile = {
 describe('the resolutions file of a package', () => {
 	let dir: string;
 	beforeEach(() => {
-		dir = mkdtempSync(join(tmpdir(), 'sittir-resolutions-'));
+		dir = mkdtempSync(join(tmpdir(), 'semmetree-resolutions-'));
 	});
 	afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
@@ -55,7 +55,7 @@ describe('the resolutions file of a package', () => {
 	});
 
 	it('is rewritten in the writer\'s format when its text differs, with its content unchanged', () => {
-		mkdirSync(join(dir, '.sittir'), { recursive: true });
+		mkdirSync(join(dir, '.smtree'), { recursive: true });
 		writeFileSync(conflictResolutionsPath({ dir }), JSON.stringify(derived, null, 2));
 		rewriteConflictResolutions({ dir });
 		const text = readFileSync(conflictResolutionsPath({ dir }), 'utf8');

@@ -8,8 +8,8 @@
 // with no inside is left.
 // The holder is the innermost node whose render holds the keyword.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { sharedEngine } from '@sittir/common/testing';
+import { createEngine } from '@semmetree/common';
+import { sharedEngine } from '@semmetree/common/testing';
 import rust from '../../rust/src/index.ts';
 import typescript from '../../typescript/src/index.ts';
 

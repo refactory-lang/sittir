@@ -3,7 +3,7 @@
 	"grammars": [
 		{
 			"name": "typescript",
-			"path": "./.sittir",
+			"path": "./.smtree",
 			"scope": "source.ts",
 			"file-types": ["ts", "tsx"]
 		}

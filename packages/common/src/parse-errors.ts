@@ -1,4 +1,4 @@
-import type { ErrorRegion } from '@sittir/types';
+import type { ErrorRegion } from '@semmetree/types';
 
 /**
  * Thrown by `engine.parse(source, { errors: 'throw' })` when the source did

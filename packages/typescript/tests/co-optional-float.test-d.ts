@@ -4,12 +4,12 @@
  * marker belong to the branch and are refused without it, in the strict and
  * the loose input.
  *
- * Compile-time only: `pnpm --filter @sittir/typescript type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/typescript type-check`.
  */
 
 import type * as T from '../src/types.ts';
 import typescript from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const engine = await createEngine(typescript);
 

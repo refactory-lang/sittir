@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { portableOn, sharedEngine } from '@sittir/common/testing';
+import { createEngine } from '@semmetree/common';
+import { portableOn, sharedEngine } from '@semmetree/common/testing';
 import language from '../src/index.ts';
 
 const forms = ['new int[3]', 'new int[3][]', 'new int[3][4]', 'new int[]{1, 2}', 'new int[]{}', 'new int[][]{{1}, {2}}', 'new @A int[3]', 'new Foo[n]'];

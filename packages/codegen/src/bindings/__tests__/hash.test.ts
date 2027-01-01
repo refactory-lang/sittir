@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { StaleBindingsError, assertBindingsFresh, bindingsSourceHash } from '../index.ts';
-import { REGENERATE_BINDINGS_COMMAND } from '@sittir/model/hash';
+import { REGENERATE_BINDINGS_COMMAND } from '@semmetree/model/hash';
 import { bindingsStaleness } from '../hash.ts';
 
 function sources(scm: string, vocabulary: Readonly<Record<string, string>>): { scm: string; vocabulary: string } {

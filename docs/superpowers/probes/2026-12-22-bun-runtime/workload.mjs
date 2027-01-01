@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import rust from '@sittir/rust'
+import rust from '@semmetree/rust'
 
 const storage = process.argv[2]
 assert(['object', 'arena'].includes(storage))

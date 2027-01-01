@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import rust from '../src/index.ts';
 
 const items = (read: unknown): readonly [never, ...never[]] => [...(read as Iterable<never>)] as unknown as readonly [never, ...never[]];

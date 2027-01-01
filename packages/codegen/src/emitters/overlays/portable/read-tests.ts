@@ -1,10 +1,10 @@
 import { asciiJson } from '../../../util/generated-source.ts';
-import { patternRefusal } from '@sittir/common/engine';
-import type { PortableCondition } from '@sittir/model/portable-read-table';
-import type { PortableFact, PortableStep, QueryPlan, QuerySubject, SlotSubject } from '@sittir/types/query-plan';
+import { patternRefusal } from '@semmetree/common/engine';
+import type { PortableCondition } from '@semmetree/model/portable-read-table';
+import type { PortableFact, PortableStep, QueryPlan, QuerySubject, SlotSubject } from '@semmetree/types/query-plan';
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
 import { WILDCARD, type CaptureSite, type PredicateFact, type SlotModel } from '../../../bindings/facts.ts';
-import { Delimiter } from '@sittir/model/delimiter';
+import { Delimiter } from '@semmetree/model/delimiter';
 import { aliasContentSlot, guardedOf, heldSteps, heldStepsDown, listItems, slotAnchor, testedFactsOf, type ChildTest, type HeldStep, type ReadEntry } from '../../../bindings/routes.ts';
 import { camel } from '../../../bindings/names.ts';
 import type { NodeMap } from '../../../compiler/types.ts';

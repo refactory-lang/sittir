@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { findOwnKindEntry } from '@sittir/model/symbol-table';
+import { createEngine } from '@semmetree/common';
+import { findOwnKindEntry } from '@semmetree/model/symbol-table';
 import { emitReadyModel } from '../../__tests__/helpers/emit-ready-model.ts';
 import { looseModule, type LooseModule } from '../../__tests__/helpers/loose-module.ts';
 import { directSlotOf } from '../../compiler/model/from.ts';

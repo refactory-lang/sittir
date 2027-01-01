@@ -1,1 +1,1 @@
-export type SittirRuleFn = ($: any, previous?: any) => unknown;
+export type SemmetreeRuleFn = ($: any, previous?: any) => unknown;

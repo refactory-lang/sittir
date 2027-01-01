@@ -1,13 +1,13 @@
 import { afterAll, describe, expect, it, vi } from 'vitest';
-import type { AnyUntypedNode } from '@sittir/types';
-import { TREE, isCoordinate, sidesOf, treeTokenOf } from '@sittir/common/utils';
+import type { AnyUntypedNode } from '@semmetree/types';
+import { TREE, isCoordinate, sidesOf, treeTokenOf } from '@semmetree/common/utils';
 import { loadNativeEngine, loadSlotAccessorOf, readNodeOf, materializeDetached, parseNativeTree, fixtureReplayOf } from '../common.ts';
 import { detachedRenderer } from './helpers/detached-renderer.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { languageByName } from '../../languages.ts';
 import { releaseTrackedEngines } from '../../../tests/helpers/track-engines.ts';
 
-vi.mock('@sittir/common', async (importOriginal) => (await import('../../../tests/helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@sittir/common')>()));
+vi.mock('@semmetree/common', async (importOriginal) => (await import('../../../tests/helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@semmetree/common')>()));
 afterAll(releaseTrackedEngines);
 
 const rust = await createEngine(await languageByName('rust'), { nodeStorage: 'object' });

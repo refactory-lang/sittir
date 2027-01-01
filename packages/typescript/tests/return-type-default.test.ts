@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { sharedEngine } from '@sittir/common/testing';
+import { createEngine } from '@semmetree/common';
+import { sharedEngine } from '@semmetree/common/testing';
 import typescript from '../src/index.ts';
 
 const ts = await sharedEngine(() => createEngine(typescript));

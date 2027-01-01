@@ -1,6 +1,6 @@
 import { afterAll, expect, it, vi } from 'vitest';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
-import type { NodeStorage } from '@sittir/types';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
+import type { NodeStorage } from '@semmetree/types';
 import { disposeNativeEngines, loadAdoptingEngine, useValidationNodeStorage } from '../../../src/validate/common.ts';
 import { validateReadRenderParse } from '../../../src/validate/read-render-parse.ts';
 import { RoundtripProfile } from '../../../src/validate/roundtrip-profile.ts';

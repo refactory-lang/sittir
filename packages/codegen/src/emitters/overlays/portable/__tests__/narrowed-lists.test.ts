@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { PortableSlotRoute } from '@sittir/model/portable-table';
+import type { PortableSlotRoute } from '@semmetree/model/portable-table';
 import { assemblePredicted } from '../../../../__tests__/helpers/linked.ts';
 import { evaluateTempGrammar } from '../../../../__tests__/helpers/temp-grammar.ts';
 import { declaredVocabulary } from '../../../../__tests__/helpers/vocabulary.ts';

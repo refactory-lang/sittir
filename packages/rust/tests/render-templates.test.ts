@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { sharedEngine } from '@sittir/common/testing';
+import { sharedEngine } from '@semmetree/common/testing';
 import rust from '../src/index.ts';
 
 const source =

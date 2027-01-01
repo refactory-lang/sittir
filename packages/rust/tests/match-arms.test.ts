@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import rust from '../src/index.ts';
-import { createEngine } from '@sittir/common';
-import { portableOn } from '@sittir/common/testing';
+import { createEngine } from '@semmetree/common';
+import { portableOn } from '@semmetree/common/testing';
 
 const rs = await createEngine(rust);
 const trustingStrict = await createEngine(rust, { verifyStructure: 'compileTimeOnly', api: 'strict' });

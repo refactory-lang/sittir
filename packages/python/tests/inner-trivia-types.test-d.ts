@@ -2,12 +2,12 @@
  * Type-level pins: only an empty form of a kind that has an inner gap offers `inner`; every other
  * node's `$trivia` is `leading` and `trailing`.
  *
- * Compile-time only: `pnpm --filter @sittir/python type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/python type-check`.
  */
 
 import python from '../src/index.ts';
 import type * as T from '../src/types.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const engine = await createEngine(python);
 

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import rust, { type RustAPI } from '@sittir/rust';
-import type { BuilderMode, CreateEngineOptions, Engine, Interceptor, Language } from '@sittir/types';
+import rust, { type RustAPI } from '@semmetree/rust';
+import type { BuilderMode, CreateEngineOptions, Engine, Interceptor, Language } from '@semmetree/types';
 import { createEngine } from '../src/create-engine.ts';
 
 const { recordFfi } = vi.hoisted(() => ({ recordFfi: vi.fn() }));

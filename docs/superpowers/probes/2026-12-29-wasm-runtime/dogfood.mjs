@@ -65,7 +65,7 @@ for (const nodeStorage of ['object','arena']) {
   const opts = { api: 'portable', nodeStorage };
   const from = await ts.createEngine(opts);
   const to = await rs.createEngine(opts);
-  const tmp = mkdtempSync(join(tmpdir(), 'sittir-rule-'));
+  const tmp = mkdtempSync(join(tmpdir(), 'semmetree-rule-'));
   try {
     const plain = code => JSON.parse(JSON.stringify(from.parse(code)));
     const { file, origins } = translate(plain(source));

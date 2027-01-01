@@ -2,8 +2,8 @@ import { readFileSync } from 'node:fs';
 import type * as TS from 'web-tree-sitter';
 import { sha256 } from './util/content-hash.ts';
 
-const INIT = Symbol.for('sittir.web-tree-sitter.init');
-const LANGUAGES = Symbol.for('sittir.web-tree-sitter.languages');
+const INIT = Symbol.for('semmetree.web-tree-sitter.init');
+const LANGUAGES = Symbol.for('semmetree.web-tree-sitter.languages');
 
 interface InitSlot {
 	[INIT]?: Promise<void>;

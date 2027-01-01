@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { bindingGrammars, bindingsPath, roundTripBindings } from '../index.ts';
 
-describe('the pinned @sittir/scm round trip', () => {
+describe('the pinned @semmetree/scm round trip', () => {
 	it('covers every grammar that ships a bindings.scm', () => {
 		expect(bindingGrammars()).toEqual(expect.arrayContaining(['rust', 'typescript', 'python']));
 	});

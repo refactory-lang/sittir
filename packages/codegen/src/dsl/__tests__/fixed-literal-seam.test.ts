@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { collectFixedLiteral } from '../rule-patterns.ts';
 import { wordCharClass } from '../../util/word-matcher.ts';
-import { PATTERN, SEQ, STRING } from '@sittir/model/rule-types';
-import type { RenderRule } from '@sittir/model/rule';
+import { PATTERN, SEQ, STRING } from '@semmetree/model/rule-types';
+import type { RenderRule } from '@semmetree/model/rule';
 
 const str = (value: string): RenderRule => ({ type: STRING, value }) as unknown as RenderRule;
 const seq = (...values: string[]): RenderRule => ({ type: SEQ, members: values.map(str) }) as unknown as RenderRule;

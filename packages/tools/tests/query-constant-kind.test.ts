@@ -1,11 +1,11 @@
 import { afterAll, describe, expect, it, vi } from 'vitest';
-import { createEngine } from '@sittir/common';
-import python from '@sittir/python';
-import rust from '@sittir/rust';
-import typescript from '@sittir/typescript';
+import { createEngine } from '@semmetree/common';
+import python from '@semmetree/python';
+import rust from '@semmetree/rust';
+import typescript from '@semmetree/typescript';
 import { releaseTrackedEngines } from './helpers/track-engines.ts';
 
-vi.mock('@sittir/common', async (importOriginal) => (await import('./helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@sittir/common')>()));
+vi.mock('@semmetree/common', async (importOriginal) => (await import('./helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@semmetree/common')>()));
 afterAll(releaseTrackedEngines);
 
 describe.each(['object', 'arena'] as const)('a query over %s storage', (nodeStorage) => {

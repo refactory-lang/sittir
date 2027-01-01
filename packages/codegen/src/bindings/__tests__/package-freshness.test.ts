@@ -52,7 +52,7 @@ describe('a package whose grammar bindings are stale', () => {
 		expect(assertBindingsFresh).not.toHaveBeenCalled();
 	});
 
-	it('is evaluated by the compile of a package with no grammar.sittir.ts, which evaluates the upstream grammar alone', async () => {
+	it('is evaluated by the compile of a package with no grammar.smtree.ts, which evaluates the upstream grammar alone', async () => {
 		await expect(compileForGeneration({ package: packageWithoutGrammarEntry() })).rejects.toBe(reached);
 		expect(assertBindingsFresh).not.toHaveBeenCalled();
 	});
@@ -62,7 +62,7 @@ describe('a package whose grammar bindings are stale', () => {
 		['is evaluated where they claim no root, since they only say what its kinds mean', '(identifier) @identifier.simple', false]
 	])('or missing beside its bindings %s', async (_, claim, refused) => {
 		const pkg = packageWithoutGrammarEntry();
-		symlinkSync(join(rust.dir, 'grammar.sittir.ts'), join(pkg.dir, 'grammar.sittir.ts'));
+		symlinkSync(join(rust.dir, 'grammar.smtree.ts'), join(pkg.dir, 'grammar.smtree.ts'));
 		writeFileSync(join(pkg.dir, 'bindings.scm'), `${claim}\n`);
 		if (refused) await expect(compileForGeneration({ package: pkg })).rejects.toThrow(StaleBindingsError);
 		else await expect(compileForGeneration({ package: pkg })).rejects.toBe(reached);
@@ -70,7 +70,7 @@ describe('a package whose grammar bindings are stale', () => {
 
 	it('is refused where it is left over beside bindings that claim no root', async () => {
 		const pkg = packageWithoutGrammarEntry();
-		symlinkSync(join(rust.dir, 'grammar.sittir.ts'), join(pkg.dir, 'grammar.sittir.ts'));
+		symlinkSync(join(rust.dir, 'grammar.smtree.ts'), join(pkg.dir, 'grammar.smtree.ts'));
 		symlinkSync(join(rust.dir, 'grammar.bindings.ts'), join(pkg.dir, 'grammar.bindings.ts'));
 		writeFileSync(join(pkg.dir, 'bindings.scm'), '(identifier) @identifier.simple\n');
 		await expect(compileForGeneration({ package: pkg })).rejects.toThrow('grammar.bindings.ts is left over');

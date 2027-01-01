@@ -16,7 +16,7 @@ The generalization was verified safe for every CURRENT occurrence (`_suite`'s ow
 
 **Fix, if/when prioritized:** when a future case exercises this shape, extend `emitSymbol`'s inlining block (`packages/codegen/src/emitters/templates.ts`, the `if (rule.type === SYMBOL && rule.inline === true)` branch) to detect "target's own top-level rule is a SEQ whose members are all field-wrapped" and route each inner field through its own presence/emission logic instead of a single shared conditional — likely mirroring render-module.ts's existing "group-lift inner field hoisting" pattern (hoisting a helper's inner named fields onto the parent struct) for the template side too.
 
-## `ki-looser-than-the-language` — two constructs sittir takes that the language refuses, and a tuple only the strict mode refuses
+## `ki-looser-than-the-language` — two constructs semmetree takes that the language refuses, and a tuple only the strict mode refuses
 
 **Found during:** the compiler names in the vocabulary, and C#'s base list. No code the language accepts is affected.
 

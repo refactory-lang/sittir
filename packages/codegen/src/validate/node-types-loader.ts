@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { grammarPackage, packageRequire, sittirDirOf, type GrammarPackage } from '../grammars.ts';
-import { upstreamPackage } from '@sittir/model/grammars';
+import { grammarPackage, packageRequire, semmetreeDirOf, type GrammarPackage } from '../grammars.ts';
+import { upstreamPackage } from '@semmetree/model/grammars';
 
 
 function loadJson(filePath: string): RawNodeEntry[] {
@@ -27,7 +27,7 @@ const NODE_TYPES_SUBPATHS: Readonly<Record<string, string>> = {
 };
 
 export function loadPackageNodeTypes(pkg: GrammarPackage): RawNodeEntry[] {
-	const overridePath = join(sittirDirOf(pkg), 'src', 'node-types.json');
+	const overridePath = join(semmetreeDirOf(pkg), 'src', 'node-types.json');
 	if (existsSync(overridePath)) return loadJson(overridePath);
 
 	return loadJson(

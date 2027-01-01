@@ -2,7 +2,7 @@
  * Type-level pins: type arguments before a name hold at least one type, and only the type a `new` makes may leave
  * them empty (`new ArrayList<>()`).
  *
- * Compile-time only: `pnpm --filter @sittir/java type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/java type-check`.
  */
 
 import type * as T from '../src/types.ts';

@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
 
 const halted: GrammarDiagnostic = {
 	scope: 'grammar',
@@ -38,7 +38,7 @@ describe('runCodegen emit halt', () => {
 		const write = vi.mocked(writeGrammarDiagnosticsJson);
 		const repoRoot = resolve(import.meta.dirname, '..', '..', '..');
 		const previousCwd = process.cwd();
-		const outDir = mkdtempSync(join(tmpdir(), 'sittir-emit-halt-'));
+		const outDir = mkdtempSync(join(tmpdir(), 'semmetree-emit-halt-'));
 		try {
 			process.chdir(repoRoot);
 			await expect(runCodegen({ grammar: 'regex', outputDir: join(outDir, 'src'), all: true, buildNative: false, noEmitDiff: true })).rejects.toBeInstanceOf(EmitHaltedError);

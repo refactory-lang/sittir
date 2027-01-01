@@ -2,7 +2,7 @@
 //! The only input is the three adjacent binary data files.
 //! Each case compares A (every record counted) to B (item roots and file root counted).
 //! Both count list runs. The high bits below label references in this replay only.
-//! No Sittir API is implemented here. See README.md for omissions and methodology.
+//! No Semmetree API is implemented here. See README.md for omissions and methodology.
 use std::{fs, hint::black_box as bb, time::Instant};
 const ROOT: u32 = 2;
 const LIST: u32 = 1 << 30;

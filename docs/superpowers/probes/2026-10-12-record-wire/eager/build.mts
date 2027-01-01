@@ -10,7 +10,7 @@ const releaseProfile = (await readFile(new URL('../../../../../Cargo.toml', impo
   .split(/(?=^\[)/m)
   .find((section) => section.startsWith('[profile.release]'));
 if (releaseProfile === undefined) throw new Error('workspace release profile is missing');
-const profileDirectory = await mkdtemp(join(tmpdir(), 'sittir-eager-profile-'));
+const profileDirectory = await mkdtemp(join(tmpdir(), 'semmetree-eager-profile-'));
 let built: ReturnType<typeof spawnSync>;
 try {
   const config = join(profileDirectory, 'profile.toml');

@@ -19,8 +19,8 @@
 
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { grammarPackageDir, sittirDirOf } from '@sittir/codegen/grammars';
-import { readAnnotations } from '@sittir/model/annotations';
+import { grammarPackageDir, semmetreeDirOf } from '@semmetree/codegen/grammars';
+import { readAnnotations } from '@semmetree/model/annotations';
 
 export interface FieldProvenanceOptions {
 	grammar: string;
@@ -88,7 +88,7 @@ function walkRule(
 }
 
 export async function run(opts: FieldProvenanceOptions): Promise<number> {
-	const gjPath = join(sittirDirOf({ dir: grammarPackageDir(opts.grammar) }), 'src', 'grammar.json');
+	const gjPath = join(semmetreeDirOf({ dir: grammarPackageDir(opts.grammar) }), 'src', 'grammar.json');
 	const gj = JSON.parse(readFileSync(gjPath, 'utf-8')) as GrammarJson;
 
 	const rows: FieldRow[] = [];

@@ -6,107 +6,107 @@ typescript: labels 324; group 1 (supertype members) 130, live 130, member has it
 
 | owner | label | arm | names a kind | route | own flat key | only through the label | where a `variant()` would go |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| export_statement | arm5 | symbol export_statement_arm5 | yes | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| export_statement | arm6 | symbol export_statement_arm6 | yes | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| export_statement | arm7 | symbol export_statement_arm7 | yes | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| export_statement | arm8 | symbol export_statement_arm8 | yes | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| export_specifier | (none) | literal "type" | no | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| export_specifier | (none) | literal "typeof" | no | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| import_statement | (none) | literal "type" | no | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| import_statement | (none) | literal "typeof" | no | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| import_statement | arm | symbol import_statement_arm | yes | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| import_statement | import_require_clause | symbol import_require_clause | no | no arm route | importRequireClause | no | grammar.sittir.ts (rule has an entry) |
-| import_statement | (none) | symbol undefined | no | no arm route | undefined | no | grammar.sittir.ts (rule has an entry) |
-| import_clause | arm | symbol import_clause_arm | yes | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| import_specifier | (none) | literal "type" | no | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| import_specifier | (none) | literal "typeof" | no | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| import_specifier | (none) | symbol undefined | no | no arm route | undefined | no | grammar.sittir.ts (rule has an entry) |
-| import_specifier | arm | symbol import_specifier_arm | yes | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| import_attribute | (none) | literal "with" | no | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| import_attribute | (none) | literal "assert" | no | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| variable_declarator | arm1 | symbol variable_declarator_arm1 | yes | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| variable_declarator | arm2 | symbol variable_declarator_arm2 | yes | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| for_statement | (none) | symbol undefined | no | no arm route | undefined | no | grammar.sittir.ts (rule has an entry) |
-| _for_header | (none) | symbol undefined | no | no arm route | undefined | no | grammar.sittir.ts (rule has an entry) |
-| _for_header | arm1 | symbol for_header_arm1 | yes | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| _for_header | arm2 | symbol for_header_arm2 | yes | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| parenthesized_expression | arm | symbol parenthesized_expression_arm | yes | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| parenthesized_expression | sequence_expression | symbol sequence_expression | no | no arm route | sequenceExpression | no | grammar.sittir.ts (rule has an entry) |
+| export_statement | arm5 | symbol export_statement_arm5 | yes | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| export_statement | arm6 | symbol export_statement_arm6 | yes | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| export_statement | arm7 | symbol export_statement_arm7 | yes | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| export_statement | arm8 | symbol export_statement_arm8 | yes | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| export_specifier | (none) | literal "type" | no | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| export_specifier | (none) | literal "typeof" | no | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| import_statement | (none) | literal "type" | no | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| import_statement | (none) | literal "typeof" | no | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| import_statement | arm | symbol import_statement_arm | yes | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| import_statement | import_require_clause | symbol import_require_clause | no | no arm route | importRequireClause | no | grammar.smtree.ts (rule has an entry) |
+| import_statement | (none) | symbol undefined | no | no arm route | undefined | no | grammar.smtree.ts (rule has an entry) |
+| import_clause | arm | symbol import_clause_arm | yes | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| import_specifier | (none) | literal "type" | no | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| import_specifier | (none) | literal "typeof" | no | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| import_specifier | (none) | symbol undefined | no | no arm route | undefined | no | grammar.smtree.ts (rule has an entry) |
+| import_specifier | arm | symbol import_specifier_arm | yes | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| import_attribute | (none) | literal "with" | no | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| import_attribute | (none) | literal "assert" | no | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| variable_declarator | arm1 | symbol variable_declarator_arm1 | yes | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| variable_declarator | arm2 | symbol variable_declarator_arm2 | yes | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| for_statement | (none) | symbol undefined | no | no arm route | undefined | no | grammar.smtree.ts (rule has an entry) |
+| _for_header | (none) | symbol undefined | no | no arm route | undefined | no | grammar.smtree.ts (rule has an entry) |
+| _for_header | arm1 | symbol for_header_arm1 | yes | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| _for_header | arm2 | symbol for_header_arm2 | yes | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| parenthesized_expression | arm | symbol parenthesized_expression_arm | yes | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| parenthesized_expression | sequence_expression | symbol sequence_expression | no | no arm route | sequenceExpression | no | grammar.smtree.ts (rule has an entry) |
 | _expressions | expression | symbol expression | no | no arm route | expression | no | upstream rule (needs a patches: entry) |
 | _expressions | sequence_expression | symbol sequence_expression | no | no arm route | sequenceExpression | no | upstream rule (needs a patches: entry) |
-| yield_expression | (none) | symbol undefined | no | no arm route | undefined | no | grammar.sittir.ts (rule has an entry) |
-| class_heritage | arm | symbol class_heritage_arm | yes | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| arrow_function | (none) | symbol undefined | no | no arm route | undefined | no | grammar.sittir.ts (rule has an entry) |
-| arrow_function | arm1 | alias arrow_function_arm1 | yes | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| call_expression | arm1 | symbol call_expression_arm1 | yes | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| call_expression | arm2 | symbol call_expression_arm2 | yes | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| call_expression | arm3 | symbol call_expression_arm3 | yes | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| member_expression | (none) | literal "." | no | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| member_expression | (none) | symbol undefined | no | no arm route | undefined | no | grammar.sittir.ts (rule has an entry) |
+| yield_expression | (none) | symbol undefined | no | no arm route | undefined | no | grammar.smtree.ts (rule has an entry) |
+| class_heritage | arm | symbol class_heritage_arm | yes | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| arrow_function | (none) | symbol undefined | no | no arm route | undefined | no | grammar.smtree.ts (rule has an entry) |
+| arrow_function | arm1 | alias arrow_function_arm1 | yes | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| call_expression | arm1 | symbol call_expression_arm1 | yes | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| call_expression | arm2 | symbol call_expression_arm2 | yes | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| call_expression | arm3 | symbol call_expression_arm3 | yes | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| member_expression | (none) | literal "." | no | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| member_expression | (none) | symbol undefined | no | no arm route | undefined | no | grammar.smtree.ts (rule has an entry) |
 | _lhs_expression | member_expression | symbol member_expression | no | node arm | memberExpression | no | upstream rule (needs a patches: entry) |
 | _lhs_expression | subscript_expression | symbol subscript_expression | no | node arm | subscriptExpression | no | upstream rule (needs a patches: entry) |
 | _lhs_expression | identifier | symbol _identifier | no | no arm route | identifier | no | upstream rule (needs a patches: entry) |
 | _lhs_expression | destructuring_pattern | symbol _destructuring_pattern | no | no arm route | — | no | upstream rule (needs a patches: entry) |
 | _lhs_expression | non_null_expression | symbol non_null_expression | no | node arm | nonNullExpression | no | upstream rule (needs a patches: entry) |
-| binary_expression | (none) | symbol undefined | no | no arm route | undefined | no | grammar.sittir.ts (rule has an entry) |
-| binary_expression | arm | symbol binary_expression_arm | yes | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| update_expression | arm1 | symbol update_expression_arm1 | yes | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| update_expression | arm2 | symbol update_expression_arm2 | yes | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| string | (none) | symbol undefined | no | no arm route | undefined | no | grammar.sittir.ts (rule has an entry) |
+| binary_expression | (none) | symbol undefined | no | no arm route | undefined | no | grammar.smtree.ts (rule has an entry) |
+| binary_expression | arm | symbol binary_expression_arm | yes | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| update_expression | arm1 | symbol update_expression_arm1 | yes | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| update_expression | arm2 | symbol update_expression_arm2 | yes | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| string | (none) | symbol undefined | no | no arm route | undefined | no | grammar.smtree.ts (rule has an entry) |
 | _identifier | undefined | symbol undefined | no | no arm route | undefined | no | upstream rule (needs a patches: entry) |
 | _identifier | identifier | symbol identifier | no | no arm route | identifier | no | upstream rule (needs a patches: entry) |
-| meta_property | arm1 | symbol meta_property_arm1 | yes | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| meta_property | arm2 | symbol meta_property_arm2 | yes | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| decorator | identifier | symbol identifier | no | no arm route | identifier | no | grammar.sittir.ts (rule has an entry) |
-| decorator | member_expression | symbol decorator_member_expression | yes | no arm route | decoratorMemberExpression | no | grammar.sittir.ts (rule has an entry) |
-| decorator | call_expression | symbol decorator_call_expression | yes | no arm route | decoratorCallExpression | no | grammar.sittir.ts (rule has an entry) |
-| decorator | parenthesized_expression | symbol decorator_parenthesized_expression | yes | no arm route | decoratorParenthesizedExpression | no | grammar.sittir.ts (rule has an entry) |
-| method_definition | (none) | literal "get" | no | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| method_definition | (none) | literal "set" | no | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| method_definition | (none) | literal "*" | no | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| public_field_definition | (none) | symbol undefined | no | no arm route | undefined | no | grammar.sittir.ts (rule has an entry) |
-| public_field_definition | (none) | literal "?" | no | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| public_field_definition | (none) | literal "!" | no | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| method_signature | (none) | literal "get" | no | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| method_signature | (none) | literal "set" | no | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| method_signature | (none) | literal "*" | no | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| abstract_method_signature | (none) | literal "get" | no | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| abstract_method_signature | (none) | literal "set" | no | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| abstract_method_signature | (none) | literal "*" | no | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| function_signature | semicolon | symbol _semicolon | no | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| function_signature | automatic_semicolon | symbol _function_signature_automatic_semicolon | no | no arm route | functionSignatureAutomaticSemicolon | no | grammar.sittir.ts (rule has an entry) |
-| decorator_parenthesized_expression | identifier | symbol identifier | no | no arm route | identifier | no | grammar.sittir.ts (rule has an entry) |
-| decorator_parenthesized_expression | decorator_member_expression | symbol decorator_member_expression | no | no arm route | decoratorMemberExpression | no | grammar.sittir.ts (rule has an entry) |
-| decorator_parenthesized_expression | decorator_call_expression | symbol decorator_call_expression | no | no arm route | decoratorCallExpression | no | grammar.sittir.ts (rule has an entry) |
-| as_expression | (none) | literal "const" | no | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| as_expression | type | symbol type | no | no arm route | type | no | grammar.sittir.ts (rule has an entry) |
-| ambient_declaration | (none) | symbol undefined | no | no arm route | undefined | no | grammar.sittir.ts (rule has an entry) |
-| ambient_declaration | arm | symbol ambient_declaration_arm | yes | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| import_alias | identifier | symbol identifier | no | no arm route | identifier | no | grammar.sittir.ts (rule has an entry) |
-| import_alias | nested_identifier | symbol nested_identifier | no | no arm route | nestedIdentifier | no | grammar.sittir.ts (rule has an entry) |
+| meta_property | arm1 | symbol meta_property_arm1 | yes | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| meta_property | arm2 | symbol meta_property_arm2 | yes | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| decorator | identifier | symbol identifier | no | no arm route | identifier | no | grammar.smtree.ts (rule has an entry) |
+| decorator | member_expression | symbol decorator_member_expression | yes | no arm route | decoratorMemberExpression | no | grammar.smtree.ts (rule has an entry) |
+| decorator | call_expression | symbol decorator_call_expression | yes | no arm route | decoratorCallExpression | no | grammar.smtree.ts (rule has an entry) |
+| decorator | parenthesized_expression | symbol decorator_parenthesized_expression | yes | no arm route | decoratorParenthesizedExpression | no | grammar.smtree.ts (rule has an entry) |
+| method_definition | (none) | literal "get" | no | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| method_definition | (none) | literal "set" | no | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| method_definition | (none) | literal "*" | no | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| public_field_definition | (none) | symbol undefined | no | no arm route | undefined | no | grammar.smtree.ts (rule has an entry) |
+| public_field_definition | (none) | literal "?" | no | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| public_field_definition | (none) | literal "!" | no | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| method_signature | (none) | literal "get" | no | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| method_signature | (none) | literal "set" | no | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| method_signature | (none) | literal "*" | no | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| abstract_method_signature | (none) | literal "get" | no | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| abstract_method_signature | (none) | literal "set" | no | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| abstract_method_signature | (none) | literal "*" | no | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| function_signature | semicolon | symbol _semicolon | no | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| function_signature | automatic_semicolon | symbol _function_signature_automatic_semicolon | no | no arm route | functionSignatureAutomaticSemicolon | no | grammar.smtree.ts (rule has an entry) |
+| decorator_parenthesized_expression | identifier | symbol identifier | no | no arm route | identifier | no | grammar.smtree.ts (rule has an entry) |
+| decorator_parenthesized_expression | decorator_member_expression | symbol decorator_member_expression | no | no arm route | decoratorMemberExpression | no | grammar.smtree.ts (rule has an entry) |
+| decorator_parenthesized_expression | decorator_call_expression | symbol decorator_call_expression | no | no arm route | decoratorCallExpression | no | grammar.smtree.ts (rule has an entry) |
+| as_expression | (none) | literal "const" | no | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| as_expression | type | symbol type | no | no arm route | type | no | grammar.smtree.ts (rule has an entry) |
+| ambient_declaration | (none) | symbol undefined | no | no arm route | undefined | no | grammar.smtree.ts (rule has an entry) |
+| ambient_declaration | arm | symbol ambient_declaration_arm | yes | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| import_alias | identifier | symbol identifier | no | no arm route | identifier | no | grammar.smtree.ts (rule has an entry) |
+| import_alias | nested_identifier | symbol nested_identifier | no | no arm route | nestedIdentifier | no | grammar.smtree.ts (rule has an entry) |
 | accessibility_modifier | (none) | literal "public" | no | no arm route | — | no | upstream rule (needs a patches: entry) |
 | accessibility_modifier | (none) | literal "private" | no | no arm route | — | no | upstream rule (needs a patches: entry) |
 | accessibility_modifier | (none) | literal "protected" | no | no arm route | — | no | upstream rule (needs a patches: entry) |
-| asserts | type_predicate | symbol type_predicate | no | no arm route | typePredicate | no | grammar.sittir.ts (rule has an entry) |
-| asserts | identifier | symbol identifier | no | no arm route | identifier | no | grammar.sittir.ts (rule has an entry) |
-| asserts | this | symbol this | no | no arm route | this | no | grammar.sittir.ts (rule has an entry) |
-| template_type | primary_type | symbol primary_type | no | no arm route | primaryType | no | grammar.sittir.ts (rule has an entry) |
-| template_type | infer_type | symbol infer_type | no | no arm route | inferType | no | grammar.sittir.ts (rule has an entry) |
+| asserts | type_predicate | symbol type_predicate | no | no arm route | typePredicate | no | grammar.smtree.ts (rule has an entry) |
+| asserts | identifier | symbol identifier | no | no arm route | identifier | no | grammar.smtree.ts (rule has an entry) |
+| asserts | this | symbol this | no | no arm route | this | no | grammar.smtree.ts (rule has an entry) |
+| template_type | primary_type | symbol primary_type | no | no arm route | primaryType | no | grammar.smtree.ts (rule has an entry) |
+| template_type | infer_type | symbol infer_type | no | no arm route | inferType | no | grammar.smtree.ts (rule has an entry) |
 | type_query_member_expression | (none) | literal "." | no | no arm route | — | no | upstream rule (needs a patches: entry) |
 | type_query_member_expression | (none) | literal "?." | no | no arm route | — | no | upstream rule (needs a patches: entry) |
-| type_query | subscript_expression | alias type_query_subscript_expression | yes | no arm route | typeQuerySubscriptExpression | no | grammar.sittir.ts (rule has an entry) |
-| type_query | member_expression | alias type_query_member_expression | yes | no arm route | typeQueryMemberExpression | no | grammar.sittir.ts (rule has an entry) |
-| type_query | call_expression | alias type_query_call_expression | yes | no arm route | typeQueryCallExpression | no | grammar.sittir.ts (rule has an entry) |
-| type_query | instantiation_expression | alias type_query_instantiation_expression | yes | no arm route | typeQueryInstantiationExpression | no | grammar.sittir.ts (rule has an entry) |
-| type_query | identifier | symbol identifier | no | no arm route | identifier | no | grammar.sittir.ts (rule has an entry) |
-| type_query | this | symbol this | no | no arm route | this | no | grammar.sittir.ts (rule has an entry) |
-| literal_type | unary_expression_number | alias unary_expression_number | no | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| literal_type | number | symbol number | no | no arm route | number | no | grammar.sittir.ts (rule has an entry) |
-| literal_type | string | symbol string | no | no arm route | string | no | grammar.sittir.ts (rule has an entry) |
-| literal_type | true | symbol true | no | value arm | true | yes | grammar.sittir.ts (rule has an entry) |
-| literal_type | false | symbol false | no | value arm | false | yes | grammar.sittir.ts (rule has an entry) |
-| literal_type | null | symbol null | no | value arm | null | yes | grammar.sittir.ts (rule has an entry) |
-| literal_type | undefined | symbol undefined | no | value arm | undefined | yes | grammar.sittir.ts (rule has an entry) |
+| type_query | subscript_expression | alias type_query_subscript_expression | yes | no arm route | typeQuerySubscriptExpression | no | grammar.smtree.ts (rule has an entry) |
+| type_query | member_expression | alias type_query_member_expression | yes | no arm route | typeQueryMemberExpression | no | grammar.smtree.ts (rule has an entry) |
+| type_query | call_expression | alias type_query_call_expression | yes | no arm route | typeQueryCallExpression | no | grammar.smtree.ts (rule has an entry) |
+| type_query | instantiation_expression | alias type_query_instantiation_expression | yes | no arm route | typeQueryInstantiationExpression | no | grammar.smtree.ts (rule has an entry) |
+| type_query | identifier | symbol identifier | no | no arm route | identifier | no | grammar.smtree.ts (rule has an entry) |
+| type_query | this | symbol this | no | no arm route | this | no | grammar.smtree.ts (rule has an entry) |
+| literal_type | unary_expression_number | alias unary_expression_number | no | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| literal_type | number | symbol number | no | no arm route | number | no | grammar.smtree.ts (rule has an entry) |
+| literal_type | string | symbol string | no | no arm route | string | no | grammar.smtree.ts (rule has an entry) |
+| literal_type | true | symbol true | no | value arm | true | yes | grammar.smtree.ts (rule has an entry) |
+| literal_type | false | symbol false | no | value arm | false | yes | grammar.smtree.ts (rule has an entry) |
+| literal_type | null | symbol null | no | value arm | null | yes | grammar.smtree.ts (rule has an entry) |
+| literal_type | undefined | symbol undefined | no | value arm | undefined | yes | grammar.smtree.ts (rule has an entry) |
 | predefined_type | (none) | literal "any" | no | no arm route | — | no | upstream rule (needs a patches: entry) |
 | predefined_type | (none) | literal "number" | no | no arm route | — | no | upstream rule (needs a patches: entry) |
 | predefined_type | (none) | literal "boolean" | no | no arm route | — | no | upstream rule (needs a patches: entry) |
@@ -117,14 +117,14 @@ typescript: labels 324; group 1 (supertype members) 130, live 130, member has it
 | predefined_type | (none) | literal "unknown" | no | no arm route | — | no | upstream rule (needs a patches: entry) |
 | predefined_type | (none) | literal "never" | no | no arm route | — | no | upstream rule (needs a patches: entry) |
 | predefined_type | (none) | literal "object" | no | no arm route | — | no | upstream rule (needs a patches: entry) |
-| object_type | (none) | literal "{" | no | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| object_type | (none) | literal "{|" | no | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| object_type | (none) | literal "}" | no | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| object_type | (none) | literal "|}" | no | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
+| object_type | (none) | literal "{" | no | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| object_type | (none) | literal "{|" | no | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| object_type | (none) | literal "}" | no | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| object_type | (none) | literal "|}" | no | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
 | constraint | (none) | literal "extends" | no | no arm route | — | no | upstream rule (needs a patches: entry) |
 | constraint | (none) | literal ":" | no | no arm route | — | no | upstream rule (needs a patches: entry) |
-| index_signature | arm | symbol index_signature_arm | yes | no arm route | — | no | grammar.sittir.ts (rule has an entry) |
-| index_signature | mapped_type_clause | symbol mapped_type_clause | no | no arm route | mappedTypeClause | no | grammar.sittir.ts (rule has an entry) |
+| index_signature | arm | symbol index_signature_arm | yes | no arm route | — | no | grammar.smtree.ts (rule has an entry) |
+| index_signature | mapped_type_clause | symbol mapped_type_clause | no | no arm route | mappedTypeClause | no | grammar.smtree.ts (rule has an entry) |
 | import_clause_group | namespace_import | symbol namespace_import | no | node arm | namespaceImport | no | upstream rule (needs a patches: entry) |
 | import_clause_group | named_imports | symbol named_imports | no | node arm | namedImports | no | upstream rule (needs a patches: entry) |
 

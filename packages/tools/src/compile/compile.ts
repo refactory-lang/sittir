@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { assertBunFloor } from '@sittir/codegen';
+import { assertBunFloor } from '@semmetree/codegen';
 import {
 	ENGINE_REFUSAL,
 	addonFileName,
@@ -10,8 +10,8 @@ import {
 	nativeBinaryHome,
 	platformPackageName,
 	platformSuffix
-} from '@sittir/common/engine';
-import { NATIVE_LOADER, nativeBinaryName, nativePlatformPackage } from '@sittir/model/grammars';
+} from '@semmetree/common/engine';
+import { NATIVE_LOADER, nativeBinaryName, nativePlatformPackage } from '@semmetree/model/grammars';
 import { linkedCopies, readManifest } from '../native-pack.ts';
 
 export interface CompileOptions {
@@ -76,10 +76,10 @@ interface HostBun extends Bundler {
 	readonly version: string;
 }
 
-const NATIVE_MODULES = 'sittir-native';
+const NATIVE_MODULES = 'semmetree-native';
 const BACKEND_MODULE = /[\\/](?:dist|src)[\\/]backend\.[jt]s$/;
 const LOADER_IMPORT = "from 'node:module'";
-const GRAMMAR_PACKAGES = '@sittir/';
+const GRAMMAR_PACKAGES = '@semmetree/';
 const DIGEST_LENGTH = 16;
 const NO_GRAMMAR =
 	'the executable holds no grammar, so it cannot parse or build: import each one by its literal name, from its own package';

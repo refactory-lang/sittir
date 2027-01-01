@@ -3,7 +3,7 @@
 // leaf's own guard, a strict builder refuses a number that is no kind id.
 import { describe, expect, it } from 'vitest';
 import typescript from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { TSKindId } from '../src/kinds.ts';
 
 const NEGATIVE = /a negative number is a unary minus applied to a positive literal; build the literal from its absolute value/;

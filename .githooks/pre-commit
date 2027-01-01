@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# sittir-managed-hook
-# sittir pre-commit guard: block commits whose staged source inputs and
+# semmetree-managed-hook
+# semmetree pre-commit guard: block commits whose staged source inputs and
 # generated artifacts are neither a pair a local `gen` produced nor equal to a
 # trusted commit (e.g. a staged codegen edit without its regenerated output).
 # Fast hash compare, no cargo. Override with `git commit --no-verify` for an

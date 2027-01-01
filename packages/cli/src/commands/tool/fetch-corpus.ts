@@ -9,8 +9,8 @@ export const fetchCorpus: CommandModule = {
 			.option('--all', 'Fetch every grammar on disk')
 			.option('--update', 'Refetch even when the installed upstream version differs from the recorded one')
 			.action(async (opts: { grammar?: string[]; all?: boolean; update?: boolean }) => {
-				const { allGrammars } = await import('@sittir/codegen/grammars');
-				const { fetchUpstreamCorpus } = await import('@sittir/tools');
+				const { allGrammars } = await import('@semmetree/codegen/grammars');
+				const { fetchUpstreamCorpus } = await import('@semmetree/tools');
 				const grammars = opts.all ? allGrammars() : (opts.grammar ?? []);
 				if (grammars.length === 0) throw new Error('fetch-corpus: pass --grammar <name> or --all');
 				for (const grammar of grammars) {

@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { existsSync } from 'node:fs';
 import { loadLanguageForGrammar, treeParser } from '../validate/common.ts';
 
-const wasmPath = join(__dirname, '../../../python/.sittir/parser.wasm');
+const wasmPath = join(__dirname, '../../../python/.smtree/parser.wasm');
 
 describe('flattened polymorph — python assignment e2e', () => {
 	for (const [source, variant] of [

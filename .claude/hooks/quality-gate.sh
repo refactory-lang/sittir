@@ -32,7 +32,7 @@ modified=$(
         git diff --cached --name-only 2>/dev/null
     } | grep -E '\.(ts|tsx|mts|cts)$' \
       | grep -v '/node_modules/' \
-      | grep -v '/\.sittir/' \
+      | grep -v '/\.smtree/' \
       | grep -v '^scratch/' \
       | sort -u
 )

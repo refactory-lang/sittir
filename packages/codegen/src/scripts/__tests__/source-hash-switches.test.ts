@@ -26,7 +26,7 @@ describe('the source hash covers the switches codegen reads', () => {
 		unset();
 		const src = checkoutSource(REPO_ROOT);
 		const base = computeSourceHash('python', src);
-		process.env['SITTIR_SLOT_PRESERVATION'] = '0';
+		process.env['SMTREE_SLOT_PRESERVATION'] = '0';
 		expect(computeSourceHash('python', src)).not.toBe(base);
 		unset();
 		expect(computeSourceHash('python', src)).toBe(base);

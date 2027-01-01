@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Cond, QuerySlots } from '@sittir/types';
+import type { Cond, QuerySlots } from '@semmetree/types';
 import { queryContext } from './support/query-context.ts';
 
 interface FlagRecorder {

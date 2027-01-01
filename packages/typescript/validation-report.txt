@@ -1,6 +1,6 @@
 Generating typescript IR...
 
-@sittir/typescript: 244 kinds
+@semmetree/typescript: 244 kinds
   x 206/244 variable resolution
   x 235/244 field coverage
   v 46/46 override consistency (46 nodes with overrides)

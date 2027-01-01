@@ -17,7 +17,7 @@
 
 import { describe, it } from 'vitest';
 import type { NamespaceMap, OptionalParameter, RequiredParameter } from '../src/index.ts';
-import type { LooseConfigOf } from '@sittir/types';
+import type { LooseConfigOf } from '@semmetree/types';
 
 type FormalParameter = RequiredParameter | OptionalParameter;
 

@@ -1,9 +1,9 @@
 import { describe, it, expect, vi } from 'vitest';
 import { Command } from 'commander';
 
-vi.mock('@sittir/tools', () => ({ listKinds: vi.fn().mockResolvedValue(0) }));
+vi.mock('@semmetree/tools', () => ({ listKinds: vi.fn().mockResolvedValue(0) }));
 import { listKinds as listKindsCmd } from '../../../src/commands/tool/list-kinds.ts';
-import { listKinds as runListKinds } from '@sittir/tools';
+import { listKinds as runListKinds } from '@semmetree/tools';
 
 describe('tool list-kinds command', () => {
 	it('registers with --grammar/--groups/--unaliased/--phantom', () => {

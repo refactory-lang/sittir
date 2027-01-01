@@ -6,10 +6,10 @@ import { builtTypeSurfaceOf, listStructureRow, separatedListSurface } from '../.
 import { collectKindEntries } from '../model/kind-discriminant.ts';
 import { emitRenderModule } from '../../emitters/render-module.ts';
 import { emittedTemplates } from '../../emitters/__tests__/support/emitted-templates.ts';
-import { slot } from '@sittir/model/render-body';
+import { slot } from '@semmetree/model/render-body';
 import { computeNodeSCC } from '../scc.ts';
 import { wrapperChainsOf } from '../model/wrapper-chain.ts';
-import { NO_JOINS } from '@sittir/model/join-seams';
+import { NO_JOINS } from '@semmetree/model/join-seams';
 import type { GeneratedIdTables } from '../../dsl/symbol-table.ts';
 import { AssembledList, canonicalSeparatedListField, isNodeRef, isNonEmpty, storageKindOfRef, storageNodeOf, type AssembledNonterminal } from '../model/node-map.ts';
 import type { NodeMap } from '../types.ts';

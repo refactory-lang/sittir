@@ -3,10 +3,10 @@
  * exactly what the alias does. `global_statement`'s loose input is a union of 351 forms, too complex for TypeScript to
  * check a plain implementation against its seat; `base_list` is a row call.
  *
- * Compile-time only: `pnpm --filter @sittir/csharp type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/csharp type-check`.
  */
 
-import type { ConfigSeat, RefusingInput, ShadowedTextsAt } from '@sittir/types';
+import type { ConfigSeat, RefusingInput, ShadowedTextsAt } from '@semmetree/types';
 import type { Expect, Identical } from '../../types/tests/support/coercer-is-its-seat.ts';
 import type { coerceToBaseList, coerceToGlobalStatement } from '../src/factories/coerce.ts';
 import type * as T from '../src/types.ts';

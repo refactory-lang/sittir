@@ -5,7 +5,7 @@ Two of the items the record-deduplication spec's § Measured at Phase 6 lists be
 ```sh
 pnpm exec tsx docs/superpowers/probes/2026-12-11-phase6-items/probe.mts [<grammar>...]
 # master: run from master's checkout, so its own sources resolve
-(cd <master checkout> && SITTIR_TREE=$PWD pnpm exec tsx <this tree>/docs/superpowers/probes/2026-12-11-phase6-items/probe.mts)
+(cd <master checkout> && SMTREE_TREE=$PWD pnpm exec tsx <this tree>/docs/superpowers/probes/2026-12-11-phase6-items/probe.mts)
 ```
 
 Measured at the deduplication branch's head `6a01cb706` and on master `aaf76d583`, whose runtime is master's at `c7f2d5644`.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import python from '@sittir/python';
+import { createEngine } from '@semmetree/common';
+import python from '@semmetree/python';
 import rust from '../src/index.ts';
 
 const RUST_SOURCE = 'fn f() {}\n';

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { derive } from '@sittir/codegen/bindings';
+import { derive } from '@semmetree/codegen/bindings';
 import { loadInputs } from '../../src/inventory/index.ts';
 
 const CEILING: readonly string[] = [];

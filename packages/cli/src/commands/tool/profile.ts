@@ -8,7 +8,7 @@ export const profile: CommandModule = {
 		withGrammar(defineCommand(program, profile))
 			.option('--top <n>', 'Number of top patterns', '15')
 			.action(async (opts: { grammar?: string; top?: string }) => {
-				const { profile: runProfile } = await import('@sittir/tools');
+				const { profile: runProfile } = await import('@semmetree/tools');
 				const code = await runProfile({
 					grammar: opts.grammar,
 					top: opts.top ? parseInt(opts.top, 10) : 15

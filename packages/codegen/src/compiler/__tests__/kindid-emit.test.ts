@@ -1,6 +1,6 @@
 import { stampConfigFacts } from '../model/node-map.ts';
-import { PATTERN } from '@sittir/model/rule-types'; // @rule-type-consts
-import { ERROR_KIND_NAME } from '@sittir/model/error-kind';
+import { PATTERN } from '@semmetree/model/rule-types'; // @rule-type-consts
+import { ERROR_KIND_NAME } from '@semmetree/model/error-kind';
 import { deriveSurface } from '../model/surface.ts';
 import { ERROR_KIND_ROW } from '../../dsl/symbol-table.ts';
 import { describe, expect, it } from 'vitest';

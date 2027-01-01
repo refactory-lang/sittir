@@ -10,7 +10,7 @@ describe.each(['objects', 'records'])('a type nesting tuple types %s', (construc
 		const out = execFileSync(process.execPath, ['--import', 'tsx', fixture, construction, String(LEVELS)], {
 			cwd: fileURLToPath(new URL('..', import.meta.url)),
 			encoding: 'utf8',
-			env: { ...process.env, SITTIR_BACKEND: 'native' }
+			env: { ...process.env, SMTREE_BACKEND: 'native' }
 		});
 		expect(JSON.parse(out.trim().split('\n').at(-1) ?? '')).toEqual({ walked: LEVELS, innermost: 'u8' });
 	}, 120_000);

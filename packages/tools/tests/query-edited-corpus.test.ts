@@ -3,8 +3,8 @@
 // same kinds and texts in the same order, one text apart. Checked with the
 // parts that stand as read searched natively, and with every node walked here.
 import { expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { allGrammars } from '@sittir/codegen/grammars';
+import { createEngine } from '@semmetree/common';
+import { allGrammars } from '@semmetree/codegen/grammars';
 import { treeOf } from '../../common/src/tree-token.ts';
 import { languageByName } from '../src/languages.ts';
 import { loadCorpusEntries } from '../src/validate/common.ts';

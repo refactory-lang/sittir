@@ -5,7 +5,7 @@ import { readRust } from '../src/rust-source.ts';
 const GRAMMARS = ['rust', 'typescript', 'python', 'scm', 'regex'] as const;
 
 const nodeOf = (grammar: string): string | undefined => {
-	const path = new URL(`../../../rust/crates/sittir-${grammar}/src/render/node.rs`, import.meta.url);
+	const path = new URL(`../../../rust/crates/semmetree-${grammar}/src/render/node.rs`, import.meta.url);
 	return existsSync(path) ? readFileSync(path, 'utf8') : undefined;
 };
 
@@ -49,8 +49,8 @@ describe('a node\'s edge kind id', () => {
 
 	const answering = (fields: string, answer: string): string => `
 pub struct A { ${fields} }
-impl ::sittir_core::options::Edged for A { fn kind_id(&self) -> KindId { KindId(7) } }
-impl ::sittir_core::view::KindOf for A { fn kind_in(&self, kinds: &[KindId]) -> bool { ${answer} } }`;
+impl ::semmetree_core::options::Edged for A { fn kind_id(&self) -> KindId { KindId(7) } }
+impl ::semmetree_core::view::KindOf for A { fn kind_in(&self, kinds: &[KindId]) -> bool { ${answer} } }`;
 
 	it('takes a KindOf that answers from the kind the node carries', async () => {
 		expect(await edgedKindIdMismatches(answering('pub kind: KindId', 'kinds.contains(&self.kind)'))).toEqual([]);

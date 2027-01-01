@@ -6,9 +6,9 @@
  * Compile-time only: `pnpm run type-check:cross-language`.
  */
 
-import type { Engine } from '@sittir/types';
-import type { RustAPI } from '@sittir/rust';
-import type { PythonAPI } from '@sittir/python';
+import type { Engine } from '@semmetree/types';
+import type { RustAPI } from '@semmetree/rust';
+import type { PythonAPI } from '@semmetree/python';
 
 type Equals<A, B> = (<X>() => X extends A ? 1 : 2) extends <X>() => X extends B ? 1 : 2 ? true : false;
 type Expect<_T extends true> = true;

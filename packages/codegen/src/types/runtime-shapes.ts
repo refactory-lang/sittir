@@ -1,7 +1,7 @@
-import type { ChoiceRule, FieldRule, OptionalRule, SeqRule, StringRule, SymbolRule } from '@sittir/model/rule';
-import { IMMEDIATE_TOKEN, TOKEN } from '@sittir/model/rule-types'; // @rule-type-consts
+import type { ChoiceRule, FieldRule, OptionalRule, SeqRule, StringRule, SymbolRule } from '@semmetree/model/rule';
+import { IMMEDIATE_TOKEN, TOKEN } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { asLexed } from '../util/pattern-pieces.ts';
-import { isPrecWrapperType } from '@sittir/model/runtime-shapes';
+import { isPrecWrapperType } from '@semmetree/model/runtime-shapes';
 
 type SymbolLike = { type: 'SYMBOL'; name: string };
 

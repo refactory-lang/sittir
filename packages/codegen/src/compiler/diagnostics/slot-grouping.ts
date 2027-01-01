@@ -1,9 +1,9 @@
-import { CHOICE, FIELD, OPTIONAL, REPEAT, REPEAT1, SEQ, SUPERTYPE, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
-import type { PhaseName, Rule, SimplifiedRule } from '@sittir/model/rule';
+import { CHOICE, FIELD, OPTIONAL, REPEAT, REPEAT1, SEQ, SUPERTYPE, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
+import type { PhaseName, Rule, SimplifiedRule } from '@semmetree/model/rule';
 import { isAllTextShape } from '../assemble.ts';
 import { isStructuralChoice } from '../collect-slots.ts';
 import { isNonterminalRuleType } from '../../dsl/rule-patterns.ts';
-import type { Diagnostic } from '@sittir/model/diagnostics';
+import type { Diagnostic } from '@semmetree/model/diagnostics';
 
 export type SlotGroupingShape = 'multi-slot-nested-seq' | 'content-collision';
 
@@ -33,7 +33,7 @@ export function diagnoseSlotGrouping(rules: Record<string, SimplifiedRule>): Slo
 				proposal:
 					`Kind '${ownerKind}' has ${contentCount} anonymous 'content' slots that would share ` +
 					`the '_content' storage key (an unemittable ambiguity). ` +
-					`field()-name at least one in grammar.sittir.ts.`
+					`field()-name at least one in grammar.smtree.ts.`
 			});
 		}
 	}

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { grammarPackage, sittirDirOf } from '../../../grammars.ts';
+import { grammarPackage, semmetreeDirOf } from '../../../grammars.ts';
 import { readJoinSeams } from '../join-seams/file.ts';
 
 function kindsJoiningNext(grammar: string): ReadonlySet<string> {
-	const file = readJoinSeams(sittirDirOf(grammarPackage(grammar)));
+	const file = readJoinSeams(semmetreeDirOf(grammarPackage(grammar)));
 	if (file === undefined) throw new Error(`${grammar} has no committed join seams; regenerate ${grammar}`);
 	return new Set(file.joinsNextKinds);
 }
@@ -35,24 +35,24 @@ describe('the kinds whose last token can join what is written after them', () =>
 	});
 
 	it("python: the brace opening an interpolation joins what follows it at its own member, so `f\"{ {1} }\"` keeps the space a following brace needs", () => {
-		const file = readJoinSeams(sittirDirOf(grammarPackage('python')));
+		const file = readJoinSeams(semmetreeDirOf(grammarPackage('python')));
 		expect(file?.seams).toContainEqual({ seam: 'interpolation:members.0', next: 'proven', ends: '{' });
 	});
 
 	it("marks a rule's own first token only where every place the rule can stand needs the space: java's minus, not rust's `&`, which joins after `return` and not after `=`", () => {
-		const nextOf = (grammar: string, member: string) => readJoinSeams(sittirDirOf(grammarPackage(grammar)))?.seams.find(({ seam }) => seam === member)?.next;
+		const nextOf = (grammar: string, member: string) => readJoinSeams(semmetreeDirOf(grammarPackage(grammar)))?.seams.find(({ seam }) => seam === member)?.next;
 		expect(nextOf('java', 'unary_expression:members.1/members.0')).toBe('proven');
 		expect(nextOf('rust', 'reference_expression_bare:members.0')).toBeUndefined();
 		expect(nextOf('rust', 'return_expression:members.0/members.1/members.1')).toBe('proven');
 	});
 
 	it('rust: what stands before an `==` joins it after a `..` only, not after the `&` that opens `&&a`', () => {
-		const file = readJoinSeams(sittirDirOf(grammarPackage('rust')));
+		const file = readJoinSeams(semmetreeDirOf(grammarPackage('rust')));
 		expect(file?.seams.find(({ seam }) => seam === 'range_expression_lower_bounded:members.1')?.ends).toBe('.');
 	});
 
 	it('marks by its own kind a token that joins with some of its texts: a whole number before a `.`, and no other number', () => {
-		const tokensOf = (grammar: string) => readJoinSeams(sittirDirOf(grammarPackage(grammar)))!.tokens.map(({ token }) => token);
+		const tokensOf = (grammar: string) => readJoinSeams(semmetreeDirOf(grammarPackage(grammar)))!.tokens.map(({ token }) => token);
 		expect(tokensOf('typescript')).toEqual(['number_decimal', 'number_legacy_octal']);
 		expect(tokensOf('python')).toEqual(['integer_decimal_plain', 'integer_legacy_octal_plain']);
 		expect(tokensOf('java')).toEqual(['decimal_integer_literal', 'octal_integer_literal']);
@@ -61,7 +61,7 @@ describe('the kinds whose last token can join what is written after them', () =>
 	});
 
 	it('rust: a float joins the `..` after it, which its scanner reads as `...`, and `b` or `c` a quote', () => {
-		const file = readJoinSeams(sittirDirOf(grammarPackage('rust')))!;
+		const file = readJoinSeams(semmetreeDirOf(grammarPackage('rust')))!;
 		expect(file.tokens.map(({ token }) => token)).toEqual(['float_literal', 'identifier']);
 		const pairs = file.pairs.map(({ pair }) => pair);
 		for (const pair of ['..', 'b"', "b'", 'c"']) expect(pairs, pair).toContain(pair);
@@ -69,7 +69,7 @@ describe('the kinds whose last token can join what is written after them', () =>
 	});
 
 	it('leaves the place before a `.` unmarked, since a name can stand there too', () => {
-		const seams = (grammar: string) => readJoinSeams(sittirDirOf(grammarPackage(grammar)))!.seams;
+		const seams = (grammar: string) => readJoinSeams(semmetreeDirOf(grammarPackage(grammar)))!.seams;
 		expect(seams('typescript')).toContainEqual({ seam: 'member_expression:members.1', previous: 'proven' });
 		for (const [grammar, place] of [['typescript', 'member_expression:members.0'], ['java', 'field_access:members.0'], ['go', 'selector_expression:members.0'], ['python', 'attribute:members.0']] as const)
 			expect(seams(grammar).map(({ seam }) => seam), place).not.toContain(place);

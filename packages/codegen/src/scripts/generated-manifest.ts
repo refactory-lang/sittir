@@ -13,19 +13,19 @@ import { filesUnder } from '../util/files.ts';
 import { hostBinaryFreshnessFor } from './native-binary-freshness.ts';
 import { readUpstreamRecord } from '../transpile/compile-parser.ts';
 import { ensureWasmToolchain, treeSitterToolchain, treeSitterToolchainIdentity, wasmToolchainInstalled } from '../transpile/tree-sitter-cli.ts';
-import { TRACKED_SCANNER_COPIES, REPO_ROOT, allGrammars, grammarPackageDir, sittirDirOf, stableGrammars } from '../grammars.ts';
-import { BASE_ENTRY, GRAMMAR_ENTRY, NATIVE_LOADER, nativeBindingRelDir, nativeCrateRelDir, upstreamPackage, type GrammarName } from '@sittir/model/grammars';
+import { TRACKED_SCANNER_COPIES, REPO_ROOT, allGrammars, grammarPackageDir, semmetreeDirOf, stableGrammars } from '../grammars.ts';
+import { BASE_ENTRY, GRAMMAR_ENTRY, NATIVE_LOADER, nativeBindingRelDir, nativeCrateRelDir, upstreamPackage, type GrammarName } from '@semmetree/model/grammars';
 import { setCodegenSwitches } from '../compiler/codegen-switches.ts';
 
 export { REPO_ROOT };
 
-const MANIFEST_DIR = 'node_modules/.cache/sittir/generated-manifest';
+const MANIFEST_DIR = 'node_modules/.cache/semmetree/generated-manifest';
 const KNOWN_PAIR_LIMIT = 8;
 
 export function generatedRootsFor(grammar: GrammarName): string[] {
 	return [
 		`packages/${grammar}/src`,
-		`packages/${grammar}/.sittir`,
+		`packages/${grammar}/.smtree`,
 		`packages/${grammar}/tests/nodes.test.ts`,
 		`packages/${grammar}/vitest.config.ts`,
 		`${nativeCrateRelDir(grammar)}/src`,
@@ -407,8 +407,8 @@ export interface ToolchainMove {
 
 function toolchainMove(grammar: GrammarName, src: ManifestSource): ToolchainMove | undefined {
 	if (!wasmToolchainInstalled()) return undefined;
-	const sittirDir = sittirDirOf({ dir: join(src.root, relative(REPO_ROOT, grammarPackageDir(grammar))) });
-	const committed = readUpstreamRecord(sittirDir)?.toolchain ?? [];
+	const semmetreeDir = semmetreeDirOf({ dir: join(src.root, relative(REPO_ROOT, grammarPackageDir(grammar))) });
+	const committed = readUpstreamRecord(semmetreeDir)?.toolchain ?? [];
 	const current = treeSitterToolchain();
 	const same = committed.length === current.length && committed.every((entry, i) => entry === current[i]);
 	return same ? undefined : { committed, current };
@@ -478,7 +478,7 @@ export function assertGeneratedManifestsClean(
 	grammars?: readonly GrammarName[],
 	src: ManifestSource = worktreeSource()
 ): void {
-	if (process.env.SITTIR_INTERNAL_CODEGEN_RUN === '1') return;
+	if (process.env.SMTREE_INTERNAL_CODEGEN_RUN === '1') return;
 	const targets = grammars ?? stableGrammars();
 	const results = targets.map((g) => verifyManifestForGrammar(g, src));
 	const failed = results.filter((r) => !r.ok);
@@ -488,7 +488,7 @@ export function assertGeneratedManifestsClean(
 		lines.push(`  ${r.grammar}:`);
 		if (r.sourceChanged) {
 			lines.push(
-				`    SOURCE INPUTS CHANGED since the last regen (grammar.sittir.ts, package.json, the lockfile, bindings.scm, the vocabulary, bootstrap.json, the wasm toolchain, packages/codegen/src/**, or the packages/common and packages/model modules codegen imports)`
+				`    SOURCE INPUTS CHANGED since the last regen (grammar.smtree.ts, package.json, the lockfile, bindings.scm, the vocabulary, bootstrap.json, the wasm toolchain, packages/codegen/src/**, or the packages/common and packages/model modules codegen imports)`
 			);
 			if (r.changedInputs.length) {
 				const shown = r.changedInputs.slice(0, SHOWN_INPUTS).join(', ');

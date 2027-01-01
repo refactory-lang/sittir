@@ -1,4 +1,4 @@
-import rust from '@sittir/rust';
+import rust from '@semmetree/rust';
 import { sameStructure } from './helpers.ts';
 
 const rs = await rust.createEngine();

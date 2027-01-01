@@ -1,6 +1,6 @@
 # Corpus reference runs for every grammar
 
-**Status:** built and merged on 2026-12-10: `benchmark-corpus-reference.yml`, started from `benchmarks.yml`, measures all eight grammars, one project each. Approved by the user, 2026-12-09 ("Approve"). The approach and the projects are the user's picks the same day ("A: generalize next.js", "Use these"). Written by sittir-brainstorm. The plan is `docs/archive/superpowers/plans/2026-12-09-corpus-reference-per-grammar.md`.
+**Status:** built and merged on 2026-12-10: `benchmark-corpus-reference.yml`, started from `benchmarks.yml`, measures all eight grammars, one project each. Approved by the user, 2026-12-09 ("Approve"). The approach and the projects are the user's picks the same day ("A: generalize next.js", "Use these"). Written by smtree-brainstorm. The plan is `docs/archive/superpowers/plans/2026-12-09-corpus-reference-per-grammar.md`.
 
 ## Why
 
@@ -10,13 +10,13 @@ The next.js run tells us three things about typescript on real code: fidelity, p
 
 - One workflow, `benchmark-oxc-reference.yml`, measured typescript only, on two pinned projects, matter.js and next.js (`scripts/ci/paired-refs/reference/corpora.json`).
 - `fetch-corpora.py` fetches each pin shallowly and keeps its `.ts`, `.mts` and `.cts` files, and `corpus.mjs` reads them back with each file's sha256 checked.
-- `admit.mjs` admits a file when sittir's typescript parse reports no `ERROR` or `MISSING` region and oxfmt formats it without error.
+- `admit.mjs` admits a file when semmetree's typescript parse reports no `ERROR` or `MISSING` region and oxfmt formats it without error.
 - `run.py` runs rounds of fresh processes, the tools in a rotating order:
-  - sittir in object and in arena storage, over the phases of `corpus-batch.mjs`: parse, render, same-value edits, `$query`, a whole-tree read and leaf text reads;
+  - semmetree in object and in arena storage, over the phases of `corpus-batch.mjs`: parse, render, same-value edits, `$query`, a whole-tree read and leaf text reads;
   - the arena's native whole read alone (deep-read);
   - oxfmt and oxlint;
-  - the walk probe (`ts-walk`): tree-sitter's parse, a cursor walk and the tree's drop, built on sittir's typescript parser, with a memory mode as well.
-- Each sittir process reports `rendersDifferingFromSource`, and asserts that every batch's render and edit hashes equal the first's. Every process records its peak RSS.
+  - the walk probe (`ts-walk`): tree-sitter's parse, a cursor walk and the tree's drop, built on semmetree's typescript parser, with a memory mode as well.
+- Each semmetree process reports `rendersDifferingFromSource`, and asserts that every batch's render and edit hashes equal the first's. Every process records its peak RSS.
 - `reference-summary` writes per-CPU medians over the three copies.
 
 ```mermaid
@@ -64,11 +64,11 @@ flowchart LR
 - matter.js leaves `corpora.json`, so typescript's numbers from here on cover next.js alone.
 - Each pin names its grammar and its file extensions. `fetch-corpora.mts` keeps the files with those extensions and writes the manifest it writes today: path, bytes and sha256 for each file, with the license file it finds at the pin. The licenses above are as each project states them (not checked at these pins).
 - **A size cap.** A corpus over 25 MB keeps every k-th file in path order, k the least that brings it under 25 MB, so the subset spans the whole project. The fetch applies it and the manifest records k. Next.js (23.9 MB) is under the cap; aspnetcore will not be (not measured).
-- **The regex corpus is derived, not fetched.** After typescript's corpus is fetched, sittir's typescript engine parses each of its files. It writes the pattern of every regex literal as a file of its own, in file order, under the same manifest format. A literal whose pattern the parse does not yield whole is left out.
+- **The regex corpus is derived, not fetched.** After typescript's corpus is fetched, semmetree's typescript engine parses each of its files. It writes the pattern of every regex literal as a file of its own, in file order, under the same manifest format. A literal whose pattern the parse does not yield whole is left out.
 
 ## Admission
 
-- For every grammar, a file is admitted when sittir's parse reports no `ERROR` or `MISSING` region (`$errors` is empty).
+- For every grammar, a file is admitted when semmetree's parse reports no `ERROR` or `MISSING` region (`$errors` is empty).
 - Typescript also requires oxfmt to format the file without error, as today, so its numbers stay comparable with the runs before.
 - The admitted manifest keeps the refused files, with each parser's error count. Their share is the first fidelity number.
 
@@ -80,9 +80,9 @@ flowchart LR
 - **The scripts are TypeScript** (the user, 2026-12-10: "Can you implement these in ts, not Python please"). `fetch-corpora.mts`, its test and `run.mts` replace `fetch-corpora.py`, its unittest and `run.py`. `profile.py`, which this work doesn't change, stays as it is.
 - `run.mts` takes the grammar. Its tools are object, arena, deep-read and walk, plus oxfmt and oxlint for typescript.
 - `reference-worker.mjs`, `admit.mjs` and `corpus.mjs` load `packages/<grammar>` (its dist and its native addon) where they load typescript's today.
-- **The walk probe builds any grammar's parser.** Its build script takes the grammar's name and `.sittir/src`, and a generated shim gives the binary one entry point for the parser's language function, so the binary's code is the same for every grammar. `ts-walk` becomes `walk`.
+- **The walk probe builds any grammar's parser.** Its build script takes the grammar's name and `.smtree/src`, and a generated shim gives the binary one entry point for the parser's language function, so the binary's code is the same for every grammar. `ts-walk` becomes `walk`.
 - **Checked:**
-  - The deep read calls the same addon functions on every grammar (`parseRecords`, `arenaMemory`, `backerParity`, `externalBuffers`). All eight grammars' addons declare them, because all eight come from one `sittir_core::napi_engine!`. Go's, java's and csharp's are read from their typings, not run.
+  - The deep read calls the same addon functions on every grammar (`parseRecords`, `arenaMemory`, `backerParity`, `externalBuffers`). All eight grammars' addons declare them, because all eight come from one `semmetree_core::napi_engine!`. Go's, java's and csharp's are read from their typings, not run.
   - The reference run passes `corpusBatch` no non-ASCII sources, so its non-ASCII text phases time an empty loop in every grammar, typescript included, and the summary leaves them out. A corpus's own non-ASCII files are read inside the text read. `nonAsciiSources` and its synthetic sources belong to the paired runner.
 - The summary job writes one section per grammar, per CPU over the copies that finished:
   - fidelity: accepted, refused, and renders that differ;

@@ -1,5 +1,5 @@
 import { expectTypeOf } from 'vitest';
-import type { DraftBuilders, DraftNode, Engine, LeafLiteral, PortableSurface } from '@sittir/types';
+import type { DraftBuilders, DraftNode, Engine, LeafLiteral, PortableSurface } from '@semmetree/types';
 import type { GoAPI, Identifier as GoIdentifier, QualifiedType } from '../../packages/go/src/index.ts';
 import type { JavaAPI } from '../../packages/java/src/index.ts';
 import type { PythonAPI } from '../../packages/python/src/index.ts';

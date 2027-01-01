@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { compileGrammar } from '../compile.ts';
 import { storageNodeOf } from '../model/node-map.ts';
 import { grammarPackage } from '../../grammars.ts';
-import type { GrammarName } from '@sittir/model/grammars';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import type { GrammarName } from '@semmetree/model/grammars';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 
 async function reservedBySlot(grammar: GrammarName) {
 	const { nodeMap } = await compileGrammar({ package: grammarPackage(grammar) });

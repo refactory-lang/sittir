@@ -2,12 +2,12 @@
  * Type-level pins for a list slot's setter: it takes what the held list kind's builder takes, its items or one
  * array of them, so a value read from the slot passes straight back.
  *
- * Compile-time only: `pnpm --filter @sittir/rust type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/rust type-check`.
  */
 
 import rust from '../src/index.ts';
 import type * as T from '../src/types.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const rs = await createEngine(rust);
 

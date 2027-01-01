@@ -3,7 +3,7 @@
 // edit, so it answers neither, as a built node, also where nobody changed it. A
 // query it answers all the same.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { snapshotOf, spanOf } from '../src/utils.ts';
 import rust from '../../rust/src/index.ts';
 

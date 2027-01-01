@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { sharedEngine } from '@sittir/common/testing';
-import { createEngine } from '@sittir/common';
+import { sharedEngine } from '@semmetree/common/testing';
+import { createEngine } from '@semmetree/common';
 import python from '../../python/src/index.ts';
 import { loadSlotAccessorOf, wrappedNodesOf } from '../src/validate/common.ts';
 

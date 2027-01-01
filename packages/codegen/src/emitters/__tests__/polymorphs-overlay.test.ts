@@ -1,9 +1,9 @@
-import { CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT, REPEAT1, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT, REPEAT1, SEQ, STRING, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { makeAnnotations } from '../../dsl/annotations.ts';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import type { Rule } from '@sittir/model/rule';
+import type { Rule } from '@semmetree/model/rule';
 import type { RawGrammar } from '../../compiler/types.ts';
 import type { GeneratedIdTables } from '../../dsl/symbol-table.ts';
 import type { AbstractAssembledCompound } from '../../compiler/model/node-map.ts';

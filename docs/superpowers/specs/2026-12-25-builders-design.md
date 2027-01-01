@@ -357,7 +357,7 @@ The generated coercers hold all of this as code, never as tables read at run tim
 
 A group is a hidden sequence that binds slots to each other: the `(e: T)` of a catch clause, an operator with its operand in a comparison, one of the headers of a `for`. The parser needs it as a rule. Who builds doesn't need to know it: a group's slots belong to the parent, and the types say which of them come together.
 
-**Which rules are groups is stamped, not guessed.** Each step that makes a group stamps `annotations.hoisted` on the rule it makes: a variant lift in `edits`, a `groups:` entry, enrich's clause hoist, and link's group lift. The stamp is the only form of the fact, and every reader takes it from the rule it holds. A hidden rule that no step of sittir made has no stamp and is an ordinary hidden rule. An author who wants it on the parent declares `group()` in `edits` (`'.'` is the rule itself). `flatten()` does the same for a visible wrapper at one reference.
+**Which rules are groups is stamped, not guessed.** Each step that makes a group stamps `annotations.hoisted` on the rule it makes: a variant lift in `edits`, a `groups:` entry, enrich's clause hoist, and link's group lift. The stamp is the only form of the fact, and every reader takes it from the rule it holds. A hidden rule that no step of semmetree made has no stamp and is an ordinary hidden rule. An author who wants it on the parent declares `group()` in `edits` (`'.'` is the rule itself). `flatten()` does the same for a visible wrapper at one reference.
 
 A group keeps its class, its shape and its builder, but has no name on the flat `ir`. The name of a group that enrich made (`_<parent>_group<n>`) shows up only in diagnostics.
 
@@ -376,7 +376,7 @@ A group keeps its class, its shape and its builder, but has no name on the flat 
 - **A flattened key that meets another key** of the parent takes the slot's name in front: the group's `left` in slot `binaryIn` is `binaryInLeft`.
 - **A list that enrich lifted** (`_arguments_elements`) is no group here. Its parent takes the items, or options and items, or the list node ([section 7](#7-reading-through-a-wrapper)).
 
-`sittir tool` counts the groups that no place reaches; the count is zero in every grammar.
+`semmetree tool` counts the groups that no place reaches; the count is zero in every grammar.
 
 ## 4. Optional branches and arms
 
@@ -434,7 +434,7 @@ This is not an [exclusion](#9-what-one-node-may-hold-exclusions). An arm says wh
 A kind whose rule is nothing but a choice of its variants is a supertype, and its variants are its subtypes. It has no node of its own, no `content` slot and no builder: the variant stands directly in the slot. `ir.<parent>` remains as the place of its variants' builders, `ir.withClause.bare(…)`, and its type is the union of them.
 
 - **Which parents.** Every arm is a `variant()` or an enrich lift that carries one, and is a kind of its own; the parent is no extra; and no rule uses its name as an alias's value. Any other parent keeps its node.
-- **Every variant is a kind,** in the parser and in sittir, also one over a single symbol or a single token. A variant the parser would never show (a hidden rule with no token of its own and at most one named child) is no variant, and its parent isn't only a choice.
+- **Every variant is a kind,** in the parser and in semmetree, also one over a single symbol or a single token. A variant the parser would never show (a hidden rule with no token of its own and at most one named child) is no variant, and its parent isn't only a choice.
 - **A copy of a variant under a name of its own** stands beside the variants: typescript's `constructor_declaration` is a subtype of the class body's methods. It has no variant name, and claims on the variant it copies don't reach it.
 - **Edits reach through it.** At such a parent, a choice position followed by `/k` is variant `k`, and any other position is that position in every variant. A position that a variant lacks is an error that names the variant.
 - **Guards.** Each route `ir.<kind>.<form>` has a guard `is.<kind>.<form>` beside it, made from the same fact. It is true for what the route builds and for a parsed node in that form, and false for a sibling. An arm that stores a token is no form but an enum value, and has no guard.
@@ -506,7 +506,7 @@ It holds wherever its three conditions do (the user, 2026-11-15: "The rule where
 - **Never a leaf.** Rust's `'a` would read as an identifier.
 - **It composes.** When the wrapper's slot admits only another wrapper, the read goes through both. It stops at a slot that admits more than one kind, and where a list of wrappers meets a wrapper that holds a list: regex's `a|b` and `ab` would read the same (the user, 2026-11-17: "The chain stops there").
 
-`sittir tool hoist-census` prints every slot the rule holds at, with its chain, and a test pins the counts: rust 107, typescript 113, python 66, regex 8, scm 3. The user approved the change to the surface in 2026-11 from that list.
+`semmetree tool hoist-census` prints every slot the rule holds at, with its chain, and a test pins the counts: rust 107, typescript 113, python 66, regex 8, scm 3. The user approved the change to the surface in 2026-11 from that list.
 
 ### One stamp
 
@@ -770,7 +770,7 @@ A setter changes one slot, and nothing else is cleared for it (October 2026: "No
 
 - **The place decides, not the node:** the kind is valid at another place. That is a [context](#8-where-a-node-may-stand-contexts): modifiers on an object literal's method or an interface's, `const` on an interface's type parameter, a function's `const`, `async` and `unsafe` in a trait or an extern block.
 - **Nightly syntax,** such as Rust's `default` and `static` closures, is refused with a feature gate. That is no exclusion.
-- **A parser that refuses valid code** is repaired in the grammar. `abstract override` on a field is valid, and sittir's grammar accepts it. The field stays one kind with a flag per modifier (the user, 2026-11-23: "Keep one kind").
+- **A parser that refuses valid code** is repaired in the grammar. `abstract override` on a field is valid, and semmetree's grammar accepts it. The field stays one kind with a flag per modifier (the user, 2026-11-23: "Keep one kind").
 - **A rule that needs types,** such as `override` without a base member, is outside every check here.
 
 ## 10. The order of modifiers, and a build no arm admits

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import python from '../src/index.ts';
 
 describe.each(['arena', 'object'] as const)('an empty hoisted list and an absent wrapper read as the empty list, %s storage', (nodeStorage) => {

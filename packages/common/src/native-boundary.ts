@@ -1,4 +1,4 @@
-import type { AnyUntypedNode, NodeMemberValue } from '@sittir/types';
+import type { AnyUntypedNode, NodeMemberValue } from '@semmetree/types';
 
 const ASSERT_ENABLED = typeof process !== 'undefined' && process.env?.NODE_ENV !== 'production';
 

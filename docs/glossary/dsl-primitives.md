@@ -44,9 +44,9 @@ Mints the hidden keyword rule a field over a text points at (`wire/wire.ts::wire
  * through a SYMBOL to preserve the field in the parse tree.
  *
  * Return type is a discriminated union: the one-arg placeholder has
- * a readable `__sittirPlaceholder` brand; the two-arg result matches
+ * a readable `__semmetreePlaceholder` brand; the two-arg result matches
  * whatever shape the runtime-injected `field()` produces (`type: 'FIELD'`
- * in both the sittir and tree-sitter-CLI runtimes).
+ * in both the semmetree and tree-sitter-CLI runtimes).
  */
 ```
 
@@ -159,27 +159,27 @@ Whether a patch value is the `refine(forms)` entry.
 
 ```text
 /**
- * dsl/field.ts — sittir field shadow with one-arg placeholder form.
+ * dsl/field.ts — semmetree field shadow with one-arg placeholder form.
  *
  * Tree-sitter's baseline `field()` takes two args: `field(name, content)`.
- * Sittir's edit() patches need a one-arg form so authors can write:
+ * Semmetree's edit() patches need a one-arg form so authors can write:
  *
  *     edit(original, { 0: field('expression') })
  *
  * Two-arg calls delegate to whichever `field` is provided as a global
- * by the runtime — sittir's grammarFn-injected field (`{type:'FIELD'}`)
- * in sittir's pipeline, or tree-sitter's native field (same shape) when
+ * by the runtime — semmetree's grammarFn-injected field (`{type:'FIELD'}`)
+ * in semmetree's pipeline, or tree-sitter's native field (same shape) when
  * the transpiled grammar.js is loaded by tree-sitter's CLI. This keeps
  * the same call site valid for both consumers.
  *
- * One-arg calls return a sittir-only placeholder marker that
+ * One-arg calls return a semmetree-only placeholder marker that
  * `transform()`'s resolvePatch swaps out before the result reaches
  * the runtime's grammar() processing. The marker never escapes into
  * a final grammar tree.
  *
  * Import explicitly when you want the one-arg form:
  *
- *     import { field } from '@sittir/codegen/dsl'
+ *     import { field } from '@semmetree/codegen/dsl'
  */
 ```
 
@@ -320,7 +320,7 @@ Where the authored `kind` still derives it and holds an arm that needs a sentine
 the lexer is what refuses the text, so the gate parses instead and the witness
 gives a `counterpart`, the text with its tokens kept apart, which still reads.
 A test checks the text against both parsers: upstream's accepts it, and
-sittir's reports an error that stays within the witness's text when it is
+semmetree's reports an error that stays within the witness's text when it is
 parsed between two valid statements.
 
 ### `packages/codegen/src/dsl/primitives/rule-cause.ts::Witnesses`
@@ -336,7 +336,7 @@ witnesses and the gate's `isWitnessVerified` read the same list.
 
 ### `packages/codegen/src/dsl/primitives/rule-cause.ts::vocabulary`
 
-`vocabulary(body)` declares a `rules:` entry sittir adds and that replaces no
+`vocabulary(body)` declares a `rules:` entry semmetree adds and that replaces no
 upstream rule: every helper rule a re-authoring introduces. It returns `body` itself, tagged. `vocabulary({ serves }, body)` also names the reauthored rule the helper serves (`VocabularyOptions`).
 
 ### `packages/codegen/src/dsl/primitives/rule-cause.ts::ruleCauseOf`
@@ -350,7 +350,7 @@ tree-sitter's CLI.
 
 ```text
 /**
- * dsl/alias.ts — sittir alias shadow with placeholder form.
+ * dsl/alias.ts — semmetree alias shadow with placeholder form.
  *
  * Two authoring modes:
  *
@@ -370,7 +370,7 @@ tree-sitter's CLI.
  *
  * Import explicitly when you want the placeholder form:
  *
- *     import { alias } from '@sittir/codegen/dsl'
+ *     import { alias } from '@semmetree/codegen/dsl'
  */
 ```
 
@@ -505,7 +505,7 @@ The options object of a refine form. `default` names the refine form the emitted
 /**
  * dsl/role.ts — structural-whitespace role primitive for override files.
  *
- * Sittir-specific DSL addition. Indent-sensitive grammars annotate
+ * Semmetree-specific DSL addition. Indent-sensitive grammars annotate
  * external tokens with their structural role (`indent` / `dedent` /
  * `newline` / `sentinel` / `lookahead`) inline in the externals callback:
  *
@@ -539,7 +539,7 @@ The options object of a refine form. `default` names the refine form the emitted
  *
  * Import explicitly:
  *
- *     import { role } from '@sittir/codegen/dsl'
+ *     import { role } from '@semmetree/codegen/dsl'
  */
 ```
 
@@ -604,7 +604,7 @@ only aliases can be declared a seat without restating its body:
     edits: { _except_clause_as: { '.': group() } }
 
 It carries no data; it is a placeholder like `arm.default`, recognised by
-`isGroupPlaceholder` (`__sittirPlaceholder: 'group'`).
+`isGroupPlaceholder` (`__semmetreePlaceholder: 'group'`).
 
 
 ### `packages/codegen/src/dsl/primitives/variant.ts::VariantPlaceholder`
@@ -624,7 +624,7 @@ It carries no data; it is a placeholder like `arm.default`, recognised by
  * `docs/archive/superpowers/specs/2026-07-02-rule-type-model-ssot-research.md`
  * decision 7.
  *
- * Usage in grammar.sittir.ts:
+ * Usage in grammar.smtree.ts:
  *
  *     closure_expression: ($, original) => edit(original,
  *         { 0: field('static'), 1: field('async'), 2: field('move') },
@@ -847,7 +847,7 @@ Evidence for `reauthored('semantic-gap', witnesses, body)`: the upstream parser'
 
 ### `packages/codegen/src/dsl/primitives/rule-cause.ts::RuledNarrowingWitness`
 
-The evidence for `'ruled-narrowing'`: the `InvalidSyntaxWitness` shape with `ruling` in place of `production`. The ruling's constraint is stated in words, never as a PR, spec or task number, so the witness cannot rot into a dangling pointer. The gate checks that upstream's `kind` derives the form and the authored `kind` does not, and the witness test checks that upstream's parser accepts the text and sittir's rejects it within the text.
+The evidence for `'ruled-narrowing'`: the `InvalidSyntaxWitness` shape with `ruling` in place of `production`. The ruling's constraint is stated in words, never as a PR, spec or task number, so the witness cannot rot into a dangling pointer. The gate checks that upstream's `kind` derives the form and the authored `kind` does not, and the witness test checks that upstream's parser accepts the text and semmetree's rejects it within the text.
 
 ### `packages/codegen/src/dsl/primitives/rule-cause.ts::CauseWitnesses`
 

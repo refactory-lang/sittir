@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { REPO_ROOT, allGrammars } from '@sittir/codegen/grammars';
+import { REPO_ROOT, allGrammars } from '@semmetree/codegen/grammars';
 
 // A span counts UTF-8 bytes; a string index counts UTF-16 code units. The
 // span helper (`packages/common/src/span.ts`) is the only place the two may

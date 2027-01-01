@@ -8,11 +8,11 @@ import { gen } from './commands/gen.ts';
 import { bootstrapCommand } from './commands/bootstrap.ts';
 import { compile } from './commands/compile.ts';
 
-/** Build the fully-registered sittir program WITHOUT parsing argv. */
+/** Build the fully-registered semmetree program WITHOUT parsing argv. */
 export function buildProgram(): Command {
-	const program = new Command().name('sittir').description('Unified sittir command-line surface');
+	const program = new Command().name('semmetree').description('Unified semmetree command-line surface');
 	if (process.versions.bun !== undefined) {
-		program.hook('preAction', async () => (await import('@sittir/codegen')).assertBunFloor());
+		program.hook('preAction', async () => (await import('@semmetree/codegen')).assertBunFloor());
 	}
 	gen.register(program);
 	bootstrapCommand.register(program);
@@ -24,7 +24,7 @@ export function buildProgram(): Command {
 
 // Only parse when executed directly (not when imported by the glossary generator
 // / tests). Resolve both sides through realpath so this holds when launched via
-// the `node_modules/.bin/sittir` symlink (and pnpm's symlinked store), where
+// the `node_modules/.bin/semmetree` symlink (and pnpm's symlinked store), where
 // `process.argv[1]` is the symlink while `import.meta.url` is the real dist file.
 const isMain = (() => {
 	const entry = process.argv[1];

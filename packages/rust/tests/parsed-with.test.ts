@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import type { ParseOptions } from '@sittir/types';
+import { createEngine } from '@semmetree/common';
+import type { ParseOptions } from '@semmetree/types';
 import rust from '../src/index.ts';
 
 type Node = Record<string, unknown> & {

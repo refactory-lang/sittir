@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { AnyRule, ChoiceRule } from '@sittir/model/rule';
+import type { AnyRule, ChoiceRule } from '@semmetree/model/rule';
 import { dslArmStage, isTopologyMixed, partitionChoiceArms, simplifyArmStage } from '../choice-arm-partition.ts';
 
 const sym = (name: string): AnyRule => ({ type: 'SYMBOL', name }) as AnyRule;
@@ -61,12 +61,12 @@ describe('partitionChoiceArms', () => {
 			type: 'CHOICE',
 			members: [{ type: 'REPEAT', content: { type: 'CHOICE', members: [sym('a'), blank] } } as AnyRule, blank]
 		} as AnyRule);
-		const sittirOptional = choice({ type: 'OPTIONAL', content: field('name', sym('n')) } as AnyRule, {
+		const semmetreeOptional = choice({ type: 'OPTIONAL', content: field('name', sym('n')) } as AnyRule, {
 			type: 'OPTIONAL',
 			content: { type: 'REPEAT', content: { type: 'OPTIONAL', content: sym('a') } }
 		} as AnyRule);
 		const shape = (p: ReturnType<typeof partitionChoiceArms>) => Object.values(p).map((arms) => arms.length);
-		expect(shape(partitionChoiceArms(tsOptional, dslArmStage))).toEqual(shape(partitionChoiceArms(sittirOptional, dslArmStage)));
+		expect(shape(partitionChoiceArms(tsOptional, dslArmStage))).toEqual(shape(partitionChoiceArms(semmetreeOptional, dslArmStage)));
 		expect(shape(partitionChoiceArms(tsOptional, dslArmStage))).toEqual([1, 0, 1, 0, 0]);
 	});
 

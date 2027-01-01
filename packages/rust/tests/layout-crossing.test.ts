@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { PLAIN_KINDS, toNodeData } from '@sittir/common/utils';
-import type { AnyUntypedNode } from '@sittir/types';
+import { createEngine } from '@semmetree/common';
+import { PLAIN_KINDS, toNodeData } from '@semmetree/common/utils';
+import type { AnyUntypedNode } from '@semmetree/types';
 import language from '../src/index.ts';
 
 const engine = await createEngine(language);

@@ -7,7 +7,7 @@ export const phantomKinds: CommandModule = {
 		defineCommand(program, phantomKinds)
 			.argument('[grammars...]', 'Grammars to check (default: every stable grammar)', [])
 			.action(async (grammars: string[]) => {
-				const { phantomKinds: runPhantomKinds } = await import('@sittir/tools');
+				const { phantomKinds: runPhantomKinds } = await import('@semmetree/tools');
 				const code = await runPhantomKinds({ grammars });
 				if (code !== 0) process.exitCode = code;
 			});

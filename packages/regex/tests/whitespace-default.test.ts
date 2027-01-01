@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { AnyUntypedNode } from '@sittir/types';
+import type { AnyUntypedNode } from '@semmetree/types';
 import regex from '../src/index.ts';
 
 const rxNative = (await regex.load()).createNative();

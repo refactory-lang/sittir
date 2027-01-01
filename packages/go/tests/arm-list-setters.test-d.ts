@@ -2,7 +2,7 @@
  * Type-level pins: a list slot its arm requires takes at least one item, and a
  * list that admits no hole takes no absent item.
  *
- * Compile-time only: `pnpm --filter @sittir/go type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/go type-check`.
  */
 
 import type * as T from '../src/types.ts';

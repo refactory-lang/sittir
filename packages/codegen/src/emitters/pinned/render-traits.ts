@@ -1,4 +1,4 @@
-import type * as Rust from '@sittir/rust';
+import type * as Rust from '@semmetree/rust';
 import type {
 	ChoiceFunctionInput,
 	DelimiterTokenImplInput,

@@ -5,11 +5,11 @@ import { pathToFileURL } from 'node:url';
 import { BOOTSTRAP_COMMAND, bootstrapDir, isBootstrapped } from './bootstrap.ts';
 
 export interface PinnedBuild {
-	readonly scm: typeof import('@sittir/scm');
-	readonly typescript: typeof import('@sittir/typescript');
-	readonly rust: typeof import('@sittir/rust');
-	readonly common: typeof import('@sittir/common');
-	readonly utils: typeof import('@sittir/common/utils');
+	readonly scm: typeof import('@semmetree/scm');
+	readonly typescript: typeof import('@semmetree/typescript');
+	readonly rust: typeof import('@semmetree/rust');
+	readonly common: typeof import('@semmetree/common');
+	readonly utils: typeof import('@semmetree/common/utils');
 }
 
 let loaded: Promise<PinnedBuild> | undefined;
@@ -21,7 +21,7 @@ async function importPinned(): Promise<PinnedBuild> {
 	const pinnedCommon = realpathSync(join(dir, 'packages/common'));
 	if (!resolvedCommon.startsWith(pinnedCommon + sep)) {
 		throw new Error(
-			`pinned-build-unpinned: the pinned build's @sittir/common resolves to ${resolvedCommon}, outside ${pinnedCommon}, so this process runs the pin against another copy of @sittir/common. Read the pin in a child process under TSX_TSCONFIG_PATH=packages/codegen/tsconfig.pinned.json, as bindings/read.ts does, or run under node`
+			`pinned-build-unpinned: the pinned build's @semmetree/common resolves to ${resolvedCommon}, outside ${pinnedCommon}, so this process runs the pin against another copy of @semmetree/common. Read the pin in a child process under TSX_TSCONFIG_PATH=packages/codegen/tsconfig.pinned.json, as bindings/read.ts does, or run under node`
 		);
 	}
 	const from = (path: string) => import(pathToFileURL(join(dir, path)).href);

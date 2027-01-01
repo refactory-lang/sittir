@@ -23,7 +23,7 @@ it.skipIf(!isBootstrapped(bootstrapDir()))(
 	'answers reads that wait together, then a later one, and holds the process open for none of them once idle',
 	{ timeout: 60_000 },
 	() => {
-		const dir = mkdtempSync(join(tmpdir(), 'sittir-reader-idle-'));
+		const dir = mkdtempSync(join(tmpdir(), 'semmetree-reader-idle-'));
 		try {
 			const file = join(dir, 'probe.mts');
 			writeFileSync(file, probe(Date.now() % 60_000));

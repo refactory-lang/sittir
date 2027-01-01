@@ -1,6 +1,6 @@
 # Which form a comment takes at a place
 
-The test behind [comments in the builders spec](../../specs/2026-12-25-builders-design.md#comments), run on master `a2bd1af8f` with real edits (`$update`), so what is checked is what sittir prints.
+The test behind [comments in the builders spec](../../specs/2026-12-25-builders-design.md#comments), run on master `a2bd1af8f` with real edits (`$update`), so what is checked is what semmetree prints.
 
 - **A node that starts a line** gets a line comment above it. A line ends in front of it already, so one more changes nothing.
 - **Any other node** gets a block comment before it. On one line it is a space to every language that has one.
@@ -11,7 +11,7 @@ The test behind [comments in the builders spec](../../specs/2026-12-25-builders-
 | typescript, `packages/common/src` | 52 | 558 | **558** | TypeScript 6's syntax tree |
 | go, `net` of its library | 60 | 741 | **741** | Go's tokens, with the semicolons it adds itself, and its parser |
 | python, `asyncio` | 22 | 283 | **283** | CPython's syntax tree |
-| rust, `sittir-core/src` | 28 | 264 | **264** | rustfmt reads it |
+| rust, `semmetree-core/src` | 28 | 264 | **264** | rustfmt reads it |
 
 Places inside strings, templates and patterns were refused by the engine, as today (31 in all). Java and c# were run on single examples only.
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { stableGrammars } from '@sittir/codegen/grammars';
+import { createEngine } from '@semmetree/common';
+import { stableGrammars } from '@semmetree/codegen/grammars';
 import { languageByName } from '../src/languages.ts';
 import { readFileSync } from 'node:fs';
 
@@ -14,7 +14,7 @@ const { editPhase } = (await import(
 
 function fixtureSources(grammar: string): string[] {
 	const fixtures: readonly { readonly kind: string; readonly sourceIn?: string }[] = JSON.parse(
-		readFileSync(new URL(`../../../rust/crates/sittir-${grammar}/test-fixtures.json`, import.meta.url), 'utf8')
+		readFileSync(new URL(`../../../rust/crates/semmetree-${grammar}/test-fixtures.json`, import.meta.url), 'utf8')
 	);
 	return [
 		...new Set(

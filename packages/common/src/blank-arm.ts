@@ -1,4 +1,4 @@
-import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
+import { BLANK_KIND_ID } from '@semmetree/model/blank-arm';
 
 export { BLANK_KIND_ID };
 

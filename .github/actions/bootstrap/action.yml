@@ -1,7 +1,7 @@
 name: Bootstrap the pinned build
 description: >
-  Builds the commit bootstrap.json pins (the @sittir/scm, @sittir/typescript
-  and @sittir/rust packages codegen reads bindings.scm, the vocabulary and
+  Builds the commit bootstrap.json pins (the @semmetree/scm, @semmetree/typescript
+  and @semmetree/rust packages codegen reads bindings.scm, the vocabulary and
   the Rust builders with) into
   scratchpad/bootstrap/<sha>, restoring it from a cache keyed by that commit
   and the bootstrap recipe. Bumping the pin or changing the recipe changes the key.
@@ -18,7 +18,7 @@ runs:
         path: |
           scratchpad/bootstrap/${{ steps.pin.outputs.sha }}
           !scratchpad/bootstrap/${{ steps.pin.outputs.sha }}/target
-        key: sittir-bootstrap-${{ runner.os }}-${{ runner.arch }}-${{ steps.pin.outputs.sha }}-${{ hashFiles('packages/codegen/src/bootstrap/bootstrap.ts') }}
+        key: semmetree-bootstrap-${{ runner.os }}-${{ runner.arch }}-${{ steps.pin.outputs.sha }}-${{ hashFiles('packages/codegen/src/bootstrap/bootstrap.ts') }}
     - name: Fetch the pinned commit
       shell: bash
       run: |

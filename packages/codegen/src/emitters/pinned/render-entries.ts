@@ -1,5 +1,5 @@
-import { Delimiter } from '@sittir/model/delimiter';
-import type * as Rust from '@sittir/rust';
+import { Delimiter } from '@semmetree/model/delimiter';
+import type * as Rust from '@semmetree/rust';
 import type { RenderEntriesInput, WordMatcherInput } from '../inputs/render-module.ts';
 import { generatedNotice } from '../../util/generated-source.ts';
 import type { PinnedRustBuilders, PinnedRustKinds } from './engine.ts';
@@ -131,7 +131,7 @@ export const renderEntriesOf = (t: PinnedRustBuilders, kinds: PinnedRustKinds) =
 					[],
 					call(inCore('render', 'write_root'), 'ctx', ref('GRAMMAR_WORD_MATCHER'), ref(option('WHITESPACE')), 'document', 'root')
 				),
-				"Write one root through `sittir_core`'s writer under this grammar's",
+				"Write one root through `semmetree_core`'s writer under this grammar's",
 				'word matcher and whitespace table.'
 			),
 			documented(
@@ -201,7 +201,7 @@ export const renderEntriesOf = (t: PinnedRustBuilders, kinds: PinnedRustKinds) =
 					withNode(on('node', 'render', 'w'))
 				),
 				'Write the record `root` names into `w` as a trivia entry in the side',
-				'that holds it (`sittir_core::arena::RecordGrammar::render_entry`), as',
+				'that holds it (`semmetree_core::arena::RecordGrammar::render_entry`), as',
 				'`render_record` renders it, where `w` stands.'
 			),
 			documented(

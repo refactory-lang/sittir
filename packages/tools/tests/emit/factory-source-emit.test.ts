@@ -3,13 +3,13 @@ import { emitFactorySourceText } from '../../src/emit/factory-source.ts';
 import { releaseTrackedEngines } from '../helpers/track-engines.ts';
 import { withoutLayout } from './expect-printed.ts';
 
-vi.mock('@sittir/common', async (importOriginal) => (await import('../helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@sittir/common')>()));
+vi.mock('@semmetree/common', async (importOriginal) => (await import('../helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@semmetree/common')>()));
 afterAll(releaseTrackedEngines);
 
 describe('emitFactorySourceText (real rust grammar)', () => {
 	it('prints a strict module for a one-function file', async () => {
 		const source = await emitFactorySourceText('rust', 'fn main() {}\n', 'rebuildMain');
-		expect(source).toContain("import rust from '@sittir/rust';");
+		expect(source).toContain("import rust from '@semmetree/rust';");
 		expect(source).toContain('export function rebuildMain() {');
 		expect(source).toContain('rs.build.sourceFile(');
 		expect(withoutLayout(source)).toContain(withoutLayout("name: rs.build.identifier('main')"));
@@ -20,7 +20,7 @@ describe('emitFactorySourceText (real rust grammar)', () => {
 	it('builds through an engine over the grammar descriptor, importing Delimiter only when used', async () => {
 		const source = await emitFactorySourceText('rust', '#[derive(Debug, Clone)]\nstruct S;\n', 'rebuildDerive');
 		expect(source).not.toContain('createEngine(rust)');
-		expect(source).toContain("import rust from '@sittir/rust';");
+		expect(source).toContain("import rust from '@semmetree/rust';");
 		expect(source).toContain("const rs = await rust.createEngine({ api: 'strict' });");
 		expect(source).not.toContain('Delimiter');
 		expect(source).not.toContain('engine.');

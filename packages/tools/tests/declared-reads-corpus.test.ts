@@ -8,10 +8,10 @@
 import { join } from 'node:path';
 import ts from 'typescript6';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { allGrammars, grammarPackageDir } from '@sittir/codegen/grammars';
-import type { GrammarName } from '@sittir/model/grammars';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { createEngine } from '@semmetree/common';
+import { allGrammars, grammarPackageDir } from '@semmetree/codegen/grammars';
+import type { GrammarName } from '@semmetree/model/grammars';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import { languageByName } from '../src/languages.ts';
 import { loadCorpusEntries } from '../src/validate/common.ts';
 
@@ -26,7 +26,7 @@ interface DeclaredKind {
 type Declared = ReadonlyMap<string, DeclaredKind>;
 
 const ABSENT = 'no accessor';
-const DRAFTS = `import type { Draft } from '@sittir/types';
+const DRAFTS = `import type { Draft } from '@semmetree/types';
 import type { ParsedByKindId } from './types.ts';
 export type DraftByKindId = { [Kind in keyof ParsedByKindId]: Draft<ParsedByKindId[Kind]> };
 export const expression = [0];

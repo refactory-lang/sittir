@@ -4,7 +4,7 @@
 // records back, so it refuses every read too. Object storage's views hold their
 // data, and its reads are unchecked.
 import { describe, expect, it } from 'vitest';
-import type { Engine } from '@sittir/types';
+import type { Engine } from '@semmetree/types';
 import rust, { type RustAPI } from '../../rust/src/index.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */

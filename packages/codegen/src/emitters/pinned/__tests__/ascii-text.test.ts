@@ -60,7 +60,7 @@ console.log('RENDERED ' + JSON.stringify(out));
 engine.dispose();
 `;
 
-const dir = mkdtempSync(join(tmpdir(), 'sittir-ascii-text-'));
+const dir = mkdtempSync(join(tmpdir(), 'semmetree-ascii-text-'));
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
 describe.skipIf(!isBootstrapped(bootstrapDir()))('the pinned builders render those escapes', () => {

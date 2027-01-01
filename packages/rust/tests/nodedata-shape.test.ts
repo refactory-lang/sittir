@@ -20,9 +20,9 @@
 
 import { describe, it, expect } from 'vitest';
 import rust from '../src/index.ts';
-import { createEngine } from '@sittir/common';
-import { isNode } from '@sittir/common/utils';
-import { HANDLE } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { isNode } from '@semmetree/common/utils';
+import { HANDLE } from '@semmetree/common/utils';
 import { dataOf } from '../../common/src/handle.ts';
 
 const rs = await createEngine(rust, { nodeStorage: 'object' });

@@ -1,4 +1,4 @@
-import type { Body } from '@sittir/model/render-body';
+import type { Body } from '@semmetree/model/render-body';
 import { describe, expect, it } from 'vitest';
 import { type GrammarInput, readBindings, resolveRoutes } from '../../../../bindings/index.ts';
 import { modelNode as node, modelSlot as slot } from '../../../../__tests__/helpers/slot-model.ts';

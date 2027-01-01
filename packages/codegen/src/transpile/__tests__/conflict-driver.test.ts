@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { EMPTY_CONFLICT_RESOLUTIONS } from '../../dsl/conflict-resolutions.ts';
-import { type ConflictResolutionsFile, type DerivedResolution } from '@sittir/model/conflict-resolutions';
+import { type ConflictResolutionsFile, type DerivedResolution } from '@semmetree/model/conflict-resolutions';
 import type { ConflictReport, GenerateOutcome } from '../conflict-summary.ts';
 import { generateInPlace, settleConflictResolutions, type ConflictResolutionsStore, type GeneratedGrammar } from '../conflict-driver.ts';
 import type { DerivationInputs } from '../evaluate-for-derivation.ts';
@@ -224,7 +224,7 @@ describe('settleConflictResolutions', () => {
 
 describe('generateInPlace', () => {
 	it('leaves grammar.json the one parser.c was generated from when a generate stops on a conflict', () => {
-		const dir = mkdtempSync(join(tmpdir(), 'sittir-in-place-'));
+		const dir = mkdtempSync(join(tmpdir(), 'semmetree-in-place-'));
 		try {
 			const expression = (rule: string): void => writeFileSync(join(dir, 'grammar.js'), `export default grammar({ name: 'probe', rules: { source: ($) => $.expression, expression: ($) => ${rule} } });\n`);
 			const ambiguous = "choice(seq($.expression, '+', $.expression), /a/)";

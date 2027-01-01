@@ -1,6 +1,6 @@
 Generating python IR...
 
-@sittir/python: 119 kinds
+@semmetree/python: 119 kinds
   x 110/119 variable resolution
   x 115/119 field coverage
   v 26/26 override consistency (26 nodes with overrides)

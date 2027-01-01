@@ -2,11 +2,11 @@
  * Type-level pins: a predefined type's spelling stays admitted where the slot's own keyword route builds it, though an
  * enum of the slot spells it too.
  *
- * Compile-time only: `pnpm --filter @sittir/csharp type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/csharp type-check`.
  */
 
 import csharp from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const cs = await createEngine(csharp);
 

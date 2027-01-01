@@ -3,7 +3,7 @@
  * built, never as a bare string, neither its content nor its text spelled in
  * full.
  *
- * Compile-time only: `pnpm --filter @sittir/typescript type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/typescript type-check`.
  */
 
 import { ir } from '../src/ir.ts';

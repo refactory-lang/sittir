@@ -6,7 +6,7 @@ import type { RunnerTask } from 'vitest';
 import { liveEngineCount } from './packages/common/src/engine-census.ts';
 
 const ROOT = fileURLToPath(new URL('.', import.meta.url));
-const ALLOWLIST = Symbol.for('sittir.engineAllowlist');
+const ALLOWLIST = Symbol.for('semmetree.engineAllowlist');
 
 function loadAllowlist(): ReadonlySet<string> {
 	const cache = globalThis as Record<symbol, ReadonlySet<string> | undefined>;
@@ -27,7 +27,7 @@ afterAll(({}, suite) => {
 	const live = liveEngineCount();
 	const listed = loadAllowlist().has(file);
 	if (live > 0 && !listed) {
-		throw new Error(`${file}: ${live} engine(s) never disposed; use \`using engine = await createEngine(...)\` in a test, or sharedEngine from @sittir/common/testing for a shared one`);
+		throw new Error(`${file}: ${live} engine(s) never disposed; use \`using engine = await createEngine(...)\` in a test, or sharedEngine from @semmetree/common/testing for a shared one`);
 	}
 	if (live === 0 && listed && ranWhole(suite.tasks)) {
 		throw new Error(`${file}: no engine left undisposed; remove it from vitest.engine-allowlist.txt`);

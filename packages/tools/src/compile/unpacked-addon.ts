@@ -24,7 +24,7 @@ export function unpackDir(
 	root: string = tmpdir(),
 	uid: number | undefined = process.getuid?.()
 ): string {
-	return join(root, ['sittir', uid, digest].filter((part) => part !== undefined).join('-'));
+	return join(root, ['semmetree', uid, digest].filter((part) => part !== undefined).join('-'));
 }
 
 export function claimDir(dir: string, uid: number | undefined = process.getuid?.()): void {

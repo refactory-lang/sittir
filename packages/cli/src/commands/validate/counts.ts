@@ -27,7 +27,7 @@ export const counts: CommandModule = {
 					.default(false)
 			)
 			.action(async (grammars: string[], opts: { isolate: boolean; _isolateWorker: boolean; nodeStorage: string; renderOptions?: string }) => {
-				const { runCountsCli, parseNodeStorage, parseRenderOptions } = await import('@sittir/tools');
+				const { runCountsCli, parseNodeStorage, parseRenderOptions } = await import('@semmetree/tools');
 				await runCountsCli(grammars, 'native', {
 					isolate: opts.isolate,
 					isolateWorker: opts._isolateWorker,

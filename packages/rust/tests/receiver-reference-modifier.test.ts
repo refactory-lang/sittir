@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { portableOn } from '@sittir/common/testing';
-import type { NodeStorageOptions } from '@sittir/types';
+import { createEngine } from '@semmetree/common';
+import { portableOn } from '@semmetree/common/testing';
+import type { NodeStorageOptions } from '@semmetree/types';
 import rust from '../src/index.ts';
 
 type Read = { readonly $path?: string; readonly [key: string]: unknown };

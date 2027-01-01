@@ -1,5 +1,5 @@
 import { asLexed } from '../../util/pattern-pieces.ts';
-import { CharSet, type CodeRange, type DfaEdge, lowestCode, MAX_CODE_POINT, type PatternDfa, shortestAccepted, shortestPathFrom } from '@sittir/model/pattern-automaton';
+import { CharSet, type CodeRange, type DfaEdge, lowestCode, MAX_CODE_POINT, type PatternDfa, shortestAccepted, shortestPathFrom } from '@semmetree/model/pattern-automaton';
 
 const propertySets = new Map<string, CharSet>();
 

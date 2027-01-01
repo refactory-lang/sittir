@@ -2,12 +2,12 @@
  * Type-level pins for inner trivia: only a node that realizes empty takes
  * inner entries, and the engine's `isEmptyNode` narrows a node to that form.
  *
- * Compile-time only: `pnpm --filter @sittir/rust type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/rust type-check`.
  */
 
-import { type Arguments, type Block, type EmptyBlock, type EmptyMatchBlock } from '@sittir/rust';
-import rust from '@sittir/rust';
-import { createEngine } from '@sittir/common';
+import { type Arguments, type Block, type EmptyBlock, type EmptyMatchBlock } from '@semmetree/rust';
+import rust from '@semmetree/rust';
+import { createEngine } from '@semmetree/common';
 
 const rs = await createEngine(rust);
 

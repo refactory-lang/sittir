@@ -1,6 +1,6 @@
 # Codegen Glossary
 
-Entry point for the sittir codegen pipeline — the DSL authoring layer
+Entry point for the semmetree codegen pipeline — the DSL authoring layer
 (enrich / wire / overrides), the compiler phases, and the emitters. This
 document tells the pipeline story — what each stage is responsible for,
 what flows between stages, and where each lives — and indexes into the
@@ -22,22 +22,22 @@ enrich (author wraps grammar(enrich(base), wire({ … })))   ← module-load, pr
 
 `packages/codegen/src/run-codegen.ts` drives the whole run and writes the
 per-grammar diagnostics file
-(`packages/<lang>/.sittir/grammar-diagnostics.json`).
+(`packages/<lang>/.smtree/grammar-diagnostics.json`).
 
 ## Dual-pipeline execution model
 
-`packages/<lang>/grammar.sittir.ts` executes **twice**, in two different
+`packages/<lang>/grammar.smtree.ts` executes **twice**, in two different
 runtimes:
 
-1. **Tree-sitter side.** `packages/<lang>/.sittir/grammar.js` re-exports
+1. **Tree-sitter side.** `packages/<lang>/.smtree/grammar.js` re-exports
    the entry, and Node or Bun, whichever tree-sitter starts, strips its types
    (`packages/codegen/src/transpile/` writes the scaffolding). The tree-sitter CLI executes it with **its own**
    implementations of the
    `grammar()` / `seq()` / `choice()` / `optional()` DSL runtime to
-   produce the parser artifacts (`.sittir/src/grammar.json`,
+   produce the parser artifacts (`.smtree/src/grammar.json`,
    `node-types.json`, `parser.c`, `parser.wasm`).
-2. **Sittir side.** `evaluate()` (dsl/evaluate.ts) imports the same
-   module and executes it with **sittir's own** implementations of the
+2. **Semmetree side.** `evaluate()` (dsl/evaluate.ts) imports the same
+   module and executes it with **semmetree's own** implementations of the
    same DSL surface, producing the `RawGrammar` the compiler phases
    consume.
 
@@ -50,16 +50,16 @@ keeps the two sides in agreement. Consequences:
   helpers, field-enum synthesis, alias injection) is seen by the parser AND
   by the IR.
 - **Anything minted only in evaluate's post-passes exists only on the
-  sittir side**: it has no parser symbol and therefore no parser-issued
+  semmetree side**: it has no parser symbol and therefore no parser-issued
   kindId — the phantom-kind class the ratchet tracks (see Link). Field-enum
   synthesis moved from an evaluate-only post-pass to `enrich()` for exactly
   this reason — see Phase 0.
-- The two runtimes normalize differently (sittir keeps a lowercase
+- The two runtimes normalize differently (semmetree keeps a lowercase
   `optional` wrapper; tree-sitter lowers it to `CHOICE[x, BLANK]`), so
   DSL-side passes use the dual-case predicates in
   `types/runtime-shapes.ts` to recognize both forms.
 - **Ground truth for "did tree-sitter see it" is
-  `packages/<lang>/.sittir/src/grammar.json`** — not the sittir-side rule
+  `packages/<lang>/.smtree/src/grammar.json`** — not the semmetree-side rule
   map.
 
 ## DSL layer (`dsl/`)
@@ -77,7 +77,7 @@ that runs inside it:
 - **`transform()` / overrides** (`dsl/transform/`) — path-addressed
   structural rewrites of a rule body, the last-resort override form (after
   explicit rule structure and earlier-phase fixes).
-- **DSL primitives** (`dsl/primitives/`) — sittir's implementations of the
+- **DSL primitives** (`dsl/primitives/`) — semmetree's implementations of the
   constructor surface, plus `role()` / `variant()` extensions.
 
 Reference: [glossary/dsl.md](glossary/dsl.md),
@@ -100,7 +100,7 @@ Reference: [glossary/dsl.md](glossary/dsl.md),
 | `dsl/wire/` (override folding into the options object) | [glossary/dsl-wire.md](glossary/dsl-wire.md) |
 | `emitters/` (all generated-output emitters) | [glossary/emitters.md](glossary/emitters.md) |
 | `grammar-shapes/` (typed grammar-shape projections) | [glossary/grammar-shapes.md](glossary/grammar-shapes.md) |
-| `transpile/` (grammar.sittir.ts → .sittir/grammar.js) | [glossary/transpile.md](glossary/transpile.md) |
+| `transpile/` (grammar.smtree.ts → .smtree/grammar.js) | [glossary/transpile.md](glossary/transpile.md) |
 | `types/` (Rule IR, runtime shapes, diagnostics types) | [glossary/types.md](glossary/types.md) |
 | `scripts/` | [glossary/scripts.md](glossary/scripts.md) |
 | `util/` | [glossary/util.md](glossary/util.md) |
@@ -130,7 +130,7 @@ per node in Assemble):
 `RenderRule` excludes the wrapper node types (`optional` / `field` /
 `repeat` / `repeat1`) — their meaning lives in leaf attributes.
 `SimplifiedRule` additionally approaches the flat seq-of-leaves shape
-(assertable via `SITTIR_ASSERT_UNIVERSAL_SHAPE=1`).
+(assertable via `SMTREE_ASSERT_UNIVERSAL_SHAPE=1`).
 
 Wrapper-shape-dependent consumers are rare and live where a real
 `Rule<'link'>` tree is in hand (`link.ts`'s own classification). At
@@ -143,7 +143,7 @@ question there instead of re-deriving it by walking wrappers.
 
 `enrich(base)` runs at module load, **before tree-sitter consumes the
 grammar** — the author writes `grammar(enrich(base), wire({ … }))` in
-`packages/<lang>/grammar.sittir.ts`. Every rewrite therefore reaches both
+`packages/<lang>/grammar.smtree.ts`. Every rewrite therefore reaches both
 the parser and the downstream IR; there is no second authoring layer.
 Mechanical, strictly local passes: unambiguous bare-symbol → `field()`
 wrapping (including inside choice arms), bare/optional keyword promotion
@@ -178,7 +178,7 @@ Reference: [glossary/dsl.md](glossary/dsl.md).
 ## Phase 1: Evaluate (`dsl/evaluate.ts`, `dsl/wire/wire.ts`, `types/runtime-shapes.ts`)
 
 `evaluate(entryPath)` executes the grammar DSL (grammar.js or
-grammar.sittir.ts) with sittir extensions (`role()`, `variant()`,
+grammar.smtree.ts) with semmetree extensions (`role()`, `variant()`,
 `transform()`) and produces a `RawGrammar`. The DSL constructors build
 the shapes tree-sitter's DSL builds — the one rewrite is
 `choice(x, blank())` → `optional(x)`, the same language; `isBlank`,
@@ -194,7 +194,7 @@ compiled reaches the IR unchanged. `wire(config, base?)` folds the declarative o
 patches, groups, renderAs, conflicts, inline) into the
 options object before tree-sitter sees it, and exposes the collected
 metadata to the later phases via its wire context. The DSL globals run in
-two runtimes (sittir's evaluator and tree-sitter's CLI), so
+two runtimes (semmetree's evaluator and tree-sitter's CLI), so
 `types/runtime-shapes.ts` provides dual-case predicates that recognize both
 the lowercase and the tree-sitter-normalized uppercase rule forms.
 
@@ -222,7 +222,7 @@ ceilings).
 
 Link also structures token interiors (`compiler/token-interior.ts`). A `token(seq(...))` that mixes literal text
 with a pattern-bearing slot, and a bare pattern that draws named groups, become a seq of literals and FIELD-named
-slots on the sittir side; the parser rule is untouched. The kind is then a compound stamped `lexed`: its text is read
+slots on the semmetree side; the parser rule is untouched. The kind is then a compound stamped `lexed`: its text is read
 as one token, its template writes the literal runs with adjacency marks, and `interiorOf` (emitters) serializes the
 structure once for the node model, the wrap projection, the leaf registry and
 the per-slot guards.
@@ -329,7 +329,7 @@ Assembled classes expose data only. Template emission is the
 `TemplateEmitter` (`runTemplateEmitter`, emitters/templates.ts), which
 consumes `node.renderRule` per kind (per-form for polymorphs) and enforces
 a slot-preservation gate (each declared slot appears exactly once in the
-output; bypass with `SITTIR_SLOT_PRESERVATION=0`). Other emitters produce
+output; bypass with `SMTREE_SLOT_PRESERVATION=0`). Other emitters produce
 types, factories, `.from()` resolvers, wrap functions, guards, consts, the
 `ir.*` namespace, the native render/node Rust modules, the
 `node-model.json5` snapshot, `overrides.suggested.ts` (only when there are
@@ -343,12 +343,12 @@ Two vocabularies, kept apart. **Grammar diagnostics**
 (`compiler/diagnostics/grammar-diagnostics.ts`) report shapes and
 declarations the grammar's author resolves; each carries its code's
 intrinsic `canProceed`, and they are persisted per grammar to
-`packages/<lang>/.sittir/grammar-diagnostics.json` (committed, so drift
+`packages/<lang>/.smtree/grammar-diagnostics.json` (committed, so drift
 shows up in review). `compile.ts::compileGrammar` gates them twice through
 `assertGatePasses`: the evaluate-time records before link, so a grammar
 tree-sitter rejects is never linked, and the shape records after assemble.
 The grammar's `expectDiagnostics:` floors, per code and per owner, apply
-only at the gate. Inspect via `sittir tool grammar-diagnostics`.
+only at the gate. Inspect via `semmetree tool grammar-diagnostics`.
 
 **Compiler diagnostics** go to the phase sink (`DiagnosticSink`) and print
 in the gen log. A compiler invariant (a fixpoint that never converges, an
@@ -360,7 +360,7 @@ naming event (`AssembledNodeMap.namingEvents`), printed in the gen log as
 
 `kindid-unstamped-symbols`/`kindid-unstamped-literals` (`link.ts`'s
 `reportKindIdStampMisses`) are compiler warnings, not grammar diagnostics:
-they compare sittir's kinds with the parser's ids, and the phantom-kind
+they compare semmetree's kinds with the parser's ids, and the phantom-kind
 ratchet gates the count. A
 stamp miss means a referenced kind or literal never resolved a parser
 kindId — visible now instead of deferring the gap to a native "unknown

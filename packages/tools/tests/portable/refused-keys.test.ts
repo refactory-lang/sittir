@@ -1,7 +1,7 @@
-import { createEngine } from '@sittir/common';
-import { portableOn } from '@sittir/common/testing';
-import python from '@sittir/python';
-import type { Language, PortableLanguageAPI } from '@sittir/types';
+import { createEngine } from '@semmetree/common';
+import { portableOn } from '@semmetree/common/testing';
+import python from '@semmetree/python';
+import type { Language, PortableLanguageAPI } from '@semmetree/types';
 import { describe, expect, it } from 'vitest';
 import { languageByName } from '../../src/languages.ts';
 

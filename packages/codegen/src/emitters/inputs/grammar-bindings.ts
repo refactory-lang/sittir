@@ -1,4 +1,4 @@
-import type { LeadMatch } from '@sittir/model/effects';
+import type { LeadMatch } from '@semmetree/model/effects';
 import type { MergeEntry } from '../../dsl/primitives/merge.ts';
 
 export type BindingsRuleInput =

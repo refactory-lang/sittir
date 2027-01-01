@@ -4,9 +4,9 @@
 // held to that one rule: the engine's guard gives its answer, and a node empty
 // by its slots takes an inner comment and prints it, where every other refuses.
 import { describe, expect, it } from 'vitest';
-import type { AnyUntypedNode, TriviaFacts } from '@sittir/types';
-import { createEngine } from '@sittir/common';
-import { isCoordinate, storesNothingIn } from '@sittir/common/utils';
+import type { AnyUntypedNode, TriviaFacts } from '@semmetree/types';
+import { createEngine } from '@semmetree/common';
+import { isCoordinate, storesNothingIn } from '@semmetree/common/utils';
 import { languageByName } from '../src/languages.ts';
 import { loadCorpusEntries, loadKindIdFromName, loadLanguageForGrammar, loadNodeModel, loadSlotAccessorOf, readNodeModelFile, walkWrappedTree } from '../src/validate/common.ts';
 
@@ -27,7 +27,7 @@ describe.each(['go', 'java', 'python', 'rust', 'scm', 'typescript'])('%s: one ru
 	it.each(['object', 'arena'] as const)('gives a node of an inner kind an inner comment exactly when it is empty by its slots, in %s storage', async (nodeStorage) => {
 		const language = await languageByName(grammar);
 		using engine = await createEngine(language, { nodeStorage });
-		const { hooks } = (await import(`@sittir/${grammar}/api`)) as { hooks: { trivia: TriviaFacts } };
+		const { hooks } = (await import(`@semmetree/${grammar}/api`)) as { hooks: { trivia: TriviaFacts } };
 		const { innerRegions, namedUnits } = hooks.trivia;
 		const accessorOf = await loadSlotAccessorOf(grammar);
 		const comment = INNER_COMMENT[grammar] ?? '/* inner */';
@@ -56,7 +56,7 @@ describe.each(['go', 'java', 'python', 'rust', 'scm', 'typescript'])('%s: one ru
 
 describe('regex: no kind has an inner side', () => {
 	it('has no inner regions, so the parity check has nothing of regex to read', async () => {
-		const { hooks } = (await import('@sittir/regex/api')) as { hooks: { trivia: TriviaFacts } };
+		const { hooks } = (await import('@semmetree/regex/api')) as { hooks: { trivia: TriviaFacts } };
 		expect([...hooks.trivia.innerRegions], 'regex has a kind with an inner side: move regex back into the parity check').toEqual([]);
 	});
 });
@@ -75,7 +75,7 @@ const enumNodes = (grammar: string): readonly EnumNode[] => {
 describe.each(['go', 'java', 'python', 'regex', 'rust', 'scm', 'typescript'])('%s: the named units stand for the nodes the parser names', (grammar) => {
 	it('holds exactly the unit kind ids the parser marks named and visible, and the members of the enum kinds it marks so', async () => {
 		const { language } = await loadLanguageForGrammar(grammar);
-		const { hooks } = (await import(`@sittir/${grammar}/api`)) as { hooks: { trivia: TriviaFacts } };
+		const { hooks } = (await import(`@semmetree/${grammar}/api`)) as { hooks: { trivia: TriviaFacts } };
 		const kindId = await loadKindIdFromName(grammar);
 		const isNamed = (id: number): boolean => language.nodeTypeIsNamed(id) && language.nodeTypeIsVisible(id);
 		const units = [...(await loadNodeModel(grammar)).unitKinds].map(kindId).filter(isNamed);

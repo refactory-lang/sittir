@@ -3,10 +3,10 @@
  * slot is optional and its list is never empty: what the slot reads passes
  * back, and an empty array leaves the slot out.
  *
- * Compile-time only: `pnpm --filter @sittir/python type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/python type-check`.
  */
 
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import python from '../src/index.ts';
 import type * as T from '../src/types.ts';
 

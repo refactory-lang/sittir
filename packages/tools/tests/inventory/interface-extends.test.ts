@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import { Query } from 'web-tree-sitter';
-import { bindingPatterns } from '@sittir/codegen/bindings';
+import { bindingPatterns } from '@semmetree/codegen/bindings';
 import { deriveVocabulary } from '../../src/inventory/index.ts';
 import { loadLanguageForGrammar, treeParser } from '../../src/validate/common.ts';
 

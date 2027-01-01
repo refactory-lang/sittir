@@ -1,4 +1,4 @@
-import type { Seat } from '@sittir/types';
+import type { Seat } from '@semmetree/types';
 import type { ImplementsClause as typescriptImplementsClause } from '../../packages/typescript/src/types.ts';
 import type { Parameters as scmParameters } from '../../packages/scm/src/types.ts';
 import type { ComprehensionClauses as pythonComprehensionClauses } from '../../packages/python/src/types.ts';

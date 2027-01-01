@@ -6,10 +6,10 @@ import { spelledTriviaBuilders } from './engine.ts';
 import { defaultTriviaForm } from '../compiler/model/spelled-trivia.ts';
 import { asciiJson } from '../util/generated-source.ts';
 import type { AssembledAlias } from '../compiler/model/node-map.ts';
-import { findOwnKindEntry } from '@sittir/model/symbol-table';
+import { findOwnKindEntry } from '@semmetree/model/symbol-table';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import type { AuthoredCompound } from '../compiler/model/node-map.ts';
-import type { FullForm } from '@sittir/model/node-model-members';
+import type { FullForm } from '@semmetree/model/node-model-members';
 import type { NodeMap } from '../compiler/types.ts';
 import { isNonEmpty, isBuilderTextLeaf } from '../compiler/model/node-map.ts';
 import { bareNumberShape, interiorSlotGuards, numberInputTest, numberInputType, numberTextArgs, looseRefusal, numericInputRefusal } from './interior.ts';
@@ -107,12 +107,12 @@ export function importsOf(source: string, typeOnly: boolean, names: readonly [st
 
 const IMPORT_CANDIDATES: readonly ModuleImport[] = [
 	{ kind: 'namespaceImport', source: './raw.js', name: 'F', typeOnly: false },
-	importsOf('@sittir/common/utils', false, ['numberText', 'spelledInterior']),
+	importsOf('@semmetree/common/utils', false, ['numberText', 'spelledInterior']),
 	{ kind: 'namespaceImport', source: '../types-internal.js', name: 'T', typeOnly: true },
 	importsOf('../kinds.js', false, ['TSKindId']),
-	importsOf('@sittir/common/utils', false, ['Delimiter']),
-	importsOf('@sittir/types', true, [TYPES_IMPORT_ALWAYS, ...TYPES_IMPORT_OPTIONAL]),
-	importsOf('@sittir/common/utils', false, [
+	importsOf('@semmetree/common/utils', false, ['Delimiter']),
+	importsOf('@semmetree/types', true, [TYPES_IMPORT_ALWAYS, ...TYPES_IMPORT_OPTIONAL]),
+	importsOf('@semmetree/common/utils', false, [
 		'configArguments',
 		'configFieldOr',
 		'currentHandle',

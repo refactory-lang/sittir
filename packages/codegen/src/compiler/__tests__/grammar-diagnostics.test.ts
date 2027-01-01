@@ -4,13 +4,13 @@ import { describe, expect, it } from 'vitest';
 import { structuralBuilder } from '../../dsl/builders.ts';
 import { buildRuleCatalog } from '../rule-catalog.ts';
 import { collectGrammarDiagnostics, collectGrammarDiagnosticsForGrammar, evaluateRecords, GrammarDiagnosticError } from '../diagnostics/grammar-diagnostics.ts';
-import { blockedRecords } from '@sittir/model/grammar-diagnostics';
+import { blockedRecords } from '@semmetree/model/grammar-diagnostics';
 import { diagnoseSlotGrouping } from '../diagnostics/slot-grouping.ts';
-import type { SimplifiedRule } from '@sittir/model/rule';
+import type { SimplifiedRule } from '@semmetree/model/rule';
 import type { RawGrammar } from '../types.ts';
 import { type GeneratedIdTables } from '../../dsl/symbol-table.ts';
 import { AssembledEnum } from '../model/node-map.ts';
-import { CHOICE, SEQ, STRING } from '@sittir/model/rule-types';
+import { CHOICE, SEQ, STRING } from '@semmetree/model/rule-types';
 import { ENRICH_SHAPES } from '../../dsl/enrich-shapes.ts';
 
 function buildRawGrammar(rules: Record<string, unknown>, inline: string[] = [], supertypes: string[] = []): RawGrammar {
@@ -379,7 +379,7 @@ describe('grammar diagnostics preflight', () => {
 			]
 		};
 
-		// Mirrors the `expectDiagnostics:` block typescript's own grammar.sittir.ts
+		// Mirrors the `expectDiagnostics:` block typescript's own grammar.smtree.ts
 		// declares for `_object_type_group1` — the exception now lives entirely
 		// in the grammar's own declaration, not in a `grammar === 'typescript'`
 		// string comparison.

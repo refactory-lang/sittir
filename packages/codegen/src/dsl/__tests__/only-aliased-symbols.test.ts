@@ -32,9 +32,9 @@ describe('isComplexBody', () => {
 
 describe('python print lists', () => {
 	it('keep the alias-only hidden rule out of the fold', () => {
-		const grammar = JSON.parse(readFileSync(new URL('../../../../python/.sittir/src/grammar.json', import.meta.url), 'utf8')) as { rules: Record<string, unknown> };
+		const grammar = JSON.parse(readFileSync(new URL('../../../../python/.smtree/src/grammar.json', import.meta.url), 'utf8')) as { rules: Record<string, unknown> };
 		expect(JSON.stringify(grammar.rules['expression_list'])).not.toContain('_print_chevron_arguments');
-		const parser = readFileSync(new URL('../../../../python/.sittir/src/parser.c', import.meta.url), 'utf8');
+		const parser = readFileSync(new URL('../../../../python/.smtree/src/parser.c', import.meta.url), 'utf8');
 		expect(parser).not.toContain('alias_sym_print_chevron_arguments');
 	});
 });

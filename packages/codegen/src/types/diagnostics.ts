@@ -1,5 +1,5 @@
-import type { RuleId, Rule } from '@sittir/model/rule';
-import type { Diagnostic, GrammarDiagnostic } from '@sittir/model/diagnostics';
+import type { RuleId, Rule } from '@semmetree/model/rule';
+import type { Diagnostic, GrammarDiagnostic } from '@semmetree/model/diagnostics';
 
 export interface CompilerDiagnostic<TSubject = Rule | unknown> extends Diagnostic {
 	readonly scope: 'compiler';

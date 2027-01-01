@@ -3,8 +3,8 @@ import { readFileSync } from 'node:fs';
 import { performance } from 'node:perf_hooks';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { createEngine } from '@sittir/common';
-import { PLAIN_KINDS, toNodeData } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { PLAIN_KINDS, toNodeData } from '@semmetree/common/utils';
 import { loadSlotAccessorOf, wrappedNodesOf } from '../validate/common.ts';
 
 v8.setFlagsFromString('--allow-natives-syntax');
@@ -63,6 +63,6 @@ const parsed = async (grammar: string, file: string): Promise<void> => {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
 	await built();
-	await parsed('rust', 'rust/crates/sittir-core/src/engine.rs');
+	await parsed('rust', 'rust/crates/semmetree-core/src/engine.rs');
 	await parsed('typescript', 'packages/common/src/create-engine.ts');
 }

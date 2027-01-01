@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { grammarPackage, sittirDirOf } from '../../../grammars.ts';
+import { grammarPackage, semmetreeDirOf } from '../../../grammars.ts';
 import { readJoinSeams, type TightSeamRecord } from '../join-seams/file.ts';
 import { SPACE_IS_PARSE_ERROR } from '../join-seams/oracle.ts';
 
 function tightAt(grammar: string, seam: string): readonly TightSeamRecord[] {
-	const file = readJoinSeams(sittirDirOf(grammarPackage(grammar)));
+	const file = readJoinSeams(semmetreeDirOf(grammarPackage(grammar)));
 	if (file === undefined) throw new Error(`${grammar} has no committed join seams; regenerate ${grammar}`);
 	return file.tight.filter((record) => record.seam === seam);
 }

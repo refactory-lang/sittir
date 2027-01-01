@@ -12,7 +12,7 @@
 //! `rename` attribute is set.
 
 use indexmap::IndexMap;
-use sittir_core::types::{FieldValue, KindId, Source, Span, UntypedNode};
+use semmetree_core::types::{FieldValue, KindId, Source, Span, UntypedNode};
 use std::collections::HashSet;
 
 // Arbitrary KindId values used for test fixtures — shape tests do not

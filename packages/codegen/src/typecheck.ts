@@ -52,7 +52,7 @@ export interface TypeCheckProbe {
 }
 
 export function probeDiagnostics(probe: TypeCheckProbe, cwd: string): TypeCheckDiagnostic[] {
-	const dir = mkdtempSync(join(tmpdir(), 'sittir-probe-'));
+	const dir = mkdtempSync(join(tmpdir(), 'semmetree-probe-'));
 	try {
 		const include = Object.entries(probe.sources).map(([name, text]) => {
 			const path = join(dir, name);

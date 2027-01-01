@@ -1,8 +1,8 @@
 import { nameChangeAt } from './name-text.ts';
 import type { NodeMap } from '../types.ts';
-import { guaranteesOne } from '@sittir/model/multiplicity';
-import { CHOICE, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
-import type { RenderRule } from '@sittir/model/rule';
+import { guaranteesOne } from '@semmetree/model/multiplicity';
+import { CHOICE, SEQ, STRING, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
+import type { RenderRule } from '@semmetree/model/rule';
 import { AbstractAssembledCompound, AssembledSupertype, foldedKindOf, canonicalSeparatedListField, isFixedTextLeaf, isFoldedCopy, isMultiple, nodeOfRef, isRequired, ownedSlotsOf, slotWrittenAt, type NodeBackedRef } from './node-map.ts';
 import { matchesWordShape } from '../../util/word-matcher.ts';
 import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';

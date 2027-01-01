@@ -1,10 +1,10 @@
-import type { TreeMember, TreeToken } from '@sittir/types';
+import type { TreeMember, TreeToken } from '@semmetree/types';
 import type { TreeHandle } from './read.ts';
 import { dataOf, isHandle, isObjectNode, isRecordPosition, readOfLink, resolveRoot, type ObjectLink } from './handle.ts';
 
 export type { TreeToken };
 
-export const TREE: typeof TreeMember = Symbol('sittir.tree') as typeof TreeMember;
+export const TREE: typeof TreeMember = Symbol('semmetree.tree') as typeof TreeMember;
 
 type Holder = { [TREE]?: TreeToken | null };
 

@@ -1,5 +1,5 @@
 {
-	"name": "sittir",
+	"name": "semmetree",
 	"version": "0.1.0",
 	"private": true,
 	"description": "Generate typed IR builders from tree-sitter grammars",
@@ -7,7 +7,7 @@
 	"author": "Pradeep Mouli",
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/sittir/sittir.git"
+		"url": "https://github.com/refactory-lang/sittir.git"
 	},
 	"workspaces": [
 		"packages/*"
@@ -22,7 +22,7 @@
 		"format": "oxfmt .",
 		"format:check": "oxfmt --check .",
 		"fresh": "pnpm clean:all && pnpm install",
-		"setup": "pnpm install --frozen-lockfile --prefer-offline && pnpm run hooks:install && pnpm -r --filter './rust/crates/sittir-*' run build",
+		"setup": "pnpm install --frozen-lockfile --prefer-offline && pnpm run hooks:install && pnpm -r --filter './rust/crates/semmetree-*' run build",
 		"hooks:install": ".githooks/install",
 		"check:published": "tsx packages/tools/src/scripts/published-shape.ts",
 		"lint": "oxlint -c oxlint.config.ts .",
@@ -51,16 +51,16 @@
 		"changeset": "changeset",
 		"changeset:version": "changeset version",
 		"changeset:publish": "pnpm run build:packages && changeset publish",
-		"docs": "pnpm --filter @sittir/common run build && typedoc"
+		"docs": "pnpm --filter @semmetree/common run build && typedoc"
 	},
 	"devDependencies": {
 		"@changesets/changelog-github": "^0.6.0",
 		"@changesets/cli": "^2.30.0",
 		"@napi-rs/cli": "catalog:",
-		"@sittir/common": "workspace:*",
-		"@sittir/python": "workspace:*",
-		"@sittir/rust": "workspace:*",
-		"@sittir/typescript": "workspace:*",
+		"@semmetree/common": "workspace:*",
+		"@semmetree/python": "workspace:*",
+		"@semmetree/rust": "workspace:*",
+		"@semmetree/typescript": "workspace:*",
 		"@types/node": "^25.6.0",
 		"@vitest/coverage-v8": "^4.1.6",
 		"oxfmt": "^0.45.0",

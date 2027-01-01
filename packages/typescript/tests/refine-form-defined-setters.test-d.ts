@@ -1,11 +1,11 @@
 /**
  * Type-level pins: a field a refine form pins has no `$with` setter.
  *
- * Compile-time only: `pnpm --filter @sittir/typescript type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/typescript type-check`.
  */
 
 import typescript from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const loose = await createEngine(typescript);
 const strict = await createEngine(typescript, { api: 'strict' });

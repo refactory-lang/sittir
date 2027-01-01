@@ -3,7 +3,7 @@ import { computeTriviaPlacementCensus, runTriviaPlacement } from '../trivia-plac
 import { ORPHANS, PROBES } from './helpers/trivia-sources.ts';
 import { releaseTrackedEngines } from '../../../tests/helpers/track-engines.ts';
 
-vi.mock('@sittir/common', async (importOriginal) => (await import('../../../tests/helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@sittir/common')>()));
+vi.mock('@semmetree/common', async (importOriginal) => (await import('../../../tests/helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@semmetree/common')>()));
 afterAll(releaseTrackedEngines);
 
 const GRAMMARS = ['rust', 'typescript', 'python'] as const;

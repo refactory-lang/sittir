@@ -1,5 +1,5 @@
 import { afterAll, describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import typescript from '../src/index.ts';
 
 describe.each(['object', 'arena'] as const)('a nested config option reaches the child it belongs to, %s storage', (nodeStorage) => {
