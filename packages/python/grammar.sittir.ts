@@ -11,6 +11,7 @@
 import base from './base.ts';
 import resolutions from './.sittir/resolutions.json' with { type: 'json' };
 import upstreamGrammar from 'tree-sitter-python/src/grammar.json' with { type: 'json' };
+import type { GrammarRule } from '@sittir/model/grammar-json';
 import {
 	role,
 	field,
