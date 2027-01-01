@@ -686,6 +686,8 @@ Every node also gets the key it resolved to as its `typeKey`: the key the engine
  */
 ```
 
+A slot whose references are hydrated has its final values, so its names are stamped here (`AssembledNonterminal::stampNames`).
+
 ### `packages/codegen/src/compiler/assemble.ts::markUserFacing`
 
 ```text

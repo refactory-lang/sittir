@@ -630,13 +630,22 @@ The distinct field labels (`NodeRef::parseName`) of a slot's values: the fields 
 ```text
 /**
  * Project a slot's names from its `values` + `fieldName`, as a pure function.
- * PROJECTIONS, not stored fields: `parseNames` is the live set of CST
- * kinds tree-sitter emits (per-value `parseKind.name`, underscore RETAINED), so
- * it can't go stale across `mergeSlotsByName`'s value-union. The leading `_` is
+ * `parseNames` is the set of CST kinds tree-sitter emits (per-value
+ * `parseKind.name`, underscore RETAINED). The leading `_` is
  * trimmed ONLY in `storageName` (the TS-facing identity). camelCase projections
  * derive from `storageName`, never from the identity.
  */
 ```
+
+A slot asks it on every look until `AssembledNonterminal::stampNames` keeps the answer.
+
+### `packages/codegen/src/compiler/model/node-map.ts::SlotNames`
+
+The names `projectSlotNaming` gives a slot, and the ones `AssembledNonterminal` answers its own name getters from.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::stampNames`
+
+Works out the slot's names and keeps them, so a later look at one reads it instead of going through the slot's values again. `hydrateSlotRefs` stamps each slot as soon as its references are hydrated: from there on no step changes a slot's values, while before it `linkFolds` still points references at other kinds and takes values out. An unstamped slot, one made by `.with(overrides)` included, works its names out from its values at each look.
 
 #### body
 
@@ -1253,8 +1262,8 @@ literals are lexeme fragments and take no kind.
  *
  * Naming properties (`storageName`, `name`, `propertyName`,
  * `paramName`, `parseNames`) are computed getters derived from `values` +
- * `fieldName` via {@link projectSlotNaming}. They are never stored or spread
- * — use `.with(overrides)` to create a modified copy.
+ * `fieldName` via {@link projectSlotNaming}, and kept once `stampNames` has run.
+ * They are never spread — use `.with(overrides)` to create a modified copy.
  */
 ```
 

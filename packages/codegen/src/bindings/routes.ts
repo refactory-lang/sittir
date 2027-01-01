@@ -1820,16 +1820,48 @@ export function mountHoldersOf(model: SlotModel, kind: string): readonly MountHo
 	return byKind.get(kind) ?? [];
 }
 
-export function formsOf(model: SlotModel, kind: string, seen: ReadonlySet<string> = new Set()): readonly string[] {
+interface NestedForm {
+	readonly kind: string;
+	readonly copies: boolean;
+}
+
+interface ModelForms {
+	readonly nested: ReadonlyMap<string, readonly NestedForm[]>;
+	readonly known: Map<string, readonly string[]>;
+}
+
+const modelForms = new WeakMap<SlotModel, ModelForms>();
+
+function formsIn(model: SlotModel): ModelForms {
+	let forms = modelForms.get(model);
+	if (forms === undefined) {
+		const nested = new Map<string, NestedForm[]>();
+		for (const other of model.values()) {
+			const copied = formOfItsSource(other) ? other.splitFrom : null;
+			for (const of of new Set([copied, other.variantOf])) if (of !== null) (nested.get(of) ?? nested.set(of, []).get(of)!).push({ kind: other.kind, copies: of === copied });
+		}
+		modelForms.set(model, (forms = { nested, known: new Map() }));
+	}
+	return forms;
+}
+
+export function formsOf(model: SlotModel, kind: string): readonly string[] {
+	const { known } = formsIn(model);
+	let forms = known.get(kind);
+	if (forms === undefined) known.set(kind, (forms = formsWithin(model, kind, new Set())));
+	return forms;
+}
+
+function formsWithin(model: SlotModel, kind: string, seen: ReadonlySet<string>): readonly string[] {
 	if (seen.has(kind)) return [];
 	const within = new Set([...seen, kind]);
 	const node = modelNode(model, kind);
 	const supertype = node?.modelType === 'supertype';
-	const nested = [...model.values()].filter((other) => (other.splitFrom === kind && formOfItsSource(other)) || (supertype && other.variantOf === kind));
-	const source = node?.splitFrom != null && noDisplayOfItsOwn(node) ? formsOf(model, node.splitFrom, within) : [];
-	const reached = [kind, ...nested.flatMap((other) => formsOf(model, other.kind, within)), ...source];
+	const nested = (formsIn(model).nested.get(kind) ?? []).filter(({ copies }) => copies || supertype);
+	const source = node?.splitFrom != null && noDisplayOfItsOwn(node) ? formsWithin(model, node.splitFrom, within) : [];
+	const reached = [kind, ...nested.flatMap((other) => formsWithin(model, other.kind, within)), ...source];
 	const standing = supertype ? node.subtypes.filter((subtype) => copyOfAVariantAmong(model, subtype, reached)) : [];
-	return [...new Set([...reached, ...standing.flatMap((copy) => formsOf(model, copy, within))])];
+	return [...new Set([...reached, ...standing.flatMap((copy) => formsWithin(model, copy, within))])];
 }
 
 function copyOfAVariantAmong(model: SlotModel, kind: string, forms: readonly string[]): boolean {

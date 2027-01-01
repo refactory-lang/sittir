@@ -829,6 +829,7 @@ function hydrateSlots(
 			reportedAbsentNames: cfg.reportedAbsentNames,
 			grammar: cfg.grammar
 		});
+		slot.stampNames();
 	}
 }
 
