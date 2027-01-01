@@ -11571,7 +11571,7 @@ The store a slot's place takes: a count writes its word, a presence bit sets its
 
 ### `packages/codegen/src/emitters/factories.ts::Backend`
 
-Which construction a builder module's builders end in: `objects`, a node's data and the view of it (`factories/objects.ts`), `records`, the record stores (`factories/records.ts`), or `drafts`, a construction staged in the session of the callback that builds it (`factories/draft.ts`). The modules come from one pass over the node map, and the backends hold that pass's `DataConstructors`, so a kind's slots and a leaf's spelling check are written once, in `factories/data.ts`, and each builder calls them; only what follows differs. The objects backend also holds the pass's `ObjectViewTable`. The records backend holds its `BuiltViewTable`, which only its tails write to, and the texts of the setters. A kind has one set of setters for both storages, which end in `setSlots`, and they go to a module of their own (`factories/setters.ts`).
+Which construction a builder module's builders end in: `objects`, a node's data and the view of it (`objects/build.ts`), `records`, the record stores (`factories/records.ts`), or `drafts`, a construction staged in the session of the callback that builds it (`draft/build.ts`). The modules come from one pass over the node map, and the backends hold that pass's `DataConstructors`, so a kind's slots and a leaf's spelling check are written once, in `factories/data.ts`, and each builder calls them; only what follows differs. The objects backend also holds the pass's `ObjectViewTable`. The records backend holds its `BuiltViewTable`, which only its tails write to, and the texts of the setters. A kind has one set of setters for both storages, which end in `setSlots`, and they go to a module of their own (`factories/setters.ts`).
 
 ### `packages/codegen/src/emitters/factories.ts::stageLine`
 
@@ -11627,7 +11627,7 @@ One wrapper of a slot's chain: its kind and the slot it holds its content in.
 
 ### `packages/codegen/src/emitters/draft-kinds.ts::DraftKindTable`
 
-Collects one pass's draft facts for `factories/draft.ts` and writes them as functions. Each question a draft asks about a kind is one function with a `switch` on the kind id, and kinds with the same answer share a case, so nothing is looked up in a table when a program runs and nothing is built when it loads.
+Collects one pass's draft facts for `draft/build.ts` and writes them as functions. Each question a draft asks about a kind is one function with a `switch` on the kind id, and kinds with the same answer share a case, so nothing is looked up in a table when a program runs and nothing is built when it loads.
 
 ### `packages/codegen/src/emitters/draft-kinds.ts::DraftKindTable::add`
 
@@ -11643,7 +11643,7 @@ Adds a leaf kind with the call that checks its text (`DataConstructors.text`). `
 
 ### `packages/codegen/src/emitters/draft-kinds.ts::DraftKindTable::lines`
 
-The source of the functions `factories/draft.ts` answers a draft with (`DraftFunctions`), `triviaInterior` apart. A kind is written as its id with the member's name beside it. A parameter no case reads is written with an underscore, and a function without cases as its answer for every other kind alone.
+The source of the functions `draft/build.ts` answers a draft with (`DraftFunctions`), `triviaInterior` apart. A kind is written as its id with the member's name beside it. A parameter no case reads is written with an underscore, and a function without cases as its answer for every other kind alone.
 
 ### `packages/codegen/src/emitters/draft-kinds.ts::triviaInteriorLines`
 
@@ -11721,6 +11721,10 @@ The functions declared so far, in the order the builders were emitted: the body 
 
 The builders a piece of generated code calls or passes on, each once, in the order it names them. A name inside a quoted string, as in a refusal's message, does not count.
 
+### `packages/codegen/src/emitters/factories.ts::optionSlotsImportLine`
+
+A builder module's import of the option slot functions, from the folder that module reaches `factories/` by.
+
 ### `packages/codegen/src/emitters/factories.ts::FactoryEmitter::finalizeWith`
 
 `factories/with.ts`: the `$with` setter functions of every kind, one for each setter name. The node views of both storages name them, so they stand in neither storage's own module.
@@ -11735,7 +11739,7 @@ The text of `factories/records.ts`: the record backend's builders, with the same
 
 ### `packages/codegen/src/emitters/factories.ts::FactoryEmitter::finalizeDrafts`
 
-The text of `factories/draft.ts`: each builder with the object builder's parameters and data constructor, ending in `stageNode` or `stageLeaf`. It has no overloads and no factory map, since nothing names it but the dispatch of `factories/raw.ts`, which types it by the object module, and a callback's `build` is typed from the engine's own namespace.
+The text of `draft/build.ts`: each builder with the object builder's parameters and data constructor, ending in `stageNode` or `stageLeaf`. It has no overloads and no factory map, since nothing names it but the dispatch of `factories/raw.ts`, which types it by the object module, and a callback's `build` is typed from the engine's own namespace.
 
 ### `packages/codegen/src/emitters/factories.ts::FactoryEmitter::finalizeData`
 
@@ -11743,7 +11747,7 @@ The text of `factories/data.ts`: the pass's data constructors (`DataConstructors
 
 ### `packages/codegen/src/emitters/factories.ts::FactoryEmitter::finalizeDispatch`
 
-The text of `factories/raw.ts`, the module every other module imports builders from. It re-exports `objects.ts` and replaces each exported builder function with one that runs the same builder of the backend of the engine in scope (`dispatched`, `recordBuilders`): the record builders in an engine that builds records, the object builders otherwise. The storage is chosen on each call, since an engine can be created after the module is imported. Each dispatching builder names its own object builder, never the object module as a value, and its call is marked pure, so a bundler keeps only the builders a program reaches. A builder that `records.ts` lacks is refused here, at generation: at run time it would build an object node inside an engine that builds records. A builder constant (a kind id) is re-exported as it is. Every builder it exports dispatches, so a validator that scopes them to an engine (`loadScopedBuilders`) builds in that engine's backend. The record module is typed by the object module's types: both are generated from the same signatures, and TypeScript cannot prove two copies of a generic overload set assignable to each other.
+The text of `factories/raw.ts`, the module every other module imports builders from. It re-exports `objects/build.ts` and replaces each exported builder function with one that runs the same builder of the backend of the engine in scope (`dispatched`, `recordBuilders`): the record builders in an engine that builds records, the object builders otherwise. The storage is chosen on each call, since an engine can be created after the module is imported. Each dispatching builder names its own object builder, never the object module as a value, and its call is marked pure, so a bundler keeps only the builders a program reaches. A builder that `records.ts` lacks is refused here, at generation: at run time it would build an object node inside an engine that builds records. A builder constant (a kind id) is re-exported as it is. Every builder it exports dispatches, so a validator that scopes them to an engine (`loadScopedBuilders`) builds in that engine's backend. The record module is typed by the object module's types: both are generated from the same signatures, and TypeScript cannot prove two copies of a generic overload set assignable to each other.
 
 After the exports it marks each builder that takes a fixed number of arguments (`counted`), with the count the objects module recorded for it as it was written (`Backend`'s `counts`). The exports themselves are unchanged by the marks.
 
@@ -13506,7 +13510,19 @@ The setter functions themselves, one for each setter name whatever kinds have it
 
 ### `packages/codegen/src/emitters/node-members.ts::ObjectViewTable::add`
 
-Holds the lines of a kind's view for `objects/views.ts`. A second view for a kind fails generation.
+Holds a kind's view for `objects/views.ts`. A second view for a kind fails generation.
+
+### `packages/codegen/src/emitters/node-members.ts::ObjectViewTable::viewOfBuilt`
+
+The name of the view a builder calls, for the builder that is writing the call: recording it here is what makes `objects/views.ts` export that view and `objects/build.ts` import it.
+
+### `packages/codegen/src/emitters/node-members.ts::ObjectViewTable::builtViewNames`
+
+The views some builder calls, sorted: the names `objects/build.ts` imports.
+
+### `packages/codegen/src/emitters/node-members.ts::viewName`
+
+The name of the view function of a kind, from the name its functions start with.
 
 ### `packages/codegen/src/emitters/node-members.ts::ObjectViewTable::has`
 

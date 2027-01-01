@@ -203,12 +203,14 @@ const VIEW_ARGUMENTS = ['data', 'handle', 'route'];
 
 const givenParameters = (given: readonly string[]): string[] => given.map((name) => `${name}?: unknown`);
 
-export function objectViewLines({ members, type, accessors, setters, plan, list, trivia, shapes, root, verbatim }: ObjectView): string[] {
+const viewName = (members: string): string => `${members}$view`;
+
+export function objectViewLines({ members, type, accessors, setters, plan, list, trivia, shapes, root, verbatim }: ObjectView, exported = false): string[] {
 	return [
 		...accessorMemberLines(members, accessors, list?.owns, verbatim),
 		...groupSeatMemberLines(plan, members),
 		...(list?.hoisted ?? []),
-		`function ${members}$view(${[...VIEW_PARAMETERS, ...givenParameters(list?.given ?? [])].join(', ')}): object {`,
+		`${exported ? 'export ' : ''}function ${viewName(members)}(${[...VIEW_PARAMETERS, ...givenParameters(list?.given ?? [])].join(', ')}): object {`,
 		...(list?.prelude ?? []),
 		'  const node = {',
 		`    $type: ${type},`,
@@ -244,11 +246,21 @@ export function objectViewLines({ members, type, accessors, setters, plan, list,
 }
 
 export class ObjectViewTable {
-	readonly #views = new Map<string, Pick<ObjectView, 'members' | 'setters'> & { readonly given: readonly string[]; readonly lines: readonly string[] }>();
+	readonly #views = new Map<string, ObjectView>();
+	readonly #built = new Set<string>();
 
 	add(kind: string, view: ObjectView): void {
 		if (this.#views.has(kind)) throw new Error(`object views: ${kind} has two builders that each write its view`);
-		this.#views.set(kind, { members: view.members, setters: view.setters, given: view.list?.given ?? [], lines: objectViewLines(view) });
+		this.#views.set(kind, view);
+	}
+
+	viewOfBuilt(members: string): string {
+		this.#built.add(members);
+		return viewName(members);
+	}
+
+	builtViewNames(): readonly string[] {
+		return [...this.#built].map(viewName).sort();
 	}
 
 	has(kind: string): boolean {
@@ -261,12 +273,10 @@ export class ObjectViewTable {
 		return view.setters;
 	}
 
-	/** The name of each setter function a node's `$with` names, in order. */
 	setterFunctionNames(): readonly string[] {
 		return this.#setterNames().map(setterMember);
 	}
 
-	/** The setter functions themselves, one for each setter name, whatever kinds have it. */
 	setterFunctionLines(): string[] {
 		return this.#setterNames().flatMap((name) => [
 			`export function ${setterMember(name)}(this: WithMembers, ...args: unknown[]): unknown {`,
@@ -285,13 +295,14 @@ export class ObjectViewTable {
 			labels.set(call, [...(labels.get(call) ?? []), `    case ${id} /* ${name} */:`]);
 		};
 		for (const { entry, node } of nodes) {
-			const { members, given } = this.#views.get(node.kind)!;
-			label(`${members}$view(${[...VIEW_ARGUMENTS, ...given].join(', ')})`, entry, node.typeName);
+			const { members, list } = this.#views.get(node.kind)!;
+			label(`${viewName(members)}(${[...VIEW_ARGUMENTS, ...(list?.given ?? [])].join(', ')})`, entry, node.typeName);
 		}
 		for (const { entry, interior } of leaves) label(`${interior ? 'interiorLeafView' : 'leafView'}(${VIEW_ARGUMENTS.join(', ')})`, entry, entry.member);
-		const given = [...new Set([...this.#views.values()].flatMap((view) => view.given))];
+		const views = [...this.#views.values()];
+		const given = [...new Set(views.flatMap((view) => view.list?.given ?? []))];
 		return [
-			...[...this.#views.values()].flatMap(({ lines }) => lines),
+			...views.flatMap((view) => objectViewLines(view, this.#built.has(view.members))),
 			`export function viewNode(${[...VIEW_PARAMETERS, ...givenParameters(given)].join(', ')}): object {`,
 			'  switch (data.$type) {',
 			...[...labels].flatMap(([call, cases]) => [...cases, `      return ${call};`]),

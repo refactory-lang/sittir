@@ -138,7 +138,7 @@ The optional `hydrate` hook reuses the grammar's `hydrateChild` for a shallow ch
 
 ### `packages/types/src/engine-api.ts::LanguageHooks::draftBuilders`
 
-The language's draft builders (`factories/draft.ts`), loaded with every engine so that a synchronous callback can build through them.
+The language's draft builders (`draft/build.ts`), loaded with every engine so that a synchronous callback can build through them.
 
 ### `packages/types/src/engine-api.ts::LanguageHooks::resolveSlot`
 
