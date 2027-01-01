@@ -499,16 +499,13 @@ describe("a doc comment's text stands between its marks", () => {
 		['java', 'comment.block', '* x ', '/* * x */'],
 		['csharp', 'comment.block', '* x ', '/* * x */'],
 		['rust', 'comment.block', '! jquery ', '/* ! jquery */'],
+		['rust', 'comment.block', '* x ', '/* * x */'],
 		['rust', 'comment.line', '/x', '// /x'],
 		['csharp', 'comment.line', '/x', '// /x'],
 		['rust', 'comment.line', '!x', '// !x'],
 		['rust', 'comment.html', '<!--! n', '// ! n']
 	])('puts a space in front of a plain comment %s would read as a doc comment: a %s of %j', async (grammar, path, value, text) => {
 		expect(await written(grammar, { $path: path, $value: value })).toBe(text);
-	});
-
-	it.fails('puts a space in front of a plain block comment rust would read as a doc comment: the grammar does not yet say that `/***` is plain, so no `/**` is spaced', async () => {
-		expect(await written('rust', { $path: 'comment.block', $value: '* x ' })).toBe('/* * x */');
 	});
 
 	it.each([

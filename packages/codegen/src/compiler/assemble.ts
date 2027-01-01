@@ -331,7 +331,7 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 	const trees = { nodes, rules: normalized.normalizedRules };
 	stampDelimiterTokens(trees);
 	stampFullForms(trees, wordMatcherRegex);
-	stampDelimited(trees, wordMatcherRegex, normalized.lineEndings.breaks.chars);
+	stampDelimited(trees, wordMatcherRegex, normalized.lineEndings.breaks.chars, new Set(ruleListParts(normalized.externals ?? []).names));
 	recordUnguardedDelimiters(trees, ctx);
 	resolveCollidingNames(nodes, ctx);
 	resolveIrKeys(nodes);

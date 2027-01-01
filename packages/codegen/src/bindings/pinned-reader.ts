@@ -680,7 +680,8 @@ function containerFact(
 	};
 }
 
-const DIRECTIVES: ReadonlySet<string> = new Set(['claim', 'empty', 'part', 'reason', 'value']);
+const DIRECTIVES: ReadonlySet<string> = new Set(['claim', 'default', 'empty', 'part', 'reason', 'value']);
+const CLAIM_DIRECTIVES = ['default', 'part', 'value'] as const;
 
 function directivesOf(predicates: readonly Predicate.Parsed[]): ReadonlyMap<string, string | true> {
 	const out = new Map<string, string | true>();
@@ -710,6 +711,12 @@ function partOf(declared: string | true | undefined, origin: PatternOrigin): str
 	return declared === true ? refuse(origin, '#set! part names the path whose part the capture reads as') : declared;
 }
 
+function defaultOf(declared: string | true | undefined, marksKind: boolean, origin: PatternOrigin): boolean {
+	if (declared === undefined) return false;
+	if (declared !== true) refuse(origin, `#set! default takes no value, not ${declared}`);
+	return marksKind || refuse(origin, '#set! default stands on a top-level claim of a kind');
+}
+
 function claimName(capture: string): Pick<ClaimFact, 'vocab' | 'place'> {
 	const dot = capture.lastIndexOf('.');
 	const suffix = capture.slice(dot + 1);
@@ -736,6 +743,13 @@ function emptySlotOf({ nodes, predicates }: Pattern, whole: PatternNode | undefi
 function reasonOf(predicates: readonly Predicate.Parsed[]): string | null {
 	const reason = directivesOf(predicates).get('reason');
 	return typeof reason === 'string' ? reason : null;
+}
+
+function refuseUncarried({ predicates }: Pattern, claims: readonly ClaimFact[], origin: PatternOrigin): void {
+	if (claims.some((claim) => claim.toplevel)) return;
+	const directives = directivesOf(predicates);
+	const uncarried = CLAIM_DIRECTIVES.find((directive) => directives.has(directive));
+	if (uncarried !== undefined) refuse(origin, `#set! ${uncarried} stands on a top-level claim, and this pattern has none`);
 }
 
 function patternFacts(pattern: Pattern, whole: PatternNode | undefined, facts: Facts, origin: PatternOrigin): void {
@@ -792,11 +806,13 @@ function patternFacts(pattern: Pattern, whole: PatternNode | undefined, facts: F
 			const claim = claimFact(v, vocab, top, nodes, carried, claimPredicates, origin);
 			if (place !== undefined && (claim.kind === null || !claim.toplevel)) refuse(origin, 'a narrowing names a top-level claim of a kind');
 			const value = atTop(v, top) ? valueOf(directivesOf(predicates).get('value'), origin) : undefined;
+			const isDefault = defaultOf(directivesOf(predicates).get('default'), claim.kind !== null && claim.kind !== WILDCARD && claim.toplevel, origin);
 			const part = atTop(v, top) ? partOf(directivesOf(predicates).get('part'), origin) : undefined;
 			facts.claims.push({
 				...claim,
 				...(value === undefined ? {} : value === EXACT_VALUE ? { exact: true as const } : { value }),
 				...(part === undefined ? {} : { part }),
+				...(isDefault ? { default: true as const } : {}),
 				...(place === undefined ? {} : { place }),
 				...(templates[0] === undefined ? {} : { template: templates[0] })
 			});
@@ -863,8 +879,12 @@ function patternsOf(
 export async function readBindingsInProcess(text: string): Promise<BindingFacts> {
 	const facts: Facts = { claims: [], slots: [], containers: [], templates: [], unclaimed: [], emptySlots: [] };
 	for (const { definition, ...origin } of await parsedPatterns(text)) {
-		for (const [top, inherited] of patternsOf(definition, []))
-			patternFacts(readPattern(top, inherited, origin), top === definition ? top : undefined, facts, origin);
+		for (const [top, inherited] of patternsOf(definition, [])) {
+			const pattern = readPattern(top, inherited, origin);
+			const before = facts.claims.length;
+			patternFacts(pattern, top === definition ? top : undefined, facts, origin);
+			refuseUncarried(pattern, facts.claims.slice(before), origin);
+		}
 	}
 	return facts;
 }

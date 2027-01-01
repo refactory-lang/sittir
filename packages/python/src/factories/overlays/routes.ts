@@ -225,7 +225,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly dictionary: Builders['buildMapSpreadPattern'];
 	};
 	readonly parameter: {
-		readonly identifier: typeof F.buildIdentifier;
+		readonly identifier: Builders['buildIdentifier'];
 		readonly typed: Builders['buildTypedParameter'];
 		readonly default: Builders['buildDefaultParameter'];
 		readonly typedDefault: Builders['buildTypedDefaultParameter'];
@@ -236,7 +236,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly dictionarySplat: Builders['buildMapSpreadPattern'];
 	};
 	readonly pattern: {
-		readonly identifier: typeof F.buildIdentifier;
+		readonly identifier: Builders['buildIdentifier'];
 		readonly subscript: Overlay.Routes<Builders>['subscript'];
 		readonly attribute: Builders['buildAttribute'];
 		readonly listSplat: Builders['buildSpreadPattern'];
@@ -2026,7 +2026,7 @@ export interface Routes<Builders extends AnyBuilders> {
 	readonly primaryExpression: {
 		readonly await: Builders['buildAwait'];
 		readonly binary: Builders['buildBinaryOperator'];
-		readonly identifier: typeof F.buildIdentifier;
+		readonly identifier: Builders['buildIdentifier'];
 		readonly string: Overlay.Routes<Builders>['string'];
 		readonly concatenatedString: Builders['buildConcatenatedString'];
 		readonly integer: Overlay.Routes<Builders>['integer'];

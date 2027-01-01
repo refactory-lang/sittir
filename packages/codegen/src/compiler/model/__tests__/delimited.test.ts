@@ -38,6 +38,11 @@ describe('the delimited fact', () => {
 		expect(holds(block.excluded, '/')).toBe(false);
 	}, COMPILE_TIMEOUT);
 
+	it('names the text end that opens another one with the closer, where a scanner reads the text', async () => {
+		expect((await delimitedKinds('rust')).get('block_comment')!.excludedEnds).toEqual(['/']);
+		expect((await delimitedKinds('typescript')).get('comment_block')!.excludedEnds).toEqual([]);
+	}, COMPILE_TIMEOUT);
+
 	it('takes the last fixed token before the content as the opening delimiter', async () => {
 		const kinds = await delimitedKinds('csharp');
 		for (const kind of ['interpolated_string_expression_regular', 'interpolated_string_expression_verbatim']) expect(kinds.get(kind)).toMatchObject({ varying: false, open: { text: '"' }, close: { text: '"' } });

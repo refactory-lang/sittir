@@ -50172,7 +50172,7 @@
 			]
 		},
 		"identifier.qualified": {
-			"root": false,
+			"root": true,
 			"arms": [
 				{
 					"kind": 265,
@@ -50250,84 +50250,6 @@
 								"qualifier"
 							]
 						}
-					],
-					"holders": [
-						[
-							227,
-							"path"
-						],
-						[
-							228,
-							"path"
-						],
-						[
-							234,
-							"name"
-						],
-						[
-							237,
-							"module"
-						],
-						[
-							239,
-							"package"
-						],
-						[
-							239,
-							"modules"
-						],
-						[
-							240,
-							"package"
-						],
-						[
-							240,
-							"modules"
-						],
-						[
-							241,
-							"service"
-						],
-						[
-							242,
-							"service"
-						],
-						[
-							242,
-							"providers"
-						],
-						[
-							243,
-							"name"
-						],
-						[
-							244,
-							"argument"
-						],
-						[
-							245,
-							"path"
-						],
-						[
-							265,
-							"qualifier"
-						],
-						[
-							292,
-							"qualifier"
-						],
-						[
-							311,
-							"argument"
-						],
-						[
-							320,
-							"object"
-						],
-						[
-							321,
-							"object"
-						]
 					],
 					"valueless": true
 				},
@@ -58004,7 +57926,16 @@
 	},
 	"values": {
 		"identifier": {
-			"text": "identifier.simple"
+			"text": "identifier.simple",
+			"names": {
+				"path": "identifier.qualified",
+				"qualifier": "qualifier",
+				"name": "name",
+				"plain": "identifier.simple",
+				"kinds": [
+					1
+				]
+			}
 		},
 		"literal": {
 			"integer": "literal.number.integer",

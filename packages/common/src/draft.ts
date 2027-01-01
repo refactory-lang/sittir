@@ -6,7 +6,8 @@ import { changeCount, optionSetter } from './handle.ts';
 import { nodeText, sidesOf, slotOf } from './node-data.ts';
 import type { DraftItem } from './with-draft.ts';
 import { NODE_BRAND } from './node-brand.ts';
-import { TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
+import { sidesRead } from './sides.ts';
+import { mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
 
 type Stored = Readonly<Record<string, unknown>>;
 type Member = (...args: unknown[]) => unknown;
@@ -163,6 +164,14 @@ export class DraftSession {
 		return held.length === 0 ? undefined : Object.fromEntries(held);
 	}
 
+	withSidesOf(built: unknown, from: object): unknown {
+		const sides = this.#sidesRead(from);
+		if (sides === undefined) return built;
+		const data = this.dataOf(built as DraftNode);
+		if (data.form !== 'slots') throw new Error(`${this.#live().current.trivia.kindName(data.kind)} is built with no slots, so it takes no sides`);
+		return this.#keep({ ...data, sides: { ...data.sides, ...sides } });
+	}
+
 	leaf(kind: number, text: string): DraftNode {
 		return this.#keep({ form: 'leaf', kind, text });
 	}
@@ -233,6 +242,16 @@ export class DraftSession {
 		}
 		const slot = this.#querySlots[data.kind]?.find(([accessor]) => accessor === name);
 		return slot === undefined ? undefined : () => data.slots[slot[3]];
+	}
+
+	#sidesRead(value: object): TriviaSides<unknown> | undefined {
+		if (value instanceof DraftNode) {
+			const data = this.dataOf(value);
+			return data.form === 'options' && data.sides === undefined ? this.#sidesRead(data.node) : this.sidesOf(value);
+		}
+		if (this.partOf(value) === undefined) return sidesRead(value);
+		const held = this.sidesOf(value);
+		return held === undefined ? undefined : mapTriviaEntries(held, (_entries, side) => Array.from((value as { readonly $trivia: Required<TriviaSides<unknown>> }).$trivia[side]));
 	}
 
 	#live(): EngineHandle {

@@ -11,7 +11,7 @@ import type {
 	WrappedBuild
 } from '@sittir/types/vocabulary';
 import type { PythonMap, DottedName$314, DottedName$316, DottedName$325 } from './map.js';
-import type { NarrowingMember, SupertypeSurface } from '@sittir/types';
+import type { NarrowingMember, NamesFromText, SeveralNames, SpreadNames, SupertypeSurface } from '@sittir/types';
 import type { BoundByKindId } from '../types.js';
 import type {
 	CasePatternList,
@@ -36,6 +36,7 @@ import {
 	counted,
 	decimalSpelling,
 	holdsNone,
+	nameOfParts,
 	noFormBuildsError,
 	placingAbove,
 	placingBuilds,
@@ -940,8 +941,8 @@ type _I4 =
 	| false
 	| number
 	| true
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$188$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$188$Slots>
+	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
+	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| PythonMap['nodes']['identifier.qualified']
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
@@ -2143,7 +2144,7 @@ type _I7 =
 	  >
 	| PythonMap['nodes']['pattern.expression.parenthesized'];
 type _I8 =
-	| ArmInput<PathInput<PythonMap, 'identifier.qualified', never, 'dotted_name'>, identifier_qualified$188$Slots>
+	| ArmInput<PathInput<PythonMap, 'identifier.qualified', never, 'dotted_name'>, identifier_qualified$Slots>
 	| PythonMap['nodes']['identifier.qualified'];
 type _I9 =
 	| Text<PythonMap, 'identifier.simple'>
@@ -7141,13 +7142,14 @@ type _I36 =
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode'];
 type _I37 =
+	| Text<PythonMap, 'identifier.simple'>
 	| ArmInput<
 			BuildInput<
 				PythonMap,
 				'identifier.qualified',
 				'dotted_name$316' | 'dotted_name$315' | 'dotted_name' | 'member_type'
 			>,
-			identifier_qualified$188$Slots
+			identifier_qualified$Slots
 	  >
 	| ArmInput<
 			TailInput<
@@ -7156,9 +7158,11 @@ type _I37 =
 				'qualified',
 				'dotted_name$316' | 'dotted_name$315' | 'dotted_name' | 'member_type'
 			>,
-			identifier_qualified$188$Slots
+			identifier_qualified$Slots
 	  >
-	| PythonMap['nodes']['identifier.qualified'];
+	| PythonMap['nodes']['identifier.qualified']
+	| BuildInput<PythonMap, 'identifier.simple'>
+	| PythonMap['nodes']['identifier.simple'];
 type _I38 =
 	| ArmInput<
 			BuildInput<
@@ -7194,6 +7198,7 @@ type _I38 =
 	  >
 	| PythonMap['nodes']['type.expression.instantiation.nullable'];
 type _I39 =
+	| Text<PythonMap, 'identifier.simple'>
 	| ArmInput<
 			BuildInput<
 				PythonMap,
@@ -7228,7 +7233,9 @@ type _I39 =
 			>,
 			identifier_qualified$316$Slots
 	  >
-	| PythonMap['nodes']['identifier.qualified'];
+	| PythonMap['nodes']['identifier.qualified']
+	| BuildInput<PythonMap, 'identifier.simple'>
+	| PythonMap['nodes']['identifier.simple'];
 type _I40 =
 	| bigint
 	| number
@@ -7295,8 +7302,8 @@ type _I43 =
 	| false
 	| number
 	| true
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$188$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$188$Slots>
+	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
+	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| PythonMap['nodes']['identifier.qualified']
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
@@ -7680,8 +7687,8 @@ type _I48 =
 	| false
 	| number
 	| true
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$188$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$188$Slots>
+	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
+	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| PythonMap['nodes']['identifier.qualified']
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
@@ -7876,8 +7883,8 @@ type _I49 =
 	| false
 	| number
 	| true
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$188$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$188$Slots>
+	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
+	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| PythonMap['nodes']['identifier.qualified']
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
@@ -8170,8 +8177,8 @@ type _I52 =
 	| false
 	| number
 	| true
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$188$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$188$Slots>
+	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
+	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| PythonMap['nodes']['identifier.qualified']
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
@@ -8505,8 +8512,8 @@ type _I55 =
 	| false
 	| number
 	| true
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$188$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$188$Slots>
+	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
+	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| PythonMap['nodes']['identifier.qualified']
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
@@ -8738,8 +8745,8 @@ type _I56 =
 	| false
 	| number
 	| true
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$188$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$188$Slots>
+	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
+	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| PythonMap['nodes']['identifier.qualified']
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
@@ -9724,15 +9731,15 @@ type _I60 =
 	| ArmInput<BuildInput<PythonMap, 'declaration.import.namespace'>, declaration_import_namespace$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.import.namespace', 'namespace'>, declaration_import_namespace$Slots>
 	| PythonMap['nodes']['declaration.import.namespace']
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$188$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$188$Slots>
+	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
+	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| PythonMap['nodes']['identifier.qualified'];
 type _I61 =
 	| ArmInput<BuildInput<PythonMap, 'clause.import.relative'>, clause_import_relative$Slots>
 	| ArmInput<TailInput<PythonMap, 'clause.import.relative', 'relative'>, clause_import_relative$Slots>
 	| PythonMap['nodes']['clause.import.relative']
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$188$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$188$Slots>
+	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
+	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| PythonMap['nodes']['identifier.qualified'];
 type _I62 =
 	| '*'
@@ -9740,15 +9747,15 @@ type _I62 =
 	| ArmInput<BuildInput<PythonMap, 'declaration.import.specifier'>, declaration_import_specifier$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.import.specifier', 'specifier'>, declaration_import_specifier$Slots>
 	| PythonMap['nodes']['declaration.import.specifier']
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$188$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$188$Slots>
+	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
+	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| PythonMap['nodes']['identifier.qualified'];
 type _I63 =
 	| ArmInput<BuildInput<PythonMap, 'declaration.import.specifier'>, declaration_import_specifier$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.import.specifier', 'specifier'>, declaration_import_specifier$Slots>
 	| PythonMap['nodes']['declaration.import.specifier']
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$188$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$188$Slots>
+	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
+	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| PythonMap['nodes']['identifier.qualified'];
 type _I64 =
 	| ArmInput<PathInput<PythonMap, 'clause.case.match'>, clause_case_match$Slots>
@@ -10876,7 +10883,7 @@ type expression_yield_delegate$Slots = {
 type file$Slots = {
 	readonly statements: file$134_statements$Item;
 };
-type identifier_qualified$188$Slots = {
+type identifier_qualified$Slots = {
 	readonly qualifier: identifier_qualified$188_qualifier$Item;
 };
 type identifier_qualified$234$Slots = {
@@ -11415,6 +11422,7 @@ const attribute$326_path = (value: attribute$Slots['path']) => {
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 314])) return value;
+		if (seated(value, [188])) return value;
 		return unseated('attribute.path', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('attribute.path', value);
@@ -11744,6 +11752,7 @@ const attribute$327_path = (value: attribute$Slots['path']) => {
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 314])) return value;
+		if (seated(value, [188])) return value;
 		return unseated('attribute.path', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('attribute.path', value);
@@ -71906,15 +71915,18 @@ const identifier_qualified$188_name = (value: identifier_qualified$188_name$Item
 	}
 };
 type identifier_qualified$188_qualifier$Item = _I37;
-const identifier_qualified$188_qualifier = (value: identifier_qualified$188$Slots['qualifier']) => {
+const identifier_qualified$188_qualifier = (value: identifier_qualified$Slots['qualifier']) => {
 	if (typeof value === 'string') {
-		return untexted('identifier.qualified.qualifier', value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.dottedName({ name: b.identifier(admittedWord(value, refusedWords0, 'DottedName.name')) });
+		return b.dottedName({ name: b.identifier(admittedWord(value, refusedWords0, 'DottedName.name')) });
 	}
 	if (typeof value === 'number') {
 		return unnumbered('identifier.qualified.qualifier', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [188])) return value;
+		if (seated(value, [1])) return b.dottedName({ name: value });
 		return unseated('identifier.qualified.qualifier', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.qualifier', value);
@@ -71922,6 +71934,8 @@ const identifier_qualified$188_qualifier = (value: identifier_qualified$188$Slot
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$188(value);
+		case 'identifier.simple':
+			return b.dottedName({ name: identifier_simple$1(admittedStructure(value, refusedWords0, 'DottedName.name')) });
 		default:
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
@@ -72002,13 +72016,17 @@ const identifier_qualified$314_name = (value: identifier_qualified$314_name$Item
 type identifier_qualified$314_qualifier$Item = _I39;
 const identifier_qualified$314_qualifier = (value: identifier_qualified$314$Slots['qualifier']) => {
 	if (typeof value === 'string') {
-		return untexted('identifier.qualified.qualifier', value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.dottedName({ name: b.identifier(admittedWord(value, refusedWords0, 'DottedName.name')) });
+		return b.dottedName({ name: b.identifier(admittedWord(value, refusedWords0, 'DottedName.name')) });
 	}
 	if (typeof value === 'number') {
 		return unnumbered('identifier.qualified.qualifier', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [315, 316])) return value;
+		if (seated(value, [1])) return b.dottedName({ name: value });
+		if (seated(value, [188])) return value;
 		return unseated('identifier.qualified.qualifier', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.qualifier', value);
@@ -72017,11 +72035,13 @@ const identifier_qualified$314_qualifier = (value: identifier_qualified$314$Slot
 		case 'identifier.qualified':
 			if (
 				(value.qualifier === undefined ||
-					[315, 316].includes(identifier_qualified$315_qualifier$kind(value.qualifier) ?? -1)) &&
+					[1, 188, 315, 316].includes(identifier_qualified$315_qualifier$kind(value.qualifier) ?? -1)) &&
 				value.name !== undefined
 			)
 				return identifier_qualified$315(value);
 			return identifier_qualified$316(value);
+		case 'identifier.simple':
+			return b.dottedName({ name: identifier_simple$1(admittedStructure(value, refusedWords0, 'DottedName.name')) });
 		default:
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
@@ -72052,13 +72072,17 @@ const identifier_qualified$315_name = (value: identifier_qualified$315_name$Item
 type identifier_qualified$315_qualifier$Item = _I39;
 const identifier_qualified$315_qualifier = (value: identifier_qualified$315_316$Slots['qualifier']) => {
 	if (typeof value === 'string') {
-		return untexted('identifier.qualified.qualifier', value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.dottedName({ name: b.identifier(admittedWord(value, refusedWords0, 'DottedName.name')) });
+		return b.dottedName({ name: b.identifier(admittedWord(value, refusedWords0, 'DottedName.name')) });
 	}
 	if (typeof value === 'number') {
 		return unnumbered('identifier.qualified.qualifier', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [315, 316])) return value;
+		if (seated(value, [1])) return b.dottedName({ name: value });
+		if (seated(value, [188])) return value;
 		return unseated('identifier.qualified.qualifier', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.qualifier', value);
@@ -72067,11 +72091,13 @@ const identifier_qualified$315_qualifier = (value: identifier_qualified$315_316$
 		case 'identifier.qualified':
 			if (
 				(value.qualifier === undefined ||
-					[315, 316].includes(identifier_qualified$315_qualifier$kind(value.qualifier) ?? -1)) &&
+					[1, 188, 315, 316].includes(identifier_qualified$315_qualifier$kind(value.qualifier) ?? -1)) &&
 				value.name !== undefined
 			)
 				return identifier_qualified$315(value);
 			return identifier_qualified$316(value);
+		case 'identifier.simple':
+			return b.dottedName({ name: identifier_simple$1(admittedStructure(value, refusedWords0, 'DottedName.name')) });
 		default:
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
@@ -72080,6 +72106,10 @@ type identifier_qualified$315_qualifier$kind$Item = _I39;
 const identifier_qualified$315_qualifier$kind = (
 	value: identifier_qualified$315_316$Slots['qualifier']
 ): number | undefined => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value).$type;
+		return b.identifier(value).$type;
+	}
 	if (typeof value === 'number') {
 		return undefined;
 	}
@@ -72090,11 +72120,13 @@ const identifier_qualified$315_qualifier$kind = (
 		case 'identifier.qualified':
 			if (
 				(value.qualifier === undefined ||
-					[315, 316].includes(identifier_qualified$315_qualifier$kind(value.qualifier) ?? -1)) &&
+					[1, 188, 315, 316].includes(identifier_qualified$315_qualifier$kind(value.qualifier) ?? -1)) &&
 				value.name !== undefined
 			)
 				return 315;
 			return 316;
+		case 'identifier.simple':
+			return 1;
 		default:
 			return undefined;
 	}
@@ -72148,13 +72180,16 @@ const identifier_qualified$325_name = (value: identifier_qualified$325_name$Item
 type identifier_qualified$325_qualifier$Item = _I37;
 const identifier_qualified$325_qualifier = (value: identifier_qualified$325$Slots['qualifier']) => {
 	if (typeof value === 'string') {
-		return untexted('identifier.qualified.qualifier', value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.dottedName({ name: b.identifier(admittedWord(value, refusedWords0, 'DottedName.name')) });
+		return b.dottedName({ name: b.identifier(admittedWord(value, refusedWords0, 'DottedName.name')) });
 	}
 	if (typeof value === 'number') {
 		return unnumbered('identifier.qualified.qualifier', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [188])) return value;
+		if (seated(value, [1])) return b.dottedName({ name: value });
 		return unseated('identifier.qualified.qualifier', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.qualifier', value);
@@ -72162,6 +72197,8 @@ const identifier_qualified$325_qualifier = (value: identifier_qualified$325$Slot
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$188(value);
+		case 'identifier.simple':
+			return b.dottedName({ name: identifier_simple$1(admittedStructure(value, refusedWords0, 'DottedName.name')) });
 		default:
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
@@ -73540,6 +73577,7 @@ const pattern_element_pair$194_key = (value: pattern_element_pair$Slots['key']) 
 			)
 		)
 			return value;
+		if (seated(value, [188])) return value;
 		return unseated('pattern.element.pair.key', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('pattern.element.pair.key', value);
@@ -94797,7 +94835,7 @@ const file$134 = (input: ArmInput<PathInput<PythonMap, 'file'>, file$Slots>): Re
 	return commentedBuild(file$134$body(input), input, commentNodes, isStructure);
 };
 const identifier_qualified$188$body = (
-	input: ArmInput<PathInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$188$Slots>
+	input: ArmInput<PathInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$Slots>
 ): Built$DottedName.Bound => {
 	refuseUnheld('identifier.qualified', input, ['name', 'qualifier']);
 	return b.dottedName({
@@ -94806,7 +94844,7 @@ const identifier_qualified$188$body = (
 	});
 };
 const identifier_qualified$188 = (
-	input: ArmInput<PathInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$188$Slots>
+	input: ArmInput<PathInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$Slots>
 ): Built$DottedName.Bound => {
 	return commentedBuild(identifier_qualified$188$body(input), input, commentNodes, isStructure);
 };
@@ -98041,6 +98079,13 @@ const file = (input: ArmInput<PathInput<PythonMap, 'file'>, file$Slots>): Return
 	return file$134(input);
 };
 counted(file, 1);
+const identifier_qualified = (
+	input: ArmInput<PathInput<PythonMap, 'identifier.qualified'>, identifier_qualified$Slots>
+): Built$DottedName.Bound => {
+	refuseOtherPath('identifier.qualified', input);
+	return identifier_qualified$188(input);
+};
+counted(identifier_qualified, 1);
 const identifier_simple = (input: PathInput<PythonMap, 'identifier.simple'>): ReturnType<typeof b.identifier> => {
 	refuseOtherPath('identifier.simple', input, true);
 	return identifier_simple$1(input);
@@ -98643,15 +98688,34 @@ const type_primitive_string = (input: PathInput<PythonMap, 'type.primitive.strin
 	return type_primitive_string$229(input);
 };
 counted(type_primitive_string, 1);
-const identifier = (input: PathInput<PythonMap, 'identifier'>) => {
-	refuseOtherPath('identifier', input, true);
-	refuseUnheld('identifier', input, ['$value']);
-	if (typeof input === 'string') return identifier_simple(input);
-	if (typeof input.$value === 'string')
-		return identifier_simple({ $path: 'identifier.simple', $value: input.$value, $trivia: input.$trivia });
-	throw noFormBuildsError('python', 'identifier', input, []);
-};
-counted(identifier, 1);
+type identifier$Name =
+	| string
+	| Extract<
+			PythonMap['nodes']['identifier.simple'],
+			{
+				readonly $type: unknown;
+			}
+	  >
+	| ReturnType<typeof identifier_simple>;
+function identifier(...names: SeveralNames<identifier$Name>): ReturnType<typeof identifier_qualified>;
+function identifier<A extends NamesFromText<identifier$Name>>(
+	...names: A & SpreadNames<A>
+): ReturnType<typeof identifier_simple> | ReturnType<typeof identifier_qualified>;
+function identifier(input: PathInput<PythonMap, 'identifier'>, ...none: never[]): ReturnType<typeof identifier_simple>;
+function identifier(input: PathInput<PythonMap, 'identifier'> | identifier$Name, ...more: any[]) {
+	if (more.length > 0)
+		return nameOfParts('identifier', [input, ...more], [1], (qualifier, name) =>
+			identifier_qualified({ qualifier: qualifier, name: name })
+		);
+	const one = input as PathInput<PythonMap, 'identifier'>;
+	refuseOtherPath('identifier', one, true);
+	refuseUnheld('identifier', one, ['$value']);
+	if (typeof one === 'string') return identifier_simple(one);
+	if (typeof one.$value === 'string')
+		return identifier_simple({ $path: 'identifier.simple', $value: one.$value, $trivia: one.$trivia });
+	throw noFormBuildsError('python', 'identifier', one, []);
+}
+
 const literal_boolean = (input: PathInput<PythonMap, 'literal.boolean'>) => {
 	refuseOtherPath('literal.boolean', input);
 	refuseUnheld('literal.boolean', input, ['$value']);
@@ -99261,7 +99325,7 @@ export const portableBuild = placingBuilds({
 		yield: Object.assign(expression_yield, { delegate: expression_yield_delegate })
 	},
 	file: file,
-	identifier: Object.assign(identifier, { simple: identifier_simple }),
+	identifier: Object.assign(identifier, { qualified: identifier_qualified, simple: identifier_simple }),
 	literal: {
 		boolean: Object.assign(literal_boolean, { false: literal_boolean_false, true: literal_boolean_true }),
 		ellipsis: literal_ellipsis,

@@ -538,6 +538,12 @@ A route with `reads` places only what its read keeps. Before a route's steps bec
 
 After each path's function it marks it as taking one argument (`counted`), which is what its type declares. The mark is made by the module itself, as it loads, so a table any engine scopes carries it (`scopeBuilders` hands the table to a strict engine that never loads the portable surface); the mark costs a property per path, and only code that loads the module pays it. The function itself is unchanged by it.
 
+A node of the default qualified name given to a slot that holds another form of it is placed as that form. Where that form has a builder of its own, the node is built again from its parts, with its comments. Where both share a builder the node is passed on as it is, after a check of each part for which the slot's form has no place: in rust a path may end in `super` and a type may not. Forms that a shared builder makes count as one another's kinds in that comparison.
+
+### `packages/codegen/src/emitters/pinned/portable-build.ts::takingLoneNames`
+
+The build table with one more seat where a qualifier holds a qualified name but no plain one, which is python's `dotted_name`. A text or a plain name given there is put into a qualified name of one part, so `{ qualifier: 'A', name: 'B' }` builds in python as in the other languages. The form that stands for the name alone is one whose only needed slot is the name. Only the build gets the seat: the table that a read is generated from stays as it is, and a read still returns the qualifier as the tree has it. `taking` lists the forms that got it, whose input types then name the plain path too.
+
 ### `packages/codegen/src/emitters/overlays/polymorphs.ts::RouteParent`
 
 What a route needs of the kind it builds: the kind's name, whether its builder has an options place, and whether that builder can be called without a value. A route that sets an option takes the builder's own value, so its value may be left out in the same cases.

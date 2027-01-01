@@ -1059,6 +1059,10 @@ An inner side that holds entries is refused on a node that is not empty (`isEmpt
 
 A placed arena leaf's sides go to the row of the one site its view names (`Arena::writeLeafSide`), once its view shows its holder live (`refuseReleasedLeaf`). A built record's go to its arena at its address (`Arena::writeSide`), a built node's of object storage into its data (`ObjectStorage::writeSides`), and a raw object's into its own (`$_layout.trivia`). A side of an arena gets each entry as a wire of that arena (`wireSides`): the record of a comment that lies there, and data for one of any other origin, so it outlives the tree the entry was read from.
 
+### `packages/common/src/sides.ts::sidesRead`
+
+Every side of a node that holds entries, each as `sideRead` gives it. `undefined` for a node with none.
+
 ### `packages/common/src/sides.ts::unitSideRead`
 
 The entries on one side of a unit, as views whose route goes through the unit's place. A unit is stored as its kind id and has no `$trivia` of its own.
@@ -3127,6 +3131,18 @@ Runs one setter of a `$with` object: its receiving node (`receiverOf`, which ref
 
 `node.$trivia.with(sides)` on every node with slots: a `withDraft` whose callback hands `sides` to the edit (`DraftEdit::setSides`), so a side that is absent or `undefined` writes nothing, `$trivia.with({})` returns the node itself, and an empty array clears a side as an edit. A leaf has no such member: a copy of a leaf holds no comment, so its sides change through `$update`. It copies its receiver, so code that builds a tree and then comments it uses `$update`, or comments the small node before it is placed.
 
+### `packages/common/src/utils.ts::withSidesOf`
+
+`built` with the comments of `from`, for a slot that turns a node into another kind: java's `scoped_identifier` at a type slot becomes a `scoped_type_identifier`, and a comment on the name stays. Without comments it returns `built` itself. The comments of the parts need nothing, since the parts are placed as they are. In a callback `built` is a construction, which keeps the comments until it is placed (`DraftSession::withSidesOf`).
+
+### `packages/common/src/name-parts.ts::shownName`
+
+An argument as the refusal of `nameOfParts` shows it.
+
+### `packages/common/src/name-parts.ts::nameOfParts`
+
+Builds a qualified name from two names or more, the left end first, for `build.identifier('A', 'B', 'C')` in the portable API and in the direct one. `joined` is the language's builder of a qualified name. Each name is a text or a node of one of `kinds`; any other argument is refused by its position, so the index that `names.map(build.identifier)` passes is never read as a name. `most` is the number of names that fit.
+
 ### `packages/common/src/handle.ts::LeafMaker`
 
 A grammar's maker of one kind's leaf views, which codegen emits per kind (`leafMakerLines`). Given the tree handle, the built text of the leaf's `TextRef`, the leaf's site in its holder, its holder's chunk's allocation identity, the arena's release count and its holder's link, it makes the view, whose `$textRef` is that built text. The arena calls it for a leaf a cell names (`Arena::leafAt`).
@@ -3583,7 +3599,7 @@ A leaf's kind and its checked text.
 
 ### `packages/common/src/draft.ts::DraftSlotsData`
 
-A compound's or list's kind and its stored slots, under the storage keys a node of the kind has. `given` says when the builder took them (`changeCount`), so that a node among them that is changed afterwards is refused.
+A compound's or list's kind and its stored slots, under the storage keys a node of the kind has. `given` says when the builder took them (`changeCount`), so that a node among them that is changed afterwards is refused. `sides` are the comments of the name that a slot turned into this kind, which the draft writes on the node it makes.
 
 ### `packages/common/src/draft.ts::DraftOptionsData`
 
@@ -3633,7 +3649,11 @@ How a refusal message names a part of the draft or a construction: by its text, 
 
 ### `packages/common/src/draft.ts::DraftSession::sidesOf`
 
-The sides a value given to a builder holds, for a builder that keeps only its content and must refuse to lose them: a part's as the callback left them, those of the node under a value with options set, and `sidesOf` for an ordinary node. A construction holds none until it is placed.
+The sides a value given to a builder holds, for a builder that keeps only its content and must refuse to lose them: a part's as the callback left them, those of the node under a value with options set, and `sidesOf` for an ordinary node. A construction holds the ones its config gave it and the ones it took from a name (`withSidesOf`), and no others until it is placed.
+
+### `packages/common/src/draft.ts::DraftSession::withSidesOf`
+
+A construction with the comments of `from`: of an ordinary node, of another construction, or of a part of the draft as the callback left it. A side that `from` holds nothing on keeps what the construction already had. The placed construction shows them as its own sides, so the callback can change them there.
 
 ### `packages/common/src/draft.ts::DraftSession::leaf`
 

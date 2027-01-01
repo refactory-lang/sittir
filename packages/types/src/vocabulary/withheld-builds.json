@@ -274,7 +274,6 @@
 				"declaration.variable",
 				"declaration.variable.constant",
 				"expression.collection.list",
-				"identifier.qualified",
 				"literal.number.negative",
 				"literal.string.text",
 				"type.element.dimension"
@@ -289,7 +288,6 @@
 				"type.primitive.floating"
 			],
 			"unbuilt": [
-				"identifier.qualified",
 				"literal.number.negative",
 				"pattern.expression.collection.list",
 				"statement.block"
@@ -308,7 +306,6 @@
 				"declaration.member.field.private",
 				"declaration.member.field.public",
 				"declaration.member.field.public.internal",
-				"identifier.qualified",
 				"type.expression.parenthesized"
 			]
 		},
@@ -320,9 +317,7 @@
 				"statement.loop",
 				"type.primitive.floating"
 			],
-			"unbuilt": [
-				"identifier.qualified"
-			]
+			"unbuilt": []
 		}
 	}
 }

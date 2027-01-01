@@ -1,4 +1,5 @@
-import { type HoledSeat, type PortableBranch, type PortableBuildArm, type PortableBuildPath, type PortableBuildTable, type PortableCallShape, type PortableContainer, type PortableDelimiterToken, type PortableHeldSlot, type PortableKeyedMount, type PortableModifierStep, type PortableMount, type PortableMountCall, type PortablePickTest, type PortablePreset, type PortableReadTexts, type PortableSeat, type PortableSlotRoute, type PortableSlotStep, type PortableSlotText, type PortableSpelledFact, type PortableTemplate, type PortableValueBuild, builtModifiers, builtSlots, builtSteps, containerSlots, takesTextValue, textBuilt } from '@sittir/model/portable-table';
+import { type HoledSeat, type PortableBranch, type PortableBuildArm, type PortableBuildPath, type PortableBuildTable, type PortableCallShape, type PortableContainer, type PortableDelimiterToken, type PortableHeldSlot, type PortableKeyedMount, type PortableModifierStep, type PortableNameParts, type PortableMount, type PortableMountCall, type PortablePickTest, type PortablePreset, type PortableReadTexts, type PortableSeat, type PortableSlotRoute, type PortableSlotStep, type PortableSlotText, type PortableSpelledFact, type PortableTemplate, type PortableValueBuild, builtModifiers, builtSlots, builtSteps, containerSlots, takesTextValue, textBuilt } from '@sittir/model/portable-table';
+import { QUALIFIED, QUALIFIED_SLOTS, SIMPLE, defaultNameParts } from '../../../compiler/model/name-text.ts';
 import { asciiJson } from '../../../util/generated-source.ts';
 import { compareOrdinal } from '../../../util/ordinal.ts';
 import { kindsWithWrappers, wrapperSeats } from '@sittir/model/portable-seats';
@@ -2086,7 +2087,8 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		const covering = covers.length === 1 ? covers : covers.filter((arm) => !covers.some((other) => modelNode(model, arm.kind)?.aliasStorage === other.kind));
 		const onlyWordsBeside = live.every((arm) => arm === covering[0] || arm.text !== undefined);
 		const shown = live.find((arm) => live.some((other) => shows(other, arm)) && live.every((other) => other === arm || other.text !== undefined || shows(other, arm)));
-		const rooted = covering.length === 1 && (unpicked.has(covering[0]!) || onlyWordsBeside) ? covering[0] : shown;
+		const marked = live.find((arm) => arm.entry.claim.default === true && arm.kind === arm.entry.claim.kind);
+		const rooted = marked ?? (covering.length === 1 && (unpicked.has(covering[0]!) || onlyWordsBeside) ? covering[0] : shown);
 		if (rooted !== undefined && live.every((arm) => holders.has(arm))) {
 			holders.delete(rooted);
 			unpicked.clear();
@@ -2171,7 +2173,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 			...(flagsOf(path).length === 0 ? {} : { modifiers: flagsOf(path) })
 		};
 	}
-	const values = valueBuilds(paths, decided, (kinds) => grammarDefault(kinds)?.kind, headOf, diagnostics);
+	const values = valueBuilds(paths, decided, (kinds) => grammarDefault(kinds)?.kind, headOf, namePartsOf(paths, nodeMap, typeOf), diagnostics);
 	const renderOnly = (kind: string): boolean => {
 		const token = storageNodeOf(nodeOf(kind));
 		return token instanceof AssembledLexedPattern && token.renderOnly;
@@ -2322,11 +2324,24 @@ const VALUE_KEYS = ['integer', 'float', 'true', 'false'] as const;
 
 type ScalarKey = (typeof VALUE_KEYS)[number];
 
+function namePartsOf(paths: Readonly<Record<string, PortableBuildPath>>, nodeMap: NodeMap, typeOf: (kind: string) => number | undefined): PortableNameParts | undefined {
+	const parts = paths[QUALIFIED]?.root === true ? defaultNameParts(nodeMap) : undefined;
+	if (parts === undefined) return undefined;
+	return {
+		path: QUALIFIED,
+		...QUALIFIED_SLOTS,
+		plain: SIMPLE,
+		kinds: sortedIds(parts.plain.flatMap(({ kind }) => typeOf(kind) ?? [])),
+		...(parts.most === undefined ? {} : { most: parts.most })
+	};
+}
+
 function valueBuilds(
 	paths: Readonly<Record<string, PortableBuildPath>>,
 	decided: ReadonlyMap<string, Record<ScalarKey, string | undefined>>,
 	defaultAmong: (kinds: readonly string[]) => string | undefined,
 	headOf: (path: string) => string | undefined,
+	names: PortableNameParts | undefined,
 	diagnostics: PickDiagnostic[]
 ): Record<string, PortableValueBuild> {
 	type Target = { readonly path: string; readonly kind: string };
@@ -2364,7 +2379,7 @@ function valueBuilds(
 		[...named].sort().flatMap((path) => {
 			if (!armless(path)) return [];
 			const text = textOf(path);
-			const found = { ...Object.fromEntries(Object.entries(derive(path)).map(([key, target]) => [key, target.path])), ...(text === undefined ? {} : { text }) };
+			const found = { ...Object.fromEntries(Object.entries(derive(path)).map(([key, target]) => [key, target.path])), ...(text === undefined ? {} : { text }), ...(text !== SIMPLE || names === undefined ? {} : { names }) };
 			return Object.keys(found).length === 0 ? [] : [[path, found] as const];
 		})
 	);

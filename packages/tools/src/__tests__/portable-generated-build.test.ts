@@ -770,8 +770,8 @@ describe.each(STORAGES)('rust: an enum variant whose path names its body, in %s 
 
 const REFUSED: Readonly<Record<(typeof GRAMMARS)[number], readonly string[]>> = {
 	python: ['expression.collection.tuple.bare.elements takes no expression.slice', 'identifier holds no comments until it is placed', 'integer_decimal_plain holds no comments until it is placed'],
-	rust: ['declaration.member.enum_member.struct has no slot attributes', 'declaration.member.enum_member.tuple has no slot attributes', 'declaration.parameter.receiver has no slot attributes', 'declaration.parameter.variadic has no slot attributes', 'declaration.type_parameter has no slot attributes'],
-	typescript: []
+	rust: ['declaration.member.enum_member.struct has no slot attributes', 'declaration.member.enum_member.tuple has no slot attributes', 'declaration.parameter.receiver has no slot attributes', 'declaration.parameter.variadic has no slot attributes', 'declaration.type_parameter has no slot attributes', 'identifier.qualified.qualifier takes no type.expression.instantiation'],
+	typescript: ["QualifiedIdentifier.qualifier: 'this' is a reserved word"]
 };
 
 const holdsKept = (value: unknown): boolean =>
@@ -868,7 +868,7 @@ function* heldStructures(value: unknown): Generator<Structure> {
 }
 
 const TEXT_BY_PATH: Readonly<Record<(typeof GRAMMARS)[number], Readonly<Record<string, string>>>> = {
-	python: { 'literal.string.bytes.elements': `b"${BARE_TEXT}"`, 'literal.string.elements': `"${BARE_TEXT}"`, 'literal.string.multiline.elements': `"""${BARE_TEXT}"""` },
+	python: { 'identifier.qualified.qualifier': `${BARE_TEXT}.obj`, 'literal.string.bytes.elements': `b"${BARE_TEXT}"`, 'literal.string.elements': `"${BARE_TEXT}"`, 'literal.string.multiline.elements': `"""${BARE_TEXT}"""` },
 	rust: {},
 	typescript: {}
 };

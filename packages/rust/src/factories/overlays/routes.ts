@@ -8,7 +8,9 @@ import type {
 	OptionsArg,
 	RefuseUndeclared,
 	Seat,
-	ShadowedTextsAt
+	ShadowedTextsAt,
+	ShadowsTexts,
+	StartingWith
 } from '@sittir/types';
 import {
 	counted,
@@ -535,7 +537,12 @@ export interface Routes<Builders extends AnyBuilders> {
 	};
 	readonly blockComment$docOuter: Seat<
 		ArgsOf<Builders['buildBlockCommentDocOuter']>,
-		ReturnType<typeof F.buildBlockComment>
+		ReturnType<typeof F.buildBlockComment>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowsTexts<'' | '*' | StartingWith<'/' | '**' | '*/'>>
 	>;
 	readonly blockComment$docInner: Seat<
 		ArgsOf<Builders['buildBlockCommentDocInner']>,

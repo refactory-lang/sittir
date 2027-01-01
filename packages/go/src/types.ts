@@ -12,6 +12,7 @@ import type {
 	KeywordNs,
 	LayoutNs,
 	LeafNs,
+	NameArgs,
 	Terminal,
 	NonEmptyArray,
 	TwoOrMoreArray,
@@ -61,6 +62,7 @@ export { TSKindId } from './kinds.js';
 import type * as T from './types-internal.js';
 import type { KindMembers } from './is.js';
 import type { ir } from './ir.js';
+import type * as F$ from './factories/raw.js';
 export type LeafScalarMap = {
 	[TSKindId.True]: true;
 	[TSKindId.False]: false;
@@ -15537,7 +15539,13 @@ export interface SourceFileTextNs extends LeafNs<
 	TSKindId.SourceFileText
 > {}
 
-export interface IdentifierNs extends LeafNs<Identifier, string, Identifier.Bound, TSKindId.Identifier> {}
+export interface IdentifierNs extends LeafNs<
+	Identifier,
+	string,
+	Identifier.Bound,
+	TSKindId.Identifier,
+	NameArgs<Identifier | string, 2, F$._ReservedWord_buildIdentifier>
+> {}
 
 export interface RawStringLiteralContentNs extends LeafNs<
 	RawStringLiteralContent,

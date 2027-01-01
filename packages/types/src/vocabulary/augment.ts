@@ -30532,7 +30532,6 @@ declare module './contract.ts' {
 		readonly 'expression.range': 'csharp';
 		readonly 'expression.unary': 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
 		readonly 'expression.update': 'csharp' | 'go' | 'java' | 'typescript';
-		readonly 'identifier.qualified': 'java' | 'python' | 'rust' | 'typescript';
 		readonly literal: 'csharp' | 'go' | 'java' | 'python' | 'rust' | 'typescript';
 		readonly 'literal.number.integer.octal': 'csharp';
 		readonly 'literal.number.negative': 'csharp' | 'go' | 'java' | 'python';

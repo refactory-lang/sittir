@@ -4,7 +4,7 @@ The bindings facts and the derivation over them. The facts are what a grammar's 
 
 ### `packages/codegen/src/bindings/doc-openings.ts::docOpeningsOf`
 
-How the doc comments of a grammar open, read off the `comment.…doc` claims of its bindings, for the kinds `ofKind` takes. A claim with a `#match?` pattern states its opening in the pattern: plain text after `^`, then optionally the characters that must not follow (`[^x]`, or `([^x]|$)`). A claim that names a kind inside the comment (`(line_comment (line_comment_doc_outer))`) opens with the comment's own fixed start and then that kind's, and is no doc comment where another kind of the same slot opens with more of it: `////` beside `///`. A claim that gives no fixed text either way fails the generation. The answer is used to write each language's test as code; nothing reads it at run time.
+How the doc comments of a grammar open, read off the `comment.…doc` claims of its bindings, for the kinds `ofKind` takes. A claim with a `#match?` pattern states its opening in the pattern: plain text after `^`, then optionally the characters that must not follow (`[^x]`, or `([^x]|$)`). A claim that names a kind inside the comment (`(line_comment (line_comment_doc_outer))`) opens with the comment's own fixed start and then that kind's, and is no doc comment where another kind of the same slot opens with more of it (`////` beside `///`), or where what follows that kind's text is refused by its `followedBy`: `/***` and `/**/` for Rust's `/**`. A claim that gives no fixed text either way fails the generation. The answer is used to write each language's test as code; nothing reads it at run time.
 
 ### `packages/codegen/src/bindings/doc-openings.ts::openingOfPattern`
 
@@ -12,7 +12,7 @@ The opening a `#match?` pattern states: the plain text after `^`, and what may n
 
 ### `packages/codegen/src/bindings/doc-openings.ts::plainDocStartsOf`
 
-Where the text of a plain comment of a kind would read as a doc comment: the kind's doc openings (`docOpeningsOf`) less the kind's own fixed mark. A language without doc comments of the kind has none. An opening whose last character repeats the one before it, and that refuses nothing after it, is left out: the grammar may read a further repeat as plain in its scanner alone, as Rust does with `/***`, and then a space would change a plain comment's text. Rust's `/**` is the one opening this leaves out, until the grammar states what may follow it.
+Where the text of a plain comment of a kind would read as a doc comment: the kind's doc openings (`docOpeningsOf`) less the kind's own fixed mark. A language without doc comments of the kind has none. An opening whose last character repeats the one before it, and that refuses nothing after it, is left out: the grammar may read a further repeat as plain in its scanner alone, and then a space would change a plain comment's text.
 
 ### `packages/codegen/src/bindings/facts.ts::BindingFacts`
 
@@ -2384,6 +2384,22 @@ The fields the kind's form spells as one fixed word, by the kind that spells eac
 ### `packages/codegen/src/bindings/facts.ts::ClaimFact::part`
 
 The path whose part the claimed kind's text reads as, from the pattern's `#set! part "<path>"` directive at its top. A part claim names no kind: an outer claim of the same path already names the kind its pattern captures, and the part claim says only how that kind's text reads. So kind renames and merges leave it out.
+
+### `packages/codegen/src/bindings/facts.ts::ClaimFact::default`
+
+Set by `#set! default` at the top of the pattern: of the kinds that claim one path, this is the one a structure of the path builds where no slot decides the kind (`build.identifier.qualified({ … })` on its own). The other kinds stay with the slots that hold them. A path has at most one, and only where several kinds claim it (`routes.ts::refuseDefaults`).
+
+### `packages/codegen/src/bindings/pinned-reader.ts::refuseUncarried`
+
+Refuses `#set! default`, `#set! part` or `#set! value` on a pattern with no top-level claim, naming the line: the claim carries the mark, so without one it would say nothing. Such a pattern names only members, marks a kind as `@unclaimed`, gives a container's elements, or claims a node below its top.
+
+### `packages/codegen/src/bindings/pinned-reader.ts::defaultOf`
+
+Whether a pattern carries `(#set! default)`. It refuses a value after the word, and the mark on anything but a top-level claim of one kind, naming the line.
+
+### `packages/codegen/src/bindings/routes.ts::refuseDefaults`
+
+Refuses a second `#set! default` on one path, and one on a path that a single kind claims, naming the line. It runs on the resolved entries, since two claims may spell one path by different synonyms (`identifier.scoped`, `identifier.qualified`).
 
 ### `packages/codegen/src/bindings/facts.ts::ClaimFact::place`
 

@@ -8,3 +8,4 @@ export { Carrying, anchoredValues, asList, delimitersOf, isNode, keywordItems, P
 export { storedSlotRead } from '../stored-slot.ts';
 export type { SeatAgain } from './structures.ts';
 export { counted } from '../engine-scope.ts';
+export { nameOfParts } from '../name-parts.ts';

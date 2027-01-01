@@ -2,7 +2,7 @@
 import { ir as b } from '../ir-strict.js';
 import type { ArmInput, BuildInput, PathInput, TailInput, Text } from '@sittir/types/vocabulary';
 import type { JavaMap, AnnotatedType$340 } from './map.js';
-import type { NarrowingMember, SupertypeSurface } from '@sittir/types';
+import type { NarrowingMember, NamesFromText, SeveralNames, SpreadNames, SupertypeSurface } from '@sittir/types';
 import type { BoundByKindId } from '../types.js';
 import type { AnnotatedType as Built$AnnotatedType } from '../types.js';
 import {
@@ -20,6 +20,7 @@ import {
 	holdsNone,
 	joiningRuns,
 	marked,
+	nameOfParts,
 	noFormBuildsError,
 	partIs,
 	refuseOtherPath,
@@ -35,7 +36,7 @@ import {
 import type { SeatAgain } from '@sittir/common/portable/utils';
 import { refusedWords0, refusedWords1, refusedWords2, refusedWords3 } from '../refused-words.js';
 import type { JavaNode } from '../types.js';
-import { isNode as isAnyNode } from '@sittir/common/utils';
+import { isNode as isAnyNode, withSidesOf } from '@sittir/common/utils';
 const isNode = (value: unknown): value is JavaNode => isAnyNode(value);
 const missing = (owner: string): never => {
 	throw new Error(owner + ' is required');
@@ -76,6 +77,12 @@ const seated = <
 			readonly $type: T[number];
 	  }
 > => kinds.includes(typeof value === 'number' ? value : value.$type);
+const qualifierOf = (value: any): any => {
+	return typeof value.qualifier === 'function' ? value.qualifier() : value.qualifier;
+};
+const nameOf = (value: any): any => {
+	return typeof value.name === 'function' ? value.name() : value.name;
+};
 const listed = <V>(
 	value: V
 ): value is [
@@ -491,11 +498,8 @@ type _I1 =
 	| JavaMap['nodes']['literal.string.multiline'];
 type _I2 =
 	| Text<JavaMap, 'identifier.simple'>
-	| ArmInput<PathInput<JavaMap, 'identifier.qualified', never, 'scoped_identifier'>, identifier_qualified$265$Slots>
-	| ArmInput<
-			TailInput<JavaMap, 'identifier.qualified', 'qualified', 'scoped_identifier'>,
-			identifier_qualified$265$Slots
-	  >
+	| ArmInput<PathInput<JavaMap, 'identifier.qualified', never, 'scoped_identifier'>, identifier_qualified$Slots>
+	| ArmInput<TailInput<JavaMap, 'identifier.qualified', 'qualified', 'scoped_identifier'>, identifier_qualified$Slots>
 	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
@@ -6467,11 +6471,8 @@ type _I43 =
 	| false
 	| number
 	| true
-	| ArmInput<BuildInput<JavaMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$265$Slots>
-	| ArmInput<
-			TailInput<JavaMap, 'identifier.qualified', 'qualified', 'scoped_identifier'>,
-			identifier_qualified$265$Slots
-	  >
+	| ArmInput<BuildInput<JavaMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$Slots>
+	| ArmInput<TailInput<JavaMap, 'identifier.qualified', 'qualified', 'scoped_identifier'>, identifier_qualified$Slots>
 	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
@@ -7339,8 +7340,8 @@ type _I49 =
 	| JavaMap['nodes']['identifier.simple'];
 type _I50 =
 	| Text<JavaMap, 'identifier.simple'>
-	| ArmInput<BuildInput<JavaMap, 'identifier.qualified'>, identifier_qualified$265$Slots>
-	| ArmInput<TailInput<JavaMap, 'identifier.qualified', 'qualified'>, identifier_qualified$265$Slots>
+	| ArmInput<BuildInput<JavaMap, 'identifier.qualified'>, identifier_qualified$Slots>
+	| ArmInput<TailInput<JavaMap, 'identifier.qualified', 'qualified'>, identifier_qualified$Slots>
 	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
@@ -7458,11 +7459,8 @@ type _I61 =
 	| ArmInput<BuildInput<JavaMap, 'clause.import.wildcard'>, clause_import_wildcard$Slots>
 	| ArmInput<TailInput<JavaMap, 'clause.import.wildcard', 'wildcard'>, clause_import_wildcard$Slots>
 	| JavaMap['nodes']['clause.import.wildcard']
-	| ArmInput<BuildInput<JavaMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$265$Slots>
-	| ArmInput<
-			TailInput<JavaMap, 'identifier.qualified', 'qualified', 'scoped_identifier'>,
-			identifier_qualified$265$Slots
-	  >
+	| ArmInput<BuildInput<JavaMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$Slots>
+	| ArmInput<TailInput<JavaMap, 'identifier.qualified', 'qualified', 'scoped_identifier'>, identifier_qualified$Slots>
 	| JavaMap['nodes']['identifier.qualified']
 	| BuildInput<JavaMap, 'identifier.simple'>
 	| TailInput<JavaMap, 'identifier.simple', 'simple' | 'identifier'>
@@ -8699,7 +8697,7 @@ type file$Slots = {
 	readonly package: file$156_package$Item;
 	readonly statements: file$156_statements$Item;
 };
-type identifier_qualified$265$Slots = {
+type identifier_qualified$Slots = {
 	readonly name: identifier_qualified$265_name$Item;
 	readonly qualifier: identifier_qualified$265_qualifier$Item;
 };
@@ -13483,6 +13481,8 @@ const clause_catch$215_type = (value: clause_catch$Slots['type']) => {
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 217, 281, 283, 284, 285, 286, 287, 319]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('clause.catch.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('clause.catch.type', value);
@@ -13845,6 +13845,8 @@ const declaration_constant$275_type = (value: declaration_constant$Slots['type']
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.constant.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.constant.type', value);
@@ -13943,6 +13945,8 @@ const declaration_constant_private$275_type = (value: declaration_constant_priva
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.constant.private.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.constant.private.type', value);
@@ -14041,6 +14045,8 @@ const declaration_constant_public$275_type = (value: declaration_constant_public
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.constant.public.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.constant.public.type', value);
@@ -14476,6 +14482,8 @@ const declaration_member_constructor$261_thrown$item = (value: declaration_membe
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.constructor.thrown', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.constructor.thrown', value);
@@ -16231,6 +16239,8 @@ const declaration_member_constructor_private$261_thrown$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.constructor.private.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -16742,6 +16752,8 @@ const declaration_member_constructor_protected_internal$261_thrown$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.constructor.protected.internal.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -17248,6 +17260,8 @@ const declaration_member_constructor_public$261_thrown$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.constructor.public.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -17924,6 +17938,8 @@ const declaration_member_field$266_type = (value: declaration_member_field$Slots
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.field.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.type', value);
@@ -18030,6 +18046,8 @@ const declaration_member_field_private$266_type = (value: declaration_member_fie
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.field.private.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.private.type', value);
@@ -18145,6 +18163,8 @@ const declaration_member_field_protected_internal$266_type = (
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.field.protected.internal.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -18246,6 +18266,8 @@ const declaration_member_field_public$266_type = (value: declaration_member_fiel
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.field.public.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.public.type', value);
@@ -18478,6 +18500,8 @@ const declaration_member_method$296_returnType = (value: declaration_member_meth
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.returnType', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.returnType', value);
@@ -18776,6 +18800,8 @@ const declaration_member_method$296_thrown$item = (value: declaration_member_met
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.thrown', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.thrown', value);
@@ -19070,6 +19096,8 @@ const declaration_member_method_private$296_returnType = (
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.private.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -19377,6 +19405,8 @@ const declaration_member_method_private$296_thrown$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.private.thrown', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.private.thrown', value);
@@ -19687,6 +19717,8 @@ const declaration_member_method_protected_internal$296_returnType = (
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.protected.internal.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -20002,6 +20034,8 @@ const declaration_member_method_protected_internal$296_thrown$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.protected.internal.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -20278,6 +20312,8 @@ const declaration_member_method_public$296_returnType = (
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.public.returnType', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.public.returnType', value);
@@ -20578,6 +20614,8 @@ const declaration_member_method_public$296_thrown$item = (value: declaration_mem
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.public.thrown', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.public.thrown', value);
@@ -21056,6 +21094,8 @@ const declaration_member_method_signature$270_returnType = (
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -21382,6 +21422,8 @@ const declaration_member_method_signature$296_returnType = (
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -21440,6 +21482,8 @@ const declaration_member_method_signature$296_thrown$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.thrown', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.signature.thrown', value);
@@ -21924,6 +21968,8 @@ const declaration_member_method_signature_abstract$270_returnType = (
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.abstract.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -22256,6 +22302,8 @@ const declaration_member_method_signature_abstract$296_returnType = (
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.abstract.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -22317,6 +22365,8 @@ const declaration_member_method_signature_abstract$296_thrown$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.abstract.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -22632,6 +22682,8 @@ const declaration_member_method_signature_abstract_protected_internal$296_return
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.abstract.protected.internal.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -22693,6 +22745,8 @@ const declaration_member_method_signature_abstract_protected_internal$296_thrown
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.abstract.protected.internal.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -23179,6 +23233,8 @@ const declaration_member_method_signature_abstract_public$270_returnType = (
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.abstract.public.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -23511,6 +23567,8 @@ const declaration_member_method_signature_abstract_public$296_returnType = (
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.abstract.public.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -23572,6 +23630,8 @@ const declaration_member_method_signature_abstract_public$296_thrown$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.abstract.public.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -23884,6 +23944,8 @@ const declaration_member_method_signature_extern$296_returnType = (
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.extern.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -23945,6 +24007,8 @@ const declaration_member_method_signature_extern$296_thrown$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.extern.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -24256,6 +24320,8 @@ const declaration_member_method_signature_extern_private$296_returnType = (
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.extern.private.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -24317,6 +24383,8 @@ const declaration_member_method_signature_extern_private$296_thrown$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.extern.private.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -24633,6 +24701,8 @@ const declaration_member_method_signature_extern_protected_internal$296_returnTy
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.extern.protected.internal.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -24694,6 +24764,8 @@ const declaration_member_method_signature_extern_protected_internal$296_thrown$i
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.extern.protected.internal.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -25006,6 +25078,8 @@ const declaration_member_method_signature_extern_public$296_returnType = (
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.extern.public.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -25067,6 +25141,8 @@ const declaration_member_method_signature_extern_public$296_thrown$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.extern.public.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -25379,6 +25455,8 @@ const declaration_member_method_signature_private$296_returnType = (
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.private.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -25440,6 +25518,8 @@ const declaration_member_method_signature_private$296_thrown$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.private.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -25755,6 +25835,8 @@ const declaration_member_method_signature_protected_internal$296_returnType = (
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.protected.internal.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -25816,6 +25898,8 @@ const declaration_member_method_signature_protected_internal$296_thrown$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.protected.internal.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -26302,6 +26386,8 @@ const declaration_member_method_signature_public$270_returnType = (
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.public.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -26634,6 +26720,8 @@ const declaration_member_method_signature_public$296_returnType = (
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.public.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -26695,6 +26783,8 @@ const declaration_member_method_signature_public$296_thrown$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.public.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -27006,6 +27096,8 @@ const declaration_member_method_signature_static$296_returnType = (
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.static.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -27067,6 +27159,8 @@ const declaration_member_method_signature_static$296_thrown$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.static.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -27378,6 +27472,8 @@ const declaration_member_method_signature_static_extern$296_returnType = (
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.static.extern.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -27439,6 +27535,8 @@ const declaration_member_method_signature_static_extern$296_thrown$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.static.extern.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -27755,6 +27853,8 @@ const declaration_member_method_signature_static_extern_private$296_returnType =
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.static.extern.private.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -27816,6 +27916,8 @@ const declaration_member_method_signature_static_extern_private$296_thrown$item 
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.static.extern.private.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -28132,6 +28234,8 @@ const declaration_member_method_signature_static_extern_protected_internal$296_r
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.static.extern.protected.internal.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -28193,6 +28297,8 @@ const declaration_member_method_signature_static_extern_protected_internal$296_t
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.static.extern.protected.internal.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -28509,6 +28615,8 @@ const declaration_member_method_signature_static_extern_public$296_returnType = 
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.static.extern.public.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -28570,6 +28678,8 @@ const declaration_member_method_signature_static_extern_public$296_thrown$item =
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.static.extern.public.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -28882,6 +28992,8 @@ const declaration_member_method_signature_static_private$296_returnType = (
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.static.private.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -28943,6 +29055,8 @@ const declaration_member_method_signature_static_private$296_thrown$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.static.private.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -29259,6 +29373,8 @@ const declaration_member_method_signature_static_protected_internal$296_returnTy
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.static.protected.internal.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -29320,6 +29436,8 @@ const declaration_member_method_signature_static_protected_internal$296_thrown$i
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.static.protected.internal.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -29632,6 +29750,8 @@ const declaration_member_method_signature_static_public$296_returnType = (
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.static.public.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -29693,6 +29813,8 @@ const declaration_member_method_signature_static_public$296_thrown$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.signature.static.public.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -29970,6 +30092,8 @@ const declaration_member_method_static$296_returnType = (
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.static.returnType', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.static.returnType', value);
@@ -30270,6 +30394,8 @@ const declaration_member_method_static$296_thrown$item = (value: declaration_mem
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.static.thrown', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.static.thrown', value);
@@ -30580,6 +30706,8 @@ const declaration_member_method_static_private$296_returnType = (
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.static.private.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -30895,6 +31023,8 @@ const declaration_member_method_static_private$296_thrown$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.static.private.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -31206,6 +31336,8 @@ const declaration_member_method_static_protected_internal$296_returnType = (
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.static.protected.internal.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -31521,6 +31653,8 @@ const declaration_member_method_static_protected_internal$296_thrown$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.static.protected.internal.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -31833,6 +31967,8 @@ const declaration_member_method_static_public$296_returnType = (
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.static.public.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -32148,6 +32284,8 @@ const declaration_member_method_static_public$296_thrown$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.member.method.static.public.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -32641,6 +32779,8 @@ const declaration_parameter$291_type = (value: declaration_parameter$Slots['type
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.parameter.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.type', value);
@@ -32773,6 +32913,8 @@ const declaration_parameter_constant$291_type = (value: declaration_parameter_co
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.parameter.constant.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.constant.type', value);
@@ -32878,6 +33020,8 @@ const declaration_parameter_receiver$292_type = (value: declaration_parameter_re
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.parameter.receiver.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.receiver.type', value);
@@ -33001,6 +33145,8 @@ const declaration_parameter_variadic$293_type = (value: declaration_parameter_va
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.parameter.variadic.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.variadic.type', value);
@@ -33147,6 +33293,8 @@ const declaration_parameter_variadic_constant$293_type = (
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.parameter.variadic.constant.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -33225,6 +33373,10 @@ const declaration_type_class$250_extends = (value: declaration_type_class$Slots[
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return b.superclass(value);
+		if (seated(value, [265]))
+			return b.superclass(
+				withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value)
+			);
 		return unseated('declaration.type.class.extends', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.extends', value);
@@ -33281,6 +33433,8 @@ const declaration_type_class$250_implements$item = (value: declaration_type_clas
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.type.class.implements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.implements', value);
@@ -33566,6 +33720,8 @@ const declaration_type_class$250_permitting$item = (value: declaration_type_clas
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.type.class.permitting', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.permitting', value);
@@ -33668,6 +33824,10 @@ const declaration_type_class_private$250_extends = (value: declaration_type_clas
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return b.superclass(value);
+		if (seated(value, [265]))
+			return b.superclass(
+				withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value)
+			);
 		return unseated('declaration.type.class.private.extends', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.private.extends', value);
@@ -33726,6 +33886,8 @@ const declaration_type_class_private$250_implements$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.type.class.private.implements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.private.implements', value);
@@ -34013,6 +34175,8 @@ const declaration_type_class_private$250_permitting$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.type.class.private.permitting', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.private.permitting', value);
@@ -34132,6 +34296,10 @@ const declaration_type_class_protected_internal$250_extends = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return b.superclass(value);
+		if (seated(value, [265]))
+			return b.superclass(
+				withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value)
+			);
 		return unseated('declaration.type.class.protected.internal.extends', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -34194,6 +34362,8 @@ const declaration_type_class_protected_internal$250_implements$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.type.class.protected.internal.implements', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -34497,6 +34667,8 @@ const declaration_type_class_protected_internal$250_permitting$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.type.class.protected.internal.permitting', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -34606,6 +34778,10 @@ const declaration_type_class_public$250_extends = (value: declaration_type_class
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return b.superclass(value);
+		if (seated(value, [265]))
+			return b.superclass(
+				withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value)
+			);
 		return unseated('declaration.type.class.public.extends', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.public.extends', value);
@@ -34664,6 +34840,8 @@ const declaration_type_class_public$250_implements$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.type.class.public.implements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.public.implements', value);
@@ -34951,6 +35129,8 @@ const declaration_type_class_public$250_permitting$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.type.class.public.permitting', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.public.permitting', value);
@@ -35061,6 +35241,8 @@ const declaration_type_class_record$267_implements$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.type.class.record.implements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.record.implements', value);
@@ -35439,6 +35621,8 @@ const declaration_type_class_record_private$267_implements$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.type.class.record.private.implements', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -35830,6 +36014,8 @@ const declaration_type_class_record_protected_internal$267_implements$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.type.class.record.protected.internal.implements', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -36228,6 +36414,8 @@ const declaration_type_class_record_public$267_implements$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.type.class.record.public.implements', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -36608,6 +36796,8 @@ const declaration_type_enum$246_implements$item = (value: declaration_type_enum$
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.type.enum.implements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.enum.implements', value);
@@ -37126,6 +37316,8 @@ const declaration_type_enum_private$246_implements$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.type.enum.private.implements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.enum.private.implements', value);
@@ -37653,6 +37845,8 @@ const declaration_type_enum_protected_internal$246_implements$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.type.enum.protected.internal.implements', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -38188,6 +38382,8 @@ const declaration_type_enum_public$246_implements$item = (value: declaration_typ
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.type.enum.public.implements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.enum.public.implements', value);
@@ -38704,6 +38900,8 @@ const declaration_type_interface$272_extends$item = (value: declaration_type_int
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.type.interface.extends', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.interface.extends', value);
@@ -38956,6 +39154,8 @@ const declaration_type_interface$272_permitting$item = (value: declaration_type_
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.type.interface.permitting', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.interface.permitting', value);
@@ -39899,6 +40099,8 @@ const declaration_type_interface_private$272_extends$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.type.interface.private.extends', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.interface.private.extends', value);
@@ -40158,6 +40360,8 @@ const declaration_type_interface_private$272_permitting$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.type.interface.private.permitting', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -40278,6 +40482,8 @@ const declaration_type_interface_protected_internal$272_extends$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.type.interface.protected.internal.extends', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -40548,6 +40754,8 @@ const declaration_type_interface_protected_internal$272_permitting$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.type.interface.protected.internal.permitting', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -40665,6 +40873,8 @@ const declaration_type_interface_public$272_extends$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.type.interface.public.extends', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.interface.public.extends', value);
@@ -40924,6 +41134,8 @@ const declaration_type_interface_public$272_permitting$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.type.interface.public.permitting', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -41033,6 +41245,8 @@ const declaration_type_parameter$253_bounds$item = (value: declaration_type_para
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.type_parameter.bounds', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type_parameter.bounds', value);
@@ -41513,6 +41727,8 @@ const declaration_variable$295_type = (value: declaration_variable$295$Slots['ty
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.variable.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.type', value);
@@ -41645,6 +41861,8 @@ const declaration_variable$317_type = (value: declaration_variable$317$Slots['ty
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.variable.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.type', value);
@@ -41777,6 +41995,8 @@ const declaration_variable$333$221_type = (value: declaration_variable$333$221$S
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.variable.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.type', value);
@@ -42170,6 +42390,8 @@ const declaration_variable_constant$295_type = (value: declaration_variable_cons
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.variable.constant.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.constant.type', value);
@@ -42302,6 +42524,8 @@ const declaration_variable_constant$317_type = (value: declaration_variable_cons
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.variable.constant.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.constant.type', value);
@@ -42438,6 +42662,8 @@ const declaration_variable_constant$333$221_type = (value: declaration_variable_
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('declaration.variable.constant.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.constant.type', value);
@@ -56566,6 +56792,8 @@ const expression_binary_membership_instanceof$171_right = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 197, 198, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('expression.binary.membership.instanceof.right', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -59618,6 +59846,8 @@ const expression_call$329_typeArguments$item = (value: expression_call$187_329$S
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 191, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('expression.call.typeArguments', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.typeArguments', value);
@@ -59993,6 +60223,8 @@ const expression_call_construct$183_callee = (value: expression_call_construct$S
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 283, 284, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('expression.call.construct.callee', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.construct.callee', value);
@@ -60249,6 +60481,8 @@ const expression_call_construct$183_typeArguments$item = (value: expression_call
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 191, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('expression.call.construct.typeArguments', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.construct.typeArguments', value);
@@ -60624,6 +60858,8 @@ const expression_call_construct$332$182_callee = (value: expression_call_constru
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 283, 284, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('expression.call.construct.callee', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.construct.callee', value);
@@ -61043,6 +61279,8 @@ const expression_call_construct$332$182_typeArguments$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 191, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('expression.call.construct.typeArguments', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.construct.typeArguments', value);
@@ -61738,6 +61976,8 @@ const expression_call_member$187_typeArguments$item = (value: expression_call_me
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 191, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('expression.call.member.typeArguments', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.member.typeArguments', value);
@@ -62411,6 +62651,8 @@ const expression_call_member$330_typeArguments$item = (value: expression_call_me
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 191, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('expression.call.member.typeArguments', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.member.typeArguments', value);
@@ -62855,6 +63097,8 @@ const expression_cast$168_type = (value: expression_cast$Slots['type']) => {
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287, 318]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('expression.cast.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.cast.type', value);
@@ -63875,6 +64119,8 @@ const expression_collection_list$323_type = (value: expression_collection_list$2
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 283, 284, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('expression.collection.list.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.collection.list.type', value);
@@ -64276,6 +64522,8 @@ const expression_collection_list$324_type = (value: expression_collection_list$2
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 283, 284, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('expression.collection.list.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.collection.list.type', value);
@@ -66796,6 +67044,8 @@ const expression_member_reference$189_object = (value: expression_member_referen
 		)
 			return value;
 		if (seated(value, [183, 332])) return b.objectCreationExpression(value);
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('expression.member_reference.object', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.member_reference.object', value);
@@ -66967,6 +67217,8 @@ const expression_member_reference$189_typeArguments$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 191, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('expression.member_reference.typeArguments', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.member_reference.typeArguments', value);
@@ -70526,7 +70778,7 @@ const file$156_statements = (value: file$Slots['statements']) => {
 };
 const file$156_statements$again: SeatAgain = (value) => file$156_statements(value);
 type identifier_qualified$265_name$Item = _I49;
-const identifier_qualified$265_name = (value: identifier_qualified$265$Slots['name']) => {
+const identifier_qualified$265_name = (value: identifier_qualified$Slots['name']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
 			return b.identifier(admittedWord(value, refusedWords0, 'ScopedIdentifier.name'));
@@ -70550,7 +70802,7 @@ const identifier_qualified$265_name = (value: identifier_qualified$265$Slots['na
 	}
 };
 type identifier_qualified$265_qualifier$Item = _I50;
-const identifier_qualified$265_qualifier = (value: identifier_qualified$265$Slots['qualifier']) => {
+const identifier_qualified$265_qualifier = (value: identifier_qualified$Slots['qualifier']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
 			return b.identifier(admittedWord(value, refusedWords0, 'ScopedIdentifier.qualifier'));
@@ -70619,6 +70871,8 @@ const identifier_qualified$283_qualifier = (value: identifier_qualified$283$Slot
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 283, 284])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('identifier.qualified.qualifier', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.qualifier', value);
@@ -70733,6 +70987,8 @@ const literal_class$181_type = (value: literal_class$Slots['type']) => {
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('literal.class.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('literal.class.type', value);
@@ -71098,6 +71354,8 @@ const pattern_declaration_variable$197_type = (value: pattern_declaration_variab
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('pattern.declaration.variable.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('pattern.declaration.variable.type', value);
@@ -71177,6 +71435,8 @@ const pattern_declaration_variable_constant$197_type = (value: pattern_declarati
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('pattern.declaration.variable.constant.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('pattern.declaration.variable.constant.type', value);
@@ -78557,6 +78817,8 @@ const type_element_attributed$282_type = (value: type_element_attributed$Slots['
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('type.element.attributed.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.element.attributed.type', value);
@@ -78999,6 +79261,8 @@ const type_expression_binary_logical_and$318_types = (value: type_expression_bin
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('type.expression.binary.logical.and.types', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.binary.logical.and.types', value);
@@ -79054,6 +79318,8 @@ const type_expression_binary_logical_or$319_types = (value: type_expression_bina
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('type.expression.binary.logical.or.types', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.binary.logical.or.types', value);
@@ -79130,6 +79396,8 @@ const type_expression_collection_list$285_element = (value: type_expression_coll
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('type.expression.collection.list.element', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.collection.list.element', value);
@@ -79163,6 +79431,8 @@ const type_expression_instantiation$284_type = (value: type_expression_instantia
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 283])) return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('type.expression.instantiation.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.instantiation.type', value);
@@ -79214,6 +79484,8 @@ const type_expression_instantiation$284_typeArguments$item = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 191, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('type.expression.instantiation.typeArguments', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.instantiation.typeArguments', value);
@@ -79297,6 +79569,8 @@ const type_wildcard$191_lowerBound = (value: type_wildcard$Slots['lowerBound']) 
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('type.wildcard.lowerBound', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.wildcard.lowerBound', value);
@@ -79353,6 +79627,8 @@ const type_wildcard$191_upperBound = (value: type_wildcard$Slots['upperBound']) 
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
+		if (seated(value, [265]))
+			return withSidesOf(identifier_qualified$283({ qualifier: qualifierOf(value), name: nameOf(value) }), value);
 		return unseated('type.wildcard.upperBound', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.wildcard.upperBound', value);
@@ -91189,7 +91465,7 @@ const file$156 = (input: ArmInput<PathInput<JavaMap, 'file'>, file$Slots>): Retu
 	return commentedBuild(file$156$body(input), input, commentNodes, isStructure);
 };
 const identifier_qualified$265$body = (
-	input: ArmInput<PathInput<JavaMap, 'identifier.qualified', 'qualified'>, identifier_qualified$265$Slots>
+	input: ArmInput<PathInput<JavaMap, 'identifier.qualified', 'qualified'>, identifier_qualified$Slots>
 ): ReturnType<typeof b.scopedIdentifier> => {
 	refuseUnheld('identifier.qualified', input, ['name', 'qualifier']);
 	return b.scopedIdentifier({
@@ -91201,7 +91477,7 @@ const identifier_qualified$265$body = (
 	});
 };
 const identifier_qualified$265 = (
-	input: ArmInput<PathInput<JavaMap, 'identifier.qualified', 'qualified'>, identifier_qualified$265$Slots>
+	input: ArmInput<PathInput<JavaMap, 'identifier.qualified', 'qualified'>, identifier_qualified$Slots>
 ): ReturnType<typeof b.scopedIdentifier> => {
 	return commentedBuild(identifier_qualified$265$body(input), input, commentNodes, isStructure);
 };
@@ -93653,6 +93929,13 @@ const file = (input: ArmInput<PathInput<JavaMap, 'file'>, file$Slots>): ReturnTy
 	return file$156(input);
 };
 counted(file, 1);
+const identifier_qualified = (
+	input: ArmInput<PathInput<JavaMap, 'identifier.qualified'>, identifier_qualified$Slots>
+): ReturnType<typeof b.scopedIdentifier> => {
+	refuseOtherPath('identifier.qualified', input);
+	return identifier_qualified$265(input);
+};
+counted(identifier_qualified, 1);
 const identifier_receiver = (input: PathInput<JavaMap, 'identifier.receiver'>) => {
 	refuseOtherPath('identifier.receiver', input, ['this']);
 	return identifier_receiver$115(input);
@@ -94090,15 +94373,34 @@ const type_wildcard = (
 	return type_wildcard$191(input);
 };
 counted(type_wildcard, 1);
-const identifier = (input: PathInput<JavaMap, 'identifier'>) => {
-	refuseOtherPath('identifier', input, true);
-	refuseUnheld('identifier', input, ['$value']);
-	if (typeof input === 'string') return identifier_simple(input);
-	if (typeof input.$value === 'string')
-		return identifier_simple({ $path: 'identifier.simple', $value: input.$value, $trivia: input.$trivia });
-	throw noFormBuildsError('java', 'identifier', input, []);
-};
-counted(identifier, 1);
+type identifier$Name =
+	| string
+	| Extract<
+			JavaMap['nodes']['identifier.simple'],
+			{
+				readonly $type: unknown;
+			}
+	  >
+	| ReturnType<typeof identifier_simple>;
+function identifier(...names: SeveralNames<identifier$Name>): ReturnType<typeof identifier_qualified>;
+function identifier<A extends NamesFromText<identifier$Name>>(
+	...names: A & SpreadNames<A>
+): ReturnType<typeof identifier_simple> | ReturnType<typeof identifier_qualified>;
+function identifier(input: PathInput<JavaMap, 'identifier'>, ...none: never[]): ReturnType<typeof identifier_simple>;
+function identifier(input: PathInput<JavaMap, 'identifier'> | identifier$Name, ...more: any[]) {
+	if (more.length > 0)
+		return nameOfParts('identifier', [input, ...more], [1], (qualifier, name) =>
+			identifier_qualified({ qualifier: qualifier, name: name })
+		);
+	const one = input as PathInput<JavaMap, 'identifier'>;
+	refuseOtherPath('identifier', one, true);
+	refuseUnheld('identifier', one, ['$value']);
+	if (typeof one === 'string') return identifier_simple(one);
+	if (typeof one.$value === 'string')
+		return identifier_simple({ $path: 'identifier.simple', $value: one.$value, $trivia: one.$trivia });
+	throw noFormBuildsError('java', 'identifier', one, []);
+}
+
 const literal_boolean = (input: PathInput<JavaMap, 'literal.boolean'>) => {
 	refuseOtherPath('literal.boolean', input);
 	refuseUnheld('literal.boolean', input, ['$value']);
@@ -94505,6 +94807,7 @@ export const portableBuild = {
 	},
 	file: file,
 	identifier: Object.assign(identifier, {
+		qualified: identifier_qualified,
 		receiver: identifier_receiver,
 		simple: identifier_simple,
 		super: identifier_super

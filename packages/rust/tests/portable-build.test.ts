@@ -84,10 +84,10 @@ describe('the portable build through the strict table', () => {
 		expect(render(runtime.build({ ...fn, parameters: [parameter('u8')] }))).toBe('fn f(x: u8) {}');
 	});
 
-	it('picks a qualified identifier by the slot that holds it, and refuses to build one with no holder', () => {
+	it('picks a qualified identifier by the slot that holds it, and builds one on its own', () => {
 		const qualified = { $path: 'identifier.qualified', qualifier: 'a', name: 'B' };
 		expect(render(runtime.build({ ...fn, parameters: [parameter(qualified)] }))).toBe('fn f(x: a::B) {}');
-		expect(() => runtime.build(qualified)).toThrow('rust builds no identifier.qualified');
+		expect(render(runtime.build(qualified))).toBe('a::B');
 	});
 
 	it("merges a range form's slots into its holder's through the form's mount, and builds a range without a start through the prefix form", () => {

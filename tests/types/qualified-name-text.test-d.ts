@@ -46,4 +46,8 @@ py.build.memberType('a.b');
 expectTypeOf(py.build.dottedName('a.b')).toEqualTypeOf<DottedName.Bound>();
 expectTypeOf(py.build.dottedName(text)).toEqualTypeOf<DottedName.Bound>();
 expectTypeOf(py.build.dottedName('a').qualifier()).toEqualTypeOf<undefined>();
-expectTypeOf(rs.build.qualifiedIdentifier('a::b')).toEqualTypeOf<QualifiedIdentifier.Bound>();
+expectTypeOf(rs.build.qualifiedIdentifier(text)).toEqualTypeOf<QualifiedIdentifier.Bound>();
+expectTypeOf(rs.build.qualifiedIdentifier('::a::b')).toEqualTypeOf<QualifiedIdentifier.Bound>();
+
+// The parts of a literal text are read where each end is a name.
+expectTypeOf(rs.build.qualifiedIdentifier('a::b::c').qualifier().$type).toEqualTypeOf<QualifiedIdentifier.Bound['$type']>();

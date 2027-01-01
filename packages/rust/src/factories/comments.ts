@@ -3,7 +3,14 @@ import * as F from './raw.js';
 import { spelledInterior } from '@sittir/common/utils';
 import type * as T from '../types-internal.js';
 import { TSKindId } from '../kinds.js';
-import type { Admit, RefuseUndeclared, RefusingArgument, SiblingLeadRefusal } from '@sittir/types';
+import type {
+	Admit,
+	RefuseUndeclared,
+	RefusingArgument,
+	SiblingLeadRefusal,
+	ShadowsTexts,
+	StartingWith
+} from '@sittir/types';
 import {
 	configFieldOr,
 	currentHandle,
@@ -36,19 +43,17 @@ function _led(text: string, builder: string): never {
 const _pattern_line_comment_lead = /^(?:(?:\/\/))/u;
 const _pattern_line_comment_lead1 = /^(?:\/)/u;
 const _pattern_line_comment_lead2 = /^(?:!)/u;
-function _lead_line_comment(text: string): string {
-	if (_pattern_line_comment_lead.test(text)) return _led(text, 'ir.lineCommentExtraSlashes');
-	if (_pattern_line_comment_lead1.test(text)) return _led(text, 'ir.lineComment.docOuter');
-	if (_pattern_line_comment_lead2.test(text)) return _led(text, 'ir.lineComment.docInner');
-	return text;
+function _lead_line_comment(text: string): void {
+	if (_pattern_line_comment_lead.test(text)) _led(text, 'ir.lineCommentExtraSlashes');
+	if (_pattern_line_comment_lead1.test(text)) _led(text, 'ir.lineComment.docOuter');
+	if (_pattern_line_comment_lead2.test(text)) _led(text, 'ir.lineComment.docInner');
 }
 
-const _pattern_block_comment_lead = /^(?:\*)/u;
+const _pattern_block_comment_lead = /^(?:\*(?=[^*/]))/u;
 const _pattern_block_comment_lead1 = /^(?:!)/u;
-function _lead_block_comment(text: string): string {
-	if (_pattern_block_comment_lead.test(text)) return _led(text, 'ir.blockComment.docOuter');
-	if (_pattern_block_comment_lead1.test(text)) return _led(text, 'ir.blockComment.docInner');
-	return text;
+function _lead_block_comment(text: string): void {
+	if (_pattern_block_comment_lead.test(text)) _led(text, 'ir.blockComment.docOuter');
+	if (_pattern_block_comment_lead1.test(text)) _led(text, 'ir.blockComment.docInner');
 }
 
 function _resolve0(v: unknown, where: string): Admit<NonNullable<T.LineComment['_content']>>;
@@ -57,6 +62,7 @@ function _resolve0(v: unknown, where: string): any {
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'string':
+			_lead_line_comment(v);
 			if (F._leafRe_buildLineCommentRegular.test(v)) return F.buildLineCommentRegular(v as never);
 			if (F._leafRe_buildLineCommentExtraSlashes.test(v)) return F.buildLineCommentExtraSlashes(v as never);
 			break;
@@ -81,6 +87,7 @@ function _resolve1(v: unknown, where: string): any {
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'string':
+			_lead_block_comment(v);
 			if (F._leafRe_buildBlockCommentRegular.test(v)) return F.buildBlockCommentRegular(v as never);
 			break;
 		case 'object':
@@ -205,7 +212,7 @@ export function coerceToLineComment(input: T.LineComment.Loose): ReturnType<type
 			configFieldOr(
 				input,
 				'content',
-				() => (typeof input === 'string' ? _lead_line_comment(spelledInterior(input, '//', '')) : input),
+				() => (typeof input === 'string' ? spelledInterior(input, '//', '') : input),
 				TSKindId.LineComment
 			),
 			'LineComment.content'
@@ -216,13 +223,19 @@ export function coerceToLineComment(input: T.LineComment.Loose): ReturnType<type
 export function coerceToBlockComment<const I extends T.BlockComment.Loose>(
 	...input: [
 		input?: I &
-			SiblingLeadRefusal<I, '/*', '*/', [['*', 'ir.blockComment.docOuter'], ['!', 'ir.blockComment.docInner']]>
+			SiblingLeadRefusal<
+				I,
+				'/*',
+				'*/',
+				[['*', 'ir.blockComment.docOuter', '*' | '/'], ['!', 'ir.blockComment.docInner']]
+			>
 	] &
 		RefuseUndeclared<I, T.BlockComment.Loose>
 ): ReturnType<typeof F.buildBlockComment>;
 
 export function coerceToBlockComment<const I extends T.BlockComment.Loose>(
-	input?: I & SiblingLeadRefusal<I, '/*', '*/', [['*', 'ir.blockComment.docOuter'], ['!', 'ir.blockComment.docInner']]>
+	input?: I &
+		SiblingLeadRefusal<I, '/*', '*/', [['*', 'ir.blockComment.docOuter', '*' | '/'], ['!', 'ir.blockComment.docInner']]>
 ): ReturnType<typeof F.buildBlockComment> {
 	if (input !== undefined && isNodeOfKind(input, TSKindId.BlockComment))
 		return input as unknown as ReturnType<typeof F.buildBlockComment>;
@@ -233,7 +246,7 @@ export function coerceToBlockComment<const I extends T.BlockComment.Loose>(
 			configFieldOr(
 				input,
 				'content',
-				() => (typeof input === 'string' ? _lead_block_comment(spelledInterior(input, '/*', '*/')) : input),
+				() => (typeof input === 'string' ? spelledInterior(input, '/*', '*/') : input),
 				TSKindId.BlockComment
 			),
 			'BlockComment.content'
@@ -289,14 +302,15 @@ export function coerceToLineCommentDocInner(
 	);
 }
 
-export function coerceToBlockCommentDocOuter<const A extends [input?: T.BlockCommentDocOuter.Loose | undefined]>(
-	...input: A & RefusingArgument<A, T.BlockCommentDocOuter.Loose>
+export function coerceToBlockCommentDocOuter<const A extends [input: T.BlockCommentDocOuter.Loose]>(
+	...input: A &
+		RefusingArgument<A, T.BlockCommentDocOuter.Loose | ShadowsTexts<'' | '*' | StartingWith<'/' | '**' | '*/'>>>
 ): ReturnType<typeof F.buildBlockCommentDocOuter>;
 
 export function coerceToBlockCommentDocOuter(
-	input?: T.BlockCommentDocOuter.Loose
+	input: T.BlockCommentDocOuter.Loose
 ): ReturnType<typeof F.buildBlockCommentDocOuter> {
-	if (input !== undefined && isNodeOfKind(input, TSKindId.BlockCommentDocOuter))
+	if (isNodeOfKind(input, TSKindId.BlockCommentDocOuter))
 		return input as unknown as ReturnType<typeof F.buildBlockCommentDocOuter>;
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'doc', TSKindId.BlockCommentDocOuter))
 		currentHandle()?.admit?.(TSKindId.BlockCommentDocOuter, [input], undefined, true);

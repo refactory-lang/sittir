@@ -235,6 +235,7 @@ counted(C.coerceToCompactConstructorDeclaration, 1, TSKindId.CompactConstructorD
 counted(C.coerceToThis, 1, TSKindId.This);
 counted(C.coerceToSuper, 1, TSKindId.Super);
 counted(C.coerceToIdentifier, 1, TSKindId.Identifier);
+counted(C.coerceNamesToIdentifier, Infinity, TSKindId.Identifier);
 counted(C.coerceToLineComment, 1, TSKindId.LineComment);
 counted(C.coerceToBlockComment, 1, TSKindId.BlockComment);
 counted(C.coerceToEmptyStatement, 1, TSKindId.EmptyStatement);

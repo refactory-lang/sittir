@@ -78,7 +78,7 @@ export {
 	coerceToRegex as buildRegex,
 	coerceToRegexPattern as buildRegexPattern,
 	coerceToRegexFlags as buildRegexFlags,
-	coerceToIdentifier as buildIdentifier,
+	coerceNamesToIdentifier as buildIdentifier,
 	coerceToPrivatePropertyIdentifier as buildPrivatePropertyIdentifier,
 	coerceToThis as buildThis,
 	coerceToSuper as buildSuper,

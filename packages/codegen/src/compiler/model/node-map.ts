@@ -54,7 +54,7 @@ import { storageKeyOf } from '@sittir/model/node-map';
 const renderRuleWalker = new RuleWalker<RenderRule>();
 const anyRuleWalker = new RuleWalker<AnyRule>();
 
-export type EdgeTerminal = { readonly literal: string } | { readonly pattern: string } | 'empty' | { readonly symbol: string };
+export type EdgeTerminal = { readonly literal: string; readonly followedBy?: string } | { readonly pattern: string } | 'empty' | { readonly symbol: string };
 
 interface EdgeCtx {
 	readonly edge: 'start' | 'end';
@@ -63,7 +63,7 @@ interface EdgeCtx {
 function ruleEdgeTerminals(rule: AnyRule, ctx: EdgeCtx): EdgeTerminal[] {
 	switch (rule.type) {
 		case STRING:
-			return [rule.value === '' ? 'empty' : { literal: rule.value }];
+			return [rule.value === '' ? 'empty' : { literal: rule.value, ...(rule.followedBy === undefined ? {} : { followedBy: rule.followedBy }) }];
 		case PATTERN:
 			return [{ pattern: rule.value }];
 		case SYMBOL:
@@ -1338,6 +1338,7 @@ export interface VocabularyClaim {
 	readonly value?: boolean | number;
 	readonly tokens?: readonly string[];
 	readonly slots?: Readonly<Record<string, string>>;
+	readonly default?: true;
 }
 
 export abstract class SurfacedNode {
@@ -2337,6 +2338,7 @@ export interface Delimited {
 	readonly open: DelimiterEnd;
 	readonly close: DelimiterEnd;
 	readonly excluded: readonly (readonly [number, number])[];
+	readonly excludedEnds: readonly string[];
 	readonly nodeKinds: readonly string[];
 	readonly varying: boolean;
 }
