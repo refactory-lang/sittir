@@ -126,8 +126,17 @@ base_list: ($) => seq(':', choice(
 | `class A(int x) : IFoo(x) { }` | `extends: 'IFoo', arguments: ['x']` |
 | `class A : B() { }`, `class A : B { }` | `arguments: []`; no `arguments` |
 
-	The test on the name stands on `extends` alone: one token whose pattern is every name but one that starts with exactly two capitals, the first an `I`. Both `extends` and the plain `identifier` take it, so a name elsewhere is an `identifier` as before. Each row builds back to its source. `extends: 'IFoo'` and `implements: ['IFoo']` both build `: IFoo`.
-	Checked: the rule on a small grammar (the probe), and that the generator builds `extends` through both of its forms by whether `arguments` is there. Not checked: the rule in c#'s grammar. There every keyword is taken out of the word token, so a token that matches most names may hide the contextual keywords. If it does, the token is the interface's name instead, the same test from the other side. Parser sizes before and after go into the pull request.
+	The test on the name stands on `extends` alone: one token whose pattern is every name but one that starts with exactly two capitals, the first an `I`. Both `extends` and the plain `identifier` take it, so a name elsewhere is an `identifier` as before. Each row builds back to its source.
+	A build follows the same rule (the user, 2027-01-01: "extends single slot with our rule, and the implements permitting anything"):
+
+```ts
+expect(() => build(csharp, { $path: 'declaration.type.class', name: 'A', extends: 'IFoo' })).toThrow(/extends/);
+expect(text(build(csharp, { $path: 'declaration.type.class', name: 'A', extends: 'IFoo', arguments: ['x'] }))).toContain('A : IFoo(x)');
+expect(text(build(csharp, { $path: 'declaration.type.class', name: 'A', implements: ['Foo'] }))).toContain('A : Foo');
+```
+
+	The direct builder refuses the same name.
+	Checked: the rule on a small grammar (the probe), and that the generator builds `extends` through both of its forms by whether `arguments` is there. Not checked: that a builder refuses the name when it comes as a node, an `identifier` built elsewhere, and not as text; and the rule in c#'s grammar. There every keyword is taken out of the word token, so a token that matches most names may hide the contextual keywords. If it does, the token is the interface's name instead, the same test from the other side. Parser sizes before and after go into the pull request.
 - [ ] **Step 5: Typescript's class extends one class,** failing tests first. `extends_clause` takes one entry and never none (TS1174, TS1097), and the claims on `extends_clause`, `extends_type_clause` and `implements_clause` go with the paths `clause.extends`, `.type` and `clause.implements`.
 
 ```ts
