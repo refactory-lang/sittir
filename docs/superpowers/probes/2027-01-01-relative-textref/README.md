@@ -1,5 +1,7 @@
 # Relative spans and publication
 
+[New lifecycle measurements with publication off and on](lifecycle.md) cover the actual ARM64 engine and the separate relative model. They include first and repeat prints, name reads, queries, relocation, release and the number of prints needed to recover the extra cost.
+
 Can an edit change the layout of a document, then publish a new byte buffer with one root assignment while every surviving leaf keeps its original reference?
 
 The JavaScript model tests that invariant. The Rust microbenchmark measures the cost of different indexes over the same bytes. A third check imports the repository’s `BaseRows` and `standingRuns` directly. All three run without a native addon. They leave the engine and publication switch untouched.
