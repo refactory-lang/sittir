@@ -61,7 +61,7 @@ describe('a record handle', () => {
 
 	it('names the setter members the object views name, and has $update and $withEdits', () => {
 		const view = functionBody(source, 'viewCallExpression');
-		expect(view).toContain('node.$with = { callee: O.$with$callee, keyword: O.$with$keyword, operator: O.$with$operator, [RECEIVER]: node };');
+		expect(view).toContain('node.$with = { callee: W.$with$callee, keyword: W.$with$keyword, operator: W.$with$operator, [RECEIVER]: node };');
 		expect(view).toContain('$update: handleUpdate,');
 		expect(view).toContain('$withEdits: handleWithEdits,');
 		expect(view).toContain('with: triviaWith, [RECEIVER]: node };');
@@ -69,7 +69,7 @@ describe('a record handle', () => {
 
 	it('is picked by a switch over the kind id, and data an object engine stores goes to its view', () => {
 		expect(functionBody(source, 'viewRecord')).toMatch(/case \d+ \/\* CallExpression \*\/:\s+return viewCallExpression\(data, tree\);/);
-		expect(source).toContain('O.viewNode(data as NodeData, currentHandle(), null)');
+		expect(source).toContain('viewInScope(data as NodeData)');
 	});
 });
 

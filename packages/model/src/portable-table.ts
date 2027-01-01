@@ -218,6 +218,7 @@ export interface PortableNameParts {
 	readonly plain: string;
 	readonly kinds: readonly number[];
 	readonly most?: number;
+	readonly fold?: { readonly qualifier: string; readonly name: string; readonly alone?: true };
 }
 
 export interface PortableDelimiterToken {
@@ -423,3 +424,36 @@ export const nameRefusedWords = (lists: readonly RefusedWords['words'][], known:
 	});
 	return { named, lists: [...byWords.values()] };
 };
+
+export const fillsWithout = (seat: PortableSeat, skip: number): boolean => !(seat.within ?? []).slice(skip).some((container) => (container.slots ?? []).some((route) => route.minimum !== undefined));
+
+export function leafChoicesOf(seats: readonly PortableSeat[]): readonly { readonly seat: PortableSeat; readonly pattern?: NonNullable<PortableSeat['pattern']> }[] {
+	const leaves = seats.filter((seat) => seat.leaf !== undefined);
+	const open = leaves.findIndex((seat) => seat.pattern === undefined);
+	const tested = (open < 0 ? leaves : leaves.slice(0, open)).map((seat) => ({ seat, pattern: seat.pattern! }));
+	return leaves.length === 0 ? [] : [...tested, { seat: open < 0 ? leaves[0]! : leaves[open]! }];
+}
+
+export function takingLoneNames(table: PortableBuildTable, { path, qualifier, name, kinds: plain }: PortableNameParts): { readonly table: PortableBuildTable; readonly taking: ReadonlySet<PortableBuildArm> } {
+	const row = table.paths[path]!;
+	const loneName = ({ slots }: PortableBuildArm): PortableSlotRoute | undefined => {
+		const [needed, ...others] = slots.filter(({ steps }) => steps[0]!.optional !== true);
+		return others.length === 0 && needed?.name === name ? needed : undefined;
+	};
+	const holdsAny = ({ seats }: PortableSlotRoute, kinds: readonly number[]): boolean => seats.some((seat) => seat.kinds.some((kind) => kinds.includes(kind)));
+	const own = row.arms.find(({ holders }) => holders === undefined)!.kind;
+	const taking = (arm: PortableBuildArm): PortableBuildArm => {
+		const route = arm.slots.find((slot) => slot.name === qualifier);
+		const wrapper = route === undefined || holdsAny(route, plain) ? undefined : row.arms.find((other) => other.builder !== undefined && loneName(other) !== undefined && holdsAny(route, [other.kind]));
+		if (route === undefined || wrapper === undefined) return arm;
+		const { steps, seats } = loneName(wrapper)!;
+		const wrapped = seats.map((seat): PortableSeat => ({ ...seat, within: [{ builder: wrapper.builder!, key: steps[0]!.key }, ...(seat.within ?? [])] }));
+		return {
+			...arm,
+			slots: arm.slots.map((slot) => (slot === route ? { ...route, seats: [...route.seats, ...wrapped] } : slot)),
+			when: arm.when.map((test) => ('kinds' in test && test.slot === qualifier ? { ...test, kinds: [...new Set([...test.kinds, ...plain, own])].sort((a, b) => a - b) } : test))
+		};
+	};
+	const arms = row.arms.map(taking);
+	return { table: { ...table, paths: { ...table.paths, [path]: { ...row, arms } } }, taking: new Set(arms.filter((arm, i) => arm !== row.arms[i])) };
+}

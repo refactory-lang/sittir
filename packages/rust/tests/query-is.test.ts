@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@semmetree/common';
+import { treeOf } from '@semmetree/common/utils';
 import rust from '../src/index.ts';
-import { hooks } from '../src/api.ts';
 import { queryModifiers } from '../src/portable/query.ts';
 import { TSKindId } from '../src/types.ts';
 
@@ -34,16 +34,17 @@ describe('c.is(modifier) in a where condition', () => {
 		}
 	});
 
-	it('pushes the modifier\'s plan down with the kind', () => {
-		const { root: data, tree: native } = rs.diagnostics.parseAndRead(SOURCE);
+	it.each(['arena', 'object'] as const)('pushes the modifier\'s plan down with the kind, in %s storage', async (nodeStorage) => {
+		using engine = await createEngine(rust, { nodeStorage });
+		const root = engine.parse(SOURCE);
 		const steps: { kinds?: readonly number[]; plan?: unknown }[] = [];
-		const query = (native as { query?: { descendants(step: { kinds?: readonly number[]; plan?: unknown }): unknown } }).query!;
+		const query = (treeOf(root) as unknown as { query?: { descendants(step: { kinds?: readonly number[]; plan?: unknown }, read?: unknown): unknown } }).query!;
 		const walk = query.descendants;
-		query.descendants = (step) => {
+		query.descendants = (step, read) => {
 			steps.push(step);
-			return walk(step);
+			return walk(step, read);
 		};
-		const found = [...hooks.wrap(data, native).$query().$descendants.ofType(rs.kinds.FunctionItem).where((c) => c.is('const'))];
+		const found = [...root.$query().$descendants.ofType(engine.kinds.FunctionItem).where((c) => c.is('const'))];
 		expect(found).toHaveLength(1);
 		expect(steps).toContainEqual(expect.objectContaining({ kinds: [TSKindId.FunctionItem], plan: queryModifiers.planOf(TSKindId.FunctionItem, 'const') }));
 	});

@@ -64,7 +64,7 @@ import { isAffixedLeaf, rankedTextChecks, slotTextKinds, stringConstructibleText
 import { slotLiteralValues, isSlotBearingCompound, isListStorage, classifyFromEmission } from '../compiler/model/shared.ts';
 import { chainReadsAsList } from '../compiler/model/held-lists.ts';
 import { alwaysHeld, chainHeldBy, heldListItems, heldSlotsOf, wrapperChainFor, type WrapperChain } from '../compiler/model/wrapper-chain.ts';
-import { armClearsOfNode, builtTypeSurfaceOf, heldArgumentsType, listViewHint, elementConfigsOf, hoistedItemRead, listSlotHints, type ListSlotHintFacts, groupSeatHints, omitRegisteredType, spellingTypeExpression, widenSlotInputsType, splicedEnvelopeTypeExpression, separatedListSurface, listOptionStorageSignatures, slotSetter, holedType, type BuiltTypeSurface, wordSiteOf, foldKeywordEntries, foldSlotsOf, reservedWordTypeOf } from './factories.ts';
+import { armClearsOfNode, builtTypeSurfaceOf, heldArgumentsType, listViewHint, elementConfigsOf, hoistedItemRead, listSlotHints, type ListSlotHintFacts, groupSeatHints, omitRegisteredType, spellingTypeExpression, widenSlotInputsType, splicedEnvelopeTypeExpression, separatedListSurface, listOptionStorageSignatures, slotSetter, holedType, type BuiltTypeSurface, wordSiteOf, foldKeywordEntries, foldSlotsOf, nameWordTypesOf, reservedWordTypeOf } from './factories.ts';
 import { coOptionalBranchOfNode } from '../compiler/model/factories.ts';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import { BLANK_KIND_ID } from '@semmetree/model/blank-arm';
@@ -402,6 +402,7 @@ const VOCABULARY_IMPORTS: readonly (string | ImportSpecifierInput)[] = [
 	'LayoutNs',
 	'LeafNs',
 	'NameArgs',
+	'NameWordsAt',
 	'Terminal',
 	'TriviaFlanks',
 	'NonEmptyArray',
@@ -694,7 +695,8 @@ function nameArgsOf(node: AssembledNode, nodeMap: NodeMap): readonly TypeExpress
 	if (names === undefined) return [];
 	const reserved = reservedWordTypeOf(node, nodeMap);
 	const most = names.most === undefined ? predefinedType('number') : literalType(names.most);
-	return [genericType('NameArgs', unionType([typeIdentifier(node.typeName), predefinedType('string')]), ...(reserved === undefined ? (names.most === undefined ? [] : [most]) : [most, qualifiedIdentifier('F$', reserved)]))];
+	const words = reserved === undefined ? predefinedType('never') : qualifiedIdentifier('F$', reserved);
+	return [genericType('NameArgs', unionType([typeIdentifier(node.typeName), predefinedType('string')]), most, words, ...nameWordTypesOf(names, typeIdentifier))];
 }
 
 function supertypeTypeName(kind: string, nodeMap: NodeMap): string {

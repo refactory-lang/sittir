@@ -582,7 +582,7 @@ describe('the pinned child emits a portable build module', () => {
 		expect(diagnostics).toEqual([]);
 		expect(aliasIn(text, 'macro_group$3_fragment$Item')).toBe("'block' | 'expr' | Text<RustMap, 'identifier'>");
 		expect(text).toContain('const macro_group$3_fragment = (value: macro_group$3_fragment$Item) =>');
-		expect(text).toContain("import type { PathInput, Text } from '@semmetree/types/vocabulary';");
+		expect(text).toContain("import type { PathInput, StatedBuild, Text } from '@semmetree/types/vocabulary';");
 	}, 60_000);
 
 	it('picks a value-built path\'s arm by its scalar, and passes the scalar to the arm\'s builder', async () => {
@@ -1551,7 +1551,7 @@ describe('the pinned child emits a portable build module', () => {
 		expect(diagnostics).toEqual([]);
 		expect(text).toContain("case 'identifier.qualified':");
 		expect(text).not.toContain("case 'type.primitive.boolean':");
-		expect(aliasIn(text, 'declaration_parameter$30_type$Item')).toMatch(/Text<TypeScriptMap, 'type\.primitive\.boolean'>.*TypeScriptMap\['nodes'\]\['type\.primitive\.boolean'\]/s);
+		expect(aliasIn(text, 'declaration_parameter$30_type$Item')).toMatch(/Text<TypeScriptMap, 'type\.primitive\.boolean'>.*NodeInput<TypeScriptMap, 'type\.primitive\.boolean'>/s);
 	}, 60_000);
 
 	it("places facts in the container that spells them, at the index and in the spelling $at records, and builds the container at the root when a fact is set or a slot it holds is stated", async () => {

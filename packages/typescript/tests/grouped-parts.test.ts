@@ -104,9 +104,8 @@ describe('the parts of a float that no engine check sees', () => {
 		}
 	});
 
-	it('leaves a builder of hooks.namespaces unchecked, since no engine is in scope', async () => {
+	it('refuses a builder of hooks.namespaces, since no engine is in scope', async () => {
 		const build: any = await hooks.namespaces.strict();
-		expect(() => build.numberFloatPoint({ integer: '1', fraction: '2', exponentSign: '+' })).not.toThrow();
-		expect(() => build.numberFloatPoint({ integer: '1', fraction: '2' }, { marker: 'E' })).not.toThrow();
+		expect(() => build.numberFloatPoint({ integer: '1', fraction: '2' })).toThrow('runs only inside an engine: build through engine.build');
 	});
 });

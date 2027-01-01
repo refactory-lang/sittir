@@ -87,8 +87,8 @@ describe('the questions a draft asks about a kind', () => {
 	});
 });
 
-describe.each(allGrammars().map((grammar) => [grammar, join(REPO_ROOT, 'packages', grammar, 'src/factories')] as const).filter(([, factories]) => existsSync(factories)))("%s's draft builders", (_, factories) => {
-	const module = (name: string): string => readFileSync(join(factories, `${name}.ts`), 'utf8');
+describe.each(allGrammars().map((grammar) => [grammar, join(REPO_ROOT, 'packages', grammar, 'src')] as const).filter(([, source]) => existsSync(join(source, 'draft'))))("%s's draft builders", (_, source) => {
+	const module = (name: string): string => readFileSync(join(source, name, 'build.ts'), 'utf8');
 
 	it('are one for each ordinary builder, with the same constants', () => {
 		expect(buildersOf(module('draft'))).toEqual(buildersOf(module('objects')));
@@ -96,7 +96,7 @@ describe.each(allGrammars().map((grammar) => [grammar, join(REPO_ROOT, 'packages
 
 	it('call no other builder module: only the function that builds from stored slots does, through the one that picks the backend in scope', () => {
 		const drafts = module('draft');
-		expect(drafts).not.toMatch(/ from '\.\/(?:objects|records|coerce)\.js'/);
+		expect(drafts).not.toMatch(/ from '\.\.\/(?:objects\/|factories\/(?:records|coerce)\.js')/);
 		expect(buildersOf(drafts).functions.filter((builder) => /\bR\./.test(bodyOf(drafts, builder)))).toEqual([]);
 		expect(drafts.split('export function')[0]).not.toMatch(/\bR\./);
 		const [first, ...more] = [...drafts.matchAll(/^export function (\w+)/gm)].map((match) => match[1]!).filter((name) => /\bR\./.test(bodyOf(drafts, name)));
@@ -109,11 +109,10 @@ describe.each(allGrammars().map((grammar) => [grammar, join(REPO_ROOT, 'packages
 	});
 
 	it('are named by the api alone, which imports them when an engine is made, so no module loaded up front brings them in', () => {
-		const source = join(factories, '..');
 		const files = readdirSync(source, { recursive: true, encoding: 'utf8' }).filter((file) => file.endsWith('.ts'));
-		const naming = files.filter((file) => /['"](?:\.{1,2}\/)+(?:factories\/)?draft\.js['"]/.test(readFileSync(join(source, file), 'utf8')));
+		const naming = files.filter((file) => /['"](?:\.{1,2}\/)+draft\/build\.js['"]/.test(readFileSync(join(source, file), 'utf8')));
 		expect(naming).toEqual(['api.ts']);
-		expect(readFileSync(join(source, 'api.ts'), 'utf8').match(/^.*\/draft\.js.*$/gm)).toEqual(["\tdraftBuilders: () => import('./factories/draft.js'),"]);
+		expect(readFileSync(join(source, 'api.ts'), 'utf8').match(/^.*\/draft\/build\.js.*$/gm)).toEqual(["\tdraftBuilders: () => import('./draft/build.js'),"]);
 	});
 
 	it('each end in a staged construction or another draft builder', () => {

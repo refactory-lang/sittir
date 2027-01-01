@@ -39,7 +39,7 @@ function functionsUnder(tree: object, at: string): (readonly [path: string, held
 	});
 }
 
-const generatedTable = <T>(grammar: GrammarName, file: string): T => JSON.parse(readFileSync(join(semmetreeDirOf({ dir: grammarPackageDir(grammar) }), file), 'utf8')) as T;
+export const generatedTable = <T>(grammar: GrammarName, file: string): T => JSON.parse(readFileSync(join(semmetreeDirOf({ dir: grammarPackageDir(grammar) }), file), 'utf8')) as T;
 
 function keptApartBy(grammar: GrammarName): ReadonlyMap<string, readonly string[]> {
 	const { paths } = generatedTable<PortableBuildTable>(grammar, PORTABLE_TABLE_FILE);

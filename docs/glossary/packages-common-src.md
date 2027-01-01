@@ -124,7 +124,9 @@ An engine's identity plus its `render` and `query`: what a node's `$render` and 
 
 The one object an engine shares with every node it stamps. `current` is the live engine, or its identity once the engine is disposed, so swapping it detaches every node of that engine at once with no registry of nodes and no walk over them. A node holds the handle strongly, so `$render` never depends on when the collector runs. `lineGapsOf` is the engine's line-gap query while it lives, the one `readTrivia` derives a read node's whitespace from; dispose removes it, so a detached node reads only the trivia it stores. `settle` is what a build or rebuild hands its result through before returning it (`settlerOf`). `admit(kindId, args, declared?, keysOnly?)`, present only when the engine verifies structure at run time, is what a call's input is handed to before the build is trusted (`admitterOf`); `keysOnly` checks the config keys and not the membership of unresolved values; `declared` is the key list a refine form passes, since the parent kind's row would refuse its valid keys: each generated raw builder and loose coercer of a kind whose row has `config` or `lists` calls it first, through `currentHandle()`, with its own kind id and the arguments it was given (`admitStatement`). `admitOwn(kindId, input)`, present only when the engine verifies structure at run time, is what a loose builder hands a node it is given in place of its input: such a node is the builder's result, so one of another kind would be a wrong result. By default the builder gives the node back and asks nothing. Only the branch that returns a node calls it, so a build from a config or a text pays nothing in either mode.
 
-`records` and `arena`, when present, are the record builder module the engine's builders dispatch to and the arena those builders write into (`useRecordConstruction`); `objects` is there instead for an engine that keeps its nodes as objects (`ObjectStorage`). `withNode` is the language's setters, which every `$with` runs through in either storage (`setterOf`); `verifyStored` is the writer check a record builder runs on the values it stores (`storedVerifierOf`). `editors` is what the engine edits a node with (`DraftEditors`): the members `$update`, `$withEdits` and `$trivia.with` reach the editor through it (`editorOf`).
+`trivia` is the language's trivia facts with builders that run in whatever scope calls them, where the engine's own `trivia` builders enter the engine. A draft makes its comment texts through these, so a comment is staged with the rest of the edit instead of becoming a record of its own.
+
+`builders` is the builder module the engine's builders dispatch to (`engineBuilders`): the storage module the engine loaded, or a draft session's builders. `arena`, when present, is what the record builders write into; `objects` is there instead for an engine that keeps its nodes as objects (`ObjectStorage`). `withNode` is the language's setters, which every `$with` runs through in either storage (`setterOf`); `verifyStored` is the writer check a record builder runs on the values it stores (`storedVerifierOf`). `editors` is what the engine edits a node with (`DraftEditors`): the members `$update`, `$withEdits` and `$trivia.with` reach the editor through it (`editorOf`).
 
 ### `packages/common/src/engine-scope.ts::inEngine`
 
@@ -180,7 +182,7 @@ The handle a parsed tree is bound to: an `EngineHandle` that also carries the en
 
 ### `packages/common/src/engine-scope.ts::ViewNode`
 
-The language's function that shows stored data as a node (`viewNode`, which `factories/objects.ts` generates). `data` is what a tree stores and `route` the view's place in its tree (`ObjectLink`), `null` for a node no route reaches. `given` and `contents` are what a builder or an edit was given for the items of a list it shows, so that items the caller holds already stay the list's members (`holdBuiltItems`, `holdOwnedItems`).
+The language's function that shows stored data as a node (`viewNode`, which `objects/views.ts` generates). `data` is what a tree stores and `route` the view's place in its tree (`ObjectLink`), `null` for a node no route reaches. `given` and `contents` are what a builder or an edit was given for the items of a list it shows, so that items the caller holds already stay the list's members (`holdBuiltItems`, `holdOwnedItems`).
 
 ### `packages/common/src/engine-scope.ts::hydrateStored`
 
@@ -535,6 +537,10 @@ The spellings `unmatchedNatively` tells apart, one named group a construct. An e
 ### `packages/common/src/engine-scope.ts::inTreeEngine`
 
 Runs a call inside the handle of the engine that read a tree, or plainly when the tree is bound to none. Every wrap of a read node goes through it, so a child hydrated long after the parse returned, outside any engine call, is stamped with the reading engine.
+
+### `packages/common/src/engine-scope.ts::viewInScope`
+
+The view of a read node's unwrapped data, made by the engine in scope: its handle's `view`, which its storage chose. A generated read module calls it for data that no record view shows, so it names no storage's views itself. Throws outside an engine, where no storage is known.
 
 ### `packages/common/src/engine-scope.ts::currentHandle`
 
@@ -1093,7 +1099,7 @@ Refuses inner entries for a kind with no inner site. A node's `$trivia` and a dr
 
 ### `packages/common/src/trivia-entry.ts::triviaEntryOf`
 
-What a caller gives as a comment, as the entry a side stores: a trivia node, a parsed ERROR node or a whitespace kind id as it is, and a string by `textEntryOf`. A node of another language or storage is refused, and so is anything else.
+What a caller gives as a comment, as the entry a side stores: a trivia node, a parsed ERROR node or a whitespace kind id as it is, and a string by `textEntryOf`, built by the handle's `trivia` facts so that it is made in the scope of the call. A node of another language or storage is refused, and so is anything else.
 
 ### `packages/common/src/trivia-entry.ts::refuseNoExtra`
 
@@ -2187,9 +2193,9 @@ The part of `checkRow` that asks only whether a text stands where a slot takes a
 
 A builder that calls, on each call, the builder `pick` returns, with the same `this` and arguments. A language's `raw.ts` exports one per builder, picking the backend of the engine in scope, so every module that imports builders reaches the right one without knowing there are two.
 
-### `packages/common/src/engine-scope.ts::recordBuilders`
+### `packages/common/src/engine-scope.ts::engineBuilders`
 
-The record builder module of the engine in scope (`EngineHandle.records`), `undefined` outside an engine or in one that builds objects. The cast to the caller's module type is the one place a backend's type is asserted: both backends are generated from the same signatures.
+The builder module of the engine in scope (`EngineHandle.builders`): its storage's, or a draft session's. With no engine in scope it throws, naming `engine.build` as the way to build: a builder has no storage of its own, so a node it made outside an engine could be neither rendered, edited nor given comments. The cast to the caller's module type is the one place a storage's type is asserted: every builder module is generated from the same signatures.
 
 ### `packages/common/src/engine-scope.ts::engineArenaOf`
 
@@ -2773,7 +2779,7 @@ The value of a hoisted slot: `first`, the stored wrapper, read by `through` (`ho
 
 ### `packages/common/src/record-view.ts::nativeSlotReader`
 
-The read of a node's slot as the tree stores it, for a slot whose accessor goes on through a wrapper: the engine's native read for a record, parsed or built, and for a node of object storage the wrapper it stores (`storedSlotRead`). `undefined` for a slot whose accessor returns what is stored.
+The read of a node's slot as the tree stores it, for a slot whose accessor goes on through a wrapper: the reader the node's storage gives for the kind and accessor (`nativeSlot`), from the engine the node's tree is bound to for a record and from the node's own engine otherwise. The reader is called on the node. `undefined` for a slot whose accessor returns what is stored.
 
 ### `packages/common/src/record-view.ts::slotReader`
 
@@ -2795,9 +2801,9 @@ A slot's value as an array, from its reader or its stored value: a single item w
 
 How many times a count slot's keyword occurs: the word at the generated offset of the record, read after checking the word slice, as `recordFlag` reads a presence bit.
 
-### `packages/common/src/engine-scope.ts::treeNativeSlots`
+### `packages/common/src/create-engine.ts::NodeStorageModule`
 
-The native slot reads a tree registered, by kind id and accessor.
+What an engine loads of its node storage, beyond builders: `view` shows data as a node, `viewRead` shows what a read of the engine's tree gives, and `nativeSlot` gives the reader of a hoisted slot. `records/read.ts` and `objects/read.ts` each export the three, and an engine loads one of them.
 
 ### `packages/common/src/engine-scope.ts::admitEngines`
 
@@ -3345,9 +3351,6 @@ The texts of the values that have one.
 
 Whether two text lists each hold one text and it is the same.
 
-### `packages/common/src/portable/project-values.ts::storedRead`
-
-A hoisted slot as the tree stores it, through the read the grammar generated for it, which the caller names by kind and accessor. That read takes a record for granted, so a node of object storage is read as a stored-slot read reads it (`storedSlotRead`).
 
 ### `packages/common/src/portable/slot-values.ts::presentItems`
 
@@ -3423,7 +3426,7 @@ Gives `to` the route `from` holds, and returns it: for a tool that copies read d
 
 ### `packages/common/src/stored-slot.ts::WrapNode`
 
-How a hydrate turns a native node into its kind's node: the grammar's `wrapNode`.
+How a hydrate turns a native node into its kind's node: the storage's `viewNode`.
 
 ### `packages/common/src/stored-slot.ts::isTypedNode`
 
@@ -3783,7 +3786,7 @@ One wrapper a stored slot goes through: the wrapper's kind and the slot in it th
 
 ### `packages/common/src/draft-kinds.ts::DraftFunctions`
 
-What a grammar's draft module (`factories/draft.ts`) answers about its kinds. Each function is generated as a `switch` on the kind id (`DraftKindTable`), and a kind it has no case for gets the answer of a kind without that fact. A slot goes by its accessor's name.
+What a grammar's draft module (`draft/build.ts`) answers about its kinds. Each function is generated as a `switch` on the kind id (`DraftKindTable`), and a kind it has no case for gets the answer of a kind without that fact. A slot goes by its accessor's name.
 
 ### `packages/common/src/draft-kinds.ts::DraftFunctions::fromSlots`
 

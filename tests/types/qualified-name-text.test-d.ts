@@ -43,11 +43,15 @@ py.build.importStatement('os.path');
 py.build.memberType('a.b');
 
 // A node built from a text whose parts the types don't read is any node of its kind; one plain name reads as before.
-expectTypeOf(py.build.dottedName('a.b')).toEqualTypeOf<DottedName.Bound>();
 expectTypeOf(py.build.dottedName(text)).toEqualTypeOf<DottedName.Bound>();
 expectTypeOf(py.build.dottedName('a').qualifier()).toEqualTypeOf<undefined>();
+expectTypeOf(py.build.dottedName('a.b').qualifier().qualifier()).toEqualTypeOf<undefined>();
 expectTypeOf(rs.build.qualifiedIdentifier(text)).toEqualTypeOf<QualifiedIdentifier.Bound>();
 expectTypeOf(rs.build.qualifiedIdentifier('::a::b')).toEqualTypeOf<QualifiedIdentifier.Bound>();
+
+// A literal text may have many parts.
+py.build.dottedName('a.b.c.d.e.f.g.h.i.j.k.l.m.n.o.p.q.r.s.t.a.b.c.d.e.f.g.h.i.j.k.l.m.n.o.p.q.r.s.t.a.b.c.d.e.f.g.h.i.j');
+rs.build.qualifiedIdentifier('a::b::c::d::e::f::g::h::i::j::k::l::m::n::o::p::q::r::s::t::a::b::c::d::e::f::g::h::i::j::k::l::m::n::o::p::q::r::s::t::a::b::c');
 
 // The parts of a literal text are read where each end is a name.
 expectTypeOf(rs.build.qualifiedIdentifier('a::b::c').qualifier().$type).toEqualTypeOf<QualifiedIdentifier.Bound['$type']>();

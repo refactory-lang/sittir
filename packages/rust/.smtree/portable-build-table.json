@@ -134714,7 +134714,11 @@
 					129,
 					130,
 					504
-				]
+				],
+				"fold": {
+					"qualifier": "qualifier",
+					"name": "name"
+				}
 			}
 		},
 		"literal": {

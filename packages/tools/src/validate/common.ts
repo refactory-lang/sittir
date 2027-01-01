@@ -60,7 +60,7 @@ import type { DisplayFamilies } from './display-families.ts';
 
 import type { AnyUntypedNode, CreateEngineOptions, Engine, EngineDiagnostics, Language, LanguageAPI, NativeLanguageEngine, NodeLayout, NodeStorage, NodeTrivia, ParseOptions, PortableSurface, PortableLanguageAPI, NodeCoordinate, QuerySlotEntry, QuerySlots, TriviaEntry } from '@semmetree/types';
 import type { TriviaSides } from '@semmetree/common';
-import type { TreeHandle } from '@semmetree/common/utils';
+import { currentHandle, hydrateWith, inTreeEngine, isRecordPosition, type NodeData, type TreeHandle, type ViewNode } from '@semmetree/common/utils';
 import { invoke, load } from '../codegen-surface.ts';
 import { languageByName } from '../languages.ts';
 import {
@@ -207,8 +207,8 @@ export function useValidationRenderOptions(render: ValidationRenderOptions | und
 	validationRender = render;
 }
 
-async function createNativeEngine(grammar: string): Promise<NativeEngine> {
-	return releaseEngine(grammar, await createEngine(await languageByName(grammar), { verifyStructure: 'runtime', nodeStorage: validationNodeStorage, render: validationRender }));
+async function createNativeEngine(grammar: string, nodeStorage: NodeStorage): Promise<NativeEngine> {
+	return releaseEngine(grammar, await createEngine(await languageByName(grammar), { verifyStructure: 'runtime', nodeStorage, render: validationRender }));
 }
 
 export async function storageEngineOf(grammar: string, nodeStorage: NodeStorage): Promise<NativeEngine> {
@@ -239,7 +239,11 @@ export function loadAdoptingEngine(grammar: string): Promise<NativeEngine> {
 	return cachedNativeEngine(grammar, `${grammar} adopting`);
 }
 
-function cachedNativeEngine(grammar: string, key: string): Promise<NativeEngine> {
+export function loadObjectEngine(grammar: string): Promise<NativeEngine> {
+	return cachedNativeEngine(grammar, `${grammar} object`, 'object');
+}
+
+function cachedNativeEngine(grammar: string, key: string, nodeStorage = validationNodeStorage): Promise<NativeEngine> {
 	const binaries = hostBinaryFreshnessFor(REPO_ROOT, grammar);
 	const binaryMtimeMs = binaries.length > 0 ? Math.max(...binaries.map((b) => b.binaryMtimeMs)) : 0;
 
@@ -258,7 +262,7 @@ function cachedNativeEngine(grammar: string, key: string): Promise<NativeEngine>
 
 	assertNativeBinaryFresh(REPO_ROOT, grammar);
 
-	const engine = createNativeEngine(grammar);
+	const engine = createNativeEngine(grammar, nodeStorage);
 	const entry: NonNullable<ReturnType<typeof cachedNativeEngines.get>> = { engine, binaryMtimeMs };
 	cachedNativeEngines.set(key, entry);
 	engine.then(
@@ -444,18 +448,34 @@ export async function upstreamLanguageOf(grammar: string): Promise<ParserLanguag
 	return ofPackage(grammarPackage(assertGrammar(grammar)));
 }
 
-/** The grammar's wrapped read: the root (or the node a coordinate names) read `depth` levels down (one when absent) and wrapped. */
-export async function readNodeOf(grammar: string): Promise<(tree: TreeHandle, coordinate?: NodeCoordinate, depth?: number) => unknown> {
-	const { wrapNode, hydrate } = await requireGrammarModule(grammar, 'wrap.ts');
-	return (tree, coordinate, depth) => {
+export function readersOver(records: { viewNode(data: unknown, tree: TreeHandle): unknown }, objects: { readonly viewNode: ViewNode }): { readonly read: (tree: TreeHandle, coordinate?: NodeCoordinate, depth?: number) => unknown; readonly hydrate: Hydrate } {
+	const viewPlain = (data: NodeData): unknown => {
+		const handle = currentHandle();
+		if (handle !== undefined) Object.assign(handle, { view: objects.viewNode });
+		return objects.viewNode(data, handle, null);
+	};
+	const view = (data: object, tree: TreeHandle): unknown => (isRecordPosition(data) ? records.viewNode(data, tree) : inTreeEngine(tree, () => viewPlain(data as NodeData)));
+	const hydrate = ((value: unknown, tree: TreeHandle, depth?: number) => hydrateWith(value, tree, view, depth)) as Hydrate;
+	const read = (tree: TreeHandle, coordinate?: NodeCoordinate, depth?: number): unknown => {
 		if (coordinate !== undefined) return hydrate(coordinate, tree, depth);
 		if (tree.read === undefined) throw new Error('readNodeOf: the tree has no native read');
-		return wrapNode(tree.read(0, depth), tree);
+		return view(tree.read(0, depth) as object, tree);
 	};
+	return { read, hydrate };
+}
+
+async function readersOf(grammar: string): Promise<ReturnType<typeof readersOver>> {
+	const [records, objects] = await Promise.all([requireGrammarModule(grammar, 'records/views.ts'), requireGrammarModule(grammar, 'objects/views.ts')]);
+	return readersOver(records, objects);
+}
+
+/** The grammar's viewed read: the root (or the node a coordinate names) read `depth` levels down (one when absent) and viewed. */
+export async function readNodeOf(grammar: string): Promise<(tree: TreeHandle, coordinate?: NodeCoordinate, depth?: number) => unknown> {
+	return (await readersOf(grammar)).read;
 }
 
 export async function hydrateOf(grammar: string): Promise<Hydrate> {
-	return (await requireGrammarModule(grammar, 'wrap.ts')).hydrate;
+	return (await readersOf(grammar)).hydrate;
 }
 
 export type SeatTable = Record<string, Record<string, Record<string, Seat>>>;

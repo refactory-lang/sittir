@@ -11,6 +11,7 @@
 import base from './base.ts';
 import resolutions from './.smtree/resolutions.json' with { type: 'json' };
 import upstreamGrammar from 'tree-sitter-python/src/grammar.json' with { type: 'json' };
+import type { GrammarRule } from '@semmetree/model/grammar-json';
 import {
 	role,
 	field,
@@ -92,6 +93,9 @@ const PARENTHESIZED_PATTERN_GAP = [
 		kind: 'tuple_pattern',
 		meaning: 'Matches what the pattern inside it matches, rather than a one-element sequence, which takes its comma.'
 	}
+] as const;
+const KEYWORD_UNDERSCORE_WITNESSES = [
+	{ text: 'match x:\n    case C(_=y): pass\n', form: ['_', '=', { symbol: '_simple_pattern' }], kind: 'keyword_pattern' }
 ] as const;
 const DOUBLE_STAR_WILDCARD_WITNESSES = [
 	{ text: 'match x:\n    case {**_}: pass\n', form: ['**', '_'], kind: 'splat_pattern', production: 'Python match statement (PEP 634): a double-star pattern takes a capture target, a name and never the wildcard `_` (CPython: invalid syntax)' }
@@ -253,6 +257,22 @@ const LEGACY_OCTAL_WITNESSES = [
 
 const LEGACY_OCTAL_DIGITS = /0*[1-7][0-7]*/;
 
+const OCTAL_ESCAPE_MISREAD = [
+	{ text: 'x = "\\189"\n', form: ['\\', '189'], kind: 'escape_sequence', nodeText: '\\1' },
+	{ text: 'x = "\\08"\n', form: ['\\', '08'], kind: 'escape_sequence', nodeText: '\\0' }
+] as const;
+
+const LINE_PRODUCTION =
+	'Python language reference, Explicit and Implicit line joining: a line break inside parentheses, brackets or braces is white space, wherever the next line starts; any other one ends the statement or needs a backslash before it';
+const LINE_BREAK_WITNESSES = [
+	{ text: 'x = 1 +\n2\n', form: [{ symbol: 'primary_expression' }, '+', { symbol: 'primary_expression' }], kind: 'binary_operator', production: LINE_PRODUCTION, counterpart: 'x = 1 + 2\n' },
+	{ text: 'x = a.\nb\n', form: [{ symbol: 'primary_expression' }, '.', { symbol: 'identifier' }], kind: 'attribute', production: LINE_PRODUCTION, counterpart: 'x = a.b\n' }
+] as const;
+const BRACKETED_LINE_BREAK_WITNESSES = [
+	{ text: 'if c:\n    x = (a +\nb)\n', form: ['(', { symbol: 'expression' }, ')'], kind: 'parenthesized_expression' },
+	{ text: 'if c:\n    x = f(lambda:\n1)\n', form: [{ symbol: 'primary_expression' }, { symbol: 'argument_list' }], kind: 'call' }
+] as const;
+
 const DECIMAL_INTEGER_PRODUCTION =
 	'Python 3 decinteger: nonzerodigit (["_"] digit)* | "0"+ (["_"] "0")*; Python 2 decimalinteger: nonzerodigit digit* | "0": a decimal integer that starts with a zero holds only zeros, and an underscore stands between two digits';
 const DECIMAL_INTEGER_WITNESSES = [
@@ -298,7 +318,7 @@ export default grammar(enrich(base), wire({
 		role($._indent, 'indent');
 		role($._dedent, 'dedent');
 		role($._newline, 'newline');
-		return prev ?? [];
+		return [...(prev ?? []), '(', '[', '{', role($._line_start, 'sentinel'), role($._refused, 'sentinel')];
 	},
 
 	// See docs/python-grammar-semmetree-glossary.md::renderAs
@@ -604,10 +624,7 @@ export default grammar(enrich(base), wire({
 			'2/0': field('debug')
 		},
 
-		keyword_pattern: {
-			0: field('name'),
-			2: field('value')
-		},
+		keyword_pattern: { 2: field('value') },
 
 		slice: {
 			0: field('start'),
@@ -694,6 +711,15 @@ export default grammar(enrich(base), wire({
 					)
 				);
 			}
+		),
+		escape_sequence: reauthored('misreads-valid-syntax', OCTAL_ESCAPE_MISREAD, (_$, original) => edit(original, { '0/1/3': /[0-7]{1,3}/ })),
+		// See docs/python-grammar-semmetree-glossary.md::decorated_definition
+		decorated_definition: reauthored(
+			[
+				['accepts-invalid-syntax', LINE_BREAK_WITNESSES],
+				['rejects-valid-syntax', BRACKETED_LINE_BREAK_WITNESSES]
+			],
+			($, original) => edit(original, { '0/0': ($$, decorator) => choice(decorator as GrammarRule, seq($$._line_start, $$._refused)) })
 		),
 		_exec_statement_optional1: reauthored('accepts-invalid-syntax', EXEC_WITNESSES, ($) => seq('in', field('globals', $.expression), optional($.__exec_statement_optional1_optional1))),
 		__exec_statement_optional1_optional1: vocabulary(($) => seq(',', field('locals', $.expression))),
@@ -891,6 +917,8 @@ export default grammar(enrich(base), wire({
 
 		_wildcard_pattern: vocabulary(($) => '_'),
 
+		// See docs/python-grammar-semmetree-glossary.md::keyword_pattern
+		keyword_pattern: reauthored('rejects-valid-syntax', KEYWORD_UNDERSCORE_WITNESSES, ($, original) => edit(original, { 0: field('name', choice($.identifier, alias('_', $.identifier))) })),
 		class_pattern_arguments: vocabulary(($) => seq(field('item', $.case_pattern), repeat(seq(',', field('item', $.case_pattern))), optional(','))),
 		dict_pattern: reauthored('accepts-invalid-syntax', SPLAT_IN_MAPPING_WITNESSES, ($, original) => {
 			const pair = alias($._key_value_pattern, $.key_value_pattern);

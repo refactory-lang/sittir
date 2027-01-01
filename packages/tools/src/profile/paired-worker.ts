@@ -118,9 +118,14 @@ async function warmUp(request: WorkerRequest, load: Workload, take: (sample: Sam
 export async function measure(request: WorkerRequest): Promise<WorkerResult> {
 	const { hash } = await scriptModule<{ hash(value: unknown): string }>('scripts/ci/paired-refs/corpus-batch.mjs');
 	const { cpuModel } = await scriptModule<{ cpuModel(): string }>('scripts/ci/arena-benchmark-cpu.mjs');
-	let engine: Engine | undefined;
+	const engines = new Map<'portable' | undefined, Engine>();
+	const opened = async (api?: 'portable'): Promise<Engine> => {
+		const engine = engines.get(api) ?? (await engineOf(request, api));
+		engines.set(api, engine);
+		return engine;
+	};
 	try {
-		const load = await workload(request, async () => (engine ??= await engineOf(request)));
+		const load = await workload(request, opened);
 		const collected = collector(request, hash);
 		await warmUp(request, load, (sample) => collected.take('window', sample, false));
 		const trajectory = request.trajectory ? trajectoryOf(request) : undefined;
@@ -161,11 +166,11 @@ export async function measure(request: WorkerRequest): Promise<WorkerResult> {
 			cpuModel: cpuModel(),
 			node: process.version,
 			v8: process.versions.v8,
-			buildProfile: engine?.diagnostics.buildProfile,
+			buildProfile: engines.get(undefined)?.diagnostics.buildProfile,
 			...(trajectory && { trajectory: trajectory.readings })
 		};
 	} finally {
-		engine?.dispose();
+		for (const engine of engines.values()) engine.dispose();
 	}
 }
 

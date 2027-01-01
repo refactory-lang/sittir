@@ -908,7 +908,7 @@ export function escForSource(s: string): string {
 export const DELIMITER_IMPORT = "import { Delimiter } from '@semmetree/common/utils';";
 
 const NAMED_IMPORT = /^(import (?:type )?)\{ (.*) \}( from .*)$/;
-const NAMESPACE_IMPORT = /^import \* as (\w+) from /;
+const NAMESPACE_IMPORT = /^import (?:type )?\* as (\w+) from /;
 
 export function importLocalName(specifier: string): string {
 	return specifier.replace(/^type /, '').split(' as ').at(-1)!;
@@ -1024,13 +1024,14 @@ export function nodeType(kind: string, typeName: string, nodeMap: NodeMap, prefi
 export const nodeTypeText = (kind: string, typeName: string, nodeMap: NodeMap, prefix: string, foldMemberText?: FoldMemberText): string =>
 	printTypeExpression(nodeType(kind, typeName, nodeMap, prefix, foldMemberTypeOf(foldMemberText)));
 
+const usesNamespace = (body: string, name: string): boolean => new RegExp(`(?<![\\w$.])${name}\\.|\\btypeof ${name}(?![\\w$])`).test(body);
+
 export function pruneUnusedImports(lines: readonly string[], names: readonly string[]): string[] {
 	const body = lines.filter((l) => !l.startsWith('import ')).join('\n');
 	const unused = new Set(names.filter((name) => !new RegExp(`(?<![\\w$])${name}(?![\\w$])`).test(body)));
-	if (unused.size === 0) return [...lines];
 	return lines.flatMap((l) => {
-		const namespace = NAMESPACE_IMPORT.exec(l);
-		if (namespace) return unused.has(namespace[1]!) ? [] : [l];
+		const namespace = NAMESPACE_IMPORT.exec(l)?.[1];
+		if (namespace !== undefined) return names.includes(namespace) && !usesNamespace(body, namespace) ? [] : [l];
 		const m = NAMED_IMPORT.exec(l);
 		if (!m) return [l];
 		const specifiers = m[2]!.split(', ');

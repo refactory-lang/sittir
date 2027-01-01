@@ -19,10 +19,14 @@ import type {
 	FoldItems,
 	FoldGiven,
 	FoldBuilt,
-	NameGiven,
+	NameTextHeld,
+	NamesBuilt,
 	LeafLiteral,
 	NamesFromText,
+	NamedWords,
+	NameWordsAt,
 	NoMoreNames,
+	RefuseNames,
 	SeveralNames,
 	SpreadNames
 } from '@semmetree/types';
@@ -5048,7 +5052,7 @@ function _tagged0(
 	switch (v.$type) {
 		case TSKindId.SimpleStatements:
 			return coerceToSimpleStatements(v as never);
-		case 382:
+		case 384:
 			return coerceToSimpleStatements(v as never);
 		case TSKindId.IfStatement:
 			return coerceToIfStatement(v as never);
@@ -5880,7 +5884,7 @@ function _tagged40(
 	switch (v.$type) {
 		case TSKindId.SimplePattern:
 			return coerceToSimplePattern(v as never);
-		case 381:
+		case 383:
 			return coerceToSimplePattern(v as never);
 		case TSKindId.CaseAsPattern:
 			return coerceToCaseAsPattern(v as never);
@@ -7546,7 +7550,7 @@ function _tagged104(
 	switch (v.$type) {
 		case TSKindId.SimpleStatements:
 			return coerceToSimpleStatements(v as never);
-		case 382:
+		case 384:
 			return coerceToSimpleStatements(v as never);
 		case TSKindId.IfStatement:
 			return coerceToIfStatement(v as never);
@@ -7613,7 +7617,7 @@ function _tagged107(
 			return coerceToCasePattern(v as never);
 		case TSKindId.SimplePattern:
 			return coerceToSimplePattern(v as never);
-		case 381:
+		case 383:
 			return coerceToSimplePattern(v as never);
 		case TSKindId.CaseAsPattern:
 			return coerceToCaseAsPattern(v as never);
@@ -8695,7 +8699,15 @@ export function coerceToExpressionList(...input: T.ExpressionList.LooseArgs): Re
 
 export function coerceToDottedName<const I extends T.DottedName.Loose>(
 	input: I & RefuseUndeclared<I, T.DottedName.Loose>
-): FoldBuilt<FoldGiven<NameGiven<I, '.'>, TSKindId.DottedName, 'name'>, TSKindId.DottedName, T.FoldFacts>;
+): FoldBuilt<
+	FoldGiven<
+		NameTextHeld<I, '.', 'qualifier', 'name', TSKindId.DottedName, T.FoldFacts, true>,
+		TSKindId.DottedName,
+		'name'
+	>,
+	TSKindId.DottedName,
+	T.FoldFacts
+>;
 
 export function coerceToDottedName(input: T.DottedName.Loose): T.DottedName.Bound {
 	if (typeof input === 'string') {
@@ -9884,15 +9896,28 @@ export function coerceToIdentifier(input: T.Identifier.Loose): ReturnType<typeof
 	return F.buildIdentifier(input as Parameters<typeof F.buildIdentifier>[0]);
 }
 
-export function coerceNamesToIdentifier(...names: SeveralNames<T.Identifier.Loose>): T.DottedName.Bound;
+export function coerceNamesToIdentifier<A extends SeveralNames<T.Identifier.Loose>>(
+	...names: A & RefuseNames<A, NameWordsAt<T.DottedName, 'qualifier'>, NameWordsAt<T.DottedName, 'name'>>
+): NamesBuilt<A, T.DottedName.Bound, 'qualifier', 'name', TSKindId.DottedName, T.FoldFacts, true>;
 
 export function coerceNamesToIdentifier<A extends NamesFromText<T.Identifier.Loose>>(
-	...names: A & SpreadNames<A>
+	...names: A &
+		SpreadNames<A> &
+		RefuseNames<
+			A,
+			NameWordsAt<T.DottedName, 'qualifier'>,
+			NameWordsAt<T.DottedName, 'name'>,
+			NamedWords<F._ReservedWord_buildIdentifier>
+		>
 ): ReturnType<typeof F.buildIdentifier> | T.DottedName.Bound;
 
 export function coerceNamesToIdentifier<const W extends string>(
 	text: Exclude<W, F._ReservedWord_buildIdentifier>,
-	...none: NoMoreNames<F._ReservedWord_buildIdentifier>[]
+	...none: NoMoreNames<
+		F._ReservedWord_buildIdentifier,
+		NameWordsAt<T.DottedName, 'qualifier'>,
+		NameWordsAt<T.DottedName, 'name'>
+	>[]
 ): LeafLiteral<T.Identifier.Bound['$type'], W>;
 
 export function coerceNamesToIdentifier(
@@ -12211,7 +12236,7 @@ export function coerceToEscapeSequenceOctal(
 	);
 	return F.buildEscapeSequenceOctal(
 		typeof _value === 'number' || typeof _value === 'bigint'
-			? numberText(10, '', _value)
+			? numberText(8, '', _value)
 			: _resolve45(_value, 'EscapeSequenceOctal.content')
 	);
 }
@@ -14561,7 +14586,7 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 			switch (slot) {
 				case 'content':
 					return typeof value === 'number' || typeof value === 'bigint'
-						? numberText(10, '', value)
+						? numberText(8, '', value)
 						: _resolve45(value, where);
 			}
 			break;

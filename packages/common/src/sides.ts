@@ -50,7 +50,7 @@ export function leafWireSides(leaf: object, arena: Arena): TriviaSides<WireNode>
 
 export function writePlacedSides(leaf: LeafLiteral, place: LeafPlace, sides: TriviaSides<unknown>): void {
 	const handle = leaf[HANDLE]!;
-	const entries = mapTriviaEntries(sides, (items) => inEngine(handle, () => items.map((item) => triviaEntryOf(item, handle.current))));
+	const entries = mapTriviaEntries(sides, (items) => inEngine(handle, () => items.map((item) => triviaEntryOf(item, handle))));
 	for (const side of ['leading', 'trailing'] as const) refuseBeside(leaf, handle, side, entries[side] ?? []);
 	if (handle.arena !== undefined) handle.arena.writePlacedSides(place, wireSides(handle.arena, entries as NodeTrivia));
 	else objectsOf(handle).writePlacedSides(place, entries);
@@ -79,7 +79,7 @@ export function setSides(node: object, handle: EngineHandle, sides: TriviaSides<
 		const items = sides[side];
 		if (items === undefined) continue;
 		if (side === 'inner') refuseInner(node, facts);
-		const entries = inEngine(handle, () => items.map((item) => triviaEntryOf(item, handle.current)));
+		const entries = inEngine(handle, () => items.map((item) => triviaEntryOf(item, handle)));
 		if (side !== 'inner') refuseBeside(node as AnyUntypedNode, handle, side, entries);
 		writeTrivia(node, { [side]: entries });
 	}

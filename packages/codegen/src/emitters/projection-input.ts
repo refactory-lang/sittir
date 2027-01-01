@@ -111,12 +111,18 @@ const containersOf = (querySlots: QuerySlots, table: PortableBuildTable): Projec
 };
 
 const slotFactsOf = async (grammar: string, outDir: string, semmetreeDir: string): Promise<Pick<ProjectionEmitInput, 'hoisted' | 'querySlots' | 'root' | 'kindNames'>> => {
-	const { nativeSlots } = (await importFresh(join(outDir, 'wrap.ts'))) as { nativeSlots: Readonly<Record<number, object>> };
+	const { nativeSlot } = (await importFresh(join(outDir, 'objects', 'read.ts'))) as { nativeSlot: (kind: number, accessor: string) => unknown };
 	const { querySlots } = (await importFresh(join(outDir, 'utils.ts'))) as { querySlots: QuerySlots };
 	const record = JSON.parse(readFileSync(join(semmetreeDir, NODE_MODEL_FILE), 'utf8')) as NodeModelRecord;
 	const root = resolvedModelNodes(record.nodes).find((node) => node.kind === record.root)?.kindId;
 	if (root === undefined) throw new Error(`portable projection: the root kind ${record.root} of ${grammar} has no kind id`);
-	return { querySlots, hoisted: Object.fromEntries(Object.entries(nativeSlots).map(([kind, reads]) => [Number(kind), Object.keys(reads)])), root, kindNames: Object.fromEntries(resolvedModelNodes(record.nodes).flatMap((node) => (node.kindId === undefined ? [] : [[node.kindId, node.kind] as const]))) };
+	const hoisted = Object.fromEntries(
+		Object.entries(querySlots).flatMap(([kind, rows]) => {
+			const accessors = rows.map(([accessor]) => accessor).filter((accessor) => nativeSlot(Number(kind), accessor) !== undefined);
+			return accessors.length === 0 ? [] : [[Number(kind), accessors] as const];
+		})
+	);
+	return { querySlots, hoisted, root, kindNames: Object.fromEntries(resolvedModelNodes(record.nodes).flatMap((node) => (node.kindId === undefined ? [] : [[node.kindId, node.kind] as const]))) };
 };
 
 const importFresh = (file: string): Promise<unknown> => import(`${pathToFileURL(file).href}?t=${Date.now()}`);
@@ -137,7 +143,7 @@ export interface PortableTables {
 	readonly build: PortableBuildTable;
 }
 
-export const portableModuleInputsOf = async (grammar: string, outDir: string, semmetreeDir: string, { read, build }: PortableTables, imports: { readonly natives: string; readonly paths: string; readonly is: string }): Promise<PortableModuleInputs> => {
+export const portableModuleInputsOf = async (grammar: string, outDir: string, semmetreeDir: string, { read, build }: PortableTables, imports: { readonly paths: string; readonly is: string }): Promise<PortableModuleInputs> => {
 	const { hoisted, querySlots, ...facts } = await slotFactsOf(grammar, outDir, semmetreeDir);
 	const slots: PortableReadInput = { hoisted, querySlots, slots: build.slots ?? {} };
 	const { fixedText } = read;
@@ -164,7 +170,7 @@ export const portableModuleInputsOf = async (grammar: string, outDir: string, se
 			unread
 		},
 		query: { imports: { is: imports.is, types: '@semmetree/types' }, paths, modifiers: read.modifiers, slotModifiers: read.slotModifiers },
-		project: { ...facts, ...slots, imports: { values: VALUES_MODULE, natives: imports.natives, paths: imports.paths }, fixedText, entries, idPaths, ...tableInput(read, querySlots, build), grammar }
+		project: { ...facts, ...slots, imports: { values: VALUES_MODULE, paths: imports.paths }, fixedText, entries, idPaths, ...tableInput(read, querySlots, build), grammar }
 	};
 };
 

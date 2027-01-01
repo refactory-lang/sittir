@@ -156,7 +156,7 @@ export const _slotRe_buildFloatScientific_imaginary = _slotRe_buildIntegerDecima
 export const _slotRe_buildEscapeSequenceUnicodeFixed_content = /^(?:(?:u[a-fA-F0-9]{4}))$/u;
 export const _slotRe_buildEscapeSequenceUnicodeWide_content = /^(?:(?:U[a-fA-F0-9]{8}))$/u;
 export const _slotRe_buildEscapeSequenceHex_content = /^(?:(?:x[a-fA-F0-9]{2}))$/u;
-export const _slotRe_buildEscapeSequenceOctal_content = /^(?:(?:[0-9]{1,3}))$/u;
+export const _slotRe_buildEscapeSequenceOctal_content = /^(?:(?:[0-7]{1,3}))$/u;
 export const _slotRe_buildEscapeSequenceLineBreak_content = /^(?:(?:\r?\n))$/u;
 export const _slotRe_buildEscapeSequenceSimple_content = /^(?:(?:['"abfrntv\\]))$/u;
 export const _slotRe_buildEscapeSequenceNamed_content = /^(?:(?:N\{[^}]+\}))$/u;
@@ -166,6 +166,46 @@ export const _slotRe_buildStringStart_quote = /^(?:"""|'''|"|'|`)$/u;
 export const _slotRe_buildStringEnd_content =
 	/^(?:(?:(?:\\[\x09-\x0D\x20\x00-\x08\x0E-\x1F\x21-\u{10FFFF}]\r?\n?)*))$/u;
 export const _slotRe_buildStringEnd_quote = _slotRe_buildStringStart_quote;
+
+export const buildWildcardImport: TSKindId.WildcardImport = TSKindId.WildcardImport;
+
+export const buildPassStatement: TSKindId.PassStatement = TSKindId.PassStatement;
+
+export const buildBreakStatement: TSKindId.BreakStatement = TSKindId.BreakStatement;
+
+export const buildContinueStatement: TSKindId.ContinueStatement = TSKindId.ContinueStatement;
+
+export const buildEllipsis: TSKindId.Ellipsis = TSKindId.Ellipsis;
+
+export const buildNotEscapeSequence: TSKindId.NotEscapeSequence = TSKindId.NotEscapeSequence;
+
+export const buildTrue: TSKindId.True = TSKindId.True;
+
+export const buildFalse: TSKindId.False = TSKindId.False;
+
+export const buildNone: TSKindId.None = TSKindId.None;
+
+export const buildPositionalSeparator: TSKindId.PositionalSeparator = TSKindId.PositionalSeparator;
+
+export const buildKeywordSeparator: TSKindId.KeywordSeparator = TSKindId.KeywordSeparator;
+
+export const buildWildcardPattern: TSKindId.WildcardPattern = TSKindId.WildcardPattern;
+
+export const buildIndent: TSKindId.Indent = TSKindId.Indent;
+
+export const buildDedent: TSKindId.Dedent = TSKindId.Dedent;
+
+export const buildTight: TSKindId.Tight = TSKindId.Tight;
+
+export const buildSpace: TSKindId.Space = TSKindId.Space;
+
+export const buildTab: TSKindId.Tab = TSKindId.Tab;
+
+export const buildNewline: TSKindId.Newline = TSKindId.Newline;
+
+export const buildBlankline: TSKindId.Blankline = TSKindId.Blankline;
+
+export const buildDoubleBlankline: TSKindId.DoubleBlankline = TSKindId.DoubleBlankline;
 
 export function buildModule$data(children: Admit<T.Statement[]>): Pick<T.Module, '_statements'> {
 	const _statements = rejectBareText(children, 'Module.statements', 'a built Statement');
@@ -888,15 +928,15 @@ export function buildAsPattern$data(
 	const _expression = kindIdStorage<NonNullable<T.AsPattern['_expression']>>(config.expression);
 	const _alias = admitAliasContent<NonNullable<T.AsPattern['_alias']>>(config.alias, (kind, v) => {
 		switch (kind) {
-			case 217:
-			case 211:
-			case 212:
-			case 218:
-			case 260:
+			case 219:
 			case 213:
+			case 214:
+			case 220:
+			case 262:
+			case 215:
 			case 1:
-			case 251:
-			case 250:
+			case 253:
+			case 252:
 			case 91:
 			case 92:
 			case 93:
@@ -911,25 +951,25 @@ export function buildAsPattern$data(
 			case 102:
 			case 103:
 			case 104:
-			case 69:
 			case 70:
 			case 71:
-			case 214:
-			case 224:
-			case 225:
+			case 72:
+			case 216:
+			case 226:
 			case 227:
-			case 236:
-			case 241:
-			case 239:
-			case 242:
-			case 237:
-			case 243:
+			case 229:
 			case 238:
-			case 245:
+			case 243:
+			case 241:
 			case 244:
-			case 63:
-			case 249:
-			case 149:
+			case 239:
+			case 245:
+			case 240:
+			case 247:
+			case 246:
+			case 64:
+			case 251:
+			case 151:
 				return buildAsPatternTarget(v as never);
 			default:
 				return v;
@@ -2130,7 +2170,7 @@ export function buildEscapeSequenceOctal$data(
 			throw new Error(`escape_sequence_octal.content: text must be a string: ${describeValue(input)}`);
 		value = unaffixed(input, '\\', '', 'escape_sequence_octal');
 	}
-	const _content = numberText(10, '', value);
+	const _content = numberText(8, '', value);
 	if (typeof _content !== 'string')
 		throw new Error(`escape_sequence_octal.content: text must be a string: ${describeValue(_content)}`);
 	if (!_slotRe_buildEscapeSequenceOctal_content.test(_content))

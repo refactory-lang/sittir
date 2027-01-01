@@ -5,16 +5,15 @@ import type {
 	AnyUntypedNode,
 	EngineIdentity,
 	KindMembership,
-	LanguageAPI,
-	LanguageHooks,
-	NativeSlots,
+	NativeSlot,
 	NodeCoordinate,
 	NodeStorage,
 	NodeStorageOptions,
 	Pending,
 	QuerySlots,
 	Rendered,
-	StructureTable
+	StructureTable,
+	TriviaFacts
 } from '@semmetree/types';
 import { HANDLE, isLeafLiteral, isObjectNode, NOT_EDITABLE, type ObjectLink } from './handle.ts';
 import type { NodeData, ObjectStorage } from './object-storage.ts';
@@ -30,13 +29,13 @@ export interface LiveEngine extends EngineIdentity {
 
 export interface EngineHandle {
 	current: LiveEngine | EngineIdentity;
+	readonly trivia?: TriviaFacts;
 	/** The arena an engine's record builders write into. */
 	arena?: Arena;
 	objects?: ObjectStorage;
 	withNode?: (node: object, setter: string, args: readonly unknown[]) => unknown;
 	editors?: DraftEditors;
-	/** The record builder module the engine's builders dispatch to; without one they build objects. */
-	records?: object;
+	builders?: object;
 	readonly refusedComments?: DraftFunctions['refusedComments'];
 	readonly settle: <T>(node: T) => T;
 	readonly admit?: (kindId: unknown, args: readonly unknown[], declared?: readonly string[], keysOnly?: boolean) => void;
@@ -65,10 +64,10 @@ export interface DraftEditors {
 export type ViewNode = (data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null, given?: unknown, contents?: unknown) => object;
 
 export interface TreeEngineHandle extends EngineHandle {
-	hydrate: LanguageHooks<LanguageAPI>['hydrate'];
+	hydrate: (value: unknown, tree: object) => unknown;
 	readonly view: ViewNode;
 	readonly querySlots: QuerySlots;
-	readonly nativeSlots?: NativeSlots;
+	readonly nativeSlot: NativeSlot;
 	readonly structure: StructureTable;
 	readonly membership: KindMembership;
 }
@@ -222,6 +221,12 @@ export function currentHandle(): EngineHandle | undefined {
 	return active;
 }
 
+export function viewInScope(data: NodeData): object {
+	const handle = active as TreeEngineHandle | undefined;
+	if (handle === undefined) throw new Error('a read node is viewed through the engine that read its tree, and no engine is in scope');
+	return handle.view(data, handle, null);
+}
+
 export const NO_ENGINE = 'node has no engine; render it with engine.render(node)';
 
 export const ENGINE_DISPOSED = 'engine disposed; render it with engine.render(node)';
@@ -288,9 +293,12 @@ export function dispatched<F extends (...args: never[]) => unknown>(pick: () => 
 	} as unknown as F;
 }
 
-/** The record builder module of the engine in scope, `undefined` when it builds objects. */
-export function recordBuilders<T extends object>(): T | undefined {
-	return currentHandle()?.records as T | undefined;
+const NO_BUILDERS = 'a builder runs only inside an engine: build through engine.build';
+
+export function engineBuilders<T extends object>(): T {
+	const builders = currentHandle()?.builders;
+	if (builders === undefined) throw new Error(NO_BUILDERS);
+	return builders as T;
 }
 
 /**
@@ -359,10 +367,6 @@ export function hydrateStored(value: unknown): unknown {
 
 export function treeSlotTable(tree: object): QuerySlots | undefined {
 	return treeHandles.get(tree)?.querySlots;
-}
-
-export function treeNativeSlots(tree: object): NativeSlots | undefined {
-	return treeHandles.get(tree)?.nativeSlots;
 }
 
 /** `value` as an accessor of a node of `tree` returns it, through the engine `tree` is bound to; `value` as it is when none is. */
