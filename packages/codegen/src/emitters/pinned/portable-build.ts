@@ -2500,7 +2500,9 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 				const byPath = Object.entries(layouts.byPath).map(([slot, held]) => [[slot], switched('path', labelled(held), str, id('undefined'))] as const);
 				commentNodes.push(constant('layoutOf', arrow('slot', stringType, block(switched('slot', [...labelled(layouts), ...byPath], str, id('undefined'))), undefined, [['path', stringType]])));
 			}
-			commentNodes.push(constant('commentNodes', layouts === undefined ? joining : call(id(uses('placingAbove')), joining, id('layoutOf'), layouts.everyComment ? t.true : t.false, layouts.frontOnly ? t.true : t.false)));
+			const lineEndKinds = [...new Set(Object.values(table.commentTexts ?? {}).flatMap((texts) => Object.entries(texts).flatMap(([kind, text]) => (text.lineEnd === true ? [Number(kind)] : []))))].sort((a, b) => a - b);
+			if (layouts !== undefined) commentNodes.push(constant('endsLine', arrow('kind', numberType, block(kindSwitch(id('kind'), lineEndKinds)))));
+			commentNodes.push(constant('commentNodes', layouts === undefined ? joining : call(id(uses('placingAbove')), joining, id('layoutOf'), id('endsLine'), layouts.frontOnly ? t.true : t.false)));
 		});
 	for (const [key, slots] of settled) deps.set(`${key}$Slots`, new Set([...slots].flatMap((slot) => [...(slotItems.get(key)?.get(slot) ?? []), ...[unheld.get(key)?.get(slot) ?? []].flat().map((group) => `${group}$Slots`)])));
 	const placing = table.slotLayouts !== undefined;

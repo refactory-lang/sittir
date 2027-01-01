@@ -98838,20 +98838,51 @@ const layoutOf = (slot: string, path: string) => {
 	switch (slot) {
 		case 'alternative':
 		case 'arms':
+		case 'doc':
 		case 'finalizer':
 		case 'handlers':
 		case 'members':
 			return 'lines';
+		case 'bases':
 		case 'clauses':
+		case 'conversion':
 		case 'fields':
+		case 'formatSpec':
 		case 'index':
+		case 'parameter':
+		case 'resources':
+		case 'typeParameters':
 			return 'bracket';
 		case 'arguments':
 			switch (path) {
+				case 'attribute':
+				case 'call':
 				case 'call.construct':
+				case 'call.member':
 				case 'construct':
+				case 'expression.call':
 				case 'expression.call.construct':
+				case 'expression.call.member':
+				case 'member':
 				case 'pattern.expression.call.construct':
+					return 'bracket';
+				default:
+					return undefined;
+			}
+		case 'body':
+			switch (path) {
+				case 'comprehension.generator':
+				case 'comprehension.list':
+				case 'comprehension.map':
+				case 'comprehension.set':
+				case 'expression.comprehension.generator':
+				case 'expression.comprehension.list':
+				case 'expression.comprehension.map':
+				case 'expression.comprehension.set':
+				case 'generator':
+				case 'list':
+				case 'map':
+				case 'set':
 					return 'bracket';
 				default:
 					return undefined;
@@ -98877,11 +98908,64 @@ const layoutOf = (slot: string, path: string) => {
 				default:
 					return undefined;
 			}
+		case 'expression':
+			switch (path) {
+				case 'delegate':
+				case 'element.spread.parenthesized':
+				case 'expression.interpolation':
+				case 'expression.parenthesized':
+				case 'expression.yield.delegate':
+				case 'interpolation':
+				case 'parenthesized':
+				case 'spread.parenthesized':
+				case 'yield.delegate':
+					return 'bracket';
+				default:
+					return undefined;
+			}
 		case 'parameters':
 			switch (path) {
+				case 'class':
+				case 'class.private_name':
 				case 'constructor':
+				case 'declaration.function':
 				case 'declaration.member.constructor':
+				case 'declaration.member.method':
+				case 'declaration.member.method.class':
+				case 'declaration.member.method.class.private_name':
+				case 'declaration.member.method.private_name':
+				case 'declaration.member.method.special':
+				case 'declaration.member.method.static':
+				case 'declaration.member.method.static.private_name':
+				case 'function':
 				case 'member.constructor':
+				case 'member.method':
+				case 'member.method.class':
+				case 'member.method.class.private_name':
+				case 'member.method.private_name':
+				case 'member.method.special':
+				case 'member.method.static':
+				case 'member.method.static.private_name':
+				case 'method':
+				case 'method.class':
+				case 'method.class.private_name':
+				case 'method.private_name':
+				case 'method.special':
+				case 'method.static':
+				case 'method.static.private_name':
+				case 'private_name':
+				case 'special':
+				case 'static':
+				case 'static.private_name':
+					return 'bracket';
+				default:
+					return undefined;
+			}
+		case 'pattern':
+			switch (path) {
+				case 'expression.parenthesized':
+				case 'parenthesized':
+				case 'pattern.expression.parenthesized':
 					return 'bracket';
 				default:
 					return undefined;
@@ -98954,6 +99038,14 @@ const layoutOf = (slot: string, path: string) => {
 			return undefined;
 	}
 };
+const endsLine = (kind: number) => {
+	switch (kind) {
+		case 73:
+			return true;
+		default:
+			return false;
+	}
+};
 const commentNodes = placingAbove(
 	(comment: any) => {
 		if (comment.$path === undefined) return [comment];
@@ -98987,7 +99079,7 @@ const commentNodes = placingAbove(
 		}
 	},
 	layoutOf,
-	true,
+	endsLine,
 	false
 );
 export const portableBuild = placingBuilds({

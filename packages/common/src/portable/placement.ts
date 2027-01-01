@@ -4,12 +4,12 @@ export type SlotLayout = (slot: string, path: string) => 'lines' | 'bracket' | u
 
 interface PlacementRules {
 	readonly layoutOf: SlotLayout;
-	readonly everyComment: boolean;
 	readonly frontOnly: boolean;
+	readonly ends: ReadonlySet<object>;
 }
 
-type Entry = { readonly $path?: string; readonly $value?: string };
-type Sides = { readonly leading?: readonly Entry[]; readonly trailing?: readonly Entry[] };
+type Entry = object;
+type Sides = { readonly leading?: readonly Entry[]; readonly trailing?: readonly Entry[]; readonly inner?: readonly Entry[] };
 type Structure = { readonly [key: string]: unknown; readonly $type?: unknown; readonly $trivia?: Sides };
 
 const structureOf = (value: unknown): Structure | undefined =>
@@ -24,7 +24,18 @@ const mapped = (items: readonly unknown[], each: (item: unknown, at: number) => 
 	return out ?? items;
 };
 
-const endsItsLine = ({ $path, $value = '' }: Entry, everyComment: boolean): boolean => everyComment || $path === undefined || !$path.startsWith('comment.block') || /\n|\*\//.test($value);
+const apart = new WeakSet<object>();
+
+export const startsApart = (entry: object): boolean => apart.has(entry);
+
+const setApart = (entries: readonly Entry[]): readonly Entry[] => {
+	if ((entries[0] as { readonly $path?: unknown } | undefined)?.$path === undefined) return entries;
+	const first = { ...entries[0] };
+	apart.add(first);
+	return [first, ...entries.slice(1)];
+};
+
+const held = (entries: readonly Entry[]): readonly Entry[] | undefined => (entries.length === 0 ? undefined : entries);
 
 const withSides = (node: Structure, sides: Sides): Structure => ({ ...node, $trivia: { ...node.$trivia, ...sides } });
 
@@ -33,40 +44,47 @@ const ledBy = (node: unknown, entries: readonly Entry[]): unknown => {
 	return structure === undefined || entries.length === 0 ? node : withSides(structure, { leading: [...(structure.$trivia?.leading ?? []), ...entries] });
 };
 
-function lifted(node: Structure, side: keyof Sides, rules: PlacementRules, above: Entry[]): Structure {
-	const entries = node.$trivia?.[side];
-	if (entries === undefined) return node;
-	const kept = entries.filter((entry) => !endsItsLine(entry, rules.everyComment));
-	if (kept.length === entries.length) return node;
-	above.push(...entries.filter((entry) => endsItsLine(entry, rules.everyComment)));
-	return withSides(node, { [side]: kept });
+function liftedFront(node: Structure, rules: PlacementRules, above: Entry[]): Structure {
+	const { leading = [], inner = [] } = node.$trivia ?? {};
+	const front = [...leading, ...inner];
+	const taken = front.findLastIndex((entry) => rules.ends.has(entry)) + 1;
+	if (taken === 0) return node;
+	above.push(...setApart(front.slice(0, taken)));
+	return withSides(node, { leading: held(leading.slice(taken)), inner: held(inner.slice(Math.max(0, taken - leading.length))) });
 }
 
-function within(value: unknown, rules: PlacementRules, above: Entry[], stays: boolean): unknown {
-	if (Array.isArray(value)) return mapped(value, (item) => within(item, rules, above, stays));
+function liftedBehind(node: Structure, rules: PlacementRules, above: Entry[]): Structure {
+	const trailing = node.$trivia?.trailing;
+	if (trailing?.some((entry) => rules.ends.has(entry)) !== true) return node;
+	above.push(...setApart(trailing));
+	return withSides(node, { trailing: undefined });
+}
+
+function within(value: unknown, rules: PlacementRules, above: Entry[], stays: boolean, inside: boolean): unknown {
+	if (Array.isArray(value)) return mapped(value, (item) => within(item, rules, above, stays, inside));
 	const given = structureOf(value);
 	if (given === undefined) return value;
-	let node = stays ? given : lifted(given, 'leading', rules, above);
+	let node = stays || inside ? given : liftedFront(given, rules, above);
 	for (const slot in given) {
 		if (slot.startsWith('$')) continue;
 		const held = given[slot];
 		const layout = rules.layoutOf(slot, typeof given.$path === 'string' ? given.$path : '');
-		const next = layout === 'lines' ? asLines(held, rules) : layout === 'bracket' ? asBracketed(held, rules, above) : within(held, rules, above, false);
+		const next = layout === 'lines' ? asLines(held, rules) : layout === 'bracket' ? asBracketed(held, rules, above) : within(held, rules, above, false, inside);
 		if (next !== held) node = { ...node, [slot]: next };
 	}
-	return stays ? node : lifted(node, 'trailing', rules, above);
+	return stays || inside ? node : liftedBehind(node, rules, above);
 }
 
 const asLine = (item: unknown, rules: PlacementRules): unknown => {
 	const above: Entry[] = [];
-	return ledBy(within(item, rules, above, true), above);
+	return ledBy(within(item, rules, above, true, false), above);
 };
 
 const asLines = (held: unknown, rules: PlacementRules): unknown => (Array.isArray(held) ? mapped(held, (item) => asLine(item, rules)) : asLine(held, rules));
 
 function asBracketed(held: unknown, rules: PlacementRules, above: Entry[]): unknown {
 	const items = Array.isArray(held) ? held : [held];
-	const placed = [...mapped(items, (item) => within(item, rules, above, true))];
+	const placed = [...mapped(items, (item) => within(item, rules, above, true, !rules.frontOnly))];
 	if (rules.frontOnly) placed.forEach((_, at) => toFront(placed, at, rules));
 	return placed.every((item, at) => item === items[at]) ? held : Array.isArray(held) ? placed : placed[0];
 }
@@ -75,17 +93,19 @@ function toFront(items: unknown[], at: number, rules: PlacementRules): void {
 	const item = structureOf(items[at]);
 	if (item === undefined) return;
 	const behind: Entry[] = [];
-	const bare = lifted(item, 'trailing', rules, behind);
+	const bare = liftedBehind(item, rules, behind);
 	if (bare === item) return;
 	const next = structureOf(items[at + 1]);
 	if (next === undefined) items[at] = ledBy(bare, behind);
 	else {
 		items[at] = bare;
-		items[at + 1] = withSides(next, { leading: [...behind, ...(next.$trivia?.leading ?? [])] });
+		items[at + 1] = withSides(next, { leading: [...behind, ...setApart(next.$trivia?.leading ?? [])] });
 	}
 }
 
-export function placingAbove<N extends object>(nodes: N, layoutOf: SlotLayout, everyComment: boolean, frontOnly: boolean): N & { readonly placed: Placing } {
-	const rules: PlacementRules = { layoutOf, everyComment, frontOnly };
-	return Object.assign(nodes, { placed: (args: readonly unknown[]): readonly unknown[] => mapped(args, (arg) => asLine(arg, rules)) });
+export function placingAbove<N extends object>(nodes: N, layoutOf: SlotLayout, endsLine: (kind: number) => boolean, frontOnly: boolean): N & { readonly placed: Placing; readonly endsLine: (kind: number) => boolean } {
+	return Object.assign(nodes, {
+		endsLine,
+		placed: (args: readonly unknown[], ends: ReadonlySet<object>): readonly unknown[] => mapped(args, (arg) => asLine(arg, { layoutOf, frontOnly, ends }))
+	});
 }

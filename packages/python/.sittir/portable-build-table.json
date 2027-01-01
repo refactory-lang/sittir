@@ -53831,23 +53831,53 @@
 		"lines": [
 			"alternative",
 			"arms",
+			"doc",
 			"finalizer",
 			"handlers",
 			"members"
 		],
 		"bracket": [
+			"bases",
 			"clauses",
+			"conversion",
 			"fields",
-			"index"
+			"formatSpec",
+			"index",
+			"parameter",
+			"resources",
+			"typeParameters"
 		],
 		"byPath": {
 			"arguments": {
 				"lines": [],
 				"bracket": [
+					"attribute",
+					"call",
 					"call.construct",
+					"call.member",
 					"construct",
+					"expression.call",
 					"expression.call.construct",
+					"expression.call.member",
+					"member",
 					"pattern.expression.call.construct"
+				]
+			},
+			"body": {
+				"lines": [],
+				"bracket": [
+					"comprehension.generator",
+					"comprehension.list",
+					"comprehension.map",
+					"comprehension.set",
+					"expression.comprehension.generator",
+					"expression.comprehension.list",
+					"expression.comprehension.map",
+					"expression.comprehension.set",
+					"generator",
+					"list",
+					"map",
+					"set"
 				]
 			},
 			"elements": {
@@ -53870,12 +53900,63 @@
 					"tuple"
 				]
 			},
+			"expression": {
+				"lines": [],
+				"bracket": [
+					"delegate",
+					"element.spread.parenthesized",
+					"expression.interpolation",
+					"expression.parenthesized",
+					"expression.yield.delegate",
+					"interpolation",
+					"parenthesized",
+					"spread.parenthesized",
+					"yield.delegate"
+				]
+			},
 			"parameters": {
 				"lines": [],
 				"bracket": [
+					"class",
+					"class.private_name",
 					"constructor",
+					"declaration.function",
 					"declaration.member.constructor",
-					"member.constructor"
+					"declaration.member.method",
+					"declaration.member.method.class",
+					"declaration.member.method.class.private_name",
+					"declaration.member.method.private_name",
+					"declaration.member.method.special",
+					"declaration.member.method.static",
+					"declaration.member.method.static.private_name",
+					"function",
+					"member.constructor",
+					"member.method",
+					"member.method.class",
+					"member.method.class.private_name",
+					"member.method.private_name",
+					"member.method.special",
+					"member.method.static",
+					"member.method.static.private_name",
+					"method",
+					"method.class",
+					"method.class.private_name",
+					"method.private_name",
+					"method.special",
+					"method.static",
+					"method.static.private_name",
+					"private_name",
+					"special",
+					"static",
+					"static.private_name"
+				]
+			},
+			"pattern": {
+				"lines": [],
+				"bracket": [
+					"expression.parenthesized",
+					"parenthesized",
+					"pattern.expression.parenthesized"
 				]
 			},
 			"statements": {
@@ -53942,7 +54023,6 @@
 				"bracket": []
 			}
 		},
-		"everyComment": true,
 		"frontOnly": false
 	}
 }

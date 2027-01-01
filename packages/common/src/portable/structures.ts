@@ -5,6 +5,7 @@ import { isLeafLiteral } from '../handle.ts';
 import { commentOncePlaced, currentHandle, placeOnceBuilt, type Placing } from '../engine-scope.ts';
 import { DraftNode, draftInScope, type DraftSession } from '../draft.ts';
 import { sidesOf } from '../node-data.ts';
+import { startsApart } from './placement.ts';
 import { handleOf } from '../utils.ts';
 import { literalValueIs, statedTextOf } from './facts.ts';
 import { itemsAt, rowsOf } from './project-values.ts';
@@ -128,7 +129,7 @@ export function refuseUnheld(
 
 type Sides = Partial<Record<TriviaSideName, readonly unknown[]>>;
 type Built = { readonly $type: number };
-type CommentNodes = ((comment: unknown) => readonly unknown[]) & { readonly joins?: (path: string, value: string) => boolean; readonly placed?: Placing };
+type CommentNodes = ((comment: unknown) => readonly unknown[]) & { readonly joins?: (path: string, value: string) => boolean; readonly placed?: Placing; readonly endsLine?: (kind: number) => boolean };
 
 type StructureKinds = (kind: number) => boolean;
 
@@ -242,37 +243,54 @@ export const joiningRuns = (joinsAt: (path: string) => boolean, block: (value: s
 		}
 	});
 
-const runsOf = (entries: readonly unknown[], joins: CommentNodes['joins']): readonly unknown[] => {
-	if (joins === undefined) return entries;
-	const runs: unknown[] = [];
+type Run = readonly [written: unknown, given: readonly object[]];
+
+const runsOf = (entries: readonly unknown[], joins: CommentNodes['joins']): readonly Run[] => {
+	if (joins === undefined) return entries.map((entry) => [entry, [entry as object]]);
+	const runs: [unknown, object[]][] = [];
 	let run: { readonly $path: string; readonly $value: string } | undefined;
 	for (const entry of entries) {
 		const { $path, $value = '' } = entry as { readonly $path?: string; readonly $value?: string };
 		const joining = $path !== undefined && joins($path, $value) ? { $path, $value } : undefined;
-		if (joining !== undefined && run?.$path === $path) {
+		if (joining !== undefined && run?.$path === $path && !startsApart(entry as object)) {
 			run = { $path: joining.$path, $value: `${run!.$value}\n${$value}` };
-			runs[runs.length - 1] = run;
+			runs[runs.length - 1] = [run, [...runs.at(-1)![1], entry as object]];
 		} else {
 			run = joining;
-			runs.push(entry);
+			runs.push([entry, [entry as object]]);
 		}
 	}
 	return runs;
+};
+
+const spansLines = (entry: unknown, node: unknown): boolean => {
+	const { $path, $value } = entry as { readonly $path?: string; readonly $value?: string };
+	if ($path !== undefined) return $value?.includes('\n') === true;
+	return node instanceof DraftNode || String(node).includes('\n');
 };
 
 export const commentedBuild = <N>(node: N, input: unknown, comment: CommentNodes, isStructure: StructureKinds, path?: string): N => {
 	const given = typeof input === 'object' && input !== null ? (input as { readonly $trivia?: unknown }).$trivia : undefined;
 	if (given === undefined) return node;
 	const trivia = sidesGiven(given);
-	if (comment.placed !== undefined) placeOnceBuilt(comment.placed);
 	if (typeof node === 'number') {
 		if (Object.values(trivia).every((entries) => entries === undefined || entries.length === 0)) return node;
 		throw new Error(`${path ?? (input as { readonly $path?: string }).$path} holds no comments: it is written as a bare word, so put the comment on the statement that holds it`);
 	}
-	const nodesOf = (side: TriviaSideName): unknown[] => runsOf(trivia[side] ?? [], comment.joins).flatMap((entry) => written(comment, entry));
+	const ends: object[] = [];
+	const nodesOf = (side: TriviaSideName, beside: boolean): unknown[] =>
+		runsOf(trivia[side] ?? [], comment.joins).flatMap(([entry, given]) => {
+			const nodes = written(comment, entry);
+			if (beside && comment.endsLine !== undefined && nodes.some((each) => comment.endsLine!((each as Built).$type) || spansLines(entry, each))) ends.push(...given);
+			return nodes;
+		});
+	const recorded = (): void => {
+		if (ends.length > 0) placeOnceBuilt(comment.placed!, ends);
+	};
 	if (isLeafLiteral(node)) {
-		const leading = [...nodesOf('leading'), ...nodesOf('inner')];
-		const trailing = nodesOf('trailing');
+		const leading = [...nodesOf('leading', true), ...nodesOf('inner', true)];
+		const trailing = nodesOf('trailing', true);
+		recorded();
 		const sides = { ...(leading.length > 0 && { leading }), ...(trailing.length > 0 && { trailing }) };
 		commentOncePlaced(node as object, sides);
 		return node;
@@ -281,10 +299,11 @@ export const commentedBuild = <N>(node: N, input: unknown, comment: CommentNodes
 	const draft = built instanceof DraftNode ? draftInScope()! : undefined;
 	const handle = handleOf(built) ?? currentHandle()!;
 	const { innerKinds, kindName } = handle.current.trivia;
-	const inner = nodesOf('inner');
-	const holder = inner.length === 0 ? undefined : innerHolder(built, (kind) => innerKinds.has(kindName(kind)!), isStructure, draft);
-	const leading = [...nodesOf('leading'), ...(holder === undefined ? inner : [])];
-	const trailing = nodesOf('trailing');
+	const holder = (trivia.inner?.length ?? 0) === 0 ? undefined : innerHolder(built, (kind) => innerKinds.has(kindName(kind)!), isStructure, draft);
+	const inner = nodesOf('inner', holder === undefined);
+	const leading = [...nodesOf('leading', true), ...(holder === undefined ? inner : [])];
+	const trailing = nodesOf('trailing', true);
+	recorded();
 	const put = (target: Built, sides: Sides): void => (draft === undefined ? setSides(target, handle, sides) : draft.sided(target as unknown as DraftNode, sides));
 	if (holder !== undefined) put(holder, { inner });
 	put(built, { ...(leading.length > 0 && { leading }), ...(trailing.length > 0 && { trailing }) });

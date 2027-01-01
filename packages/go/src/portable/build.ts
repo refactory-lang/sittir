@@ -86934,6 +86934,14 @@ const layoutOf = (slot: string, path: string) => {
 			return undefined;
 	}
 };
+const endsLine = (kind: number) => {
+	switch (kind) {
+		case 102:
+			return true;
+		default:
+			return false;
+	}
+};
 const commentNodes = placingAbove(
 	(comment: any) => {
 		if (comment.$path === undefined) return [comment];
@@ -86971,7 +86979,7 @@ const commentNodes = placingAbove(
 		}
 	},
 	layoutOf,
-	false,
+	endsLine,
 	true
 );
 export const portableBuild = placingBuilds({

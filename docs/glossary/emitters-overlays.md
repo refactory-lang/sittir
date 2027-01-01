@@ -934,6 +934,13 @@ Whether a kind's modifier has a read plan.
 
 ### `packages/codegen/src/emitters/overlays/portable/slot-layouts.ts::slotLayoutsOf`
 
-The slots a language's portable build moves carried comments by. A list a route reaches is written one item per line where its items default to a newline, where its separator can be a line end, where its holder indents it, or where every item holds an indented body; it is bracketed where its holder, or a place along the route, stands it between brackets. A quoted list holds no comment and counts for nothing. A route straight into a place that holds the values outside a list shows they can be written without brackets, so a bracketed slot with one counts as neither.
+The slots a language's portable build moves carried comments by. Only a language that ends a statement at a line end gets them.
 
-A slot name that means the same on every path is listed once. One that differs is listed by path instead, with each shortened end of a path whose paths all agree, so a structure that shortens its `$path` reads as the full one; a structure that leaves the `$path` out moves such a comment further up, which never changes the code's meaning. Only a language that ends a statement at a line end gets one. Where the language builds no block comment, as python, every comment ends its line; go takes a line comment only in front of a bracketed item.
+A list a route reaches is written one item per line where its items default to a newline, where its separator can be a line end, where its holder indents it, or where every item holds an indented body. A single value also counts as written one item per line where it starts a line and nothing else stands on it: the route enters such a list, and every holder below holds nothing but the slot. A python docstring is one.
+
+A list is bracketed where its holder, or a place along the route, stands it between brackets, or where a list seated in the route's value stands between that value's brackets (the arguments of a call, inside its argument list). A seat on the node's own kind, or on a slot holding one value, says nothing about this: any expression can contain its own kind between parentheses. A quoted list holds no comment and counts for nothing. A route straight into a place that holds the values outside a list shows they can be written without brackets, so a bracketed slot with one counts as neither.
+
+Where brackets join lines (`frontOnly` false: python, typescript), a single value between brackets counts as bracketed too, as a parenthesized condition or a comprehension's body. Go's newline rule applies inside parentheses, so it takes only lists.
+
+A slot name that means the same on every path is listed once. One that differs is listed by path instead, with each shortened end of a path whose paths all agree, so a structure that shortens its `$path` reads as the full one; a structure that leaves the `$path` out moves such a comment further up, which never changes the code's meaning.
+

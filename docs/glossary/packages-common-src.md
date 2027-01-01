@@ -2507,7 +2507,7 @@ Marks the comment builder of a language without line doc comments with a test of
 
 Writes the comments a structure carries in `$trivia` onto the node a build arm made from it, and returns that node. A comment structure is checked first: its path is a comment's, its `$value`, where it has one, is text, and it states nothing else, so no form fallback accepts what its own form would refuse. A missing `$value` is the empty text. `comment` builds each comment in the node's language, which may take several comments for one, or one for a run of them (`joiningRuns`). `leading` and `trailing` go on the node itself. `inner` goes on the node itself where it has an inner site, so a file that holds statements refuses it as the direct API does. Else it goes on the shallowest node under it that has nothing under it, an inner site and no inner comment yet, the last of that depth, so a body's comments come back into the body a function's structure holds. The search never passes a node with an inner site, nor enters a node another structure could have built (`isStructure`, which each generated build writes as a `switch` over the kinds its arms make), so it writes into no call or block the caller gave; where no node takes it, it is written before the node. A structure without `$trivia` costs one property read. In an edit callback the node is a draft node, so the built comments are kept on its record as its sides (`DraftData`) instead, and the search for an inner comment's holder walks the draft node's own children. The draft's item takes those sides as `draft.$trivia` would assign them, so the callback reads them, appends after them or replaces them, and the edit writes them as any others. A built leaf holds no comments until it is placed, so a leaf's are written after the outermost build of its engine returns (`commentOncePlaced`), or after the edit that made it ends, which is where a leaf the callback built is queued, `inner` before the leaf as `leading`; a commented leaf that no build places is refused then, as the direct API refuses it. A build that returns a bare kind id, a word the holder writes, has no node to hold a comment, so a comment on it is refused by its path; `path` is given where the input may state none.
 
-Where the language moves carried comments, writing one leaves that move (`placingAbove`) for the build to make once it stands.
+Where the language moves carried comments, each comment written beside the node that ends a line leaves that move (`placingAbove`) for the build to make once it stands (`placeOnceBuilt`). Whether it ends a line is read from what was written, not from the input's path, since a builder may give a comment another form: a line comment kind, or a comment of more than one line. A comment a placement moved does not join a run (`startsApart`).
 
 ### `packages/common/src/portable/structures.ts::commentLines`
 
@@ -2817,11 +2817,15 @@ Takes one storage's leaves off `pendingLeaves` and leaves the others', so anothe
 
 ### `packages/common/src/engine-scope.ts::Placing`
 
-The arguments of a build with carried comments moved to where they can stand: the same array where nothing moves.
+The arguments of a build with the comments in `ends` moved to where they can stand: the same array where nothing moves.
+
+### `packages/common/src/engine-scope.ts::PendingPlacing`
+
+The move left for the running build, and the comments it is to move: those the build wrote that end a line.
 
 ### `packages/common/src/engine-scope.ts::placeOnceBuilt`
 
-Leaves the move the running build is to make once it has built. A build that writes a carried comment sets it, and only the outermost build takes it.
+Leaves the move the running build is to make once it has built, and adds the comments it is to move. A build that writes a comment ending a line calls it; the comments of every such build add up, and only the outermost build takes them.
 
 ### `packages/common/src/engine-scope.ts::placingBuilds`
 
@@ -2834,6 +2838,10 @@ Whether a table was marked by `placingBuilds`.
 ### `packages/common/src/engine-scope.ts::takePlacing`
 
 Takes the move left for the running build and clears it, so that one build's move never reaches the next.
+
+### `packages/common/src/engine-scope.ts::restorePlacing`
+
+Puts back the move an enclosing build had left, once an inner one has taken its own.
 
 ### `packages/common/src/utils.ts::hoistedWith`
 
@@ -4968,10 +4976,20 @@ The words of a chunk are looked up once for each call of `next`. They are looked
 
 ### `packages/common/src/portable/placement.ts::placingAbove`
 
-Gives a language's comment builder the move a build makes before it stands. In a copy of the structure given, each comment that would end a line where the language may refuse a line end goes to the leading side of the nearest item of a list written one item per line, below the comments already there. A comment on an item of a bracketed list stays; where the language takes one only in front of an item, a trailing one goes to the front of the next item, or of its own where the next is no structure. `everyComment` is for a language whose every comment ends its line; elsewhere a block comment on one line stands anywhere and stays.
+Gives a language's comment builder the move a build makes before it stands. `placed(args, ends)` takes the build's arguments and the comments among them that end a line (`ends`), and returns them with each such comment moved to where a line may end.
 
-Only the way down to a comment that moves is copied, and a node already built is never entered, so a value the caller holds is never changed, and a comment of a value built on its own stays where it is. The engine calls it once for an outermost build that wrote a comment, and builds again only where it returns something new. It goes once the writer moves such a comment itself.
+In a copy of the structure given, a comment inside an item of a list written one item per line goes to the leading side of that item, below the comments already there. Of the comments in front of a value, those up to the last one in `ends` move, in their order; those after a value move all together when one of them is in `ends`. An item of a bracketed list keeps its own comments. Where brackets join lines (`frontOnly` false: python, typescript), nothing below a bracketed list or value moves either, until a list written one item per line starts again. Where the language takes a line comment only in front of an item (`frontOnly`: go), a trailing one goes to the front of the next item, or of its own where the next is no structure.
+
+A moved comment given as a structure starts apart (`startsApart`), so it doesn't join a run with the comments it lands beside.
+
+Only the way down to a comment that moves is copied, and a node already built is never entered, so a value the caller holds is never changed, and a comment of a value built on its own stays where it is. The engine calls it once for an outermost build that wrote such a comment, and builds again only where it returns something new. It goes once the writer moves such a comment itself.
+
+`endsLine` answers whether a comment kind ends its line; `commentedBuild` asks it of each comment it writes.
 
 ### `packages/common/src/portable/placement.ts::SlotLayout`
 
 How the items of a portable slot are written on the path that holds it: each on its own line (`lines`), between brackets (`bracket`), or neither. The path is empty for a structure that states none, which only a slot that reads the same on every path answers.
+### `packages/common/src/portable/placement.ts::startsApart`
+
+Whether a placement moved this comment structure to where it now stands. Comment structures that follow one another can be written as one comment, which a moved one must not join: it stood somewhere else in the source.
+

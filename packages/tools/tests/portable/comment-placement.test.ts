@@ -19,7 +19,8 @@ const SOURCES: Record<string, readonly string[]> = {
 		'class C {\n  a = 1;\n  m() {\n    for (const a of b) {\n      a++;\n    }\n  }\n}\n',
 		'if (a) {\n  b();\n} else if (c) {\n  d();\n} else {\n  e();\n}\n',
 		'switch (a) {\n  case 1:\n    b();\n    break;\n  default:\n    c();\n}\n',
-		'try {\n  a();\n} catch (e) {\n  b(e);\n} finally {\n  c();\n}\n'
+		'try {\n  a();\n} catch (e) {\n  b(e);\n} finally {\n  c();\n}\n',
+		'f(a++, [b, c.d], (e + g) * h, i < j, k[l], () => m);\n'
 	],
 	go: [
 		'package p\n\nfunc f(a int) int {\n\tx := g(a, 1)\n\tif x > 0 {\n\t\treturn x + a\n\t}\n\treturn a\n}\n',
@@ -108,12 +109,111 @@ describe.each(TARGETS)('a line comment that a structure carries, built into %s',
 	});
 });
 
+const within = (structure: unknown, matches: (node: Record<string, unknown>) => boolean, change: (node: Record<string, unknown>) => unknown): unknown => {
+	if (Array.isArray(structure)) return structure.map((each) => within(each, matches, change));
+	if (typeof structure !== 'object' || structure === null) return structure;
+	const node = structure as Record<string, unknown>;
+	if (matches(node)) return change(node);
+	return Object.fromEntries(Object.entries(node).map(([key, member]) => [key, within(member, matches, change)]));
+};
+
+describe('a comment whose written form, side or place differs from what the structure gives', () => {
+	const rebuilt = (grammar: string, source: string, change: (structure: unknown) => unknown = (structure) => structure): { out: string; same: boolean } => {
+		const read = engines.get(grammar)!.parse(source);
+		const out = written(grammar, change(read) as object);
+		return { out, same: !errs(grammar, out) && meaning(grammar, out) === written(grammar, uncommented(read)) };
+	};
+	const comment = ($path: string, $value = ' n ') => ({ $path, $value });
+
+	it('moves a doc comment that go writes as a line comment', () => {
+		const { out, same } = rebuilt('go', 'package p\n\nfunc f() {\n\tx := a + b\n}\n', (read) =>
+			within(
+				read,
+				(node) => node.left === 'a',
+				(node) => ({ ...node, left: { $path: 'identifier.simple', $value: 'a', $trivia: { trailing: [comment('comment.block.doc')] } } })
+			)
+		);
+		expect(same, out).toBe(true);
+	});
+
+	it('moves an inner comment that typescript writes in front of a value with no place for it', () => {
+		const { out, same } = rebuilt('typescript', 'function f() {\n  return "s";\n}\n', (read) =>
+			within(
+				read,
+				(node) => String(node.$path).startsWith('literal.string'),
+				(node) => ({ ...node, $trivia: { inner: [comment('comment.line', ' n')] } })
+			)
+		);
+		expect(same, out).toBe(true);
+	});
+
+	const onSum = (trivia: object, statement?: object) =>
+		rebuilt('typescript', 'function f() {\n  return a + b;\n}\n', (read) =>
+			within(
+				read,
+				(node) => node.$path === 'statement.return',
+				(node) => ({
+					...node,
+					expression: within(
+						node.expression,
+						(each) => each.left === 'a',
+						(each) => ({ ...each, left: { $path: 'identifier.simple', $value: 'a', $trivia: trivia } })
+					),
+					...(statement && { $trivia: statement })
+				})
+			)
+		).out;
+
+	it('moves in front of a value only up to the last comment that ends its line', () => {
+		expect(onSum({ leading: [comment('comment.line', ' n'), comment('comment.block.doc', ' @type {T} ')] })).toContain('// n\n  return /** @type {T} */ a + b;');
+	});
+
+	it('moves behind a value the whole side, in its order', () => {
+		expect(onSum({ trailing: [comment('comment.block', ' p '), comment('comment.line', ' n')] })).toContain('/* p */ // n\n  return a + b;');
+	});
+
+	it('leaves a doc line that typescript writes as a block where it is, and a plain comment still parts two of them', () => {
+		const three = [comment('comment.line.doc', ' d1'), comment('comment.block', ' p '), comment('comment.line.doc', ' d2')];
+		expect(onSum({ leading: three })).toContain('return /** d1 */ /* p */ /** d2 */ a + b;');
+	});
+
+	it('keeps a moved doc comment apart from the doc line its statement already has', () => {
+		const out = onSum({ leading: [comment('comment.line.doc', ' d2\n e')] }, { leading: [comment('comment.line.doc', ' d1')] });
+		expect(out).toContain('/** d1 */ /**\n');
+		expect(out).toMatch(/d2\n \* e\n \*\/ return a \+ b;/);
+	});
+
+	it.each(['arena', 'object'] as const)('leaves a built block comment in front of the value, and moves one of several lines, in %s storage', async (nodeStorage) => {
+		using engine = await engineIn('typescript', nodeStorage);
+		const built = (value: string) => String(engine.build.statement.return(returning(added(named('a', { leading: [engine.build.comment.block(comment('comment.block', value))] }), 'b'))));
+		expect(built(' n ')).toBe('return /* n */ a + b;');
+		expect(built(' m\n n ')).toBe('/* m\n n */ return a + b;');
+	});
+
+	it.each([
+		'def f():\n    # c\n    """d"""\n    return 1\n',
+		'class C:\n    # c\n    """d"""\n\n    x = 1\n'
+	])('leaves a comment above a python docstring where it is, in %j', (source) => {
+		expect(rebuilt('python', source).out).toMatch(/:\n {4}# c\n {4}"""d"""/);
+	});
+
+	it.each(['if (a and  # c\n    b):\n    pass\n', 'x = [f(y)  # c\n     for y in z]\n', 'x = (a  # c\n     + b)\n'])('leaves a comment between the brackets of a python value there, in %j', (source) => {
+		const { out, same } = rebuilt('python', source);
+		expect(out).toMatch(/[([][^\n]*# c\n/);
+		expect(same, out).toBe(true);
+	});
+
+	it.each(['x = f(  # type: ignore\n    a\n)\n', 'x = a.g(  # type: ignore\n    a\n)\n'])('leaves a comment inside the parentheses of a python call there, in %j', (source) => {
+		expect(rebuilt('python', source).out).toMatch(/\(\s*# type: ignore\n/);
+	});
+});
+
 interface Built {
 	$update(edit: (draft: { $trivia: { leading: unknown[] } }) => void): unknown;
 }
 
 interface Editable<Draft> {
-	$update(edit: (draft: Draft, build: { statement: { return(structure: object): unknown; if(structure: object): unknown } }) => void): void;
+	$update(edit: (draft: Draft, build: { statement: { return(structure: object): unknown; if(structure: object): unknown }; comment: { line(structure: object): unknown } }) => void): void;
 }
 
 type Drafted = { body: unknown[] & { statements: unknown[]; block: unknown[] } };
@@ -127,6 +227,7 @@ const statementsOf = {
 interface Builders {
 	build: {
 		file(structure: object): unknown;
+		comment: { block(structure: object): unknown };
 		declaration: { function(structure: object): Editable<Drafted> };
 		expression: { call(structure: object): Built };
 		statement: { return(structure: object): unknown };
@@ -179,6 +280,18 @@ describe.each(['arena', 'object'] as const)('where a carried line comment moves,
 		const direct = engine.build.declaration.function({ name: 'f', parameters: [], statements: [first, pushed] });
 		expect(String(edited)).toBe(String(direct));
 		expect(String(direct)).toMatch(/(\/\/|#) n\n\s*return a \+ b/);
+	});
+
+	it('moves a comment the callback built, as it moves one given as a structure', async () => {
+		using engine = await engineIn('typescript', nodeStorage);
+		const commented = (entry: unknown) => returning(added('a', named('b', { leading: [entry] })));
+		const edited = engine.build.declaration.function({ name: 'f', parameters: [], statements: [] });
+		edited.$update((draft, build) => {
+			statementsOf.typescript(draft).push(build.statement.return(commented(build.comment.line(line))));
+		});
+		const direct = engine.build.declaration.function({ name: 'f', parameters: [], statements: [commented(line)] });
+		expect(String(edited)).toBe(String(direct));
+		expect(String(edited)).toContain('// n\n  return a + b;');
 	});
 
 	it('places a comment where the portable builds stand on a direct engine, as the validators put them', async () => {

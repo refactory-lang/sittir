@@ -3211,7 +3211,7 @@ One way a doc comment starts: with `opens`, and with none of `unless`. The openi
 
 ### `packages/model/src/portable-table.ts::PortableSlotLayouts`
 
-What a language's portable build moves carried comments by: the slot names written one item per line and those between brackets on every path, the ones that differ by path with the path labels that settle them, whether every comment of the language ends its line, and whether a bracketed item takes a line comment only in front of it.
+What a language's portable build moves carried comments by: the slot names written one item per line and those between brackets on every path, the ones that differ by path with the path labels that settle them, and whether a line comment is taken only in front of an item.
 
 ### `packages/model/src/plan-holds.ts::holds`
 

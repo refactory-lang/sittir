@@ -262,7 +262,6 @@ export interface PortableSlotLayouts {
 	readonly lines: readonly string[];
 	readonly bracket: readonly string[];
 	readonly byPath: Readonly<Record<string, { readonly lines: readonly string[]; readonly bracket: readonly string[] }>>;
-	readonly everyComment: boolean;
 	readonly frontOnly: boolean;
 }
 

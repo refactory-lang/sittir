@@ -1,4 +1,4 @@
-import type { PortableBuildTable, PortableSlotLayouts } from '@sittir/model/portable-table';
+import type { PortableBuildTable, PortableSlotStep, PortableSlotLayouts } from '@sittir/model/portable-table';
 import { AbstractAssembledCompound, AssembledList, isMultiple, separatorCandidateTexts, storageNodeOf, valueParseKindsOf, type AssembledNode } from '../../../compiler/model/node-map.ts';
 import type { SitePreference } from '../../../compiler/model/site-preferences.ts';
 import { expandToConcreteParseKinds } from '../../shared.ts';
@@ -13,6 +13,7 @@ const PLACED_ABOVE: Readonly<Record<string, Pick<PortableSlotLayouts, 'frontOnly
 
 const LINE_ARMS: ReadonlySet<string> = new Set(['newline', 'blankline', 'double_blankline']);
 const INDENTATION: ReadonlySet<string> = new Set(['_indent', '_dedent']);
+const LINE_SYMBOLS: ReadonlySet<string> = new Set([...INDENTATION, '_newline']);
 
 type Layout = 'lines' | 'bracket' | 'other';
 type Found = Layout | 'bare';
@@ -49,6 +50,15 @@ function enclosed(layout: unknown, slot: string, delimiters: Delimiters, open: b
 const indents = (layout: unknown): boolean =>
 	typeof layout === 'object' && layout !== null && (INDENTATION.has((layout as { readonly SYMBOL?: string }).SYMBOL ?? '') || Object.values(layout).some(indents));
 
+type Template = { readonly SEQ?: readonly Template[]; readonly CHOICE?: unknown; readonly SYMBOL?: string; readonly slot?: string };
+
+function nothingBut(layout: unknown, slot: string): boolean {
+	if (layout === undefined) return true;
+	const template = layout as Template;
+	const [part, ...others] = (template.SEQ ?? [template]).filter((each) => each.SYMBOL === undefined || !LINE_SYMBOLS.has(each.SYMBOL));
+	return others.length === 0 && part !== undefined && (part.slot === slot || part.CHOICE !== undefined);
+}
+
 const only = (found: readonly Layout[]): Layout => (new Set(found).size === 1 ? found[0]! : 'other');
 
 const classified = (found: ReadonlySet<Found>): Layout | undefined => {
@@ -70,24 +80,49 @@ export function slotLayoutsOf(grammar: string, table: PortableBuildTable, nodeMa
 			LINE_ARMS.has(defaultArm) && (spacing?.at === 'separator' || (spacing?.at === 'seam' && spacing.side === 'after')) ? [`${kind} ${slot}`] : []
 		)
 	);
-	const slotsOf = (node: AssembledNode) => ('slots' in node ? storageNodeOf(node).slots : []);
+	const slotsOf = (node: AssembledNode) => {
+		const stored = storageNodeOf(node);
+		return 'slots' in stored ? stored.slots : [];
+	};
 	const layoutOfNode = (node: AssembledNode): unknown => {
 		const stored = storageNodeOf(node);
 		return stored instanceof AbstractAssembledCompound ? stored.templateLayout : undefined;
 	};
 	const encloses = (node: AssembledNode, slot: string, delimiters: Delimiters): boolean => enclosed(layoutOfNode(node), slot, delimiters, false) === true;
 	const heldIn = (node: AssembledNode, key: string) => slotsOf(node).find((candidate) => candidate.name === key || candidate.propertyName === key);
-	const bracketedAlong = (kind: number, keys: readonly string[]): boolean => {
-		let holders = [byId.get(kind)];
+	const valuesOf = (slot: ReturnType<typeof slotsOf>[number]): readonly (AssembledNode | undefined)[] => expandToConcreteParseKinds(valueParseKindsOf(slot), nodeMap).map((each) => nodeMap.nodes.get(each));
+	const heldBy = (holders: readonly (AssembledNode | undefined)[], key: string) =>
+		holders.flatMap((node) => {
+			const slot = node === undefined ? undefined : heldIn(node, key);
+			return slot === undefined ? [] : [[node!, slot] as const];
+		});
+	const bracketedAlong = (kind: number, keys: readonly string[], seats: ReadonlySet<number>): boolean => {
+		let holders: readonly (AssembledNode | undefined)[] = [byId.get(kind)];
 		for (const key of keys) {
-			const held = holders.flatMap((node) => {
-				const slot = node === undefined ? undefined : heldIn(node, key);
-				return slot === undefined ? [] : [[node!, slot] as const];
-			});
+			const held = heldBy(holders, key);
 			if (held.some(([node, slot]) => encloses(node, slot.name, BRACKETS))) return true;
-			holders = held.flatMap(([, slot]) => expandToConcreteParseKinds(valueParseKindsOf(slot), nodeMap).map((each) => nodeMap.nodes.get(each)));
+			holders = held.flatMap(([, slot]) => valuesOf(slot));
 		}
-		return false;
+		return holders.some((node) => node !== undefined && slotsOf(node).some((slot) => encloses(node, slot.name, BRACKETS) && valuesOf(slot).some((value) => value?.kindId !== undefined && seats.has(value.kindId))));
+	};
+	const seatedLists = (seats: readonly { readonly at: readonly [kind: number, slot: string] }[], own: number): ReadonlySet<number> =>
+		new Set(
+			seats.flatMap(({ at: [kind, key] }) => {
+				const node = kind === own ? undefined : byId.get(kind);
+				const slot = node === undefined ? undefined : heldIn(node, key);
+				return slot !== undefined && isMultiple(slot) ? [kind] : [];
+			})
+		);
+	const startsItsLine = (kind: number, steps: readonly PortableSlotStep[]): boolean => {
+		let holders: readonly (AssembledNode | undefined)[] = [byId.get(kind)];
+		let onLines = false;
+		for (const step of steps) {
+			const held = heldBy(holders, step.key);
+			if (onLines) onLines = (step.many !== true || step.anchor === 'first') && held.every(([node, slot]) => nothingBut(layoutOfNode(node), slot.name));
+			else onLines = held.some(([node]) => layoutAt(node.kindId!, step.key) === 'lines');
+			holders = step.kinds?.map((each) => byId.get(each)) ?? held.flatMap(([, slot]) => valuesOf(slot));
+		}
+		return onLines;
 	};
 	const holdsBody = (kind: string): boolean => {
 		const node = nodeMap.nodes.get(kind);
@@ -115,18 +150,27 @@ export function slotLayoutsOf(grammar: string, table: PortableBuildTable, nodeMa
 		return onLines ? 'lines' : encloses(node, slot.name, BRACKETS) ? 'bracket' : 'other';
 	};
 	const uses = new Map<string, Map<string, Set<Found>>>();
+	const singles: (readonly [name: string, path: string, here: Layout])[] = [];
+	const used = (name: string, path: string, here: Found): void => {
+		const paths = uses.get(name) ?? uses.set(name, new Map()).get(name)!;
+		(paths.get(path) ?? paths.set(path, new Set()).get(path)!).add(here);
+	};
 	for (const [path, { arms }] of Object.entries(table.paths))
 		for (const arm of arms)
 			for (const route of arm.slots) {
 				const step = route.steps[0]?.key;
 				const places = [...(step === undefined ? [] : [[arm.kind, step] as const]), ...route.seats.map((seat) => seat.at)];
 				const found = places.flatMap(([kind, key]) => layoutAt(kind, key) ?? []);
-				const bracketed = found.includes('bracket') || bracketedAlong(arm.kind, route.steps.map(({ key }) => key));
-				if (found.length === 0 && (route.list !== true || bracketed)) continue;
-				const here: Found = found.includes('lines') ? 'lines' : bracketed ? 'bracket' : found.length === 0 ? 'bare' : 'other';
-				const paths = uses.get(route.name) ?? uses.set(route.name, new Map()).get(route.name)!;
-				(paths.get(path) ?? paths.set(path, new Set()).get(path)!).add(here);
+				const bracketed = found.includes('bracket') || bracketedAlong(arm.kind, route.steps.map(({ key }) => key), seatedLists(route.seats, arm.kind));
+				const alone = route.multiple !== true && startsItsLine(arm.kind, route.steps);
+				if (!alone && found.length === 0 && (route.list !== true || bracketed)) {
+					if (route.multiple !== true) singles.push([route.name, path, bracketed ? 'bracket' : 'other']);
+					continue;
+				}
+				used(route.name, path, alone || found.includes('lines') ? 'lines' : bracketed ? 'bracket' : found.length === 0 ? 'bare' : 'other');
 			}
+	const enclosedSomewhere = new Set(rules.frontOnly ? [] : singles.flatMap(([name, , here]) => (here === 'bracket' ? [name] : [])));
+	for (const [name, path, here] of singles) if (enclosedSomewhere.has(name)) used(name, path, here);
 	const lines: string[] = [];
 	const bracket: string[] = [];
 	const byPath: Record<string, { readonly lines: readonly string[]; readonly bracket: readonly string[] }> = {};
@@ -148,5 +192,5 @@ export function slotLayoutsOf(grammar: string, table: PortableBuildTable, nodeMa
 		const held = { lines: labelled('lines'), bracket: labelled('bracket') };
 		if (held.lines.length > 0 || held.bracket.length > 0) byPath[name] = held;
 	}
-	return { lines, bracket, byPath, everyComment: table.paths['comment.block'] === undefined, ...rules };
+	return { lines, bracket, byPath, ...rules };
 }

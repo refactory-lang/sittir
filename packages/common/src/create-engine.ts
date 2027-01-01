@@ -29,7 +29,7 @@ import type {
 } from '@sittir/types';
 import { engineClosed, engineOpened } from './engine-census.ts';
 import { ParseErrors } from './parse-errors.ts';
-import { bindTree, builderCountOf, rootKindOf, engineOf, foreignEngine, hydrateStored, inEngine, nodeStorageOf, pendingLeaves, takePendingLeaves, takePlacing, isPlacingBuilds, placeOnceBuilt, stampEngineStorage, type EngineHandle, type OpenDraft, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';
+import { bindTree, builderCountOf, rootKindOf, engineOf, foreignEngine, hydrateStored, inEngine, nodeStorageOf, pendingLeaves, takePendingLeaves, takePlacing, isPlacingBuilds, restorePlacing, stampEngineStorage, type EngineHandle, type OpenDraft, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';
 import { DraftSession, type TextCheck } from './draft.ts';
 import type { DraftFunctions } from './draft-kinds.ts';
 import { commentPlacedLeaves, draftCopy, draftUpdate } from './with-draft.ts';
@@ -139,7 +139,8 @@ function placedCall(attempt: Attempt, build: (args: readonly unknown[]) => unkno
 	try {
 		return attempt(() => {
 			const built = build(args);
-			const next = takePlacing()?.(args);
+			const pending = takePlacing();
+			const next = pending?.place(args, pending.ends);
 			if (next === undefined || next === args) return built;
 			moved = next;
 			throw moved;
@@ -150,7 +151,7 @@ function placedCall(attempt: Attempt, build: (args: readonly unknown[]) => unkno
 		takePlacing();
 		return built;
 	} finally {
-		placeOnceBuilt(outer);
+		restorePlacing(outer);
 	}
 }
 

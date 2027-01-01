@@ -183,7 +183,12 @@ export function takePendingLeaves(storage: object): readonly (readonly [leaf: ob
 	return own;
 }
 
-export type Placing = (args: readonly unknown[]) => readonly unknown[];
+export type Placing = (args: readonly unknown[], ends: ReadonlySet<object>) => readonly unknown[];
+
+export interface PendingPlacing {
+	readonly place: Placing;
+	readonly ends: Set<object>;
+}
 
 const placingTables = new WeakSet<object>();
 
@@ -196,16 +201,21 @@ export function isPlacingBuilds(builds: object): boolean {
 	return placingTables.has(builds);
 }
 
-let placing: Placing | undefined;
+let placing: PendingPlacing | undefined;
 
-export function placeOnceBuilt(next: Placing | undefined): void {
-	placing = next;
+export function placeOnceBuilt(place: Placing, ends: readonly object[]): void {
+	placing ??= { place, ends: new Set() };
+	for (const entry of ends) placing.ends.add(entry);
 }
 
-export function takePlacing(): Placing | undefined {
+export function takePlacing(): PendingPlacing | undefined {
 	const taken = placing;
 	placing = undefined;
 	return taken;
+}
+
+export function restorePlacing(outer: PendingPlacing | undefined): void {
+	placing = outer;
 }
 
 export function currentHandle(): EngineHandle | undefined {
