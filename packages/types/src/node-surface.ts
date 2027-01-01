@@ -521,6 +521,13 @@ export interface ShadowsTexts<Texts extends string> {
 	readonly [shadowedTexts]?: Texts;
 }
 
+/**
+ * Every text that starts with one of `Starts`, for a slot that refuses texts by how they start ({@link ShadowsTexts}).
+ *
+ * @typeParam Starts - the starts.
+ */
+export type StartingWith<Starts extends string> = `${Starts}${string}`;
+
 type ShadowedAt<Declared> = Declared extends unknown ? (typeof shadowedTexts extends keyof Declared ? NonNullable<Declared[typeof shadowedTexts]> : never) : never;
 
 type WordsAt<Declared> = Declared extends unknown ? (typeof refusedWords extends keyof Declared ? NonNullable<Declared[typeof refusedWords]> : never) : never;

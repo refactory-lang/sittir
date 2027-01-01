@@ -54,6 +54,7 @@ import type {
 	Snapshot,
 	Proven,
 	KeyRefusesEmpty,
+	StartingWith,
 	SetterRefusesEmpty
 } from '@sittir/types';
 import { Delimiter } from '@sittir/common/utils';
@@ -13035,6 +13036,9 @@ export interface BlockCommentDocOuter {
 	readonly _doc: BlockCommentContent;
 	readonly __slotNames__?: {
 		readonly _doc: 'doc';
+	};
+	readonly __shadowedTexts__?: {
+		readonly doc: '' | StartingWith<'*' | '/'>;
 	};
 	readonly __slotHints__?: {
 		readonly doc: SlotHint<T.BlockCommentContent>;

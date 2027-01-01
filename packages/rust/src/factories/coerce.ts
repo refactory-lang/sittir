@@ -15,6 +15,8 @@ import type {
 	RefusingArgument,
 	RefusingInput,
 	SiblingLeadRefusal,
+	ShadowsTexts,
+	StartingWith,
 	FoldItems,
 	FoldGiven,
 	FoldBuilt
@@ -199,19 +201,17 @@ function _lexed_integer_literal_octal(text: string): any {
 const _pattern_line_comment_lead = /^(?:(?:\/\/))/u;
 const _pattern_line_comment_lead1 = /^(?:\/)/u;
 const _pattern_line_comment_lead2 = /^(?:!)/u;
-function _lead_line_comment(text: string): string {
-	if (_pattern_line_comment_lead.test(text)) return _led(text, 'ir.lineCommentExtraSlashes');
-	if (_pattern_line_comment_lead1.test(text)) return _led(text, 'ir.lineComment.docOuter');
-	if (_pattern_line_comment_lead2.test(text)) return _led(text, 'ir.lineComment.docInner');
-	return text;
+function _lead_line_comment(text: string): void {
+	if (_pattern_line_comment_lead.test(text)) _led(text, 'ir.lineCommentExtraSlashes');
+	if (_pattern_line_comment_lead1.test(text)) _led(text, 'ir.lineComment.docOuter');
+	if (_pattern_line_comment_lead2.test(text)) _led(text, 'ir.lineComment.docInner');
 }
 
 const _pattern_block_comment_lead = /^(?:\*(?=[^*/]))/u;
 const _pattern_block_comment_lead1 = /^(?:!)/u;
-function _lead_block_comment(text: string): string {
-	if (_pattern_block_comment_lead.test(text)) return _led(text, 'ir.blockComment.docOuter');
-	if (_pattern_block_comment_lead1.test(text)) return _led(text, 'ir.blockComment.docInner');
-	return text;
+function _lead_block_comment(text: string): void {
+	if (_pattern_block_comment_lead.test(text)) _led(text, 'ir.blockComment.docOuter');
+	if (_pattern_block_comment_lead1.test(text)) _led(text, 'ir.blockComment.docInner');
 }
 
 function _takesList0(kind: unknown): boolean {
@@ -4845,6 +4845,7 @@ function _resolve34(v: unknown, where: string): any {
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'string':
+			_lead_line_comment(v);
 			if (F._leafRe_buildLineCommentRegular.test(v)) return F.buildLineCommentRegular(v as never);
 			if (F._leafRe_buildLineCommentExtraSlashes.test(v)) return F.buildLineCommentExtraSlashes(v as never);
 			break;
@@ -4869,6 +4870,7 @@ function _resolve35(v: unknown, where: string): any {
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'string':
+			_lead_block_comment(v);
 			if (F._leafRe_buildBlockCommentRegular.test(v)) return F.buildBlockCommentRegular(v as never);
 			break;
 		case 'object':
@@ -13087,7 +13089,7 @@ export function coerceToLineComment(input: T.LineComment.Loose): ReturnType<type
 			configFieldOr(
 				input,
 				'content',
-				() => (typeof input === 'string' ? _lead_line_comment(spelledInterior(input, '//', '')) : input),
+				() => (typeof input === 'string' ? spelledInterior(input, '//', '') : input),
 				TSKindId.LineComment
 			),
 			'LineComment.content'
@@ -13133,7 +13135,7 @@ export function coerceToBlockComment<const I extends T.BlockComment.Loose>(
 			configFieldOr(
 				input,
 				'content',
-				() => (typeof input === 'string' ? _lead_block_comment(spelledInterior(input, '/*', '*/')) : input),
+				() => (typeof input === 'string' ? spelledInterior(input, '/*', '*/') : input),
 				TSKindId.BlockComment
 			),
 			'BlockComment.content'
@@ -15312,7 +15314,8 @@ export function coerceToLineCommentRegular(
 }
 
 export function coerceToBlockCommentDocOuter<const A extends [input: T.BlockCommentDocOuter.Loose]>(
-	...input: A & RefusingArgument<A, T.BlockCommentDocOuter.Loose>
+	...input: A &
+		RefusingArgument<A, T.BlockCommentDocOuter.Loose | ShadowsTexts<'' | '*' | StartingWith<'/' | '**' | '*/'>>>
 ): ReturnType<typeof F.buildBlockCommentDocOuter>;
 
 export function coerceToBlockCommentDocOuter(

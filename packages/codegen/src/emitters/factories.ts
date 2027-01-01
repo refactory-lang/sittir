@@ -54,6 +54,7 @@ import { anchoredLeafRegex, leadingRegex, regexLiteral } from '../compiler/model
 import type { BuilderSurface } from './overlays/module.ts';
 import { keyTest, oneOfTest, storedIdsOf, arrayTypeOf, openItemsOver, type OpenItems, bareNodesType, DELIMITER_IMPORT, finalSeatOf, itemsTypeOf, slotItemsTypeOf, slotListTypeOf, isRequired, isMultiple, isNonEmpty, standsEmpty, narrowedTypeText, nodeTypeText, forwardedOptionsTarget, reportSkippedParserSymbol, needsNonEmptyHoist, emptyDefaultOf, assertOmittedSlotsFilled, kindEnumTextEntries, kindEnumSpelledEntries, type KindEnumTextEntry, canonicalSeparatedListField, escForSource, emitsPlainBuiltAlias, isAuthoredCompound, enumMemberDiscriminant, optionKeysOf, emptyOverloads, listOptionsParam, listRestParamType, resolvesLooseInput, looseElementType, pruneUnusedImports, blankFromInput, blankArmImports, blankForRead, leadingOptionsOf, slotAliases, type LeadingOptions, declaredOverload, signatureText, type Signature, optionalRefusing, plainParams, refuseUndeclared, typeText, refusingParam, refusingTypeParam, declaredParameters, arityOf, type BuilderStamp, parameterListText, type Parameter, withTrailingParam, type RefusingParams, spelledReadImports, importLocalName, optionsTypeOf, LIST_ROW_TYPES, slotMaximum } from './shared.ts';
 import { quoteKey } from '../util/identifier-shape.ts';
+import { escapeRegexLiteral } from '../util/word-matcher.ts';
 import { parenthesizeUnion } from './type-expression.ts';
 import type { TypeParameter } from './inputs/types.ts';
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
@@ -225,13 +226,13 @@ function buildDelimitedConsts(
 	for (const [kind, node] of nodeMap.nodes) {
 		const nodeStorage = storageNodeOf(node);
 		if (!(nodeStorage instanceof AbstractAssembledCompound) || nodeStorage.delimited === undefined || node.rawFactoryName === undefined) continue;
-		const { open, close, excluded, nodeKinds } = nodeStorage.delimited;
+		const { open, close, excluded, excludedEnds, nodeKinds } = nodeStorage.delimited;
 		const constName = delimitedSpecName(node.rawFactoryName);
 		leafReConsts.set(delimitedKey(kind), constName);
 		const fields = [
 			`kind: ${asciiJson(kind)}`,
 			`id: ${factoryTypeDiscriminant(kind, nodeMap, kindEntries)}`,
-			`excluded: /[${charClassSource(excluded)}]/u`,
+			`excluded: ${regexLiteral(new RegExp([`[${charClassSource(excluded)}]`, ...excludedEnds.map((end) => `${escapeRegexLiteral(end)}$`)].join('|'), 'u'))}`,
 			...(open.text === undefined ? [] : [`open: ${asciiJson(open.text)}`]),
 			...(close.text === undefined ? [] : [`close: ${asciiJson(close.text)}`]),
 			`host: ${asciiJson(delimitedHost(kind, nodeMap, triviaKinds))}`,

@@ -3,9 +3,11 @@ import type { ModelTrees, RenderTable } from './delimited.ts';
 import { CHOICE, PATTERN, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { isSoleEnumContent } from '../token-interior.ts';
 import { ruleToRegexSource } from '../../util/word-matcher.ts';
+import { RuleWalker } from '../../dsl/rule-walker.ts';
 import { acceptsSomeEndingWith, acceptsSomeStartingWith, patternDfa } from './pattern-automaton.ts';
 import { AbstractAssembledCompound, AssembledLexedPattern, AssembledPattern, AssembledPolymorph, charEdgeClass, edgeClassesOfKind, isFixedTextLeaf, patternLeadingEdgeClass, patternTrailingEdgeClass, seamNeedsSpace, uniformEdgeClass, wordCharPredicate, type AssembledNode, type EdgeClassCtx, type KindEdgeClasses, type SeamEdgeClass, storageNodeOf } from './node-map.ts';
 import { type FullForm, type FullFormAffix } from '@sittir/model/node-model-members';
+import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 
 function affixOf(member: RenderRule, forms: FullForms): FullFormAffix | undefined {
 	if (member.multiplicity !== undefined) return undefined;
@@ -169,10 +171,24 @@ class FullForms {
 	}
 }
 
+const renderRuleWalker = new RuleWalker<RenderRule>();
+
+function holdsFollowedText(rule: RenderRule): boolean {
+	return renderRuleWalker.fold(rule, false as boolean, (found, member) => found || (member.type === STRING && member.followedBy !== undefined));
+}
+
 export function stampFullForms(trees: ModelTrees, wordMatcher: RegExp | undefined): void {
 	const forms = new FullForms(trees, wordMatcher);
 	for (const node of trees.nodes.values()) {
 		if (node.modelType === 'alias') continue;
-		if (node instanceof AbstractAssembledCompound) node.fullForm = forms.of(node);
+		if (!(node instanceof AbstractAssembledCompound)) continue;
+		node.fullForm = forms.of(node);
+		if (node.fullForm?.open.followedBy === undefined && holdsFollowedText(trees.rules[node.kind]!)) {
+			throw emitShapeFailure({
+				code: 'followed-text-untested',
+				ownerKind: node.kind,
+				message: `'${node.kind}' holds a text that counts only before certain text, but no one text content stands right behind it, so nothing can test what follows`
+			});
+		}
 	}
 }

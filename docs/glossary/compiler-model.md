@@ -4774,7 +4774,11 @@ The kind's full form, stamped by `stampFullForms`; undefined when the kind's tex
 
 ### `packages/codegen/src/compiler/model/full-form.ts::stampFullForms`
 
-Stamps `fullForm` on every compound whose render SEQ is literal runs around exactly one text content. Text content is a pattern, a pattern leaf, or a choice of the polymorph's own arms that are each a pattern or a kind with a full form (rust `line_comment`, `block_comment`). A kind whose delimiter can be separated from its content by a word seam (`isSeparated`) has none: `global x` or `* as x` hold a space, so they are source text, not the spelling of one token, and those kinds take only their content. Kinds around node content (`parenthesized_expression`) or a fragment list (every `string`) have no full form, and neither does one whose delimiter is an optional flag (rust `char_literal`'s `b`).
+Stamps `fullForm` on every compound whose render SEQ is literal runs around exactly one text content. Text content is a pattern, a pattern leaf, or a choice of the polymorph's own arms that are each a pattern or a kind with a full form (rust `line_comment`, `block_comment`). A kind whose delimiter can be separated from its content by a word seam (`isSeparated`) has none: `global x` or `* as x` hold a space, so they are source text, not the spelling of one token, and those kinds take only their content. Kinds around node content (`parenthesized_expression`) or a fragment list (every `string`) have no full form, and neither does one whose delimiter is an optional flag (rust `char_literal`'s `b`). A kind that holds a text with a `followedBy` must have a full form that opens with it, since only its content can be tested: any other shape stops generation with `followed-text-untested`.
+
+### `packages/codegen/src/compiler/model/full-form.ts::holdsFollowedText`
+
+Whether a rule holds a literal that counts only before certain text.
 
 ### `packages/codegen/src/compiler/model/full-form.ts::affixOf`
 
@@ -4957,9 +4961,13 @@ Whether every text the pattern accepts holds a character that is not whitespace:
 
 Stamps `delimited` on every compound whose render sequence opens and closes with a token (a literal or a leaf) around free text that can hold the closing delimiter: python `string`, rust `raw_string_literal` and `block_comment`, typescript `comment_block`. An alias is skipped: the verdict is a fact of its storage's rule, stamped at the storage's own visit. A content arm is hazardous when it is variable text (it reaches a pattern leaf, no node reference) and can start with a character that starts the closing delimiter. A kind with no hazardous arm gets nothing, so a composite around node content (`parenthesized_expression`) or one whose arms cannot hold the delimiter (rust `string_literal`, whose content pattern rejects `"`) is not checked. A closing delimiter that can start with a word character (`for`, an identifier) is skipped: a word delimiter is separated by a seam, so content cannot glue to it. Every skipped composite is judged leaf by leaf (`delimitedLeafVerdicts`).
 
-`excluded` is the closing delimiter's leading characters, the leading characters of every arm that is not hazardous (python's `{`, `}` and `\` for the escape and interpolation arms), and the line terminators. Content free of them cannot end the composite or open another arm. `varying` is true when either end is a leaf, so its text differs between builds and the pair must be confirmed by a parse. `nodeKinds` are the node arms a parse-back may legitimately show among the children.
+`excluded` is the closing delimiter's leading characters, the leading characters of every arm that is not hazardous (python's `{`, `}` and `\` for the escape and interpolation arms), and the line terminators. Content free of them cannot end the composite or open another arm. `excludedEnds` are the texts that open another composite with the closer behind them (`reopeningEnds`), where a scanner reads the content: a scanner can count nested openings, as rust's does in `/*x/*/`, and a regular token can't, so there a text may end that way. `varying` is true when either end is a leaf, so its text differs between builds and the pair must be confirmed by a parse. `nodeKinds` are the node arms a parse-back may legitimately show among the children.
 
 It also stamps `delimiterSlots`, the slots that hold an opening or the closing token of such a kind (rust `string_literal`'s `string_open`). Every fixed token before the content is an opening one, and the last of them is the one the closing token pairs with: C#'s raw interpolated string opens with `$` and then its quotes. It stamps them on every compound, whether or not its content can end it early.
+
+### `packages/codegen/src/compiler/model/delimited.ts::reopeningEnds`
+
+The ends of a text that spell the opener together with the start of the closer: the opener without its last characters, for each number of characters the closer starts with and the opener ends with. `/` for `/*` and `*/`; none for two equal quotes.
 
 ### `packages/codegen/src/compiler/model/delimited.ts::delimitedLeafVerdicts`
 
@@ -5002,7 +5010,7 @@ Records `delimited-closer-unguarded` on a skipped delimited composite for each `
 
 ### `packages/codegen/src/compiler/model/node-map.ts::Delimited`
 
-The stamped delimited fact: `open` and `close` (a literal `text` or the `slot` holding the leaf), `excluded` code point ranges, `nodeKinds` and `varying`. Derived once at assembly from the render rules and the leaf patterns, and consumed by the factory emitter and the test emitter, never re-derived.
+The stamped delimited fact: `open` and `close` (a literal `text` or the `slot` holding the leaf), `excluded` code point ranges, `excludedEnds`, the text ends that open another composite with the closer, `nodeKinds` and `varying`. Derived once at assembly from the render rules and the leaf patterns, and consumed by the factory emitter and the test emitter, never re-derived.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::slotPropertyName`
 
@@ -7792,11 +7800,15 @@ A literal a sibling's text can begin with, for the typed refusal: `text`, and `u
 
 ### `packages/codegen/src/compiler/model/spelled-trivia.ts::leadTextOf`
 
-A lead as a `LeadText`. The types can only compare texts, so what has to follow is turned into the characters that may not: every character the condition doesn't admit, if the condition is about one character and they are few (`LISTED_CHARS`). Otherwise there is none, and the lead is refused at run time only.
+A lead as a `LeadText`, with the characters that may not follow it (`notFollowing`). Where those can't be listed there is none, and the lead is refused at run time only.
 
 ### `packages/codegen/src/compiler/model/spelled-trivia.ts::LISTED_CHARS`
 
-The most characters a type lists in `LeadText.unless`.
+The most characters a type lists as not following a text.
+
+### `packages/codegen/src/compiler/model/spelled-trivia.ts::notFollowing`
+
+The characters that may not stand behind a text with this `followedBy`. The types can only compare texts, so the condition is turned around: every character it doesn't admit, if it is about one character and they are few (`LISTED_CHARS`), and nothing otherwise. The end of the text may not stand there either.
 
 ### `packages/codegen/src/compiler/model/spelled-trivia.ts::LeadAlternative`
 

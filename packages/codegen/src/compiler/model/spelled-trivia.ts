@@ -119,15 +119,20 @@ export function siblingLeads(nodeMap: NodeMap, node: AssembledNode): TriviaSibli
 
 const LISTED_CHARS = 16;
 
+export function notFollowing(followedBy: string): readonly string[] | undefined {
+	const dfa = patternDfa(followedBy);
+	const [start] = dfa?.states ?? [];
+	if (dfa === undefined || start === undefined || start.accepting || !start.edges.every((edge) => dfa.states[edge.to]!.accepting)) return undefined;
+	const refused = leadingChars(dfa).complement();
+	if (refused.size() > LISTED_CHARS) return undefined;
+	return refused.ranges.flatMap(([low, high]) => Array.from({ length: high - low + 1 }, (_, at) => String.fromCodePoint(low + at)));
+}
+
 function leadTextOf(lead: LeadAlternative): LeadText[] {
 	if (!('literal' in lead)) return [];
 	if (lead.followedBy === undefined) return [{ text: lead.literal }];
-	const dfa = patternDfa(lead.followedBy);
-	const [start] = dfa?.states ?? [];
-	if (dfa === undefined || start === undefined || start.accepting || !start.edges.every((edge) => dfa.states[edge.to]!.accepting)) return [];
-	const refused = leadingChars(dfa).complement();
-	if (refused.size() > LISTED_CHARS) return [];
-	return [{ text: lead.literal, unless: refused.ranges.flatMap(([low, high]) => Array.from({ length: high - low + 1 }, (_, at) => String.fromCodePoint(low + at))) }];
+	const unless = notFollowing(lead.followedBy);
+	return unless === undefined ? [] : [{ text: lead.literal, unless }];
 }
 
 function leadSources(nodeMap: NodeMap, kind: string, seen: ReadonlySet<string>): LeadAlternative[] {

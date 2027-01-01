@@ -55,7 +55,7 @@ import {
 	fixedTextOfKind,
 	snakeToCamel
 } from '../compiler/model/node-map.ts';
-import { LIST_ROW_TYPES, possiblyEmptyListTypes, bareNodesType, catalogRowOfId, kindIdsType, slotStoredIds, soleWrappedKindOf, optionsTypeOf, shadowedSlotTexts, isRequired, isMultiple, slotListType, finalSeatOf, referencedKinds, fieldTypeComponents, nodeType, typeNamed, namedMemberType, subtypesThroughCopies, emitsBuildArgsAlias, emitsPlainBuiltAlias, scalarLeafKinds, canonicalSeparatedListField, enumMemberDiscriminantType, needsNonEmptyHoist, spelledReadTypeExpression, kindEnumTextEntries, storedLeafTextEntries, type KindEnumTextEntry } from './shared.ts';
+import { LIST_ROW_TYPES, possiblyEmptyListTypes, bareNodesType, catalogRowOfId, kindIdsType, slotStoredIds, soleWrappedKindOf, optionsTypeOf, refusedStartsOf, shadowedSlotTexts, isRequired, isMultiple, slotListType, finalSeatOf, referencedKinds, fieldTypeComponents, nodeType, typeNamed, namedMemberType, subtypesThroughCopies, emitsBuildArgsAlias, emitsPlainBuiltAlias, scalarLeafKinds, canonicalSeparatedListField, enumMemberDiscriminantType, needsNonEmptyHoist, spelledReadTypeExpression, kindEnumTextEntries, storedLeafTextEntries, type KindEnumTextEntry } from './shared.ts';
 import { placedIdsAt } from './place.ts';
 import { arrayFormAt, arrayKindAt, bareContentSlot, defaultArrayKind, directSlotOf, heldContentSlot, slotResolverKinds } from '../compiler/model/from.ts';
 import { bareTextSlot, fromBareInput, bareValueSlot, lexedContentSlot, soleSlotFacts } from '../compiler/model/shared.ts';
@@ -447,6 +447,7 @@ const VOCABULARY_IMPORTS: readonly (string | ImportSpecifierInput)[] = [
 	'Snapshot',
 	'Proven',
 	'KeyRefusesEmpty',
+	'StartingWith',
 	'SetterRefusesEmpty'
 ];
 
@@ -1661,9 +1662,12 @@ function fieldInputHintMembers(
 		const entries = foldKeywordEntries(field, nodeMap, kindEntries);
 		return entries.length === 0 ? [] : [entry(field.propertyName, textIdsType(entries, kindEntries), false)];
 	});
+	const holder = nodeMap.nodes.get(kind);
 	const shadowedTexts = slots.flatMap((field) => {
 		const texts = shadowedSlotTexts(kind, field, nodeMap, kindEntries);
-		return texts.length === 0 ? [] : [entry(field.propertyName, wordUnions.nameOf(stringUnionType([...new Set(texts)])), false)];
+		const starts = holder !== undefined && slots.length === 1 ? refusedStartsOf(holder)?.content : undefined;
+		const refused = [...(texts.length === 0 ? [] : [wordUnions.nameOf(stringUnionType([...new Set(texts)]))]), ...(starts === undefined ? [] : [starts])];
+		return refused.length === 0 ? [] : [entry(field.propertyName, unionType(refused), false)];
 	});
 	const bareNodes = slots.flatMap((field) => {
 		const nodes = bareNodesType(kind, field, nodeMap, kindEntries);

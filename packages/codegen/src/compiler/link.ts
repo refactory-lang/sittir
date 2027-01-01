@@ -2563,7 +2563,8 @@ function followedByOf(rule: Rule<'link'> | undefined): string | undefined {
 	return text?.type === STRING ? text.followedBy : undefined;
 }
 function requiredBehindText(members: readonly Rule<'link'>[]): Rule<'link'>[] {
-	return members.map((member, at) => (member.type === OPTIONAL && followedByOf(members[at - 1]) !== undefined ? member.content : member));
+	const last = members.at(-1);
+	return last?.type === OPTIONAL && followedByOf(members.at(-2)) !== undefined ? [...members.slice(0, -1), last.content] : [...members];
 }
 function rewriteRuleForStamp(rule: Rule<'link'>, ctx: RenderAsStampCtx): Rule<'link'> {
 	const { symToLit, blankStamps } = ctx;

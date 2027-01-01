@@ -96,9 +96,10 @@ export function listDelimitersOf(slot: AssembledNonterminal | undefined, node: S
 import type { KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import type { TypeExpression } from './inputs/type-expression.ts';
 import type { NumericArguments } from './interior.ts';
+import { notFollowing } from '../compiler/model/spelled-trivia.ts';
 import type { SignatureInput, SignatureParameter, TypeParameter } from './inputs/types.ts';
 import { printParameter, printSignatureLine, printTypeParameters } from './type-items.ts';
-import { parenthesizeUnion, arrayType, genericType, intersectionType, literalType, objectType, parenthesizedType, predefinedType, printTypeExpression, qualifiedIdentifier, readonlyType, restType, tupleParameter, tupleType, typeIdentifier, unionType, verbatimType } from './type-expression.ts';
+import { parenthesizeUnion, arrayType, genericType, intersectionType, literalType, objectType, parenthesizedType, predefinedType, printTypeExpression, qualifiedIdentifier, readonlyType, restType, stringUnionType, tupleParameter, tupleType, typeIdentifier, unionType, verbatimType } from './type-expression.ts';
 import { kindIdType, kindIdRef, kindDiscriminantEntry, findKindEntryForLiteral, kindDiscriminantExpr, kindDiscriminantExprForId, kindDiscriminantExprForLiteral } from './kind-discriminant.ts';
 import { findKindEntry, hasCatalogEntry } from '../compiler/model/kind-discriminant.ts';
 import { emptyForms, type InnerSideCtx } from '../compiler/model/trivia.ts';
@@ -351,7 +352,29 @@ export function shadowedWordsAt(holder: { readonly kind: string; readonly typeNa
 	return withRefused ? unionType([wordsAt('RefusedWordsAt'), shadowed]) : shadowed;
 }
 
+function startingWith(texts: readonly string[], starts: readonly string[]): TypeExpression {
+	return unionType([...texts.map((text) => literalType(text)), genericType('StartingWith', stringUnionType(starts))]);
+}
+
+export function refusedStartsOf(node: AssembledNode): { readonly content: TypeExpression; readonly input: TypeExpression } | undefined {
+	const nodeStorage = storageNodeOf(node);
+	const form = nodeStorage instanceof AbstractAssembledCompound ? nodeStorage.fullForm : undefined;
+	const starts = form?.open.followedBy === undefined ? undefined : notFollowing(form.open.followedBy);
+	if (form === undefined || starts === undefined) return undefined;
+	const [open] = form.open.texts as [string];
+	const bare = starts.filter((start) => !start.startsWith(open) && !open.startsWith(start));
+	const input = form.close.texts[0] === '' ? startingWith(['', open], [...bare, ...starts.map((start) => `${open}${start}`)]) : startingWith([''], bare);
+	return { content: startingWith([''], starts), input };
+}
+
 export function coercerShadow(node: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], withRefused: boolean): TypeExpression | undefined {
+	const starts = refusedStartsOf(node);
+	const shadow = shadowedInputOf(node, nodeMap, kindEntries, withRefused);
+	if (starts === undefined) return shadow;
+	return unionType([...(shadow === undefined ? [] : [shadow]), genericType('ShadowsTexts', starts.input)]);
+}
+
+function shadowedInputOf(node: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], withRefused: boolean): TypeExpression | undefined {
 	const storage = storageNodeOf(node);
 	if (storage instanceof AssembledList) return storage.slots.length === 1 ? shadowedWordsAt(node, storage.slots[0], nodeMap, kindEntries, false) : undefined;
 	const bare = fromBareInput(node, nodeMap) === 'value' ? bareValueSlot(node, nodeMap) : undefined;

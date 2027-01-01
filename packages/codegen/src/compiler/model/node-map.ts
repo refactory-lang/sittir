@@ -2308,6 +2308,7 @@ export interface Delimited {
 	readonly open: DelimiterEnd;
 	readonly close: DelimiterEnd;
 	readonly excluded: readonly (readonly [number, number])[];
+	readonly excludedEnds: readonly string[];
 	readonly nodeKinds: readonly string[];
 	readonly varying: boolean;
 }

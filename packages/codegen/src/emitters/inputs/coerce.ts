@@ -62,6 +62,7 @@ export interface SlotFunctionInput {
 	readonly bigint: ScalarResult;
 	readonly boolean: ScalarResult;
 	readonly booleans?: readonly [whenTrue: KindRefInput, whenFalse: KindRefInput];
+	readonly leads?: string;
 	readonly fixed: readonly FixedText[];
 	readonly patterns: readonly PatternText[];
 	readonly text: TextResult;

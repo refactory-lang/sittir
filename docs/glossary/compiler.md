@@ -6089,7 +6089,7 @@ What has to follow a literal, bare or in a token; nothing for any other rule.
 
 ### `packages/codegen/src/compiler/link.ts::requiredBehindText`
 
-A sequence whose optional member stands right behind a literal that needs a following text, with that member required: the parser gives no such literal without one. So rust's outer block doc comment always has its text, although the upstream rule leaves it out.
+A sequence that ends in an optional member right behind a literal that needs a following text, with that member required: the parser gives no such literal without one. Where more members follow, one of them can be the text, so the optional stays. So rust's outer block doc comment always has its text, although the upstream rule leaves it out.
 
 ### `packages/codegen/src/compiler/link.ts::rewriteRuleForStamp`
 

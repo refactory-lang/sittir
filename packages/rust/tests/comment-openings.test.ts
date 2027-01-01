@@ -46,7 +46,16 @@ describe.each(['object', 'arena'] as const)('a comment is written as the kind it
 		['lineComment', '/', 'docOuter'],
 		['lineComment', '! x', 'docInner']
 	])('the default %s refuses the plain text %j, which would read as %s', (kind, text, other) => {
-		expect(() => loose.build[kind](text)).toThrow(new RegExp(`starts the way ir\\.${kind}\\.${other} does`));
+		const refusal = new RegExp(`starts the way ir\\.${kind}\\.${other} does`);
+		expect(() => loose.build[kind](text)).toThrow(refusal);
+		expect(() => loose.build[kind]({ content: text })).toThrow(refusal);
+		const comment = loose.build[kind](' a');
+		expect(() =>
+			comment.$update((draft: any) => {
+				draft.content = text;
+			})
+		).toThrow(refusal);
+		expect(String(comment.$render())).toBe(String(loose.build[kind](' a').$render()));
 	});
 
 	it.each([
@@ -65,6 +74,35 @@ describe.each(['object', 'arena'] as const)('a comment is written as the kind it
 		const refusal = /block_comment_doc_outer: .* cannot follow "\*"/;
 		expect(() => loose.build.blockComment.docOuter(text)).toThrow(refusal);
 		expect(() => strict.build.blockComment.docOuter(strict.build.blockCommentContent(text))).toThrow(refusal);
+	});
+
+	it.each([['x/'], ['/* y */ z/'], ['*/ x']])('no block comment takes %j, which its own delimiters would not hold', (text) => {
+		const refusal = /block_comment: content .* cannot sit between "\/\*" and "\*\/"/;
+		const content = strict.build.blockCommentContent(text);
+		expect(() => loose.build.blockComment(text)).toThrow(refusal);
+		expect(() => loose.build.blockComment({ content: text })).toThrow(refusal);
+		expect(() => loose.build.blockComment.docInner(text)).toThrow(refusal);
+		expect(() => strict.build.blockComment(strict.build.blockCommentRegular(text))).toThrow(refusal);
+		expect(() => strict.build.blockComment.docInner(content)).toThrow(refusal);
+	});
+
+	it('docOuter refuses a text that opens a comment with its closer', () => {
+		const refusal = /block_comment: content "x\/" cannot sit between/;
+		expect(() => loose.build.blockComment.docOuter('x/')).toThrow(refusal);
+		expect(() => strict.build.blockComment.docOuter(strict.build.blockCommentContent('x/'))).toThrow(refusal);
+	});
+
+	it.each([
+		[' /* y */', '/* /* y */*/'],
+		[' a / b ', '/* a / b */'],
+		[' http://a.b/ ', '/* http://a.b/ */']
+	])('a block comment takes %j', (text, written) => {
+		for (const node of [loose.build.blockComment(text), strict.build.blockComment(strict.build.blockCommentRegular(text))]) expect(String(node.$render())).toBe(written);
+		expect(formOf(written)).toBe(PLAIN_BLOCK);
+	});
+
+	it('a line comment takes a text that ends in a slash', () => {
+		expect(String(loose.build.lineComment(' http://a.b/').$render())).toBe('// http://a.b/\n');
 	});
 
 	it('an empty plain comment stays plain', () => {
