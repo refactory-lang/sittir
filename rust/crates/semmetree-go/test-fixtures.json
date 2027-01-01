@@ -36842,8 +36842,8 @@
     "kind": "roundtrip",
     "pattern": "field_declaration_named",
     "sourceIn": "i int",
-    "wrappedOffset": 15,
-    "wrappedText": "type s1 struct{i int}\n"
+    "wrappedOffset": 13,
+    "wrappedText": "var v struct{i int}\n"
   },
   {
     "expectedOutput": "time.Time",
@@ -68329,8 +68329,8 @@
     "kind": "roundtrip",
     "pattern": "struct_type",
     "sourceIn": "struct {}",
-    "wrappedOffset": 8,
-    "wrappedText": "type s1 struct {}\n"
+    "wrappedOffset": 6,
+    "wrappedText": "var v struct {}\n"
   },
   {
     "expectedOutput": "struct {\n  f, g int\n}",
@@ -68376,8 +68376,8 @@
     "kind": "roundtrip",
     "pattern": "struct_type",
     "sourceIn": "struct {\n  f, g int\n}",
-    "wrappedOffset": 8,
-    "wrappedText": "type s1 struct {\n  f, g int\n}\n"
+    "wrappedOffset": 6,
+    "wrappedText": "var v struct {\n  f, g int\n}\n"
   },
   {
     "expectedOutput": "struct {\n  // an embedded struct\n  p.s1\n\n  // a tag\n  h int `json:\"h\"`\n}",
@@ -68463,8 +68463,8 @@
     "kind": "roundtrip",
     "pattern": "struct_type",
     "sourceIn": "struct {\n  // an embedded struct\n  p.s1\n\n  // a tag\n  h int `json:\"h\"`\n}",
-    "wrappedOffset": 8,
-    "wrappedText": "type s1 struct {\n  // an embedded struct\n  p.s1\n\n  // a tag\n  h int `json:\"h\"`\n}\n"
+    "wrappedOffset": 6,
+    "wrappedText": "var v struct {\n  // an embedded struct\n  p.s1\n\n  // a tag\n  h int `json:\"h\"`\n}\n"
   },
   {
     "expectedOutput": "struct {\n  normal Array[T]\n  nested Array[Array[T]]\n}",
@@ -68588,8 +68588,8 @@
     "kind": "roundtrip",
     "pattern": "struct_type",
     "sourceIn": "struct {\n    normal Array[T]\n    nested Array[Array[T]]\n}",
-    "wrappedOffset": 8,
-    "wrappedText": "type s1 struct {\n  normal Array[T]\n  nested Array[Array[T]]\n}\n"
+    "wrappedOffset": 6,
+    "wrappedText": "var v struct {\n  normal Array[T]\n  nested Array[Array[T]]\n}\n"
   },
   {
     "expectedOutput": "struct {}",
@@ -68612,8 +68612,8 @@
     "kind": "roundtrip",
     "pattern": "struct_type",
     "sourceIn": "struct {}",
-    "wrappedOffset": 8,
-    "wrappedText": "type s1 struct {}\n"
+    "wrappedOffset": 6,
+    "wrappedText": "var v struct {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -68633,8 +68633,8 @@
     "kind": "roundtrip",
     "pattern": "field_declaration_list",
     "sourceIn": "{}",
-    "wrappedOffset": 14,
-    "wrappedText": "type s1 struct{}\n"
+    "wrappedOffset": 12,
+    "wrappedText": "var v struct{}\n"
   },
   {
     "expectedOutput": "{\n  f, g int\n}",
@@ -68677,8 +68677,8 @@
     "kind": "roundtrip",
     "pattern": "field_declaration_list",
     "sourceIn": "{\n  f, g int\n}",
-    "wrappedOffset": 14,
-    "wrappedText": "type s1 struct{\n  f, g int\n}\n"
+    "wrappedOffset": 12,
+    "wrappedText": "var v struct{\n  f, g int\n}\n"
   },
   {
     "expectedOutput": "{\n  // an embedded struct\n  p.s1\n\n  // a tag\n  h int `json:\"h\"`\n}",
@@ -68761,8 +68761,8 @@
     "kind": "roundtrip",
     "pattern": "field_declaration_list",
     "sourceIn": "{\n  // an embedded struct\n  p.s1\n\n  // a tag\n  h int `json:\"h\"`\n}",
-    "wrappedOffset": 14,
-    "wrappedText": "type s1 struct{\n  // an embedded struct\n  p.s1\n\n  // a tag\n  h int `json:\"h\"`\n}\n"
+    "wrappedOffset": 12,
+    "wrappedText": "var v struct{\n  // an embedded struct\n  p.s1\n\n  // a tag\n  h int `json:\"h\"`\n}\n"
   },
   {
     "expectedOutput": "{\n  normal Array[T]\n  nested Array[Array[T]]\n}",
@@ -68883,8 +68883,8 @@
     "kind": "roundtrip",
     "pattern": "field_declaration_list",
     "sourceIn": "{\n    normal Array[T]\n    nested Array[Array[T]]\n}",
-    "wrappedOffset": 14,
-    "wrappedText": "type s1 struct{\n  normal Array[T]\n  nested Array[Array[T]]\n}\n"
+    "wrappedOffset": 12,
+    "wrappedText": "var v struct{\n  normal Array[T]\n  nested Array[Array[T]]\n}\n"
   },
   {
     "expectedOutput": "{}",
@@ -68904,8 +68904,8 @@
     "kind": "roundtrip",
     "pattern": "field_declaration_list",
     "sourceIn": "{}",
-    "wrappedOffset": 14,
-    "wrappedText": "type s1 struct{}\n"
+    "wrappedOffset": 12,
+    "wrappedText": "var v struct{}\n"
   },
   {
     "expectedOutput": "Person",
@@ -68938,8 +68938,8 @@
     "kind": "roundtrip",
     "pattern": "field_declarations",
     "sourceIn": "Person",
-    "wrappedOffset": 15,
-    "wrappedText": "type s1 struct{Person}\n"
+    "wrappedOffset": 13,
+    "wrappedText": "var v struct{Person}\n"
   },
   {
     "expectedOutput": "f, g int\n",
@@ -68979,8 +68979,8 @@
     "kind": "roundtrip",
     "pattern": "field_declarations",
     "sourceIn": "f, g int\n",
-    "wrappedOffset": 15,
-    "wrappedText": "type s1 struct{f, g int\n}\n"
+    "wrappedOffset": 13,
+    "wrappedText": "var v struct{f, g int\n}\n"
   },
   {
     "expectedOutput": "// an embedded struct\np.s1\n\n// a tag\nh int `json:\"h\"`\n",
@@ -69060,8 +69060,8 @@
     "kind": "roundtrip",
     "pattern": "field_declarations",
     "sourceIn": "p.s1\n\n  // a tag\n  h int `json:\"h\"`\n",
-    "wrappedOffset": 15,
-    "wrappedText": "type s1 struct{// an embedded struct\np.s1\n\n// a tag\nh int `json:\"h\"`\n}\n"
+    "wrappedOffset": 13,
+    "wrappedText": "var v struct{// an embedded struct\np.s1\n\n// a tag\nh int `json:\"h\"`\n}\n"
   },
   {
     "expectedOutput": "normal Array[T]\nnested Array[Array[T]]\n",
@@ -69179,8 +69179,8 @@
     "kind": "roundtrip",
     "pattern": "field_declarations",
     "sourceIn": "normal Array[T]\n    nested Array[Array[T]]\n",
-    "wrappedOffset": 15,
-    "wrappedText": "type s1 struct{normal Array[T]\nnested Array[Array[T]]\n}\n"
+    "wrappedOffset": 13,
+    "wrappedText": "var v struct{normal Array[T]\nnested Array[Array[T]]\n}\n"
   },
   {
     "expectedOutput": "Person",
@@ -69204,8 +69204,8 @@
     "kind": "roundtrip",
     "pattern": "field_declaration_embedded",
     "sourceIn": "Person",
-    "wrappedOffset": 15,
-    "wrappedText": "type s1 struct{Person}\n"
+    "wrappedOffset": 13,
+    "wrappedText": "var v struct{Person}\n"
   },
   {
     "expectedOutput": "p.s1",
@@ -69236,8 +69236,8 @@
     "kind": "roundtrip",
     "pattern": "field_declaration_embedded",
     "sourceIn": "p.s1",
-    "wrappedOffset": 15,
-    "wrappedText": "type s1 struct{p.s1}\n"
+    "wrappedOffset": 13,
+    "wrappedText": "var v struct{p.s1}\n"
   },
   {
     "expectedOutput": "f, g int",
@@ -69268,8 +69268,8 @@
     "kind": "roundtrip",
     "pattern": "field_declaration_named",
     "sourceIn": "f, g int",
-    "wrappedOffset": 15,
-    "wrappedText": "type s1 struct{f, g int}\n"
+    "wrappedOffset": 13,
+    "wrappedText": "var v struct{f, g int}\n"
   },
   {
     "expectedOutput": "h int `json:\"h\"`",
@@ -69303,8 +69303,8 @@
     "kind": "roundtrip",
     "pattern": "field_declaration_named",
     "sourceIn": "h int `json:\"h\"`",
-    "wrappedOffset": 15,
-    "wrappedText": "type s1 struct{h int `json:\"h\"`}\n"
+    "wrappedOffset": 13,
+    "wrappedText": "var v struct{h int `json:\"h\"`}\n"
   },
   {
     "expectedOutput": "normal Array[T]",
@@ -69356,8 +69356,8 @@
     "kind": "roundtrip",
     "pattern": "field_declaration_named",
     "sourceIn": "normal Array[T]",
-    "wrappedOffset": 15,
-    "wrappedText": "type s1 struct{normal Array[T]}\n"
+    "wrappedOffset": 13,
+    "wrappedText": "var v struct{normal Array[T]}\n"
   },
   {
     "expectedOutput": "nested Array[Array[T]]",
@@ -69431,8 +69431,8 @@
     "kind": "roundtrip",
     "pattern": "field_declaration_named",
     "sourceIn": "nested Array[Array[T]]",
-    "wrappedOffset": 15,
-    "wrappedText": "type s1 struct{nested Array[Array[T]]}\n"
+    "wrappedOffset": 13,
+    "wrappedText": "var v struct{nested Array[Array[T]]}\n"
   },
   {
     "expectedOutput": "p.s1",
@@ -69485,8 +69485,8 @@
     "kind": "roundtrip",
     "pattern": "raw_string_literal",
     "sourceIn": "`json:\"h\"`",
-    "wrappedOffset": 21,
-    "wrappedText": "type s1 struct{h int `json:\"h\"`}\n"
+    "wrappedOffset": 19,
+    "wrappedText": "var v struct{h int `json:\"h\"`}\n"
   },
   {
     "expectedOutput": "Array[T]",
@@ -72960,8 +72960,8 @@
     "kind": "roundtrip",
     "pattern": "field_declarations",
     "sourceIn": "f int",
-    "wrappedOffset": 15,
-    "wrappedText": "type s1 struct{f int}\n"
+    "wrappedOffset": 13,
+    "wrappedText": "var v struct{f int}\n"
   },
   {
     "expectedOutput": "f int",
@@ -72997,8 +72997,8 @@
     "kind": "roundtrip",
     "pattern": "field_declarations",
     "sourceIn": "f int",
-    "wrappedOffset": 15,
-    "wrappedText": "type s1 struct{f int}\n"
+    "wrappedOffset": 13,
+    "wrappedText": "var v struct{f int}\n"
   },
   {
     "expectedOutput": "f int",
@@ -73034,8 +73034,8 @@
     "kind": "roundtrip",
     "pattern": "field_declarations",
     "sourceIn": "f int",
-    "wrappedOffset": 15,
-    "wrappedText": "type s1 struct{f int}\n"
+    "wrappedOffset": 13,
+    "wrappedText": "var v struct{f int}\n"
   },
   {
     "expectedOutput": "f int",
@@ -73071,8 +73071,8 @@
     "kind": "roundtrip",
     "pattern": "field_declarations",
     "sourceIn": "f int",
-    "wrappedOffset": 15,
-    "wrappedText": "type s1 struct{f int}\n"
+    "wrappedOffset": 13,
+    "wrappedText": "var v struct{f int}\n"
   },
   {
     "expectedOutput": "f int",
@@ -73108,8 +73108,8 @@
     "kind": "roundtrip",
     "pattern": "field_declarations",
     "sourceIn": "f int",
-    "wrappedOffset": 15,
-    "wrappedText": "type s1 struct{f int}\n"
+    "wrappedOffset": 13,
+    "wrappedText": "var v struct{f int}\n"
   },
   {
     "expectedOutput": "f int",
@@ -73145,8 +73145,8 @@
     "kind": "roundtrip",
     "pattern": "field_declarations",
     "sourceIn": "f int",
-    "wrappedOffset": 15,
-    "wrappedText": "type s1 struct{f int}\n"
+    "wrappedOffset": 13,
+    "wrappedText": "var v struct{f int}\n"
   },
   {
     "expectedOutput": "f int",
@@ -73173,8 +73173,8 @@
     "kind": "roundtrip",
     "pattern": "field_declaration_named",
     "sourceIn": "f int",
-    "wrappedOffset": 15,
-    "wrappedText": "type s1 struct{f int}\n"
+    "wrappedOffset": 13,
+    "wrappedText": "var v struct{f int}\n"
   },
   {
     "expectedOutput": "f int",
@@ -73201,8 +73201,8 @@
     "kind": "roundtrip",
     "pattern": "field_declaration_named",
     "sourceIn": "f int",
-    "wrappedOffset": 15,
-    "wrappedText": "type s1 struct{f int}\n"
+    "wrappedOffset": 13,
+    "wrappedText": "var v struct{f int}\n"
   },
   {
     "expectedOutput": "f int",
@@ -73229,8 +73229,8 @@
     "kind": "roundtrip",
     "pattern": "field_declaration_named",
     "sourceIn": "f int",
-    "wrappedOffset": 15,
-    "wrappedText": "type s1 struct{f int}\n"
+    "wrappedOffset": 13,
+    "wrappedText": "var v struct{f int}\n"
   },
   {
     "expectedOutput": "f int",
@@ -73257,8 +73257,8 @@
     "kind": "roundtrip",
     "pattern": "field_declaration_named",
     "sourceIn": "f int",
-    "wrappedOffset": 15,
-    "wrappedText": "type s1 struct{f int}\n"
+    "wrappedOffset": 13,
+    "wrappedText": "var v struct{f int}\n"
   },
   {
     "expectedOutput": "f int",
@@ -73285,8 +73285,8 @@
     "kind": "roundtrip",
     "pattern": "field_declaration_named",
     "sourceIn": "f int",
-    "wrappedOffset": 15,
-    "wrappedText": "type s1 struct{f int}\n"
+    "wrappedOffset": 13,
+    "wrappedText": "var v struct{f int}\n"
   },
   {
     "expectedOutput": "f int",
@@ -73313,8 +73313,8 @@
     "kind": "roundtrip",
     "pattern": "field_declaration_named",
     "sourceIn": "f int",
-    "wrappedOffset": 15,
-    "wrappedText": "type s1 struct{f int}\n"
+    "wrappedOffset": 13,
+    "wrappedText": "var v struct{f int}\n"
   },
   {
     "expectedOutput": "\npackage main\n\ntype m1 map[string]error\n",
@@ -74753,8 +74753,8 @@
     "kind": "roundtrip",
     "pattern": "struct_type",
     "sourceIn": "struct{}",
-    "wrappedOffset": 8,
-    "wrappedText": "type s1 struct {}\n"
+    "wrappedOffset": 6,
+    "wrappedText": "var v struct {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -74774,8 +74774,8 @@
     "kind": "roundtrip",
     "pattern": "field_declaration_list",
     "sourceIn": "{}",
-    "wrappedOffset": 14,
-    "wrappedText": "type s1 struct{}\n"
+    "wrappedOffset": 12,
+    "wrappedText": "var v struct{}\n"
   },
   {
     "expectedOutput": "\npackage main\n\ntype (\n  a func(int) int\n  b func(int, *string) (bool, error)\n  c func(int, ...*string) bool\n)\n",
@@ -77812,8 +77812,8 @@
     "kind": "roundtrip",
     "pattern": "struct_type",
     "sourceIn": "struct{}",
-    "wrappedOffset": 8,
-    "wrappedText": "type s1 struct {}\n"
+    "wrappedOffset": 6,
+    "wrappedText": "var v struct {}\n"
   },
   {
     "expectedOutput": "struct {}",
@@ -77836,8 +77836,8 @@
     "kind": "roundtrip",
     "pattern": "struct_type",
     "sourceIn": "struct{}",
-    "wrappedOffset": 8,
-    "wrappedText": "type s1 struct {}\n"
+    "wrappedOffset": 6,
+    "wrappedText": "var v struct {}\n"
   },
   {
     "expectedOutput": "{}",
@@ -77857,8 +77857,8 @@
     "kind": "roundtrip",
     "pattern": "field_declaration_list",
     "sourceIn": "{}",
-    "wrappedOffset": 14,
-    "wrappedText": "type s1 struct{}\n"
+    "wrappedOffset": 12,
+    "wrappedText": "var v struct{}\n"
   },
   {
     "expectedOutput": "{}",
@@ -77878,8 +77878,8 @@
     "kind": "roundtrip",
     "pattern": "field_declaration_list",
     "sourceIn": "{}",
-    "wrappedOffset": 14,
-    "wrappedText": "type s1 struct{}\n"
+    "wrappedOffset": 12,
+    "wrappedText": "var v struct{}\n"
   },
   {
     "expectedOutput": "(\n\tA0 = T0\n\tA1 = int\n\tA2 = struct {}\n\tA3 = reflect.Value\n\tA4 = Value\n\tA5 = Value\n)",
@@ -89211,5 +89211,525 @@
     "sourceIn": "*m[k](x)",
     "wrappedOffset": 0,
     "wrappedText": "*m[k](x)\nx := T { a: b }\n"
+  },
+  {
+    "expectedOutput": "\npackage p\n\nvar v struct {\n\té int\n\tÉ string\n}\n",
+    "grammar": "go",
+    "input": {
+      "$_layout": {},
+      "$errors": [],
+      "$type": 147,
+      "_package": {
+        "$type": 148,
+        "_name": {
+          "$text": "p",
+          "$type": 1
+        },
+        "_terminator": 89
+      },
+      "_statements": {
+        "$_layout": {
+          "trailing": true
+        },
+        "$type": 262,
+        "_delimiter": 2,
+        "_item": [
+          {
+            "$type": 156,
+            "_declarators": {
+              "$type": 295,
+              "_name": [
+                {
+                  "$text": "v",
+                  "$type": 1
+                }
+              ],
+              "_type": {
+                "$type": 178,
+                "_members": {
+                  "$type": 180,
+                  "_field_declarations": {
+                    "$_layout": {
+                      "trailing": true
+                    },
+                    "$type": 256,
+                    "_delimiter": 2,
+                    "_item": [
+                      {
+                        "$type": 282,
+                        "_name": [
+                          {
+                            "$text": "é",
+                            "$type": 1
+                          }
+                        ],
+                        "_type": 17
+                      },
+                      {
+                        "$type": 282,
+                        "_name": [
+                          {
+                            "$text": "É",
+                            "$type": 1
+                          }
+                        ],
+                        "_type": 16
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "source_file",
+    "source": "\npackage p\n\nvar v struct {\n\té int\n\tÉ string\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(source_file package: (package_clause name: (identifier) terminator: (line_break)) statements: (source_file_statements item: (var_declaration declarators: (var_spec_typed name: (identifier) type: (struct_type members: (field_declaration_list (field_declarations item: (field_declaration_named name: (identifier) type: (primitive_type)) (source_file_text) item: (field_declaration_named name: (identifier) type: (primitive_type)) (source_file_text)))))) (source_file_text)))",
+    "expectedSourceOut": "\npackage p\n\nvar v struct {\n\té int\n\tÉ string\n}\n",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "source_file",
+    "sourceIn": "\npackage p\n\nvar v struct {\n\té int\n\tÉ string\n}\n",
+    "wrappedOffset": 0,
+    "wrappedText": "\npackage p\n\nvar v struct {\n\té int\n\tÉ string\n}\n"
+  },
+  {
+    "expectedOutput": "package p\n\n",
+    "grammar": "go",
+    "input": {
+      "$type": 148,
+      "_name": {
+        "$text": "p",
+        "$type": 1
+      },
+      "_terminator": 89
+    },
+    "kind": "render",
+    "pattern": "package_clause",
+    "source": "\npackage p\n\nvar v struct {\n\té int\n\tÉ string\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(package_clause name: (identifier) terminator: (line_break))",
+    "expectedSourceOut": "package p\n\n",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "package_clause",
+    "sourceIn": "package p\n\n",
+    "wrappedOffset": 0,
+    "wrappedText": "package p\n\n"
+  },
+  {
+    "expectedOutput": "var v struct {\n\té int\n\tÉ string\n}\n",
+    "grammar": "go",
+    "input": {
+      "$_layout": {
+        "trailing": true
+      },
+      "$type": 262,
+      "_delimiter": 2,
+      "_item": [
+        {
+          "$type": 156,
+          "_declarators": {
+            "$type": 295,
+            "_name": [
+              {
+                "$text": "v",
+                "$type": 1
+              }
+            ],
+            "_type": {
+              "$type": 178,
+              "_members": {
+                "$type": 180,
+                "_field_declarations": {
+                  "$_layout": {
+                    "trailing": true
+                  },
+                  "$type": 256,
+                  "_delimiter": 2,
+                  "_item": [
+                    {
+                      "$type": 282,
+                      "_name": [
+                        {
+                          "$text": "é",
+                          "$type": 1
+                        }
+                      ],
+                      "_type": 17
+                    },
+                    {
+                      "$type": 282,
+                      "_name": [
+                        {
+                          "$text": "É",
+                          "$type": 1
+                        }
+                      ],
+                      "_type": 16
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "source_file_statements",
+    "source": "\npackage p\n\nvar v struct {\n\té int\n\tÉ string\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(source_file_statements item: (var_declaration declarators: (var_spec_typed name: (identifier) type: (struct_type members: (field_declaration_list (field_declarations item: (field_declaration_named name: (identifier) type: (primitive_type)) (source_file_text) item: (field_declaration_named name: (identifier) type: (primitive_type)) (source_file_text)))))) (source_file_text))",
+    "expectedSourceOut": "var v struct {\n\té int\n\tÉ string\n}\n",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "source_file_statements",
+    "sourceIn": "var v struct {\n\té int\n\tÉ string\n}\n",
+    "wrappedOffset": 0,
+    "wrappedText": "var v struct {\n\té int\n\tÉ string\n}\n"
+  },
+  {
+    "expectedOutput": "var v struct {\n\té int\n\tÉ string\n}",
+    "grammar": "go",
+    "input": {
+      "$type": 156,
+      "_declarators": {
+        "$type": 295,
+        "_name": [
+          {
+            "$text": "v",
+            "$type": 1
+          }
+        ],
+        "_type": {
+          "$type": 178,
+          "_members": {
+            "$type": 180,
+            "_field_declarations": {
+              "$_layout": {
+                "trailing": true
+              },
+              "$type": 256,
+              "_delimiter": 2,
+              "_item": [
+                {
+                  "$type": 282,
+                  "_name": [
+                    {
+                      "$text": "é",
+                      "$type": 1
+                    }
+                  ],
+                  "_type": 17
+                },
+                {
+                  "$type": 282,
+                  "_name": [
+                    {
+                      "$text": "É",
+                      "$type": 1
+                    }
+                  ],
+                  "_type": 16
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "var_declaration",
+    "source": "\npackage p\n\nvar v struct {\n\té int\n\tÉ string\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(var_declaration declarators: (var_spec_typed name: (identifier) type: (struct_type members: (field_declaration_list (field_declarations item: (field_declaration_named name: (identifier) type: (primitive_type)) (source_file_text) item: (field_declaration_named name: (identifier) type: (primitive_type)) (source_file_text))))))",
+    "expectedSourceOut": "var v struct {\n\té int\n\tÉ string\n}",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "var_declaration",
+    "sourceIn": "var v struct {\n\té int\n\tÉ string\n}",
+    "wrappedOffset": 0,
+    "wrappedText": "var v struct {\n\té int\n\tÉ string\n}\n"
+  },
+  {
+    "expectedOutput": "v struct {\n\té int\n\tÉ string\n}",
+    "grammar": "go",
+    "input": {
+      "$type": 295,
+      "_name": [
+        {
+          "$text": "v",
+          "$type": 1
+        }
+      ],
+      "_type": {
+        "$type": 178,
+        "_members": {
+          "$type": 180,
+          "_field_declarations": {
+            "$_layout": {
+              "trailing": true
+            },
+            "$type": 256,
+            "_delimiter": 2,
+            "_item": [
+              {
+                "$type": 282,
+                "_name": [
+                  {
+                    "$text": "é",
+                    "$type": 1
+                  }
+                ],
+                "_type": 17
+              },
+              {
+                "$type": 282,
+                "_name": [
+                  {
+                    "$text": "É",
+                    "$type": 1
+                  }
+                ],
+                "_type": 16
+              }
+            ]
+          }
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "var_spec_typed",
+    "source": "\npackage p\n\nvar v struct {\n\té int\n\tÉ string\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(var_spec_typed name: (identifier) type: (struct_type members: (field_declaration_list (field_declarations item: (field_declaration_named name: (identifier) type: (primitive_type)) (source_file_text) item: (field_declaration_named name: (identifier) type: (primitive_type)) (source_file_text)))))",
+    "expectedSourceOut": "v struct {\n\té int\n\tÉ string\n}",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "var_spec_typed",
+    "sourceIn": "v struct {\n\té int\n\tÉ string\n}",
+    "wrappedOffset": 4,
+    "wrappedText": "var v struct {\n\té int\n\tÉ string\n}\n"
+  },
+  {
+    "expectedOutput": "struct {\n\té int\n\tÉ string\n}",
+    "grammar": "go",
+    "input": {
+      "$type": 178,
+      "_members": {
+        "$type": 180,
+        "_field_declarations": {
+          "$_layout": {
+            "trailing": true
+          },
+          "$type": 256,
+          "_delimiter": 2,
+          "_item": [
+            {
+              "$type": 282,
+              "_name": [
+                {
+                  "$text": "é",
+                  "$type": 1
+                }
+              ],
+              "_type": 17
+            },
+            {
+              "$type": 282,
+              "_name": [
+                {
+                  "$text": "É",
+                  "$type": 1
+                }
+              ],
+              "_type": 16
+            }
+          ]
+        }
+      }
+    },
+    "kind": "render",
+    "pattern": "struct_type",
+    "source": "\npackage p\n\nvar v struct {\n\té int\n\tÉ string\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(struct_type members: (field_declaration_list (field_declarations item: (field_declaration_named name: (identifier) type: (primitive_type)) (source_file_text) item: (field_declaration_named name: (identifier) type: (primitive_type)) (source_file_text))))",
+    "expectedSourceOut": "struct {\n\té int\n\tÉ string\n}",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "struct_type",
+    "sourceIn": "struct {\n\té int\n\tÉ string\n}",
+    "wrappedOffset": 6,
+    "wrappedText": "var v struct {\n\té int\n\tÉ string\n}\n"
+  },
+  {
+    "expectedOutput": "{\n\té int\n\tÉ string\n}",
+    "grammar": "go",
+    "input": {
+      "$type": 180,
+      "_field_declarations": {
+        "$_layout": {
+          "trailing": true
+        },
+        "$type": 256,
+        "_delimiter": 2,
+        "_item": [
+          {
+            "$type": 282,
+            "_name": [
+              {
+                "$text": "é",
+                "$type": 1
+              }
+            ],
+            "_type": 17
+          },
+          {
+            "$type": 282,
+            "_name": [
+              {
+                "$text": "É",
+                "$type": 1
+              }
+            ],
+            "_type": 16
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "field_declaration_list",
+    "source": "\npackage p\n\nvar v struct {\n\té int\n\tÉ string\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(field_declaration_list (field_declarations item: (field_declaration_named name: (identifier) type: (primitive_type)) (source_file_text) item: (field_declaration_named name: (identifier) type: (primitive_type)) (source_file_text)))",
+    "expectedSourceOut": "{\n\té int\n\tÉ string\n}",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "field_declaration_list",
+    "sourceIn": "{\n\té int\n\tÉ string\n}",
+    "wrappedOffset": 12,
+    "wrappedText": "var v struct{\n\té int\n\tÉ string\n}\n"
+  },
+  {
+    "expectedOutput": "é int\nÉ string\n",
+    "grammar": "go",
+    "input": {
+      "$_layout": {
+        "trailing": true
+      },
+      "$type": 256,
+      "_delimiter": 2,
+      "_item": [
+        {
+          "$type": 282,
+          "_name": [
+            {
+              "$text": "é",
+              "$type": 1
+            }
+          ],
+          "_type": 17
+        },
+        {
+          "$type": 282,
+          "_name": [
+            {
+              "$text": "É",
+              "$type": 1
+            }
+          ],
+          "_type": 16
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "field_declarations",
+    "source": "\npackage p\n\nvar v struct {\n\té int\n\tÉ string\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(field_declarations item: (field_declaration_named name: (identifier) type: (primitive_type)) (source_file_text) item: (field_declaration_named name: (identifier) type: (primitive_type)) (source_file_text))",
+    "expectedSourceOut": "é int\nÉ string\n",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "field_declarations",
+    "sourceIn": "é int\n\tÉ string\n",
+    "wrappedOffset": 13,
+    "wrappedText": "var v struct{é int\nÉ string\n}\n"
+  },
+  {
+    "expectedOutput": "é int",
+    "grammar": "go",
+    "input": {
+      "$type": 282,
+      "_name": [
+        {
+          "$text": "é",
+          "$type": 1
+        }
+      ],
+      "_type": 17
+    },
+    "kind": "render",
+    "pattern": "field_declaration_named",
+    "source": "\npackage p\n\nvar v struct {\n\té int\n\tÉ string\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(field_declaration_named name: (identifier) type: (primitive_type))",
+    "expectedSourceOut": "é int",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "field_declaration_named",
+    "sourceIn": "é int",
+    "wrappedOffset": 13,
+    "wrappedText": "var v struct{é int}\n"
+  },
+  {
+    "expectedOutput": "É string",
+    "grammar": "go",
+    "input": {
+      "$type": 282,
+      "_name": [
+        {
+          "$text": "É",
+          "$type": 1
+        }
+      ],
+      "_type": 16
+    },
+    "kind": "render",
+    "pattern": "field_declaration_named",
+    "source": "\npackage p\n\nvar v struct {\n\té int\n\tÉ string\n}\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(field_declaration_named name: (identifier) type: (primitive_type))",
+    "expectedSourceOut": "É string",
+    "grammar": "go",
+    "kind": "roundtrip",
+    "pattern": "field_declaration_named",
+    "sourceIn": "É string",
+    "wrappedOffset": 13,
+    "wrappedText": "var v struct{É string}\n"
   }
 ]

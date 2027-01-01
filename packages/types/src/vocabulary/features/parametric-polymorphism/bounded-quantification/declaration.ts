@@ -29,10 +29,10 @@ export namespace Declaration {
 		}
 	}
 	export namespace Type {
-		export interface TypeAlias<G extends GrammarMap, K extends Under<'declaration.type.type_alias'> = 'declaration.type.type_alias'> {
+		export interface Alias<G extends GrammarMap, K extends Under<'declaration.type.alias'> = 'declaration.type.alias'> {
 		}
-		export namespace TypeAlias {
-			export interface Associated<G extends GrammarMap, K extends Under<'declaration.type.type_alias.associated'> = 'declaration.type.type_alias.associated'> {
+		export namespace Alias {
+			export interface Associated<G extends GrammarMap, K extends Under<'declaration.type.alias.associated'> = 'declaration.type.alias.associated'> {
 			}
 		}
 	}

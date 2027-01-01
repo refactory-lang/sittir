@@ -888,40 +888,6 @@ export interface RustMap extends V.GrammarMap {
 				>;
 			};
 		};
-		readonly 'clause.import.list': {
-			readonly items:
-				| V.Read<RustMap, 'clause.import.list'>
-				| V.Read<RustMap, 'clause.import.list.scoped'>
-				| V.Read<RustMap, 'clause.import.wildcard'>
-				| V.Read<RustMap, 'declaration.import.specifier'>
-				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Read<RustMap, 'identifier.simple'>
-				| V.Text<RustMap, 'identifier.simple'>
-				| 'crate'
-				| 'self'
-				| 'super';
-		};
-		readonly 'clause.import.list.scoped': {
-			readonly items: never;
-			readonly list: V.Read<RustMap, 'clause.import.list'>;
-			readonly path:
-				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Read<RustMap, 'identifier.simple'>
-				| V.Text<RustMap, 'identifier.simple'>
-				| 'crate'
-				| 'self'
-				| 'super';
-			readonly $forms: V.Form<'list'>;
-		};
-		readonly 'clause.import.wildcard': {
-			readonly path:
-				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Read<RustMap, 'identifier.simple'>
-				| V.Text<RustMap, 'identifier.simple'>
-				| 'crate'
-				| 'self'
-				| 'super';
-		};
 		readonly 'clause.let': {
 			readonly pattern:
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
@@ -2102,6 +2068,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -2127,12 +2099,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -2353,6 +2319,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -2378,12 +2350,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -2752,6 +2718,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -2777,12 +2749,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -3151,6 +3117,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -3176,12 +3148,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -3550,6 +3516,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -3575,12 +3547,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -3949,6 +3915,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -3974,12 +3946,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -4355,6 +4321,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -4380,12 +4352,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -4749,6 +4715,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -4774,12 +4746,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -5143,6 +5109,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -5168,12 +5140,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -5537,6 +5503,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -5562,12 +5534,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -5938,6 +5904,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -5963,12 +5935,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -7354,6 +7320,31 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type_parameter.value'>;
 			readonly $forms: V.Form<'name' | 'path'>;
 		};
+		readonly 'declaration.import.list': {
+			readonly items:
+				| V.Read<RustMap, 'declaration.import.list'>
+				| V.Read<RustMap, 'declaration.import.list.scoped'>
+				| V.Read<RustMap, 'declaration.import.specifier'>
+				| V.Read<RustMap, 'declaration.import.wildcard'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
+				| V.Read<RustMap, 'identifier.simple'>
+				| V.Text<RustMap, 'identifier.simple'>
+				| 'crate'
+				| 'self'
+				| 'super';
+		};
+		readonly 'declaration.import.list.scoped': {
+			readonly items: never;
+			readonly list: V.Read<RustMap, 'declaration.import.list'>;
+			readonly path:
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
+				| V.Read<RustMap, 'identifier.simple'>
+				| V.Text<RustMap, 'identifier.simple'>
+				| 'crate'
+				| 'self'
+				| 'super';
+			readonly $forms: V.Form<'list'>;
+		};
 		readonly 'declaration.import.package': {
 			readonly module:
 				| V.Text<RustMap, 'identifier.receiver'>
@@ -7416,6 +7407,15 @@ export interface RustMap extends V.GrammarMap {
 				| 'self'
 				| 'super';
 			readonly $forms: V.Form<'name' | 'path'>;
+		};
+		readonly 'declaration.import.wildcard': {
+			readonly path:
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
+				| V.Read<RustMap, 'identifier.simple'>
+				| V.Text<RustMap, 'identifier.simple'>
+				| 'crate'
+				| 'self'
+				| 'super';
 		};
 		readonly 'declaration.macro': {
 			readonly name: V.Read<RustMap, 'identifier.simple'> | V.Text<RustMap, 'identifier.simple'>;
@@ -9497,6 +9497,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -9522,12 +9528,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -9896,6 +9896,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -9921,12 +9927,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -10295,6 +10295,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -10320,12 +10326,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -10694,6 +10694,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -10719,12 +10725,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -11093,6 +11093,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -11118,12 +11124,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -11499,6 +11499,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -11524,12 +11530,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -11893,6 +11893,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -11918,12 +11924,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -12287,6 +12287,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -12312,12 +12318,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -12681,6 +12681,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -12706,12 +12712,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -13082,6 +13082,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -13107,12 +13113,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -15814,6 +15814,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -15839,12 +15845,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -16213,6 +16213,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -16238,12 +16244,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -16612,6 +16612,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -16637,12 +16643,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -17011,6 +17011,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -17036,12 +17042,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -17410,6 +17410,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -17435,12 +17441,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -17816,6 +17816,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -17841,12 +17847,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -18210,6 +18210,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -18235,12 +18241,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -18604,6 +18604,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -18629,12 +18635,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -18998,6 +18998,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -19023,12 +19029,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -19399,6 +19399,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -19424,12 +19430,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -19690,6 +19690,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -19715,12 +19721,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -19790,6 +19790,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -19815,12 +19821,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -19885,6 +19885,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -19910,12 +19916,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -19980,6 +19980,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -20005,12 +20011,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -20075,6 +20075,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -20100,12 +20106,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -20177,6 +20177,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -20202,12 +20208,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -20490,6 +20490,364 @@ export interface RustMap extends V.GrammarMap {
 				| T.StringLiteral.Parsed;
 			readonly type: never;
 		};
+		readonly 'declaration.type.alias': {
+			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
+			readonly name: V.Read<RustMap, 'identifier.simple'> | V.Text<RustMap, 'identifier.simple'>;
+			readonly typeParameters:
+				| V.Read<RustMap, 'declaration.type_parameter'>
+				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
+				| V.Read<RustMap, 'declaration.type_parameter.value'>;
+			readonly value:
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
+				| V.Read<RustMap, 'identifier.simple'>
+				| V.Text<RustMap, 'identifier.simple'>
+				| V.Read<RustMap, 'type.abstract'>
+				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
+				| V.Read<RustMap, 'type.expression.call.macro'>
+				| V.Read<RustMap, 'type.expression.collection.list'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
+				| V.Read<RustMap, 'type.expression.collection.tuple'>
+				| V.Read<RustMap, 'type.expression.function'>
+				| V.Read<RustMap, 'type.expression.function.extern'>
+				| V.Read<RustMap, 'type.expression.instantiation'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
+				| V.Read<RustMap, 'type.expression.reference'>
+				| V.Read<RustMap, 'type.expression.reference.raw'>
+				| V.Text<RustMap, 'type.expression.unit'>
+				| V.Text<RustMap, 'type.primitive.boolean'>
+				| V.Text<RustMap, 'type.primitive.character'>
+				| V.Text<RustMap, 'type.primitive.floating.float32'>
+				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Text<RustMap, 'type.primitive.integral.size'>
+				| V.Text<RustMap, 'type.primitive.never'>
+				| V.Text<RustMap, 'type.primitive.string'>
+				| '!'
+				| '()'
+				| 'bool'
+				| 'char'
+				| 'f32'
+				| 'f64'
+				| 'i128'
+				| 'i16'
+				| 'i32'
+				| 'i64'
+				| 'i8'
+				| 'isize'
+				| 'str'
+				| 'u128'
+				| 'u16'
+				| 'u32'
+				| 'u64'
+				| 'u8'
+				| 'usize';
+			readonly $forms: V.Form<'name' | 'value'>;
+		};
+		readonly 'declaration.type.alias.associated': {
+			readonly bounds:
+				| V.Read<RustMap, 'clause.bounds.higher_ranked'>
+				| V.Read<RustMap, 'clause.bounds.removed'>
+				| V.Read<RustMap, 'element.predicate'>
+				| V.Read<RustMap, 'element.predicate.lifetime'>
+				| V.Read<RustMap, 'identifier.lifetime'>
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
+				| V.Read<RustMap, 'identifier.simple'>
+				| V.Text<RustMap, 'identifier.simple'>
+				| V.Read<RustMap, 'type.abstract'>
+				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.expression.call.macro'>
+				| V.Read<RustMap, 'type.expression.collection.list'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
+				| V.Read<RustMap, 'type.expression.collection.tuple'>
+				| V.Read<RustMap, 'type.expression.function', 'function_type_trait'>
+				| V.Read<RustMap, 'type.expression.instantiation'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
+				| V.Read<RustMap, 'type.expression.reference'>
+				| V.Read<RustMap, 'type.expression.reference.raw'>
+				| V.Text<RustMap, 'type.expression.unit'>
+				| V.Text<RustMap, 'type.primitive.boolean'>
+				| V.Text<RustMap, 'type.primitive.character'>
+				| V.Text<RustMap, 'type.primitive.floating.float32'>
+				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Text<RustMap, 'type.primitive.integral.size'>
+				| V.Text<RustMap, 'type.primitive.never'>
+				| V.Text<RustMap, 'type.primitive.string'>
+				| '!'
+				| '()'
+				| 'bool'
+				| 'char'
+				| 'f32'
+				| 'f64'
+				| 'i128'
+				| 'i16'
+				| 'i32'
+				| 'i64'
+				| 'i8'
+				| 'isize'
+				| 'str'
+				| 'u128'
+				| 'u16'
+				| 'u32'
+				| 'u64'
+				| 'u8'
+				| 'usize';
+			readonly name: V.Read<RustMap, 'identifier.simple'> | V.Text<RustMap, 'identifier.simple'>;
+			readonly typeParameters:
+				| V.Read<RustMap, 'declaration.type_parameter'>
+				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
+				| V.Read<RustMap, 'declaration.type_parameter.value'>;
+			readonly value: never;
+			readonly $forms: V.Form<'name'>;
+		};
+		readonly 'declaration.type.alias.private': {
+			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
+			readonly name: V.Read<RustMap, 'identifier.simple'> | V.Text<RustMap, 'identifier.simple'>;
+			readonly typeParameters:
+				| V.Read<RustMap, 'declaration.type_parameter'>
+				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
+				| V.Read<RustMap, 'declaration.type_parameter.value'>;
+			readonly value:
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
+				| V.Read<RustMap, 'identifier.simple'>
+				| V.Text<RustMap, 'identifier.simple'>
+				| V.Read<RustMap, 'type.abstract'>
+				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
+				| V.Read<RustMap, 'type.expression.call.macro'>
+				| V.Read<RustMap, 'type.expression.collection.list'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
+				| V.Read<RustMap, 'type.expression.collection.tuple'>
+				| V.Read<RustMap, 'type.expression.function'>
+				| V.Read<RustMap, 'type.expression.function.extern'>
+				| V.Read<RustMap, 'type.expression.instantiation'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
+				| V.Read<RustMap, 'type.expression.reference'>
+				| V.Read<RustMap, 'type.expression.reference.raw'>
+				| V.Text<RustMap, 'type.expression.unit'>
+				| V.Text<RustMap, 'type.primitive.boolean'>
+				| V.Text<RustMap, 'type.primitive.character'>
+				| V.Text<RustMap, 'type.primitive.floating.float32'>
+				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Text<RustMap, 'type.primitive.integral.size'>
+				| V.Text<RustMap, 'type.primitive.never'>
+				| V.Text<RustMap, 'type.primitive.string'>
+				| '!'
+				| '()'
+				| 'bool'
+				| 'char'
+				| 'f32'
+				| 'f64'
+				| 'i128'
+				| 'i16'
+				| 'i32'
+				| 'i64'
+				| 'i8'
+				| 'isize'
+				| 'str'
+				| 'u128'
+				| 'u16'
+				| 'u32'
+				| 'u64'
+				| 'u8'
+				| 'usize';
+			readonly $forms: V.Form<'name' | 'value'>;
+		};
+		readonly 'declaration.type.alias.public': {
+			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
+			readonly name: V.Read<RustMap, 'identifier.simple'> | V.Text<RustMap, 'identifier.simple'>;
+			readonly typeParameters:
+				| V.Read<RustMap, 'declaration.type_parameter'>
+				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
+				| V.Read<RustMap, 'declaration.type_parameter.value'>;
+			readonly value:
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
+				| V.Read<RustMap, 'identifier.simple'>
+				| V.Text<RustMap, 'identifier.simple'>
+				| V.Read<RustMap, 'type.abstract'>
+				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
+				| V.Read<RustMap, 'type.expression.call.macro'>
+				| V.Read<RustMap, 'type.expression.collection.list'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
+				| V.Read<RustMap, 'type.expression.collection.tuple'>
+				| V.Read<RustMap, 'type.expression.function'>
+				| V.Read<RustMap, 'type.expression.function.extern'>
+				| V.Read<RustMap, 'type.expression.instantiation'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
+				| V.Read<RustMap, 'type.expression.reference'>
+				| V.Read<RustMap, 'type.expression.reference.raw'>
+				| V.Text<RustMap, 'type.expression.unit'>
+				| V.Text<RustMap, 'type.primitive.boolean'>
+				| V.Text<RustMap, 'type.primitive.character'>
+				| V.Text<RustMap, 'type.primitive.floating.float32'>
+				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Text<RustMap, 'type.primitive.integral.size'>
+				| V.Text<RustMap, 'type.primitive.never'>
+				| V.Text<RustMap, 'type.primitive.string'>
+				| '!'
+				| '()'
+				| 'bool'
+				| 'char'
+				| 'f32'
+				| 'f64'
+				| 'i128'
+				| 'i16'
+				| 'i32'
+				| 'i64'
+				| 'i8'
+				| 'isize'
+				| 'str'
+				| 'u128'
+				| 'u16'
+				| 'u32'
+				| 'u64'
+				| 'u8'
+				| 'usize';
+			readonly $forms: V.Form<'name' | 'value'>;
+		};
+		readonly 'declaration.type.alias.public.internal': {
+			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
+			readonly name: V.Read<RustMap, 'identifier.simple'> | V.Text<RustMap, 'identifier.simple'>;
+			readonly typeParameters:
+				| V.Read<RustMap, 'declaration.type_parameter'>
+				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
+				| V.Read<RustMap, 'declaration.type_parameter.value'>;
+			readonly value:
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
+				| V.Read<RustMap, 'identifier.simple'>
+				| V.Text<RustMap, 'identifier.simple'>
+				| V.Read<RustMap, 'type.abstract'>
+				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
+				| V.Read<RustMap, 'type.expression.call.macro'>
+				| V.Read<RustMap, 'type.expression.collection.list'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
+				| V.Read<RustMap, 'type.expression.collection.tuple'>
+				| V.Read<RustMap, 'type.expression.function'>
+				| V.Read<RustMap, 'type.expression.function.extern'>
+				| V.Read<RustMap, 'type.expression.instantiation'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
+				| V.Read<RustMap, 'type.expression.reference'>
+				| V.Read<RustMap, 'type.expression.reference.raw'>
+				| V.Text<RustMap, 'type.expression.unit'>
+				| V.Text<RustMap, 'type.primitive.boolean'>
+				| V.Text<RustMap, 'type.primitive.character'>
+				| V.Text<RustMap, 'type.primitive.floating.float32'>
+				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Text<RustMap, 'type.primitive.integral.size'>
+				| V.Text<RustMap, 'type.primitive.never'>
+				| V.Text<RustMap, 'type.primitive.string'>
+				| '!'
+				| '()'
+				| 'bool'
+				| 'char'
+				| 'f32'
+				| 'f64'
+				| 'i128'
+				| 'i16'
+				| 'i32'
+				| 'i64'
+				| 'i8'
+				| 'isize'
+				| 'str'
+				| 'u128'
+				| 'u16'
+				| 'u32'
+				| 'u64'
+				| 'u8'
+				| 'usize';
+			readonly $forms: V.Form<'name' | 'value'>;
+		};
+		readonly 'declaration.type.alias.public.restricted': {
+			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
+			readonly name: V.Read<RustMap, 'identifier.simple'> | V.Text<RustMap, 'identifier.simple'>;
+			readonly path:
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
+				| V.Read<RustMap, 'identifier.simple'>
+				| V.Text<RustMap, 'identifier.simple'>
+				| 'crate'
+				| 'self'
+				| 'super';
+			readonly typeParameters:
+				| V.Read<RustMap, 'declaration.type_parameter'>
+				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
+				| V.Read<RustMap, 'declaration.type_parameter.value'>;
+			readonly value:
+				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
+				| V.Read<RustMap, 'identifier.simple'>
+				| V.Text<RustMap, 'identifier.simple'>
+				| V.Read<RustMap, 'type.abstract'>
+				| V.Read<RustMap, 'type.dynamic'>
+				| V.Read<RustMap, 'type.dynamic.bare'>
+				| V.Read<RustMap, 'type.expression.call.macro'>
+				| V.Read<RustMap, 'type.expression.collection.list'>
+				| V.Read<RustMap, 'type.expression.collection.list.sized'>
+				| V.Read<RustMap, 'type.expression.collection.tuple'>
+				| V.Read<RustMap, 'type.expression.function'>
+				| V.Read<RustMap, 'type.expression.function.extern'>
+				| V.Read<RustMap, 'type.expression.instantiation'>
+				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
+				| V.Read<RustMap, 'type.expression.reference'>
+				| V.Read<RustMap, 'type.expression.reference.raw'>
+				| V.Text<RustMap, 'type.expression.unit'>
+				| V.Text<RustMap, 'type.primitive.boolean'>
+				| V.Text<RustMap, 'type.primitive.character'>
+				| V.Text<RustMap, 'type.primitive.floating.float32'>
+				| V.Text<RustMap, 'type.primitive.floating.float64'>
+				| V.Text<RustMap, 'type.primitive.integral.int128'>
+				| V.Text<RustMap, 'type.primitive.integral.int16'>
+				| V.Text<RustMap, 'type.primitive.integral.int32'>
+				| V.Text<RustMap, 'type.primitive.integral.int64'>
+				| V.Text<RustMap, 'type.primitive.integral.int8'>
+				| V.Text<RustMap, 'type.primitive.integral.size'>
+				| V.Text<RustMap, 'type.primitive.never'>
+				| V.Text<RustMap, 'type.primitive.string'>
+				| '!'
+				| '()'
+				| 'bool'
+				| 'char'
+				| 'f32'
+				| 'f64'
+				| 'i128'
+				| 'i16'
+				| 'i32'
+				| 'i64'
+				| 'i8'
+				| 'isize'
+				| 'str'
+				| 'u128'
+				| 'u16'
+				| 'u32'
+				| 'u64'
+				| 'u8'
+				| 'usize';
+			readonly $forms: V.Form<'name' | 'path' | 'value'>;
+		};
 		readonly 'declaration.type.enum': {
 			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
 			readonly members:
@@ -20736,6 +21094,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -20761,12 +21125,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -20906,6 +21264,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -20931,12 +21295,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -21076,6 +21434,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -21101,12 +21465,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -21246,6 +21604,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -21271,12 +21635,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -21416,6 +21774,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -21441,12 +21805,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -21714,364 +22072,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
 				| V.Read<RustMap, 'declaration.type_parameter.value'>;
 			readonly $forms: V.Form<'name' | 'path'>;
-		};
-		readonly 'declaration.type.type_alias': {
-			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
-			readonly name: V.Read<RustMap, 'identifier.simple'> | V.Text<RustMap, 'identifier.simple'>;
-			readonly typeParameters:
-				| V.Read<RustMap, 'declaration.type_parameter'>
-				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
-				| V.Read<RustMap, 'declaration.type_parameter.value'>;
-			readonly value:
-				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
-				| V.Read<RustMap, 'identifier.simple'>
-				| V.Text<RustMap, 'identifier.simple'>
-				| V.Read<RustMap, 'type.abstract'>
-				| V.Read<RustMap, 'type.dynamic'>
-				| V.Read<RustMap, 'type.dynamic.bare'>
-				| V.Read<RustMap, 'type.expression.call.macro'>
-				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.sized'>
-				| V.Read<RustMap, 'type.expression.collection.tuple'>
-				| V.Read<RustMap, 'type.expression.function'>
-				| V.Read<RustMap, 'type.expression.function.extern'>
-				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
-				| V.Read<RustMap, 'type.expression.reference'>
-				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
-				| '!'
-				| '()'
-				| 'bool'
-				| 'char'
-				| 'f32'
-				| 'f64'
-				| 'i128'
-				| 'i16'
-				| 'i32'
-				| 'i64'
-				| 'i8'
-				| 'isize'
-				| 'str'
-				| 'u128'
-				| 'u16'
-				| 'u32'
-				| 'u64'
-				| 'u8'
-				| 'usize';
-			readonly $forms: V.Form<'name' | 'value'>;
-		};
-		readonly 'declaration.type.type_alias.associated': {
-			readonly bounds:
-				| V.Read<RustMap, 'clause.bounds.higher_ranked'>
-				| V.Read<RustMap, 'clause.bounds.removed'>
-				| V.Read<RustMap, 'element.predicate'>
-				| V.Read<RustMap, 'element.predicate.lifetime'>
-				| V.Read<RustMap, 'identifier.lifetime'>
-				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
-				| V.Read<RustMap, 'identifier.simple'>
-				| V.Text<RustMap, 'identifier.simple'>
-				| V.Read<RustMap, 'type.abstract'>
-				| V.Read<RustMap, 'type.dynamic'>
-				| V.Read<RustMap, 'type.expression.call.macro'>
-				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.sized'>
-				| V.Read<RustMap, 'type.expression.collection.tuple'>
-				| V.Read<RustMap, 'type.expression.function', 'function_type_trait'>
-				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
-				| V.Read<RustMap, 'type.expression.reference'>
-				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
-				| '!'
-				| '()'
-				| 'bool'
-				| 'char'
-				| 'f32'
-				| 'f64'
-				| 'i128'
-				| 'i16'
-				| 'i32'
-				| 'i64'
-				| 'i8'
-				| 'isize'
-				| 'str'
-				| 'u128'
-				| 'u16'
-				| 'u32'
-				| 'u64'
-				| 'u8'
-				| 'usize';
-			readonly name: V.Read<RustMap, 'identifier.simple'> | V.Text<RustMap, 'identifier.simple'>;
-			readonly typeParameters:
-				| V.Read<RustMap, 'declaration.type_parameter'>
-				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
-				| V.Read<RustMap, 'declaration.type_parameter.value'>;
-			readonly value: never;
-			readonly $forms: V.Form<'name'>;
-		};
-		readonly 'declaration.type.type_alias.private': {
-			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
-			readonly name: V.Read<RustMap, 'identifier.simple'> | V.Text<RustMap, 'identifier.simple'>;
-			readonly typeParameters:
-				| V.Read<RustMap, 'declaration.type_parameter'>
-				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
-				| V.Read<RustMap, 'declaration.type_parameter.value'>;
-			readonly value:
-				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
-				| V.Read<RustMap, 'identifier.simple'>
-				| V.Text<RustMap, 'identifier.simple'>
-				| V.Read<RustMap, 'type.abstract'>
-				| V.Read<RustMap, 'type.dynamic'>
-				| V.Read<RustMap, 'type.dynamic.bare'>
-				| V.Read<RustMap, 'type.expression.call.macro'>
-				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.sized'>
-				| V.Read<RustMap, 'type.expression.collection.tuple'>
-				| V.Read<RustMap, 'type.expression.function'>
-				| V.Read<RustMap, 'type.expression.function.extern'>
-				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
-				| V.Read<RustMap, 'type.expression.reference'>
-				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
-				| '!'
-				| '()'
-				| 'bool'
-				| 'char'
-				| 'f32'
-				| 'f64'
-				| 'i128'
-				| 'i16'
-				| 'i32'
-				| 'i64'
-				| 'i8'
-				| 'isize'
-				| 'str'
-				| 'u128'
-				| 'u16'
-				| 'u32'
-				| 'u64'
-				| 'u8'
-				| 'usize';
-			readonly $forms: V.Form<'name' | 'value'>;
-		};
-		readonly 'declaration.type.type_alias.public': {
-			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
-			readonly name: V.Read<RustMap, 'identifier.simple'> | V.Text<RustMap, 'identifier.simple'>;
-			readonly typeParameters:
-				| V.Read<RustMap, 'declaration.type_parameter'>
-				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
-				| V.Read<RustMap, 'declaration.type_parameter.value'>;
-			readonly value:
-				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
-				| V.Read<RustMap, 'identifier.simple'>
-				| V.Text<RustMap, 'identifier.simple'>
-				| V.Read<RustMap, 'type.abstract'>
-				| V.Read<RustMap, 'type.dynamic'>
-				| V.Read<RustMap, 'type.dynamic.bare'>
-				| V.Read<RustMap, 'type.expression.call.macro'>
-				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.sized'>
-				| V.Read<RustMap, 'type.expression.collection.tuple'>
-				| V.Read<RustMap, 'type.expression.function'>
-				| V.Read<RustMap, 'type.expression.function.extern'>
-				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
-				| V.Read<RustMap, 'type.expression.reference'>
-				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
-				| '!'
-				| '()'
-				| 'bool'
-				| 'char'
-				| 'f32'
-				| 'f64'
-				| 'i128'
-				| 'i16'
-				| 'i32'
-				| 'i64'
-				| 'i8'
-				| 'isize'
-				| 'str'
-				| 'u128'
-				| 'u16'
-				| 'u32'
-				| 'u64'
-				| 'u8'
-				| 'usize';
-			readonly $forms: V.Form<'name' | 'value'>;
-		};
-		readonly 'declaration.type.type_alias.public.internal': {
-			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
-			readonly name: V.Read<RustMap, 'identifier.simple'> | V.Text<RustMap, 'identifier.simple'>;
-			readonly typeParameters:
-				| V.Read<RustMap, 'declaration.type_parameter'>
-				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
-				| V.Read<RustMap, 'declaration.type_parameter.value'>;
-			readonly value:
-				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
-				| V.Read<RustMap, 'identifier.simple'>
-				| V.Text<RustMap, 'identifier.simple'>
-				| V.Read<RustMap, 'type.abstract'>
-				| V.Read<RustMap, 'type.dynamic'>
-				| V.Read<RustMap, 'type.dynamic.bare'>
-				| V.Read<RustMap, 'type.expression.call.macro'>
-				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.sized'>
-				| V.Read<RustMap, 'type.expression.collection.tuple'>
-				| V.Read<RustMap, 'type.expression.function'>
-				| V.Read<RustMap, 'type.expression.function.extern'>
-				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
-				| V.Read<RustMap, 'type.expression.reference'>
-				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
-				| '!'
-				| '()'
-				| 'bool'
-				| 'char'
-				| 'f32'
-				| 'f64'
-				| 'i128'
-				| 'i16'
-				| 'i32'
-				| 'i64'
-				| 'i8'
-				| 'isize'
-				| 'str'
-				| 'u128'
-				| 'u16'
-				| 'u32'
-				| 'u64'
-				| 'u8'
-				| 'usize';
-			readonly $forms: V.Form<'name' | 'value'>;
-		};
-		readonly 'declaration.type.type_alias.public.restricted': {
-			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
-			readonly name: V.Read<RustMap, 'identifier.simple'> | V.Text<RustMap, 'identifier.simple'>;
-			readonly path:
-				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Read<RustMap, 'identifier.simple'>
-				| V.Text<RustMap, 'identifier.simple'>
-				| 'crate'
-				| 'self'
-				| 'super';
-			readonly typeParameters:
-				| V.Read<RustMap, 'declaration.type_parameter'>
-				| V.Read<RustMap, 'declaration.type_parameter.lifetime'>
-				| V.Read<RustMap, 'declaration.type_parameter.value'>;
-			readonly value:
-				| V.Read<RustMap, 'identifier.qualified', 'scoped_type_identifier'>
-				| V.Read<RustMap, 'identifier.simple'>
-				| V.Text<RustMap, 'identifier.simple'>
-				| V.Read<RustMap, 'type.abstract'>
-				| V.Read<RustMap, 'type.dynamic'>
-				| V.Read<RustMap, 'type.dynamic.bare'>
-				| V.Read<RustMap, 'type.expression.call.macro'>
-				| V.Read<RustMap, 'type.expression.collection.list'>
-				| V.Read<RustMap, 'type.expression.collection.list.sized'>
-				| V.Read<RustMap, 'type.expression.collection.tuple'>
-				| V.Read<RustMap, 'type.expression.function'>
-				| V.Read<RustMap, 'type.expression.function.extern'>
-				| V.Read<RustMap, 'type.expression.instantiation'>
-				| V.Read<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>
-				| V.Read<RustMap, 'type.expression.reference'>
-				| V.Read<RustMap, 'type.expression.reference.raw'>
-				| V.Text<RustMap, 'type.expression.unit'>
-				| V.Text<RustMap, 'type.primitive.boolean'>
-				| V.Text<RustMap, 'type.primitive.character'>
-				| V.Text<RustMap, 'type.primitive.floating.float32'>
-				| V.Text<RustMap, 'type.primitive.floating.float64'>
-				| V.Text<RustMap, 'type.primitive.integral.int128'>
-				| V.Text<RustMap, 'type.primitive.integral.int16'>
-				| V.Text<RustMap, 'type.primitive.integral.int32'>
-				| V.Text<RustMap, 'type.primitive.integral.int64'>
-				| V.Text<RustMap, 'type.primitive.integral.int8'>
-				| V.Text<RustMap, 'type.primitive.integral.size'>
-				| V.Text<RustMap, 'type.primitive.never'>
-				| V.Text<RustMap, 'type.primitive.string'>
-				| '!'
-				| '()'
-				| 'bool'
-				| 'char'
-				| 'f32'
-				| 'f64'
-				| 'i128'
-				| 'i16'
-				| 'i32'
-				| 'i64'
-				| 'i8'
-				| 'isize'
-				| 'str'
-				| 'u128'
-				| 'u16'
-				| 'u32'
-				| 'u64'
-				| 'u8'
-				| 'usize';
-			readonly $forms: V.Form<'name' | 'path' | 'value'>;
 		};
 		readonly 'declaration.type.union': {
 			readonly bounds: V.Read<RustMap, 'element.predicate'> | V.Read<RustMap, 'element.predicate.lifetime'>;
@@ -31233,6 +31233,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -31258,12 +31264,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -33415,6 +33415,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -33440,12 +33446,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -36619,6 +36619,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -36644,12 +36650,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -36908,6 +36908,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -36933,12 +36939,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -37195,6 +37195,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -37220,12 +37226,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -37481,6 +37481,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -37506,12 +37512,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -37767,6 +37767,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -37792,12 +37798,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -38053,6 +38053,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -38078,12 +38084,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -38339,6 +38339,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -38364,12 +38370,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -38830,6 +38830,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -38855,12 +38861,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -39075,10 +39075,10 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'statement.import': {
 			readonly argument:
-				| V.Read<RustMap, 'clause.import.list'>
-				| V.Read<RustMap, 'clause.import.list.scoped'>
-				| V.Read<RustMap, 'clause.import.wildcard'>
+				| V.Read<RustMap, 'declaration.import.list'>
+				| V.Read<RustMap, 'declaration.import.list.scoped'>
 				| V.Read<RustMap, 'declaration.import.specifier'>
+				| V.Read<RustMap, 'declaration.import.wildcard'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
@@ -39089,10 +39089,10 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'statement.import.private': {
 			readonly argument:
-				| V.Read<RustMap, 'clause.import.list'>
-				| V.Read<RustMap, 'clause.import.list.scoped'>
-				| V.Read<RustMap, 'clause.import.wildcard'>
+				| V.Read<RustMap, 'declaration.import.list'>
+				| V.Read<RustMap, 'declaration.import.list.scoped'>
 				| V.Read<RustMap, 'declaration.import.specifier'>
+				| V.Read<RustMap, 'declaration.import.wildcard'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
@@ -39103,10 +39103,10 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'statement.import.public': {
 			readonly argument:
-				| V.Read<RustMap, 'clause.import.list'>
-				| V.Read<RustMap, 'clause.import.list.scoped'>
-				| V.Read<RustMap, 'clause.import.wildcard'>
+				| V.Read<RustMap, 'declaration.import.list'>
+				| V.Read<RustMap, 'declaration.import.list.scoped'>
 				| V.Read<RustMap, 'declaration.import.specifier'>
+				| V.Read<RustMap, 'declaration.import.wildcard'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
@@ -39117,10 +39117,10 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'statement.import.public.internal': {
 			readonly argument:
-				| V.Read<RustMap, 'clause.import.list'>
-				| V.Read<RustMap, 'clause.import.list.scoped'>
-				| V.Read<RustMap, 'clause.import.wildcard'>
+				| V.Read<RustMap, 'declaration.import.list'>
+				| V.Read<RustMap, 'declaration.import.list.scoped'>
 				| V.Read<RustMap, 'declaration.import.specifier'>
+				| V.Read<RustMap, 'declaration.import.wildcard'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
@@ -39131,10 +39131,10 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'statement.import.public.restricted': {
 			readonly argument:
-				| V.Read<RustMap, 'clause.import.list'>
-				| V.Read<RustMap, 'clause.import.list.scoped'>
-				| V.Read<RustMap, 'clause.import.wildcard'>
+				| V.Read<RustMap, 'declaration.import.list'>
+				| V.Read<RustMap, 'declaration.import.list.scoped'>
 				| V.Read<RustMap, 'declaration.import.specifier'>
+				| V.Read<RustMap, 'declaration.import.wildcard'>
 				| V.Read<RustMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Read<RustMap, 'identifier.simple'>
 				| V.Text<RustMap, 'identifier.simple'>
@@ -39194,6 +39194,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -39219,12 +39225,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -39577,6 +39577,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -39602,12 +39608,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -40007,6 +40007,12 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.module.public'>
 				| V.Read<RustMap, 'declaration.module.public.internal'>
 				| V.Read<RustMap, 'declaration.module.public.restricted'>
+				| V.Read<RustMap, 'declaration.type.alias'>
+				| V.Read<RustMap, 'declaration.type.alias.associated'>
+				| V.Read<RustMap, 'declaration.type.alias.private'>
+				| V.Read<RustMap, 'declaration.type.alias.public'>
+				| V.Read<RustMap, 'declaration.type.alias.public.internal'>
+				| V.Read<RustMap, 'declaration.type.alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.enum'>
 				| V.Read<RustMap, 'declaration.type.enum.private'>
 				| V.Read<RustMap, 'declaration.type.enum.public'>
@@ -40032,12 +40038,6 @@ export interface RustMap extends V.GrammarMap {
 				| V.Read<RustMap, 'declaration.type.struct.unit.public'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.internal'>
 				| V.Read<RustMap, 'declaration.type.struct.unit.public.restricted'>
-				| V.Read<RustMap, 'declaration.type.type_alias'>
-				| V.Read<RustMap, 'declaration.type.type_alias.associated'>
-				| V.Read<RustMap, 'declaration.type.type_alias.private'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.internal'>
-				| V.Read<RustMap, 'declaration.type.type_alias.public.restricted'>
 				| V.Read<RustMap, 'declaration.type.union'>
 				| V.Read<RustMap, 'declaration.type.union.private'>
 				| V.Read<RustMap, 'declaration.type.union.public'>
@@ -41461,9 +41461,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'clause.bounds.removed': TSKindId.RemovedTraitBound;
 			readonly 'clause.bounds.use': TSKindId.UseBounds;
 			readonly 'clause.case.match': TSKindId.LastMatchArm | TSKindId.MatchArmBlock | TSKindId.MatchArmExpression;
-			readonly 'clause.import.list': TSKindId.UseList;
-			readonly 'clause.import.list.scoped': TSKindId.ScopedUseList;
-			readonly 'clause.import.wildcard': TSKindId.UseWildcard;
 			readonly 'clause.let': TSKindId.LetCondition;
 			readonly 'clause.let.chain': TSKindId.LetChain;
 			readonly 'comment.block': TSKindId.BlockComment;
@@ -41504,12 +41501,15 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'declaration.function.signature.public': TSKindId.FunctionSignatureItem;
 			readonly 'declaration.function.signature.public.internal': TSKindId.FunctionSignatureItem;
 			readonly 'declaration.function.signature.public.restricted': TSKindId.FunctionSignatureItem;
+			readonly 'declaration.import.list': TSKindId.UseList;
+			readonly 'declaration.import.list.scoped': TSKindId.ScopedUseList;
 			readonly 'declaration.import.package': TSKindId.ExternCrateDeclaration;
 			readonly 'declaration.import.package.private': TSKindId.ExternCrateDeclaration;
 			readonly 'declaration.import.package.public': TSKindId.ExternCrateDeclaration;
 			readonly 'declaration.import.package.public.internal': TSKindId.ExternCrateDeclaration;
 			readonly 'declaration.import.package.public.restricted': TSKindId.ExternCrateDeclaration;
 			readonly 'declaration.import.specifier': TSKindId.UseAsClause;
+			readonly 'declaration.import.wildcard': TSKindId.UseWildcard;
 			readonly 'declaration.macro.brace': TSKindId.MacroDefinitionBrace;
 			readonly 'declaration.macro.bracket': TSKindId.MacroDefinitionBracket;
 			readonly 'declaration.macro.paren': TSKindId.MacroDefinitionParen;
@@ -41584,6 +41584,12 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'declaration.parameter': TSKindId.AttributedParameter | TSKindId.ClosureParameter | TSKindId.Parameter;
 			readonly 'declaration.parameter.receiver': TSKindId.ReceiverParameterDeclaration | TSKindId.SelfParameter;
 			readonly 'declaration.parameter.variadic': TSKindId.VariadicParameter;
+			readonly 'declaration.type.alias': TSKindId.TypeItem;
+			readonly 'declaration.type.alias.associated': TSKindId.AssociatedType;
+			readonly 'declaration.type.alias.private': TSKindId.TypeItem;
+			readonly 'declaration.type.alias.public': TSKindId.TypeItem;
+			readonly 'declaration.type.alias.public.internal': TSKindId.TypeItem;
+			readonly 'declaration.type.alias.public.restricted': TSKindId.TypeItem;
 			readonly 'declaration.type.enum': TSKindId.EnumItem;
 			readonly 'declaration.type.enum.private': TSKindId.EnumItem;
 			readonly 'declaration.type.enum.public': TSKindId.EnumItem;
@@ -41609,12 +41615,6 @@ export interface RustMap extends V.GrammarMap {
 			readonly 'declaration.type.struct.unit.public': TSKindId.StructItemUnit;
 			readonly 'declaration.type.struct.unit.public.internal': TSKindId.StructItemUnit;
 			readonly 'declaration.type.struct.unit.public.restricted': TSKindId.StructItemUnit;
-			readonly 'declaration.type.type_alias': TSKindId.TypeItem;
-			readonly 'declaration.type.type_alias.associated': TSKindId.AssociatedType;
-			readonly 'declaration.type.type_alias.private': TSKindId.TypeItem;
-			readonly 'declaration.type.type_alias.public': TSKindId.TypeItem;
-			readonly 'declaration.type.type_alias.public.internal': TSKindId.TypeItem;
-			readonly 'declaration.type.type_alias.public.restricted': TSKindId.TypeItem;
 			readonly 'declaration.type.union': TSKindId.UnionItem;
 			readonly 'declaration.type.union.private': TSKindId.UnionItem;
 			readonly 'declaration.type.union.public': TSKindId.UnionItem;
@@ -41834,9 +41834,6 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'clause.bounds.removed': never;
 		readonly 'clause.bounds.use': never;
 		readonly 'clause.case.match': never;
-		readonly 'clause.import.list': never;
-		readonly 'clause.import.list.scoped': never;
-		readonly 'clause.import.wildcard': never;
 		readonly 'clause.let': never;
 		readonly 'clause.let.chain': never;
 		readonly 'comment.block': never;
@@ -41872,12 +41869,15 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.function.signature.public': 'async' | 'const' | 'safe' | 'unsafe';
 		readonly 'declaration.function.signature.public.internal': 'async' | 'const' | 'safe' | 'unsafe';
 		readonly 'declaration.function.signature.public.restricted': 'async' | 'const' | 'safe' | 'unsafe';
+		readonly 'declaration.import.list': never;
+		readonly 'declaration.import.list.scoped': never;
 		readonly 'declaration.import.package': never;
 		readonly 'declaration.import.package.private': never;
 		readonly 'declaration.import.package.public': never;
 		readonly 'declaration.import.package.public.internal': never;
 		readonly 'declaration.import.package.public.restricted': never;
 		readonly 'declaration.import.specifier': never;
+		readonly 'declaration.import.wildcard': never;
 		readonly 'declaration.macro': never;
 		readonly 'declaration.macro.brace': never;
 		readonly 'declaration.macro.bracket': never;
@@ -41991,6 +41991,12 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.parameter': 'mutable';
 		readonly 'declaration.parameter.receiver': 'mutable' | 'reference';
 		readonly 'declaration.parameter.variadic': 'mutable';
+		readonly 'declaration.type.alias': never;
+		readonly 'declaration.type.alias.associated': never;
+		readonly 'declaration.type.alias.private': never;
+		readonly 'declaration.type.alias.public': never;
+		readonly 'declaration.type.alias.public.internal': never;
+		readonly 'declaration.type.alias.public.restricted': never;
 		readonly 'declaration.type.enum': never;
 		readonly 'declaration.type.enum.private': never;
 		readonly 'declaration.type.enum.public': never;
@@ -42016,12 +42022,6 @@ export interface RustMap extends V.GrammarMap {
 		readonly 'declaration.type.struct.unit.public': never;
 		readonly 'declaration.type.struct.unit.public.internal': never;
 		readonly 'declaration.type.struct.unit.public.restricted': never;
-		readonly 'declaration.type.type_alias': never;
-		readonly 'declaration.type.type_alias.associated': never;
-		readonly 'declaration.type.type_alias.private': never;
-		readonly 'declaration.type.type_alias.public': never;
-		readonly 'declaration.type.type_alias.public.internal': never;
-		readonly 'declaration.type.type_alias.public.restricted': never;
 		readonly 'declaration.type.union': never;
 		readonly 'declaration.type.union.private': never;
 		readonly 'declaration.type.union.public': never;
@@ -42225,11 +42225,6 @@ export interface RustMap extends V.GrammarMap {
 		readonly attribute: { readonly path: 'identifier.qualified' };
 		readonly 'clause.bounds.use': { readonly bounds: 'identifier.lifetime' };
 		readonly 'clause.case.match': { readonly attributes: 'attribute' };
-		readonly 'clause.import.list.scoped': {
-			readonly list: 'clause.import.list';
-			readonly path: 'identifier.qualified';
-		};
-		readonly 'clause.import.wildcard': { readonly path: 'identifier.qualified' };
 		readonly 'declaration.constant.public.restricted': { readonly path: 'identifier.qualified' };
 		readonly 'declaration.function': { readonly receiver: 'declaration.parameter.receiver' };
 		readonly 'declaration.function.extern': { readonly receiver: 'declaration.parameter.receiver' };
@@ -42265,8 +42260,13 @@ export interface RustMap extends V.GrammarMap {
 			readonly path: 'identifier.qualified';
 			readonly receiver: 'declaration.parameter.receiver';
 		};
+		readonly 'declaration.import.list.scoped': {
+			readonly list: 'declaration.import.list';
+			readonly path: 'identifier.qualified';
+		};
 		readonly 'declaration.import.package.public.restricted': { readonly path: 'identifier.qualified' };
 		readonly 'declaration.import.specifier': { readonly path: 'identifier.qualified' };
+		readonly 'declaration.import.wildcard': { readonly path: 'identifier.qualified' };
 		readonly 'declaration.macro': { readonly rules: 'macro.clause.case.match' };
 		readonly 'declaration.macro.brace': { readonly rules: 'macro.clause.case.match' };
 		readonly 'declaration.macro.bracket': { readonly rules: 'macro.clause.case.match' };
@@ -42402,12 +42402,12 @@ export interface RustMap extends V.GrammarMap {
 			readonly lifetime: 'identifier.lifetime';
 		};
 		readonly 'declaration.parameter.variadic': { readonly attributes: 'attribute' };
+		readonly 'declaration.type.alias.public.restricted': { readonly path: 'identifier.qualified' };
 		readonly 'declaration.type.enum.public.restricted': { readonly path: 'identifier.qualified' };
 		readonly 'declaration.type.interface.trait.public.restricted': { readonly path: 'identifier.qualified' };
 		readonly 'declaration.type.struct.public.restricted': { readonly path: 'identifier.qualified' };
 		readonly 'declaration.type.struct.tuple.public.restricted': { readonly path: 'identifier.qualified' };
 		readonly 'declaration.type.struct.unit.public.restricted': { readonly path: 'identifier.qualified' };
-		readonly 'declaration.type.type_alias.public.restricted': { readonly path: 'identifier.qualified' };
 		readonly 'declaration.type.union.public.restricted': { readonly path: 'identifier.qualified' };
 		readonly 'declaration.type_parameter': { readonly attributes: 'attribute' };
 		readonly 'declaration.type_parameter.lifetime': {
@@ -42512,30 +42512,6 @@ export interface RustMap extends V.GrammarMap {
 					| SupertypeSurface<ScopedIdentifier, T.ParsedByKindId>;
 			};
 			readonly pattern: {
-				readonly 'identifier.qualified':
-					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
-					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
-					| SupertypeSurface<ScopedIdentifier, T.ParsedByKindId>;
-			};
-		};
-		readonly 'clause.import.list': {
-			readonly items: {
-				readonly 'identifier.qualified':
-					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
-					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
-					| SupertypeSurface<ScopedIdentifier, T.ParsedByKindId>;
-			};
-		};
-		readonly 'clause.import.list.scoped': {
-			readonly path: {
-				readonly 'identifier.qualified':
-					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
-					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
-					| SupertypeSurface<ScopedIdentifier, T.ParsedByKindId>;
-			};
-		};
-		readonly 'clause.import.wildcard': {
-			readonly path: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
 					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
@@ -43084,6 +43060,22 @@ export interface RustMap extends V.GrammarMap {
 					| SupertypeSurface<ScopedTypeIdentifier, T.ParsedByKindId>;
 			};
 		};
+		readonly 'declaration.import.list': {
+			readonly items: {
+				readonly 'identifier.qualified':
+					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
+					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
+					| SupertypeSurface<ScopedIdentifier, T.ParsedByKindId>;
+			};
+		};
+		readonly 'declaration.import.list.scoped': {
+			readonly path: {
+				readonly 'identifier.qualified':
+					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
+					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
+					| SupertypeSurface<ScopedIdentifier, T.ParsedByKindId>;
+			};
+		};
 		readonly 'declaration.import.package.public.restricted': {
 			readonly path: {
 				readonly 'identifier.qualified':
@@ -43093,6 +43085,14 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.import.specifier': {
+			readonly path: {
+				readonly 'identifier.qualified':
+					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
+					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
+					| SupertypeSurface<ScopedIdentifier, T.ParsedByKindId>;
+			};
+		};
+		readonly 'declaration.import.wildcard': {
 			readonly path: {
 				readonly 'identifier.qualified':
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
@@ -44170,6 +44170,60 @@ export interface RustMap extends V.GrammarMap {
 					| SupertypeSurface<ScopedIdentifier, T.ParsedByKindId>;
 			};
 		};
+		readonly 'declaration.type.alias': {
+			readonly value: {
+				readonly 'identifier.qualified':
+					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedTypeIdentifier['$type'] }>
+					| SupertypeSurface<ScopedTypeIdentifier, T.BoundByKindId>
+					| SupertypeSurface<ScopedTypeIdentifier, T.ParsedByKindId>;
+			};
+		};
+		readonly 'declaration.type.alias.associated': {
+			readonly bounds: {
+				readonly 'identifier.qualified':
+					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedTypeIdentifier['$type'] }>
+					| SupertypeSurface<ScopedTypeIdentifier, T.BoundByKindId>
+					| SupertypeSurface<ScopedTypeIdentifier, T.ParsedByKindId>;
+			};
+		};
+		readonly 'declaration.type.alias.private': {
+			readonly value: {
+				readonly 'identifier.qualified':
+					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedTypeIdentifier['$type'] }>
+					| SupertypeSurface<ScopedTypeIdentifier, T.BoundByKindId>
+					| SupertypeSurface<ScopedTypeIdentifier, T.ParsedByKindId>;
+			};
+		};
+		readonly 'declaration.type.alias.public': {
+			readonly value: {
+				readonly 'identifier.qualified':
+					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedTypeIdentifier['$type'] }>
+					| SupertypeSurface<ScopedTypeIdentifier, T.BoundByKindId>
+					| SupertypeSurface<ScopedTypeIdentifier, T.ParsedByKindId>;
+			};
+		};
+		readonly 'declaration.type.alias.public.internal': {
+			readonly value: {
+				readonly 'identifier.qualified':
+					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedTypeIdentifier['$type'] }>
+					| SupertypeSurface<ScopedTypeIdentifier, T.BoundByKindId>
+					| SupertypeSurface<ScopedTypeIdentifier, T.ParsedByKindId>;
+			};
+		};
+		readonly 'declaration.type.alias.public.restricted': {
+			readonly path: {
+				readonly 'identifier.qualified':
+					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
+					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
+					| SupertypeSurface<ScopedIdentifier, T.ParsedByKindId>;
+			};
+			readonly value: {
+				readonly 'identifier.qualified':
+					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedTypeIdentifier['$type'] }>
+					| SupertypeSurface<ScopedTypeIdentifier, T.BoundByKindId>
+					| SupertypeSurface<ScopedTypeIdentifier, T.ParsedByKindId>;
+			};
+		};
 		readonly 'declaration.type.enum.public.restricted': {
 			readonly path: {
 				readonly 'identifier.qualified':
@@ -44246,60 +44300,6 @@ export interface RustMap extends V.GrammarMap {
 					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
 					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
 					| SupertypeSurface<ScopedIdentifier, T.ParsedByKindId>;
-			};
-		};
-		readonly 'declaration.type.type_alias': {
-			readonly value: {
-				readonly 'identifier.qualified':
-					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedTypeIdentifier['$type'] }>
-					| SupertypeSurface<ScopedTypeIdentifier, T.BoundByKindId>
-					| SupertypeSurface<ScopedTypeIdentifier, T.ParsedByKindId>;
-			};
-		};
-		readonly 'declaration.type.type_alias.associated': {
-			readonly bounds: {
-				readonly 'identifier.qualified':
-					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedTypeIdentifier['$type'] }>
-					| SupertypeSurface<ScopedTypeIdentifier, T.BoundByKindId>
-					| SupertypeSurface<ScopedTypeIdentifier, T.ParsedByKindId>;
-			};
-		};
-		readonly 'declaration.type.type_alias.private': {
-			readonly value: {
-				readonly 'identifier.qualified':
-					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedTypeIdentifier['$type'] }>
-					| SupertypeSurface<ScopedTypeIdentifier, T.BoundByKindId>
-					| SupertypeSurface<ScopedTypeIdentifier, T.ParsedByKindId>;
-			};
-		};
-		readonly 'declaration.type.type_alias.public': {
-			readonly value: {
-				readonly 'identifier.qualified':
-					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedTypeIdentifier['$type'] }>
-					| SupertypeSurface<ScopedTypeIdentifier, T.BoundByKindId>
-					| SupertypeSurface<ScopedTypeIdentifier, T.ParsedByKindId>;
-			};
-		};
-		readonly 'declaration.type.type_alias.public.internal': {
-			readonly value: {
-				readonly 'identifier.qualified':
-					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedTypeIdentifier['$type'] }>
-					| SupertypeSurface<ScopedTypeIdentifier, T.BoundByKindId>
-					| SupertypeSurface<ScopedTypeIdentifier, T.ParsedByKindId>;
-			};
-		};
-		readonly 'declaration.type.type_alias.public.restricted': {
-			readonly path: {
-				readonly 'identifier.qualified':
-					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedIdentifier['$type'] }>
-					| SupertypeSurface<ScopedIdentifier, T.BoundByKindId>
-					| SupertypeSurface<ScopedIdentifier, T.ParsedByKindId>;
-			};
-			readonly value: {
-				readonly 'identifier.qualified':
-					| Exclude<RustMap['nodes']['identifier.qualified'], { readonly $type: ScopedTypeIdentifier['$type'] }>
-					| SupertypeSurface<ScopedTypeIdentifier, T.BoundByKindId>
-					| SupertypeSurface<ScopedTypeIdentifier, T.ParsedByKindId>;
 			};
 		};
 		readonly 'declaration.type.union.public.restricted': {
@@ -46444,6 +46444,36 @@ export interface RustMap extends V.GrammarMap {
 			T.BoundByKindId,
 			T.ParsedByKindId
 		>;
+		readonly 'declaration.type.alias': V.NodesOf<
+			{ readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.alias.associated': V.NodesOf<
+			{ readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.alias.private': V.NodesOf<
+			{ readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.alias.public': V.NodesOf<
+			{ readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.alias.public.internal': V.NodesOf<
+			{ readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.alias.public.restricted': V.NodesOf<
+			{ readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
 		readonly 'declaration.type.enum': V.NodesOf<
 			{ readonly members: TSKindId.AttributedEnumVariant; readonly typeParameters: TSKindId.AttributedTypeParameter },
 			T.BoundByKindId,
@@ -46580,36 +46610,6 @@ export interface RustMap extends V.GrammarMap {
 			T.ParsedByKindId
 		>;
 		readonly 'declaration.type.struct.unit.public.restricted': V.NodesOf<
-			{ readonly typeParameters: TSKindId.AttributedTypeParameter },
-			T.BoundByKindId,
-			T.ParsedByKindId
-		>;
-		readonly 'declaration.type.type_alias': V.NodesOf<
-			{ readonly typeParameters: TSKindId.AttributedTypeParameter },
-			T.BoundByKindId,
-			T.ParsedByKindId
-		>;
-		readonly 'declaration.type.type_alias.associated': V.NodesOf<
-			{ readonly typeParameters: TSKindId.AttributedTypeParameter },
-			T.BoundByKindId,
-			T.ParsedByKindId
-		>;
-		readonly 'declaration.type.type_alias.private': V.NodesOf<
-			{ readonly typeParameters: TSKindId.AttributedTypeParameter },
-			T.BoundByKindId,
-			T.ParsedByKindId
-		>;
-		readonly 'declaration.type.type_alias.public': V.NodesOf<
-			{ readonly typeParameters: TSKindId.AttributedTypeParameter },
-			T.BoundByKindId,
-			T.ParsedByKindId
-		>;
-		readonly 'declaration.type.type_alias.public.internal': V.NodesOf<
-			{ readonly typeParameters: TSKindId.AttributedTypeParameter },
-			T.BoundByKindId,
-			T.ParsedByKindId
-		>;
-		readonly 'declaration.type.type_alias.public.restricted': V.NodesOf<
 			{ readonly typeParameters: TSKindId.AttributedTypeParameter },
 			T.BoundByKindId,
 			T.ParsedByKindId
@@ -47151,28 +47151,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'pattern.expression.range.inclusive.legacy': 'legacy';
 				readonly 'pattern.expression.reference': 'reference';
 				readonly 'pattern.statement.block.const': 'const';
-			};
-		};
-		readonly 'clause.import.list': {
-			readonly items: {
-				readonly 'clause.import.list': 'list';
-				readonly 'clause.import.list.scoped': 'scoped';
-				readonly 'clause.import.wildcard': 'wildcard';
-				readonly 'declaration.import.specifier': 'specifier';
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple' | 'identifier';
-			};
-		};
-		readonly 'clause.import.list.scoped': {
-			readonly path: {
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple' | 'identifier';
-			};
-		};
-		readonly 'clause.import.wildcard': {
-			readonly path: {
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 		};
 		readonly 'clause.let': {
@@ -48040,6 +48018,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -48065,12 +48049,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -48191,6 +48169,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -48216,12 +48200,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -48493,6 +48471,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -48518,12 +48502,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -48795,6 +48773,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -48820,12 +48804,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -49097,6 +49075,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -49122,12 +49106,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -49399,6 +49377,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -49424,12 +49408,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -49705,6 +49683,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -49730,12 +49714,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -50002,6 +49980,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -50027,12 +50011,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -50299,6 +50277,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -50324,12 +50308,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -50596,6 +50574,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -50621,12 +50605,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -50897,6 +50875,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -50922,12 +50906,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -51597,6 +51575,22 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type_parameter.value': 'value';
 			};
 		};
+		readonly 'declaration.import.list': {
+			readonly items: {
+				readonly 'declaration.import.list': 'list';
+				readonly 'declaration.import.list.scoped': 'scoped';
+				readonly 'declaration.import.specifier': 'specifier';
+				readonly 'declaration.import.wildcard': 'wildcard';
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
+		};
+		readonly 'declaration.import.list.scoped': {
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
+		};
 		readonly 'declaration.import.package': {
 			readonly module: { readonly 'identifier.simple': 'simple' | 'identifier' };
 			readonly name: { readonly 'identifier.simple': 'identifier' };
@@ -51623,6 +51617,12 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'declaration.import.specifier': {
 			readonly name: { readonly 'identifier.simple': 'identifier' };
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
+		};
+		readonly 'declaration.import.wildcard': {
 			readonly path: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.simple': 'simple' | 'identifier';
@@ -53188,6 +53188,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -53213,12 +53219,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -53490,6 +53490,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -53515,12 +53521,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -53792,6 +53792,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -53817,12 +53823,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -54094,6 +54094,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -54119,12 +54125,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -54396,6 +54396,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -54421,12 +54427,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -54702,6 +54702,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -54727,12 +54733,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -54999,6 +54999,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -55024,12 +55030,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -55296,6 +55296,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -55321,12 +55327,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -55593,6 +55593,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -55618,12 +55624,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -55894,6 +55894,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -55919,12 +55925,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -57157,6 +57157,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -57182,12 +57188,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -57459,6 +57459,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -57484,12 +57490,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -57761,6 +57761,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -57786,12 +57792,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -58063,6 +58063,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -58088,12 +58094,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -58365,6 +58365,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -58390,12 +58396,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -58671,6 +58671,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -58696,12 +58702,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -58968,6 +58968,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -58993,12 +58999,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -59265,6 +59265,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -59290,12 +59296,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -59562,6 +59562,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -59587,12 +59593,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -59863,6 +59863,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -59888,12 +59894,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -60123,6 +60123,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -60148,12 +60154,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -60219,6 +60219,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -60244,12 +60250,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -60311,6 +60311,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -60336,12 +60342,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -60403,6 +60403,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -60428,12 +60434,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -60495,6 +60495,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -60520,12 +60526,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -60591,6 +60591,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -60616,12 +60622,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -60740,6 +60740,167 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'pattern.expression.range.inclusive.legacy': 'legacy';
 				readonly 'pattern.expression.reference': 'reference';
 				readonly 'pattern.statement.block.const': 'const';
+			};
+		};
+		readonly 'declaration.type.alias': {
+			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
+			readonly typeParameters: {
+				readonly 'declaration.type_parameter': 'type_parameter';
+				readonly 'declaration.type_parameter.lifetime': 'lifetime';
+				readonly 'declaration.type_parameter.value': 'value';
+			};
+			readonly value: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+				readonly 'type.abstract': 'abstract';
+				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
+				readonly 'type.expression.call.macro': 'macro';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.list.sized': 'sized';
+				readonly 'type.expression.collection.tuple': 'tuple';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.function.extern': 'extern';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.reference': 'reference';
+				readonly 'type.expression.reference.raw': 'raw';
+			};
+		};
+		readonly 'declaration.type.alias.associated': {
+			readonly bounds: {
+				readonly 'clause.bounds.higher_ranked': 'higher_ranked';
+				readonly 'clause.bounds.removed': 'removed';
+				readonly 'element.predicate': 'predicate';
+				readonly 'element.predicate.lifetime': 'predicate.lifetime';
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+				readonly 'type.abstract': 'abstract';
+				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.expression.call.macro': 'macro';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.list.sized': 'sized';
+				readonly 'type.expression.collection.tuple': 'tuple';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.reference': 'reference';
+				readonly 'type.expression.reference.raw': 'raw';
+			};
+			readonly name: { readonly 'identifier.simple': 'identifier' };
+			readonly typeParameters: {
+				readonly 'declaration.type_parameter': 'type_parameter';
+				readonly 'declaration.type_parameter.lifetime': 'lifetime';
+				readonly 'declaration.type_parameter.value': 'value';
+			};
+		};
+		readonly 'declaration.type.alias.private': {
+			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
+			readonly typeParameters: {
+				readonly 'declaration.type_parameter': 'type_parameter';
+				readonly 'declaration.type_parameter.lifetime': 'lifetime';
+				readonly 'declaration.type_parameter.value': 'value';
+			};
+			readonly value: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+				readonly 'type.abstract': 'abstract';
+				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
+				readonly 'type.expression.call.macro': 'macro';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.list.sized': 'sized';
+				readonly 'type.expression.collection.tuple': 'tuple';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.function.extern': 'extern';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.reference': 'reference';
+				readonly 'type.expression.reference.raw': 'raw';
+			};
+		};
+		readonly 'declaration.type.alias.public': {
+			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
+			readonly typeParameters: {
+				readonly 'declaration.type_parameter': 'type_parameter';
+				readonly 'declaration.type_parameter.lifetime': 'lifetime';
+				readonly 'declaration.type_parameter.value': 'value';
+			};
+			readonly value: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+				readonly 'type.abstract': 'abstract';
+				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
+				readonly 'type.expression.call.macro': 'macro';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.list.sized': 'sized';
+				readonly 'type.expression.collection.tuple': 'tuple';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.function.extern': 'extern';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.reference': 'reference';
+				readonly 'type.expression.reference.raw': 'raw';
+			};
+		};
+		readonly 'declaration.type.alias.public.internal': {
+			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
+			readonly typeParameters: {
+				readonly 'declaration.type_parameter': 'type_parameter';
+				readonly 'declaration.type_parameter.lifetime': 'lifetime';
+				readonly 'declaration.type_parameter.value': 'value';
+			};
+			readonly value: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+				readonly 'type.abstract': 'abstract';
+				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
+				readonly 'type.expression.call.macro': 'macro';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.list.sized': 'sized';
+				readonly 'type.expression.collection.tuple': 'tuple';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.function.extern': 'extern';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.reference': 'reference';
+				readonly 'type.expression.reference.raw': 'raw';
+			};
+		};
+		readonly 'declaration.type.alias.public.restricted': {
+			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
+			readonly name: { readonly 'identifier.simple': 'identifier' };
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
+			readonly typeParameters: {
+				readonly 'declaration.type_parameter': 'type_parameter';
+				readonly 'declaration.type_parameter.lifetime': 'lifetime';
+				readonly 'declaration.type_parameter.value': 'value';
+			};
+			readonly value: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+				readonly 'type.abstract': 'abstract';
+				readonly 'type.dynamic': 'dynamic';
+				readonly 'type.dynamic.bare': 'bare';
+				readonly 'type.expression.call.macro': 'macro';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.list.sized': 'sized';
+				readonly 'type.expression.collection.tuple': 'tuple';
+				readonly 'type.expression.function': 'function';
+				readonly 'type.expression.function.extern': 'extern';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.parenthesized': 'parenthesized';
+				readonly 'type.expression.reference': 'reference';
+				readonly 'type.expression.reference.raw': 'raw';
 			};
 		};
 		readonly 'declaration.type.enum': {
@@ -60957,6 +61118,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -60982,12 +61149,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -61093,6 +61254,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -61118,12 +61285,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -61229,6 +61390,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -61254,12 +61421,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -61365,6 +61526,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -61390,12 +61557,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -61501,6 +61662,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -61526,12 +61693,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -61775,167 +61936,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.lifetime': 'lifetime';
 				readonly 'declaration.type_parameter.value': 'value';
-			};
-		};
-		readonly 'declaration.type.type_alias': {
-			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
-			readonly name: { readonly 'identifier.simple': 'identifier' };
-			readonly typeParameters: {
-				readonly 'declaration.type_parameter': 'type_parameter';
-				readonly 'declaration.type_parameter.lifetime': 'lifetime';
-				readonly 'declaration.type_parameter.value': 'value';
-			};
-			readonly value: {
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple' | 'identifier';
-				readonly 'type.abstract': 'abstract';
-				readonly 'type.dynamic': 'dynamic';
-				readonly 'type.dynamic.bare': 'bare';
-				readonly 'type.expression.call.macro': 'macro';
-				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.sized': 'sized';
-				readonly 'type.expression.collection.tuple': 'tuple';
-				readonly 'type.expression.function': 'function';
-				readonly 'type.expression.function.extern': 'extern';
-				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.expression.parenthesized': 'parenthesized';
-				readonly 'type.expression.reference': 'reference';
-				readonly 'type.expression.reference.raw': 'raw';
-			};
-		};
-		readonly 'declaration.type.type_alias.associated': {
-			readonly bounds: {
-				readonly 'clause.bounds.higher_ranked': 'higher_ranked';
-				readonly 'clause.bounds.removed': 'removed';
-				readonly 'element.predicate': 'predicate';
-				readonly 'element.predicate.lifetime': 'predicate.lifetime';
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple' | 'identifier';
-				readonly 'type.abstract': 'abstract';
-				readonly 'type.dynamic': 'dynamic';
-				readonly 'type.expression.call.macro': 'macro';
-				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.sized': 'sized';
-				readonly 'type.expression.collection.tuple': 'tuple';
-				readonly 'type.expression.function': 'function';
-				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.expression.parenthesized': 'parenthesized';
-				readonly 'type.expression.reference': 'reference';
-				readonly 'type.expression.reference.raw': 'raw';
-			};
-			readonly name: { readonly 'identifier.simple': 'identifier' };
-			readonly typeParameters: {
-				readonly 'declaration.type_parameter': 'type_parameter';
-				readonly 'declaration.type_parameter.lifetime': 'lifetime';
-				readonly 'declaration.type_parameter.value': 'value';
-			};
-		};
-		readonly 'declaration.type.type_alias.private': {
-			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
-			readonly name: { readonly 'identifier.simple': 'identifier' };
-			readonly typeParameters: {
-				readonly 'declaration.type_parameter': 'type_parameter';
-				readonly 'declaration.type_parameter.lifetime': 'lifetime';
-				readonly 'declaration.type_parameter.value': 'value';
-			};
-			readonly value: {
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple' | 'identifier';
-				readonly 'type.abstract': 'abstract';
-				readonly 'type.dynamic': 'dynamic';
-				readonly 'type.dynamic.bare': 'bare';
-				readonly 'type.expression.call.macro': 'macro';
-				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.sized': 'sized';
-				readonly 'type.expression.collection.tuple': 'tuple';
-				readonly 'type.expression.function': 'function';
-				readonly 'type.expression.function.extern': 'extern';
-				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.expression.parenthesized': 'parenthesized';
-				readonly 'type.expression.reference': 'reference';
-				readonly 'type.expression.reference.raw': 'raw';
-			};
-		};
-		readonly 'declaration.type.type_alias.public': {
-			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
-			readonly name: { readonly 'identifier.simple': 'identifier' };
-			readonly typeParameters: {
-				readonly 'declaration.type_parameter': 'type_parameter';
-				readonly 'declaration.type_parameter.lifetime': 'lifetime';
-				readonly 'declaration.type_parameter.value': 'value';
-			};
-			readonly value: {
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple' | 'identifier';
-				readonly 'type.abstract': 'abstract';
-				readonly 'type.dynamic': 'dynamic';
-				readonly 'type.dynamic.bare': 'bare';
-				readonly 'type.expression.call.macro': 'macro';
-				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.sized': 'sized';
-				readonly 'type.expression.collection.tuple': 'tuple';
-				readonly 'type.expression.function': 'function';
-				readonly 'type.expression.function.extern': 'extern';
-				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.expression.parenthesized': 'parenthesized';
-				readonly 'type.expression.reference': 'reference';
-				readonly 'type.expression.reference.raw': 'raw';
-			};
-		};
-		readonly 'declaration.type.type_alias.public.internal': {
-			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
-			readonly name: { readonly 'identifier.simple': 'identifier' };
-			readonly typeParameters: {
-				readonly 'declaration.type_parameter': 'type_parameter';
-				readonly 'declaration.type_parameter.lifetime': 'lifetime';
-				readonly 'declaration.type_parameter.value': 'value';
-			};
-			readonly value: {
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple' | 'identifier';
-				readonly 'type.abstract': 'abstract';
-				readonly 'type.dynamic': 'dynamic';
-				readonly 'type.dynamic.bare': 'bare';
-				readonly 'type.expression.call.macro': 'macro';
-				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.sized': 'sized';
-				readonly 'type.expression.collection.tuple': 'tuple';
-				readonly 'type.expression.function': 'function';
-				readonly 'type.expression.function.extern': 'extern';
-				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.expression.parenthesized': 'parenthesized';
-				readonly 'type.expression.reference': 'reference';
-				readonly 'type.expression.reference.raw': 'raw';
-			};
-		};
-		readonly 'declaration.type.type_alias.public.restricted': {
-			readonly bounds: { readonly 'element.predicate': 'predicate'; readonly 'element.predicate.lifetime': 'lifetime' };
-			readonly name: { readonly 'identifier.simple': 'identifier' };
-			readonly path: {
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple' | 'identifier';
-			};
-			readonly typeParameters: {
-				readonly 'declaration.type_parameter': 'type_parameter';
-				readonly 'declaration.type_parameter.lifetime': 'lifetime';
-				readonly 'declaration.type_parameter.value': 'value';
-			};
-			readonly value: {
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple' | 'identifier';
-				readonly 'type.abstract': 'abstract';
-				readonly 'type.dynamic': 'dynamic';
-				readonly 'type.dynamic.bare': 'bare';
-				readonly 'type.expression.call.macro': 'macro';
-				readonly 'type.expression.collection.list': 'list';
-				readonly 'type.expression.collection.list.sized': 'sized';
-				readonly 'type.expression.collection.tuple': 'tuple';
-				readonly 'type.expression.function': 'function';
-				readonly 'type.expression.function.extern': 'extern';
-				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.expression.parenthesized': 'parenthesized';
-				readonly 'type.expression.reference': 'reference';
-				readonly 'type.expression.reference.raw': 'raw';
 			};
 		};
 		readonly 'declaration.type.union': {
@@ -69304,6 +69304,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -69329,12 +69335,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -71170,6 +71170,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -71195,12 +71201,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -72209,6 +72209,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -72234,12 +72240,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -72463,6 +72463,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -72488,12 +72494,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -72717,6 +72717,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -72742,12 +72748,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -72971,6 +72971,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -72996,12 +73002,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -73225,6 +73225,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -73250,12 +73256,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -73479,6 +73479,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -73504,12 +73510,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -73733,6 +73733,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -73758,12 +73764,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -74158,6 +74158,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -74183,12 +74189,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -74372,50 +74372,50 @@ export interface RustMap extends V.GrammarMap {
 		};
 		readonly 'statement.import': {
 			readonly argument: {
-				readonly 'clause.import.list': 'list';
-				readonly 'clause.import.list.scoped': 'scoped';
-				readonly 'clause.import.wildcard': 'wildcard';
+				readonly 'declaration.import.list': 'list';
+				readonly 'declaration.import.list.scoped': 'scoped';
 				readonly 'declaration.import.specifier': 'specifier';
+				readonly 'declaration.import.wildcard': 'wildcard';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 		};
 		readonly 'statement.import.private': {
 			readonly argument: {
-				readonly 'clause.import.list': 'list';
-				readonly 'clause.import.list.scoped': 'scoped';
-				readonly 'clause.import.wildcard': 'wildcard';
+				readonly 'declaration.import.list': 'list';
+				readonly 'declaration.import.list.scoped': 'scoped';
 				readonly 'declaration.import.specifier': 'specifier';
+				readonly 'declaration.import.wildcard': 'wildcard';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 		};
 		readonly 'statement.import.public': {
 			readonly argument: {
-				readonly 'clause.import.list': 'list';
-				readonly 'clause.import.list.scoped': 'scoped';
-				readonly 'clause.import.wildcard': 'wildcard';
+				readonly 'declaration.import.list': 'list';
+				readonly 'declaration.import.list.scoped': 'scoped';
 				readonly 'declaration.import.specifier': 'specifier';
+				readonly 'declaration.import.wildcard': 'wildcard';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 		};
 		readonly 'statement.import.public.internal': {
 			readonly argument: {
-				readonly 'clause.import.list': 'list';
-				readonly 'clause.import.list.scoped': 'scoped';
-				readonly 'clause.import.wildcard': 'wildcard';
+				readonly 'declaration.import.list': 'list';
+				readonly 'declaration.import.list.scoped': 'scoped';
 				readonly 'declaration.import.specifier': 'specifier';
+				readonly 'declaration.import.wildcard': 'wildcard';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 		};
 		readonly 'statement.import.public.restricted': {
 			readonly argument: {
-				readonly 'clause.import.list': 'list';
-				readonly 'clause.import.list.scoped': 'scoped';
-				readonly 'clause.import.wildcard': 'wildcard';
+				readonly 'declaration.import.list': 'list';
+				readonly 'declaration.import.list.scoped': 'scoped';
 				readonly 'declaration.import.specifier': 'specifier';
+				readonly 'declaration.import.wildcard': 'wildcard';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
@@ -74466,6 +74466,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -74491,12 +74497,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -74803,6 +74803,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -74828,12 +74834,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';
@@ -75174,6 +75174,12 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.module.public': 'module.public';
 				readonly 'declaration.module.public.internal': 'module.public.internal';
 				readonly 'declaration.module.public.restricted': 'module.public.restricted';
+				readonly 'declaration.type.alias': 'alias';
+				readonly 'declaration.type.alias.associated': 'associated';
+				readonly 'declaration.type.alias.private': 'alias.private';
+				readonly 'declaration.type.alias.public': 'alias.public';
+				readonly 'declaration.type.alias.public.internal': 'alias.public.internal';
+				readonly 'declaration.type.alias.public.restricted': 'alias.public.restricted';
 				readonly 'declaration.type.enum': 'enum';
 				readonly 'declaration.type.enum.private': 'enum.private';
 				readonly 'declaration.type.enum.public': 'enum.public';
@@ -75199,12 +75205,6 @@ export interface RustMap extends V.GrammarMap {
 				readonly 'declaration.type.struct.unit.public': 'unit.public';
 				readonly 'declaration.type.struct.unit.public.internal': 'unit.public.internal';
 				readonly 'declaration.type.struct.unit.public.restricted': 'unit.public.restricted';
-				readonly 'declaration.type.type_alias': 'type_alias';
-				readonly 'declaration.type.type_alias.associated': 'associated';
-				readonly 'declaration.type.type_alias.private': 'type_alias.private';
-				readonly 'declaration.type.type_alias.public': 'type_alias.public';
-				readonly 'declaration.type.type_alias.public.internal': 'type_alias.public.internal';
-				readonly 'declaration.type.type_alias.public.restricted': 'type_alias.public.restricted';
 				readonly 'declaration.type.union': 'union';
 				readonly 'declaration.type.union.private': 'union.private';
 				readonly 'declaration.type.union.public': 'union.public';

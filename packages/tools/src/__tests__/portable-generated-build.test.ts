@@ -516,7 +516,7 @@ describe('a fixed-text arm builds as its kind id', () => {
 	it.each([
 		['python', 'statement.break', 'break'],
 		['python', 'statement.continue', 'continue'],
-		['python', 'clause.import.wildcard', '*'],
+		['python', 'declaration.import.wildcard', '*'],
 		['typescript', 'clause.case.label.default', 'default']
 	] as const)('%s: %s takes the text %j its read gives at the root, and builds what its structure builds', async (grammar, path, text) => {
 		using engine = await createEngine(await languageByName(grammar), { api: 'strict' });

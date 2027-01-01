@@ -102,13 +102,13 @@ describe('emitGrammarMap, python', () => {
 
 	it("overrides a slot holding a token claimed as a path with the text it reads as, not the path's view", () => {
 		const names = armsAt(map, 'statement.import.from', 'names');
-		expect(names).toContain('V.Text<PythonMap, "clause.import.wildcard">');
-		expect(names).not.toContain('V.Read<PythonMap, "clause.import.wildcard">');
+		expect(names).toContain('V.Text<PythonMap, "declaration.import.wildcard">');
+		expect(names).not.toContain('V.Read<PythonMap, "declaration.import.wildcard">');
 	});
 
 	it('overrides a text path with the texts the grammar reads at it', () => {
-		expect(entryOf(map, 'clause.import.wildcard')).toContain(
-			'\t\t\treadonly $text: PortableTexts["clause.import.wildcard"];'
+		expect(entryOf(map, 'declaration.import.wildcard')).toContain(
+			'\t\t\treadonly $text: PortableTexts["declaration.import.wildcard"];'
 		);
 	});
 
@@ -239,7 +239,7 @@ describe('emitGrammarMap, typescript', () => {
 	});
 
 	it('overrides no slot of a path the vocabulary declares as text', () => {
-		expect(entryOf(map, 'expression.call.import')?.split('\n').slice(1)).toEqual(['\t\t\treadonly $text: PortableTexts["expression.call.import"];']);
+		expect(entryOf(map, 'expression.meta')?.split('\n').slice(1)).toEqual(['\t\t\treadonly $text: PortableTexts["expression.meta"];', '\t\t\treadonly $forms: never;']);
 	});
 });
 

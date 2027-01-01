@@ -36,7 +36,6 @@
 		},
 		"clause": {
 			"ids": [
-				245,
 				215,
 				310,
 				239,
@@ -124,28 +123,6 @@
 			"structurePaths": {
 				"under": [
 					"clause.catch"
-				],
-				"also": []
-			}
-		},
-		"clause.import": {
-			"ids": [
-				245
-			],
-			"structurePaths": {
-				"under": [
-					"clause.import"
-				],
-				"also": []
-			}
-		},
-		"clause.import.wildcard": {
-			"ids": [
-				245
-			],
-			"structurePaths": {
-				"under": [
-					"clause.import.wildcard"
 				],
 				"also": []
 			}
@@ -270,6 +247,7 @@
 			"ids": [
 				268,
 				270,
+				245,
 				250,
 				297,
 				275,
@@ -330,6 +308,28 @@
 			"structurePaths": {
 				"under": [
 					"declaration.constant.public"
+				],
+				"also": []
+			}
+		},
+		"declaration.import": {
+			"ids": [
+				245
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.import"
+				],
+				"also": []
+			}
+		},
+		"declaration.import.wildcard": {
+			"ids": [
+				245
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.import.wildcard"
 				],
 				"also": []
 			}
@@ -3099,6 +3099,7 @@
 				279,
 				206,
 				169,
+				245,
 				170,
 				5,
 				203,
@@ -3245,6 +3246,17 @@
 				"also": []
 			}
 		},
+		"statement.break.yield": {
+			"ids": [
+				211
+			],
+			"structurePaths": {
+				"under": [
+					"statement.break.yield"
+				],
+				"also": []
+			}
+		},
 		"statement.continue": {
 			"ids": [
 				209
@@ -3260,6 +3272,7 @@
 			"ids": [
 				268,
 				270,
+				245,
 				250,
 				297,
 				275,
@@ -5290,7 +5303,7 @@
 		],
 		"211": [
 			{
-				"path": "statement.break",
+				"path": "statement.break.yield",
 				"within": [],
 				"test": []
 			}
@@ -5430,7 +5443,7 @@
 		],
 		"245": [
 			{
-				"path": "clause.import.wildcard",
+				"path": "declaration.import.wildcard",
 				"within": [],
 				"test": []
 			}

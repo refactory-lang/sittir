@@ -105,7 +105,8 @@ const rows: ReadonlyArray<readonly [row: string, source: string, path: string, r
 	['D4', 'f(key=1)\n', 'argument.named', { parameter: 'key' }, ['name']],
 	['D9', 'match p:\n    case Point(x=px):\n        pass\n', 'pattern.element.struct.field', { member: 'x' }, ['name', 'field']],
 	['D16', 'from a.b import c\n', 'statement.import.from', { module: { $path: 'identifier.qualified' } }, ['moduleName']],
-	['D16', 'from .. import x\n', 'clause.import.relative', { level: 2 }, ['name', 'module']],
+	['D16', 'from .. import x\n', 'statement.import.from', { level: 2, names: [{ $path: 'identifier.qualified', name: 'x' }] }, ['name', 'module']],
+	['D16', 'from .. m import x\n', 'statement.import.from', { level: 2, module: { $path: 'identifier.qualified', name: 'm' }, names: [{ $path: 'identifier.qualified', name: 'x' }] }, ['name', 'moduleName']],
 	['D15', 'import a.b as c\n', 'declaration.import.namespace', { module: { $path: 'identifier.qualified' }, name: 'c' }, ['rename', 'alias', 'export']],
 	['D15', 'import a, b as c\n', 'declaration.import.namespace', { module: { $path: 'identifier.qualified', name: 'b' }, name: 'c' }, ['rename', 'alias', 'export']],
 	['D15', 'from m import x as y\n', 'declaration.import.specifier', { export: { $path: 'identifier.qualified', name: 'x' }, name: 'y' }, ['rename', 'alias', 'module']],
@@ -220,7 +221,7 @@ describe.each(Object.entries(engines))('python reads take the compiler names, an
 
 	it('D16: a relative import reads its module, and builds it after the dots with a space, which no option reaches yet', async () => {
 		const { read: readOf, build } = await runtime;
-		const [relative] = readsAt(readOf(engine.parse('from .m import x\n') as never), 'clause.import.relative');
+		const [relative] = readsAt(readOf(engine.parse('from .m import x\n') as never), 'statement.import.from');
 		expect(relative).toMatchObject({ level: 1, module: { $path: 'identifier.qualified', name: 'm' } });
 		expect(relative).not.toHaveProperty('name');
 		expect(String(engine.render(build(readOf(engine.parse('from .m import x\n') as never) as never) as never))).toBe('from . m import x\n');

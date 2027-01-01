@@ -38,8 +38,8 @@ export namespace Declaration {
 				>[];
 			}
 		}
-		export namespace TypeAlias {
-			export interface Associated<G extends GrammarMap, K extends Under<'declaration.type.type_alias.associated'> = 'declaration.type.type_alias.associated'> {
+		export namespace Alias {
+			export interface Associated<G extends GrammarMap, K extends Under<'declaration.type.alias.associated'> = 'declaration.type.alias.associated'> {
 				readonly typeParameters?: Slot<
 					G,
 					K,

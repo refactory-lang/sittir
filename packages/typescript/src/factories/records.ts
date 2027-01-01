@@ -7974,9 +7974,13 @@ export function buildExportDeclarationNamed(
 
 export function buildExportDeclarationFrom<
 	ExportClauseSlot extends T.ExportDeclarationFrom.Config['exportClause'],
-	SourceSlot extends T.ExportDeclarationFrom.Config['source']
+	SourceSlot extends T.ExportDeclarationFrom.Config['source'],
+	AttributesSlot extends T.ExportDeclarationFrom.Config['attributes']
 >(
-	config: RefusingConfig<T.ExportDeclarationFrom.Config, { exportClause: ExportClauseSlot; source: SourceSlot }>,
+	config: RefusingConfig<
+		T.ExportDeclarationFrom.Config,
+		{ exportClause: ExportClauseSlot; source: SourceSlot; attributes: AttributesSlot }
+	>,
 	options?: T.ExportDeclarationFrom.Options
 ): T.ExportDeclarationFrom.Bound;
 export function buildExportDeclarationFrom(
@@ -7984,7 +7988,7 @@ export function buildExportDeclarationFrom(
 	options?: T.ExportDeclarationFrom.Options
 ): T.ExportDeclarationFrom.Bound {
 	currentHandle()?.admit?.(TSKindId.ExportDeclarationFrom, [config]);
-	const { _type_only, _export_clause, _source, _terminator } = D.buildExportDeclarationFrom$data(
+	const { _type_only, _export_clause, _source, _attributes, _terminator } = D.buildExportDeclarationFrom$data(
 		config,
 		options,
 		buildReexportClause,
@@ -7996,16 +8000,24 @@ export function buildExportDeclarationFrom(
 			typeOnly: _type_only,
 			exportClause: _export_clause,
 			source: _source,
+			attributes: _attributes,
 			terminator: _terminator
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ExportDeclarationFrom as const, { _type_only, _export_clause, _source, _terminator });
+	handle?.verifyStored?.(TSKindId.ExportDeclarationFrom as const, {
+		_type_only,
+		_export_clause,
+		_source,
+		_attributes,
+		_terminator
+	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ExportDeclarationFrom as const);
 		if (_type_only) storeFlag(record.data, record.base + 2, 1);
 		storeCell(arena, record, 3, _export_clause);
 		storeCell(arena, record, 4, _source);
-		storeCell(arena, record, 5, _terminator);
+		storeCell(arena, record, 5, _attributes);
+		storeCell(arena, record, 6, _terminator);
 		const node = arena.view(record);
 		return node as unknown as T.ExportDeclarationFrom.Bound;
 	});
@@ -8013,9 +8025,13 @@ export function buildExportDeclarationFrom(
 
 export function buildExportDeclarationNamespace<
 	NamesSlot extends T.ExportDeclarationNamespace.Config['names'],
-	SourceSlot extends T.ExportDeclarationNamespace.Config['source']
+	SourceSlot extends T.ExportDeclarationNamespace.Config['source'],
+	AttributesSlot extends T.ExportDeclarationNamespace.Config['attributes']
 >(
-	config: RefusingConfig<T.ExportDeclarationNamespace.Config, { names: NamesSlot; source: SourceSlot }>,
+	config: RefusingConfig<
+		T.ExportDeclarationNamespace.Config,
+		{ names: NamesSlot; source: SourceSlot; attributes: AttributesSlot }
+	>,
 	options?: T.ExportDeclarationNamespace.Options
 ): T.ExportDeclarationNamespace.Bound;
 export function buildExportDeclarationNamespace(
@@ -8023,30 +8039,44 @@ export function buildExportDeclarationNamespace(
 	options?: T.ExportDeclarationNamespace.Options
 ): T.ExportDeclarationNamespace.Bound {
 	currentHandle()?.admit?.(TSKindId.ExportDeclarationNamespace, [config]);
-	const { _type_only, _names, _source, _terminator } = D.buildExportDeclarationNamespace$data(config, options);
+	const { _type_only, _names, _source, _attributes, _terminator } = D.buildExportDeclarationNamespace$data(
+		config,
+		options
+	);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'export_declaration_namespace', {
 			typeOnly: _type_only,
 			names: _names,
 			source: _source,
+			attributes: _attributes,
 			terminator: _terminator
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ExportDeclarationNamespace as const, { _type_only, _names, _source, _terminator });
+	handle?.verifyStored?.(TSKindId.ExportDeclarationNamespace as const, {
+		_type_only,
+		_names,
+		_source,
+		_attributes,
+		_terminator
+	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ExportDeclarationNamespace as const);
 		if (_type_only) storeFlag(record.data, record.base + 2, 1);
 		storeCell(arena, record, 3, _names);
 		storeCell(arena, record, 4, _source);
-		storeCell(arena, record, 5, _terminator);
+		storeCell(arena, record, 5, _attributes);
+		storeCell(arena, record, 6, _terminator);
 		const node = arena.view(record);
 		return node as unknown as T.ExportDeclarationNamespace.Bound;
 	});
 }
 
-export function buildExportDeclarationAll<SourceSlot extends T.ExportDeclarationAll.Config['source']>(
-	config: RefusingConfig<T.ExportDeclarationAll.Config, { source: SourceSlot }>,
+export function buildExportDeclarationAll<
+	SourceSlot extends T.ExportDeclarationAll.Config['source'],
+	AttributesSlot extends T.ExportDeclarationAll.Config['attributes']
+>(
+	config: RefusingConfig<T.ExportDeclarationAll.Config, { source: SourceSlot; attributes: AttributesSlot }>,
 	options?: T.ExportDeclarationAll.Options
 ): T.ExportDeclarationAll.Bound;
 export function buildExportDeclarationAll(
@@ -8054,17 +8084,23 @@ export function buildExportDeclarationAll(
 	options?: T.ExportDeclarationAll.Options
 ): T.ExportDeclarationAll.Bound {
 	currentHandle()?.admit?.(TSKindId.ExportDeclarationAll, [config]);
-	const { _type_only, _source, _terminator } = D.buildExportDeclarationAll$data(config, options);
+	const { _type_only, _source, _attributes, _terminator } = D.buildExportDeclarationAll$data(config, options);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'export_declaration_all', { typeOnly: _type_only, source: _source, terminator: _terminator });
+		admitChildren(handle, 'export_declaration_all', {
+			typeOnly: _type_only,
+			source: _source,
+			attributes: _attributes,
+			terminator: _terminator
+		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ExportDeclarationAll as const, { _type_only, _source, _terminator });
+	handle?.verifyStored?.(TSKindId.ExportDeclarationAll as const, { _type_only, _source, _attributes, _terminator });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ExportDeclarationAll as const);
 		if (_type_only) storeFlag(record.data, record.base + 2, 1);
 		storeCell(arena, record, 3, _source);
-		storeCell(arena, record, 4, _terminator);
+		storeCell(arena, record, 4, _attributes);
+		storeCell(arena, record, 5, _terminator);
 		const node = arena.view(record);
 		return node as unknown as T.ExportDeclarationAll.Bound;
 	});
@@ -9286,9 +9322,9 @@ export const builtViews: BuiltViews = Object.freeze({
 		502: 3,
 		503: 3,
 		504: 5,
-		505: 6,
-		506: 6,
-		507: 5,
+		505: 7,
+		506: 7,
+		507: 6,
 		508: 5,
 		509: 4,
 		510: 4,
@@ -10150,18 +10186,21 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, 0, '_type_only'],
 			[3, false, '_export_clause'],
 			[4, false, '_source'],
-			[5, false, '_terminator']
+			[5, false, '_attributes'],
+			[6, false, '_terminator']
 		],
 		506: [
 			[2, 0, '_type_only'],
 			[3, false, '_names'],
 			[4, false, '_source'],
-			[5, false, '_terminator']
+			[5, false, '_attributes'],
+			[6, false, '_terminator']
 		],
 		507: [
 			[2, 0, '_type_only'],
 			[3, false, '_source'],
-			[4, false, '_terminator']
+			[4, false, '_attributes'],
+			[5, false, '_terminator']
 		],
 		508: [
 			[2, true, '_attributes'],

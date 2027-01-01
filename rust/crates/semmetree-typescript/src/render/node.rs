@@ -483,9 +483,9 @@ pub enum AnyNode {
     #[kind(kind::EXPORT_DECLARATION_NAMED)]
     ExportDeclarationNamed(ExportDeclarationNamedNode),
     #[kind(kind::EXPORT_DECLARATION_FROM)]
-    ExportDeclarationFrom(ExportDeclarationFromNode),
+    ExportDeclarationFrom(Box<ExportDeclarationFromNode>),
     #[kind(kind::EXPORT_DECLARATION_NAMESPACE)]
-    ExportDeclarationNamespace(ExportDeclarationNamespaceNode),
+    ExportDeclarationNamespace(Box<ExportDeclarationNamespaceNode>),
     #[kind(kind::EXPORT_DECLARATION_ALL)]
     ExportDeclarationAll(ExportDeclarationAllNode),
     #[kind(kind::EXPORT_ASSIGNMENT_DEFAULT)]
@@ -4569,9 +4569,9 @@ pub enum ExportDeclarationNode {
     #[kind(kind::EXPORT_DECLARATION_NAMED)]
     ExportDeclarationNamed(ExportDeclarationNamedNode),
     #[kind(kind::EXPORT_DECLARATION_FROM)]
-    ExportDeclarationFrom(ExportDeclarationFromNode),
+    ExportDeclarationFrom(Box<ExportDeclarationFromNode>),
     #[kind(kind::EXPORT_DECLARATION_NAMESPACE)]
-    ExportDeclarationNamespace(ExportDeclarationNamespaceNode),
+    ExportDeclarationNamespace(Box<ExportDeclarationNamespaceNode>),
     #[kind(kind::EXPORT_DECLARATION_ALL)]
     ExportDeclarationAll(ExportDeclarationAllNode),
 }
@@ -16057,9 +16057,9 @@ pub enum ModuleBlockStatementsNodeSlot {
     #[kind(kind::EXPORT_DECLARATION_NAMED)]
     ExportDeclarationNamed(ExportDeclarationNamedNode),
     #[kind(kind::EXPORT_DECLARATION_FROM)]
-    ExportDeclarationFrom(ExportDeclarationFromNode),
+    ExportDeclarationFrom(Box<ExportDeclarationFromNode>),
     #[kind(kind::EXPORT_DECLARATION_NAMESPACE)]
-    ExportDeclarationNamespace(ExportDeclarationNamespaceNode),
+    ExportDeclarationNamespace(Box<ExportDeclarationNamespaceNode>),
     #[kind(kind::EXPORT_DECLARATION_ALL)]
     ExportDeclarationAll(ExportDeclarationAllNode),
     #[kind(kind::EXPORT_ASSIGNMENT_DEFAULT)]
@@ -16353,8 +16353,8 @@ impl ::semmetree_core::render::Render for ModuleBlockStatementsNodeSlot {
     fn render(&self, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
         match self {
             ModuleBlockStatementsNodeSlot::ExportDeclarationNamed(inner) => inner.render(w),
-            ModuleBlockStatementsNodeSlot::ExportDeclarationFrom(inner) => inner.render(w),
-            ModuleBlockStatementsNodeSlot::ExportDeclarationNamespace(inner) => inner.render(w),
+            ModuleBlockStatementsNodeSlot::ExportDeclarationFrom(inner) => inner.as_ref().render(w),
+            ModuleBlockStatementsNodeSlot::ExportDeclarationNamespace(inner) => inner.as_ref().render(w),
             ModuleBlockStatementsNodeSlot::ExportDeclarationAll(inner) => inner.render(w),
             ModuleBlockStatementsNodeSlot::ExportAssignmentDefault(inner) => inner.render(w),
             ModuleBlockStatementsNodeSlot::ExportAssignmentEquals(inner) => inner.render(w),
@@ -39101,7 +39101,7 @@ fn prepare_export_declaration_named<N: ExportDeclarationNamedPrepare + ?Sized>(n
 }
 
 #[derive(Debug, Clone, PartialEq,::semmetree_core::Node)]
-#[node(kind = kind::EXPORT_DECLARATION_FROM, layout = [kind::EXPORT_KEYWORD, kind::FROM_KEYWORD], words = 6, order = [type_only, export_clause, source, terminator], edges =([token(kind::EXPORT_KEYWORD)], [slot(terminator), slot(source)]), fields = ExportDeclarationFromFields, prepare = ExportDeclarationFromPrepare, view = ExportDeclarationFromNodeRecord, prepare_fn = prepare_export_declaration_from)]
+#[node(kind = kind::EXPORT_DECLARATION_FROM, layout = [kind::EXPORT_KEYWORD, kind::FROM_KEYWORD], words = 7, order = [type_only, export_clause, source, attributes, terminator], edges =([token(kind::EXPORT_KEYWORD)], [slot(terminator), slot(attributes), slot(source)]), fields = ExportDeclarationFromFields, prepare = ExportDeclarationFromPrepare, view = ExportDeclarationFromNodeRecord, prepare_fn = prepare_export_declaration_from)]
 pub struct ExportDeclarationFromNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -39117,8 +39117,11 @@ pub struct ExportDeclarationFromNode {
     #[wire(key = "_source")]
     #[slot(number = 2, field = field::SOURCE, word = 4)]
     pub source: ::semmetree_core::SlotValue<StringNode>,
+    #[wire(key = "_attributes")]
+    #[slot(number = 3, field = field::ATTRIBUTES, word = 5)]
+    pub attributes: Option<::semmetree_core::SlotValue<ImportAttributeNode>>,
     #[wire(key = "_terminator")]
-    #[slot(number = 3, field = field::TERMINATOR, word = 5, defaulted)]
+    #[slot(number = 4, field = field::TERMINATOR, word = 6, defaulted)]
     pub terminator: Option<::semmetree_core::SlotValue<ImportStatementTerminatorNodeSlot>>,
 }
 
@@ -39185,12 +39188,13 @@ fn prepare_export_declaration_from<N: ExportDeclarationFromPrepare + ?Sized>(nod
     ::semmetree_core::prepare::UnitSlot::fill_unit(&mut parts.terminator, overlay, ctx.options.site_arm(options::SITE_EXPORT_DECLARATION_FROM_TERMINATOR).arm);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.export_clause, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.source, overlay, ctx)?;
+    ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.attributes, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.terminator, overlay, ctx)?;
     Ok(())
 }
 
 #[derive(Debug, Clone, PartialEq,::semmetree_core::Node)]
-#[node(kind = kind::EXPORT_DECLARATION_NAMESPACE, layout = [kind::EXPORT_KEYWORD, kind::FROM_KEYWORD], words = 6, order = [type_only, names, source, terminator], edges =([token(kind::EXPORT_KEYWORD)], [slot(terminator), slot(source)]), fields = ExportDeclarationNamespaceFields, prepare = ExportDeclarationNamespacePrepare, view = ExportDeclarationNamespaceNodeRecord, prepare_fn = prepare_export_declaration_namespace)]
+#[node(kind = kind::EXPORT_DECLARATION_NAMESPACE, layout = [kind::EXPORT_KEYWORD, kind::FROM_KEYWORD], words = 7, order = [type_only, names, source, attributes, terminator], edges =([token(kind::EXPORT_KEYWORD)], [slot(terminator), slot(attributes), slot(source)]), fields = ExportDeclarationNamespaceFields, prepare = ExportDeclarationNamespacePrepare, view = ExportDeclarationNamespaceNodeRecord, prepare_fn = prepare_export_declaration_namespace)]
 pub struct ExportDeclarationNamespaceNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -39206,8 +39210,11 @@ pub struct ExportDeclarationNamespaceNode {
     #[wire(key = "_source")]
     #[slot(number = 2, field = field::SOURCE, word = 4)]
     pub source: ::semmetree_core::SlotValue<StringNode>,
+    #[wire(key = "_attributes")]
+    #[slot(number = 3, field = field::ATTRIBUTES, word = 5)]
+    pub attributes: Option<::semmetree_core::SlotValue<ImportAttributeNode>>,
     #[wire(key = "_terminator")]
-    #[slot(number = 3, field = field::TERMINATOR, word = 5, defaulted)]
+    #[slot(number = 4, field = field::TERMINATOR, word = 6, defaulted)]
     pub terminator: Option<::semmetree_core::SlotValue<ImportStatementTerminatorNodeSlot>>,
 }
 
@@ -39274,12 +39281,13 @@ fn prepare_export_declaration_namespace<N: ExportDeclarationNamespacePrepare + ?
     ::semmetree_core::prepare::UnitSlot::fill_unit(&mut parts.terminator, overlay, ctx.options.site_arm(options::SITE_EXPORT_DECLARATION_NAMESPACE_TERMINATOR).arm);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.names, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.source, overlay, ctx)?;
+    ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.attributes, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.terminator, overlay, ctx)?;
     Ok(())
 }
 
 #[derive(Debug, Clone, PartialEq,::semmetree_core::Node)]
-#[node(kind = kind::EXPORT_DECLARATION_ALL, layout = [kind::EXPORT_KEYWORD, kind::STAR, kind::FROM_KEYWORD], words = 5, order = [type_only, source, terminator], edges =([token(kind::EXPORT_KEYWORD)], [slot(terminator), slot(source)]), fields = ExportDeclarationAllFields, prepare = ExportDeclarationAllPrepare, view = ExportDeclarationAllNodeRecord, prepare_fn = prepare_export_declaration_all)]
+#[node(kind = kind::EXPORT_DECLARATION_ALL, layout = [kind::EXPORT_KEYWORD, kind::STAR, kind::FROM_KEYWORD], words = 6, order = [type_only, source, attributes, terminator], edges =([token(kind::EXPORT_KEYWORD)], [slot(terminator), slot(attributes), slot(source)]), fields = ExportDeclarationAllFields, prepare = ExportDeclarationAllPrepare, view = ExportDeclarationAllNodeRecord, prepare_fn = prepare_export_declaration_all)]
 pub struct ExportDeclarationAllNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -39292,8 +39300,11 @@ pub struct ExportDeclarationAllNode {
     #[wire(key = "_source")]
     #[slot(number = 1, field = field::SOURCE, word = 3)]
     pub source: ::semmetree_core::SlotValue<StringNode>,
+    #[wire(key = "_attributes")]
+    #[slot(number = 2, field = field::ATTRIBUTES, word = 4)]
+    pub attributes: Option<::semmetree_core::SlotValue<ImportAttributeNode>>,
     #[wire(key = "_terminator")]
-    #[slot(number = 2, field = field::TERMINATOR, word = 4, defaulted)]
+    #[slot(number = 3, field = field::TERMINATOR, word = 5, defaulted)]
     pub terminator: Option<::semmetree_core::SlotValue<ImportStatementTerminatorNodeSlot>>,
 }
 
@@ -39359,6 +39370,7 @@ fn prepare_export_declaration_all<N: ExportDeclarationAllPrepare + ?Sized>(node:
     ::semmetree_core::prepare::prepare_edges(::semmetree_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::semmetree_core::types::KindId(507), (None, None), ctx);
     ::semmetree_core::prepare::UnitSlot::fill_unit(&mut parts.terminator, overlay, ctx.options.site_arm(options::SITE_EXPORT_DECLARATION_ALL_TERMINATOR).arm);
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.source, overlay, ctx)?;
+    ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.attributes, overlay, ctx)?;
     ::semmetree_core::prepare::SlotTarget::prepare(&mut parts.terminator, overlay, ctx)?;
     Ok(())
 }
@@ -53390,6 +53402,7 @@ fn render_export_declaration_named<N: ExportDeclarationNamedFields + ?Sized>(nod
 }
 
 fn render_export_declaration_from<N: ExportDeclarationFromFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
+    let attributes = View::new(node.attributes(), "{}");
     let export_clause = node.export_clause();
     let source = node.source();
     let terminator = View::new(node.terminator(), "{}");
@@ -53407,6 +53420,7 @@ fn render_export_declaration_from<N: ExportDeclarationFromFields + ?Sized>(node:
     w.text("from")?;
     w.site_at(options::SITE_EXPORT_DECLARATION_FROM_FROM_KEYWORD_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_source", ::semmetree_core::types::ItemIndex(0), w, |w| source.render(w))?;
+    ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_attributes", ::semmetree_core::types::ItemIndex(0), w, |w| attributes.render(w))?;
     if terminator.kind_in(&*w, &[::semmetree_core::types::KindId(48)]) {
         w.site_at(options::SITE_EXPORT_DECLARATION_FROM_SEMI_BEFORE);
     }
@@ -53416,6 +53430,7 @@ fn render_export_declaration_from<N: ExportDeclarationFromFields + ?Sized>(node:
 }
 
 fn render_export_declaration_namespace<N: ExportDeclarationNamespaceFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
+    let attributes = View::new(node.attributes(), "{}");
     let names = node.names();
     let source = node.source();
     let terminator = View::new(node.terminator(), "{}");
@@ -53433,6 +53448,7 @@ fn render_export_declaration_namespace<N: ExportDeclarationNamespaceFields + ?Si
     w.text("from")?;
     w.site_at(options::SITE_EXPORT_DECLARATION_NAMESPACE_FROM_KEYWORD_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_source", ::semmetree_core::types::ItemIndex(0), w, |w| source.render(w))?;
+    ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_attributes", ::semmetree_core::types::ItemIndex(0), w, |w| attributes.render(w))?;
     if terminator.kind_in(&*w, &[::semmetree_core::types::KindId(48)]) {
         w.site_at(options::SITE_EXPORT_DECLARATION_NAMESPACE_SEMI_BEFORE);
     }
@@ -53442,6 +53458,7 @@ fn render_export_declaration_namespace<N: ExportDeclarationNamespaceFields + ?Si
 }
 
 fn render_export_declaration_all<N: ExportDeclarationAllFields + ?Sized>(node: &N, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
+    let attributes = View::new(node.attributes(), "{}");
     let source = node.source();
     let terminator = View::new(node.terminator(), "{}");
     let type_only = View::new(node.type_only(), "type");
@@ -53460,6 +53477,7 @@ fn render_export_declaration_all<N: ExportDeclarationAllFields + ?Sized>(node: &
     w.text("from")?;
     w.site_at(options::SITE_EXPORT_DECLARATION_ALL_FROM_KEYWORD_AFTER);
     ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_source", ::semmetree_core::types::ItemIndex(0), w, |w| source.render(w))?;
+    ::semmetree_core::layout::BodyLayout::render_unit(node.layout(), "_attributes", ::semmetree_core::types::ItemIndex(0), w, |w| attributes.render(w))?;
     if terminator.kind_in(&*w, &[::semmetree_core::types::KindId(48)]) {
         w.site_at(options::SITE_EXPORT_DECLARATION_ALL_SEMI_BEFORE);
     }
@@ -55002,8 +55020,8 @@ fn render_enum_body_element_record(t: &EnumBodyElementNodeRecord<'_>, w: &mut dy
 fn render_export_declaration(t: &ExportDeclarationNode, w: &mut dyn ::semmetree_core::render::RenderSink) -> ::semmetree_core::render::RenderResult {
     match t {
         ExportDeclarationNode::ExportDeclarationNamed(inner) => inner.render(w),
-        ExportDeclarationNode::ExportDeclarationFrom(inner) => inner.render(w),
-        ExportDeclarationNode::ExportDeclarationNamespace(inner) => inner.render(w),
+        ExportDeclarationNode::ExportDeclarationFrom(inner) => inner.as_ref().render(w),
+        ExportDeclarationNode::ExportDeclarationNamespace(inner) => inner.as_ref().render(w),
         ExportDeclarationNode::ExportDeclarationAll(inner) => inner.render(w),
     }
 }
@@ -57417,9 +57435,11 @@ const _: () = assert!(::core::mem::size_of::<ExportAssignmentEqualsNode>() <= 25
 const _: () = assert!(::core::mem::size_of::<ExportAssignmentNode>() <= 256, "ExportAssignmentNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ExportClauseNode>() <= 256, "ExportClauseNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ExportDeclarationAllNode>() <= 256, "ExportDeclarationAllNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<ExportDeclarationFromNode>() <= 256, "ExportDeclarationFromNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<ExportDeclarationFromNode>()> 256, "ExportDeclarationFromNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<ExportDeclarationNamedNode>() <= 256, "ExportDeclarationNamedNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
-const _: () = assert!(::core::mem::size_of::<ExportDeclarationNamespaceNode>() <= 256, "ExportDeclarationNamespaceNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<ExportDeclarationNamespaceNode>()> 256, "ExportDeclarationNamespaceNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<ExportDeclarationNode>() <= 256, "ExportDeclarationNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ExportSpecifierNode>() <= 256, "ExportSpecifierNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<ExportSpecifiersNode>() <= 256, "ExportSpecifiersNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -57952,15 +57972,15 @@ const _: () = assert!(::core::mem::size_of::<ExportAssignmentNode>() == 256, "Ex
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ExportClauseNode>() == 64, "ExportClauseNode is not the 64 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ExportDeclarationAllNode>() == 104, "ExportDeclarationAllNode is not the 104 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ExportDeclarationAllNode>() == 208, "ExportDeclarationAllNode is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ExportDeclarationFromNode>() == 168, "ExportDeclarationFromNode is not the 168 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ExportDeclarationFromNode>() == 272, "ExportDeclarationFromNode is not the 272 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ExportDeclarationNamedNode>() == 120, "ExportDeclarationNamedNode is not the 120 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ExportDeclarationNamespaceNode>() == 168, "ExportDeclarationNamespaceNode is not the 168 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ExportDeclarationNamespaceNode>() == 272, "ExportDeclarationNamespaceNode is not the 272 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ExportDeclarationNode>() == 176, "ExportDeclarationNode is not the 176 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ExportDeclarationNode>() == 208, "ExportDeclarationNode is not the 208 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ExportKeywordNode>() == 0, "ExportKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

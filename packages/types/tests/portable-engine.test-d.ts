@@ -84,9 +84,9 @@ export function aTextStaysOnlyWhereAGuardTakesOne(declared: string | { readonly 
 	return typeof jump === 'string' ? jump : jump.$path;
 }
 
-export function aLanguageWithoutTheContractDecidesNothing(imported: string | { readonly $path: 'clause.import' }) {
-	// only python reads a bare text as an import clause, and python has no optional chaining
-	return chaining.is.clause.import(imported) ? imported.$path : undefined;
+export function aLanguageWithoutTheContractDecidesNothing(imported: string | { readonly $path: 'declaration.import' }) {
+	// only python reads a bare text as an imported name's declaration, and python has no optional chaining
+	return chaining.is.declaration.import(imported) ? imported.$path : undefined;
 }
 
 export function aFailedGuardKeepsWhatItsTypeCannotNameExactly(clause: string | { readonly $path: 'clause.case.match' }, method: string | V.Declaration.Member.Method<FeatureContract<{ classes: true }>>) {

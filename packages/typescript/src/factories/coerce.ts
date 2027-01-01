@@ -15730,7 +15730,8 @@ export function coerceToExportDeclarationFrom(
 						)
 					)
 				: _resolve_reexport_clause(input.exportClause, 'ExportDeclarationFrom.exportClause'),
-			source: _resolve_string(input.source, 'ExportDeclarationFrom.source')
+			source: _resolve_string(input.source, 'ExportDeclarationFrom.source'),
+			attributes: _resolve_import_attribute(input.attributes, 'ExportDeclarationFrom.attributes')
 		},
 		options
 	);
@@ -15762,7 +15763,8 @@ export function coerceToExportDeclarationNamespace(
 		{
 			typeOnly: typeof input.typeOnly === 'string' ? true : input.typeOnly,
 			names: _resolve_namespace_export(input.names, 'ExportDeclarationNamespace.names'),
-			source: _resolve_string(input.source, 'ExportDeclarationNamespace.source')
+			source: _resolve_string(input.source, 'ExportDeclarationNamespace.source'),
+			attributes: _resolve_import_attribute(input.attributes, 'ExportDeclarationNamespace.attributes')
 		},
 		options
 	);
@@ -15795,7 +15797,8 @@ export function coerceToExportDeclarationAll(
 	return F.buildExportDeclarationAll(
 		{
 			typeOnly: typeof _cfg.typeOnly === 'string' ? true : _cfg.typeOnly,
-			source: _resolve_string(_cfg.source, 'ExportDeclarationAll.source')
+			source: _resolve_string(_cfg.source, 'ExportDeclarationAll.source'),
+			attributes: _resolve_import_attribute(_cfg.attributes, 'ExportDeclarationAll.attributes')
 		},
 		options
 	);
@@ -18577,6 +18580,8 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 						: _resolve_reexport_clause(value, where);
 				case 'source':
 					return _resolve_string(value, where);
+				case 'attributes':
+					return _resolve_import_attribute(value, where);
 			}
 			break;
 		case TSKindId.ExportDeclarationNamespace:
@@ -18588,6 +18593,8 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 					return _resolve_namespace_export(value, where);
 				case 'source':
 					return _resolve_string(value, where);
+				case 'attributes':
+					return _resolve_import_attribute(value, where);
 			}
 			break;
 		case TSKindId.ExportDeclarationAll:
@@ -18597,6 +18604,8 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 					return typeof value === 'string' ? true : value;
 				case 'source':
 					return _resolve_string(value, where);
+				case 'attributes':
+					return _resolve_import_attribute(value, where);
 			}
 			break;
 		case TSKindId.ExportAssignmentDefault:

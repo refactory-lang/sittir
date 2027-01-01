@@ -18026,9 +18026,13 @@ function objectExportDeclarationNamed$view(
 
 export function buildExportDeclarationFrom<
 	ExportClauseSlot extends T.ExportDeclarationFrom.Config['exportClause'],
-	SourceSlot extends T.ExportDeclarationFrom.Config['source']
+	SourceSlot extends T.ExportDeclarationFrom.Config['source'],
+	AttributesSlot extends T.ExportDeclarationFrom.Config['attributes']
 >(
-	config: RefusingConfig<T.ExportDeclarationFrom.Config, { exportClause: ExportClauseSlot; source: SourceSlot }>,
+	config: RefusingConfig<
+		T.ExportDeclarationFrom.Config,
+		{ exportClause: ExportClauseSlot; source: SourceSlot; attributes: AttributesSlot }
+	>,
 	options?: T.ExportDeclarationFrom.Options
 ): T.ExportDeclarationFrom.Bound;
 export function buildExportDeclarationFrom(
@@ -18036,7 +18040,7 @@ export function buildExportDeclarationFrom(
 	options?: T.ExportDeclarationFrom.Options
 ): T.ExportDeclarationFrom.Bound {
 	currentHandle()?.admit?.(TSKindId.ExportDeclarationFrom, [config]);
-	const { _type_only, _export_clause, _source, _terminator } = D.buildExportDeclarationFrom$data(
+	const { _type_only, _export_clause, _source, _attributes, _terminator } = D.buildExportDeclarationFrom$data(
 		config,
 		options,
 		buildReexportClause,
@@ -18057,6 +18061,7 @@ export function buildExportDeclarationFrom(
 				_export_clause
 			),
 			_source: placeSlot(handle, 'export_declaration_from', 'source', start, '_source', _source),
+			_attributes: placeSlot(handle, 'export_declaration_from', 'attributes', start, '_attributes', _attributes),
 			_terminator,
 			$_layout: undefined
 		},
@@ -18080,6 +18085,9 @@ function objectExportDeclarationFrom$exportClause(this: Held): unknown {
 function objectExportDeclarationFrom$source(this: Held): unknown {
 	return objectSlot(this, '_source', viewNode);
 }
+function objectExportDeclarationFrom$attributes(this: Held): unknown {
+	return objectSlot(this, '_attributes', viewNode);
+}
 function objectExportDeclarationFrom$terminator(this: Held): unknown {
 	return this[INPUT]._terminator;
 }
@@ -18095,6 +18103,7 @@ function objectExportDeclarationFrom$view(
 		typeOnly: objectExportDeclarationFrom$typeOnly,
 		exportClause: objectExportDeclarationFrom$exportClause,
 		source: objectExportDeclarationFrom$source,
+		attributes: objectExportDeclarationFrom$attributes,
 		terminator: objectExportDeclarationFrom$terminator,
 		$render: objectRender,
 		toString: handleToString,
@@ -18113,6 +18122,7 @@ function objectExportDeclarationFrom$view(
 		typeOnly: $with$typeOnly,
 		exportClause: $with$exportClause,
 		source: $with$source,
+		attributes: $with$attributes,
 		terminator: $with$terminator,
 		[RECEIVER]: node
 	};
@@ -18123,9 +18133,13 @@ function objectExportDeclarationFrom$view(
 
 export function buildExportDeclarationNamespace<
 	NamesSlot extends T.ExportDeclarationNamespace.Config['names'],
-	SourceSlot extends T.ExportDeclarationNamespace.Config['source']
+	SourceSlot extends T.ExportDeclarationNamespace.Config['source'],
+	AttributesSlot extends T.ExportDeclarationNamespace.Config['attributes']
 >(
-	config: RefusingConfig<T.ExportDeclarationNamespace.Config, { names: NamesSlot; source: SourceSlot }>,
+	config: RefusingConfig<
+		T.ExportDeclarationNamespace.Config,
+		{ names: NamesSlot; source: SourceSlot; attributes: AttributesSlot }
+	>,
 	options?: T.ExportDeclarationNamespace.Options
 ): T.ExportDeclarationNamespace.Bound;
 export function buildExportDeclarationNamespace(
@@ -18133,7 +18147,10 @@ export function buildExportDeclarationNamespace(
 	options?: T.ExportDeclarationNamespace.Options
 ): T.ExportDeclarationNamespace.Bound {
 	currentHandle()?.admit?.(TSKindId.ExportDeclarationNamespace, [config]);
-	const { _type_only, _names, _source, _terminator } = D.buildExportDeclarationNamespace$data(config, options);
+	const { _type_only, _names, _source, _attributes, _terminator } = D.buildExportDeclarationNamespace$data(
+		config,
+		options
+	);
 	const handle = currentHandle();
 	const start = startOf(handle);
 	return objectExportDeclarationNamespace$view(
@@ -18142,6 +18159,7 @@ export function buildExportDeclarationNamespace(
 			_type_only,
 			_names: placeSlot(handle, 'export_declaration_namespace', 'names', start, '_names', _names),
 			_source: placeSlot(handle, 'export_declaration_namespace', 'source', start, '_source', _source),
+			_attributes: placeSlot(handle, 'export_declaration_namespace', 'attributes', start, '_attributes', _attributes),
 			_terminator,
 			$_layout: undefined
 		},
@@ -18159,6 +18177,9 @@ function objectExportDeclarationNamespace$names(this: Held): unknown {
 function objectExportDeclarationNamespace$source(this: Held): unknown {
 	return objectSlot(this, '_source', viewNode);
 }
+function objectExportDeclarationNamespace$attributes(this: Held): unknown {
+	return objectSlot(this, '_attributes', viewNode);
+}
 function objectExportDeclarationNamespace$terminator(this: Held): unknown {
 	return this[INPUT]._terminator;
 }
@@ -18174,6 +18195,7 @@ function objectExportDeclarationNamespace$view(
 		typeOnly: objectExportDeclarationNamespace$typeOnly,
 		names: objectExportDeclarationNamespace$names,
 		source: objectExportDeclarationNamespace$source,
+		attributes: objectExportDeclarationNamespace$attributes,
 		terminator: objectExportDeclarationNamespace$terminator,
 		$render: objectRender,
 		toString: handleToString,
@@ -18192,6 +18214,7 @@ function objectExportDeclarationNamespace$view(
 		typeOnly: $with$typeOnly,
 		names: $with$names,
 		source: $with$source,
+		attributes: $with$attributes,
 		terminator: $with$terminator,
 		[RECEIVER]: node
 	};
@@ -18200,8 +18223,11 @@ function objectExportDeclarationNamespace$view(
 	return node;
 }
 
-export function buildExportDeclarationAll<SourceSlot extends T.ExportDeclarationAll.Config['source']>(
-	config: RefusingConfig<T.ExportDeclarationAll.Config, { source: SourceSlot }>,
+export function buildExportDeclarationAll<
+	SourceSlot extends T.ExportDeclarationAll.Config['source'],
+	AttributesSlot extends T.ExportDeclarationAll.Config['attributes']
+>(
+	config: RefusingConfig<T.ExportDeclarationAll.Config, { source: SourceSlot; attributes: AttributesSlot }>,
 	options?: T.ExportDeclarationAll.Options
 ): T.ExportDeclarationAll.Bound;
 export function buildExportDeclarationAll(
@@ -18209,7 +18235,7 @@ export function buildExportDeclarationAll(
 	options?: T.ExportDeclarationAll.Options
 ): T.ExportDeclarationAll.Bound {
 	currentHandle()?.admit?.(TSKindId.ExportDeclarationAll, [config]);
-	const { _type_only, _source, _terminator } = D.buildExportDeclarationAll$data(config, options);
+	const { _type_only, _source, _attributes, _terminator } = D.buildExportDeclarationAll$data(config, options);
 	const handle = currentHandle();
 	const start = startOf(handle);
 	return objectExportDeclarationAll$view(
@@ -18217,6 +18243,7 @@ export function buildExportDeclarationAll(
 			$type: TSKindId.ExportDeclarationAll as const,
 			_type_only,
 			_source: placeSlot(handle, 'export_declaration_all', 'source', start, '_source', _source),
+			_attributes: placeSlot(handle, 'export_declaration_all', 'attributes', start, '_attributes', _attributes),
 			_terminator,
 			$_layout: undefined
 		},
@@ -18230,6 +18257,9 @@ function objectExportDeclarationAll$typeOnly(this: Held): unknown {
 }
 function objectExportDeclarationAll$source(this: Held): unknown {
 	return objectSlot(this, '_source', viewNode);
+}
+function objectExportDeclarationAll$attributes(this: Held): unknown {
+	return objectSlot(this, '_attributes', viewNode);
 }
 function objectExportDeclarationAll$terminator(this: Held): unknown {
 	return this[INPUT]._terminator;
@@ -18245,6 +18275,7 @@ function objectExportDeclarationAll$view(
 		$with: undefined as unknown as object,
 		typeOnly: objectExportDeclarationAll$typeOnly,
 		source: objectExportDeclarationAll$source,
+		attributes: objectExportDeclarationAll$attributes,
 		terminator: objectExportDeclarationAll$terminator,
 		$render: objectRender,
 		toString: handleToString,
@@ -18259,7 +18290,13 @@ function objectExportDeclarationAll$view(
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
 	};
-	node.$with = { typeOnly: $with$typeOnly, source: $with$source, terminator: $with$terminator, [RECEIVER]: node };
+	node.$with = {
+		typeOnly: $with$typeOnly,
+		source: $with$source,
+		attributes: $with$attributes,
+		terminator: $with$terminator,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;

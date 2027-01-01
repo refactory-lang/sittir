@@ -9,7 +9,6 @@ export interface ClauseSynonyms {
 	readonly bounds: 'constraint';
 	readonly case: 'arm';
 	readonly catch: 'except' | 'rescue';
-	readonly wildcard: 'glob';
 }
 
 export namespace Clause {

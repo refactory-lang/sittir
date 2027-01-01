@@ -6,16 +6,20 @@ import typescript from '../src/index.ts';
 type Read = { readonly $path: string; readonly [member: string]: unknown };
 
 const fromModule = expect.objectContaining({ $path: 'literal.string' });
+const json = { $path: 'element.pair', key: 'type', value: fromModule };
 const specifier = (members: Omit<Read, '$path'>): Read => ({ $path: 'declaration.export.specifier', ...members });
 
 const EXPORTS: readonly (readonly [source: string, read: Read])[] = [
 	['export { a, b as c };', { $path: 'statement.export', names: [specifier({ name: 'a' }), specifier({ local: 'b', name: 'c' })] }],
-	['export { a as b } from "m";', { $path: 'statement.export', names: [specifier({ export: 'a', name: 'b' })], module: fromModule }],
+	['export { a as b } from "m";', { $path: 'statement.export', names: [specifier({ export: 'a', name: 'b' })], module: fromModule, attributes: [] }],
 	['export type { T };', { $path: 'statement.export', $modifiers: ['typeOnly'], names: [specifier({ name: 'T' })] }],
 	['export {};', { $path: 'statement.export', names: [] }],
-	['export {} from "m";', { $path: 'statement.export', names: [], module: fromModule }],
-	['export * from "m";', { $path: 'statement.export', module: fromModule }],
-	['export * as ns from "m";', { $path: 'statement.export', names: [{ $path: 'declaration.export.namespace', name: 'ns' }], module: fromModule }],
+	['export {} from "m";', { $path: 'statement.export', names: [], module: fromModule, attributes: [] }],
+	['export * from "m";', { $path: 'statement.export', module: fromModule, attributes: [] }],
+	['export * from "m" with { type: "json" };', { $path: 'statement.export', module: fromModule, attributes: [json] }],
+	['export type { T } from "m" with { type: "json" };', { $path: 'statement.export', $modifiers: ['typeOnly'], names: [specifier({ name: 'T' })], module: fromModule, attributes: [json] }],
+	['export * as ns from "m" with { type: "json" };', { $path: 'statement.export', names: [{ $path: 'declaration.export.namespace', name: 'ns' }], module: fromModule, attributes: [json] }],
+	['export * as ns from "m";', { $path: 'statement.export', names: [{ $path: 'declaration.export.namespace', name: 'ns' }], module: fromModule, attributes: [] }],
 	['export default x;', { $path: 'statement.export.assignment', attributes: [], value: 'x' }],
 	['export = x;', { $path: 'statement.export.assignment', $modifiers: ['equals'], value: 'x' }]
 ];
@@ -29,6 +33,10 @@ describe.each(['object', 'arena'] as const)("exports read in tsc's shape and bui
 		const structure = read(source);
 		expect(structure).toEqual(expected);
 		expect(String(runtime.engine.render(runtime.build(structure as never) as never))).toBe(source);
+	});
+
+	it('takes no attributes without a module, as tsc', () => {
+		expect((engine.parse('export { a } with { type: "json" };') as { readonly $errors: readonly unknown[] }).$errors).not.toHaveLength(0);
 	});
 
 	it('a decorator of an exported expression stays with the assignment', () => {

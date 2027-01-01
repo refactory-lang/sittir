@@ -3066,7 +3066,7 @@ export function buildExportDeclarationFrom(
 	config: T.ExportDeclarationFrom.Config,
 	options?: T.ExportDeclarationFrom.Options
 ): T.ExportDeclarationFrom.Bound {
-	const { _type_only, _export_clause, _source, _terminator } = D.buildExportDeclarationFrom$data(
+	const { _type_only, _export_clause, _source, _attributes, _terminator } = D.buildExportDeclarationFrom$data(
 		config,
 		options,
 		buildReexportClause,
@@ -3076,6 +3076,7 @@ export function buildExportDeclarationFrom(
 		_type_only,
 		_export_clause,
 		_source,
+		_attributes,
 		_terminator
 	}) as unknown as T.ExportDeclarationFrom.Bound;
 }
@@ -3084,11 +3085,15 @@ export function buildExportDeclarationNamespace(
 	config: T.ExportDeclarationNamespace.Config,
 	options?: T.ExportDeclarationNamespace.Options
 ): T.ExportDeclarationNamespace.Bound {
-	const { _type_only, _names, _source, _terminator } = D.buildExportDeclarationNamespace$data(config, options);
+	const { _type_only, _names, _source, _attributes, _terminator } = D.buildExportDeclarationNamespace$data(
+		config,
+		options
+	);
 	return stageNode(TSKindId.ExportDeclarationNamespace as const, {
 		_type_only,
 		_names,
 		_source,
+		_attributes,
 		_terminator
 	}) as unknown as T.ExportDeclarationNamespace.Bound;
 }
@@ -3097,10 +3102,11 @@ export function buildExportDeclarationAll(
 	config: T.ExportDeclarationAll.Config,
 	options?: T.ExportDeclarationAll.Options
 ): T.ExportDeclarationAll.Bound {
-	const { _type_only, _source, _terminator } = D.buildExportDeclarationAll$data(config, options);
+	const { _type_only, _source, _attributes, _terminator } = D.buildExportDeclarationAll$data(config, options);
 	return stageNode(TSKindId.ExportDeclarationAll as const, {
 		_type_only,
 		_source,
+		_attributes,
 		_terminator
 	}) as unknown as T.ExportDeclarationAll.Bound;
 }
@@ -4269,17 +4275,27 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 			);
 		case 505 /* ExportDeclarationFrom */:
 			return R.buildExportDeclarationFrom(
-				{ typeOnly: slots._type_only, exportClause: slots._export_clause, source: slots._source } as never,
+				{
+					typeOnly: slots._type_only,
+					exportClause: slots._export_clause,
+					source: slots._source,
+					attributes: slots._attributes
+				} as never,
 				{ terminator: slots._terminator, ...options } as never
 			);
 		case 506 /* ExportDeclarationNamespace */:
 			return R.buildExportDeclarationNamespace(
-				{ typeOnly: slots._type_only, names: slots._names, source: slots._source } as never,
+				{
+					typeOnly: slots._type_only,
+					names: slots._names,
+					source: slots._source,
+					attributes: slots._attributes
+				} as never,
 				{ terminator: slots._terminator, ...options } as never
 			);
 		case 507 /* ExportDeclarationAll */:
 			return R.buildExportDeclarationAll(
-				{ typeOnly: slots._type_only, source: slots._source } as never,
+				{ typeOnly: slots._type_only, source: slots._source, attributes: slots._attributes } as never,
 				{ terminator: slots._terminator, ...options } as never
 			);
 		case 508 /* ExportAssignmentDefault */:
@@ -5107,12 +5123,13 @@ export function listAt(kind: number, slot: string): number | undefined {
 					? 402 /* ImportTypeAttributes */
 					: undefined;
 		case 432 /* ImportStatementClause */:
-		case 505 /* ExportDeclarationFrom */:
-		case 506 /* ExportDeclarationNamespace */:
-		case 507 /* ExportDeclarationAll */:
 			return slot === 'source' ? 439 /* StringDouble */ : undefined;
 		case 495 /* ImportAliasExternalModuleReference */:
 			return slot === 'module' ? 439 /* StringDouble */ : undefined;
+		case 505 /* ExportDeclarationFrom */:
+		case 506 /* ExportDeclarationNamespace */:
+		case 507 /* ExportDeclarationAll */:
+			return slot === 'source' ? 439 /* StringDouble */ : slot === 'attributes' ? 209 /* ImportAttribute */ : undefined;
 		case 518 /* FormalParametersElementsReceiver */:
 			return slot === 'formalParametersElementsReceiverGroup'
 				? 519 /* FormalParametersElementsReceiverGroup */

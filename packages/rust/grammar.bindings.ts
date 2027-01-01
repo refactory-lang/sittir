@@ -2,7 +2,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import semmetree from './grammar.smtree.ts';
 import { alias, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = 'f818707a6008aaa22c11552e0d5f8d0fa6c370d10a9db38eab8835b874cac06b';
+export const hash = '9de15ab7c5f2caca87f7a06cd591a89116e8f24f64fc1a8dd49dd8ea59738bf7';
 
 export const renames = {
 	source_file: 'file',
@@ -16,8 +16,8 @@ export const renames = {
 	enum_item: 'enum_declaration',
 	enum_variant: 'enum_member_declaration',
 	union_item: 'union_declaration',
-	type_item: 'type_alias_declaration',
-	associated_type: 'associated_type_alias_declaration',
+	type_item: 'alias_declaration',
+	associated_type: 'associated_alias_declaration',
 	mod_item: 'module_declaration',
 	foreign_mod_item: 'foreign_module_declaration',
 	const_item: 'constant_declaration',
@@ -48,9 +48,9 @@ export const renames = {
 	let_condition: 'let_clause',
 	match_arm: 'match_case_clause',
 	use_as_clause: 'specifier_import_declaration',
-	use_list: 'list_import_clause',
-	scoped_use_list: 'scoped_list_import_clause',
-	use_wildcard: 'wildcard_import_clause',
+	use_list: 'list_import_declaration',
+	scoped_use_list: 'scoped_list_import_declaration',
+	use_wildcard: 'wildcard_import_declaration',
 	macro_rule: 'match_macro',
 	higher_ranked_trait_bound: 'higher_ranked_bounds_clause',
 	removed_trait_bound: 'removed_bounds_clause',

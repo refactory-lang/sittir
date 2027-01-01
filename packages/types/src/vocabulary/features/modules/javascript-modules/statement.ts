@@ -3,13 +3,13 @@ import type { Modifier, SubKindOf, Under } from '../../../utils.ts';
 import type * as V from '../../../index.ts';
 export namespace Statement {
 	export interface Import<G extends GrammarMap, K extends Under<'statement.import'> = 'statement.import'> {
-		readonly attributes?: Slot<G, K, 'attributes', V.Clause.Import.Attributes.Any<G>>;
+		readonly attributes?: Slot<G, K, 'attributes', V.Element.Pair<G>>[];
 		readonly importClause?: Slot<G, K, 'importClause', V.Declaration.Import.Clause<G>>;
 	}
 	export interface Export<G extends GrammarMap, K extends Under<'statement.export'> = 'statement.export'> extends SubKindOf<V.Statement<G, K>> {
 		// claimed by t
 		readonly $path: K;
-		readonly attributes?: Slot<G, K, 'attributes', V.Attribute.Any<G>>[];
+		readonly attributes?: Slot<G, K, 'attributes', V.Attribute.Any<G> | V.Element.Pair<G>>[];
 		readonly declaration?: Slot<G, K, 'declaration', V.Declaration.Any<G> | V.Declaration.Import.Alias<G>>;
 		readonly module?: Slot<G, K, 'module', V.Literal.String<G>>;
 		readonly name?: Slot<G, K, 'name', V.Identifier.Any<G>>;

@@ -634,7 +634,7 @@ The same rule governs the other standalone optional-punct markers
 
 An export is one of tsc's three nodes, so the grammar has a rule for each, and `export_statement` is their supertype, with `export as namespace M;` as its fourth form:
 
-- `export_declaration`, tsc's `ExportDeclaration`: `export { a };`, `export { a } from "m";`, `export * as ns from "m";`, `export * from "m";`, each a form, each with `type` before the clause.
+- `export_declaration`, tsc's `ExportDeclaration`: `export { a };`, `export { a } from "m";`, `export * as ns from "m";`, `export * from "m";`, each a form, each with `type` before the clause. The three with a module take `with { type: "json" }` after it, as an import does.
 - `export_assignment`, tsc's `ExportAssignment`: `export default x;` and `export = x;`. Its slots are the ones the value and its decorators take; `export =` is a form of its own because it takes no decorators.
 - `exported_declaration`: a declaration behind `export` or `export default`. In tsc it is the declaration with the modifier; here the modifier's words stand before a declaration that keeps its own kind.
 

@@ -40131,10 +40131,10 @@
       ]
     },
     "using_directive_namespace": {
-      "vocab": "clause.import.wildcard",
+      "vocab": "declaration.import.wildcard",
       "read": [
         {
-          "vocab": "clause.import.wildcard",
+          "vocab": "declaration.import.wildcard",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -40752,7 +40752,7 @@
       },
       {
         "depth": 2,
-        "paths": 92,
+        "paths": 91,
         "kinds": 106,
         "refinements": 1
       },

@@ -1157,12 +1157,12 @@ type _I5 =
 			declaration_function$Slots
 	  >
 	| PythonMap['nodes']['declaration.function']
+	| ArmInput<BuildInput<PythonMap, 'declaration.type.alias'>, declaration_type_alias$Slots>
+	| ArmInput<TailInput<PythonMap, 'declaration.type.alias', 'alias'>, declaration_type_alias$Slots>
+	| PythonMap['nodes']['declaration.type.alias']
 	| ArmInput<BuildInput<PythonMap, 'declaration.type.class'>, declaration_type_class$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.type.class', 'class'>, declaration_type_class$Slots>
 	| PythonMap['nodes']['declaration.type.class']
-	| ArmInput<BuildInput<PythonMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
-	| ArmInput<TailInput<PythonMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
-	| PythonMap['nodes']['declaration.type.type_alias']
 	| ArmInput<BuildInput<PythonMap, 'declaration.variable'>, declaration_variable$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.variable', 'variable'>, declaration_variable$Slots>
 	| PythonMap['nodes']['declaration.variable']
@@ -2135,9 +2135,6 @@ type _I7 =
 	  >
 	| PythonMap['nodes']['pattern.expression.parenthesized'];
 type _I8 =
-	| ArmInput<PathInput<PythonMap, 'identifier.qualified', never, 'dotted_name'>, identifier_qualified$Slots>
-	| PythonMap['nodes']['identifier.qualified'];
-type _I9 =
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
 	| bigint
@@ -2533,7 +2530,7 @@ type _I9 =
 			BuildInput<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>,
 			pattern_expression_collection_tuple_bare$Slots
 	  >;
-type _I10 =
+type _I9 =
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
 	| Text<PythonMap, 'type.primitive.boolean'>
@@ -2937,7 +2934,7 @@ type _I10 =
 			type_expression_instantiation_nullable$Slots
 	  >
 	| PythonMap['nodes']['type.expression.instantiation.nullable'];
-type _I11 =
+type _I10 =
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
 	| bigint
@@ -3327,8 +3324,8 @@ type _I11 =
 			BuildInput<PythonMap, 'pattern.expression.collection.tuple.bare', 'pattern_list'>,
 			pattern_expression_collection_tuple_bare$Slots
 	  >;
-type _I12 = ArmInput<PathInput<PythonMap, 'attribute'>, attribute$Slots> | PythonMap['nodes']['attribute'];
-type _I13 =
+type _I11 = ArmInput<PathInput<PythonMap, 'attribute'>, attribute$Slots> | PythonMap['nodes']['attribute'];
+type _I12 =
 	| BuildInput<PythonMap, 'literal.string'>
 	| TailInput<PythonMap, 'literal.string', 'string'>
 	| PythonMap['nodes']['literal.string']
@@ -3416,13 +3413,13 @@ type _I13 =
 	| BuildInput<PythonMap, 'literal.string.unicode'>
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode'];
-type _I14 =
+type _I13 =
 	| '__init__'
 	| Text<PythonMap, 'identifier.simple'>
 	| BuildInput<PythonMap, 'identifier.simple'>
 	| TailInput<PythonMap, 'identifier.simple', 'identifier'>
 	| PythonMap['nodes']['identifier.simple'];
-type _I15 =
+type _I14 =
 	| '*'
 	| '/'
 	| Text<PythonMap, 'identifier.simple'>
@@ -3449,7 +3446,7 @@ type _I15 =
 			pattern_expression_collection_tuple$204$Slots
 	  >
 	| PythonMap['nodes']['pattern.expression.collection.tuple'];
-type _I16 =
+type _I15 =
 	| ArmInput<BuildInput<PythonMap, 'declaration.type_parameter'>, declaration_type_parameter$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.type_parameter', 'type_parameter'>, declaration_type_parameter$Slots>
 	| PythonMap['nodes']['declaration.type_parameter']
@@ -3468,6 +3465,9 @@ type _I16 =
 			declaration_type_parameter_variadic$Slots
 	  >
 	| PythonMap['nodes']['declaration.type_parameter.variadic'];
+type _I16 =
+	| ArmInput<PathInput<PythonMap, 'identifier.qualified', never, 'dotted_name'>, identifier_qualified$Slots>
+	| PythonMap['nodes']['identifier.qualified'];
 type _I17 =
 	| Text<PythonMap, 'identifier.simple'>
 	| BuildInput<PythonMap, 'identifier.simple'>
@@ -3596,12 +3596,12 @@ type _I20 =
 			declaration_member_method_static_private_name$Slots
 	  >
 	| PythonMap['nodes']['declaration.member.method.static.private_name']
+	| ArmInput<BuildInput<PythonMap, 'declaration.type.alias'>, declaration_type_alias$Slots>
+	| ArmInput<TailInput<PythonMap, 'declaration.type.alias', 'alias'>, declaration_type_alias$Slots>
+	| PythonMap['nodes']['declaration.type.alias']
 	| ArmInput<BuildInput<PythonMap, 'declaration.type.class'>, declaration_type_class$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.type.class', 'type.class'>, declaration_type_class$Slots>
 	| PythonMap['nodes']['declaration.type.class']
-	| ArmInput<BuildInput<PythonMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
-	| ArmInput<TailInput<PythonMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
-	| PythonMap['nodes']['declaration.type.type_alias']
 	| ArmInput<BuildInput<PythonMap, 'declaration.variable'>, declaration_variable$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.variable', 'variable'>, declaration_variable$Slots>
 	| PythonMap['nodes']['declaration.variable']
@@ -9156,12 +9156,12 @@ type _I59 =
 			declaration_function$Slots
 	  >
 	| PythonMap['nodes']['declaration.function']
+	| ArmInput<BuildInput<PythonMap, 'declaration.type.alias'>, declaration_type_alias$Slots>
+	| ArmInput<TailInput<PythonMap, 'declaration.type.alias', 'alias'>, declaration_type_alias$Slots>
+	| PythonMap['nodes']['declaration.type.alias']
 	| ArmInput<BuildInput<PythonMap, 'declaration.type.class'>, declaration_type_class$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.type.class', 'class'>, declaration_type_class$Slots>
 	| PythonMap['nodes']['declaration.type.class']
-	| ArmInput<BuildInput<PythonMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
-	| ArmInput<TailInput<PythonMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
-	| PythonMap['nodes']['declaration.type.type_alias']
 	| ArmInput<BuildInput<PythonMap, 'declaration.variable'>, declaration_variable$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.variable', 'variable'>, declaration_variable$Slots>
 	| PythonMap['nodes']['declaration.variable']
@@ -9726,15 +9726,15 @@ type _I60 =
 	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| PythonMap['nodes']['identifier.qualified'];
 type _I61 =
-	| ArmInput<BuildInput<PythonMap, 'clause.import.relative'>, clause_import_relative$Slots>
-	| ArmInput<TailInput<PythonMap, 'clause.import.relative', 'relative'>, clause_import_relative$Slots>
-	| PythonMap['nodes']['clause.import.relative']
+	| '*'
+	| Text<PythonMap, 'declaration.import.wildcard'>
+	| ArmInput<BuildInput<PythonMap, 'declaration.import.specifier'>, declaration_import_specifier$Slots>
+	| ArmInput<TailInput<PythonMap, 'declaration.import.specifier', 'specifier'>, declaration_import_specifier$Slots>
+	| PythonMap['nodes']['declaration.import.specifier']
 	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| PythonMap['nodes']['identifier.qualified'];
 type _I62 =
-	| '*'
-	| Text<PythonMap, 'clause.import.wildcard'>
 	| ArmInput<BuildInput<PythonMap, 'declaration.import.specifier'>, declaration_import_specifier$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.import.specifier', 'specifier'>, declaration_import_specifier$Slots>
 	| PythonMap['nodes']['declaration.import.specifier']
@@ -9742,20 +9742,13 @@ type _I62 =
 	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| PythonMap['nodes']['identifier.qualified'];
 type _I63 =
-	| ArmInput<BuildInput<PythonMap, 'declaration.import.specifier'>, declaration_import_specifier$Slots>
-	| ArmInput<TailInput<PythonMap, 'declaration.import.specifier', 'specifier'>, declaration_import_specifier$Slots>
-	| PythonMap['nodes']['declaration.import.specifier']
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
-	| PythonMap['nodes']['identifier.qualified'];
-type _I64 =
 	| ArmInput<PathInput<PythonMap, 'clause.case.match'>, clause_case_match$Slots>
 	| PythonMap['nodes']['clause.case.match'];
-type _I65 =
+type _I64 =
 	| ArmInput<PathInput<PythonMap, 'element.resource'>, element_resource$Slots>
 	| PythonMap['nodes']['element.resource'];
-type _I66 = ArmInput<PathInput<PythonMap, 'clause.catch'>, clause_catch$Slots> | PythonMap['nodes']['clause.catch'];
-type _I67 =
+type _I65 = ArmInput<PathInput<PythonMap, 'clause.catch'>, clause_catch$Slots> | PythonMap['nodes']['clause.catch'];
+type _I66 =
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
 	| bigint
@@ -10055,7 +10048,7 @@ type _I67 =
 			type_expression_instantiation_nullable$Slots
 	  >
 	| PythonMap['nodes']['type.expression.instantiation.nullable'];
-type _I68 =
+type _I67 =
 	| Text<PythonMap, 'identifier.simple'>
 	| Text<PythonMap, 'literal.number.integer'>
 	| Text<PythonMap, 'type.primitive.boolean'>
@@ -10384,9 +10377,6 @@ type clause_comprehension_for$Slots = {
 type clause_comprehension_if$Slots = {
 	readonly condition: clause_comprehension_if$250_condition$Item;
 };
-type clause_import_relative$Slots = {
-	readonly module: clause_import_relative$141_module$Item;
-};
 type declaration_constant$Slots = {
 	readonly type: declaration_constant$305_type$Item | declaration_constant$306_type$Item;
 	readonly value: declaration_constant$304_value$Item | declaration_constant$306_value$Item;
@@ -10528,6 +10518,10 @@ type declaration_parameter$Slots = {
 		| declaration_parameter$230_name$Item;
 	readonly type: declaration_parameter$207_type$Item | declaration_parameter$230_type$Item;
 };
+type declaration_type_alias$Slots = {
+	readonly typeParameters: declaration_type_alias$181_typeParameters$item$Item;
+	readonly value: declaration_type_alias$181_value$Item;
+};
 type declaration_type_class$Slots = {
 	readonly attributes: declaration_type_class$182_attributes$Item | declaration_type_class$182_attributes$1$Item;
 	readonly bases: declaration_type_class$182_bases$item$Item;
@@ -10544,10 +10538,6 @@ type declaration_type_parameter_parameters$Slots = {
 };
 type declaration_type_parameter_variadic$Slots = {
 	readonly default: declaration_type_parameter_variadic$334_default$Item;
-};
-type declaration_type_type_alias$Slots = {
-	readonly typeParameters: declaration_type_type_alias$181_typeParameters$item$Item;
-	readonly value: declaration_type_type_alias$181_value$Item;
 };
 type declaration_variable$Slots = {
 	readonly name:
@@ -11031,7 +11021,7 @@ type statement_import$Slots = {
 	readonly names: statement_import$139_names$item$Item;
 };
 type statement_import_from$Slots = {
-	readonly module: statement_import_from$143_module$Item;
+	readonly module: statement_import_from$143_module$Item | statement_import_from$143_module$1$Item;
 	readonly names: statement_import_from$143_names$Item | statement_import_from$143_names$item$Item;
 };
 type statement_import_future$Slots = {
@@ -12635,6 +12625,9 @@ const clause_case_match$164_statements = (value: clause_case_match$Slots['statem
 					)
 				});
 			}
+		case 'alias':
+		case 'declaration.type.alias':
+			return b.simpleStatements(b.simpleStatementsElements(declaration_type_alias$181(value)));
 		case 'class':
 		case 'declaration.type.class': {
 			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
@@ -12648,9 +12641,6 @@ const clause_case_match$164_statements = (value: clause_case_match$Slots['statem
 				)
 			});
 		}
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return b.simpleStatements(b.simpleStatementsElements(declaration_type_type_alias$181(value)));
 		case 'variable':
 		case 'declaration.variable':
 			if (value.name !== undefined && value.value !== undefined && value.type === undefined)
@@ -13557,6 +13547,9 @@ const clause_catch$168_statements = (value: clause_catch$Slots['statements']) =>
 					)
 				});
 			}
+		case 'alias':
+		case 'declaration.type.alias':
+			return b.simpleStatements(b.simpleStatementsElements(declaration_type_alias$181(value)));
 		case 'class':
 		case 'declaration.type.class': {
 			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
@@ -13570,9 +13563,6 @@ const clause_catch$168_statements = (value: clause_catch$Slots['statements']) =>
 				)
 			});
 		}
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return b.simpleStatements(b.simpleStatementsElements(declaration_type_type_alias$181(value)));
 		case 'variable':
 		case 'declaration.variable':
 			if (value.name !== undefined && value.value !== undefined && value.type === undefined)
@@ -15280,33 +15270,6 @@ const clause_comprehension_if$250_condition = (value: clause_comprehension_if$Sl
 			return unbuilt('clause.comprehension.if.condition', value);
 	}
 };
-type clause_import_relative$141_level$Item = number;
-const clause_import_relative$141_level = (value: clause_import_relative$141_level$Item) => {
-	if (typeof value === 'number') return value;
-	return unbuilt('clause.import.relative.level', value);
-};
-type clause_import_relative$141_module$Item = _I8;
-const clause_import_relative$141_module = (value: clause_import_relative$Slots['module']) => {
-	if (typeof value === 'string') {
-		return untexted('clause.import.relative.module', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('clause.import.relative.module', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [190])) return value;
-		return unseated('clause.import.relative.module', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('clause.import.relative.module', value);
-	switch (value.$path) {
-		case undefined:
-			if (Array.isArray(value)) return unbuilt('clause.import.relative.module', value);
-		case 'identifier.qualified':
-			return identifier_qualified$190(value);
-		default:
-			return unbuilt('clause.import.relative.module', value);
-	}
-};
 type declaration_constant$304_name$Item = _I0;
 const declaration_constant$304_name = (value: declaration_constant$304_name$Item) => {
 	if (typeof value === 'string') {
@@ -15331,7 +15294,7 @@ const declaration_constant$304_name = (value: declaration_constant$304_name$Item
 	}
 };
 type declaration_constant$304_value$Item =
-	| _I9
+	| _I8
 	| PythonMap['narrowings']['declaration.constant']['value']['pattern.expression.collection.tuple.bare'];
 const declaration_constant$304_value = (value: declaration_constant$Slots['value']) => {
 	if (typeof value === 'string') {
@@ -15668,7 +15631,7 @@ const declaration_constant$305_name = (value: declaration_constant$305_name$Item
 			return unbuilt('declaration.constant.name', value);
 	}
 };
-type declaration_constant$305_type$Item = _I10;
+type declaration_constant$305_type$Item = _I9;
 const declaration_constant$305_type = (value: declaration_constant$Slots['type']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -15997,7 +15960,7 @@ const declaration_constant$306_name = (value: declaration_constant$306_name$Item
 			return unbuilt('declaration.constant.name', value);
 	}
 };
-type declaration_constant$306_type$Item = _I10;
+type declaration_constant$306_type$Item = _I9;
 const declaration_constant$306_type = (value: declaration_constant$Slots['type']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -16304,7 +16267,7 @@ const declaration_constant$306_type = (value: declaration_constant$Slots['type']
 	}
 };
 type declaration_constant$306_value$Item =
-	| _I11
+	| _I10
 	| PythonMap['narrowings']['declaration.constant']['value']['pattern.expression.collection.tuple.bare'];
 const declaration_constant$306_value = (value: declaration_constant$Slots['value']) => {
 	if (typeof value === 'string') {
@@ -16604,7 +16567,7 @@ const declaration_constant$306_value = (value: declaration_constant$Slots['value
 			return unbuilt('declaration.constant.value', value);
 	}
 };
-type declaration_function$173_attributes$Item = _I12;
+type declaration_function$173_attributes$Item = _I11;
 const declaration_function$173_attributes = (value: declaration_function$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.attributes', value);
@@ -16643,7 +16606,7 @@ const declaration_function$173_attributes = (value: declaration_function$Slots['
 			return unbuilt('declaration.function.attributes', value);
 	}
 };
-type declaration_function$173_doc$Item = _I13;
+type declaration_function$173_doc$Item = _I12;
 const declaration_function$173_doc = (value: declaration_function$Slots['doc']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.doc', value);
@@ -16712,7 +16675,7 @@ const declaration_function$173_doc = (value: declaration_function$Slots['doc']) 
 			return unbuilt('declaration.function.doc', value);
 	}
 };
-type declaration_function$173_name$Item = _I14;
+type declaration_function$173_name$Item = _I13;
 const declaration_function$173_name = (value: declaration_function$173_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -16736,7 +16699,7 @@ const declaration_function$173_name = (value: declaration_function$173_name$Item
 	}
 };
 type declaration_function$173_parameters$item$Item =
-	| _I15
+	| _I14
 	| PythonMap['narrowings']['declaration.function']['parameters']['pattern.element.spread'];
 const declaration_function$173_parameters$item = (value: declaration_function$Slots['parameters']) => {
 	if (typeof value === 'string') {
@@ -16784,7 +16747,7 @@ const declaration_function$173_parameters$item = (value: declaration_function$Sl
 			return unbuilt('declaration.function.parameters', value);
 	}
 };
-type declaration_function$173_returnType$Item = _I10;
+type declaration_function$173_returnType$Item = _I9;
 const declaration_function$173_returnType = (value: declaration_function$Slots['returnType']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -17194,6 +17157,9 @@ const declaration_function$173_statements = (value: declaration_function$Slots['
 					)
 				});
 			}
+		case 'alias':
+		case 'declaration.type.alias':
+			return b.simpleStatements(b.simpleStatementsElements(declaration_type_alias$181(value)));
 		case 'class':
 		case 'declaration.type.class': {
 			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
@@ -17207,9 +17173,6 @@ const declaration_function$173_statements = (value: declaration_function$Slots['
 				)
 			});
 		}
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return b.simpleStatements(b.simpleStatementsElements(declaration_type_type_alias$181(value)));
 		case 'variable':
 		case 'declaration.variable':
 			if (value.name !== undefined && value.value !== undefined && value.type === undefined)
@@ -17723,7 +17686,7 @@ const declaration_function$173_statements = (value: declaration_function$Slots['
 			return unbuilt('declaration.function.statements', value);
 	}
 };
-type declaration_function$173_typeParameters$item$Item = _I16;
+type declaration_function$173_typeParameters$item$Item = _I15;
 const declaration_function$173_typeParameters$item = (value: declaration_function$Slots['typeParameters']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.typeParameters', value);
@@ -17750,7 +17713,7 @@ const declaration_function$173_typeParameters$item = (value: declaration_functio
 			return unbuilt('declaration.function.typeParameters', value);
 	}
 };
-type declaration_function$337_attributes$Item = _I12;
+type declaration_function$337_attributes$Item = _I11;
 const declaration_function$337_attributes = (value: declaration_function$337_382$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.attributes', value);
@@ -17789,7 +17752,7 @@ const declaration_function$337_attributes = (value: declaration_function$337_382
 			return unbuilt('declaration.function.attributes', value);
 	}
 };
-type declaration_function$337_doc$Item = _I13;
+type declaration_function$337_doc$Item = _I12;
 const declaration_function$337_doc = (value: declaration_function$337_382$Slots['doc']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.doc', value);
@@ -17859,7 +17822,7 @@ const declaration_function$337_doc = (value: declaration_function$337_382$Slots[
 	}
 };
 type declaration_function$337_parameters$item$Item =
-	| _I15
+	| _I14
 	| PythonMap['narrowings']['declaration.function']['parameters']['pattern.element.spread'];
 const declaration_function$337_parameters$item = (value: declaration_function$337_382$Slots['parameters']) => {
 	if (typeof value === 'string') {
@@ -17907,7 +17870,7 @@ const declaration_function$337_parameters$item = (value: declaration_function$33
 			return unbuilt('declaration.function.parameters', value);
 	}
 };
-type declaration_function$337_returnType$Item = _I10;
+type declaration_function$337_returnType$Item = _I9;
 const declaration_function$337_returnType = (value: declaration_function$337_382$Slots['returnType']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -18317,6 +18280,9 @@ const declaration_function$337_statements = (value: declaration_function$337_382
 					)
 				});
 			}
+		case 'alias':
+		case 'declaration.type.alias':
+			return b.simpleStatements(b.simpleStatementsElements(declaration_type_alias$181(value)));
 		case 'class':
 		case 'declaration.type.class': {
 			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
@@ -18330,9 +18296,6 @@ const declaration_function$337_statements = (value: declaration_function$337_382
 				)
 			});
 		}
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return b.simpleStatements(b.simpleStatementsElements(declaration_type_type_alias$181(value)));
 		case 'variable':
 		case 'declaration.variable':
 			if (value.name !== undefined && value.value !== undefined && value.type === undefined)
@@ -18846,7 +18809,7 @@ const declaration_function$337_statements = (value: declaration_function$337_382
 			return unbuilt('declaration.function.statements', value);
 	}
 };
-type declaration_function$337_typeParameters$item$Item = _I16;
+type declaration_function$337_typeParameters$item$Item = _I15;
 const declaration_function$337_typeParameters$item = (value: declaration_function$337_382$Slots['typeParameters']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.typeParameters', value);
@@ -18873,7 +18836,7 @@ const declaration_function$337_typeParameters$item = (value: declaration_functio
 			return unbuilt('declaration.function.typeParameters', value);
 	}
 };
-type declaration_function$382_attributes$Item = _I12;
+type declaration_function$382_attributes$Item = _I11;
 const declaration_function$382_attributes = (value: declaration_function$337_382$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.attributes', value);
@@ -18912,7 +18875,7 @@ const declaration_function$382_attributes = (value: declaration_function$337_382
 			return unbuilt('declaration.function.attributes', value);
 	}
 };
-type declaration_function$382_doc$Item = _I13;
+type declaration_function$382_doc$Item = _I12;
 const declaration_function$382_doc = (value: declaration_function$337_382$Slots['doc']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.doc', value);
@@ -18981,7 +18944,7 @@ const declaration_function$382_doc = (value: declaration_function$337_382$Slots[
 			return unbuilt('declaration.function.doc', value);
 	}
 };
-type declaration_function$382_name$Item = _I14;
+type declaration_function$382_name$Item = _I13;
 const declaration_function$382_name = (value: declaration_function$382_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -19005,7 +18968,7 @@ const declaration_function$382_name = (value: declaration_function$382_name$Item
 	}
 };
 type declaration_function$382_parameters$item$Item =
-	| _I15
+	| _I14
 	| PythonMap['narrowings']['declaration.function']['parameters']['pattern.element.spread'];
 const declaration_function$382_parameters$item = (value: declaration_function$337_382$Slots['parameters']) => {
 	if (typeof value === 'string') {
@@ -19053,7 +19016,7 @@ const declaration_function$382_parameters$item = (value: declaration_function$33
 			return unbuilt('declaration.function.parameters', value);
 	}
 };
-type declaration_function$382_returnType$Item = _I10;
+type declaration_function$382_returnType$Item = _I9;
 const declaration_function$382_returnType = (value: declaration_function$337_382$Slots['returnType']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -19463,6 +19426,9 @@ const declaration_function$382_statements = (value: declaration_function$337_382
 					)
 				});
 			}
+		case 'alias':
+		case 'declaration.type.alias':
+			return b.simpleStatements(b.simpleStatementsElements(declaration_type_alias$181(value)));
 		case 'class':
 		case 'declaration.type.class': {
 			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
@@ -19476,9 +19442,6 @@ const declaration_function$382_statements = (value: declaration_function$337_382
 				)
 			});
 		}
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return b.simpleStatements(b.simpleStatementsElements(declaration_type_type_alias$181(value)));
 		case 'variable':
 		case 'declaration.variable':
 			if (value.name !== undefined && value.value !== undefined && value.type === undefined)
@@ -19992,7 +19955,7 @@ const declaration_function$382_statements = (value: declaration_function$337_382
 			return unbuilt('declaration.function.statements', value);
 	}
 };
-type declaration_function$382_typeParameters$item$Item = _I16;
+type declaration_function$382_typeParameters$item$Item = _I15;
 const declaration_function$382_typeParameters$item = (value: declaration_function$337_382$Slots['typeParameters']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.typeParameters', value);
@@ -20019,7 +19982,7 @@ const declaration_function$382_typeParameters$item = (value: declaration_functio
 			return unbuilt('declaration.function.typeParameters', value);
 	}
 };
-type declaration_import_namespace$313_module$Item = _I8;
+type declaration_import_namespace$313_module$Item = _I16;
 const declaration_import_namespace$313_module = (value: declaration_import_namespace$Slots['module']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.import.namespace.module', value);
@@ -20064,7 +20027,7 @@ const declaration_import_namespace$313_name = (value: declaration_import_namespa
 			return unbuilt('declaration.import.namespace.name', value);
 	}
 };
-type declaration_import_specifier$145_export$Item = _I8;
+type declaration_import_specifier$145_export$Item = _I16;
 const declaration_import_specifier$145_export = (value: declaration_import_specifier$Slots['export']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.import.specifier.export', value);
@@ -20109,7 +20072,7 @@ const declaration_import_specifier$145_name = (value: declaration_import_specifi
 			return unbuilt('declaration.import.specifier.name', value);
 	}
 };
-type declaration_member_accessor_getter$382_attributes$Item = _I12;
+type declaration_member_accessor_getter$382_attributes$Item = _I11;
 const declaration_member_accessor_getter$382_attributes = (
 	value: declaration_member_accessor_getter$Slots['attributes']
 ) => {
@@ -20154,7 +20117,7 @@ const declaration_member_accessor_getter$382_attributes = (
 			return unbuilt('declaration.member.accessor.getter.attributes', value);
 	}
 };
-type declaration_member_accessor_getter$382_doc$Item = _I13;
+type declaration_member_accessor_getter$382_doc$Item = _I12;
 const declaration_member_accessor_getter$382_doc = (value: declaration_member_accessor_getter$Slots['doc']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.accessor.getter.doc', value);
@@ -20355,6 +20318,9 @@ const declaration_member_accessor_getter$382_statements = (
 					)
 				});
 			}
+		case 'alias':
+		case 'declaration.type.alias':
+			return b.simpleStatements(b.simpleStatementsElements(declaration_type_alias$181(value)));
 		case 'class':
 		case 'declaration.type.class': {
 			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
@@ -20368,9 +20334,6 @@ const declaration_member_accessor_getter$382_statements = (
 				)
 			});
 		}
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return b.simpleStatements(b.simpleStatementsElements(declaration_type_type_alias$181(value)));
 		case 'variable':
 		case 'declaration.variable':
 			if (value.name !== undefined && value.value !== undefined && value.type === undefined)
@@ -20884,7 +20847,7 @@ const declaration_member_accessor_getter$382_statements = (
 			return unbuilt('declaration.member.accessor.getter.statements', value);
 	}
 };
-type declaration_member_accessor_getter$382_type$Item = _I10;
+type declaration_member_accessor_getter$382_type$Item = _I9;
 const declaration_member_accessor_getter$382_type = (value: declaration_member_accessor_getter$Slots['type']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -21190,7 +21153,7 @@ const declaration_member_accessor_getter$382_type = (value: declaration_member_a
 			return unbuilt('declaration.member.accessor.getter.type', value);
 	}
 };
-type declaration_member_accessor_getter$382_typeParameters$item$Item = _I16;
+type declaration_member_accessor_getter$382_typeParameters$item$Item = _I15;
 const declaration_member_accessor_getter$382_typeParameters$item = (
 	value: declaration_member_accessor_getter$Slots['typeParameters']
 ) => {
@@ -21223,7 +21186,7 @@ const declaration_member_accessor_getter$382_typeParameters$item = (
 			return unbuilt('declaration.member.accessor.getter.typeParameters', value);
 	}
 };
-type declaration_member_accessor_setter$382_attributes$Item = _I12;
+type declaration_member_accessor_setter$382_attributes$Item = _I11;
 const declaration_member_accessor_setter$382_attributes = (
 	value: declaration_member_accessor_setter$Slots['attributes']
 ) => {
@@ -21268,7 +21231,7 @@ const declaration_member_accessor_setter$382_attributes = (
 			return unbuilt('declaration.member.accessor.setter.attributes', value);
 	}
 };
-type declaration_member_accessor_setter$382_doc$Item = _I13;
+type declaration_member_accessor_setter$382_doc$Item = _I12;
 const declaration_member_accessor_setter$382_doc = (value: declaration_member_accessor_setter$Slots['doc']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.accessor.setter.doc', value);
@@ -21361,7 +21324,7 @@ const declaration_member_accessor_setter$382_name = (value: declaration_member_a
 	}
 };
 type declaration_member_accessor_setter$382_parameter$Item =
-	| _I15
+	| _I14
 	| PythonMap['narrowings']['declaration.member.accessor.setter']['parameter']['pattern.element.spread'];
 const declaration_member_accessor_setter$382_parameter = (
 	value: declaration_member_accessor_setter$Slots['parameter']
@@ -21415,7 +21378,7 @@ const declaration_member_accessor_setter$382_parameter = (
 			return unbuilt('declaration.member.accessor.setter.parameter', value);
 	}
 };
-type declaration_member_accessor_setter$382_returnType$Item = _I10;
+type declaration_member_accessor_setter$382_returnType$Item = _I9;
 const declaration_member_accessor_setter$382_returnType = (
 	value: declaration_member_accessor_setter$Slots['returnType']
 ) => {
@@ -21833,6 +21796,9 @@ const declaration_member_accessor_setter$382_statements = (
 					)
 				});
 			}
+		case 'alias':
+		case 'declaration.type.alias':
+			return b.simpleStatements(b.simpleStatementsElements(declaration_type_alias$181(value)));
 		case 'class':
 		case 'declaration.type.class': {
 			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
@@ -21846,9 +21812,6 @@ const declaration_member_accessor_setter$382_statements = (
 				)
 			});
 		}
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return b.simpleStatements(b.simpleStatementsElements(declaration_type_type_alias$181(value)));
 		case 'variable':
 		case 'declaration.variable':
 			if (value.name !== undefined && value.value !== undefined && value.type === undefined)
@@ -22362,7 +22325,7 @@ const declaration_member_accessor_setter$382_statements = (
 			return unbuilt('declaration.member.accessor.setter.statements', value);
 	}
 };
-type declaration_member_accessor_setter$382_typeParameters$item$Item = _I16;
+type declaration_member_accessor_setter$382_typeParameters$item$Item = _I15;
 const declaration_member_accessor_setter$382_typeParameters$item = (
 	value: declaration_member_accessor_setter$Slots['typeParameters']
 ) => {
@@ -22395,7 +22358,7 @@ const declaration_member_accessor_setter$382_typeParameters$item = (
 			return unbuilt('declaration.member.accessor.setter.typeParameters', value);
 	}
 };
-type declaration_member_constructor$337_attributes$Item = _I12;
+type declaration_member_constructor$337_attributes$Item = _I11;
 const declaration_member_constructor$337_attributes = (value: declaration_member_constructor$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.constructor.attributes', value);
@@ -22434,7 +22397,7 @@ const declaration_member_constructor$337_attributes = (value: declaration_member
 			return unbuilt('declaration.member.constructor.attributes', value);
 	}
 };
-type declaration_member_constructor$337_doc$Item = _I13;
+type declaration_member_constructor$337_doc$Item = _I12;
 const declaration_member_constructor$337_doc = (value: declaration_member_constructor$Slots['doc']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.constructor.doc', value);
@@ -22504,7 +22467,7 @@ const declaration_member_constructor$337_doc = (value: declaration_member_constr
 	}
 };
 type declaration_member_constructor$337_parameters$Item =
-	| _I15
+	| _I14
 	| PythonMap['narrowings']['declaration.member.constructor']['parameters']['pattern.element.spread'];
 const declaration_member_constructor$337_parameters = (value: declaration_member_constructor$Slots['parameters']) => {
 	if (typeof value === 'string') {
@@ -22552,7 +22515,7 @@ const declaration_member_constructor$337_parameters = (value: declaration_member
 			return unbuilt('declaration.member.constructor.parameters', value);
 	}
 };
-type declaration_member_constructor$337_returnType$Item = _I10;
+type declaration_member_constructor$337_returnType$Item = _I9;
 const declaration_member_constructor$337_returnType = (value: declaration_member_constructor$Slots['returnType']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -22964,6 +22927,9 @@ const declaration_member_constructor$337_statements = (value: declaration_member
 					)
 				});
 			}
+		case 'alias':
+		case 'declaration.type.alias':
+			return b.simpleStatements(b.simpleStatementsElements(declaration_type_alias$181(value)));
 		case 'class':
 		case 'declaration.type.class': {
 			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
@@ -22977,9 +22943,6 @@ const declaration_member_constructor$337_statements = (value: declaration_member
 				)
 			});
 		}
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return b.simpleStatements(b.simpleStatementsElements(declaration_type_type_alias$181(value)));
 		case 'variable':
 		case 'declaration.variable':
 			if (value.name !== undefined && value.value !== undefined && value.type === undefined)
@@ -23493,7 +23456,7 @@ const declaration_member_constructor$337_statements = (value: declaration_member
 			return unbuilt('declaration.member.constructor.statements', value);
 	}
 };
-type declaration_member_constructor$337_typeParameters$item$Item = _I16;
+type declaration_member_constructor$337_typeParameters$item$Item = _I15;
 const declaration_member_constructor$337_typeParameters$item = (
 	value: declaration_member_constructor$Slots['typeParameters']
 ) => {
@@ -23526,7 +23489,7 @@ const declaration_member_constructor$337_typeParameters$item = (
 			return unbuilt('declaration.member.constructor.typeParameters', value);
 	}
 };
-type declaration_member_method$382_attributes$Item = _I12;
+type declaration_member_method$382_attributes$Item = _I11;
 const declaration_member_method$382_attributes = (value: declaration_member_method$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.method.attributes', value);
@@ -23565,7 +23528,7 @@ const declaration_member_method$382_attributes = (value: declaration_member_meth
 			return unbuilt('declaration.member.method.attributes', value);
 	}
 };
-type declaration_member_method$382_doc$Item = _I13;
+type declaration_member_method$382_doc$Item = _I12;
 const declaration_member_method$382_doc = (value: declaration_member_method$Slots['doc']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.method.doc', value);
@@ -23658,7 +23621,7 @@ const declaration_member_method$382_name = (value: declaration_member_method$382
 	}
 };
 type declaration_member_method$382_parameters$Item =
-	| _I15
+	| _I14
 	| PythonMap['narrowings']['declaration.member.method']['parameters']['pattern.element.spread'];
 const declaration_member_method$382_parameters = (value: declaration_member_method$Slots['parameters']) => {
 	if (typeof value === 'string') {
@@ -23706,7 +23669,7 @@ const declaration_member_method$382_parameters = (value: declaration_member_meth
 			return unbuilt('declaration.member.method.parameters', value);
 	}
 };
-type declaration_member_method$382_returnType$Item = _I10;
+type declaration_member_method$382_returnType$Item = _I9;
 const declaration_member_method$382_returnType = (value: declaration_member_method$Slots['returnType']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -24118,6 +24081,9 @@ const declaration_member_method$382_statements = (value: declaration_member_meth
 					)
 				});
 			}
+		case 'alias':
+		case 'declaration.type.alias':
+			return b.simpleStatements(b.simpleStatementsElements(declaration_type_alias$181(value)));
 		case 'class':
 		case 'declaration.type.class': {
 			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
@@ -24131,9 +24097,6 @@ const declaration_member_method$382_statements = (value: declaration_member_meth
 				)
 			});
 		}
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return b.simpleStatements(b.simpleStatementsElements(declaration_type_type_alias$181(value)));
 		case 'variable':
 		case 'declaration.variable':
 			if (value.name !== undefined && value.value !== undefined && value.type === undefined)
@@ -24647,7 +24610,7 @@ const declaration_member_method$382_statements = (value: declaration_member_meth
 			return unbuilt('declaration.member.method.statements', value);
 	}
 };
-type declaration_member_method$382_typeParameters$item$Item = _I16;
+type declaration_member_method$382_typeParameters$item$Item = _I15;
 const declaration_member_method$382_typeParameters$item = (
 	value: declaration_member_method$Slots['typeParameters']
 ) => {
@@ -24676,7 +24639,7 @@ const declaration_member_method$382_typeParameters$item = (
 			return unbuilt('declaration.member.method.typeParameters', value);
 	}
 };
-type declaration_member_method_class$382_attributes$Item = _I12;
+type declaration_member_method_class$382_attributes$Item = _I11;
 const declaration_member_method_class$382_attributes = (value: declaration_member_method_class$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.method.class.attributes', value);
@@ -24715,7 +24678,7 @@ const declaration_member_method_class$382_attributes = (value: declaration_membe
 			return unbuilt('declaration.member.method.class.attributes', value);
 	}
 };
-type declaration_member_method_class$382_doc$Item = _I13;
+type declaration_member_method_class$382_doc$Item = _I12;
 const declaration_member_method_class$382_doc = (value: declaration_member_method_class$Slots['doc']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.method.class.doc', value);
@@ -24808,7 +24771,7 @@ const declaration_member_method_class$382_name = (value: declaration_member_meth
 	}
 };
 type declaration_member_method_class$382_parameters$Item =
-	| _I15
+	| _I14
 	| PythonMap['narrowings']['declaration.member.method.class']['parameters']['pattern.element.spread'];
 const declaration_member_method_class$382_parameters = (value: declaration_member_method_class$Slots['parameters']) => {
 	if (typeof value === 'string') {
@@ -24856,7 +24819,7 @@ const declaration_member_method_class$382_parameters = (value: declaration_membe
 			return unbuilt('declaration.member.method.class.parameters', value);
 	}
 };
-type declaration_member_method_class$382_returnType$Item = _I10;
+type declaration_member_method_class$382_returnType$Item = _I9;
 const declaration_member_method_class$382_returnType = (value: declaration_member_method_class$Slots['returnType']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -25268,6 +25231,9 @@ const declaration_member_method_class$382_statements = (value: declaration_membe
 					)
 				});
 			}
+		case 'alias':
+		case 'declaration.type.alias':
+			return b.simpleStatements(b.simpleStatementsElements(declaration_type_alias$181(value)));
 		case 'class':
 		case 'declaration.type.class': {
 			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
@@ -25281,9 +25247,6 @@ const declaration_member_method_class$382_statements = (value: declaration_membe
 				)
 			});
 		}
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return b.simpleStatements(b.simpleStatementsElements(declaration_type_type_alias$181(value)));
 		case 'variable':
 		case 'declaration.variable':
 			if (value.name !== undefined && value.value !== undefined && value.type === undefined)
@@ -25797,7 +25760,7 @@ const declaration_member_method_class$382_statements = (value: declaration_membe
 			return unbuilt('declaration.member.method.class.statements', value);
 	}
 };
-type declaration_member_method_class$382_typeParameters$item$Item = _I16;
+type declaration_member_method_class$382_typeParameters$item$Item = _I15;
 const declaration_member_method_class$382_typeParameters$item = (
 	value: declaration_member_method_class$Slots['typeParameters']
 ) => {
@@ -25830,7 +25793,7 @@ const declaration_member_method_class$382_typeParameters$item = (
 			return unbuilt('declaration.member.method.class.typeParameters', value);
 	}
 };
-type declaration_member_method_class_private_name$382_attributes$Item = _I12;
+type declaration_member_method_class_private_name$382_attributes$Item = _I11;
 const declaration_member_method_class_private_name$382_attributes = (
 	value: declaration_member_method_class_private_name$Slots['attributes']
 ) => {
@@ -25875,7 +25838,7 @@ const declaration_member_method_class_private_name$382_attributes = (
 			return unbuilt('declaration.member.method.class.private_name.attributes', value);
 	}
 };
-type declaration_member_method_class_private_name$382_doc$Item = _I13;
+type declaration_member_method_class_private_name$382_doc$Item = _I12;
 const declaration_member_method_class_private_name$382_doc = (
 	value: declaration_member_method_class_private_name$Slots['doc']
 ) => {
@@ -25980,7 +25943,7 @@ const declaration_member_method_class_private_name$382_name = (
 	}
 };
 type declaration_member_method_class_private_name$382_parameters$Item =
-	| _I15
+	| _I14
 	| PythonMap['narrowings']['declaration.member.method.class.private_name']['parameters']['pattern.element.spread'];
 const declaration_member_method_class_private_name$382_parameters = (
 	value: declaration_member_method_class_private_name$Slots['parameters']
@@ -26034,7 +25997,7 @@ const declaration_member_method_class_private_name$382_parameters = (
 			return unbuilt('declaration.member.method.class.private_name.parameters', value);
 	}
 };
-type declaration_member_method_class_private_name$382_returnType$Item = _I10;
+type declaration_member_method_class_private_name$382_returnType$Item = _I9;
 const declaration_member_method_class_private_name$382_returnType = (
 	value: declaration_member_method_class_private_name$Slots['returnType']
 ) => {
@@ -26452,6 +26415,9 @@ const declaration_member_method_class_private_name$382_statements = (
 					)
 				});
 			}
+		case 'alias':
+		case 'declaration.type.alias':
+			return b.simpleStatements(b.simpleStatementsElements(declaration_type_alias$181(value)));
 		case 'class':
 		case 'declaration.type.class': {
 			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
@@ -26465,9 +26431,6 @@ const declaration_member_method_class_private_name$382_statements = (
 				)
 			});
 		}
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return b.simpleStatements(b.simpleStatementsElements(declaration_type_type_alias$181(value)));
 		case 'variable':
 		case 'declaration.variable':
 			if (value.name !== undefined && value.value !== undefined && value.type === undefined)
@@ -26981,7 +26944,7 @@ const declaration_member_method_class_private_name$382_statements = (
 			return unbuilt('declaration.member.method.class.private_name.statements', value);
 	}
 };
-type declaration_member_method_class_private_name$382_typeParameters$item$Item = _I16;
+type declaration_member_method_class_private_name$382_typeParameters$item$Item = _I15;
 const declaration_member_method_class_private_name$382_typeParameters$item = (
 	value: declaration_member_method_class_private_name$Slots['typeParameters']
 ) => {
@@ -27014,7 +26977,7 @@ const declaration_member_method_class_private_name$382_typeParameters$item = (
 			return unbuilt('declaration.member.method.class.private_name.typeParameters', value);
 	}
 };
-type declaration_member_method_private_name$382_attributes$Item = _I12;
+type declaration_member_method_private_name$382_attributes$Item = _I11;
 const declaration_member_method_private_name$382_attributes = (
 	value: declaration_member_method_private_name$Slots['attributes']
 ) => {
@@ -27059,7 +27022,7 @@ const declaration_member_method_private_name$382_attributes = (
 			return unbuilt('declaration.member.method.private_name.attributes', value);
 	}
 };
-type declaration_member_method_private_name$382_doc$Item = _I13;
+type declaration_member_method_private_name$382_doc$Item = _I12;
 const declaration_member_method_private_name$382_doc = (value: declaration_member_method_private_name$Slots['doc']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.method.private_name.doc', value);
@@ -27154,7 +27117,7 @@ const declaration_member_method_private_name$382_name = (
 	}
 };
 type declaration_member_method_private_name$382_parameters$Item =
-	| _I15
+	| _I14
 	| PythonMap['narrowings']['declaration.member.method.private_name']['parameters']['pattern.element.spread'];
 const declaration_member_method_private_name$382_parameters = (
 	value: declaration_member_method_private_name$Slots['parameters']
@@ -27208,7 +27171,7 @@ const declaration_member_method_private_name$382_parameters = (
 			return unbuilt('declaration.member.method.private_name.parameters', value);
 	}
 };
-type declaration_member_method_private_name$382_returnType$Item = _I10;
+type declaration_member_method_private_name$382_returnType$Item = _I9;
 const declaration_member_method_private_name$382_returnType = (
 	value: declaration_member_method_private_name$Slots['returnType']
 ) => {
@@ -27626,6 +27589,9 @@ const declaration_member_method_private_name$382_statements = (
 					)
 				});
 			}
+		case 'alias':
+		case 'declaration.type.alias':
+			return b.simpleStatements(b.simpleStatementsElements(declaration_type_alias$181(value)));
 		case 'class':
 		case 'declaration.type.class': {
 			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
@@ -27639,9 +27605,6 @@ const declaration_member_method_private_name$382_statements = (
 				)
 			});
 		}
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return b.simpleStatements(b.simpleStatementsElements(declaration_type_type_alias$181(value)));
 		case 'variable':
 		case 'declaration.variable':
 			if (value.name !== undefined && value.value !== undefined && value.type === undefined)
@@ -28155,7 +28118,7 @@ const declaration_member_method_private_name$382_statements = (
 			return unbuilt('declaration.member.method.private_name.statements', value);
 	}
 };
-type declaration_member_method_private_name$382_typeParameters$item$Item = _I16;
+type declaration_member_method_private_name$382_typeParameters$item$Item = _I15;
 const declaration_member_method_private_name$382_typeParameters$item = (
 	value: declaration_member_method_private_name$Slots['typeParameters']
 ) => {
@@ -28188,7 +28151,7 @@ const declaration_member_method_private_name$382_typeParameters$item = (
 			return unbuilt('declaration.member.method.private_name.typeParameters', value);
 	}
 };
-type declaration_member_method_special$382$1_attributes$Item = _I12;
+type declaration_member_method_special$382$1_attributes$Item = _I11;
 const declaration_member_method_special$382$1_attributes = (
 	value: declaration_member_method_special$Slots['attributes']
 ) => {
@@ -28233,7 +28196,7 @@ const declaration_member_method_special$382$1_attributes = (
 			return unbuilt('declaration.member.method.special.attributes', value);
 	}
 };
-type declaration_member_method_special$382$1_doc$Item = _I13;
+type declaration_member_method_special$382$1_doc$Item = _I12;
 const declaration_member_method_special$382$1_doc = (value: declaration_member_method_special$Slots['doc']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.method.special.doc', value);
@@ -28326,7 +28289,7 @@ const declaration_member_method_special$382$1_name = (value: declaration_member_
 	}
 };
 type declaration_member_method_special$382$1_parameters$Item =
-	| _I15
+	| _I14
 	| PythonMap['narrowings']['declaration.member.method.special']['parameters']['pattern.element.spread'];
 const declaration_member_method_special$382$1_parameters = (
 	value: declaration_member_method_special$Slots['parameters']
@@ -28380,7 +28343,7 @@ const declaration_member_method_special$382$1_parameters = (
 			return unbuilt('declaration.member.method.special.parameters', value);
 	}
 };
-type declaration_member_method_special$382$1_returnType$Item = _I10;
+type declaration_member_method_special$382$1_returnType$Item = _I9;
 const declaration_member_method_special$382$1_returnType = (
 	value: declaration_member_method_special$Slots['returnType']
 ) => {
@@ -28798,6 +28761,9 @@ const declaration_member_method_special$382$1_statements = (
 					)
 				});
 			}
+		case 'alias':
+		case 'declaration.type.alias':
+			return b.simpleStatements(b.simpleStatementsElements(declaration_type_alias$181(value)));
 		case 'class':
 		case 'declaration.type.class': {
 			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
@@ -28811,9 +28777,6 @@ const declaration_member_method_special$382$1_statements = (
 				)
 			});
 		}
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return b.simpleStatements(b.simpleStatementsElements(declaration_type_type_alias$181(value)));
 		case 'variable':
 		case 'declaration.variable':
 			if (value.name !== undefined && value.value !== undefined && value.type === undefined)
@@ -29327,7 +29290,7 @@ const declaration_member_method_special$382$1_statements = (
 			return unbuilt('declaration.member.method.special.statements', value);
 	}
 };
-type declaration_member_method_special$382$1_typeParameters$item$Item = _I16;
+type declaration_member_method_special$382$1_typeParameters$item$Item = _I15;
 const declaration_member_method_special$382$1_typeParameters$item = (
 	value: declaration_member_method_special$Slots['typeParameters']
 ) => {
@@ -29360,7 +29323,7 @@ const declaration_member_method_special$382$1_typeParameters$item = (
 			return unbuilt('declaration.member.method.special.typeParameters', value);
 	}
 };
-type declaration_member_method_special$382_attributes$Item = _I12;
+type declaration_member_method_special$382_attributes$Item = _I11;
 const declaration_member_method_special$382_attributes = (
 	value: declaration_member_method_special$Slots['attributes']
 ) => {
@@ -29405,7 +29368,7 @@ const declaration_member_method_special$382_attributes = (
 			return unbuilt('declaration.member.method.special.attributes', value);
 	}
 };
-type declaration_member_method_special$382_doc$Item = _I13;
+type declaration_member_method_special$382_doc$Item = _I12;
 const declaration_member_method_special$382_doc = (value: declaration_member_method_special$Slots['doc']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.method.special.doc', value);
@@ -29498,7 +29461,7 @@ const declaration_member_method_special$382_name = (value: declaration_member_me
 	}
 };
 type declaration_member_method_special$382_parameters$item$Item =
-	| _I15
+	| _I14
 	| PythonMap['narrowings']['declaration.member.method.special']['parameters']['pattern.element.spread'];
 const declaration_member_method_special$382_parameters$item = (
 	value: declaration_member_method_special$Slots['parameters']
@@ -29552,7 +29515,7 @@ const declaration_member_method_special$382_parameters$item = (
 			return unbuilt('declaration.member.method.special.parameters', value);
 	}
 };
-type declaration_member_method_special$382_returnType$Item = _I10;
+type declaration_member_method_special$382_returnType$Item = _I9;
 const declaration_member_method_special$382_returnType = (
 	value: declaration_member_method_special$Slots['returnType']
 ) => {
@@ -29970,6 +29933,9 @@ const declaration_member_method_special$382_statements = (
 					)
 				});
 			}
+		case 'alias':
+		case 'declaration.type.alias':
+			return b.simpleStatements(b.simpleStatementsElements(declaration_type_alias$181(value)));
 		case 'class':
 		case 'declaration.type.class': {
 			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
@@ -29983,9 +29949,6 @@ const declaration_member_method_special$382_statements = (
 				)
 			});
 		}
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return b.simpleStatements(b.simpleStatementsElements(declaration_type_type_alias$181(value)));
 		case 'variable':
 		case 'declaration.variable':
 			if (value.name !== undefined && value.value !== undefined && value.type === undefined)
@@ -30499,7 +30462,7 @@ const declaration_member_method_special$382_statements = (
 			return unbuilt('declaration.member.method.special.statements', value);
 	}
 };
-type declaration_member_method_special$382_typeParameters$item$Item = _I16;
+type declaration_member_method_special$382_typeParameters$item$Item = _I15;
 const declaration_member_method_special$382_typeParameters$item = (
 	value: declaration_member_method_special$Slots['typeParameters']
 ) => {
@@ -30532,7 +30495,7 @@ const declaration_member_method_special$382_typeParameters$item = (
 			return unbuilt('declaration.member.method.special.typeParameters', value);
 	}
 };
-type declaration_member_method_static$382_attributes$Item = _I12;
+type declaration_member_method_static$382_attributes$Item = _I11;
 const declaration_member_method_static$382_attributes = (
 	value: declaration_member_method_static$Slots['attributes']
 ) => {
@@ -30573,7 +30536,7 @@ const declaration_member_method_static$382_attributes = (
 			return unbuilt('declaration.member.method.static.attributes', value);
 	}
 };
-type declaration_member_method_static$382_doc$Item = _I13;
+type declaration_member_method_static$382_doc$Item = _I12;
 const declaration_member_method_static$382_doc = (value: declaration_member_method_static$Slots['doc']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.method.static.doc', value);
@@ -30666,7 +30629,7 @@ const declaration_member_method_static$382_name = (value: declaration_member_met
 	}
 };
 type declaration_member_method_static$382_parameters$item$Item =
-	| _I15
+	| _I14
 	| PythonMap['narrowings']['declaration.member.method.static']['parameters']['pattern.element.spread'];
 const declaration_member_method_static$382_parameters$item = (
 	value: declaration_member_method_static$Slots['parameters']
@@ -30716,7 +30679,7 @@ const declaration_member_method_static$382_parameters$item = (
 			return unbuilt('declaration.member.method.static.parameters', value);
 	}
 };
-type declaration_member_method_static$382_returnType$Item = _I10;
+type declaration_member_method_static$382_returnType$Item = _I9;
 const declaration_member_method_static$382_returnType = (
 	value: declaration_member_method_static$Slots['returnType']
 ) => {
@@ -31132,6 +31095,9 @@ const declaration_member_method_static$382_statements = (
 					)
 				});
 			}
+		case 'alias':
+		case 'declaration.type.alias':
+			return b.simpleStatements(b.simpleStatementsElements(declaration_type_alias$181(value)));
 		case 'class':
 		case 'declaration.type.class': {
 			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
@@ -31145,9 +31111,6 @@ const declaration_member_method_static$382_statements = (
 				)
 			});
 		}
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return b.simpleStatements(b.simpleStatementsElements(declaration_type_type_alias$181(value)));
 		case 'variable':
 		case 'declaration.variable':
 			if (value.name !== undefined && value.value !== undefined && value.type === undefined)
@@ -31661,7 +31624,7 @@ const declaration_member_method_static$382_statements = (
 			return unbuilt('declaration.member.method.static.statements', value);
 	}
 };
-type declaration_member_method_static$382_typeParameters$item$Item = _I16;
+type declaration_member_method_static$382_typeParameters$item$Item = _I15;
 const declaration_member_method_static$382_typeParameters$item = (
 	value: declaration_member_method_static$Slots['typeParameters']
 ) => {
@@ -31694,7 +31657,7 @@ const declaration_member_method_static$382_typeParameters$item = (
 			return unbuilt('declaration.member.method.static.typeParameters', value);
 	}
 };
-type declaration_member_method_static_private_name$382_attributes$Item = _I12;
+type declaration_member_method_static_private_name$382_attributes$Item = _I11;
 const declaration_member_method_static_private_name$382_attributes = (
 	value: declaration_member_method_static_private_name$Slots['attributes']
 ) => {
@@ -31739,7 +31702,7 @@ const declaration_member_method_static_private_name$382_attributes = (
 			return unbuilt('declaration.member.method.static.private_name.attributes', value);
 	}
 };
-type declaration_member_method_static_private_name$382_doc$Item = _I13;
+type declaration_member_method_static_private_name$382_doc$Item = _I12;
 const declaration_member_method_static_private_name$382_doc = (
 	value: declaration_member_method_static_private_name$Slots['doc']
 ) => {
@@ -31844,7 +31807,7 @@ const declaration_member_method_static_private_name$382_name = (
 	}
 };
 type declaration_member_method_static_private_name$382_parameters$item$Item =
-	| _I15
+	| _I14
 	| PythonMap['narrowings']['declaration.member.method.static.private_name']['parameters']['pattern.element.spread'];
 const declaration_member_method_static_private_name$382_parameters$item = (
 	value: declaration_member_method_static_private_name$Slots['parameters']
@@ -31898,7 +31861,7 @@ const declaration_member_method_static_private_name$382_parameters$item = (
 			return unbuilt('declaration.member.method.static.private_name.parameters', value);
 	}
 };
-type declaration_member_method_static_private_name$382_returnType$Item = _I10;
+type declaration_member_method_static_private_name$382_returnType$Item = _I9;
 const declaration_member_method_static_private_name$382_returnType = (
 	value: declaration_member_method_static_private_name$Slots['returnType']
 ) => {
@@ -32316,6 +32279,9 @@ const declaration_member_method_static_private_name$382_statements = (
 					)
 				});
 			}
+		case 'alias':
+		case 'declaration.type.alias':
+			return b.simpleStatements(b.simpleStatementsElements(declaration_type_alias$181(value)));
 		case 'class':
 		case 'declaration.type.class': {
 			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
@@ -32329,9 +32295,6 @@ const declaration_member_method_static_private_name$382_statements = (
 				)
 			});
 		}
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return b.simpleStatements(b.simpleStatementsElements(declaration_type_type_alias$181(value)));
 		case 'variable':
 		case 'declaration.variable':
 			if (value.name !== undefined && value.value !== undefined && value.type === undefined)
@@ -32845,7 +32808,7 @@ const declaration_member_method_static_private_name$382_statements = (
 			return unbuilt('declaration.member.method.static.private_name.statements', value);
 	}
 };
-type declaration_member_method_static_private_name$382_typeParameters$item$Item = _I16;
+type declaration_member_method_static_private_name$382_typeParameters$item$Item = _I15;
 const declaration_member_method_static_private_name$382_typeParameters$item = (
 	value: declaration_member_method_static_private_name$Slots['typeParameters']
 ) => {
@@ -33507,7 +33470,7 @@ const declaration_parameter$207_name = (value: declaration_parameter$Slots['name
 			return unbuilt('declaration.parameter.name', value);
 	}
 };
-type declaration_parameter$207_type$Item = _I10;
+type declaration_parameter$207_type$Item = _I9;
 const declaration_parameter$207_type = (value: declaration_parameter$Slots['type']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -33845,7 +33808,7 @@ const declaration_parameter$230_name = (value: declaration_parameter$Slots['name
 			return unbuilt('declaration.parameter.name', value);
 	}
 };
-type declaration_parameter$230_type$Item = _I10;
+type declaration_parameter$230_type$Item = _I9;
 const declaration_parameter$230_type = (value: declaration_parameter$Slots['type']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -34151,7 +34114,363 @@ const declaration_parameter$230_type = (value: declaration_parameter$Slots['type
 			return unbuilt('declaration.parameter.type', value);
 	}
 };
-type declaration_type_class$182_attributes$Item = _I12;
+type declaration_type_alias$181_name$Item = _I0;
+const declaration_type_alias$181_name = (value: declaration_type_alias$181_name$Item) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'TypeAliasStatement.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'TypeAliasStatement.name'));
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.type.alias.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1])) return value;
+		return unseated('declaration.type.alias.name', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.alias.name', value);
+	switch (value.$path) {
+		case 'identifier':
+		case 'identifier.simple':
+			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeAliasStatement.name'));
+		default:
+			return unbuilt('declaration.type.alias.name', value);
+	}
+};
+type declaration_type_alias$181_typeParameters$item$Item = _I15;
+const declaration_type_alias$181_typeParameters$item = (value: declaration_type_alias$Slots['typeParameters']) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.type.alias.typeParameters', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.type.alias.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [276, 333, 334, 335])) return value;
+		return unseated('declaration.type.alias.typeParameters', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.alias.typeParameters', value);
+	switch (value.$path) {
+		case 'type_parameter':
+		case 'declaration.type_parameter':
+			return declaration_type_parameter$333(value);
+		case 'parameters':
+		case 'declaration.type_parameter.parameters':
+			return declaration_type_parameter_parameters$335(value);
+		case 'variadic':
+		case 'declaration.type_parameter.variadic':
+			return declaration_type_parameter_variadic$334(value);
+		default:
+			return unbuilt('declaration.type.alias.typeParameters', value);
+	}
+};
+type declaration_type_alias$181_value$Item = _I9;
+const declaration_type_alias$181_value = (value: declaration_type_alias$Slots['value']) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.type(b.identifier(admittedWord(value, refusedWords0, 'Type.content')));
+		return b.type(b.identifier(admittedWord(value, refusedWords0, 'Type.content')));
+	}
+	if (typeof value === 'bigint') {
+		return b.type(literal_number_integer_big$99({ $path: 'literal.number.integer.big', $value: value }));
+	}
+	if (typeof value === 'number') {
+		if (Number.isSafeInteger(value)) {
+			return b.type(literal_number_integer$101({ $path: 'literal.number.integer', $value: value }));
+		}
+		return b.type(literal_number_float$102({ $path: 'literal.number.float', $value: value }));
+	}
+	if (typeof value === 'boolean') {
+		if (value === true) return b.type(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }));
+		if (value === false) return b.type(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }));
+	}
+	if (isNode(value)) {
+		if (seated(value, [231])) return value;
+		if (
+			seated(
+				value,
+				[
+					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
+					219, 220, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
+					260, 261, 262, 292, 293, 294, 295, 296
+				]
+			)
+		)
+			return b.type(value);
+		return unseated('declaration.type.alias.value', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.alias.value', value);
+	switch (value.$path) {
+		case 'assignment':
+		case 'expression.assignment':
+			return b.type(expression_assignment$151(value));
+		case 'await':
+		case 'expression.await':
+			return b.type(expression_await$262(value));
+		case 'add':
+		case 'expression.binary.arithmetic.add':
+			return b.type(expression_binary_arithmetic_add$215(value));
+		case 'divide':
+		case 'expression.binary.arithmetic.divide':
+			return b.type(expression_binary_arithmetic_divide$215(value));
+		case 'exponent':
+		case 'expression.binary.arithmetic.exponent':
+			return b.type(expression_binary_arithmetic_exponent$215(value));
+		case 'floor_divide':
+		case 'expression.binary.arithmetic.floor_divide':
+			return b.type(expression_binary_arithmetic_floor_divide$215(value));
+		case 'modulo':
+		case 'expression.binary.arithmetic.modulo':
+			return b.type(expression_binary_arithmetic_modulo$215(value));
+		case 'multiply':
+		case 'expression.binary.arithmetic.multiply':
+			return b.type(expression_binary_arithmetic_multiply$215(value));
+		case 'subtract':
+		case 'expression.binary.arithmetic.subtract':
+			return b.type(expression_binary_arithmetic_subtract$215(value));
+		case 'bitwise.and':
+		case 'expression.binary.bitwise.and':
+			return b.type(expression_binary_bitwise_and$215(value));
+		case 'bitwise.or':
+		case 'expression.binary.bitwise.or':
+			return b.type(expression_binary_bitwise_or$215(value));
+		case 'xor':
+		case 'expression.binary.bitwise.xor':
+			return b.type(expression_binary_bitwise_xor$215(value));
+		case 'chain':
+		case 'expression.binary.comparison.chain':
+			return b.type(expression_binary_comparison_chain$219(value));
+		case 'equal':
+		case 'expression.binary.comparison.equal':
+			return b.type(expression_binary_comparison_equal$219(value));
+		case 'greater':
+		case 'expression.binary.comparison.greater':
+			return b.type(expression_binary_comparison_greater$219(value));
+		case 'greater_equal':
+		case 'expression.binary.comparison.greater_equal':
+			return b.type(expression_binary_comparison_greater_equal$219(value));
+		case 'less':
+		case 'expression.binary.comparison.less':
+			return b.type(expression_binary_comparison_less$219(value));
+		case 'less_equal':
+		case 'expression.binary.comparison.less_equal':
+			return b.type(expression_binary_comparison_less_equal$219(value));
+		case 'not_equal':
+		case 'expression.binary.comparison.not_equal':
+			return b.type(expression_binary_comparison_not_equal$219(value));
+		case 'legacy':
+		case 'expression.binary.comparison.not_equal.legacy':
+			return b.type(expression_binary_comparison_not_equal_legacy$219(value));
+		case 'is':
+		case 'expression.binary.identity.is':
+			return b.type(expression_binary_identity_is$219(value));
+		case 'is_not':
+		case 'expression.binary.identity.is_not':
+			return b.type(expression_binary_identity_is_not$219(value));
+		case 'logical.and':
+		case 'expression.binary.logical.and':
+			return b.type(expression_binary_logical_and$214(value));
+		case 'expression.binary.logical.or':
+			return b.type(expression_binary_logical_or$214(value));
+		case 'matrix_multiply':
+		case 'expression.binary.matrix_multiply':
+			return b.type(expression_binary_matrix_multiply$215(value));
+		case 'in':
+		case 'expression.binary.membership.in':
+			return b.type(expression_binary_membership_in$219(value));
+		case 'not_in':
+		case 'expression.binary.membership.not_in':
+			return b.type(expression_binary_membership_not_in$219(value));
+		case 'left':
+		case 'expression.binary.shift.left':
+			return b.type(expression_binary_shift_left$215(value));
+		case 'right':
+		case 'expression.binary.shift.right':
+			return b.type(expression_binary_shift_right$215(value));
+		case 'call':
+		case 'expression.call':
+			return b.type(expression_call$229(value));
+		case 'call.member':
+		case 'expression.call.member':
+			return b.type(expression_call_member$229(value));
+		case 'collection.list':
+		case 'expression.collection.list':
+			return b.type(expression_collection_list$238(value));
+		case 'collection.map':
+		case 'expression.collection.map':
+			return b.type(expression_collection_map$241(value));
+		case 'collection.set':
+		case 'expression.collection.set':
+			return b.type(expression_collection_set$239(value));
+		case 'tuple':
+		case 'expression.collection.tuple':
+			return b.type(expression_collection_tuple$240(value));
+		case 'generator':
+		case 'expression.comprehension.generator':
+			return b.type(expression_comprehension_generator$246(value));
+		case 'comprehension.list':
+		case 'expression.comprehension.list':
+			return b.type(expression_comprehension_list$243(value));
+		case 'comprehension.map':
+		case 'expression.comprehension.map':
+			return b.type(expression_comprehension_map$244(value));
+		case 'comprehension.set':
+		case 'expression.comprehension.set':
+			return b.type(expression_comprehension_set$245(value));
+		case 'conditional':
+		case 'expression.conditional':
+			return b.type(expression_conditional$251(value));
+		case 'lambda':
+		case 'expression.lambda':
+			return b.type(expression_lambda$220(value));
+		case 'expression.member':
+			return b.type(expression_member$226(value));
+		case 'parenthesized':
+		case 'expression.parenthesized':
+			return b.type(expression_parenthesized$247(value));
+		case 'subscript':
+		case 'expression.subscript':
+			return b.type(expression_subscript$227(value));
+		case 'bitwise_not':
+		case 'expression.unary.bitwise_not':
+			return b.type(expression_unary_bitwise_not$216(value));
+		case 'negation':
+		case 'expression.unary.negation':
+			return b.type(expression_unary_negation$216(value));
+		case 'not':
+		case 'expression.unary.not':
+			return b.type(expression_unary_not$213(value));
+		case 'plus':
+		case 'expression.unary.plus':
+			return b.type(expression_unary_plus$216(value));
+		case 'qualified':
+		case 'identifier.qualified':
+			return b.type(identifier_qualified$236(value));
+		case 'simple':
+		case 'identifier':
+		case 'identifier.simple':
+			return b.type(identifier_simple$1(admittedStructure(value, refusedWords0, 'Type.content')));
+		case 'false':
+		case 'literal.boolean.false':
+			return b.type(literal_boolean_false$71(value));
+		case 'true':
+		case 'literal.boolean.true':
+			return b.type(literal_boolean_true$70(value));
+		case 'ellipsis':
+		case 'literal.ellipsis':
+			return b.type(literal_ellipsis$64(value));
+		case 'null':
+		case 'literal.null':
+			return b.type(literal_null$72(value));
+		case 'float':
+		case 'literal.number.float':
+			return b.type(literal_number_float$102(value));
+		case 'leading_point':
+		case 'literal.number.float.leading_point':
+			return b.type(literal_number_float_leading_point$103(value));
+		case 'scientific':
+		case 'literal.number.float.scientific':
+			return b.type(literal_number_float_scientific$104(value));
+		case 'integer':
+		case 'literal.number.integer':
+			return b.type(literal_number_integer$101(value));
+		case 'big':
+		case 'literal.number.integer.big':
+			return b.type(literal_number_integer_big$99(value));
+		case 'big.binary':
+		case 'literal.number.integer.big.binary':
+			return b.type(literal_number_integer_big_binary$95(value));
+		case 'big.hex':
+		case 'literal.number.integer.big.hex':
+			return b.type(literal_number_integer_big_hex$91(value));
+		case 'big.octal':
+		case 'literal.number.integer.big.octal':
+			return b.type(literal_number_integer_big_octal$93(value));
+		case 'integer.binary':
+		case 'literal.number.integer.binary':
+			return b.type(literal_number_integer_binary$96(value));
+		case 'integer.hex':
+		case 'literal.number.integer.hex':
+			return b.type(literal_number_integer_hex$92(value));
+		case 'imaginary':
+		case 'literal.number.integer.imaginary':
+			return b.type(literal_number_integer_imaginary$100(value));
+		case 'integer.octal':
+		case 'literal.number.integer.octal':
+			return b.type(literal_number_integer_octal$94(value));
+		case 'string':
+		case 'literal.string':
+			return b.type(literal_string$253(value));
+		case 'bytes':
+		case 'literal.string.bytes':
+			return b.type(literal_string_bytes$253(value));
+		case 'bytes.multiline':
+		case 'literal.string.bytes.multiline':
+			return b.type(literal_string_bytes_multiline$253(value));
+		case 'bytes.raw':
+		case 'literal.string.bytes.raw':
+			return b.type(literal_string_bytes_raw$253(value));
+		case 'bytes.raw.multiline':
+		case 'literal.string.bytes.raw.multiline':
+			return b.type(literal_string_bytes_raw_multiline$253(value));
+		case 'concatenated':
+		case 'literal.string.concatenated':
+			return b.type(literal_string_concatenated$252(value));
+		case 'interpolated':
+		case 'literal.string.interpolated':
+			return b.type(literal_string_interpolated$253(value));
+		case 'deferred':
+		case 'literal.string.interpolated.deferred':
+			return b.type(literal_string_interpolated_deferred$253(value));
+		case 'deferred.multiline':
+		case 'literal.string.interpolated.deferred.multiline':
+			return b.type(literal_string_interpolated_deferred_multiline$253(value));
+		case 'deferred.raw':
+		case 'literal.string.interpolated.deferred.raw':
+			return b.type(literal_string_interpolated_deferred_raw$253(value));
+		case 'deferred.raw.multiline':
+		case 'literal.string.interpolated.deferred.raw.multiline':
+			return b.type(literal_string_interpolated_deferred_raw_multiline$253(value));
+		case 'interpolated.multiline':
+		case 'literal.string.interpolated.multiline':
+			return b.type(literal_string_interpolated_multiline$253(value));
+		case 'interpolated.raw':
+		case 'literal.string.interpolated.raw':
+			return b.type(literal_string_interpolated_raw$253(value));
+		case 'interpolated.raw.multiline':
+		case 'literal.string.interpolated.raw.multiline':
+			return b.type(literal_string_interpolated_raw_multiline$253(value));
+		case 'string.multiline':
+		case 'literal.string.multiline':
+			return b.type(literal_string_multiline$253(value));
+		case 'string.raw':
+		case 'literal.string.raw':
+			return b.type(literal_string_raw$253(value));
+		case 'string.raw.multiline':
+		case 'literal.string.raw.multiline':
+			return b.type(literal_string_raw_multiline$253(value));
+		case 'unicode':
+		case 'literal.string.unicode':
+			return b.type(literal_string_unicode$253(value));
+		case 'constrained':
+		case 'type.constrained':
+			return b.type(type_constrained$235(value));
+		case 'spread':
+		case 'type.element.spread':
+			return b.type(type_element_spread$232(value));
+		case 'type.expression.binary.logical.or':
+			return b.type(type_expression_binary_logical_or$234(value));
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return b.type(type_expression_instantiation$233(value));
+		case 'nullable':
+		case 'type.expression.instantiation.nullable':
+			return b.type(type_expression_instantiation_nullable$233(value));
+		default:
+			return unbuilt('declaration.type.alias.value', value);
+	}
+};
+type declaration_type_class$182_attributes$Item = _I11;
 const declaration_type_class$182_attributes = (value: declaration_type_class$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.class.attributes', value);
@@ -34190,7 +34509,7 @@ const declaration_type_class$182_attributes = (value: declaration_type_class$Slo
 			return unbuilt('declaration.type.class.attributes', value);
 	}
 };
-type declaration_type_class$182_attributes$1$Item = _I12;
+type declaration_type_class$182_attributes$1$Item = _I11;
 const declaration_type_class$182_attributes$1 = (value: declaration_type_class$Slots['attributes']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.class.attributes', value);
@@ -34529,7 +34848,7 @@ const declaration_type_class$182_bases$item = (value: declaration_type_class$Slo
 			return unbuilt('declaration.type.class.bases', value);
 	}
 };
-type declaration_type_class$182_doc$Item = _I13;
+type declaration_type_class$182_doc$Item = _I12;
 const declaration_type_class$182_doc = (value: declaration_type_class$Slots['doc']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.class.doc', value);
@@ -35186,6 +35505,9 @@ const declaration_type_class$182_members = (value: declaration_type_class$Slots[
 					])
 				)
 			});
+		case 'alias':
+		case 'declaration.type.alias':
+			return b.simpleStatements(b.simpleStatementsElements(declaration_type_alias$181(value)));
 		case 'type.class':
 		case 'declaration.type.class': {
 			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
@@ -35199,9 +35521,6 @@ const declaration_type_class$182_members = (value: declaration_type_class$Slots[
 				)
 			});
 		}
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return b.simpleStatements(b.simpleStatementsElements(declaration_type_type_alias$181(value)));
 		case 'variable':
 		case 'declaration.variable':
 			if (value.name !== undefined && value.value !== undefined && value.type === undefined)
@@ -35738,7 +36057,7 @@ const declaration_type_class$182_name = (value: declaration_type_class$182_name$
 			return unbuilt('declaration.type.class.name', value);
 	}
 };
-type declaration_type_class$182_typeParameters$item$Item = _I16;
+type declaration_type_class$182_typeParameters$item$Item = _I15;
 const declaration_type_class$182_typeParameters$item = (value: declaration_type_class$Slots['typeParameters']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.class.typeParameters', value);
@@ -35765,7 +36084,7 @@ const declaration_type_class$182_typeParameters$item = (value: declaration_type_
 			return unbuilt('declaration.type.class.typeParameters', value);
 	}
 };
-type declaration_type_parameter$333_bounds$Item = _I10;
+type declaration_type_parameter$333_bounds$Item = _I9;
 const declaration_type_parameter$333_bounds = (value: declaration_type_parameter$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -36082,7 +36401,7 @@ const declaration_type_parameter$333_bounds$only = (
 	if (item === undefined) return undefined;
 	return declaration_type_parameter$333_bounds(item);
 };
-type declaration_type_parameter$333_default$Item = _I10;
+type declaration_type_parameter$333_default$Item = _I9;
 const declaration_type_parameter$333_default = (value: declaration_type_parameter$Slots['default']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -36411,7 +36730,7 @@ const declaration_type_parameter$333_name = (value: declaration_type_parameter$3
 			return unbuilt('declaration.type_parameter.name', value);
 	}
 };
-type declaration_type_parameter_parameters$335_default$Item = _I10;
+type declaration_type_parameter_parameters$335_default$Item = _I9;
 const declaration_type_parameter_parameters$335_default = (
 	value: declaration_type_parameter_parameters$Slots['default']
 ) => {
@@ -36743,7 +37062,7 @@ const declaration_type_parameter_parameters$335_name = (value: declaration_type_
 			return unbuilt('declaration.type_parameter.parameters.name', value);
 	}
 };
-type declaration_type_parameter_variadic$334_default$Item = _I10;
+type declaration_type_parameter_variadic$334_default$Item = _I9;
 const declaration_type_parameter_variadic$334_default = (
 	value: declaration_type_parameter_variadic$Slots['default']
 ) => {
@@ -37074,364 +37393,6 @@ const declaration_type_parameter_variadic$334_name = (value: declaration_type_pa
 			return unbuilt('declaration.type_parameter.variadic.name', value);
 	}
 };
-type declaration_type_type_alias$181_name$Item = _I0;
-const declaration_type_type_alias$181_name = (value: declaration_type_type_alias$181_name$Item) => {
-	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.identifier(admittedWord(value, refusedWords0, 'TypeAliasStatement.name'));
-		return b.identifier(admittedWord(value, refusedWords0, 'TypeAliasStatement.name'));
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.type.type_alias.name', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1])) return value;
-		return unseated('declaration.type.type_alias.name', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.name', value);
-	switch (value.$path) {
-		case 'identifier':
-		case 'identifier.simple':
-			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeAliasStatement.name'));
-		default:
-			return unbuilt('declaration.type.type_alias.name', value);
-	}
-};
-type declaration_type_type_alias$181_typeParameters$item$Item = _I16;
-const declaration_type_type_alias$181_typeParameters$item = (
-	value: declaration_type_type_alias$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.type.type_alias.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.type.type_alias.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [276, 333, 334, 335])) return value;
-		return unseated('declaration.type.type_alias.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return declaration_type_parameter$333(value);
-		case 'parameters':
-		case 'declaration.type_parameter.parameters':
-			return declaration_type_parameter_parameters$335(value);
-		case 'variadic':
-		case 'declaration.type_parameter.variadic':
-			return declaration_type_parameter_variadic$334(value);
-		default:
-			return unbuilt('declaration.type.type_alias.typeParameters', value);
-	}
-};
-type declaration_type_type_alias$181_value$Item = _I10;
-const declaration_type_type_alias$181_value = (value: declaration_type_type_alias$Slots['value']) => {
-	if (typeof value === 'string') {
-		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.type(b.identifier(admittedWord(value, refusedWords0, 'Type.content')));
-		return b.type(b.identifier(admittedWord(value, refusedWords0, 'Type.content')));
-	}
-	if (typeof value === 'bigint') {
-		return b.type(literal_number_integer_big$99({ $path: 'literal.number.integer.big', $value: value }));
-	}
-	if (typeof value === 'number') {
-		if (Number.isSafeInteger(value)) {
-			return b.type(literal_number_integer$101({ $path: 'literal.number.integer', $value: value }));
-		}
-		return b.type(literal_number_float$102({ $path: 'literal.number.float', $value: value }));
-	}
-	if (typeof value === 'boolean') {
-		if (value === true) return b.type(literal_boolean_true$70({ $path: 'literal.boolean.true', $value: value }));
-		if (value === false) return b.type(literal_boolean_false$71({ $path: 'literal.boolean.false', $value: value }));
-	}
-	if (isNode(value)) {
-		if (seated(value, [231])) return value;
-		if (
-			seated(
-				value,
-				[
-					1, 64, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 151, 212, 213, 214, 215, 216,
-					219, 220, 226, 227, 229, 232, 233, 234, 235, 236, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253,
-					260, 261, 262, 292, 293, 294, 295, 296
-				]
-			)
-		)
-			return b.type(value);
-		return unseated('declaration.type.type_alias.value', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.value', value);
-	switch (value.$path) {
-		case 'assignment':
-		case 'expression.assignment':
-			return b.type(expression_assignment$151(value));
-		case 'await':
-		case 'expression.await':
-			return b.type(expression_await$262(value));
-		case 'add':
-		case 'expression.binary.arithmetic.add':
-			return b.type(expression_binary_arithmetic_add$215(value));
-		case 'divide':
-		case 'expression.binary.arithmetic.divide':
-			return b.type(expression_binary_arithmetic_divide$215(value));
-		case 'exponent':
-		case 'expression.binary.arithmetic.exponent':
-			return b.type(expression_binary_arithmetic_exponent$215(value));
-		case 'floor_divide':
-		case 'expression.binary.arithmetic.floor_divide':
-			return b.type(expression_binary_arithmetic_floor_divide$215(value));
-		case 'modulo':
-		case 'expression.binary.arithmetic.modulo':
-			return b.type(expression_binary_arithmetic_modulo$215(value));
-		case 'multiply':
-		case 'expression.binary.arithmetic.multiply':
-			return b.type(expression_binary_arithmetic_multiply$215(value));
-		case 'subtract':
-		case 'expression.binary.arithmetic.subtract':
-			return b.type(expression_binary_arithmetic_subtract$215(value));
-		case 'bitwise.and':
-		case 'expression.binary.bitwise.and':
-			return b.type(expression_binary_bitwise_and$215(value));
-		case 'bitwise.or':
-		case 'expression.binary.bitwise.or':
-			return b.type(expression_binary_bitwise_or$215(value));
-		case 'xor':
-		case 'expression.binary.bitwise.xor':
-			return b.type(expression_binary_bitwise_xor$215(value));
-		case 'chain':
-		case 'expression.binary.comparison.chain':
-			return b.type(expression_binary_comparison_chain$219(value));
-		case 'equal':
-		case 'expression.binary.comparison.equal':
-			return b.type(expression_binary_comparison_equal$219(value));
-		case 'greater':
-		case 'expression.binary.comparison.greater':
-			return b.type(expression_binary_comparison_greater$219(value));
-		case 'greater_equal':
-		case 'expression.binary.comparison.greater_equal':
-			return b.type(expression_binary_comparison_greater_equal$219(value));
-		case 'less':
-		case 'expression.binary.comparison.less':
-			return b.type(expression_binary_comparison_less$219(value));
-		case 'less_equal':
-		case 'expression.binary.comparison.less_equal':
-			return b.type(expression_binary_comparison_less_equal$219(value));
-		case 'not_equal':
-		case 'expression.binary.comparison.not_equal':
-			return b.type(expression_binary_comparison_not_equal$219(value));
-		case 'legacy':
-		case 'expression.binary.comparison.not_equal.legacy':
-			return b.type(expression_binary_comparison_not_equal_legacy$219(value));
-		case 'is':
-		case 'expression.binary.identity.is':
-			return b.type(expression_binary_identity_is$219(value));
-		case 'is_not':
-		case 'expression.binary.identity.is_not':
-			return b.type(expression_binary_identity_is_not$219(value));
-		case 'logical.and':
-		case 'expression.binary.logical.and':
-			return b.type(expression_binary_logical_and$214(value));
-		case 'expression.binary.logical.or':
-			return b.type(expression_binary_logical_or$214(value));
-		case 'matrix_multiply':
-		case 'expression.binary.matrix_multiply':
-			return b.type(expression_binary_matrix_multiply$215(value));
-		case 'in':
-		case 'expression.binary.membership.in':
-			return b.type(expression_binary_membership_in$219(value));
-		case 'not_in':
-		case 'expression.binary.membership.not_in':
-			return b.type(expression_binary_membership_not_in$219(value));
-		case 'left':
-		case 'expression.binary.shift.left':
-			return b.type(expression_binary_shift_left$215(value));
-		case 'right':
-		case 'expression.binary.shift.right':
-			return b.type(expression_binary_shift_right$215(value));
-		case 'call':
-		case 'expression.call':
-			return b.type(expression_call$229(value));
-		case 'call.member':
-		case 'expression.call.member':
-			return b.type(expression_call_member$229(value));
-		case 'collection.list':
-		case 'expression.collection.list':
-			return b.type(expression_collection_list$238(value));
-		case 'collection.map':
-		case 'expression.collection.map':
-			return b.type(expression_collection_map$241(value));
-		case 'collection.set':
-		case 'expression.collection.set':
-			return b.type(expression_collection_set$239(value));
-		case 'tuple':
-		case 'expression.collection.tuple':
-			return b.type(expression_collection_tuple$240(value));
-		case 'generator':
-		case 'expression.comprehension.generator':
-			return b.type(expression_comprehension_generator$246(value));
-		case 'comprehension.list':
-		case 'expression.comprehension.list':
-			return b.type(expression_comprehension_list$243(value));
-		case 'comprehension.map':
-		case 'expression.comprehension.map':
-			return b.type(expression_comprehension_map$244(value));
-		case 'comprehension.set':
-		case 'expression.comprehension.set':
-			return b.type(expression_comprehension_set$245(value));
-		case 'conditional':
-		case 'expression.conditional':
-			return b.type(expression_conditional$251(value));
-		case 'lambda':
-		case 'expression.lambda':
-			return b.type(expression_lambda$220(value));
-		case 'expression.member':
-			return b.type(expression_member$226(value));
-		case 'parenthesized':
-		case 'expression.parenthesized':
-			return b.type(expression_parenthesized$247(value));
-		case 'subscript':
-		case 'expression.subscript':
-			return b.type(expression_subscript$227(value));
-		case 'bitwise_not':
-		case 'expression.unary.bitwise_not':
-			return b.type(expression_unary_bitwise_not$216(value));
-		case 'negation':
-		case 'expression.unary.negation':
-			return b.type(expression_unary_negation$216(value));
-		case 'not':
-		case 'expression.unary.not':
-			return b.type(expression_unary_not$213(value));
-		case 'plus':
-		case 'expression.unary.plus':
-			return b.type(expression_unary_plus$216(value));
-		case 'qualified':
-		case 'identifier.qualified':
-			return b.type(identifier_qualified$236(value));
-		case 'simple':
-		case 'identifier':
-		case 'identifier.simple':
-			return b.type(identifier_simple$1(admittedStructure(value, refusedWords0, 'Type.content')));
-		case 'false':
-		case 'literal.boolean.false':
-			return b.type(literal_boolean_false$71(value));
-		case 'true':
-		case 'literal.boolean.true':
-			return b.type(literal_boolean_true$70(value));
-		case 'ellipsis':
-		case 'literal.ellipsis':
-			return b.type(literal_ellipsis$64(value));
-		case 'null':
-		case 'literal.null':
-			return b.type(literal_null$72(value));
-		case 'float':
-		case 'literal.number.float':
-			return b.type(literal_number_float$102(value));
-		case 'leading_point':
-		case 'literal.number.float.leading_point':
-			return b.type(literal_number_float_leading_point$103(value));
-		case 'scientific':
-		case 'literal.number.float.scientific':
-			return b.type(literal_number_float_scientific$104(value));
-		case 'integer':
-		case 'literal.number.integer':
-			return b.type(literal_number_integer$101(value));
-		case 'big':
-		case 'literal.number.integer.big':
-			return b.type(literal_number_integer_big$99(value));
-		case 'big.binary':
-		case 'literal.number.integer.big.binary':
-			return b.type(literal_number_integer_big_binary$95(value));
-		case 'big.hex':
-		case 'literal.number.integer.big.hex':
-			return b.type(literal_number_integer_big_hex$91(value));
-		case 'big.octal':
-		case 'literal.number.integer.big.octal':
-			return b.type(literal_number_integer_big_octal$93(value));
-		case 'integer.binary':
-		case 'literal.number.integer.binary':
-			return b.type(literal_number_integer_binary$96(value));
-		case 'integer.hex':
-		case 'literal.number.integer.hex':
-			return b.type(literal_number_integer_hex$92(value));
-		case 'imaginary':
-		case 'literal.number.integer.imaginary':
-			return b.type(literal_number_integer_imaginary$100(value));
-		case 'integer.octal':
-		case 'literal.number.integer.octal':
-			return b.type(literal_number_integer_octal$94(value));
-		case 'string':
-		case 'literal.string':
-			return b.type(literal_string$253(value));
-		case 'bytes':
-		case 'literal.string.bytes':
-			return b.type(literal_string_bytes$253(value));
-		case 'bytes.multiline':
-		case 'literal.string.bytes.multiline':
-			return b.type(literal_string_bytes_multiline$253(value));
-		case 'bytes.raw':
-		case 'literal.string.bytes.raw':
-			return b.type(literal_string_bytes_raw$253(value));
-		case 'bytes.raw.multiline':
-		case 'literal.string.bytes.raw.multiline':
-			return b.type(literal_string_bytes_raw_multiline$253(value));
-		case 'concatenated':
-		case 'literal.string.concatenated':
-			return b.type(literal_string_concatenated$252(value));
-		case 'interpolated':
-		case 'literal.string.interpolated':
-			return b.type(literal_string_interpolated$253(value));
-		case 'deferred':
-		case 'literal.string.interpolated.deferred':
-			return b.type(literal_string_interpolated_deferred$253(value));
-		case 'deferred.multiline':
-		case 'literal.string.interpolated.deferred.multiline':
-			return b.type(literal_string_interpolated_deferred_multiline$253(value));
-		case 'deferred.raw':
-		case 'literal.string.interpolated.deferred.raw':
-			return b.type(literal_string_interpolated_deferred_raw$253(value));
-		case 'deferred.raw.multiline':
-		case 'literal.string.interpolated.deferred.raw.multiline':
-			return b.type(literal_string_interpolated_deferred_raw_multiline$253(value));
-		case 'interpolated.multiline':
-		case 'literal.string.interpolated.multiline':
-			return b.type(literal_string_interpolated_multiline$253(value));
-		case 'interpolated.raw':
-		case 'literal.string.interpolated.raw':
-			return b.type(literal_string_interpolated_raw$253(value));
-		case 'interpolated.raw.multiline':
-		case 'literal.string.interpolated.raw.multiline':
-			return b.type(literal_string_interpolated_raw_multiline$253(value));
-		case 'string.multiline':
-		case 'literal.string.multiline':
-			return b.type(literal_string_multiline$253(value));
-		case 'string.raw':
-		case 'literal.string.raw':
-			return b.type(literal_string_raw$253(value));
-		case 'string.raw.multiline':
-		case 'literal.string.raw.multiline':
-			return b.type(literal_string_raw_multiline$253(value));
-		case 'unicode':
-		case 'literal.string.unicode':
-			return b.type(literal_string_unicode$253(value));
-		case 'constrained':
-		case 'type.constrained':
-			return b.type(type_constrained$235(value));
-		case 'spread':
-		case 'type.element.spread':
-			return b.type(type_element_spread$232(value));
-		case 'type.expression.binary.logical.or':
-			return b.type(type_expression_binary_logical_or$234(value));
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return b.type(type_expression_instantiation$233(value));
-		case 'nullable':
-		case 'type.expression.instantiation.nullable':
-			return b.type(type_expression_instantiation_nullable$233(value));
-		default:
-			return unbuilt('declaration.type.type_alias.value', value);
-	}
-};
 type declaration_variable$304_name$Item =
 	| _I7
 	| PythonMap['narrowings']['declaration.variable']['name']['pattern.element.spread']
@@ -37481,7 +37442,7 @@ const declaration_variable$304_name = (value: declaration_variable$Slots['name']
 	}
 };
 type declaration_variable$304_value$Item =
-	| _I9
+	| _I8
 	| PythonMap['narrowings']['declaration.variable']['value']['pattern.expression.collection.tuple.bare'];
 const declaration_variable$304_value = (value: declaration_variable$Slots['value']) => {
 	if (typeof value === 'string') {
@@ -37843,7 +37804,7 @@ const declaration_variable$305_name = (value: declaration_variable$Slots['name']
 			return unbuilt('declaration.variable.name', value);
 	}
 };
-type declaration_variable$305_type$Item = _I10;
+type declaration_variable$305_type$Item = _I9;
 const declaration_variable$305_type = (value: declaration_variable$Slots['type']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -38197,7 +38158,7 @@ const declaration_variable$306_name = (value: declaration_variable$Slots['name']
 			return unbuilt('declaration.variable.name', value);
 	}
 };
-type declaration_variable$306_type$Item = _I10;
+type declaration_variable$306_type$Item = _I9;
 const declaration_variable$306_type = (value: declaration_variable$Slots['type']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -38504,7 +38465,7 @@ const declaration_variable$306_type = (value: declaration_variable$Slots['type']
 	}
 };
 type declaration_variable$306_value$Item =
-	| _I11
+	| _I10
 	| PythonMap['narrowings']['declaration.variable']['value']['pattern.expression.collection.tuple.bare'];
 const declaration_variable$306_value = (value: declaration_variable$Slots['value']) => {
 	if (typeof value === 'string') {
@@ -43821,7 +43782,7 @@ const expression_assignment_compound_add$222_left = (value: expression_assignmen
 	}
 };
 type expression_assignment_compound_add$222_right$Item =
-	| _I11
+	| _I10
 	| PythonMap['narrowings']['expression.assignment.compound.add']['right']['pattern.expression.collection.tuple.bare'];
 const expression_assignment_compound_add$222_right = (value: expression_assignment_compound_add$Slots['right']) => {
 	if (typeof value === 'string') {
@@ -44176,7 +44137,7 @@ const expression_assignment_compound_bitwise_and$222_left = (
 	}
 };
 type expression_assignment_compound_bitwise_and$222_right$Item =
-	| _I11
+	| _I10
 	| PythonMap['narrowings']['expression.assignment.compound.bitwise_and']['right']['pattern.expression.collection.tuple.bare'];
 const expression_assignment_compound_bitwise_and$222_right = (
 	value: expression_assignment_compound_bitwise_and$Slots['right']
@@ -44534,7 +44495,7 @@ const expression_assignment_compound_bitwise_or$222_left = (
 	}
 };
 type expression_assignment_compound_bitwise_or$222_right$Item =
-	| _I11
+	| _I10
 	| PythonMap['narrowings']['expression.assignment.compound.bitwise_or']['right']['pattern.expression.collection.tuple.bare'];
 const expression_assignment_compound_bitwise_or$222_right = (
 	value: expression_assignment_compound_bitwise_or$Slots['right']
@@ -44892,7 +44853,7 @@ const expression_assignment_compound_bitwise_xor$222_left = (
 	}
 };
 type expression_assignment_compound_bitwise_xor$222_right$Item =
-	| _I11
+	| _I10
 	| PythonMap['narrowings']['expression.assignment.compound.bitwise_xor']['right']['pattern.expression.collection.tuple.bare'];
 const expression_assignment_compound_bitwise_xor$222_right = (
 	value: expression_assignment_compound_bitwise_xor$Slots['right']
@@ -45244,7 +45205,7 @@ const expression_assignment_compound_divide$222_left = (value: expression_assign
 	}
 };
 type expression_assignment_compound_divide$222_right$Item =
-	| _I11
+	| _I10
 	| PythonMap['narrowings']['expression.assignment.compound.divide']['right']['pattern.expression.collection.tuple.bare'];
 const expression_assignment_compound_divide$222_right = (
 	value: expression_assignment_compound_divide$Slots['right']
@@ -45601,7 +45562,7 @@ const expression_assignment_compound_exponent$222_left = (
 	}
 };
 type expression_assignment_compound_exponent$222_right$Item =
-	| _I11
+	| _I10
 	| PythonMap['narrowings']['expression.assignment.compound.exponent']['right']['pattern.expression.collection.tuple.bare'];
 const expression_assignment_compound_exponent$222_right = (
 	value: expression_assignment_compound_exponent$Slots['right']
@@ -45959,7 +45920,7 @@ const expression_assignment_compound_floor_divide$222_left = (
 	}
 };
 type expression_assignment_compound_floor_divide$222_right$Item =
-	| _I11
+	| _I10
 	| PythonMap['narrowings']['expression.assignment.compound.floor_divide']['right']['pattern.expression.collection.tuple.bare'];
 const expression_assignment_compound_floor_divide$222_right = (
 	value: expression_assignment_compound_floor_divide$Slots['right']
@@ -46317,7 +46278,7 @@ const expression_assignment_compound_matrix_multiply$222_left = (
 	}
 };
 type expression_assignment_compound_matrix_multiply$222_right$Item =
-	| _I11
+	| _I10
 	| PythonMap['narrowings']['expression.assignment.compound.matrix_multiply']['right']['pattern.expression.collection.tuple.bare'];
 const expression_assignment_compound_matrix_multiply$222_right = (
 	value: expression_assignment_compound_matrix_multiply$Slots['right']
@@ -46669,7 +46630,7 @@ const expression_assignment_compound_modulo$222_left = (value: expression_assign
 	}
 };
 type expression_assignment_compound_modulo$222_right$Item =
-	| _I11
+	| _I10
 	| PythonMap['narrowings']['expression.assignment.compound.modulo']['right']['pattern.expression.collection.tuple.bare'];
 const expression_assignment_compound_modulo$222_right = (
 	value: expression_assignment_compound_modulo$Slots['right']
@@ -47026,7 +46987,7 @@ const expression_assignment_compound_multiply$222_left = (
 	}
 };
 type expression_assignment_compound_multiply$222_right$Item =
-	| _I11
+	| _I10
 	| PythonMap['narrowings']['expression.assignment.compound.multiply']['right']['pattern.expression.collection.tuple.bare'];
 const expression_assignment_compound_multiply$222_right = (
 	value: expression_assignment_compound_multiply$Slots['right']
@@ -47384,7 +47345,7 @@ const expression_assignment_compound_shift_left$222_left = (
 	}
 };
 type expression_assignment_compound_shift_left$222_right$Item =
-	| _I11
+	| _I10
 	| PythonMap['narrowings']['expression.assignment.compound.shift_left']['right']['pattern.expression.collection.tuple.bare'];
 const expression_assignment_compound_shift_left$222_right = (
 	value: expression_assignment_compound_shift_left$Slots['right']
@@ -47742,7 +47703,7 @@ const expression_assignment_compound_shift_right$222_left = (
 	}
 };
 type expression_assignment_compound_shift_right$222_right$Item =
-	| _I11
+	| _I10
 	| PythonMap['narrowings']['expression.assignment.compound.shift_right']['right']['pattern.expression.collection.tuple.bare'];
 const expression_assignment_compound_shift_right$222_right = (
 	value: expression_assignment_compound_shift_right$Slots['right']
@@ -48100,7 +48061,7 @@ const expression_assignment_compound_subtract$222_left = (
 	}
 };
 type expression_assignment_compound_subtract$222_right$Item =
-	| _I11
+	| _I10
 	| PythonMap['narrowings']['expression.assignment.compound.subtract']['right']['pattern.expression.collection.tuple.bare'];
 const expression_assignment_compound_subtract$222_right = (
 	value: expression_assignment_compound_subtract$Slots['right']
@@ -66563,7 +66524,7 @@ const expression_interpolation$255_conversion = (value: expression_interpolation
 	}
 };
 type expression_interpolation$255_expression$Item =
-	| _I11
+	| _I10
 	| PythonMap['narrowings']['expression.interpolation']['expression']['pattern.expression.collection.tuple.bare'];
 const expression_interpolation$255_expression = (value: expression_interpolation$255$Slots['expression']) => {
 	if (typeof value === 'string') {
@@ -66907,7 +66868,7 @@ const expression_interpolation$381_conversion = (value: expression_interpolation
 	}
 };
 type expression_interpolation$381_expression$Item =
-	| _I11
+	| _I10
 	| PythonMap['narrowings']['expression.interpolation']['expression']['pattern.expression.collection.tuple.bare'];
 const expression_interpolation$381_expression = (value: expression_interpolation$381$Slots['expression']) => {
 	if (typeof value === 'string') {
@@ -67542,7 +67503,7 @@ const expression_lambda$220_body = (value: expression_lambda$Slots['body']) => {
 	}
 };
 type expression_lambda$220_parameters$Item =
-	| _I15
+	| _I14
 	| PythonMap['narrowings']['expression.lambda']['parameters']['pattern.element.spread'];
 const expression_lambda$220_parameters = (value: expression_lambda$Slots['parameters']) => {
 	if (typeof value === 'string') {
@@ -67598,7 +67559,7 @@ const expression_lambda$220_parameters = (value: expression_lambda$Slots['parame
 	}
 };
 type expression_lambda$220_parameters$item$Item =
-	| _I15
+	| _I14
 	| PythonMap['narrowings']['expression.lambda']['parameters']['pattern.element.spread'];
 const expression_lambda$220_parameters$item = (value: expression_lambda$Slots['parameters']) => {
 	if (typeof value === 'string') {
@@ -71275,6 +71236,9 @@ const file$136_statements = (value: file$Slots['statements']) => {
 					)
 				});
 			}
+		case 'alias':
+		case 'declaration.type.alias':
+			return b.simpleStatements(b.simpleStatementsElements(declaration_type_alias$181(value)));
 		case 'class':
 		case 'declaration.type.class': {
 			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
@@ -71288,9 +71252,6 @@ const file$136_statements = (value: file$Slots['statements']) => {
 				)
 			});
 		}
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return b.simpleStatements(b.simpleStatementsElements(declaration_type_type_alias$181(value)));
 		case 'variable':
 		case 'declaration.variable':
 			if (value.name !== undefined && value.value !== undefined && value.type === undefined)
@@ -72485,7 +72446,7 @@ const literal_string_bytes_multiline$253_elements = (value: literal_string_bytes
 			return unbuilt('literal.string.bytes.multiline.elements', value);
 	}
 };
-type literal_string_concatenated$252_strings$Item = _I13;
+type literal_string_concatenated$252_strings$Item = _I12;
 const literal_string_concatenated$252_strings = (value: literal_string_concatenated$Slots['strings']) => {
 	if (typeof value === 'string') {
 		return untexted('literal.string.concatenated.strings', value);
@@ -74745,7 +74706,7 @@ const pattern_expression_call_construct$198_fields = (value: pattern_expression_
 			return unbuilt('pattern.expression.call.construct.fields', value);
 	}
 };
-type pattern_expression_call_construct$198_type$Item = _I8;
+type pattern_expression_call_construct$198_type$Item = _I16;
 const pattern_expression_call_construct$198_type = (value: pattern_expression_call_construct$Slots['type']) => {
 	if (typeof value === 'string') {
 		return untexted('pattern.expression.call.construct.type', value);
@@ -77735,6 +77696,9 @@ const statement_if$159_alternative$1 = (value: statement_if$159_160$Slots['alter
 					)
 				});
 			}
+		case 'alias':
+		case 'declaration.type.alias':
+			return b.simpleStatements(b.simpleStatementsElements(declaration_type_alias$181(value)));
 		case 'class':
 		case 'declaration.type.class': {
 			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
@@ -77748,9 +77712,6 @@ const statement_if$159_alternative$1 = (value: statement_if$159_160$Slots['alter
 				)
 			});
 		}
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return b.simpleStatements(b.simpleStatementsElements(declaration_type_type_alias$181(value)));
 		case 'variable':
 		case 'declaration.variable':
 			if (value.name !== undefined && value.value !== undefined && value.type === undefined)
@@ -78675,6 +78636,9 @@ const statement_if$159_statements = (value: statement_if$159_160$Slots['statemen
 					)
 				});
 			}
+		case 'alias':
+		case 'declaration.type.alias':
+			return b.simpleStatements(b.simpleStatementsElements(declaration_type_alias$181(value)));
 		case 'class':
 		case 'declaration.type.class': {
 			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
@@ -78688,9 +78652,6 @@ const statement_if$159_statements = (value: statement_if$159_160$Slots['statemen
 				)
 			});
 		}
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return b.simpleStatements(b.simpleStatementsElements(declaration_type_type_alias$181(value)));
 		case 'variable':
 		case 'declaration.variable':
 			if (value.name !== undefined && value.value !== undefined && value.type === undefined)
@@ -79308,6 +79269,9 @@ const statement_if$160_alternative$1 = (value: statement_if$159_160$Slots['alter
 					)
 				});
 			}
+		case 'alias':
+		case 'declaration.type.alias':
+			return b.simpleStatements(b.simpleStatementsElements(declaration_type_alias$181(value)));
 		case 'class':
 		case 'declaration.type.class': {
 			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
@@ -79321,9 +79285,6 @@ const statement_if$160_alternative$1 = (value: statement_if$159_160$Slots['alter
 				)
 			});
 		}
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return b.simpleStatements(b.simpleStatementsElements(declaration_type_type_alias$181(value)));
 		case 'variable':
 		case 'declaration.variable':
 			if (value.name !== undefined && value.value !== undefined && value.type === undefined)
@@ -80248,6 +80209,9 @@ const statement_if$160_statements = (value: statement_if$159_160$Slots['statemen
 					)
 				});
 			}
+		case 'alias':
+		case 'declaration.type.alias':
+			return b.simpleStatements(b.simpleStatementsElements(declaration_type_alias$181(value)));
 		case 'class':
 		case 'declaration.type.class': {
 			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
@@ -80261,9 +80225,6 @@ const statement_if$160_statements = (value: statement_if$159_160$Slots['statemen
 				)
 			});
 		}
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return b.simpleStatements(b.simpleStatementsElements(declaration_type_type_alias$181(value)));
 		case 'variable':
 		case 'declaration.variable':
 			if (value.name !== undefined && value.value !== undefined && value.type === undefined)
@@ -80801,7 +80762,12 @@ const statement_import$139_names$item = (value: statement_import$Slots['names'])
 			return unbuilt('statement.import.names', value);
 	}
 };
-type statement_import_from$143_module$Item = _I61;
+type statement_import_from$143_level$Item = number;
+const statement_import_from$143_level = (value: statement_import_from$143_level$Item) => {
+	if (typeof value === 'number') return value;
+	return unbuilt('statement.import.from.level', value);
+};
+type statement_import_from$143_module$Item = _I16;
 const statement_import_from$143_module = (value: statement_import_from$Slots['module']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.import.from.module', value);
@@ -80810,22 +80776,42 @@ const statement_import_from$143_module = (value: statement_import_from$Slots['mo
 		return unnumbered('statement.import.from.module', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [141, 190])) return value;
+		if (seated(value, [190])) return value;
 		return unseated('statement.import.from.module', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('statement.import.from.module', value);
 	switch (value.$path) {
-		case 'relative':
-		case 'clause.import.relative':
-			return clause_import_relative$141(value);
-		case 'qualified':
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.import.from.module', value);
 		case 'identifier.qualified':
 			return identifier_qualified$190(value);
 		default:
 			return unbuilt('statement.import.from.module', value);
 	}
 };
-type statement_import_from$143_names$Item = _I62;
+type statement_import_from$143_module$1$Item = _I16;
+const statement_import_from$143_module$1 = (value: statement_import_from$Slots['module']) => {
+	if (typeof value === 'string') {
+		return untexted('statement.import.from.module', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('statement.import.from.module', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [190])) return value;
+		return unseated('statement.import.from.module', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('statement.import.from.module', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('statement.import.from.module', value);
+		case 'identifier.qualified':
+			return identifier_qualified$190(value);
+		default:
+			return unbuilt('statement.import.from.module', value);
+	}
+};
+type statement_import_from$143_names$Item = _I61;
 const statement_import_from$143_names = (value: statement_import_from$Slots['names']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -80854,7 +80840,7 @@ const statement_import_from$143_names = (value: statement_import_from$Slots['nam
 			return unbuilt('statement.import.from.names', value);
 	}
 };
-type statement_import_from$143_names$item$Item = _I62;
+type statement_import_from$143_names$item$Item = _I61;
 const statement_import_from$143_names$item = (value: statement_import_from$Slots['names']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.import.from.names', value);
@@ -80878,7 +80864,7 @@ const statement_import_from$143_names$item = (value: statement_import_from$Slots
 			return unbuilt('statement.import.from.names', value);
 	}
 };
-type statement_import_future$142_names$item$Item = _I63;
+type statement_import_future$142_names$item$Item = _I62;
 const statement_import_future$142_names$item = (value: statement_import_future$Slots['names']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.import.future.names', value);
@@ -81008,6 +80994,9 @@ const statement_loop_for_each$165_alternative = (value: statement_loop_for_each$
 					)
 				});
 			}
+		case 'alias':
+		case 'declaration.type.alias':
+			return b.simpleStatements(b.simpleStatementsElements(declaration_type_alias$181(value)));
 		case 'class':
 		case 'declaration.type.class': {
 			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
@@ -81021,9 +81010,6 @@ const statement_loop_for_each$165_alternative = (value: statement_loop_for_each$
 				)
 			});
 		}
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return b.simpleStatements(b.simpleStatementsElements(declaration_type_type_alias$181(value)));
 		case 'variable':
 		case 'declaration.variable':
 			if (value.name !== undefined && value.value !== undefined && value.type === undefined)
@@ -81933,6 +81919,9 @@ const statement_loop_for_each$165_statements = (value: statement_loop_for_each$S
 					)
 				});
 			}
+		case 'alias':
+		case 'declaration.type.alias':
+			return b.simpleStatements(b.simpleStatementsElements(declaration_type_alias$181(value)));
 		case 'class':
 		case 'declaration.type.class': {
 			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
@@ -81946,9 +81935,6 @@ const statement_loop_for_each$165_statements = (value: statement_loop_for_each$S
 				)
 			});
 		}
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return b.simpleStatements(b.simpleStatementsElements(declaration_type_type_alias$181(value)));
 		case 'variable':
 		case 'declaration.variable':
 			if (value.name !== undefined && value.value !== undefined && value.type === undefined)
@@ -82614,6 +82600,9 @@ const statement_loop_while$166_alternative = (value: statement_loop_while$Slots[
 					)
 				});
 			}
+		case 'alias':
+		case 'declaration.type.alias':
+			return b.simpleStatements(b.simpleStatementsElements(declaration_type_alias$181(value)));
 		case 'class':
 		case 'declaration.type.class': {
 			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
@@ -82627,9 +82616,6 @@ const statement_loop_while$166_alternative = (value: statement_loop_while$Slots[
 				)
 			});
 		}
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return b.simpleStatements(b.simpleStatementsElements(declaration_type_type_alias$181(value)));
 		case 'variable':
 		case 'declaration.variable':
 			if (value.name !== undefined && value.value !== undefined && value.type === undefined)
@@ -83536,6 +83522,9 @@ const statement_loop_while$166_statements = (value: statement_loop_while$Slots['
 					)
 				});
 			}
+		case 'alias':
+		case 'declaration.type.alias':
+			return b.simpleStatements(b.simpleStatementsElements(declaration_type_alias$181(value)));
 		case 'class':
 		case 'declaration.type.class': {
 			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
@@ -83549,9 +83538,6 @@ const statement_loop_while$166_statements = (value: statement_loop_while$Slots['
 				)
 			});
 		}
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return b.simpleStatements(b.simpleStatementsElements(declaration_type_type_alias$181(value)));
 		case 'variable':
 		case 'declaration.variable':
 			if (value.name !== undefined && value.value !== undefined && value.type === undefined)
@@ -84065,7 +84051,7 @@ const statement_loop_while$166_statements = (value: statement_loop_while$Slots['
 			return unbuilt('statement.loop.while.statements', value);
 	}
 };
-type statement_match$162_arms$item$Item = _I64;
+type statement_match$162_arms$item$Item = _I63;
 const statement_match$162_arms$item = (value: statement_match$Slots['arms']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.match.arms', value);
@@ -85269,7 +85255,7 @@ const statement_print$288_arguments$item = (value: statement_print$Slots['argume
 			return unbuilt('statement.print.arguments', value);
 	}
 };
-type statement_resource$170_resources$Item = _I65;
+type statement_resource$170_resources$Item = _I64;
 const statement_resource$170_resources = (value: statement_resource$Slots['resources']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.resource.resources', value);
@@ -85291,7 +85277,7 @@ const statement_resource$170_resources = (value: statement_resource$Slots['resou
 			return unbuilt('statement.resource.resources', value);
 	}
 };
-type statement_resource$170_resources$item$Item = _I65;
+type statement_resource$170_resources$item$Item = _I64;
 const statement_resource$170_resources$item = (value: statement_resource$Slots['resources']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.resource.resources', value);
@@ -85417,6 +85403,9 @@ const statement_resource$170_statements = (value: statement_resource$Slots['stat
 					)
 				});
 			}
+		case 'alias':
+		case 'declaration.type.alias':
+			return b.simpleStatements(b.simpleStatementsElements(declaration_type_alias$181(value)));
 		case 'class':
 		case 'declaration.type.class': {
 			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
@@ -85430,9 +85419,6 @@ const statement_resource$170_statements = (value: statement_resource$Slots['stat
 				)
 			});
 		}
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return b.simpleStatements(b.simpleStatementsElements(declaration_type_type_alias$181(value)));
 		case 'variable':
 		case 'declaration.variable':
 			if (value.name !== undefined && value.value !== undefined && value.type === undefined)
@@ -86923,6 +86909,9 @@ const statement_try$167_alternative = (value: statement_try$Slots['alternative']
 					)
 				});
 			}
+		case 'alias':
+		case 'declaration.type.alias':
+			return b.simpleStatements(b.simpleStatementsElements(declaration_type_alias$181(value)));
 		case 'class':
 		case 'declaration.type.class': {
 			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
@@ -86936,9 +86925,6 @@ const statement_try$167_alternative = (value: statement_try$Slots['alternative']
 				)
 			});
 		}
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return b.simpleStatements(b.simpleStatementsElements(declaration_type_type_alias$181(value)));
 		case 'variable':
 		case 'declaration.variable':
 			if (value.name !== undefined && value.value !== undefined && value.type === undefined)
@@ -87556,6 +87542,9 @@ const statement_try$167_finalizer = (value: statement_try$Slots['finalizer']) =>
 					)
 				});
 			}
+		case 'alias':
+		case 'declaration.type.alias':
+			return b.simpleStatements(b.simpleStatementsElements(declaration_type_alias$181(value)));
 		case 'class':
 		case 'declaration.type.class': {
 			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
@@ -87569,9 +87558,6 @@ const statement_try$167_finalizer = (value: statement_try$Slots['finalizer']) =>
 				)
 			});
 		}
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return b.simpleStatements(b.simpleStatementsElements(declaration_type_type_alias$181(value)));
 		case 'variable':
 		case 'declaration.variable':
 			if (value.name !== undefined && value.value !== undefined && value.type === undefined)
@@ -88085,7 +88071,7 @@ const statement_try$167_finalizer = (value: statement_try$Slots['finalizer']) =>
 			return unbuilt('statement.try.finalizer', value);
 	}
 };
-type statement_try$167_handlers$Item = _I66;
+type statement_try$167_handlers$Item = _I65;
 const statement_try$167_handlers = (value: statement_try$Slots['handlers']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.try.handlers', value);
@@ -88211,6 +88197,9 @@ const statement_try$167_statements = (value: statement_try$Slots['statements']) 
 					)
 				});
 			}
+		case 'alias':
+		case 'declaration.type.alias':
+			return b.simpleStatements(b.simpleStatementsElements(declaration_type_alias$181(value)));
 		case 'class':
 		case 'declaration.type.class': {
 			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
@@ -88224,9 +88213,6 @@ const statement_try$167_statements = (value: statement_try$Slots['statements']) 
 				)
 			});
 		}
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return b.simpleStatements(b.simpleStatementsElements(declaration_type_type_alias$181(value)));
 		case 'variable':
 		case 'declaration.variable':
 			if (value.name !== undefined && value.value !== undefined && value.type === undefined)
@@ -88740,7 +88726,7 @@ const statement_try$167_statements = (value: statement_try$Slots['statements']) 
 			return unbuilt('statement.try.statements', value);
 	}
 };
-type type_constrained$235_baseType$Item = _I10;
+type type_constrained$235_baseType$Item = _I9;
 const type_constrained$235_baseType = (value: type_constrained$Slots['baseType']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -89046,7 +89032,7 @@ const type_constrained$235_baseType = (value: type_constrained$Slots['baseType']
 			return unbuilt('type.constrained.baseType', value);
 	}
 };
-type type_constrained$235_constraint$Item = _I10;
+type type_constrained$235_constraint$Item = _I9;
 const type_constrained$235_constraint = (value: type_constrained$Slots['constraint']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -89352,7 +89338,7 @@ const type_constrained$235_constraint = (value: type_constrained$Slots['constrai
 			return unbuilt('type.constrained.constraint', value);
 	}
 };
-type type_element_spread$232_type$Item = _I67;
+type type_element_spread$232_type$Item = _I66;
 const type_element_spread$232_type = (value: type_element_spread$Slots['type']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -89595,7 +89581,7 @@ const type_element_spread$232_type = (value: type_element_spread$Slots['type']) 
 			return unbuilt('type.element.spread.type', value);
 	}
 };
-type type_expression_binary_logical_or$234_types$Item = _I68;
+type type_expression_binary_logical_or$234_types$Item = _I67;
 const type_expression_binary_logical_or$234_types = (value: type_expression_binary_logical_or$Slots['types']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -89862,7 +89848,7 @@ const type_expression_instantiation$233_type = (value: type_expression_instantia
 			return unbuilt('type.expression.instantiation.type', value);
 	}
 };
-type type_expression_instantiation$233_typeArguments$item$Item = _I10;
+type type_expression_instantiation$233_typeArguments$item$Item = _I9;
 const type_expression_instantiation$233_typeArguments$item = (
 	value: type_expression_instantiation$Slots['typeArguments']
 ) => {
@@ -90170,7 +90156,7 @@ const type_expression_instantiation$233_typeArguments$item = (
 			return unbuilt('type.expression.instantiation.typeArguments', value);
 	}
 };
-type type_expression_instantiation_nullable$233_type$Item = _I10;
+type type_expression_instantiation_nullable$233_type$Item = _I9;
 const type_expression_instantiation_nullable$233_type = (
 	value: type_expression_instantiation_nullable$Slots['type']
 ) => {
@@ -90690,6 +90676,14 @@ const declaration_parameter$lacked = (slot: string) => {
 			return undefined;
 	}
 };
+const declaration_type_alias$lacked = (slot: string) => {
+	switch (slot) {
+		case 'bounds':
+			return 'python lacks the feature ItemWhereClauses';
+		default:
+			return undefined;
+	}
+};
 const declaration_type_class$lacked = (slot: string) => {
 	switch (slot) {
 		case 'attributes':
@@ -90730,14 +90724,6 @@ const declaration_type_parameter_variadic$lacked = (slot: string) => {
 			return 'python lacks the feature EnumMemberAttributes';
 		case 'names':
 			return 'python lacks the feature GoDeclarations';
-		default:
-			return undefined;
-	}
-};
-const declaration_type_type_alias$lacked = (slot: string) => {
-	switch (slot) {
-		case 'bounds':
-			return 'python lacks the feature ItemWhereClauses';
 		default:
 			return undefined;
 	}
@@ -90952,6 +90938,30 @@ const pattern_element_struct_field$lacked = (slot: string) => {
 			return undefined;
 	}
 };
+const statement_import$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'python lacks the feature JavaScriptModules';
+		default:
+			return undefined;
+	}
+};
+const statement_import_from$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'python lacks the feature JavaScriptModules';
+		default:
+			return undefined;
+	}
+};
+const statement_import_future$lacked = (slot: string) => {
+	switch (slot) {
+		case 'attributes':
+			return 'python lacks the feature JavaScriptModules';
+		default:
+			return undefined;
+	}
+};
 const statement_resource$lacked = (slot: string) => {
 	switch (slot) {
 		case 'handlers':
@@ -91119,24 +91129,6 @@ const clause_comprehension_if$250 = (
 ): ReturnType<typeof b.ifClause> => {
 	refuseUnheld('clause.comprehension.if', input, ['condition']);
 	return b.ifClause(clause_comprehension_if$250_condition(input.condition));
-};
-const clause_import_relative$141 = (
-	input: ArmInput<PathInput<PythonMap, 'clause.import.relative', 'relative'>, clause_import_relative$Slots>
-): ReturnType<typeof b.relativeImport> => {
-	refuseUnheld('clause.import.relative', input, ['level', 'module']);
-	return b.relativeImport({
-		module: input.module === undefined ? undefined : clause_import_relative$141_module(input.module),
-		level: b.importPrefix({
-			dots:
-				input.level === undefined
-					? missing('clause.import.relative.level')
-					: clause_import_relative$141_level(input.level)
-		})
-	});
-};
-const clause_import_wildcard$146 = (input: PathInput<PythonMap, 'clause.import.wildcard'>) => {
-	refuseUnheld('clause.import.wildcard', input);
-	return 146;
 };
 const comment_line$74 = (input: PathInput<PythonMap, 'comment.line'>): ReturnType<typeof b.comment> => {
 	refuseUnheld('comment.line', input, ['$value']);
@@ -91406,6 +91398,10 @@ const declaration_import_specifier$145 = (
 				: declaration_import_specifier$145_export(input.export),
 		name: declaration_import_specifier$145_name(input.name)
 	});
+};
+const declaration_import_wildcard$146 = (input: PathInput<PythonMap, 'declaration.import.wildcard'>) => {
+	refuseUnheld('declaration.import.wildcard', input);
+	return 146;
 };
 const declaration_member_accessor_getter$382 = (
 	input: ArmInput<
@@ -92217,6 +92213,36 @@ const declaration_parameter$230 = (
 		type: input.type === undefined ? missing('declaration.parameter.type') : declaration_parameter$230_type(input.type)
 	});
 };
+const declaration_type_alias$181 = (
+	input: ArmInput<PathInput<PythonMap, 'declaration.type.alias', 'alias'>, declaration_type_alias$Slots>
+): ReturnType<typeof b.typeAliasStatement> => {
+	refuseUnheld(
+		'declaration.type.alias',
+		input,
+		['name', 'typeParameters', 'value'],
+		[],
+		[],
+		declaration_type_alias$lacked
+	);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
+	return b.typeAliasStatement({
+		name:
+			input.name === undefined ? missing('declaration.type.alias.name') : declaration_type_alias$181_name(input.name),
+		typeParameters: holdsNone('declaration.type.alias.typeParameters', typeParameters$first, input.typeParameters ?? [])
+			? undefined
+			: b.typeParams(
+					b.typeParamsItems(
+						declaration_type_alias$181_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_type_alias$181_typeParameters$item)
+					)
+				),
+		value:
+			input.value === undefined
+				? missing('declaration.type.alias.value')
+				: declaration_type_alias$181_value(input.value)
+	});
+};
 const declaration_type_class$182 = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.type.class', 'class' | 'type.class'>, declaration_type_class$Slots>
 ): ReturnType<typeof b.classDefinition> => {
@@ -92337,42 +92363,6 @@ const declaration_type_parameter_variadic$334 = (
 	return b.typeParamTypeVarTuple({
 		name: declaration_type_parameter_variadic$334_name(input.name),
 		default: input.default === undefined ? undefined : declaration_type_parameter_variadic$334_default(input.default)
-	});
-};
-const declaration_type_type_alias$181 = (
-	input: ArmInput<PathInput<PythonMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
-): ReturnType<typeof b.typeAliasStatement> => {
-	refuseUnheld(
-		'declaration.type.type_alias',
-		input,
-		['name', 'typeParameters', 'value'],
-		[],
-		[],
-		declaration_type_type_alias$lacked
-	);
-	const typeParameters$first = (input.typeParameters ?? [])[0];
-	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
-	return b.typeAliasStatement({
-		name:
-			input.name === undefined
-				? missing('declaration.type.type_alias.name')
-				: declaration_type_type_alias$181_name(input.name),
-		typeParameters: holdsNone(
-			'declaration.type.type_alias.typeParameters',
-			typeParameters$first,
-			input.typeParameters ?? []
-		)
-			? undefined
-			: b.typeParams(
-					b.typeParamsItems(
-						declaration_type_type_alias$181_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_type_type_alias$181_typeParameters$item)
-					)
-				),
-		value:
-			input.value === undefined
-				? missing('declaration.type.type_alias.value')
-				: declaration_type_type_alias$181_value(input.value)
 	});
 };
 const declaration_variable$304 = (
@@ -94719,7 +94709,7 @@ const statement_if$160 = (
 const statement_import$139 = (
 	input: ArmInput<PathInput<PythonMap, 'statement.import', 'import'>, statement_import$Slots>
 ): ReturnType<typeof b.importStatement> => {
-	refuseUnheld('statement.import', input, ['names'], ['lazy']);
+	refuseUnheld('statement.import', input, ['names'], ['lazy'], [], statement_import$lacked);
 	if (input.names === undefined) return missing('statement.import.names');
 	return b.importStatement({
 		names: b.names(...atLeast('statement.import.names', 1, (input.names ?? []).map(statement_import$139_names$item))),
@@ -94729,27 +94719,68 @@ const statement_import$139 = (
 const statement_import_from$143 = (
 	input: ArmInput<PathInput<PythonMap, 'statement.import.from', 'from'>, statement_import_from$Slots>
 ): ReturnType<typeof b.importFromStatement> => {
-	refuseUnheld('statement.import.from', input, ['module', 'names'], ['lazy']);
+	refuseUnheld(
+		'statement.import.from',
+		input,
+		['level', 'module', 'names'],
+		['lazy'],
+		[],
+		statement_import_from$lacked
+	);
 	if (input.names === undefined) return missing('statement.import.from.names');
 	const names$first = (input.names ?? [])[0];
 	const names$rest = (input.names ?? []).slice(1);
-	return b.importFromStatement({
-		module: statement_import_from$143_module(input.module),
-		content:
-			!holdsNone('statement.import.from.names', names$first, input.names ?? []) &&
-			names$rest.length === 0 &&
-			sitsIn(names$first, ['clause.import.wildcard'], ['*', 146])
-				? statement_import_from$143_names(names$first)
-				: b.importList(
-						...atLeast('statement.import.from.names', 1, (input.names ?? []).map(statement_import_from$143_names$item))
-					),
-		lazy: (input.$modifiers ?? []).includes('lazy')
-	});
+	if (input.level === undefined)
+		return b.importFromStatement({
+			module:
+				input.module === undefined
+					? missing('statement.import.from.module')
+					: statement_import_from$143_module(input.module),
+			content:
+				!holdsNone('statement.import.from.names', names$first, input.names ?? []) &&
+				names$rest.length === 0 &&
+				sitsIn(names$first, ['declaration.import.wildcard'], ['*', 146])
+					? statement_import_from$143_names(names$first)
+					: b.importList(
+							...atLeast(
+								'statement.import.from.names',
+								1,
+								(input.names ?? []).map(statement_import_from$143_names$item)
+							)
+						),
+			lazy: (input.$modifiers ?? []).includes('lazy')
+		});
+	if (input.module === undefined || input.level !== undefined)
+		return b.importFromStatement({
+			content:
+				!holdsNone('statement.import.from.names', names$first, input.names ?? []) &&
+				names$rest.length === 0 &&
+				sitsIn(names$first, ['declaration.import.wildcard'], ['*', 146])
+					? statement_import_from$143_names(names$first)
+					: b.importList(
+							...atLeast(
+								'statement.import.from.names',
+								1,
+								(input.names ?? []).map(statement_import_from$143_names$item)
+							)
+						),
+			module: b.relativeImport({
+				module: input.module === undefined ? undefined : statement_import_from$143_module$1(input.module),
+				level: b.importPrefix({
+					dots:
+						input.level === undefined
+							? missing('statement.import.from.level')
+							: statement_import_from$143_level(input.level)
+				})
+			}),
+			lazy: (input.$modifiers ?? []).includes('lazy')
+		});
+	throw noFormBuildsError('python', 'statement.import.from', input, []);
 };
 const statement_import_future$142 = (
 	input: ArmInput<PathInput<PythonMap, 'statement.import.future', 'future'>, statement_import_future$Slots>
 ): ReturnType<typeof b.futureImportStatement> => {
-	refuseUnheld('statement.import.future', input, ['names']);
+	refuseUnheld('statement.import.future', input, ['names'], [], [], statement_import_future$lacked);
 	if (input.names === undefined) return missing('statement.import.future.names');
 	return b.futureImportStatement(
 		b.importList(
@@ -95135,18 +95166,6 @@ const clause_comprehension_if = (
 	return clause_comprehension_if$250(input);
 };
 counted(clause_comprehension_if, 1);
-const clause_import_relative = (
-	input: ArmInput<PathInput<PythonMap, 'clause.import.relative'>, clause_import_relative$Slots>
-): ReturnType<typeof b.relativeImport> => {
-	refuseOtherPath('clause.import.relative', input);
-	return clause_import_relative$141(input);
-};
-counted(clause_import_relative, 1);
-const clause_import_wildcard = (input: PathInput<PythonMap, 'clause.import.wildcard'>) => {
-	refuseOtherPath('clause.import.wildcard', input, ['*']);
-	return clause_import_wildcard$146(input);
-};
-counted(clause_import_wildcard, 1);
 const comment_line = (input: PathInput<PythonMap, 'comment.line'>): ReturnType<typeof b.comment> => {
 	refuseOtherPath('comment.line', input);
 	return comment_line$74(input);
@@ -95210,6 +95229,11 @@ const declaration_import_specifier = (
 	return declaration_import_specifier$145(input);
 };
 counted(declaration_import_specifier, 1);
+const declaration_import_wildcard = (input: PathInput<PythonMap, 'declaration.import.wildcard'>) => {
+	refuseOtherPath('declaration.import.wildcard', input, ['*']);
+	return declaration_import_wildcard$146(input);
+};
+counted(declaration_import_wildcard, 1);
 const declaration_member_accessor_getter = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.member.accessor.getter'>, declaration_member_accessor_getter$Slots>
 ): ReturnType<typeof b.decoratedDefinitionClassDeclaration> => {
@@ -95799,6 +95823,13 @@ const declaration_parameter = (
 	return declaration_parameter$207(input);
 };
 counted(declaration_parameter, 1);
+const declaration_type_alias = (
+	input: ArmInput<PathInput<PythonMap, 'declaration.type.alias'>, declaration_type_alias$Slots>
+): ReturnType<typeof b.typeAliasStatement> => {
+	refuseOtherPath('declaration.type.alias', input);
+	return declaration_type_alias$181(input);
+};
+counted(declaration_type_alias, 1);
 function declaration_type_class<const I>(
 	input: StatedInput<I, ArmInput<PathInput<PythonMap, 'declaration.type.class'>, declaration_type_class$Slots>>
 ): WrappedBuild<I, 'attributes', never, ReturnType<typeof b.classDefinition>, ReturnType<typeof b.decoratedDefinition>>;
@@ -95819,13 +95850,6 @@ function declaration_type_class(
 }
 
 counted(declaration_type_class, 1);
-const declaration_type_type_alias = (
-	input: ArmInput<PathInput<PythonMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
-): ReturnType<typeof b.typeAliasStatement> => {
-	refuseOtherPath('declaration.type.type_alias', input);
-	return declaration_type_type_alias$181(input);
-};
-counted(declaration_type_type_alias, 1);
 const declaration_type_parameter = (
 	input: ArmInput<PathInput<PythonMap, 'declaration.type_parameter'>, declaration_type_parameter$Slots>
 ): ReturnType<typeof b.typeParamTypeVar> => {
@@ -97108,14 +97132,17 @@ export const portableBuild = {
 	clause: {
 		case: { match: clause_case_match },
 		catch: clause_catch,
-		comprehension: { for: clause_comprehension_for, if: clause_comprehension_if },
-		import: { relative: clause_import_relative, wildcard: clause_import_wildcard }
+		comprehension: { for: clause_comprehension_for, if: clause_comprehension_if }
 	},
 	comment: { line: comment_line },
 	declaration: {
 		constant: declaration_constant,
 		function: declaration_function,
-		import: { namespace: declaration_import_namespace, specifier: declaration_import_specifier },
+		import: {
+			namespace: declaration_import_namespace,
+			specifier: declaration_import_specifier,
+			wildcard: declaration_import_wildcard
+		},
 		member: {
 			accessor: { getter: declaration_member_accessor_getter, setter: declaration_member_accessor_setter },
 			constructor: declaration_member_constructor,
@@ -97131,7 +97158,7 @@ export const portableBuild = {
 			})
 		},
 		parameter: declaration_parameter,
-		type: { class: declaration_type_class, type_alias: declaration_type_type_alias },
+		type: { alias: declaration_type_alias, class: declaration_type_class },
 		type_parameter: Object.assign(declaration_type_parameter, {
 			parameters: declaration_type_parameter_parameters,
 			variadic: declaration_type_parameter_variadic

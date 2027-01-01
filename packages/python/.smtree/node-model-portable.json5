@@ -5911,6 +5911,9 @@
           "name": "module",
           "route": "slot",
           "slot": "module",
+          "except": [
+            "relative_import"
+          ],
           "path": [
             {
               "owner": "import_from_statement",
@@ -5941,6 +5944,64 @@
             }
           ],
           "modifier": true
+        },
+        {
+          "name": "module",
+          "route": "nested",
+          "via": [
+            {
+              "field": "module",
+              "kind": "relative_import",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "relative_import",
+          "slot": "module",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "import_from_statement",
+              "slot": "module"
+            },
+            {
+              "owner": "relative_import",
+              "slot": "module"
+            }
+          ]
+        },
+        {
+          "name": "level",
+          "route": "presence",
+          "via": [
+            {
+              "field": "level",
+              "kind": "import_prefix",
+              "after": null,
+              "anchor": null
+            },
+            {
+              "field": "module",
+              "kind": "relative_import",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "token": ".",
+          "path": [
+            {
+              "owner": "import_from_statement",
+              "slot": "module"
+            },
+            {
+              "owner": "relative_import",
+              "slot": "level"
+            },
+            {
+              "owner": "import_prefix",
+              "slot": "dot"
+            }
+          ]
         }
       ]
     },
@@ -8516,54 +8577,6 @@
         }
       ]
     },
-    "relative_import": {
-      "vocab": "clause.import.relative",
-      "read": [
-        {
-          "vocab": "clause.import.relative",
-          "toplevel": true,
-          "within": [],
-          "pins": [],
-          "test": []
-        }
-      ],
-      "slots": [
-        {
-          "name": "module",
-          "route": "slot",
-          "slot": "module",
-          "path": [
-            {
-              "owner": "relative_import",
-              "slot": "module"
-            }
-          ]
-        },
-        {
-          "name": "level",
-          "route": "presence",
-          "via": [
-            {
-              "field": "level",
-              "kind": "import_prefix",
-              "after": null,
-              "anchor": null
-            }
-          ],
-          "token": ".",
-          "path": [
-            {
-              "owner": "relative_import",
-              "slot": "level"
-            },
-            {
-              "owner": "import_prefix",
-              "slot": "dot"
-            }
-          ]
-        }
-      ]
-    },
     "return_statement": {
       "vocab": "statement.return",
       "read": [
@@ -10003,10 +10016,10 @@
       }
     },
     "type_alias_statement": {
-      "vocab": "declaration.type.type_alias",
+      "vocab": "declaration.type.alias",
       "read": [
         {
-          "vocab": "declaration.type.type_alias",
+          "vocab": "declaration.type.alias",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -10663,10 +10676,10 @@
       ]
     },
     "wildcard_import": {
-      "vocab": "clause.import.wildcard",
+      "vocab": "declaration.import.wildcard",
       "read": [
         {
-          "vocab": "clause.import.wildcard",
+          "vocab": "declaration.import.wildcard",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -10994,14 +11007,14 @@
       },
       {
         "depth": 2,
-        "paths": 66,
+        "paths": 65,
         "kinds": 66,
         "refinements": 0
       },
       {
         "depth": 3,
-        "paths": 76,
-        "kinds": 62,
+        "paths": 75,
+        "kinds": 61,
         "refinements": 34
       },
       {

@@ -2465,10 +2465,10 @@
       "slots": []
     },
     "field_declaration_embedded": {
-      "vocab": "declaration.member.field",
+      "vocab": "declaration.member.field.embedded",
       "read": [
         {
-          "vocab": "declaration.member.field",
+          "vocab": "declaration.member.field.embedded",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -4163,7 +4163,7 @@
       "vocab": "declaration.import.namespace",
       "read": [
         {
-          "vocab": "clause.import.wildcard",
+          "vocab": "declaration.import.wildcard",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -6256,10 +6256,10 @@
       "slots": []
     },
     "type_alias": {
-      "vocab": "declaration.type.type_alias",
+      "vocab": "declaration.type.alias",
       "read": [
         {
-          "vocab": "declaration.type.type_alias.public",
+          "vocab": "declaration.type.alias.public",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -6278,7 +6278,7 @@
           ]
         },
         {
-          "vocab": "declaration.type.type_alias.private",
+          "vocab": "declaration.type.alias.private",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -6297,7 +6297,7 @@
           ]
         },
         {
-          "vocab": "declaration.type.type_alias",
+          "vocab": "declaration.type.alias",
           "toplevel": true,
           "within": [],
           "pins": [],
@@ -7822,21 +7822,21 @@
       },
       {
         "depth": 2,
-        "paths": 56,
+        "paths": 55,
         "kinds": 75,
         "refinements": 0
       },
       {
         "depth": 3,
         "paths": 67,
-        "kinds": 56,
+        "kinds": 55,
         "refinements": 35
       },
       {
         "depth": 4,
-        "paths": 65,
-        "kinds": 35,
-        "refinements": 27
+        "paths": 66,
+        "kinds": 36,
+        "refinements": 28
       },
       {
         "depth": 5,

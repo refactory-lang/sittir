@@ -15,20 +15,13 @@ export interface PortableIds {
 		| TSKindId.MatchArmBlock
 		| TSKindId.MatchArmExpression
 		| TSKindId.RemovedTraitBound
-		| TSKindId.ScopedUseList
-		| TSKindId.UseBounds
-		| TSKindId.UseList
-		| TSKindId.UseWildcard;
+		| TSKindId.UseBounds;
 	'clause.bounds': TSKindId.HigherRankedTraitBound | TSKindId.RemovedTraitBound | TSKindId.UseBounds;
 	'clause.bounds.higher_ranked': TSKindId.HigherRankedTraitBound;
 	'clause.bounds.removed': TSKindId.RemovedTraitBound;
 	'clause.bounds.use': TSKindId.UseBounds;
 	'clause.case': TSKindId.LastMatchArm | TSKindId.MatchArmBlock | TSKindId.MatchArmExpression;
 	'clause.case.match': TSKindId.LastMatchArm | TSKindId.MatchArmBlock | TSKindId.MatchArmExpression;
-	'clause.import': TSKindId.ScopedUseList | TSKindId.UseList | TSKindId.UseWildcard;
-	'clause.import.list': TSKindId.ScopedUseList | TSKindId.UseList;
-	'clause.import.list.scoped': TSKindId.ScopedUseList;
-	'clause.import.wildcard': TSKindId.UseWildcard;
 	'clause.let': TSKindId.LetChain | TSKindId.LetCondition;
 	'clause.let.chain': TSKindId.LetChain;
 	comment:
@@ -79,6 +72,7 @@ export interface PortableIds {
 		| TSKindId.ModItemInline
 		| TSKindId.Parameter
 		| TSKindId.ReceiverParameterDeclaration
+		| TSKindId.ScopedUseList
 		| TSKindId.SelfParameter
 		| TSKindId.SignatureMethodDeclaration
 		| TSKindId.StaticItem
@@ -90,6 +84,8 @@ export interface PortableIds {
 		| TSKindId.TypeParameter
 		| TSKindId.UnionItem
 		| TSKindId.UseAsClause
+		| TSKindId.UseList
+		| TSKindId.UseWildcard
 		| TSKindId.VariadicParameter;
 	'declaration.constant': TSKindId.ConstItem;
 	'declaration.constant.private': TSKindId.ConstItem;
@@ -117,13 +113,21 @@ export interface PortableIds {
 	'declaration.function.signature.public': TSKindId.FunctionSignatureItem;
 	'declaration.function.signature.public.internal': TSKindId.FunctionSignatureItem;
 	'declaration.function.signature.public.restricted': TSKindId.FunctionSignatureItem;
-	'declaration.import': TSKindId.ExternCrateDeclaration | TSKindId.UseAsClause;
+	'declaration.import':
+		| TSKindId.ExternCrateDeclaration
+		| TSKindId.ScopedUseList
+		| TSKindId.UseAsClause
+		| TSKindId.UseList
+		| TSKindId.UseWildcard;
+	'declaration.import.list': TSKindId.ScopedUseList | TSKindId.UseList;
+	'declaration.import.list.scoped': TSKindId.ScopedUseList;
 	'declaration.import.package': TSKindId.ExternCrateDeclaration;
 	'declaration.import.package.private': TSKindId.ExternCrateDeclaration;
 	'declaration.import.package.public': TSKindId.ExternCrateDeclaration;
 	'declaration.import.package.public.internal': TSKindId.ExternCrateDeclaration;
 	'declaration.import.package.public.restricted': TSKindId.ExternCrateDeclaration;
 	'declaration.import.specifier': TSKindId.UseAsClause;
+	'declaration.import.wildcard': TSKindId.UseWildcard;
 	'declaration.macro': TSKindId.MacroDefinitionBrace | TSKindId.MacroDefinitionBracket | TSKindId.MacroDefinitionParen;
 	'declaration.macro.brace': TSKindId.MacroDefinitionBrace;
 	'declaration.macro.bracket': TSKindId.MacroDefinitionBracket;
@@ -139,6 +143,7 @@ export interface PortableIds {
 		| TSKindId.MethodDeclaration
 		| TSKindId.SignatureMethodDeclaration
 		| TSKindId.TypeItem;
+	'declaration.member.alias': TSKindId.AssociatedType | TSKindId.TypeItem;
 	'declaration.member.attribute': TSKindId.Attribute;
 	'declaration.member.constant': TSKindId.ConstItem;
 	'declaration.member.enum_member': TSKindId.EnumVariant;
@@ -210,7 +215,6 @@ export interface PortableIds {
 	'declaration.member.method.static.public.restricted':
 		| TSKindId.MethodDeclaration
 		| TSKindId.SignatureMethodDeclaration;
-	'declaration.member.type_alias': TSKindId.AssociatedType | TSKindId.TypeItem;
 	'declaration.module': TSKindId.ForeignModItem | TSKindId.ModItemExternal | TSKindId.ModItemInline;
 	'declaration.module.foreign': TSKindId.ForeignModItem;
 	'declaration.module.private': TSKindId.ModItemExternal | TSKindId.ModItemInline;
@@ -236,6 +240,12 @@ export interface PortableIds {
 		| TSKindId.TraitItem
 		| TSKindId.TypeItem
 		| TSKindId.UnionItem;
+	'declaration.type.alias': TSKindId.AssociatedType | TSKindId.TypeItem;
+	'declaration.type.alias.associated': TSKindId.AssociatedType;
+	'declaration.type.alias.private': TSKindId.TypeItem;
+	'declaration.type.alias.public': TSKindId.TypeItem;
+	'declaration.type.alias.public.internal': TSKindId.TypeItem;
+	'declaration.type.alias.public.restricted': TSKindId.TypeItem;
 	'declaration.type.enum': TSKindId.EnumItem;
 	'declaration.type.enum.private': TSKindId.EnumItem;
 	'declaration.type.enum.public': TSKindId.EnumItem;
@@ -268,12 +278,6 @@ export interface PortableIds {
 	'declaration.type.struct.unit.public': TSKindId.StructItemUnit;
 	'declaration.type.struct.unit.public.internal': TSKindId.StructItemUnit;
 	'declaration.type.struct.unit.public.restricted': TSKindId.StructItemUnit;
-	'declaration.type.type_alias': TSKindId.AssociatedType | TSKindId.TypeItem;
-	'declaration.type.type_alias.associated': TSKindId.AssociatedType;
-	'declaration.type.type_alias.private': TSKindId.TypeItem;
-	'declaration.type.type_alias.public': TSKindId.TypeItem;
-	'declaration.type.type_alias.public.internal': TSKindId.TypeItem;
-	'declaration.type.type_alias.public.restricted': TSKindId.TypeItem;
 	'declaration.type.union': TSKindId.UnionItem;
 	'declaration.type.union.private': TSKindId.UnionItem;
 	'declaration.type.union.public': TSKindId.UnionItem;
@@ -877,6 +881,7 @@ export interface PortableIds {
 		| TSKindId.QualifiedIdentifier
 		| TSKindId.ScopedTypeIdentifier
 		| TSKindId.ScopedTypeIdentifierInExpressionPosition
+		| TSKindId.ScopedUseList
 		| TSKindId.Self
 		| TSKindId.SelfModule
 		| TSKindId.SelfParameter
@@ -903,6 +908,8 @@ export interface PortableIds {
 		| TSKindId.UnsafeBlock
 		| TSKindId.UseAsClause
 		| TSKindId.UseDeclaration
+		| TSKindId.UseList
+		| TSKindId.UseWildcard
 		| TSKindId.VariadicParameter
 		| TSKindId.WhileExpression
 		| TSKindId.YieldExpression;
@@ -950,6 +957,7 @@ export interface PortableIds {
 		| TSKindId.ModItemInline
 		| TSKindId.Parameter
 		| TSKindId.ReceiverParameterDeclaration
+		| TSKindId.ScopedUseList
 		| TSKindId.SelfParameter
 		| TSKindId.SignatureMethodDeclaration
 		| TSKindId.StaticItem
@@ -961,6 +969,8 @@ export interface PortableIds {
 		| TSKindId.TypeParameter
 		| TSKindId.UnionItem
 		| TSKindId.UseAsClause
+		| TSKindId.UseList
+		| TSKindId.UseWildcard
 		| TSKindId.VariadicParameter;
 	'statement.empty': TSKindId.EmptyStatement;
 	'statement.expression':
@@ -1245,10 +1255,6 @@ export interface PortableTexts {
 	'clause.bounds.use': never;
 	'clause.case': never;
 	'clause.case.match': never;
-	'clause.import': never;
-	'clause.import.list': never;
-	'clause.import.list.scoped': never;
-	'clause.import.wildcard': never;
 	'clause.let': never;
 	'clause.let.chain': never;
 	comment: never;
@@ -1287,17 +1293,21 @@ export interface PortableTexts {
 	'declaration.function.signature.public.internal': never;
 	'declaration.function.signature.public.restricted': never;
 	'declaration.import': never;
+	'declaration.import.list': never;
+	'declaration.import.list.scoped': never;
 	'declaration.import.package': never;
 	'declaration.import.package.private': never;
 	'declaration.import.package.public': never;
 	'declaration.import.package.public.internal': never;
 	'declaration.import.package.public.restricted': never;
 	'declaration.import.specifier': never;
+	'declaration.import.wildcard': never;
 	'declaration.macro': never;
 	'declaration.macro.brace': never;
 	'declaration.macro.bracket': never;
 	'declaration.macro.paren': never;
 	'declaration.member': never;
+	'declaration.member.alias': never;
 	'declaration.member.attribute': never;
 	'declaration.member.constant': never;
 	'declaration.member.enum_member': never;
@@ -1361,7 +1371,6 @@ export interface PortableTexts {
 	'declaration.member.method.static.public': never;
 	'declaration.member.method.static.public.internal': never;
 	'declaration.member.method.static.public.restricted': never;
-	'declaration.member.type_alias': never;
 	'declaration.module': never;
 	'declaration.module.foreign': never;
 	'declaration.module.private': never;
@@ -1372,6 +1381,12 @@ export interface PortableTexts {
 	'declaration.parameter.receiver': never;
 	'declaration.parameter.variadic': never;
 	'declaration.type': never;
+	'declaration.type.alias': never;
+	'declaration.type.alias.associated': never;
+	'declaration.type.alias.private': never;
+	'declaration.type.alias.public': never;
+	'declaration.type.alias.public.internal': never;
+	'declaration.type.alias.public.restricted': never;
 	'declaration.type.enum': never;
 	'declaration.type.enum.private': never;
 	'declaration.type.enum.public': never;
@@ -1398,12 +1413,6 @@ export interface PortableTexts {
 	'declaration.type.struct.unit.public': never;
 	'declaration.type.struct.unit.public.internal': never;
 	'declaration.type.struct.unit.public.restricted': never;
-	'declaration.type.type_alias': never;
-	'declaration.type.type_alias.associated': never;
-	'declaration.type.type_alias.private': never;
-	'declaration.type.type_alias.public': never;
-	'declaration.type.type_alias.public.internal': never;
-	'declaration.type.type_alias.public.restricted': never;
 	'declaration.type.union': never;
 	'declaration.type.union.private': never;
 	'declaration.type.union.public': never;
@@ -1717,10 +1726,6 @@ export interface PortableStructurePaths {
 	'clause.bounds.use': 'clause.bounds.use' | `clause.bounds.use.${string}`;
 	'clause.case': 'clause.case' | `clause.case.${string}`;
 	'clause.case.match': 'clause.case.match' | `clause.case.match.${string}`;
-	'clause.import': 'clause.import' | `clause.import.${string}`;
-	'clause.import.list': 'clause.import.list' | `clause.import.list.${string}`;
-	'clause.import.list.scoped': 'clause.import.list.scoped' | `clause.import.list.scoped.${string}`;
-	'clause.import.wildcard': 'clause.import.wildcard' | `clause.import.wildcard.${string}`;
 	'clause.let': 'clause.let' | `clause.let.${string}`;
 	'clause.let.chain': 'clause.let.chain' | `clause.let.chain.${string}`;
 	comment: 'comment' | `comment.${string}`;
@@ -1840,6 +1845,8 @@ export interface PortableStructurePaths {
 		| `declaration.function.signature.public.restricted.${string}`
 		| 'declaration.function.signature.extern.public.restricted';
 	'declaration.import': 'declaration.import' | `declaration.import.${string}`;
+	'declaration.import.list': 'declaration.import.list' | `declaration.import.list.${string}`;
+	'declaration.import.list.scoped': 'declaration.import.list.scoped' | `declaration.import.list.scoped.${string}`;
 	'declaration.import.package': 'declaration.import.package' | `declaration.import.package.${string}`;
 	'declaration.import.package.private':
 		| 'declaration.import.package.private'
@@ -1854,6 +1861,7 @@ export interface PortableStructurePaths {
 		| 'declaration.import.package.public.restricted'
 		| `declaration.import.package.public.restricted.${string}`;
 	'declaration.import.specifier': 'declaration.import.specifier' | `declaration.import.specifier.${string}`;
+	'declaration.import.wildcard': 'declaration.import.wildcard' | `declaration.import.wildcard.${string}`;
 	'declaration.macro': 'declaration.macro' | `declaration.macro.${string}`;
 	'declaration.macro.brace': 'declaration.macro.brace' | `declaration.macro.brace.${string}`;
 	'declaration.macro.bracket': 'declaration.macro.bracket' | `declaration.macro.bracket.${string}`;
@@ -1865,10 +1873,15 @@ export interface PortableStructurePaths {
 		| `declaration.constant.${string}`
 		| 'declaration.member'
 		| `declaration.member.${string}`
-		| 'declaration.type.type_alias'
-		| `declaration.type.type_alias.${string}`
+		| 'declaration.type.alias'
+		| `declaration.type.alias.${string}`
 		| 'expression.call.macro'
 		| `expression.call.macro.${string}`;
+	'declaration.member.alias':
+		| 'declaration.member.alias'
+		| `declaration.member.alias.${string}`
+		| 'declaration.type.alias'
+		| `declaration.type.alias.${string}`;
 	'declaration.member.attribute':
 		| 'attribute'
 		| `attribute.${string}`
@@ -2322,11 +2335,6 @@ export interface PortableStructurePaths {
 		| 'declaration.member.method.signature.static.extern.public.restricted'
 		| 'declaration.member.method.signature.static.public.restricted'
 		| 'declaration.member.method.static.extern.public.restricted';
-	'declaration.member.type_alias':
-		| 'declaration.member.type_alias'
-		| `declaration.member.type_alias.${string}`
-		| 'declaration.type.type_alias'
-		| `declaration.type.type_alias.${string}`;
 	'declaration.module': 'declaration.module' | `declaration.module.${string}`;
 	'declaration.module.foreign': 'declaration.module.foreign' | `declaration.module.foreign.${string}`;
 	'declaration.module.private':
@@ -2351,6 +2359,18 @@ export interface PortableStructurePaths {
 	'declaration.parameter.receiver': 'declaration.parameter.receiver' | `declaration.parameter.receiver.${string}`;
 	'declaration.parameter.variadic': 'declaration.parameter.variadic' | `declaration.parameter.variadic.${string}`;
 	'declaration.type': 'declaration.type' | `declaration.type.${string}`;
+	'declaration.type.alias': 'declaration.type.alias' | `declaration.type.alias.${string}`;
+	'declaration.type.alias.associated':
+		| 'declaration.type.alias.associated'
+		| `declaration.type.alias.associated.${string}`;
+	'declaration.type.alias.private': 'declaration.type.alias.private' | `declaration.type.alias.private.${string}`;
+	'declaration.type.alias.public': 'declaration.type.alias.public' | `declaration.type.alias.public.${string}`;
+	'declaration.type.alias.public.internal':
+		| 'declaration.type.alias.public.internal'
+		| `declaration.type.alias.public.internal.${string}`;
+	'declaration.type.alias.public.restricted':
+		| 'declaration.type.alias.public.restricted'
+		| `declaration.type.alias.public.restricted.${string}`;
 	'declaration.type.enum': 'declaration.type.enum' | `declaration.type.enum.${string}`;
 	'declaration.type.enum.private': 'declaration.type.enum.private' | `declaration.type.enum.private.${string}`;
 	'declaration.type.enum.public': 'declaration.type.enum.public' | `declaration.type.enum.public.${string}`;
@@ -2437,22 +2457,6 @@ export interface PortableStructurePaths {
 	'declaration.type.struct.unit.public.restricted':
 		| 'declaration.type.struct.unit.public.restricted'
 		| `declaration.type.struct.unit.public.restricted.${string}`;
-	'declaration.type.type_alias': 'declaration.type.type_alias' | `declaration.type.type_alias.${string}`;
-	'declaration.type.type_alias.associated':
-		| 'declaration.type.type_alias.associated'
-		| `declaration.type.type_alias.associated.${string}`;
-	'declaration.type.type_alias.private':
-		| 'declaration.type.type_alias.private'
-		| `declaration.type.type_alias.private.${string}`;
-	'declaration.type.type_alias.public':
-		| 'declaration.type.type_alias.public'
-		| `declaration.type.type_alias.public.${string}`;
-	'declaration.type.type_alias.public.internal':
-		| 'declaration.type.type_alias.public.internal'
-		| `declaration.type.type_alias.public.internal.${string}`;
-	'declaration.type.type_alias.public.restricted':
-		| 'declaration.type.type_alias.public.restricted'
-		| `declaration.type.type_alias.public.restricted.${string}`;
 	'declaration.type.union': 'declaration.type.union' | `declaration.type.union.${string}`;
 	'declaration.type.union.private': 'declaration.type.union.private' | `declaration.type.union.private.${string}`;
 	'declaration.type.union.public': 'declaration.type.union.public' | `declaration.type.union.public.${string}`;
@@ -2928,7 +2932,6 @@ export interface PortableKindsAt {
 		readonly $path: 'clause';
 		readonly bounds: PortableKindsAt['clause.bounds'];
 		readonly case: PortableKindsAt['clause.case'];
-		readonly import: PortableKindsAt['clause.import'];
 		readonly let: PortableKindsAt['clause.let'];
 	};
 	'clause.bounds': {
@@ -2942,17 +2945,6 @@ export interface PortableKindsAt {
 	'clause.bounds.use': { readonly $path: 'clause.bounds.use' };
 	'clause.case': { readonly $path: 'clause.case'; readonly match: PortableKindsAt['clause.case.match'] };
 	'clause.case.match': { readonly $path: 'clause.case.match' };
-	'clause.import': {
-		readonly $path: 'clause.import';
-		readonly list: PortableKindsAt['clause.import.list'];
-		readonly wildcard: PortableKindsAt['clause.import.wildcard'];
-	};
-	'clause.import.list': {
-		readonly $path: 'clause.import.list';
-		readonly scoped: PortableKindsAt['clause.import.list.scoped'];
-	};
-	'clause.import.list.scoped': { readonly $path: 'clause.import.list.scoped' };
-	'clause.import.wildcard': { readonly $path: 'clause.import.wildcard' };
 	'clause.let': { readonly $path: 'clause.let'; readonly chain: PortableKindsAt['clause.let.chain'] };
 	'clause.let.chain': { readonly $path: 'clause.let.chain' };
 	comment: {
@@ -3064,9 +3056,16 @@ export interface PortableKindsAt {
 	};
 	'declaration.import': {
 		readonly $path: 'declaration.import';
+		readonly list: PortableKindsAt['declaration.import.list'];
 		readonly package: PortableKindsAt['declaration.import.package'];
 		readonly specifier: PortableKindsAt['declaration.import.specifier'];
+		readonly wildcard: PortableKindsAt['declaration.import.wildcard'];
 	};
+	'declaration.import.list': {
+		readonly $path: 'declaration.import.list';
+		readonly scoped: PortableKindsAt['declaration.import.list.scoped'];
+	};
+	'declaration.import.list.scoped': { readonly $path: 'declaration.import.list.scoped' };
 	'declaration.import.package': {
 		readonly $path: 'declaration.import.package';
 		readonly private: PortableKindsAt['declaration.import.package.private'];
@@ -3081,6 +3080,7 @@ export interface PortableKindsAt {
 	'declaration.import.package.public.internal': { readonly $path: 'declaration.import.package.public.internal' };
 	'declaration.import.package.public.restricted': { readonly $path: 'declaration.import.package.public.restricted' };
 	'declaration.import.specifier': { readonly $path: 'declaration.import.specifier' };
+	'declaration.import.wildcard': { readonly $path: 'declaration.import.wildcard' };
 	'declaration.macro': {
 		readonly $path: 'declaration.macro';
 		readonly brace: PortableKindsAt['declaration.macro.brace'];
@@ -3092,14 +3092,15 @@ export interface PortableKindsAt {
 	'declaration.macro.paren': { readonly $path: 'declaration.macro.paren' };
 	'declaration.member': {
 		readonly $namespace: 'declaration.member';
+		readonly alias: PortableKindsAt['declaration.member.alias'];
 		readonly attribute: PortableKindsAt['declaration.member.attribute'];
 		readonly constant: PortableKindsAt['declaration.member.constant'];
 		readonly enum_member: PortableKindsAt['declaration.member.enum_member'];
 		readonly field: PortableKindsAt['declaration.member.field'];
 		readonly macro: PortableKindsAt['declaration.member.macro'];
 		readonly method: PortableKindsAt['declaration.member.method'];
-		readonly type_alias: PortableKindsAt['declaration.member.type_alias'];
 	};
+	'declaration.member.alias': { readonly $namespace: 'declaration.member.alias' };
 	'declaration.member.attribute': { readonly $namespace: 'declaration.member.attribute' };
 	'declaration.member.constant': { readonly $namespace: 'declaration.member.constant' };
 	'declaration.member.enum_member': {
@@ -3316,7 +3317,6 @@ export interface PortableKindsAt {
 	'declaration.member.method.static.public.restricted': {
 		readonly $path: 'declaration.member.method.static.public.restricted';
 	};
-	'declaration.member.type_alias': { readonly $namespace: 'declaration.member.type_alias' };
 	'declaration.module': {
 		readonly $path: 'declaration.module';
 		readonly foreign: PortableKindsAt['declaration.module.foreign'];
@@ -3341,12 +3341,27 @@ export interface PortableKindsAt {
 	'declaration.parameter.variadic': { readonly $path: 'declaration.parameter.variadic' };
 	'declaration.type': {
 		readonly $namespace: 'declaration.type';
+		readonly alias: PortableKindsAt['declaration.type.alias'];
 		readonly enum: PortableKindsAt['declaration.type.enum'];
 		readonly interface: PortableKindsAt['declaration.type.interface'];
 		readonly struct: PortableKindsAt['declaration.type.struct'];
-		readonly type_alias: PortableKindsAt['declaration.type.type_alias'];
 		readonly union: PortableKindsAt['declaration.type.union'];
 	};
+	'declaration.type.alias': {
+		readonly $path: 'declaration.type.alias';
+		readonly associated: PortableKindsAt['declaration.type.alias.associated'];
+		readonly private: PortableKindsAt['declaration.type.alias.private'];
+		readonly public: PortableKindsAt['declaration.type.alias.public'];
+	};
+	'declaration.type.alias.associated': { readonly $path: 'declaration.type.alias.associated' };
+	'declaration.type.alias.private': { readonly $path: 'declaration.type.alias.private' };
+	'declaration.type.alias.public': {
+		readonly $path: 'declaration.type.alias.public';
+		readonly internal: PortableKindsAt['declaration.type.alias.public.internal'];
+		readonly restricted: PortableKindsAt['declaration.type.alias.public.restricted'];
+	};
+	'declaration.type.alias.public.internal': { readonly $path: 'declaration.type.alias.public.internal' };
+	'declaration.type.alias.public.restricted': { readonly $path: 'declaration.type.alias.public.restricted' };
 	'declaration.type.enum': {
 		readonly $path: 'declaration.type.enum';
 		readonly private: PortableKindsAt['declaration.type.enum.private'];
@@ -3426,21 +3441,6 @@ export interface PortableKindsAt {
 	'declaration.type.struct.unit.public.restricted': {
 		readonly $path: 'declaration.type.struct.unit.public.restricted';
 	};
-	'declaration.type.type_alias': {
-		readonly $path: 'declaration.type.type_alias';
-		readonly associated: PortableKindsAt['declaration.type.type_alias.associated'];
-		readonly private: PortableKindsAt['declaration.type.type_alias.private'];
-		readonly public: PortableKindsAt['declaration.type.type_alias.public'];
-	};
-	'declaration.type.type_alias.associated': { readonly $path: 'declaration.type.type_alias.associated' };
-	'declaration.type.type_alias.private': { readonly $path: 'declaration.type.type_alias.private' };
-	'declaration.type.type_alias.public': {
-		readonly $path: 'declaration.type.type_alias.public';
-		readonly internal: PortableKindsAt['declaration.type.type_alias.public.internal'];
-		readonly restricted: PortableKindsAt['declaration.type.type_alias.public.restricted'];
-	};
-	'declaration.type.type_alias.public.internal': { readonly $path: 'declaration.type.type_alias.public.internal' };
-	'declaration.type.type_alias.public.restricted': { readonly $path: 'declaration.type.type_alias.public.restricted' };
 	'declaration.type.union': {
 		readonly $path: 'declaration.type.union';
 		readonly private: PortableKindsAt['declaration.type.union.private'];
@@ -4074,7 +4074,6 @@ export interface PortableIsAt {
 	clause: PortableGuard<PortableIds['clause'], RustNode, TSKindId, PortableTexts['clause']> & {
 		readonly bounds: PortableIsAt['clause.bounds'];
 		readonly case: PortableIsAt['clause.case'];
-		readonly import: PortableIsAt['clause.import'];
 		readonly let: PortableIsAt['clause.let'];
 	};
 	'clause.bounds': PortableGuard<PortableIds['clause.bounds'], RustNode, TSKindId, PortableTexts['clause.bounds']> & {
@@ -4108,28 +4107,6 @@ export interface PortableIsAt {
 		RustNode,
 		TSKindId,
 		PortableTexts['clause.case.match']
-	> & {};
-	'clause.import': PortableGuard<PortableIds['clause.import'], RustNode, TSKindId, PortableTexts['clause.import']> & {
-		readonly list: PortableIsAt['clause.import.list'];
-		readonly wildcard: PortableIsAt['clause.import.wildcard'];
-	};
-	'clause.import.list': PortableGuard<
-		PortableIds['clause.import.list'],
-		RustNode,
-		TSKindId,
-		PortableTexts['clause.import.list']
-	> & { readonly scoped: PortableIsAt['clause.import.list.scoped'] };
-	'clause.import.list.scoped': PortableGuard<
-		PortableIds['clause.import.list.scoped'],
-		RustNode,
-		TSKindId,
-		PortableTexts['clause.import.list.scoped']
-	> & {};
-	'clause.import.wildcard': PortableGuard<
-		PortableIds['clause.import.wildcard'],
-		RustNode,
-		TSKindId,
-		PortableTexts['clause.import.wildcard']
 	> & {};
 	'clause.let': PortableGuard<PortableIds['clause.let'], RustNode, TSKindId, PortableTexts['clause.let']> & {
 		readonly chain: PortableIsAt['clause.let.chain'];
@@ -4384,9 +4361,23 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['declaration.import']
 	> & {
+		readonly list: PortableIsAt['declaration.import.list'];
 		readonly package: PortableIsAt['declaration.import.package'];
 		readonly specifier: PortableIsAt['declaration.import.specifier'];
+		readonly wildcard: PortableIsAt['declaration.import.wildcard'];
 	};
+	'declaration.import.list': PortableGuard<
+		PortableIds['declaration.import.list'],
+		RustNode,
+		TSKindId,
+		PortableTexts['declaration.import.list']
+	> & { readonly scoped: PortableIsAt['declaration.import.list.scoped'] };
+	'declaration.import.list.scoped': PortableGuard<
+		PortableIds['declaration.import.list.scoped'],
+		RustNode,
+		TSKindId,
+		PortableTexts['declaration.import.list.scoped']
+	> & {};
 	'declaration.import.package': PortableGuard<
 		PortableIds['declaration.import.package'],
 		RustNode,
@@ -4429,6 +4420,12 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['declaration.import.specifier']
 	> & {};
+	'declaration.import.wildcard': PortableGuard<
+		PortableIds['declaration.import.wildcard'],
+		RustNode,
+		TSKindId,
+		PortableTexts['declaration.import.wildcard']
+	> & {};
 	'declaration.macro': PortableGuard<
 		PortableIds['declaration.macro'],
 		RustNode,
@@ -4463,14 +4460,20 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['declaration.member']
 	> & {
+		readonly alias: PortableIsAt['declaration.member.alias'];
 		readonly attribute: PortableIsAt['declaration.member.attribute'];
 		readonly constant: PortableIsAt['declaration.member.constant'];
 		readonly enum_member: PortableIsAt['declaration.member.enum_member'];
 		readonly field: PortableIsAt['declaration.member.field'];
 		readonly macro: PortableIsAt['declaration.member.macro'];
 		readonly method: PortableIsAt['declaration.member.method'];
-		readonly type_alias: PortableIsAt['declaration.member.type_alias'];
 	};
+	'declaration.member.alias': PortableGuard<
+		PortableIds['declaration.member.alias'],
+		RustNode,
+		TSKindId,
+		PortableTexts['declaration.member.alias']
+	> & {};
 	'declaration.member.attribute': PortableGuard<
 		PortableIds['declaration.member.attribute'],
 		RustNode,
@@ -4930,12 +4933,6 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['declaration.member.method.static.public.restricted']
 	> & {};
-	'declaration.member.type_alias': PortableGuard<
-		PortableIds['declaration.member.type_alias'],
-		RustNode,
-		TSKindId,
-		PortableTexts['declaration.member.type_alias']
-	> & {};
 	'declaration.module': PortableGuard<
 		PortableIds['declaration.module'],
 		RustNode,
@@ -5006,12 +5003,55 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['declaration.type']
 	> & {
+		readonly alias: PortableIsAt['declaration.type.alias'];
 		readonly enum: PortableIsAt['declaration.type.enum'];
 		readonly interface: PortableIsAt['declaration.type.interface'];
 		readonly struct: PortableIsAt['declaration.type.struct'];
-		readonly type_alias: PortableIsAt['declaration.type.type_alias'];
 		readonly union: PortableIsAt['declaration.type.union'];
 	};
+	'declaration.type.alias': PortableGuard<
+		PortableIds['declaration.type.alias'],
+		RustNode,
+		TSKindId,
+		PortableTexts['declaration.type.alias']
+	> & {
+		readonly associated: PortableIsAt['declaration.type.alias.associated'];
+		readonly private: PortableIsAt['declaration.type.alias.private'];
+		readonly public: PortableIsAt['declaration.type.alias.public'];
+	};
+	'declaration.type.alias.associated': PortableGuard<
+		PortableIds['declaration.type.alias.associated'],
+		RustNode,
+		TSKindId,
+		PortableTexts['declaration.type.alias.associated']
+	> & {};
+	'declaration.type.alias.private': PortableGuard<
+		PortableIds['declaration.type.alias.private'],
+		RustNode,
+		TSKindId,
+		PortableTexts['declaration.type.alias.private']
+	> & {};
+	'declaration.type.alias.public': PortableGuard<
+		PortableIds['declaration.type.alias.public'],
+		RustNode,
+		TSKindId,
+		PortableTexts['declaration.type.alias.public']
+	> & {
+		readonly internal: PortableIsAt['declaration.type.alias.public.internal'];
+		readonly restricted: PortableIsAt['declaration.type.alias.public.restricted'];
+	};
+	'declaration.type.alias.public.internal': PortableGuard<
+		PortableIds['declaration.type.alias.public.internal'],
+		RustNode,
+		TSKindId,
+		PortableTexts['declaration.type.alias.public.internal']
+	> & {};
+	'declaration.type.alias.public.restricted': PortableGuard<
+		PortableIds['declaration.type.alias.public.restricted'],
+		RustNode,
+		TSKindId,
+		PortableTexts['declaration.type.alias.public.restricted']
+	> & {};
 	'declaration.type.enum': PortableGuard<
 		PortableIds['declaration.type.enum'],
 		RustNode,
@@ -5199,49 +5239,6 @@ export interface PortableIsAt {
 		RustNode,
 		TSKindId,
 		PortableTexts['declaration.type.struct.unit.public.restricted']
-	> & {};
-	'declaration.type.type_alias': PortableGuard<
-		PortableIds['declaration.type.type_alias'],
-		RustNode,
-		TSKindId,
-		PortableTexts['declaration.type.type_alias']
-	> & {
-		readonly associated: PortableIsAt['declaration.type.type_alias.associated'];
-		readonly private: PortableIsAt['declaration.type.type_alias.private'];
-		readonly public: PortableIsAt['declaration.type.type_alias.public'];
-	};
-	'declaration.type.type_alias.associated': PortableGuard<
-		PortableIds['declaration.type.type_alias.associated'],
-		RustNode,
-		TSKindId,
-		PortableTexts['declaration.type.type_alias.associated']
-	> & {};
-	'declaration.type.type_alias.private': PortableGuard<
-		PortableIds['declaration.type.type_alias.private'],
-		RustNode,
-		TSKindId,
-		PortableTexts['declaration.type.type_alias.private']
-	> & {};
-	'declaration.type.type_alias.public': PortableGuard<
-		PortableIds['declaration.type.type_alias.public'],
-		RustNode,
-		TSKindId,
-		PortableTexts['declaration.type.type_alias.public']
-	> & {
-		readonly internal: PortableIsAt['declaration.type.type_alias.public.internal'];
-		readonly restricted: PortableIsAt['declaration.type.type_alias.public.restricted'];
-	};
-	'declaration.type.type_alias.public.internal': PortableGuard<
-		PortableIds['declaration.type.type_alias.public.internal'],
-		RustNode,
-		TSKindId,
-		PortableTexts['declaration.type.type_alias.public.internal']
-	> & {};
-	'declaration.type.type_alias.public.restricted': PortableGuard<
-		PortableIds['declaration.type.type_alias.public.restricted'],
-		RustNode,
-		TSKindId,
-		PortableTexts['declaration.type.type_alias.public.restricted']
 	> & {};
 	'declaration.type.union': PortableGuard<
 		PortableIds['declaration.type.union'],

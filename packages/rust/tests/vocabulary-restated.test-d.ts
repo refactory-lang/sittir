@@ -85,6 +85,16 @@ export declare namespace Declaration.Parameter.Variadic {
 	}
 }
 
+export declare namespace Declaration.Type.Alias.Associated {
+	type Child = V.Declaration.Type.Alias.Associated<RustMap>;
+	type Parent = V.Declaration.Type.Alias<RustMap, 'declaration.type.alias.associated'>;
+	interface Restated {
+		readonly bounds: Fit<Child['bounds'], Parent['bounds']>;
+		readonly name: Fit<Child['name'], Parent['name']>;
+		readonly typeParameters: Fit<Child['typeParameters'], Parent['typeParameters']>;
+	}
+}
+
 export declare namespace Declaration.Type.Interface.Trait {
 	type Child = V.Declaration.Type.Interface.Trait<RustMap>;
 	type Parent = V.Declaration.Type.Interface<RustMap, 'declaration.type.interface.trait'>;
@@ -101,16 +111,6 @@ export declare namespace Declaration.Type.Struct.Tuple {
 	type Parent = V.Declaration.Type.Struct<RustMap, 'declaration.type.struct.tuple'>;
 	interface Restated {
 		readonly fields: Fit<Child['fields'], Parent['fields']>;
-	}
-}
-
-export declare namespace Declaration.Type.TypeAlias.Associated {
-	type Child = V.Declaration.Type.TypeAlias.Associated<RustMap>;
-	type Parent = V.Declaration.Type.TypeAlias<RustMap, 'declaration.type.type_alias.associated'>;
-	interface Restated {
-		readonly bounds: Fit<Child['bounds'], Parent['bounds']>;
-		readonly name: Fit<Child['name'], Parent['name']>;
-		readonly typeParameters: Fit<Child['typeParameters'], Parent['typeParameters']>;
 	}
 }
 

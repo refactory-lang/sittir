@@ -113,7 +113,6 @@
 				556,
 				555,
 				557,
-				549,
 				417
 			],
 			"structurePaths": {
@@ -358,28 +357,6 @@
 				"also": []
 			}
 		},
-		"clause.import": {
-			"ids": [
-				549
-			],
-			"structurePaths": {
-				"under": [
-					"clause.import"
-				],
-				"also": []
-			}
-		},
-		"clause.import.wildcard": {
-			"ids": [
-				549
-			],
-			"structurePaths": {
-				"under": [
-					"clause.import.wildcard"
-				],
-				"also": []
-			}
-		},
 		"comment": {
 			"ids": [
 				167,
@@ -470,6 +447,7 @@
 				272,
 				287,
 				548,
+				549,
 				320,
 				322,
 				319,
@@ -617,7 +595,8 @@
 		"declaration.import": {
 			"ids": [
 				259,
-				548
+				548,
+				549
 			],
 			"structurePaths": {
 				"under": [
@@ -644,6 +623,17 @@
 			"structurePaths": {
 				"under": [
 					"declaration.import.specifier"
+				],
+				"also": []
+			}
+		},
+		"declaration.import.wildcard": {
+			"ids": [
+				549
+			],
+			"structurePaths": {
+				"under": [
+					"declaration.import.wildcard"
 				],
 				"also": []
 			}
@@ -8270,6 +8260,7 @@
 				370,
 				260,
 				548,
+				549,
 				371,
 				320,
 				322,
@@ -8426,6 +8417,7 @@
 				272,
 				287,
 				548,
+				549,
 				320,
 				322,
 				319,
@@ -37129,7 +37121,7 @@
 		],
 		"549": [
 			{
-				"path": "clause.import.wildcard",
+				"path": "declaration.import.wildcard",
 				"within": [],
 				"test": []
 			}

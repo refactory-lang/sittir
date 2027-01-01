@@ -4950,61 +4950,6 @@
 				}
 			]
 		},
-		"clause.import.wildcard": {
-			"root": true,
-			"arms": [
-				{
-					"kind": 549,
-					"builder": "usingDirectiveNamespace",
-					"slots": [
-						{
-							"name": "path",
-							"steps": [
-								{
-									"key": "path"
-								}
-							],
-							"multiple": false,
-							"list": false,
-							"seats": [
-								{
-									"at": [
-										549,
-										"path"
-									],
-									"kinds": [
-										1,
-										325,
-										327,
-										328
-									],
-									"leaf": "identifier",
-									"texts": [
-										1
-									],
-									"wordSite": 72,
-									"pattern": {
-										"source": "^(?:(?:@)?(?:(\\p{XID_Start}|_|\\\\u[0-9A-Fa-f]{4}|\\\\U[0-9A-Fa-f]{8})(\\p{XID_Continue}|\\\\u[0-9A-Fa-f]{4}|\\\\U[0-9A-Fa-f]{8})*))$",
-										"flags": "u"
-									}
-								}
-							]
-						}
-					],
-					"presets": [],
-					"modifiers": {},
-					"when": [
-						{
-							"absent": [],
-							"required": [
-								"path"
-							]
-						}
-					],
-					"valueless": true
-				}
-			]
-		},
 		"comment.block": {
 			"root": true,
 			"arms": [
@@ -9448,6 +9393,61 @@
 							"absent": [],
 							"required": [
 								"name",
+								"path"
+							]
+						}
+					],
+					"valueless": true
+				}
+			]
+		},
+		"declaration.import.wildcard": {
+			"root": true,
+			"arms": [
+				{
+					"kind": 549,
+					"builder": "usingDirectiveNamespace",
+					"slots": [
+						{
+							"name": "path",
+							"steps": [
+								{
+									"key": "path"
+								}
+							],
+							"multiple": false,
+							"list": false,
+							"seats": [
+								{
+									"at": [
+										549,
+										"path"
+									],
+									"kinds": [
+										1,
+										325,
+										327,
+										328
+									],
+									"leaf": "identifier",
+									"texts": [
+										1
+									],
+									"wordSite": 72,
+									"pattern": {
+										"source": "^(?:(?:@)?(?:(\\p{XID_Start}|_|\\\\u[0-9A-Fa-f]{4}|\\\\U[0-9A-Fa-f]{8})(\\p{XID_Continue}|\\\\u[0-9A-Fa-f]{4}|\\\\U[0-9A-Fa-f]{8})*))$",
+										"flags": "u"
+									}
+								}
+							]
+						}
+					],
+					"presets": [],
+					"modifiers": {},
+					"when": [
+						{
+							"absent": [],
+							"required": [
 								"path"
 							]
 						}

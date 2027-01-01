@@ -1,4 +1,3 @@
-export type * from './clause.ts';
 export type * from './statement.ts';
 
 /** Modules: names imported from other files and exported to them. */

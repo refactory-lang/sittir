@@ -397,6 +397,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -710,6 +711,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -796,6 +798,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -843,12 +846,6 @@ export interface JavaMap extends V.GrammarMap {
 				| 'long'
 				| 'short';
 			readonly $forms: V.Form<'name', never, {}, 'type', never, 'type'>;
-		};
-		readonly 'clause.import.wildcard': {
-			readonly path:
-				| V.Read<JavaMap, 'identifier.qualified', 'scoped_identifier'>
-				| V.Read<JavaMap, 'identifier.simple'>;
-			readonly $forms: V.Form<'path'>;
 		};
 		readonly 'clause.module.exports': {
 			readonly modules:
@@ -976,6 +973,12 @@ export interface JavaMap extends V.GrammarMap {
 				| 'short';
 			readonly $forms: V.Form<'attributes' | 'type', never, {}, 'declarators'>;
 		};
+		readonly 'declaration.import.wildcard': {
+			readonly path:
+				| V.Read<JavaMap, 'identifier.qualified', 'scoped_identifier'>
+				| V.Read<JavaMap, 'identifier.simple'>;
+			readonly $forms: V.Form<'path'>;
+		};
 		readonly 'declaration.member.constructor': {
 			readonly attributes: V.Read<JavaMap, 'attribute'>;
 			readonly name: V.Read<JavaMap, 'identifier.simple'>;
@@ -1031,6 +1034,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -1127,6 +1131,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -1202,6 +1207,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -1277,6 +1283,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -1352,6 +1359,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -1435,6 +1443,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -1539,6 +1548,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -1643,6 +1653,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -2032,6 +2043,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -2160,6 +2172,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -2288,6 +2301,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -2416,6 +2430,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -2626,6 +2641,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -2950,6 +2966,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -3193,6 +3210,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -3403,6 +3421,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -3646,6 +3665,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -3775,6 +3795,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -3904,6 +3925,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -4033,6 +4055,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -4162,6 +4185,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -4291,6 +4315,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -4501,6 +4526,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -4744,6 +4770,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -4873,6 +4900,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -5002,6 +5030,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -5131,6 +5160,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -5260,6 +5290,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -5389,6 +5420,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -5518,6 +5550,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -5647,6 +5680,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -5775,6 +5809,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -5903,6 +5938,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -6031,6 +6067,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -6159,6 +6196,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -6253,6 +6291,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -14702,6 +14741,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -16039,6 +16079,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -16471,6 +16512,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -16497,6 +16539,9 @@ export interface JavaMap extends V.GrammarMap {
 				| T.RecordDeclaration.Parsed;
 		};
 		readonly 'statement.break': {
+			readonly label: V.Read<JavaMap, 'identifier.simple'>;
+		};
+		readonly 'statement.break.yield': {
 			readonly expression:
 				| V.Read<JavaMap, 'expression.assignment'>
 				| V.Read<JavaMap, 'expression.assignment.compound.add'>
@@ -16576,8 +16621,7 @@ export interface JavaMap extends V.GrammarMap {
 				| T.DecimalFloatingPointLiteralScientific.Parsed
 				| T.HexFloatingPointLiteral.Parsed
 				| T.StringLiteralTextBlock.Parsed;
-			readonly label: V.Read<JavaMap, 'identifier.simple'>;
-			readonly $forms: V.Form<never, 'expression'> | V.Form<'expression', 'label'>;
+			readonly $forms: V.Form<'expression'>;
 		};
 		readonly 'statement.continue': {
 			readonly label: V.Read<JavaMap, 'identifier.simple'>;
@@ -16630,6 +16674,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -16699,6 +16744,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -16727,7 +16773,7 @@ export interface JavaMap extends V.GrammarMap {
 		};
 		readonly 'statement.import': {
 			readonly argument:
-				| V.Read<JavaMap, 'clause.import.wildcard'>
+				| V.Read<JavaMap, 'declaration.import.wildcard'>
 				| V.Read<JavaMap, 'identifier.qualified', 'scoped_identifier'>
 				| V.Read<JavaMap, 'identifier.simple'>;
 			readonly $forms: V.Form<'argument'>;
@@ -16783,6 +16829,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -16855,6 +16902,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -17123,6 +17171,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -17234,6 +17283,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -17384,6 +17434,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -17460,6 +17511,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -17531,6 +17583,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -17606,6 +17659,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -17925,6 +17979,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -17994,6 +18049,7 @@ export interface JavaMap extends V.GrammarMap {
 				| V.Read<JavaMap, 'statement.assert'>
 				| V.Read<JavaMap, 'statement.block'>
 				| V.Read<JavaMap, 'statement.break'>
+				| V.Read<JavaMap, 'statement.break.yield'>
 				| V.Read<JavaMap, 'statement.continue'>
 				| V.Text<JavaMap, 'statement.empty'>
 				| V.Read<JavaMap, 'statement.if'>
@@ -18345,7 +18401,6 @@ export interface JavaMap extends V.GrammarMap {
 			readonly 'clause.case.switch': TSKindId.SwitchBlockStatementGroup;
 			readonly 'clause.case.switch.rule': TSKindId.SwitchExpressionRule | TSKindId.SwitchStatementRule;
 			readonly 'clause.catch': TSKindId.CatchClause;
-			readonly 'clause.import.wildcard': TSKindId.Asterisk;
 			readonly 'clause.module.exports': TSKindId.ExportsModuleDirective;
 			readonly 'clause.module.opens': TSKindId.OpensModuleDirective;
 			readonly 'clause.module.provides': TSKindId.ProvidesModuleDirective;
@@ -18357,6 +18412,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly 'declaration.constant': TSKindId.ConstantDeclaration;
 			readonly 'declaration.constant.private': TSKindId.ConstantDeclaration;
 			readonly 'declaration.constant.public': TSKindId.ConstantDeclaration;
+			readonly 'declaration.import.wildcard': TSKindId.Asterisk;
 			readonly 'declaration.member.constructor': TSKindId.ConstructorDeclaration;
 			readonly 'declaration.member.constructor.compact': TSKindId.CompactConstructorDeclaration;
 			readonly 'declaration.member.constructor.compact.private': TSKindId.CompactConstructorDeclaration;
@@ -18543,7 +18599,8 @@ export interface JavaMap extends V.GrammarMap {
 			readonly 'pattern.wildcard': TSKindId.UnderscorePattern;
 			readonly 'statement.assert': TSKindId.AssertStatement;
 			readonly 'statement.block': TSKindId.Block;
-			readonly 'statement.break': TSKindId.BreakStatement | TSKindId.YieldStatement;
+			readonly 'statement.break': TSKindId.BreakStatement;
+			readonly 'statement.break.yield': TSKindId.YieldStatement;
 			readonly 'statement.continue': TSKindId.ContinueStatement;
 			readonly 'statement.empty': TSKindId.EmptyStatement;
 			readonly 'statement.if': TSKindId.IfStatement;
@@ -18587,7 +18644,6 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'clause.case.switch': never;
 		readonly 'clause.case.switch.rule': never;
 		readonly 'clause.catch': 'final';
-		readonly 'clause.import.wildcard': never;
 		readonly 'clause.module.exports': never;
 		readonly 'clause.module.opens': never;
 		readonly 'clause.module.provides': never;
@@ -18599,6 +18655,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'declaration.constant': never;
 		readonly 'declaration.constant.private': never;
 		readonly 'declaration.constant.public': never;
+		readonly 'declaration.import.wildcard': never;
 		readonly 'declaration.member.constructor': never;
 		readonly 'declaration.member.constructor.compact': never;
 		readonly 'declaration.member.constructor.compact.private': never;
@@ -18787,6 +18844,7 @@ export interface JavaMap extends V.GrammarMap {
 		readonly 'statement.assert': never;
 		readonly 'statement.block': never;
 		readonly 'statement.break': never;
+		readonly 'statement.break.yield': never;
 		readonly 'statement.continue': never;
 		readonly 'statement.empty': never;
 		readonly 'statement.if': never;
@@ -18826,7 +18884,6 @@ export interface JavaMap extends V.GrammarMap {
 	readonly decided: {
 		readonly attribute: { readonly path: 'identifier.qualified' };
 		readonly 'clause.catch': { readonly attributes: 'attribute' };
-		readonly 'clause.import.wildcard': { readonly path: 'identifier.qualified' };
 		readonly 'clause.module.exports': {
 			readonly modules: 'identifier.qualified';
 			readonly package: 'identifier.qualified';
@@ -18850,6 +18907,7 @@ export interface JavaMap extends V.GrammarMap {
 			readonly attributes: 'attribute';
 			readonly declarators: 'declaration.variable';
 		};
+		readonly 'declaration.import.wildcard': { readonly path: 'identifier.qualified' };
 		readonly 'declaration.member.constructor': {
 			readonly attributes: 'attribute';
 			readonly receiver: 'declaration.parameter.receiver';
@@ -19497,6 +19555,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -19763,6 +19822,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -19825,6 +19885,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -19847,12 +19908,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.expression.binary.logical.or': 'or';
 				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.instantiation': 'instantiation';
-			};
-		};
-		readonly 'clause.import.wildcard': {
-			readonly path: {
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
 		};
 		readonly 'clause.module.exports': {
@@ -19921,6 +19976,12 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
+		readonly 'declaration.import.wildcard': {
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+			};
+		};
 		readonly 'declaration.member.constructor': {
 			readonly name: { readonly 'identifier.simple': 'identifier' };
 			readonly parameters: {
@@ -19972,6 +20033,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -20041,6 +20103,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -20103,6 +20166,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -20165,6 +20229,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -20227,6 +20292,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -20295,6 +20361,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -20370,6 +20437,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -20445,6 +20513,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -20692,6 +20761,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -20773,6 +20843,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -20854,6 +20925,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -20935,6 +21007,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -21084,6 +21157,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -21233,6 +21307,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -21314,6 +21389,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -21463,6 +21539,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -21544,6 +21621,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -21625,6 +21703,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -21706,6 +21785,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -21787,6 +21867,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -21868,6 +21949,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -21949,6 +22031,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -22098,6 +22181,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -22179,6 +22263,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -22260,6 +22345,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -22341,6 +22427,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -22422,6 +22509,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -22503,6 +22591,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -22584,6 +22673,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -22665,6 +22755,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -22746,6 +22837,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -22827,6 +22919,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -22908,6 +23001,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -22989,6 +23083,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -23070,6 +23165,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -23138,6 +23234,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -29422,6 +29519,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -30380,6 +30478,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -30643,6 +30742,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -30660,7 +30760,8 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.try': 'try';
 			};
 		};
-		readonly 'statement.break': {
+		readonly 'statement.break': { readonly label: { readonly 'identifier.simple': 'identifier' } };
+		readonly 'statement.break.yield': {
 			readonly expression: {
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -30729,7 +30830,6 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.multiline': 'multiline';
 			};
-			readonly label: { readonly 'identifier.simple': 'identifier' };
 		};
 		readonly 'statement.continue': { readonly label: { readonly 'identifier.simple': 'identifier' } };
 		readonly 'statement.if': {
@@ -30776,6 +30876,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -30835,6 +30936,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -30854,7 +30956,7 @@ export interface JavaMap extends V.GrammarMap {
 		};
 		readonly 'statement.import': {
 			readonly argument: {
-				readonly 'clause.import.wildcard': 'wildcard';
+				readonly 'declaration.import.wildcard': 'wildcard';
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.simple': 'simple' | 'identifier';
 			};
@@ -30909,6 +31011,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -30971,6 +31074,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -31208,6 +31312,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -31269,6 +31374,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -31398,6 +31504,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -31463,6 +31570,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -31524,6 +31632,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -31589,6 +31698,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -31861,6 +31971,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';
@@ -31920,6 +32031,7 @@ export interface JavaMap extends V.GrammarMap {
 				readonly 'statement.assert': 'assert';
 				readonly 'statement.block': 'block';
 				readonly 'statement.break': 'break';
+				readonly 'statement.break.yield': 'yield';
 				readonly 'statement.continue': 'continue';
 				readonly 'statement.if': 'if';
 				readonly 'statement.import': 'import';

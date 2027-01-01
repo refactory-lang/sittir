@@ -2,11 +2,12 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import semmetree from './grammar.smtree.ts';
 import { enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = 'b9e1f433766944af82dd0f0da99ec81bdfea0f93ddbfd7febc40aca85eb6bb34';
+export const hash = '197a71204e05b8951edfed25f4429ac1d3c223243f6d0466286d70a9d102efcd';
 
 export const renames = {
 	program: 'file',
 	enum_assignment: 'enum_member_declaration',
+	type_alias_declaration: 'alias_declaration',
 	method_definition_plain: 'method_declaration',
 	method_definition_getter: 'getter_declaration',
 	method_definition_setter: 'setter_declaration',
@@ -64,7 +65,6 @@ export const renames = {
 	satisfies_expression: 'satisfies_cast_expression',
 	non_null_expression: 'non_null_cast_expression',
 	type_assertion: 'angle_bracket_assertion_cast_expression',
-	import: 'import_call_expression',
 	meta_property: 'meta_expression',
 	class: 'class_expression',
 	array_pattern: 'list_pattern',
@@ -80,7 +80,6 @@ export const renames = {
 	conditional_type: 'conditional_type_expression',
 	type_query: 'typeof_unary_type_expression',
 	import_type: 'import_type_expression',
-	import_type_attributes: 'attributes_import_clause',
 	type_predicate: 'predicate_type',
 	readonly_type: 'readonly_unary_type_expression',
 	rest_type: 'spread_type',
@@ -173,7 +172,7 @@ export default grammar(
 			import_alias_entity_name: { '3': field('path') },
 			import_alias_external_module_reference: { '1/0': field('type_only'), '6': field('module') },
 			import_specifier: { '0/0': field('type_only') },
-			import_statement: { '1': field('type_only'), '3/0': field('attributes') },
+			import_statement: { '1': field('type_only') },
 			import_type: { '2': field('module') },
 			infer_type: { '0/2/0/1': field('bounds') },
 			instantiation_expression: { '0': field('function') },

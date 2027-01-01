@@ -8,22 +8,13 @@ export interface PortableIds {
 	argument: TSKindId.KeywordArgument;
 	'argument.named': TSKindId.KeywordArgument;
 	attribute: TSKindId.DecoratorCall | TSKindId.DecoratorExpression | TSKindId.DecoratorPlain;
-	clause:
-		| TSKindId.CaseClause
-		| TSKindId.ExceptClause
-		| TSKindId.ForInClause
-		| TSKindId.IfClause
-		| TSKindId.RelativeImport
-		| TSKindId.WildcardImport;
+	clause: TSKindId.CaseClause | TSKindId.ExceptClause | TSKindId.ForInClause | TSKindId.IfClause;
 	'clause.case': TSKindId.CaseClause;
 	'clause.case.match': TSKindId.CaseClause;
 	'clause.catch': TSKindId.ExceptClause;
 	'clause.comprehension': TSKindId.ForInClause | TSKindId.IfClause;
 	'clause.comprehension.for': TSKindId.ForInClause;
 	'clause.comprehension.if': TSKindId.IfClause;
-	'clause.import': TSKindId.RelativeImport | TSKindId.WildcardImport;
-	'clause.import.relative': TSKindId.RelativeImport;
-	'clause.import.wildcard': TSKindId.WildcardImport;
 	comment: TSKindId.Comment;
 	'comment.line': TSKindId.Comment;
 	declaration:
@@ -53,12 +44,14 @@ export interface PortableIds {
 		| TSKindId.TypeParamTypeVar
 		| TSKindId.TypeParamTypeVarTuple
 		| TSKindId.TypedDefaultParameter
-		| TSKindId.TypedParameter;
+		| TSKindId.TypedParameter
+		| TSKindId.WildcardImport;
 	'declaration.constant': TSKindId.AssignmentTyped | TSKindId.AssignmentUninitialized | TSKindId.AssignmentUntyped;
 	'declaration.function': TSKindId.ConstructorDeclaration | TSKindId.FunctionDefinition | TSKindId.MethodDeclaration;
-	'declaration.import': TSKindId.AliasedImport | TSKindId.NamespaceImportDeclaration;
+	'declaration.import': TSKindId.AliasedImport | TSKindId.NamespaceImportDeclaration | TSKindId.WildcardImport;
 	'declaration.import.namespace': TSKindId.NamespaceImportDeclaration;
 	'declaration.import.specifier': TSKindId.AliasedImport;
+	'declaration.import.wildcard': TSKindId.WildcardImport;
 	'declaration.member':
 		| TSKindId.AssignmentTyped
 		| TSKindId.AssignmentUninitialized
@@ -112,8 +105,8 @@ export interface PortableIds {
 		| TSKindId.SplatPatternDictionary
 		| TSKindId.SplatPatternList;
 	'declaration.type': TSKindId.ClassDefinition | TSKindId.TypeAliasStatement;
+	'declaration.type.alias': TSKindId.TypeAliasStatement;
 	'declaration.type.class': TSKindId.ClassDefinition;
-	'declaration.type.type_alias': TSKindId.TypeAliasStatement;
 	'declaration.type_parameter':
 		| TSKindId.TypeParamParamSpec
 		| TSKindId.TypeParamTypeVar
@@ -737,6 +730,7 @@ export interface PortableIds {
 		| TSKindId.TypedParameter
 		| TSKindId.UnaryOperator
 		| TSKindId.WhileStatement
+		| TSKindId.WildcardImport
 		| TSKindId.WithStatement
 		| TSKindId.Yield;
 	'statement.assert': TSKindId.AssertStatement;
@@ -770,7 +764,8 @@ export interface PortableIds {
 		| TSKindId.TypeParamTypeVar
 		| TSKindId.TypeParamTypeVarTuple
 		| TSKindId.TypedDefaultParameter
-		| TSKindId.TypedParameter;
+		| TSKindId.TypedParameter
+		| TSKindId.WildcardImport;
 	'statement.delete': TSKindId.DeleteStatement;
 	'statement.empty': TSKindId.PassStatement;
 	'statement.exec': TSKindId.ExecStatement;
@@ -956,24 +951,22 @@ export interface PortableTexts {
 	argument: never;
 	'argument.named': never;
 	attribute: never;
-	clause: '*';
+	clause: never;
 	'clause.case': never;
 	'clause.case.match': never;
 	'clause.catch': never;
 	'clause.comprehension': never;
 	'clause.comprehension.for': never;
 	'clause.comprehension.if': never;
-	'clause.import': '*';
-	'clause.import.relative': never;
-	'clause.import.wildcard': '*';
 	comment: never;
 	'comment.line': never;
-	declaration: never;
+	declaration: '*';
 	'declaration.constant': never;
 	'declaration.function': never;
-	'declaration.import': never;
+	'declaration.import': '*';
 	'declaration.import.namespace': never;
 	'declaration.import.specifier': never;
+	'declaration.import.wildcard': '*';
 	'declaration.member': never;
 	'declaration.member.accessor': never;
 	'declaration.member.accessor.getter': never;
@@ -992,8 +985,8 @@ export interface PortableTexts {
 	'declaration.parameter.identifier': never;
 	'declaration.parameter.spread': never;
 	'declaration.type': never;
+	'declaration.type.alias': never;
 	'declaration.type.class': never;
-	'declaration.type.type_alias': never;
 	'declaration.type_parameter': never;
 	'declaration.type_parameter.parameters': never;
 	'declaration.type_parameter.variadic': never;
@@ -1174,12 +1167,12 @@ export interface PortableTexts {
 	'pattern.literal': never;
 	'pattern.or': never;
 	'pattern.wildcard': '_';
-	statement: 'break' | 'continue' | 'pass';
+	statement: '*' | 'break' | 'continue' | 'pass';
 	'statement.assert': never;
 	'statement.block': never;
 	'statement.break': 'break';
 	'statement.continue': 'continue';
-	'statement.declaration': never;
+	'statement.declaration': '*';
 	'statement.delete': never;
 	'statement.empty': 'pass';
 	'statement.exec': never;
@@ -1231,9 +1224,6 @@ export interface PortableStructurePaths {
 	'clause.comprehension': 'clause.comprehension' | `clause.comprehension.${string}`;
 	'clause.comprehension.for': 'clause.comprehension.for' | `clause.comprehension.for.${string}`;
 	'clause.comprehension.if': 'clause.comprehension.if' | `clause.comprehension.if.${string}`;
-	'clause.import': 'clause.import' | `clause.import.${string}`;
-	'clause.import.relative': 'clause.import.relative' | `clause.import.relative.${string}`;
-	'clause.import.wildcard': 'clause.import.wildcard' | `clause.import.wildcard.${string}`;
 	comment: 'comment' | `comment.${string}`;
 	'comment.line': 'comment.line' | `comment.line.${string}`;
 	declaration:
@@ -1248,6 +1238,7 @@ export interface PortableStructurePaths {
 	'declaration.import': 'declaration.import' | `declaration.import.${string}`;
 	'declaration.import.namespace': 'declaration.import.namespace' | `declaration.import.namespace.${string}`;
 	'declaration.import.specifier': 'declaration.import.specifier' | `declaration.import.specifier.${string}`;
+	'declaration.import.wildcard': 'declaration.import.wildcard' | `declaration.import.wildcard.${string}`;
 	'declaration.member':
 		| 'declaration.constant'
 		| `declaration.constant.${string}`
@@ -1337,8 +1328,8 @@ export interface PortableStructurePaths {
 		| 'pattern.element.spread'
 		| `pattern.element.spread.${string}`;
 	'declaration.type': 'declaration.type' | `declaration.type.${string}`;
+	'declaration.type.alias': 'declaration.type.alias' | `declaration.type.alias.${string}`;
 	'declaration.type.class': 'declaration.type.class' | `declaration.type.class.${string}`;
-	'declaration.type.type_alias': 'declaration.type.type_alias' | `declaration.type.type_alias.${string}`;
 	'declaration.type_parameter': 'declaration.type_parameter' | `declaration.type_parameter.${string}`;
 	'declaration.type_parameter.parameters':
 		| 'declaration.type_parameter.parameters'
@@ -1795,7 +1786,6 @@ export interface PortableKindsAt {
 		readonly case: PortableKindsAt['clause.case'];
 		readonly catch: PortableKindsAt['clause.catch'];
 		readonly comprehension: PortableKindsAt['clause.comprehension'];
-		readonly import: PortableKindsAt['clause.import'];
 	};
 	'clause.case': { readonly $path: 'clause.case'; readonly match: PortableKindsAt['clause.case.match'] };
 	'clause.case.match': { readonly $path: 'clause.case.match' };
@@ -1807,13 +1797,6 @@ export interface PortableKindsAt {
 	};
 	'clause.comprehension.for': { readonly $path: 'clause.comprehension.for' };
 	'clause.comprehension.if': { readonly $path: 'clause.comprehension.if' };
-	'clause.import': {
-		readonly $path: 'clause.import';
-		readonly relative: PortableKindsAt['clause.import.relative'];
-		readonly wildcard: PortableKindsAt['clause.import.wildcard'];
-	};
-	'clause.import.relative': { readonly $path: 'clause.import.relative' };
-	'clause.import.wildcard': { readonly $path: 'clause.import.wildcard' };
 	comment: { readonly $path: 'comment'; readonly line: PortableKindsAt['comment.line'] };
 	'comment.line': { readonly $path: 'comment.line' };
 	declaration: {
@@ -1833,9 +1816,11 @@ export interface PortableKindsAt {
 		readonly $path: 'declaration.import';
 		readonly namespace: PortableKindsAt['declaration.import.namespace'];
 		readonly specifier: PortableKindsAt['declaration.import.specifier'];
+		readonly wildcard: PortableKindsAt['declaration.import.wildcard'];
 	};
 	'declaration.import.namespace': { readonly $path: 'declaration.import.namespace' };
 	'declaration.import.specifier': { readonly $path: 'declaration.import.specifier' };
+	'declaration.import.wildcard': { readonly $path: 'declaration.import.wildcard' };
 	'declaration.member': {
 		readonly $namespace: 'declaration.member';
 		readonly accessor: PortableKindsAt['declaration.member.accessor'];
@@ -1882,11 +1867,11 @@ export interface PortableKindsAt {
 	'declaration.parameter.spread': { readonly $namespace: 'declaration.parameter.spread' };
 	'declaration.type': {
 		readonly $namespace: 'declaration.type';
+		readonly alias: PortableKindsAt['declaration.type.alias'];
 		readonly class: PortableKindsAt['declaration.type.class'];
-		readonly type_alias: PortableKindsAt['declaration.type.type_alias'];
 	};
+	'declaration.type.alias': { readonly $path: 'declaration.type.alias' };
 	'declaration.type.class': { readonly $path: 'declaration.type.class' };
-	'declaration.type.type_alias': { readonly $path: 'declaration.type.type_alias' };
 	'declaration.type_parameter': {
 		readonly $path: 'declaration.type_parameter';
 		readonly parameters: PortableKindsAt['declaration.type_parameter.parameters'];
@@ -2474,7 +2459,6 @@ export interface PortableIsAt {
 		readonly case: PortableIsAt['clause.case'];
 		readonly catch: PortableIsAt['clause.catch'];
 		readonly comprehension: PortableIsAt['clause.comprehension'];
-		readonly import: PortableIsAt['clause.import'];
 	};
 	'clause.case': PortableGuard<PortableIds['clause.case'], PythonNode, TSKindId, PortableTexts['clause.case']> & {
 		readonly match: PortableIsAt['clause.case.match'];
@@ -2503,22 +2487,6 @@ export interface PortableIsAt {
 		PythonNode,
 		TSKindId,
 		PortableTexts['clause.comprehension.if']
-	> & {};
-	'clause.import': PortableGuard<PortableIds['clause.import'], PythonNode, TSKindId, PortableTexts['clause.import']> & {
-		readonly relative: PortableIsAt['clause.import.relative'];
-		readonly wildcard: PortableIsAt['clause.import.wildcard'];
-	};
-	'clause.import.relative': PortableGuard<
-		PortableIds['clause.import.relative'],
-		PythonNode,
-		TSKindId,
-		PortableTexts['clause.import.relative']
-	> & {};
-	'clause.import.wildcard': PortableGuard<
-		PortableIds['clause.import.wildcard'],
-		PythonNode,
-		TSKindId,
-		PortableTexts['clause.import.wildcard']
 	> & {};
 	comment: PortableGuard<PortableIds['comment'], PythonNode, TSKindId, PortableTexts['comment']> & {
 		readonly line: PortableIsAt['comment.line'];
@@ -2554,6 +2522,7 @@ export interface PortableIsAt {
 	> & {
 		readonly namespace: PortableIsAt['declaration.import.namespace'];
 		readonly specifier: PortableIsAt['declaration.import.specifier'];
+		readonly wildcard: PortableIsAt['declaration.import.wildcard'];
 	};
 	'declaration.import.namespace': PortableGuard<
 		PortableIds['declaration.import.namespace'],
@@ -2566,6 +2535,12 @@ export interface PortableIsAt {
 		PythonNode,
 		TSKindId,
 		PortableTexts['declaration.import.specifier']
+	> & {};
+	'declaration.import.wildcard': PortableGuard<
+		PortableIds['declaration.import.wildcard'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['declaration.import.wildcard']
 	> & {};
 	'declaration.member': PortableGuard<
 		PortableIds['declaration.member'],
@@ -2692,20 +2667,20 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['declaration.type']
 	> & {
+		readonly alias: PortableIsAt['declaration.type.alias'];
 		readonly class: PortableIsAt['declaration.type.class'];
-		readonly type_alias: PortableIsAt['declaration.type.type_alias'];
 	};
+	'declaration.type.alias': PortableGuard<
+		PortableIds['declaration.type.alias'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['declaration.type.alias']
+	> & {};
 	'declaration.type.class': PortableGuard<
 		PortableIds['declaration.type.class'],
 		PythonNode,
 		TSKindId,
 		PortableTexts['declaration.type.class']
-	> & {};
-	'declaration.type.type_alias': PortableGuard<
-		PortableIds['declaration.type.type_alias'],
-		PythonNode,
-		TSKindId,
-		PortableTexts['declaration.type.type_alias']
 	> & {};
 	'declaration.type_parameter': PortableGuard<
 		PortableIds['declaration.type_parameter'],

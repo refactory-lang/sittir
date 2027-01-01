@@ -802,22 +802,22 @@ export const pathOf210 = (node: any): any => {
 	const node_visibilityModifier = storedSlotRead(node, 'visibilityModifier', '_visibility_modifier');
 	const node_visibilityModifier_items = presentItems(node_visibilityModifier);
 	const held0 = holds3(node_visibilityModifier_items);
-	if (held0) return 'declaration.type.type_alias.private';
+	if (held0) return 'declaration.type.alias.private';
 	const held1 = holds4(node_visibilityModifier_items);
-	if (held1) return 'declaration.type.type_alias.public.internal';
+	if (held1) return 'declaration.type.alias.public.internal';
 	const held2 = holds5(node_visibilityModifier_items);
-	if (held2) return 'declaration.type.type_alias.private';
+	if (held2) return 'declaration.type.alias.private';
 	const held3 = holds6(node_visibilityModifier_items);
-	if (held3) return 'declaration.type.type_alias.public.internal';
+	if (held3) return 'declaration.type.alias.public.internal';
 	const held4 = holds7(node_visibilityModifier_items);
-	if (held4) return 'declaration.type.type_alias.public.restricted';
+	if (held4) return 'declaration.type.alias.public.restricted';
 	const held5 = holds8(node_visibilityModifier_items);
-	if (held5) return 'declaration.type.type_alias.public.restricted';
+	if (held5) return 'declaration.type.alias.public.restricted';
 	const held6 = holds9(node_visibilityModifier_items);
 	const held7 = holds10(node_visibilityModifier_items);
-	if (held6 && !held7) return 'declaration.type.type_alias.public';
-	if (held7) return 'declaration.type.type_alias.public.internal';
-	return 'declaration.type.type_alias';
+	if (held6 && !held7) return 'declaration.type.alias.public';
+	if (held7) return 'declaration.type.alias.public.internal';
+	return 'declaration.type.alias';
 };
 
 export const pathOf211 = (node: any): any => {

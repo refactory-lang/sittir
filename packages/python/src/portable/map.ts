@@ -450,8 +450,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
+				| V.Read<PythonMap, 'declaration.type.alias'>
 				| V.Read<PythonMap, 'declaration.type.class'>
-				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.assignment.compound.add'>
@@ -673,8 +673,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
+				| V.Read<PythonMap, 'declaration.type.alias'>
 				| V.Read<PythonMap, 'declaration.type.class'>
-				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.assignment.compound.add'>
@@ -1080,13 +1080,6 @@ export interface PythonMap extends V.GrammarMap {
 				| T.String.Parsed;
 			readonly $forms: V.Form<'condition'>;
 		};
-		readonly 'clause.import.relative': {
-			readonly module: V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>;
-			readonly $forms: V.Form<'level'>;
-		};
-		readonly 'clause.import.wildcard': {
-			readonly $text: PortableTexts['clause.import.wildcard'];
-		};
 		readonly 'comment.line': {
 			readonly $forms: V.Form<'$value'>;
 		};
@@ -1417,8 +1410,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
+				| V.Read<PythonMap, 'declaration.type.alias'>
 				| V.Read<PythonMap, 'declaration.type.class'>
-				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.assignment.compound.add'>
@@ -1575,6 +1568,9 @@ export interface PythonMap extends V.GrammarMap {
 			readonly name: V.Read<PythonMap, 'identifier.simple'>;
 			readonly $forms: V.Form<'export' | 'name'>;
 		};
+		readonly 'declaration.import.wildcard': {
+			readonly $text: PortableTexts['declaration.import.wildcard'];
+		};
 		readonly 'declaration.member.accessor.getter': {
 			readonly attributes: V.Read<PythonMap, 'attribute'>;
 			readonly doc:
@@ -1600,8 +1596,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
+				| V.Read<PythonMap, 'declaration.type.alias'>
 				| V.Read<PythonMap, 'declaration.type.class'>
-				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.assignment.compound.add'>
@@ -1964,8 +1960,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
+				| V.Read<PythonMap, 'declaration.type.alias'>
 				| V.Read<PythonMap, 'declaration.type.class'>
-				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.assignment.compound.add'>
@@ -2229,8 +2225,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
+				| V.Read<PythonMap, 'declaration.type.alias'>
 				| V.Read<PythonMap, 'declaration.type.class'>
-				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.assignment.compound.add'>
@@ -2495,8 +2491,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
+				| V.Read<PythonMap, 'declaration.type.alias'>
 				| V.Read<PythonMap, 'declaration.type.class'>
-				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.assignment.compound.add'>
@@ -2761,8 +2757,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
+				| V.Read<PythonMap, 'declaration.type.alias'>
 				| V.Read<PythonMap, 'declaration.type.class'>
-				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.assignment.compound.add'>
@@ -3027,8 +3023,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
+				| V.Read<PythonMap, 'declaration.type.alias'>
 				| V.Read<PythonMap, 'declaration.type.class'>
-				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.assignment.compound.add'>
@@ -3293,8 +3289,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
+				| V.Read<PythonMap, 'declaration.type.alias'>
 				| V.Read<PythonMap, 'declaration.type.class'>
-				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.assignment.compound.add'>
@@ -3558,8 +3554,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
+				| V.Read<PythonMap, 'declaration.type.alias'>
 				| V.Read<PythonMap, 'declaration.type.class'>
-				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.assignment.compound.add'>
@@ -3824,8 +3820,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
+				| V.Read<PythonMap, 'declaration.type.alias'>
 				| V.Read<PythonMap, 'declaration.type.class'>
-				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.assignment.compound.add'>
@@ -4090,8 +4086,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
+				| V.Read<PythonMap, 'declaration.type.alias'>
 				| V.Read<PythonMap, 'declaration.type.class'>
-				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.assignment.compound.add'>
@@ -4419,6 +4415,112 @@ export interface PythonMap extends V.GrammarMap {
 				| T.String.Parsed;
 			readonly $forms: V.Form<'default' | 'name', 'type'> | V.Form<'name' | 'type'>;
 		};
+		readonly 'declaration.type.alias': {
+			readonly name: V.Read<PythonMap, 'identifier.simple'>;
+			readonly typeParameters:
+				| V.Read<PythonMap, 'declaration.type_parameter'>
+				| V.Read<PythonMap, 'declaration.type_parameter.parameters'>
+				| V.Read<PythonMap, 'declaration.type_parameter.variadic'>;
+			readonly value:
+				| V.Read<PythonMap, 'expression.assignment'>
+				| V.Read<PythonMap, 'expression.await'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.divide'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.exponent'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.floor_divide'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.modulo'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.multiply'>
+				| V.Read<PythonMap, 'expression.binary.arithmetic.subtract'>
+				| V.Read<PythonMap, 'expression.binary.bitwise.and'>
+				| V.Read<PythonMap, 'expression.binary.bitwise.or'>
+				| V.Read<PythonMap, 'expression.binary.bitwise.xor'>
+				| V.Read<PythonMap, 'expression.binary.comparison.chain'>
+				| V.Read<PythonMap, 'expression.binary.comparison.equal'>
+				| V.Read<PythonMap, 'expression.binary.comparison.greater'>
+				| V.Read<PythonMap, 'expression.binary.comparison.greater_equal'>
+				| V.Read<PythonMap, 'expression.binary.comparison.less'>
+				| V.Read<PythonMap, 'expression.binary.comparison.less_equal'>
+				| V.Read<PythonMap, 'expression.binary.comparison.not_equal'>
+				| V.Read<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
+				| V.Read<PythonMap, 'expression.binary.identity.is'>
+				| V.Read<PythonMap, 'expression.binary.identity.is_not'>
+				| V.Read<PythonMap, 'expression.binary.logical.and'>
+				| V.Read<PythonMap, 'expression.binary.logical.or'>
+				| V.Read<PythonMap, 'expression.binary.matrix_multiply'>
+				| V.Read<PythonMap, 'expression.binary.membership.in'>
+				| V.Read<PythonMap, 'expression.binary.membership.not_in'>
+				| V.Read<PythonMap, 'expression.binary.shift.left'>
+				| V.Read<PythonMap, 'expression.binary.shift.right'>
+				| V.Read<PythonMap, 'expression.call'>
+				| V.Read<PythonMap, 'expression.call.member'>
+				| V.Read<PythonMap, 'expression.collection.list'>
+				| V.Read<PythonMap, 'expression.collection.map'>
+				| V.Read<PythonMap, 'expression.collection.set'>
+				| V.Read<PythonMap, 'expression.collection.tuple'>
+				| V.Read<PythonMap, 'expression.comprehension.generator'>
+				| V.Read<PythonMap, 'expression.comprehension.list'>
+				| V.Read<PythonMap, 'expression.comprehension.map'>
+				| V.Read<PythonMap, 'expression.comprehension.set'>
+				| V.Read<PythonMap, 'expression.conditional'>
+				| V.Read<PythonMap, 'expression.lambda'>
+				| V.Read<PythonMap, 'expression.member'>
+				| V.Read<PythonMap, 'expression.parenthesized'>
+				| V.Read<PythonMap, 'expression.subscript'>
+				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
+				| V.Read<PythonMap, 'expression.unary.negation'>
+				| V.Read<PythonMap, 'expression.unary.not'>
+				| V.Read<PythonMap, 'expression.unary.plus'>
+				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
+				| V.Read<PythonMap, 'identifier.simple'>
+				| V.Read<PythonMap, 'literal.boolean.false'>
+				| V.Read<PythonMap, 'literal.boolean.true'>
+				| V.Read<PythonMap, 'literal.ellipsis'>
+				| V.Read<PythonMap, 'literal.null'>
+				| V.Read<PythonMap, 'literal.number.float'>
+				| V.Read<PythonMap, 'literal.number.float.leading_point'>
+				| V.Read<PythonMap, 'literal.number.float.scientific'>
+				| V.Read<PythonMap, 'literal.number.integer'>
+				| V.Read<PythonMap, 'literal.number.integer.big'>
+				| V.Read<PythonMap, 'literal.number.integer.big.binary'>
+				| V.Read<PythonMap, 'literal.number.integer.big.hex'>
+				| V.Read<PythonMap, 'literal.number.integer.big.octal'>
+				| V.Read<PythonMap, 'literal.number.integer.binary'>
+				| V.Read<PythonMap, 'literal.number.integer.hex'>
+				| V.Read<PythonMap, 'literal.number.integer.imaginary'>
+				| V.Read<PythonMap, 'literal.number.integer.octal'>
+				| V.Read<PythonMap, 'literal.string'>
+				| V.Read<PythonMap, 'literal.string.bytes'>
+				| V.Read<PythonMap, 'literal.string.bytes.multiline'>
+				| V.Read<PythonMap, 'literal.string.bytes.raw'>
+				| V.Read<PythonMap, 'literal.string.bytes.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.concatenated'>
+				| V.Read<PythonMap, 'literal.string.interpolated'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred.multiline'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw'>
+				| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.interpolated.multiline'>
+				| V.Read<PythonMap, 'literal.string.interpolated.raw'>
+				| V.Read<PythonMap, 'literal.string.interpolated.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.multiline'>
+				| V.Read<PythonMap, 'literal.string.raw'>
+				| V.Read<PythonMap, 'literal.string.raw.multiline'>
+				| V.Read<PythonMap, 'literal.string.unicode'>
+				| V.Read<PythonMap, 'type.constrained'>
+				| V.Read<PythonMap, 'type.element.spread'>
+				| V.Read<PythonMap, 'type.expression.binary.logical.or'>
+				| V.Read<PythonMap, 'type.expression.instantiation'>
+				| V.Read<PythonMap, 'type.expression.instantiation.nullable'>
+				| V.Text<PythonMap, 'type.primitive.boolean'>
+				| V.Text<PythonMap, 'type.primitive.floating.float64'>
+				| V.Text<PythonMap, 'type.primitive.integral'>
+				| V.Text<PythonMap, 'type.primitive.string'>
+				| T.FloatLeadingPoint.Parsed
+				| T.FloatPoint.Parsed
+				| T.FloatScientific.Parsed
+				| T.String.Parsed;
+			readonly $forms: V.Form<'name' | 'value'>;
+		};
 		readonly 'declaration.type.class': {
 			readonly attributes: V.Read<PythonMap, 'attribute'>;
 			readonly bases:
@@ -4545,8 +4647,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'declaration.member.method.special'>
 				| V.Read<PythonMap, 'declaration.member.method.static'>
 				| V.Read<PythonMap, 'declaration.member.method.static.private_name'>
+				| V.Read<PythonMap, 'declaration.type.alias'>
 				| V.Read<PythonMap, 'declaration.type.class'>
-				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.assignment.compound.add'>
@@ -4680,112 +4782,6 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'declaration.type_parameter.parameters'>
 				| V.Read<PythonMap, 'declaration.type_parameter.variadic'>;
 			readonly $forms: V.Form<'name'>;
-		};
-		readonly 'declaration.type.type_alias': {
-			readonly name: V.Read<PythonMap, 'identifier.simple'>;
-			readonly typeParameters:
-				| V.Read<PythonMap, 'declaration.type_parameter'>
-				| V.Read<PythonMap, 'declaration.type_parameter.parameters'>
-				| V.Read<PythonMap, 'declaration.type_parameter.variadic'>;
-			readonly value:
-				| V.Read<PythonMap, 'expression.assignment'>
-				| V.Read<PythonMap, 'expression.await'>
-				| V.Read<PythonMap, 'expression.binary.arithmetic.add'>
-				| V.Read<PythonMap, 'expression.binary.arithmetic.divide'>
-				| V.Read<PythonMap, 'expression.binary.arithmetic.exponent'>
-				| V.Read<PythonMap, 'expression.binary.arithmetic.floor_divide'>
-				| V.Read<PythonMap, 'expression.binary.arithmetic.modulo'>
-				| V.Read<PythonMap, 'expression.binary.arithmetic.multiply'>
-				| V.Read<PythonMap, 'expression.binary.arithmetic.subtract'>
-				| V.Read<PythonMap, 'expression.binary.bitwise.and'>
-				| V.Read<PythonMap, 'expression.binary.bitwise.or'>
-				| V.Read<PythonMap, 'expression.binary.bitwise.xor'>
-				| V.Read<PythonMap, 'expression.binary.comparison.chain'>
-				| V.Read<PythonMap, 'expression.binary.comparison.equal'>
-				| V.Read<PythonMap, 'expression.binary.comparison.greater'>
-				| V.Read<PythonMap, 'expression.binary.comparison.greater_equal'>
-				| V.Read<PythonMap, 'expression.binary.comparison.less'>
-				| V.Read<PythonMap, 'expression.binary.comparison.less_equal'>
-				| V.Read<PythonMap, 'expression.binary.comparison.not_equal'>
-				| V.Read<PythonMap, 'expression.binary.comparison.not_equal.legacy'>
-				| V.Read<PythonMap, 'expression.binary.identity.is'>
-				| V.Read<PythonMap, 'expression.binary.identity.is_not'>
-				| V.Read<PythonMap, 'expression.binary.logical.and'>
-				| V.Read<PythonMap, 'expression.binary.logical.or'>
-				| V.Read<PythonMap, 'expression.binary.matrix_multiply'>
-				| V.Read<PythonMap, 'expression.binary.membership.in'>
-				| V.Read<PythonMap, 'expression.binary.membership.not_in'>
-				| V.Read<PythonMap, 'expression.binary.shift.left'>
-				| V.Read<PythonMap, 'expression.binary.shift.right'>
-				| V.Read<PythonMap, 'expression.call'>
-				| V.Read<PythonMap, 'expression.call.member'>
-				| V.Read<PythonMap, 'expression.collection.list'>
-				| V.Read<PythonMap, 'expression.collection.map'>
-				| V.Read<PythonMap, 'expression.collection.set'>
-				| V.Read<PythonMap, 'expression.collection.tuple'>
-				| V.Read<PythonMap, 'expression.comprehension.generator'>
-				| V.Read<PythonMap, 'expression.comprehension.list'>
-				| V.Read<PythonMap, 'expression.comprehension.map'>
-				| V.Read<PythonMap, 'expression.comprehension.set'>
-				| V.Read<PythonMap, 'expression.conditional'>
-				| V.Read<PythonMap, 'expression.lambda'>
-				| V.Read<PythonMap, 'expression.member'>
-				| V.Read<PythonMap, 'expression.parenthesized'>
-				| V.Read<PythonMap, 'expression.subscript'>
-				| V.Read<PythonMap, 'expression.unary.bitwise_not'>
-				| V.Read<PythonMap, 'expression.unary.negation'>
-				| V.Read<PythonMap, 'expression.unary.not'>
-				| V.Read<PythonMap, 'expression.unary.plus'>
-				| V.Read<PythonMap, 'identifier.qualified', 'member_type'>
-				| V.Read<PythonMap, 'identifier.simple'>
-				| V.Read<PythonMap, 'literal.boolean.false'>
-				| V.Read<PythonMap, 'literal.boolean.true'>
-				| V.Read<PythonMap, 'literal.ellipsis'>
-				| V.Read<PythonMap, 'literal.null'>
-				| V.Read<PythonMap, 'literal.number.float'>
-				| V.Read<PythonMap, 'literal.number.float.leading_point'>
-				| V.Read<PythonMap, 'literal.number.float.scientific'>
-				| V.Read<PythonMap, 'literal.number.integer'>
-				| V.Read<PythonMap, 'literal.number.integer.big'>
-				| V.Read<PythonMap, 'literal.number.integer.big.binary'>
-				| V.Read<PythonMap, 'literal.number.integer.big.hex'>
-				| V.Read<PythonMap, 'literal.number.integer.big.octal'>
-				| V.Read<PythonMap, 'literal.number.integer.binary'>
-				| V.Read<PythonMap, 'literal.number.integer.hex'>
-				| V.Read<PythonMap, 'literal.number.integer.imaginary'>
-				| V.Read<PythonMap, 'literal.number.integer.octal'>
-				| V.Read<PythonMap, 'literal.string'>
-				| V.Read<PythonMap, 'literal.string.bytes'>
-				| V.Read<PythonMap, 'literal.string.bytes.multiline'>
-				| V.Read<PythonMap, 'literal.string.bytes.raw'>
-				| V.Read<PythonMap, 'literal.string.bytes.raw.multiline'>
-				| V.Read<PythonMap, 'literal.string.concatenated'>
-				| V.Read<PythonMap, 'literal.string.interpolated'>
-				| V.Read<PythonMap, 'literal.string.interpolated.deferred'>
-				| V.Read<PythonMap, 'literal.string.interpolated.deferred.multiline'>
-				| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw'>
-				| V.Read<PythonMap, 'literal.string.interpolated.deferred.raw.multiline'>
-				| V.Read<PythonMap, 'literal.string.interpolated.multiline'>
-				| V.Read<PythonMap, 'literal.string.interpolated.raw'>
-				| V.Read<PythonMap, 'literal.string.interpolated.raw.multiline'>
-				| V.Read<PythonMap, 'literal.string.multiline'>
-				| V.Read<PythonMap, 'literal.string.raw'>
-				| V.Read<PythonMap, 'literal.string.raw.multiline'>
-				| V.Read<PythonMap, 'literal.string.unicode'>
-				| V.Read<PythonMap, 'type.constrained'>
-				| V.Read<PythonMap, 'type.element.spread'>
-				| V.Read<PythonMap, 'type.expression.binary.logical.or'>
-				| V.Read<PythonMap, 'type.expression.instantiation'>
-				| V.Read<PythonMap, 'type.expression.instantiation.nullable'>
-				| V.Text<PythonMap, 'type.primitive.boolean'>
-				| V.Text<PythonMap, 'type.primitive.floating.float64'>
-				| V.Text<PythonMap, 'type.primitive.integral'>
-				| V.Text<PythonMap, 'type.primitive.string'>
-				| T.FloatLeadingPoint.Parsed
-				| T.FloatPoint.Parsed
-				| T.FloatScientific.Parsed
-				| T.String.Parsed;
-			readonly $forms: V.Form<'name' | 'value'>;
 		};
 		readonly 'declaration.type_parameter': {
 			readonly bounds:
@@ -15682,8 +15678,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
+				| V.Read<PythonMap, 'declaration.type.alias'>
 				| V.Read<PythonMap, 'declaration.type.class'>
-				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.assignment.compound.add'>
@@ -17552,8 +17548,8 @@ export interface PythonMap extends V.GrammarMap {
 				| V.Read<PythonMap, 'declaration.member.method.special'>
 				| V.Read<PythonMap, 'declaration.member.method.static'>
 				| V.Read<PythonMap, 'declaration.member.method.static.private_name'>
+				| V.Read<PythonMap, 'declaration.type.alias'>
 				| V.Read<PythonMap, 'declaration.type.class'>
-				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.assignment.compound.add'>
@@ -17990,8 +17986,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly alternative:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
+				| V.Read<PythonMap, 'declaration.type.alias'>
 				| V.Read<PythonMap, 'declaration.type.class'>
-				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.assignment.compound.add'>
@@ -18210,8 +18206,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
+				| V.Read<PythonMap, 'declaration.type.alias'>
 				| V.Read<PythonMap, 'declaration.type.class'>
-				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.assignment.compound.add'>
@@ -18348,15 +18344,13 @@ export interface PythonMap extends V.GrammarMap {
 			readonly $forms: V.Form<never, never, {}, 'names'>;
 		};
 		readonly 'statement.import.from': {
-			readonly module:
-				| V.Read<PythonMap, 'clause.import.relative'>
-				| V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>;
+			readonly module: V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>;
 			readonly names:
-				| V.Text<PythonMap, 'clause.import.wildcard'>
 				| V.Read<PythonMap, 'declaration.import.specifier'>
+				| V.Text<PythonMap, 'declaration.import.wildcard'>
 				| V.Read<PythonMap, 'identifier.qualified', 'dotted_name'>
 				| '*';
-			readonly $forms: V.Form<'module', never, {}, 'names'>;
+			readonly $forms: V.Form<'module', 'level', {}, 'names'> | V.Form<'level', never, {}, 'names'>;
 		};
 		readonly 'statement.import.future': {
 			readonly names:
@@ -18368,8 +18362,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly alternative:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
+				| V.Read<PythonMap, 'declaration.type.alias'>
 				| V.Read<PythonMap, 'declaration.type.class'>
-				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.assignment.compound.add'>
@@ -18589,8 +18583,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
+				| V.Read<PythonMap, 'declaration.type.alias'>
 				| V.Read<PythonMap, 'declaration.type.class'>
-				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.assignment.compound.add'>
@@ -18733,8 +18727,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly alternative:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
+				| V.Read<PythonMap, 'declaration.type.alias'>
 				| V.Read<PythonMap, 'declaration.type.class'>
-				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.assignment.compound.add'>
@@ -18953,8 +18947,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
+				| V.Read<PythonMap, 'declaration.type.alias'>
 				| V.Read<PythonMap, 'declaration.type.class'>
-				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.assignment.compound.add'>
@@ -19365,8 +19359,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
+				| V.Read<PythonMap, 'declaration.type.alias'>
 				| V.Read<PythonMap, 'declaration.type.class'>
-				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.assignment.compound.add'>
@@ -19770,8 +19764,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly alternative:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
+				| V.Read<PythonMap, 'declaration.type.alias'>
 				| V.Read<PythonMap, 'declaration.type.class'>
-				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.assignment.compound.add'>
@@ -19902,8 +19896,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly finalizer:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
+				| V.Read<PythonMap, 'declaration.type.alias'>
 				| V.Read<PythonMap, 'declaration.type.class'>
-				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.assignment.compound.add'>
@@ -20035,8 +20029,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly statements:
 				| V.Read<PythonMap, 'declaration.constant'>
 				| V.Read<PythonMap, 'declaration.function', 'function_definition'>
+				| V.Read<PythonMap, 'declaration.type.alias'>
 				| V.Read<PythonMap, 'declaration.type.class'>
-				| V.Read<PythonMap, 'declaration.type.type_alias'>
 				| V.Read<PythonMap, 'declaration.variable'>
 				| V.Read<PythonMap, 'expression.assignment'>
 				| V.Read<PythonMap, 'expression.assignment.compound.add'>
@@ -20764,8 +20758,6 @@ export interface PythonMap extends V.GrammarMap {
 			readonly 'clause.catch': TSKindId.ExceptClause;
 			readonly 'clause.comprehension.for': TSKindId.ForInClause;
 			readonly 'clause.comprehension.if': TSKindId.IfClause;
-			readonly 'clause.import.relative': TSKindId.RelativeImport;
-			readonly 'clause.import.wildcard': TSKindId.WildcardImport;
 			readonly 'comment.line': TSKindId.Comment;
 			readonly 'declaration.constant':
 				| TSKindId.AssignmentTyped
@@ -20777,6 +20769,7 @@ export interface PythonMap extends V.GrammarMap {
 				| TSKindId.MethodDeclaration;
 			readonly 'declaration.import.namespace': TSKindId.NamespaceImportDeclaration;
 			readonly 'declaration.import.specifier': TSKindId.AliasedImport;
+			readonly 'declaration.import.wildcard': TSKindId.WildcardImport;
 			readonly 'declaration.member.accessor.getter': TSKindId.MethodDeclaration;
 			readonly 'declaration.member.accessor.setter': TSKindId.MethodDeclaration;
 			readonly 'declaration.member.constructor': TSKindId.ConstructorDeclaration | TSKindId.MethodDeclaration;
@@ -20791,8 +20784,8 @@ export interface PythonMap extends V.GrammarMap {
 				| TSKindId.DefaultParameter
 				| TSKindId.TypedDefaultParameter
 				| TSKindId.TypedParameter;
+			readonly 'declaration.type.alias': TSKindId.TypeAliasStatement;
 			readonly 'declaration.type.class': TSKindId.ClassDefinition;
-			readonly 'declaration.type.type_alias': TSKindId.TypeAliasStatement;
 			readonly 'declaration.type_parameter': TSKindId.TypeParamTypeVar;
 			readonly 'declaration.type_parameter.parameters': TSKindId.TypeParamParamSpec;
 			readonly 'declaration.type_parameter.variadic': TSKindId.TypeParamTypeVarTuple;
@@ -20995,13 +20988,12 @@ export interface PythonMap extends V.GrammarMap {
 		readonly 'clause.catch': 'group';
 		readonly 'clause.comprehension.for': 'async';
 		readonly 'clause.comprehension.if': never;
-		readonly 'clause.import.relative': never;
-		readonly 'clause.import.wildcard': never;
 		readonly 'comment.line': never;
 		readonly 'declaration.constant': never;
 		readonly 'declaration.function': 'async';
 		readonly 'declaration.import.namespace': never;
 		readonly 'declaration.import.specifier': never;
+		readonly 'declaration.import.wildcard': never;
 		readonly 'declaration.member.accessor.getter': 'async' | 'override';
 		readonly 'declaration.member.accessor.setter': 'async' | 'override';
 		readonly 'declaration.member.constructor': 'async';
@@ -21013,8 +21005,8 @@ export interface PythonMap extends V.GrammarMap {
 		readonly 'declaration.member.method.static': 'async' | 'override';
 		readonly 'declaration.member.method.static.private_name': 'async' | 'override';
 		readonly 'declaration.parameter': never;
+		readonly 'declaration.type.alias': never;
 		readonly 'declaration.type.class': never;
-		readonly 'declaration.type.type_alias': never;
 		readonly 'declaration.type_parameter': never;
 		readonly 'declaration.type_parameter.parameters': never;
 		readonly 'declaration.type_parameter.variadic': never;
@@ -21226,7 +21218,6 @@ export interface PythonMap extends V.GrammarMap {
 	};
 	readonly decided: {
 		readonly attribute: { readonly path: 'identifier.qualified' };
-		readonly 'clause.import.relative': { readonly module: 'identifier.qualified' };
 		readonly 'declaration.function': { readonly attributes: 'attribute' };
 		readonly 'declaration.import.namespace': { readonly module: 'identifier.qualified' };
 		readonly 'declaration.import.specifier': { readonly export: 'identifier.qualified' };
@@ -21256,6 +21247,7 @@ export interface PythonMap extends V.GrammarMap {
 			readonly fields: 'pattern.element.struct.field';
 			readonly type: 'identifier.qualified';
 		};
+		readonly 'statement.import.from': { readonly module: 'identifier.qualified' };
 		readonly 'statement.match': { readonly arms: 'clause.case.match' };
 		readonly 'statement.resource': { readonly resources: 'element.resource' };
 		readonly 'statement.try': { readonly handlers: 'clause.catch' };
@@ -22414,8 +22406,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
 				readonly 'declaration.function': 'function';
+				readonly 'declaration.type.alias': 'alias';
 				readonly 'declaration.type.class': 'class';
-				readonly 'declaration.type.type_alias': 'type_alias';
 				readonly 'declaration.variable': 'variable';
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -22622,8 +22614,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
 				readonly 'declaration.function': 'function';
+				readonly 'declaration.type.alias': 'alias';
 				readonly 'declaration.type.class': 'class';
-				readonly 'declaration.type.type_alias': 'type_alias';
 				readonly 'declaration.variable': 'variable';
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -23303,8 +23295,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
 				readonly 'declaration.function': 'function';
+				readonly 'declaration.type.alias': 'alias';
 				readonly 'declaration.type.class': 'class';
-				readonly 'declaration.type.type_alias': 'type_alias';
 				readonly 'declaration.variable': 'variable';
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -23454,8 +23446,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
 				readonly 'declaration.function': 'function';
+				readonly 'declaration.type.alias': 'alias';
 				readonly 'declaration.type.class': 'class';
-				readonly 'declaration.type.type_alias': 'type_alias';
 				readonly 'declaration.variable': 'variable';
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -23786,8 +23778,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
 				readonly 'declaration.function': 'function';
+				readonly 'declaration.type.alias': 'alias';
 				readonly 'declaration.type.class': 'class';
-				readonly 'declaration.type.type_alias': 'type_alias';
 				readonly 'declaration.variable': 'variable';
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -24029,8 +24021,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
 				readonly 'declaration.function': 'function';
+				readonly 'declaration.type.alias': 'alias';
 				readonly 'declaration.type.class': 'class';
-				readonly 'declaration.type.type_alias': 'type_alias';
 				readonly 'declaration.variable': 'variable';
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -24273,8 +24265,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
 				readonly 'declaration.function': 'function';
+				readonly 'declaration.type.alias': 'alias';
 				readonly 'declaration.type.class': 'class';
-				readonly 'declaration.type.type_alias': 'type_alias';
 				readonly 'declaration.variable': 'variable';
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -24517,8 +24509,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
 				readonly 'declaration.function': 'function';
+				readonly 'declaration.type.alias': 'alias';
 				readonly 'declaration.type.class': 'class';
-				readonly 'declaration.type.type_alias': 'type_alias';
 				readonly 'declaration.variable': 'variable';
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -24761,8 +24753,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
 				readonly 'declaration.function': 'function';
+				readonly 'declaration.type.alias': 'alias';
 				readonly 'declaration.type.class': 'class';
-				readonly 'declaration.type.type_alias': 'type_alias';
 				readonly 'declaration.variable': 'variable';
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -25005,8 +24997,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
 				readonly 'declaration.function': 'function';
+				readonly 'declaration.type.alias': 'alias';
 				readonly 'declaration.type.class': 'class';
-				readonly 'declaration.type.type_alias': 'type_alias';
 				readonly 'declaration.variable': 'variable';
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -25249,8 +25241,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
 				readonly 'declaration.function': 'function';
+				readonly 'declaration.type.alias': 'alias';
 				readonly 'declaration.type.class': 'class';
-				readonly 'declaration.type.type_alias': 'type_alias';
 				readonly 'declaration.variable': 'variable';
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -25493,8 +25485,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
 				readonly 'declaration.function': 'function';
+				readonly 'declaration.type.alias': 'alias';
 				readonly 'declaration.type.class': 'class';
-				readonly 'declaration.type.type_alias': 'type_alias';
 				readonly 'declaration.variable': 'variable';
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -25737,8 +25729,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
 				readonly 'declaration.function': 'function';
+				readonly 'declaration.type.alias': 'alias';
 				readonly 'declaration.type.class': 'class';
-				readonly 'declaration.type.type_alias': 'type_alias';
 				readonly 'declaration.variable': 'variable';
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -26042,6 +26034,102 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'type.expression.instantiation.nullable': 'nullable';
 			};
 		};
+		readonly 'declaration.type.alias': {
+			readonly name: { readonly 'identifier.simple': 'identifier' };
+			readonly typeParameters: {
+				readonly 'declaration.type_parameter': 'type_parameter';
+				readonly 'declaration.type_parameter.parameters': 'parameters';
+				readonly 'declaration.type_parameter.variadic': 'variadic';
+			};
+			readonly value: {
+				readonly 'expression.assignment': 'assignment';
+				readonly 'expression.await': 'await';
+				readonly 'expression.binary.arithmetic.add': 'add';
+				readonly 'expression.binary.arithmetic.divide': 'divide';
+				readonly 'expression.binary.arithmetic.exponent': 'exponent';
+				readonly 'expression.binary.arithmetic.floor_divide': 'floor_divide';
+				readonly 'expression.binary.arithmetic.modulo': 'modulo';
+				readonly 'expression.binary.arithmetic.multiply': 'multiply';
+				readonly 'expression.binary.arithmetic.subtract': 'subtract';
+				readonly 'expression.binary.bitwise.and': 'bitwise.and';
+				readonly 'expression.binary.bitwise.or': 'bitwise.or';
+				readonly 'expression.binary.bitwise.xor': 'xor';
+				readonly 'expression.binary.comparison.chain': 'chain';
+				readonly 'expression.binary.comparison.equal': 'equal';
+				readonly 'expression.binary.comparison.greater': 'greater';
+				readonly 'expression.binary.comparison.greater_equal': 'greater_equal';
+				readonly 'expression.binary.comparison.less': 'less';
+				readonly 'expression.binary.comparison.less_equal': 'less_equal';
+				readonly 'expression.binary.comparison.not_equal': 'not_equal';
+				readonly 'expression.binary.comparison.not_equal.legacy': 'legacy';
+				readonly 'expression.binary.identity.is': 'is';
+				readonly 'expression.binary.identity.is_not': 'is_not';
+				readonly 'expression.binary.logical.and': 'logical.and';
+				readonly 'expression.binary.matrix_multiply': 'matrix_multiply';
+				readonly 'expression.binary.membership.in': 'in';
+				readonly 'expression.binary.membership.not_in': 'not_in';
+				readonly 'expression.binary.shift.left': 'left';
+				readonly 'expression.binary.shift.right': 'right';
+				readonly 'expression.call': 'call';
+				readonly 'expression.call.member': 'call.member';
+				readonly 'expression.collection.list': 'collection.list';
+				readonly 'expression.collection.map': 'collection.map';
+				readonly 'expression.collection.set': 'collection.set';
+				readonly 'expression.collection.tuple': 'tuple';
+				readonly 'expression.comprehension.generator': 'generator';
+				readonly 'expression.comprehension.list': 'comprehension.list';
+				readonly 'expression.comprehension.map': 'comprehension.map';
+				readonly 'expression.comprehension.set': 'comprehension.set';
+				readonly 'expression.conditional': 'conditional';
+				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.subscript': 'subscript';
+				readonly 'expression.unary.bitwise_not': 'bitwise_not';
+				readonly 'expression.unary.negation': 'negation';
+				readonly 'expression.unary.not': 'not';
+				readonly 'expression.unary.plus': 'plus';
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.ellipsis': 'ellipsis';
+				readonly 'literal.null': 'null';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.big': 'big';
+				readonly 'literal.number.integer.big.binary': 'big.binary';
+				readonly 'literal.number.integer.big.hex': 'big.hex';
+				readonly 'literal.number.integer.big.octal': 'big.octal';
+				readonly 'literal.number.integer.binary': 'integer.binary';
+				readonly 'literal.number.integer.hex': 'integer.hex';
+				readonly 'literal.number.integer.imaginary': 'imaginary';
+				readonly 'literal.number.integer.octal': 'integer.octal';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.bytes': 'bytes';
+				readonly 'literal.string.bytes.multiline': 'bytes.multiline';
+				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.raw.multiline': 'bytes.raw.multiline';
+				readonly 'literal.string.concatenated': 'concatenated';
+				readonly 'literal.string.interpolated': 'interpolated';
+				readonly 'literal.string.interpolated.deferred': 'deferred';
+				readonly 'literal.string.interpolated.deferred.multiline': 'deferred.multiline';
+				readonly 'literal.string.interpolated.deferred.raw': 'deferred.raw';
+				readonly 'literal.string.interpolated.deferred.raw.multiline': 'deferred.raw.multiline';
+				readonly 'literal.string.interpolated.multiline': 'interpolated.multiline';
+				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
+				readonly 'literal.string.interpolated.raw.multiline': 'interpolated.raw.multiline';
+				readonly 'literal.string.multiline': 'string.multiline';
+				readonly 'literal.string.raw': 'string.raw';
+				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
+				readonly 'literal.string.unicode': 'unicode';
+				readonly 'type.constrained': 'constrained';
+				readonly 'type.element.spread': 'spread';
+				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.instantiation.nullable': 'nullable';
+			};
+		};
 		readonly 'declaration.type.class': {
 			readonly bases: {
 				readonly 'argument.named': 'named';
@@ -26162,8 +26250,8 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'declaration.member.method.special': 'special';
 				readonly 'declaration.member.method.static': 'static';
 				readonly 'declaration.member.method.static.private_name': 'static.private_name';
+				readonly 'declaration.type.alias': 'alias';
 				readonly 'declaration.type.class': 'type.class';
-				readonly 'declaration.type.type_alias': 'type_alias';
 				readonly 'declaration.variable': 'variable';
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -26286,102 +26374,6 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'declaration.type_parameter': 'type_parameter';
 				readonly 'declaration.type_parameter.parameters': 'parameters';
 				readonly 'declaration.type_parameter.variadic': 'variadic';
-			};
-		};
-		readonly 'declaration.type.type_alias': {
-			readonly name: { readonly 'identifier.simple': 'identifier' };
-			readonly typeParameters: {
-				readonly 'declaration.type_parameter': 'type_parameter';
-				readonly 'declaration.type_parameter.parameters': 'parameters';
-				readonly 'declaration.type_parameter.variadic': 'variadic';
-			};
-			readonly value: {
-				readonly 'expression.assignment': 'assignment';
-				readonly 'expression.await': 'await';
-				readonly 'expression.binary.arithmetic.add': 'add';
-				readonly 'expression.binary.arithmetic.divide': 'divide';
-				readonly 'expression.binary.arithmetic.exponent': 'exponent';
-				readonly 'expression.binary.arithmetic.floor_divide': 'floor_divide';
-				readonly 'expression.binary.arithmetic.modulo': 'modulo';
-				readonly 'expression.binary.arithmetic.multiply': 'multiply';
-				readonly 'expression.binary.arithmetic.subtract': 'subtract';
-				readonly 'expression.binary.bitwise.and': 'bitwise.and';
-				readonly 'expression.binary.bitwise.or': 'bitwise.or';
-				readonly 'expression.binary.bitwise.xor': 'xor';
-				readonly 'expression.binary.comparison.chain': 'chain';
-				readonly 'expression.binary.comparison.equal': 'equal';
-				readonly 'expression.binary.comparison.greater': 'greater';
-				readonly 'expression.binary.comparison.greater_equal': 'greater_equal';
-				readonly 'expression.binary.comparison.less': 'less';
-				readonly 'expression.binary.comparison.less_equal': 'less_equal';
-				readonly 'expression.binary.comparison.not_equal': 'not_equal';
-				readonly 'expression.binary.comparison.not_equal.legacy': 'legacy';
-				readonly 'expression.binary.identity.is': 'is';
-				readonly 'expression.binary.identity.is_not': 'is_not';
-				readonly 'expression.binary.logical.and': 'logical.and';
-				readonly 'expression.binary.matrix_multiply': 'matrix_multiply';
-				readonly 'expression.binary.membership.in': 'in';
-				readonly 'expression.binary.membership.not_in': 'not_in';
-				readonly 'expression.binary.shift.left': 'left';
-				readonly 'expression.binary.shift.right': 'right';
-				readonly 'expression.call': 'call';
-				readonly 'expression.call.member': 'call.member';
-				readonly 'expression.collection.list': 'collection.list';
-				readonly 'expression.collection.map': 'collection.map';
-				readonly 'expression.collection.set': 'collection.set';
-				readonly 'expression.collection.tuple': 'tuple';
-				readonly 'expression.comprehension.generator': 'generator';
-				readonly 'expression.comprehension.list': 'comprehension.list';
-				readonly 'expression.comprehension.map': 'comprehension.map';
-				readonly 'expression.comprehension.set': 'comprehension.set';
-				readonly 'expression.conditional': 'conditional';
-				readonly 'expression.lambda': 'lambda';
-				readonly 'expression.parenthesized': 'parenthesized';
-				readonly 'expression.subscript': 'subscript';
-				readonly 'expression.unary.bitwise_not': 'bitwise_not';
-				readonly 'expression.unary.negation': 'negation';
-				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unary.plus': 'plus';
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.simple': 'simple' | 'identifier';
-				readonly 'literal.boolean.false': 'false';
-				readonly 'literal.boolean.true': 'true';
-				readonly 'literal.ellipsis': 'ellipsis';
-				readonly 'literal.null': 'null';
-				readonly 'literal.number.float': 'float';
-				readonly 'literal.number.float.leading_point': 'leading_point';
-				readonly 'literal.number.float.scientific': 'scientific';
-				readonly 'literal.number.integer': 'integer';
-				readonly 'literal.number.integer.big': 'big';
-				readonly 'literal.number.integer.big.binary': 'big.binary';
-				readonly 'literal.number.integer.big.hex': 'big.hex';
-				readonly 'literal.number.integer.big.octal': 'big.octal';
-				readonly 'literal.number.integer.binary': 'integer.binary';
-				readonly 'literal.number.integer.hex': 'integer.hex';
-				readonly 'literal.number.integer.imaginary': 'imaginary';
-				readonly 'literal.number.integer.octal': 'integer.octal';
-				readonly 'literal.string': 'string';
-				readonly 'literal.string.bytes': 'bytes';
-				readonly 'literal.string.bytes.multiline': 'bytes.multiline';
-				readonly 'literal.string.bytes.raw': 'bytes.raw';
-				readonly 'literal.string.bytes.raw.multiline': 'bytes.raw.multiline';
-				readonly 'literal.string.concatenated': 'concatenated';
-				readonly 'literal.string.interpolated': 'interpolated';
-				readonly 'literal.string.interpolated.deferred': 'deferred';
-				readonly 'literal.string.interpolated.deferred.multiline': 'deferred.multiline';
-				readonly 'literal.string.interpolated.deferred.raw': 'deferred.raw';
-				readonly 'literal.string.interpolated.deferred.raw.multiline': 'deferred.raw.multiline';
-				readonly 'literal.string.interpolated.multiline': 'interpolated.multiline';
-				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
-				readonly 'literal.string.interpolated.raw.multiline': 'interpolated.raw.multiline';
-				readonly 'literal.string.multiline': 'string.multiline';
-				readonly 'literal.string.raw': 'string.raw';
-				readonly 'literal.string.raw.multiline': 'string.raw.multiline';
-				readonly 'literal.string.unicode': 'unicode';
-				readonly 'type.constrained': 'constrained';
-				readonly 'type.element.spread': 'spread';
-				readonly 'type.expression.instantiation': 'instantiation';
-				readonly 'type.expression.instantiation.nullable': 'nullable';
 			};
 		};
 		readonly 'declaration.type_parameter': {
@@ -36141,8 +36133,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
 				readonly 'declaration.function': 'function';
+				readonly 'declaration.type.alias': 'alias';
 				readonly 'declaration.type.class': 'class';
-				readonly 'declaration.type.type_alias': 'type_alias';
 				readonly 'declaration.variable': 'variable';
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -37160,8 +37152,8 @@ export interface PythonMap extends V.GrammarMap {
 				readonly 'declaration.member.method.special': 'special';
 				readonly 'declaration.member.method.static': 'static';
 				readonly 'declaration.member.method.static.private_name': 'static.private_name';
+				readonly 'declaration.type.alias': 'alias';
 				readonly 'declaration.type.class': 'type.class';
-				readonly 'declaration.type.type_alias': 'type_alias';
 				readonly 'declaration.variable': 'variable';
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -37562,8 +37554,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly alternative: {
 				readonly 'declaration.constant': 'constant';
 				readonly 'declaration.function': 'function';
+				readonly 'declaration.type.alias': 'alias';
 				readonly 'declaration.type.class': 'class';
-				readonly 'declaration.type.type_alias': 'type_alias';
 				readonly 'declaration.variable': 'variable';
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -37768,8 +37760,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
 				readonly 'declaration.function': 'function';
+				readonly 'declaration.type.alias': 'alias';
 				readonly 'declaration.type.class': 'class';
-				readonly 'declaration.type.type_alias': 'type_alias';
 				readonly 'declaration.variable': 'variable';
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -37895,7 +37887,6 @@ export interface PythonMap extends V.GrammarMap {
 			};
 		};
 		readonly 'statement.import.from': {
-			readonly module: { readonly 'clause.import.relative': 'relative'; readonly 'identifier.qualified': 'qualified' };
 			readonly names: {
 				readonly 'declaration.import.specifier': 'specifier';
 				readonly 'identifier.qualified': 'qualified';
@@ -37911,8 +37902,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly alternative: {
 				readonly 'declaration.constant': 'constant';
 				readonly 'declaration.function': 'function';
+				readonly 'declaration.type.alias': 'alias';
 				readonly 'declaration.type.class': 'class';
-				readonly 'declaration.type.type_alias': 'type_alias';
 				readonly 'declaration.variable': 'variable';
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -38118,8 +38109,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
 				readonly 'declaration.function': 'function';
+				readonly 'declaration.type.alias': 'alias';
 				readonly 'declaration.type.class': 'class';
-				readonly 'declaration.type.type_alias': 'type_alias';
 				readonly 'declaration.variable': 'variable';
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -38252,8 +38243,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly alternative: {
 				readonly 'declaration.constant': 'constant';
 				readonly 'declaration.function': 'function';
+				readonly 'declaration.type.alias': 'alias';
 				readonly 'declaration.type.class': 'class';
-				readonly 'declaration.type.type_alias': 'type_alias';
 				readonly 'declaration.variable': 'variable';
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -38458,8 +38449,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
 				readonly 'declaration.function': 'function';
+				readonly 'declaration.type.alias': 'alias';
 				readonly 'declaration.type.class': 'class';
-				readonly 'declaration.type.type_alias': 'type_alias';
 				readonly 'declaration.variable': 'variable';
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -38840,8 +38831,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
 				readonly 'declaration.function': 'function';
+				readonly 'declaration.type.alias': 'alias';
 				readonly 'declaration.type.class': 'class';
-				readonly 'declaration.type.type_alias': 'type_alias';
 				readonly 'declaration.variable': 'variable';
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -39222,8 +39213,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly alternative: {
 				readonly 'declaration.constant': 'constant';
 				readonly 'declaration.function': 'function';
+				readonly 'declaration.type.alias': 'alias';
 				readonly 'declaration.type.class': 'class';
-				readonly 'declaration.type.type_alias': 'type_alias';
 				readonly 'declaration.variable': 'variable';
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -39344,8 +39335,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly finalizer: {
 				readonly 'declaration.constant': 'constant';
 				readonly 'declaration.function': 'function';
+				readonly 'declaration.type.alias': 'alias';
 				readonly 'declaration.type.class': 'class';
-				readonly 'declaration.type.type_alias': 'type_alias';
 				readonly 'declaration.variable': 'variable';
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';
@@ -39466,8 +39457,8 @@ export interface PythonMap extends V.GrammarMap {
 			readonly statements: {
 				readonly 'declaration.constant': 'constant';
 				readonly 'declaration.function': 'function';
+				readonly 'declaration.type.alias': 'alias';
 				readonly 'declaration.type.class': 'class';
-				readonly 'declaration.type.type_alias': 'type_alias';
 				readonly 'declaration.variable': 'variable';
 				readonly 'expression.assignment': 'assignment';
 				readonly 'expression.assignment.compound.add': 'compound.add';

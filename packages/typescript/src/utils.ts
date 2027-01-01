@@ -919,18 +919,21 @@ export const querySlots: QuerySlots = Object.freeze({
 		['typeOnly', 0, 'type', '_type_only', 43],
 		['exportClause', 1, undefined, '_export_clause'],
 		['source', 2, undefined, '_source'],
-		['terminator', 3, undefined, '_terminator']
+		['attributes', 3, undefined, '_attributes'],
+		['terminator', 4, undefined, '_terminator']
 	],
 	506: [
 		['typeOnly', 0, 'type', '_type_only', 43],
 		['names', 1, undefined, '_names'],
 		['source', 2, undefined, '_source'],
-		['terminator', 3, undefined, '_terminator']
+		['attributes', 3, undefined, '_attributes'],
+		['terminator', 4, undefined, '_terminator']
 	],
 	507: [
 		['typeOnly', 0, 'type', '_type_only', 43],
 		['source', 1, undefined, '_source'],
-		['terminator', 2, undefined, '_terminator']
+		['attributes', 2, undefined, '_attributes'],
+		['terminator', 3, undefined, '_terminator']
 	],
 	508: [
 		['attributes', 0, undefined, '_attributes'],
@@ -3345,6 +3348,8 @@ export const querySlotKinds: QuerySlotKinds = (kind, slot) => {
 					return kinds91;
 				case 'source':
 					return kinds93;
+				case 'attributes':
+					return kinds5;
 				case 'terminator':
 					return kinds6;
 				default:
@@ -3356,6 +3361,8 @@ export const querySlotKinds: QuerySlotKinds = (kind, slot) => {
 					return kinds117;
 				case 'source':
 					return kinds93;
+				case 'attributes':
+					return kinds5;
 				case 'terminator':
 					return kinds6;
 				default:
@@ -3365,6 +3372,8 @@ export const querySlotKinds: QuerySlotKinds = (kind, slot) => {
 			switch (slot) {
 				case 'source':
 					return kinds93;
+				case 'attributes':
+					return kinds5;
 				case 'terminator':
 					return kinds6;
 				default:
@@ -4115,16 +4124,22 @@ export const visitStored: VisitStored = (kind, stored, slot, word) => {
 			return (
 				slot('_export_clause', stored._export_clause, NO_WORDS) &&
 				slot('_source', stored._source, NO_WORDS) &&
+				slot('_attributes', stored._attributes, NO_WORDS) &&
 				slot('_terminator', stored._terminator, words1)
 			);
 		case 506:
 			return (
 				slot('_names', stored._names, NO_WORDS) &&
 				slot('_source', stored._source, NO_WORDS) &&
+				slot('_attributes', stored._attributes, NO_WORDS) &&
 				slot('_terminator', stored._terminator, words1)
 			);
 		case 507:
-			return slot('_source', stored._source, NO_WORDS) && slot('_terminator', stored._terminator, words1);
+			return (
+				slot('_source', stored._source, NO_WORDS) &&
+				slot('_attributes', stored._attributes, NO_WORDS) &&
+				slot('_terminator', stored._terminator, words1)
+			);
 		case 508:
 			return (
 				slot('_attributes', stored._attributes, NO_WORDS) &&
@@ -4250,8 +4265,7 @@ export const visitPlaces: VisitPlaces = (kind, cell, list, flag) => {
 			return flag(0, 2, 0) && cell(1, 3, NO_WORDS) && cell(2, 4, NO_WORDS);
 		case 203:
 		case 495:
-		case 505:
-		case 506:
+		case 507:
 			return flag(0, 2, 0) && cell(1, 3, NO_WORDS) && cell(2, 4, NO_WORDS) && cell(3, 5, words1);
 		case 211:
 		case 230:
@@ -4525,7 +4539,6 @@ export const visitPlaces: VisitPlaces = (kind, cell, list, flag) => {
 			return cell(0, 2, NO_WORDS) && cell(1, 3, NO_WORDS) && cell(2, 4, words1);
 		case 452:
 		case 504:
-		case 507:
 			return flag(0, 2, 0) && cell(1, 3, NO_WORDS) && cell(2, 4, words1);
 		case 453:
 			return cell(0, 2, NO_WORDS) && list(1, 3, NO_WORDS);
@@ -4628,6 +4641,11 @@ export const visitPlaces: VisitPlaces = (kind, cell, list, flag) => {
 				flag(2, 2, 0, 329) &&
 				cell(3, 5, NO_WORDS) &&
 				cell(4, 6, NO_WORDS)
+			);
+		case 505:
+		case 506:
+			return (
+				flag(0, 2, 0) && cell(1, 3, NO_WORDS) && cell(2, 4, NO_WORDS) && cell(3, 5, NO_WORDS) && cell(4, 6, words1)
 			);
 		case 508:
 			return list(0, 2, NO_WORDS) && cell(1, 3, words2) && cell(2, 4, words1);
@@ -8576,11 +8594,13 @@ export const structure: StructureTable = Object.freeze({
 			['_type_only', 'ExportDeclarationFrom.typeOnly'],
 			['_export_clause', 'ExportDeclarationFrom.exportClause'],
 			['_source', 'ExportDeclarationFrom.source'],
+			['_attributes', 'ExportDeclarationFrom.attributes'],
 			['_terminator', 'ExportDeclarationFrom.terminator']
 		],
 		nodeOnly: [
 			['_export_clause', 'ExportDeclarationFrom.exportClause', 'a built ReexportClause', [399]],
-			['_source', 'ExportDeclarationFrom.source', 'a built String', [278]]
+			['_source', 'ExportDeclarationFrom.source', 'a built String', [278]],
+			['_attributes', 'ExportDeclarationFrom.attributes', 'a built ImportAttribute', [209]]
 		],
 		booleans: [['_type_only', 'ExportDeclarationFrom.typeOnly']],
 		kindIds: [['_terminator', 'ExportDeclarationFrom.terminator', [48, 170]]],
@@ -8592,7 +8612,7 @@ export const structure: StructureTable = Object.freeze({
 				[1, 7, 107, 109, 278, 395, 398, 399, 439, 440]
 			]
 		],
-		config: ['typeOnly', 'exportClause', 'source', 'terminator'],
+		config: ['typeOnly', 'exportClause', 'source', 'attributes', 'terminator'],
 		options: ['terminator']
 	},
 	506: {
@@ -8605,15 +8625,17 @@ export const structure: StructureTable = Object.freeze({
 			['_type_only', 'ExportDeclarationNamespace.typeOnly'],
 			['_names', 'ExportDeclarationNamespace.names'],
 			['_source', 'ExportDeclarationNamespace.source'],
+			['_attributes', 'ExportDeclarationNamespace.attributes'],
 			['_terminator', 'ExportDeclarationNamespace.terminator']
 		],
 		nodeOnly: [
 			['_names', 'ExportDeclarationNamespace.names', 'a built NamespaceExport', [197]],
-			['_source', 'ExportDeclarationNamespace.source', 'a built String', [278]]
+			['_source', 'ExportDeclarationNamespace.source', 'a built String', [278]],
+			['_attributes', 'ExportDeclarationNamespace.attributes', 'a built ImportAttribute', [209]]
 		],
 		booleans: [['_type_only', 'ExportDeclarationNamespace.typeOnly']],
 		kindIds: [['_terminator', 'ExportDeclarationNamespace.terminator', [48, 170]]],
-		config: ['typeOnly', 'names', 'source', 'terminator'],
+		config: ['typeOnly', 'names', 'source', 'attributes', 'terminator'],
 		options: ['terminator']
 	},
 	507: {
@@ -8622,12 +8644,16 @@ export const structure: StructureTable = Object.freeze({
 		single: [
 			['_type_only', 'ExportDeclarationAll.typeOnly'],
 			['_source', 'ExportDeclarationAll.source'],
+			['_attributes', 'ExportDeclarationAll.attributes'],
 			['_terminator', 'ExportDeclarationAll.terminator']
 		],
-		nodeOnly: [['_source', 'ExportDeclarationAll.source', 'a built String', [278]]],
+		nodeOnly: [
+			['_source', 'ExportDeclarationAll.source', 'a built String', [278]],
+			['_attributes', 'ExportDeclarationAll.attributes', 'a built ImportAttribute', [209]]
+		],
 		booleans: [['_type_only', 'ExportDeclarationAll.typeOnly']],
 		kindIds: [['_terminator', 'ExportDeclarationAll.terminator', [48, 170]]],
-		config: ['typeOnly', 'source', 'terminator'],
+		config: ['typeOnly', 'source', 'attributes', 'terminator'],
 		options: ['terminator']
 	},
 	508: {

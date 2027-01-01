@@ -791,7 +791,7 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'attribute.list':
 			return { kinds: [261, 568] };
 		case 'clause':
-			return { kinds: [291, 366, 409, 411, 415, 416, 417, 419, 430, 532, 546, 549, 554, 555, 556, 557, 580, 581] };
+			return { kinds: [291, 366, 409, 411, 415, 416, 417, 419, 430, 532, 546, 554, 555, 556, 557, 580, 581] };
 		case 'clause.bounds':
 			return { kinds: [291, 554, 555, 556, 557] };
 		case 'clause.bounds.constructor':
@@ -832,10 +832,6 @@ export const queryPaths: QueryPaths = (path: string) => {
 			return { kinds: [415] };
 		case 'clause.comprehension.sort':
 			return { kinds: [416] };
-		case 'clause.import':
-			return { kinds: [549] };
-		case 'clause.import.wildcard':
-			return { kinds: [549] };
 		case 'comment':
 			return { kinds: [167, 168] };
 		case 'comment.block':
@@ -850,7 +846,7 @@ export const queryPaths: QueryPaths = (path: string) => {
 			return {
 				kinds: [
 					259, 267, 268, 270, 272, 277, 278, 280, 287, 292, 293, 296, 297, 299, 300, 301, 302, 304, 305, 307, 310, 311,
-					319, 320, 321, 322, 340, 378, 379, 451, 547, 548, 572, 573, 576, 577
+					319, 320, 321, 322, 340, 378, 379, 451, 547, 548, 549, 572, 573, 576, 577
 				],
 				reads: reads6
 			};
@@ -877,11 +873,13 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'declaration.function_expression':
 			return { kinds: [451] };
 		case 'declaration.import':
-			return { kinds: [259, 548] };
+			return { kinds: [259, 548, 549] };
 		case 'declaration.import.package':
 			return { kinds: [259] };
 		case 'declaration.import.specifier':
 			return { kinds: [548] };
+		case 'declaration.import.wildcard':
+			return { kinds: [549] };
 		case 'declaration.member':
 			return {
 				kinds: [270, 272, 277, 278, 280, 292, 293, 296, 297, 299, 300, 301, 302, 304, 305, 307, 572, 573, 576, 577],
@@ -1993,8 +1991,8 @@ export const queryPaths: QueryPaths = (path: string) => {
 					300, 301, 302, 304, 305, 307, 310, 311, 312, 316, 319, 320, 321, 322, 325, 327, 328, 335, 340, 349, 350, 351,
 					352, 353, 355, 356, 358, 359, 364, 365, 370, 371, 372, 375, 376, 377, 378, 379, 403, 404, 407, 408, 421, 423,
 					424, 425, 426, 427, 428, 432, 433, 434, 439, 441, 442, 444, 445, 446, 447, 450, 451, 452, 454, 455, 456, 457,
-					461, 462, 463, 464, 467, 468, 469, 470, 471, 472, 473, 474, 475, 480, 483, 547, 548, 552, 553, 559, 560, 561,
-					562, 563, 564, 565, 566, 568, 569, 570, 572, 573, 576, 577, 578, 579, 582, 583, 584, 586, 637
+					461, 462, 463, 464, 467, 468, 469, 470, 471, 472, 473, 474, 475, 480, 483, 547, 548, 549, 552, 553, 559, 560,
+					561, 562, 563, 564, 565, 566, 568, 569, 570, 572, 573, 576, 577, 578, 579, 582, 583, 584, 586, 637
 				],
 				reads: reads409
 			};
@@ -2016,7 +2014,7 @@ export const queryPaths: QueryPaths = (path: string) => {
 			return {
 				kinds: [
 					259, 267, 268, 270, 272, 277, 278, 280, 287, 292, 293, 296, 297, 299, 300, 301, 302, 304, 305, 307, 310, 311,
-					319, 320, 321, 322, 340, 378, 379, 451, 547, 548, 572, 573, 576, 577
+					319, 320, 321, 322, 340, 378, 379, 451, 547, 548, 549, 572, 573, 576, 577
 				],
 				reads: reads6
 			};

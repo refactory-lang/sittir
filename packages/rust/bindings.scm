@@ -222,16 +222,16 @@
 (union_item (visibility_modifier (visibility_modifier_public (visibility_modifier_public_scope (crate))))) @declaration.type.union.public.crate
 (union_item (visibility_modifier (visibility_modifier_public (visibility_modifier_public_scope (super) @path)))) @declaration.type.union.public.restricted
 (union_item (visibility_modifier (visibility_modifier_public (visibility_modifier_public_scope (visibility_modifier_public_scope_path (_) @path))))) @declaration.type.union.public.restricted
-(type_item type: (_) @value) @declaration.type.type_alias
-((type_item (visibility_modifier (visibility_modifier_public (visibility_modifier_public_scope (visibility_modifier_public_scope_path (_) @_path))))) @declaration.type.type_alias.private (#eq? @_path "self"))
-(type_item (visibility_modifier (visibility_modifier_public (visibility_modifier_public_scope (self_module))))) @declaration.type.type_alias.private
-(type_item (visibility_modifier (visibility_modifier_public))) @declaration.type.type_alias.public
-((type_item (visibility_modifier (visibility_modifier_public (visibility_modifier_public_scope (visibility_modifier_public_scope_path (_) @_path))))) @declaration.type.type_alias.public.crate (#eq? @_path "crate"))
-(type_item (visibility_modifier (crate_visibility_modifier))) @declaration.type.type_alias.public.crate
-(type_item (visibility_modifier (visibility_modifier_public (visibility_modifier_public_scope (crate))))) @declaration.type.type_alias.public.crate
-(type_item (visibility_modifier (visibility_modifier_public (visibility_modifier_public_scope (super) @path)))) @declaration.type.type_alias.public.restricted
-(type_item (visibility_modifier (visibility_modifier_public (visibility_modifier_public_scope (visibility_modifier_public_scope_path (_) @path))))) @declaration.type.type_alias.public.restricted
-(associated_type) @declaration.type.type_alias.associated
+(type_item type: (_) @value) @declaration.type.alias
+((type_item (visibility_modifier (visibility_modifier_public (visibility_modifier_public_scope (visibility_modifier_public_scope_path (_) @_path))))) @declaration.type.alias.private (#eq? @_path "self"))
+(type_item (visibility_modifier (visibility_modifier_public (visibility_modifier_public_scope (self_module))))) @declaration.type.alias.private
+(type_item (visibility_modifier (visibility_modifier_public))) @declaration.type.alias.public
+((type_item (visibility_modifier (visibility_modifier_public (visibility_modifier_public_scope (visibility_modifier_public_scope_path (_) @_path))))) @declaration.type.alias.public.crate (#eq? @_path "crate"))
+(type_item (visibility_modifier (crate_visibility_modifier))) @declaration.type.alias.public.crate
+(type_item (visibility_modifier (visibility_modifier_public (visibility_modifier_public_scope (crate))))) @declaration.type.alias.public.crate
+(type_item (visibility_modifier (visibility_modifier_public (visibility_modifier_public_scope (super) @path)))) @declaration.type.alias.public.restricted
+(type_item (visibility_modifier (visibility_modifier_public (visibility_modifier_public_scope (visibility_modifier_public_scope_path (_) @path))))) @declaration.type.alias.public.restricted
+(associated_type) @declaration.type.alias.associated
 (associated_type bounds: (trait_bounds bounds: (_) @bounds))
 (mod_item) @declaration.mod
 (mod_item_inline body: (declaration_list declarations: (_) @statements))
@@ -412,10 +412,10 @@
 ((last_match_arm trailing_comma: _ @dropped) (#set! reason "the last arm's optional comma is a position, not a fact"))
 (use_as_clause) @declaration.import.specifier
 (use_as_clause alias: (_) @name)
-(use_list) @clause.import.list
+(use_list) @declaration.import.list
 (use_list (use_clauses item: (_) @items))
-(scoped_use_list) @clause.import.list.scoped
-(use_wildcard) @clause.import.wildcard
+(scoped_use_list) @declaration.import.list.scoped
+(use_wildcard) @declaration.import.wildcard
 (use_wildcard (use_wildcard_group path: (_) @path))
 (macro_rule) @macro.clause.case.match
 (macro_rule left: (_) @matcher right: (_) @transcriber)

@@ -15079,11 +15079,13 @@ export interface ExportDeclarationFrom {
 	readonly _type_only: boolean;
 	readonly _export_clause: ReexportClause;
 	readonly _source: String;
+	readonly _attributes?: ImportAttribute;
 	readonly _terminator: TSKindId.AutomaticSemicolon | TSKindId.Semi;
 	readonly __slotNames__?: {
 		readonly _type_only: 'typeOnly';
 		readonly _export_clause: 'exportClause';
 		readonly _source: 'source';
+		readonly _attributes: 'attributes';
 		readonly _terminator: 'terminator';
 	};
 	readonly __inputHints__?: {
@@ -15097,6 +15099,12 @@ export interface ExportDeclarationFrom {
 	readonly __looseHints__?: {
 		readonly export_clause: NonEmptyArray<ReexportSpecifier> | ReexportSpecifiers;
 		readonly source: BareArray<StringDouble, 'elements'>;
+		readonly attributes?: NonEmptyArray<{
+			readonly $type: TSKindId.Pair;
+			readonly __slotHints__?: Pair['__slotHints__'];
+			readonly __draftSlots__?: Pair['__draftSlots__'];
+			readonly key: () => Identifier | String;
+		}>;
 		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi;
 	};
 	readonly __bareNodes__?: {
@@ -15110,20 +15118,24 @@ export interface ExportDeclarationFrom {
 		readonly typeOnly: SlotHint<NonNullable<T.ExportDeclarationFrom.Config>['typeOnly'], true>;
 		readonly exportClause: SlotHint<NonNullable<T.ExportDeclarationFrom.Config>['exportClause']>;
 		readonly source: SlotHint<T.String>;
+		readonly attributes: SlotHint<T.ImportAttribute, true>;
 		readonly terminator: SlotHint<NonNullable<T.ExportDeclarationFrom.Options>['terminator']>;
 		readonly $placed: {
 			readonly exportClause: PlacedHint<T.ExportDeclarationFrom.LooseConfig['exportClause'], _N4, _N4>;
 			readonly source: PlacedHint<T.ExportDeclarationFrom.LooseConfig['source'], never, never>;
+			readonly attributes: PlacedHint<T.ExportDeclarationFrom.LooseConfig['attributes'], never, never>;
 		};
 		readonly $listSlots: {
 			readonly exportClause: ListSlotHint<T.ReexportClause.BuildArgs | [readonly []]>;
 			readonly source: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
+			readonly attributes: ListSlotHint<ArrayArgs<T.ImportAttributeElements.BuildArgs>, true>;
 		};
 	};
 	readonly __draftSlots__?: DraftSlots<ExportDeclarationFrom>;
 	readonly typeOnly: () => boolean;
 	readonly exportClause: () => readonly ReexportSpecifier[];
 	readonly source: () => String;
+	readonly attributes: () => ImportAttribute | undefined;
 	readonly terminator: () => TSKindId.AutomaticSemicolon | TSKindId.Semi;
 }
 
@@ -15132,11 +15144,13 @@ export interface ExportDeclarationNamespace {
 	readonly _type_only: boolean;
 	readonly _names: NamespaceExport;
 	readonly _source: String;
+	readonly _attributes?: ImportAttribute;
 	readonly _terminator: TSKindId.AutomaticSemicolon | TSKindId.Semi;
 	readonly __slotNames__?: {
 		readonly _type_only: 'typeOnly';
 		readonly _names: 'names';
 		readonly _source: 'source';
+		readonly _attributes: 'attributes';
 		readonly _terminator: 'terminator';
 	};
 	readonly __inputHints__?: {
@@ -15146,6 +15160,12 @@ export interface ExportDeclarationNamespace {
 	readonly __looseHints__?: {
 		readonly names: BareArray<StringDouble, 'elements'>;
 		readonly source: BareArray<StringDouble, 'elements'>;
+		readonly attributes?: NonEmptyArray<{
+			readonly $type: TSKindId.Pair;
+			readonly __slotHints__?: Pair['__slotHints__'];
+			readonly __draftSlots__?: Pair['__draftSlots__'];
+			readonly key: () => Identifier | String;
+		}>;
 		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi;
 	};
 	readonly __bareNodes__?: {
@@ -15158,20 +15178,24 @@ export interface ExportDeclarationNamespace {
 		readonly typeOnly: SlotHint<NonNullable<T.ExportDeclarationNamespace.Config>['typeOnly'], true>;
 		readonly names: SlotHint<T.NamespaceExport>;
 		readonly source: SlotHint<T.String>;
+		readonly attributes: SlotHint<T.ImportAttribute, true>;
 		readonly terminator: SlotHint<NonNullable<T.ExportDeclarationNamespace.Options>['terminator']>;
 		readonly $placed: {
 			readonly names: PlacedHint<T.ExportDeclarationNamespace.LooseConfig['names'], _N4, never>;
 			readonly source: PlacedHint<T.ExportDeclarationNamespace.LooseConfig['source'], never, never>;
+			readonly attributes: PlacedHint<T.ExportDeclarationNamespace.LooseConfig['attributes'], never, never>;
 		};
 		readonly $listSlots: {
 			readonly names: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
 			readonly source: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
+			readonly attributes: ListSlotHint<ArrayArgs<T.ImportAttributeElements.BuildArgs>, true>;
 		};
 	};
 	readonly __draftSlots__?: DraftSlots<ExportDeclarationNamespace>;
 	readonly typeOnly: () => boolean;
 	readonly names: () => NamespaceExport;
 	readonly source: () => String;
+	readonly attributes: () => ImportAttribute | undefined;
 	readonly terminator: () => TSKindId.AutomaticSemicolon | TSKindId.Semi;
 }
 
@@ -15179,10 +15203,12 @@ export interface ExportDeclarationAll {
 	readonly $type: TSKindId.ExportDeclarationAll;
 	readonly _type_only: boolean;
 	readonly _source: String;
+	readonly _attributes?: ImportAttribute;
 	readonly _terminator: TSKindId.AutomaticSemicolon | TSKindId.Semi;
 	readonly __slotNames__?: {
 		readonly _type_only: 'typeOnly';
 		readonly _source: 'source';
+		readonly _attributes: 'attributes';
 		readonly _terminator: 'terminator';
 	};
 	readonly __inputHints__?: {
@@ -15191,6 +15217,12 @@ export interface ExportDeclarationAll {
 	};
 	readonly __looseHints__?: {
 		readonly source: BareArray<StringDouble, 'elements'>;
+		readonly attributes?: NonEmptyArray<{
+			readonly $type: TSKindId.Pair;
+			readonly __slotHints__?: Pair['__slotHints__'];
+			readonly __draftSlots__?: Pair['__draftSlots__'];
+			readonly key: () => Identifier | String;
+		}>;
 		readonly terminator?: TSKindId.AutomaticSemicolon | TSKindId.Semi;
 	};
 	readonly __bareNodes__?: {
@@ -15199,17 +15231,21 @@ export interface ExportDeclarationAll {
 	readonly __slotHints__?: {
 		readonly typeOnly: SlotHint<NonNullable<T.ExportDeclarationAll.Config>['typeOnly'], true>;
 		readonly source: SlotHint<T.String>;
+		readonly attributes: SlotHint<T.ImportAttribute, true>;
 		readonly terminator: SlotHint<NonNullable<T.ExportDeclarationAll.Options>['terminator']>;
 		readonly $placed: {
 			readonly source: PlacedHint<T.ExportDeclarationAll.LooseConfig['source'], never, never>;
+			readonly attributes: PlacedHint<T.ExportDeclarationAll.LooseConfig['attributes'], never, never>;
 		};
 		readonly $listSlots: {
 			readonly source: ListSlotHint<ArrayArgs<T.StringDouble.BuildArgs> | [readonly []]>;
+			readonly attributes: ListSlotHint<ArrayArgs<T.ImportAttributeElements.BuildArgs>, true>;
 		};
 	};
 	readonly __draftSlots__?: DraftSlots<ExportDeclarationAll>;
 	readonly typeOnly: () => boolean;
 	readonly source: () => String;
+	readonly attributes: () => ImportAttribute | undefined;
 	readonly terminator: () => TSKindId.AutomaticSemicolon | TSKindId.Semi;
 }
 

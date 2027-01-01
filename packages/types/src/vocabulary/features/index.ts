@@ -326,6 +326,7 @@ export type { StaticTypes } from './type-annotations/static-types/index.ts';
 export type { StringInterpolation } from './string-interpolation/index.ts';
 export type { StructAttributes } from './attributes/struct-attributes/index.ts';
 export type { StructConformance } from './struct-conformance/index.ts';
+export type { StructEmbedding } from './structs/struct-embedding/index.ts';
 export type { StructFieldInitializers } from './structs/struct-field-initializers/index.ts';
 export type { StructLiterals } from './structs/struct-literals/index.ts';
 export type { StructMembers } from './structs/struct-members/index.ts';

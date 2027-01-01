@@ -92323,8 +92323,8 @@
     "kind": "roundtrip",
     "pattern": "import_attribute",
     "sourceIn": "assert { type: 'css' }",
-    "wrappedOffset": 32,
-    "wrappedText": "import something from 'foo.css' assert { type: 'css' }"
+    "wrappedOffset": 25,
+    "wrappedText": "export * from \"./a.json\" assert { type: 'css' };"
   },
   {
     "expectedOutput": "type: 'css'",
@@ -92366,8 +92366,8 @@
     "kind": "roundtrip",
     "pattern": "import_attribute_elements",
     "sourceIn": "type: 'css'",
-    "wrappedOffset": 41,
-    "wrappedText": "import something from 'foo.css' assert { type: 'css' }"
+    "wrappedOffset": 32,
+    "wrappedText": "export * from \"./a.json\" with { type: 'css' };"
   },
   {
     "expectedOutput": "type: 'css'",
@@ -92400,8 +92400,8 @@
     "kind": "roundtrip",
     "pattern": "pair",
     "sourceIn": "type: 'css'",
-    "wrappedOffset": 41,
-    "wrappedText": "import something from 'foo.css' assert { type: 'css' }"
+    "wrappedOffset": 32,
+    "wrappedText": "export * from \"./a.json\" with { type: 'css' };"
   },
   {
     "expectedOutput": "\nenum T {\n  A,\n  B,\n}\n",
@@ -161011,5 +161011,1059 @@
     "sourceIn": "= V",
     "wrappedOffset": 14,
     "wrappedText": "function _f<T = V>() {}"
+  },
+  {
+    "expectedOutput": "\nexport * from \"./a.json\" with { type: \"json\" };\nexport * as b from \"./b.json\" with { type: \"json\" };\nexport { default as c } from \"./c.json\" with { type: \"json\" };\n",
+    "grammar": "typescript",
+    "input": {
+      "$_layout": {},
+      "$errors": [],
+      "$type": 195,
+      "_statements": [
+        {
+          "$type": 507,
+          "_attributes": {
+            "$type": 209,
+            "_elements": {
+              "$_layout": {
+                "trailing": false
+              },
+              "$type": 394,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$type": 298,
+                  "_key": {
+                    "$text": "type",
+                    "$type": 1
+                  },
+                  "_value": {
+                    "$type": 439,
+                    "_elements": [
+                      {
+                        "$text": "json",
+                        "$type": 107
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "_operator": 41
+          },
+          "_source": {
+            "$type": 439,
+            "_elements": [
+              {
+                "$text": "./a.json",
+                "$type": 107
+              }
+            ]
+          },
+          "_terminator": 48,
+          "_type_only": false
+        },
+        {
+          "$type": 506,
+          "_attributes": {
+            "$type": 209,
+            "_elements": {
+              "$_layout": {
+                "trailing": false
+              },
+              "$type": 394,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$type": 298,
+                  "_key": {
+                    "$text": "type",
+                    "$type": 1
+                  },
+                  "_value": {
+                    "$type": 439,
+                    "_elements": [
+                      {
+                        "$text": "json",
+                        "$type": 107
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "_operator": 41
+          },
+          "_names": {
+            "$type": 197,
+            "_module_export_name": {
+              "$text": "b",
+              "$type": 1
+            }
+          },
+          "_source": {
+            "$type": 439,
+            "_elements": [
+              {
+                "$text": "./b.json",
+                "$type": 107
+              }
+            ]
+          },
+          "_terminator": 48,
+          "_type_only": false
+        },
+        {
+          "$type": 505,
+          "_attributes": {
+            "$type": 209,
+            "_elements": {
+              "$_layout": {
+                "trailing": false
+              },
+              "$type": 394,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$type": 298,
+                  "_key": {
+                    "$text": "type",
+                    "$type": 1
+                  },
+                  "_value": {
+                    "$type": 439,
+                    "_elements": [
+                      {
+                        "$text": "json",
+                        "$type": 107
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "_operator": 41
+          },
+          "_export_clause": {
+            "$type": 399,
+            "_specifiers": {
+              "$_layout": {
+                "trailing": false
+              },
+              "$type": 398,
+              "_delimiter": 0,
+              "_item": [
+                {
+                  "$type": 395,
+                  "_export": 7,
+                  "_name": {
+                    "$text": "c",
+                    "$type": 1
+                  },
+                  "_type_only": false
+                }
+              ]
+            }
+          },
+          "_source": {
+            "$type": 439,
+            "_elements": [
+              {
+                "$text": "./c.json",
+                "$type": 107
+              }
+            ]
+          },
+          "_terminator": 48,
+          "_type_only": false
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "program",
+    "source": "\nexport * from \"./a.json\" with { type: \"json\" };\nexport * as b from \"./b.json\" with { type: \"json\" };\nexport { default as c } from \"./c.json\" with { type: \"json\" };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(program statements: (export_declaration_all source: (string_double elements: (string_fragment)) attributes: (import_attribute elements: (import_attribute_elements item: (pair key: (identifier) value: (string_double elements: (string_fragment)))))) statements: (export_declaration_namespace names: (namespace_export (identifier)) source: (string_double elements: (string_fragment)) attributes: (import_attribute elements: (import_attribute_elements item: (pair key: (identifier) value: (string_double elements: (string_fragment)))))) statements: (export_declaration_from export_clause: (reexport_clause specifiers: (reexport_specifiers item: (reexport_specifier name: (identifier)))) source: (string_double elements: (string_fragment)) attributes: (import_attribute elements: (import_attribute_elements item: (pair key: (identifier) value: (string_double elements: (string_fragment)))))))",
+    "expectedSourceOut": "\nexport * from \"./a.json\" with { type: \"json\" };\nexport * as b from \"./b.json\" with { type: \"json\" };\nexport { default as c } from \"./c.json\" with { type: \"json\" };\n",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "program",
+    "sourceIn": "\nexport * from \"./a.json\" with { type: \"json\" };\nexport * as b from \"./b.json\" with { type: \"json\" };\nexport { default as c } from \"./c.json\" with { type: \"json\" };\n",
+    "wrappedOffset": 0,
+    "wrappedText": "\nexport * from \"./a.json\" with { type: \"json\" };\nexport * as b from \"./b.json\" with { type: \"json\" };\nexport { default as c } from \"./c.json\" with { type: \"json\" };\n"
+  },
+  {
+    "expectedOutput": "export * from \"./a.json\" with { type: \"json\" };",
+    "grammar": "typescript",
+    "input": {
+      "$type": 507,
+      "_attributes": {
+        "$type": 209,
+        "_elements": {
+          "$_layout": {
+            "trailing": false
+          },
+          "$type": 394,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$type": 298,
+              "_key": {
+                "$text": "type",
+                "$type": 1
+              },
+              "_value": {
+                "$type": 439,
+                "_elements": [
+                  {
+                    "$text": "json",
+                    "$type": 107
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "_operator": 41
+      },
+      "_source": {
+        "$type": 439,
+        "_elements": [
+          {
+            "$text": "./a.json",
+            "$type": 107
+          }
+        ]
+      },
+      "_terminator": 48,
+      "_type_only": false
+    },
+    "kind": "render",
+    "pattern": "export_declaration_all",
+    "source": "\nexport * from \"./a.json\" with { type: \"json\" };\nexport * as b from \"./b.json\" with { type: \"json\" };\nexport { default as c } from \"./c.json\" with { type: \"json\" };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(export_declaration_all source: (string_double elements: (string_fragment)) attributes: (import_attribute elements: (import_attribute_elements item: (pair key: (identifier) value: (string_double elements: (string_fragment))))))",
+    "expectedSourceOut": "export * from \"./a.json\" with { type: \"json\" };",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "export_declaration_all",
+    "sourceIn": "export * from \"./a.json\" with { type: \"json\" };",
+    "wrappedOffset": 0,
+    "wrappedText": "export * from \"./a.json\" with { type: \"json\" };"
+  },
+  {
+    "expectedOutput": "\"./a.json\"",
+    "grammar": "typescript",
+    "input": {
+      "$type": 439,
+      "_elements": [
+        {
+          "$text": "./a.json",
+          "$type": 107
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "string_double",
+    "source": "\nexport * from \"./a.json\" with { type: \"json\" };\nexport * as b from \"./b.json\" with { type: \"json\" };\nexport { default as c } from \"./c.json\" with { type: \"json\" };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(string_double elements: (string_fragment))",
+    "expectedSourceOut": "\"./a.json\"",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "string_double",
+    "sourceIn": "\"./a.json\"",
+    "wrappedOffset": 8,
+    "wrappedText": "let _ = \"./a.json\";"
+  },
+  {
+    "expectedOutput": "\"json\"",
+    "grammar": "typescript",
+    "input": {
+      "$type": 439,
+      "_elements": [
+        {
+          "$text": "json",
+          "$type": 107
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "string_double",
+    "source": "\nexport * from \"./a.json\" with { type: \"json\" };\nexport * as b from \"./b.json\" with { type: \"json\" };\nexport { default as c } from \"./c.json\" with { type: \"json\" };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(string_double elements: (string_fragment))",
+    "expectedSourceOut": "\"json\"",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "string_double",
+    "sourceIn": "\"json\"",
+    "wrappedOffset": 8,
+    "wrappedText": "let _ = \"json\";"
+  },
+  {
+    "expectedOutput": "\"./b.json\"",
+    "grammar": "typescript",
+    "input": {
+      "$type": 439,
+      "_elements": [
+        {
+          "$text": "./b.json",
+          "$type": 107
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "string_double",
+    "source": "\nexport * from \"./a.json\" with { type: \"json\" };\nexport * as b from \"./b.json\" with { type: \"json\" };\nexport { default as c } from \"./c.json\" with { type: \"json\" };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(string_double elements: (string_fragment))",
+    "expectedSourceOut": "\"./b.json\"",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "string_double",
+    "sourceIn": "\"./b.json\"",
+    "wrappedOffset": 8,
+    "wrappedText": "let _ = \"./b.json\";"
+  },
+  {
+    "expectedOutput": "\"json\"",
+    "grammar": "typescript",
+    "input": {
+      "$type": 439,
+      "_elements": [
+        {
+          "$text": "json",
+          "$type": 107
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "string_double",
+    "source": "\nexport * from \"./a.json\" with { type: \"json\" };\nexport * as b from \"./b.json\" with { type: \"json\" };\nexport { default as c } from \"./c.json\" with { type: \"json\" };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(string_double elements: (string_fragment))",
+    "expectedSourceOut": "\"json\"",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "string_double",
+    "sourceIn": "\"json\"",
+    "wrappedOffset": 8,
+    "wrappedText": "let _ = \"json\";"
+  },
+  {
+    "expectedOutput": "\"./c.json\"",
+    "grammar": "typescript",
+    "input": {
+      "$type": 439,
+      "_elements": [
+        {
+          "$text": "./c.json",
+          "$type": 107
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "string_double",
+    "source": "\nexport * from \"./a.json\" with { type: \"json\" };\nexport * as b from \"./b.json\" with { type: \"json\" };\nexport { default as c } from \"./c.json\" with { type: \"json\" };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(string_double elements: (string_fragment))",
+    "expectedSourceOut": "\"./c.json\"",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "string_double",
+    "sourceIn": "\"./c.json\"",
+    "wrappedOffset": 8,
+    "wrappedText": "let _ = \"./c.json\";"
+  },
+  {
+    "expectedOutput": "\"json\"",
+    "grammar": "typescript",
+    "input": {
+      "$type": 439,
+      "_elements": [
+        {
+          "$text": "json",
+          "$type": 107
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "string_double",
+    "source": "\nexport * from \"./a.json\" with { type: \"json\" };\nexport * as b from \"./b.json\" with { type: \"json\" };\nexport { default as c } from \"./c.json\" with { type: \"json\" };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(string_double elements: (string_fragment))",
+    "expectedSourceOut": "\"json\"",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "string_double",
+    "sourceIn": "\"json\"",
+    "wrappedOffset": 8,
+    "wrappedText": "let _ = \"json\";"
+  },
+  {
+    "expectedOutput": "with { type: \"json\" }",
+    "grammar": "typescript",
+    "input": {
+      "$type": 209,
+      "_elements": {
+        "$_layout": {
+          "trailing": false
+        },
+        "$type": 394,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$type": 298,
+            "_key": {
+              "$text": "type",
+              "$type": 1
+            },
+            "_value": {
+              "$type": 439,
+              "_elements": [
+                {
+                  "$text": "json",
+                  "$type": 107
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "_operator": 41
+    },
+    "kind": "render",
+    "pattern": "import_attribute",
+    "source": "\nexport * from \"./a.json\" with { type: \"json\" };\nexport * as b from \"./b.json\" with { type: \"json\" };\nexport { default as c } from \"./c.json\" with { type: \"json\" };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(import_attribute elements: (import_attribute_elements item: (pair key: (identifier) value: (string_double elements: (string_fragment)))))",
+    "expectedSourceOut": "with { type: \"json\" }",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "import_attribute",
+    "sourceIn": "with { type: \"json\" }",
+    "wrappedOffset": 25,
+    "wrappedText": "export * from \"./a.json\" with { type: \"json\" };"
+  },
+  {
+    "expectedOutput": "with { type: \"json\" }",
+    "grammar": "typescript",
+    "input": {
+      "$type": 209,
+      "_elements": {
+        "$_layout": {
+          "trailing": false
+        },
+        "$type": 394,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$type": 298,
+            "_key": {
+              "$text": "type",
+              "$type": 1
+            },
+            "_value": {
+              "$type": 439,
+              "_elements": [
+                {
+                  "$text": "json",
+                  "$type": 107
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "_operator": 41
+    },
+    "kind": "render",
+    "pattern": "import_attribute",
+    "source": "\nexport * from \"./a.json\" with { type: \"json\" };\nexport * as b from \"./b.json\" with { type: \"json\" };\nexport { default as c } from \"./c.json\" with { type: \"json\" };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(import_attribute elements: (import_attribute_elements item: (pair key: (identifier) value: (string_double elements: (string_fragment)))))",
+    "expectedSourceOut": "with { type: \"json\" }",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "import_attribute",
+    "sourceIn": "with { type: \"json\" }",
+    "wrappedOffset": 25,
+    "wrappedText": "export * from \"./a.json\" with { type: \"json\" };"
+  },
+  {
+    "expectedOutput": "with { type: \"json\" }",
+    "grammar": "typescript",
+    "input": {
+      "$type": 209,
+      "_elements": {
+        "$_layout": {
+          "trailing": false
+        },
+        "$type": 394,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$type": 298,
+            "_key": {
+              "$text": "type",
+              "$type": 1
+            },
+            "_value": {
+              "$type": 439,
+              "_elements": [
+                {
+                  "$text": "json",
+                  "$type": 107
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "_operator": 41
+    },
+    "kind": "render",
+    "pattern": "import_attribute",
+    "source": "\nexport * from \"./a.json\" with { type: \"json\" };\nexport * as b from \"./b.json\" with { type: \"json\" };\nexport { default as c } from \"./c.json\" with { type: \"json\" };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(import_attribute elements: (import_attribute_elements item: (pair key: (identifier) value: (string_double elements: (string_fragment)))))",
+    "expectedSourceOut": "with { type: \"json\" }",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "import_attribute",
+    "sourceIn": "with { type: \"json\" }",
+    "wrappedOffset": 25,
+    "wrappedText": "export * from \"./a.json\" with { type: \"json\" };"
+  },
+  {
+    "expectedOutput": "type: \"json\"",
+    "grammar": "typescript",
+    "input": {
+      "$_layout": {
+        "trailing": false
+      },
+      "$type": 394,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$type": 298,
+          "_key": {
+            "$text": "type",
+            "$type": 1
+          },
+          "_value": {
+            "$type": 439,
+            "_elements": [
+              {
+                "$text": "json",
+                "$type": 107
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "import_attribute_elements",
+    "source": "\nexport * from \"./a.json\" with { type: \"json\" };\nexport * as b from \"./b.json\" with { type: \"json\" };\nexport { default as c } from \"./c.json\" with { type: \"json\" };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(import_attribute_elements item: (pair key: (identifier) value: (string_double elements: (string_fragment))))",
+    "expectedSourceOut": "type: \"json\"",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "import_attribute_elements",
+    "sourceIn": "type: \"json\"",
+    "wrappedOffset": 32,
+    "wrappedText": "export * from \"./a.json\" with { type: \"json\" };"
+  },
+  {
+    "expectedOutput": "type: \"json\"",
+    "grammar": "typescript",
+    "input": {
+      "$_layout": {
+        "trailing": false
+      },
+      "$type": 394,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$type": 298,
+          "_key": {
+            "$text": "type",
+            "$type": 1
+          },
+          "_value": {
+            "$type": 439,
+            "_elements": [
+              {
+                "$text": "json",
+                "$type": 107
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "import_attribute_elements",
+    "source": "\nexport * from \"./a.json\" with { type: \"json\" };\nexport * as b from \"./b.json\" with { type: \"json\" };\nexport { default as c } from \"./c.json\" with { type: \"json\" };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(import_attribute_elements item: (pair key: (identifier) value: (string_double elements: (string_fragment))))",
+    "expectedSourceOut": "type: \"json\"",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "import_attribute_elements",
+    "sourceIn": "type: \"json\"",
+    "wrappedOffset": 32,
+    "wrappedText": "export * from \"./a.json\" with { type: \"json\" };"
+  },
+  {
+    "expectedOutput": "type: \"json\"",
+    "grammar": "typescript",
+    "input": {
+      "$_layout": {
+        "trailing": false
+      },
+      "$type": 394,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$type": 298,
+          "_key": {
+            "$text": "type",
+            "$type": 1
+          },
+          "_value": {
+            "$type": 439,
+            "_elements": [
+              {
+                "$text": "json",
+                "$type": 107
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "import_attribute_elements",
+    "source": "\nexport * from \"./a.json\" with { type: \"json\" };\nexport * as b from \"./b.json\" with { type: \"json\" };\nexport { default as c } from \"./c.json\" with { type: \"json\" };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(import_attribute_elements item: (pair key: (identifier) value: (string_double elements: (string_fragment))))",
+    "expectedSourceOut": "type: \"json\"",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "import_attribute_elements",
+    "sourceIn": "type: \"json\"",
+    "wrappedOffset": 32,
+    "wrappedText": "export * from \"./a.json\" with { type: \"json\" };"
+  },
+  {
+    "expectedOutput": "type: \"json\"",
+    "grammar": "typescript",
+    "input": {
+      "$type": 298,
+      "_key": {
+        "$text": "type",
+        "$type": 1
+      },
+      "_value": {
+        "$type": 439,
+        "_elements": [
+          {
+            "$text": "json",
+            "$type": 107
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "pair",
+    "source": "\nexport * from \"./a.json\" with { type: \"json\" };\nexport * as b from \"./b.json\" with { type: \"json\" };\nexport { default as c } from \"./c.json\" with { type: \"json\" };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(pair key: (identifier) value: (string_double elements: (string_fragment)))",
+    "expectedSourceOut": "type: \"json\"",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "pair",
+    "sourceIn": "type: \"json\"",
+    "wrappedOffset": 32,
+    "wrappedText": "export * from \"./a.json\" with { type: \"json\" };"
+  },
+  {
+    "expectedOutput": "type: \"json\"",
+    "grammar": "typescript",
+    "input": {
+      "$type": 298,
+      "_key": {
+        "$text": "type",
+        "$type": 1
+      },
+      "_value": {
+        "$type": 439,
+        "_elements": [
+          {
+            "$text": "json",
+            "$type": 107
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "pair",
+    "source": "\nexport * from \"./a.json\" with { type: \"json\" };\nexport * as b from \"./b.json\" with { type: \"json\" };\nexport { default as c } from \"./c.json\" with { type: \"json\" };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(pair key: (identifier) value: (string_double elements: (string_fragment)))",
+    "expectedSourceOut": "type: \"json\"",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "pair",
+    "sourceIn": "type: \"json\"",
+    "wrappedOffset": 32,
+    "wrappedText": "export * from \"./a.json\" with { type: \"json\" };"
+  },
+  {
+    "expectedOutput": "type: \"json\"",
+    "grammar": "typescript",
+    "input": {
+      "$type": 298,
+      "_key": {
+        "$text": "type",
+        "$type": 1
+      },
+      "_value": {
+        "$type": 439,
+        "_elements": [
+          {
+            "$text": "json",
+            "$type": 107
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "pair",
+    "source": "\nexport * from \"./a.json\" with { type: \"json\" };\nexport * as b from \"./b.json\" with { type: \"json\" };\nexport { default as c } from \"./c.json\" with { type: \"json\" };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(pair key: (identifier) value: (string_double elements: (string_fragment)))",
+    "expectedSourceOut": "type: \"json\"",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "pair",
+    "sourceIn": "type: \"json\"",
+    "wrappedOffset": 32,
+    "wrappedText": "export * from \"./a.json\" with { type: \"json\" };"
+  },
+  {
+    "expectedOutput": "export * as b from \"./b.json\" with { type: \"json\" };",
+    "grammar": "typescript",
+    "input": {
+      "$type": 506,
+      "_attributes": {
+        "$type": 209,
+        "_elements": {
+          "$_layout": {
+            "trailing": false
+          },
+          "$type": 394,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$type": 298,
+              "_key": {
+                "$text": "type",
+                "$type": 1
+              },
+              "_value": {
+                "$type": 439,
+                "_elements": [
+                  {
+                    "$text": "json",
+                    "$type": 107
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "_operator": 41
+      },
+      "_names": {
+        "$type": 197,
+        "_module_export_name": {
+          "$text": "b",
+          "$type": 1
+        }
+      },
+      "_source": {
+        "$type": 439,
+        "_elements": [
+          {
+            "$text": "./b.json",
+            "$type": 107
+          }
+        ]
+      },
+      "_terminator": 48,
+      "_type_only": false
+    },
+    "kind": "render",
+    "pattern": "export_declaration_namespace",
+    "source": "\nexport * from \"./a.json\" with { type: \"json\" };\nexport * as b from \"./b.json\" with { type: \"json\" };\nexport { default as c } from \"./c.json\" with { type: \"json\" };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(export_declaration_namespace names: (namespace_export (identifier)) source: (string_double elements: (string_fragment)) attributes: (import_attribute elements: (import_attribute_elements item: (pair key: (identifier) value: (string_double elements: (string_fragment))))))",
+    "expectedSourceOut": "export * as b from \"./b.json\" with { type: \"json\" };",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "export_declaration_namespace",
+    "sourceIn": "export * as b from \"./b.json\" with { type: \"json\" };",
+    "wrappedOffset": 0,
+    "wrappedText": "export * as b from \"./b.json\" with { type: \"json\" };"
+  },
+  {
+    "expectedOutput": "* as b",
+    "grammar": "typescript",
+    "input": {
+      "$type": 197,
+      "_module_export_name": {
+        "$text": "b",
+        "$type": 1
+      }
+    },
+    "kind": "render",
+    "pattern": "namespace_export",
+    "source": "\nexport * from \"./a.json\" with { type: \"json\" };\nexport * as b from \"./b.json\" with { type: \"json\" };\nexport { default as c } from \"./c.json\" with { type: \"json\" };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(namespace_export (identifier))",
+    "expectedSourceOut": "* as b",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "namespace_export",
+    "sourceIn": "* as b",
+    "wrappedOffset": 7,
+    "wrappedText": "export * as b from \"m\";"
+  },
+  {
+    "expectedOutput": "export { default as c } from \"./c.json\" with { type: \"json\" };",
+    "grammar": "typescript",
+    "input": {
+      "$type": 505,
+      "_attributes": {
+        "$type": 209,
+        "_elements": {
+          "$_layout": {
+            "trailing": false
+          },
+          "$type": 394,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$type": 298,
+              "_key": {
+                "$text": "type",
+                "$type": 1
+              },
+              "_value": {
+                "$type": 439,
+                "_elements": [
+                  {
+                    "$text": "json",
+                    "$type": 107
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "_operator": 41
+      },
+      "_export_clause": {
+        "$type": 399,
+        "_specifiers": {
+          "$_layout": {
+            "trailing": false
+          },
+          "$type": 398,
+          "_delimiter": 0,
+          "_item": [
+            {
+              "$type": 395,
+              "_export": 7,
+              "_name": {
+                "$text": "c",
+                "$type": 1
+              },
+              "_type_only": false
+            }
+          ]
+        }
+      },
+      "_source": {
+        "$type": 439,
+        "_elements": [
+          {
+            "$text": "./c.json",
+            "$type": 107
+          }
+        ]
+      },
+      "_terminator": 48,
+      "_type_only": false
+    },
+    "kind": "render",
+    "pattern": "export_declaration_from",
+    "source": "\nexport * from \"./a.json\" with { type: \"json\" };\nexport * as b from \"./b.json\" with { type: \"json\" };\nexport { default as c } from \"./c.json\" with { type: \"json\" };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(export_declaration_from export_clause: (reexport_clause specifiers: (reexport_specifiers item: (reexport_specifier name: (identifier)))) source: (string_double elements: (string_fragment)) attributes: (import_attribute elements: (import_attribute_elements item: (pair key: (identifier) value: (string_double elements: (string_fragment))))))",
+    "expectedSourceOut": "export { default as c } from \"./c.json\" with { type: \"json\" };",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "export_declaration_from",
+    "sourceIn": "export { default as c } from \"./c.json\" with { type: \"json\" };",
+    "wrappedOffset": 0,
+    "wrappedText": "export { default as c } from \"./c.json\" with { type: \"json\" };"
+  },
+  {
+    "expectedOutput": "{ default as c }",
+    "grammar": "typescript",
+    "input": {
+      "$type": 399,
+      "_specifiers": {
+        "$_layout": {
+          "trailing": false
+        },
+        "$type": 398,
+        "_delimiter": 0,
+        "_item": [
+          {
+            "$type": 395,
+            "_export": 7,
+            "_name": {
+              "$text": "c",
+              "$type": 1
+            },
+            "_type_only": false
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "reexport_clause",
+    "source": "\nexport * from \"./a.json\" with { type: \"json\" };\nexport * as b from \"./b.json\" with { type: \"json\" };\nexport { default as c } from \"./c.json\" with { type: \"json\" };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(reexport_clause specifiers: (reexport_specifiers item: (reexport_specifier name: (identifier))))",
+    "expectedSourceOut": "{ default as c }",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "reexport_clause",
+    "sourceIn": "{ default as c }",
+    "wrappedOffset": 7,
+    "wrappedText": "export { default as c } from \"m\";"
+  },
+  {
+    "expectedOutput": "default as c",
+    "grammar": "typescript",
+    "input": {
+      "$_layout": {
+        "trailing": false
+      },
+      "$type": 398,
+      "_delimiter": 0,
+      "_item": [
+        {
+          "$type": 395,
+          "_export": 7,
+          "_name": {
+            "$text": "c",
+            "$type": 1
+          },
+          "_type_only": false
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "reexport_specifiers",
+    "source": "\nexport * from \"./a.json\" with { type: \"json\" };\nexport * as b from \"./b.json\" with { type: \"json\" };\nexport { default as c } from \"./c.json\" with { type: \"json\" };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(reexport_specifiers item: (reexport_specifier name: (identifier)))",
+    "expectedSourceOut": "default as c",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "reexport_specifiers",
+    "sourceIn": "default as c",
+    "wrappedOffset": 9,
+    "wrappedText": "export { default as c } from \"m\";"
+  },
+  {
+    "expectedOutput": "default as c",
+    "grammar": "typescript",
+    "input": {
+      "$type": 395,
+      "_export": 7,
+      "_name": {
+        "$text": "c",
+        "$type": 1
+      },
+      "_type_only": false
+    },
+    "kind": "render",
+    "pattern": "reexport_specifier",
+    "source": "\nexport * from \"./a.json\" with { type: \"json\" };\nexport * as b from \"./b.json\" with { type: \"json\" };\nexport { default as c } from \"./c.json\" with { type: \"json\" };\n"
+  },
+  {
+    "edits": [],
+    "expectedReparseTree": "(reexport_specifier name: (identifier))",
+    "expectedSourceOut": "default as c",
+    "grammar": "typescript",
+    "kind": "roundtrip",
+    "pattern": "reexport_specifier",
+    "sourceIn": "default as c",
+    "wrappedOffset": 9,
+    "wrappedText": "export { default as c } from \"m\";"
   }
 ]

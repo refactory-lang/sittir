@@ -150,7 +150,7 @@
 			"onlyBuild": {}
 		},
 		"unread": [
-			"clause.import.wildcard",
+			"declaration.import.wildcard",
 			"comment.line",
 			"declaration.constant",
 			"declaration.import.specifier",
@@ -413,10 +413,10 @@
 			"declaration.type.struct.unit.private",
 			"declaration.type.struct.unit.public.internal",
 			"declaration.type.struct.unit.public.restricted",
-			"declaration.type.type_alias.private",
-			"declaration.type.type_alias.public",
-			"declaration.type.type_alias.public.internal",
-			"declaration.type.type_alias.public.restricted",
+			"declaration.type.alias.private",
+			"declaration.type.alias.public",
+			"declaration.type.alias.public.internal",
+			"declaration.type.alias.public.restricted",
 			"declaration.type.union",
 			"declaration.type.union.private",
 			"declaration.type.union.public.internal",
@@ -522,9 +522,6 @@
 				"expression.lambda.parameters, one item, no list": [
 					"expression.lambda.parameters takes no declaration.parameter",
 					"portable build: no typescript form of expression.lambda builds this structure (slots body, parameters, typeParameters, returnType)"
-				],
-				"statement.export.module, left out": [
-					"statement.export.names takes no declaration.export.namespace"
 				]
 			}
 		},
@@ -556,9 +553,6 @@
 				]
 			},
 			"a path of one fixed text builds from its $path alone, and the type asks for its text or value": {
-				"expression.call.import, only the path": [
-					"import"
-				],
 				"identifier.receiver, only the path": [
 					"this"
 				],
@@ -699,6 +693,12 @@
 					],
 					"expression.lambda.typeParameters, declaration.type_parameter": [
 						"portable build: no typescript form of expression.lambda builds this structure (slots body, parameters, typeParameters)"
+					],
+					"statement.export.attributes, attribute": [
+						"statement.export.attributes takes no attribute"
+					],
+					"statement.export.names, declaration.export.namespace": [
+						"statement.export.names takes no declaration.export.namespace"
 					],
 					"statement.loop.for_each.enumerate.target, declaration.variable.constant": [
 						"declaration.variable has no slot type"
@@ -1219,8 +1219,8 @@
 				"declaration.type.interface.public.name, a string": [
 					"portable build: declaration.type.interface.public with the stated name does not read as declaration.type.interface.public"
 				],
-				"declaration.type.type_alias.public.name, a string": [
-					"portable build: declaration.type.type_alias.public with the stated name does not read as declaration.type.type_alias.public"
+				"declaration.type.alias.public.name, a string": [
+					"portable build: declaration.type.alias.public with the stated name does not read as declaration.type.alias.public"
 				]
 			},
 			"the path's modifiers decide which slots it takes, and a type that said so would make every read of the path a union": {
@@ -1328,8 +1328,8 @@
 					"declaration.type.interface.public.name, identifier": [
 						"portable build: declaration.type.interface.public with the stated name does not read as declaration.type.interface.public"
 					],
-					"declaration.type.type_alias.public.name, identifier": [
-						"portable build: declaration.type.type_alias.public with the stated name does not read as declaration.type.type_alias.public"
+					"declaration.type.alias.public.name, identifier": [
+						"portable build: declaration.type.alias.public with the stated name does not read as declaration.type.alias.public"
 					]
 				},
 				"the path's modifiers decide which slots it takes, and a type that said so would make every read of the path a union": {
@@ -1525,38 +1525,6 @@
 					"statement.loop.for_each.value, literal.string.raw": [
 						"statement.loop.for_each.value takes no literal.string.raw"
 					]
-				},
-				"the type names a path whose kind the slot's build has no route for": {
-					"declaration.member.field.type, type.channel": [
-						"declaration.member.field.type takes no type.channel"
-					],
-					"declaration.member.field.type, type.channel.receive_only": [
-						"declaration.member.field.type takes no type.channel.receive_only"
-					],
-					"declaration.member.field.type, type.channel.send_only": [
-						"declaration.member.field.type takes no type.channel.send_only"
-					],
-					"declaration.member.field.type, type.declaration.interface": [
-						"declaration.member.field.type takes no type.declaration.interface"
-					],
-					"declaration.member.field.type, type.expression.collection.list": [
-						"declaration.member.field.type takes no type.expression.collection.list"
-					],
-					"declaration.member.field.type, type.expression.collection.map": [
-						"declaration.member.field.type takes no type.expression.collection.map"
-					],
-					"declaration.member.field.type, type.expression.collection.object": [
-						"declaration.member.field.type takes no type.expression.collection.object"
-					],
-					"declaration.member.field.type, type.expression.function": [
-						"declaration.member.field.type takes no type.expression.function"
-					],
-					"declaration.member.field.type, type.expression.parenthesized": [
-						"declaration.member.field.type takes no type.expression.parenthesized"
-					],
-					"declaration.member.field.type, type.expression.unary.underlying": [
-						"declaration.member.field.type takes no type.expression.unary.underlying"
-					]
 				}
 			},
 			"onlyBuild": {}
@@ -1577,7 +1545,7 @@
 			"declaration.type.interface",
 			"declaration.type.struct",
 			"declaration.type.struct.public",
-			"declaration.type.type_alias",
+			"declaration.type.alias",
 			"declaration.variable.public",
 			"expression.binary.arithmetic.divide",
 			"expression.binary.arithmetic.modulo",

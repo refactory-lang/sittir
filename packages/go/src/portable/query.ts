@@ -81,9 +81,7 @@ import {
 	reads77,
 	reads78,
 	reads79,
-	reads80,
-	reads81,
-	reads82
+	reads80
 } from './is.js';
 const plan0: QueryPlan = { op: 'and', of: [] };
 const plan1: QueryPlan = { op: 'is', types: [291], slots: { '287': 0 } };
@@ -117,7 +115,7 @@ const slot2 = (modifier: string) => {
 export const queryPaths: QueryPaths = (path: string) => {
 	switch (path) {
 		case 'clause':
-			return { kinds: [150, 214, 215, 218, 220, 281, 303], reads: reads0 };
+			return { kinds: [214, 215, 218, 220, 281, 303] };
 		case 'clause.case':
 			return { kinds: [214, 215, 218, 220, 281, 303] };
 		case 'clause.case.label':
@@ -128,10 +126,6 @@ export const queryPaths: QueryPaths = (path: string) => {
 			return { kinds: [220, 303] };
 		case 'clause.case.switch':
 			return { kinds: [214, 215, 218] };
-		case 'clause.import':
-			return { kinds: [150], reads: reads1 };
-		case 'clause.import.wildcard':
-			return { kinds: [150], reads: reads1 };
 		case 'comment':
 			return { kinds: [102, 103] };
 		case 'comment.block':
@@ -143,61 +137,70 @@ export const queryPaths: QueryPaths = (path: string) => {
 				kinds: [
 					150, 154, 156, 159, 160, 162, 164, 165, 166, 167, 168, 183, 199, 216, 237, 279, 280, 282, 283, 295, 296, 299,
 					302
-				],
-				reads: reads2
+				]
 			};
 		case 'declaration.constant':
 			return { kinds: [154, 279, 280] };
 		case 'declaration.constant.private':
-			return { kinds: [279, 280], reads: reads3 };
+			return { kinds: [279, 280], reads: reads0 };
 		case 'declaration.constant.public':
-			return { kinds: [279, 280], reads: reads4 };
+			return { kinds: [279, 280], reads: reads1 };
 		case 'declaration.function':
 			return { kinds: [159] };
 		case 'declaration.function.private':
-			return { kinds: [159], reads: reads5 };
+			return { kinds: [159], reads: reads2 };
 		case 'declaration.function.public':
-			return { kinds: [159], reads: reads6 };
+			return { kinds: [159], reads: reads3 };
 		case 'declaration.function.signature':
-			return { kinds: [159], reads: reads7 };
+			return { kinds: [159], reads: reads4 };
 		case 'declaration.function.signature.private':
-			return { kinds: [159], reads: reads8 };
+			return { kinds: [159], reads: reads5 };
 		case 'declaration.function.signature.public':
-			return { kinds: [159], reads: reads9 };
+			return { kinds: [159], reads: reads6 };
 		case 'declaration.function_expression':
 			return { kinds: [237] };
 		case 'declaration.import':
-			return { kinds: [150], reads: reads10 };
+			return { kinds: [150] };
 		case 'declaration.import.namespace':
-			return { kinds: [150], reads: reads10 };
+			return { kinds: [150], reads: reads7 };
+		case 'declaration.import.wildcard':
+			return { kinds: [150], reads: reads8 };
 		case 'declaration.member':
 			return { kinds: [154, 160, 183, 279, 280, 282, 283] };
 		case 'declaration.member.constant':
 			return { kinds: [154, 279, 280] };
 		case 'declaration.member.field':
 			return { kinds: [282, 283] };
+		case 'declaration.member.field.embedded':
+			return { kinds: [283] };
 		case 'declaration.member.field.private':
-			return { kinds: [282], reads: reads11 };
+			return { kinds: [282], reads: reads9 };
 		case 'declaration.member.field.public':
-			return { kinds: [282], reads: reads12 };
+			return { kinds: [282], reads: reads10 };
 		case 'declaration.member.method':
 			return { kinds: [160, 183] };
 		case 'declaration.member.method.private':
-			return { kinds: [160, 183], reads: reads13 };
+			return { kinds: [160, 183], reads: reads11 };
 		case 'declaration.member.method.public':
-			return { kinds: [160, 183], reads: reads14 };
+			return { kinds: [160, 183], reads: reads12 };
 		case 'declaration.member.method.signature':
-			return { kinds: [160, 183], reads: reads15 };
+			return { kinds: [160, 183], reads: reads13 };
 		case 'declaration.member.method.signature.private':
-			return { kinds: [160, 183], reads: reads16 };
+			return { kinds: [160, 183], reads: reads14 };
 		case 'declaration.member.method.signature.public':
-			return { kinds: [160, 183], reads: reads17 };
+			return { kinds: [160, 183], reads: reads15 };
 		case 'declaration.parameter':
 			return { kinds: [164, 165, 299] };
 		case 'declaration.parameter.variadic':
 			return { kinds: [165] };
 		case 'declaration.type':
 			return { kinds: [166, 167, 168] };
+		case 'declaration.type.alias':
+			return { kinds: [166] };
+		case 'declaration.type.alias.private':
+			return { kinds: [166], reads: reads16 };
+		case 'declaration.type.alias.public':
+			return { kinds: [166], reads: reads17 };
 		case 'declaration.type.definition':
 			return { kinds: [168], reads: reads18 };
 		case 'declaration.type.definition.private':
@@ -218,12 +221,6 @@ export const queryPaths: QueryPaths = (path: string) => {
 			return { kinds: [168], reads: reads25 };
 		case 'declaration.type.struct.public':
 			return { kinds: [168], reads: reads26 };
-		case 'declaration.type.type_alias':
-			return { kinds: [166] };
-		case 'declaration.type.type_alias.private':
-			return { kinds: [166], reads: reads27 };
-		case 'declaration.type.type_alias.public':
-			return { kinds: [166], reads: reads28 };
 		case 'declaration.type_parameter':
 			return { kinds: [162] };
 		case 'declaration.type_switch':
@@ -231,9 +228,9 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'declaration.variable':
 			return { kinds: [156, 199, 295, 296, 302] };
 		case 'declaration.variable.private':
-			return { kinds: [295, 296], reads: reads29 };
+			return { kinds: [295, 296], reads: reads27 };
 		case 'declaration.variable.public':
-			return { kinds: [295, 296], reads: reads30 };
+			return { kinds: [295, 296], reads: reads28 };
 		case 'element':
 			return { kinds: [224, 236] };
 		case 'element.pair':
@@ -247,88 +244,88 @@ export const queryPaths: QueryPaths = (path: string) => {
 					126, 127, 129, 130, 131, 132, 133, 134, 196, 197, 222, 227, 228, 230, 231, 232, 233, 237, 238, 239, 240, 241,
 					242, 248, 249, 250, 251, 272, 273, 274, 275, 293, 294, 300, 301
 				],
-				reads: reads31
+				reads: reads29
 			};
 		case 'expression.assignment':
-			return { kinds: [272, 273, 301], reads: reads32 };
+			return { kinds: [272, 273, 301], reads: reads30 };
 		case 'expression.assignment.compound':
-			return { kinds: [273], reads: reads33 };
+			return { kinds: [273], reads: reads31 };
 		case 'expression.assignment.compound.add':
-			return { kinds: [273], reads: reads34 };
+			return { kinds: [273], reads: reads32 };
 		case 'expression.assignment.compound.bitwise_and':
-			return { kinds: [273], reads: reads35 };
+			return { kinds: [273], reads: reads33 };
 		case 'expression.assignment.compound.bitwise_and_not':
-			return { kinds: [273], reads: reads36 };
+			return { kinds: [273], reads: reads34 };
 		case 'expression.assignment.compound.bitwise_or':
-			return { kinds: [273], reads: reads37 };
+			return { kinds: [273], reads: reads35 };
 		case 'expression.assignment.compound.bitwise_xor':
-			return { kinds: [273], reads: reads38 };
+			return { kinds: [273], reads: reads36 };
 		case 'expression.assignment.compound.divide':
-			return { kinds: [273], reads: reads39 };
+			return { kinds: [273], reads: reads37 };
 		case 'expression.assignment.compound.modulo':
-			return { kinds: [273], reads: reads40 };
+			return { kinds: [273], reads: reads38 };
 		case 'expression.assignment.compound.multiply':
-			return { kinds: [273], reads: reads41 };
+			return { kinds: [273], reads: reads39 };
 		case 'expression.assignment.compound.shift_left':
-			return { kinds: [273], reads: reads42 };
+			return { kinds: [273], reads: reads40 };
 		case 'expression.assignment.compound.shift_right':
-			return { kinds: [273], reads: reads43 };
+			return { kinds: [273], reads: reads41 };
 		case 'expression.assignment.compound.subtract':
-			return { kinds: [273], reads: reads44 };
+			return { kinds: [273], reads: reads42 };
 		case 'expression.binary':
 			return { kinds: [239] };
 		case 'expression.binary.arithmetic':
-			return { kinds: [239], reads: reads45 };
+			return { kinds: [239], reads: reads43 };
 		case 'expression.binary.arithmetic.add':
-			return { kinds: [239], reads: reads46 };
+			return { kinds: [239], reads: reads44 };
 		case 'expression.binary.arithmetic.divide':
-			return { kinds: [239], reads: reads47 };
+			return { kinds: [239], reads: reads45 };
 		case 'expression.binary.arithmetic.modulo':
-			return { kinds: [239], reads: reads48 };
+			return { kinds: [239], reads: reads46 };
 		case 'expression.binary.arithmetic.multiply':
-			return { kinds: [239], reads: reads49 };
+			return { kinds: [239], reads: reads47 };
 		case 'expression.binary.arithmetic.subtract':
-			return { kinds: [239], reads: reads50 };
+			return { kinds: [239], reads: reads48 };
 		case 'expression.binary.bitwise':
-			return { kinds: [239], reads: reads51 };
+			return { kinds: [239], reads: reads49 };
 		case 'expression.binary.bitwise.and':
-			return { kinds: [239], reads: reads52 };
+			return { kinds: [239], reads: reads50 };
 		case 'expression.binary.bitwise.and_not':
-			return { kinds: [239], reads: reads53 };
+			return { kinds: [239], reads: reads51 };
 		case 'expression.binary.bitwise.or':
-			return { kinds: [239], reads: reads54 };
+			return { kinds: [239], reads: reads52 };
 		case 'expression.binary.bitwise.xor':
-			return { kinds: [239], reads: reads55 };
+			return { kinds: [239], reads: reads53 };
 		case 'expression.binary.comparison':
-			return { kinds: [239], reads: reads56 };
+			return { kinds: [239], reads: reads54 };
 		case 'expression.binary.comparison.equal':
-			return { kinds: [239], reads: reads57 };
+			return { kinds: [239], reads: reads55 };
 		case 'expression.binary.comparison.greater':
-			return { kinds: [239], reads: reads58 };
+			return { kinds: [239], reads: reads56 };
 		case 'expression.binary.comparison.greater_equal':
-			return { kinds: [239], reads: reads59 };
+			return { kinds: [239], reads: reads57 };
 		case 'expression.binary.comparison.less':
-			return { kinds: [239], reads: reads60 };
+			return { kinds: [239], reads: reads58 };
 		case 'expression.binary.comparison.less_equal':
-			return { kinds: [239], reads: reads61 };
+			return { kinds: [239], reads: reads59 };
 		case 'expression.binary.comparison.not_equal':
-			return { kinds: [239], reads: reads62 };
+			return { kinds: [239], reads: reads60 };
 		case 'expression.binary.logical':
-			return { kinds: [239], reads: reads63 };
+			return { kinds: [239], reads: reads61 };
 		case 'expression.binary.logical.and':
-			return { kinds: [239], reads: reads64 };
+			return { kinds: [239], reads: reads62 };
 		case 'expression.binary.logical.or':
-			return { kinds: [239], reads: reads65 };
+			return { kinds: [239], reads: reads63 };
 		case 'expression.binary.shift':
-			return { kinds: [239], reads: reads66 };
+			return { kinds: [239], reads: reads64 };
 		case 'expression.binary.shift.left':
-			return { kinds: [239], reads: reads67 };
+			return { kinds: [239], reads: reads65 };
 		case 'expression.binary.shift.right':
-			return { kinds: [239], reads: reads68 };
+			return { kinds: [239], reads: reads66 };
 		case 'expression.call':
 			return { kinds: [274, 275] };
 		case 'expression.call.member':
-			return { kinds: [275], reads: reads69 };
+			return { kinds: [275], reads: reads67 };
 		case 'expression.cast':
 			return { kinds: [230, 231] };
 		case 'expression.cast.assertion':
@@ -336,15 +333,15 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'expression.cast.conversion':
 			return { kinds: [231] };
 		case 'expression.collection':
-			return { kinds: [233, 300], reads: reads70 };
+			return { kinds: [233, 300], reads: reads68 };
 		case 'expression.collection.elided':
 			return { kinds: [300] };
 		case 'expression.collection.list':
-			return { kinds: [233], reads: reads71 };
+			return { kinds: [233], reads: reads69 };
 		case 'expression.collection.map':
-			return { kinds: [233], reads: reads72 };
+			return { kinds: [233], reads: reads70 };
 		case 'expression.collection.struct':
-			return { kinds: [233], reads: reads73 };
+			return { kinds: [233], reads: reads71 };
 		case 'expression.function':
 			return { kinds: [237] };
 		case 'expression.identifier':
@@ -363,25 +360,25 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'expression.parenthesized':
 			return { kinds: [222] };
 		case 'expression.reference':
-			return { kinds: [238], reads: reads74 };
+			return { kinds: [238], reads: reads72 };
 		case 'expression.slice':
 			return { kinds: [293, 294] };
 		case 'expression.subscript':
 			return { kinds: [228] };
 		case 'expression.unary':
-			return { kinds: [238], reads: reads75 };
+			return { kinds: [238], reads: reads73 };
 		case 'expression.unary.bitwise_not':
-			return { kinds: [238], reads: reads76 };
+			return { kinds: [238], reads: reads74 };
 		case 'expression.unary.deref':
-			return { kinds: [238], reads: reads77 };
+			return { kinds: [238], reads: reads75 };
 		case 'expression.unary.negation':
-			return { kinds: [238], reads: reads78 };
+			return { kinds: [238], reads: reads76 };
 		case 'expression.unary.not':
-			return { kinds: [238], reads: reads79 };
+			return { kinds: [238], reads: reads77 };
 		case 'expression.unary.plus':
-			return { kinds: [238], reads: reads80 };
+			return { kinds: [238], reads: reads78 };
 		case 'expression.unary.receive':
-			return { kinds: [238], reads: reads81 };
+			return { kinds: [238], reads: reads79 };
 		case 'expression.update':
 			return { kinds: [196, 197] };
 		case 'expression.update.decrement':
@@ -474,7 +471,7 @@ export const queryPaths: QueryPaths = (path: string) => {
 					231, 232, 233, 237, 238, 239, 240, 241, 242, 248, 249, 250, 251, 272, 273, 274, 275, 279, 280, 282, 283, 284,
 					285, 286, 287, 293, 294, 295, 296, 299, 300, 301, 302
 				],
-				reads: reads82
+				reads: reads80
 			};
 		case 'statement.block':
 			return { kinds: [188] };
@@ -487,8 +484,7 @@ export const queryPaths: QueryPaths = (path: string) => {
 				kinds: [
 					150, 154, 156, 159, 160, 162, 164, 165, 166, 167, 168, 183, 199, 216, 237, 279, 280, 282, 283, 295, 296, 299,
 					302
-				],
-				reads: reads2
+				]
 			};
 		case 'statement.defer':
 			return { kinds: [208] };
@@ -501,7 +497,7 @@ export const queryPaths: QueryPaths = (path: string) => {
 					126, 127, 129, 130, 131, 132, 133, 134, 196, 197, 222, 227, 228, 230, 231, 232, 233, 237, 238, 239, 240, 241,
 					242, 248, 249, 250, 251, 272, 273, 274, 275, 293, 294, 300, 301
 				],
-				reads: reads31
+				reads: reads29
 			};
 		case 'statement.fallthrough':
 			return { kinds: [202] };

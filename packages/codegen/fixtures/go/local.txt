@@ -362,3 +362,37 @@ func f() {
                       (identifier)))))))
           (source_file_text))))
     (source_file_text)))
+
+================================================================================
+Fields with names outside ASCII
+================================================================================
+
+package p
+
+var v struct {
+	é int
+	É string
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (package_clause
+    (identifier)
+    (line_break))
+  (source_file_statements
+    (var_declaration
+      (var_spec_typed
+        (identifier)
+        (struct_type
+          (field_declaration_list
+            (field_declarations
+              (field_declaration_named
+                (identifier)
+                (primitive_type))
+              (source_file_text)
+              (field_declaration_named
+                (identifier)
+                (primitive_type))
+              (source_file_text))))))
+    (source_file_text)))

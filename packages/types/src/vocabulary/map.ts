@@ -38,7 +38,7 @@ type TextValued<G extends GrammarMap> = { readonly [P in keyof Paths<G>]-?: Path
 export interface TextPaths {
 	readonly texts: {
 		readonly 'clause.case.label.default': string;
-		readonly 'clause.import.wildcard': string;
+		readonly 'declaration.import.wildcard': string;
 		readonly 'expression.meta': string;
 		readonly 'identifier.simple': string;
 		readonly 'statement.break': string;

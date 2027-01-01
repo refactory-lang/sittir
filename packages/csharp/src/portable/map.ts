@@ -3362,14 +3362,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'element.ordering.descending'>;
 			readonly $forms: V.Form<never, never, {}, 'orderings'>;
 		};
-		readonly 'clause.import.wildcard': {
-			readonly path:
-				| V.Read<CsharpMap, 'identifier.qualified'>
-				| V.Read<CsharpMap, 'identifier.qualified.alias'>
-				| V.Read<CsharpMap, 'identifier.simple'>
-				| V.Read<CsharpMap, 'type.expression.instantiation'>;
-			readonly $forms: V.Form<'path'>;
-		};
 		readonly 'comment.block': {
 			readonly $forms: V.Form<'$value'>;
 		};
@@ -4572,6 +4564,14 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'void'
 				| T.FunctionPointerType.Parsed;
 			readonly $forms: V.Form<'name' | 'path'>;
+		};
+		readonly 'declaration.import.wildcard': {
+			readonly path:
+				| V.Read<CsharpMap, 'identifier.qualified'>
+				| V.Read<CsharpMap, 'identifier.qualified.alias'>
+				| V.Read<CsharpMap, 'identifier.simple'>
+				| V.Read<CsharpMap, 'type.expression.instantiation'>;
+			readonly $forms: V.Form<'path'>;
 		};
 		readonly 'declaration.member.accessor.adder': {
 			readonly attributes:
@@ -97211,8 +97211,8 @@ export interface CsharpMap extends V.GrammarMap {
 		};
 		readonly 'statement.import': {
 			readonly argument:
-				| V.Read<CsharpMap, 'clause.import.wildcard'>
-				| V.Read<CsharpMap, 'declaration.import.specifier'>;
+				| V.Read<CsharpMap, 'declaration.import.specifier'>
+				| V.Read<CsharpMap, 'declaration.import.wildcard'>;
 			readonly $forms: V.Form<'argument'>;
 		};
 		readonly 'statement.labeled': {
@@ -100058,7 +100058,6 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly 'clause.comprehension.join': TSKindId.JoinClause;
 			readonly 'clause.comprehension.let': TSKindId.LetClause;
 			readonly 'clause.comprehension.sort': TSKindId.OrderByClause;
-			readonly 'clause.import.wildcard': TSKindId.UsingDirectiveNamespace;
 			readonly 'comment.block': TSKindId.CommentArm2;
 			readonly 'comment.block.doc': TSKindId.CommentArm2;
 			readonly 'comment.line': TSKindId.CommentArm1;
@@ -100075,6 +100074,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly 'declaration.function.signature.extern': TSKindId.LocalFunctionStatement;
 			readonly 'declaration.import.package': TSKindId.ExternAliasDirective;
 			readonly 'declaration.import.specifier': TSKindId.UsingDirectiveAlias;
+			readonly 'declaration.import.wildcard': TSKindId.UsingDirectiveNamespace;
 			readonly 'declaration.member.accessor.adder': TSKindId.AccessorDeclaration;
 			readonly 'declaration.member.accessor.adder.private': TSKindId.AccessorDeclaration;
 			readonly 'declaration.member.accessor.adder.private.protected': TSKindId.AccessorDeclaration;
@@ -100654,7 +100654,6 @@ export interface CsharpMap extends V.GrammarMap {
 		readonly 'clause.comprehension.join': never;
 		readonly 'clause.comprehension.let': never;
 		readonly 'clause.comprehension.sort': never;
-		readonly 'clause.import.wildcard': never;
 		readonly 'comment.block': never;
 		readonly 'comment.block.doc': never;
 		readonly 'comment.line': never;
@@ -100713,6 +100712,7 @@ export interface CsharpMap extends V.GrammarMap {
 		readonly 'declaration.function.signature.extern': 'async' | 'static' | 'unsafe';
 		readonly 'declaration.import.package': never;
 		readonly 'declaration.import.specifier': never;
+		readonly 'declaration.import.wildcard': never;
 		readonly 'declaration.member.accessor.adder': 'readonly';
 		readonly 'declaration.member.accessor.adder.private': 'readonly';
 		readonly 'declaration.member.accessor.adder.private.protected': 'readonly';
@@ -108178,14 +108178,6 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'element.ordering.descending': 'descending';
 			};
 		};
-		readonly 'clause.import.wildcard': {
-			readonly path: {
-				readonly 'identifier.qualified': 'qualified';
-				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'identifier.simple': 'simple' | 'identifier';
-				readonly 'type.expression.instantiation': 'instantiation';
-			};
-		};
 		readonly 'declaration.constant': {
 			readonly attributes: { readonly 'attribute.list': 'list' };
 			readonly type: {
@@ -108844,6 +108836,14 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.scoped': 'scoped';
+			};
+		};
+		readonly 'declaration.import.wildcard': {
+			readonly path: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.qualified.alias': 'alias';
+				readonly 'identifier.simple': 'simple' | 'identifier';
+				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
 		readonly 'declaration.member.accessor.adder': {
@@ -179903,8 +179903,8 @@ export interface CsharpMap extends V.GrammarMap {
 		};
 		readonly 'statement.import': {
 			readonly argument: {
-				readonly 'clause.import.wildcard': 'wildcard';
 				readonly 'declaration.import.specifier': 'specifier';
+				readonly 'declaration.import.wildcard': 'wildcard';
 			};
 		};
 		readonly 'statement.labeled': {

@@ -485,7 +485,7 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'attribute':
 			return { kinds: [195] };
 		case 'clause':
-			return { kinds: [219, 220, 228, 229, 231, 249, 288, 289, 295, 406, 407] };
+			return { kinds: [219, 220, 249, 288, 289, 295, 406, 407] };
 		case 'clause.bounds':
 			return { kinds: [219, 220, 249] };
 		case 'clause.bounds.higher_ranked':
@@ -498,14 +498,6 @@ export const queryPaths: QueryPaths = (path: string) => {
 			return { kinds: [295, 406, 407] };
 		case 'clause.case.match':
 			return { kinds: [295, 406, 407] };
-		case 'clause.import':
-			return { kinds: [228, 229, 231] };
-		case 'clause.import.list':
-			return { kinds: [228, 229] };
-		case 'clause.import.list.scoped':
-			return { kinds: [228] };
-		case 'clause.import.wildcard':
-			return { kinds: [231] };
 		case 'clause.let':
 			return { kinds: [288, 289] };
 		case 'clause.let.chain':
@@ -529,8 +521,8 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'declaration':
 			return {
 				kinds: [
-					195, 197, 200, 201, 203, 205, 207, 208, 209, 210, 211, 212, 215, 216, 217, 222, 223, 224, 225, 230, 233, 234,
-					235, 259, 377, 396, 397, 425, 426, 427, 434, 449, 453, 454, 455, 459, 497, 503, 505
+					195, 197, 200, 201, 203, 205, 207, 208, 209, 210, 211, 212, 215, 216, 217, 222, 223, 224, 225, 228, 229, 230,
+					231, 233, 234, 235, 259, 377, 396, 397, 425, 426, 427, 434, 449, 453, 454, 455, 459, 497, 503, 505
 				],
 				reads: reads5
 			};
@@ -587,7 +579,11 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'declaration.function.signature.public.restricted':
 			return { kinds: [212], reads: reads27 };
 		case 'declaration.import':
-			return { kinds: [207, 230] };
+			return { kinds: [207, 228, 229, 230, 231] };
+		case 'declaration.import.list':
+			return { kinds: [228, 229] };
+		case 'declaration.import.list.scoped':
+			return { kinds: [228] };
 		case 'declaration.import.package':
 			return { kinds: [207] };
 		case 'declaration.import.package.private':
@@ -600,6 +596,8 @@ export const queryPaths: QueryPaths = (path: string) => {
 			return { kinds: [207], reads: reads31 };
 		case 'declaration.import.specifier':
 			return { kinds: [230] };
+		case 'declaration.import.wildcard':
+			return { kinds: [231] };
 		case 'declaration.macro':
 			return { kinds: [425, 426, 427] };
 		case 'declaration.macro.brace':
@@ -610,6 +608,8 @@ export const queryPaths: QueryPaths = (path: string) => {
 			return { kinds: [425] };
 		case 'declaration.member':
 			return { kinds: [195, 203, 205, 208, 210, 217, 259, 434, 503, 505] };
+		case 'declaration.member.alias':
+			return { kinds: [210, 217] };
 		case 'declaration.member.attribute':
 			return { kinds: [195] };
 		case 'declaration.member.constant':
@@ -736,8 +736,6 @@ export const queryPaths: QueryPaths = (path: string) => {
 			return { kinds: [503, 505], reads: reads86 };
 		case 'declaration.member.method.static.public.restricted':
 			return { kinds: [503, 505], reads: reads87 };
-		case 'declaration.member.type_alias':
-			return { kinds: [210, 217] };
 		case 'declaration.module':
 			return { kinds: [197, 396, 397] };
 		case 'declaration.module.foreign':
@@ -758,70 +756,70 @@ export const queryPaths: QueryPaths = (path: string) => {
 			return { kinds: [234] };
 		case 'declaration.type':
 			return { kinds: [200, 201, 210, 216, 217, 453, 454, 455] };
+		case 'declaration.type.alias':
+			return { kinds: [210, 217] };
+		case 'declaration.type.alias.associated':
+			return { kinds: [217] };
+		case 'declaration.type.alias.private':
+			return { kinds: [210], reads: reads94 };
+		case 'declaration.type.alias.public':
+			return { kinds: [210], reads: reads95 };
+		case 'declaration.type.alias.public.internal':
+			return { kinds: [210], reads: reads96 };
+		case 'declaration.type.alias.public.restricted':
+			return { kinds: [210], reads: reads97 };
 		case 'declaration.type.enum':
 			return { kinds: [201] };
 		case 'declaration.type.enum.private':
-			return { kinds: [201], reads: reads94 };
+			return { kinds: [201], reads: reads98 };
 		case 'declaration.type.enum.public':
-			return { kinds: [201], reads: reads95 };
+			return { kinds: [201], reads: reads99 };
 		case 'declaration.type.enum.public.internal':
-			return { kinds: [201], reads: reads96 };
+			return { kinds: [201], reads: reads100 };
 		case 'declaration.type.enum.public.restricted':
-			return { kinds: [201], reads: reads97 };
+			return { kinds: [201], reads: reads101 };
 		case 'declaration.type.interface':
 			return { kinds: [216] };
 		case 'declaration.type.interface.trait':
 			return { kinds: [216] };
 		case 'declaration.type.interface.trait.private':
-			return { kinds: [216], reads: reads98 };
+			return { kinds: [216], reads: reads102 };
 		case 'declaration.type.interface.trait.public':
-			return { kinds: [216], reads: reads99 };
+			return { kinds: [216], reads: reads103 };
 		case 'declaration.type.interface.trait.public.internal':
-			return { kinds: [216], reads: reads100 };
+			return { kinds: [216], reads: reads104 };
 		case 'declaration.type.interface.trait.public.restricted':
-			return { kinds: [216], reads: reads101 };
+			return { kinds: [216], reads: reads105 };
 		case 'declaration.type.struct':
 			return { kinds: [453, 454, 455] };
 		case 'declaration.type.struct.private':
-			return { kinds: [453, 454, 455], reads: reads102 };
+			return { kinds: [453, 454, 455], reads: reads106 };
 		case 'declaration.type.struct.public':
-			return { kinds: [453, 454, 455], reads: reads103 };
+			return { kinds: [453, 454, 455], reads: reads107 };
 		case 'declaration.type.struct.public.internal':
-			return { kinds: [453, 454, 455], reads: reads104 };
+			return { kinds: [453, 454, 455], reads: reads108 };
 		case 'declaration.type.struct.public.restricted':
-			return { kinds: [453, 454, 455], reads: reads105 };
+			return { kinds: [453, 454, 455], reads: reads109 };
 		case 'declaration.type.struct.tuple':
 			return { kinds: [454] };
 		case 'declaration.type.struct.tuple.private':
-			return { kinds: [454], reads: reads106 };
+			return { kinds: [454], reads: reads110 };
 		case 'declaration.type.struct.tuple.public':
-			return { kinds: [454], reads: reads107 };
+			return { kinds: [454], reads: reads111 };
 		case 'declaration.type.struct.tuple.public.internal':
-			return { kinds: [454], reads: reads108 };
+			return { kinds: [454], reads: reads112 };
 		case 'declaration.type.struct.tuple.public.restricted':
-			return { kinds: [454], reads: reads109 };
+			return { kinds: [454], reads: reads113 };
 		case 'declaration.type.struct.unit':
 			return { kinds: [455] };
 		case 'declaration.type.struct.unit.private':
-			return { kinds: [455], reads: reads110 };
+			return { kinds: [455], reads: reads114 };
 		case 'declaration.type.struct.unit.public':
-			return { kinds: [455], reads: reads111 };
+			return { kinds: [455], reads: reads115 };
 		case 'declaration.type.struct.unit.public.internal':
-			return { kinds: [455], reads: reads112 };
+			return { kinds: [455], reads: reads116 };
 		case 'declaration.type.struct.unit.public.restricted':
-			return { kinds: [455], reads: reads113 };
-		case 'declaration.type.type_alias':
-			return { kinds: [210, 217] };
-		case 'declaration.type.type_alias.associated':
-			return { kinds: [217] };
-		case 'declaration.type.type_alias.private':
-			return { kinds: [210], reads: reads114 };
-		case 'declaration.type.type_alias.public':
-			return { kinds: [210], reads: reads115 };
-		case 'declaration.type.type_alias.public.internal':
-			return { kinds: [210], reads: reads116 };
-		case 'declaration.type.type_alias.public.restricted':
-			return { kinds: [210], reads: reads117 };
+			return { kinds: [455], reads: reads117 };
 		case 'declaration.type.union':
 			return { kinds: [200] };
 		case 'declaration.type.union.private':
@@ -1228,10 +1226,10 @@ export const queryPaths: QueryPaths = (path: string) => {
 				kinds: [
 					1, 118, 119, 128, 129, 130, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 159, 162,
 					164, 181, 195, 197, 200, 201, 203, 205, 207, 208, 209, 210, 211, 212, 215, 216, 217, 222, 223, 224, 225, 226,
-					230, 233, 234, 235, 240, 245, 259, 263, 264, 265, 267, 268, 270, 271, 272, 273, 274, 275, 276, 279, 280, 281,
-					282, 287, 292, 297, 298, 299, 300, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 330, 332, 333, 373,
-					377, 381, 382, 383, 384, 385, 386, 396, 397, 401, 402, 403, 404, 425, 426, 427, 434, 449, 451, 452, 453, 454,
-					455, 459, 497, 503, 504, 505
+					228, 229, 230, 231, 233, 234, 235, 240, 245, 259, 263, 264, 265, 267, 268, 270, 271, 272, 273, 274, 275, 276,
+					279, 280, 281, 282, 287, 292, 297, 298, 299, 300, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 330,
+					332, 333, 373, 377, 381, 382, 383, 384, 385, 386, 396, 397, 401, 402, 403, 404, 425, 426, 427, 434, 449, 451,
+					452, 453, 454, 455, 459, 497, 503, 504, 505
 				],
 				reads: reads195
 			};
@@ -1256,8 +1254,8 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'statement.declaration':
 			return {
 				kinds: [
-					195, 197, 200, 201, 203, 205, 207, 208, 209, 210, 211, 212, 215, 216, 217, 222, 223, 224, 225, 230, 233, 234,
-					235, 259, 377, 396, 397, 425, 426, 427, 434, 449, 453, 454, 455, 459, 497, 503, 505
+					195, 197, 200, 201, 203, 205, 207, 208, 209, 210, 211, 212, 215, 216, 217, 222, 223, 224, 225, 228, 229, 230,
+					231, 233, 234, 235, 259, 377, 396, 397, 425, 426, 427, 434, 449, 453, 454, 455, 459, 497, 503, 505
 				],
 				reads: reads5
 			};

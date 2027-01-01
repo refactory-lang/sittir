@@ -334,7 +334,7 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'attribute':
 			return { kinds: [328, 329, 330] };
 		case 'clause':
-			return { kinds: [141, 146, 164, 168, 249, 250] };
+			return { kinds: [164, 168, 249, 250] };
 		case 'clause.case':
 			return { kinds: [164] };
 		case 'clause.case.match':
@@ -347,12 +347,6 @@ export const queryPaths: QueryPaths = (path: string) => {
 			return { kinds: [249] };
 		case 'clause.comprehension.if':
 			return { kinds: [250] };
-		case 'clause.import':
-			return { kinds: [141, 146] };
-		case 'clause.import.relative':
-			return { kinds: [141] };
-		case 'clause.import.wildcard':
-			return { kinds: [146] };
 		case 'comment':
 			return { kinds: [74] };
 		case 'comment.line':
@@ -360,8 +354,8 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'declaration':
 			return {
 				kinds: [
-					1, 145, 173, 181, 182, 190, 206, 207, 208, 209, 230, 236, 302, 303, 304, 305, 306, 313, 316, 317, 318, 327,
-					333, 334, 335, 337, 382
+					1, 145, 146, 173, 181, 182, 190, 206, 207, 208, 209, 230, 236, 302, 303, 304, 305, 306, 313, 316, 317, 318,
+					327, 333, 334, 335, 337, 382
 				]
 			};
 		case 'declaration.constant':
@@ -369,11 +363,13 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'declaration.function':
 			return { kinds: [173, 337, 382], reads: reads1 };
 		case 'declaration.import':
-			return { kinds: [145, 313] };
+			return { kinds: [145, 146, 313] };
 		case 'declaration.import.namespace':
 			return { kinds: [313] };
 		case 'declaration.import.specifier':
 			return { kinds: [145] };
+		case 'declaration.import.wildcard':
+			return { kinds: [146] };
 		case 'declaration.member':
 			return { kinds: [181, 182, 304, 305, 306, 337, 382], reads: reads2 };
 		case 'declaration.member.accessor':
@@ -410,10 +406,10 @@ export const queryPaths: QueryPaths = (path: string) => {
 			return { kinds: [208, 209, 302, 303] };
 		case 'declaration.type':
 			return { kinds: [181, 182] };
+		case 'declaration.type.alias':
+			return { kinds: [181] };
 		case 'declaration.type.class':
 			return { kinds: [182] };
-		case 'declaration.type.type_alias':
-			return { kinds: [181] };
 		case 'declaration.type_parameter':
 			return { kinds: [333, 334, 335] };
 		case 'declaration.type_parameter.parameters':
@@ -806,11 +802,11 @@ export const queryPaths: QueryPaths = (path: string) => {
 			return {
 				kinds: [
 					1, 64, 67, 70, 71, 72, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109,
-					110, 111, 126, 127, 139, 142, 143, 145, 149, 151, 153, 154, 155, 156, 157, 158, 159, 160, 162, 165, 166, 167,
-					170, 173, 178, 179, 180, 181, 182, 188, 189, 190, 206, 207, 208, 209, 213, 214, 215, 216, 219, 220, 222, 225,
-					226, 227, 228, 229, 230, 236, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 255, 259, 262, 271,
-					287, 288, 297, 302, 303, 304, 305, 306, 307, 310, 312, 313, 316, 317, 318, 327, 333, 334, 335, 337, 339, 381,
-					382
+					110, 111, 126, 127, 139, 142, 143, 145, 146, 149, 151, 153, 154, 155, 156, 157, 158, 159, 160, 162, 165, 166,
+					167, 170, 173, 178, 179, 180, 181, 182, 188, 189, 190, 206, 207, 208, 209, 213, 214, 215, 216, 219, 220, 222,
+					225, 226, 227, 228, 229, 230, 236, 238, 239, 240, 241, 243, 244, 245, 246, 247, 251, 252, 253, 255, 259, 262,
+					271, 287, 288, 297, 302, 303, 304, 305, 306, 307, 310, 312, 313, 316, 317, 318, 327, 333, 334, 335, 337, 339,
+					381, 382
 				],
 				reads: reads95
 			};
@@ -825,8 +821,8 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'statement.declaration':
 			return {
 				kinds: [
-					1, 145, 173, 181, 182, 190, 206, 207, 208, 209, 230, 236, 302, 303, 304, 305, 306, 313, 316, 317, 318, 327,
-					333, 334, 335, 337, 382
+					1, 145, 146, 173, 181, 182, 190, 206, 207, 208, 209, 230, 236, 302, 303, 304, 305, 306, 313, 316, 317, 318,
+					327, 333, 334, 335, 337, 382
 				]
 			};
 		case 'statement.delete':

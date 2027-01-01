@@ -13,8 +13,8 @@ export namespace Declaration {
 			export interface Trait<G extends GrammarMap, K extends Under<'declaration.type.interface.trait'> = 'declaration.type.interface.trait'> {
 			}
 		}
-		export namespace TypeAlias {
-			export interface Associated<G extends GrammarMap, K extends Under<'declaration.type.type_alias.associated'> = 'declaration.type.type_alias.associated'> {
+		export namespace Alias {
+			export interface Associated<G extends GrammarMap, K extends Under<'declaration.type.alias.associated'> = 'declaration.type.alias.associated'> {
 			}
 		}
 		export interface Union<G extends GrammarMap, K extends Under<'declaration.type.union'> = 'declaration.type.union'> {

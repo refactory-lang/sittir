@@ -423,16 +423,6 @@ export const pathOf134 = (node: any): any => {
 	return 'comment.block';
 };
 
-export const pathOf209 = (node: any): any => {
-	const node_operator = node.operator();
-	const node_operator_items = presentItems(node_operator);
-	const held0 = node_operator_items.some((item0: any) => valueText(item0, fixedText) === 'with');
-	const held1 = node_operator_items.some((item0: any) => valueText(item0, fixedText) === 'assert');
-	if (held0 && !held1) return 'clause.import.attributes';
-	if (held1) return 'clause.import.attributes.legacy';
-	return undefined;
-};
-
 export const pathOf213 = (node: any): any => {
 	const node_kind = node.kind();
 	const node_kind_items = presentItems(node_kind);
@@ -705,6 +695,8 @@ export const pathOf436 = (node: any): any => {
 	const node_callee_items = presentItems(node_callee);
 	const held0 = node_callee_items.some((item0: any) => valueKind(item0) === 264);
 	if (held0) return 'expression.call.member';
+	const held1 = node_callee_items.some((item0: any) => valueKind(item0) === 202);
+	if (held1) return 'expression.call.import';
 	return 'expression.call';
 };
 

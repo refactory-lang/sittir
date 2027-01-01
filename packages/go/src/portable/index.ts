@@ -11,7 +11,6 @@ export interface PortableIds {
 		| TSKindId.DefaultCaseLabel
 		| TSKindId.DefaultCommunicationCase
 		| TSKindId.ExpressionCase
-		| TSKindId.ImportSpec
 		| TSKindId.TypeCase;
 	'clause.case':
 		| TSKindId.CommunicationCase
@@ -24,8 +23,6 @@ export interface PortableIds {
 	'clause.case.label.default': TSKindId.DefaultCaseLabel;
 	'clause.case.select': TSKindId.CommunicationCase | TSKindId.DefaultCommunicationCase;
 	'clause.case.switch': TSKindId.DefaultCase | TSKindId.ExpressionCase | TSKindId.TypeCase;
-	'clause.import': TSKindId.ImportSpec;
-	'clause.import.wildcard': TSKindId.ImportSpec;
 	comment: TSKindId.CommentBlock | TSKindId.CommentLine;
 	'comment.block': TSKindId.CommentBlock;
 	'comment.line': TSKindId.CommentLine;
@@ -65,6 +62,7 @@ export interface PortableIds {
 	'declaration.function_expression': TSKindId.FuncLiteral;
 	'declaration.import': TSKindId.ImportSpec;
 	'declaration.import.namespace': TSKindId.ImportSpec;
+	'declaration.import.wildcard': TSKindId.ImportSpec;
 	'declaration.member':
 		| TSKindId.ConstDeclaration
 		| TSKindId.ConstSpecExplicit
@@ -75,6 +73,7 @@ export interface PortableIds {
 		| TSKindId.MethodElem;
 	'declaration.member.constant': TSKindId.ConstDeclaration | TSKindId.ConstSpecExplicit | TSKindId.ConstSpecImplicit;
 	'declaration.member.field': TSKindId.FieldDeclarationEmbedded | TSKindId.FieldDeclarationNamed;
+	'declaration.member.field.embedded': TSKindId.FieldDeclarationEmbedded;
 	'declaration.member.field.private': TSKindId.FieldDeclarationNamed;
 	'declaration.member.field.public': TSKindId.FieldDeclarationNamed;
 	'declaration.member.method': TSKindId.MethodDeclaration | TSKindId.MethodElem;
@@ -86,6 +85,9 @@ export interface PortableIds {
 	'declaration.parameter': 299 | TSKindId.ParameterDeclaration | TSKindId.VariadicParameterDeclaration;
 	'declaration.parameter.variadic': TSKindId.VariadicParameterDeclaration;
 	'declaration.type': TSKindId.TypeAlias | TSKindId.TypeDeclaration | TSKindId.TypeSpec;
+	'declaration.type.alias': TSKindId.TypeAlias;
+	'declaration.type.alias.private': TSKindId.TypeAlias;
+	'declaration.type.alias.public': TSKindId.TypeAlias;
 	'declaration.type.definition': TSKindId.TypeSpec;
 	'declaration.type.definition.private': TSKindId.TypeSpec;
 	'declaration.type.definition.public': TSKindId.TypeSpec;
@@ -96,9 +98,6 @@ export interface PortableIds {
 	'declaration.type.struct': TSKindId.TypeSpec;
 	'declaration.type.struct.private': TSKindId.TypeSpec;
 	'declaration.type.struct.public': TSKindId.TypeSpec;
-	'declaration.type.type_alias': TSKindId.TypeAlias;
-	'declaration.type.type_alias.private': TSKindId.TypeAlias;
-	'declaration.type.type_alias.public': TSKindId.TypeAlias;
 	'declaration.type_parameter': TSKindId.TypeParameterDeclaration;
 	'declaration.type_switch': TSKindId.TypeSwitchStatement;
 	'declaration.variable':
@@ -880,8 +879,6 @@ export interface PortableTexts {
 	'clause.case.label.default': 'default';
 	'clause.case.select': never;
 	'clause.case.switch': never;
-	'clause.import': never;
-	'clause.import.wildcard': never;
 	comment: never;
 	'comment.block': never;
 	'comment.line': never;
@@ -898,9 +895,11 @@ export interface PortableTexts {
 	'declaration.function_expression': never;
 	'declaration.import': never;
 	'declaration.import.namespace': never;
+	'declaration.import.wildcard': never;
 	'declaration.member': never;
 	'declaration.member.constant': never;
 	'declaration.member.field': never;
+	'declaration.member.field.embedded': never;
 	'declaration.member.field.private': never;
 	'declaration.member.field.public': never;
 	'declaration.member.method': never;
@@ -912,6 +911,9 @@ export interface PortableTexts {
 	'declaration.parameter': never;
 	'declaration.parameter.variadic': never;
 	'declaration.type': never;
+	'declaration.type.alias': never;
+	'declaration.type.alias.private': never;
+	'declaration.type.alias.public': never;
 	'declaration.type.definition': never;
 	'declaration.type.definition.private': never;
 	'declaration.type.definition.public': never;
@@ -922,9 +924,6 @@ export interface PortableTexts {
 	'declaration.type.struct': never;
 	'declaration.type.struct.private': never;
 	'declaration.type.struct.public': never;
-	'declaration.type.type_alias': never;
-	'declaration.type.type_alias.private': never;
-	'declaration.type.type_alias.public': never;
 	'declaration.type_parameter': never;
 	'declaration.type_switch': never;
 	'declaration.variable': never;
@@ -1145,8 +1144,6 @@ export interface PortableStructurePaths {
 	'clause.case.label.default': 'clause.case.label.default' | `clause.case.label.default.${string}`;
 	'clause.case.select': 'clause.case.select' | `clause.case.select.${string}`;
 	'clause.case.switch': 'clause.case.switch' | `clause.case.switch.${string}`;
-	'clause.import': 'clause.import' | `clause.import.${string}`;
-	'clause.import.wildcard': 'clause.import.wildcard' | `clause.import.wildcard.${string}`;
 	comment: 'comment' | `comment.${string}`;
 	'comment.block': 'comment.block' | `comment.block.${string}`;
 	'comment.line': 'comment.line' | `comment.line.${string}`;
@@ -1197,6 +1194,7 @@ export interface PortableStructurePaths {
 		| `expression.function.${string}`;
 	'declaration.import': 'declaration.import' | `declaration.import.${string}`;
 	'declaration.import.namespace': 'declaration.import.namespace' | `declaration.import.namespace.${string}`;
+	'declaration.import.wildcard': 'declaration.import.wildcard' | `declaration.import.wildcard.${string}`;
 	'declaration.member':
 		| 'declaration.constant'
 		| `declaration.constant.${string}`
@@ -1208,6 +1206,9 @@ export interface PortableStructurePaths {
 		| 'declaration.member.constant'
 		| `declaration.member.constant.${string}`;
 	'declaration.member.field': 'declaration.member.field' | `declaration.member.field.${string}`;
+	'declaration.member.field.embedded':
+		| 'declaration.member.field.embedded'
+		| `declaration.member.field.embedded.${string}`;
 	'declaration.member.field.private':
 		| 'declaration.member.field.private'
 		| `declaration.member.field.private.${string}`
@@ -1323,6 +1324,9 @@ export interface PortableStructurePaths {
 	'declaration.parameter': 'declaration.parameter' | `declaration.parameter.${string}`;
 	'declaration.parameter.variadic': 'declaration.parameter.variadic' | `declaration.parameter.variadic.${string}`;
 	'declaration.type': 'declaration.type' | `declaration.type.${string}`;
+	'declaration.type.alias': 'declaration.type.alias' | `declaration.type.alias.${string}`;
+	'declaration.type.alias.private': 'declaration.type.alias.private' | `declaration.type.alias.private.${string}`;
+	'declaration.type.alias.public': 'declaration.type.alias.public' | `declaration.type.alias.public.${string}`;
 	'declaration.type.definition': 'declaration.type.definition' | `declaration.type.definition.${string}`;
 	'declaration.type.definition.private':
 		| 'declaration.type.definition.private'
@@ -1375,13 +1379,6 @@ export interface PortableStructurePaths {
 		| 'declaration.type.struct.unit.public'
 		| 'declaration.type.struct.unit.public.internal'
 		| 'declaration.type.struct.unit.public.restricted';
-	'declaration.type.type_alias': 'declaration.type.type_alias' | `declaration.type.type_alias.${string}`;
-	'declaration.type.type_alias.private':
-		| 'declaration.type.type_alias.private'
-		| `declaration.type.type_alias.private.${string}`;
-	'declaration.type.type_alias.public':
-		| 'declaration.type.type_alias.public'
-		| `declaration.type.type_alias.public.${string}`;
 	'declaration.type_parameter': 'declaration.type_parameter' | `declaration.type_parameter.${string}`;
 	'declaration.type_switch':
 		| 'declaration.type_switch'
@@ -1675,11 +1672,7 @@ export interface PortableStructurePaths {
 }
 
 export interface PortableKindsAt {
-	clause: {
-		readonly $path: 'clause';
-		readonly case: PortableKindsAt['clause.case'];
-		readonly import: PortableKindsAt['clause.import'];
-	};
+	clause: { readonly $path: 'clause'; readonly case: PortableKindsAt['clause.case'] };
 	'clause.case': {
 		readonly $path: 'clause.case';
 		readonly label: PortableKindsAt['clause.case.label'];
@@ -1693,8 +1686,6 @@ export interface PortableKindsAt {
 	'clause.case.label.default': { readonly $path: 'clause.case.label.default' };
 	'clause.case.select': { readonly $path: 'clause.case.select' };
 	'clause.case.switch': { readonly $path: 'clause.case.switch' };
-	'clause.import': { readonly $path: 'clause.import'; readonly wildcard: PortableKindsAt['clause.import.wildcard'] };
-	'clause.import.wildcard': { readonly $path: 'clause.import.wildcard' };
 	comment: {
 		readonly $path: 'comment';
 		readonly block: PortableKindsAt['comment.block'];
@@ -1741,8 +1732,10 @@ export interface PortableKindsAt {
 	'declaration.import': {
 		readonly $path: 'declaration.import';
 		readonly namespace: PortableKindsAt['declaration.import.namespace'];
+		readonly wildcard: PortableKindsAt['declaration.import.wildcard'];
 	};
 	'declaration.import.namespace': { readonly $path: 'declaration.import.namespace' };
+	'declaration.import.wildcard': { readonly $path: 'declaration.import.wildcard' };
 	'declaration.member': {
 		readonly $namespace: 'declaration.member';
 		readonly constant: PortableKindsAt['declaration.member.constant'];
@@ -1752,9 +1745,11 @@ export interface PortableKindsAt {
 	'declaration.member.constant': { readonly $namespace: 'declaration.member.constant' };
 	'declaration.member.field': {
 		readonly $path: 'declaration.member.field';
+		readonly embedded: PortableKindsAt['declaration.member.field.embedded'];
 		readonly private: PortableKindsAt['declaration.member.field.private'];
 		readonly public: PortableKindsAt['declaration.member.field.public'];
 	};
+	'declaration.member.field.embedded': { readonly $path: 'declaration.member.field.embedded' };
 	'declaration.member.field.private': { readonly $path: 'declaration.member.field.private' };
 	'declaration.member.field.public': { readonly $path: 'declaration.member.field.public' };
 	'declaration.member.method': {
@@ -1779,12 +1774,19 @@ export interface PortableKindsAt {
 	'declaration.parameter.variadic': { readonly $path: 'declaration.parameter.variadic' };
 	'declaration.type': {
 		readonly $namespace: 'declaration.type';
+		readonly alias: PortableKindsAt['declaration.type.alias'];
 		readonly definition: PortableKindsAt['declaration.type.definition'];
 		readonly interface: PortableKindsAt['declaration.type.interface'];
 		readonly list: PortableKindsAt['declaration.type.list'];
 		readonly struct: PortableKindsAt['declaration.type.struct'];
-		readonly type_alias: PortableKindsAt['declaration.type.type_alias'];
 	};
+	'declaration.type.alias': {
+		readonly $path: 'declaration.type.alias';
+		readonly private: PortableKindsAt['declaration.type.alias.private'];
+		readonly public: PortableKindsAt['declaration.type.alias.public'];
+	};
+	'declaration.type.alias.private': { readonly $path: 'declaration.type.alias.private' };
+	'declaration.type.alias.public': { readonly $path: 'declaration.type.alias.public' };
 	'declaration.type.definition': {
 		readonly $path: 'declaration.type.definition';
 		readonly private: PortableKindsAt['declaration.type.definition.private'];
@@ -1807,13 +1809,6 @@ export interface PortableKindsAt {
 	};
 	'declaration.type.struct.private': { readonly $path: 'declaration.type.struct.private' };
 	'declaration.type.struct.public': { readonly $path: 'declaration.type.struct.public' };
-	'declaration.type.type_alias': {
-		readonly $path: 'declaration.type.type_alias';
-		readonly private: PortableKindsAt['declaration.type.type_alias.private'];
-		readonly public: PortableKindsAt['declaration.type.type_alias.public'];
-	};
-	'declaration.type.type_alias.private': { readonly $path: 'declaration.type.type_alias.private' };
-	'declaration.type.type_alias.public': { readonly $path: 'declaration.type.type_alias.public' };
 	'declaration.type_parameter': { readonly $path: 'declaration.type_parameter' };
 	'declaration.type_switch': { readonly $namespace: 'declaration.type_switch' };
 	'declaration.variable': {
@@ -2218,7 +2213,6 @@ export interface PortableKindsAt {
 export interface PortableIsAt {
 	clause: PortableGuard<PortableIds['clause'], GoNode, TSKindId, PortableTexts['clause']> & {
 		readonly case: PortableIsAt['clause.case'];
-		readonly import: PortableIsAt['clause.import'];
 	};
 	'clause.case': PortableGuard<PortableIds['clause.case'], GoNode, TSKindId, PortableTexts['clause.case']> & {
 		readonly label: PortableIsAt['clause.case.label'];
@@ -2248,15 +2242,6 @@ export interface PortableIsAt {
 		GoNode,
 		TSKindId,
 		PortableTexts['clause.case.switch']
-	> & {};
-	'clause.import': PortableGuard<PortableIds['clause.import'], GoNode, TSKindId, PortableTexts['clause.import']> & {
-		readonly wildcard: PortableIsAt['clause.import.wildcard'];
-	};
-	'clause.import.wildcard': PortableGuard<
-		PortableIds['clause.import.wildcard'],
-		GoNode,
-		TSKindId,
-		PortableTexts['clause.import.wildcard']
 	> & {};
 	comment: PortableGuard<PortableIds['comment'], GoNode, TSKindId, PortableTexts['comment']> & {
 		readonly block: PortableIsAt['comment.block'];
@@ -2351,12 +2336,21 @@ export interface PortableIsAt {
 		GoNode,
 		TSKindId,
 		PortableTexts['declaration.import']
-	> & { readonly namespace: PortableIsAt['declaration.import.namespace'] };
+	> & {
+		readonly namespace: PortableIsAt['declaration.import.namespace'];
+		readonly wildcard: PortableIsAt['declaration.import.wildcard'];
+	};
 	'declaration.import.namespace': PortableGuard<
 		PortableIds['declaration.import.namespace'],
 		GoNode,
 		TSKindId,
 		PortableTexts['declaration.import.namespace']
+	> & {};
+	'declaration.import.wildcard': PortableGuard<
+		PortableIds['declaration.import.wildcard'],
+		GoNode,
+		TSKindId,
+		PortableTexts['declaration.import.wildcard']
 	> & {};
 	'declaration.member': PortableGuard<
 		PortableIds['declaration.member'],
@@ -2380,9 +2374,16 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['declaration.member.field']
 	> & {
+		readonly embedded: PortableIsAt['declaration.member.field.embedded'];
 		readonly private: PortableIsAt['declaration.member.field.private'];
 		readonly public: PortableIsAt['declaration.member.field.public'];
 	};
+	'declaration.member.field.embedded': PortableGuard<
+		PortableIds['declaration.member.field.embedded'],
+		GoNode,
+		TSKindId,
+		PortableTexts['declaration.member.field.embedded']
+	> & {};
 	'declaration.member.field.private': PortableGuard<
 		PortableIds['declaration.member.field.private'],
 		GoNode,
@@ -2456,12 +2457,33 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['declaration.type']
 	> & {
+		readonly alias: PortableIsAt['declaration.type.alias'];
 		readonly definition: PortableIsAt['declaration.type.definition'];
 		readonly interface: PortableIsAt['declaration.type.interface'];
 		readonly list: PortableIsAt['declaration.type.list'];
 		readonly struct: PortableIsAt['declaration.type.struct'];
-		readonly type_alias: PortableIsAt['declaration.type.type_alias'];
 	};
+	'declaration.type.alias': PortableGuard<
+		PortableIds['declaration.type.alias'],
+		GoNode,
+		TSKindId,
+		PortableTexts['declaration.type.alias']
+	> & {
+		readonly private: PortableIsAt['declaration.type.alias.private'];
+		readonly public: PortableIsAt['declaration.type.alias.public'];
+	};
+	'declaration.type.alias.private': PortableGuard<
+		PortableIds['declaration.type.alias.private'],
+		GoNode,
+		TSKindId,
+		PortableTexts['declaration.type.alias.private']
+	> & {};
+	'declaration.type.alias.public': PortableGuard<
+		PortableIds['declaration.type.alias.public'],
+		GoNode,
+		TSKindId,
+		PortableTexts['declaration.type.alias.public']
+	> & {};
 	'declaration.type.definition': PortableGuard<
 		PortableIds['declaration.type.definition'],
 		GoNode,
@@ -2530,27 +2552,6 @@ export interface PortableIsAt {
 		GoNode,
 		TSKindId,
 		PortableTexts['declaration.type.struct.public']
-	> & {};
-	'declaration.type.type_alias': PortableGuard<
-		PortableIds['declaration.type.type_alias'],
-		GoNode,
-		TSKindId,
-		PortableTexts['declaration.type.type_alias']
-	> & {
-		readonly private: PortableIsAt['declaration.type.type_alias.private'];
-		readonly public: PortableIsAt['declaration.type.type_alias.public'];
-	};
-	'declaration.type.type_alias.private': PortableGuard<
-		PortableIds['declaration.type.type_alias.private'],
-		GoNode,
-		TSKindId,
-		PortableTexts['declaration.type.type_alias.private']
-	> & {};
-	'declaration.type.type_alias.public': PortableGuard<
-		PortableIds['declaration.type.type_alias.public'],
-		GoNode,
-		TSKindId,
-		PortableTexts['declaration.type.type_alias.public']
 	> & {};
 	'declaration.type_parameter': PortableGuard<
 		PortableIds['declaration.type_parameter'],

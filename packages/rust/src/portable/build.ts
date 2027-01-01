@@ -1184,31 +1184,6 @@ type _I10 =
 			readonly $value: number;
 	  };
 type _I11 =
-	| 'crate'
-	| 'self'
-	| 'super'
-	| Text<RustMap, 'identifier.simple'>
-	| ArmInput<BuildInput<RustMap, 'clause.import.list'>, clause_import_list$Slots>
-	| ArmInput<TailInput<RustMap, 'clause.import.list', 'list'>, clause_import_list$Slots>
-	| RustMap['nodes']['clause.import.list']
-	| ArmInput<BuildInput<RustMap, 'clause.import.list.scoped'>, clause_import_list_scoped$Slots>
-	| ArmInput<TailInput<RustMap, 'clause.import.list.scoped', 'scoped'>, clause_import_list_scoped$Slots>
-	| RustMap['nodes']['clause.import.list.scoped']
-	| ArmInput<BuildInput<RustMap, 'clause.import.wildcard'>, clause_import_wildcard$Slots>
-	| ArmInput<TailInput<RustMap, 'clause.import.wildcard', 'wildcard'>, clause_import_wildcard$Slots>
-	| RustMap['nodes']['clause.import.wildcard']
-	| ArmInput<BuildInput<RustMap, 'declaration.import.specifier'>, declaration_import_specifier$Slots>
-	| ArmInput<TailInput<RustMap, 'declaration.import.specifier', 'specifier'>, declaration_import_specifier$Slots>
-	| RustMap['nodes']['declaration.import.specifier']
-	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$Slots>
-	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_identifier'>, identifier_qualified$Slots>
-	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple'];
-type _I12 =
-	| ArmInput<PathInput<RustMap, 'clause.import.list'>, clause_import_list$Slots>
-	| RustMap['nodes']['clause.import.list'];
-type _I13 =
 	| '()'
 	| 'false'
 	| 'self'
@@ -1559,12 +1534,12 @@ type _I13 =
 	| ArmInput<BuildInput<RustMap, 'statement.return'>, statement_return$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.return', 'return'>, statement_return$Slots>
 	| RustMap['nodes']['statement.return'];
-type _I14 =
+type _I12 =
 	| Text<RustMap, 'identifier.simple'>
 	| BuildInput<RustMap, 'identifier.simple'>
 	| TailInput<RustMap, 'identifier.simple', 'identifier'>
 	| RustMap['nodes']['identifier.simple'];
-type _I15 =
+type _I13 =
 	| '!'
 	| '()'
 	| 'bool'
@@ -1654,14 +1629,14 @@ type _I15 =
 	| ArmInput<BuildInput<RustMap, 'type.expression.reference.raw'>, type_expression_reference_raw$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.reference.raw', 'raw'>, type_expression_reference_raw$Slots>
 	| RustMap['nodes']['type.expression.reference.raw'];
-type _I16 =
+type _I14 =
 	| ArmInput<BuildInput<RustMap, 'element.predicate'>, element_predicate$Slots>
 	| ArmInput<TailInput<RustMap, 'element.predicate', 'predicate'>, element_predicate$Slots>
 	| RustMap['nodes']['element.predicate']
 	| ArmInput<BuildInput<RustMap, 'element.predicate.lifetime'>, element_predicate_lifetime$Slots>
 	| ArmInput<TailInput<RustMap, 'element.predicate.lifetime', 'lifetime'>, element_predicate_lifetime$Slots>
 	| RustMap['nodes']['element.predicate.lifetime'];
-type _I17 =
+type _I15 =
 	| Text<RustMap, 'identifier.simple'>
 	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_type_identifier'>, identifier_qualified$265$Slots>
 	| ArmInput<
@@ -1674,7 +1649,7 @@ type _I17 =
 	| ArmInput<BuildInput<RustMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
 	| RustMap['nodes']['type.expression.instantiation'];
-type _I18 =
+type _I16 =
 	| ';'
 	| Text<RustMap, 'statement.empty'>
 	| ArmInput<BuildInput<RustMap, 'attribute'>, attribute$Slots>
@@ -2005,6 +1980,42 @@ type _I18 =
 			declaration_module_public_restricted$Slots
 	  >
 	| RustMap['nodes']['declaration.module.public.restricted']
+	| ArmInput<BuildInput<RustMap, 'declaration.type.alias'>, declaration_type_alias$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.type.alias', 'alias'>, declaration_type_alias$Slots>
+	| RustMap['nodes']['declaration.type.alias']
+	| ArmInput<BuildInput<RustMap, 'declaration.type.alias.associated'>, declaration_type_alias_associated$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'declaration.type.alias.associated', 'associated'>,
+			declaration_type_alias_associated$Slots
+	  >
+	| RustMap['nodes']['declaration.type.alias.associated']
+	| ArmInput<BuildInput<RustMap, 'declaration.type.alias.private'>, declaration_type_alias_private$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'declaration.type.alias.private', 'alias.private'>,
+			declaration_type_alias_private$Slots
+	  >
+	| RustMap['nodes']['declaration.type.alias.private']
+	| ArmInput<BuildInput<RustMap, 'declaration.type.alias.public'>, declaration_type_alias_public$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.type.alias.public', 'alias.public'>, declaration_type_alias_public$Slots>
+	| RustMap['nodes']['declaration.type.alias.public']
+	| ArmInput<
+			BuildInput<RustMap, 'declaration.type.alias.public.internal'>,
+			declaration_type_alias_public_internal$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'declaration.type.alias.public.internal', 'alias.public.internal'>,
+			declaration_type_alias_public_internal$Slots
+	  >
+	| RustMap['nodes']['declaration.type.alias.public.internal']
+	| ArmInput<
+			BuildInput<RustMap, 'declaration.type.alias.public.restricted'>,
+			declaration_type_alias_public_restricted$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'declaration.type.alias.public.restricted', 'alias.public.restricted'>,
+			declaration_type_alias_public_restricted$Slots
+	  >
+	| RustMap['nodes']['declaration.type.alias.public.restricted']
 	| ArmInput<BuildInput<RustMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
 	| RustMap['nodes']['declaration.type.enum']
@@ -2167,48 +2178,6 @@ type _I18 =
 			declaration_type_struct_unit_public_restricted$Slots
 	  >
 	| RustMap['nodes']['declaration.type.struct.unit.public.restricted']
-	| ArmInput<BuildInput<RustMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
-	| ArmInput<TailInput<RustMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
-	| RustMap['nodes']['declaration.type.type_alias']
-	| ArmInput<
-			BuildInput<RustMap, 'declaration.type.type_alias.associated'>,
-			declaration_type_type_alias_associated$Slots
-	  >
-	| ArmInput<
-			TailInput<RustMap, 'declaration.type.type_alias.associated', 'associated'>,
-			declaration_type_type_alias_associated$Slots
-	  >
-	| RustMap['nodes']['declaration.type.type_alias.associated']
-	| ArmInput<BuildInput<RustMap, 'declaration.type.type_alias.private'>, declaration_type_type_alias_private$Slots>
-	| ArmInput<
-			TailInput<RustMap, 'declaration.type.type_alias.private', 'type_alias.private'>,
-			declaration_type_type_alias_private$Slots
-	  >
-	| RustMap['nodes']['declaration.type.type_alias.private']
-	| ArmInput<BuildInput<RustMap, 'declaration.type.type_alias.public'>, declaration_type_type_alias_public$Slots>
-	| ArmInput<
-			TailInput<RustMap, 'declaration.type.type_alias.public', 'type_alias.public'>,
-			declaration_type_type_alias_public$Slots
-	  >
-	| RustMap['nodes']['declaration.type.type_alias.public']
-	| ArmInput<
-			BuildInput<RustMap, 'declaration.type.type_alias.public.internal'>,
-			declaration_type_type_alias_public_internal$Slots
-	  >
-	| ArmInput<
-			TailInput<RustMap, 'declaration.type.type_alias.public.internal', 'type_alias.public.internal'>,
-			declaration_type_type_alias_public_internal$Slots
-	  >
-	| RustMap['nodes']['declaration.type.type_alias.public.internal']
-	| ArmInput<
-			BuildInput<RustMap, 'declaration.type.type_alias.public.restricted'>,
-			declaration_type_type_alias_public_restricted$Slots
-	  >
-	| ArmInput<
-			TailInput<RustMap, 'declaration.type.type_alias.public.restricted', 'type_alias.public.restricted'>,
-			declaration_type_type_alias_public_restricted$Slots
-	  >
-	| RustMap['nodes']['declaration.type.type_alias.public.restricted']
 	| ArmInput<BuildInput<RustMap, 'declaration.type.union'>, declaration_type_union$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.union', 'union'>, declaration_type_union$Slots>
 	| RustMap['nodes']['declaration.type.union']
@@ -2287,7 +2256,7 @@ type _I18 =
 			statement_import_public_restricted$Slots
 	  >
 	| RustMap['nodes']['statement.import.public.restricted'];
-type _I19 =
+type _I17 =
 	| '!'
 	| '()'
 	| '_'
@@ -2398,10 +2367,10 @@ type _I19 =
 	| ArmInput<BuildInput<RustMap, 'type.expression.reference.raw'>, type_expression_reference_raw$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.reference.raw', 'raw'>, type_expression_reference_raw$Slots>
 	| RustMap['nodes']['type.expression.reference.raw'];
-type _I20 =
+type _I18 =
 	| ArmInput<PathInput<RustMap, 'declaration.parameter.receiver'>, declaration_parameter_receiver$Slots>
 	| RustMap['nodes']['declaration.parameter.receiver'];
-type _I21 =
+type _I19 =
 	| '()'
 	| ';'
 	| 'false'
@@ -2637,6 +2606,42 @@ type _I21 =
 			declaration_module_public_restricted$Slots
 	  >
 	| RustMap['nodes']['declaration.module.public.restricted']
+	| ArmInput<BuildInput<RustMap, 'declaration.type.alias'>, declaration_type_alias$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.type.alias', 'alias'>, declaration_type_alias$Slots>
+	| RustMap['nodes']['declaration.type.alias']
+	| ArmInput<BuildInput<RustMap, 'declaration.type.alias.associated'>, declaration_type_alias_associated$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'declaration.type.alias.associated', 'associated'>,
+			declaration_type_alias_associated$Slots
+	  >
+	| RustMap['nodes']['declaration.type.alias.associated']
+	| ArmInput<BuildInput<RustMap, 'declaration.type.alias.private'>, declaration_type_alias_private$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'declaration.type.alias.private', 'alias.private'>,
+			declaration_type_alias_private$Slots
+	  >
+	| RustMap['nodes']['declaration.type.alias.private']
+	| ArmInput<BuildInput<RustMap, 'declaration.type.alias.public'>, declaration_type_alias_public$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.type.alias.public', 'alias.public'>, declaration_type_alias_public$Slots>
+	| RustMap['nodes']['declaration.type.alias.public']
+	| ArmInput<
+			BuildInput<RustMap, 'declaration.type.alias.public.internal'>,
+			declaration_type_alias_public_internal$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'declaration.type.alias.public.internal', 'alias.public.internal'>,
+			declaration_type_alias_public_internal$Slots
+	  >
+	| RustMap['nodes']['declaration.type.alias.public.internal']
+	| ArmInput<
+			BuildInput<RustMap, 'declaration.type.alias.public.restricted'>,
+			declaration_type_alias_public_restricted$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'declaration.type.alias.public.restricted', 'alias.public.restricted'>,
+			declaration_type_alias_public_restricted$Slots
+	  >
+	| RustMap['nodes']['declaration.type.alias.public.restricted']
 	| ArmInput<BuildInput<RustMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
 	| RustMap['nodes']['declaration.type.enum']
@@ -2799,48 +2804,6 @@ type _I21 =
 			declaration_type_struct_unit_public_restricted$Slots
 	  >
 	| RustMap['nodes']['declaration.type.struct.unit.public.restricted']
-	| ArmInput<BuildInput<RustMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
-	| ArmInput<TailInput<RustMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
-	| RustMap['nodes']['declaration.type.type_alias']
-	| ArmInput<
-			BuildInput<RustMap, 'declaration.type.type_alias.associated'>,
-			declaration_type_type_alias_associated$Slots
-	  >
-	| ArmInput<
-			TailInput<RustMap, 'declaration.type.type_alias.associated', 'associated'>,
-			declaration_type_type_alias_associated$Slots
-	  >
-	| RustMap['nodes']['declaration.type.type_alias.associated']
-	| ArmInput<BuildInput<RustMap, 'declaration.type.type_alias.private'>, declaration_type_type_alias_private$Slots>
-	| ArmInput<
-			TailInput<RustMap, 'declaration.type.type_alias.private', 'type_alias.private'>,
-			declaration_type_type_alias_private$Slots
-	  >
-	| RustMap['nodes']['declaration.type.type_alias.private']
-	| ArmInput<BuildInput<RustMap, 'declaration.type.type_alias.public'>, declaration_type_type_alias_public$Slots>
-	| ArmInput<
-			TailInput<RustMap, 'declaration.type.type_alias.public', 'type_alias.public'>,
-			declaration_type_type_alias_public$Slots
-	  >
-	| RustMap['nodes']['declaration.type.type_alias.public']
-	| ArmInput<
-			BuildInput<RustMap, 'declaration.type.type_alias.public.internal'>,
-			declaration_type_type_alias_public_internal$Slots
-	  >
-	| ArmInput<
-			TailInput<RustMap, 'declaration.type.type_alias.public.internal', 'type_alias.public.internal'>,
-			declaration_type_type_alias_public_internal$Slots
-	  >
-	| RustMap['nodes']['declaration.type.type_alias.public.internal']
-	| ArmInput<
-			BuildInput<RustMap, 'declaration.type.type_alias.public.restricted'>,
-			declaration_type_type_alias_public_restricted$Slots
-	  >
-	| ArmInput<
-			TailInput<RustMap, 'declaration.type.type_alias.public.restricted', 'type_alias.public.restricted'>,
-			declaration_type_type_alias_public_restricted$Slots
-	  >
-	| RustMap['nodes']['declaration.type.type_alias.public.restricted']
 	| ArmInput<BuildInput<RustMap, 'declaration.type.union'>, declaration_type_union$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.union', 'union'>, declaration_type_union$Slots>
 	| RustMap['nodes']['declaration.type.union']
@@ -3255,7 +3218,7 @@ type _I21 =
 	| ArmInput<BuildInput<RustMap, 'statement.return'>, statement_return$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.return', 'return'>, statement_return$Slots>
 	| RustMap['nodes']['statement.return'];
-type _I22 =
+type _I20 =
 	| BuildInput<RustMap, 'literal.string'>
 	| TailInput<RustMap, 'literal.string', 'string'>
 	| RustMap['nodes']['literal.string']
@@ -3265,6 +3228,31 @@ type _I22 =
 	| BuildInput<RustMap, 'literal.string.c'>
 	| TailInput<RustMap, 'literal.string.c', 'c'>
 	| RustMap['nodes']['literal.string.c'];
+type _I21 =
+	| 'crate'
+	| 'self'
+	| 'super'
+	| Text<RustMap, 'identifier.simple'>
+	| ArmInput<BuildInput<RustMap, 'declaration.import.list'>, declaration_import_list$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.import.list', 'list'>, declaration_import_list$Slots>
+	| RustMap['nodes']['declaration.import.list']
+	| ArmInput<BuildInput<RustMap, 'declaration.import.list.scoped'>, declaration_import_list_scoped$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.import.list.scoped', 'scoped'>, declaration_import_list_scoped$Slots>
+	| RustMap['nodes']['declaration.import.list.scoped']
+	| ArmInput<BuildInput<RustMap, 'declaration.import.specifier'>, declaration_import_specifier$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.import.specifier', 'specifier'>, declaration_import_specifier$Slots>
+	| RustMap['nodes']['declaration.import.specifier']
+	| ArmInput<BuildInput<RustMap, 'declaration.import.wildcard'>, declaration_import_wildcard$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.import.wildcard', 'wildcard'>, declaration_import_wildcard$Slots>
+	| RustMap['nodes']['declaration.import.wildcard']
+	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$Slots>
+	| ArmInput<TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_identifier'>, identifier_qualified$Slots>
+	| BuildInput<RustMap, 'identifier.simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
+	| RustMap['nodes']['identifier.simple'];
+type _I22 =
+	| ArmInput<PathInput<RustMap, 'declaration.import.list'>, declaration_import_list$Slots>
+	| RustMap['nodes']['declaration.import.list'];
 type _I23 =
 	| 'self'
 	| Text<RustMap, 'identifier.receiver'>
@@ -3589,6 +3577,42 @@ type _I27 =
 			declaration_module_public_restricted$Slots
 	  >
 	| RustMap['nodes']['declaration.module.public.restricted']
+	| ArmInput<BuildInput<RustMap, 'declaration.type.alias'>, declaration_type_alias$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.type.alias', 'alias'>, declaration_type_alias$Slots>
+	| RustMap['nodes']['declaration.type.alias']
+	| ArmInput<BuildInput<RustMap, 'declaration.type.alias.associated'>, declaration_type_alias_associated$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'declaration.type.alias.associated', 'associated'>,
+			declaration_type_alias_associated$Slots
+	  >
+	| RustMap['nodes']['declaration.type.alias.associated']
+	| ArmInput<BuildInput<RustMap, 'declaration.type.alias.private'>, declaration_type_alias_private$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'declaration.type.alias.private', 'alias.private'>,
+			declaration_type_alias_private$Slots
+	  >
+	| RustMap['nodes']['declaration.type.alias.private']
+	| ArmInput<BuildInput<RustMap, 'declaration.type.alias.public'>, declaration_type_alias_public$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.type.alias.public', 'alias.public'>, declaration_type_alias_public$Slots>
+	| RustMap['nodes']['declaration.type.alias.public']
+	| ArmInput<
+			BuildInput<RustMap, 'declaration.type.alias.public.internal'>,
+			declaration_type_alias_public_internal$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'declaration.type.alias.public.internal', 'alias.public.internal'>,
+			declaration_type_alias_public_internal$Slots
+	  >
+	| RustMap['nodes']['declaration.type.alias.public.internal']
+	| ArmInput<
+			BuildInput<RustMap, 'declaration.type.alias.public.restricted'>,
+			declaration_type_alias_public_restricted$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'declaration.type.alias.public.restricted', 'alias.public.restricted'>,
+			declaration_type_alias_public_restricted$Slots
+	  >
+	| RustMap['nodes']['declaration.type.alias.public.restricted']
 	| ArmInput<BuildInput<RustMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
 	| RustMap['nodes']['declaration.type.enum']
@@ -3751,48 +3775,6 @@ type _I27 =
 			declaration_type_struct_unit_public_restricted$Slots
 	  >
 	| RustMap['nodes']['declaration.type.struct.unit.public.restricted']
-	| ArmInput<BuildInput<RustMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
-	| ArmInput<TailInput<RustMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
-	| RustMap['nodes']['declaration.type.type_alias']
-	| ArmInput<
-			BuildInput<RustMap, 'declaration.type.type_alias.associated'>,
-			declaration_type_type_alias_associated$Slots
-	  >
-	| ArmInput<
-			TailInput<RustMap, 'declaration.type.type_alias.associated', 'associated'>,
-			declaration_type_type_alias_associated$Slots
-	  >
-	| RustMap['nodes']['declaration.type.type_alias.associated']
-	| ArmInput<BuildInput<RustMap, 'declaration.type.type_alias.private'>, declaration_type_type_alias_private$Slots>
-	| ArmInput<
-			TailInput<RustMap, 'declaration.type.type_alias.private', 'type_alias.private'>,
-			declaration_type_type_alias_private$Slots
-	  >
-	| RustMap['nodes']['declaration.type.type_alias.private']
-	| ArmInput<BuildInput<RustMap, 'declaration.type.type_alias.public'>, declaration_type_type_alias_public$Slots>
-	| ArmInput<
-			TailInput<RustMap, 'declaration.type.type_alias.public', 'type_alias.public'>,
-			declaration_type_type_alias_public$Slots
-	  >
-	| RustMap['nodes']['declaration.type.type_alias.public']
-	| ArmInput<
-			BuildInput<RustMap, 'declaration.type.type_alias.public.internal'>,
-			declaration_type_type_alias_public_internal$Slots
-	  >
-	| ArmInput<
-			TailInput<RustMap, 'declaration.type.type_alias.public.internal', 'type_alias.public.internal'>,
-			declaration_type_type_alias_public_internal$Slots
-	  >
-	| RustMap['nodes']['declaration.type.type_alias.public.internal']
-	| ArmInput<
-			BuildInput<RustMap, 'declaration.type.type_alias.public.restricted'>,
-			declaration_type_type_alias_public_restricted$Slots
-	  >
-	| ArmInput<
-			TailInput<RustMap, 'declaration.type.type_alias.public.restricted', 'type_alias.public.restricted'>,
-			declaration_type_type_alias_public_restricted$Slots
-	  >
-	| RustMap['nodes']['declaration.type.type_alias.public.restricted']
 	| ArmInput<BuildInput<RustMap, 'declaration.type.union'>, declaration_type_union$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.union', 'union'>, declaration_type_union$Slots>
 	| RustMap['nodes']['declaration.type.union']
@@ -4086,6 +4068,107 @@ type _I29 =
 	| RustMap['nodes']['type.expression.reference.raw'];
 type _I30 = PathInput<RustMap, 'identifier.lifetime'> | RustMap['nodes']['identifier.lifetime'];
 type _I31 =
+	| '!'
+	| '()'
+	| 'bool'
+	| 'char'
+	| 'f32'
+	| 'f64'
+	| 'i128'
+	| 'i16'
+	| 'i32'
+	| 'i64'
+	| 'i8'
+	| 'isize'
+	| 'str'
+	| 'u128'
+	| 'u16'
+	| 'u32'
+	| 'u64'
+	| 'u8'
+	| 'usize'
+	| Text<RustMap, 'identifier.simple'>
+	| Text<RustMap, 'type.expression.unit'>
+	| Text<RustMap, 'type.primitive.boolean'>
+	| Text<RustMap, 'type.primitive.character'>
+	| Text<RustMap, 'type.primitive.floating.float32'>
+	| Text<RustMap, 'type.primitive.floating.float64'>
+	| Text<RustMap, 'type.primitive.integral.int128'>
+	| Text<RustMap, 'type.primitive.integral.int16'>
+	| Text<RustMap, 'type.primitive.integral.int32'>
+	| Text<RustMap, 'type.primitive.integral.int64'>
+	| Text<RustMap, 'type.primitive.integral.int8'>
+	| Text<RustMap, 'type.primitive.integral.size'>
+	| Text<RustMap, 'type.primitive.never'>
+	| Text<RustMap, 'type.primitive.string'>
+	| ArmInput<BuildInput<RustMap, 'clause.bounds.higher_ranked'>, clause_bounds_higher_ranked$Slots>
+	| ArmInput<TailInput<RustMap, 'clause.bounds.higher_ranked', 'higher_ranked'>, clause_bounds_higher_ranked$Slots>
+	| RustMap['nodes']['clause.bounds.higher_ranked']
+	| ArmInput<BuildInput<RustMap, 'clause.bounds.removed'>, clause_bounds_removed$Slots>
+	| ArmInput<TailInput<RustMap, 'clause.bounds.removed', 'removed'>, clause_bounds_removed$Slots>
+	| RustMap['nodes']['clause.bounds.removed']
+	| ArmInput<BuildInput<RustMap, 'element.predicate'>, element_predicate$Slots>
+	| ArmInput<TailInput<RustMap, 'element.predicate', 'predicate'>, element_predicate$Slots>
+	| RustMap['nodes']['element.predicate']
+	| ArmInput<BuildInput<RustMap, 'element.predicate.lifetime'>, element_predicate_lifetime$Slots>
+	| ArmInput<TailInput<RustMap, 'element.predicate.lifetime', 'predicate.lifetime'>, element_predicate_lifetime$Slots>
+	| RustMap['nodes']['element.predicate.lifetime']
+	| BuildInput<RustMap, 'identifier.lifetime'>
+	| RustMap['nodes']['identifier.lifetime']
+	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_type_identifier'>, identifier_qualified$265$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_type_identifier'>,
+			identifier_qualified$265$Slots
+	  >
+	| BuildInput<RustMap, 'identifier.simple'>
+	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
+	| RustMap['nodes']['identifier.simple']
+	| ArmInput<BuildInput<RustMap, 'type.abstract'>, type_abstract$Slots>
+	| ArmInput<TailInput<RustMap, 'type.abstract', 'abstract'>, type_abstract$Slots>
+	| RustMap['nodes']['type.abstract']
+	| ArmInput<BuildInput<RustMap, 'type.dynamic'>, type_dynamic$Slots>
+	| ArmInput<TailInput<RustMap, 'type.dynamic', 'dynamic'>, type_dynamic$Slots>
+	| RustMap['nodes']['type.dynamic']
+	| ArmInput<BuildInput<RustMap, 'type.expression.call.macro'>, type_expression_call_macro$Slots>
+	| ArmInput<TailInput<RustMap, 'type.expression.call.macro', 'macro'>, type_expression_call_macro$Slots>
+	| RustMap['nodes']['type.expression.call.macro']
+	| ArmInput<BuildInput<RustMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
+	| ArmInput<TailInput<RustMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
+	| RustMap['nodes']['type.expression.collection.list']
+	| ArmInput<BuildInput<RustMap, 'type.expression.collection.list.sized'>, type_expression_collection_list_sized$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'type.expression.collection.list.sized', 'sized'>,
+			type_expression_collection_list_sized$Slots
+	  >
+	| RustMap['nodes']['type.expression.collection.list.sized']
+	| ArmInput<BuildInput<RustMap, 'type.expression.collection.tuple'>, type_expression_collection_tuple$Slots>
+	| ArmInput<TailInput<RustMap, 'type.expression.collection.tuple', 'tuple'>, type_expression_collection_tuple$Slots>
+	| RustMap['nodes']['type.expression.collection.tuple']
+	| ArmInput<BuildInput<RustMap, 'type.expression.function', 'function_type_trait'>, type_expression_function$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'type.expression.function', 'function', 'function_type_trait'>,
+			type_expression_function$Slots
+	  >
+	| RustMap['nodes']['type.expression.function']
+	| ArmInput<BuildInput<RustMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
+	| ArmInput<TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
+	| RustMap['nodes']['type.expression.instantiation']
+	| ArmInput<
+			BuildInput<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>,
+			type_expression_parenthesized$365$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized', 'parenthesized_type'>,
+			type_expression_parenthesized$365$Slots
+	  >
+	| RustMap['nodes']['type.expression.parenthesized']
+	| ArmInput<BuildInput<RustMap, 'type.expression.reference'>, type_expression_reference$Slots>
+	| ArmInput<TailInput<RustMap, 'type.expression.reference', 'reference'>, type_expression_reference$Slots>
+	| RustMap['nodes']['type.expression.reference']
+	| ArmInput<BuildInput<RustMap, 'type.expression.reference.raw'>, type_expression_reference_raw$Slots>
+	| ArmInput<TailInput<RustMap, 'type.expression.reference.raw', 'raw'>, type_expression_reference_raw$Slots>
+	| RustMap['nodes']['type.expression.reference.raw'];
+type _I32 =
 	| ArmInput<BuildInput<RustMap, 'declaration.member.enum_member'>, declaration_member_enum_member$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.member.enum_member', 'enum_member'>, declaration_member_enum_member$Slots>
 	| RustMap['nodes']['declaration.member.enum_member']
@@ -4206,7 +4289,7 @@ type _I31 =
 			declaration_member_enum_member_tuple_public_restricted$Slots
 	  >
 	| RustMap['nodes']['declaration.member.enum_member.tuple.public.restricted'];
-type _I32 =
+type _I33 =
 	| '!'
 	| '()'
 	| 'bool'
@@ -4302,7 +4385,7 @@ type _I32 =
 	| ArmInput<BuildInput<RustMap, 'type.expression.reference.raw'>, type_expression_reference_raw$Slots>
 	| ArmInput<TailInput<RustMap, 'type.expression.reference.raw', 'raw'>, type_expression_reference_raw$Slots>
 	| RustMap['nodes']['type.expression.reference.raw'];
-type _I33 =
+type _I34 =
 	| ';'
 	| Text<RustMap, 'statement.empty'>
 	| ArmInput<BuildInput<RustMap, 'attribute'>, attribute$Slots>
@@ -4763,6 +4846,42 @@ type _I33 =
 			declaration_module_public_restricted$Slots
 	  >
 	| RustMap['nodes']['declaration.module.public.restricted']
+	| ArmInput<BuildInput<RustMap, 'declaration.type.alias'>, declaration_type_alias$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.type.alias', 'alias'>, declaration_type_alias$Slots>
+	| RustMap['nodes']['declaration.type.alias']
+	| ArmInput<BuildInput<RustMap, 'declaration.type.alias.associated'>, declaration_type_alias_associated$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'declaration.type.alias.associated', 'associated'>,
+			declaration_type_alias_associated$Slots
+	  >
+	| RustMap['nodes']['declaration.type.alias.associated']
+	| ArmInput<BuildInput<RustMap, 'declaration.type.alias.private'>, declaration_type_alias_private$Slots>
+	| ArmInput<
+			TailInput<RustMap, 'declaration.type.alias.private', 'alias.private'>,
+			declaration_type_alias_private$Slots
+	  >
+	| RustMap['nodes']['declaration.type.alias.private']
+	| ArmInput<BuildInput<RustMap, 'declaration.type.alias.public'>, declaration_type_alias_public$Slots>
+	| ArmInput<TailInput<RustMap, 'declaration.type.alias.public', 'alias.public'>, declaration_type_alias_public$Slots>
+	| RustMap['nodes']['declaration.type.alias.public']
+	| ArmInput<
+			BuildInput<RustMap, 'declaration.type.alias.public.internal'>,
+			declaration_type_alias_public_internal$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'declaration.type.alias.public.internal', 'alias.public.internal'>,
+			declaration_type_alias_public_internal$Slots
+	  >
+	| RustMap['nodes']['declaration.type.alias.public.internal']
+	| ArmInput<
+			BuildInput<RustMap, 'declaration.type.alias.public.restricted'>,
+			declaration_type_alias_public_restricted$Slots
+	  >
+	| ArmInput<
+			TailInput<RustMap, 'declaration.type.alias.public.restricted', 'alias.public.restricted'>,
+			declaration_type_alias_public_restricted$Slots
+	  >
+	| RustMap['nodes']['declaration.type.alias.public.restricted']
 	| ArmInput<BuildInput<RustMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
 	| RustMap['nodes']['declaration.type.enum']
@@ -4925,48 +5044,6 @@ type _I33 =
 			declaration_type_struct_unit_public_restricted$Slots
 	  >
 	| RustMap['nodes']['declaration.type.struct.unit.public.restricted']
-	| ArmInput<BuildInput<RustMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
-	| ArmInput<TailInput<RustMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
-	| RustMap['nodes']['declaration.type.type_alias']
-	| ArmInput<
-			BuildInput<RustMap, 'declaration.type.type_alias.associated'>,
-			declaration_type_type_alias_associated$Slots
-	  >
-	| ArmInput<
-			TailInput<RustMap, 'declaration.type.type_alias.associated', 'associated'>,
-			declaration_type_type_alias_associated$Slots
-	  >
-	| RustMap['nodes']['declaration.type.type_alias.associated']
-	| ArmInput<BuildInput<RustMap, 'declaration.type.type_alias.private'>, declaration_type_type_alias_private$Slots>
-	| ArmInput<
-			TailInput<RustMap, 'declaration.type.type_alias.private', 'type_alias.private'>,
-			declaration_type_type_alias_private$Slots
-	  >
-	| RustMap['nodes']['declaration.type.type_alias.private']
-	| ArmInput<BuildInput<RustMap, 'declaration.type.type_alias.public'>, declaration_type_type_alias_public$Slots>
-	| ArmInput<
-			TailInput<RustMap, 'declaration.type.type_alias.public', 'type_alias.public'>,
-			declaration_type_type_alias_public$Slots
-	  >
-	| RustMap['nodes']['declaration.type.type_alias.public']
-	| ArmInput<
-			BuildInput<RustMap, 'declaration.type.type_alias.public.internal'>,
-			declaration_type_type_alias_public_internal$Slots
-	  >
-	| ArmInput<
-			TailInput<RustMap, 'declaration.type.type_alias.public.internal', 'type_alias.public.internal'>,
-			declaration_type_type_alias_public_internal$Slots
-	  >
-	| RustMap['nodes']['declaration.type.type_alias.public.internal']
-	| ArmInput<
-			BuildInput<RustMap, 'declaration.type.type_alias.public.restricted'>,
-			declaration_type_type_alias_public_restricted$Slots
-	  >
-	| ArmInput<
-			TailInput<RustMap, 'declaration.type.type_alias.public.restricted', 'type_alias.public.restricted'>,
-			declaration_type_type_alias_public_restricted$Slots
-	  >
-	| RustMap['nodes']['declaration.type.type_alias.public.restricted']
 	| ArmInput<BuildInput<RustMap, 'declaration.type.union'>, declaration_type_union$Slots>
 	| ArmInput<TailInput<RustMap, 'declaration.type.union', 'union'>, declaration_type_union$Slots>
 	| RustMap['nodes']['declaration.type.union']
@@ -5045,7 +5122,7 @@ type _I33 =
 			statement_import_public_restricted$Slots
 	  >
 	| RustMap['nodes']['statement.import.public.restricted'];
-type _I34 =
+type _I35 =
 	| 'false'
 	| 'true'
 	| Text<RustMap, 'identifier.simple'>
@@ -5104,7 +5181,7 @@ type _I34 =
 	| ArmInput<BuildInput<RustMap, 'statement.block'>, statement_block$Slots>
 	| ArmInput<TailInput<RustMap, 'statement.block', 'block'>, statement_block$Slots>
 	| RustMap['nodes']['statement.block'];
-type _I35 =
+type _I36 =
 	| ArmInput<BuildInput<RustMap, 'declaration.member.field', 'field_declaration'>, declaration_member_field$205$Slots>
 	| ArmInput<BuildInput<RustMap, 'declaration.member.field', 'field_declaration'>, declaration_member_field$434$Slots>
 	| ArmInput<
@@ -5184,107 +5261,6 @@ type _I35 =
 			declaration_member_field_public_restricted$434$Slots
 	  >
 	| RustMap['nodes']['declaration.member.field.public.restricted'];
-type _I36 =
-	| '!'
-	| '()'
-	| 'bool'
-	| 'char'
-	| 'f32'
-	| 'f64'
-	| 'i128'
-	| 'i16'
-	| 'i32'
-	| 'i64'
-	| 'i8'
-	| 'isize'
-	| 'str'
-	| 'u128'
-	| 'u16'
-	| 'u32'
-	| 'u64'
-	| 'u8'
-	| 'usize'
-	| Text<RustMap, 'identifier.simple'>
-	| Text<RustMap, 'type.expression.unit'>
-	| Text<RustMap, 'type.primitive.boolean'>
-	| Text<RustMap, 'type.primitive.character'>
-	| Text<RustMap, 'type.primitive.floating.float32'>
-	| Text<RustMap, 'type.primitive.floating.float64'>
-	| Text<RustMap, 'type.primitive.integral.int128'>
-	| Text<RustMap, 'type.primitive.integral.int16'>
-	| Text<RustMap, 'type.primitive.integral.int32'>
-	| Text<RustMap, 'type.primitive.integral.int64'>
-	| Text<RustMap, 'type.primitive.integral.int8'>
-	| Text<RustMap, 'type.primitive.integral.size'>
-	| Text<RustMap, 'type.primitive.never'>
-	| Text<RustMap, 'type.primitive.string'>
-	| ArmInput<BuildInput<RustMap, 'clause.bounds.higher_ranked'>, clause_bounds_higher_ranked$Slots>
-	| ArmInput<TailInput<RustMap, 'clause.bounds.higher_ranked', 'higher_ranked'>, clause_bounds_higher_ranked$Slots>
-	| RustMap['nodes']['clause.bounds.higher_ranked']
-	| ArmInput<BuildInput<RustMap, 'clause.bounds.removed'>, clause_bounds_removed$Slots>
-	| ArmInput<TailInput<RustMap, 'clause.bounds.removed', 'removed'>, clause_bounds_removed$Slots>
-	| RustMap['nodes']['clause.bounds.removed']
-	| ArmInput<BuildInput<RustMap, 'element.predicate'>, element_predicate$Slots>
-	| ArmInput<TailInput<RustMap, 'element.predicate', 'predicate'>, element_predicate$Slots>
-	| RustMap['nodes']['element.predicate']
-	| ArmInput<BuildInput<RustMap, 'element.predicate.lifetime'>, element_predicate_lifetime$Slots>
-	| ArmInput<TailInput<RustMap, 'element.predicate.lifetime', 'predicate.lifetime'>, element_predicate_lifetime$Slots>
-	| RustMap['nodes']['element.predicate.lifetime']
-	| BuildInput<RustMap, 'identifier.lifetime'>
-	| RustMap['nodes']['identifier.lifetime']
-	| ArmInput<BuildInput<RustMap, 'identifier.qualified', 'scoped_type_identifier'>, identifier_qualified$265$Slots>
-	| ArmInput<
-			TailInput<RustMap, 'identifier.qualified', 'qualified', 'scoped_type_identifier'>,
-			identifier_qualified$265$Slots
-	  >
-	| BuildInput<RustMap, 'identifier.simple'>
-	| TailInput<RustMap, 'identifier.simple', 'simple' | 'identifier'>
-	| RustMap['nodes']['identifier.simple']
-	| ArmInput<BuildInput<RustMap, 'type.abstract'>, type_abstract$Slots>
-	| ArmInput<TailInput<RustMap, 'type.abstract', 'abstract'>, type_abstract$Slots>
-	| RustMap['nodes']['type.abstract']
-	| ArmInput<BuildInput<RustMap, 'type.dynamic'>, type_dynamic$Slots>
-	| ArmInput<TailInput<RustMap, 'type.dynamic', 'dynamic'>, type_dynamic$Slots>
-	| RustMap['nodes']['type.dynamic']
-	| ArmInput<BuildInput<RustMap, 'type.expression.call.macro'>, type_expression_call_macro$Slots>
-	| ArmInput<TailInput<RustMap, 'type.expression.call.macro', 'macro'>, type_expression_call_macro$Slots>
-	| RustMap['nodes']['type.expression.call.macro']
-	| ArmInput<BuildInput<RustMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
-	| ArmInput<TailInput<RustMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
-	| RustMap['nodes']['type.expression.collection.list']
-	| ArmInput<BuildInput<RustMap, 'type.expression.collection.list.sized'>, type_expression_collection_list_sized$Slots>
-	| ArmInput<
-			TailInput<RustMap, 'type.expression.collection.list.sized', 'sized'>,
-			type_expression_collection_list_sized$Slots
-	  >
-	| RustMap['nodes']['type.expression.collection.list.sized']
-	| ArmInput<BuildInput<RustMap, 'type.expression.collection.tuple'>, type_expression_collection_tuple$Slots>
-	| ArmInput<TailInput<RustMap, 'type.expression.collection.tuple', 'tuple'>, type_expression_collection_tuple$Slots>
-	| RustMap['nodes']['type.expression.collection.tuple']
-	| ArmInput<BuildInput<RustMap, 'type.expression.function', 'function_type_trait'>, type_expression_function$Slots>
-	| ArmInput<
-			TailInput<RustMap, 'type.expression.function', 'function', 'function_type_trait'>,
-			type_expression_function$Slots
-	  >
-	| RustMap['nodes']['type.expression.function']
-	| ArmInput<BuildInput<RustMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
-	| ArmInput<TailInput<RustMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
-	| RustMap['nodes']['type.expression.instantiation']
-	| ArmInput<
-			BuildInput<RustMap, 'type.expression.parenthesized', 'parenthesized_type'>,
-			type_expression_parenthesized$365$Slots
-	  >
-	| ArmInput<
-			TailInput<RustMap, 'type.expression.parenthesized', 'parenthesized', 'parenthesized_type'>,
-			type_expression_parenthesized$365$Slots
-	  >
-	| RustMap['nodes']['type.expression.parenthesized']
-	| ArmInput<BuildInput<RustMap, 'type.expression.reference'>, type_expression_reference$Slots>
-	| ArmInput<TailInput<RustMap, 'type.expression.reference', 'reference'>, type_expression_reference$Slots>
-	| RustMap['nodes']['type.expression.reference']
-	| ArmInput<BuildInput<RustMap, 'type.expression.reference.raw'>, type_expression_reference_raw$Slots>
-	| ArmInput<TailInput<RustMap, 'type.expression.reference.raw', 'raw'>, type_expression_reference_raw$Slots>
-	| RustMap['nodes']['type.expression.reference.raw'];
 type _I37 =
 	| '..'
 	| '_'
@@ -8058,16 +8034,6 @@ type clause_case_match$407_406_295$Slots = {
 		| clause_case_match$406_pattern$Item
 		| clause_case_match$407_pattern$Item;
 };
-type clause_import_list$Slots = {
-	readonly items: clause_import_list$229_items$Item;
-};
-type clause_import_list_scoped$Slots = {
-	readonly list: clause_import_list_scoped$228_list$Item;
-	readonly path: clause_import_list_scoped$228_path$Item;
-};
-type clause_import_wildcard$Slots = {
-	readonly path: clause_import_wildcard$231_path$Item;
-};
 type clause_let$Slots = {
 	readonly pattern: clause_let$288_pattern$Item;
 	readonly value: clause_let$288_value$Item;
@@ -8316,6 +8282,13 @@ type declaration_function_signature_public_restricted$Slots = {
 	readonly returnType: declaration_function_signature_public_restricted$212_returnType$Item;
 	readonly typeParameters: declaration_function_signature_public_restricted$212_typeParameters$item$Item;
 };
+type declaration_import_list$Slots = {
+	readonly items: declaration_import_list$229_items$Item;
+};
+type declaration_import_list_scoped$Slots = {
+	readonly list: declaration_import_list_scoped$228_list$Item;
+	readonly path: declaration_import_list_scoped$228_path$Item;
+};
 type declaration_import_package_public_restricted$Slots = {
 	readonly path:
 		| declaration_import_package_public_restricted$207_path$Item
@@ -8323,6 +8296,9 @@ type declaration_import_package_public_restricted$Slots = {
 };
 type declaration_import_specifier$Slots = {
 	readonly path: declaration_import_specifier$230_path$Item;
+};
+type declaration_import_wildcard$Slots = {
+	readonly path: declaration_import_wildcard$231_path$Item;
 };
 type declaration_macro$Slots = {
 	readonly rules:
@@ -8990,6 +8966,44 @@ type declaration_parameter_variadic$Slots = {
 		| declaration_parameter_variadic$234_attributes$1$Item;
 	readonly pattern: declaration_parameter_variadic$234_pattern$Item;
 };
+type declaration_type_alias$Slots = {
+	readonly bounds: declaration_type_alias$210_bounds$Item | declaration_type_alias$210_bounds$1$Item;
+	readonly typeParameters: declaration_type_alias$210_typeParameters$item$Item;
+	readonly value: declaration_type_alias$210_value$Item;
+};
+type declaration_type_alias_associated$Slots = {
+	readonly bounds:
+		| declaration_type_alias_associated$217_bounds$1$Item
+		| declaration_type_alias_associated$217_bounds$item$Item;
+	readonly typeParameters: declaration_type_alias_associated$217_typeParameters$item$Item;
+};
+type declaration_type_alias_private$Slots = {
+	readonly bounds: declaration_type_alias_private$210_bounds$Item | declaration_type_alias_private$210_bounds$1$Item;
+	readonly typeParameters: declaration_type_alias_private$210_typeParameters$item$Item;
+	readonly value: declaration_type_alias_private$210_value$Item;
+};
+type declaration_type_alias_public$Slots = {
+	readonly bounds: declaration_type_alias_public$210_bounds$Item | declaration_type_alias_public$210_bounds$1$Item;
+	readonly typeParameters: declaration_type_alias_public$210_typeParameters$item$Item;
+	readonly value: declaration_type_alias_public$210_value$Item;
+};
+type declaration_type_alias_public_internal$Slots = {
+	readonly bounds:
+		| declaration_type_alias_public_internal$210_bounds$Item
+		| declaration_type_alias_public_internal$210_bounds$1$Item;
+	readonly typeParameters: declaration_type_alias_public_internal$210_typeParameters$item$Item;
+	readonly value: declaration_type_alias_public_internal$210_value$Item;
+};
+type declaration_type_alias_public_restricted$Slots = {
+	readonly bounds:
+		| declaration_type_alias_public_restricted$210_bounds$Item
+		| declaration_type_alias_public_restricted$210_bounds$1$Item;
+	readonly path:
+		| declaration_type_alias_public_restricted$210_path$Item
+		| declaration_type_alias_public_restricted$210_path$1$Item;
+	readonly typeParameters: declaration_type_alias_public_restricted$210_typeParameters$item$Item;
+	readonly value: declaration_type_alias_public_restricted$210_value$Item;
+};
 type declaration_type_enum$Slots = {
 	readonly bounds: declaration_type_enum$201_bounds$Item;
 	readonly members: declaration_type_enum$201_members$item$Item;
@@ -9153,48 +9167,6 @@ type declaration_type_struct_unit_public_restricted$Slots = {
 		| declaration_type_struct_unit_public_restricted$455_path$Item
 		| declaration_type_struct_unit_public_restricted$455_path$1$Item;
 	readonly typeParameters: declaration_type_struct_unit_public_restricted$455_typeParameters$item$Item;
-};
-type declaration_type_type_alias$Slots = {
-	readonly bounds: declaration_type_type_alias$210_bounds$Item | declaration_type_type_alias$210_bounds$1$Item;
-	readonly typeParameters: declaration_type_type_alias$210_typeParameters$item$Item;
-	readonly value: declaration_type_type_alias$210_value$Item;
-};
-type declaration_type_type_alias_associated$Slots = {
-	readonly bounds:
-		| declaration_type_type_alias_associated$217_bounds$1$Item
-		| declaration_type_type_alias_associated$217_bounds$item$Item;
-	readonly typeParameters: declaration_type_type_alias_associated$217_typeParameters$item$Item;
-};
-type declaration_type_type_alias_private$Slots = {
-	readonly bounds:
-		| declaration_type_type_alias_private$210_bounds$Item
-		| declaration_type_type_alias_private$210_bounds$1$Item;
-	readonly typeParameters: declaration_type_type_alias_private$210_typeParameters$item$Item;
-	readonly value: declaration_type_type_alias_private$210_value$Item;
-};
-type declaration_type_type_alias_public$Slots = {
-	readonly bounds:
-		| declaration_type_type_alias_public$210_bounds$Item
-		| declaration_type_type_alias_public$210_bounds$1$Item;
-	readonly typeParameters: declaration_type_type_alias_public$210_typeParameters$item$Item;
-	readonly value: declaration_type_type_alias_public$210_value$Item;
-};
-type declaration_type_type_alias_public_internal$Slots = {
-	readonly bounds:
-		| declaration_type_type_alias_public_internal$210_bounds$Item
-		| declaration_type_type_alias_public_internal$210_bounds$1$Item;
-	readonly typeParameters: declaration_type_type_alias_public_internal$210_typeParameters$item$Item;
-	readonly value: declaration_type_type_alias_public_internal$210_value$Item;
-};
-type declaration_type_type_alias_public_restricted$Slots = {
-	readonly bounds:
-		| declaration_type_type_alias_public_restricted$210_bounds$Item
-		| declaration_type_type_alias_public_restricted$210_bounds$1$Item;
-	readonly path:
-		| declaration_type_type_alias_public_restricted$210_path$Item
-		| declaration_type_type_alias_public_restricted$210_path$1$Item;
-	readonly typeParameters: declaration_type_type_alias_public_restricted$210_typeParameters$item$Item;
-	readonly value: declaration_type_type_alias_public_restricted$210_value$Item;
 };
 type declaration_type_union$Slots = {
 	readonly bounds: declaration_type_union$200_bounds$Item;
@@ -13395,206 +13367,6 @@ const clause_case_match$407_pattern = (value: clause_case_match$407_406_295$Slot
 			return unbuilt('clause.case.match.pattern', value);
 	}
 };
-type clause_import_list$229_items$Item =
-	| _I11
-	| RustMap['narrowings']['clause.import.list']['items']['identifier.qualified'];
-const clause_import_list$229_items = (value: clause_import_list$Slots['items']) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'crate':
-				return 130;
-			case 'self':
-				return 504;
-			case 'super':
-				return 129;
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
-					if (value === 'crate') return 130;
-					if (value === 'self') return 504;
-					if (value === 'super') return 129;
-					return b.identifier(admittedWord(value, refusedWords1, 'UseClauses.items'));
-				}
-				if (value === 'crate') return 130;
-				if (value === 'self') return 504;
-				if (value === 'super') return 129;
-				return b.identifier(admittedWord(value, refusedWords1, 'UseClauses.items'));
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('clause.import.list.items', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 129, 130, 228, 229, 230, 231, 263, 504])) return value;
-		return unseated('clause.import.list.items', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('clause.import.list.items', value);
-	switch (value.$path) {
-		case 'list':
-		case 'clause.import.list':
-			return clause_import_list$229(value);
-		case 'scoped':
-		case 'clause.import.list.scoped':
-			return clause_import_list_scoped$228(value);
-		case 'wildcard':
-		case 'clause.import.wildcard':
-			return clause_import_wildcard$231(value);
-		case 'specifier':
-		case 'declaration.import.specifier':
-			return declaration_import_specifier$230(value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$263(value);
-		case 'simple':
-		case 'identifier':
-		case 'identifier.simple':
-			if (value.$value === 'super') return identifier_simple$129(value);
-			if (value.$value === 'crate') return identifier_simple$130(value);
-			if (value.$value === 'self') return identifier_simple$504(value);
-			return statesOnly(value, 'crate')
-				? 130
-				: statesOnly(value, 'self')
-					? 504
-					: statesOnly(value, 'super')
-						? 129
-						: identifier_simple$1(admittedStructure(value, refusedWords1, 'UseClauses.items'));
-		default:
-			return unbuilt('clause.import.list.items', value);
-	}
-};
-type clause_import_list_scoped$228_list$Item = _I12;
-const clause_import_list_scoped$228_list = (value: clause_import_list_scoped$Slots['list']) => {
-	if (typeof value === 'string') {
-		return untexted('clause.import.list.scoped.list', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('clause.import.list.scoped.list', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [229])) return value;
-		return unseated('clause.import.list.scoped.list', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('clause.import.list.scoped.list', value);
-	switch (value.$path) {
-		case undefined:
-			if (Array.isArray(value)) return unbuilt('clause.import.list.scoped.list', value);
-		case 'clause.import.list':
-			return clause_import_list$229(value);
-		default:
-			return unbuilt('clause.import.list.scoped.list', value);
-	}
-};
-type clause_import_list_scoped$228_path$Item =
-	| _I2
-	| RustMap['narrowings']['clause.import.list.scoped']['path']['identifier.qualified'];
-const clause_import_list_scoped$228_path = (value: clause_import_list_scoped$Slots['path']) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'crate':
-				return 130;
-			case 'self':
-				return 504;
-			case 'super':
-				return 129;
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
-					if (value === 'crate') return 130;
-					if (value === 'self') return 504;
-					if (value === 'super') return 129;
-					return b.identifier(admittedWord(value, refusedWords1, 'ScopedUseList.path'));
-				}
-				if (value === 'crate') return 130;
-				if (value === 'self') return 504;
-				if (value === 'super') return 129;
-				return b.identifier(admittedWord(value, refusedWords1, 'ScopedUseList.path'));
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('clause.import.list.scoped.path', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 129, 130, 263, 504])) return value;
-		return unseated('clause.import.list.scoped.path', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('clause.import.list.scoped.path', value);
-	switch (value.$path) {
-		case undefined:
-			if (Array.isArray(value)) return unbuilt('clause.import.list.scoped.path', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$263(value);
-		case 'simple':
-		case 'identifier':
-		case 'identifier.simple':
-			if (value.$value === 'super') return identifier_simple$129(value);
-			if (value.$value === 'crate') return identifier_simple$130(value);
-			if (value.$value === 'self') return identifier_simple$504(value);
-			return statesOnly(value, 'crate')
-				? 130
-				: statesOnly(value, 'self')
-					? 504
-					: statesOnly(value, 'super')
-						? 129
-						: identifier_simple$1(admittedStructure(value, refusedWords1, 'ScopedUseList.path'));
-		default:
-			return unbuilt('clause.import.list.scoped.path', value);
-	}
-};
-type clause_import_wildcard$231_path$Item =
-	| _I2
-	| RustMap['narrowings']['clause.import.wildcard']['path']['identifier.qualified'];
-const clause_import_wildcard$231_path = (value: clause_import_wildcard$Slots['path']) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'crate':
-				return 130;
-			case 'self':
-				return 504;
-			case 'super':
-				return 129;
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
-					if (value === 'crate') return 130;
-					if (value === 'self') return 504;
-					if (value === 'super') return 129;
-					return b.identifier(admittedWord(value, refusedWords1, 'UseWildcardGroup.path'));
-				}
-				if (value === 'crate') return 130;
-				if (value === 'self') return 504;
-				if (value === 'super') return 129;
-				return b.identifier(admittedWord(value, refusedWords1, 'UseWildcardGroup.path'));
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('clause.import.wildcard.path', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 129, 130, 263, 504])) return value;
-		return unseated('clause.import.wildcard.path', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('clause.import.wildcard.path', value);
-	switch (value.$path) {
-		case undefined:
-			if (Array.isArray(value)) return unbuilt('clause.import.wildcard.path', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$263(value);
-		case 'simple':
-		case 'identifier':
-		case 'identifier.simple':
-			if (value.$value === 'super') return identifier_simple$129(value);
-			if (value.$value === 'crate') return identifier_simple$130(value);
-			if (value.$value === 'self') return identifier_simple$504(value);
-			return statesOnly(value, 'crate')
-				? 130
-				: statesOnly(value, 'self')
-					? 504
-					: statesOnly(value, 'super')
-						? 129
-						: identifier_simple$1(admittedStructure(value, refusedWords1, 'UseWildcardGroup.path'));
-		default:
-			return unbuilt('clause.import.wildcard.path', value);
-	}
-};
 type clause_let$288_pattern$Item = _I9 | RustMap['narrowings']['clause.let']['pattern']['identifier.qualified'];
 const clause_let$288_pattern = (value: clause_let$Slots['pattern']) => {
 	if (typeof value === 'string') {
@@ -14521,7 +14293,7 @@ const clause_let_chain$289_left = (value: clause_let_chain$Slots['left']) => {
 	}
 };
 type clause_let_chain$289_rights$Item =
-	| _I13
+	| _I11
 	| RustMap['narrowings']['clause.let.chain']['rights']['identifier.qualified'];
 const clause_let_chain$289_rights = (value: clause_let_chain$Slots['rights']) => {
 	if (typeof value === 'string') {
@@ -14893,7 +14665,7 @@ const clause_let_chain$289_rights = (value: clause_let_chain$Slots['rights']) =>
 			return unbuilt('clause.let.chain.rights', value);
 	}
 };
-type declaration_constant$208_name$Item = _I14;
+type declaration_constant$208_name$Item = _I12;
 const declaration_constant$208_name = (value: declaration_constant$208_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -14917,7 +14689,7 @@ const declaration_constant$208_name = (value: declaration_constant$208_name$Item
 	}
 };
 type declaration_constant$208_type$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.constant']['type']['identifier.qualified'];
 const declaration_constant$208_type = (value: declaration_constant$Slots['type']) => {
 	if (typeof value === 'string') {
@@ -15411,7 +15183,7 @@ const declaration_constant$208_value = (value: declaration_constant$Slots['value
 			return unbuilt('declaration.constant.value', value);
 	}
 };
-type declaration_constant_private$208_name$Item = _I14;
+type declaration_constant_private$208_name$Item = _I12;
 const declaration_constant_private$208_name = (value: declaration_constant_private$208_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -15435,7 +15207,7 @@ const declaration_constant_private$208_name = (value: declaration_constant_priva
 	}
 };
 type declaration_constant_private$208_type$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.constant.private']['type']['identifier.qualified'];
 const declaration_constant_private$208_type = (value: declaration_constant_private$Slots['type']) => {
 	if (typeof value === 'string') {
@@ -15929,7 +15701,7 @@ const declaration_constant_private$208_value = (value: declaration_constant_priv
 			return unbuilt('declaration.constant.private.value', value);
 	}
 };
-type declaration_constant_public$208_name$Item = _I14;
+type declaration_constant_public$208_name$Item = _I12;
 const declaration_constant_public$208_name = (value: declaration_constant_public$208_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -15953,7 +15725,7 @@ const declaration_constant_public$208_name = (value: declaration_constant_public
 	}
 };
 type declaration_constant_public$208_type$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.constant.public']['type']['identifier.qualified'];
 const declaration_constant_public$208_type = (value: declaration_constant_public$Slots['type']) => {
 	if (typeof value === 'string') {
@@ -16447,7 +16219,7 @@ const declaration_constant_public$208_value = (value: declaration_constant_publi
 			return unbuilt('declaration.constant.public.value', value);
 	}
 };
-type declaration_constant_public_internal$208_name$Item = _I14;
+type declaration_constant_public_internal$208_name$Item = _I12;
 const declaration_constant_public_internal$208_name = (value: declaration_constant_public_internal$208_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -16471,7 +16243,7 @@ const declaration_constant_public_internal$208_name = (value: declaration_consta
 	}
 };
 type declaration_constant_public_internal$208_type$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.constant.public.internal']['type']['identifier.qualified'];
 const declaration_constant_public_internal$208_type = (value: declaration_constant_public_internal$Slots['type']) => {
 	if (typeof value === 'string') {
@@ -16965,7 +16737,7 @@ const declaration_constant_public_internal$208_value = (value: declaration_const
 			return unbuilt('declaration.constant.public.internal.value', value);
 	}
 };
-type declaration_constant_public_restricted$208_name$Item = _I14;
+type declaration_constant_public_restricted$208_name$Item = _I12;
 const declaration_constant_public_restricted$208_name = (
 	value: declaration_constant_public_restricted$208_name$Item
 ) => {
@@ -17083,7 +16855,7 @@ const declaration_constant_public_restricted$208_path$1 = (
 	}
 };
 type declaration_constant_public_restricted$208_type$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.constant.public.restricted']['type']['identifier.qualified'];
 const declaration_constant_public_restricted$208_type = (
 	value: declaration_constant_public_restricted$Slots['type']
@@ -17582,7 +17354,7 @@ const declaration_constant_public_restricted$208_value = (
 			return unbuilt('declaration.constant.public.restricted.value', value);
 	}
 };
-type declaration_extension$215_bounds$Item = _I16;
+type declaration_extension$215_bounds$Item = _I14;
 const declaration_extension$215_bounds = (value: declaration_extension$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.extension.bounds', value);
@@ -17607,7 +17379,7 @@ const declaration_extension$215_bounds = (value: declaration_extension$Slots['bo
 	}
 };
 type declaration_extension$215_implements$Item =
-	| _I17
+	| _I15
 	| RustMap['narrowings']['declaration.extension']['implements']['identifier.qualified'];
 const declaration_extension$215_implements = (value: declaration_extension$Slots['implements']) => {
 	if (typeof value === 'string') {
@@ -17643,7 +17415,7 @@ const declaration_extension$215_implements = (value: declaration_extension$Slots
 	}
 };
 type declaration_extension$215_implements$1$Item =
-	| _I17
+	| _I15
 	| RustMap['narrowings']['declaration.extension']['implements']['identifier.qualified'];
 const declaration_extension$215_implements$1 = (value: declaration_extension$Slots['implements']) => {
 	if (typeof value === 'string') {
@@ -17678,7 +17450,7 @@ const declaration_extension$215_implements$1 = (value: declaration_extension$Slo
 			return unbuilt('declaration.extension.implements', value);
 	}
 };
-type declaration_extension$215_members$item$Item = _I18 | RustMap['wrappers']['declaration.extension']['members'];
+type declaration_extension$215_members$item$Item = _I16 | RustMap['wrappers']['declaration.extension']['members'];
 const declaration_extension$215_members$item = (value: declaration_extension$Slots['members']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -17877,6 +17649,24 @@ const declaration_extension$215_members$item = (value: declaration_extension$Slo
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.extension.members', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -17967,24 +17757,6 @@ const declaration_extension$215_members$item = (value: declaration_extension$Slo
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -18045,7 +17817,7 @@ const declaration_extension$215_members$item = (value: declaration_extension$Slo
 	}
 };
 type declaration_extension$215_type$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.extension']['type']['identifier.qualified'];
 const declaration_extension$215_type = (value: declaration_extension$Slots['type']) => {
 	if (typeof value === 'string') {
@@ -18223,7 +17995,7 @@ const declaration_extension$215_typeParameters$item = (value: declaration_extens
 			return unbuilt('declaration.extension.typeParameters', value);
 	}
 };
-type declaration_function$211_bounds$Item = _I16;
+type declaration_function$211_bounds$Item = _I14;
 const declaration_function$211_bounds = (value: declaration_function$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.bounds', value);
@@ -18247,7 +18019,7 @@ const declaration_function$211_bounds = (value: declaration_function$Slots['boun
 			return unbuilt('declaration.function.bounds', value);
 	}
 };
-type declaration_function$211_name$Item = _I14;
+type declaration_function$211_name$Item = _I12;
 const declaration_function$211_name = (value: declaration_function$211_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -18271,7 +18043,7 @@ const declaration_function$211_name = (value: declaration_function$211_name$Item
 	}
 };
 type declaration_function$211_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function']['parameters']['identifier.qualified'];
 const declaration_function$211_parameters = (value: declaration_function$Slots['parameters']) => {
 	if (typeof value === 'string') {
@@ -18434,7 +18206,7 @@ const declaration_function$211_parameters = (value: declaration_function$Slots['
 	}
 };
 type declaration_function$211_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function']['parameters']['identifier.qualified'];
 const declaration_function$211_parameters$1 = (value: declaration_function$Slots['parameters']) => {
 	if (typeof value === 'string') {
@@ -18596,7 +18368,7 @@ const declaration_function$211_parameters$1 = (value: declaration_function$Slots
 			return unbuilt('declaration.function.parameters', value);
 	}
 };
-type declaration_function$211_receiver$Item = _I20 | RustMap['wrappers']['declaration.function']['receiver'];
+type declaration_function$211_receiver$Item = _I18 | RustMap['wrappers']['declaration.function']['receiver'];
 const declaration_function$211_receiver = (value: declaration_function$Slots['receiver']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.receiver', value);
@@ -18634,7 +18406,7 @@ const declaration_function$211_receiver = (value: declaration_function$Slots['re
 	}
 };
 type declaration_function$211_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.function']['returnType']['identifier.qualified'];
 const declaration_function$211_returnType = (value: declaration_function$Slots['returnType']) => {
 	if (typeof value === 'string') {
@@ -18759,7 +18531,7 @@ const declaration_function$211_returnType = (value: declaration_function$Slots['
 	}
 };
 type declaration_function$211_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['declaration.function']['statements']['identifier.qualified']
 	| RustMap['wrappers']['declaration.function']['statements'];
 const declaration_function$211_statements = (value: declaration_function$Slots['statements']) => {
@@ -18967,6 +18739,24 @@ const declaration_function$211_statements = (value: declaration_function$Slots['
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.function.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -19057,24 +18847,6 @@ const declaration_function$211_statements = (value: declaration_function$Slots['
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -19888,7 +19660,7 @@ const declaration_function$211_typeParameters$item = (value: declaration_functio
 			return unbuilt('declaration.function.typeParameters', value);
 	}
 };
-type declaration_function_extern$211_abi$Item = _I22;
+type declaration_function_extern$211_abi$Item = _I20;
 const declaration_function_extern$211_abi = (value: declaration_function_extern$211_abi$Item) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.extern.abi', value);
@@ -19915,7 +19687,7 @@ const declaration_function_extern$211_abi = (value: declaration_function_extern$
 			return unbuilt('declaration.function.extern.abi', value);
 	}
 };
-type declaration_function_extern$211_bounds$Item = _I16;
+type declaration_function_extern$211_bounds$Item = _I14;
 const declaration_function_extern$211_bounds = (value: declaration_function_extern$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.extern.bounds', value);
@@ -19939,7 +19711,7 @@ const declaration_function_extern$211_bounds = (value: declaration_function_exte
 			return unbuilt('declaration.function.extern.bounds', value);
 	}
 };
-type declaration_function_extern$211_name$Item = _I14;
+type declaration_function_extern$211_name$Item = _I12;
 const declaration_function_extern$211_name = (value: declaration_function_extern$211_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -19963,7 +19735,7 @@ const declaration_function_extern$211_name = (value: declaration_function_extern
 	}
 };
 type declaration_function_extern$211_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function.extern']['parameters']['identifier.qualified'];
 const declaration_function_extern$211_parameters = (value: declaration_function_extern$Slots['parameters']) => {
 	if (typeof value === 'string') {
@@ -20126,7 +19898,7 @@ const declaration_function_extern$211_parameters = (value: declaration_function_
 	}
 };
 type declaration_function_extern$211_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function.extern']['parameters']['identifier.qualified'];
 const declaration_function_extern$211_parameters$1 = (value: declaration_function_extern$Slots['parameters']) => {
 	if (typeof value === 'string') {
@@ -20289,7 +20061,7 @@ const declaration_function_extern$211_parameters$1 = (value: declaration_functio
 	}
 };
 type declaration_function_extern$211_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.function.extern']['receiver'];
 const declaration_function_extern$211_receiver = (value: declaration_function_extern$Slots['receiver']) => {
 	if (typeof value === 'string') {
@@ -20328,7 +20100,7 @@ const declaration_function_extern$211_receiver = (value: declaration_function_ex
 	}
 };
 type declaration_function_extern$211_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.function.extern']['returnType']['identifier.qualified'];
 const declaration_function_extern$211_returnType = (value: declaration_function_extern$Slots['returnType']) => {
 	if (typeof value === 'string') {
@@ -20453,7 +20225,7 @@ const declaration_function_extern$211_returnType = (value: declaration_function_
 	}
 };
 type declaration_function_extern$211_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['declaration.function.extern']['statements']['identifier.qualified']
 	| RustMap['wrappers']['declaration.function.extern']['statements'];
 const declaration_function_extern$211_statements = (value: declaration_function_extern$Slots['statements']) => {
@@ -20661,6 +20433,24 @@ const declaration_function_extern$211_statements = (value: declaration_function_
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.function.extern.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -20751,24 +20541,6 @@ const declaration_function_extern$211_statements = (value: declaration_function_
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -21587,7 +21359,7 @@ const declaration_function_extern$211_typeParameters$item = (
 			return unbuilt('declaration.function.extern.typeParameters', value);
 	}
 };
-type declaration_function_extern_private$211_abi$Item = _I22;
+type declaration_function_extern_private$211_abi$Item = _I20;
 const declaration_function_extern_private$211_abi = (value: declaration_function_extern_private$211_abi$Item) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.extern.private.abi', value);
@@ -21614,7 +21386,7 @@ const declaration_function_extern_private$211_abi = (value: declaration_function
 			return unbuilt('declaration.function.extern.private.abi', value);
 	}
 };
-type declaration_function_extern_private$211_bounds$Item = _I16;
+type declaration_function_extern_private$211_bounds$Item = _I14;
 const declaration_function_extern_private$211_bounds = (value: declaration_function_extern_private$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.extern.private.bounds', value);
@@ -21638,7 +21410,7 @@ const declaration_function_extern_private$211_bounds = (value: declaration_funct
 			return unbuilt('declaration.function.extern.private.bounds', value);
 	}
 };
-type declaration_function_extern_private$211_name$Item = _I14;
+type declaration_function_extern_private$211_name$Item = _I12;
 const declaration_function_extern_private$211_name = (value: declaration_function_extern_private$211_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -21662,7 +21434,7 @@ const declaration_function_extern_private$211_name = (value: declaration_functio
 	}
 };
 type declaration_function_extern_private$211_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function.extern.private']['parameters']['identifier.qualified'];
 const declaration_function_extern_private$211_parameters = (
 	value: declaration_function_extern_private$Slots['parameters']
@@ -21831,7 +21603,7 @@ const declaration_function_extern_private$211_parameters = (
 	}
 };
 type declaration_function_extern_private$211_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function.extern.private']['parameters']['identifier.qualified'];
 const declaration_function_extern_private$211_parameters$1 = (
 	value: declaration_function_extern_private$Slots['parameters']
@@ -22000,7 +21772,7 @@ const declaration_function_extern_private$211_parameters$1 = (
 	}
 };
 type declaration_function_extern_private$211_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.function.extern.private']['receiver'];
 const declaration_function_extern_private$211_receiver = (
 	value: declaration_function_extern_private$Slots['receiver']
@@ -22045,7 +21817,7 @@ const declaration_function_extern_private$211_receiver = (
 	}
 };
 type declaration_function_extern_private$211_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.function.extern.private']['returnType']['identifier.qualified'];
 const declaration_function_extern_private$211_returnType = (
 	value: declaration_function_extern_private$Slots['returnType']
@@ -22176,7 +21948,7 @@ const declaration_function_extern_private$211_returnType = (
 	}
 };
 type declaration_function_extern_private$211_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['declaration.function.extern.private']['statements']['identifier.qualified']
 	| RustMap['wrappers']['declaration.function.extern.private']['statements'];
 const declaration_function_extern_private$211_statements = (
@@ -22387,6 +22159,24 @@ const declaration_function_extern_private$211_statements = (
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.function.extern.private.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -22477,24 +22267,6 @@ const declaration_function_extern_private$211_statements = (
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -23317,7 +23089,7 @@ const declaration_function_extern_private$211_typeParameters$item = (
 			return unbuilt('declaration.function.extern.private.typeParameters', value);
 	}
 };
-type declaration_function_extern_public$211_abi$Item = _I22;
+type declaration_function_extern_public$211_abi$Item = _I20;
 const declaration_function_extern_public$211_abi = (value: declaration_function_extern_public$211_abi$Item) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.extern.public.abi', value);
@@ -23344,7 +23116,7 @@ const declaration_function_extern_public$211_abi = (value: declaration_function_
 			return unbuilt('declaration.function.extern.public.abi', value);
 	}
 };
-type declaration_function_extern_public$211_bounds$Item = _I16;
+type declaration_function_extern_public$211_bounds$Item = _I14;
 const declaration_function_extern_public$211_bounds = (value: declaration_function_extern_public$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.extern.public.bounds', value);
@@ -23368,7 +23140,7 @@ const declaration_function_extern_public$211_bounds = (value: declaration_functi
 			return unbuilt('declaration.function.extern.public.bounds', value);
 	}
 };
-type declaration_function_extern_public$211_name$Item = _I14;
+type declaration_function_extern_public$211_name$Item = _I12;
 const declaration_function_extern_public$211_name = (value: declaration_function_extern_public$211_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -23392,7 +23164,7 @@ const declaration_function_extern_public$211_name = (value: declaration_function
 	}
 };
 type declaration_function_extern_public$211_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function.extern.public']['parameters']['identifier.qualified'];
 const declaration_function_extern_public$211_parameters = (
 	value: declaration_function_extern_public$Slots['parameters']
@@ -23561,7 +23333,7 @@ const declaration_function_extern_public$211_parameters = (
 	}
 };
 type declaration_function_extern_public$211_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function.extern.public']['parameters']['identifier.qualified'];
 const declaration_function_extern_public$211_parameters$1 = (
 	value: declaration_function_extern_public$Slots['parameters']
@@ -23730,7 +23502,7 @@ const declaration_function_extern_public$211_parameters$1 = (
 	}
 };
 type declaration_function_extern_public$211_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.function.extern.public']['receiver'];
 const declaration_function_extern_public$211_receiver = (
 	value: declaration_function_extern_public$Slots['receiver']
@@ -23771,7 +23543,7 @@ const declaration_function_extern_public$211_receiver = (
 	}
 };
 type declaration_function_extern_public$211_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.function.extern.public']['returnType']['identifier.qualified'];
 const declaration_function_extern_public$211_returnType = (
 	value: declaration_function_extern_public$Slots['returnType']
@@ -23902,7 +23674,7 @@ const declaration_function_extern_public$211_returnType = (
 	}
 };
 type declaration_function_extern_public$211_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['declaration.function.extern.public']['statements']['identifier.qualified']
 	| RustMap['wrappers']['declaration.function.extern.public']['statements'];
 const declaration_function_extern_public$211_statements = (
@@ -24113,6 +23885,24 @@ const declaration_function_extern_public$211_statements = (
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.function.extern.public.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -24203,24 +23993,6 @@ const declaration_function_extern_public$211_statements = (
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -25043,7 +24815,7 @@ const declaration_function_extern_public$211_typeParameters$item = (
 			return unbuilt('declaration.function.extern.public.typeParameters', value);
 	}
 };
-type declaration_function_extern_public_internal$211_abi$Item = _I22;
+type declaration_function_extern_public_internal$211_abi$Item = _I20;
 const declaration_function_extern_public_internal$211_abi = (
 	value: declaration_function_extern_public_internal$211_abi$Item
 ) => {
@@ -25076,7 +24848,7 @@ const declaration_function_extern_public_internal$211_abi = (
 			return unbuilt('declaration.function.extern.public.internal.abi', value);
 	}
 };
-type declaration_function_extern_public_internal$211_bounds$Item = _I16;
+type declaration_function_extern_public_internal$211_bounds$Item = _I14;
 const declaration_function_extern_public_internal$211_bounds = (
 	value: declaration_function_extern_public_internal$Slots['bounds']
 ) => {
@@ -25106,7 +24878,7 @@ const declaration_function_extern_public_internal$211_bounds = (
 			return unbuilt('declaration.function.extern.public.internal.bounds', value);
 	}
 };
-type declaration_function_extern_public_internal$211_name$Item = _I14;
+type declaration_function_extern_public_internal$211_name$Item = _I12;
 const declaration_function_extern_public_internal$211_name = (
 	value: declaration_function_extern_public_internal$211_name$Item
 ) => {
@@ -25136,7 +24908,7 @@ const declaration_function_extern_public_internal$211_name = (
 	}
 };
 type declaration_function_extern_public_internal$211_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function.extern.public.internal']['parameters']['identifier.qualified'];
 const declaration_function_extern_public_internal$211_parameters = (
 	value: declaration_function_extern_public_internal$Slots['parameters']
@@ -25305,7 +25077,7 @@ const declaration_function_extern_public_internal$211_parameters = (
 	}
 };
 type declaration_function_extern_public_internal$211_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function.extern.public.internal']['parameters']['identifier.qualified'];
 const declaration_function_extern_public_internal$211_parameters$1 = (
 	value: declaration_function_extern_public_internal$Slots['parameters']
@@ -25474,7 +25246,7 @@ const declaration_function_extern_public_internal$211_parameters$1 = (
 	}
 };
 type declaration_function_extern_public_internal$211_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.function.extern.public.internal']['receiver'];
 const declaration_function_extern_public_internal$211_receiver = (
 	value: declaration_function_extern_public_internal$Slots['receiver']
@@ -25519,7 +25291,7 @@ const declaration_function_extern_public_internal$211_receiver = (
 	}
 };
 type declaration_function_extern_public_internal$211_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.function.extern.public.internal']['returnType']['identifier.qualified'];
 const declaration_function_extern_public_internal$211_returnType = (
 	value: declaration_function_extern_public_internal$Slots['returnType']
@@ -25650,7 +25422,7 @@ const declaration_function_extern_public_internal$211_returnType = (
 	}
 };
 type declaration_function_extern_public_internal$211_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['declaration.function.extern.public.internal']['statements']['identifier.qualified']
 	| RustMap['wrappers']['declaration.function.extern.public.internal']['statements'];
 const declaration_function_extern_public_internal$211_statements = (
@@ -25861,6 +25633,24 @@ const declaration_function_extern_public_internal$211_statements = (
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.function.extern.public.internal.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -25951,24 +25741,6 @@ const declaration_function_extern_public_internal$211_statements = (
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -26791,7 +26563,7 @@ const declaration_function_extern_public_internal$211_typeParameters$item = (
 			return unbuilt('declaration.function.extern.public.internal.typeParameters', value);
 	}
 };
-type declaration_function_extern_public_restricted$211_abi$Item = _I22;
+type declaration_function_extern_public_restricted$211_abi$Item = _I20;
 const declaration_function_extern_public_restricted$211_abi = (
 	value: declaration_function_extern_public_restricted$211_abi$Item
 ) => {
@@ -26824,7 +26596,7 @@ const declaration_function_extern_public_restricted$211_abi = (
 			return unbuilt('declaration.function.extern.public.restricted.abi', value);
 	}
 };
-type declaration_function_extern_public_restricted$211_bounds$Item = _I16;
+type declaration_function_extern_public_restricted$211_bounds$Item = _I14;
 const declaration_function_extern_public_restricted$211_bounds = (
 	value: declaration_function_extern_public_restricted$Slots['bounds']
 ) => {
@@ -26854,7 +26626,7 @@ const declaration_function_extern_public_restricted$211_bounds = (
 			return unbuilt('declaration.function.extern.public.restricted.bounds', value);
 	}
 };
-type declaration_function_extern_public_restricted$211_name$Item = _I14;
+type declaration_function_extern_public_restricted$211_name$Item = _I12;
 const declaration_function_extern_public_restricted$211_name = (
 	value: declaration_function_extern_public_restricted$211_name$Item
 ) => {
@@ -26884,7 +26656,7 @@ const declaration_function_extern_public_restricted$211_name = (
 	}
 };
 type declaration_function_extern_public_restricted$211_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function.extern.public.restricted']['parameters']['identifier.qualified'];
 const declaration_function_extern_public_restricted$211_parameters = (
 	value: declaration_function_extern_public_restricted$Slots['parameters']
@@ -27053,7 +26825,7 @@ const declaration_function_extern_public_restricted$211_parameters = (
 	}
 };
 type declaration_function_extern_public_restricted$211_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function.extern.public.restricted']['parameters']['identifier.qualified'];
 const declaration_function_extern_public_restricted$211_parameters$1 = (
 	value: declaration_function_extern_public_restricted$Slots['parameters']
@@ -27322,7 +27094,7 @@ const declaration_function_extern_public_restricted$211_path$1 = (
 	}
 };
 type declaration_function_extern_public_restricted$211_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.function.extern.public.restricted']['receiver'];
 const declaration_function_extern_public_restricted$211_receiver = (
 	value: declaration_function_extern_public_restricted$Slots['receiver']
@@ -27367,7 +27139,7 @@ const declaration_function_extern_public_restricted$211_receiver = (
 	}
 };
 type declaration_function_extern_public_restricted$211_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.function.extern.public.restricted']['returnType']['identifier.qualified'];
 const declaration_function_extern_public_restricted$211_returnType = (
 	value: declaration_function_extern_public_restricted$Slots['returnType']
@@ -27498,7 +27270,7 @@ const declaration_function_extern_public_restricted$211_returnType = (
 	}
 };
 type declaration_function_extern_public_restricted$211_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['declaration.function.extern.public.restricted']['statements']['identifier.qualified']
 	| RustMap['wrappers']['declaration.function.extern.public.restricted']['statements'];
 const declaration_function_extern_public_restricted$211_statements = (
@@ -27709,6 +27481,24 @@ const declaration_function_extern_public_restricted$211_statements = (
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.function.extern.public.restricted.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -27799,24 +27589,6 @@ const declaration_function_extern_public_restricted$211_statements = (
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -28639,7 +28411,7 @@ const declaration_function_extern_public_restricted$211_typeParameters$item = (
 			return unbuilt('declaration.function.extern.public.restricted.typeParameters', value);
 	}
 };
-type declaration_function_private$211_bounds$Item = _I16;
+type declaration_function_private$211_bounds$Item = _I14;
 const declaration_function_private$211_bounds = (value: declaration_function_private$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.private.bounds', value);
@@ -28663,7 +28435,7 @@ const declaration_function_private$211_bounds = (value: declaration_function_pri
 			return unbuilt('declaration.function.private.bounds', value);
 	}
 };
-type declaration_function_private$211_name$Item = _I14;
+type declaration_function_private$211_name$Item = _I12;
 const declaration_function_private$211_name = (value: declaration_function_private$211_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -28687,7 +28459,7 @@ const declaration_function_private$211_name = (value: declaration_function_priva
 	}
 };
 type declaration_function_private$211_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function.private']['parameters']['identifier.qualified'];
 const declaration_function_private$211_parameters = (value: declaration_function_private$Slots['parameters']) => {
 	if (typeof value === 'string') {
@@ -28850,7 +28622,7 @@ const declaration_function_private$211_parameters = (value: declaration_function
 	}
 };
 type declaration_function_private$211_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function.private']['parameters']['identifier.qualified'];
 const declaration_function_private$211_parameters$1 = (value: declaration_function_private$Slots['parameters']) => {
 	if (typeof value === 'string') {
@@ -29013,7 +28785,7 @@ const declaration_function_private$211_parameters$1 = (value: declaration_functi
 	}
 };
 type declaration_function_private$211_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.function.private']['receiver'];
 const declaration_function_private$211_receiver = (value: declaration_function_private$Slots['receiver']) => {
 	if (typeof value === 'string') {
@@ -29052,7 +28824,7 @@ const declaration_function_private$211_receiver = (value: declaration_function_p
 	}
 };
 type declaration_function_private$211_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.function.private']['returnType']['identifier.qualified'];
 const declaration_function_private$211_returnType = (value: declaration_function_private$Slots['returnType']) => {
 	if (typeof value === 'string') {
@@ -29177,7 +28949,7 @@ const declaration_function_private$211_returnType = (value: declaration_function
 	}
 };
 type declaration_function_private$211_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['declaration.function.private']['statements']['identifier.qualified']
 	| RustMap['wrappers']['declaration.function.private']['statements'];
 const declaration_function_private$211_statements = (value: declaration_function_private$Slots['statements']) => {
@@ -29385,6 +29157,24 @@ const declaration_function_private$211_statements = (value: declaration_function
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.function.private.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -29475,24 +29265,6 @@ const declaration_function_private$211_statements = (value: declaration_function
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -30311,7 +30083,7 @@ const declaration_function_private$211_typeParameters$item = (
 			return unbuilt('declaration.function.private.typeParameters', value);
 	}
 };
-type declaration_function_public$211_bounds$Item = _I16;
+type declaration_function_public$211_bounds$Item = _I14;
 const declaration_function_public$211_bounds = (value: declaration_function_public$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.public.bounds', value);
@@ -30335,7 +30107,7 @@ const declaration_function_public$211_bounds = (value: declaration_function_publ
 			return unbuilt('declaration.function.public.bounds', value);
 	}
 };
-type declaration_function_public$211_name$Item = _I14;
+type declaration_function_public$211_name$Item = _I12;
 const declaration_function_public$211_name = (value: declaration_function_public$211_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -30359,7 +30131,7 @@ const declaration_function_public$211_name = (value: declaration_function_public
 	}
 };
 type declaration_function_public$211_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function.public']['parameters']['identifier.qualified'];
 const declaration_function_public$211_parameters = (value: declaration_function_public$Slots['parameters']) => {
 	if (typeof value === 'string') {
@@ -30522,7 +30294,7 @@ const declaration_function_public$211_parameters = (value: declaration_function_
 	}
 };
 type declaration_function_public$211_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function.public']['parameters']['identifier.qualified'];
 const declaration_function_public$211_parameters$1 = (value: declaration_function_public$Slots['parameters']) => {
 	if (typeof value === 'string') {
@@ -30685,7 +30457,7 @@ const declaration_function_public$211_parameters$1 = (value: declaration_functio
 	}
 };
 type declaration_function_public$211_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.function.public']['receiver'];
 const declaration_function_public$211_receiver = (value: declaration_function_public$Slots['receiver']) => {
 	if (typeof value === 'string') {
@@ -30724,7 +30496,7 @@ const declaration_function_public$211_receiver = (value: declaration_function_pu
 	}
 };
 type declaration_function_public$211_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.function.public']['returnType']['identifier.qualified'];
 const declaration_function_public$211_returnType = (value: declaration_function_public$Slots['returnType']) => {
 	if (typeof value === 'string') {
@@ -30849,7 +30621,7 @@ const declaration_function_public$211_returnType = (value: declaration_function_
 	}
 };
 type declaration_function_public$211_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['declaration.function.public']['statements']['identifier.qualified']
 	| RustMap['wrappers']['declaration.function.public']['statements'];
 const declaration_function_public$211_statements = (value: declaration_function_public$Slots['statements']) => {
@@ -31057,6 +30829,24 @@ const declaration_function_public$211_statements = (value: declaration_function_
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.function.public.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -31147,24 +30937,6 @@ const declaration_function_public$211_statements = (value: declaration_function_
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -31983,7 +31755,7 @@ const declaration_function_public$211_typeParameters$item = (
 			return unbuilt('declaration.function.public.typeParameters', value);
 	}
 };
-type declaration_function_public_internal$211_bounds$Item = _I16;
+type declaration_function_public_internal$211_bounds$Item = _I14;
 const declaration_function_public_internal$211_bounds = (
 	value: declaration_function_public_internal$Slots['bounds']
 ) => {
@@ -32009,7 +31781,7 @@ const declaration_function_public_internal$211_bounds = (
 			return unbuilt('declaration.function.public.internal.bounds', value);
 	}
 };
-type declaration_function_public_internal$211_name$Item = _I14;
+type declaration_function_public_internal$211_name$Item = _I12;
 const declaration_function_public_internal$211_name = (value: declaration_function_public_internal$211_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -32033,7 +31805,7 @@ const declaration_function_public_internal$211_name = (value: declaration_functi
 	}
 };
 type declaration_function_public_internal$211_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function.public.internal']['parameters']['identifier.qualified'];
 const declaration_function_public_internal$211_parameters = (
 	value: declaration_function_public_internal$Slots['parameters']
@@ -32202,7 +31974,7 @@ const declaration_function_public_internal$211_parameters = (
 	}
 };
 type declaration_function_public_internal$211_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function.public.internal']['parameters']['identifier.qualified'];
 const declaration_function_public_internal$211_parameters$1 = (
 	value: declaration_function_public_internal$Slots['parameters']
@@ -32371,7 +32143,7 @@ const declaration_function_public_internal$211_parameters$1 = (
 	}
 };
 type declaration_function_public_internal$211_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.function.public.internal']['receiver'];
 const declaration_function_public_internal$211_receiver = (
 	value: declaration_function_public_internal$Slots['receiver']
@@ -32416,7 +32188,7 @@ const declaration_function_public_internal$211_receiver = (
 	}
 };
 type declaration_function_public_internal$211_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.function.public.internal']['returnType']['identifier.qualified'];
 const declaration_function_public_internal$211_returnType = (
 	value: declaration_function_public_internal$Slots['returnType']
@@ -32547,7 +32319,7 @@ const declaration_function_public_internal$211_returnType = (
 	}
 };
 type declaration_function_public_internal$211_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['declaration.function.public.internal']['statements']['identifier.qualified']
 	| RustMap['wrappers']['declaration.function.public.internal']['statements'];
 const declaration_function_public_internal$211_statements = (
@@ -32758,6 +32530,24 @@ const declaration_function_public_internal$211_statements = (
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.function.public.internal.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -32848,24 +32638,6 @@ const declaration_function_public_internal$211_statements = (
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -33688,7 +33460,7 @@ const declaration_function_public_internal$211_typeParameters$item = (
 			return unbuilt('declaration.function.public.internal.typeParameters', value);
 	}
 };
-type declaration_function_public_restricted$211_bounds$Item = _I16;
+type declaration_function_public_restricted$211_bounds$Item = _I14;
 const declaration_function_public_restricted$211_bounds = (
 	value: declaration_function_public_restricted$Slots['bounds']
 ) => {
@@ -33718,7 +33490,7 @@ const declaration_function_public_restricted$211_bounds = (
 			return unbuilt('declaration.function.public.restricted.bounds', value);
 	}
 };
-type declaration_function_public_restricted$211_name$Item = _I14;
+type declaration_function_public_restricted$211_name$Item = _I12;
 const declaration_function_public_restricted$211_name = (
 	value: declaration_function_public_restricted$211_name$Item
 ) => {
@@ -33744,7 +33516,7 @@ const declaration_function_public_restricted$211_name = (
 	}
 };
 type declaration_function_public_restricted$211_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function.public.restricted']['parameters']['identifier.qualified'];
 const declaration_function_public_restricted$211_parameters = (
 	value: declaration_function_public_restricted$Slots['parameters']
@@ -33913,7 +33685,7 @@ const declaration_function_public_restricted$211_parameters = (
 	}
 };
 type declaration_function_public_restricted$211_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function.public.restricted']['parameters']['identifier.qualified'];
 const declaration_function_public_restricted$211_parameters$1 = (
 	value: declaration_function_public_restricted$Slots['parameters']
@@ -34174,7 +33946,7 @@ const declaration_function_public_restricted$211_path$1 = (
 	}
 };
 type declaration_function_public_restricted$211_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.function.public.restricted']['receiver'];
 const declaration_function_public_restricted$211_receiver = (
 	value: declaration_function_public_restricted$Slots['receiver']
@@ -34219,7 +33991,7 @@ const declaration_function_public_restricted$211_receiver = (
 	}
 };
 type declaration_function_public_restricted$211_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.function.public.restricted']['returnType']['identifier.qualified'];
 const declaration_function_public_restricted$211_returnType = (
 	value: declaration_function_public_restricted$Slots['returnType']
@@ -34350,7 +34122,7 @@ const declaration_function_public_restricted$211_returnType = (
 	}
 };
 type declaration_function_public_restricted$211_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['declaration.function.public.restricted']['statements']['identifier.qualified']
 	| RustMap['wrappers']['declaration.function.public.restricted']['statements'];
 const declaration_function_public_restricted$211_statements = (
@@ -34561,6 +34333,24 @@ const declaration_function_public_restricted$211_statements = (
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.function.public.restricted.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -34651,24 +34441,6 @@ const declaration_function_public_restricted$211_statements = (
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -35491,7 +35263,7 @@ const declaration_function_public_restricted$211_typeParameters$item = (
 			return unbuilt('declaration.function.public.restricted.typeParameters', value);
 	}
 };
-type declaration_function_signature$212_bounds$Item = _I16;
+type declaration_function_signature$212_bounds$Item = _I14;
 const declaration_function_signature$212_bounds = (value: declaration_function_signature$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.signature.bounds', value);
@@ -35515,7 +35287,7 @@ const declaration_function_signature$212_bounds = (value: declaration_function_s
 			return unbuilt('declaration.function.signature.bounds', value);
 	}
 };
-type declaration_function_signature$212_name$Item = _I14;
+type declaration_function_signature$212_name$Item = _I12;
 const declaration_function_signature$212_name = (value: declaration_function_signature$212_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -35539,7 +35311,7 @@ const declaration_function_signature$212_name = (value: declaration_function_sig
 	}
 };
 type declaration_function_signature$212_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function.signature']['parameters']['identifier.qualified'];
 const declaration_function_signature$212_parameters = (value: declaration_function_signature$Slots['parameters']) => {
 	if (typeof value === 'string') {
@@ -35702,7 +35474,7 @@ const declaration_function_signature$212_parameters = (value: declaration_functi
 	}
 };
 type declaration_function_signature$212_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function.signature']['parameters']['identifier.qualified'];
 const declaration_function_signature$212_parameters$1 = (value: declaration_function_signature$Slots['parameters']) => {
 	if (typeof value === 'string') {
@@ -35865,7 +35637,7 @@ const declaration_function_signature$212_parameters$1 = (value: declaration_func
 	}
 };
 type declaration_function_signature$212_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.function.signature']['receiver'];
 const declaration_function_signature$212_receiver = (value: declaration_function_signature$Slots['receiver']) => {
 	if (typeof value === 'string') {
@@ -35904,7 +35676,7 @@ const declaration_function_signature$212_receiver = (value: declaration_function
 	}
 };
 type declaration_function_signature$212_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.function.signature']['returnType']['identifier.qualified'];
 const declaration_function_signature$212_returnType = (value: declaration_function_signature$Slots['returnType']) => {
 	if (typeof value === 'string') {
@@ -36088,7 +35860,7 @@ const declaration_function_signature$212_typeParameters$item = (
 			return unbuilt('declaration.function.signature.typeParameters', value);
 	}
 };
-type declaration_function_signature_extern$212_abi$Item = _I22;
+type declaration_function_signature_extern$212_abi$Item = _I20;
 const declaration_function_signature_extern$212_abi = (value: declaration_function_signature_extern$212_abi$Item) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.function.signature.extern.abi', value);
@@ -36115,7 +35887,7 @@ const declaration_function_signature_extern$212_abi = (value: declaration_functi
 			return unbuilt('declaration.function.signature.extern.abi', value);
 	}
 };
-type declaration_function_signature_extern$212_bounds$Item = _I16;
+type declaration_function_signature_extern$212_bounds$Item = _I14;
 const declaration_function_signature_extern$212_bounds = (
 	value: declaration_function_signature_extern$Slots['bounds']
 ) => {
@@ -36145,7 +35917,7 @@ const declaration_function_signature_extern$212_bounds = (
 			return unbuilt('declaration.function.signature.extern.bounds', value);
 	}
 };
-type declaration_function_signature_extern$212_name$Item = _I14;
+type declaration_function_signature_extern$212_name$Item = _I12;
 const declaration_function_signature_extern$212_name = (value: declaration_function_signature_extern$212_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -36169,7 +35941,7 @@ const declaration_function_signature_extern$212_name = (value: declaration_funct
 	}
 };
 type declaration_function_signature_extern$212_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function.signature.extern']['parameters']['identifier.qualified'];
 const declaration_function_signature_extern$212_parameters = (
 	value: declaration_function_signature_extern$Slots['parameters']
@@ -36338,7 +36110,7 @@ const declaration_function_signature_extern$212_parameters = (
 	}
 };
 type declaration_function_signature_extern$212_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function.signature.extern']['parameters']['identifier.qualified'];
 const declaration_function_signature_extern$212_parameters$1 = (
 	value: declaration_function_signature_extern$Slots['parameters']
@@ -36507,7 +36279,7 @@ const declaration_function_signature_extern$212_parameters$1 = (
 	}
 };
 type declaration_function_signature_extern$212_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.function.signature.extern']['receiver'];
 const declaration_function_signature_extern$212_receiver = (
 	value: declaration_function_signature_extern$Slots['receiver']
@@ -36552,7 +36324,7 @@ const declaration_function_signature_extern$212_receiver = (
 	}
 };
 type declaration_function_signature_extern$212_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.function.signature.extern']['returnType']['identifier.qualified'];
 const declaration_function_signature_extern$212_returnType = (
 	value: declaration_function_signature_extern$Slots['returnType']
@@ -36742,7 +36514,7 @@ const declaration_function_signature_extern$212_typeParameters$item = (
 			return unbuilt('declaration.function.signature.extern.typeParameters', value);
 	}
 };
-type declaration_function_signature_extern_private$212_abi$Item = _I22;
+type declaration_function_signature_extern_private$212_abi$Item = _I20;
 const declaration_function_signature_extern_private$212_abi = (
 	value: declaration_function_signature_extern_private$212_abi$Item
 ) => {
@@ -36775,7 +36547,7 @@ const declaration_function_signature_extern_private$212_abi = (
 			return unbuilt('declaration.function.signature.extern.private.abi', value);
 	}
 };
-type declaration_function_signature_extern_private$212_bounds$Item = _I16;
+type declaration_function_signature_extern_private$212_bounds$Item = _I14;
 const declaration_function_signature_extern_private$212_bounds = (
 	value: declaration_function_signature_extern_private$Slots['bounds']
 ) => {
@@ -36805,7 +36577,7 @@ const declaration_function_signature_extern_private$212_bounds = (
 			return unbuilt('declaration.function.signature.extern.private.bounds', value);
 	}
 };
-type declaration_function_signature_extern_private$212_name$Item = _I14;
+type declaration_function_signature_extern_private$212_name$Item = _I12;
 const declaration_function_signature_extern_private$212_name = (
 	value: declaration_function_signature_extern_private$212_name$Item
 ) => {
@@ -36835,7 +36607,7 @@ const declaration_function_signature_extern_private$212_name = (
 	}
 };
 type declaration_function_signature_extern_private$212_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function.signature.extern.private']['parameters']['identifier.qualified'];
 const declaration_function_signature_extern_private$212_parameters = (
 	value: declaration_function_signature_extern_private$Slots['parameters']
@@ -37004,7 +36776,7 @@ const declaration_function_signature_extern_private$212_parameters = (
 	}
 };
 type declaration_function_signature_extern_private$212_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function.signature.extern.private']['parameters']['identifier.qualified'];
 const declaration_function_signature_extern_private$212_parameters$1 = (
 	value: declaration_function_signature_extern_private$Slots['parameters']
@@ -37173,7 +36945,7 @@ const declaration_function_signature_extern_private$212_parameters$1 = (
 	}
 };
 type declaration_function_signature_extern_private$212_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.function.signature.extern.private']['receiver'];
 const declaration_function_signature_extern_private$212_receiver = (
 	value: declaration_function_signature_extern_private$Slots['receiver']
@@ -37218,7 +36990,7 @@ const declaration_function_signature_extern_private$212_receiver = (
 	}
 };
 type declaration_function_signature_extern_private$212_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.function.signature.extern.private']['returnType']['identifier.qualified'];
 const declaration_function_signature_extern_private$212_returnType = (
 	value: declaration_function_signature_extern_private$Slots['returnType']
@@ -37408,7 +37180,7 @@ const declaration_function_signature_extern_private$212_typeParameters$item = (
 			return unbuilt('declaration.function.signature.extern.private.typeParameters', value);
 	}
 };
-type declaration_function_signature_extern_public$212_abi$Item = _I22;
+type declaration_function_signature_extern_public$212_abi$Item = _I20;
 const declaration_function_signature_extern_public$212_abi = (
 	value: declaration_function_signature_extern_public$212_abi$Item
 ) => {
@@ -37441,7 +37213,7 @@ const declaration_function_signature_extern_public$212_abi = (
 			return unbuilt('declaration.function.signature.extern.public.abi', value);
 	}
 };
-type declaration_function_signature_extern_public$212_bounds$Item = _I16;
+type declaration_function_signature_extern_public$212_bounds$Item = _I14;
 const declaration_function_signature_extern_public$212_bounds = (
 	value: declaration_function_signature_extern_public$Slots['bounds']
 ) => {
@@ -37471,7 +37243,7 @@ const declaration_function_signature_extern_public$212_bounds = (
 			return unbuilt('declaration.function.signature.extern.public.bounds', value);
 	}
 };
-type declaration_function_signature_extern_public$212_name$Item = _I14;
+type declaration_function_signature_extern_public$212_name$Item = _I12;
 const declaration_function_signature_extern_public$212_name = (
 	value: declaration_function_signature_extern_public$212_name$Item
 ) => {
@@ -37501,7 +37273,7 @@ const declaration_function_signature_extern_public$212_name = (
 	}
 };
 type declaration_function_signature_extern_public$212_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function.signature.extern.public']['parameters']['identifier.qualified'];
 const declaration_function_signature_extern_public$212_parameters = (
 	value: declaration_function_signature_extern_public$Slots['parameters']
@@ -37670,7 +37442,7 @@ const declaration_function_signature_extern_public$212_parameters = (
 	}
 };
 type declaration_function_signature_extern_public$212_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function.signature.extern.public']['parameters']['identifier.qualified'];
 const declaration_function_signature_extern_public$212_parameters$1 = (
 	value: declaration_function_signature_extern_public$Slots['parameters']
@@ -37839,7 +37611,7 @@ const declaration_function_signature_extern_public$212_parameters$1 = (
 	}
 };
 type declaration_function_signature_extern_public$212_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.function.signature.extern.public']['receiver'];
 const declaration_function_signature_extern_public$212_receiver = (
 	value: declaration_function_signature_extern_public$Slots['receiver']
@@ -37884,7 +37656,7 @@ const declaration_function_signature_extern_public$212_receiver = (
 	}
 };
 type declaration_function_signature_extern_public$212_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.function.signature.extern.public']['returnType']['identifier.qualified'];
 const declaration_function_signature_extern_public$212_returnType = (
 	value: declaration_function_signature_extern_public$Slots['returnType']
@@ -38074,7 +37846,7 @@ const declaration_function_signature_extern_public$212_typeParameters$item = (
 			return unbuilt('declaration.function.signature.extern.public.typeParameters', value);
 	}
 };
-type declaration_function_signature_extern_public_internal$212_abi$Item = _I22;
+type declaration_function_signature_extern_public_internal$212_abi$Item = _I20;
 const declaration_function_signature_extern_public_internal$212_abi = (
 	value: declaration_function_signature_extern_public_internal$212_abi$Item
 ) => {
@@ -38107,7 +37879,7 @@ const declaration_function_signature_extern_public_internal$212_abi = (
 			return unbuilt('declaration.function.signature.extern.public.internal.abi', value);
 	}
 };
-type declaration_function_signature_extern_public_internal$212_bounds$Item = _I16;
+type declaration_function_signature_extern_public_internal$212_bounds$Item = _I14;
 const declaration_function_signature_extern_public_internal$212_bounds = (
 	value: declaration_function_signature_extern_public_internal$Slots['bounds']
 ) => {
@@ -38137,7 +37909,7 @@ const declaration_function_signature_extern_public_internal$212_bounds = (
 			return unbuilt('declaration.function.signature.extern.public.internal.bounds', value);
 	}
 };
-type declaration_function_signature_extern_public_internal$212_name$Item = _I14;
+type declaration_function_signature_extern_public_internal$212_name$Item = _I12;
 const declaration_function_signature_extern_public_internal$212_name = (
 	value: declaration_function_signature_extern_public_internal$212_name$Item
 ) => {
@@ -38167,7 +37939,7 @@ const declaration_function_signature_extern_public_internal$212_name = (
 	}
 };
 type declaration_function_signature_extern_public_internal$212_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function.signature.extern.public.internal']['parameters']['identifier.qualified'];
 const declaration_function_signature_extern_public_internal$212_parameters = (
 	value: declaration_function_signature_extern_public_internal$Slots['parameters']
@@ -38336,7 +38108,7 @@ const declaration_function_signature_extern_public_internal$212_parameters = (
 	}
 };
 type declaration_function_signature_extern_public_internal$212_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function.signature.extern.public.internal']['parameters']['identifier.qualified'];
 const declaration_function_signature_extern_public_internal$212_parameters$1 = (
 	value: declaration_function_signature_extern_public_internal$Slots['parameters']
@@ -38505,7 +38277,7 @@ const declaration_function_signature_extern_public_internal$212_parameters$1 = (
 	}
 };
 type declaration_function_signature_extern_public_internal$212_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.function.signature.extern.public.internal']['receiver'];
 const declaration_function_signature_extern_public_internal$212_receiver = (
 	value: declaration_function_signature_extern_public_internal$Slots['receiver']
@@ -38550,7 +38322,7 @@ const declaration_function_signature_extern_public_internal$212_receiver = (
 	}
 };
 type declaration_function_signature_extern_public_internal$212_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.function.signature.extern.public.internal']['returnType']['identifier.qualified'];
 const declaration_function_signature_extern_public_internal$212_returnType = (
 	value: declaration_function_signature_extern_public_internal$Slots['returnType']
@@ -38740,7 +38512,7 @@ const declaration_function_signature_extern_public_internal$212_typeParameters$i
 			return unbuilt('declaration.function.signature.extern.public.internal.typeParameters', value);
 	}
 };
-type declaration_function_signature_extern_public_restricted$212_abi$Item = _I22;
+type declaration_function_signature_extern_public_restricted$212_abi$Item = _I20;
 const declaration_function_signature_extern_public_restricted$212_abi = (
 	value: declaration_function_signature_extern_public_restricted$212_abi$Item
 ) => {
@@ -38773,7 +38545,7 @@ const declaration_function_signature_extern_public_restricted$212_abi = (
 			return unbuilt('declaration.function.signature.extern.public.restricted.abi', value);
 	}
 };
-type declaration_function_signature_extern_public_restricted$212_bounds$Item = _I16;
+type declaration_function_signature_extern_public_restricted$212_bounds$Item = _I14;
 const declaration_function_signature_extern_public_restricted$212_bounds = (
 	value: declaration_function_signature_extern_public_restricted$Slots['bounds']
 ) => {
@@ -38803,7 +38575,7 @@ const declaration_function_signature_extern_public_restricted$212_bounds = (
 			return unbuilt('declaration.function.signature.extern.public.restricted.bounds', value);
 	}
 };
-type declaration_function_signature_extern_public_restricted$212_name$Item = _I14;
+type declaration_function_signature_extern_public_restricted$212_name$Item = _I12;
 const declaration_function_signature_extern_public_restricted$212_name = (
 	value: declaration_function_signature_extern_public_restricted$212_name$Item
 ) => {
@@ -38833,7 +38605,7 @@ const declaration_function_signature_extern_public_restricted$212_name = (
 	}
 };
 type declaration_function_signature_extern_public_restricted$212_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function.signature.extern.public.restricted']['parameters']['identifier.qualified'];
 const declaration_function_signature_extern_public_restricted$212_parameters = (
 	value: declaration_function_signature_extern_public_restricted$Slots['parameters']
@@ -39002,7 +38774,7 @@ const declaration_function_signature_extern_public_restricted$212_parameters = (
 	}
 };
 type declaration_function_signature_extern_public_restricted$212_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function.signature.extern.public.restricted']['parameters']['identifier.qualified'];
 const declaration_function_signature_extern_public_restricted$212_parameters$1 = (
 	value: declaration_function_signature_extern_public_restricted$Slots['parameters']
@@ -39271,7 +39043,7 @@ const declaration_function_signature_extern_public_restricted$212_path$1 = (
 	}
 };
 type declaration_function_signature_extern_public_restricted$212_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.function.signature.extern.public.restricted']['receiver'];
 const declaration_function_signature_extern_public_restricted$212_receiver = (
 	value: declaration_function_signature_extern_public_restricted$Slots['receiver']
@@ -39317,7 +39089,7 @@ const declaration_function_signature_extern_public_restricted$212_receiver = (
 	}
 };
 type declaration_function_signature_extern_public_restricted$212_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.function.signature.extern.public.restricted']['returnType']['identifier.qualified'];
 const declaration_function_signature_extern_public_restricted$212_returnType = (
 	value: declaration_function_signature_extern_public_restricted$Slots['returnType']
@@ -39507,7 +39279,7 @@ const declaration_function_signature_extern_public_restricted$212_typeParameters
 			return unbuilt('declaration.function.signature.extern.public.restricted.typeParameters', value);
 	}
 };
-type declaration_function_signature_private$212_bounds$Item = _I16;
+type declaration_function_signature_private$212_bounds$Item = _I14;
 const declaration_function_signature_private$212_bounds = (
 	value: declaration_function_signature_private$Slots['bounds']
 ) => {
@@ -39537,7 +39309,7 @@ const declaration_function_signature_private$212_bounds = (
 			return unbuilt('declaration.function.signature.private.bounds', value);
 	}
 };
-type declaration_function_signature_private$212_name$Item = _I14;
+type declaration_function_signature_private$212_name$Item = _I12;
 const declaration_function_signature_private$212_name = (
 	value: declaration_function_signature_private$212_name$Item
 ) => {
@@ -39563,7 +39335,7 @@ const declaration_function_signature_private$212_name = (
 	}
 };
 type declaration_function_signature_private$212_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function.signature.private']['parameters']['identifier.qualified'];
 const declaration_function_signature_private$212_parameters = (
 	value: declaration_function_signature_private$Slots['parameters']
@@ -39732,7 +39504,7 @@ const declaration_function_signature_private$212_parameters = (
 	}
 };
 type declaration_function_signature_private$212_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function.signature.private']['parameters']['identifier.qualified'];
 const declaration_function_signature_private$212_parameters$1 = (
 	value: declaration_function_signature_private$Slots['parameters']
@@ -39901,7 +39673,7 @@ const declaration_function_signature_private$212_parameters$1 = (
 	}
 };
 type declaration_function_signature_private$212_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.function.signature.private']['receiver'];
 const declaration_function_signature_private$212_receiver = (
 	value: declaration_function_signature_private$Slots['receiver']
@@ -39946,7 +39718,7 @@ const declaration_function_signature_private$212_receiver = (
 	}
 };
 type declaration_function_signature_private$212_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.function.signature.private']['returnType']['identifier.qualified'];
 const declaration_function_signature_private$212_returnType = (
 	value: declaration_function_signature_private$Slots['returnType']
@@ -40136,7 +39908,7 @@ const declaration_function_signature_private$212_typeParameters$item = (
 			return unbuilt('declaration.function.signature.private.typeParameters', value);
 	}
 };
-type declaration_function_signature_public$212_bounds$Item = _I16;
+type declaration_function_signature_public$212_bounds$Item = _I14;
 const declaration_function_signature_public$212_bounds = (
 	value: declaration_function_signature_public$Slots['bounds']
 ) => {
@@ -40166,7 +39938,7 @@ const declaration_function_signature_public$212_bounds = (
 			return unbuilt('declaration.function.signature.public.bounds', value);
 	}
 };
-type declaration_function_signature_public$212_name$Item = _I14;
+type declaration_function_signature_public$212_name$Item = _I12;
 const declaration_function_signature_public$212_name = (value: declaration_function_signature_public$212_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -40190,7 +39962,7 @@ const declaration_function_signature_public$212_name = (value: declaration_funct
 	}
 };
 type declaration_function_signature_public$212_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function.signature.public']['parameters']['identifier.qualified'];
 const declaration_function_signature_public$212_parameters = (
 	value: declaration_function_signature_public$Slots['parameters']
@@ -40359,7 +40131,7 @@ const declaration_function_signature_public$212_parameters = (
 	}
 };
 type declaration_function_signature_public$212_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function.signature.public']['parameters']['identifier.qualified'];
 const declaration_function_signature_public$212_parameters$1 = (
 	value: declaration_function_signature_public$Slots['parameters']
@@ -40528,7 +40300,7 @@ const declaration_function_signature_public$212_parameters$1 = (
 	}
 };
 type declaration_function_signature_public$212_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.function.signature.public']['receiver'];
 const declaration_function_signature_public$212_receiver = (
 	value: declaration_function_signature_public$Slots['receiver']
@@ -40573,7 +40345,7 @@ const declaration_function_signature_public$212_receiver = (
 	}
 };
 type declaration_function_signature_public$212_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.function.signature.public']['returnType']['identifier.qualified'];
 const declaration_function_signature_public$212_returnType = (
 	value: declaration_function_signature_public$Slots['returnType']
@@ -40763,7 +40535,7 @@ const declaration_function_signature_public$212_typeParameters$item = (
 			return unbuilt('declaration.function.signature.public.typeParameters', value);
 	}
 };
-type declaration_function_signature_public_internal$212_bounds$Item = _I16;
+type declaration_function_signature_public_internal$212_bounds$Item = _I14;
 const declaration_function_signature_public_internal$212_bounds = (
 	value: declaration_function_signature_public_internal$Slots['bounds']
 ) => {
@@ -40793,7 +40565,7 @@ const declaration_function_signature_public_internal$212_bounds = (
 			return unbuilt('declaration.function.signature.public.internal.bounds', value);
 	}
 };
-type declaration_function_signature_public_internal$212_name$Item = _I14;
+type declaration_function_signature_public_internal$212_name$Item = _I12;
 const declaration_function_signature_public_internal$212_name = (
 	value: declaration_function_signature_public_internal$212_name$Item
 ) => {
@@ -40823,7 +40595,7 @@ const declaration_function_signature_public_internal$212_name = (
 	}
 };
 type declaration_function_signature_public_internal$212_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function.signature.public.internal']['parameters']['identifier.qualified'];
 const declaration_function_signature_public_internal$212_parameters = (
 	value: declaration_function_signature_public_internal$Slots['parameters']
@@ -40992,7 +40764,7 @@ const declaration_function_signature_public_internal$212_parameters = (
 	}
 };
 type declaration_function_signature_public_internal$212_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function.signature.public.internal']['parameters']['identifier.qualified'];
 const declaration_function_signature_public_internal$212_parameters$1 = (
 	value: declaration_function_signature_public_internal$Slots['parameters']
@@ -41161,7 +40933,7 @@ const declaration_function_signature_public_internal$212_parameters$1 = (
 	}
 };
 type declaration_function_signature_public_internal$212_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.function.signature.public.internal']['receiver'];
 const declaration_function_signature_public_internal$212_receiver = (
 	value: declaration_function_signature_public_internal$Slots['receiver']
@@ -41206,7 +40978,7 @@ const declaration_function_signature_public_internal$212_receiver = (
 	}
 };
 type declaration_function_signature_public_internal$212_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.function.signature.public.internal']['returnType']['identifier.qualified'];
 const declaration_function_signature_public_internal$212_returnType = (
 	value: declaration_function_signature_public_internal$Slots['returnType']
@@ -41396,7 +41168,7 @@ const declaration_function_signature_public_internal$212_typeParameters$item = (
 			return unbuilt('declaration.function.signature.public.internal.typeParameters', value);
 	}
 };
-type declaration_function_signature_public_restricted$212_bounds$Item = _I16;
+type declaration_function_signature_public_restricted$212_bounds$Item = _I14;
 const declaration_function_signature_public_restricted$212_bounds = (
 	value: declaration_function_signature_public_restricted$Slots['bounds']
 ) => {
@@ -41426,7 +41198,7 @@ const declaration_function_signature_public_restricted$212_bounds = (
 			return unbuilt('declaration.function.signature.public.restricted.bounds', value);
 	}
 };
-type declaration_function_signature_public_restricted$212_name$Item = _I14;
+type declaration_function_signature_public_restricted$212_name$Item = _I12;
 const declaration_function_signature_public_restricted$212_name = (
 	value: declaration_function_signature_public_restricted$212_name$Item
 ) => {
@@ -41456,7 +41228,7 @@ const declaration_function_signature_public_restricted$212_name = (
 	}
 };
 type declaration_function_signature_public_restricted$212_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function.signature.public.restricted']['parameters']['identifier.qualified'];
 const declaration_function_signature_public_restricted$212_parameters = (
 	value: declaration_function_signature_public_restricted$Slots['parameters']
@@ -41625,7 +41397,7 @@ const declaration_function_signature_public_restricted$212_parameters = (
 	}
 };
 type declaration_function_signature_public_restricted$212_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.function.signature.public.restricted']['parameters']['identifier.qualified'];
 const declaration_function_signature_public_restricted$212_parameters$1 = (
 	value: declaration_function_signature_public_restricted$Slots['parameters']
@@ -41894,7 +41666,7 @@ const declaration_function_signature_public_restricted$212_path$1 = (
 	}
 };
 type declaration_function_signature_public_restricted$212_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.function.signature.public.restricted']['receiver'];
 const declaration_function_signature_public_restricted$212_receiver = (
 	value: declaration_function_signature_public_restricted$Slots['receiver']
@@ -41939,7 +41711,7 @@ const declaration_function_signature_public_restricted$212_receiver = (
 	}
 };
 type declaration_function_signature_public_restricted$212_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.function.signature.public.restricted']['returnType']['identifier.qualified'];
 const declaration_function_signature_public_restricted$212_returnType = (
 	value: declaration_function_signature_public_restricted$Slots['returnType']
@@ -42129,6 +41901,150 @@ const declaration_function_signature_public_restricted$212_typeParameters$item =
 			return unbuilt('declaration.function.signature.public.restricted.typeParameters', value);
 	}
 };
+type declaration_import_list$229_items$Item =
+	| _I21
+	| RustMap['narrowings']['declaration.import.list']['items']['identifier.qualified'];
+const declaration_import_list$229_items = (value: declaration_import_list$Slots['items']) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'crate':
+				return 130;
+			case 'self':
+				return 504;
+			case 'super':
+				return 129;
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'crate') return 130;
+					if (value === 'self') return 504;
+					if (value === 'super') return 129;
+					return b.identifier(admittedWord(value, refusedWords1, 'UseClauses.items'));
+				}
+				if (value === 'crate') return 130;
+				if (value === 'self') return 504;
+				if (value === 'super') return 129;
+				return b.identifier(admittedWord(value, refusedWords1, 'UseClauses.items'));
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.import.list.items', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 129, 130, 228, 229, 230, 231, 263, 504])) return value;
+		return unseated('declaration.import.list.items', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.import.list.items', value);
+	switch (value.$path) {
+		case 'list':
+		case 'declaration.import.list':
+			return declaration_import_list$229(value);
+		case 'scoped':
+		case 'declaration.import.list.scoped':
+			return declaration_import_list_scoped$228(value);
+		case 'specifier':
+		case 'declaration.import.specifier':
+			return declaration_import_specifier$230(value);
+		case 'wildcard':
+		case 'declaration.import.wildcard':
+			return declaration_import_wildcard$231(value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$263(value);
+		case 'simple':
+		case 'identifier':
+		case 'identifier.simple':
+			if (value.$value === 'super') return identifier_simple$129(value);
+			if (value.$value === 'crate') return identifier_simple$130(value);
+			if (value.$value === 'self') return identifier_simple$504(value);
+			return statesOnly(value, 'crate')
+				? 130
+				: statesOnly(value, 'self')
+					? 504
+					: statesOnly(value, 'super')
+						? 129
+						: identifier_simple$1(admittedStructure(value, refusedWords1, 'UseClauses.items'));
+		default:
+			return unbuilt('declaration.import.list.items', value);
+	}
+};
+type declaration_import_list_scoped$228_list$Item = _I22;
+const declaration_import_list_scoped$228_list = (value: declaration_import_list_scoped$Slots['list']) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.import.list.scoped.list', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.import.list.scoped.list', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [229])) return value;
+		return unseated('declaration.import.list.scoped.list', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.import.list.scoped.list', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.import.list.scoped.list', value);
+		case 'declaration.import.list':
+			return declaration_import_list$229(value);
+		default:
+			return unbuilt('declaration.import.list.scoped.list', value);
+	}
+};
+type declaration_import_list_scoped$228_path$Item =
+	| _I2
+	| RustMap['narrowings']['declaration.import.list.scoped']['path']['identifier.qualified'];
+const declaration_import_list_scoped$228_path = (value: declaration_import_list_scoped$Slots['path']) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'crate':
+				return 130;
+			case 'self':
+				return 504;
+			case 'super':
+				return 129;
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'crate') return 130;
+					if (value === 'self') return 504;
+					if (value === 'super') return 129;
+					return b.identifier(admittedWord(value, refusedWords1, 'ScopedUseList.path'));
+				}
+				if (value === 'crate') return 130;
+				if (value === 'self') return 504;
+				if (value === 'super') return 129;
+				return b.identifier(admittedWord(value, refusedWords1, 'ScopedUseList.path'));
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.import.list.scoped.path', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 129, 130, 263, 504])) return value;
+		return unseated('declaration.import.list.scoped.path', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.import.list.scoped.path', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.import.list.scoped.path', value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$263(value);
+		case 'simple':
+		case 'identifier':
+		case 'identifier.simple':
+			if (value.$value === 'super') return identifier_simple$129(value);
+			if (value.$value === 'crate') return identifier_simple$130(value);
+			if (value.$value === 'self') return identifier_simple$504(value);
+			return statesOnly(value, 'crate')
+				? 130
+				: statesOnly(value, 'self')
+					? 504
+					: statesOnly(value, 'super')
+						? 129
+						: identifier_simple$1(admittedStructure(value, refusedWords1, 'ScopedUseList.path'));
+		default:
+			return unbuilt('declaration.import.list.scoped.path', value);
+	}
+};
 type declaration_import_package$207_module$Item = _I23;
 const declaration_import_package$207_module = (value: declaration_import_package$207_module$Item) => {
 	if (typeof value === 'string') {
@@ -42163,7 +42079,7 @@ const declaration_import_package$207_module = (value: declaration_import_package
 			return unbuilt('declaration.import.package.module', value);
 	}
 };
-type declaration_import_package$207_name$Item = _I14;
+type declaration_import_package$207_name$Item = _I12;
 const declaration_import_package$207_name = (value: declaration_import_package$207_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -42220,7 +42136,7 @@ const declaration_import_package_private$207_module = (value: declaration_import
 			return unbuilt('declaration.import.package.private.module', value);
 	}
 };
-type declaration_import_package_private$207_name$Item = _I14;
+type declaration_import_package_private$207_name$Item = _I12;
 const declaration_import_package_private$207_name = (value: declaration_import_package_private$207_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -42277,7 +42193,7 @@ const declaration_import_package_public$207_module = (value: declaration_import_
 			return unbuilt('declaration.import.package.public.module', value);
 	}
 };
-type declaration_import_package_public$207_name$Item = _I14;
+type declaration_import_package_public$207_name$Item = _I12;
 const declaration_import_package_public$207_name = (value: declaration_import_package_public$207_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -42340,7 +42256,7 @@ const declaration_import_package_public_internal$207_module = (
 			return unbuilt('declaration.import.package.public.internal.module', value);
 	}
 };
-type declaration_import_package_public_internal$207_name$Item = _I14;
+type declaration_import_package_public_internal$207_name$Item = _I12;
 const declaration_import_package_public_internal$207_name = (
 	value: declaration_import_package_public_internal$207_name$Item
 ) => {
@@ -42409,7 +42325,7 @@ const declaration_import_package_public_restricted$207_module = (
 			return unbuilt('declaration.import.package.public.restricted.module', value);
 	}
 };
-type declaration_import_package_public_restricted$207_name$Item = _I14;
+type declaration_import_package_public_restricted$207_name$Item = _I12;
 const declaration_import_package_public_restricted$207_name = (
 	value: declaration_import_package_public_restricted$207_name$Item
 ) => {
@@ -42538,7 +42454,7 @@ const declaration_import_package_public_restricted$207_path$1 = (
 			return unbuilt('declaration.import.package.public.restricted.path', value);
 	}
 };
-type declaration_import_specifier$230_name$Item = _I14;
+type declaration_import_specifier$230_name$Item = _I12;
 const declaration_import_specifier$230_name = (value: declaration_import_specifier$230_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -42617,7 +42533,63 @@ const declaration_import_specifier$230_path = (value: declaration_import_specifi
 			return unbuilt('declaration.import.specifier.path', value);
 	}
 };
-type declaration_macro$425_name$Item = _I14;
+type declaration_import_wildcard$231_path$Item =
+	| _I2
+	| RustMap['narrowings']['declaration.import.wildcard']['path']['identifier.qualified'];
+const declaration_import_wildcard$231_path = (value: declaration_import_wildcard$Slots['path']) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'crate':
+				return 130;
+			case 'self':
+				return 504;
+			case 'super':
+				return 129;
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'crate') return 130;
+					if (value === 'self') return 504;
+					if (value === 'super') return 129;
+					return b.identifier(admittedWord(value, refusedWords1, 'UseWildcardGroup.path'));
+				}
+				if (value === 'crate') return 130;
+				if (value === 'self') return 504;
+				if (value === 'super') return 129;
+				return b.identifier(admittedWord(value, refusedWords1, 'UseWildcardGroup.path'));
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.import.wildcard.path', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 129, 130, 263, 504])) return value;
+		return unseated('declaration.import.wildcard.path', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.import.wildcard.path', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.import.wildcard.path', value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$263(value);
+		case 'simple':
+		case 'identifier':
+		case 'identifier.simple':
+			if (value.$value === 'super') return identifier_simple$129(value);
+			if (value.$value === 'crate') return identifier_simple$130(value);
+			if (value.$value === 'self') return identifier_simple$504(value);
+			return statesOnly(value, 'crate')
+				? 130
+				: statesOnly(value, 'self')
+					? 504
+					: statesOnly(value, 'super')
+						? 129
+						: identifier_simple$1(admittedStructure(value, refusedWords1, 'UseWildcardGroup.path'));
+		default:
+			return unbuilt('declaration.import.wildcard.path', value);
+	}
+};
+type declaration_macro$425_name$Item = _I12;
 const declaration_macro$425_name = (value: declaration_macro$425_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -42662,7 +42634,7 @@ const declaration_macro$425_rules$item = (value: declaration_macro$Slots['rules'
 			return unbuilt('declaration.macro.rules', value);
 	}
 };
-type declaration_macro$426_name$Item = _I14;
+type declaration_macro$426_name$Item = _I12;
 const declaration_macro$426_name = (value: declaration_macro$426_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -42707,7 +42679,7 @@ const declaration_macro$426_rules$item = (value: declaration_macro$Slots['rules'
 			return unbuilt('declaration.macro.rules', value);
 	}
 };
-type declaration_macro$427_name$Item = _I14;
+type declaration_macro$427_name$Item = _I12;
 const declaration_macro$427_name = (value: declaration_macro$427_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -42752,7 +42724,7 @@ const declaration_macro$427_rules$item = (value: declaration_macro$Slots['rules'
 			return unbuilt('declaration.macro.rules', value);
 	}
 };
-type declaration_macro_brace$427_name$Item = _I14;
+type declaration_macro_brace$427_name$Item = _I12;
 const declaration_macro_brace$427_name = (value: declaration_macro_brace$427_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -42797,7 +42769,7 @@ const declaration_macro_brace$427_rules$item = (value: declaration_macro_brace$S
 			return unbuilt('declaration.macro.brace.rules', value);
 	}
 };
-type declaration_macro_bracket$426_name$Item = _I14;
+type declaration_macro_bracket$426_name$Item = _I12;
 const declaration_macro_bracket$426_name = (value: declaration_macro_bracket$426_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -42842,7 +42814,7 @@ const declaration_macro_bracket$426_rules$item = (value: declaration_macro_brack
 			return unbuilt('declaration.macro.bracket.rules', value);
 	}
 };
-type declaration_macro_paren$425_name$Item = _I14;
+type declaration_macro_paren$425_name$Item = _I12;
 const declaration_macro_paren$425_name = (value: declaration_macro_paren$425_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -42909,7 +42881,7 @@ const declaration_member_enum_member$203_attributes = (value: declaration_member
 			return unbuilt('declaration.member.enum_member.attributes', value);
 	}
 };
-type declaration_member_enum_member$203_name$Item = _I14;
+type declaration_member_enum_member$203_name$Item = _I12;
 const declaration_member_enum_member$203_name = (value: declaration_member_enum_member$203_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -43330,7 +43302,7 @@ const declaration_member_enum_member_private$203_attributes = (
 			return unbuilt('declaration.member.enum_member.private.attributes', value);
 	}
 };
-type declaration_member_enum_member_private$203_name$Item = _I14;
+type declaration_member_enum_member_private$203_name$Item = _I12;
 const declaration_member_enum_member_private$203_name = (
 	value: declaration_member_enum_member_private$203_name$Item
 ) => {
@@ -43756,7 +43728,7 @@ const declaration_member_enum_member_public$203_attributes = (
 			return unbuilt('declaration.member.enum_member.public.attributes', value);
 	}
 };
-type declaration_member_enum_member_public$203_name$Item = _I14;
+type declaration_member_enum_member_public$203_name$Item = _I12;
 const declaration_member_enum_member_public$203_name = (value: declaration_member_enum_member_public$203_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -44179,7 +44151,7 @@ const declaration_member_enum_member_public_internal$203_attributes = (
 			return unbuilt('declaration.member.enum_member.public.internal.attributes', value);
 	}
 };
-type declaration_member_enum_member_public_internal$203_name$Item = _I14;
+type declaration_member_enum_member_public_internal$203_name$Item = _I12;
 const declaration_member_enum_member_public_internal$203_name = (
 	value: declaration_member_enum_member_public_internal$203_name$Item
 ) => {
@@ -44609,7 +44581,7 @@ const declaration_member_enum_member_public_restricted$203_attributes = (
 			return unbuilt('declaration.member.enum_member.public.restricted.attributes', value);
 	}
 };
-type declaration_member_enum_member_public_restricted$203_name$Item = _I14;
+type declaration_member_enum_member_public_restricted$203_name$Item = _I12;
 const declaration_member_enum_member_public_restricted$203_name = (
 	value: declaration_member_enum_member_public_restricted$203_name$Item
 ) => {
@@ -45221,7 +45193,7 @@ const declaration_member_enum_member_struct$203_fields$item = (
 			return unbuilt('declaration.member.enum_member.struct.fields', value);
 	}
 };
-type declaration_member_enum_member_struct$203_name$Item = _I14;
+type declaration_member_enum_member_struct$203_name$Item = _I12;
 const declaration_member_enum_member_struct$203_name = (value: declaration_member_enum_member_struct$203_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -45726,7 +45698,7 @@ const declaration_member_enum_member_struct_private$203_fields$item = (
 			return unbuilt('declaration.member.enum_member.struct.private.fields', value);
 	}
 };
-type declaration_member_enum_member_struct_private$203_name$Item = _I14;
+type declaration_member_enum_member_struct_private$203_name$Item = _I12;
 const declaration_member_enum_member_struct_private$203_name = (
 	value: declaration_member_enum_member_struct_private$203_name$Item
 ) => {
@@ -46238,7 +46210,7 @@ const declaration_member_enum_member_struct_public$203_fields$item = (
 			return unbuilt('declaration.member.enum_member.struct.public.fields', value);
 	}
 };
-type declaration_member_enum_member_struct_public$203_name$Item = _I14;
+type declaration_member_enum_member_struct_public$203_name$Item = _I12;
 const declaration_member_enum_member_struct_public$203_name = (
 	value: declaration_member_enum_member_struct_public$203_name$Item
 ) => {
@@ -46751,7 +46723,7 @@ const declaration_member_enum_member_struct_public_internal$203_fields$item = (
 			return unbuilt('declaration.member.enum_member.struct.public.internal.fields', value);
 	}
 };
-type declaration_member_enum_member_struct_public_internal$203_name$Item = _I14;
+type declaration_member_enum_member_struct_public_internal$203_name$Item = _I12;
 const declaration_member_enum_member_struct_public_internal$203_name = (
 	value: declaration_member_enum_member_struct_public_internal$203_name$Item
 ) => {
@@ -47264,7 +47236,7 @@ const declaration_member_enum_member_struct_public_restricted$203_fields$item = 
 			return unbuilt('declaration.member.enum_member.struct.public.restricted.fields', value);
 	}
 };
-type declaration_member_enum_member_struct_public_restricted$203_name$Item = _I14;
+type declaration_member_enum_member_struct_public_restricted$203_name$Item = _I12;
 const declaration_member_enum_member_struct_public_restricted$203_name = (
 	value: declaration_member_enum_member_struct_public_restricted$203_name$Item
 ) => {
@@ -47829,7 +47801,7 @@ const declaration_member_enum_member_tuple$203_fields$item = (
 			return unbuilt('declaration.member.enum_member.tuple.fields', value);
 	}
 };
-type declaration_member_enum_member_tuple$203_name$Item = _I14;
+type declaration_member_enum_member_tuple$203_name$Item = _I12;
 const declaration_member_enum_member_tuple$203_name = (value: declaration_member_enum_member_tuple$203_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -48289,7 +48261,7 @@ const declaration_member_enum_member_tuple_private$203_fields$item = (
 			return unbuilt('declaration.member.enum_member.tuple.private.fields', value);
 	}
 };
-type declaration_member_enum_member_tuple_private$203_name$Item = _I14;
+type declaration_member_enum_member_tuple_private$203_name$Item = _I12;
 const declaration_member_enum_member_tuple_private$203_name = (
 	value: declaration_member_enum_member_tuple_private$203_name$Item
 ) => {
@@ -48758,7 +48730,7 @@ const declaration_member_enum_member_tuple_public$203_fields$item = (
 			return unbuilt('declaration.member.enum_member.tuple.public.fields', value);
 	}
 };
-type declaration_member_enum_member_tuple_public$203_name$Item = _I14;
+type declaration_member_enum_member_tuple_public$203_name$Item = _I12;
 const declaration_member_enum_member_tuple_public$203_name = (
 	value: declaration_member_enum_member_tuple_public$203_name$Item
 ) => {
@@ -49228,7 +49200,7 @@ const declaration_member_enum_member_tuple_public_internal$203_fields$item = (
 			return unbuilt('declaration.member.enum_member.tuple.public.internal.fields', value);
 	}
 };
-type declaration_member_enum_member_tuple_public_internal$203_name$Item = _I14;
+type declaration_member_enum_member_tuple_public_internal$203_name$Item = _I12;
 const declaration_member_enum_member_tuple_public_internal$203_name = (
 	value: declaration_member_enum_member_tuple_public_internal$203_name$Item
 ) => {
@@ -49698,7 +49670,7 @@ const declaration_member_enum_member_tuple_public_restricted$203_fields$item = (
 			return unbuilt('declaration.member.enum_member.tuple.public.restricted.fields', value);
 	}
 };
-type declaration_member_enum_member_tuple_public_restricted$203_name$Item = _I14;
+type declaration_member_enum_member_tuple_public_restricted$203_name$Item = _I12;
 const declaration_member_enum_member_tuple_public_restricted$203_name = (
 	value: declaration_member_enum_member_tuple_public_restricted$203_name$Item
 ) => {
@@ -50222,7 +50194,7 @@ const declaration_member_field$205_attributes = (value: declaration_member_field
 			return unbuilt('declaration.member.field.attributes', value);
 	}
 };
-type declaration_member_field$205_name$Item = _I14;
+type declaration_member_field$205_name$Item = _I12;
 const declaration_member_field$205_name = (value: declaration_member_field$205_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -50246,7 +50218,7 @@ const declaration_member_field$205_name = (value: declaration_member_field$205_n
 	}
 };
 type declaration_member_field$205_type$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.field']['type']['identifier.qualified'];
 const declaration_member_field$205_type = (value: declaration_member_field$205_434$Slots['type']) => {
 	if (typeof value === 'string') {
@@ -50393,7 +50365,7 @@ const declaration_member_field$434_attributes = (value: declaration_member_field
 	}
 };
 type declaration_member_field$434_type$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.field']['type']['identifier.qualified'];
 const declaration_member_field$434_type = (value: declaration_member_field$205_434$Slots['type']) => {
 	if (typeof value === 'string') {
@@ -50541,7 +50513,7 @@ const declaration_member_field_private$205_attributes = (
 			return unbuilt('declaration.member.field.private.attributes', value);
 	}
 };
-type declaration_member_field_private$205_name$Item = _I14;
+type declaration_member_field_private$205_name$Item = _I12;
 const declaration_member_field_private$205_name = (value: declaration_member_field_private$205_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -50565,7 +50537,7 @@ const declaration_member_field_private$205_name = (value: declaration_member_fie
 	}
 };
 type declaration_member_field_private$205_type$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.field.private']['type']['identifier.qualified'];
 const declaration_member_field_private$205_type = (value: declaration_member_field_private$205_434$Slots['type']) => {
 	if (typeof value === 'string') {
@@ -50714,7 +50686,7 @@ const declaration_member_field_private$434_attributes = (
 	}
 };
 type declaration_member_field_private$434_type$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.field.private']['type']['identifier.qualified'];
 const declaration_member_field_private$434_type = (value: declaration_member_field_private$205_434$Slots['type']) => {
 	if (typeof value === 'string') {
@@ -50862,7 +50834,7 @@ const declaration_member_field_public$205_attributes = (
 			return unbuilt('declaration.member.field.public.attributes', value);
 	}
 };
-type declaration_member_field_public$205_name$Item = _I14;
+type declaration_member_field_public$205_name$Item = _I12;
 const declaration_member_field_public$205_name = (value: declaration_member_field_public$205_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -50886,7 +50858,7 @@ const declaration_member_field_public$205_name = (value: declaration_member_fiel
 	}
 };
 type declaration_member_field_public$205_type$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.field.public']['type']['identifier.qualified'];
 const declaration_member_field_public$205_type = (value: declaration_member_field_public$205_434$Slots['type']) => {
 	if (typeof value === 'string') {
@@ -51035,7 +51007,7 @@ const declaration_member_field_public$434_attributes = (
 	}
 };
 type declaration_member_field_public$434_type$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.field.public']['type']['identifier.qualified'];
 const declaration_member_field_public$434_type = (value: declaration_member_field_public$205_434$Slots['type']) => {
 	if (typeof value === 'string') {
@@ -51187,7 +51159,7 @@ const declaration_member_field_public_internal$205_attributes = (
 			return unbuilt('declaration.member.field.public.internal.attributes', value);
 	}
 };
-type declaration_member_field_public_internal$205_name$Item = _I14;
+type declaration_member_field_public_internal$205_name$Item = _I12;
 const declaration_member_field_public_internal$205_name = (
 	value: declaration_member_field_public_internal$205_name$Item
 ) => {
@@ -51217,7 +51189,7 @@ const declaration_member_field_public_internal$205_name = (
 	}
 };
 type declaration_member_field_public_internal$205_type$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.field.public.internal']['type']['identifier.qualified'];
 const declaration_member_field_public_internal$205_type = (
 	value: declaration_member_field_public_internal$205_434$Slots['type']
@@ -51376,7 +51348,7 @@ const declaration_member_field_public_internal$434_attributes = (
 	}
 };
 type declaration_member_field_public_internal$434_type$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.field.public.internal']['type']['identifier.qualified'];
 const declaration_member_field_public_internal$434_type = (
 	value: declaration_member_field_public_internal$205_434$Slots['type']
@@ -51534,7 +51506,7 @@ const declaration_member_field_public_restricted$205_attributes = (
 			return unbuilt('declaration.member.field.public.restricted.attributes', value);
 	}
 };
-type declaration_member_field_public_restricted$205_name$Item = _I14;
+type declaration_member_field_public_restricted$205_name$Item = _I12;
 const declaration_member_field_public_restricted$205_name = (
 	value: declaration_member_field_public_restricted$205_name$Item
 ) => {
@@ -51664,7 +51636,7 @@ const declaration_member_field_public_restricted$205_path$1 = (
 	}
 };
 type declaration_member_field_public_restricted$205_type$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.field.public.restricted']['type']['identifier.qualified'];
 const declaration_member_field_public_restricted$205_type = (
 	value: declaration_member_field_public_restricted$205_434$Slots['type']
@@ -51923,7 +51895,7 @@ const declaration_member_field_public_restricted$434_path$1 = (
 	}
 };
 type declaration_member_field_public_restricted$434_type$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.field.public.restricted']['type']['identifier.qualified'];
 const declaration_member_field_public_restricted$434_type = (
 	value: declaration_member_field_public_restricted$205_434$Slots['type']
@@ -52053,7 +52025,7 @@ const declaration_member_field_public_restricted$434_type = (
 			return unbuilt('declaration.member.field.public.restricted.type', value);
 	}
 };
-type declaration_member_method$503_bounds$Item = _I16;
+type declaration_member_method$503_bounds$Item = _I14;
 const declaration_member_method$503_bounds = (value: declaration_member_method$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.method.bounds', value);
@@ -52077,7 +52049,7 @@ const declaration_member_method$503_bounds = (value: declaration_member_method$S
 			return unbuilt('declaration.member.method.bounds', value);
 	}
 };
-type declaration_member_method$503_name$Item = _I14;
+type declaration_member_method$503_name$Item = _I12;
 const declaration_member_method$503_name = (value: declaration_member_method$503_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -52101,7 +52073,7 @@ const declaration_member_method$503_name = (value: declaration_member_method$503
 	}
 };
 type declaration_member_method$503_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method']['parameters']['identifier.qualified'];
 const declaration_member_method$503_parameters = (value: declaration_member_method$Slots['parameters']) => {
 	if (typeof value === 'string') {
@@ -52263,7 +52235,7 @@ const declaration_member_method$503_parameters = (value: declaration_member_meth
 			return unbuilt('declaration.member.method.parameters', value);
 	}
 };
-type declaration_member_method$503_receiver$Item = _I20 | RustMap['wrappers']['declaration.member.method']['receiver'];
+type declaration_member_method$503_receiver$Item = _I18 | RustMap['wrappers']['declaration.member.method']['receiver'];
 const declaration_member_method$503_receiver = (value: declaration_member_method$Slots['receiver']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.method.receiver', value);
@@ -52301,7 +52273,7 @@ const declaration_member_method$503_receiver = (value: declaration_member_method
 	}
 };
 type declaration_member_method$503_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method']['returnType']['identifier.qualified'];
 const declaration_member_method$503_returnType = (value: declaration_member_method$Slots['returnType']) => {
 	if (typeof value === 'string') {
@@ -52426,7 +52398,7 @@ const declaration_member_method$503_returnType = (value: declaration_member_meth
 	}
 };
 type declaration_member_method$503_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['declaration.member.method']['statements']['identifier.qualified']
 	| RustMap['wrappers']['declaration.member.method']['statements'];
 const declaration_member_method$503_statements = (value: declaration_member_method$Slots['statements']) => {
@@ -52634,6 +52606,24 @@ const declaration_member_method$503_statements = (value: declaration_member_meth
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.member.method.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -52724,24 +52714,6 @@ const declaration_member_method$503_statements = (value: declaration_member_meth
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -53560,7 +53532,7 @@ const declaration_member_method$503_typeParameters$item = (
 			return unbuilt('declaration.member.method.typeParameters', value);
 	}
 };
-type declaration_member_method_extern$503_abi$Item = _I22;
+type declaration_member_method_extern$503_abi$Item = _I20;
 const declaration_member_method_extern$503_abi = (value: declaration_member_method_extern$503_abi$Item) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.method.extern.abi', value);
@@ -53587,7 +53559,7 @@ const declaration_member_method_extern$503_abi = (value: declaration_member_meth
 			return unbuilt('declaration.member.method.extern.abi', value);
 	}
 };
-type declaration_member_method_extern$503_bounds$Item = _I16;
+type declaration_member_method_extern$503_bounds$Item = _I14;
 const declaration_member_method_extern$503_bounds = (value: declaration_member_method_extern$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.method.extern.bounds', value);
@@ -53611,7 +53583,7 @@ const declaration_member_method_extern$503_bounds = (value: declaration_member_m
 			return unbuilt('declaration.member.method.extern.bounds', value);
 	}
 };
-type declaration_member_method_extern$503_name$Item = _I14;
+type declaration_member_method_extern$503_name$Item = _I12;
 const declaration_member_method_extern$503_name = (value: declaration_member_method_extern$503_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -53635,7 +53607,7 @@ const declaration_member_method_extern$503_name = (value: declaration_member_met
 	}
 };
 type declaration_member_method_extern$503_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.extern']['parameters']['identifier.qualified'];
 const declaration_member_method_extern$503_parameters = (
 	value: declaration_member_method_extern$Slots['parameters']
@@ -53800,7 +53772,7 @@ const declaration_member_method_extern$503_parameters = (
 	}
 };
 type declaration_member_method_extern$503_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.extern']['parameters']['identifier.qualified'];
 const declaration_member_method_extern$503_parameters$1 = (
 	value: declaration_member_method_extern$Slots['parameters']
@@ -53965,7 +53937,7 @@ const declaration_member_method_extern$503_parameters$1 = (
 	}
 };
 type declaration_member_method_extern$503_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.extern']['receiver'];
 const declaration_member_method_extern$503_receiver = (value: declaration_member_method_extern$Slots['receiver']) => {
 	if (typeof value === 'string') {
@@ -54004,7 +53976,7 @@ const declaration_member_method_extern$503_receiver = (value: declaration_member
 	}
 };
 type declaration_member_method_extern$503_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.extern']['returnType']['identifier.qualified'];
 const declaration_member_method_extern$503_returnType = (
 	value: declaration_member_method_extern$Slots['returnType']
@@ -54131,7 +54103,7 @@ const declaration_member_method_extern$503_returnType = (
 	}
 };
 type declaration_member_method_extern$503_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['declaration.member.method.extern']['statements']['identifier.qualified']
 	| RustMap['wrappers']['declaration.member.method.extern']['statements'];
 const declaration_member_method_extern$503_statements = (
@@ -54341,6 +54313,24 @@ const declaration_member_method_extern$503_statements = (
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.member.method.extern.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -54431,24 +54421,6 @@ const declaration_member_method_extern$503_statements = (
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -55271,7 +55243,7 @@ const declaration_member_method_extern$503_typeParameters$item = (
 			return unbuilt('declaration.member.method.extern.typeParameters', value);
 	}
 };
-type declaration_member_method_extern_private$503_abi$Item = _I22;
+type declaration_member_method_extern_private$503_abi$Item = _I20;
 const declaration_member_method_extern_private$503_abi = (
 	value: declaration_member_method_extern_private$503_abi$Item
 ) => {
@@ -55304,7 +55276,7 @@ const declaration_member_method_extern_private$503_abi = (
 			return unbuilt('declaration.member.method.extern.private.abi', value);
 	}
 };
-type declaration_member_method_extern_private$503_bounds$Item = _I16;
+type declaration_member_method_extern_private$503_bounds$Item = _I14;
 const declaration_member_method_extern_private$503_bounds = (
 	value: declaration_member_method_extern_private$Slots['bounds']
 ) => {
@@ -55334,7 +55306,7 @@ const declaration_member_method_extern_private$503_bounds = (
 			return unbuilt('declaration.member.method.extern.private.bounds', value);
 	}
 };
-type declaration_member_method_extern_private$503_name$Item = _I14;
+type declaration_member_method_extern_private$503_name$Item = _I12;
 const declaration_member_method_extern_private$503_name = (
 	value: declaration_member_method_extern_private$503_name$Item
 ) => {
@@ -55364,7 +55336,7 @@ const declaration_member_method_extern_private$503_name = (
 	}
 };
 type declaration_member_method_extern_private$503_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.extern.private']['parameters']['identifier.qualified'];
 const declaration_member_method_extern_private$503_parameters = (
 	value: declaration_member_method_extern_private$Slots['parameters']
@@ -55533,7 +55505,7 @@ const declaration_member_method_extern_private$503_parameters = (
 	}
 };
 type declaration_member_method_extern_private$503_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.extern.private']['parameters']['identifier.qualified'];
 const declaration_member_method_extern_private$503_parameters$1 = (
 	value: declaration_member_method_extern_private$Slots['parameters']
@@ -55702,7 +55674,7 @@ const declaration_member_method_extern_private$503_parameters$1 = (
 	}
 };
 type declaration_member_method_extern_private$503_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.extern.private']['receiver'];
 const declaration_member_method_extern_private$503_receiver = (
 	value: declaration_member_method_extern_private$Slots['receiver']
@@ -55747,7 +55719,7 @@ const declaration_member_method_extern_private$503_receiver = (
 	}
 };
 type declaration_member_method_extern_private$503_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.extern.private']['returnType']['identifier.qualified'];
 const declaration_member_method_extern_private$503_returnType = (
 	value: declaration_member_method_extern_private$Slots['returnType']
@@ -55878,7 +55850,7 @@ const declaration_member_method_extern_private$503_returnType = (
 	}
 };
 type declaration_member_method_extern_private$503_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['declaration.member.method.extern.private']['statements']['identifier.qualified']
 	| RustMap['wrappers']['declaration.member.method.extern.private']['statements'];
 const declaration_member_method_extern_private$503_statements = (
@@ -56089,6 +56061,24 @@ const declaration_member_method_extern_private$503_statements = (
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.member.method.extern.private.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -56179,24 +56169,6 @@ const declaration_member_method_extern_private$503_statements = (
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -57019,7 +56991,7 @@ const declaration_member_method_extern_private$503_typeParameters$item = (
 			return unbuilt('declaration.member.method.extern.private.typeParameters', value);
 	}
 };
-type declaration_member_method_extern_public$503_abi$Item = _I22;
+type declaration_member_method_extern_public$503_abi$Item = _I20;
 const declaration_member_method_extern_public$503_abi = (
 	value: declaration_member_method_extern_public$503_abi$Item
 ) => {
@@ -57048,7 +57020,7 @@ const declaration_member_method_extern_public$503_abi = (
 			return unbuilt('declaration.member.method.extern.public.abi', value);
 	}
 };
-type declaration_member_method_extern_public$503_bounds$Item = _I16;
+type declaration_member_method_extern_public$503_bounds$Item = _I14;
 const declaration_member_method_extern_public$503_bounds = (
 	value: declaration_member_method_extern_public$Slots['bounds']
 ) => {
@@ -57078,7 +57050,7 @@ const declaration_member_method_extern_public$503_bounds = (
 			return unbuilt('declaration.member.method.extern.public.bounds', value);
 	}
 };
-type declaration_member_method_extern_public$503_name$Item = _I14;
+type declaration_member_method_extern_public$503_name$Item = _I12;
 const declaration_member_method_extern_public$503_name = (
 	value: declaration_member_method_extern_public$503_name$Item
 ) => {
@@ -57108,7 +57080,7 @@ const declaration_member_method_extern_public$503_name = (
 	}
 };
 type declaration_member_method_extern_public$503_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.extern.public']['parameters']['identifier.qualified'];
 const declaration_member_method_extern_public$503_parameters = (
 	value: declaration_member_method_extern_public$Slots['parameters']
@@ -57277,7 +57249,7 @@ const declaration_member_method_extern_public$503_parameters = (
 	}
 };
 type declaration_member_method_extern_public$503_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.extern.public']['parameters']['identifier.qualified'];
 const declaration_member_method_extern_public$503_parameters$1 = (
 	value: declaration_member_method_extern_public$Slots['parameters']
@@ -57446,7 +57418,7 @@ const declaration_member_method_extern_public$503_parameters$1 = (
 	}
 };
 type declaration_member_method_extern_public$503_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.extern.public']['receiver'];
 const declaration_member_method_extern_public$503_receiver = (
 	value: declaration_member_method_extern_public$Slots['receiver']
@@ -57491,7 +57463,7 @@ const declaration_member_method_extern_public$503_receiver = (
 	}
 };
 type declaration_member_method_extern_public$503_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.extern.public']['returnType']['identifier.qualified'];
 const declaration_member_method_extern_public$503_returnType = (
 	value: declaration_member_method_extern_public$Slots['returnType']
@@ -57622,7 +57594,7 @@ const declaration_member_method_extern_public$503_returnType = (
 	}
 };
 type declaration_member_method_extern_public$503_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['declaration.member.method.extern.public']['statements']['identifier.qualified']
 	| RustMap['wrappers']['declaration.member.method.extern.public']['statements'];
 const declaration_member_method_extern_public$503_statements = (
@@ -57833,6 +57805,24 @@ const declaration_member_method_extern_public$503_statements = (
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.member.method.extern.public.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -57923,24 +57913,6 @@ const declaration_member_method_extern_public$503_statements = (
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -58763,7 +58735,7 @@ const declaration_member_method_extern_public$503_typeParameters$item = (
 			return unbuilt('declaration.member.method.extern.public.typeParameters', value);
 	}
 };
-type declaration_member_method_extern_public_internal$503_abi$Item = _I22;
+type declaration_member_method_extern_public_internal$503_abi$Item = _I20;
 const declaration_member_method_extern_public_internal$503_abi = (
 	value: declaration_member_method_extern_public_internal$503_abi$Item
 ) => {
@@ -58796,7 +58768,7 @@ const declaration_member_method_extern_public_internal$503_abi = (
 			return unbuilt('declaration.member.method.extern.public.internal.abi', value);
 	}
 };
-type declaration_member_method_extern_public_internal$503_bounds$Item = _I16;
+type declaration_member_method_extern_public_internal$503_bounds$Item = _I14;
 const declaration_member_method_extern_public_internal$503_bounds = (
 	value: declaration_member_method_extern_public_internal$Slots['bounds']
 ) => {
@@ -58826,7 +58798,7 @@ const declaration_member_method_extern_public_internal$503_bounds = (
 			return unbuilt('declaration.member.method.extern.public.internal.bounds', value);
 	}
 };
-type declaration_member_method_extern_public_internal$503_name$Item = _I14;
+type declaration_member_method_extern_public_internal$503_name$Item = _I12;
 const declaration_member_method_extern_public_internal$503_name = (
 	value: declaration_member_method_extern_public_internal$503_name$Item
 ) => {
@@ -58856,7 +58828,7 @@ const declaration_member_method_extern_public_internal$503_name = (
 	}
 };
 type declaration_member_method_extern_public_internal$503_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.extern.public.internal']['parameters']['identifier.qualified'];
 const declaration_member_method_extern_public_internal$503_parameters = (
 	value: declaration_member_method_extern_public_internal$Slots['parameters']
@@ -59025,7 +58997,7 @@ const declaration_member_method_extern_public_internal$503_parameters = (
 	}
 };
 type declaration_member_method_extern_public_internal$503_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.extern.public.internal']['parameters']['identifier.qualified'];
 const declaration_member_method_extern_public_internal$503_parameters$1 = (
 	value: declaration_member_method_extern_public_internal$Slots['parameters']
@@ -59194,7 +59166,7 @@ const declaration_member_method_extern_public_internal$503_parameters$1 = (
 	}
 };
 type declaration_member_method_extern_public_internal$503_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.extern.public.internal']['receiver'];
 const declaration_member_method_extern_public_internal$503_receiver = (
 	value: declaration_member_method_extern_public_internal$Slots['receiver']
@@ -59239,7 +59211,7 @@ const declaration_member_method_extern_public_internal$503_receiver = (
 	}
 };
 type declaration_member_method_extern_public_internal$503_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.extern.public.internal']['returnType']['identifier.qualified'];
 const declaration_member_method_extern_public_internal$503_returnType = (
 	value: declaration_member_method_extern_public_internal$Slots['returnType']
@@ -59370,7 +59342,7 @@ const declaration_member_method_extern_public_internal$503_returnType = (
 	}
 };
 type declaration_member_method_extern_public_internal$503_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['declaration.member.method.extern.public.internal']['statements']['identifier.qualified']
 	| RustMap['wrappers']['declaration.member.method.extern.public.internal']['statements'];
 const declaration_member_method_extern_public_internal$503_statements = (
@@ -59581,6 +59553,24 @@ const declaration_member_method_extern_public_internal$503_statements = (
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.member.method.extern.public.internal.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -59671,24 +59661,6 @@ const declaration_member_method_extern_public_internal$503_statements = (
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -60511,7 +60483,7 @@ const declaration_member_method_extern_public_internal$503_typeParameters$item =
 			return unbuilt('declaration.member.method.extern.public.internal.typeParameters', value);
 	}
 };
-type declaration_member_method_extern_public_restricted$503_abi$Item = _I22;
+type declaration_member_method_extern_public_restricted$503_abi$Item = _I20;
 const declaration_member_method_extern_public_restricted$503_abi = (
 	value: declaration_member_method_extern_public_restricted$503_abi$Item
 ) => {
@@ -60544,7 +60516,7 @@ const declaration_member_method_extern_public_restricted$503_abi = (
 			return unbuilt('declaration.member.method.extern.public.restricted.abi', value);
 	}
 };
-type declaration_member_method_extern_public_restricted$503_bounds$Item = _I16;
+type declaration_member_method_extern_public_restricted$503_bounds$Item = _I14;
 const declaration_member_method_extern_public_restricted$503_bounds = (
 	value: declaration_member_method_extern_public_restricted$Slots['bounds']
 ) => {
@@ -60574,7 +60546,7 @@ const declaration_member_method_extern_public_restricted$503_bounds = (
 			return unbuilt('declaration.member.method.extern.public.restricted.bounds', value);
 	}
 };
-type declaration_member_method_extern_public_restricted$503_name$Item = _I14;
+type declaration_member_method_extern_public_restricted$503_name$Item = _I12;
 const declaration_member_method_extern_public_restricted$503_name = (
 	value: declaration_member_method_extern_public_restricted$503_name$Item
 ) => {
@@ -60604,7 +60576,7 @@ const declaration_member_method_extern_public_restricted$503_name = (
 	}
 };
 type declaration_member_method_extern_public_restricted$503_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.extern.public.restricted']['parameters']['identifier.qualified'];
 const declaration_member_method_extern_public_restricted$503_parameters = (
 	value: declaration_member_method_extern_public_restricted$Slots['parameters']
@@ -60773,7 +60745,7 @@ const declaration_member_method_extern_public_restricted$503_parameters = (
 	}
 };
 type declaration_member_method_extern_public_restricted$503_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.extern.public.restricted']['parameters']['identifier.qualified'];
 const declaration_member_method_extern_public_restricted$503_parameters$1 = (
 	value: declaration_member_method_extern_public_restricted$Slots['parameters']
@@ -61042,7 +61014,7 @@ const declaration_member_method_extern_public_restricted$503_path$1 = (
 	}
 };
 type declaration_member_method_extern_public_restricted$503_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.extern.public.restricted']['receiver'];
 const declaration_member_method_extern_public_restricted$503_receiver = (
 	value: declaration_member_method_extern_public_restricted$Slots['receiver']
@@ -61087,7 +61059,7 @@ const declaration_member_method_extern_public_restricted$503_receiver = (
 	}
 };
 type declaration_member_method_extern_public_restricted$503_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.extern.public.restricted']['returnType']['identifier.qualified'];
 const declaration_member_method_extern_public_restricted$503_returnType = (
 	value: declaration_member_method_extern_public_restricted$Slots['returnType']
@@ -61218,7 +61190,7 @@ const declaration_member_method_extern_public_restricted$503_returnType = (
 	}
 };
 type declaration_member_method_extern_public_restricted$503_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['declaration.member.method.extern.public.restricted']['statements']['identifier.qualified']
 	| RustMap['wrappers']['declaration.member.method.extern.public.restricted']['statements'];
 const declaration_member_method_extern_public_restricted$503_statements = (
@@ -61429,6 +61401,24 @@ const declaration_member_method_extern_public_restricted$503_statements = (
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.member.method.extern.public.restricted.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -61519,24 +61509,6 @@ const declaration_member_method_extern_public_restricted$503_statements = (
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -62359,7 +62331,7 @@ const declaration_member_method_extern_public_restricted$503_typeParameters$item
 			return unbuilt('declaration.member.method.extern.public.restricted.typeParameters', value);
 	}
 };
-type declaration_member_method_private$503_bounds$Item = _I16;
+type declaration_member_method_private$503_bounds$Item = _I14;
 const declaration_member_method_private$503_bounds = (value: declaration_member_method_private$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.method.private.bounds', value);
@@ -62383,7 +62355,7 @@ const declaration_member_method_private$503_bounds = (value: declaration_member_
 			return unbuilt('declaration.member.method.private.bounds', value);
 	}
 };
-type declaration_member_method_private$503_name$Item = _I14;
+type declaration_member_method_private$503_name$Item = _I12;
 const declaration_member_method_private$503_name = (value: declaration_member_method_private$503_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -62407,7 +62379,7 @@ const declaration_member_method_private$503_name = (value: declaration_member_me
 	}
 };
 type declaration_member_method_private$503_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.private']['parameters']['identifier.qualified'];
 const declaration_member_method_private$503_parameters = (
 	value: declaration_member_method_private$Slots['parameters']
@@ -62576,7 +62548,7 @@ const declaration_member_method_private$503_parameters = (
 	}
 };
 type declaration_member_method_private$503_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.private']['parameters']['identifier.qualified'];
 const declaration_member_method_private$503_parameters$1 = (
 	value: declaration_member_method_private$Slots['parameters']
@@ -62745,7 +62717,7 @@ const declaration_member_method_private$503_parameters$1 = (
 	}
 };
 type declaration_member_method_private$503_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.private']['receiver'];
 const declaration_member_method_private$503_receiver = (value: declaration_member_method_private$Slots['receiver']) => {
 	if (typeof value === 'string') {
@@ -62784,7 +62756,7 @@ const declaration_member_method_private$503_receiver = (value: declaration_membe
 	}
 };
 type declaration_member_method_private$503_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.private']['returnType']['identifier.qualified'];
 const declaration_member_method_private$503_returnType = (
 	value: declaration_member_method_private$Slots['returnType']
@@ -62915,7 +62887,7 @@ const declaration_member_method_private$503_returnType = (
 	}
 };
 type declaration_member_method_private$503_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['declaration.member.method.private']['statements']['identifier.qualified']
 	| RustMap['wrappers']['declaration.member.method.private']['statements'];
 const declaration_member_method_private$503_statements = (
@@ -63126,6 +63098,24 @@ const declaration_member_method_private$503_statements = (
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.member.method.private.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -63216,24 +63206,6 @@ const declaration_member_method_private$503_statements = (
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -64056,7 +64028,7 @@ const declaration_member_method_private$503_typeParameters$item = (
 			return unbuilt('declaration.member.method.private.typeParameters', value);
 	}
 };
-type declaration_member_method_public$503_bounds$Item = _I16;
+type declaration_member_method_public$503_bounds$Item = _I14;
 const declaration_member_method_public$503_bounds = (value: declaration_member_method_public$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.method.public.bounds', value);
@@ -64080,7 +64052,7 @@ const declaration_member_method_public$503_bounds = (value: declaration_member_m
 			return unbuilt('declaration.member.method.public.bounds', value);
 	}
 };
-type declaration_member_method_public$503_name$Item = _I14;
+type declaration_member_method_public$503_name$Item = _I12;
 const declaration_member_method_public$503_name = (value: declaration_member_method_public$503_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -64104,7 +64076,7 @@ const declaration_member_method_public$503_name = (value: declaration_member_met
 	}
 };
 type declaration_member_method_public$503_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.public']['parameters']['identifier.qualified'];
 const declaration_member_method_public$503_parameters = (
 	value: declaration_member_method_public$Slots['parameters']
@@ -64269,7 +64241,7 @@ const declaration_member_method_public$503_parameters = (
 	}
 };
 type declaration_member_method_public$503_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.public']['parameters']['identifier.qualified'];
 const declaration_member_method_public$503_parameters$1 = (
 	value: declaration_member_method_public$Slots['parameters']
@@ -64434,7 +64406,7 @@ const declaration_member_method_public$503_parameters$1 = (
 	}
 };
 type declaration_member_method_public$503_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.public']['receiver'];
 const declaration_member_method_public$503_receiver = (value: declaration_member_method_public$Slots['receiver']) => {
 	if (typeof value === 'string') {
@@ -64473,7 +64445,7 @@ const declaration_member_method_public$503_receiver = (value: declaration_member
 	}
 };
 type declaration_member_method_public$503_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.public']['returnType']['identifier.qualified'];
 const declaration_member_method_public$503_returnType = (
 	value: declaration_member_method_public$Slots['returnType']
@@ -64600,7 +64572,7 @@ const declaration_member_method_public$503_returnType = (
 	}
 };
 type declaration_member_method_public$503_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['declaration.member.method.public']['statements']['identifier.qualified']
 	| RustMap['wrappers']['declaration.member.method.public']['statements'];
 const declaration_member_method_public$503_statements = (
@@ -64810,6 +64782,24 @@ const declaration_member_method_public$503_statements = (
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.member.method.public.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -64900,24 +64890,6 @@ const declaration_member_method_public$503_statements = (
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -65740,7 +65712,7 @@ const declaration_member_method_public$503_typeParameters$item = (
 			return unbuilt('declaration.member.method.public.typeParameters', value);
 	}
 };
-type declaration_member_method_public_internal$503_bounds$Item = _I16;
+type declaration_member_method_public_internal$503_bounds$Item = _I14;
 const declaration_member_method_public_internal$503_bounds = (
 	value: declaration_member_method_public_internal$Slots['bounds']
 ) => {
@@ -65770,7 +65742,7 @@ const declaration_member_method_public_internal$503_bounds = (
 			return unbuilt('declaration.member.method.public.internal.bounds', value);
 	}
 };
-type declaration_member_method_public_internal$503_name$Item = _I14;
+type declaration_member_method_public_internal$503_name$Item = _I12;
 const declaration_member_method_public_internal$503_name = (
 	value: declaration_member_method_public_internal$503_name$Item
 ) => {
@@ -65800,7 +65772,7 @@ const declaration_member_method_public_internal$503_name = (
 	}
 };
 type declaration_member_method_public_internal$503_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.public.internal']['parameters']['identifier.qualified'];
 const declaration_member_method_public_internal$503_parameters = (
 	value: declaration_member_method_public_internal$Slots['parameters']
@@ -65969,7 +65941,7 @@ const declaration_member_method_public_internal$503_parameters = (
 	}
 };
 type declaration_member_method_public_internal$503_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.public.internal']['parameters']['identifier.qualified'];
 const declaration_member_method_public_internal$503_parameters$1 = (
 	value: declaration_member_method_public_internal$Slots['parameters']
@@ -66138,7 +66110,7 @@ const declaration_member_method_public_internal$503_parameters$1 = (
 	}
 };
 type declaration_member_method_public_internal$503_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.public.internal']['receiver'];
 const declaration_member_method_public_internal$503_receiver = (
 	value: declaration_member_method_public_internal$Slots['receiver']
@@ -66183,7 +66155,7 @@ const declaration_member_method_public_internal$503_receiver = (
 	}
 };
 type declaration_member_method_public_internal$503_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.public.internal']['returnType']['identifier.qualified'];
 const declaration_member_method_public_internal$503_returnType = (
 	value: declaration_member_method_public_internal$Slots['returnType']
@@ -66314,7 +66286,7 @@ const declaration_member_method_public_internal$503_returnType = (
 	}
 };
 type declaration_member_method_public_internal$503_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['declaration.member.method.public.internal']['statements']['identifier.qualified']
 	| RustMap['wrappers']['declaration.member.method.public.internal']['statements'];
 const declaration_member_method_public_internal$503_statements = (
@@ -66525,6 +66497,24 @@ const declaration_member_method_public_internal$503_statements = (
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.member.method.public.internal.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -66615,24 +66605,6 @@ const declaration_member_method_public_internal$503_statements = (
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -67455,7 +67427,7 @@ const declaration_member_method_public_internal$503_typeParameters$item = (
 			return unbuilt('declaration.member.method.public.internal.typeParameters', value);
 	}
 };
-type declaration_member_method_public_restricted$503_bounds$Item = _I16;
+type declaration_member_method_public_restricted$503_bounds$Item = _I14;
 const declaration_member_method_public_restricted$503_bounds = (
 	value: declaration_member_method_public_restricted$Slots['bounds']
 ) => {
@@ -67485,7 +67457,7 @@ const declaration_member_method_public_restricted$503_bounds = (
 			return unbuilt('declaration.member.method.public.restricted.bounds', value);
 	}
 };
-type declaration_member_method_public_restricted$503_name$Item = _I14;
+type declaration_member_method_public_restricted$503_name$Item = _I12;
 const declaration_member_method_public_restricted$503_name = (
 	value: declaration_member_method_public_restricted$503_name$Item
 ) => {
@@ -67515,7 +67487,7 @@ const declaration_member_method_public_restricted$503_name = (
 	}
 };
 type declaration_member_method_public_restricted$503_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.public.restricted']['parameters']['identifier.qualified'];
 const declaration_member_method_public_restricted$503_parameters = (
 	value: declaration_member_method_public_restricted$Slots['parameters']
@@ -67684,7 +67656,7 @@ const declaration_member_method_public_restricted$503_parameters = (
 	}
 };
 type declaration_member_method_public_restricted$503_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.public.restricted']['parameters']['identifier.qualified'];
 const declaration_member_method_public_restricted$503_parameters$1 = (
 	value: declaration_member_method_public_restricted$Slots['parameters']
@@ -67953,7 +67925,7 @@ const declaration_member_method_public_restricted$503_path$1 = (
 	}
 };
 type declaration_member_method_public_restricted$503_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.public.restricted']['receiver'];
 const declaration_member_method_public_restricted$503_receiver = (
 	value: declaration_member_method_public_restricted$Slots['receiver']
@@ -67998,7 +67970,7 @@ const declaration_member_method_public_restricted$503_receiver = (
 	}
 };
 type declaration_member_method_public_restricted$503_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.public.restricted']['returnType']['identifier.qualified'];
 const declaration_member_method_public_restricted$503_returnType = (
 	value: declaration_member_method_public_restricted$Slots['returnType']
@@ -68129,7 +68101,7 @@ const declaration_member_method_public_restricted$503_returnType = (
 	}
 };
 type declaration_member_method_public_restricted$503_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['declaration.member.method.public.restricted']['statements']['identifier.qualified']
 	| RustMap['wrappers']['declaration.member.method.public.restricted']['statements'];
 const declaration_member_method_public_restricted$503_statements = (
@@ -68340,6 +68312,24 @@ const declaration_member_method_public_restricted$503_statements = (
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.member.method.public.restricted.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -68430,24 +68420,6 @@ const declaration_member_method_public_restricted$503_statements = (
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -69270,7 +69242,7 @@ const declaration_member_method_public_restricted$503_typeParameters$item = (
 			return unbuilt('declaration.member.method.public.restricted.typeParameters', value);
 	}
 };
-type declaration_member_method_signature$505_bounds$Item = _I16;
+type declaration_member_method_signature$505_bounds$Item = _I14;
 const declaration_member_method_signature$505_bounds = (value: declaration_member_method_signature$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.method.signature.bounds', value);
@@ -69294,7 +69266,7 @@ const declaration_member_method_signature$505_bounds = (value: declaration_membe
 			return unbuilt('declaration.member.method.signature.bounds', value);
 	}
 };
-type declaration_member_method_signature$505_name$Item = _I14;
+type declaration_member_method_signature$505_name$Item = _I12;
 const declaration_member_method_signature$505_name = (value: declaration_member_method_signature$505_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -69318,7 +69290,7 @@ const declaration_member_method_signature$505_name = (value: declaration_member_
 	}
 };
 type declaration_member_method_signature$505_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature']['parameters']['identifier.qualified'];
 const declaration_member_method_signature$505_parameters = (
 	value: declaration_member_method_signature$Slots['parameters']
@@ -69487,7 +69459,7 @@ const declaration_member_method_signature$505_parameters = (
 	}
 };
 type declaration_member_method_signature$505_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature']['parameters']['identifier.qualified'];
 const declaration_member_method_signature$505_parameters$1 = (
 	value: declaration_member_method_signature$Slots['parameters']
@@ -69656,7 +69628,7 @@ const declaration_member_method_signature$505_parameters$1 = (
 	}
 };
 type declaration_member_method_signature$505_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.signature']['receiver'];
 const declaration_member_method_signature$505_receiver = (
 	value: declaration_member_method_signature$Slots['receiver']
@@ -69701,7 +69673,7 @@ const declaration_member_method_signature$505_receiver = (
 	}
 };
 type declaration_member_method_signature$505_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.signature']['returnType']['identifier.qualified'];
 const declaration_member_method_signature$505_returnType = (
 	value: declaration_member_method_signature$Slots['returnType']
@@ -69891,7 +69863,7 @@ const declaration_member_method_signature$505_typeParameters$item = (
 			return unbuilt('declaration.member.method.signature.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_extern$505_abi$Item = _I22;
+type declaration_member_method_signature_extern$505_abi$Item = _I20;
 const declaration_member_method_signature_extern$505_abi = (
 	value: declaration_member_method_signature_extern$505_abi$Item
 ) => {
@@ -69924,7 +69896,7 @@ const declaration_member_method_signature_extern$505_abi = (
 			return unbuilt('declaration.member.method.signature.extern.abi', value);
 	}
 };
-type declaration_member_method_signature_extern$505_bounds$Item = _I16;
+type declaration_member_method_signature_extern$505_bounds$Item = _I14;
 const declaration_member_method_signature_extern$505_bounds = (
 	value: declaration_member_method_signature_extern$Slots['bounds']
 ) => {
@@ -69954,7 +69926,7 @@ const declaration_member_method_signature_extern$505_bounds = (
 			return unbuilt('declaration.member.method.signature.extern.bounds', value);
 	}
 };
-type declaration_member_method_signature_extern$505_name$Item = _I14;
+type declaration_member_method_signature_extern$505_name$Item = _I12;
 const declaration_member_method_signature_extern$505_name = (
 	value: declaration_member_method_signature_extern$505_name$Item
 ) => {
@@ -69984,7 +69956,7 @@ const declaration_member_method_signature_extern$505_name = (
 	}
 };
 type declaration_member_method_signature_extern$505_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature.extern']['parameters']['identifier.qualified'];
 const declaration_member_method_signature_extern$505_parameters = (
 	value: declaration_member_method_signature_extern$Slots['parameters']
@@ -70153,7 +70125,7 @@ const declaration_member_method_signature_extern$505_parameters = (
 	}
 };
 type declaration_member_method_signature_extern$505_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature.extern']['parameters']['identifier.qualified'];
 const declaration_member_method_signature_extern$505_parameters$1 = (
 	value: declaration_member_method_signature_extern$Slots['parameters']
@@ -70322,7 +70294,7 @@ const declaration_member_method_signature_extern$505_parameters$1 = (
 	}
 };
 type declaration_member_method_signature_extern$505_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.signature.extern']['receiver'];
 const declaration_member_method_signature_extern$505_receiver = (
 	value: declaration_member_method_signature_extern$Slots['receiver']
@@ -70367,7 +70339,7 @@ const declaration_member_method_signature_extern$505_receiver = (
 	}
 };
 type declaration_member_method_signature_extern$505_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.signature.extern']['returnType']['identifier.qualified'];
 const declaration_member_method_signature_extern$505_returnType = (
 	value: declaration_member_method_signature_extern$Slots['returnType']
@@ -70557,7 +70529,7 @@ const declaration_member_method_signature_extern$505_typeParameters$item = (
 			return unbuilt('declaration.member.method.signature.extern.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_extern_private$505_abi$Item = _I22;
+type declaration_member_method_signature_extern_private$505_abi$Item = _I20;
 const declaration_member_method_signature_extern_private$505_abi = (
 	value: declaration_member_method_signature_extern_private$505_abi$Item
 ) => {
@@ -70590,7 +70562,7 @@ const declaration_member_method_signature_extern_private$505_abi = (
 			return unbuilt('declaration.member.method.signature.extern.private.abi', value);
 	}
 };
-type declaration_member_method_signature_extern_private$505_bounds$Item = _I16;
+type declaration_member_method_signature_extern_private$505_bounds$Item = _I14;
 const declaration_member_method_signature_extern_private$505_bounds = (
 	value: declaration_member_method_signature_extern_private$Slots['bounds']
 ) => {
@@ -70620,7 +70592,7 @@ const declaration_member_method_signature_extern_private$505_bounds = (
 			return unbuilt('declaration.member.method.signature.extern.private.bounds', value);
 	}
 };
-type declaration_member_method_signature_extern_private$505_name$Item = _I14;
+type declaration_member_method_signature_extern_private$505_name$Item = _I12;
 const declaration_member_method_signature_extern_private$505_name = (
 	value: declaration_member_method_signature_extern_private$505_name$Item
 ) => {
@@ -70650,7 +70622,7 @@ const declaration_member_method_signature_extern_private$505_name = (
 	}
 };
 type declaration_member_method_signature_extern_private$505_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature.extern.private']['parameters']['identifier.qualified'];
 const declaration_member_method_signature_extern_private$505_parameters = (
 	value: declaration_member_method_signature_extern_private$Slots['parameters']
@@ -70819,7 +70791,7 @@ const declaration_member_method_signature_extern_private$505_parameters = (
 	}
 };
 type declaration_member_method_signature_extern_private$505_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature.extern.private']['parameters']['identifier.qualified'];
 const declaration_member_method_signature_extern_private$505_parameters$1 = (
 	value: declaration_member_method_signature_extern_private$Slots['parameters']
@@ -70988,7 +70960,7 @@ const declaration_member_method_signature_extern_private$505_parameters$1 = (
 	}
 };
 type declaration_member_method_signature_extern_private$505_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.signature.extern.private']['receiver'];
 const declaration_member_method_signature_extern_private$505_receiver = (
 	value: declaration_member_method_signature_extern_private$Slots['receiver']
@@ -71033,7 +71005,7 @@ const declaration_member_method_signature_extern_private$505_receiver = (
 	}
 };
 type declaration_member_method_signature_extern_private$505_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.signature.extern.private']['returnType']['identifier.qualified'];
 const declaration_member_method_signature_extern_private$505_returnType = (
 	value: declaration_member_method_signature_extern_private$Slots['returnType']
@@ -71223,7 +71195,7 @@ const declaration_member_method_signature_extern_private$505_typeParameters$item
 			return unbuilt('declaration.member.method.signature.extern.private.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_extern_public$505_abi$Item = _I22;
+type declaration_member_method_signature_extern_public$505_abi$Item = _I20;
 const declaration_member_method_signature_extern_public$505_abi = (
 	value: declaration_member_method_signature_extern_public$505_abi$Item
 ) => {
@@ -71256,7 +71228,7 @@ const declaration_member_method_signature_extern_public$505_abi = (
 			return unbuilt('declaration.member.method.signature.extern.public.abi', value);
 	}
 };
-type declaration_member_method_signature_extern_public$505_bounds$Item = _I16;
+type declaration_member_method_signature_extern_public$505_bounds$Item = _I14;
 const declaration_member_method_signature_extern_public$505_bounds = (
 	value: declaration_member_method_signature_extern_public$Slots['bounds']
 ) => {
@@ -71286,7 +71258,7 @@ const declaration_member_method_signature_extern_public$505_bounds = (
 			return unbuilt('declaration.member.method.signature.extern.public.bounds', value);
 	}
 };
-type declaration_member_method_signature_extern_public$505_name$Item = _I14;
+type declaration_member_method_signature_extern_public$505_name$Item = _I12;
 const declaration_member_method_signature_extern_public$505_name = (
 	value: declaration_member_method_signature_extern_public$505_name$Item
 ) => {
@@ -71316,7 +71288,7 @@ const declaration_member_method_signature_extern_public$505_name = (
 	}
 };
 type declaration_member_method_signature_extern_public$505_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature.extern.public']['parameters']['identifier.qualified'];
 const declaration_member_method_signature_extern_public$505_parameters = (
 	value: declaration_member_method_signature_extern_public$Slots['parameters']
@@ -71485,7 +71457,7 @@ const declaration_member_method_signature_extern_public$505_parameters = (
 	}
 };
 type declaration_member_method_signature_extern_public$505_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature.extern.public']['parameters']['identifier.qualified'];
 const declaration_member_method_signature_extern_public$505_parameters$1 = (
 	value: declaration_member_method_signature_extern_public$Slots['parameters']
@@ -71654,7 +71626,7 @@ const declaration_member_method_signature_extern_public$505_parameters$1 = (
 	}
 };
 type declaration_member_method_signature_extern_public$505_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.signature.extern.public']['receiver'];
 const declaration_member_method_signature_extern_public$505_receiver = (
 	value: declaration_member_method_signature_extern_public$Slots['receiver']
@@ -71699,7 +71671,7 @@ const declaration_member_method_signature_extern_public$505_receiver = (
 	}
 };
 type declaration_member_method_signature_extern_public$505_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.signature.extern.public']['returnType']['identifier.qualified'];
 const declaration_member_method_signature_extern_public$505_returnType = (
 	value: declaration_member_method_signature_extern_public$Slots['returnType']
@@ -71889,7 +71861,7 @@ const declaration_member_method_signature_extern_public$505_typeParameters$item 
 			return unbuilt('declaration.member.method.signature.extern.public.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_extern_public_internal$505_abi$Item = _I22;
+type declaration_member_method_signature_extern_public_internal$505_abi$Item = _I20;
 const declaration_member_method_signature_extern_public_internal$505_abi = (
 	value: declaration_member_method_signature_extern_public_internal$505_abi$Item
 ) => {
@@ -71922,7 +71894,7 @@ const declaration_member_method_signature_extern_public_internal$505_abi = (
 			return unbuilt('declaration.member.method.signature.extern.public.internal.abi', value);
 	}
 };
-type declaration_member_method_signature_extern_public_internal$505_bounds$Item = _I16;
+type declaration_member_method_signature_extern_public_internal$505_bounds$Item = _I14;
 const declaration_member_method_signature_extern_public_internal$505_bounds = (
 	value: declaration_member_method_signature_extern_public_internal$Slots['bounds']
 ) => {
@@ -71952,7 +71924,7 @@ const declaration_member_method_signature_extern_public_internal$505_bounds = (
 			return unbuilt('declaration.member.method.signature.extern.public.internal.bounds', value);
 	}
 };
-type declaration_member_method_signature_extern_public_internal$505_name$Item = _I14;
+type declaration_member_method_signature_extern_public_internal$505_name$Item = _I12;
 const declaration_member_method_signature_extern_public_internal$505_name = (
 	value: declaration_member_method_signature_extern_public_internal$505_name$Item
 ) => {
@@ -71982,7 +71954,7 @@ const declaration_member_method_signature_extern_public_internal$505_name = (
 	}
 };
 type declaration_member_method_signature_extern_public_internal$505_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature.extern.public.internal']['parameters']['identifier.qualified'];
 const declaration_member_method_signature_extern_public_internal$505_parameters = (
 	value: declaration_member_method_signature_extern_public_internal$Slots['parameters']
@@ -72151,7 +72123,7 @@ const declaration_member_method_signature_extern_public_internal$505_parameters 
 	}
 };
 type declaration_member_method_signature_extern_public_internal$505_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature.extern.public.internal']['parameters']['identifier.qualified'];
 const declaration_member_method_signature_extern_public_internal$505_parameters$1 = (
 	value: declaration_member_method_signature_extern_public_internal$Slots['parameters']
@@ -72320,7 +72292,7 @@ const declaration_member_method_signature_extern_public_internal$505_parameters$
 	}
 };
 type declaration_member_method_signature_extern_public_internal$505_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.signature.extern.public.internal']['receiver'];
 const declaration_member_method_signature_extern_public_internal$505_receiver = (
 	value: declaration_member_method_signature_extern_public_internal$Slots['receiver']
@@ -72366,7 +72338,7 @@ const declaration_member_method_signature_extern_public_internal$505_receiver = 
 	}
 };
 type declaration_member_method_signature_extern_public_internal$505_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.signature.extern.public.internal']['returnType']['identifier.qualified'];
 const declaration_member_method_signature_extern_public_internal$505_returnType = (
 	value: declaration_member_method_signature_extern_public_internal$Slots['returnType']
@@ -72556,7 +72528,7 @@ const declaration_member_method_signature_extern_public_internal$505_typeParamet
 			return unbuilt('declaration.member.method.signature.extern.public.internal.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_extern_public_restricted$505_abi$Item = _I22;
+type declaration_member_method_signature_extern_public_restricted$505_abi$Item = _I20;
 const declaration_member_method_signature_extern_public_restricted$505_abi = (
 	value: declaration_member_method_signature_extern_public_restricted$505_abi$Item
 ) => {
@@ -72589,7 +72561,7 @@ const declaration_member_method_signature_extern_public_restricted$505_abi = (
 			return unbuilt('declaration.member.method.signature.extern.public.restricted.abi', value);
 	}
 };
-type declaration_member_method_signature_extern_public_restricted$505_bounds$Item = _I16;
+type declaration_member_method_signature_extern_public_restricted$505_bounds$Item = _I14;
 const declaration_member_method_signature_extern_public_restricted$505_bounds = (
 	value: declaration_member_method_signature_extern_public_restricted$Slots['bounds']
 ) => {
@@ -72619,7 +72591,7 @@ const declaration_member_method_signature_extern_public_restricted$505_bounds = 
 			return unbuilt('declaration.member.method.signature.extern.public.restricted.bounds', value);
 	}
 };
-type declaration_member_method_signature_extern_public_restricted$505_name$Item = _I14;
+type declaration_member_method_signature_extern_public_restricted$505_name$Item = _I12;
 const declaration_member_method_signature_extern_public_restricted$505_name = (
 	value: declaration_member_method_signature_extern_public_restricted$505_name$Item
 ) => {
@@ -72649,7 +72621,7 @@ const declaration_member_method_signature_extern_public_restricted$505_name = (
 	}
 };
 type declaration_member_method_signature_extern_public_restricted$505_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature.extern.public.restricted']['parameters']['identifier.qualified'];
 const declaration_member_method_signature_extern_public_restricted$505_parameters = (
 	value: declaration_member_method_signature_extern_public_restricted$Slots['parameters']
@@ -72818,7 +72790,7 @@ const declaration_member_method_signature_extern_public_restricted$505_parameter
 	}
 };
 type declaration_member_method_signature_extern_public_restricted$505_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature.extern.public.restricted']['parameters']['identifier.qualified'];
 const declaration_member_method_signature_extern_public_restricted$505_parameters$1 = (
 	value: declaration_member_method_signature_extern_public_restricted$Slots['parameters']
@@ -73089,7 +73061,7 @@ const declaration_member_method_signature_extern_public_restricted$505_path$1 = 
 	}
 };
 type declaration_member_method_signature_extern_public_restricted$505_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.signature.extern.public.restricted']['receiver'];
 const declaration_member_method_signature_extern_public_restricted$505_receiver = (
 	value: declaration_member_method_signature_extern_public_restricted$Slots['receiver']
@@ -73135,7 +73107,7 @@ const declaration_member_method_signature_extern_public_restricted$505_receiver 
 	}
 };
 type declaration_member_method_signature_extern_public_restricted$505_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.signature.extern.public.restricted']['returnType']['identifier.qualified'];
 const declaration_member_method_signature_extern_public_restricted$505_returnType = (
 	value: declaration_member_method_signature_extern_public_restricted$Slots['returnType']
@@ -73325,7 +73297,7 @@ const declaration_member_method_signature_extern_public_restricted$505_typeParam
 			return unbuilt('declaration.member.method.signature.extern.public.restricted.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_private$505_bounds$Item = _I16;
+type declaration_member_method_signature_private$505_bounds$Item = _I14;
 const declaration_member_method_signature_private$505_bounds = (
 	value: declaration_member_method_signature_private$Slots['bounds']
 ) => {
@@ -73355,7 +73327,7 @@ const declaration_member_method_signature_private$505_bounds = (
 			return unbuilt('declaration.member.method.signature.private.bounds', value);
 	}
 };
-type declaration_member_method_signature_private$505_name$Item = _I14;
+type declaration_member_method_signature_private$505_name$Item = _I12;
 const declaration_member_method_signature_private$505_name = (
 	value: declaration_member_method_signature_private$505_name$Item
 ) => {
@@ -73385,7 +73357,7 @@ const declaration_member_method_signature_private$505_name = (
 	}
 };
 type declaration_member_method_signature_private$505_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature.private']['parameters']['identifier.qualified'];
 const declaration_member_method_signature_private$505_parameters = (
 	value: declaration_member_method_signature_private$Slots['parameters']
@@ -73554,7 +73526,7 @@ const declaration_member_method_signature_private$505_parameters = (
 	}
 };
 type declaration_member_method_signature_private$505_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature.private']['parameters']['identifier.qualified'];
 const declaration_member_method_signature_private$505_parameters$1 = (
 	value: declaration_member_method_signature_private$Slots['parameters']
@@ -73723,7 +73695,7 @@ const declaration_member_method_signature_private$505_parameters$1 = (
 	}
 };
 type declaration_member_method_signature_private$505_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.signature.private']['receiver'];
 const declaration_member_method_signature_private$505_receiver = (
 	value: declaration_member_method_signature_private$Slots['receiver']
@@ -73768,7 +73740,7 @@ const declaration_member_method_signature_private$505_receiver = (
 	}
 };
 type declaration_member_method_signature_private$505_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.signature.private']['returnType']['identifier.qualified'];
 const declaration_member_method_signature_private$505_returnType = (
 	value: declaration_member_method_signature_private$Slots['returnType']
@@ -73958,7 +73930,7 @@ const declaration_member_method_signature_private$505_typeParameters$item = (
 			return unbuilt('declaration.member.method.signature.private.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_public$505_bounds$Item = _I16;
+type declaration_member_method_signature_public$505_bounds$Item = _I14;
 const declaration_member_method_signature_public$505_bounds = (
 	value: declaration_member_method_signature_public$Slots['bounds']
 ) => {
@@ -73988,7 +73960,7 @@ const declaration_member_method_signature_public$505_bounds = (
 			return unbuilt('declaration.member.method.signature.public.bounds', value);
 	}
 };
-type declaration_member_method_signature_public$505_name$Item = _I14;
+type declaration_member_method_signature_public$505_name$Item = _I12;
 const declaration_member_method_signature_public$505_name = (
 	value: declaration_member_method_signature_public$505_name$Item
 ) => {
@@ -74018,7 +73990,7 @@ const declaration_member_method_signature_public$505_name = (
 	}
 };
 type declaration_member_method_signature_public$505_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature.public']['parameters']['identifier.qualified'];
 const declaration_member_method_signature_public$505_parameters = (
 	value: declaration_member_method_signature_public$Slots['parameters']
@@ -74187,7 +74159,7 @@ const declaration_member_method_signature_public$505_parameters = (
 	}
 };
 type declaration_member_method_signature_public$505_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature.public']['parameters']['identifier.qualified'];
 const declaration_member_method_signature_public$505_parameters$1 = (
 	value: declaration_member_method_signature_public$Slots['parameters']
@@ -74356,7 +74328,7 @@ const declaration_member_method_signature_public$505_parameters$1 = (
 	}
 };
 type declaration_member_method_signature_public$505_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.signature.public']['receiver'];
 const declaration_member_method_signature_public$505_receiver = (
 	value: declaration_member_method_signature_public$Slots['receiver']
@@ -74401,7 +74373,7 @@ const declaration_member_method_signature_public$505_receiver = (
 	}
 };
 type declaration_member_method_signature_public$505_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.signature.public']['returnType']['identifier.qualified'];
 const declaration_member_method_signature_public$505_returnType = (
 	value: declaration_member_method_signature_public$Slots['returnType']
@@ -74591,7 +74563,7 @@ const declaration_member_method_signature_public$505_typeParameters$item = (
 			return unbuilt('declaration.member.method.signature.public.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_public_internal$505_bounds$Item = _I16;
+type declaration_member_method_signature_public_internal$505_bounds$Item = _I14;
 const declaration_member_method_signature_public_internal$505_bounds = (
 	value: declaration_member_method_signature_public_internal$Slots['bounds']
 ) => {
@@ -74621,7 +74593,7 @@ const declaration_member_method_signature_public_internal$505_bounds = (
 			return unbuilt('declaration.member.method.signature.public.internal.bounds', value);
 	}
 };
-type declaration_member_method_signature_public_internal$505_name$Item = _I14;
+type declaration_member_method_signature_public_internal$505_name$Item = _I12;
 const declaration_member_method_signature_public_internal$505_name = (
 	value: declaration_member_method_signature_public_internal$505_name$Item
 ) => {
@@ -74651,7 +74623,7 @@ const declaration_member_method_signature_public_internal$505_name = (
 	}
 };
 type declaration_member_method_signature_public_internal$505_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature.public.internal']['parameters']['identifier.qualified'];
 const declaration_member_method_signature_public_internal$505_parameters = (
 	value: declaration_member_method_signature_public_internal$Slots['parameters']
@@ -74820,7 +74792,7 @@ const declaration_member_method_signature_public_internal$505_parameters = (
 	}
 };
 type declaration_member_method_signature_public_internal$505_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature.public.internal']['parameters']['identifier.qualified'];
 const declaration_member_method_signature_public_internal$505_parameters$1 = (
 	value: declaration_member_method_signature_public_internal$Slots['parameters']
@@ -74989,7 +74961,7 @@ const declaration_member_method_signature_public_internal$505_parameters$1 = (
 	}
 };
 type declaration_member_method_signature_public_internal$505_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.signature.public.internal']['receiver'];
 const declaration_member_method_signature_public_internal$505_receiver = (
 	value: declaration_member_method_signature_public_internal$Slots['receiver']
@@ -75034,7 +75006,7 @@ const declaration_member_method_signature_public_internal$505_receiver = (
 	}
 };
 type declaration_member_method_signature_public_internal$505_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.signature.public.internal']['returnType']['identifier.qualified'];
 const declaration_member_method_signature_public_internal$505_returnType = (
 	value: declaration_member_method_signature_public_internal$Slots['returnType']
@@ -75224,7 +75196,7 @@ const declaration_member_method_signature_public_internal$505_typeParameters$ite
 			return unbuilt('declaration.member.method.signature.public.internal.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_public_restricted$505_bounds$Item = _I16;
+type declaration_member_method_signature_public_restricted$505_bounds$Item = _I14;
 const declaration_member_method_signature_public_restricted$505_bounds = (
 	value: declaration_member_method_signature_public_restricted$Slots['bounds']
 ) => {
@@ -75254,7 +75226,7 @@ const declaration_member_method_signature_public_restricted$505_bounds = (
 			return unbuilt('declaration.member.method.signature.public.restricted.bounds', value);
 	}
 };
-type declaration_member_method_signature_public_restricted$505_name$Item = _I14;
+type declaration_member_method_signature_public_restricted$505_name$Item = _I12;
 const declaration_member_method_signature_public_restricted$505_name = (
 	value: declaration_member_method_signature_public_restricted$505_name$Item
 ) => {
@@ -75284,7 +75256,7 @@ const declaration_member_method_signature_public_restricted$505_name = (
 	}
 };
 type declaration_member_method_signature_public_restricted$505_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature.public.restricted']['parameters']['identifier.qualified'];
 const declaration_member_method_signature_public_restricted$505_parameters = (
 	value: declaration_member_method_signature_public_restricted$Slots['parameters']
@@ -75453,7 +75425,7 @@ const declaration_member_method_signature_public_restricted$505_parameters = (
 	}
 };
 type declaration_member_method_signature_public_restricted$505_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature.public.restricted']['parameters']['identifier.qualified'];
 const declaration_member_method_signature_public_restricted$505_parameters$1 = (
 	value: declaration_member_method_signature_public_restricted$Slots['parameters']
@@ -75722,7 +75694,7 @@ const declaration_member_method_signature_public_restricted$505_path$1 = (
 	}
 };
 type declaration_member_method_signature_public_restricted$505_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.signature.public.restricted']['receiver'];
 const declaration_member_method_signature_public_restricted$505_receiver = (
 	value: declaration_member_method_signature_public_restricted$Slots['receiver']
@@ -75767,7 +75739,7 @@ const declaration_member_method_signature_public_restricted$505_receiver = (
 	}
 };
 type declaration_member_method_signature_public_restricted$505_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.signature.public.restricted']['returnType']['identifier.qualified'];
 const declaration_member_method_signature_public_restricted$505_returnType = (
 	value: declaration_member_method_signature_public_restricted$Slots['returnType']
@@ -75957,7 +75929,7 @@ const declaration_member_method_signature_public_restricted$505_typeParameters$i
 			return unbuilt('declaration.member.method.signature.public.restricted.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_static$505_bounds$Item = _I16;
+type declaration_member_method_signature_static$505_bounds$Item = _I14;
 const declaration_member_method_signature_static$505_bounds = (
 	value: declaration_member_method_signature_static$Slots['bounds']
 ) => {
@@ -75987,7 +75959,7 @@ const declaration_member_method_signature_static$505_bounds = (
 			return unbuilt('declaration.member.method.signature.static.bounds', value);
 	}
 };
-type declaration_member_method_signature_static$505_name$Item = _I14;
+type declaration_member_method_signature_static$505_name$Item = _I12;
 const declaration_member_method_signature_static$505_name = (
 	value: declaration_member_method_signature_static$505_name$Item
 ) => {
@@ -76017,7 +75989,7 @@ const declaration_member_method_signature_static$505_name = (
 	}
 };
 type declaration_member_method_signature_static$505_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature.static']['parameters']['identifier.qualified'];
 const declaration_member_method_signature_static$505_parameters = (
 	value: declaration_member_method_signature_static$Slots['parameters']
@@ -76186,7 +76158,7 @@ const declaration_member_method_signature_static$505_parameters = (
 	}
 };
 type declaration_member_method_signature_static$505_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature.static']['parameters']['identifier.qualified'];
 const declaration_member_method_signature_static$505_parameters$1 = (
 	value: declaration_member_method_signature_static$Slots['parameters']
@@ -76355,7 +76327,7 @@ const declaration_member_method_signature_static$505_parameters$1 = (
 	}
 };
 type declaration_member_method_signature_static$505_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.signature.static']['receiver'];
 const declaration_member_method_signature_static$505_receiver = (
 	value: declaration_member_method_signature_static$Slots['receiver']
@@ -76400,7 +76372,7 @@ const declaration_member_method_signature_static$505_receiver = (
 	}
 };
 type declaration_member_method_signature_static$505_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.signature.static']['returnType']['identifier.qualified'];
 const declaration_member_method_signature_static$505_returnType = (
 	value: declaration_member_method_signature_static$Slots['returnType']
@@ -76590,7 +76562,7 @@ const declaration_member_method_signature_static$505_typeParameters$item = (
 			return unbuilt('declaration.member.method.signature.static.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_static_extern$505_abi$Item = _I22;
+type declaration_member_method_signature_static_extern$505_abi$Item = _I20;
 const declaration_member_method_signature_static_extern$505_abi = (
 	value: declaration_member_method_signature_static_extern$505_abi$Item
 ) => {
@@ -76623,7 +76595,7 @@ const declaration_member_method_signature_static_extern$505_abi = (
 			return unbuilt('declaration.member.method.signature.static.extern.abi', value);
 	}
 };
-type declaration_member_method_signature_static_extern$505_bounds$Item = _I16;
+type declaration_member_method_signature_static_extern$505_bounds$Item = _I14;
 const declaration_member_method_signature_static_extern$505_bounds = (
 	value: declaration_member_method_signature_static_extern$Slots['bounds']
 ) => {
@@ -76653,7 +76625,7 @@ const declaration_member_method_signature_static_extern$505_bounds = (
 			return unbuilt('declaration.member.method.signature.static.extern.bounds', value);
 	}
 };
-type declaration_member_method_signature_static_extern$505_name$Item = _I14;
+type declaration_member_method_signature_static_extern$505_name$Item = _I12;
 const declaration_member_method_signature_static_extern$505_name = (
 	value: declaration_member_method_signature_static_extern$505_name$Item
 ) => {
@@ -76683,7 +76655,7 @@ const declaration_member_method_signature_static_extern$505_name = (
 	}
 };
 type declaration_member_method_signature_static_extern$505_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature.static.extern']['parameters']['identifier.qualified'];
 const declaration_member_method_signature_static_extern$505_parameters = (
 	value: declaration_member_method_signature_static_extern$Slots['parameters']
@@ -76852,7 +76824,7 @@ const declaration_member_method_signature_static_extern$505_parameters = (
 	}
 };
 type declaration_member_method_signature_static_extern$505_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature.static.extern']['parameters']['identifier.qualified'];
 const declaration_member_method_signature_static_extern$505_parameters$1 = (
 	value: declaration_member_method_signature_static_extern$Slots['parameters']
@@ -77021,7 +76993,7 @@ const declaration_member_method_signature_static_extern$505_parameters$1 = (
 	}
 };
 type declaration_member_method_signature_static_extern$505_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.signature.static.extern']['receiver'];
 const declaration_member_method_signature_static_extern$505_receiver = (
 	value: declaration_member_method_signature_static_extern$Slots['receiver']
@@ -77066,7 +77038,7 @@ const declaration_member_method_signature_static_extern$505_receiver = (
 	}
 };
 type declaration_member_method_signature_static_extern$505_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.signature.static.extern']['returnType']['identifier.qualified'];
 const declaration_member_method_signature_static_extern$505_returnType = (
 	value: declaration_member_method_signature_static_extern$Slots['returnType']
@@ -77256,7 +77228,7 @@ const declaration_member_method_signature_static_extern$505_typeParameters$item 
 			return unbuilt('declaration.member.method.signature.static.extern.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_static_extern_private$505_abi$Item = _I22;
+type declaration_member_method_signature_static_extern_private$505_abi$Item = _I20;
 const declaration_member_method_signature_static_extern_private$505_abi = (
 	value: declaration_member_method_signature_static_extern_private$505_abi$Item
 ) => {
@@ -77289,7 +77261,7 @@ const declaration_member_method_signature_static_extern_private$505_abi = (
 			return unbuilt('declaration.member.method.signature.static.extern.private.abi', value);
 	}
 };
-type declaration_member_method_signature_static_extern_private$505_bounds$Item = _I16;
+type declaration_member_method_signature_static_extern_private$505_bounds$Item = _I14;
 const declaration_member_method_signature_static_extern_private$505_bounds = (
 	value: declaration_member_method_signature_static_extern_private$Slots['bounds']
 ) => {
@@ -77319,7 +77291,7 @@ const declaration_member_method_signature_static_extern_private$505_bounds = (
 			return unbuilt('declaration.member.method.signature.static.extern.private.bounds', value);
 	}
 };
-type declaration_member_method_signature_static_extern_private$505_name$Item = _I14;
+type declaration_member_method_signature_static_extern_private$505_name$Item = _I12;
 const declaration_member_method_signature_static_extern_private$505_name = (
 	value: declaration_member_method_signature_static_extern_private$505_name$Item
 ) => {
@@ -77349,7 +77321,7 @@ const declaration_member_method_signature_static_extern_private$505_name = (
 	}
 };
 type declaration_member_method_signature_static_extern_private$505_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature.static.extern.private']['parameters']['identifier.qualified'];
 const declaration_member_method_signature_static_extern_private$505_parameters = (
 	value: declaration_member_method_signature_static_extern_private$Slots['parameters']
@@ -77518,7 +77490,7 @@ const declaration_member_method_signature_static_extern_private$505_parameters =
 	}
 };
 type declaration_member_method_signature_static_extern_private$505_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature.static.extern.private']['parameters']['identifier.qualified'];
 const declaration_member_method_signature_static_extern_private$505_parameters$1 = (
 	value: declaration_member_method_signature_static_extern_private$Slots['parameters']
@@ -77687,7 +77659,7 @@ const declaration_member_method_signature_static_extern_private$505_parameters$1
 	}
 };
 type declaration_member_method_signature_static_extern_private$505_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.signature.static.extern.private']['receiver'];
 const declaration_member_method_signature_static_extern_private$505_receiver = (
 	value: declaration_member_method_signature_static_extern_private$Slots['receiver']
@@ -77733,7 +77705,7 @@ const declaration_member_method_signature_static_extern_private$505_receiver = (
 	}
 };
 type declaration_member_method_signature_static_extern_private$505_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.signature.static.extern.private']['returnType']['identifier.qualified'];
 const declaration_member_method_signature_static_extern_private$505_returnType = (
 	value: declaration_member_method_signature_static_extern_private$Slots['returnType']
@@ -77923,7 +77895,7 @@ const declaration_member_method_signature_static_extern_private$505_typeParamete
 			return unbuilt('declaration.member.method.signature.static.extern.private.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_static_extern_public$505_abi$Item = _I22;
+type declaration_member_method_signature_static_extern_public$505_abi$Item = _I20;
 const declaration_member_method_signature_static_extern_public$505_abi = (
 	value: declaration_member_method_signature_static_extern_public$505_abi$Item
 ) => {
@@ -77956,7 +77928,7 @@ const declaration_member_method_signature_static_extern_public$505_abi = (
 			return unbuilt('declaration.member.method.signature.static.extern.public.abi', value);
 	}
 };
-type declaration_member_method_signature_static_extern_public$505_bounds$Item = _I16;
+type declaration_member_method_signature_static_extern_public$505_bounds$Item = _I14;
 const declaration_member_method_signature_static_extern_public$505_bounds = (
 	value: declaration_member_method_signature_static_extern_public$Slots['bounds']
 ) => {
@@ -77986,7 +77958,7 @@ const declaration_member_method_signature_static_extern_public$505_bounds = (
 			return unbuilt('declaration.member.method.signature.static.extern.public.bounds', value);
 	}
 };
-type declaration_member_method_signature_static_extern_public$505_name$Item = _I14;
+type declaration_member_method_signature_static_extern_public$505_name$Item = _I12;
 const declaration_member_method_signature_static_extern_public$505_name = (
 	value: declaration_member_method_signature_static_extern_public$505_name$Item
 ) => {
@@ -78016,7 +77988,7 @@ const declaration_member_method_signature_static_extern_public$505_name = (
 	}
 };
 type declaration_member_method_signature_static_extern_public$505_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature.static.extern.public']['parameters']['identifier.qualified'];
 const declaration_member_method_signature_static_extern_public$505_parameters = (
 	value: declaration_member_method_signature_static_extern_public$Slots['parameters']
@@ -78185,7 +78157,7 @@ const declaration_member_method_signature_static_extern_public$505_parameters = 
 	}
 };
 type declaration_member_method_signature_static_extern_public$505_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature.static.extern.public']['parameters']['identifier.qualified'];
 const declaration_member_method_signature_static_extern_public$505_parameters$1 = (
 	value: declaration_member_method_signature_static_extern_public$Slots['parameters']
@@ -78354,7 +78326,7 @@ const declaration_member_method_signature_static_extern_public$505_parameters$1 
 	}
 };
 type declaration_member_method_signature_static_extern_public$505_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.signature.static.extern.public']['receiver'];
 const declaration_member_method_signature_static_extern_public$505_receiver = (
 	value: declaration_member_method_signature_static_extern_public$Slots['receiver']
@@ -78400,7 +78372,7 @@ const declaration_member_method_signature_static_extern_public$505_receiver = (
 	}
 };
 type declaration_member_method_signature_static_extern_public$505_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.signature.static.extern.public']['returnType']['identifier.qualified'];
 const declaration_member_method_signature_static_extern_public$505_returnType = (
 	value: declaration_member_method_signature_static_extern_public$Slots['returnType']
@@ -78590,7 +78562,7 @@ const declaration_member_method_signature_static_extern_public$505_typeParameter
 			return unbuilt('declaration.member.method.signature.static.extern.public.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_static_extern_public_internal$505_abi$Item = _I22;
+type declaration_member_method_signature_static_extern_public_internal$505_abi$Item = _I20;
 const declaration_member_method_signature_static_extern_public_internal$505_abi = (
 	value: declaration_member_method_signature_static_extern_public_internal$505_abi$Item
 ) => {
@@ -78623,7 +78595,7 @@ const declaration_member_method_signature_static_extern_public_internal$505_abi 
 			return unbuilt('declaration.member.method.signature.static.extern.public.internal.abi', value);
 	}
 };
-type declaration_member_method_signature_static_extern_public_internal$505_bounds$Item = _I16;
+type declaration_member_method_signature_static_extern_public_internal$505_bounds$Item = _I14;
 const declaration_member_method_signature_static_extern_public_internal$505_bounds = (
 	value: declaration_member_method_signature_static_extern_public_internal$Slots['bounds']
 ) => {
@@ -78653,7 +78625,7 @@ const declaration_member_method_signature_static_extern_public_internal$505_boun
 			return unbuilt('declaration.member.method.signature.static.extern.public.internal.bounds', value);
 	}
 };
-type declaration_member_method_signature_static_extern_public_internal$505_name$Item = _I14;
+type declaration_member_method_signature_static_extern_public_internal$505_name$Item = _I12;
 const declaration_member_method_signature_static_extern_public_internal$505_name = (
 	value: declaration_member_method_signature_static_extern_public_internal$505_name$Item
 ) => {
@@ -78683,7 +78655,7 @@ const declaration_member_method_signature_static_extern_public_internal$505_name
 	}
 };
 type declaration_member_method_signature_static_extern_public_internal$505_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature.static.extern.public.internal']['parameters']['identifier.qualified'];
 const declaration_member_method_signature_static_extern_public_internal$505_parameters = (
 	value: declaration_member_method_signature_static_extern_public_internal$Slots['parameters']
@@ -78852,7 +78824,7 @@ const declaration_member_method_signature_static_extern_public_internal$505_para
 	}
 };
 type declaration_member_method_signature_static_extern_public_internal$505_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature.static.extern.public.internal']['parameters']['identifier.qualified'];
 const declaration_member_method_signature_static_extern_public_internal$505_parameters$1 = (
 	value: declaration_member_method_signature_static_extern_public_internal$Slots['parameters']
@@ -79021,7 +78993,7 @@ const declaration_member_method_signature_static_extern_public_internal$505_para
 	}
 };
 type declaration_member_method_signature_static_extern_public_internal$505_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.signature.static.extern.public.internal']['receiver'];
 const declaration_member_method_signature_static_extern_public_internal$505_receiver = (
 	value: declaration_member_method_signature_static_extern_public_internal$Slots['receiver']
@@ -79067,7 +79039,7 @@ const declaration_member_method_signature_static_extern_public_internal$505_rece
 	}
 };
 type declaration_member_method_signature_static_extern_public_internal$505_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.signature.static.extern.public.internal']['returnType']['identifier.qualified'];
 const declaration_member_method_signature_static_extern_public_internal$505_returnType = (
 	value: declaration_member_method_signature_static_extern_public_internal$Slots['returnType']
@@ -79257,7 +79229,7 @@ const declaration_member_method_signature_static_extern_public_internal$505_type
 			return unbuilt('declaration.member.method.signature.static.extern.public.internal.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_static_extern_public_restricted$505_abi$Item = _I22;
+type declaration_member_method_signature_static_extern_public_restricted$505_abi$Item = _I20;
 const declaration_member_method_signature_static_extern_public_restricted$505_abi = (
 	value: declaration_member_method_signature_static_extern_public_restricted$505_abi$Item
 ) => {
@@ -79290,7 +79262,7 @@ const declaration_member_method_signature_static_extern_public_restricted$505_ab
 			return unbuilt('declaration.member.method.signature.static.extern.public.restricted.abi', value);
 	}
 };
-type declaration_member_method_signature_static_extern_public_restricted$505_bounds$Item = _I16;
+type declaration_member_method_signature_static_extern_public_restricted$505_bounds$Item = _I14;
 const declaration_member_method_signature_static_extern_public_restricted$505_bounds = (
 	value: declaration_member_method_signature_static_extern_public_restricted$Slots['bounds']
 ) => {
@@ -79320,7 +79292,7 @@ const declaration_member_method_signature_static_extern_public_restricted$505_bo
 			return unbuilt('declaration.member.method.signature.static.extern.public.restricted.bounds', value);
 	}
 };
-type declaration_member_method_signature_static_extern_public_restricted$505_name$Item = _I14;
+type declaration_member_method_signature_static_extern_public_restricted$505_name$Item = _I12;
 const declaration_member_method_signature_static_extern_public_restricted$505_name = (
 	value: declaration_member_method_signature_static_extern_public_restricted$505_name$Item
 ) => {
@@ -79350,7 +79322,7 @@ const declaration_member_method_signature_static_extern_public_restricted$505_na
 	}
 };
 type declaration_member_method_signature_static_extern_public_restricted$505_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature.static.extern.public.restricted']['parameters']['identifier.qualified'];
 const declaration_member_method_signature_static_extern_public_restricted$505_parameters = (
 	value: declaration_member_method_signature_static_extern_public_restricted$Slots['parameters']
@@ -79519,7 +79491,7 @@ const declaration_member_method_signature_static_extern_public_restricted$505_pa
 	}
 };
 type declaration_member_method_signature_static_extern_public_restricted$505_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature.static.extern.public.restricted']['parameters']['identifier.qualified'];
 const declaration_member_method_signature_static_extern_public_restricted$505_parameters$1 = (
 	value: declaration_member_method_signature_static_extern_public_restricted$Slots['parameters']
@@ -79790,7 +79762,7 @@ const declaration_member_method_signature_static_extern_public_restricted$505_pa
 	}
 };
 type declaration_member_method_signature_static_extern_public_restricted$505_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.signature.static.extern.public.restricted']['receiver'];
 const declaration_member_method_signature_static_extern_public_restricted$505_receiver = (
 	value: declaration_member_method_signature_static_extern_public_restricted$Slots['receiver']
@@ -79836,7 +79808,7 @@ const declaration_member_method_signature_static_extern_public_restricted$505_re
 	}
 };
 type declaration_member_method_signature_static_extern_public_restricted$505_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.signature.static.extern.public.restricted']['returnType']['identifier.qualified'];
 const declaration_member_method_signature_static_extern_public_restricted$505_returnType = (
 	value: declaration_member_method_signature_static_extern_public_restricted$Slots['returnType']
@@ -80026,7 +79998,7 @@ const declaration_member_method_signature_static_extern_public_restricted$505_ty
 			return unbuilt('declaration.member.method.signature.static.extern.public.restricted.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_static_private$505_bounds$Item = _I16;
+type declaration_member_method_signature_static_private$505_bounds$Item = _I14;
 const declaration_member_method_signature_static_private$505_bounds = (
 	value: declaration_member_method_signature_static_private$Slots['bounds']
 ) => {
@@ -80056,7 +80028,7 @@ const declaration_member_method_signature_static_private$505_bounds = (
 			return unbuilt('declaration.member.method.signature.static.private.bounds', value);
 	}
 };
-type declaration_member_method_signature_static_private$505_name$Item = _I14;
+type declaration_member_method_signature_static_private$505_name$Item = _I12;
 const declaration_member_method_signature_static_private$505_name = (
 	value: declaration_member_method_signature_static_private$505_name$Item
 ) => {
@@ -80086,7 +80058,7 @@ const declaration_member_method_signature_static_private$505_name = (
 	}
 };
 type declaration_member_method_signature_static_private$505_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature.static.private']['parameters']['identifier.qualified'];
 const declaration_member_method_signature_static_private$505_parameters = (
 	value: declaration_member_method_signature_static_private$Slots['parameters']
@@ -80255,7 +80227,7 @@ const declaration_member_method_signature_static_private$505_parameters = (
 	}
 };
 type declaration_member_method_signature_static_private$505_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature.static.private']['parameters']['identifier.qualified'];
 const declaration_member_method_signature_static_private$505_parameters$1 = (
 	value: declaration_member_method_signature_static_private$Slots['parameters']
@@ -80424,7 +80396,7 @@ const declaration_member_method_signature_static_private$505_parameters$1 = (
 	}
 };
 type declaration_member_method_signature_static_private$505_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.signature.static.private']['receiver'];
 const declaration_member_method_signature_static_private$505_receiver = (
 	value: declaration_member_method_signature_static_private$Slots['receiver']
@@ -80469,7 +80441,7 @@ const declaration_member_method_signature_static_private$505_receiver = (
 	}
 };
 type declaration_member_method_signature_static_private$505_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.signature.static.private']['returnType']['identifier.qualified'];
 const declaration_member_method_signature_static_private$505_returnType = (
 	value: declaration_member_method_signature_static_private$Slots['returnType']
@@ -80659,7 +80631,7 @@ const declaration_member_method_signature_static_private$505_typeParameters$item
 			return unbuilt('declaration.member.method.signature.static.private.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_static_public$505_bounds$Item = _I16;
+type declaration_member_method_signature_static_public$505_bounds$Item = _I14;
 const declaration_member_method_signature_static_public$505_bounds = (
 	value: declaration_member_method_signature_static_public$Slots['bounds']
 ) => {
@@ -80689,7 +80661,7 @@ const declaration_member_method_signature_static_public$505_bounds = (
 			return unbuilt('declaration.member.method.signature.static.public.bounds', value);
 	}
 };
-type declaration_member_method_signature_static_public$505_name$Item = _I14;
+type declaration_member_method_signature_static_public$505_name$Item = _I12;
 const declaration_member_method_signature_static_public$505_name = (
 	value: declaration_member_method_signature_static_public$505_name$Item
 ) => {
@@ -80719,7 +80691,7 @@ const declaration_member_method_signature_static_public$505_name = (
 	}
 };
 type declaration_member_method_signature_static_public$505_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature.static.public']['parameters']['identifier.qualified'];
 const declaration_member_method_signature_static_public$505_parameters = (
 	value: declaration_member_method_signature_static_public$Slots['parameters']
@@ -80888,7 +80860,7 @@ const declaration_member_method_signature_static_public$505_parameters = (
 	}
 };
 type declaration_member_method_signature_static_public$505_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature.static.public']['parameters']['identifier.qualified'];
 const declaration_member_method_signature_static_public$505_parameters$1 = (
 	value: declaration_member_method_signature_static_public$Slots['parameters']
@@ -81057,7 +81029,7 @@ const declaration_member_method_signature_static_public$505_parameters$1 = (
 	}
 };
 type declaration_member_method_signature_static_public$505_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.signature.static.public']['receiver'];
 const declaration_member_method_signature_static_public$505_receiver = (
 	value: declaration_member_method_signature_static_public$Slots['receiver']
@@ -81102,7 +81074,7 @@ const declaration_member_method_signature_static_public$505_receiver = (
 	}
 };
 type declaration_member_method_signature_static_public$505_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.signature.static.public']['returnType']['identifier.qualified'];
 const declaration_member_method_signature_static_public$505_returnType = (
 	value: declaration_member_method_signature_static_public$Slots['returnType']
@@ -81292,7 +81264,7 @@ const declaration_member_method_signature_static_public$505_typeParameters$item 
 			return unbuilt('declaration.member.method.signature.static.public.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_static_public_internal$505_bounds$Item = _I16;
+type declaration_member_method_signature_static_public_internal$505_bounds$Item = _I14;
 const declaration_member_method_signature_static_public_internal$505_bounds = (
 	value: declaration_member_method_signature_static_public_internal$Slots['bounds']
 ) => {
@@ -81322,7 +81294,7 @@ const declaration_member_method_signature_static_public_internal$505_bounds = (
 			return unbuilt('declaration.member.method.signature.static.public.internal.bounds', value);
 	}
 };
-type declaration_member_method_signature_static_public_internal$505_name$Item = _I14;
+type declaration_member_method_signature_static_public_internal$505_name$Item = _I12;
 const declaration_member_method_signature_static_public_internal$505_name = (
 	value: declaration_member_method_signature_static_public_internal$505_name$Item
 ) => {
@@ -81352,7 +81324,7 @@ const declaration_member_method_signature_static_public_internal$505_name = (
 	}
 };
 type declaration_member_method_signature_static_public_internal$505_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature.static.public.internal']['parameters']['identifier.qualified'];
 const declaration_member_method_signature_static_public_internal$505_parameters = (
 	value: declaration_member_method_signature_static_public_internal$Slots['parameters']
@@ -81521,7 +81493,7 @@ const declaration_member_method_signature_static_public_internal$505_parameters 
 	}
 };
 type declaration_member_method_signature_static_public_internal$505_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature.static.public.internal']['parameters']['identifier.qualified'];
 const declaration_member_method_signature_static_public_internal$505_parameters$1 = (
 	value: declaration_member_method_signature_static_public_internal$Slots['parameters']
@@ -81690,7 +81662,7 @@ const declaration_member_method_signature_static_public_internal$505_parameters$
 	}
 };
 type declaration_member_method_signature_static_public_internal$505_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.signature.static.public.internal']['receiver'];
 const declaration_member_method_signature_static_public_internal$505_receiver = (
 	value: declaration_member_method_signature_static_public_internal$Slots['receiver']
@@ -81736,7 +81708,7 @@ const declaration_member_method_signature_static_public_internal$505_receiver = 
 	}
 };
 type declaration_member_method_signature_static_public_internal$505_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.signature.static.public.internal']['returnType']['identifier.qualified'];
 const declaration_member_method_signature_static_public_internal$505_returnType = (
 	value: declaration_member_method_signature_static_public_internal$Slots['returnType']
@@ -81926,7 +81898,7 @@ const declaration_member_method_signature_static_public_internal$505_typeParamet
 			return unbuilt('declaration.member.method.signature.static.public.internal.typeParameters', value);
 	}
 };
-type declaration_member_method_signature_static_public_restricted$505_bounds$Item = _I16;
+type declaration_member_method_signature_static_public_restricted$505_bounds$Item = _I14;
 const declaration_member_method_signature_static_public_restricted$505_bounds = (
 	value: declaration_member_method_signature_static_public_restricted$Slots['bounds']
 ) => {
@@ -81956,7 +81928,7 @@ const declaration_member_method_signature_static_public_restricted$505_bounds = 
 			return unbuilt('declaration.member.method.signature.static.public.restricted.bounds', value);
 	}
 };
-type declaration_member_method_signature_static_public_restricted$505_name$Item = _I14;
+type declaration_member_method_signature_static_public_restricted$505_name$Item = _I12;
 const declaration_member_method_signature_static_public_restricted$505_name = (
 	value: declaration_member_method_signature_static_public_restricted$505_name$Item
 ) => {
@@ -81986,7 +81958,7 @@ const declaration_member_method_signature_static_public_restricted$505_name = (
 	}
 };
 type declaration_member_method_signature_static_public_restricted$505_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature.static.public.restricted']['parameters']['identifier.qualified'];
 const declaration_member_method_signature_static_public_restricted$505_parameters = (
 	value: declaration_member_method_signature_static_public_restricted$Slots['parameters']
@@ -82155,7 +82127,7 @@ const declaration_member_method_signature_static_public_restricted$505_parameter
 	}
 };
 type declaration_member_method_signature_static_public_restricted$505_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.signature.static.public.restricted']['parameters']['identifier.qualified'];
 const declaration_member_method_signature_static_public_restricted$505_parameters$1 = (
 	value: declaration_member_method_signature_static_public_restricted$Slots['parameters']
@@ -82426,7 +82398,7 @@ const declaration_member_method_signature_static_public_restricted$505_path$1 = 
 	}
 };
 type declaration_member_method_signature_static_public_restricted$505_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.signature.static.public.restricted']['receiver'];
 const declaration_member_method_signature_static_public_restricted$505_receiver = (
 	value: declaration_member_method_signature_static_public_restricted$Slots['receiver']
@@ -82472,7 +82444,7 @@ const declaration_member_method_signature_static_public_restricted$505_receiver 
 	}
 };
 type declaration_member_method_signature_static_public_restricted$505_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.signature.static.public.restricted']['returnType']['identifier.qualified'];
 const declaration_member_method_signature_static_public_restricted$505_returnType = (
 	value: declaration_member_method_signature_static_public_restricted$Slots['returnType']
@@ -82662,7 +82634,7 @@ const declaration_member_method_signature_static_public_restricted$505_typeParam
 			return unbuilt('declaration.member.method.signature.static.public.restricted.typeParameters', value);
 	}
 };
-type declaration_member_method_static$503_bounds$Item = _I16;
+type declaration_member_method_static$503_bounds$Item = _I14;
 const declaration_member_method_static$503_bounds = (value: declaration_member_method_static$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.member.method.static.bounds', value);
@@ -82686,7 +82658,7 @@ const declaration_member_method_static$503_bounds = (value: declaration_member_m
 			return unbuilt('declaration.member.method.static.bounds', value);
 	}
 };
-type declaration_member_method_static$503_name$Item = _I14;
+type declaration_member_method_static$503_name$Item = _I12;
 const declaration_member_method_static$503_name = (value: declaration_member_method_static$503_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -82710,7 +82682,7 @@ const declaration_member_method_static$503_name = (value: declaration_member_met
 	}
 };
 type declaration_member_method_static$503_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.static']['parameters']['identifier.qualified'];
 const declaration_member_method_static$503_parameters = (
 	value: declaration_member_method_static$Slots['parameters']
@@ -82875,7 +82847,7 @@ const declaration_member_method_static$503_parameters = (
 	}
 };
 type declaration_member_method_static$503_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.static']['parameters']['identifier.qualified'];
 const declaration_member_method_static$503_parameters$1 = (
 	value: declaration_member_method_static$Slots['parameters']
@@ -83040,7 +83012,7 @@ const declaration_member_method_static$503_parameters$1 = (
 	}
 };
 type declaration_member_method_static$503_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.static']['receiver'];
 const declaration_member_method_static$503_receiver = (value: declaration_member_method_static$Slots['receiver']) => {
 	if (typeof value === 'string') {
@@ -83079,7 +83051,7 @@ const declaration_member_method_static$503_receiver = (value: declaration_member
 	}
 };
 type declaration_member_method_static$503_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.static']['returnType']['identifier.qualified'];
 const declaration_member_method_static$503_returnType = (
 	value: declaration_member_method_static$Slots['returnType']
@@ -83206,7 +83178,7 @@ const declaration_member_method_static$503_returnType = (
 	}
 };
 type declaration_member_method_static$503_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['declaration.member.method.static']['statements']['identifier.qualified']
 	| RustMap['wrappers']['declaration.member.method.static']['statements'];
 const declaration_member_method_static$503_statements = (
@@ -83416,6 +83388,24 @@ const declaration_member_method_static$503_statements = (
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.member.method.static.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -83506,24 +83496,6 @@ const declaration_member_method_static$503_statements = (
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -84346,7 +84318,7 @@ const declaration_member_method_static$503_typeParameters$item = (
 			return unbuilt('declaration.member.method.static.typeParameters', value);
 	}
 };
-type declaration_member_method_static_extern$503_abi$Item = _I22;
+type declaration_member_method_static_extern$503_abi$Item = _I20;
 const declaration_member_method_static_extern$503_abi = (
 	value: declaration_member_method_static_extern$503_abi$Item
 ) => {
@@ -84375,7 +84347,7 @@ const declaration_member_method_static_extern$503_abi = (
 			return unbuilt('declaration.member.method.static.extern.abi', value);
 	}
 };
-type declaration_member_method_static_extern$503_bounds$Item = _I16;
+type declaration_member_method_static_extern$503_bounds$Item = _I14;
 const declaration_member_method_static_extern$503_bounds = (
 	value: declaration_member_method_static_extern$Slots['bounds']
 ) => {
@@ -84405,7 +84377,7 @@ const declaration_member_method_static_extern$503_bounds = (
 			return unbuilt('declaration.member.method.static.extern.bounds', value);
 	}
 };
-type declaration_member_method_static_extern$503_name$Item = _I14;
+type declaration_member_method_static_extern$503_name$Item = _I12;
 const declaration_member_method_static_extern$503_name = (
 	value: declaration_member_method_static_extern$503_name$Item
 ) => {
@@ -84435,7 +84407,7 @@ const declaration_member_method_static_extern$503_name = (
 	}
 };
 type declaration_member_method_static_extern$503_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.static.extern']['parameters']['identifier.qualified'];
 const declaration_member_method_static_extern$503_parameters = (
 	value: declaration_member_method_static_extern$Slots['parameters']
@@ -84604,7 +84576,7 @@ const declaration_member_method_static_extern$503_parameters = (
 	}
 };
 type declaration_member_method_static_extern$503_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.static.extern']['parameters']['identifier.qualified'];
 const declaration_member_method_static_extern$503_parameters$1 = (
 	value: declaration_member_method_static_extern$Slots['parameters']
@@ -84773,7 +84745,7 @@ const declaration_member_method_static_extern$503_parameters$1 = (
 	}
 };
 type declaration_member_method_static_extern$503_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.static.extern']['receiver'];
 const declaration_member_method_static_extern$503_receiver = (
 	value: declaration_member_method_static_extern$Slots['receiver']
@@ -84818,7 +84790,7 @@ const declaration_member_method_static_extern$503_receiver = (
 	}
 };
 type declaration_member_method_static_extern$503_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.static.extern']['returnType']['identifier.qualified'];
 const declaration_member_method_static_extern$503_returnType = (
 	value: declaration_member_method_static_extern$Slots['returnType']
@@ -84949,7 +84921,7 @@ const declaration_member_method_static_extern$503_returnType = (
 	}
 };
 type declaration_member_method_static_extern$503_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['declaration.member.method.static.extern']['statements']['identifier.qualified']
 	| RustMap['wrappers']['declaration.member.method.static.extern']['statements'];
 const declaration_member_method_static_extern$503_statements = (
@@ -85160,6 +85132,24 @@ const declaration_member_method_static_extern$503_statements = (
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.member.method.static.extern.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -85250,24 +85240,6 @@ const declaration_member_method_static_extern$503_statements = (
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -86090,7 +86062,7 @@ const declaration_member_method_static_extern$503_typeParameters$item = (
 			return unbuilt('declaration.member.method.static.extern.typeParameters', value);
 	}
 };
-type declaration_member_method_static_extern_private$503_abi$Item = _I22;
+type declaration_member_method_static_extern_private$503_abi$Item = _I20;
 const declaration_member_method_static_extern_private$503_abi = (
 	value: declaration_member_method_static_extern_private$503_abi$Item
 ) => {
@@ -86123,7 +86095,7 @@ const declaration_member_method_static_extern_private$503_abi = (
 			return unbuilt('declaration.member.method.static.extern.private.abi', value);
 	}
 };
-type declaration_member_method_static_extern_private$503_bounds$Item = _I16;
+type declaration_member_method_static_extern_private$503_bounds$Item = _I14;
 const declaration_member_method_static_extern_private$503_bounds = (
 	value: declaration_member_method_static_extern_private$Slots['bounds']
 ) => {
@@ -86153,7 +86125,7 @@ const declaration_member_method_static_extern_private$503_bounds = (
 			return unbuilt('declaration.member.method.static.extern.private.bounds', value);
 	}
 };
-type declaration_member_method_static_extern_private$503_name$Item = _I14;
+type declaration_member_method_static_extern_private$503_name$Item = _I12;
 const declaration_member_method_static_extern_private$503_name = (
 	value: declaration_member_method_static_extern_private$503_name$Item
 ) => {
@@ -86183,7 +86155,7 @@ const declaration_member_method_static_extern_private$503_name = (
 	}
 };
 type declaration_member_method_static_extern_private$503_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.static.extern.private']['parameters']['identifier.qualified'];
 const declaration_member_method_static_extern_private$503_parameters = (
 	value: declaration_member_method_static_extern_private$Slots['parameters']
@@ -86352,7 +86324,7 @@ const declaration_member_method_static_extern_private$503_parameters = (
 	}
 };
 type declaration_member_method_static_extern_private$503_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.static.extern.private']['parameters']['identifier.qualified'];
 const declaration_member_method_static_extern_private$503_parameters$1 = (
 	value: declaration_member_method_static_extern_private$Slots['parameters']
@@ -86521,7 +86493,7 @@ const declaration_member_method_static_extern_private$503_parameters$1 = (
 	}
 };
 type declaration_member_method_static_extern_private$503_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.static.extern.private']['receiver'];
 const declaration_member_method_static_extern_private$503_receiver = (
 	value: declaration_member_method_static_extern_private$Slots['receiver']
@@ -86566,7 +86538,7 @@ const declaration_member_method_static_extern_private$503_receiver = (
 	}
 };
 type declaration_member_method_static_extern_private$503_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.static.extern.private']['returnType']['identifier.qualified'];
 const declaration_member_method_static_extern_private$503_returnType = (
 	value: declaration_member_method_static_extern_private$Slots['returnType']
@@ -86697,7 +86669,7 @@ const declaration_member_method_static_extern_private$503_returnType = (
 	}
 };
 type declaration_member_method_static_extern_private$503_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['declaration.member.method.static.extern.private']['statements']['identifier.qualified']
 	| RustMap['wrappers']['declaration.member.method.static.extern.private']['statements'];
 const declaration_member_method_static_extern_private$503_statements = (
@@ -86908,6 +86880,24 @@ const declaration_member_method_static_extern_private$503_statements = (
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.member.method.static.extern.private.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -86998,24 +86988,6 @@ const declaration_member_method_static_extern_private$503_statements = (
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -87838,7 +87810,7 @@ const declaration_member_method_static_extern_private$503_typeParameters$item = 
 			return unbuilt('declaration.member.method.static.extern.private.typeParameters', value);
 	}
 };
-type declaration_member_method_static_extern_public$503_abi$Item = _I22;
+type declaration_member_method_static_extern_public$503_abi$Item = _I20;
 const declaration_member_method_static_extern_public$503_abi = (
 	value: declaration_member_method_static_extern_public$503_abi$Item
 ) => {
@@ -87871,7 +87843,7 @@ const declaration_member_method_static_extern_public$503_abi = (
 			return unbuilt('declaration.member.method.static.extern.public.abi', value);
 	}
 };
-type declaration_member_method_static_extern_public$503_bounds$Item = _I16;
+type declaration_member_method_static_extern_public$503_bounds$Item = _I14;
 const declaration_member_method_static_extern_public$503_bounds = (
 	value: declaration_member_method_static_extern_public$Slots['bounds']
 ) => {
@@ -87901,7 +87873,7 @@ const declaration_member_method_static_extern_public$503_bounds = (
 			return unbuilt('declaration.member.method.static.extern.public.bounds', value);
 	}
 };
-type declaration_member_method_static_extern_public$503_name$Item = _I14;
+type declaration_member_method_static_extern_public$503_name$Item = _I12;
 const declaration_member_method_static_extern_public$503_name = (
 	value: declaration_member_method_static_extern_public$503_name$Item
 ) => {
@@ -87931,7 +87903,7 @@ const declaration_member_method_static_extern_public$503_name = (
 	}
 };
 type declaration_member_method_static_extern_public$503_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.static.extern.public']['parameters']['identifier.qualified'];
 const declaration_member_method_static_extern_public$503_parameters = (
 	value: declaration_member_method_static_extern_public$Slots['parameters']
@@ -88100,7 +88072,7 @@ const declaration_member_method_static_extern_public$503_parameters = (
 	}
 };
 type declaration_member_method_static_extern_public$503_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.static.extern.public']['parameters']['identifier.qualified'];
 const declaration_member_method_static_extern_public$503_parameters$1 = (
 	value: declaration_member_method_static_extern_public$Slots['parameters']
@@ -88269,7 +88241,7 @@ const declaration_member_method_static_extern_public$503_parameters$1 = (
 	}
 };
 type declaration_member_method_static_extern_public$503_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.static.extern.public']['receiver'];
 const declaration_member_method_static_extern_public$503_receiver = (
 	value: declaration_member_method_static_extern_public$Slots['receiver']
@@ -88314,7 +88286,7 @@ const declaration_member_method_static_extern_public$503_receiver = (
 	}
 };
 type declaration_member_method_static_extern_public$503_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.static.extern.public']['returnType']['identifier.qualified'];
 const declaration_member_method_static_extern_public$503_returnType = (
 	value: declaration_member_method_static_extern_public$Slots['returnType']
@@ -88445,7 +88417,7 @@ const declaration_member_method_static_extern_public$503_returnType = (
 	}
 };
 type declaration_member_method_static_extern_public$503_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['declaration.member.method.static.extern.public']['statements']['identifier.qualified']
 	| RustMap['wrappers']['declaration.member.method.static.extern.public']['statements'];
 const declaration_member_method_static_extern_public$503_statements = (
@@ -88656,6 +88628,24 @@ const declaration_member_method_static_extern_public$503_statements = (
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.member.method.static.extern.public.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -88746,24 +88736,6 @@ const declaration_member_method_static_extern_public$503_statements = (
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -89586,7 +89558,7 @@ const declaration_member_method_static_extern_public$503_typeParameters$item = (
 			return unbuilt('declaration.member.method.static.extern.public.typeParameters', value);
 	}
 };
-type declaration_member_method_static_extern_public_internal$503_abi$Item = _I22;
+type declaration_member_method_static_extern_public_internal$503_abi$Item = _I20;
 const declaration_member_method_static_extern_public_internal$503_abi = (
 	value: declaration_member_method_static_extern_public_internal$503_abi$Item
 ) => {
@@ -89619,7 +89591,7 @@ const declaration_member_method_static_extern_public_internal$503_abi = (
 			return unbuilt('declaration.member.method.static.extern.public.internal.abi', value);
 	}
 };
-type declaration_member_method_static_extern_public_internal$503_bounds$Item = _I16;
+type declaration_member_method_static_extern_public_internal$503_bounds$Item = _I14;
 const declaration_member_method_static_extern_public_internal$503_bounds = (
 	value: declaration_member_method_static_extern_public_internal$Slots['bounds']
 ) => {
@@ -89649,7 +89621,7 @@ const declaration_member_method_static_extern_public_internal$503_bounds = (
 			return unbuilt('declaration.member.method.static.extern.public.internal.bounds', value);
 	}
 };
-type declaration_member_method_static_extern_public_internal$503_name$Item = _I14;
+type declaration_member_method_static_extern_public_internal$503_name$Item = _I12;
 const declaration_member_method_static_extern_public_internal$503_name = (
 	value: declaration_member_method_static_extern_public_internal$503_name$Item
 ) => {
@@ -89679,7 +89651,7 @@ const declaration_member_method_static_extern_public_internal$503_name = (
 	}
 };
 type declaration_member_method_static_extern_public_internal$503_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.static.extern.public.internal']['parameters']['identifier.qualified'];
 const declaration_member_method_static_extern_public_internal$503_parameters = (
 	value: declaration_member_method_static_extern_public_internal$Slots['parameters']
@@ -89848,7 +89820,7 @@ const declaration_member_method_static_extern_public_internal$503_parameters = (
 	}
 };
 type declaration_member_method_static_extern_public_internal$503_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.static.extern.public.internal']['parameters']['identifier.qualified'];
 const declaration_member_method_static_extern_public_internal$503_parameters$1 = (
 	value: declaration_member_method_static_extern_public_internal$Slots['parameters']
@@ -90017,7 +89989,7 @@ const declaration_member_method_static_extern_public_internal$503_parameters$1 =
 	}
 };
 type declaration_member_method_static_extern_public_internal$503_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.static.extern.public.internal']['receiver'];
 const declaration_member_method_static_extern_public_internal$503_receiver = (
 	value: declaration_member_method_static_extern_public_internal$Slots['receiver']
@@ -90063,7 +90035,7 @@ const declaration_member_method_static_extern_public_internal$503_receiver = (
 	}
 };
 type declaration_member_method_static_extern_public_internal$503_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.static.extern.public.internal']['returnType']['identifier.qualified'];
 const declaration_member_method_static_extern_public_internal$503_returnType = (
 	value: declaration_member_method_static_extern_public_internal$Slots['returnType']
@@ -90194,7 +90166,7 @@ const declaration_member_method_static_extern_public_internal$503_returnType = (
 	}
 };
 type declaration_member_method_static_extern_public_internal$503_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['declaration.member.method.static.extern.public.internal']['statements']['identifier.qualified']
 	| RustMap['wrappers']['declaration.member.method.static.extern.public.internal']['statements'];
 const declaration_member_method_static_extern_public_internal$503_statements = (
@@ -90405,6 +90377,24 @@ const declaration_member_method_static_extern_public_internal$503_statements = (
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.member.method.static.extern.public.internal.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -90495,24 +90485,6 @@ const declaration_member_method_static_extern_public_internal$503_statements = (
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -91335,7 +91307,7 @@ const declaration_member_method_static_extern_public_internal$503_typeParameters
 			return unbuilt('declaration.member.method.static.extern.public.internal.typeParameters', value);
 	}
 };
-type declaration_member_method_static_extern_public_restricted$503_abi$Item = _I22;
+type declaration_member_method_static_extern_public_restricted$503_abi$Item = _I20;
 const declaration_member_method_static_extern_public_restricted$503_abi = (
 	value: declaration_member_method_static_extern_public_restricted$503_abi$Item
 ) => {
@@ -91368,7 +91340,7 @@ const declaration_member_method_static_extern_public_restricted$503_abi = (
 			return unbuilt('declaration.member.method.static.extern.public.restricted.abi', value);
 	}
 };
-type declaration_member_method_static_extern_public_restricted$503_bounds$Item = _I16;
+type declaration_member_method_static_extern_public_restricted$503_bounds$Item = _I14;
 const declaration_member_method_static_extern_public_restricted$503_bounds = (
 	value: declaration_member_method_static_extern_public_restricted$Slots['bounds']
 ) => {
@@ -91398,7 +91370,7 @@ const declaration_member_method_static_extern_public_restricted$503_bounds = (
 			return unbuilt('declaration.member.method.static.extern.public.restricted.bounds', value);
 	}
 };
-type declaration_member_method_static_extern_public_restricted$503_name$Item = _I14;
+type declaration_member_method_static_extern_public_restricted$503_name$Item = _I12;
 const declaration_member_method_static_extern_public_restricted$503_name = (
 	value: declaration_member_method_static_extern_public_restricted$503_name$Item
 ) => {
@@ -91428,7 +91400,7 @@ const declaration_member_method_static_extern_public_restricted$503_name = (
 	}
 };
 type declaration_member_method_static_extern_public_restricted$503_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.static.extern.public.restricted']['parameters']['identifier.qualified'];
 const declaration_member_method_static_extern_public_restricted$503_parameters = (
 	value: declaration_member_method_static_extern_public_restricted$Slots['parameters']
@@ -91597,7 +91569,7 @@ const declaration_member_method_static_extern_public_restricted$503_parameters =
 	}
 };
 type declaration_member_method_static_extern_public_restricted$503_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.static.extern.public.restricted']['parameters']['identifier.qualified'];
 const declaration_member_method_static_extern_public_restricted$503_parameters$1 = (
 	value: declaration_member_method_static_extern_public_restricted$Slots['parameters']
@@ -91866,7 +91838,7 @@ const declaration_member_method_static_extern_public_restricted$503_path$1 = (
 	}
 };
 type declaration_member_method_static_extern_public_restricted$503_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.static.extern.public.restricted']['receiver'];
 const declaration_member_method_static_extern_public_restricted$503_receiver = (
 	value: declaration_member_method_static_extern_public_restricted$Slots['receiver']
@@ -91912,7 +91884,7 @@ const declaration_member_method_static_extern_public_restricted$503_receiver = (
 	}
 };
 type declaration_member_method_static_extern_public_restricted$503_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.static.extern.public.restricted']['returnType']['identifier.qualified'];
 const declaration_member_method_static_extern_public_restricted$503_returnType = (
 	value: declaration_member_method_static_extern_public_restricted$Slots['returnType']
@@ -92043,7 +92015,7 @@ const declaration_member_method_static_extern_public_restricted$503_returnType =
 	}
 };
 type declaration_member_method_static_extern_public_restricted$503_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['declaration.member.method.static.extern.public.restricted']['statements']['identifier.qualified']
 	| RustMap['wrappers']['declaration.member.method.static.extern.public.restricted']['statements'];
 const declaration_member_method_static_extern_public_restricted$503_statements = (
@@ -92254,6 +92226,24 @@ const declaration_member_method_static_extern_public_restricted$503_statements =
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.member.method.static.extern.public.restricted.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -92344,24 +92334,6 @@ const declaration_member_method_static_extern_public_restricted$503_statements =
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -93184,7 +93156,7 @@ const declaration_member_method_static_extern_public_restricted$503_typeParamete
 			return unbuilt('declaration.member.method.static.extern.public.restricted.typeParameters', value);
 	}
 };
-type declaration_member_method_static_private$503_bounds$Item = _I16;
+type declaration_member_method_static_private$503_bounds$Item = _I14;
 const declaration_member_method_static_private$503_bounds = (
 	value: declaration_member_method_static_private$Slots['bounds']
 ) => {
@@ -93214,7 +93186,7 @@ const declaration_member_method_static_private$503_bounds = (
 			return unbuilt('declaration.member.method.static.private.bounds', value);
 	}
 };
-type declaration_member_method_static_private$503_name$Item = _I14;
+type declaration_member_method_static_private$503_name$Item = _I12;
 const declaration_member_method_static_private$503_name = (
 	value: declaration_member_method_static_private$503_name$Item
 ) => {
@@ -93244,7 +93216,7 @@ const declaration_member_method_static_private$503_name = (
 	}
 };
 type declaration_member_method_static_private$503_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.static.private']['parameters']['identifier.qualified'];
 const declaration_member_method_static_private$503_parameters = (
 	value: declaration_member_method_static_private$Slots['parameters']
@@ -93413,7 +93385,7 @@ const declaration_member_method_static_private$503_parameters = (
 	}
 };
 type declaration_member_method_static_private$503_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.static.private']['parameters']['identifier.qualified'];
 const declaration_member_method_static_private$503_parameters$1 = (
 	value: declaration_member_method_static_private$Slots['parameters']
@@ -93582,7 +93554,7 @@ const declaration_member_method_static_private$503_parameters$1 = (
 	}
 };
 type declaration_member_method_static_private$503_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.static.private']['receiver'];
 const declaration_member_method_static_private$503_receiver = (
 	value: declaration_member_method_static_private$Slots['receiver']
@@ -93627,7 +93599,7 @@ const declaration_member_method_static_private$503_receiver = (
 	}
 };
 type declaration_member_method_static_private$503_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.static.private']['returnType']['identifier.qualified'];
 const declaration_member_method_static_private$503_returnType = (
 	value: declaration_member_method_static_private$Slots['returnType']
@@ -93758,7 +93730,7 @@ const declaration_member_method_static_private$503_returnType = (
 	}
 };
 type declaration_member_method_static_private$503_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['declaration.member.method.static.private']['statements']['identifier.qualified']
 	| RustMap['wrappers']['declaration.member.method.static.private']['statements'];
 const declaration_member_method_static_private$503_statements = (
@@ -93969,6 +93941,24 @@ const declaration_member_method_static_private$503_statements = (
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.member.method.static.private.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -94059,24 +94049,6 @@ const declaration_member_method_static_private$503_statements = (
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -94899,7 +94871,7 @@ const declaration_member_method_static_private$503_typeParameters$item = (
 			return unbuilt('declaration.member.method.static.private.typeParameters', value);
 	}
 };
-type declaration_member_method_static_public$503_bounds$Item = _I16;
+type declaration_member_method_static_public$503_bounds$Item = _I14;
 const declaration_member_method_static_public$503_bounds = (
 	value: declaration_member_method_static_public$Slots['bounds']
 ) => {
@@ -94929,7 +94901,7 @@ const declaration_member_method_static_public$503_bounds = (
 			return unbuilt('declaration.member.method.static.public.bounds', value);
 	}
 };
-type declaration_member_method_static_public$503_name$Item = _I14;
+type declaration_member_method_static_public$503_name$Item = _I12;
 const declaration_member_method_static_public$503_name = (
 	value: declaration_member_method_static_public$503_name$Item
 ) => {
@@ -94959,7 +94931,7 @@ const declaration_member_method_static_public$503_name = (
 	}
 };
 type declaration_member_method_static_public$503_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.static.public']['parameters']['identifier.qualified'];
 const declaration_member_method_static_public$503_parameters = (
 	value: declaration_member_method_static_public$Slots['parameters']
@@ -95128,7 +95100,7 @@ const declaration_member_method_static_public$503_parameters = (
 	}
 };
 type declaration_member_method_static_public$503_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.static.public']['parameters']['identifier.qualified'];
 const declaration_member_method_static_public$503_parameters$1 = (
 	value: declaration_member_method_static_public$Slots['parameters']
@@ -95297,7 +95269,7 @@ const declaration_member_method_static_public$503_parameters$1 = (
 	}
 };
 type declaration_member_method_static_public$503_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.static.public']['receiver'];
 const declaration_member_method_static_public$503_receiver = (
 	value: declaration_member_method_static_public$Slots['receiver']
@@ -95342,7 +95314,7 @@ const declaration_member_method_static_public$503_receiver = (
 	}
 };
 type declaration_member_method_static_public$503_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.static.public']['returnType']['identifier.qualified'];
 const declaration_member_method_static_public$503_returnType = (
 	value: declaration_member_method_static_public$Slots['returnType']
@@ -95473,7 +95445,7 @@ const declaration_member_method_static_public$503_returnType = (
 	}
 };
 type declaration_member_method_static_public$503_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['declaration.member.method.static.public']['statements']['identifier.qualified']
 	| RustMap['wrappers']['declaration.member.method.static.public']['statements'];
 const declaration_member_method_static_public$503_statements = (
@@ -95684,6 +95656,24 @@ const declaration_member_method_static_public$503_statements = (
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.member.method.static.public.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -95774,24 +95764,6 @@ const declaration_member_method_static_public$503_statements = (
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -96614,7 +96586,7 @@ const declaration_member_method_static_public$503_typeParameters$item = (
 			return unbuilt('declaration.member.method.static.public.typeParameters', value);
 	}
 };
-type declaration_member_method_static_public_internal$503_bounds$Item = _I16;
+type declaration_member_method_static_public_internal$503_bounds$Item = _I14;
 const declaration_member_method_static_public_internal$503_bounds = (
 	value: declaration_member_method_static_public_internal$Slots['bounds']
 ) => {
@@ -96644,7 +96616,7 @@ const declaration_member_method_static_public_internal$503_bounds = (
 			return unbuilt('declaration.member.method.static.public.internal.bounds', value);
 	}
 };
-type declaration_member_method_static_public_internal$503_name$Item = _I14;
+type declaration_member_method_static_public_internal$503_name$Item = _I12;
 const declaration_member_method_static_public_internal$503_name = (
 	value: declaration_member_method_static_public_internal$503_name$Item
 ) => {
@@ -96674,7 +96646,7 @@ const declaration_member_method_static_public_internal$503_name = (
 	}
 };
 type declaration_member_method_static_public_internal$503_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.static.public.internal']['parameters']['identifier.qualified'];
 const declaration_member_method_static_public_internal$503_parameters = (
 	value: declaration_member_method_static_public_internal$Slots['parameters']
@@ -96843,7 +96815,7 @@ const declaration_member_method_static_public_internal$503_parameters = (
 	}
 };
 type declaration_member_method_static_public_internal$503_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.static.public.internal']['parameters']['identifier.qualified'];
 const declaration_member_method_static_public_internal$503_parameters$1 = (
 	value: declaration_member_method_static_public_internal$Slots['parameters']
@@ -97012,7 +96984,7 @@ const declaration_member_method_static_public_internal$503_parameters$1 = (
 	}
 };
 type declaration_member_method_static_public_internal$503_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.static.public.internal']['receiver'];
 const declaration_member_method_static_public_internal$503_receiver = (
 	value: declaration_member_method_static_public_internal$Slots['receiver']
@@ -97057,7 +97029,7 @@ const declaration_member_method_static_public_internal$503_receiver = (
 	}
 };
 type declaration_member_method_static_public_internal$503_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.static.public.internal']['returnType']['identifier.qualified'];
 const declaration_member_method_static_public_internal$503_returnType = (
 	value: declaration_member_method_static_public_internal$Slots['returnType']
@@ -97188,7 +97160,7 @@ const declaration_member_method_static_public_internal$503_returnType = (
 	}
 };
 type declaration_member_method_static_public_internal$503_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['declaration.member.method.static.public.internal']['statements']['identifier.qualified']
 	| RustMap['wrappers']['declaration.member.method.static.public.internal']['statements'];
 const declaration_member_method_static_public_internal$503_statements = (
@@ -97399,6 +97371,24 @@ const declaration_member_method_static_public_internal$503_statements = (
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.member.method.static.public.internal.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -97489,24 +97479,6 @@ const declaration_member_method_static_public_internal$503_statements = (
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -98329,7 +98301,7 @@ const declaration_member_method_static_public_internal$503_typeParameters$item =
 			return unbuilt('declaration.member.method.static.public.internal.typeParameters', value);
 	}
 };
-type declaration_member_method_static_public_restricted$503_bounds$Item = _I16;
+type declaration_member_method_static_public_restricted$503_bounds$Item = _I14;
 const declaration_member_method_static_public_restricted$503_bounds = (
 	value: declaration_member_method_static_public_restricted$Slots['bounds']
 ) => {
@@ -98359,7 +98331,7 @@ const declaration_member_method_static_public_restricted$503_bounds = (
 			return unbuilt('declaration.member.method.static.public.restricted.bounds', value);
 	}
 };
-type declaration_member_method_static_public_restricted$503_name$Item = _I14;
+type declaration_member_method_static_public_restricted$503_name$Item = _I12;
 const declaration_member_method_static_public_restricted$503_name = (
 	value: declaration_member_method_static_public_restricted$503_name$Item
 ) => {
@@ -98389,7 +98361,7 @@ const declaration_member_method_static_public_restricted$503_name = (
 	}
 };
 type declaration_member_method_static_public_restricted$503_parameters$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.static.public.restricted']['parameters']['identifier.qualified'];
 const declaration_member_method_static_public_restricted$503_parameters = (
 	value: declaration_member_method_static_public_restricted$Slots['parameters']
@@ -98558,7 +98530,7 @@ const declaration_member_method_static_public_restricted$503_parameters = (
 	}
 };
 type declaration_member_method_static_public_restricted$503_parameters$1$Item =
-	| _I19
+	| _I17
 	| RustMap['narrowings']['declaration.member.method.static.public.restricted']['parameters']['identifier.qualified'];
 const declaration_member_method_static_public_restricted$503_parameters$1 = (
 	value: declaration_member_method_static_public_restricted$Slots['parameters']
@@ -98827,7 +98799,7 @@ const declaration_member_method_static_public_restricted$503_path$1 = (
 	}
 };
 type declaration_member_method_static_public_restricted$503_receiver$Item =
-	| _I20
+	| _I18
 	| RustMap['wrappers']['declaration.member.method.static.public.restricted']['receiver'];
 const declaration_member_method_static_public_restricted$503_receiver = (
 	value: declaration_member_method_static_public_restricted$Slots['receiver']
@@ -98872,7 +98844,7 @@ const declaration_member_method_static_public_restricted$503_receiver = (
 	}
 };
 type declaration_member_method_static_public_restricted$503_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.member.method.static.public.restricted']['returnType']['identifier.qualified'];
 const declaration_member_method_static_public_restricted$503_returnType = (
 	value: declaration_member_method_static_public_restricted$Slots['returnType']
@@ -99003,7 +98975,7 @@ const declaration_member_method_static_public_restricted$503_returnType = (
 	}
 };
 type declaration_member_method_static_public_restricted$503_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['declaration.member.method.static.public.restricted']['statements']['identifier.qualified']
 	| RustMap['wrappers']['declaration.member.method.static.public.restricted']['statements'];
 const declaration_member_method_static_public_restricted$503_statements = (
@@ -99214,6 +99186,24 @@ const declaration_member_method_static_public_restricted$503_statements = (
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.member.method.static.public.restricted.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -99304,24 +99294,6 @@ const declaration_member_method_static_public_restricted$503_statements = (
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -100144,7 +100116,7 @@ const declaration_member_method_static_public_restricted$503_typeParameters$item
 			return unbuilt('declaration.member.method.static.public.restricted.typeParameters', value);
 	}
 };
-type declaration_module$396_name$Item = _I14;
+type declaration_module$396_name$Item = _I12;
 const declaration_module$396_name = (value: declaration_module$396_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -100167,7 +100139,7 @@ const declaration_module$396_name = (value: declaration_module$396_name$Item) =>
 			return unbuilt('declaration.module.name', value);
 	}
 };
-type declaration_module$397_name$Item = _I14;
+type declaration_module$397_name$Item = _I12;
 const declaration_module$397_name = (value: declaration_module$397_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -100359,6 +100331,24 @@ const declaration_module$397_statements$item = (value: declaration_module$Slots[
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.module.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -100449,24 +100439,6 @@ const declaration_module$397_statements$item = (value: declaration_module$Slots[
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -100526,7 +100498,7 @@ const declaration_module$397_statements$item = (value: declaration_module$Slots[
 			return unbuilt('declaration.module.statements', value);
 	}
 };
-type declaration_module_foreign$197_abi$Item = _I22;
+type declaration_module_foreign$197_abi$Item = _I20;
 const declaration_module_foreign$197_abi = (value: declaration_module_foreign$197_abi$Item) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.module.foreign.abi', value);
@@ -100724,6 +100696,24 @@ const declaration_module_foreign$197_statements$item = (value: declaration_modul
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.module.foreign.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -100814,24 +100804,6 @@ const declaration_module_foreign$197_statements$item = (value: declaration_modul
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -100891,7 +100863,7 @@ const declaration_module_foreign$197_statements$item = (value: declaration_modul
 			return unbuilt('declaration.module.foreign.statements', value);
 	}
 };
-type declaration_module_private$396_name$Item = _I14;
+type declaration_module_private$396_name$Item = _I12;
 const declaration_module_private$396_name = (value: declaration_module_private$396_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -100914,7 +100886,7 @@ const declaration_module_private$396_name = (value: declaration_module_private$3
 			return unbuilt('declaration.module.private.name', value);
 	}
 };
-type declaration_module_private$397_name$Item = _I14;
+type declaration_module_private$397_name$Item = _I12;
 const declaration_module_private$397_name = (value: declaration_module_private$397_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -101108,6 +101080,24 @@ const declaration_module_private$397_statements$item = (value: declaration_modul
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.module.private.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -101198,24 +101188,6 @@ const declaration_module_private$397_statements$item = (value: declaration_modul
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -101275,7 +101247,7 @@ const declaration_module_private$397_statements$item = (value: declaration_modul
 			return unbuilt('declaration.module.private.statements', value);
 	}
 };
-type declaration_module_public$396_name$Item = _I14;
+type declaration_module_public$396_name$Item = _I12;
 const declaration_module_public$396_name = (value: declaration_module_public$396_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -101298,7 +101270,7 @@ const declaration_module_public$396_name = (value: declaration_module_public$396
 			return unbuilt('declaration.module.public.name', value);
 	}
 };
-type declaration_module_public$397_name$Item = _I14;
+type declaration_module_public$397_name$Item = _I12;
 const declaration_module_public$397_name = (value: declaration_module_public$397_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -101492,6 +101464,24 @@ const declaration_module_public$397_statements$item = (value: declaration_module
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.module.public.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -101582,24 +101572,6 @@ const declaration_module_public$397_statements$item = (value: declaration_module
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -101659,7 +101631,7 @@ const declaration_module_public$397_statements$item = (value: declaration_module
 			return unbuilt('declaration.module.public.statements', value);
 	}
 };
-type declaration_module_public_internal$396_name$Item = _I14;
+type declaration_module_public_internal$396_name$Item = _I12;
 const declaration_module_public_internal$396_name = (value: declaration_module_public_internal$396_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -101682,7 +101654,7 @@ const declaration_module_public_internal$396_name = (value: declaration_module_p
 			return unbuilt('declaration.module.public.internal.name', value);
 	}
 };
-type declaration_module_public_internal$397_name$Item = _I14;
+type declaration_module_public_internal$397_name$Item = _I12;
 const declaration_module_public_internal$397_name = (value: declaration_module_public_internal$397_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -101882,6 +101854,24 @@ const declaration_module_public_internal$397_statements$item = (
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.module.public.internal.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -101972,24 +101962,6 @@ const declaration_module_public_internal$397_statements$item = (
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -102049,7 +102021,7 @@ const declaration_module_public_internal$397_statements$item = (
 			return unbuilt('declaration.module.public.internal.statements', value);
 	}
 };
-type declaration_module_public_restricted$396_name$Item = _I14;
+type declaration_module_public_restricted$396_name$Item = _I12;
 const declaration_module_public_restricted$396_name = (value: declaration_module_public_restricted$396_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -102160,7 +102132,7 @@ const declaration_module_public_restricted$396_path$1 = (value: declaration_modu
 			return unbuilt('declaration.module.public.restricted.path', value);
 	}
 };
-type declaration_module_public_restricted$397_name$Item = _I14;
+type declaration_module_public_restricted$397_name$Item = _I12;
 const declaration_module_public_restricted$397_name = (value: declaration_module_public_restricted$397_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -102448,6 +102420,24 @@ const declaration_module_public_restricted$397_statements$item = (
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.module.public.restricted.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -102538,24 +102528,6 @@ const declaration_module_public_restricted$397_statements$item = (
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -103517,7 +103489,7 @@ const declaration_parameter_receiver$459_attributes = (value: declaration_parame
 	}
 };
 type declaration_parameter_receiver$459_type$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.parameter.receiver']['type']['identifier.qualified'];
 const declaration_parameter_receiver$459_type = (value: declaration_parameter_receiver$Slots['type']) => {
 	if (typeof value === 'string') {
@@ -103864,7 +103836,1716 @@ const declaration_parameter_variadic$234_pattern = (value: declaration_parameter
 			return unbuilt('declaration.parameter.variadic.pattern', value);
 	}
 };
-type declaration_type_enum$201_bounds$Item = _I16;
+type declaration_type_alias$210_bounds$Item = _I14;
+const declaration_type_alias$210_bounds = (value: declaration_type_alias$Slots['bounds']) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.type.alias.bounds', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.type.alias.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [214, 394, 395])) return value;
+		return unseated('declaration.type.alias.bounds', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.alias.bounds', value);
+	switch (value.$path) {
+		case 'predicate':
+		case 'element.predicate':
+			return element_predicate$395(value);
+		case 'lifetime':
+		case 'element.predicate.lifetime':
+			return element_predicate_lifetime$394(value);
+		default:
+			return unbuilt('declaration.type.alias.bounds', value);
+	}
+};
+type declaration_type_alias$210_bounds$1$Item = _I14;
+const declaration_type_alias$210_bounds$1 = (value: declaration_type_alias$Slots['bounds']) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.type.alias.bounds', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.type.alias.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [214, 394, 395])) return value;
+		return unseated('declaration.type.alias.bounds', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.alias.bounds', value);
+	switch (value.$path) {
+		case 'predicate':
+		case 'element.predicate':
+			return element_predicate$395(value);
+		case 'lifetime':
+		case 'element.predicate.lifetime':
+			return element_predicate_lifetime$394(value);
+		default:
+			return unbuilt('declaration.type.alias.bounds', value);
+	}
+};
+type declaration_type_alias$210_name$Item = _I12;
+const declaration_type_alias$210_name = (value: declaration_type_alias$210_name$Item) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.name'));
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.type.alias.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1])) return value;
+		return unseated('declaration.type.alias.name', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.alias.name', value);
+	switch (value.$path) {
+		case 'identifier':
+		case 'identifier.simple':
+			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeItem.name'));
+		default:
+			return unbuilt('declaration.type.alias.name', value);
+	}
+};
+type declaration_type_alias$210_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.alias']['typeParameters'];
+const declaration_type_alias$210_typeParameters$item = (value: declaration_type_alias$Slots['typeParameters']) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.type.alias.typeParameters', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.type.alias.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [456])) return value;
+		if (seated(value, [222, 223, 224])) return value;
+		return unseated('declaration.type.alias.typeParameters', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.alias.typeParameters', value);
+	switch (value.$path) {
+		case 'type_parameter':
+		case 'declaration.type_parameter':
+			return (value.attributes ?? []).length === 0
+				? declaration_type_parameter$223(value)
+				: {
+						content: declaration_type_parameter$223(value),
+						attributeItems:
+							(value.attributes ?? []).length === 0
+								? undefined
+								: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
+					};
+		case 'lifetime':
+		case 'declaration.type_parameter.lifetime':
+			return (value.attributes ?? []).length === 0
+				? declaration_type_parameter_lifetime$224(value)
+				: {
+						content: declaration_type_parameter_lifetime$224(value),
+						attributeItems:
+							(value.attributes ?? []).length === 0
+								? undefined
+								: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
+					};
+		case 'value':
+		case 'declaration.type_parameter.value':
+			return (value.attributes ?? []).length === 0
+				? declaration_type_parameter_value$222(value)
+				: {
+						content: declaration_type_parameter_value$222(value),
+						attributeItems:
+							(value.attributes ?? []).length === 0
+								? undefined
+								: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
+					};
+		default:
+			return unbuilt('declaration.type.alias.typeParameters', value);
+	}
+};
+type declaration_type_alias$210_value$Item =
+	| _I13
+	| RustMap['narrowings']['declaration.type.alias']['value']['identifier.qualified'];
+const declaration_type_alias$210_value = (value: declaration_type_alias$Slots['value']) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '!':
+				return 254;
+			case '()':
+				return 244;
+			case 'bool':
+				return 75;
+			case 'char':
+				return 77;
+			case 'f32':
+				return 73;
+			case 'f64':
+				return 74;
+			case 'i128':
+				return 70;
+			case 'i16':
+				return 64;
+			case 'i32':
+				return 66;
+			case 'i64':
+				return 68;
+			case 'i8':
+				return 62;
+			case 'isize':
+				return 71;
+			case 'str':
+				return 76;
+			case 'u128':
+				return 69;
+			case 'u16':
+				return 63;
+			case 'u32':
+				return 65;
+			case 'u64':
+				return 67;
+			case 'u8':
+				return 61;
+			case 'usize':
+				return 72;
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.value'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.value'));
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.type.alias.value', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 238, 241, 242, 243, 244, 246, 248, 252,
+					253, 254, 255, 256, 265, 341, 365, 367, 392, 393, 398, 399, 502
+				]
+			)
+		)
+			return value;
+		if (seated(value, [263])) {
+			if (seated(nameOf(value), [129])) return unseated('identifier.qualified.name', nameOf(value));
+			return value;
+		}
+		return unseated('declaration.type.alias.value', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.alias.value', value);
+	switch (value.$path) {
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$265(value);
+		case 'simple':
+		case 'identifier':
+		case 'identifier.simple':
+			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeItem.value'));
+		case 'abstract':
+		case 'type.abstract':
+			return type_abstract$255(value);
+		case 'dynamic':
+		case 'type.dynamic':
+			return type_dynamic$256(value);
+		case 'bare':
+		case 'type.dynamic.bare':
+			return type_dynamic_bare$248(value);
+		case 'macro':
+		case 'type.expression.call.macro':
+			return type_expression_call_macro$502(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$367(value);
+		case 'sized':
+		case 'type.expression.collection.list.sized':
+			return type_expression_collection_list_sized$241(value);
+		case 'tuple':
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$243(value);
+		case 'function':
+		case 'type.expression.function':
+			if (value.trait !== undefined && value.typeParameters === undefined) return type_expression_function$392(value);
+			return type_expression_function$393(value);
+		case 'extern':
+		case 'type.expression.function.extern':
+			return type_expression_function_extern$393(value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$246(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$365(value);
+		case 'reference':
+		case 'type.expression.reference':
+			return type_expression_reference$252(value);
+		case 'raw':
+		case 'type.expression.reference.raw':
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined)
+				return type_expression_reference_raw$399(value);
+			return type_expression_reference_raw$398(value);
+		default:
+			return unbuilt('declaration.type.alias.value', value);
+	}
+};
+type declaration_type_alias_associated$217_bounds$1$Item =
+	| _I31
+	| RustMap['narrowings']['declaration.type.alias.associated']['bounds']['identifier.qualified'];
+const declaration_type_alias_associated$217_bounds$1 = (value: declaration_type_alias_associated$Slots['bounds']) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.type.alias.associated.bounds', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.type.alias.associated.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [214, 394, 395])) return value;
+		return unseated('declaration.type.alias.associated.bounds', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.alias.associated.bounds', value);
+	switch (value.$path) {
+		case 'higher_ranked':
+		case 'clause.bounds.higher_ranked':
+			return unbuilt('declaration.type.alias.associated.bounds', value);
+		case 'removed':
+		case 'clause.bounds.removed':
+			return unbuilt('declaration.type.alias.associated.bounds', value);
+		case 'predicate':
+		case 'element.predicate':
+			return element_predicate$395(value);
+		case 'predicate.lifetime':
+		case 'element.predicate.lifetime':
+			return element_predicate_lifetime$394(value);
+		case 'identifier.lifetime':
+			return unbuilt('declaration.type.alias.associated.bounds', value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return unbuilt('declaration.type.alias.associated.bounds', value);
+		case 'simple':
+		case 'identifier':
+		case 'identifier.simple':
+			return unbuilt('declaration.type.alias.associated.bounds', value);
+		case 'abstract':
+		case 'type.abstract':
+			return unbuilt('declaration.type.alias.associated.bounds', value);
+		case 'dynamic':
+		case 'type.dynamic':
+			return unbuilt('declaration.type.alias.associated.bounds', value);
+		case 'macro':
+		case 'type.expression.call.macro':
+			return unbuilt('declaration.type.alias.associated.bounds', value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return unbuilt('declaration.type.alias.associated.bounds', value);
+		case 'sized':
+		case 'type.expression.collection.list.sized':
+			return unbuilt('declaration.type.alias.associated.bounds', value);
+		case 'tuple':
+		case 'type.expression.collection.tuple':
+			return unbuilt('declaration.type.alias.associated.bounds', value);
+		case 'function':
+		case 'type.expression.function':
+			return unbuilt('declaration.type.alias.associated.bounds', value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return unbuilt('declaration.type.alias.associated.bounds', value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return unbuilt('declaration.type.alias.associated.bounds', value);
+		case 'reference':
+		case 'type.expression.reference':
+			return unbuilt('declaration.type.alias.associated.bounds', value);
+		case 'raw':
+		case 'type.expression.reference.raw':
+			return unbuilt('declaration.type.alias.associated.bounds', value);
+		default:
+			return unbuilt('declaration.type.alias.associated.bounds', value);
+	}
+};
+type declaration_type_alias_associated$217_bounds$item$Item =
+	| _I31
+	| RustMap['narrowings']['declaration.type.alias.associated']['bounds']['identifier.qualified'];
+const declaration_type_alias_associated$217_bounds$item = (
+	value: declaration_type_alias_associated$Slots['bounds']
+) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '!':
+				return 254;
+			case '()':
+				return 244;
+			case 'bool':
+				return 75;
+			case 'char':
+				return 77;
+			case 'f32':
+				return 73;
+			case 'f64':
+				return 74;
+			case 'i128':
+				return 70;
+			case 'i16':
+				return 64;
+			case 'i32':
+				return 66;
+			case 'i64':
+				return 68;
+			case 'i8':
+				return 62;
+			case 'isize':
+				return 71;
+			case 'str':
+				return 76;
+			case 'u128':
+				return 69;
+			case 'u16':
+				return 63;
+			case 'u32':
+				return 65;
+			case 'u64':
+				return 67;
+			case 'u8':
+				return 61;
+			case 'usize':
+				return 72;
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'TraitBounds.bounds'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TraitBounds.bounds'));
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.type.alias.associated.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 219, 220, 240, 241, 243, 244, 246, 252,
+					253, 254, 255, 256, 265, 341, 365, 367, 392, 398, 399, 502
+				]
+			)
+		)
+			return value;
+		if (seated(value, [263])) {
+			if (seated(nameOf(value), [129])) return unseated('identifier.qualified.name', nameOf(value));
+			return value;
+		}
+		return unseated('declaration.type.alias.associated.bounds', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.alias.associated.bounds', value);
+	switch (value.$path) {
+		case 'higher_ranked':
+		case 'clause.bounds.higher_ranked':
+			return clause_bounds_higher_ranked$219(value);
+		case 'removed':
+		case 'clause.bounds.removed':
+			return clause_bounds_removed$220(value);
+		case 'predicate':
+		case 'element.predicate':
+			return unbuilt('declaration.type.alias.associated.bounds', value);
+		case 'predicate.lifetime':
+		case 'element.predicate.lifetime':
+			return unbuilt('declaration.type.alias.associated.bounds', value);
+		case 'identifier.lifetime':
+			return identifier_lifetime$240(value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$265(value);
+		case 'simple':
+		case 'identifier':
+		case 'identifier.simple':
+			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TraitBounds.bounds'));
+		case 'abstract':
+		case 'type.abstract':
+			return type_abstract$255(value);
+		case 'dynamic':
+		case 'type.dynamic':
+			return type_dynamic$256(value);
+		case 'macro':
+		case 'type.expression.call.macro':
+			return type_expression_call_macro$502(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$367(value);
+		case 'sized':
+		case 'type.expression.collection.list.sized':
+			return type_expression_collection_list_sized$241(value);
+		case 'tuple':
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$243(value);
+		case 'function':
+		case 'type.expression.function':
+			return type_expression_function$392(value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$246(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$365(value);
+		case 'reference':
+		case 'type.expression.reference':
+			return type_expression_reference$252(value);
+		case 'raw':
+		case 'type.expression.reference.raw':
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined)
+				return type_expression_reference_raw$399(value);
+			return type_expression_reference_raw$398(value);
+		default:
+			return unbuilt('declaration.type.alias.associated.bounds', value);
+	}
+};
+type declaration_type_alias_associated$217_name$Item = _I12;
+const declaration_type_alias_associated$217_name = (value: declaration_type_alias_associated$217_name$Item) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'AssociatedType.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'AssociatedType.name'));
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.type.alias.associated.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1])) return value;
+		return unseated('declaration.type.alias.associated.name', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.alias.associated.name', value);
+	switch (value.$path) {
+		case 'identifier':
+		case 'identifier.simple':
+			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AssociatedType.name'));
+		default:
+			return unbuilt('declaration.type.alias.associated.name', value);
+	}
+};
+type declaration_type_alias_associated$217_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.alias.associated']['typeParameters'];
+const declaration_type_alias_associated$217_typeParameters$item = (
+	value: declaration_type_alias_associated$Slots['typeParameters']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.type.alias.associated.typeParameters', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.type.alias.associated.typeParameters',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [456])) return value;
+		if (seated(value, [222, 223, 224])) return value;
+		return unseated('declaration.type.alias.associated.typeParameters', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.alias.associated.typeParameters', value);
+	switch (value.$path) {
+		case 'type_parameter':
+		case 'declaration.type_parameter':
+			return (value.attributes ?? []).length === 0
+				? declaration_type_parameter$223(value)
+				: {
+						content: declaration_type_parameter$223(value),
+						attributeItems:
+							(value.attributes ?? []).length === 0
+								? undefined
+								: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
+					};
+		case 'lifetime':
+		case 'declaration.type_parameter.lifetime':
+			return (value.attributes ?? []).length === 0
+				? declaration_type_parameter_lifetime$224(value)
+				: {
+						content: declaration_type_parameter_lifetime$224(value),
+						attributeItems:
+							(value.attributes ?? []).length === 0
+								? undefined
+								: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
+					};
+		case 'value':
+		case 'declaration.type_parameter.value':
+			return (value.attributes ?? []).length === 0
+				? declaration_type_parameter_value$222(value)
+				: {
+						content: declaration_type_parameter_value$222(value),
+						attributeItems:
+							(value.attributes ?? []).length === 0
+								? undefined
+								: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
+					};
+		default:
+			return unbuilt('declaration.type.alias.associated.typeParameters', value);
+	}
+};
+type declaration_type_alias_private$210_bounds$Item = _I14;
+const declaration_type_alias_private$210_bounds = (value: declaration_type_alias_private$Slots['bounds']) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.type.alias.private.bounds', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.type.alias.private.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [214, 394, 395])) return value;
+		return unseated('declaration.type.alias.private.bounds', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.alias.private.bounds', value);
+	switch (value.$path) {
+		case 'predicate':
+		case 'element.predicate':
+			return element_predicate$395(value);
+		case 'lifetime':
+		case 'element.predicate.lifetime':
+			return element_predicate_lifetime$394(value);
+		default:
+			return unbuilt('declaration.type.alias.private.bounds', value);
+	}
+};
+type declaration_type_alias_private$210_bounds$1$Item = _I14;
+const declaration_type_alias_private$210_bounds$1 = (value: declaration_type_alias_private$Slots['bounds']) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.type.alias.private.bounds', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.type.alias.private.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [214, 394, 395])) return value;
+		return unseated('declaration.type.alias.private.bounds', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.alias.private.bounds', value);
+	switch (value.$path) {
+		case 'predicate':
+		case 'element.predicate':
+			return element_predicate$395(value);
+		case 'lifetime':
+		case 'element.predicate.lifetime':
+			return element_predicate_lifetime$394(value);
+		default:
+			return unbuilt('declaration.type.alias.private.bounds', value);
+	}
+};
+type declaration_type_alias_private$210_name$Item = _I12;
+const declaration_type_alias_private$210_name = (value: declaration_type_alias_private$210_name$Item) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.name'));
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.type.alias.private.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1])) return value;
+		return unseated('declaration.type.alias.private.name', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.alias.private.name', value);
+	switch (value.$path) {
+		case 'identifier':
+		case 'identifier.simple':
+			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeItem.name'));
+		default:
+			return unbuilt('declaration.type.alias.private.name', value);
+	}
+};
+type declaration_type_alias_private$210_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.alias.private']['typeParameters'];
+const declaration_type_alias_private$210_typeParameters$item = (
+	value: declaration_type_alias_private$Slots['typeParameters']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.type.alias.private.typeParameters', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.type.alias.private.typeParameters',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [456])) return value;
+		if (seated(value, [222, 223, 224])) return value;
+		return unseated('declaration.type.alias.private.typeParameters', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.alias.private.typeParameters', value);
+	switch (value.$path) {
+		case 'type_parameter':
+		case 'declaration.type_parameter':
+			return (value.attributes ?? []).length === 0
+				? declaration_type_parameter$223(value)
+				: {
+						content: declaration_type_parameter$223(value),
+						attributeItems:
+							(value.attributes ?? []).length === 0
+								? undefined
+								: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
+					};
+		case 'lifetime':
+		case 'declaration.type_parameter.lifetime':
+			return (value.attributes ?? []).length === 0
+				? declaration_type_parameter_lifetime$224(value)
+				: {
+						content: declaration_type_parameter_lifetime$224(value),
+						attributeItems:
+							(value.attributes ?? []).length === 0
+								? undefined
+								: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
+					};
+		case 'value':
+		case 'declaration.type_parameter.value':
+			return (value.attributes ?? []).length === 0
+				? declaration_type_parameter_value$222(value)
+				: {
+						content: declaration_type_parameter_value$222(value),
+						attributeItems:
+							(value.attributes ?? []).length === 0
+								? undefined
+								: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
+					};
+		default:
+			return unbuilt('declaration.type.alias.private.typeParameters', value);
+	}
+};
+type declaration_type_alias_private$210_value$Item =
+	| _I13
+	| RustMap['narrowings']['declaration.type.alias.private']['value']['identifier.qualified'];
+const declaration_type_alias_private$210_value = (value: declaration_type_alias_private$Slots['value']) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '!':
+				return 254;
+			case '()':
+				return 244;
+			case 'bool':
+				return 75;
+			case 'char':
+				return 77;
+			case 'f32':
+				return 73;
+			case 'f64':
+				return 74;
+			case 'i128':
+				return 70;
+			case 'i16':
+				return 64;
+			case 'i32':
+				return 66;
+			case 'i64':
+				return 68;
+			case 'i8':
+				return 62;
+			case 'isize':
+				return 71;
+			case 'str':
+				return 76;
+			case 'u128':
+				return 69;
+			case 'u16':
+				return 63;
+			case 'u32':
+				return 65;
+			case 'u64':
+				return 67;
+			case 'u8':
+				return 61;
+			case 'usize':
+				return 72;
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.value'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.value'));
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.type.alias.private.value', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 238, 241, 242, 243, 244, 246, 248, 252,
+					253, 254, 255, 256, 265, 341, 365, 367, 392, 393, 398, 399, 502
+				]
+			)
+		)
+			return value;
+		if (seated(value, [263])) {
+			if (seated(nameOf(value), [129])) return unseated('identifier.qualified.name', nameOf(value));
+			return value;
+		}
+		return unseated('declaration.type.alias.private.value', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.alias.private.value', value);
+	switch (value.$path) {
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$265(value);
+		case 'simple':
+		case 'identifier':
+		case 'identifier.simple':
+			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeItem.value'));
+		case 'abstract':
+		case 'type.abstract':
+			return type_abstract$255(value);
+		case 'dynamic':
+		case 'type.dynamic':
+			return type_dynamic$256(value);
+		case 'bare':
+		case 'type.dynamic.bare':
+			return type_dynamic_bare$248(value);
+		case 'macro':
+		case 'type.expression.call.macro':
+			return type_expression_call_macro$502(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$367(value);
+		case 'sized':
+		case 'type.expression.collection.list.sized':
+			return type_expression_collection_list_sized$241(value);
+		case 'tuple':
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$243(value);
+		case 'function':
+		case 'type.expression.function':
+			if (value.trait !== undefined && value.typeParameters === undefined) return type_expression_function$392(value);
+			return type_expression_function$393(value);
+		case 'extern':
+		case 'type.expression.function.extern':
+			return type_expression_function_extern$393(value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$246(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$365(value);
+		case 'reference':
+		case 'type.expression.reference':
+			return type_expression_reference$252(value);
+		case 'raw':
+		case 'type.expression.reference.raw':
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined)
+				return type_expression_reference_raw$399(value);
+			return type_expression_reference_raw$398(value);
+		default:
+			return unbuilt('declaration.type.alias.private.value', value);
+	}
+};
+type declaration_type_alias_public$210_bounds$Item = _I14;
+const declaration_type_alias_public$210_bounds = (value: declaration_type_alias_public$Slots['bounds']) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.type.alias.public.bounds', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.type.alias.public.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [214, 394, 395])) return value;
+		return unseated('declaration.type.alias.public.bounds', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.alias.public.bounds', value);
+	switch (value.$path) {
+		case 'predicate':
+		case 'element.predicate':
+			return element_predicate$395(value);
+		case 'lifetime':
+		case 'element.predicate.lifetime':
+			return element_predicate_lifetime$394(value);
+		default:
+			return unbuilt('declaration.type.alias.public.bounds', value);
+	}
+};
+type declaration_type_alias_public$210_bounds$1$Item = _I14;
+const declaration_type_alias_public$210_bounds$1 = (value: declaration_type_alias_public$Slots['bounds']) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.type.alias.public.bounds', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.type.alias.public.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [214, 394, 395])) return value;
+		return unseated('declaration.type.alias.public.bounds', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.alias.public.bounds', value);
+	switch (value.$path) {
+		case 'predicate':
+		case 'element.predicate':
+			return element_predicate$395(value);
+		case 'lifetime':
+		case 'element.predicate.lifetime':
+			return element_predicate_lifetime$394(value);
+		default:
+			return unbuilt('declaration.type.alias.public.bounds', value);
+	}
+};
+type declaration_type_alias_public$210_name$Item = _I12;
+const declaration_type_alias_public$210_name = (value: declaration_type_alias_public$210_name$Item) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.name'));
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.type.alias.public.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1])) return value;
+		return unseated('declaration.type.alias.public.name', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.alias.public.name', value);
+	switch (value.$path) {
+		case 'identifier':
+		case 'identifier.simple':
+			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeItem.name'));
+		default:
+			return unbuilt('declaration.type.alias.public.name', value);
+	}
+};
+type declaration_type_alias_public$210_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.alias.public']['typeParameters'];
+const declaration_type_alias_public$210_typeParameters$item = (
+	value: declaration_type_alias_public$Slots['typeParameters']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.type.alias.public.typeParameters', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.type.alias.public.typeParameters',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [456])) return value;
+		if (seated(value, [222, 223, 224])) return value;
+		return unseated('declaration.type.alias.public.typeParameters', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.alias.public.typeParameters', value);
+	switch (value.$path) {
+		case 'type_parameter':
+		case 'declaration.type_parameter':
+			return (value.attributes ?? []).length === 0
+				? declaration_type_parameter$223(value)
+				: {
+						content: declaration_type_parameter$223(value),
+						attributeItems:
+							(value.attributes ?? []).length === 0
+								? undefined
+								: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
+					};
+		case 'lifetime':
+		case 'declaration.type_parameter.lifetime':
+			return (value.attributes ?? []).length === 0
+				? declaration_type_parameter_lifetime$224(value)
+				: {
+						content: declaration_type_parameter_lifetime$224(value),
+						attributeItems:
+							(value.attributes ?? []).length === 0
+								? undefined
+								: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
+					};
+		case 'value':
+		case 'declaration.type_parameter.value':
+			return (value.attributes ?? []).length === 0
+				? declaration_type_parameter_value$222(value)
+				: {
+						content: declaration_type_parameter_value$222(value),
+						attributeItems:
+							(value.attributes ?? []).length === 0
+								? undefined
+								: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
+					};
+		default:
+			return unbuilt('declaration.type.alias.public.typeParameters', value);
+	}
+};
+type declaration_type_alias_public$210_value$Item =
+	| _I13
+	| RustMap['narrowings']['declaration.type.alias.public']['value']['identifier.qualified'];
+const declaration_type_alias_public$210_value = (value: declaration_type_alias_public$Slots['value']) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '!':
+				return 254;
+			case '()':
+				return 244;
+			case 'bool':
+				return 75;
+			case 'char':
+				return 77;
+			case 'f32':
+				return 73;
+			case 'f64':
+				return 74;
+			case 'i128':
+				return 70;
+			case 'i16':
+				return 64;
+			case 'i32':
+				return 66;
+			case 'i64':
+				return 68;
+			case 'i8':
+				return 62;
+			case 'isize':
+				return 71;
+			case 'str':
+				return 76;
+			case 'u128':
+				return 69;
+			case 'u16':
+				return 63;
+			case 'u32':
+				return 65;
+			case 'u64':
+				return 67;
+			case 'u8':
+				return 61;
+			case 'usize':
+				return 72;
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.value'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.value'));
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.type.alias.public.value', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 238, 241, 242, 243, 244, 246, 248, 252,
+					253, 254, 255, 256, 265, 341, 365, 367, 392, 393, 398, 399, 502
+				]
+			)
+		)
+			return value;
+		if (seated(value, [263])) {
+			if (seated(nameOf(value), [129])) return unseated('identifier.qualified.name', nameOf(value));
+			return value;
+		}
+		return unseated('declaration.type.alias.public.value', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.alias.public.value', value);
+	switch (value.$path) {
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$265(value);
+		case 'simple':
+		case 'identifier':
+		case 'identifier.simple':
+			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeItem.value'));
+		case 'abstract':
+		case 'type.abstract':
+			return type_abstract$255(value);
+		case 'dynamic':
+		case 'type.dynamic':
+			return type_dynamic$256(value);
+		case 'bare':
+		case 'type.dynamic.bare':
+			return type_dynamic_bare$248(value);
+		case 'macro':
+		case 'type.expression.call.macro':
+			return type_expression_call_macro$502(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$367(value);
+		case 'sized':
+		case 'type.expression.collection.list.sized':
+			return type_expression_collection_list_sized$241(value);
+		case 'tuple':
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$243(value);
+		case 'function':
+		case 'type.expression.function':
+			if (value.trait !== undefined && value.typeParameters === undefined) return type_expression_function$392(value);
+			return type_expression_function$393(value);
+		case 'extern':
+		case 'type.expression.function.extern':
+			return type_expression_function_extern$393(value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$246(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$365(value);
+		case 'reference':
+		case 'type.expression.reference':
+			return type_expression_reference$252(value);
+		case 'raw':
+		case 'type.expression.reference.raw':
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined)
+				return type_expression_reference_raw$399(value);
+			return type_expression_reference_raw$398(value);
+		default:
+			return unbuilt('declaration.type.alias.public.value', value);
+	}
+};
+type declaration_type_alias_public_internal$210_bounds$Item = _I14;
+const declaration_type_alias_public_internal$210_bounds = (
+	value: declaration_type_alias_public_internal$Slots['bounds']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.type.alias.public.internal.bounds', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.type.alias.public.internal.bounds',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [214, 394, 395])) return value;
+		return unseated('declaration.type.alias.public.internal.bounds', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.alias.public.internal.bounds', value);
+	switch (value.$path) {
+		case 'predicate':
+		case 'element.predicate':
+			return element_predicate$395(value);
+		case 'lifetime':
+		case 'element.predicate.lifetime':
+			return element_predicate_lifetime$394(value);
+		default:
+			return unbuilt('declaration.type.alias.public.internal.bounds', value);
+	}
+};
+type declaration_type_alias_public_internal$210_bounds$1$Item = _I14;
+const declaration_type_alias_public_internal$210_bounds$1 = (
+	value: declaration_type_alias_public_internal$Slots['bounds']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.type.alias.public.internal.bounds', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.type.alias.public.internal.bounds',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [214, 394, 395])) return value;
+		return unseated('declaration.type.alias.public.internal.bounds', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.alias.public.internal.bounds', value);
+	switch (value.$path) {
+		case 'predicate':
+		case 'element.predicate':
+			return element_predicate$395(value);
+		case 'lifetime':
+		case 'element.predicate.lifetime':
+			return element_predicate_lifetime$394(value);
+		default:
+			return unbuilt('declaration.type.alias.public.internal.bounds', value);
+	}
+};
+type declaration_type_alias_public_internal$210_name$Item = _I12;
+const declaration_type_alias_public_internal$210_name = (
+	value: declaration_type_alias_public_internal$210_name$Item
+) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.name'));
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.type.alias.public.internal.name', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1])) return value;
+		return unseated('declaration.type.alias.public.internal.name', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.alias.public.internal.name', value);
+	switch (value.$path) {
+		case 'identifier':
+		case 'identifier.simple':
+			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeItem.name'));
+		default:
+			return unbuilt('declaration.type.alias.public.internal.name', value);
+	}
+};
+type declaration_type_alias_public_internal$210_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.alias.public.internal']['typeParameters'];
+const declaration_type_alias_public_internal$210_typeParameters$item = (
+	value: declaration_type_alias_public_internal$Slots['typeParameters']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.type.alias.public.internal.typeParameters', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.type.alias.public.internal.typeParameters',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [456])) return value;
+		if (seated(value, [222, 223, 224])) return value;
+		return unseated('declaration.type.alias.public.internal.typeParameters', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.alias.public.internal.typeParameters', value);
+	switch (value.$path) {
+		case 'type_parameter':
+		case 'declaration.type_parameter':
+			return (value.attributes ?? []).length === 0
+				? declaration_type_parameter$223(value)
+				: {
+						content: declaration_type_parameter$223(value),
+						attributeItems:
+							(value.attributes ?? []).length === 0
+								? undefined
+								: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
+					};
+		case 'lifetime':
+		case 'declaration.type_parameter.lifetime':
+			return (value.attributes ?? []).length === 0
+				? declaration_type_parameter_lifetime$224(value)
+				: {
+						content: declaration_type_parameter_lifetime$224(value),
+						attributeItems:
+							(value.attributes ?? []).length === 0
+								? undefined
+								: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
+					};
+		case 'value':
+		case 'declaration.type_parameter.value':
+			return (value.attributes ?? []).length === 0
+				? declaration_type_parameter_value$222(value)
+				: {
+						content: declaration_type_parameter_value$222(value),
+						attributeItems:
+							(value.attributes ?? []).length === 0
+								? undefined
+								: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
+					};
+		default:
+			return unbuilt('declaration.type.alias.public.internal.typeParameters', value);
+	}
+};
+type declaration_type_alias_public_internal$210_value$Item =
+	| _I13
+	| RustMap['narrowings']['declaration.type.alias.public.internal']['value']['identifier.qualified'];
+const declaration_type_alias_public_internal$210_value = (
+	value: declaration_type_alias_public_internal$Slots['value']
+) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '!':
+				return 254;
+			case '()':
+				return 244;
+			case 'bool':
+				return 75;
+			case 'char':
+				return 77;
+			case 'f32':
+				return 73;
+			case 'f64':
+				return 74;
+			case 'i128':
+				return 70;
+			case 'i16':
+				return 64;
+			case 'i32':
+				return 66;
+			case 'i64':
+				return 68;
+			case 'i8':
+				return 62;
+			case 'isize':
+				return 71;
+			case 'str':
+				return 76;
+			case 'u128':
+				return 69;
+			case 'u16':
+				return 63;
+			case 'u32':
+				return 65;
+			case 'u64':
+				return 67;
+			case 'u8':
+				return 61;
+			case 'usize':
+				return 72;
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.value'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.value'));
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.type.alias.public.internal.value',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 238, 241, 242, 243, 244, 246, 248, 252,
+					253, 254, 255, 256, 265, 341, 365, 367, 392, 393, 398, 399, 502
+				]
+			)
+		)
+			return value;
+		if (seated(value, [263])) {
+			if (seated(nameOf(value), [129])) return unseated('identifier.qualified.name', nameOf(value));
+			return value;
+		}
+		return unseated('declaration.type.alias.public.internal.value', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.alias.public.internal.value', value);
+	switch (value.$path) {
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$265(value);
+		case 'simple':
+		case 'identifier':
+		case 'identifier.simple':
+			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeItem.value'));
+		case 'abstract':
+		case 'type.abstract':
+			return type_abstract$255(value);
+		case 'dynamic':
+		case 'type.dynamic':
+			return type_dynamic$256(value);
+		case 'bare':
+		case 'type.dynamic.bare':
+			return type_dynamic_bare$248(value);
+		case 'macro':
+		case 'type.expression.call.macro':
+			return type_expression_call_macro$502(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$367(value);
+		case 'sized':
+		case 'type.expression.collection.list.sized':
+			return type_expression_collection_list_sized$241(value);
+		case 'tuple':
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$243(value);
+		case 'function':
+		case 'type.expression.function':
+			if (value.trait !== undefined && value.typeParameters === undefined) return type_expression_function$392(value);
+			return type_expression_function$393(value);
+		case 'extern':
+		case 'type.expression.function.extern':
+			return type_expression_function_extern$393(value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$246(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$365(value);
+		case 'reference':
+		case 'type.expression.reference':
+			return type_expression_reference$252(value);
+		case 'raw':
+		case 'type.expression.reference.raw':
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined)
+				return type_expression_reference_raw$399(value);
+			return type_expression_reference_raw$398(value);
+		default:
+			return unbuilt('declaration.type.alias.public.internal.value', value);
+	}
+};
+type declaration_type_alias_public_restricted$210_bounds$Item = _I14;
+const declaration_type_alias_public_restricted$210_bounds = (
+	value: declaration_type_alias_public_restricted$Slots['bounds']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.type.alias.public.restricted.bounds', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.type.alias.public.restricted.bounds',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [214, 394, 395])) return value;
+		return unseated('declaration.type.alias.public.restricted.bounds', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.alias.public.restricted.bounds', value);
+	switch (value.$path) {
+		case 'predicate':
+		case 'element.predicate':
+			return element_predicate$395(value);
+		case 'lifetime':
+		case 'element.predicate.lifetime':
+			return element_predicate_lifetime$394(value);
+		default:
+			return unbuilt('declaration.type.alias.public.restricted.bounds', value);
+	}
+};
+type declaration_type_alias_public_restricted$210_bounds$1$Item = _I14;
+const declaration_type_alias_public_restricted$210_bounds$1 = (
+	value: declaration_type_alias_public_restricted$Slots['bounds']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.type.alias.public.restricted.bounds', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.type.alias.public.restricted.bounds',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [214, 394, 395])) return value;
+		return unseated('declaration.type.alias.public.restricted.bounds', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.alias.public.restricted.bounds', value);
+	switch (value.$path) {
+		case 'predicate':
+		case 'element.predicate':
+			return element_predicate$395(value);
+		case 'lifetime':
+		case 'element.predicate.lifetime':
+			return element_predicate_lifetime$394(value);
+		default:
+			return unbuilt('declaration.type.alias.public.restricted.bounds', value);
+	}
+};
+type declaration_type_alias_public_restricted$210_name$Item = _I12;
+const declaration_type_alias_public_restricted$210_name = (
+	value: declaration_type_alias_public_restricted$210_name$Item
+) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.name'));
+		return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.name'));
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.type.alias.public.restricted.name',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [1])) return value;
+		return unseated('declaration.type.alias.public.restricted.name', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.alias.public.restricted.name', value);
+	switch (value.$path) {
+		case 'identifier':
+		case 'identifier.simple':
+			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeItem.name'));
+		default:
+			return unbuilt('declaration.type.alias.public.restricted.name', value);
+	}
+};
+type declaration_type_alias_public_restricted$210_path$Item =
+	| _I2
+	| RustMap['narrowings']['declaration.type.alias.public.restricted']['path']['identifier.qualified'];
+const declaration_type_alias_public_restricted$210_path = (
+	value: declaration_type_alias_public_restricted$Slots['path']
+) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'super':
+				return 129;
+			default:
+				return untexted('declaration.type.alias.public.restricted.path', value);
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.type.alias.public.restricted.path',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [129])) return value;
+		return unseated('declaration.type.alias.public.restricted.path', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.alias.public.restricted.path', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.type.alias.public.restricted.path', value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return unbuilt('declaration.type.alias.public.restricted.path', value);
+		case 'simple':
+		case 'identifier':
+		case 'identifier.simple':
+			if (value.$value === 'super') return identifier_simple$129(value);
+			return unbuilt('declaration.type.alias.public.restricted.path', value);
+		default:
+			return unbuilt('declaration.type.alias.public.restricted.path', value);
+	}
+};
+type declaration_type_alias_public_restricted$210_path$1$Item =
+	| _I2
+	| RustMap['narrowings']['declaration.type.alias.public.restricted']['path']['identifier.qualified'];
+const declaration_type_alias_public_restricted$210_path$1 = (
+	value: declaration_type_alias_public_restricted$Slots['path']
+) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'crate':
+				return 130;
+			case 'self':
+				return 504;
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
+					if (value === 'crate') return 130;
+					if (value === 'self') return 504;
+					if (value === 'super') return 129;
+					return b.identifier(admittedWord(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
+				}
+				if (value === 'crate') return 130;
+				if (value === 'self') return 504;
+				if (value === 'super') return 129;
+				return b.identifier(admittedWord(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.type.alias.public.restricted.path',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 130, 263, 504])) return value;
+		return unseated('declaration.type.alias.public.restricted.path', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.alias.public.restricted.path', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.type.alias.public.restricted.path', value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$263(value);
+		case 'simple':
+		case 'identifier':
+		case 'identifier.simple':
+			if (value.$value === 'crate') return identifier_simple$130(value);
+			if (value.$value === 'self') return identifier_simple$504(value);
+			return statesOnly(value, 'crate')
+				? 130
+				: statesOnly(value, 'self')
+					? 504
+					: statesOnly(value, 'super')
+						? 129
+						: identifier_simple$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
+		default:
+			return unbuilt('declaration.type.alias.public.restricted.path', value);
+	}
+};
+type declaration_type_alias_public_restricted$210_typeParameters$item$Item =
+	| _I5
+	| RustMap['wrappers']['declaration.type.alias.public.restricted']['typeParameters'];
+const declaration_type_alias_public_restricted$210_typeParameters$item = (
+	value: declaration_type_alias_public_restricted$Slots['typeParameters']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.type.alias.public.restricted.typeParameters', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.type.alias.public.restricted.typeParameters',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [456])) return value;
+		if (seated(value, [222, 223, 224])) return value;
+		return unseated('declaration.type.alias.public.restricted.typeParameters', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.alias.public.restricted.typeParameters', value);
+	switch (value.$path) {
+		case 'type_parameter':
+		case 'declaration.type_parameter':
+			return (value.attributes ?? []).length === 0
+				? declaration_type_parameter$223(value)
+				: {
+						content: declaration_type_parameter$223(value),
+						attributeItems:
+							(value.attributes ?? []).length === 0
+								? undefined
+								: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
+					};
+		case 'lifetime':
+		case 'declaration.type_parameter.lifetime':
+			return (value.attributes ?? []).length === 0
+				? declaration_type_parameter_lifetime$224(value)
+				: {
+						content: declaration_type_parameter_lifetime$224(value),
+						attributeItems:
+							(value.attributes ?? []).length === 0
+								? undefined
+								: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
+					};
+		case 'value':
+		case 'declaration.type_parameter.value':
+			return (value.attributes ?? []).length === 0
+				? declaration_type_parameter_value$222(value)
+				: {
+						content: declaration_type_parameter_value$222(value),
+						attributeItems:
+							(value.attributes ?? []).length === 0
+								? undefined
+								: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
+					};
+		default:
+			return unbuilt('declaration.type.alias.public.restricted.typeParameters', value);
+	}
+};
+type declaration_type_alias_public_restricted$210_value$Item =
+	| _I13
+	| RustMap['narrowings']['declaration.type.alias.public.restricted']['value']['identifier.qualified'];
+const declaration_type_alias_public_restricted$210_value = (
+	value: declaration_type_alias_public_restricted$Slots['value']
+) => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case '!':
+				return 254;
+			case '()':
+				return 244;
+			case 'bool':
+				return 75;
+			case 'char':
+				return 77;
+			case 'f32':
+				return 73;
+			case 'f64':
+				return 74;
+			case 'i128':
+				return 70;
+			case 'i16':
+				return 64;
+			case 'i32':
+				return 66;
+			case 'i64':
+				return 68;
+			case 'i8':
+				return 62;
+			case 'isize':
+				return 71;
+			case 'str':
+				return 76;
+			case 'u128':
+				return 69;
+			case 'u16':
+				return 63;
+			case 'u32':
+				return 65;
+			case 'u64':
+				return 67;
+			case 'u8':
+				return 61;
+			case 'usize':
+				return 72;
+			default:
+				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+					return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.value'));
+				return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.value'));
+		}
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.type.alias.public.restricted.value',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (
+			seated(
+				value,
+				[
+					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 238, 241, 242, 243, 244, 246, 248, 252,
+					253, 254, 255, 256, 265, 341, 365, 367, 392, 393, 398, 399, 502
+				]
+			)
+		)
+			return value;
+		if (seated(value, [263])) {
+			if (seated(nameOf(value), [129])) return unseated('identifier.qualified.name', nameOf(value));
+			return value;
+		}
+		return unseated('declaration.type.alias.public.restricted.value', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.type.alias.public.restricted.value', value);
+	switch (value.$path) {
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$265(value);
+		case 'simple':
+		case 'identifier':
+		case 'identifier.simple':
+			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeItem.value'));
+		case 'abstract':
+		case 'type.abstract':
+			return type_abstract$255(value);
+		case 'dynamic':
+		case 'type.dynamic':
+			return type_dynamic$256(value);
+		case 'bare':
+		case 'type.dynamic.bare':
+			return type_dynamic_bare$248(value);
+		case 'macro':
+		case 'type.expression.call.macro':
+			return type_expression_call_macro$502(value);
+		case 'list':
+		case 'type.expression.collection.list':
+			return type_expression_collection_list$367(value);
+		case 'sized':
+		case 'type.expression.collection.list.sized':
+			return type_expression_collection_list_sized$241(value);
+		case 'tuple':
+		case 'type.expression.collection.tuple':
+			return type_expression_collection_tuple$243(value);
+		case 'function':
+		case 'type.expression.function':
+			if (value.trait !== undefined && value.typeParameters === undefined) return type_expression_function$392(value);
+			return type_expression_function$393(value);
+		case 'extern':
+		case 'type.expression.function.extern':
+			return type_expression_function_extern$393(value);
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return type_expression_instantiation$246(value);
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return type_expression_parenthesized$365(value);
+		case 'reference':
+		case 'type.expression.reference':
+			return type_expression_reference$252(value);
+		case 'raw':
+		case 'type.expression.reference.raw':
+			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined)
+				return type_expression_reference_raw$399(value);
+			return type_expression_reference_raw$398(value);
+		default:
+			return unbuilt('declaration.type.alias.public.restricted.value', value);
+	}
+};
+type declaration_type_enum$201_bounds$Item = _I14;
 const declaration_type_enum$201_bounds = (value: declaration_type_enum$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.enum.bounds', value);
@@ -103888,7 +105569,7 @@ const declaration_type_enum$201_bounds = (value: declaration_type_enum$Slots['bo
 			return unbuilt('declaration.type.enum.bounds', value);
 	}
 };
-type declaration_type_enum$201_members$item$Item = _I31 | RustMap['wrappers']['declaration.type.enum']['members'];
+type declaration_type_enum$201_members$item$Item = _I32 | RustMap['wrappers']['declaration.type.enum']['members'];
 const declaration_type_enum$201_members$item = (value: declaration_type_enum$Slots['members']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.enum.members', value);
@@ -104072,7 +105753,7 @@ const declaration_type_enum$201_members$item = (value: declaration_type_enum$Slo
 			return unbuilt('declaration.type.enum.members', value);
 	}
 };
-type declaration_type_enum$201_name$Item = _I14;
+type declaration_type_enum$201_name$Item = _I12;
 const declaration_type_enum$201_name = (value: declaration_type_enum$201_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -104149,7 +105830,7 @@ const declaration_type_enum$201_typeParameters$item = (value: declaration_type_e
 			return unbuilt('declaration.type.enum.typeParameters', value);
 	}
 };
-type declaration_type_enum_private$201_bounds$Item = _I16;
+type declaration_type_enum_private$201_bounds$Item = _I14;
 const declaration_type_enum_private$201_bounds = (value: declaration_type_enum_private$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.enum.private.bounds', value);
@@ -104174,7 +105855,7 @@ const declaration_type_enum_private$201_bounds = (value: declaration_type_enum_p
 	}
 };
 type declaration_type_enum_private$201_members$item$Item =
-	| _I31
+	| _I32
 	| RustMap['wrappers']['declaration.type.enum.private']['members'];
 const declaration_type_enum_private$201_members$item = (value: declaration_type_enum_private$Slots['members']) => {
 	if (typeof value === 'string') {
@@ -104359,7 +106040,7 @@ const declaration_type_enum_private$201_members$item = (value: declaration_type_
 			return unbuilt('declaration.type.enum.private.members', value);
 	}
 };
-type declaration_type_enum_private$201_name$Item = _I14;
+type declaration_type_enum_private$201_name$Item = _I12;
 const declaration_type_enum_private$201_name = (value: declaration_type_enum_private$201_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -104442,7 +106123,7 @@ const declaration_type_enum_private$201_typeParameters$item = (
 			return unbuilt('declaration.type.enum.private.typeParameters', value);
 	}
 };
-type declaration_type_enum_public$201_bounds$Item = _I16;
+type declaration_type_enum_public$201_bounds$Item = _I14;
 const declaration_type_enum_public$201_bounds = (value: declaration_type_enum_public$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.enum.public.bounds', value);
@@ -104467,7 +106148,7 @@ const declaration_type_enum_public$201_bounds = (value: declaration_type_enum_pu
 	}
 };
 type declaration_type_enum_public$201_members$item$Item =
-	| _I31
+	| _I32
 	| RustMap['wrappers']['declaration.type.enum.public']['members'];
 const declaration_type_enum_public$201_members$item = (value: declaration_type_enum_public$Slots['members']) => {
 	if (typeof value === 'string') {
@@ -104652,7 +106333,7 @@ const declaration_type_enum_public$201_members$item = (value: declaration_type_e
 			return unbuilt('declaration.type.enum.public.members', value);
 	}
 };
-type declaration_type_enum_public$201_name$Item = _I14;
+type declaration_type_enum_public$201_name$Item = _I12;
 const declaration_type_enum_public$201_name = (value: declaration_type_enum_public$201_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -104731,7 +106412,7 @@ const declaration_type_enum_public$201_typeParameters$item = (
 			return unbuilt('declaration.type.enum.public.typeParameters', value);
 	}
 };
-type declaration_type_enum_public_internal$201_bounds$Item = _I16;
+type declaration_type_enum_public_internal$201_bounds$Item = _I14;
 const declaration_type_enum_public_internal$201_bounds = (
 	value: declaration_type_enum_public_internal$Slots['bounds']
 ) => {
@@ -104762,7 +106443,7 @@ const declaration_type_enum_public_internal$201_bounds = (
 	}
 };
 type declaration_type_enum_public_internal$201_members$item$Item =
-	| _I31
+	| _I32
 	| RustMap['wrappers']['declaration.type.enum.public.internal']['members'];
 const declaration_type_enum_public_internal$201_members$item = (
 	value: declaration_type_enum_public_internal$Slots['members']
@@ -104953,7 +106634,7 @@ const declaration_type_enum_public_internal$201_members$item = (
 			return unbuilt('declaration.type.enum.public.internal.members', value);
 	}
 };
-type declaration_type_enum_public_internal$201_name$Item = _I14;
+type declaration_type_enum_public_internal$201_name$Item = _I12;
 const declaration_type_enum_public_internal$201_name = (value: declaration_type_enum_public_internal$201_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -105036,7 +106717,7 @@ const declaration_type_enum_public_internal$201_typeParameters$item = (
 			return unbuilt('declaration.type.enum.public.internal.typeParameters', value);
 	}
 };
-type declaration_type_enum_public_restricted$201_bounds$Item = _I16;
+type declaration_type_enum_public_restricted$201_bounds$Item = _I14;
 const declaration_type_enum_public_restricted$201_bounds = (
 	value: declaration_type_enum_public_restricted$Slots['bounds']
 ) => {
@@ -105067,7 +106748,7 @@ const declaration_type_enum_public_restricted$201_bounds = (
 	}
 };
 type declaration_type_enum_public_restricted$201_members$item$Item =
-	| _I31
+	| _I32
 	| RustMap['wrappers']['declaration.type.enum.public.restricted']['members'];
 const declaration_type_enum_public_restricted$201_members$item = (
 	value: declaration_type_enum_public_restricted$Slots['members']
@@ -105258,7 +106939,7 @@ const declaration_type_enum_public_restricted$201_members$item = (
 			return unbuilt('declaration.type.enum.public.restricted.members', value);
 	}
 };
-type declaration_type_enum_public_restricted$201_name$Item = _I14;
+type declaration_type_enum_public_restricted$201_name$Item = _I12;
 const declaration_type_enum_public_restricted$201_name = (
 	value: declaration_type_enum_public_restricted$201_name$Item
 ) => {
@@ -105447,7 +107128,7 @@ const declaration_type_enum_public_restricted$201_typeParameters$item = (
 			return unbuilt('declaration.type.enum.public.restricted.typeParameters', value);
 	}
 };
-type declaration_type_interface_trait$216_bounds$Item = _I16;
+type declaration_type_interface_trait$216_bounds$Item = _I14;
 const declaration_type_interface_trait$216_bounds = (value: declaration_type_interface_trait$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.interface.trait.bounds', value);
@@ -105472,7 +107153,7 @@ const declaration_type_interface_trait$216_bounds = (value: declaration_type_int
 	}
 };
 type declaration_type_interface_trait$216_extends$item$Item =
-	| _I32
+	| _I33
 	| RustMap['narrowings']['declaration.type.interface.trait']['extends']['identifier.qualified'];
 const declaration_type_interface_trait$216_extends$item = (
 	value: declaration_type_interface_trait$Slots['extends']
@@ -105601,7 +107282,7 @@ const declaration_type_interface_trait$216_extends$item = (
 	}
 };
 type declaration_type_interface_trait$216_members$item$Item =
-	| _I33
+	| _I34
 	| RustMap['wrappers']['declaration.type.interface.trait']['members'];
 const declaration_type_interface_trait$216_members$item = (
 	value: declaration_type_interface_trait$Slots['members']
@@ -105833,6 +107514,24 @@ const declaration_type_interface_trait$216_members$item = (
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.type.interface.trait.members', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -105923,24 +107622,6 @@ const declaration_type_interface_trait$216_members$item = (
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -106000,7 +107681,7 @@ const declaration_type_interface_trait$216_members$item = (
 			return unbuilt('declaration.type.interface.trait.members', value);
 	}
 };
-type declaration_type_interface_trait$216_name$Item = _I14;
+type declaration_type_interface_trait$216_name$Item = _I12;
 const declaration_type_interface_trait$216_name = (value: declaration_type_interface_trait$216_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -106083,7 +107764,7 @@ const declaration_type_interface_trait$216_typeParameters$item = (
 			return unbuilt('declaration.type.interface.trait.typeParameters', value);
 	}
 };
-type declaration_type_interface_trait_private$216_bounds$Item = _I16;
+type declaration_type_interface_trait_private$216_bounds$Item = _I14;
 const declaration_type_interface_trait_private$216_bounds = (
 	value: declaration_type_interface_trait_private$Slots['bounds']
 ) => {
@@ -106114,7 +107795,7 @@ const declaration_type_interface_trait_private$216_bounds = (
 	}
 };
 type declaration_type_interface_trait_private$216_extends$item$Item =
-	| _I32
+	| _I33
 	| RustMap['narrowings']['declaration.type.interface.trait.private']['extends']['identifier.qualified'];
 const declaration_type_interface_trait_private$216_extends$item = (
 	value: declaration_type_interface_trait_private$Slots['extends']
@@ -106247,7 +107928,7 @@ const declaration_type_interface_trait_private$216_extends$item = (
 	}
 };
 type declaration_type_interface_trait_private$216_members$item$Item =
-	| _I33
+	| _I34
 	| RustMap['wrappers']['declaration.type.interface.trait.private']['members'];
 const declaration_type_interface_trait_private$216_members$item = (
 	value: declaration_type_interface_trait_private$Slots['members']
@@ -106483,6 +108164,24 @@ const declaration_type_interface_trait_private$216_members$item = (
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.type.interface.trait.private.members', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -106573,24 +108272,6 @@ const declaration_type_interface_trait_private$216_members$item = (
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -106650,7 +108331,7 @@ const declaration_type_interface_trait_private$216_members$item = (
 			return unbuilt('declaration.type.interface.trait.private.members', value);
 	}
 };
-type declaration_type_interface_trait_private$216_name$Item = _I14;
+type declaration_type_interface_trait_private$216_name$Item = _I12;
 const declaration_type_interface_trait_private$216_name = (
 	value: declaration_type_interface_trait_private$216_name$Item
 ) => {
@@ -106739,7 +108420,7 @@ const declaration_type_interface_trait_private$216_typeParameters$item = (
 			return unbuilt('declaration.type.interface.trait.private.typeParameters', value);
 	}
 };
-type declaration_type_interface_trait_public$216_bounds$Item = _I16;
+type declaration_type_interface_trait_public$216_bounds$Item = _I14;
 const declaration_type_interface_trait_public$216_bounds = (
 	value: declaration_type_interface_trait_public$Slots['bounds']
 ) => {
@@ -106770,7 +108451,7 @@ const declaration_type_interface_trait_public$216_bounds = (
 	}
 };
 type declaration_type_interface_trait_public$216_extends$item$Item =
-	| _I32
+	| _I33
 	| RustMap['narrowings']['declaration.type.interface.trait.public']['extends']['identifier.qualified'];
 const declaration_type_interface_trait_public$216_extends$item = (
 	value: declaration_type_interface_trait_public$Slots['extends']
@@ -106903,7 +108584,7 @@ const declaration_type_interface_trait_public$216_extends$item = (
 	}
 };
 type declaration_type_interface_trait_public$216_members$item$Item =
-	| _I33
+	| _I34
 	| RustMap['wrappers']['declaration.type.interface.trait.public']['members'];
 const declaration_type_interface_trait_public$216_members$item = (
 	value: declaration_type_interface_trait_public$Slots['members']
@@ -107139,6 +108820,24 @@ const declaration_type_interface_trait_public$216_members$item = (
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.type.interface.trait.public.members', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -107229,24 +108928,6 @@ const declaration_type_interface_trait_public$216_members$item = (
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -107306,7 +108987,7 @@ const declaration_type_interface_trait_public$216_members$item = (
 			return unbuilt('declaration.type.interface.trait.public.members', value);
 	}
 };
-type declaration_type_interface_trait_public$216_name$Item = _I14;
+type declaration_type_interface_trait_public$216_name$Item = _I12;
 const declaration_type_interface_trait_public$216_name = (
 	value: declaration_type_interface_trait_public$216_name$Item
 ) => {
@@ -107395,7 +109076,7 @@ const declaration_type_interface_trait_public$216_typeParameters$item = (
 			return unbuilt('declaration.type.interface.trait.public.typeParameters', value);
 	}
 };
-type declaration_type_interface_trait_public_internal$216_bounds$Item = _I16;
+type declaration_type_interface_trait_public_internal$216_bounds$Item = _I14;
 const declaration_type_interface_trait_public_internal$216_bounds = (
 	value: declaration_type_interface_trait_public_internal$Slots['bounds']
 ) => {
@@ -107426,7 +109107,7 @@ const declaration_type_interface_trait_public_internal$216_bounds = (
 	}
 };
 type declaration_type_interface_trait_public_internal$216_extends$item$Item =
-	| _I32
+	| _I33
 	| RustMap['narrowings']['declaration.type.interface.trait.public.internal']['extends']['identifier.qualified'];
 const declaration_type_interface_trait_public_internal$216_extends$item = (
 	value: declaration_type_interface_trait_public_internal$Slots['extends']
@@ -107559,7 +109240,7 @@ const declaration_type_interface_trait_public_internal$216_extends$item = (
 	}
 };
 type declaration_type_interface_trait_public_internal$216_members$item$Item =
-	| _I33
+	| _I34
 	| RustMap['wrappers']['declaration.type.interface.trait.public.internal']['members'];
 const declaration_type_interface_trait_public_internal$216_members$item = (
 	value: declaration_type_interface_trait_public_internal$Slots['members']
@@ -107795,6 +109476,24 @@ const declaration_type_interface_trait_public_internal$216_members$item = (
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.type.interface.trait.public.internal.members', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -107885,24 +109584,6 @@ const declaration_type_interface_trait_public_internal$216_members$item = (
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -107962,7 +109643,7 @@ const declaration_type_interface_trait_public_internal$216_members$item = (
 			return unbuilt('declaration.type.interface.trait.public.internal.members', value);
 	}
 };
-type declaration_type_interface_trait_public_internal$216_name$Item = _I14;
+type declaration_type_interface_trait_public_internal$216_name$Item = _I12;
 const declaration_type_interface_trait_public_internal$216_name = (
 	value: declaration_type_interface_trait_public_internal$216_name$Item
 ) => {
@@ -108051,7 +109732,7 @@ const declaration_type_interface_trait_public_internal$216_typeParameters$item =
 			return unbuilt('declaration.type.interface.trait.public.internal.typeParameters', value);
 	}
 };
-type declaration_type_interface_trait_public_restricted$216_bounds$Item = _I16;
+type declaration_type_interface_trait_public_restricted$216_bounds$Item = _I14;
 const declaration_type_interface_trait_public_restricted$216_bounds = (
 	value: declaration_type_interface_trait_public_restricted$Slots['bounds']
 ) => {
@@ -108082,7 +109763,7 @@ const declaration_type_interface_trait_public_restricted$216_bounds = (
 	}
 };
 type declaration_type_interface_trait_public_restricted$216_extends$item$Item =
-	| _I32
+	| _I33
 	| RustMap['narrowings']['declaration.type.interface.trait.public.restricted']['extends']['identifier.qualified'];
 const declaration_type_interface_trait_public_restricted$216_extends$item = (
 	value: declaration_type_interface_trait_public_restricted$Slots['extends']
@@ -108215,7 +109896,7 @@ const declaration_type_interface_trait_public_restricted$216_extends$item = (
 	}
 };
 type declaration_type_interface_trait_public_restricted$216_members$item$Item =
-	| _I33
+	| _I34
 	| RustMap['wrappers']['declaration.type.interface.trait.public.restricted']['members'];
 const declaration_type_interface_trait_public_restricted$216_members$item = (
 	value: declaration_type_interface_trait_public_restricted$Slots['members']
@@ -108451,6 +110132,24 @@ const declaration_type_interface_trait_public_restricted$216_members$item = (
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('declaration.type.interface.trait.public.restricted.members', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -108541,24 +110240,6 @@ const declaration_type_interface_trait_public_restricted$216_members$item = (
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -108618,7 +110299,7 @@ const declaration_type_interface_trait_public_restricted$216_members$item = (
 			return unbuilt('declaration.type.interface.trait.public.restricted.members', value);
 	}
 };
-type declaration_type_interface_trait_public_restricted$216_name$Item = _I14;
+type declaration_type_interface_trait_public_restricted$216_name$Item = _I12;
 const declaration_type_interface_trait_public_restricted$216_name = (
 	value: declaration_type_interface_trait_public_restricted$216_name$Item
 ) => {
@@ -108830,7 +110511,7 @@ const declaration_type_parameter$223_attributes = (value: declaration_type_param
 	}
 };
 type declaration_type_parameter$223_bounds$item$Item =
-	| _I32
+	| _I33
 	| RustMap['narrowings']['declaration.type_parameter']['bounds']['identifier.qualified'];
 const declaration_type_parameter$223_bounds$item = (value: declaration_type_parameter$Slots['bounds']) => {
 	if (typeof value === 'string') {
@@ -108957,7 +110638,7 @@ const declaration_type_parameter$223_bounds$item = (value: declaration_type_para
 	}
 };
 type declaration_type_parameter$223_default$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.type_parameter']['default']['identifier.qualified'];
 const declaration_type_parameter$223_default = (value: declaration_type_parameter$Slots['default']) => {
 	if (typeof value === 'string') {
@@ -109081,7 +110762,7 @@ const declaration_type_parameter$223_default = (value: declaration_type_paramete
 			return unbuilt('declaration.type_parameter.default', value);
 	}
 };
-type declaration_type_parameter$223_name$Item = _I14;
+type declaration_type_parameter$223_name$Item = _I12;
 const declaration_type_parameter$223_name = (value: declaration_type_parameter$223_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -109133,7 +110814,7 @@ const declaration_type_parameter_lifetime$224_attributes = (
 	}
 };
 type declaration_type_parameter_lifetime$224_bounds$item$Item =
-	| _I32
+	| _I33
 	| RustMap['narrowings']['declaration.type_parameter.lifetime']['bounds']['identifier.qualified'];
 const declaration_type_parameter_lifetime$224_bounds$item = (
 	value: declaration_type_parameter_lifetime$Slots['bounds']
@@ -109307,7 +110988,7 @@ const declaration_type_parameter_value$222_attributes = (
 			return unbuilt('declaration.type_parameter.value.attributes', value);
 	}
 };
-type declaration_type_parameter_value$222_default$Item = _I34;
+type declaration_type_parameter_value$222_default$Item = _I35;
 const declaration_type_parameter_value$222_default = (value: declaration_type_parameter_value$Slots['default']) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -109427,7 +111108,7 @@ const declaration_type_parameter_value$222_default = (value: declaration_type_pa
 			return unbuilt('declaration.type_parameter.value.default', value);
 	}
 };
-type declaration_type_parameter_value$222_name$Item = _I14;
+type declaration_type_parameter_value$222_name$Item = _I12;
 const declaration_type_parameter_value$222_name = (value: declaration_type_parameter_value$222_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -109451,7 +111132,7 @@ const declaration_type_parameter_value$222_name = (value: declaration_type_param
 	}
 };
 type declaration_type_parameter_value$222_type$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.type_parameter.value']['type']['identifier.qualified'];
 const declaration_type_parameter_value$222_type = (value: declaration_type_parameter_value$Slots['type']) => {
 	if (typeof value === 'string') {
@@ -109575,7 +111256,7 @@ const declaration_type_parameter_value$222_type = (value: declaration_type_param
 			return unbuilt('declaration.type_parameter.value.type', value);
 	}
 };
-type declaration_type_struct$453_bounds$Item = _I16;
+type declaration_type_struct$453_bounds$Item = _I14;
 const declaration_type_struct$453_bounds = (value: declaration_type_struct$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.struct.bounds', value);
@@ -109599,7 +111280,7 @@ const declaration_type_struct$453_bounds = (value: declaration_type_struct$Slots
 			return unbuilt('declaration.type.struct.bounds', value);
 	}
 };
-type declaration_type_struct$453_fields$item$Item = _I35 | RustMap['wrappers']['declaration.type.struct']['fields'];
+type declaration_type_struct$453_fields$item$Item = _I36 | RustMap['wrappers']['declaration.type.struct']['fields'];
 const declaration_type_struct$453_fields$item = (value: declaration_type_struct$Slots['fields']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.struct.fields', value);
@@ -109673,7 +111354,7 @@ const declaration_type_struct$453_fields$item = (value: declaration_type_struct$
 			return unbuilt('declaration.type.struct.fields', value);
 	}
 };
-type declaration_type_struct$453_fields$kind$Item = _I35 | RustMap['wrappers']['declaration.type.struct']['fields'];
+type declaration_type_struct$453_fields$kind$Item = _I36 | RustMap['wrappers']['declaration.type.struct']['fields'];
 const declaration_type_struct$453_fields$kind = (
 	value: declaration_type_struct$Slots['fields']
 ): number | undefined => {
@@ -109702,7 +111383,7 @@ const declaration_type_struct$453_fields$kind = (
 			return undefined;
 	}
 };
-type declaration_type_struct$453_name$Item = _I14;
+type declaration_type_struct$453_name$Item = _I12;
 const declaration_type_struct$453_name = (value: declaration_type_struct$453_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -109779,7 +111460,7 @@ const declaration_type_struct$453_typeParameters$item = (value: declaration_type
 			return unbuilt('declaration.type.struct.typeParameters', value);
 	}
 };
-type declaration_type_struct$454_bounds$Item = _I16;
+type declaration_type_struct$454_bounds$Item = _I14;
 const declaration_type_struct$454_bounds = (value: declaration_type_struct$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.struct.bounds', value);
@@ -109803,7 +111484,7 @@ const declaration_type_struct$454_bounds = (value: declaration_type_struct$Slots
 			return unbuilt('declaration.type.struct.bounds', value);
 	}
 };
-type declaration_type_struct$454_fields$item$Item = _I35 | RustMap['wrappers']['declaration.type.struct']['fields'];
+type declaration_type_struct$454_fields$item$Item = _I36 | RustMap['wrappers']['declaration.type.struct']['fields'];
 const declaration_type_struct$454_fields$item = (value: declaration_type_struct$Slots['fields']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.struct.fields', value);
@@ -109836,7 +111517,7 @@ const declaration_type_struct$454_fields$item = (value: declaration_type_struct$
 			return unbuilt('declaration.type.struct.fields', value);
 	}
 };
-type declaration_type_struct$454_fields$kind$Item = _I35 | RustMap['wrappers']['declaration.type.struct']['fields'];
+type declaration_type_struct$454_fields$kind$Item = _I36 | RustMap['wrappers']['declaration.type.struct']['fields'];
 const declaration_type_struct$454_fields$kind = (
 	value: declaration_type_struct$Slots['fields']
 ): number | undefined => {
@@ -109865,7 +111546,7 @@ const declaration_type_struct$454_fields$kind = (
 			return undefined;
 	}
 };
-type declaration_type_struct$454_name$Item = _I14;
+type declaration_type_struct$454_name$Item = _I12;
 const declaration_type_struct$454_name = (value: declaration_type_struct$454_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -109942,7 +111623,7 @@ const declaration_type_struct$454_typeParameters$item = (value: declaration_type
 			return unbuilt('declaration.type.struct.typeParameters', value);
 	}
 };
-type declaration_type_struct$455_bounds$Item = _I16;
+type declaration_type_struct$455_bounds$Item = _I14;
 const declaration_type_struct$455_bounds = (value: declaration_type_struct$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.struct.bounds', value);
@@ -109966,7 +111647,7 @@ const declaration_type_struct$455_bounds = (value: declaration_type_struct$Slots
 			return unbuilt('declaration.type.struct.bounds', value);
 	}
 };
-type declaration_type_struct$455_name$Item = _I14;
+type declaration_type_struct$455_name$Item = _I12;
 const declaration_type_struct$455_name = (value: declaration_type_struct$455_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -110043,7 +111724,7 @@ const declaration_type_struct$455_typeParameters$item = (value: declaration_type
 			return unbuilt('declaration.type.struct.typeParameters', value);
 	}
 };
-type declaration_type_struct_private$453_bounds$Item = _I16;
+type declaration_type_struct_private$453_bounds$Item = _I14;
 const declaration_type_struct_private$453_bounds = (value: declaration_type_struct_private$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.struct.private.bounds', value);
@@ -110143,7 +111824,7 @@ const declaration_type_struct_private$453_fields$item = (value: declaration_type
 			return unbuilt('declaration.type.struct.private.fields', value);
 	}
 };
-type declaration_type_struct_private$453_name$Item = _I14;
+type declaration_type_struct_private$453_name$Item = _I12;
 const declaration_type_struct_private$453_name = (value: declaration_type_struct_private$453_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -110226,7 +111907,7 @@ const declaration_type_struct_private$453_typeParameters$item = (
 			return unbuilt('declaration.type.struct.private.typeParameters', value);
 	}
 };
-type declaration_type_struct_public$453_bounds$Item = _I16;
+type declaration_type_struct_public$453_bounds$Item = _I14;
 const declaration_type_struct_public$453_bounds = (value: declaration_type_struct_public$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.struct.public.bounds', value);
@@ -110326,7 +112007,7 @@ const declaration_type_struct_public$453_fields$item = (value: declaration_type_
 			return unbuilt('declaration.type.struct.public.fields', value);
 	}
 };
-type declaration_type_struct_public$453_name$Item = _I14;
+type declaration_type_struct_public$453_name$Item = _I12;
 const declaration_type_struct_public$453_name = (value: declaration_type_struct_public$453_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -110409,7 +112090,7 @@ const declaration_type_struct_public$453_typeParameters$item = (
 			return unbuilt('declaration.type.struct.public.typeParameters', value);
 	}
 };
-type declaration_type_struct_public_internal$453_bounds$Item = _I16;
+type declaration_type_struct_public_internal$453_bounds$Item = _I14;
 const declaration_type_struct_public_internal$453_bounds = (
 	value: declaration_type_struct_public_internal$Slots['bounds']
 ) => {
@@ -110521,7 +112202,7 @@ const declaration_type_struct_public_internal$453_fields$item = (
 			return unbuilt('declaration.type.struct.public.internal.fields', value);
 	}
 };
-type declaration_type_struct_public_internal$453_name$Item = _I14;
+type declaration_type_struct_public_internal$453_name$Item = _I12;
 const declaration_type_struct_public_internal$453_name = (
 	value: declaration_type_struct_public_internal$453_name$Item
 ) => {
@@ -110610,7 +112291,7 @@ const declaration_type_struct_public_internal$453_typeParameters$item = (
 			return unbuilt('declaration.type.struct.public.internal.typeParameters', value);
 	}
 };
-type declaration_type_struct_public_restricted$453_bounds$Item = _I16;
+type declaration_type_struct_public_restricted$453_bounds$Item = _I14;
 const declaration_type_struct_public_restricted$453_bounds = (
 	value: declaration_type_struct_public_restricted$Slots['bounds']
 ) => {
@@ -110722,7 +112403,7 @@ const declaration_type_struct_public_restricted$453_fields$item = (
 			return unbuilt('declaration.type.struct.public.restricted.fields', value);
 	}
 };
-type declaration_type_struct_public_restricted$453_name$Item = _I14;
+type declaration_type_struct_public_restricted$453_name$Item = _I12;
 const declaration_type_struct_public_restricted$453_name = (
 	value: declaration_type_struct_public_restricted$453_name$Item
 ) => {
@@ -110911,7 +112592,7 @@ const declaration_type_struct_public_restricted$453_typeParameters$item = (
 			return unbuilt('declaration.type.struct.public.restricted.typeParameters', value);
 	}
 };
-type declaration_type_struct_tuple$454_bounds$Item = _I16;
+type declaration_type_struct_tuple$454_bounds$Item = _I14;
 const declaration_type_struct_tuple$454_bounds = (value: declaration_type_struct_tuple$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.struct.tuple.bounds', value);
@@ -110968,7 +112649,7 @@ const declaration_type_struct_tuple$454_fields$item = (value: declaration_type_s
 			return unbuilt('declaration.type.struct.tuple.fields', value);
 	}
 };
-type declaration_type_struct_tuple$454_name$Item = _I14;
+type declaration_type_struct_tuple$454_name$Item = _I12;
 const declaration_type_struct_tuple$454_name = (value: declaration_type_struct_tuple$454_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -111051,7 +112732,7 @@ const declaration_type_struct_tuple$454_typeParameters$item = (
 			return unbuilt('declaration.type.struct.tuple.typeParameters', value);
 	}
 };
-type declaration_type_struct_tuple_private$454_bounds$Item = _I16;
+type declaration_type_struct_tuple_private$454_bounds$Item = _I14;
 const declaration_type_struct_tuple_private$454_bounds = (
 	value: declaration_type_struct_tuple_private$Slots['bounds']
 ) => {
@@ -111120,7 +112801,7 @@ const declaration_type_struct_tuple_private$454_fields$item = (
 			return unbuilt('declaration.type.struct.tuple.private.fields', value);
 	}
 };
-type declaration_type_struct_tuple_private$454_name$Item = _I14;
+type declaration_type_struct_tuple_private$454_name$Item = _I12;
 const declaration_type_struct_tuple_private$454_name = (value: declaration_type_struct_tuple_private$454_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -111203,7 +112884,7 @@ const declaration_type_struct_tuple_private$454_typeParameters$item = (
 			return unbuilt('declaration.type.struct.tuple.private.typeParameters', value);
 	}
 };
-type declaration_type_struct_tuple_public$454_bounds$Item = _I16;
+type declaration_type_struct_tuple_public$454_bounds$Item = _I14;
 const declaration_type_struct_tuple_public$454_bounds = (
 	value: declaration_type_struct_tuple_public$Slots['bounds']
 ) => {
@@ -111264,7 +112945,7 @@ const declaration_type_struct_tuple_public$454_fields$item = (
 			return unbuilt('declaration.type.struct.tuple.public.fields', value);
 	}
 };
-type declaration_type_struct_tuple_public$454_name$Item = _I14;
+type declaration_type_struct_tuple_public$454_name$Item = _I12;
 const declaration_type_struct_tuple_public$454_name = (value: declaration_type_struct_tuple_public$454_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -111347,7 +113028,7 @@ const declaration_type_struct_tuple_public$454_typeParameters$item = (
 			return unbuilt('declaration.type.struct.tuple.public.typeParameters', value);
 	}
 };
-type declaration_type_struct_tuple_public_internal$454_bounds$Item = _I16;
+type declaration_type_struct_tuple_public_internal$454_bounds$Item = _I14;
 const declaration_type_struct_tuple_public_internal$454_bounds = (
 	value: declaration_type_struct_tuple_public_internal$Slots['bounds']
 ) => {
@@ -111416,7 +113097,7 @@ const declaration_type_struct_tuple_public_internal$454_fields$item = (
 			return unbuilt('declaration.type.struct.tuple.public.internal.fields', value);
 	}
 };
-type declaration_type_struct_tuple_public_internal$454_name$Item = _I14;
+type declaration_type_struct_tuple_public_internal$454_name$Item = _I12;
 const declaration_type_struct_tuple_public_internal$454_name = (
 	value: declaration_type_struct_tuple_public_internal$454_name$Item
 ) => {
@@ -111505,7 +113186,7 @@ const declaration_type_struct_tuple_public_internal$454_typeParameters$item = (
 			return unbuilt('declaration.type.struct.tuple.public.internal.typeParameters', value);
 	}
 };
-type declaration_type_struct_tuple_public_restricted$454_bounds$Item = _I16;
+type declaration_type_struct_tuple_public_restricted$454_bounds$Item = _I14;
 const declaration_type_struct_tuple_public_restricted$454_bounds = (
 	value: declaration_type_struct_tuple_public_restricted$Slots['bounds']
 ) => {
@@ -111574,7 +113255,7 @@ const declaration_type_struct_tuple_public_restricted$454_fields$item = (
 			return unbuilt('declaration.type.struct.tuple.public.restricted.fields', value);
 	}
 };
-type declaration_type_struct_tuple_public_restricted$454_name$Item = _I14;
+type declaration_type_struct_tuple_public_restricted$454_name$Item = _I12;
 const declaration_type_struct_tuple_public_restricted$454_name = (
 	value: declaration_type_struct_tuple_public_restricted$454_name$Item
 ) => {
@@ -111763,7 +113444,7 @@ const declaration_type_struct_tuple_public_restricted$454_typeParameters$item = 
 			return unbuilt('declaration.type.struct.tuple.public.restricted.typeParameters', value);
 	}
 };
-type declaration_type_struct_unit$455_bounds$Item = _I16;
+type declaration_type_struct_unit$455_bounds$Item = _I14;
 const declaration_type_struct_unit$455_bounds = (value: declaration_type_struct_unit$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.struct.unit.bounds', value);
@@ -111787,7 +113468,7 @@ const declaration_type_struct_unit$455_bounds = (value: declaration_type_struct_
 			return unbuilt('declaration.type.struct.unit.bounds', value);
 	}
 };
-type declaration_type_struct_unit$455_name$Item = _I14;
+type declaration_type_struct_unit$455_name$Item = _I12;
 const declaration_type_struct_unit$455_name = (value: declaration_type_struct_unit$455_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -111866,7 +113547,7 @@ const declaration_type_struct_unit$455_typeParameters$item = (
 			return unbuilt('declaration.type.struct.unit.typeParameters', value);
 	}
 };
-type declaration_type_struct_unit_private$455_bounds$Item = _I16;
+type declaration_type_struct_unit_private$455_bounds$Item = _I14;
 const declaration_type_struct_unit_private$455_bounds = (
 	value: declaration_type_struct_unit_private$Slots['bounds']
 ) => {
@@ -111892,7 +113573,7 @@ const declaration_type_struct_unit_private$455_bounds = (
 			return unbuilt('declaration.type.struct.unit.private.bounds', value);
 	}
 };
-type declaration_type_struct_unit_private$455_name$Item = _I14;
+type declaration_type_struct_unit_private$455_name$Item = _I12;
 const declaration_type_struct_unit_private$455_name = (value: declaration_type_struct_unit_private$455_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -111975,7 +113656,7 @@ const declaration_type_struct_unit_private$455_typeParameters$item = (
 			return unbuilt('declaration.type.struct.unit.private.typeParameters', value);
 	}
 };
-type declaration_type_struct_unit_public$455_bounds$Item = _I16;
+type declaration_type_struct_unit_public$455_bounds$Item = _I14;
 const declaration_type_struct_unit_public$455_bounds = (value: declaration_type_struct_unit_public$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.struct.unit.public.bounds', value);
@@ -111999,7 +113680,7 @@ const declaration_type_struct_unit_public$455_bounds = (value: declaration_type_
 			return unbuilt('declaration.type.struct.unit.public.bounds', value);
 	}
 };
-type declaration_type_struct_unit_public$455_name$Item = _I14;
+type declaration_type_struct_unit_public$455_name$Item = _I12;
 const declaration_type_struct_unit_public$455_name = (value: declaration_type_struct_unit_public$455_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -112082,7 +113763,7 @@ const declaration_type_struct_unit_public$455_typeParameters$item = (
 			return unbuilt('declaration.type.struct.unit.public.typeParameters', value);
 	}
 };
-type declaration_type_struct_unit_public_internal$455_bounds$Item = _I16;
+type declaration_type_struct_unit_public_internal$455_bounds$Item = _I14;
 const declaration_type_struct_unit_public_internal$455_bounds = (
 	value: declaration_type_struct_unit_public_internal$Slots['bounds']
 ) => {
@@ -112112,7 +113793,7 @@ const declaration_type_struct_unit_public_internal$455_bounds = (
 			return unbuilt('declaration.type.struct.unit.public.internal.bounds', value);
 	}
 };
-type declaration_type_struct_unit_public_internal$455_name$Item = _I14;
+type declaration_type_struct_unit_public_internal$455_name$Item = _I12;
 const declaration_type_struct_unit_public_internal$455_name = (
 	value: declaration_type_struct_unit_public_internal$455_name$Item
 ) => {
@@ -112201,7 +113882,7 @@ const declaration_type_struct_unit_public_internal$455_typeParameters$item = (
 			return unbuilt('declaration.type.struct.unit.public.internal.typeParameters', value);
 	}
 };
-type declaration_type_struct_unit_public_restricted$455_bounds$Item = _I16;
+type declaration_type_struct_unit_public_restricted$455_bounds$Item = _I14;
 const declaration_type_struct_unit_public_restricted$455_bounds = (
 	value: declaration_type_struct_unit_public_restricted$Slots['bounds']
 ) => {
@@ -112231,7 +113912,7 @@ const declaration_type_struct_unit_public_restricted$455_bounds = (
 			return unbuilt('declaration.type.struct.unit.public.restricted.bounds', value);
 	}
 };
-type declaration_type_struct_unit_public_restricted$455_name$Item = _I14;
+type declaration_type_struct_unit_public_restricted$455_name$Item = _I12;
 const declaration_type_struct_unit_public_restricted$455_name = (
 	value: declaration_type_struct_unit_public_restricted$455_name$Item
 ) => {
@@ -112420,1736 +114101,7 @@ const declaration_type_struct_unit_public_restricted$455_typeParameters$item = (
 			return unbuilt('declaration.type.struct.unit.public.restricted.typeParameters', value);
 	}
 };
-type declaration_type_type_alias$210_bounds$Item = _I16;
-const declaration_type_type_alias$210_bounds = (value: declaration_type_type_alias$Slots['bounds']) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.type.type_alias.bounds', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.type.type_alias.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [214, 394, 395])) return value;
-		return unseated('declaration.type.type_alias.bounds', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.bounds', value);
-	switch (value.$path) {
-		case 'predicate':
-		case 'element.predicate':
-			return element_predicate$395(value);
-		case 'lifetime':
-		case 'element.predicate.lifetime':
-			return element_predicate_lifetime$394(value);
-		default:
-			return unbuilt('declaration.type.type_alias.bounds', value);
-	}
-};
-type declaration_type_type_alias$210_bounds$1$Item = _I16;
-const declaration_type_type_alias$210_bounds$1 = (value: declaration_type_type_alias$Slots['bounds']) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.type.type_alias.bounds', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.type.type_alias.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [214, 394, 395])) return value;
-		return unseated('declaration.type.type_alias.bounds', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.bounds', value);
-	switch (value.$path) {
-		case 'predicate':
-		case 'element.predicate':
-			return element_predicate$395(value);
-		case 'lifetime':
-		case 'element.predicate.lifetime':
-			return element_predicate_lifetime$394(value);
-		default:
-			return unbuilt('declaration.type.type_alias.bounds', value);
-	}
-};
-type declaration_type_type_alias$210_name$Item = _I14;
-const declaration_type_type_alias$210_name = (value: declaration_type_type_alias$210_name$Item) => {
-	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.name'));
-		return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.name'));
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.type.type_alias.name', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1])) return value;
-		return unseated('declaration.type.type_alias.name', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.name', value);
-	switch (value.$path) {
-		case 'identifier':
-		case 'identifier.simple':
-			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeItem.name'));
-		default:
-			return unbuilt('declaration.type.type_alias.name', value);
-	}
-};
-type declaration_type_type_alias$210_typeParameters$item$Item =
-	| _I5
-	| RustMap['wrappers']['declaration.type.type_alias']['typeParameters'];
-const declaration_type_type_alias$210_typeParameters$item = (
-	value: declaration_type_type_alias$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.type.type_alias.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.type.type_alias.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [456])) return value;
-		if (seated(value, [222, 223, 224])) return value;
-		return unseated('declaration.type.type_alias.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return (value.attributes ?? []).length === 0
-				? declaration_type_parameter$223(value)
-				: {
-						content: declaration_type_parameter$223(value),
-						attributeItems:
-							(value.attributes ?? []).length === 0
-								? undefined
-								: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
-					};
-		case 'lifetime':
-		case 'declaration.type_parameter.lifetime':
-			return (value.attributes ?? []).length === 0
-				? declaration_type_parameter_lifetime$224(value)
-				: {
-						content: declaration_type_parameter_lifetime$224(value),
-						attributeItems:
-							(value.attributes ?? []).length === 0
-								? undefined
-								: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
-					};
-		case 'value':
-		case 'declaration.type_parameter.value':
-			return (value.attributes ?? []).length === 0
-				? declaration_type_parameter_value$222(value)
-				: {
-						content: declaration_type_parameter_value$222(value),
-						attributeItems:
-							(value.attributes ?? []).length === 0
-								? undefined
-								: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
-					};
-		default:
-			return unbuilt('declaration.type.type_alias.typeParameters', value);
-	}
-};
-type declaration_type_type_alias$210_value$Item =
-	| _I15
-	| RustMap['narrowings']['declaration.type.type_alias']['value']['identifier.qualified'];
-const declaration_type_type_alias$210_value = (value: declaration_type_type_alias$Slots['value']) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '!':
-				return 254;
-			case '()':
-				return 244;
-			case 'bool':
-				return 75;
-			case 'char':
-				return 77;
-			case 'f32':
-				return 73;
-			case 'f64':
-				return 74;
-			case 'i128':
-				return 70;
-			case 'i16':
-				return 64;
-			case 'i32':
-				return 66;
-			case 'i64':
-				return 68;
-			case 'i8':
-				return 62;
-			case 'isize':
-				return 71;
-			case 'str':
-				return 76;
-			case 'u128':
-				return 69;
-			case 'u16':
-				return 63;
-			case 'u32':
-				return 65;
-			case 'u64':
-				return 67;
-			case 'u8':
-				return 61;
-			case 'usize':
-				return 72;
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.value'));
-				return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.value'));
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.type.type_alias.value', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 238, 241, 242, 243, 244, 246, 248, 252,
-					253, 254, 255, 256, 265, 341, 365, 367, 392, 393, 398, 399, 502
-				]
-			)
-		)
-			return value;
-		if (seated(value, [263])) {
-			if (seated(nameOf(value), [129])) return unseated('identifier.qualified.name', nameOf(value));
-			return value;
-		}
-		return unseated('declaration.type.type_alias.value', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.value', value);
-	switch (value.$path) {
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$265(value);
-		case 'simple':
-		case 'identifier':
-		case 'identifier.simple':
-			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeItem.value'));
-		case 'abstract':
-		case 'type.abstract':
-			return type_abstract$255(value);
-		case 'dynamic':
-		case 'type.dynamic':
-			return type_dynamic$256(value);
-		case 'bare':
-		case 'type.dynamic.bare':
-			return type_dynamic_bare$248(value);
-		case 'macro':
-		case 'type.expression.call.macro':
-			return type_expression_call_macro$502(value);
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$367(value);
-		case 'sized':
-		case 'type.expression.collection.list.sized':
-			return type_expression_collection_list_sized$241(value);
-		case 'tuple':
-		case 'type.expression.collection.tuple':
-			return type_expression_collection_tuple$243(value);
-		case 'function':
-		case 'type.expression.function':
-			if (value.trait !== undefined && value.typeParameters === undefined) return type_expression_function$392(value);
-			return type_expression_function$393(value);
-		case 'extern':
-		case 'type.expression.function.extern':
-			return type_expression_function_extern$393(value);
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return type_expression_instantiation$246(value);
-		case 'parenthesized':
-		case 'type.expression.parenthesized':
-			return type_expression_parenthesized$365(value);
-		case 'reference':
-		case 'type.expression.reference':
-			return type_expression_reference$252(value);
-		case 'raw':
-		case 'type.expression.reference.raw':
-			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined)
-				return type_expression_reference_raw$399(value);
-			return type_expression_reference_raw$398(value);
-		default:
-			return unbuilt('declaration.type.type_alias.value', value);
-	}
-};
-type declaration_type_type_alias_associated$217_bounds$1$Item =
-	| _I36
-	| RustMap['narrowings']['declaration.type.type_alias.associated']['bounds']['identifier.qualified'];
-const declaration_type_type_alias_associated$217_bounds$1 = (
-	value: declaration_type_type_alias_associated$Slots['bounds']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.type.type_alias.associated.bounds', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.type.type_alias.associated.bounds',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [214, 394, 395])) return value;
-		return unseated('declaration.type.type_alias.associated.bounds', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.type.type_alias.associated.bounds', value);
-	switch (value.$path) {
-		case 'higher_ranked':
-		case 'clause.bounds.higher_ranked':
-			return unbuilt('declaration.type.type_alias.associated.bounds', value);
-		case 'removed':
-		case 'clause.bounds.removed':
-			return unbuilt('declaration.type.type_alias.associated.bounds', value);
-		case 'predicate':
-		case 'element.predicate':
-			return element_predicate$395(value);
-		case 'predicate.lifetime':
-		case 'element.predicate.lifetime':
-			return element_predicate_lifetime$394(value);
-		case 'identifier.lifetime':
-			return unbuilt('declaration.type.type_alias.associated.bounds', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('declaration.type.type_alias.associated.bounds', value);
-		case 'simple':
-		case 'identifier':
-		case 'identifier.simple':
-			return unbuilt('declaration.type.type_alias.associated.bounds', value);
-		case 'abstract':
-		case 'type.abstract':
-			return unbuilt('declaration.type.type_alias.associated.bounds', value);
-		case 'dynamic':
-		case 'type.dynamic':
-			return unbuilt('declaration.type.type_alias.associated.bounds', value);
-		case 'macro':
-		case 'type.expression.call.macro':
-			return unbuilt('declaration.type.type_alias.associated.bounds', value);
-		case 'list':
-		case 'type.expression.collection.list':
-			return unbuilt('declaration.type.type_alias.associated.bounds', value);
-		case 'sized':
-		case 'type.expression.collection.list.sized':
-			return unbuilt('declaration.type.type_alias.associated.bounds', value);
-		case 'tuple':
-		case 'type.expression.collection.tuple':
-			return unbuilt('declaration.type.type_alias.associated.bounds', value);
-		case 'function':
-		case 'type.expression.function':
-			return unbuilt('declaration.type.type_alias.associated.bounds', value);
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return unbuilt('declaration.type.type_alias.associated.bounds', value);
-		case 'parenthesized':
-		case 'type.expression.parenthesized':
-			return unbuilt('declaration.type.type_alias.associated.bounds', value);
-		case 'reference':
-		case 'type.expression.reference':
-			return unbuilt('declaration.type.type_alias.associated.bounds', value);
-		case 'raw':
-		case 'type.expression.reference.raw':
-			return unbuilt('declaration.type.type_alias.associated.bounds', value);
-		default:
-			return unbuilt('declaration.type.type_alias.associated.bounds', value);
-	}
-};
-type declaration_type_type_alias_associated$217_bounds$item$Item =
-	| _I36
-	| RustMap['narrowings']['declaration.type.type_alias.associated']['bounds']['identifier.qualified'];
-const declaration_type_type_alias_associated$217_bounds$item = (
-	value: declaration_type_type_alias_associated$Slots['bounds']
-) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '!':
-				return 254;
-			case '()':
-				return 244;
-			case 'bool':
-				return 75;
-			case 'char':
-				return 77;
-			case 'f32':
-				return 73;
-			case 'f64':
-				return 74;
-			case 'i128':
-				return 70;
-			case 'i16':
-				return 64;
-			case 'i32':
-				return 66;
-			case 'i64':
-				return 68;
-			case 'i8':
-				return 62;
-			case 'isize':
-				return 71;
-			case 'str':
-				return 76;
-			case 'u128':
-				return 69;
-			case 'u16':
-				return 63;
-			case 'u32':
-				return 65;
-			case 'u64':
-				return 67;
-			case 'u8':
-				return 61;
-			case 'usize':
-				return 72;
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.identifier(admittedWord(value, refusedWords0, 'TraitBounds.bounds'));
-				return b.identifier(admittedWord(value, refusedWords0, 'TraitBounds.bounds'));
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.type.type_alias.associated.bounds',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 219, 220, 240, 241, 243, 244, 246, 252,
-					253, 254, 255, 256, 265, 341, 365, 367, 392, 398, 399, 502
-				]
-			)
-		)
-			return value;
-		if (seated(value, [263])) {
-			if (seated(nameOf(value), [129])) return unseated('identifier.qualified.name', nameOf(value));
-			return value;
-		}
-		return unseated('declaration.type.type_alias.associated.bounds', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.type.type_alias.associated.bounds', value);
-	switch (value.$path) {
-		case 'higher_ranked':
-		case 'clause.bounds.higher_ranked':
-			return clause_bounds_higher_ranked$219(value);
-		case 'removed':
-		case 'clause.bounds.removed':
-			return clause_bounds_removed$220(value);
-		case 'predicate':
-		case 'element.predicate':
-			return unbuilt('declaration.type.type_alias.associated.bounds', value);
-		case 'predicate.lifetime':
-		case 'element.predicate.lifetime':
-			return unbuilt('declaration.type.type_alias.associated.bounds', value);
-		case 'identifier.lifetime':
-			return identifier_lifetime$240(value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$265(value);
-		case 'simple':
-		case 'identifier':
-		case 'identifier.simple':
-			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TraitBounds.bounds'));
-		case 'abstract':
-		case 'type.abstract':
-			return type_abstract$255(value);
-		case 'dynamic':
-		case 'type.dynamic':
-			return type_dynamic$256(value);
-		case 'macro':
-		case 'type.expression.call.macro':
-			return type_expression_call_macro$502(value);
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$367(value);
-		case 'sized':
-		case 'type.expression.collection.list.sized':
-			return type_expression_collection_list_sized$241(value);
-		case 'tuple':
-		case 'type.expression.collection.tuple':
-			return type_expression_collection_tuple$243(value);
-		case 'function':
-		case 'type.expression.function':
-			return type_expression_function$392(value);
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return type_expression_instantiation$246(value);
-		case 'parenthesized':
-		case 'type.expression.parenthesized':
-			return type_expression_parenthesized$365(value);
-		case 'reference':
-		case 'type.expression.reference':
-			return type_expression_reference$252(value);
-		case 'raw':
-		case 'type.expression.reference.raw':
-			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined)
-				return type_expression_reference_raw$399(value);
-			return type_expression_reference_raw$398(value);
-		default:
-			return unbuilt('declaration.type.type_alias.associated.bounds', value);
-	}
-};
-type declaration_type_type_alias_associated$217_name$Item = _I14;
-const declaration_type_type_alias_associated$217_name = (
-	value: declaration_type_type_alias_associated$217_name$Item
-) => {
-	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.identifier(admittedWord(value, refusedWords0, 'AssociatedType.name'));
-		return b.identifier(admittedWord(value, refusedWords0, 'AssociatedType.name'));
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.type.type_alias.associated.name', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1])) return value;
-		return unseated('declaration.type.type_alias.associated.name', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.associated.name', value);
-	switch (value.$path) {
-		case 'identifier':
-		case 'identifier.simple':
-			return identifier_simple$1(admittedStructure(value, refusedWords0, 'AssociatedType.name'));
-		default:
-			return unbuilt('declaration.type.type_alias.associated.name', value);
-	}
-};
-type declaration_type_type_alias_associated$217_typeParameters$item$Item =
-	| _I5
-	| RustMap['wrappers']['declaration.type.type_alias.associated']['typeParameters'];
-const declaration_type_type_alias_associated$217_typeParameters$item = (
-	value: declaration_type_type_alias_associated$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.type.type_alias.associated.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.type.type_alias.associated.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [456])) return value;
-		if (seated(value, [222, 223, 224])) return value;
-		return unseated('declaration.type.type_alias.associated.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.type.type_alias.associated.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return (value.attributes ?? []).length === 0
-				? declaration_type_parameter$223(value)
-				: {
-						content: declaration_type_parameter$223(value),
-						attributeItems:
-							(value.attributes ?? []).length === 0
-								? undefined
-								: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
-					};
-		case 'lifetime':
-		case 'declaration.type_parameter.lifetime':
-			return (value.attributes ?? []).length === 0
-				? declaration_type_parameter_lifetime$224(value)
-				: {
-						content: declaration_type_parameter_lifetime$224(value),
-						attributeItems:
-							(value.attributes ?? []).length === 0
-								? undefined
-								: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
-					};
-		case 'value':
-		case 'declaration.type_parameter.value':
-			return (value.attributes ?? []).length === 0
-				? declaration_type_parameter_value$222(value)
-				: {
-						content: declaration_type_parameter_value$222(value),
-						attributeItems:
-							(value.attributes ?? []).length === 0
-								? undefined
-								: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
-					};
-		default:
-			return unbuilt('declaration.type.type_alias.associated.typeParameters', value);
-	}
-};
-type declaration_type_type_alias_private$210_bounds$Item = _I16;
-const declaration_type_type_alias_private$210_bounds = (value: declaration_type_type_alias_private$Slots['bounds']) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.type.type_alias.private.bounds', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.type.type_alias.private.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [214, 394, 395])) return value;
-		return unseated('declaration.type.type_alias.private.bounds', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.private.bounds', value);
-	switch (value.$path) {
-		case 'predicate':
-		case 'element.predicate':
-			return element_predicate$395(value);
-		case 'lifetime':
-		case 'element.predicate.lifetime':
-			return element_predicate_lifetime$394(value);
-		default:
-			return unbuilt('declaration.type.type_alias.private.bounds', value);
-	}
-};
-type declaration_type_type_alias_private$210_bounds$1$Item = _I16;
-const declaration_type_type_alias_private$210_bounds$1 = (
-	value: declaration_type_type_alias_private$Slots['bounds']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.type.type_alias.private.bounds', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.type.type_alias.private.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [214, 394, 395])) return value;
-		return unseated('declaration.type.type_alias.private.bounds', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.private.bounds', value);
-	switch (value.$path) {
-		case 'predicate':
-		case 'element.predicate':
-			return element_predicate$395(value);
-		case 'lifetime':
-		case 'element.predicate.lifetime':
-			return element_predicate_lifetime$394(value);
-		default:
-			return unbuilt('declaration.type.type_alias.private.bounds', value);
-	}
-};
-type declaration_type_type_alias_private$210_name$Item = _I14;
-const declaration_type_type_alias_private$210_name = (value: declaration_type_type_alias_private$210_name$Item) => {
-	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.name'));
-		return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.name'));
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.type.type_alias.private.name', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1])) return value;
-		return unseated('declaration.type.type_alias.private.name', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.private.name', value);
-	switch (value.$path) {
-		case 'identifier':
-		case 'identifier.simple':
-			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeItem.name'));
-		default:
-			return unbuilt('declaration.type.type_alias.private.name', value);
-	}
-};
-type declaration_type_type_alias_private$210_typeParameters$item$Item =
-	| _I5
-	| RustMap['wrappers']['declaration.type.type_alias.private']['typeParameters'];
-const declaration_type_type_alias_private$210_typeParameters$item = (
-	value: declaration_type_type_alias_private$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.type.type_alias.private.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.type.type_alias.private.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [456])) return value;
-		if (seated(value, [222, 223, 224])) return value;
-		return unseated('declaration.type.type_alias.private.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.type.type_alias.private.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return (value.attributes ?? []).length === 0
-				? declaration_type_parameter$223(value)
-				: {
-						content: declaration_type_parameter$223(value),
-						attributeItems:
-							(value.attributes ?? []).length === 0
-								? undefined
-								: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
-					};
-		case 'lifetime':
-		case 'declaration.type_parameter.lifetime':
-			return (value.attributes ?? []).length === 0
-				? declaration_type_parameter_lifetime$224(value)
-				: {
-						content: declaration_type_parameter_lifetime$224(value),
-						attributeItems:
-							(value.attributes ?? []).length === 0
-								? undefined
-								: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
-					};
-		case 'value':
-		case 'declaration.type_parameter.value':
-			return (value.attributes ?? []).length === 0
-				? declaration_type_parameter_value$222(value)
-				: {
-						content: declaration_type_parameter_value$222(value),
-						attributeItems:
-							(value.attributes ?? []).length === 0
-								? undefined
-								: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
-					};
-		default:
-			return unbuilt('declaration.type.type_alias.private.typeParameters', value);
-	}
-};
-type declaration_type_type_alias_private$210_value$Item =
-	| _I15
-	| RustMap['narrowings']['declaration.type.type_alias.private']['value']['identifier.qualified'];
-const declaration_type_type_alias_private$210_value = (value: declaration_type_type_alias_private$Slots['value']) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '!':
-				return 254;
-			case '()':
-				return 244;
-			case 'bool':
-				return 75;
-			case 'char':
-				return 77;
-			case 'f32':
-				return 73;
-			case 'f64':
-				return 74;
-			case 'i128':
-				return 70;
-			case 'i16':
-				return 64;
-			case 'i32':
-				return 66;
-			case 'i64':
-				return 68;
-			case 'i8':
-				return 62;
-			case 'isize':
-				return 71;
-			case 'str':
-				return 76;
-			case 'u128':
-				return 69;
-			case 'u16':
-				return 63;
-			case 'u32':
-				return 65;
-			case 'u64':
-				return 67;
-			case 'u8':
-				return 61;
-			case 'usize':
-				return 72;
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.value'));
-				return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.value'));
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.type.type_alias.private.value', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 238, 241, 242, 243, 244, 246, 248, 252,
-					253, 254, 255, 256, 265, 341, 365, 367, 392, 393, 398, 399, 502
-				]
-			)
-		)
-			return value;
-		if (seated(value, [263])) {
-			if (seated(nameOf(value), [129])) return unseated('identifier.qualified.name', nameOf(value));
-			return value;
-		}
-		return unseated('declaration.type.type_alias.private.value', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.private.value', value);
-	switch (value.$path) {
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$265(value);
-		case 'simple':
-		case 'identifier':
-		case 'identifier.simple':
-			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeItem.value'));
-		case 'abstract':
-		case 'type.abstract':
-			return type_abstract$255(value);
-		case 'dynamic':
-		case 'type.dynamic':
-			return type_dynamic$256(value);
-		case 'bare':
-		case 'type.dynamic.bare':
-			return type_dynamic_bare$248(value);
-		case 'macro':
-		case 'type.expression.call.macro':
-			return type_expression_call_macro$502(value);
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$367(value);
-		case 'sized':
-		case 'type.expression.collection.list.sized':
-			return type_expression_collection_list_sized$241(value);
-		case 'tuple':
-		case 'type.expression.collection.tuple':
-			return type_expression_collection_tuple$243(value);
-		case 'function':
-		case 'type.expression.function':
-			if (value.trait !== undefined && value.typeParameters === undefined) return type_expression_function$392(value);
-			return type_expression_function$393(value);
-		case 'extern':
-		case 'type.expression.function.extern':
-			return type_expression_function_extern$393(value);
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return type_expression_instantiation$246(value);
-		case 'parenthesized':
-		case 'type.expression.parenthesized':
-			return type_expression_parenthesized$365(value);
-		case 'reference':
-		case 'type.expression.reference':
-			return type_expression_reference$252(value);
-		case 'raw':
-		case 'type.expression.reference.raw':
-			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined)
-				return type_expression_reference_raw$399(value);
-			return type_expression_reference_raw$398(value);
-		default:
-			return unbuilt('declaration.type.type_alias.private.value', value);
-	}
-};
-type declaration_type_type_alias_public$210_bounds$Item = _I16;
-const declaration_type_type_alias_public$210_bounds = (value: declaration_type_type_alias_public$Slots['bounds']) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.type.type_alias.public.bounds', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.type.type_alias.public.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [214, 394, 395])) return value;
-		return unseated('declaration.type.type_alias.public.bounds', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.public.bounds', value);
-	switch (value.$path) {
-		case 'predicate':
-		case 'element.predicate':
-			return element_predicate$395(value);
-		case 'lifetime':
-		case 'element.predicate.lifetime':
-			return element_predicate_lifetime$394(value);
-		default:
-			return unbuilt('declaration.type.type_alias.public.bounds', value);
-	}
-};
-type declaration_type_type_alias_public$210_bounds$1$Item = _I16;
-const declaration_type_type_alias_public$210_bounds$1 = (value: declaration_type_type_alias_public$Slots['bounds']) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.type.type_alias.public.bounds', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.type.type_alias.public.bounds', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [214, 394, 395])) return value;
-		return unseated('declaration.type.type_alias.public.bounds', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.public.bounds', value);
-	switch (value.$path) {
-		case 'predicate':
-		case 'element.predicate':
-			return element_predicate$395(value);
-		case 'lifetime':
-		case 'element.predicate.lifetime':
-			return element_predicate_lifetime$394(value);
-		default:
-			return unbuilt('declaration.type.type_alias.public.bounds', value);
-	}
-};
-type declaration_type_type_alias_public$210_name$Item = _I14;
-const declaration_type_type_alias_public$210_name = (value: declaration_type_type_alias_public$210_name$Item) => {
-	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.name'));
-		return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.name'));
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.type.type_alias.public.name', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1])) return value;
-		return unseated('declaration.type.type_alias.public.name', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.public.name', value);
-	switch (value.$path) {
-		case 'identifier':
-		case 'identifier.simple':
-			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeItem.name'));
-		default:
-			return unbuilt('declaration.type.type_alias.public.name', value);
-	}
-};
-type declaration_type_type_alias_public$210_typeParameters$item$Item =
-	| _I5
-	| RustMap['wrappers']['declaration.type.type_alias.public']['typeParameters'];
-const declaration_type_type_alias_public$210_typeParameters$item = (
-	value: declaration_type_type_alias_public$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.type.type_alias.public.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.type.type_alias.public.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [456])) return value;
-		if (seated(value, [222, 223, 224])) return value;
-		return unseated('declaration.type.type_alias.public.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.type.type_alias.public.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return (value.attributes ?? []).length === 0
-				? declaration_type_parameter$223(value)
-				: {
-						content: declaration_type_parameter$223(value),
-						attributeItems:
-							(value.attributes ?? []).length === 0
-								? undefined
-								: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
-					};
-		case 'lifetime':
-		case 'declaration.type_parameter.lifetime':
-			return (value.attributes ?? []).length === 0
-				? declaration_type_parameter_lifetime$224(value)
-				: {
-						content: declaration_type_parameter_lifetime$224(value),
-						attributeItems:
-							(value.attributes ?? []).length === 0
-								? undefined
-								: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
-					};
-		case 'value':
-		case 'declaration.type_parameter.value':
-			return (value.attributes ?? []).length === 0
-				? declaration_type_parameter_value$222(value)
-				: {
-						content: declaration_type_parameter_value$222(value),
-						attributeItems:
-							(value.attributes ?? []).length === 0
-								? undefined
-								: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
-					};
-		default:
-			return unbuilt('declaration.type.type_alias.public.typeParameters', value);
-	}
-};
-type declaration_type_type_alias_public$210_value$Item =
-	| _I15
-	| RustMap['narrowings']['declaration.type.type_alias.public']['value']['identifier.qualified'];
-const declaration_type_type_alias_public$210_value = (value: declaration_type_type_alias_public$Slots['value']) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '!':
-				return 254;
-			case '()':
-				return 244;
-			case 'bool':
-				return 75;
-			case 'char':
-				return 77;
-			case 'f32':
-				return 73;
-			case 'f64':
-				return 74;
-			case 'i128':
-				return 70;
-			case 'i16':
-				return 64;
-			case 'i32':
-				return 66;
-			case 'i64':
-				return 68;
-			case 'i8':
-				return 62;
-			case 'isize':
-				return 71;
-			case 'str':
-				return 76;
-			case 'u128':
-				return 69;
-			case 'u16':
-				return 63;
-			case 'u32':
-				return 65;
-			case 'u64':
-				return 67;
-			case 'u8':
-				return 61;
-			case 'usize':
-				return 72;
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.value'));
-				return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.value'));
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.type.type_alias.public.value', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 238, 241, 242, 243, 244, 246, 248, 252,
-					253, 254, 255, 256, 265, 341, 365, 367, 392, 393, 398, 399, 502
-				]
-			)
-		)
-			return value;
-		if (seated(value, [263])) {
-			if (seated(nameOf(value), [129])) return unseated('identifier.qualified.name', nameOf(value));
-			return value;
-		}
-		return unseated('declaration.type.type_alias.public.value', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.type_alias.public.value', value);
-	switch (value.$path) {
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$265(value);
-		case 'simple':
-		case 'identifier':
-		case 'identifier.simple':
-			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeItem.value'));
-		case 'abstract':
-		case 'type.abstract':
-			return type_abstract$255(value);
-		case 'dynamic':
-		case 'type.dynamic':
-			return type_dynamic$256(value);
-		case 'bare':
-		case 'type.dynamic.bare':
-			return type_dynamic_bare$248(value);
-		case 'macro':
-		case 'type.expression.call.macro':
-			return type_expression_call_macro$502(value);
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$367(value);
-		case 'sized':
-		case 'type.expression.collection.list.sized':
-			return type_expression_collection_list_sized$241(value);
-		case 'tuple':
-		case 'type.expression.collection.tuple':
-			return type_expression_collection_tuple$243(value);
-		case 'function':
-		case 'type.expression.function':
-			if (value.trait !== undefined && value.typeParameters === undefined) return type_expression_function$392(value);
-			return type_expression_function$393(value);
-		case 'extern':
-		case 'type.expression.function.extern':
-			return type_expression_function_extern$393(value);
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return type_expression_instantiation$246(value);
-		case 'parenthesized':
-		case 'type.expression.parenthesized':
-			return type_expression_parenthesized$365(value);
-		case 'reference':
-		case 'type.expression.reference':
-			return type_expression_reference$252(value);
-		case 'raw':
-		case 'type.expression.reference.raw':
-			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined)
-				return type_expression_reference_raw$399(value);
-			return type_expression_reference_raw$398(value);
-		default:
-			return unbuilt('declaration.type.type_alias.public.value', value);
-	}
-};
-type declaration_type_type_alias_public_internal$210_bounds$Item = _I16;
-const declaration_type_type_alias_public_internal$210_bounds = (
-	value: declaration_type_type_alias_public_internal$Slots['bounds']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.type.type_alias.public.internal.bounds', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.type.type_alias.public.internal.bounds',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [214, 394, 395])) return value;
-		return unseated('declaration.type.type_alias.public.internal.bounds', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.type.type_alias.public.internal.bounds', value);
-	switch (value.$path) {
-		case 'predicate':
-		case 'element.predicate':
-			return element_predicate$395(value);
-		case 'lifetime':
-		case 'element.predicate.lifetime':
-			return element_predicate_lifetime$394(value);
-		default:
-			return unbuilt('declaration.type.type_alias.public.internal.bounds', value);
-	}
-};
-type declaration_type_type_alias_public_internal$210_bounds$1$Item = _I16;
-const declaration_type_type_alias_public_internal$210_bounds$1 = (
-	value: declaration_type_type_alias_public_internal$Slots['bounds']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.type.type_alias.public.internal.bounds', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.type.type_alias.public.internal.bounds',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [214, 394, 395])) return value;
-		return unseated('declaration.type.type_alias.public.internal.bounds', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.type.type_alias.public.internal.bounds', value);
-	switch (value.$path) {
-		case 'predicate':
-		case 'element.predicate':
-			return element_predicate$395(value);
-		case 'lifetime':
-		case 'element.predicate.lifetime':
-			return element_predicate_lifetime$394(value);
-		default:
-			return unbuilt('declaration.type.type_alias.public.internal.bounds', value);
-	}
-};
-type declaration_type_type_alias_public_internal$210_name$Item = _I14;
-const declaration_type_type_alias_public_internal$210_name = (
-	value: declaration_type_type_alias_public_internal$210_name$Item
-) => {
-	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.name'));
-		return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.name'));
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.type.type_alias.public.internal.name',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [1])) return value;
-		return unseated('declaration.type.type_alias.public.internal.name', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.type.type_alias.public.internal.name', value);
-	switch (value.$path) {
-		case 'identifier':
-		case 'identifier.simple':
-			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeItem.name'));
-		default:
-			return unbuilt('declaration.type.type_alias.public.internal.name', value);
-	}
-};
-type declaration_type_type_alias_public_internal$210_typeParameters$item$Item =
-	| _I5
-	| RustMap['wrappers']['declaration.type.type_alias.public.internal']['typeParameters'];
-const declaration_type_type_alias_public_internal$210_typeParameters$item = (
-	value: declaration_type_type_alias_public_internal$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.type.type_alias.public.internal.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.type.type_alias.public.internal.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [456])) return value;
-		if (seated(value, [222, 223, 224])) return value;
-		return unseated('declaration.type.type_alias.public.internal.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.type.type_alias.public.internal.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return (value.attributes ?? []).length === 0
-				? declaration_type_parameter$223(value)
-				: {
-						content: declaration_type_parameter$223(value),
-						attributeItems:
-							(value.attributes ?? []).length === 0
-								? undefined
-								: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
-					};
-		case 'lifetime':
-		case 'declaration.type_parameter.lifetime':
-			return (value.attributes ?? []).length === 0
-				? declaration_type_parameter_lifetime$224(value)
-				: {
-						content: declaration_type_parameter_lifetime$224(value),
-						attributeItems:
-							(value.attributes ?? []).length === 0
-								? undefined
-								: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
-					};
-		case 'value':
-		case 'declaration.type_parameter.value':
-			return (value.attributes ?? []).length === 0
-				? declaration_type_parameter_value$222(value)
-				: {
-						content: declaration_type_parameter_value$222(value),
-						attributeItems:
-							(value.attributes ?? []).length === 0
-								? undefined
-								: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
-					};
-		default:
-			return unbuilt('declaration.type.type_alias.public.internal.typeParameters', value);
-	}
-};
-type declaration_type_type_alias_public_internal$210_value$Item =
-	| _I15
-	| RustMap['narrowings']['declaration.type.type_alias.public.internal']['value']['identifier.qualified'];
-const declaration_type_type_alias_public_internal$210_value = (
-	value: declaration_type_type_alias_public_internal$Slots['value']
-) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '!':
-				return 254;
-			case '()':
-				return 244;
-			case 'bool':
-				return 75;
-			case 'char':
-				return 77;
-			case 'f32':
-				return 73;
-			case 'f64':
-				return 74;
-			case 'i128':
-				return 70;
-			case 'i16':
-				return 64;
-			case 'i32':
-				return 66;
-			case 'i64':
-				return 68;
-			case 'i8':
-				return 62;
-			case 'isize':
-				return 71;
-			case 'str':
-				return 76;
-			case 'u128':
-				return 69;
-			case 'u16':
-				return 63;
-			case 'u32':
-				return 65;
-			case 'u64':
-				return 67;
-			case 'u8':
-				return 61;
-			case 'usize':
-				return 72;
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.value'));
-				return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.value'));
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.type.type_alias.public.internal.value',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 238, 241, 242, 243, 244, 246, 248, 252,
-					253, 254, 255, 256, 265, 341, 365, 367, 392, 393, 398, 399, 502
-				]
-			)
-		)
-			return value;
-		if (seated(value, [263])) {
-			if (seated(nameOf(value), [129])) return unseated('identifier.qualified.name', nameOf(value));
-			return value;
-		}
-		return unseated('declaration.type.type_alias.public.internal.value', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.type.type_alias.public.internal.value', value);
-	switch (value.$path) {
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$265(value);
-		case 'simple':
-		case 'identifier':
-		case 'identifier.simple':
-			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeItem.value'));
-		case 'abstract':
-		case 'type.abstract':
-			return type_abstract$255(value);
-		case 'dynamic':
-		case 'type.dynamic':
-			return type_dynamic$256(value);
-		case 'bare':
-		case 'type.dynamic.bare':
-			return type_dynamic_bare$248(value);
-		case 'macro':
-		case 'type.expression.call.macro':
-			return type_expression_call_macro$502(value);
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$367(value);
-		case 'sized':
-		case 'type.expression.collection.list.sized':
-			return type_expression_collection_list_sized$241(value);
-		case 'tuple':
-		case 'type.expression.collection.tuple':
-			return type_expression_collection_tuple$243(value);
-		case 'function':
-		case 'type.expression.function':
-			if (value.trait !== undefined && value.typeParameters === undefined) return type_expression_function$392(value);
-			return type_expression_function$393(value);
-		case 'extern':
-		case 'type.expression.function.extern':
-			return type_expression_function_extern$393(value);
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return type_expression_instantiation$246(value);
-		case 'parenthesized':
-		case 'type.expression.parenthesized':
-			return type_expression_parenthesized$365(value);
-		case 'reference':
-		case 'type.expression.reference':
-			return type_expression_reference$252(value);
-		case 'raw':
-		case 'type.expression.reference.raw':
-			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined)
-				return type_expression_reference_raw$399(value);
-			return type_expression_reference_raw$398(value);
-		default:
-			return unbuilt('declaration.type.type_alias.public.internal.value', value);
-	}
-};
-type declaration_type_type_alias_public_restricted$210_bounds$Item = _I16;
-const declaration_type_type_alias_public_restricted$210_bounds = (
-	value: declaration_type_type_alias_public_restricted$Slots['bounds']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.type.type_alias.public.restricted.bounds', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.type.type_alias.public.restricted.bounds',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [214, 394, 395])) return value;
-		return unseated('declaration.type.type_alias.public.restricted.bounds', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.type.type_alias.public.restricted.bounds', value);
-	switch (value.$path) {
-		case 'predicate':
-		case 'element.predicate':
-			return element_predicate$395(value);
-		case 'lifetime':
-		case 'element.predicate.lifetime':
-			return element_predicate_lifetime$394(value);
-		default:
-			return unbuilt('declaration.type.type_alias.public.restricted.bounds', value);
-	}
-};
-type declaration_type_type_alias_public_restricted$210_bounds$1$Item = _I16;
-const declaration_type_type_alias_public_restricted$210_bounds$1 = (
-	value: declaration_type_type_alias_public_restricted$Slots['bounds']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.type.type_alias.public.restricted.bounds', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.type.type_alias.public.restricted.bounds',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [214, 394, 395])) return value;
-		return unseated('declaration.type.type_alias.public.restricted.bounds', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.type.type_alias.public.restricted.bounds', value);
-	switch (value.$path) {
-		case 'predicate':
-		case 'element.predicate':
-			return element_predicate$395(value);
-		case 'lifetime':
-		case 'element.predicate.lifetime':
-			return element_predicate_lifetime$394(value);
-		default:
-			return unbuilt('declaration.type.type_alias.public.restricted.bounds', value);
-	}
-};
-type declaration_type_type_alias_public_restricted$210_name$Item = _I14;
-const declaration_type_type_alias_public_restricted$210_name = (
-	value: declaration_type_type_alias_public_restricted$210_name$Item
-) => {
-	if (typeof value === 'string') {
-		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-			return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.name'));
-		return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.name'));
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.type.type_alias.public.restricted.name',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [1])) return value;
-		return unseated('declaration.type.type_alias.public.restricted.name', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.type.type_alias.public.restricted.name', value);
-	switch (value.$path) {
-		case 'identifier':
-		case 'identifier.simple':
-			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeItem.name'));
-		default:
-			return unbuilt('declaration.type.type_alias.public.restricted.name', value);
-	}
-};
-type declaration_type_type_alias_public_restricted$210_path$Item =
-	| _I2
-	| RustMap['narrowings']['declaration.type.type_alias.public.restricted']['path']['identifier.qualified'];
-const declaration_type_type_alias_public_restricted$210_path = (
-	value: declaration_type_type_alias_public_restricted$Slots['path']
-) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'super':
-				return 129;
-			default:
-				return untexted('declaration.type.type_alias.public.restricted.path', value);
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.type.type_alias.public.restricted.path',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [129])) return value;
-		return unseated('declaration.type.type_alias.public.restricted.path', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.type.type_alias.public.restricted.path', value);
-	switch (value.$path) {
-		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.type.type_alias.public.restricted.path', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return unbuilt('declaration.type.type_alias.public.restricted.path', value);
-		case 'simple':
-		case 'identifier':
-		case 'identifier.simple':
-			if (value.$value === 'super') return identifier_simple$129(value);
-			return unbuilt('declaration.type.type_alias.public.restricted.path', value);
-		default:
-			return unbuilt('declaration.type.type_alias.public.restricted.path', value);
-	}
-};
-type declaration_type_type_alias_public_restricted$210_path$1$Item =
-	| _I2
-	| RustMap['narrowings']['declaration.type.type_alias.public.restricted']['path']['identifier.qualified'];
-const declaration_type_type_alias_public_restricted$210_path$1 = (
-	value: declaration_type_type_alias_public_restricted$Slots['path']
-) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case 'crate':
-				return 130;
-			case 'self':
-				return 504;
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) {
-					if (value === 'crate') return 130;
-					if (value === 'self') return 504;
-					if (value === 'super') return 129;
-					return b.identifier(admittedWord(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
-				}
-				if (value === 'crate') return 130;
-				if (value === 'self') return 504;
-				if (value === 'super') return 129;
-				return b.identifier(admittedWord(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.type.type_alias.public.restricted.path',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 130, 263, 504])) return value;
-		return unseated('declaration.type.type_alias.public.restricted.path', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.type.type_alias.public.restricted.path', value);
-	switch (value.$path) {
-		case undefined:
-			if (Array.isArray(value)) return unbuilt('declaration.type.type_alias.public.restricted.path', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$263(value);
-		case 'simple':
-		case 'identifier':
-		case 'identifier.simple':
-			if (value.$value === 'crate') return identifier_simple$130(value);
-			if (value.$value === 'self') return identifier_simple$504(value);
-			return statesOnly(value, 'crate')
-				? 130
-				: statesOnly(value, 'self')
-					? 504
-					: statesOnly(value, 'super')
-						? 129
-						: identifier_simple$1(admittedStructure(value, refusedWords1, 'VisibilityModifierPublicScopePath.path'));
-		default:
-			return unbuilt('declaration.type.type_alias.public.restricted.path', value);
-	}
-};
-type declaration_type_type_alias_public_restricted$210_typeParameters$item$Item =
-	| _I5
-	| RustMap['wrappers']['declaration.type.type_alias.public.restricted']['typeParameters'];
-const declaration_type_type_alias_public_restricted$210_typeParameters$item = (
-	value: declaration_type_type_alias_public_restricted$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.type.type_alias.public.restricted.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.type.type_alias.public.restricted.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [456])) return value;
-		if (seated(value, [222, 223, 224])) return value;
-		return unseated('declaration.type.type_alias.public.restricted.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.type.type_alias.public.restricted.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return (value.attributes ?? []).length === 0
-				? declaration_type_parameter$223(value)
-				: {
-						content: declaration_type_parameter$223(value),
-						attributeItems:
-							(value.attributes ?? []).length === 0
-								? undefined
-								: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
-					};
-		case 'lifetime':
-		case 'declaration.type_parameter.lifetime':
-			return (value.attributes ?? []).length === 0
-				? declaration_type_parameter_lifetime$224(value)
-				: {
-						content: declaration_type_parameter_lifetime$224(value),
-						attributeItems:
-							(value.attributes ?? []).length === 0
-								? undefined
-								: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
-					};
-		case 'value':
-		case 'declaration.type_parameter.value':
-			return (value.attributes ?? []).length === 0
-				? declaration_type_parameter_value$222(value)
-				: {
-						content: declaration_type_parameter_value$222(value),
-						attributeItems:
-							(value.attributes ?? []).length === 0
-								? undefined
-								: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
-					};
-		default:
-			return unbuilt('declaration.type.type_alias.public.restricted.typeParameters', value);
-	}
-};
-type declaration_type_type_alias_public_restricted$210_value$Item =
-	| _I15
-	| RustMap['narrowings']['declaration.type.type_alias.public.restricted']['value']['identifier.qualified'];
-const declaration_type_type_alias_public_restricted$210_value = (
-	value: declaration_type_type_alias_public_restricted$Slots['value']
-) => {
-	if (typeof value === 'string') {
-		switch (value) {
-			case '!':
-				return 254;
-			case '()':
-				return 244;
-			case 'bool':
-				return 75;
-			case 'char':
-				return 77;
-			case 'f32':
-				return 73;
-			case 'f64':
-				return 74;
-			case 'i128':
-				return 70;
-			case 'i16':
-				return 64;
-			case 'i32':
-				return 66;
-			case 'i64':
-				return 68;
-			case 'i8':
-				return 62;
-			case 'isize':
-				return 71;
-			case 'str':
-				return 76;
-			case 'u128':
-				return 69;
-			case 'u16':
-				return 63;
-			case 'u32':
-				return 65;
-			case 'u64':
-				return 67;
-			case 'u8':
-				return 61;
-			case 'usize':
-				return 72;
-			default:
-				if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
-					return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.value'));
-				return b.identifier(admittedWord(value, refusedWords0, 'TypeItem.value'));
-		}
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.type.type_alias.public.restricted.value',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (
-			seated(
-				value,
-				[
-					1, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 238, 241, 242, 243, 244, 246, 248, 252,
-					253, 254, 255, 256, 265, 341, 365, 367, 392, 393, 398, 399, 502
-				]
-			)
-		)
-			return value;
-		if (seated(value, [263])) {
-			if (seated(nameOf(value), [129])) return unseated('identifier.qualified.name', nameOf(value));
-			return value;
-		}
-		return unseated('declaration.type.type_alias.public.restricted.value', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.type.type_alias.public.restricted.value', value);
-	switch (value.$path) {
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$265(value);
-		case 'simple':
-		case 'identifier':
-		case 'identifier.simple':
-			return identifier_simple$1(admittedStructure(value, refusedWords0, 'TypeItem.value'));
-		case 'abstract':
-		case 'type.abstract':
-			return type_abstract$255(value);
-		case 'dynamic':
-		case 'type.dynamic':
-			return type_dynamic$256(value);
-		case 'bare':
-		case 'type.dynamic.bare':
-			return type_dynamic_bare$248(value);
-		case 'macro':
-		case 'type.expression.call.macro':
-			return type_expression_call_macro$502(value);
-		case 'list':
-		case 'type.expression.collection.list':
-			return type_expression_collection_list$367(value);
-		case 'sized':
-		case 'type.expression.collection.list.sized':
-			return type_expression_collection_list_sized$241(value);
-		case 'tuple':
-		case 'type.expression.collection.tuple':
-			return type_expression_collection_tuple$243(value);
-		case 'function':
-		case 'type.expression.function':
-			if (value.trait !== undefined && value.typeParameters === undefined) return type_expression_function$392(value);
-			return type_expression_function$393(value);
-		case 'extern':
-		case 'type.expression.function.extern':
-			return type_expression_function_extern$393(value);
-		case 'instantiation':
-		case 'type.expression.instantiation':
-			return type_expression_instantiation$246(value);
-		case 'parenthesized':
-		case 'type.expression.parenthesized':
-			return type_expression_parenthesized$365(value);
-		case 'reference':
-		case 'type.expression.reference':
-			return type_expression_reference$252(value);
-		case 'raw':
-		case 'type.expression.reference.raw':
-			if ((value.$modifiers ?? []).includes('writable') && value.type !== undefined)
-				return type_expression_reference_raw$399(value);
-			return type_expression_reference_raw$398(value);
-		default:
-			return unbuilt('declaration.type.type_alias.public.restricted.value', value);
-	}
-};
-type declaration_type_union$200_bounds$Item = _I16;
+type declaration_type_union$200_bounds$Item = _I14;
 const declaration_type_union$200_bounds = (value: declaration_type_union$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.union.bounds', value);
@@ -114247,7 +114199,7 @@ const declaration_type_union$200_fields$item = (value: declaration_type_union$Sl
 			return unbuilt('declaration.type.union.fields', value);
 	}
 };
-type declaration_type_union$200_name$Item = _I14;
+type declaration_type_union$200_name$Item = _I12;
 const declaration_type_union$200_name = (value: declaration_type_union$200_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -114324,7 +114276,7 @@ const declaration_type_union$200_typeParameters$item = (value: declaration_type_
 			return unbuilt('declaration.type.union.typeParameters', value);
 	}
 };
-type declaration_type_union_private$200_bounds$Item = _I16;
+type declaration_type_union_private$200_bounds$Item = _I14;
 const declaration_type_union_private$200_bounds = (value: declaration_type_union_private$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.union.private.bounds', value);
@@ -114424,7 +114376,7 @@ const declaration_type_union_private$200_fields$item = (value: declaration_type_
 			return unbuilt('declaration.type.union.private.fields', value);
 	}
 };
-type declaration_type_union_private$200_name$Item = _I14;
+type declaration_type_union_private$200_name$Item = _I12;
 const declaration_type_union_private$200_name = (value: declaration_type_union_private$200_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -114507,7 +114459,7 @@ const declaration_type_union_private$200_typeParameters$item = (
 			return unbuilt('declaration.type.union.private.typeParameters', value);
 	}
 };
-type declaration_type_union_public$200_bounds$Item = _I16;
+type declaration_type_union_public$200_bounds$Item = _I14;
 const declaration_type_union_public$200_bounds = (value: declaration_type_union_public$Slots['bounds']) => {
 	if (typeof value === 'string') {
 		return untexted('declaration.type.union.public.bounds', value);
@@ -114607,7 +114559,7 @@ const declaration_type_union_public$200_fields$item = (value: declaration_type_u
 			return unbuilt('declaration.type.union.public.fields', value);
 	}
 };
-type declaration_type_union_public$200_name$Item = _I14;
+type declaration_type_union_public$200_name$Item = _I12;
 const declaration_type_union_public$200_name = (value: declaration_type_union_public$200_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -114690,7 +114642,7 @@ const declaration_type_union_public$200_typeParameters$item = (
 			return unbuilt('declaration.type.union.public.typeParameters', value);
 	}
 };
-type declaration_type_union_public_internal$200_bounds$Item = _I16;
+type declaration_type_union_public_internal$200_bounds$Item = _I14;
 const declaration_type_union_public_internal$200_bounds = (
 	value: declaration_type_union_public_internal$Slots['bounds']
 ) => {
@@ -114802,7 +114754,7 @@ const declaration_type_union_public_internal$200_fields$item = (
 			return unbuilt('declaration.type.union.public.internal.fields', value);
 	}
 };
-type declaration_type_union_public_internal$200_name$Item = _I14;
+type declaration_type_union_public_internal$200_name$Item = _I12;
 const declaration_type_union_public_internal$200_name = (
 	value: declaration_type_union_public_internal$200_name$Item
 ) => {
@@ -114887,7 +114839,7 @@ const declaration_type_union_public_internal$200_typeParameters$item = (
 			return unbuilt('declaration.type.union.public.internal.typeParameters', value);
 	}
 };
-type declaration_type_union_public_restricted$200_bounds$Item = _I16;
+type declaration_type_union_public_restricted$200_bounds$Item = _I14;
 const declaration_type_union_public_restricted$200_bounds = (
 	value: declaration_type_union_public_restricted$Slots['bounds']
 ) => {
@@ -114999,7 +114951,7 @@ const declaration_type_union_public_restricted$200_fields$item = (
 			return unbuilt('declaration.type.union.public.restricted.fields', value);
 	}
 };
-type declaration_type_union_public_restricted$200_name$Item = _I14;
+type declaration_type_union_public_restricted$200_name$Item = _I12;
 const declaration_type_union_public_restricted$200_name = (
 	value: declaration_type_union_public_restricted$200_name$Item
 ) => {
@@ -115216,7 +115168,7 @@ const declaration_variable$209_name = (value: declaration_variable$Slots['name']
 	}
 };
 type declaration_variable$209_type$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.variable']['type']['identifier.qualified'];
 const declaration_variable$209_type = (value: declaration_variable$Slots['type']) => {
 	if (typeof value === 'string') {
@@ -115918,7 +115870,7 @@ const declaration_variable$225_name = (value: declaration_variable$Slots['name']
 	}
 };
 type declaration_variable$225_type$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.variable']['type']['identifier.qualified'];
 const declaration_variable$225_type = (value: declaration_variable$Slots['type']) => {
 	if (typeof value === 'string') {
@@ -116412,7 +116364,7 @@ const declaration_variable$225_value = (value: declaration_variable$Slots['value
 			return unbuilt('declaration.variable.value', value);
 	}
 };
-type declaration_variable_private$209_name$Item = _I14;
+type declaration_variable_private$209_name$Item = _I12;
 const declaration_variable_private$209_name = (value: declaration_variable_private$209_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -116436,7 +116388,7 @@ const declaration_variable_private$209_name = (value: declaration_variable_priva
 	}
 };
 type declaration_variable_private$209_type$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.variable.private']['type']['identifier.qualified'];
 const declaration_variable_private$209_type = (value: declaration_variable_private$Slots['type']) => {
 	if (typeof value === 'string') {
@@ -116930,7 +116882,7 @@ const declaration_variable_private$209_value = (value: declaration_variable_priv
 			return unbuilt('declaration.variable.private.value', value);
 	}
 };
-type declaration_variable_public$209_name$Item = _I14;
+type declaration_variable_public$209_name$Item = _I12;
 const declaration_variable_public$209_name = (value: declaration_variable_public$209_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -116954,7 +116906,7 @@ const declaration_variable_public$209_name = (value: declaration_variable_public
 	}
 };
 type declaration_variable_public$209_type$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.variable.public']['type']['identifier.qualified'];
 const declaration_variable_public$209_type = (value: declaration_variable_public$Slots['type']) => {
 	if (typeof value === 'string') {
@@ -117448,7 +117400,7 @@ const declaration_variable_public$209_value = (value: declaration_variable_publi
 			return unbuilt('declaration.variable.public.value', value);
 	}
 };
-type declaration_variable_public_internal$209_name$Item = _I14;
+type declaration_variable_public_internal$209_name$Item = _I12;
 const declaration_variable_public_internal$209_name = (value: declaration_variable_public_internal$209_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -117472,7 +117424,7 @@ const declaration_variable_public_internal$209_name = (value: declaration_variab
 	}
 };
 type declaration_variable_public_internal$209_type$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.variable.public.internal']['type']['identifier.qualified'];
 const declaration_variable_public_internal$209_type = (value: declaration_variable_public_internal$Slots['type']) => {
 	if (typeof value === 'string') {
@@ -117966,7 +117918,7 @@ const declaration_variable_public_internal$209_value = (value: declaration_varia
 			return unbuilt('declaration.variable.public.internal.value', value);
 	}
 };
-type declaration_variable_public_restricted$209_name$Item = _I14;
+type declaration_variable_public_restricted$209_name$Item = _I12;
 const declaration_variable_public_restricted$209_name = (
 	value: declaration_variable_public_restricted$209_name$Item
 ) => {
@@ -118084,7 +118036,7 @@ const declaration_variable_public_restricted$209_path$1 = (
 	}
 };
 type declaration_variable_public_restricted$209_type$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['declaration.variable.public.restricted']['type']['identifier.qualified'];
 const declaration_variable_public_restricted$209_type = (
 	value: declaration_variable_public_restricted$Slots['type']
@@ -118976,7 +118928,7 @@ const element_attributed$374_value = (value: element_attributed$Slots['value']) 
 	}
 };
 type element_predicate$395_bounded$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['element.predicate']['bounded']['identifier.qualified'];
 const element_predicate$395_bounded = (value: element_predicate$Slots['bounded']) => {
 	if (typeof value === 'string') {
@@ -119101,7 +119053,7 @@ const element_predicate$395_bounded = (value: element_predicate$Slots['bounded']
 	}
 };
 type element_predicate$395_bounds$item$Item =
-	| _I32
+	| _I33
 	| RustMap['narrowings']['element.predicate']['bounds']['identifier.qualified'];
 const element_predicate$395_bounds$item = (value: element_predicate$Slots['bounds']) => {
 	if (typeof value === 'string') {
@@ -119302,7 +119254,7 @@ const element_predicate_lifetime$394_bounded = (value: element_predicate_lifetim
 	}
 };
 type element_predicate_lifetime$394_bounds$item$Item =
-	| _I32
+	| _I33
 	| RustMap['narrowings']['element.predicate.lifetime']['bounds']['identifier.qualified'];
 const element_predicate_lifetime$394_bounds$item = (value: element_predicate_lifetime$Slots['bounds']) => {
 	if (typeof value === 'string') {
@@ -120503,7 +120455,7 @@ const element_type_argument$435_argument = (value: element_type_argument$Slots['
 	}
 };
 type element_type_argument$435_bounds$Item =
-	| _I32
+	| _I33
 	| RustMap['narrowings']['element.type_argument']['bounds']['identifier.qualified'];
 const element_type_argument$435_bounds = (value: element_type_argument$Slots['bounds']) => {
 	if (typeof value === 'string') {
@@ -120629,7 +120581,7 @@ const element_type_argument$435_bounds = (value: element_type_argument$Slots['bo
 			return unbuilt('element.type_argument.bounds', value);
 	}
 };
-type element_type_binding$251_associatedType$Item = _I14;
+type element_type_binding$251_associatedType$Item = _I12;
 const element_type_binding$251_associatedType = (value: element_type_binding$251_associatedType$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -120653,7 +120605,7 @@ const element_type_binding$251_associatedType = (value: element_type_binding$251
 	}
 };
 type element_type_binding$251_type$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['element.type_binding']['type']['identifier.qualified'];
 const element_type_binding$251_type = (value: element_type_binding$Slots['type']) => {
 	if (typeof value === 'string') {
@@ -145791,7 +145743,7 @@ const expression_cast_conversion$273_expression = (value: expression_cast_conver
 	}
 };
 type expression_cast_conversion$273_type$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['expression.cast.conversion']['type']['identifier.qualified'];
 const expression_cast_conversion$273_type = (value: expression_cast_conversion$Slots['type']) => {
 	if (typeof value === 'string') {
@@ -147592,7 +147544,7 @@ const expression_lambda$381_parameters$item = (value: expression_lambda$Slots['p
 	}
 };
 type expression_lambda$381_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['expression.lambda']['returnType']['identifier.qualified'];
 const expression_lambda$381_returnType = (value: expression_lambda$Slots['returnType']) => {
 	if (typeof value === 'string') {
@@ -147717,7 +147669,7 @@ const expression_lambda$381_returnType = (value: expression_lambda$Slots['return
 	}
 };
 type expression_lambda$381_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['expression.lambda']['statements']['identifier.qualified']
 	| RustMap['wrappers']['expression.lambda']['statements'];
 const expression_lambda$381_statements = (value: expression_lambda$Slots['statements']) => {
@@ -147925,6 +147877,24 @@ const expression_lambda$381_statements = (value: expression_lambda$Slots['statem
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('expression.lambda.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -148015,24 +147985,6 @@ const expression_lambda$381_statements = (value: expression_lambda$Slots['statem
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -149243,7 +149195,7 @@ const expression_lambda$382_parameters$item = (value: expression_lambda$Slots['p
 	}
 };
 type expression_lambda$382_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['expression.lambda']['statements']['identifier.qualified']
 	| RustMap['wrappers']['expression.lambda']['statements'];
 const expression_lambda$382_statements = (value: expression_lambda$Slots['statements']) => {
@@ -149451,6 +149403,24 @@ const expression_lambda$382_statements = (value: expression_lambda$Slots['statem
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('expression.lambda.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -149541,24 +149511,6 @@ const expression_lambda$382_statements = (value: expression_lambda$Slots['statem
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -158880,7 +158832,7 @@ const file$179_shebang = (value: file$179_shebang$Item) => {
 	throw new Error('file.shebang takes no structure');
 };
 type file$179_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['file']['statements']['identifier.qualified']
 	| RustMap['wrappers']['file']['statements'];
 const file$179_statements = (value: file$Slots['statements']) => {
@@ -159088,6 +159040,24 @@ const file$179_statements = (value: file$Slots['statements']) => {
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('file.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -159178,24 +159148,6 @@ const file$179_statements = (value: file$Slots['statements']) => {
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -159585,7 +159537,7 @@ const file$179_statements = (value: file$Slots['statements']) => {
 			return unbuilt('file.statements', value);
 	}
 };
-type identifier_label$303_name$Item = _I14;
+type identifier_label$303_name$Item = _I12;
 const identifier_label$303_name = (value: identifier_label$303_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -159608,7 +159560,7 @@ const identifier_label$303_name = (value: identifier_label$303_name$Item) => {
 			return unbuilt('identifier.label.name', value);
 	}
 };
-type identifier_lifetime$240_name$Item = _I14;
+type identifier_lifetime$240_name$Item = _I12;
 const identifier_lifetime$240_name = (value: identifier_lifetime$240_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -168794,7 +168746,7 @@ const macro_token_tree_paren$417_tokens = (value: macro_token_tree_paren$417$Slo
 			return unbuilt('macro.token_tree.paren.tokens', value);
 	}
 };
-type pattern_declaration_variable$322_name$Item = _I14;
+type pattern_declaration_variable$322_name$Item = _I12;
 const pattern_declaration_variable$322_name = (value: pattern_declaration_variable$322_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -168996,7 +168948,7 @@ const pattern_declaration_variable$322_pattern = (value: pattern_declaration_var
 			return unbuilt('pattern.declaration.variable.pattern', value);
 	}
 };
-type pattern_declaration_variable$324_name$Item = _I14;
+type pattern_declaration_variable$324_name$Item = _I12;
 const pattern_declaration_variable$324_name = (value: pattern_declaration_variable$324_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -169198,7 +169150,7 @@ const pattern_declaration_variable$324_pattern = (value: pattern_declaration_var
 			return unbuilt('pattern.declaration.variable.pattern', value);
 	}
 };
-type pattern_declaration_variable$325_name$Item = _I14;
+type pattern_declaration_variable$325_name$Item = _I12;
 const pattern_declaration_variable$325_name = (value: pattern_declaration_variable$325_name$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -169422,7 +169374,7 @@ const pattern_element_struct_field$423_attributes = (value: pattern_element_stru
 			return unbuilt('pattern.element.struct.field.attributes', value);
 	}
 };
-type pattern_element_struct_field$423_member$Item = _I14;
+type pattern_element_struct_field$423_member$Item = _I12;
 const pattern_element_struct_field$423_member = (value: pattern_element_struct_field$423_member$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -169467,7 +169419,7 @@ const pattern_element_struct_field$424_attributes = (value: pattern_element_stru
 			return unbuilt('pattern.element.struct.field.attributes', value);
 	}
 };
-type pattern_element_struct_field$424_member$Item = _I14;
+type pattern_element_struct_field$424_member$Item = _I12;
 const pattern_element_struct_field$424_member = (value: pattern_element_struct_field$424_member$Item) => {
 	if (typeof value === 'string') {
 		if (/^(?:(?:(r#)?[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
@@ -172452,7 +172404,7 @@ const pattern_expression_reference$326_pattern = (value: pattern_expression_refe
 	}
 };
 type pattern_statement_block_const$498_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['pattern.statement.block.const']['statements']['identifier.qualified']
 	| RustMap['wrappers']['pattern.statement.block.const']['statements'];
 const pattern_statement_block_const$498_statements = (value: pattern_statement_block_const$Slots['statements']) => {
@@ -172660,6 +172612,24 @@ const pattern_statement_block_const$498_statements = (value: pattern_statement_b
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('pattern.statement.block.const.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -172750,24 +172720,6 @@ const pattern_statement_block_const$498_statements = (value: pattern_statement_b
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -173531,7 +173483,7 @@ const pattern_statement_block_const$498_trailingExpression = (
 	}
 };
 type statement_block$313_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['statement.block']['statements']['identifier.qualified']
 	| RustMap['wrappers']['statement.block']['statements'];
 const statement_block$313_statements = (value: statement_block$Slots['statements']) => {
@@ -173739,6 +173691,24 @@ const statement_block$313_statements = (value: statement_block$Slots['statements
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('statement.block.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -173829,24 +173799,6 @@ const statement_block$313_statements = (value: statement_block$Slots['statements
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -174629,7 +174581,7 @@ const statement_block$373_label = (value: statement_block$373_label$Item) => {
 	}
 };
 type statement_block$373_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['statement.block']['statements']['identifier.qualified']
 	| RustMap['wrappers']['statement.block']['statements'];
 const statement_block$373_statements = (value: statement_block$Slots['statements']) => {
@@ -174837,6 +174789,24 @@ const statement_block$373_statements = (value: statement_block$Slots['statements
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('statement.block.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -174927,24 +174897,6 @@ const statement_block$373_statements = (value: statement_block$Slots['statements
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -175705,7 +175657,7 @@ const statement_block$373_trailingExpression = (value: statement_block$Slots['tr
 	}
 };
 type statement_block_async$310_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['statement.block.async']['statements']['identifier.qualified']
 	| RustMap['wrappers']['statement.block.async']['statements'];
 const statement_block_async$310_statements = (value: statement_block_async$Slots['statements']) => {
@@ -175913,6 +175865,24 @@ const statement_block_async$310_statements = (value: statement_block_async$Slots
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('statement.block.async.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -176003,24 +175973,6 @@ const statement_block_async$310_statements = (value: statement_block_async$Slots
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -176781,7 +176733,7 @@ const statement_block_async$310_trailingExpression = (value: statement_block_asy
 	}
 };
 type statement_block_const$300_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['statement.block.const']['statements']['identifier.qualified']
 	| RustMap['wrappers']['statement.block.const']['statements'];
 const statement_block_const$300_statements = (value: statement_block_const$Slots['statements']) => {
@@ -176989,6 +176941,24 @@ const statement_block_const$300_statements = (value: statement_block_const$Slots
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('statement.block.const.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -177079,24 +177049,6 @@ const statement_block_const$300_statements = (value: statement_block_const$Slots
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -177857,7 +177809,7 @@ const statement_block_const$300_trailingExpression = (value: statement_block_con
 	}
 };
 type statement_block_generator$311_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['statement.block.generator']['statements']['identifier.qualified']
 	| RustMap['wrappers']['statement.block.generator']['statements'];
 const statement_block_generator$311_statements = (value: statement_block_generator$Slots['statements']) => {
@@ -178065,6 +178017,24 @@ const statement_block_generator$311_statements = (value: statement_block_generat
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('statement.block.generator.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -178155,24 +178125,6 @@ const statement_block_generator$311_statements = (value: statement_block_generat
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -178936,7 +178888,7 @@ const statement_block_generator$311_trailingExpression = (
 	}
 };
 type statement_block_try$312_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['statement.block.try']['statements']['identifier.qualified']
 	| RustMap['wrappers']['statement.block.try']['statements'];
 const statement_block_try$312_statements = (value: statement_block_try$Slots['statements']) => {
@@ -179144,6 +179096,24 @@ const statement_block_try$312_statements = (value: statement_block_try$Slots['st
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('statement.block.try.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -179234,24 +179204,6 @@ const statement_block_try$312_statements = (value: statement_block_try$Slots['st
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -180012,7 +179964,7 @@ const statement_block_try$312_trailingExpression = (value: statement_block_try$S
 	}
 };
 type statement_block_unsafe$309_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['statement.block.unsafe']['statements']['identifier.qualified']
 	| RustMap['wrappers']['statement.block.unsafe']['statements'];
 const statement_block_unsafe$309_statements = (value: statement_block_unsafe$Slots['statements']) => {
@@ -180220,6 +180172,24 @@ const statement_block_unsafe$309_statements = (value: statement_block_unsafe$Slo
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('statement.block.unsafe.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -180310,24 +180280,6 @@ const statement_block_unsafe$309_statements = (value: statement_block_unsafe$Slo
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -181908,7 +181860,7 @@ const statement_if$287_condition = (value: statement_if$Slots['condition']) => {
 	}
 };
 type statement_if$287_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['statement.if']['statements']['identifier.qualified']
 	| RustMap['wrappers']['statement.if']['statements'];
 const statement_if$287_statements = (value: statement_if$Slots['statements']) => {
@@ -182116,6 +182068,24 @@ const statement_if$287_statements = (value: statement_if$Slots['statements']) =>
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('statement.if.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -182206,24 +182176,6 @@ const statement_if$287_statements = (value: statement_if$Slots['statements']) =>
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -182984,7 +182936,7 @@ const statement_if$287_trailingExpression = (value: statement_if$Slots['trailing
 	}
 };
 type statement_import$226_argument$Item =
-	| _I11
+	| _I21
 	| RustMap['narrowings']['statement.import']['argument']['identifier.qualified'];
 const statement_import$226_argument = (value: statement_import$Slots['argument']) => {
 	if (typeof value === 'string') {
@@ -183018,17 +182970,17 @@ const statement_import$226_argument = (value: statement_import$Slots['argument']
 	if (value === null || typeof value !== 'object') return unbuilt('statement.import.argument', value);
 	switch (value.$path) {
 		case 'list':
-		case 'clause.import.list':
-			return clause_import_list$229(value);
+		case 'declaration.import.list':
+			return declaration_import_list$229(value);
 		case 'scoped':
-		case 'clause.import.list.scoped':
-			return clause_import_list_scoped$228(value);
-		case 'wildcard':
-		case 'clause.import.wildcard':
-			return clause_import_wildcard$231(value);
+		case 'declaration.import.list.scoped':
+			return declaration_import_list_scoped$228(value);
 		case 'specifier':
 		case 'declaration.import.specifier':
 			return declaration_import_specifier$230(value);
+		case 'wildcard':
+		case 'declaration.import.wildcard':
+			return declaration_import_wildcard$231(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
@@ -183050,7 +183002,7 @@ const statement_import$226_argument = (value: statement_import$Slots['argument']
 	}
 };
 type statement_import_private$226_argument$Item =
-	| _I11
+	| _I21
 	| RustMap['narrowings']['statement.import.private']['argument']['identifier.qualified'];
 const statement_import_private$226_argument = (value: statement_import_private$Slots['argument']) => {
 	if (typeof value === 'string') {
@@ -183084,17 +183036,17 @@ const statement_import_private$226_argument = (value: statement_import_private$S
 	if (value === null || typeof value !== 'object') return unbuilt('statement.import.private.argument', value);
 	switch (value.$path) {
 		case 'list':
-		case 'clause.import.list':
-			return clause_import_list$229(value);
+		case 'declaration.import.list':
+			return declaration_import_list$229(value);
 		case 'scoped':
-		case 'clause.import.list.scoped':
-			return clause_import_list_scoped$228(value);
-		case 'wildcard':
-		case 'clause.import.wildcard':
-			return clause_import_wildcard$231(value);
+		case 'declaration.import.list.scoped':
+			return declaration_import_list_scoped$228(value);
 		case 'specifier':
 		case 'declaration.import.specifier':
 			return declaration_import_specifier$230(value);
+		case 'wildcard':
+		case 'declaration.import.wildcard':
+			return declaration_import_wildcard$231(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
@@ -183116,7 +183068,7 @@ const statement_import_private$226_argument = (value: statement_import_private$S
 	}
 };
 type statement_import_public$226_argument$Item =
-	| _I11
+	| _I21
 	| RustMap['narrowings']['statement.import.public']['argument']['identifier.qualified'];
 const statement_import_public$226_argument = (value: statement_import_public$Slots['argument']) => {
 	if (typeof value === 'string') {
@@ -183150,17 +183102,17 @@ const statement_import_public$226_argument = (value: statement_import_public$Slo
 	if (value === null || typeof value !== 'object') return unbuilt('statement.import.public.argument', value);
 	switch (value.$path) {
 		case 'list':
-		case 'clause.import.list':
-			return clause_import_list$229(value);
+		case 'declaration.import.list':
+			return declaration_import_list$229(value);
 		case 'scoped':
-		case 'clause.import.list.scoped':
-			return clause_import_list_scoped$228(value);
-		case 'wildcard':
-		case 'clause.import.wildcard':
-			return clause_import_wildcard$231(value);
+		case 'declaration.import.list.scoped':
+			return declaration_import_list_scoped$228(value);
 		case 'specifier':
 		case 'declaration.import.specifier':
 			return declaration_import_specifier$230(value);
+		case 'wildcard':
+		case 'declaration.import.wildcard':
+			return declaration_import_wildcard$231(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
@@ -183182,7 +183134,7 @@ const statement_import_public$226_argument = (value: statement_import_public$Slo
 	}
 };
 type statement_import_public_internal$226_argument$Item =
-	| _I11
+	| _I21
 	| RustMap['narrowings']['statement.import.public.internal']['argument']['identifier.qualified'];
 const statement_import_public_internal$226_argument = (value: statement_import_public_internal$Slots['argument']) => {
 	if (typeof value === 'string') {
@@ -183216,17 +183168,17 @@ const statement_import_public_internal$226_argument = (value: statement_import_p
 	if (value === null || typeof value !== 'object') return unbuilt('statement.import.public.internal.argument', value);
 	switch (value.$path) {
 		case 'list':
-		case 'clause.import.list':
-			return clause_import_list$229(value);
+		case 'declaration.import.list':
+			return declaration_import_list$229(value);
 		case 'scoped':
-		case 'clause.import.list.scoped':
-			return clause_import_list_scoped$228(value);
-		case 'wildcard':
-		case 'clause.import.wildcard':
-			return clause_import_wildcard$231(value);
+		case 'declaration.import.list.scoped':
+			return declaration_import_list_scoped$228(value);
 		case 'specifier':
 		case 'declaration.import.specifier':
 			return declaration_import_specifier$230(value);
+		case 'wildcard':
+		case 'declaration.import.wildcard':
+			return declaration_import_wildcard$231(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
@@ -183248,7 +183200,7 @@ const statement_import_public_internal$226_argument = (value: statement_import_p
 	}
 };
 type statement_import_public_restricted$226_argument$Item =
-	| _I11
+	| _I21
 	| RustMap['narrowings']['statement.import.public.restricted']['argument']['identifier.qualified'];
 const statement_import_public_restricted$226_argument = (
 	value: statement_import_public_restricted$Slots['argument']
@@ -183284,17 +183236,17 @@ const statement_import_public_restricted$226_argument = (
 	if (value === null || typeof value !== 'object') return unbuilt('statement.import.public.restricted.argument', value);
 	switch (value.$path) {
 		case 'list':
-		case 'clause.import.list':
-			return clause_import_list$229(value);
+		case 'declaration.import.list':
+			return declaration_import_list$229(value);
 		case 'scoped':
-		case 'clause.import.list.scoped':
-			return clause_import_list_scoped$228(value);
-		case 'wildcard':
-		case 'clause.import.wildcard':
-			return clause_import_wildcard$231(value);
+		case 'declaration.import.list.scoped':
+			return declaration_import_list_scoped$228(value);
 		case 'specifier':
 		case 'declaration.import.specifier':
 			return declaration_import_specifier$230(value);
+		case 'wildcard':
+		case 'declaration.import.wildcard':
+			return declaration_import_wildcard$231(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$263(value);
@@ -183426,7 +183378,7 @@ const statement_loop$298_label = (value: statement_loop$298_label$Item) => {
 	}
 };
 type statement_loop$298_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['statement.loop']['statements']['identifier.qualified']
 	| RustMap['wrappers']['statement.loop']['statements'];
 const statement_loop$298_statements = (value: statement_loop$Slots['statements']) => {
@@ -183634,6 +183586,24 @@ const statement_loop$298_statements = (value: statement_loop$Slots['statements']
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('statement.loop.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -183724,24 +183694,6 @@ const statement_loop$298_statements = (value: statement_loop$Slots['statements']
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -184894,7 +184846,7 @@ const statement_loop_for_each$299_label = (value: statement_loop_for_each$299_la
 	}
 };
 type statement_loop_for_each$299_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['statement.loop.for_each']['statements']['identifier.qualified']
 	| RustMap['wrappers']['statement.loop.for_each']['statements'];
 const statement_loop_for_each$299_statements = (value: statement_loop_for_each$Slots['statements']) => {
@@ -185102,6 +185054,24 @@ const statement_loop_for_each$299_statements = (value: statement_loop_for_each$S
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('statement.loop.for_each.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -185192,24 +185162,6 @@ const statement_loop_for_each$299_statements = (value: statement_loop_for_each$S
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -186553,7 +186505,7 @@ const statement_loop_while$297_label = (value: statement_loop_while$297_label$It
 	}
 };
 type statement_loop_while$297_statements$Item =
-	| _I21
+	| _I19
 	| RustMap['narrowings']['statement.loop.while']['statements']['identifier.qualified']
 	| RustMap['wrappers']['statement.loop.while']['statements'];
 const statement_loop_while$297_statements = (value: statement_loop_while$Slots['statements']) => {
@@ -186761,6 +186713,24 @@ const statement_loop_while$297_statements = (value: statement_loop_while$Slots['
 			if (value.name !== undefined && value.path !== undefined && value.statements !== undefined)
 				return declaration_module_public_restricted$397(value);
 			return unbuilt('statement.loop.while.statements', value);
+		case 'alias':
+		case 'declaration.type.alias':
+			return declaration_type_alias$210(value);
+		case 'associated':
+		case 'declaration.type.alias.associated':
+			return declaration_type_alias_associated$217(value);
+		case 'alias.private':
+		case 'declaration.type.alias.private':
+			return declaration_type_alias_private$210(value);
+		case 'alias.public':
+		case 'declaration.type.alias.public':
+			return declaration_type_alias_public$210(value);
+		case 'alias.public.internal':
+		case 'declaration.type.alias.public.internal':
+			return declaration_type_alias_public_internal$210(value);
+		case 'alias.public.restricted':
+		case 'declaration.type.alias.public.restricted':
+			return declaration_type_alias_public_restricted$210(value);
 		case 'enum':
 		case 'declaration.type.enum':
 			return declaration_type_enum$201(value);
@@ -186851,24 +186821,6 @@ const statement_loop_while$297_statements = (value: statement_loop_while$Slots['
 		case 'unit.public.restricted':
 		case 'declaration.type.struct.unit.public.restricted':
 			return declaration_type_struct_unit_public_restricted$455(value);
-		case 'type_alias':
-		case 'declaration.type.type_alias':
-			return declaration_type_type_alias$210(value);
-		case 'associated':
-		case 'declaration.type.type_alias.associated':
-			return declaration_type_type_alias_associated$217(value);
-		case 'type_alias.private':
-		case 'declaration.type.type_alias.private':
-			return declaration_type_type_alias_private$210(value);
-		case 'type_alias.public':
-		case 'declaration.type.type_alias.public':
-			return declaration_type_type_alias_public$210(value);
-		case 'type_alias.public.internal':
-		case 'declaration.type.type_alias.public.internal':
-			return declaration_type_type_alias_public_internal$210(value);
-		case 'type_alias.public.restricted':
-		case 'declaration.type.type_alias.public.restricted':
-			return declaration_type_type_alias_public_restricted$210(value);
 		case 'union':
 		case 'declaration.type.union':
 			return declaration_type_union$200(value);
@@ -188638,7 +188590,7 @@ const type_expression_call_macro$502_callee = (value: type_expression_call_macro
 	}
 };
 type type_expression_collection_list$367_element$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['type.expression.collection.list']['element']['identifier.qualified'];
 const type_expression_collection_list$367_element = (value: type_expression_collection_list$Slots['element']) => {
 	if (typeof value === 'string') {
@@ -188763,7 +188715,7 @@ const type_expression_collection_list$367_element = (value: type_expression_coll
 	}
 };
 type type_expression_collection_list_sized$241_element$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['type.expression.collection.list.sized']['element']['identifier.qualified'];
 const type_expression_collection_list_sized$241_element = (
 	value: type_expression_collection_list_sized$Slots['element']
@@ -189267,7 +189219,7 @@ const type_expression_collection_list_sized$241_length = (
 	}
 };
 type type_expression_collection_tuple$243_elements$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['type.expression.collection.tuple']['elements']['identifier.qualified'];
 const type_expression_collection_tuple$243_elements = (value: type_expression_collection_tuple$Slots['elements']) => {
 	if (typeof value === 'string') {
@@ -189555,7 +189507,7 @@ const type_expression_function$392_parameters = (value: type_expression_function
 	}
 };
 type type_expression_function$392_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['type.expression.function']['returnType']['identifier.qualified'];
 const type_expression_function$392_returnType = (value: type_expression_function$Slots['returnType']) => {
 	if (typeof value === 'string') {
@@ -189878,7 +189830,7 @@ const type_expression_function$393_parameters = (value: type_expression_function
 	}
 };
 type type_expression_function$393_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['type.expression.function']['returnType']['identifier.qualified'];
 const type_expression_function$393_returnType = (value: type_expression_function$Slots['returnType']) => {
 	if (typeof value === 'string') {
@@ -190056,7 +190008,7 @@ const type_expression_function$393_typeParameters$item = (value: type_expression
 			return unbuilt('type.expression.function.typeParameters', value);
 	}
 };
-type type_expression_function_extern$393_abi$Item = _I22;
+type type_expression_function_extern$393_abi$Item = _I20;
 const type_expression_function_extern$393_abi = (value: type_expression_function_extern$393_abi$Item) => {
 	if (typeof value === 'string') {
 		return untexted('type.expression.function.extern.abi', value);
@@ -190247,7 +190199,7 @@ const type_expression_function_extern$393_parameters = (value: type_expression_f
 	}
 };
 type type_expression_function_extern$393_returnType$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['type.expression.function.extern']['returnType']['identifier.qualified'];
 const type_expression_function_extern$393_returnType = (value: type_expression_function_extern$Slots['returnType']) => {
 	if (typeof value === 'string') {
@@ -190674,7 +190626,7 @@ const type_expression_member$239_trait = (value: type_expression_member$Slots['t
 	}
 };
 type type_expression_member$239_type$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['type.expression.member']['type']['identifier.qualified'];
 const type_expression_member$239_type = (value: type_expression_member$Slots['type']) => {
 	if (typeof value === 'string') {
@@ -190799,7 +190751,7 @@ const type_expression_member$239_type = (value: type_expression_member$Slots['ty
 	}
 };
 type type_expression_parenthesized$365_type$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['type.expression.parenthesized']['type']['identifier.qualified'];
 const type_expression_parenthesized$365_type = (value: type_expression_parenthesized$365$Slots['type']) => {
 	if (typeof value === 'string') {
@@ -190988,7 +190940,7 @@ const type_expression_reference$252_lifetime = (value: type_expression_reference
 	}
 };
 type type_expression_reference$252_type$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['type.expression.reference']['type']['identifier.qualified'];
 const type_expression_reference$252_type = (value: type_expression_reference$Slots['type']) => {
 	if (typeof value === 'string') {
@@ -191113,7 +191065,7 @@ const type_expression_reference$252_type = (value: type_expression_reference$Slo
 	}
 };
 type type_expression_reference_raw$398_type$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['type.expression.reference.raw']['type']['identifier.qualified'];
 const type_expression_reference_raw$398_type = (value: type_expression_reference_raw$Slots['type']) => {
 	if (typeof value === 'string') {
@@ -191238,7 +191190,7 @@ const type_expression_reference_raw$398_type = (value: type_expression_reference
 	}
 };
 type type_expression_reference_raw$399_type$Item =
-	| _I15
+	| _I13
 	| RustMap['narrowings']['type.expression.reference.raw']['type']['identifier.qualified'];
 const type_expression_reference_raw$399_type = (value: type_expression_reference_raw$Slots['type']) => {
 	if (typeof value === 'string') {
@@ -191374,14 +191326,6 @@ const clause_case_match$lacked = (slot: string) => {
 	switch (slot) {
 		case 'statements':
 			return 'rust lacks the feature PythonStatements';
-		default:
-			return undefined;
-	}
-};
-const clause_import_list_scoped$lacked = (slot: string) => {
-	switch (slot) {
-		case 'items':
-			return null;
 		default:
 			return undefined;
 	}
@@ -191666,6 +191610,14 @@ const declaration_function_signature_public_restricted$lacked = (slot: string) =
 		case 'results':
 			return 'rust lacks the feature GoDeclarations';
 		case 'statements':
+			return null;
+		default:
+			return undefined;
+	}
+};
+const declaration_import_list_scoped$lacked = (slot: string) => {
+	switch (slot) {
+		case 'items':
 			return null;
 		default:
 			return undefined;
@@ -193166,6 +193118,8 @@ const literal_string_text$lacked = (slot: string) => {
 };
 const statement_import$lacked = (slot: string) => {
 	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature JavaScriptModules';
 		case 'names':
 			return 'rust lacks the feature ImportLists';
 		default:
@@ -193174,6 +193128,8 @@ const statement_import$lacked = (slot: string) => {
 };
 const statement_import_private$lacked = (slot: string) => {
 	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature JavaScriptModules';
 		case 'names':
 			return 'rust lacks the feature ImportLists';
 		default:
@@ -193182,6 +193138,8 @@ const statement_import_private$lacked = (slot: string) => {
 };
 const statement_import_public$lacked = (slot: string) => {
 	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature JavaScriptModules';
 		case 'names':
 			return 'rust lacks the feature ImportLists';
 		default:
@@ -193190,6 +193148,8 @@ const statement_import_public$lacked = (slot: string) => {
 };
 const statement_import_public_internal$lacked = (slot: string) => {
 	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature JavaScriptModules';
 		case 'names':
 			return 'rust lacks the feature ImportLists';
 		default:
@@ -193198,6 +193158,8 @@ const statement_import_public_internal$lacked = (slot: string) => {
 };
 const statement_import_public_restricted$lacked = (slot: string) => {
 	switch (slot) {
+		case 'attributes':
+			return 'rust lacks the feature JavaScriptModules';
 		case 'names':
 			return 'rust lacks the feature ImportLists';
 		default:
@@ -193398,33 +193360,6 @@ const clause_case_match$407 = (
 			condition: input.guard === undefined ? undefined : clause_case_match$407_guard(input.guard)
 		})
 	});
-};
-const clause_import_list$229 = (
-	input: ArmInput<PathInput<RustMap, 'clause.import.list', 'list'>, clause_import_list$Slots>
-): ReturnType<typeof b.useList> => {
-	refuseUnheld('clause.import.list', input, ['items']);
-	const items$first = (input.items ?? [])[0];
-	const items$rest = (input.items ?? []).slice(1);
-	return b.useList(
-		holdsNone('clause.import.list.items', items$first, input.items ?? [])
-			? undefined
-			: b.useClauses(clause_import_list$229_items(items$first), ...items$rest.map(clause_import_list$229_items))
-	);
-};
-const clause_import_list_scoped$228 = (
-	input: ArmInput<PathInput<RustMap, 'clause.import.list.scoped', 'scoped'>, clause_import_list_scoped$Slots>
-): ReturnType<typeof b.scopedUseList> => {
-	refuseUnheld('clause.import.list.scoped', input, ['list', 'path'], [], [], clause_import_list_scoped$lacked);
-	return b.scopedUseList({
-		path: input.path === undefined ? undefined : clause_import_list_scoped$228_path(input.path),
-		list: clause_import_list_scoped$228_list(input.list)
-	});
-};
-const clause_import_wildcard$231 = (
-	input: ArmInput<PathInput<RustMap, 'clause.import.wildcard', 'wildcard'>, clause_import_wildcard$Slots>
-): ReturnType<typeof b.useWildcard> => {
-	refuseUnheld('clause.import.wildcard', input, ['path']);
-	return input.path === undefined ? b.useWildcard() : b.useWildcard(clause_import_wildcard$231_path(input.path));
 };
 const clause_let$288 = (
 	input: ArmInput<PathInput<RustMap, 'clause.let', 'let'>, clause_let$Slots>
@@ -197122,6 +197057,37 @@ const declaration_function_signature_public_restricted$212 = (
 		});
 	throw noFormBuildsError('rust', 'declaration.function.signature.public.restricted', input, []);
 };
+const declaration_import_list$229 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.import.list', 'list'>, declaration_import_list$Slots>
+): ReturnType<typeof b.useList> => {
+	refuseUnheld('declaration.import.list', input, ['items']);
+	const items$first = (input.items ?? [])[0];
+	const items$rest = (input.items ?? []).slice(1);
+	return b.useList(
+		holdsNone('declaration.import.list.items', items$first, input.items ?? [])
+			? undefined
+			: b.useClauses(
+					declaration_import_list$229_items(items$first),
+					...items$rest.map(declaration_import_list$229_items)
+				)
+	);
+};
+const declaration_import_list_scoped$228 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.import.list.scoped', 'scoped'>, declaration_import_list_scoped$Slots>
+): ReturnType<typeof b.scopedUseList> => {
+	refuseUnheld(
+		'declaration.import.list.scoped',
+		input,
+		['list', 'path'],
+		[],
+		[],
+		declaration_import_list_scoped$lacked
+	);
+	return b.scopedUseList({
+		path: input.path === undefined ? undefined : declaration_import_list_scoped$228_path(input.path),
+		list: declaration_import_list_scoped$228_list(input.list)
+	});
+};
 const declaration_import_package$207 = (
 	input: PathInput<RustMap, 'declaration.import.package', 'package'>
 ): ReturnType<typeof b.externCrateDeclaration> => {
@@ -197214,6 +197180,12 @@ const declaration_import_specifier$230 = (
 				: declaration_import_specifier$230_path(input.path),
 		name: declaration_import_specifier$230_name(input.name)
 	});
+};
+const declaration_import_wildcard$231 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.import.wildcard', 'wildcard'>, declaration_import_wildcard$Slots>
+): ReturnType<typeof b.useWildcard> => {
+	refuseUnheld('declaration.import.wildcard', input, ['path']);
+	return input.path === undefined ? b.useWildcard() : b.useWildcard(declaration_import_wildcard$231_path(input.path));
 };
 const declaration_macro$425 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.macro'>, declaration_macro$Slots>
@@ -205781,6 +205753,436 @@ const declaration_parameter_variadic$234 = (
 		mutable: (input.$modifiers ?? []).includes('mutable')
 	});
 };
+const declaration_type_alias$210 = (
+	input: ArmInput<PathInput<RustMap, 'declaration.type.alias', 'alias'>, declaration_type_alias$Slots>
+): ReturnType<typeof b.typeItem> => {
+	refuseUnheld('declaration.type.alias', input, ['bounds', 'name', 'split', 'typeParameters', 'value']);
+	const bounds$divided = dividedAt('declaration.type.alias.split', input.bounds ?? [], input.split);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
+	const bounds$leading$first = (bounds$divided.leading ?? [])[0];
+	const bounds$leading$rest = (bounds$divided.leading ?? []).slice(1);
+	const bounds$trailing$first = (bounds$divided.trailing ?? [])[0];
+	const bounds$trailing$rest = (bounds$divided.trailing ?? []).slice(1);
+	return b.typeItem({
+		name:
+			input.name === undefined ? missing('declaration.type.alias.name') : declaration_type_alias$210_name(input.name),
+		typeParameters: holdsNone('declaration.type.alias.typeParameters', typeParameters$first, input.typeParameters ?? [])
+			? undefined
+			: b.typeParameters(
+					b.typeParametersElements(
+						declaration_type_alias$210_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_type_alias$210_typeParameters$item)
+					)
+				),
+		value:
+			input.value === undefined
+				? missing('declaration.type.alias.value')
+				: declaration_type_alias$210_value(input.value),
+		whereClause: holdsNone('declaration.type.alias.bounds', bounds$leading$first, bounds$divided.leading ?? [])
+			? undefined
+			: b.whereClause(
+					b.wherePredicates(
+						declaration_type_alias$210_bounds(bounds$leading$first),
+						...bounds$leading$rest.map(declaration_type_alias$210_bounds)
+					)
+				),
+		trailingWhereClause: holdsNone(
+			'declaration.type.alias.bounds',
+			bounds$trailing$first,
+			bounds$divided.trailing ?? []
+		)
+			? undefined
+			: b.whereClause(
+					b.wherePredicates(
+						declaration_type_alias$210_bounds$1(bounds$trailing$first),
+						...bounds$trailing$rest.map(declaration_type_alias$210_bounds$1)
+					)
+				)
+	});
+};
+const declaration_type_alias_associated$217 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.alias.associated', 'associated'>,
+		declaration_type_alias_associated$Slots
+	>
+): ReturnType<typeof b.associatedType> => {
+	refuseUnheld('declaration.type.alias.associated', input, ['bounds', 'name', 'typeParameters']);
+	const bounds$divided = {
+		leading: (input.bounds ?? []).filter(
+			(item) =>
+				!sitsIn(
+					item,
+					['element.predicate', 'element.predicate.lifetime', 'predicate', 'predicate.lifetime'],
+					[214, 394, 395]
+				)
+		),
+		trailing: (input.bounds ?? []).filter((item) =>
+			sitsIn(
+				item,
+				['element.predicate', 'element.predicate.lifetime', 'predicate', 'predicate.lifetime'],
+				[214, 394, 395]
+			)
+		)
+	};
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
+	const bounds$leading$first = (bounds$divided.leading ?? [])[0];
+	const bounds$leading$rest = (bounds$divided.leading ?? []).slice(1);
+	const bounds$trailing$first = (bounds$divided.trailing ?? [])[0];
+	const bounds$trailing$rest = (bounds$divided.trailing ?? []).slice(1);
+	return b.associatedType({
+		name: declaration_type_alias_associated$217_name(input.name),
+		typeParameters: holdsNone(
+			'declaration.type.alias.associated.typeParameters',
+			typeParameters$first,
+			input.typeParameters ?? []
+		)
+			? undefined
+			: b.typeParameters(
+					b.typeParametersElements(
+						declaration_type_alias_associated$217_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_type_alias_associated$217_typeParameters$item)
+					)
+				),
+		bounds: holdsNone('declaration.type.alias.associated.bounds', bounds$leading$first, bounds$divided.leading ?? [])
+			? undefined
+			: b.traitBounds(
+					declaration_type_alias_associated$217_bounds$item(bounds$leading$first),
+					...bounds$leading$rest.map(declaration_type_alias_associated$217_bounds$item)
+				),
+		whereClause: holdsNone(
+			'declaration.type.alias.associated.bounds',
+			bounds$trailing$first,
+			bounds$divided.trailing ?? []
+		)
+			? undefined
+			: b.whereClause(
+					b.wherePredicates(
+						declaration_type_alias_associated$217_bounds$1(bounds$trailing$first),
+						...bounds$trailing$rest.map(declaration_type_alias_associated$217_bounds$1)
+					)
+				)
+	});
+};
+const declaration_type_alias_private$210 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.alias.private', 'alias.private'>,
+		declaration_type_alias_private$Slots
+	>
+): ReturnType<typeof b.typeItem> => {
+	refuseUnheld('declaration.type.alias.private', input, ['bounds', 'name', 'split', 'typeParameters', 'value']);
+	const bounds$divided = dividedAt('declaration.type.alias.private.split', input.bounds ?? [], input.split);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
+	const bounds$leading$first = (bounds$divided.leading ?? [])[0];
+	const bounds$leading$rest = (bounds$divided.leading ?? []).slice(1);
+	const bounds$trailing$first = (bounds$divided.trailing ?? [])[0];
+	const bounds$trailing$rest = (bounds$divided.trailing ?? []).slice(1);
+	return b.typeItem({
+		name:
+			input.name === undefined
+				? missing('declaration.type.alias.private.name')
+				: declaration_type_alias_private$210_name(input.name),
+		typeParameters: holdsNone(
+			'declaration.type.alias.private.typeParameters',
+			typeParameters$first,
+			input.typeParameters ?? []
+		)
+			? undefined
+			: b.typeParameters(
+					b.typeParametersElements(
+						declaration_type_alias_private$210_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_type_alias_private$210_typeParameters$item)
+					)
+				),
+		value:
+			input.value === undefined
+				? missing('declaration.type.alias.private.value')
+				: declaration_type_alias_private$210_value(input.value),
+		whereClause: holdsNone('declaration.type.alias.private.bounds', bounds$leading$first, bounds$divided.leading ?? [])
+			? undefined
+			: b.whereClause(
+					b.wherePredicates(
+						declaration_type_alias_private$210_bounds(bounds$leading$first),
+						...bounds$leading$rest.map(declaration_type_alias_private$210_bounds)
+					)
+				),
+		trailingWhereClause: holdsNone(
+			'declaration.type.alias.private.bounds',
+			bounds$trailing$first,
+			bounds$divided.trailing ?? []
+		)
+			? undefined
+			: b.whereClause(
+					b.wherePredicates(
+						declaration_type_alias_private$210_bounds$1(bounds$trailing$first),
+						...bounds$trailing$rest.map(declaration_type_alias_private$210_bounds$1)
+					)
+				),
+		visibilityModifier: b.visibilityModifier.public.scope(504)
+	});
+};
+const declaration_type_alias_public$210 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.alias.public', 'alias.public'>,
+		declaration_type_alias_public$Slots
+	>
+): ReturnType<typeof b.typeItem> => {
+	refuseUnheld('declaration.type.alias.public', input, ['bounds', 'name', 'split', 'typeParameters', 'value']);
+	const bounds$divided = dividedAt('declaration.type.alias.public.split', input.bounds ?? [], input.split);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
+	const bounds$leading$first = (bounds$divided.leading ?? [])[0];
+	const bounds$leading$rest = (bounds$divided.leading ?? []).slice(1);
+	const bounds$trailing$first = (bounds$divided.trailing ?? [])[0];
+	const bounds$trailing$rest = (bounds$divided.trailing ?? []).slice(1);
+	return b.typeItem({
+		name:
+			input.name === undefined
+				? missing('declaration.type.alias.public.name')
+				: declaration_type_alias_public$210_name(input.name),
+		typeParameters: holdsNone(
+			'declaration.type.alias.public.typeParameters',
+			typeParameters$first,
+			input.typeParameters ?? []
+		)
+			? undefined
+			: b.typeParameters(
+					b.typeParametersElements(
+						declaration_type_alias_public$210_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_type_alias_public$210_typeParameters$item)
+					)
+				),
+		value:
+			input.value === undefined
+				? missing('declaration.type.alias.public.value')
+				: declaration_type_alias_public$210_value(input.value),
+		whereClause: holdsNone('declaration.type.alias.public.bounds', bounds$leading$first, bounds$divided.leading ?? [])
+			? undefined
+			: b.whereClause(
+					b.wherePredicates(
+						declaration_type_alias_public$210_bounds(bounds$leading$first),
+						...bounds$leading$rest.map(declaration_type_alias_public$210_bounds)
+					)
+				),
+		trailingWhereClause: holdsNone(
+			'declaration.type.alias.public.bounds',
+			bounds$trailing$first,
+			bounds$divided.trailing ?? []
+		)
+			? undefined
+			: b.whereClause(
+					b.wherePredicates(
+						declaration_type_alias_public$210_bounds$1(bounds$trailing$first),
+						...bounds$trailing$rest.map(declaration_type_alias_public$210_bounds$1)
+					)
+				),
+		visibilityModifier: b.visibilityModifier.public()
+	});
+};
+const declaration_type_alias_public_internal$210 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.alias.public.internal', 'alias.public.internal'>,
+		declaration_type_alias_public_internal$Slots
+	>
+): ReturnType<typeof b.typeItem> => {
+	refuseUnheld('declaration.type.alias.public.internal', input, ['bounds', 'name', 'split', 'typeParameters', 'value']);
+	const bounds$divided = dividedAt('declaration.type.alias.public.internal.split', input.bounds ?? [], input.split);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
+	const bounds$leading$first = (bounds$divided.leading ?? [])[0];
+	const bounds$leading$rest = (bounds$divided.leading ?? []).slice(1);
+	const bounds$trailing$first = (bounds$divided.trailing ?? [])[0];
+	const bounds$trailing$rest = (bounds$divided.trailing ?? []).slice(1);
+	return b.typeItem({
+		name:
+			input.name === undefined
+				? missing('declaration.type.alias.public.internal.name')
+				: declaration_type_alias_public_internal$210_name(input.name),
+		typeParameters: holdsNone(
+			'declaration.type.alias.public.internal.typeParameters',
+			typeParameters$first,
+			input.typeParameters ?? []
+		)
+			? undefined
+			: b.typeParameters(
+					b.typeParametersElements(
+						declaration_type_alias_public_internal$210_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_type_alias_public_internal$210_typeParameters$item)
+					)
+				),
+		value:
+			input.value === undefined
+				? missing('declaration.type.alias.public.internal.value')
+				: declaration_type_alias_public_internal$210_value(input.value),
+		whereClause: holdsNone(
+			'declaration.type.alias.public.internal.bounds',
+			bounds$leading$first,
+			bounds$divided.leading ?? []
+		)
+			? undefined
+			: b.whereClause(
+					b.wherePredicates(
+						declaration_type_alias_public_internal$210_bounds(bounds$leading$first),
+						...bounds$leading$rest.map(declaration_type_alias_public_internal$210_bounds)
+					)
+				),
+		trailingWhereClause: holdsNone(
+			'declaration.type.alias.public.internal.bounds',
+			bounds$trailing$first,
+			bounds$divided.trailing ?? []
+		)
+			? undefined
+			: b.whereClause(
+					b.wherePredicates(
+						declaration_type_alias_public_internal$210_bounds$1(bounds$trailing$first),
+						...bounds$trailing$rest.map(declaration_type_alias_public_internal$210_bounds$1)
+					)
+				),
+		visibilityModifier: b.visibilityModifier.public.scope(130)
+	});
+};
+const declaration_type_alias_public_restricted$210 = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.alias.public.restricted', 'alias.public.restricted'>,
+		declaration_type_alias_public_restricted$Slots
+	>
+): ReturnType<typeof b.typeItem> => {
+	refuseUnheld('declaration.type.alias.public.restricted', input, [
+		'bounds',
+		'name',
+		'path',
+		'split',
+		'typeParameters',
+		'value'
+	]);
+	const bounds$divided = dividedAt('declaration.type.alias.public.restricted.split', input.bounds ?? [], input.split);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
+	const bounds$leading$first = (bounds$divided.leading ?? [])[0];
+	const bounds$leading$rest = (bounds$divided.leading ?? []).slice(1);
+	const bounds$trailing$first = (bounds$divided.trailing ?? [])[0];
+	const bounds$trailing$rest = (bounds$divided.trailing ?? []).slice(1);
+	if (textIsOneOf(input.path, ['crate', 'self']))
+		throw new Error(
+			'portable build: declaration.type.alias.public.restricted with the stated path does not read as declaration.type.alias.public.restricted'
+		);
+	if (
+		input.path === undefined ||
+		input.path === 'super' ||
+		(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
+		sitsIn(input.path, [], [129])
+	)
+		return b.typeItem({
+			name:
+				input.name === undefined
+					? missing('declaration.type.alias.public.restricted.name')
+					: declaration_type_alias_public_restricted$210_name(input.name),
+			typeParameters: holdsNone(
+				'declaration.type.alias.public.restricted.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_type_alias_public_restricted$210_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_type_alias_public_restricted$210_typeParameters$item)
+						)
+					),
+			value:
+				input.value === undefined
+					? missing('declaration.type.alias.public.restricted.value')
+					: declaration_type_alias_public_restricted$210_value(input.value),
+			visibilityModifier: b.visibilityModifier.public.scope(
+				declaration_type_alias_public_restricted$210_path(input.path)
+			),
+			whereClause: holdsNone(
+				'declaration.type.alias.public.restricted.bounds',
+				bounds$leading$first,
+				bounds$divided.leading ?? []
+			)
+				? undefined
+				: b.whereClause(
+						b.wherePredicates(
+							declaration_type_alias_public_restricted$210_bounds(bounds$leading$first),
+							...bounds$leading$rest.map(declaration_type_alias_public_restricted$210_bounds)
+						)
+					),
+			trailingWhereClause: holdsNone(
+				'declaration.type.alias.public.restricted.bounds',
+				bounds$trailing$first,
+				bounds$divided.trailing ?? []
+			)
+				? undefined
+				: b.whereClause(
+						b.wherePredicates(
+							declaration_type_alias_public_restricted$210_bounds$1(bounds$trailing$first),
+							...bounds$trailing$rest.map(declaration_type_alias_public_restricted$210_bounds$1)
+						)
+					)
+		});
+	if (
+		input.path === undefined ||
+		(!listed(input.path) &&
+			!(
+				input.path === 'super' ||
+				(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
+				sitsIn(input.path, [], [129])
+			))
+	)
+		return b.typeItem({
+			name:
+				input.name === undefined
+					? missing('declaration.type.alias.public.restricted.name')
+					: declaration_type_alias_public_restricted$210_name(input.name),
+			typeParameters: holdsNone(
+				'declaration.type.alias.public.restricted.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_type_alias_public_restricted$210_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_type_alias_public_restricted$210_typeParameters$item)
+						)
+					),
+			value:
+				input.value === undefined
+					? missing('declaration.type.alias.public.restricted.value')
+					: declaration_type_alias_public_restricted$210_value(input.value),
+			visibilityModifier: b.visibilityModifier.public.scope.path(
+				declaration_type_alias_public_restricted$210_path$1(input.path)
+			),
+			whereClause: holdsNone(
+				'declaration.type.alias.public.restricted.bounds',
+				bounds$leading$first,
+				bounds$divided.leading ?? []
+			)
+				? undefined
+				: b.whereClause(
+						b.wherePredicates(
+							declaration_type_alias_public_restricted$210_bounds(bounds$leading$first),
+							...bounds$leading$rest.map(declaration_type_alias_public_restricted$210_bounds)
+						)
+					),
+			trailingWhereClause: holdsNone(
+				'declaration.type.alias.public.restricted.bounds',
+				bounds$trailing$first,
+				bounds$divided.trailing ?? []
+			)
+				? undefined
+				: b.whereClause(
+						b.wherePredicates(
+							declaration_type_alias_public_restricted$210_bounds$1(bounds$trailing$first),
+							...bounds$trailing$rest.map(declaration_type_alias_public_restricted$210_bounds$1)
+						)
+					)
+		});
+	throw noFormBuildsError('rust', 'declaration.type.alias.public.restricted', input, []);
+};
 const declaration_type_enum$201 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.enum', 'enum'>, declaration_type_enum$Slots>
 ): ReturnType<typeof b.enumItem> => {
@@ -207553,468 +207955,6 @@ const declaration_type_struct_unit_public_restricted$455 = (
 					)
 		});
 	throw noFormBuildsError('rust', 'declaration.type.struct.unit.public.restricted', input, []);
-};
-const declaration_type_type_alias$210 = (
-	input: ArmInput<PathInput<RustMap, 'declaration.type.type_alias', 'type_alias'>, declaration_type_type_alias$Slots>
-): ReturnType<typeof b.typeItem> => {
-	refuseUnheld('declaration.type.type_alias', input, ['bounds', 'name', 'split', 'typeParameters', 'value']);
-	const bounds$divided = dividedAt('declaration.type.type_alias.split', input.bounds ?? [], input.split);
-	const typeParameters$first = (input.typeParameters ?? [])[0];
-	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
-	const bounds$leading$first = (bounds$divided.leading ?? [])[0];
-	const bounds$leading$rest = (bounds$divided.leading ?? []).slice(1);
-	const bounds$trailing$first = (bounds$divided.trailing ?? [])[0];
-	const bounds$trailing$rest = (bounds$divided.trailing ?? []).slice(1);
-	return b.typeItem({
-		name:
-			input.name === undefined
-				? missing('declaration.type.type_alias.name')
-				: declaration_type_type_alias$210_name(input.name),
-		typeParameters: holdsNone(
-			'declaration.type.type_alias.typeParameters',
-			typeParameters$first,
-			input.typeParameters ?? []
-		)
-			? undefined
-			: b.typeParameters(
-					b.typeParametersElements(
-						declaration_type_type_alias$210_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_type_type_alias$210_typeParameters$item)
-					)
-				),
-		value:
-			input.value === undefined
-				? missing('declaration.type.type_alias.value')
-				: declaration_type_type_alias$210_value(input.value),
-		whereClause: holdsNone('declaration.type.type_alias.bounds', bounds$leading$first, bounds$divided.leading ?? [])
-			? undefined
-			: b.whereClause(
-					b.wherePredicates(
-						declaration_type_type_alias$210_bounds(bounds$leading$first),
-						...bounds$leading$rest.map(declaration_type_type_alias$210_bounds)
-					)
-				),
-		trailingWhereClause: holdsNone(
-			'declaration.type.type_alias.bounds',
-			bounds$trailing$first,
-			bounds$divided.trailing ?? []
-		)
-			? undefined
-			: b.whereClause(
-					b.wherePredicates(
-						declaration_type_type_alias$210_bounds$1(bounds$trailing$first),
-						...bounds$trailing$rest.map(declaration_type_type_alias$210_bounds$1)
-					)
-				)
-	});
-};
-const declaration_type_type_alias_associated$217 = (
-	input: ArmInput<
-		PathInput<RustMap, 'declaration.type.type_alias.associated', 'associated'>,
-		declaration_type_type_alias_associated$Slots
-	>
-): ReturnType<typeof b.associatedType> => {
-	refuseUnheld('declaration.type.type_alias.associated', input, ['bounds', 'name', 'typeParameters']);
-	const bounds$divided = {
-		leading: (input.bounds ?? []).filter(
-			(item) =>
-				!sitsIn(
-					item,
-					['element.predicate', 'element.predicate.lifetime', 'predicate', 'predicate.lifetime'],
-					[214, 394, 395]
-				)
-		),
-		trailing: (input.bounds ?? []).filter((item) =>
-			sitsIn(
-				item,
-				['element.predicate', 'element.predicate.lifetime', 'predicate', 'predicate.lifetime'],
-				[214, 394, 395]
-			)
-		)
-	};
-	const typeParameters$first = (input.typeParameters ?? [])[0];
-	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
-	const bounds$leading$first = (bounds$divided.leading ?? [])[0];
-	const bounds$leading$rest = (bounds$divided.leading ?? []).slice(1);
-	const bounds$trailing$first = (bounds$divided.trailing ?? [])[0];
-	const bounds$trailing$rest = (bounds$divided.trailing ?? []).slice(1);
-	return b.associatedType({
-		name: declaration_type_type_alias_associated$217_name(input.name),
-		typeParameters: holdsNone(
-			'declaration.type.type_alias.associated.typeParameters',
-			typeParameters$first,
-			input.typeParameters ?? []
-		)
-			? undefined
-			: b.typeParameters(
-					b.typeParametersElements(
-						declaration_type_type_alias_associated$217_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_type_type_alias_associated$217_typeParameters$item)
-					)
-				),
-		bounds: holdsNone(
-			'declaration.type.type_alias.associated.bounds',
-			bounds$leading$first,
-			bounds$divided.leading ?? []
-		)
-			? undefined
-			: b.traitBounds(
-					declaration_type_type_alias_associated$217_bounds$item(bounds$leading$first),
-					...bounds$leading$rest.map(declaration_type_type_alias_associated$217_bounds$item)
-				),
-		whereClause: holdsNone(
-			'declaration.type.type_alias.associated.bounds',
-			bounds$trailing$first,
-			bounds$divided.trailing ?? []
-		)
-			? undefined
-			: b.whereClause(
-					b.wherePredicates(
-						declaration_type_type_alias_associated$217_bounds$1(bounds$trailing$first),
-						...bounds$trailing$rest.map(declaration_type_type_alias_associated$217_bounds$1)
-					)
-				)
-	});
-};
-const declaration_type_type_alias_private$210 = (
-	input: ArmInput<
-		PathInput<RustMap, 'declaration.type.type_alias.private', 'type_alias.private'>,
-		declaration_type_type_alias_private$Slots
-	>
-): ReturnType<typeof b.typeItem> => {
-	refuseUnheld('declaration.type.type_alias.private', input, ['bounds', 'name', 'split', 'typeParameters', 'value']);
-	const bounds$divided = dividedAt('declaration.type.type_alias.private.split', input.bounds ?? [], input.split);
-	const typeParameters$first = (input.typeParameters ?? [])[0];
-	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
-	const bounds$leading$first = (bounds$divided.leading ?? [])[0];
-	const bounds$leading$rest = (bounds$divided.leading ?? []).slice(1);
-	const bounds$trailing$first = (bounds$divided.trailing ?? [])[0];
-	const bounds$trailing$rest = (bounds$divided.trailing ?? []).slice(1);
-	return b.typeItem({
-		name:
-			input.name === undefined
-				? missing('declaration.type.type_alias.private.name')
-				: declaration_type_type_alias_private$210_name(input.name),
-		typeParameters: holdsNone(
-			'declaration.type.type_alias.private.typeParameters',
-			typeParameters$first,
-			input.typeParameters ?? []
-		)
-			? undefined
-			: b.typeParameters(
-					b.typeParametersElements(
-						declaration_type_type_alias_private$210_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_type_type_alias_private$210_typeParameters$item)
-					)
-				),
-		value:
-			input.value === undefined
-				? missing('declaration.type.type_alias.private.value')
-				: declaration_type_type_alias_private$210_value(input.value),
-		whereClause: holdsNone(
-			'declaration.type.type_alias.private.bounds',
-			bounds$leading$first,
-			bounds$divided.leading ?? []
-		)
-			? undefined
-			: b.whereClause(
-					b.wherePredicates(
-						declaration_type_type_alias_private$210_bounds(bounds$leading$first),
-						...bounds$leading$rest.map(declaration_type_type_alias_private$210_bounds)
-					)
-				),
-		trailingWhereClause: holdsNone(
-			'declaration.type.type_alias.private.bounds',
-			bounds$trailing$first,
-			bounds$divided.trailing ?? []
-		)
-			? undefined
-			: b.whereClause(
-					b.wherePredicates(
-						declaration_type_type_alias_private$210_bounds$1(bounds$trailing$first),
-						...bounds$trailing$rest.map(declaration_type_type_alias_private$210_bounds$1)
-					)
-				),
-		visibilityModifier: b.visibilityModifier.public.scope(504)
-	});
-};
-const declaration_type_type_alias_public$210 = (
-	input: ArmInput<
-		PathInput<RustMap, 'declaration.type.type_alias.public', 'type_alias.public'>,
-		declaration_type_type_alias_public$Slots
-	>
-): ReturnType<typeof b.typeItem> => {
-	refuseUnheld('declaration.type.type_alias.public', input, ['bounds', 'name', 'split', 'typeParameters', 'value']);
-	const bounds$divided = dividedAt('declaration.type.type_alias.public.split', input.bounds ?? [], input.split);
-	const typeParameters$first = (input.typeParameters ?? [])[0];
-	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
-	const bounds$leading$first = (bounds$divided.leading ?? [])[0];
-	const bounds$leading$rest = (bounds$divided.leading ?? []).slice(1);
-	const bounds$trailing$first = (bounds$divided.trailing ?? [])[0];
-	const bounds$trailing$rest = (bounds$divided.trailing ?? []).slice(1);
-	return b.typeItem({
-		name:
-			input.name === undefined
-				? missing('declaration.type.type_alias.public.name')
-				: declaration_type_type_alias_public$210_name(input.name),
-		typeParameters: holdsNone(
-			'declaration.type.type_alias.public.typeParameters',
-			typeParameters$first,
-			input.typeParameters ?? []
-		)
-			? undefined
-			: b.typeParameters(
-					b.typeParametersElements(
-						declaration_type_type_alias_public$210_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_type_type_alias_public$210_typeParameters$item)
-					)
-				),
-		value:
-			input.value === undefined
-				? missing('declaration.type.type_alias.public.value')
-				: declaration_type_type_alias_public$210_value(input.value),
-		whereClause: holdsNone(
-			'declaration.type.type_alias.public.bounds',
-			bounds$leading$first,
-			bounds$divided.leading ?? []
-		)
-			? undefined
-			: b.whereClause(
-					b.wherePredicates(
-						declaration_type_type_alias_public$210_bounds(bounds$leading$first),
-						...bounds$leading$rest.map(declaration_type_type_alias_public$210_bounds)
-					)
-				),
-		trailingWhereClause: holdsNone(
-			'declaration.type.type_alias.public.bounds',
-			bounds$trailing$first,
-			bounds$divided.trailing ?? []
-		)
-			? undefined
-			: b.whereClause(
-					b.wherePredicates(
-						declaration_type_type_alias_public$210_bounds$1(bounds$trailing$first),
-						...bounds$trailing$rest.map(declaration_type_type_alias_public$210_bounds$1)
-					)
-				),
-		visibilityModifier: b.visibilityModifier.public()
-	});
-};
-const declaration_type_type_alias_public_internal$210 = (
-	input: ArmInput<
-		PathInput<RustMap, 'declaration.type.type_alias.public.internal', 'type_alias.public.internal'>,
-		declaration_type_type_alias_public_internal$Slots
-	>
-): ReturnType<typeof b.typeItem> => {
-	refuseUnheld('declaration.type.type_alias.public.internal', input, [
-		'bounds',
-		'name',
-		'split',
-		'typeParameters',
-		'value'
-	]);
-	const bounds$divided = dividedAt(
-		'declaration.type.type_alias.public.internal.split',
-		input.bounds ?? [],
-		input.split
-	);
-	const typeParameters$first = (input.typeParameters ?? [])[0];
-	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
-	const bounds$leading$first = (bounds$divided.leading ?? [])[0];
-	const bounds$leading$rest = (bounds$divided.leading ?? []).slice(1);
-	const bounds$trailing$first = (bounds$divided.trailing ?? [])[0];
-	const bounds$trailing$rest = (bounds$divided.trailing ?? []).slice(1);
-	return b.typeItem({
-		name:
-			input.name === undefined
-				? missing('declaration.type.type_alias.public.internal.name')
-				: declaration_type_type_alias_public_internal$210_name(input.name),
-		typeParameters: holdsNone(
-			'declaration.type.type_alias.public.internal.typeParameters',
-			typeParameters$first,
-			input.typeParameters ?? []
-		)
-			? undefined
-			: b.typeParameters(
-					b.typeParametersElements(
-						declaration_type_type_alias_public_internal$210_typeParameters$item(typeParameters$first),
-						...typeParameters$rest.map(declaration_type_type_alias_public_internal$210_typeParameters$item)
-					)
-				),
-		value:
-			input.value === undefined
-				? missing('declaration.type.type_alias.public.internal.value')
-				: declaration_type_type_alias_public_internal$210_value(input.value),
-		whereClause: holdsNone(
-			'declaration.type.type_alias.public.internal.bounds',
-			bounds$leading$first,
-			bounds$divided.leading ?? []
-		)
-			? undefined
-			: b.whereClause(
-					b.wherePredicates(
-						declaration_type_type_alias_public_internal$210_bounds(bounds$leading$first),
-						...bounds$leading$rest.map(declaration_type_type_alias_public_internal$210_bounds)
-					)
-				),
-		trailingWhereClause: holdsNone(
-			'declaration.type.type_alias.public.internal.bounds',
-			bounds$trailing$first,
-			bounds$divided.trailing ?? []
-		)
-			? undefined
-			: b.whereClause(
-					b.wherePredicates(
-						declaration_type_type_alias_public_internal$210_bounds$1(bounds$trailing$first),
-						...bounds$trailing$rest.map(declaration_type_type_alias_public_internal$210_bounds$1)
-					)
-				),
-		visibilityModifier: b.visibilityModifier.public.scope(130)
-	});
-};
-const declaration_type_type_alias_public_restricted$210 = (
-	input: ArmInput<
-		PathInput<RustMap, 'declaration.type.type_alias.public.restricted', 'type_alias.public.restricted'>,
-		declaration_type_type_alias_public_restricted$Slots
-	>
-): ReturnType<typeof b.typeItem> => {
-	refuseUnheld('declaration.type.type_alias.public.restricted', input, [
-		'bounds',
-		'name',
-		'path',
-		'split',
-		'typeParameters',
-		'value'
-	]);
-	const bounds$divided = dividedAt(
-		'declaration.type.type_alias.public.restricted.split',
-		input.bounds ?? [],
-		input.split
-	);
-	const typeParameters$first = (input.typeParameters ?? [])[0];
-	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
-	const bounds$leading$first = (bounds$divided.leading ?? [])[0];
-	const bounds$leading$rest = (bounds$divided.leading ?? []).slice(1);
-	const bounds$trailing$first = (bounds$divided.trailing ?? [])[0];
-	const bounds$trailing$rest = (bounds$divided.trailing ?? []).slice(1);
-	if (textIsOneOf(input.path, ['crate', 'self']))
-		throw new Error(
-			'portable build: declaration.type.type_alias.public.restricted with the stated path does not read as declaration.type.type_alias.public.restricted'
-		);
-	if (
-		input.path === undefined ||
-		input.path === 'super' ||
-		(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
-		sitsIn(input.path, [], [129])
-	)
-		return b.typeItem({
-			name:
-				input.name === undefined
-					? missing('declaration.type.type_alias.public.restricted.name')
-					: declaration_type_type_alias_public_restricted$210_name(input.name),
-			typeParameters: holdsNone(
-				'declaration.type.type_alias.public.restricted.typeParameters',
-				typeParameters$first,
-				input.typeParameters ?? []
-			)
-				? undefined
-				: b.typeParameters(
-						b.typeParametersElements(
-							declaration_type_type_alias_public_restricted$210_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_type_type_alias_public_restricted$210_typeParameters$item)
-						)
-					),
-			value:
-				input.value === undefined
-					? missing('declaration.type.type_alias.public.restricted.value')
-					: declaration_type_type_alias_public_restricted$210_value(input.value),
-			visibilityModifier: b.visibilityModifier.public.scope(
-				declaration_type_type_alias_public_restricted$210_path(input.path)
-			),
-			whereClause: holdsNone(
-				'declaration.type.type_alias.public.restricted.bounds',
-				bounds$leading$first,
-				bounds$divided.leading ?? []
-			)
-				? undefined
-				: b.whereClause(
-						b.wherePredicates(
-							declaration_type_type_alias_public_restricted$210_bounds(bounds$leading$first),
-							...bounds$leading$rest.map(declaration_type_type_alias_public_restricted$210_bounds)
-						)
-					),
-			trailingWhereClause: holdsNone(
-				'declaration.type.type_alias.public.restricted.bounds',
-				bounds$trailing$first,
-				bounds$divided.trailing ?? []
-			)
-				? undefined
-				: b.whereClause(
-						b.wherePredicates(
-							declaration_type_type_alias_public_restricted$210_bounds$1(bounds$trailing$first),
-							...bounds$trailing$rest.map(declaration_type_type_alias_public_restricted$210_bounds$1)
-						)
-					)
-		});
-	if (
-		input.path === undefined ||
-		(!listed(input.path) &&
-			!(
-				input.path === 'super' ||
-				(sitsIn(input.path, ['identifier.simple', 'simple', 'identifier'], []) && textIsOneOf(input.path, ['super'])) ||
-				sitsIn(input.path, [], [129])
-			))
-	)
-		return b.typeItem({
-			name:
-				input.name === undefined
-					? missing('declaration.type.type_alias.public.restricted.name')
-					: declaration_type_type_alias_public_restricted$210_name(input.name),
-			typeParameters: holdsNone(
-				'declaration.type.type_alias.public.restricted.typeParameters',
-				typeParameters$first,
-				input.typeParameters ?? []
-			)
-				? undefined
-				: b.typeParameters(
-						b.typeParametersElements(
-							declaration_type_type_alias_public_restricted$210_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_type_type_alias_public_restricted$210_typeParameters$item)
-						)
-					),
-			value:
-				input.value === undefined
-					? missing('declaration.type.type_alias.public.restricted.value')
-					: declaration_type_type_alias_public_restricted$210_value(input.value),
-			visibilityModifier: b.visibilityModifier.public.scope.path(
-				declaration_type_type_alias_public_restricted$210_path$1(input.path)
-			),
-			whereClause: holdsNone(
-				'declaration.type.type_alias.public.restricted.bounds',
-				bounds$leading$first,
-				bounds$divided.leading ?? []
-			)
-				? undefined
-				: b.whereClause(
-						b.wherePredicates(
-							declaration_type_type_alias_public_restricted$210_bounds(bounds$leading$first),
-							...bounds$leading$rest.map(declaration_type_type_alias_public_restricted$210_bounds)
-						)
-					),
-			trailingWhereClause: holdsNone(
-				'declaration.type.type_alias.public.restricted.bounds',
-				bounds$trailing$first,
-				bounds$divided.trailing ?? []
-			)
-				? undefined
-				: b.whereClause(
-						b.wherePredicates(
-							declaration_type_type_alias_public_restricted$210_bounds$1(bounds$trailing$first),
-							...bounds$trailing$rest.map(declaration_type_type_alias_public_restricted$210_bounds$1)
-						)
-					)
-		});
-	throw noFormBuildsError('rust', 'declaration.type.type_alias.public.restricted', input, []);
 };
 const declaration_type_union$200 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.union', 'union'>, declaration_type_union$Slots>
@@ -211533,27 +211473,6 @@ const clause_case_match = (
 	return clause_case_match$406(input);
 };
 counted(clause_case_match, 1);
-const clause_import_list = (
-	input: ArmInput<PathInput<RustMap, 'clause.import.list'>, clause_import_list$Slots>
-): ReturnType<typeof b.useList> => {
-	refuseOtherPath('clause.import.list', input);
-	return clause_import_list$229(input);
-};
-counted(clause_import_list, 1);
-const clause_import_list_scoped = (
-	input: ArmInput<PathInput<RustMap, 'clause.import.list.scoped'>, clause_import_list_scoped$Slots>
-): ReturnType<typeof b.scopedUseList> => {
-	refuseOtherPath('clause.import.list.scoped', input);
-	return clause_import_list_scoped$228(input);
-};
-counted(clause_import_list_scoped, 1);
-const clause_import_wildcard = (
-	input: ArmInput<PathInput<RustMap, 'clause.import.wildcard'>, clause_import_wildcard$Slots>
-): ReturnType<typeof b.useWildcard> => {
-	refuseOtherPath('clause.import.wildcard', input);
-	return clause_import_wildcard$231(input);
-};
-counted(clause_import_wildcard, 1);
 const clause_let = (
 	input: ArmInput<PathInput<RustMap, 'clause.let'>, clause_let$Slots>
 ): ReturnType<typeof b.letCondition> => {
@@ -211832,6 +211751,20 @@ const declaration_function_signature_public_restricted = (
 	return declaration_function_signature_public_restricted$212(input);
 };
 counted(declaration_function_signature_public_restricted, 1);
+const declaration_import_list = (
+	input: ArmInput<PathInput<RustMap, 'declaration.import.list'>, declaration_import_list$Slots>
+): ReturnType<typeof b.useList> => {
+	refuseOtherPath('declaration.import.list', input);
+	return declaration_import_list$229(input);
+};
+counted(declaration_import_list, 1);
+const declaration_import_list_scoped = (
+	input: ArmInput<PathInput<RustMap, 'declaration.import.list.scoped'>, declaration_import_list_scoped$Slots>
+): ReturnType<typeof b.scopedUseList> => {
+	refuseOtherPath('declaration.import.list.scoped', input);
+	return declaration_import_list_scoped$228(input);
+};
+counted(declaration_import_list_scoped, 1);
 const declaration_import_package = (
 	input: PathInput<RustMap, 'declaration.import.package'>
 ): ReturnType<typeof b.externCrateDeclaration> => {
@@ -211877,6 +211810,13 @@ const declaration_import_specifier = (
 	return declaration_import_specifier$230(input);
 };
 counted(declaration_import_specifier, 1);
+const declaration_import_wildcard = (
+	input: ArmInput<PathInput<RustMap, 'declaration.import.wildcard'>, declaration_import_wildcard$Slots>
+): ReturnType<typeof b.useWildcard> => {
+	refuseOtherPath('declaration.import.wildcard', input);
+	return declaration_import_wildcard$231(input);
+};
+counted(declaration_import_wildcard, 1);
 const declaration_macro = (
 	input: ArmInput<PathInput<RustMap, 'declaration.macro'>, declaration_macro$Slots>
 ):
@@ -212574,6 +212514,54 @@ const declaration_parameter_variadic = (
 	return declaration_parameter_variadic$234(input);
 };
 counted(declaration_parameter_variadic, 1);
+const declaration_type_alias = (
+	input: ArmInput<PathInput<RustMap, 'declaration.type.alias'>, declaration_type_alias$Slots>
+): ReturnType<typeof b.typeItem> => {
+	refuseOtherPath('declaration.type.alias', input);
+	return declaration_type_alias$210(input);
+};
+counted(declaration_type_alias, 1);
+const declaration_type_alias_associated = (
+	input: ArmInput<PathInput<RustMap, 'declaration.type.alias.associated'>, declaration_type_alias_associated$Slots>
+): ReturnType<typeof b.associatedType> => {
+	refuseOtherPath('declaration.type.alias.associated', input);
+	return declaration_type_alias_associated$217(input);
+};
+counted(declaration_type_alias_associated, 1);
+const declaration_type_alias_private = (
+	input: ArmInput<PathInput<RustMap, 'declaration.type.alias.private'>, declaration_type_alias_private$Slots>
+): ReturnType<typeof b.typeItem> => {
+	refuseOtherPath('declaration.type.alias.private', input);
+	return declaration_type_alias_private$210(input);
+};
+counted(declaration_type_alias_private, 1);
+const declaration_type_alias_public = (
+	input: ArmInput<PathInput<RustMap, 'declaration.type.alias.public'>, declaration_type_alias_public$Slots>
+): ReturnType<typeof b.typeItem> => {
+	refuseOtherPath('declaration.type.alias.public', input);
+	return declaration_type_alias_public$210(input);
+};
+counted(declaration_type_alias_public, 1);
+const declaration_type_alias_public_internal = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.alias.public.internal'>,
+		declaration_type_alias_public_internal$Slots
+	>
+): ReturnType<typeof b.typeItem> => {
+	refuseOtherPath('declaration.type.alias.public.internal', input);
+	return declaration_type_alias_public_internal$210(input);
+};
+counted(declaration_type_alias_public_internal, 1);
+const declaration_type_alias_public_restricted = (
+	input: ArmInput<
+		PathInput<RustMap, 'declaration.type.alias.public.restricted'>,
+		declaration_type_alias_public_restricted$Slots
+	>
+): ReturnType<typeof b.typeItem> => {
+	refuseOtherPath('declaration.type.alias.public.restricted', input);
+	return declaration_type_alias_public_restricted$210(input);
+};
+counted(declaration_type_alias_public_restricted, 1);
 const declaration_type_enum = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
 ): ReturnType<typeof b.enumItem> => {
@@ -212818,57 +212806,6 @@ const declaration_type_struct_unit_public_restricted = (
 	return declaration_type_struct_unit_public_restricted$455(input);
 };
 counted(declaration_type_struct_unit_public_restricted, 1);
-const declaration_type_type_alias = (
-	input: ArmInput<PathInput<RustMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
-): ReturnType<typeof b.typeItem> => {
-	refuseOtherPath('declaration.type.type_alias', input);
-	return declaration_type_type_alias$210(input);
-};
-counted(declaration_type_type_alias, 1);
-const declaration_type_type_alias_associated = (
-	input: ArmInput<
-		PathInput<RustMap, 'declaration.type.type_alias.associated'>,
-		declaration_type_type_alias_associated$Slots
-	>
-): ReturnType<typeof b.associatedType> => {
-	refuseOtherPath('declaration.type.type_alias.associated', input);
-	return declaration_type_type_alias_associated$217(input);
-};
-counted(declaration_type_type_alias_associated, 1);
-const declaration_type_type_alias_private = (
-	input: ArmInput<PathInput<RustMap, 'declaration.type.type_alias.private'>, declaration_type_type_alias_private$Slots>
-): ReturnType<typeof b.typeItem> => {
-	refuseOtherPath('declaration.type.type_alias.private', input);
-	return declaration_type_type_alias_private$210(input);
-};
-counted(declaration_type_type_alias_private, 1);
-const declaration_type_type_alias_public = (
-	input: ArmInput<PathInput<RustMap, 'declaration.type.type_alias.public'>, declaration_type_type_alias_public$Slots>
-): ReturnType<typeof b.typeItem> => {
-	refuseOtherPath('declaration.type.type_alias.public', input);
-	return declaration_type_type_alias_public$210(input);
-};
-counted(declaration_type_type_alias_public, 1);
-const declaration_type_type_alias_public_internal = (
-	input: ArmInput<
-		PathInput<RustMap, 'declaration.type.type_alias.public.internal'>,
-		declaration_type_type_alias_public_internal$Slots
-	>
-): ReturnType<typeof b.typeItem> => {
-	refuseOtherPath('declaration.type.type_alias.public.internal', input);
-	return declaration_type_type_alias_public_internal$210(input);
-};
-counted(declaration_type_type_alias_public_internal, 1);
-const declaration_type_type_alias_public_restricted = (
-	input: ArmInput<
-		PathInput<RustMap, 'declaration.type.type_alias.public.restricted'>,
-		declaration_type_type_alias_public_restricted$Slots
-	>
-): ReturnType<typeof b.typeItem> => {
-	refuseOtherPath('declaration.type.type_alias.public.restricted', input);
-	return declaration_type_type_alias_public_restricted$210(input);
-};
-counted(declaration_type_type_alias_public_restricted, 1);
 const declaration_type_union = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type.union'>, declaration_type_union$Slots>
 ): ReturnType<typeof b.unionItem> => {
@@ -214595,10 +214532,6 @@ export const portableBuild = {
 	clause: {
 		bounds: { higher_ranked: clause_bounds_higher_ranked, removed: clause_bounds_removed, use: clause_bounds_use },
 		case: { match: clause_case_match },
-		import: {
-			list: Object.assign(clause_import_list, { scoped: clause_import_list_scoped }),
-			wildcard: clause_import_wildcard
-		},
 		let: Object.assign(clause_let, { chain: clause_let_chain })
 	},
 	comment: {
@@ -214643,6 +214576,7 @@ export const portableBuild = {
 			})
 		}),
 		import: {
+			list: Object.assign(declaration_import_list, { scoped: declaration_import_list_scoped }),
 			package: Object.assign(declaration_import_package, {
 				private: declaration_import_package_private,
 				public: Object.assign(declaration_import_package_public, {
@@ -214650,7 +214584,8 @@ export const portableBuild = {
 					restricted: declaration_import_package_public_restricted
 				})
 			}),
-			specifier: declaration_import_specifier
+			specifier: declaration_import_specifier,
+			wildcard: declaration_import_wildcard
 		},
 		macro: Object.assign(declaration_macro, {
 			brace: declaration_macro_brace,
@@ -214746,6 +214681,14 @@ export const portableBuild = {
 		}),
 		parameter: { receiver: declaration_parameter_receiver, variadic: declaration_parameter_variadic },
 		type: {
+			alias: Object.assign(declaration_type_alias, {
+				associated: declaration_type_alias_associated,
+				private: declaration_type_alias_private,
+				public: Object.assign(declaration_type_alias_public, {
+					internal: declaration_type_alias_public_internal,
+					restricted: declaration_type_alias_public_restricted
+				})
+			}),
 			enum: Object.assign(declaration_type_enum, {
 				private: declaration_type_enum_private,
 				public: Object.assign(declaration_type_enum_public, {
@@ -214781,14 +214724,6 @@ export const portableBuild = {
 						internal: declaration_type_struct_unit_public_internal,
 						restricted: declaration_type_struct_unit_public_restricted
 					})
-				})
-			}),
-			type_alias: Object.assign(declaration_type_type_alias, {
-				associated: declaration_type_type_alias_associated,
-				private: declaration_type_type_alias_private,
-				public: Object.assign(declaration_type_type_alias_public, {
-					internal: declaration_type_type_alias_public_internal,
-					restricted: declaration_type_type_alias_public_restricted
 				})
 			}),
 			union: Object.assign(declaration_type_union, {

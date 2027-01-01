@@ -26,7 +26,7 @@
 (enum_declaration) @declaration.type.enum
 (enum_assignment) @declaration.member.enum_member
 (enum_body_element_name name: (_) @name) @declaration.member.enum_member
-(type_alias_declaration) @declaration.type.type_alias
+(type_alias_declaration) @declaration.type.alias
 (method_definition_plain) @declaration.member.method
 (method_definition_plain accessor_kind: "*" @generator)
 (method_definition_plain "?" @optional)
@@ -265,7 +265,7 @@
 (throw_statement) @statement.throw
 (import_statement) @statement.import
 (import_statement type_keyword: "type" @typeOnly)
-(import_statement import_attribute: (_) @attributes)
+(import_statement attributes: (import_attribute (import_attribute_elements item: (_)* @attributes)?))
 (import_statement module_specifier: (import_statement_clause source: (_) @module))
 (import_statement module_specifier: (import_statement_clause (import_clause) @importClause))
 (import_statement module_specifier: (string) @module)
@@ -274,9 +274,12 @@
 (export_declaration_named (export_clause (export_specifiers item: (_)* @names)?))
 (export_declaration_from (reexport_clause (reexport_specifiers item: (_)* @names)?))
 (export_declaration_from source: (_) @module)
+(export_declaration_from attributes: (import_attribute (import_attribute_elements item: (_)* @attributes)?))
 (export_declaration_namespace (namespace_export) @names)
 (export_declaration_namespace source: (_) @module)
+(export_declaration_namespace attributes: (import_attribute (import_attribute_elements item: (_)* @attributes)?))
 (export_declaration_all source: (_) @module)
+(export_declaration_all attributes: (import_attribute (import_attribute_elements item: (_)* @attributes)?))
 (export_statement_namespace_export) @statement.export
 (exported_declaration_plain) @statement.export
 (exported_declaration_default) @statement.export.default
@@ -317,9 +320,6 @@
 (namespace_import) @declaration.import.namespace
 (import_specifier) @declaration.import.specifier
 (import_specifier type_keyword: "type" @typeOnly)
-(import_attribute "with") @clause.import.attributes
-(import_attribute "assert") @clause.import.attributes.legacy
-(import_attribute (import_attribute_elements item: (_) @elements))
 (import_alias) @declaration.import.alias
 (import_alias_entity_name value: (_) @path)
 (import_alias_external_module_reference source: (_) @module)
@@ -350,6 +350,7 @@
 (call_expression_template_call function: (_) @callee)
 (call_expression_member "?." @optionalChain) @expression.call
 (call_expression_call function: (member_expression) @callee) @expression.call.member
+(call_expression_call function: (import)) @expression.call.import
 (call_expression_template_call) @expression.call.template
 (new_expression constructor: (_)? @callee) @expression.call.new
 (new_expression !arguments) @expression.call.new.bare
@@ -445,7 +446,6 @@
 (type_assertion) @expression.cast.assertion.angle_bracket
 (instantiation_expression) @expression.instantiation
 (instantiation_expression expression: (_) @function)
-(import) @expression.call.import
 (meta_property) @expression.meta
 (class) @expression.class
 (class (class_heritage (class_heritage_extends_clause extends_clause: (_) @extends)))
@@ -520,8 +520,7 @@
 (type_query) @type.expression.unary.typeof
 (import_type) @type.expression.call.import
 (import_type source: (_) @module)
-(import_type_attributes) @clause.import.attributes
-(import_type_attributes (import_attribute_elements item: (_) @elements))
+(import_type (import_type_attributes (import_attribute_elements item: (_)* @attributes)?))
 ((import_type_attributes trailing_comma: _ @dropped) (#set! reason "a comma after the attributes is layout: tsc holds the same attributes without it"))
 (type_query_member_expression ".") @identifier.qualified.TypeofPath
 (type_query_member_expression object: (_) @qualifier property: (_) @name)

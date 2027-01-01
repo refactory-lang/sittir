@@ -8,7 +8,7 @@ export namespace Type {
 				// claimed by t
 				readonly $path: K;
 				readonly module: Slot<G, K, 'module', V.Expression.Any<G>>;
-				readonly attributes?: Slot<G, K, 'attributes', V.Clause.Import.Attributes.Any<G>>;
+				readonly attributes?: Slot<G, K, 'attributes', V.Element.Pair<G>>[];
 				readonly qualifier?: Slot<G, K, 'qualifier', V.Identifier.Any<G>>;
 				readonly typeArguments?: Slot<G, K, 'typeArguments', V.Type.AnyWithTypeArgument<G>>[];
 			}

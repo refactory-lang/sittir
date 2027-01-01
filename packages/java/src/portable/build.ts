@@ -1830,9 +1830,12 @@ type _I6 =
 	| ArmInput<BuildInput<JavaMap, 'statement.block'>, statement_block$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.block', 'block'>, statement_block$Slots>
 	| JavaMap['nodes']['statement.block']
-	| ArmInput<BuildInput<JavaMap, 'statement.break'>, statement_break$Slots>
-	| ArmInput<TailInput<JavaMap, 'statement.break', 'break'>, statement_break$Slots>
+	| BuildInput<JavaMap, 'statement.break'>
+	| TailInput<JavaMap, 'statement.break', 'break'>
 	| JavaMap['nodes']['statement.break']
+	| ArmInput<BuildInput<JavaMap, 'statement.break.yield'>, statement_break_yield$Slots>
+	| ArmInput<TailInput<JavaMap, 'statement.break.yield', 'yield'>, statement_break_yield$Slots>
+	| JavaMap['nodes']['statement.break.yield']
 	| BuildInput<JavaMap, 'statement.continue'>
 	| TailInput<JavaMap, 'statement.continue', 'continue'>
 	| JavaMap['nodes']['statement.continue']
@@ -2252,9 +2255,12 @@ type _I14 =
 	| ArmInput<BuildInput<JavaMap, 'statement.block'>, statement_block$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.block', 'block'>, statement_block$Slots>
 	| JavaMap['nodes']['statement.block']
-	| ArmInput<BuildInput<JavaMap, 'statement.break'>, statement_break$Slots>
-	| ArmInput<TailInput<JavaMap, 'statement.break', 'break'>, statement_break$Slots>
+	| BuildInput<JavaMap, 'statement.break'>
+	| TailInput<JavaMap, 'statement.break', 'break'>
 	| JavaMap['nodes']['statement.break']
+	| ArmInput<BuildInput<JavaMap, 'statement.break.yield'>, statement_break_yield$Slots>
+	| ArmInput<TailInput<JavaMap, 'statement.break.yield', 'yield'>, statement_break_yield$Slots>
+	| JavaMap['nodes']['statement.break.yield']
 	| BuildInput<JavaMap, 'statement.continue'>
 	| TailInput<JavaMap, 'statement.continue', 'continue'>
 	| JavaMap['nodes']['statement.continue']
@@ -7273,9 +7279,12 @@ type _I48 =
 	| ArmInput<BuildInput<JavaMap, 'statement.block'>, statement_block$Slots>
 	| ArmInput<TailInput<JavaMap, 'statement.block', 'block'>, statement_block$Slots>
 	| JavaMap['nodes']['statement.block']
-	| ArmInput<BuildInput<JavaMap, 'statement.break'>, statement_break$Slots>
-	| ArmInput<TailInput<JavaMap, 'statement.break', 'break'>, statement_break$Slots>
+	| BuildInput<JavaMap, 'statement.break'>
+	| TailInput<JavaMap, 'statement.break', 'break'>
 	| JavaMap['nodes']['statement.break']
+	| ArmInput<BuildInput<JavaMap, 'statement.break.yield'>, statement_break_yield$Slots>
+	| ArmInput<TailInput<JavaMap, 'statement.break.yield', 'yield'>, statement_break_yield$Slots>
+	| JavaMap['nodes']['statement.break.yield']
 	| BuildInput<JavaMap, 'statement.continue'>
 	| TailInput<JavaMap, 'statement.continue', 'continue'>
 	| JavaMap['nodes']['statement.continue']
@@ -7444,9 +7453,9 @@ type _I60 =
 	| JavaMap['nodes']['expression.parenthesized'];
 type _I61 =
 	| Text<JavaMap, 'identifier.simple'>
-	| ArmInput<BuildInput<JavaMap, 'clause.import.wildcard'>, clause_import_wildcard$Slots>
-	| ArmInput<TailInput<JavaMap, 'clause.import.wildcard', 'wildcard'>, clause_import_wildcard$Slots>
-	| JavaMap['nodes']['clause.import.wildcard']
+	| ArmInput<BuildInput<JavaMap, 'declaration.import.wildcard'>, declaration_import_wildcard$Slots>
+	| ArmInput<TailInput<JavaMap, 'declaration.import.wildcard', 'wildcard'>, declaration_import_wildcard$Slots>
+	| JavaMap['nodes']['declaration.import.wildcard']
 	| ArmInput<BuildInput<JavaMap, 'identifier.qualified', 'scoped_identifier'>, identifier_qualified$Slots>
 	| ArmInput<TailInput<JavaMap, 'identifier.qualified', 'qualified', 'scoped_identifier'>, identifier_qualified$Slots>
 	| JavaMap['nodes']['identifier.qualified']
@@ -7682,9 +7691,6 @@ type clause_catch$Slots = {
 	readonly statements: clause_catch$215_statements$Item;
 	readonly type: clause_catch$215_type$Item;
 };
-type clause_import_wildcard$Slots = {
-	readonly path: clause_import_wildcard$245_path$Item;
-};
 type clause_module_exports$Slots = {
 	readonly modules: clause_module_exports$239_modules$Item;
 	readonly package: clause_module_exports$239_package$Item;
@@ -7717,6 +7723,9 @@ type declaration_constant_public$Slots = {
 	readonly attributes: declaration_constant_public$275_attributes$Item;
 	readonly declarators: declaration_constant_public$275_declarators$Item;
 	readonly type: declaration_constant_public$275_type$Item;
+};
+type declaration_import_wildcard$Slots = {
+	readonly path: declaration_import_wildcard$245_path$Item;
 };
 type declaration_member_constructor$Slots = {
 	readonly attributes: declaration_member_constructor$261_attributes$Item;
@@ -8722,8 +8731,8 @@ type statement_assert$Slots = {
 type statement_block$Slots = {
 	readonly statements: statement_block$203_statements$Item;
 };
-type statement_break$Slots = {
-	readonly expression: statement_break$211_expression$Item;
+type statement_break_yield$Slots = {
+	readonly expression: statement_break_yield$211_expression$Item;
 };
 type statement_if$Slots = {
 	readonly alternative: statement_if$222_alternative$1$Item;
@@ -10526,8 +10535,10 @@ const clause_case_switch$194_statements = (value: clause_case_switch$Slots['stat
 			return statement_block$203(value);
 		case 'break':
 		case 'statement.break':
-			if (value.expression === undefined) return statement_break$208(value);
-			return statement_break$211(value);
+			return statement_break$208(value);
+		case 'yield':
+		case 'statement.break.yield':
+			return statement_break_yield$211(value);
 		case 'continue':
 		case 'statement.continue':
 			return statement_continue$209(value);
@@ -11892,8 +11903,10 @@ const clause_case_switch_rule$306_statements$1 = (value: clause_case_switch_rule
 			return statement_block$203(value);
 		case 'break':
 		case 'statement.break':
-			if (value.expression === undefined) return statement_break$208(value);
-			return statement_break$211(value);
+			return statement_break$208(value);
+		case 'yield':
+		case 'statement.break.yield':
+			return statement_break_yield$211(value);
 		case 'continue':
 		case 'statement.continue':
 			return statement_continue$209(value);
@@ -12987,8 +13000,10 @@ const clause_case_switch_rule$307_statements$1 = (value: clause_case_switch_rule
 			return statement_block$203(value);
 		case 'break':
 		case 'statement.break':
-			if (value.expression === undefined) return statement_break$208(value);
-			return statement_break$211(value);
+			return statement_break$208(value);
+		case 'yield':
+		case 'statement.break.yield':
+			return statement_break_yield$211(value);
 		case 'continue':
 		case 'statement.continue':
 			return statement_continue$209(value);
@@ -13364,8 +13379,10 @@ const clause_catch$215_statements = (value: clause_catch$Slots['statements']) =>
 			return statement_block$203(value);
 		case 'break':
 		case 'statement.break':
-			if (value.expression === undefined) return statement_break$208(value);
-			return statement_break$211(value);
+			return statement_break$208(value);
+		case 'yield':
+		case 'statement.break.yield':
+			return statement_break_yield$211(value);
 		case 'continue':
 		case 'statement.continue':
 			return statement_continue$209(value);
@@ -13480,35 +13497,6 @@ const clause_catch$215_type = (value: clause_catch$Slots['type']) => {
 			return type_expression_instantiation$284(value);
 		default:
 			return unbuilt('clause.catch.type', value);
-	}
-};
-type clause_import_wildcard$245_path$Item = _I2;
-const clause_import_wildcard$245_path = (value: clause_import_wildcard$Slots['path']) => {
-	if (typeof value === 'string') {
-		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
-			return b.identifier(admittedWord(value, refusedWords0, 'Asterisk.path'));
-		return b.identifier(admittedWord(value, refusedWords0, 'Asterisk.path'));
-	}
-	if (typeof value === 'number') {
-		return unnumbered('clause.import.wildcard.path', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [1, 265])) return value;
-		return unseated('clause.import.wildcard.path', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('clause.import.wildcard.path', value);
-	switch (value.$path) {
-		case undefined:
-			if (Array.isArray(value)) return unbuilt('clause.import.wildcard.path', value);
-		case 'qualified':
-		case 'identifier.qualified':
-			return identifier_qualified$265(value);
-		case 'simple':
-		case 'identifier':
-		case 'identifier.simple':
-			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Asterisk.path'));
-		default:
-			return unbuilt('clause.import.wildcard.path', value);
 	}
 };
 type clause_module_exports$239_modules$Item = _I2;
@@ -14043,6 +14031,35 @@ const declaration_constant_public$275_type = (value: declaration_constant_public
 			return unbuilt('declaration.constant.public.type', value);
 	}
 };
+type declaration_import_wildcard$245_path$Item = _I2;
+const declaration_import_wildcard$245_path = (value: declaration_import_wildcard$Slots['path']) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u.test(value))
+			return b.identifier(admittedWord(value, refusedWords0, 'Asterisk.path'));
+		return b.identifier(admittedWord(value, refusedWords0, 'Asterisk.path'));
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.import.wildcard.path', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [1, 265])) return value;
+		return unseated('declaration.import.wildcard.path', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.import.wildcard.path', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.import.wildcard.path', value);
+		case 'qualified':
+		case 'identifier.qualified':
+			return identifier_qualified$265(value);
+		case 'simple':
+		case 'identifier':
+		case 'identifier.simple':
+			return identifier_simple$1(admittedStructure(value, refusedWords0, 'Asterisk.path'));
+		default:
+			return unbuilt('declaration.import.wildcard.path', value);
+	}
+};
 type declaration_member_constructor$261_attributes$Item = _I7;
 const declaration_member_constructor$261_attributes = (value: declaration_member_constructor$Slots['attributes']) => {
 	if (typeof value === 'string') {
@@ -14361,8 +14378,10 @@ const declaration_member_constructor$261_statements$item = (
 			return statement_block$203(value);
 		case 'break':
 		case 'statement.break':
-			if (value.expression === undefined) return statement_break$208(value);
-			return statement_break$211(value);
+			return statement_break$208(value);
+		case 'yield':
+		case 'statement.break.yield':
+			return statement_break_yield$211(value);
 		case 'continue':
 		case 'statement.continue':
 			return statement_continue$209(value);
@@ -14747,8 +14766,10 @@ const declaration_member_constructor_compact$297_statements = (
 			return statement_block$203(value);
 		case 'break':
 		case 'statement.break':
-			if (value.expression === undefined) return statement_break$208(value);
-			return statement_break$211(value);
+			return statement_break$208(value);
+		case 'yield':
+		case 'statement.break.yield':
+			return statement_break_yield$211(value);
 		case 'continue':
 		case 'statement.continue':
 			return statement_continue$209(value);
@@ -15051,8 +15072,10 @@ const declaration_member_constructor_compact_private$297_statements = (
 			return statement_block$203(value);
 		case 'break':
 		case 'statement.break':
-			if (value.expression === undefined) return statement_break$208(value);
-			return statement_break$211(value);
+			return statement_break$208(value);
+		case 'yield':
+		case 'statement.break.yield':
+			return statement_break_yield$211(value);
 		case 'continue':
 		case 'statement.continue':
 			return statement_continue$209(value);
@@ -15356,8 +15379,10 @@ const declaration_member_constructor_compact_protected_internal$297_statements =
 			return statement_block$203(value);
 		case 'break':
 		case 'statement.break':
-			if (value.expression === undefined) return statement_break$208(value);
-			return statement_break$211(value);
+			return statement_break$208(value);
+		case 'yield':
+		case 'statement.break.yield':
+			return statement_break_yield$211(value);
 		case 'continue':
 		case 'statement.continue':
 			return statement_continue$209(value);
@@ -15660,8 +15685,10 @@ const declaration_member_constructor_compact_public$297_statements = (
 			return statement_block$203(value);
 		case 'break':
 		case 'statement.break':
-			if (value.expression === undefined) return statement_break$208(value);
-			return statement_break$211(value);
+			return statement_break$208(value);
+		case 'yield':
+		case 'statement.break.yield':
+			return statement_break_yield$211(value);
 		case 'continue':
 		case 'statement.continue':
 			return statement_continue$209(value);
@@ -16068,8 +16095,10 @@ const declaration_member_constructor_private$261_statements$item = (
 			return statement_block$203(value);
 		case 'break':
 		case 'statement.break':
-			if (value.expression === undefined) return statement_break$208(value);
-			return statement_break$211(value);
+			return statement_break$208(value);
+		case 'yield':
+		case 'statement.break.yield':
+			return statement_break_yield$211(value);
 		case 'continue':
 		case 'statement.continue':
 			return statement_continue$209(value);
@@ -16572,8 +16601,10 @@ const declaration_member_constructor_protected_internal$261_statements$item = (
 			return statement_block$203(value);
 		case 'break':
 		case 'statement.break':
-			if (value.expression === undefined) return statement_break$208(value);
-			return statement_break$211(value);
+			return statement_break$208(value);
+		case 'yield':
+		case 'statement.break.yield':
+			return statement_break_yield$211(value);
 		case 'continue':
 		case 'statement.continue':
 			return statement_continue$209(value);
@@ -17071,8 +17102,10 @@ const declaration_member_constructor_public$261_statements$item = (
 			return statement_block$203(value);
 		case 'break':
 		case 'statement.break':
-			if (value.expression === undefined) return statement_break$208(value);
-			return statement_break$211(value);
+			return statement_break$208(value);
+		case 'yield':
+		case 'statement.break.yield':
+			return statement_break_yield$211(value);
 		case 'continue':
 		case 'statement.continue':
 			return statement_continue$209(value);
@@ -18612,8 +18645,10 @@ const declaration_member_method$296_statements = (value: declaration_member_meth
 			return statement_block$203(value);
 		case 'break':
 		case 'statement.break':
-			if (value.expression === undefined) return statement_break$208(value);
-			return statement_break$211(value);
+			return statement_break$208(value);
+		case 'yield':
+		case 'statement.break.yield':
+			return statement_break_yield$211(value);
 		case 'continue':
 		case 'statement.continue':
 			return statement_continue$209(value);
@@ -19211,8 +19246,10 @@ const declaration_member_method_private$296_statements = (
 			return statement_block$203(value);
 		case 'break':
 		case 'statement.break':
-			if (value.expression === undefined) return statement_break$208(value);
-			return statement_break$211(value);
+			return statement_break$208(value);
+		case 'yield':
+		case 'statement.break.yield':
+			return statement_break_yield$211(value);
 		case 'continue':
 		case 'statement.continue':
 			return statement_continue$209(value);
@@ -19828,8 +19865,10 @@ const declaration_member_method_protected_internal$296_statements = (
 			return statement_block$203(value);
 		case 'break':
 		case 'statement.break':
-			if (value.expression === undefined) return statement_break$208(value);
-			return statement_break$211(value);
+			return statement_break$208(value);
+		case 'yield':
+		case 'statement.break.yield':
+			return statement_break_yield$211(value);
 		case 'continue':
 		case 'statement.continue':
 			return statement_continue$209(value);
@@ -20409,8 +20448,10 @@ const declaration_member_method_public$296_statements = (
 			return statement_block$203(value);
 		case 'break':
 		case 'statement.break':
-			if (value.expression === undefined) return statement_break$208(value);
-			return statement_break$211(value);
+			return statement_break$208(value);
+		case 'yield':
+		case 'statement.break.yield':
+			return statement_break_yield$211(value);
 		case 'continue':
 		case 'statement.continue':
 			return statement_continue$209(value);
@@ -30185,8 +30226,10 @@ const declaration_member_method_static$296_statements = (
 			return statement_block$203(value);
 		case 'break':
 		case 'statement.break':
-			if (value.expression === undefined) return statement_break$208(value);
-			return statement_break$211(value);
+			return statement_break$208(value);
+		case 'yield':
+		case 'statement.break.yield':
+			return statement_break_yield$211(value);
 		case 'continue':
 		case 'statement.continue':
 			return statement_continue$209(value);
@@ -30800,8 +30843,10 @@ const declaration_member_method_static_private$296_statements = (
 			return statement_block$203(value);
 		case 'break':
 		case 'statement.break':
-			if (value.expression === undefined) return statement_break$208(value);
-			return statement_break$211(value);
+			return statement_break$208(value);
+		case 'yield':
+		case 'statement.break.yield':
+			return statement_break_yield$211(value);
 		case 'continue':
 		case 'statement.continue':
 			return statement_continue$209(value);
@@ -31421,8 +31466,10 @@ const declaration_member_method_static_protected_internal$296_statements = (
 			return statement_block$203(value);
 		case 'break':
 		case 'statement.break':
-			if (value.expression === undefined) return statement_break$208(value);
-			return statement_break$211(value);
+			return statement_break$208(value);
+		case 'yield':
+		case 'statement.break.yield':
+			return statement_break_yield$211(value);
 		case 'continue':
 		case 'statement.continue':
 			return statement_continue$209(value);
@@ -32043,8 +32090,10 @@ const declaration_member_method_static_public$296_statements = (
 			return statement_block$203(value);
 		case 'break':
 		case 'statement.break':
-			if (value.expression === undefined) return statement_break$208(value);
-			return statement_break$211(value);
+			return statement_break$208(value);
+		case 'yield':
+		case 'statement.break.yield':
+			return statement_break_yield$211(value);
 		case 'continue':
 		case 'statement.continue':
 			return statement_continue$209(value);
@@ -32374,8 +32423,10 @@ const declaration_member_static_block$260_statements = (value: declaration_membe
 			return statement_block$203(value);
 		case 'break':
 		case 'statement.break':
-			if (value.expression === undefined) return statement_break$208(value);
-			return statement_break$211(value);
+			return statement_break$208(value);
+		case 'yield':
+		case 'statement.break.yield':
+			return statement_break_yield$211(value);
 		case 'continue':
 		case 'statement.continue':
 			return statement_continue$209(value);
@@ -66143,8 +66194,10 @@ const expression_lambda$172_statements = (value: expression_lambda$Slots['statem
 			return statement_block$203(value);
 		case 'break':
 		case 'statement.break':
-			if (value.expression === undefined) return statement_break$208(value);
-			return statement_break$211(value);
+			return statement_break$208(value);
+		case 'yield':
+		case 'statement.break.yield':
+			return statement_break_yield$211(value);
 		case 'continue':
 		case 'statement.continue':
 			return statement_continue$209(value);
@@ -70564,8 +70617,10 @@ const file$156_statements = (value: file$Slots['statements']) => {
 			return statement_block$203(value);
 		case 'break':
 		case 'statement.break':
-			if (value.expression === undefined) return statement_break$208(value);
-			return statement_break$211(value);
+			return statement_break$208(value);
+		case 'yield':
+		case 'statement.break.yield':
+			return statement_break_yield$211(value);
 		case 'continue':
 		case 'statement.continue':
 			return statement_continue$209(value);
@@ -72137,8 +72192,10 @@ const statement_block$203_statements = (value: statement_block$Slots['statements
 			return statement_block$203(value);
 		case 'break':
 		case 'statement.break':
-			if (value.expression === undefined) return statement_break$208(value);
-			return statement_break$211(value);
+			return statement_break$208(value);
+		case 'yield':
+		case 'statement.break.yield':
+			return statement_break_yield$211(value);
 		case 'continue':
 		case 'statement.continue':
 			return statement_continue$209(value);
@@ -72220,8 +72277,8 @@ const statement_break$208_label = (value: statement_break$208_label$Item) => {
 			return unbuilt('statement.break.label', value);
 	}
 };
-type statement_break$211_expression$Item = _I4;
-const statement_break$211_expression = (value: statement_break$Slots['expression']) => {
+type statement_break_yield$211_expression$Item = _I4;
+const statement_break_yield$211_expression = (value: statement_break_yield$Slots['expression']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'this':
@@ -72255,9 +72312,9 @@ const statement_break$211_expression = (value: statement_break$Slots['expression
 		)
 			return value;
 		if (seated(value, [183, 332])) return b.objectCreationExpression(value);
-		return unseated('statement.break.expression', value);
+		return unseated('statement.break.yield.expression', value);
 	}
-	if (value === null || typeof value !== 'object') return unbuilt('statement.break.expression', value);
+	if (value === null || typeof value !== 'object') return unbuilt('statement.break.yield.expression', value);
 	switch (value.$path) {
 		case 'assignment':
 		case 'expression.assignment':
@@ -72383,14 +72440,14 @@ const statement_break$211_expression = (value: statement_break$Slots['expression
 				return expression_collection_list$324(value);
 			if (value.lengths !== undefined && value.type !== undefined && value.elements === undefined)
 				return expression_collection_list$323(value);
-			return unbuilt('statement.break.expression', value);
+			return unbuilt('statement.break.yield.expression', value);
 		case 'conditional':
 		case 'expression.conditional':
 			return expression_conditional$174(value);
 		case 'lambda':
 		case 'expression.lambda':
 			if (value.parameters !== undefined) return expression_lambda$172(value);
-			return unbuilt('statement.break.expression', value);
+			return unbuilt('statement.break.yield.expression', value);
 		case 'expression.member':
 			if (spelledValueIs(value.property, 'super', false))
 				throw new Error(
@@ -72510,7 +72567,7 @@ const statement_break$211_expression = (value: statement_break$Slots['expression
 		case 'literal.string.multiline':
 			return literal_string_multiline$335(value);
 		default:
-			return unbuilt('statement.break.expression', value);
+			return unbuilt('statement.break.yield.expression', value);
 	}
 };
 type statement_continue$209_label$Item = _I0;
@@ -72715,8 +72772,10 @@ const statement_if$222_alternative$1 = (value: statement_if$Slots['alternative']
 			return statement_block$203(value);
 		case 'break':
 		case 'statement.break':
-			if (value.expression === undefined) return statement_break$208(value);
-			return statement_break$211(value);
+			return statement_break$208(value);
+		case 'yield':
+		case 'statement.break.yield':
+			return statement_break_yield$211(value);
 		case 'continue':
 		case 'statement.continue':
 			return statement_continue$209(value);
@@ -72994,8 +73053,10 @@ const statement_if$222_statements = (value: statement_if$Slots['statements']) =>
 			return statement_block$203(value);
 		case 'break':
 		case 'statement.break':
-			if (value.expression === undefined) return statement_break$208(value);
-			return statement_break$211(value);
+			return statement_break$208(value);
+		case 'yield':
+		case 'statement.break.yield':
+			return statement_break_yield$211(value);
 		case 'continue':
 		case 'statement.continue':
 			return statement_continue$209(value);
@@ -73071,8 +73132,8 @@ const statement_import$244_argument = (value: statement_import$Slots['argument']
 	if (value === null || typeof value !== 'object') return unbuilt('statement.import.argument', value);
 	switch (value.$path) {
 		case 'wildcard':
-		case 'clause.import.wildcard':
-			return clause_import_wildcard$245(value);
+		case 'declaration.import.wildcard':
+			return declaration_import_wildcard$245(value);
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$265(value);
@@ -73292,8 +73353,10 @@ const statement_labeled$205_body = (value: statement_labeled$Slots['body']) => {
 			return statement_block$203(value);
 		case 'break':
 		case 'statement.break':
-			if (value.expression === undefined) return statement_break$208(value);
-			return statement_break$211(value);
+			return statement_break$208(value);
+		case 'yield':
+		case 'statement.break.yield':
+			return statement_break_yield$211(value);
 		case 'continue':
 		case 'statement.continue':
 			return statement_continue$209(value);
@@ -73554,8 +73617,10 @@ const statement_lock$212_statements = (value: statement_lock$Slots['statements']
 			return statement_block$203(value);
 		case 'break':
 		case 'statement.break':
-			if (value.expression === undefined) return statement_break$208(value);
-			return statement_break$211(value);
+			return statement_break$208(value);
+		case 'yield':
+		case 'statement.break.yield':
+			return statement_break_yield$211(value);
 		case 'continue':
 		case 'statement.continue':
 			return statement_continue$209(value);
@@ -74531,8 +74596,10 @@ const statement_loop_counted$224$1_statements = (value: statement_loop_counted$S
 			return statement_block$203(value);
 		case 'break':
 		case 'statement.break':
-			if (value.expression === undefined) return statement_break$208(value);
-			return statement_break$211(value);
+			return statement_break$208(value);
+		case 'yield':
+		case 'statement.break.yield':
+			return statement_break_yield$211(value);
 		case 'continue':
 		case 'statement.continue':
 			return statement_continue$209(value);
@@ -75223,8 +75290,10 @@ const statement_loop_counted$224_statements = (value: statement_loop_counted$Slo
 			return statement_block$203(value);
 		case 'break':
 		case 'statement.break':
-			if (value.expression === undefined) return statement_break$208(value);
-			return statement_break$211(value);
+			return statement_break$208(value);
+		case 'yield':
+		case 'statement.break.yield':
+			return statement_break_yield$211(value);
 		case 'continue':
 		case 'statement.continue':
 			return statement_continue$209(value);
@@ -75484,8 +75553,10 @@ const statement_loop_do_while$207_statements = (value: statement_loop_do_while$S
 			return statement_block$203(value);
 		case 'break':
 		case 'statement.break':
-			if (value.expression === undefined) return statement_break$208(value);
-			return statement_break$211(value);
+			return statement_break$208(value);
+		case 'yield':
+		case 'statement.break.yield':
+			return statement_break_yield$211(value);
 		case 'continue':
 		case 'statement.continue':
 			return statement_continue$209(value);
@@ -76016,8 +76087,10 @@ const statement_loop_for_each$225_statements = (value: statement_loop_for_each$S
 			return statement_block$203(value);
 		case 'break':
 		case 'statement.break':
-			if (value.expression === undefined) return statement_break$208(value);
-			return statement_break$211(value);
+			return statement_break$208(value);
+		case 'yield':
+		case 'statement.break.yield':
+			return statement_break_yield$211(value);
 		case 'continue':
 		case 'statement.continue':
 			return statement_continue$209(value);
@@ -76301,8 +76374,10 @@ const statement_loop_while$223_statements = (value: statement_loop_while$Slots['
 			return statement_block$203(value);
 		case 'break':
 		case 'statement.break':
-			if (value.expression === undefined) return statement_break$208(value);
-			return statement_break$211(value);
+			return statement_break$208(value);
+		case 'yield':
+		case 'statement.break.yield':
+			return statement_break_yield$211(value);
 		case 'continue':
 		case 'statement.continue':
 			return statement_continue$209(value);
@@ -76540,8 +76615,10 @@ const statement_resource$219_finalizer = (value: statement_resource$Slots['final
 			return statement_block$203(value);
 		case 'break':
 		case 'statement.break':
-			if (value.expression === undefined) return statement_break$208(value);
-			return statement_break$211(value);
+			return statement_break$208(value);
+		case 'yield':
+		case 'statement.break.yield':
+			return statement_break_yield$211(value);
 		case 'continue':
 		case 'statement.continue':
 			return statement_continue$209(value);
@@ -76842,8 +76919,10 @@ const statement_resource$219_statements = (value: statement_resource$Slots['stat
 			return statement_block$203(value);
 		case 'break':
 		case 'statement.break':
-			if (value.expression === undefined) return statement_break$208(value);
-			return statement_break$211(value);
+			return statement_break$208(value);
+		case 'yield':
+		case 'statement.break.yield':
+			return statement_break_yield$211(value);
 		case 'continue':
 		case 'statement.continue':
 			return statement_continue$209(value);
@@ -78006,8 +78085,10 @@ const statement_try$336_statements = (value: statement_try$Slots['statements']) 
 			return statement_block$203(value);
 		case 'break':
 		case 'statement.break':
-			if (value.expression === undefined) return statement_break$208(value);
-			return statement_break$211(value);
+			return statement_break$208(value);
+		case 'yield':
+		case 'statement.break.yield':
+			return statement_break_yield$211(value);
 		case 'continue':
 		case 'statement.continue':
 			return statement_continue$209(value);
@@ -78245,8 +78326,10 @@ const statement_try$337_finalizer = (value: statement_try$Slots['finalizer']) =>
 			return statement_block$203(value);
 		case 'break':
 		case 'statement.break':
-			if (value.expression === undefined) return statement_break$208(value);
-			return statement_break$211(value);
+			return statement_break$208(value);
+		case 'yield':
+		case 'statement.break.yield':
+			return statement_break_yield$211(value);
 		case 'continue':
 		case 'statement.continue':
 			return statement_continue$209(value);
@@ -78506,8 +78589,10 @@ const statement_try$337_statements = (value: statement_try$Slots['statements']) 
 			return statement_block$203(value);
 		case 'break':
 		case 'statement.break':
-			if (value.expression === undefined) return statement_break$208(value);
-			return statement_break$211(value);
+			return statement_break$208(value);
+		case 'yield':
+		case 'statement.break.yield':
+			return statement_break_yield$211(value);
 		case 'continue':
 		case 'statement.continue':
 			return statement_continue$209(value);
@@ -80316,6 +80401,8 @@ const pattern_expression_call_construct$lacked = (slot: string) => {
 };
 const statement_import$lacked = (slot: string) => {
 	switch (slot) {
+		case 'attributes':
+			return 'java lacks the feature JavaScriptModules';
 		case 'names':
 			return 'java lacks the feature ImportLists';
 		default:
@@ -80324,6 +80411,8 @@ const statement_import$lacked = (slot: string) => {
 };
 const statement_import_module$lacked = (slot: string) => {
 	switch (slot) {
+		case 'attributes':
+			return 'java lacks the feature JavaScriptModules';
 		case 'names':
 			return 'java lacks the feature ImportLists';
 		default:
@@ -80987,14 +81076,6 @@ const clause_catch$215 = (
 			: b.block(clause_catch$215_statements(statements$first), ...statements$rest.map(clause_catch$215_statements))
 	});
 };
-const clause_import_wildcard$245 = (
-	input: ArmInput<PathInput<JavaMap, 'clause.import.wildcard', 'wildcard'>, clause_import_wildcard$Slots>
-): ReturnType<typeof b.asterisk> => {
-	refuseUnheld('clause.import.wildcard', input, ['path']);
-	return b.asterisk(
-		input.path === undefined ? missing('clause.import.wildcard.path') : clause_import_wildcard$245_path(input.path)
-	);
-};
 const clause_module_exports$239 = (
 	input: ArmInput<PathInput<JavaMap, 'clause.module.exports', 'exports'>, clause_module_exports$Slots>
 ): ReturnType<typeof b.exportsModuleDirective> => {
@@ -81172,6 +81253,16 @@ const declaration_constant_public$275 = (
 			])
 		)
 	});
+};
+const declaration_import_wildcard$245 = (
+	input: ArmInput<PathInput<JavaMap, 'declaration.import.wildcard', 'wildcard'>, declaration_import_wildcard$Slots>
+): ReturnType<typeof b.asterisk> => {
+	refuseUnheld('declaration.import.wildcard', input, ['path']);
+	return b.asterisk(
+		input.path === undefined
+			? missing('declaration.import.wildcard.path')
+			: declaration_import_wildcard$245_path(input.path)
+	);
 };
 const declaration_member_constructor$261 = (
 	input: ArmInput<
@@ -90401,20 +90492,16 @@ const statement_block$203 = (
 	return b.block(...(input.statements ?? []).map(statement_block$203_statements));
 };
 const statement_break$208 = (
-	input: ArmInput<PathInput<JavaMap, 'statement.break', 'break'>, statement_break$Slots>
+	input: PathInput<JavaMap, 'statement.break', 'break'>
 ): ReturnType<typeof b.breakStatement> => {
 	refuseUnheld('statement.break', input, ['label']);
 	return b.breakStatement(input.label === undefined ? undefined : statement_break$208_label(input.label));
 };
-const statement_break$211 = (
-	input: ArmInput<PathInput<JavaMap, 'statement.break', 'break'>, statement_break$Slots>
+const statement_break_yield$211 = (
+	input: ArmInput<PathInput<JavaMap, 'statement.break.yield', 'yield'>, statement_break_yield$Slots>
 ): ReturnType<typeof b.yieldStatement> => {
-	refuseUnheld('statement.break', input, ['expression']);
-	return b.yieldStatement(
-		input.expression === undefined
-			? missing('statement.break.expression')
-			: statement_break$211_expression(input.expression)
-	);
+	refuseUnheld('statement.break.yield', input, ['expression']);
+	return b.yieldStatement(statement_break_yield$211_expression(input.expression));
 };
 const statement_continue$209 = (
 	input: PathInput<JavaMap, 'statement.continue', 'continue'>
@@ -90962,13 +91049,6 @@ const clause_catch = (
 	return clause_catch$215(input);
 };
 counted(clause_catch, 1);
-const clause_import_wildcard = (
-	input: ArmInput<PathInput<JavaMap, 'clause.import.wildcard'>, clause_import_wildcard$Slots>
-): ReturnType<typeof b.asterisk> => {
-	refuseOtherPath('clause.import.wildcard', input);
-	return clause_import_wildcard$245(input);
-};
-counted(clause_import_wildcard, 1);
 const clause_module_exports = (
 	input: ArmInput<PathInput<JavaMap, 'clause.module.exports'>, clause_module_exports$Slots>
 ): ReturnType<typeof b.exportsModuleDirective> => {
@@ -91040,6 +91120,13 @@ const declaration_constant_public = (
 	return declaration_constant_public$275(input);
 };
 counted(declaration_constant_public, 1);
+const declaration_import_wildcard = (
+	input: ArmInput<PathInput<JavaMap, 'declaration.import.wildcard'>, declaration_import_wildcard$Slots>
+): ReturnType<typeof b.asterisk> => {
+	refuseOtherPath('declaration.import.wildcard', input);
+	return declaration_import_wildcard$245(input);
+};
+counted(declaration_import_wildcard, 1);
 const declaration_member_constructor = (
 	input: ArmInput<PathInput<JavaMap, 'declaration.member.constructor'>, declaration_member_constructor$Slots>
 ): ReturnType<typeof b.constructorDeclaration> => {
@@ -92252,14 +92339,18 @@ const statement_block = (
 	return statement_block$203(input);
 };
 counted(statement_block, 1);
-const statement_break = (
-	input: ArmInput<PathInput<JavaMap, 'statement.break'>, statement_break$Slots>
-): ReturnType<typeof b.breakStatement> | ReturnType<typeof b.yieldStatement> => {
+const statement_break = (input: PathInput<JavaMap, 'statement.break'>): ReturnType<typeof b.breakStatement> => {
 	refuseOtherPath('statement.break', input);
-	if (input.expression === undefined) return statement_break$208(input);
-	return statement_break$211(input);
+	return statement_break$208(input);
 };
 counted(statement_break, 1);
+const statement_break_yield = (
+	input: ArmInput<PathInput<JavaMap, 'statement.break.yield'>, statement_break_yield$Slots>
+): ReturnType<typeof b.yieldStatement> => {
+	refuseOtherPath('statement.break.yield', input);
+	return statement_break_yield$211(input);
+};
+counted(statement_break_yield, 1);
 const statement_continue = (
 	input: PathInput<JavaMap, 'statement.continue'>
 ): ReturnType<typeof b.continueStatement> => {
@@ -92535,7 +92626,6 @@ export const portableBuild = {
 	clause: {
 		case: { label: { default: clause_case_label_default }, switch: clause_case_switch },
 		catch: clause_catch,
-		import: { wildcard: clause_import_wildcard },
 		module: {
 			exports: clause_module_exports,
 			opens: clause_module_opens,
@@ -92550,6 +92640,7 @@ export const portableBuild = {
 			private: declaration_constant_private,
 			public: declaration_constant_public
 		}),
+		import: { wildcard: declaration_import_wildcard },
 		member: {
 			constructor: Object.assign(declaration_member_constructor, {
 				compact: Object.assign(declaration_member_constructor_compact, {
@@ -92737,7 +92828,7 @@ export const portableBuild = {
 	statement: {
 		assert: statement_assert,
 		block: statement_block,
-		break: statement_break,
+		break: Object.assign(statement_break, { yield: statement_break_yield }),
 		continue: statement_continue,
 		empty: statement_empty,
 		if: statement_if,

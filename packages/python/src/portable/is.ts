@@ -142,6 +142,7 @@ const kinds2 = (kind: number): any => {
 		case 142:
 		case 143:
 		case 145:
+		case 146:
 		case 149:
 		case 151:
 		case 153:
@@ -276,8 +277,6 @@ const kinds3 = (kind: number): any => {
 };
 const kinds4 = (kind: number): any => {
 	switch (kind) {
-		case 141:
-		case 146:
 		case 164:
 		case 168:
 		case 249:
@@ -337,6 +336,7 @@ const kinds8 = (kind: number): any => {
 	switch (kind) {
 		case 1:
 		case 145:
+		case 146:
 		case 173:
 		case 181:
 		case 182:
@@ -1318,10 +1318,6 @@ const tree = (path: any, namespace: any) => ({
 		comprehension: path('clause.comprehension', (kind: number) => kind === 249 || kind === 250, {
 			for: path('clause.comprehension.for', (kind: number) => kind === 249),
 			if: path('clause.comprehension.if', (kind: number) => kind === 250)
-		}),
-		import: path('clause.import', (kind: number) => kind === 141 || kind === 146, {
-			relative: path('clause.import.relative', (kind: number) => kind === 141),
-			wildcard: path('clause.import.wildcard', (kind: number) => kind === 146)
 		})
 	}),
 	comment: path('comment', (kind: number) => kind === 74, {
@@ -1330,9 +1326,10 @@ const tree = (path: any, namespace: any) => ({
 	declaration: path('declaration', kinds8, {
 		constant: path('declaration.constant', reads0),
 		function: path('declaration.function', reads1),
-		import: path('declaration.import', (kind: number) => kind === 145 || kind === 313, {
+		import: path('declaration.import', (kind: number) => kind === 145 || kind === 146 || kind === 313, {
 			namespace: path('declaration.import.namespace', (kind: number) => kind === 313),
-			specifier: path('declaration.import.specifier', (kind: number) => kind === 145)
+			specifier: path('declaration.import.specifier', (kind: number) => kind === 145),
+			wildcard: path('declaration.import.wildcard', (kind: number) => kind === 146)
 		}),
 		member: namespace('declaration.member', reads2, {
 			accessor: namespace('declaration.member.accessor', (_kind: number) => false, {
@@ -1358,8 +1355,8 @@ const tree = (path: any, namespace: any) => ({
 			spread: namespace('declaration.parameter.spread', kinds6)
 		}),
 		type: namespace('declaration.type', (kind: number) => kind === 181 || kind === 182, {
-			class: path('declaration.type.class', (kind: number) => kind === 182),
-			type_alias: path('declaration.type.type_alias', (kind: number) => kind === 181)
+			alias: path('declaration.type.alias', (kind: number) => kind === 181),
+			class: path('declaration.type.class', (kind: number) => kind === 182)
 		}),
 		type_parameter: path('declaration.type_parameter', (kind: number) => kind === 333 || kind === 334 || kind === 335, {
 			parameters: path('declaration.type_parameter.parameters', (kind: number) => kind === 335),

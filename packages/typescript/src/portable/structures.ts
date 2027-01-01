@@ -29,16 +29,6 @@ export const portableStructures = (is: any, kinds: any) =>
 					type: structureGuard(is.clause.extends.type, pathsUnder('clause.extends.type'))
 				}),
 				implements: structureGuard(is.clause.implements, pathsUnder('clause.implements')),
-				import: structureGuard(is.clause.import, pathsUnder('clause.import'), {
-					attributes: structureGuard(is.clause.import.attributes, pathsUnder('clause.import.attributes'), {
-						legacy: structureGuard(is.clause.import.attributes.legacy, pathsUnder('clause.import.attributes.legacy'))
-					}),
-					list: unreadGuard(pathsUnder('clause.import.list'), {
-						scoped: unreadGuard(pathsUnder('clause.import.list.scoped'))
-					}),
-					relative: unreadGuard(pathsUnder('clause.import.relative')),
-					wildcard: unreadGuard(pathsUnder('clause.import.wildcard'))
-				}),
 				bounds: unreadGuard(pathsUnder('clause.bounds'), {
 					constructor: unreadGuard(pathsUnder('clause.bounds.constructor')),
 					higher_ranked: unreadGuard(pathsUnder('clause.bounds.higher_ranked')),
@@ -209,13 +199,17 @@ export const portableStructures = (is: any, kinds: any) =>
 						clause: structureGuard(is.declaration.import.clause, pathsUnder('declaration.import.clause')),
 						namespace: structureGuard(is.declaration.import.namespace, pathsUnder('declaration.import.namespace')),
 						specifier: structureGuard(is.declaration.import.specifier, pathsUnder('declaration.import.specifier')),
+						list: unreadGuard(pathsUnder('declaration.import.list'), {
+							scoped: unreadGuard(pathsUnder('declaration.import.list.scoped'))
+						}),
 						package: unreadGuard(pathsUnder('declaration.import.package'), {
 							private: unreadGuard(pathsUnder('declaration.import.package.private')),
 							public: unreadGuard(pathsUnder('declaration.import.package.public'), {
 								internal: unreadGuard(pathsUnder('declaration.import.package.public.internal')),
 								restricted: unreadGuard(pathsUnder('declaration.import.package.public.restricted'))
 							})
-						})
+						}),
+						wildcard: unreadGuard(pathsUnder('declaration.import.wildcard'))
 					}),
 					member: structureGuard(is.declaration.member, pathsUnder('declaration.member'), {
 						accessor: structureGuard(is.declaration.member.accessor, pathsUnder('declaration.member.accessor'), {
@@ -1365,6 +1359,7 @@ export const portableStructures = (is: any, kinds: any) =>
 									)
 								}
 							),
+							embedded: unreadGuard(pathsUnder('declaration.member.field.embedded')),
 							event: unreadGuard(pathsUnder('declaration.member.field.event'), {
 								extern: unreadGuard(pathsUnder('declaration.member.field.event.extern'), {
 									private: unreadGuard(pathsUnder('declaration.member.field.event.extern.private'), {
@@ -2707,6 +2702,7 @@ export const portableStructures = (is: any, kinds: any) =>
 							is.declaration.member.static_block,
 							pathsUnder('declaration.member.static_block')
 						),
+						alias: unreadGuard(pathsUnder('declaration.member.alias')),
 						attribute: unreadGuard(pathsUnder('declaration.member.attribute')),
 						constant: unreadGuard(pathsUnder('declaration.member.constant')),
 						destructor: unreadGuard(pathsUnder('declaration.member.destructor'), {
@@ -3550,8 +3546,7 @@ export const portableStructures = (is: any, kinds: any) =>
 								})
 							})
 						}),
-						type: unreadGuard(pathsUnder('declaration.member.type')),
-						type_alias: unreadGuard(pathsUnder('declaration.member.type_alias'))
+						type: unreadGuard(pathsUnder('declaration.member.type'))
 					}),
 					module: structureGuard(is.declaration.module, pathsUnder('declaration.module'), {
 						external: structureGuard(is.declaration.module.external, pathsUnder('declaration.module.external')),
@@ -3765,6 +3760,14 @@ export const portableStructures = (is: any, kinds: any) =>
 						})
 					}),
 					type: structureGuard(is.declaration.type, pathsUnder('declaration.type'), {
+						alias: structureGuard(is.declaration.type.alias, pathsUnder('declaration.type.alias'), {
+							associated: unreadGuard(pathsUnder('declaration.type.alias.associated')),
+							private: unreadGuard(pathsUnder('declaration.type.alias.private')),
+							public: unreadGuard(pathsUnder('declaration.type.alias.public'), {
+								internal: unreadGuard(pathsUnder('declaration.type.alias.public.internal')),
+								restricted: unreadGuard(pathsUnder('declaration.type.alias.public.restricted'))
+							})
+						}),
 						class: structureGuard(is.declaration.type.class, pathsUnder('declaration.type.class'), {
 							private: unreadGuard(
 								(path: any) =>
@@ -3934,14 +3937,6 @@ export const portableStructures = (is: any, kinds: any) =>
 									internal: unreadGuard(pathsUnder('declaration.type.interface.trait.public.internal')),
 									restricted: unreadGuard(pathsUnder('declaration.type.interface.trait.public.restricted'))
 								})
-							})
-						}),
-						type_alias: structureGuard(is.declaration.type.type_alias, pathsUnder('declaration.type.type_alias'), {
-							associated: unreadGuard(pathsUnder('declaration.type.type_alias.associated')),
-							private: unreadGuard(pathsUnder('declaration.type.type_alias.private')),
-							public: unreadGuard(pathsUnder('declaration.type.type_alias.public'), {
-								internal: unreadGuard(pathsUnder('declaration.type.type_alias.public.internal')),
-								restricted: unreadGuard(pathsUnder('declaration.type.type_alias.public.restricted'))
 							})
 						}),
 						definition: unreadGuard(pathsUnder('declaration.type.definition'), {
@@ -4738,7 +4733,9 @@ export const portableStructures = (is: any, kinds: any) =>
 						unchecked: unreadGuard(pathsUnder('statement.block.unchecked')),
 						unsafe: unreadGuard(pathsUnder('statement.block.unsafe'))
 					}),
-					break: structureGuard(is.statement.break, pathsUnder('statement.break')),
+					break: structureGuard(is.statement.break, pathsUnder('statement.break'), {
+						yield: unreadGuard(pathsUnder('statement.break.yield'))
+					}),
 					continue: structureGuard(is.statement.continue, pathsUnder('statement.continue')),
 					debugger: structureGuard(is.statement.debugger, pathsUnder('statement.debugger')),
 					declaration: structureGuard(
@@ -5085,12 +5082,6 @@ export const portableStructures = (is: any, kinds: any) =>
 					match: pathKind('clause.case.match'),
 					select: pathKind('clause.case.select')
 				}),
-				import: Object.freeze({
-					...kinds.clause.import,
-					list: pathKind('clause.import.list', { scoped: pathKind('clause.import.list.scoped') }),
-					relative: pathKind('clause.import.relative'),
-					wildcard: pathKind('clause.import.wildcard')
-				}),
 				bounds: pathKind('clause.bounds', {
 					constructor: pathKind('clause.bounds.constructor'),
 					higher_ranked: pathKind('clause.bounds.higher_ranked'),
@@ -5165,13 +5156,15 @@ export const portableStructures = (is: any, kinds: any) =>
 				}),
 				import: Object.freeze({
 					...kinds.declaration.import,
+					list: pathKind('declaration.import.list', { scoped: pathKind('declaration.import.list.scoped') }),
 					package: pathKind('declaration.import.package', {
 						private: pathKind('declaration.import.package.private'),
 						public: pathKind('declaration.import.package.public', {
 							internal: pathKind('declaration.import.package.public.internal'),
 							restricted: pathKind('declaration.import.package.public.restricted')
 						})
-					})
+					}),
+					wildcard: pathKind('declaration.import.wildcard')
 				}),
 				member: Object.freeze({
 					...kinds.declaration.member,
@@ -5517,6 +5510,7 @@ export const portableStructures = (is: any, kinds: any) =>
 								restricted: pathKind('declaration.member.field.signature.public.restricted')
 							})
 						}),
+						embedded: pathKind('declaration.member.field.embedded'),
 						event: pathKind('declaration.member.field.event', {
 							extern: pathKind('declaration.member.field.event.extern', {
 								private: pathKind('declaration.member.field.event.extern.private', {
@@ -5803,6 +5797,7 @@ export const portableStructures = (is: any, kinds: any) =>
 							})
 						})
 					}),
+					alias: namespaceKind('declaration.member.alias'),
 					attribute: namespaceKind('declaration.member.attribute'),
 					constant: namespaceKind('declaration.member.constant'),
 					destructor: pathKind('declaration.member.destructor', {
@@ -6112,8 +6107,7 @@ export const portableStructures = (is: any, kinds: any) =>
 							})
 						})
 					}),
-					type: namespaceKind('declaration.member.type'),
-					type_alias: namespaceKind('declaration.member.type_alias')
+					type: namespaceKind('declaration.member.type')
 				}),
 				module: Object.freeze({
 					...kinds.declaration.module,
@@ -6203,6 +6197,15 @@ export const portableStructures = (is: any, kinds: any) =>
 				}),
 				type: Object.freeze({
 					...kinds.declaration.type,
+					alias: Object.freeze({
+						...kinds.declaration.type.alias,
+						associated: pathKind('declaration.type.alias.associated'),
+						private: pathKind('declaration.type.alias.private'),
+						public: pathKind('declaration.type.alias.public', {
+							internal: pathKind('declaration.type.alias.public.internal'),
+							restricted: pathKind('declaration.type.alias.public.restricted')
+						})
+					}),
 					class: Object.freeze({
 						...kinds.declaration.type.class,
 						private: pathKind('declaration.type.class.private', {
@@ -6282,15 +6285,6 @@ export const portableStructures = (is: any, kinds: any) =>
 								internal: pathKind('declaration.type.interface.trait.public.internal'),
 								restricted: pathKind('declaration.type.interface.trait.public.restricted')
 							})
-						})
-					}),
-					type_alias: Object.freeze({
-						...kinds.declaration.type.type_alias,
-						associated: pathKind('declaration.type.type_alias.associated'),
-						private: pathKind('declaration.type.type_alias.private'),
-						public: pathKind('declaration.type.type_alias.public', {
-							internal: pathKind('declaration.type.type_alias.public.internal'),
-							restricted: pathKind('declaration.type.type_alias.public.restricted')
 						})
 					}),
 					definition: pathKind('declaration.type.definition', {
@@ -6697,6 +6691,7 @@ export const portableStructures = (is: any, kinds: any) =>
 					unchecked: pathKind('statement.block.unchecked'),
 					unsafe: pathKind('statement.block.unsafe')
 				}),
+				break: Object.freeze({ ...kinds.statement.break, yield: pathKind('statement.break.yield') }),
 				import: Object.freeze({
 					...kinds.statement.import,
 					from: pathKind('statement.import.from'),

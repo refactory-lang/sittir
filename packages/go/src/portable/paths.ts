@@ -248,7 +248,7 @@ export const pathOf150 = (node: any): any => {
 	const node_name = node.name();
 	const node_name_items = presentItems(node_name);
 	const held0 = node_name_items.some((item0: any) => valueKind(item0) === 151);
-	if (held0) return 'clause.import.wildcard';
+	if (held0) return 'declaration.import.wildcard';
 	return 'declaration.import.namespace';
 };
 
@@ -290,10 +290,10 @@ export const pathOf166 = (node: any): any => {
 	const node_name = node.name();
 	const node_name_items = presentItems(node_name);
 	const held0 = holds0(node_name_items);
-	if (held0) return 'declaration.type.type_alias.public';
+	if (held0) return 'declaration.type.alias.public';
 	const held1 = holds1(node_name_items);
-	if (held1) return 'declaration.type.type_alias.private';
-	return 'declaration.type.type_alias';
+	if (held1) return 'declaration.type.alias.private';
+	return 'declaration.type.alias';
 };
 
 export const pathOf168 = (node: any): any => {

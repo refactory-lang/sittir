@@ -73,6 +73,7 @@ const kinds0 = (kind: number): any => {
 		case 451:
 		case 547:
 		case 548:
+		case 549:
 		case 572:
 		case 573:
 		case 576:
@@ -440,6 +441,7 @@ const kinds5 = (kind: number): any => {
 		case 483:
 		case 547:
 		case 548:
+		case 549:
 		case 552:
 		case 553:
 		case 559:
@@ -591,7 +593,6 @@ const kinds10 = (kind: number): any => {
 		case 430:
 		case 532:
 		case 546:
-		case 549:
 		case 554:
 		case 555:
 		case 556:
@@ -3654,9 +3655,6 @@ const tree = (path: any, namespace: any) => ({
 			join: path('clause.comprehension.join', (kind: number) => kind === 411),
 			let: path('clause.comprehension.let', (kind: number) => kind === 415),
 			sort: path('clause.comprehension.sort', (kind: number) => kind === 416)
-		}),
-		import: path('clause.import', (kind: number) => kind === 549, {
-			wildcard: path('clause.import.wildcard', (kind: number) => kind === 549)
 		})
 	}),
 	comment: path('comment', (kind: number) => kind === 167 || kind === 168, {
@@ -3681,9 +3679,10 @@ const tree = (path: any, namespace: any) => ({
 			})
 		}),
 		function_expression: namespace('declaration.function_expression', (kind: number) => kind === 451),
-		import: path('declaration.import', (kind: number) => kind === 259 || kind === 548, {
+		import: path('declaration.import', (kind: number) => kind === 259 || kind === 548 || kind === 549, {
 			package: path('declaration.import.package', (kind: number) => kind === 259),
-			specifier: path('declaration.import.specifier', (kind: number) => kind === 548)
+			specifier: path('declaration.import.specifier', (kind: number) => kind === 548),
+			wildcard: path('declaration.import.wildcard', (kind: number) => kind === 549)
 		}),
 		member: namespace('declaration.member', reads17, {
 			accessor: namespace('declaration.member.accessor', reads18, {
