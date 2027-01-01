@@ -1,5 +1,7 @@
 # Relative spans and publication
 
+**[Relative spans with publication on, using the native writer](publication.md)** compares off, current on, a relative tree and compact runs. At 6,400 functions the compact commit took 24.7 µs. The full first print took 9.30 ms including the commit.
+
 [New lifecycle measurements with publication off and on](lifecycle.md) cover the actual ARM64 engine and the separate relative model. They include first and repeat prints, name reads, queries, relocation, release and the number of prints needed to recover the extra cost.
 
 Can an edit change the layout of a document, then publish a new byte buffer with one root assignment while every surviving leaf keeps its original reference?
