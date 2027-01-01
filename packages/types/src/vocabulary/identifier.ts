@@ -1,5 +1,5 @@
 import type { GrammarMap, Slot } from './map.ts';
-import type { DefaultForm, SubKindOf, Under } from './utils.ts';
+import type { SubKindOf, Under } from './utils.ts';
 import type * as V from './index.ts';
 import type * as gate from './utils.ts';
 import type * as features from './features/index.ts';
@@ -14,7 +14,9 @@ export interface IdentifierSynonyms {
 }
 
 export namespace Identifier {
-	export interface Simple<G extends GrammarMap, K extends Under<'identifier.simple'> = 'identifier.simple'> extends SubKindOf<V.Identifier<G, K>>, DefaultForm {
+	/** What `build.identifier('x')` builds, and what `{ $path: 'identifier', $value: 'x' }` stands for. */
+	export type DefaultForm<G extends GrammarMap> = V.Identifier.Simple<G>;
+	export interface Simple<G extends GrammarMap, K extends Under<'identifier.simple'> = 'identifier.simple'> extends SubKindOf<V.Identifier<G, K>> {
 		// claimed by prt
 		readonly $path: K;
 		readonly $value: string;
@@ -33,5 +35,9 @@ export namespace Identifier {
 			| string
 			| V.Type.Any<G>
 		>;
+	}
+	export namespace Qualified {
+		/** The form a qualified name built on its own has, by the name a language's bindings give it: `(scoped_identifier) @identifier.qualified.Path`. */
+		export type DefaultForm = 'Path';
 	}
 }

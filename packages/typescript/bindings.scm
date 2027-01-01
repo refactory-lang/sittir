@@ -523,7 +523,7 @@
 (import_type_attributes) @clause.import.attributes
 (import_type_attributes (import_attribute_elements item: (_) @elements))
 ((import_type_attributes trailing_comma: _ @dropped) (#set! reason "a comma after the attributes is layout: tsc holds the same attributes without it"))
-(type_query_member_expression ".") @identifier.qualified
+(type_query_member_expression ".") @identifier.qualified.TypeofPath
 (type_query_member_expression object: (_) @qualifier property: (_) @name)
 (type_query_instantiation_expression function: [(identifier) (type_query_member_expression) (type_query_subscript_expression)]) @expression.instantiation
 (type_predicate) @type.predicate
@@ -571,9 +571,9 @@
 (identifier) @identifier.simple
 (private_property_identifier) @identifier.simple
 (computed_property_name) @identifier.computed
-((nested_identifier) @identifier.nested (#set! default))
+(nested_identifier) @identifier.nested.Path
 (nested_identifier object: (_) @qualifier property: (_) @name)
-(nested_type_identifier) @identifier.nested
+(nested_type_identifier) @identifier.nested.TypePath
 (nested_type_identifier module: (_) @qualifier)
 (this) @identifier.this
 "default" @identifier.simple

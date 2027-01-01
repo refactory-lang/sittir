@@ -185,7 +185,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 		const routesInput = await grammarInput(cfg.grammar, raw, nodeModelData, bindingsPathIn(pkg.dir), vocabulary);
 		const vocabularyRecords = routesInput === undefined ? [] : vocabularyDiagnostics(routesInput);
 		assertGatePasses(vocabularyRecords, undefined, cfg.allowDiagnostics);
-		if (routesInput !== undefined) stampClaims(nodeMap, routesInput.bindings);
+		if (routesInput !== undefined) stampClaims(nodeMap, routesInput);
 
 		const emitted = emitAll({
 			grammar: cfg.grammar,

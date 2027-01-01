@@ -172,6 +172,10 @@ The name of each grammar's restated-member test in its package's `tests` folder.
 
 Plans the vocabulary. When the plan has no issues, it renders both generated files, every authored file holding a `SubKindOf` heritage with its restated keys rewritten (`restatedSources`), and each binding grammar's restated-member test (`restatedTests`). The generated files and the tests are formatted the way codegen formats its output (`formatSource`), so the check compares them byte for byte; an authored file changes only where a heritage's list does. When the plan has issues, it renders nothing, so a broken tree is reported rather than thrown by the writer.
 
+### `packages/tools/src/vocabulary/index.ts::unclaimedDefaultForms`
+
+Each default form the vocabulary gives by name (`Path`) that no portable language's bindings give to a claim of that path, their synonyms resolved. `generate` refuses the vocabulary with them: such a name says nothing, and where every language has one kind on the path, no generation would miss it. A vocabulary that no language composes isn't checked.
+
 ### `packages/tools/src/vocabulary/index.ts::drift`
 
 Each file the tool writes that is missing, or that differs from what `generate` renders: a generated file, an authored file whose restated keys are out of date, or a grammar's restated-member test.
@@ -211,7 +215,7 @@ A vocabulary entry owned by a kind.
 
 ### `packages/tools/src/vocabulary/plan.ts::Kind::defaultForm`
 
-Whether the kind is its family's default form (`declaresDefaultForm`).
+The default form of the kind's path, as the vocabulary's reader resolves it (`VocabularySource::defaultForms`).
 
 ### `packages/tools/src/vocabulary/plan.ts::Kind::value`
 
@@ -253,6 +257,10 @@ The generated list of withheld builds. `builtByNone` holds the paths no language
 
 Reads each language's built paths from its generated `portable/build.ts`, and asks the guards of its portable surface (`portable/structures.ts` over `portable/is.ts`) which paths take a text, so both are decided in one place. The candidate texts are the fixed and claimed texts of the language's committed portable tables, which are every text a guard can answer. Every grammar with bindings and a composition counts, stable or not, because each has a portable surface that `withFeatures` can widen. The generated files must be current: regenerate the grammars before the vocabulary.
 
+### `packages/tools/src/vocabulary/builds.ts::portableIn`
+
+The languages with a portable API whose composition the vocabulary declares. A vocabulary of a test declares none.
+
 ### `packages/tools/src/vocabulary/builds.ts::withheldBuilds`
 
 The kind paths a contract may not offer to build. A language composes a path when it has each of the path's gates.
@@ -275,4 +283,4 @@ The `LanguageFeatures`, `NotBuilt` and `TakesText` augmentations, from which a c
 
 ### `packages/tools/src/vocabulary/write.ts::defaultForms`
 
-The `DefaultForms` augmentation: the path above each kind marked as its family's default form, with that kind's path (`headOf`). A vocabulary without a marked kind gets none.
+The `DefaultForms` augmentation: each path whose default form is a path beneath it, with that path (`headOf`). A form that the bindings name has no path and isn't here. A vocabulary without such a path gets none.

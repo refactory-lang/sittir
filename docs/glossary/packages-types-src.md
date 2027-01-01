@@ -2926,7 +2926,7 @@ Per vocabulary path, the languages whose guard answers true for some bare text t
 
 ### `packages/types/src/vocabulary/contract.ts::DefaultForms`
 
-Per path above a family's default form, that form's path: `identifier` builds as `identifier.simple`. Augmented by the generated `augment.ts` from the kinds marked `DefaultForm`. It is a fact of the vocabulary, so no grammar's map repeats it.
+Per path above a family's default form, that form's path: `identifier` builds as `identifier.simple`. Augmented by the generated `augment.ts` from the `DefaultForm` types of the vocabulary's namespaces. It is a fact of the vocabulary, so no grammar's map repeats it.
 
 ### `packages/types/src/vocabulary/contract.ts::TextArm`
 
