@@ -635,11 +635,12 @@ export class WrapEmitter implements CodegenEmitter<string> {
 			"import type { EngineHandle, NodeData, ObjectLink } from '@sittir/common/utils';",
 			"import type { NativeSlotReader } from '@sittir/types';",
 			...(natives.length === 0 ? [] : [`import { ${natives.join(', ')} } from './views.js';`]),
+			"import { KIND_NAMES } from '../types.js';",
 			'',
 			"export * from './build.js';",
 			"export { viewNode as viewRead } from './views.js';",
 			'',
-			...viewSwitchLines('view', VIEW_PARAMETERS, leafViewCalls(leaves), 'an arena engine cannot view or build from unwrapped read data, here a node of kind ${data.$type}: parse the source with engine.parse'),
+			...viewSwitchLines('view', VIEW_PARAMETERS, leafViewCalls(leaves), 'an arena engine cannot view or build from read data, here a node of kind ${KIND_NAMES.get(data.$type) ?? data.$type}: parse the source with engine.parse'),
 			'',
 			...nativeSlotLines(hoisted, (typeName, { slot }) => `${nativeReaderName(viewPrefix(typeName), slot.propertyName)} as NativeSlotReader`),
 			''

@@ -3300,7 +3300,7 @@ Gives `to` the route `from` holds, and returns it: for a tool that copies read d
 
 ### `packages/common/src/stored-slot.ts::WrapNode`
 
-How a hydrate turns a native node into its kind's node: the grammar's `wrapNode`.
+How a hydrate turns a native node into its kind's node: the storage's `viewNode`.
 
 ### `packages/common/src/stored-slot.ts::isTypedNode`
 

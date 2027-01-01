@@ -86,10 +86,9 @@ export function emitRenderEngine(builders: B, input: RenderEngineEmitInput, pin:
 				doc(
 					`Render-only engine for @sittir/${grammar}.`,
 					'',
-					'Renders and edits node DATA. It imports no',
-					'wrapper: a `parse()` surface here would pull node views into every render.',
-					'Parsing lives in `api.ts` (the `wrap` hook) because parsing is the half that',
-					'needs the wrapper.',
+					'Renders and edits node DATA. It imports no node views:',
+					'a `parse()` surface here would pull them into every render. Parsing lives in',
+					'`api.ts`, whose storage modules (`records`, `objects`) hold the views it needs.',
 					'',
 					'Native-only: there is no JS-engine fallback.'
 				),

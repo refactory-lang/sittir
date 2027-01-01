@@ -126,7 +126,7 @@ The emit input of `src/consts.ts`: the token interiors and the inner kinds, both
 
 The grammar's `render-engine.ts`: `createRenderEngine`, generic in the indent unit `I` it is given (`const I extends string`), so a literal `indent` in its options is checked whole against the grammar's `IndentChar` (`IndentOption`). The engine it returns is a `SittirEngine<Root, Options, IndentChar>`, whose `render` checks a per-call unit the same way.
 
-It imports no wrapper: built nodes render themselves, so `factories → utils → boundary` reaches this module, and a `wrap.ts` import here would close a cycle back onto the factories.
+It imports no wrapper: built nodes render themselves, so `factories → utils → boundary` reaches this module, and an import of a node view module here would close a cycle back onto the factories.
 
 ### `packages/codegen/src/emitters/pinned/engine-modules.ts::emitBackend`
 
@@ -8829,7 +8829,7 @@ Where the grammar has comment coercers, two modules are assembled, each from a n
 
 ### `packages/codegen/src/emitters/wrap.ts::module`
 
-Emits `wrap.ts`, which shows what a tree reads as nodes: a view for each kind a parse stores as records, and `wrapNode`, which sends a record to its kind's view and any other data to the objects module's `viewNode`. A kind has one set of setters and one object view, both written with its builders, so nothing here rebuilds a node or shows data. Nothing is reshaped on the way in: the Rust reader already stores every slot in its model shape (lists inline, unit variants as kind ids, enum members as member ids, a coordinate for each child past the read's depth), so a view only names what the data holds.
+Emits what shows a tree as nodes: `records/views.ts`, a view for each kind a parse stores as records and `viewNode`, which picks the view of a record; `records/read.ts`, the module an arena engine loads; and `objects/read.ts`, the module an object engine loads. A kind has one set of setters and one object view, both written with its builders, so nothing here rebuilds a node or shows data. Nothing is reshaped on the way in: the Rust reader already stores every slot in its model shape (lists inline, unit variants as kind ids, enum members as member ids, a coordinate for each child past the read's depth), so a view only names what the data holds.
 
 Consumes the `NodeMap` directly; `wrap` is the taxonomy-keyed dispatch namespace, and callers provide the output buffer per run so collection state stays on the emitter instance instead of in module globals.
 
@@ -13480,7 +13480,7 @@ A hoisted read over a built holder: the expression that reads each wrapper on th
 
 ### `packages/codegen/src/emitters/node-members.ts::hoistReader`
 
-The function a hoisted read hands to `hoistRead`: it returns the first wrapper's read, and reads that through a second function where the slot goes through two. The objects module and `wrap.ts` both write it, so no reader walks a list of steps.
+The function a hoisted read hands to `hoistRead`: it returns the first wrapper's read, and reads that through a second function where the slot goes through two. The objects views and the record views both write it, so no reader walks a list of steps.
 
 ### `packages/codegen/src/emitters/node-members.ts::withHoists`
 
@@ -13574,7 +13574,7 @@ The view calls of the leaf kinds, which both storages' switches over data use.
 
 ### `packages/codegen/src/emitters/node-members.ts::viewSwitchLines`
 
-A function that shows data as the node its `$type` says: a `switch` with the cases of one call together, then an `ERROR`'s view, then a refusal. Arena storage words its refusal for unwrapped read data, which is what reaches it: a compound there has a record view and no data view.
+A function that shows data as the node its `$type` says: a `switch` with the cases of one call together, then an `ERROR`'s view, then a refusal. Arena storage words its refusal for read data, which is what reaches it: a compound there has a record view and no data view.
 
 ### `packages/codegen/src/emitters/viewed-kinds.ts::viewedKinds`
 
@@ -13672,7 +13672,7 @@ Emits one module in the current process: it loads the pinned build, opens an eng
 
 ### `packages/codegen/src/emitters/projection-input.ts::portableModuleInputsOf`
 
-The emit inputs of a grammar's path, guards, query and reader modules, made from its read table, its build table, the native slot readers of its wrap module and its node model. The kinds each arm reads, the slots its tests cover, the containers that wrap an element and the folds are derived from the tables once, here, so a test and `gen` emit the same modules. A slot stamped `readsAsList` is a `list` in the reader's input.
+The emit inputs of a grammar's path, guards, query and reader modules, made from its read table, its build table, the native slot readers of its object read module and its node model. The kinds each arm reads, the slots its tests cover, the containers that wrap an element and the folds are derived from the tables once, here, so a test and `gen` emit the same modules. A slot stamped `readsAsList` is a `list` in the reader's input.
 
 ### `packages/codegen/src/emitters/projection-input.ts::PortableModuleInputs`
 

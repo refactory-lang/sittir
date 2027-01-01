@@ -13,6 +13,7 @@ import {
 	viewInlineFlagsGroupToggle$pattern$native,
 	viewInlineFlagsGroupDisable$pattern$native
 } from './views.js';
+import { KIND_NAMES } from '../types.js';
 
 export * from './build.js';
 export { viewNode as viewRead } from './views.js';
@@ -37,7 +38,7 @@ export function view(data: NodeData, handle: EngineHandle | undefined, route: Ob
 	}
 	if (data.$type === ERROR_KIND_ID) return errorView(data, handle, route);
 	throw new Error(
-		`an arena engine cannot view or build from unwrapped read data, here a node of kind ${data.$type}: parse the source with engine.parse`
+		`an arena engine cannot view or build from read data, here a node of kind ${KIND_NAMES.get(data.$type) ?? data.$type}: parse the source with engine.parse`
 	);
 }
 

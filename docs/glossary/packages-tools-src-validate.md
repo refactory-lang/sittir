@@ -281,7 +281,7 @@ The upstream judge for a grammar name: the parser in `.sittir/upstream.wasm`, th
 
 ### `packages/tools/src/validate/common.ts::readNodeOf`
 
-The grammar's wrapped read, built from the generated wrap module's `wrapNode` and `hydrate`: the root, or the node a coordinate names, read `depth` levels down and wrapped, so nodes arrive under their source kind. The wrap module is required (`requireGrammarModule`): a module that cannot load, or lacks either export, throws, and each validator turns that into its failed run.
+The grammar's viewed read (`readersOver`): the root, or the node a coordinate names, read `depth` levels down and viewed, so nodes arrive under their source kind. Both views modules, of records and of objects, are required (`requireGrammarModule`): a module that cannot load, or lacks its `viewNode`, throws, and each validator turns that into its failed run.
 
 ### `packages/tools/src/validate/common.ts::SeatTable`
 
@@ -1154,7 +1154,7 @@ Reads the grammar's reparse hosts from its node model once; `wrapForReparse` rea
 
 ### `packages/tools/src/validate/factory-storage.ts::loadFactoryModuleForGrammar`
 
-Loads everything factory storage validates against, or the one reason it could not: the raw factory map through `requireGrammarModule` (builders scoped to the existing engine), the validator-only calling conventions and slot metadata from the node model, factory identity from `loadStorageKindNameFromId`, the folds the node model records, and the wrapped read (`readNodeOf`). A node whose display is a fold rebuilds through the display's builder, and a fold with no builder fails its row, where any other kind with none is skipped; a copy shown as its source is a fold though its display and storage names are one. Every artifact is required, so a missing module, a module without its declared exports, or a failing types or wrap module returns `importFailure`, which the validator reports as a failed run rather than an empty 0/0 pass.
+Loads everything factory storage validates against, or the one reason it could not: the raw factory map through `requireGrammarModule` (builders scoped to the existing engine), the validator-only calling conventions and slot metadata from the node model, factory identity from `loadStorageKindNameFromId`, the folds the node model records, and the viewed read (`readNodeOf`). A node whose display is a fold rebuilds through the display's builder, and a fold with no builder fails its row, where any other kind with none is skipped; a copy shown as its source is a fold though its display and storage names are one. Every artifact is required, so a missing module, a module without its declared exports, or a failing types or views module returns `importFailure`, which the validator reports as a failed run rather than an empty 0/0 pass.
 
 ### `packages/tools/src/validate/factory-storage.ts::buildFactoryUntypedNode`
 
@@ -1170,11 +1170,11 @@ One stored value of a node as the storage comparison reads it: `$text` through `
 
 ### `packages/tools/src/grammar-internals.ts::Hydrate`
 
-The signature of a grammar's generated `hydrate` (`wrap.ts`): a stored value as an accessor would return it, a coordinate read `depth` levels down through the given tree and wrapped.
+The signature of `hydrate` over a grammar's views: a stored value as an accessor would return it, a coordinate read `depth` levels down through the given tree and viewed.
 
 ### `packages/tools/src/validate/common.ts::hydrateOf`
 
-The generated wrap module's `hydrate`, from the required module, so a validator hydrates read data on the same path as the accessors.
+The `hydrate` of `readersOver` for a grammar, so a validator hydrates read data on the same path as the accessors.
 
 ### `packages/tools/src/validate/gap-census.ts::adjacentPairs`
 
