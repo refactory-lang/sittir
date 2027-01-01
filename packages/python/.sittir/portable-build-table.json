@@ -53844,7 +53844,6 @@
 			"formatSpec",
 			"index",
 			"parameter",
-			"resources",
 			"typeParameters"
 		],
 		"byPath": {
@@ -53903,15 +53902,12 @@
 			"expression": {
 				"lines": [],
 				"bracket": [
-					"delegate",
 					"element.spread.parenthesized",
 					"expression.interpolation",
 					"expression.parenthesized",
-					"expression.yield.delegate",
 					"interpolation",
 					"parenthesized",
-					"spread.parenthesized",
-					"yield.delegate"
+					"spread.parenthesized"
 				]
 			},
 			"parameters": {
@@ -54023,6 +54019,7 @@
 				"bracket": []
 			}
 		},
-		"frontOnly": false
+		"frontOnly": false,
+		"bracketsJoinLines": true
 	}
 }

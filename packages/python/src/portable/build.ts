@@ -98850,7 +98850,6 @@ const layoutOf = (slot: string, path: string) => {
 		case 'formatSpec':
 		case 'index':
 		case 'parameter':
-		case 'resources':
 		case 'typeParameters':
 			return 'bracket';
 		case 'arguments':
@@ -98910,15 +98909,12 @@ const layoutOf = (slot: string, path: string) => {
 			}
 		case 'expression':
 			switch (path) {
-				case 'delegate':
 				case 'element.spread.parenthesized':
 				case 'expression.interpolation':
 				case 'expression.parenthesized':
-				case 'expression.yield.delegate':
 				case 'interpolation':
 				case 'parenthesized':
 				case 'spread.parenthesized':
-				case 'yield.delegate':
 					return 'bracket';
 				default:
 					return undefined;
@@ -99080,7 +99076,7 @@ const commentNodes = placingAbove(
 	},
 	layoutOf,
 	endsLine,
-	false
+	{ frontOnly: false, bracketsJoinLines: true }
 );
 export const portableBuild = placingBuilds({
 	argument: { named: argument_named },

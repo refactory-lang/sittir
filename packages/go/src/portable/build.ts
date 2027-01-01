@@ -86980,7 +86980,7 @@ const commentNodes = placingAbove(
 	},
 	layoutOf,
 	endsLine,
-	true
+	{ frontOnly: true, bracketsJoinLines: false }
 );
 export const portableBuild = placingBuilds({
 	clause: {

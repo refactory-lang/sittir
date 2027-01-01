@@ -183145,17 +183145,8 @@ const layoutOf = (slot: string, path: string) => {
 		case 'statements':
 			return 'lines';
 		case 'arguments':
-		case 'increment':
-		case 'index':
-		case 'indexType':
-		case 'initializer':
-		case 'iterable':
-		case 'nameType':
 		case 'parameters':
 		case 'properties':
-		case 'receiver':
-		case 'target':
-		case 'typeParameter':
 		case 'typeParameters':
 			return 'bracket';
 		case 'attributes':
@@ -183307,19 +183298,6 @@ const layoutOf = (slot: string, path: string) => {
 				case 'statement.export.default':
 				case 'type.class':
 					return 'lines';
-				case 'call.import':
-				case 'expression.call.import':
-				case 'type.expression.call.import':
-					return 'bracket';
-				default:
-					return undefined;
-			}
-		case 'condition':
-			switch (path) {
-				case 'counted':
-				case 'loop.counted':
-				case 'statement.loop.counted':
-					return 'bracket';
 				default:
 					return undefined;
 			}
@@ -183336,143 +183314,6 @@ const layoutOf = (slot: string, path: string) => {
 				case 'legacy':
 				case 'list':
 				case 'pattern.expression.collection.list':
-					return 'bracket';
-				default:
-					return undefined;
-			}
-		case 'expression':
-			switch (path) {
-				case 'attribute':
-				case 'computed':
-				case 'delegate':
-				case 'expression.interpolation':
-				case 'expression.parenthesized':
-				case 'expression.yield.delegate':
-				case 'identifier.computed':
-				case 'interpolation':
-				case 'parenthesized':
-				case 'yield.delegate':
-					return 'bracket';
-				default:
-					return undefined;
-			}
-		case 'module':
-			switch (path) {
-				case 'alias':
-				case 'call.import':
-				case 'declaration.import.alias':
-				case 'expression.call.import':
-				case 'import.alias':
-				case 'type.expression.call.import':
-					return 'bracket';
-				default:
-					return undefined;
-			}
-		case 'name':
-			switch (path) {
-				case 'catch':
-				case 'clause.catch':
-				case 'declaration.member.signature.index':
-				case 'index':
-				case 'member.signature.index':
-				case 'signature.index':
-					return 'bracket';
-				default:
-					return undefined;
-			}
-		case 'parameter':
-			switch (path) {
-				case 'abstract':
-				case 'abstract.private':
-				case 'abstract.protected':
-				case 'abstract.public':
-				case 'accessor.setter':
-				case 'accessor.setter.private':
-				case 'accessor.setter.private_name':
-				case 'accessor.setter.protected':
-				case 'accessor.setter.public':
-				case 'accessor.setter.signature':
-				case 'accessor.setter.signature.abstract':
-				case 'accessor.setter.signature.abstract.private':
-				case 'accessor.setter.signature.abstract.protected':
-				case 'accessor.setter.signature.abstract.public':
-				case 'accessor.setter.signature.private':
-				case 'accessor.setter.signature.private_name':
-				case 'accessor.setter.signature.protected':
-				case 'accessor.setter.signature.public':
-				case 'declaration.member.accessor.setter':
-				case 'declaration.member.accessor.setter.private':
-				case 'declaration.member.accessor.setter.private_name':
-				case 'declaration.member.accessor.setter.protected':
-				case 'declaration.member.accessor.setter.public':
-				case 'declaration.member.accessor.setter.signature':
-				case 'declaration.member.accessor.setter.signature.abstract':
-				case 'declaration.member.accessor.setter.signature.abstract.private':
-				case 'declaration.member.accessor.setter.signature.abstract.protected':
-				case 'declaration.member.accessor.setter.signature.abstract.public':
-				case 'declaration.member.accessor.setter.signature.private':
-				case 'declaration.member.accessor.setter.signature.private_name':
-				case 'declaration.member.accessor.setter.signature.protected':
-				case 'declaration.member.accessor.setter.signature.public':
-				case 'member.accessor.setter':
-				case 'member.accessor.setter.private':
-				case 'member.accessor.setter.private_name':
-				case 'member.accessor.setter.protected':
-				case 'member.accessor.setter.public':
-				case 'member.accessor.setter.signature':
-				case 'member.accessor.setter.signature.abstract':
-				case 'member.accessor.setter.signature.abstract.private':
-				case 'member.accessor.setter.signature.abstract.protected':
-				case 'member.accessor.setter.signature.abstract.public':
-				case 'member.accessor.setter.signature.private':
-				case 'member.accessor.setter.signature.private_name':
-				case 'member.accessor.setter.signature.protected':
-				case 'member.accessor.setter.signature.public':
-				case 'private':
-				case 'private_name':
-				case 'protected':
-				case 'public':
-				case 'setter':
-				case 'setter.private':
-				case 'setter.private_name':
-				case 'setter.protected':
-				case 'setter.public':
-				case 'setter.signature':
-				case 'setter.signature.abstract':
-				case 'setter.signature.abstract.private':
-				case 'setter.signature.abstract.protected':
-				case 'setter.signature.abstract.public':
-				case 'setter.signature.private':
-				case 'setter.signature.private_name':
-				case 'setter.signature.protected':
-				case 'setter.signature.public':
-				case 'signature':
-				case 'signature.abstract':
-				case 'signature.abstract.private':
-				case 'signature.abstract.protected':
-				case 'signature.abstract.public':
-				case 'signature.private':
-				case 'signature.private_name':
-				case 'signature.protected':
-				case 'signature.public':
-					return 'bracket';
-				default:
-					return undefined;
-			}
-		case 'type':
-			switch (path) {
-				case 'angle_bracket':
-				case 'assertion.angle_bracket':
-				case 'cast.assertion.angle_bracket':
-				case 'catch':
-				case 'clause.catch':
-				case 'element.template.substitution':
-				case 'expression.cast.assertion.angle_bracket':
-				case 'expression.parenthesized':
-				case 'parenthesized':
-				case 'substitution':
-				case 'template.substitution':
-				case 'type.expression.parenthesized':
 					return 'bracket';
 				default:
 					return undefined;
@@ -183557,7 +183398,7 @@ const commentNodes = placingAbove(
 	),
 	layoutOf,
 	endsLine,
-	false
+	{ frontOnly: false, bracketsJoinLines: false }
 );
 export const portableBuild = placingBuilds({
 	attribute: attribute,

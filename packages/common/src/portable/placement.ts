@@ -5,6 +5,7 @@ export type SlotLayout = (slot: string, path: string) => 'lines' | 'bracket' | u
 interface PlacementRules {
 	readonly layoutOf: SlotLayout;
 	readonly frontOnly: boolean;
+	readonly bracketsJoinLines: boolean;
 	readonly ends: ReadonlySet<object>;
 }
 
@@ -84,7 +85,7 @@ const asLines = (held: unknown, rules: PlacementRules): unknown => (Array.isArra
 
 function asBracketed(held: unknown, rules: PlacementRules, above: Entry[]): unknown {
 	const items = Array.isArray(held) ? held : [held];
-	const placed = [...mapped(items, (item) => within(item, rules, above, true, !rules.frontOnly))];
+	const placed = [...mapped(items, (item) => within(item, rules, above, true, rules.bracketsJoinLines))];
 	if (rules.frontOnly) placed.forEach((_, at) => toFront(placed, at, rules));
 	return placed.every((item, at) => item === items[at]) ? held : Array.isArray(held) ? placed : placed[0];
 }
@@ -103,9 +104,9 @@ function toFront(items: unknown[], at: number, rules: PlacementRules): void {
 	}
 }
 
-export function placingAbove<N extends object>(nodes: N, layoutOf: SlotLayout, endsLine: (kind: number) => boolean, frontOnly: boolean): N & { readonly placed: Placing; readonly endsLine: (kind: number) => boolean } {
+export function placingAbove<N extends object>(nodes: N, layoutOf: SlotLayout, endsLine: (kind: number) => boolean, language: Pick<PlacementRules, 'frontOnly' | 'bracketsJoinLines'>): N & { readonly placed: Placing; readonly endsLine: (kind: number) => boolean } {
 	return Object.assign(nodes, {
 		endsLine,
-		placed: (args: readonly unknown[], ends: ReadonlySet<object>): readonly unknown[] => mapped(args, (arg) => asLine(arg, { layoutOf, frontOnly, ends }))
+		placed: (args: readonly unknown[], ends: ReadonlySet<object>): readonly unknown[] => mapped(args, (arg) => asLine(arg, { ...language, layoutOf, ends }))
 	});
 }

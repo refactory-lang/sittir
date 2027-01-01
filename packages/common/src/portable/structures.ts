@@ -263,10 +263,12 @@ const runsOf = (entries: readonly unknown[], joins: CommentNodes['joins']): read
 	return runs;
 };
 
+const LINE_END = /[\n\r\u2028\u2029]/;
+
 const spansLines = (entry: unknown, node: unknown): boolean => {
-	const { $path, $value } = entry as { readonly $path?: string; readonly $value?: string };
-	if ($path !== undefined) return $value?.includes('\n') === true;
-	return node instanceof DraftNode || String(node).includes('\n');
+	const { $path, $value = '' } = entry as { readonly $path?: string; readonly $value?: string };
+	if ($path !== undefined) return LINE_END.test($value);
+	return node instanceof DraftNode || LINE_END.test(String(node));
 };
 
 export const commentedBuild = <N>(node: N, input: unknown, comment: CommentNodes, isStructure: StructureKinds, path?: string): N => {

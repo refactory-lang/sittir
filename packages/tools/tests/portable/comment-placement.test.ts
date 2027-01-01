@@ -187,7 +187,30 @@ describe('a comment whose written form, side or place differs from what the stru
 		using engine = await engineIn('typescript', nodeStorage);
 		const built = (value: string) => String(engine.build.statement.return(returning(added(named('a', { leading: [engine.build.comment.block(comment('comment.block', value))] }), 'b'))));
 		expect(built(' n ')).toBe('return /* n */ a + b;');
-		expect(built(' m\n n ')).toBe('/* m\n n */ return a + b;');
+		for (const lineEnd of ['\n', '\r', '\u2028', '\u2029']) expect(built(` m${lineEnd} n `)).toBe(`/* m${lineEnd} n */ return a + b;`);
+	});
+
+	it.each(['with (open(a) as b,  # c\n      open(d) as e):\n    pass\n', 'with (open(a) as b,\n      # c\n      open(d) as e):\n    pass\n'])(
+		'moves a comment above a python statement whose brackets it does not write back, in %j',
+		(source) => {
+			expect(rebuilt('python', source).out).toBe('# c\nwith open(a) as b, open(d) as e:\n    pass\n');
+		}
+	);
+
+	it.each([
+		['python', 'def f():\n    yield from x\n', 'expression.yield.delegate', 'expression', 'leading', '    # n\n    yield from x\n'],
+		['typescript', 'function* f() {\n  return [yield x];\n}\n', 'expression.yield', 'expression', 'leading', '  // n\n  return [yield x];\n'],
+		['typescript', 'g(x++);\n', 'expression.update.increment', 'argument', 'trailing', '// n\ng(x++);\n']
+	])('moves a comment %s takes no line end behind, in %j', (grammar, source, path, slot, side, expected) => {
+		const operand = { $path: 'identifier.simple', $value: 'x', $trivia: { [side]: [comment('comment.line', ' n')] } };
+		const { out } = rebuilt(grammar, source, (read) =>
+			within(
+				read,
+				(node) => node.$path === path,
+				(node) => ({ ...node, [slot]: operand })
+			)
+		);
+		expect(out).toContain(expected);
 	});
 
 	it.each([

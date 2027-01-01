@@ -41188,6 +41188,7 @@
 				"bracket": []
 			}
 		},
-		"frontOnly": true
+		"frontOnly": true,
+		"bracketsJoinLines": false
 	}
 }

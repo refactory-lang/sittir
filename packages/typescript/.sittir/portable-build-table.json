@@ -104814,17 +104814,8 @@
 		],
 		"bracket": [
 			"arguments",
-			"increment",
-			"index",
-			"indexType",
-			"initializer",
-			"iterable",
-			"nameType",
 			"parameters",
 			"properties",
-			"receiver",
-			"target",
-			"typeParameter",
 			"typeParameters"
 		],
 		"byPath": {
@@ -104977,19 +104968,7 @@
 					"statement.export.default",
 					"type.class"
 				],
-				"bracket": [
-					"call.import",
-					"expression.call.import",
-					"type.expression.call.import"
-				]
-			},
-			"condition": {
-				"lines": [],
-				"bracket": [
-					"counted",
-					"loop.counted",
-					"statement.loop.counted"
-				]
+				"bracket": []
 			},
 			"elements": {
 				"lines": [],
@@ -105006,140 +104985,9 @@
 					"list",
 					"pattern.expression.collection.list"
 				]
-			},
-			"expression": {
-				"lines": [],
-				"bracket": [
-					"attribute",
-					"computed",
-					"delegate",
-					"expression.interpolation",
-					"expression.parenthesized",
-					"expression.yield.delegate",
-					"identifier.computed",
-					"interpolation",
-					"parenthesized",
-					"yield.delegate"
-				]
-			},
-			"module": {
-				"lines": [],
-				"bracket": [
-					"alias",
-					"call.import",
-					"declaration.import.alias",
-					"expression.call.import",
-					"import.alias",
-					"type.expression.call.import"
-				]
-			},
-			"name": {
-				"lines": [],
-				"bracket": [
-					"catch",
-					"clause.catch",
-					"declaration.member.signature.index",
-					"index",
-					"member.signature.index",
-					"signature.index"
-				]
-			},
-			"parameter": {
-				"lines": [],
-				"bracket": [
-					"abstract",
-					"abstract.private",
-					"abstract.protected",
-					"abstract.public",
-					"accessor.setter",
-					"accessor.setter.private",
-					"accessor.setter.private_name",
-					"accessor.setter.protected",
-					"accessor.setter.public",
-					"accessor.setter.signature",
-					"accessor.setter.signature.abstract",
-					"accessor.setter.signature.abstract.private",
-					"accessor.setter.signature.abstract.protected",
-					"accessor.setter.signature.abstract.public",
-					"accessor.setter.signature.private",
-					"accessor.setter.signature.private_name",
-					"accessor.setter.signature.protected",
-					"accessor.setter.signature.public",
-					"declaration.member.accessor.setter",
-					"declaration.member.accessor.setter.private",
-					"declaration.member.accessor.setter.private_name",
-					"declaration.member.accessor.setter.protected",
-					"declaration.member.accessor.setter.public",
-					"declaration.member.accessor.setter.signature",
-					"declaration.member.accessor.setter.signature.abstract",
-					"declaration.member.accessor.setter.signature.abstract.private",
-					"declaration.member.accessor.setter.signature.abstract.protected",
-					"declaration.member.accessor.setter.signature.abstract.public",
-					"declaration.member.accessor.setter.signature.private",
-					"declaration.member.accessor.setter.signature.private_name",
-					"declaration.member.accessor.setter.signature.protected",
-					"declaration.member.accessor.setter.signature.public",
-					"member.accessor.setter",
-					"member.accessor.setter.private",
-					"member.accessor.setter.private_name",
-					"member.accessor.setter.protected",
-					"member.accessor.setter.public",
-					"member.accessor.setter.signature",
-					"member.accessor.setter.signature.abstract",
-					"member.accessor.setter.signature.abstract.private",
-					"member.accessor.setter.signature.abstract.protected",
-					"member.accessor.setter.signature.abstract.public",
-					"member.accessor.setter.signature.private",
-					"member.accessor.setter.signature.private_name",
-					"member.accessor.setter.signature.protected",
-					"member.accessor.setter.signature.public",
-					"private",
-					"private_name",
-					"protected",
-					"public",
-					"setter",
-					"setter.private",
-					"setter.private_name",
-					"setter.protected",
-					"setter.public",
-					"setter.signature",
-					"setter.signature.abstract",
-					"setter.signature.abstract.private",
-					"setter.signature.abstract.protected",
-					"setter.signature.abstract.public",
-					"setter.signature.private",
-					"setter.signature.private_name",
-					"setter.signature.protected",
-					"setter.signature.public",
-					"signature",
-					"signature.abstract",
-					"signature.abstract.private",
-					"signature.abstract.protected",
-					"signature.abstract.public",
-					"signature.private",
-					"signature.private_name",
-					"signature.protected",
-					"signature.public"
-				]
-			},
-			"type": {
-				"lines": [],
-				"bracket": [
-					"angle_bracket",
-					"assertion.angle_bracket",
-					"cast.assertion.angle_bracket",
-					"catch",
-					"clause.catch",
-					"element.template.substitution",
-					"expression.cast.assertion.angle_bracket",
-					"expression.parenthesized",
-					"parenthesized",
-					"substitution",
-					"template.substitution",
-					"type.expression.parenthesized"
-				]
 			}
 		},
-		"frontOnly": false
+		"frontOnly": false,
+		"bracketsJoinLines": false
 	}
 }
