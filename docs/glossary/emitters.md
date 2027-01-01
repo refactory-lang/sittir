@@ -198,7 +198,7 @@ The function that builds a grammar's builder namespace over a builder module: it
 
 ### `packages/codegen/src/emitters/inputs/value-expression.ts::ValueExpression`
 
-The value a builder module computes, as data: a name, a member of a value, a call, a construction, an array, an arrow function, a subscript, a string, a non-negative integer, `null`, a boolean, an object (its `as const` assertion a flag) or, for text a factory emitter still writes, verbatim text. It holds the forms the grammar packages' builder namespaces and the coercer tables use, so the module's imports follow from what it names.
+The value a builder module computes, as data: a name, a member of a value, a call, a construction, an array, an arrow function, an assignment, a subscript, a string, a non-negative integer, `null`, a boolean, an object (its `as const` assertion a flag) or, for text a factory emitter still writes, verbatim text. It holds the forms the grammar packages' builder namespaces and the coercer tables use, so the module's imports follow from what it names.
 
 ### `packages/codegen/src/emitters/inputs/value-expression.ts::ObjectValueMember`
 
@@ -255,6 +255,10 @@ The values one member of an object value holds: its spread, or its value, after 
 ### `packages/codegen/src/emitters/value-expression.ts::sequenceValue`
 
 Several values in order, of which the last is the result, in parentheses: `(node.name(), node)`.
+
+### `packages/codegen/src/emitters/value-expression.ts::assignmentValue`
+
+A value assigned to a member, as an expression: `draft.text = 'x'`. It binds looser than a member or an assertion, which put it in parentheses.
 
 ### `packages/codegen/src/emitters/value-expression.ts::subscriptValue`
 
@@ -8552,6 +8556,14 @@ The arity of a keyword leaf's pair: its coercer takes one optional `<Kind>.Loose
 
 The list a slot of a kind holds through a wrapper (`hoistedListKind`), `undefined` where the slot has no wrapper chain.
 
+### `packages/codegen/src/emitters/from.ts::namePartsType`
+
+The `NamesInParts` a coercer's declared input carries for a kind that takes a whole name as one text (`nameTextOf`), so that a text written at the call is refused by the types where it has no mark or a third name where two fit. Nothing where one name alone is the kind and a longer one fits as well.
+
+### `packages/codegen/src/emitters/from.ts::nameTextReads`
+
+The lines at the top of a coercer that turn a text into the config it stands for: split at the last mark, what follows as the name, what comes before as the qualifier, handed to the coercer of the kind whose mark it still holds (`namesHeldLeft`). Each part is then what its slot makes of a text, so rust's `crate` is the kind and `A<B>` is refused there by name. A text without the mark is refused, or goes on as one name where that is the kind.
+
 ### `packages/codegen/src/emitters/from.ts::givenWhereOnlyTheListStands`
 
 The code for a slot's value where the slot holds the wrapper in a copy that takes nothing but the list. A list's config given there needs no tag, since the slot's type names one kind. The wrapper's own coercer still has several to choose from, so the config gets the list's kind (`taggedContent`) before it is handed on: java's `record R(…)` takes `parameters: { item: […] }`, though a parameter list elsewhere may also start with a receiver.
@@ -8624,7 +8636,7 @@ The kinds a slot takes as a tagged config although they have no public loose bui
 
 ### `packages/codegen/src/emitters/slot-functions.ts::SlotFunctions::slot`
 
-The function for one slot. `ids` are the ids a parse stores there (`slotStoredIds`) and those of the leaves that go inside a kind it holds; any other number is a number. A text goes to the first rule that takes it: a member's text, a leaf's text in lexical order, a keyword branch, then the branch that takes any text, and last the branches that take the text's leaf alone, by default or as a list's item. Where no rule takes a value, the function refuses it and names what the slot takes; a hidden copy of a kind goes by the name of the kind it was split from. `wrapsLone` asks for `lone`, the wrapping of one node given where a list goes.
+The function for one slot. `ids` are the ids a parse stores there (`slotStoredIds`) and those of the leaves that go inside a kind it holds; any other number is a number. A text goes to the first rule that takes it: a member's text, a leaf's text in lexical order, a keyword branch, then the branch that takes any text, and last the branches that take the text's leaf alone, by default or as a list's item. Where the only such branch takes a whole name as one text and one name alone is such a name (`nameTextOf`), every text goes to it, so python's `import` takes `os.path` as it takes `sys`. Where no rule takes a value, the function refuses it and names what the slot takes; a hidden copy of a kind goes by the name of the kind it was split from. `wrapsLone` asks for `lone`, the wrapping of one node given where a list goes.
 
 ### `packages/codegen/src/emitters/slot-functions.ts::SlotFunctions::listTest`
 

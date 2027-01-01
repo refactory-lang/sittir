@@ -14,7 +14,8 @@ import type {
 	RefuseUndeclared,
 	RefusingArgument,
 	RefusingInput,
-	FoldBuilt
+	FoldBuilt,
+	NamesInParts
 } from '@sittir/types';
 import {
 	configArguments,
@@ -11484,12 +11485,18 @@ export function coerceToBracketedArgumentList(...args: unknown[]): ReturnType<ty
 }
 
 export function coerceToAliasQualifiedName<const A extends [input: T.AliasQualifiedName.Loose]>(
-	...input: A & RefusingArgument<A, T.AliasQualifiedName.Loose>
+	...input: A & RefusingArgument<A, T.AliasQualifiedName.Loose | NamesInParts<'::', 2, 2>>
 ): ReturnType<typeof F.buildAliasQualifiedName>;
 
 export function coerceToAliasQualifiedName(
 	input: T.AliasQualifiedName.Loose
 ): ReturnType<typeof F.buildAliasQualifiedName> {
+	if (typeof input === 'string') {
+		const _at = input.lastIndexOf('::');
+		if (_at === -1) return _refuse(input, 'AliasQualifiedName', "a name with '::' in it");
+		const _left = input.slice(0, _at);
+		input = { qualifier: _left, name: input.slice(_at + 2) } as never;
+	}
 	if (!_isLooseConfig<T.AliasQualifiedName.LooseConfig>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.AliasQualifiedName, input);
 		return input as unknown as ReturnType<typeof F.buildAliasQualifiedName>;
@@ -11502,10 +11509,23 @@ export function coerceToAliasQualifiedName(
 }
 
 export function coerceToQualifiedName<const A extends [input: T.QualifiedName.Loose]>(
-	...input: A & RefusingArgument<A, T.QualifiedName.Loose>
+	...input: A & RefusingArgument<A, T.QualifiedName.Loose | NamesInParts<'.', 2, number>>
 ): ReturnType<typeof F.buildQualifiedName>;
 
 export function coerceToQualifiedName(input: T.QualifiedName.Loose): ReturnType<typeof F.buildQualifiedName> {
+	if (typeof input === 'string') {
+		const _at = input.lastIndexOf('.');
+		if (_at === -1) return _refuse(input, 'QualifiedName', "a name with '.' in it");
+		const _left = input.slice(0, _at);
+		input = {
+			qualifier: _left.includes('.')
+				? coerceToQualifiedName(_left)
+				: _left.includes('::')
+					? coerceToAliasQualifiedName(_left)
+					: _left,
+			name: input.slice(_at + 1)
+		} as never;
+	}
 	if (!_isLooseConfig<T.QualifiedName.LooseConfig>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.QualifiedName, input);
 		return input as unknown as ReturnType<typeof F.buildQualifiedName>;

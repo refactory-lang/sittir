@@ -36,23 +36,23 @@ describe('an ERROR root', () => {
 			using rs = await createEngine(rust, { nodeStorage });
 			const source = 'impl Foo {\n  const default fn bar() -> i32 {\n    x';
 			const root = rs.parse(source) as any;
-			root.$update((draft: any) => draft.$trivia.with({ leading: ['// a'], trailing: ['/* b */'] }));
+			root.$update((draft: any) => void Object.assign(draft.$trivia, { leading: ['// a'], trailing: ['/* b */'] }));
 			expect(isErrorNode(root)).toBe(true);
 			expect(root.$text()).toBe(source);
 			expect(String(rs.render(root))).toBe(`// a\n${source} /* b */`);
-			root.$update((draft: any) => draft.$trivia.with({ trailing: [...draft.$trivia.trailing(), '/* c */'] }));
+			root.$update((draft: any) => void (draft.$trivia.trailing = [...draft.$trivia.trailing, '/* c */']));
 			expect(String(rs.render(root))).toBe(`// a\n${source} /* b */ /* c */`);
-			root.$update((draft: any) => draft.$trivia.with({ leading: [], trailing: [] }));
+			root.$update((draft: any) => void Object.assign(draft.$trivia, { leading: [], trailing: [] }));
 			expect(String(rs.render(root))).toBe(source);
 		});
 
 		it(`${nodeStorage}: has no snapshot once an edit changed it, as any other changed root, and a query that finds nothing`, async () => {
 			using rs = await createEngine(rust, { nodeStorage });
 			const root = rs.parse('impl Foo {\n  const default fn bar() -> i32 {\n    x') as any;
-			root.$update((draft: any) => draft.$trivia.with({ leading: ['// a'] }));
+			root.$update((draft: any) => void (draft.$trivia.leading = ['// a']));
 			expect([...root.$query().$children, ...root.$query().$descendants]).toEqual([]);
 			expect(() => root.$snapshot()).toThrow('holds no parsed tree');
-			root.$update((draft: any) => draft.$trivia.with({ leading: [] }));
+			root.$update((draft: any) => void (draft.$trivia.leading = []));
 			expect(() => root.$snapshot()).toThrow('holds no parsed tree');
 		});
 

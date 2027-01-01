@@ -3,7 +3,7 @@ import { snapshotOf } from '@sittir/common/utils';
 import { structureOf } from '../../../examples/helpers.ts';
 import { asNode, constructions } from './constructions.mts';
 
-type Sided = { readonly $trivia: { trailing(): readonly unknown[] }; $update(callback: (draft: { readonly $trivia: { with(sides: object): unknown } }) => void): void };
+type Sided = { readonly $trivia: { trailing(): readonly unknown[] }; $update(callback: (draft: { readonly $trivia: { trailing: readonly unknown[] } }) => void): void };
 type Item = { body(): { statements(): readonly Sided[] } };
 
 describe.each(constructions)('a parsed comment put in a side (%s)', (construction, rs) => {
@@ -14,7 +14,7 @@ describe.each(constructions)('a parsed comment put in a side (%s)', (constructio
 	const onBuilt = (comment: unknown): Sided => {
 		const built = b.expressionStatement(b.identifier('y')) as unknown as Sided;
 		built.$update((draft) => {
-			draft.$trivia.with({ trailing: [comment] });
+			draft.$trivia.trailing = [comment];
 		});
 		return built;
 	};
@@ -22,7 +22,7 @@ describe.each(constructions)('a parsed comment put in a side (%s)', (constructio
 		const root = rs.parse('fn g() {\n    z();\n}\n');
 		const item = () => root.statements()[0] as unknown as Item;
 		item().body().statements()[0]!.$update((draft) => {
-			draft.$trivia.with({ trailing: [comment] });
+			draft.$trivia.trailing = [comment];
 		});
 		return [item(), item().body().statements()[0]!];
 	};

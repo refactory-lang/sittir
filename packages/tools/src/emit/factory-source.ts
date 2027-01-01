@@ -5,7 +5,7 @@ import type { NodeTrivia as ReadTrivia, TriviaEntry } from '@sittir/types';
 import type { TriviaSides } from '@sittir/common';
 import { isStorageKey, mapTriviaEntries, sidesOf } from '@sittir/common/utils';
 import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
-import { arrayValue, arrowValue, booleanValue, callValue, dottedValue, memberValue, nameValue, nullValue, numberValue, objectValue, sequenceValue, stringValue, subscriptValue, type ValueExpression } from '@sittir/codegen/value-expression';
+import { arrayValue, arrowValue, assignmentValue, booleanValue, callValue, dottedValue, memberValue, nameValue, nullValue, numberValue, objectValue, sequenceValue, stringValue, subscriptValue, type ValueExpression } from '@sittir/codegen/value-expression';
 
 export type Surface = 'strict' | 'loose';
 
@@ -71,13 +71,9 @@ export class Printed implements BuiltSided {
 	) {}
 
 	$update(edit: (draft: SidedDraft) => void): void {
-		const side = (name: 'leading' | 'trailing') => (): readonly unknown[] => this.$_layout?.trivia?.[name] ?? [];
-		const $trivia = {
-			leading: side('leading'),
-			trailing: side('trailing'),
-			with: (sides: object): void => void (this.$_layout = { trivia: { ...this.$_layout?.trivia, ...sides } })
-		};
-		edit({ $trivia });
+		const trivia: Required<Pick<ReadTrivia, 'leading' | 'trailing'>> & ReadTrivia = { leading: [], trailing: [], ...this.$_layout?.trivia };
+		edit({ $trivia: trivia });
+		this.$_layout = { trivia };
 	}
 }
 
@@ -111,11 +107,15 @@ function holdsTrivia(value: Printed): boolean {
 	return TRIVIA_SIDES.some((side) => (value.$_layout?.trivia?.[side]?.length ?? 0) > 0);
 }
 
-function withTrivia(value: ValueExpression, trivia: ReadTrivia | undefined, ctx: PrintContext): ValueExpression {
-	const sides = TRIVIA_SIDES.flatMap((side) => {
+function sideValues(trivia: ReadTrivia | undefined, ctx: PrintContext): readonly { readonly key: string; readonly value: ValueExpression }[] {
+	return TRIVIA_SIDES.flatMap((side) => {
 		const entries: readonly unknown[] = trivia?.[side] ?? [];
 		return entries.length === 0 ? [] : [{ key: side, value: arrayValue(entries.map((entry) => rebuildValue(entry, ctx))) }];
 	});
+}
+
+function withTrivia(value: ValueExpression, trivia: ReadTrivia | undefined, ctx: PrintContext): ValueExpression {
+	const sides = sideValues(trivia, ctx);
 	return sides.length === 0 ? value : callValue(memberValue(memberValue(value, '$trivia'), 'with'), objectValue(sides, false));
 }
 
@@ -130,9 +130,9 @@ function leafWrites(kind: string, shape: FactoryShape, args: readonly unknown[],
 					: 0;
 	const count = sided(args);
 	if (count === 0) return [];
-	const reach = (read: ValueExpression, value: unknown): ValueExpression[] => {
+	const reach = (read: ValueExpression, value: unknown): ValueExpression[][] => {
 		if (Array.isArray(value)) return value.flatMap((item, index) => reach(subscriptValue(read, numberValue(index)), item));
-		return isTextLeaf(value) && holdsTrivia(value) ? [withTrivia(read, value.$_layout?.trivia, ctx)] : [];
+		return isTextLeaf(value) && holdsTrivia(value) ? [sideValues(value.$_layout?.trivia, ctx).map(({ key, value: entries }) => assignmentValue(memberValue(memberValue(read, '$trivia'), key), entries))] : [];
 	};
 	const readOf = (accessor: string): ValueExpression => memberValue(nameValue('draft'), accessor);
 	const slots = Object.keys(ctx.slotKinds?.[kind] ?? {});
@@ -148,7 +148,7 @@ function leafWrites(kind: string, shape: FactoryShape, args: readonly unknown[],
 	if (writes.length !== count) {
 		throw new Error(`emit-factory-source: a ${kind} holds a leaf with trivia that its factory source reaches through no accessor`);
 	}
-	return writes;
+	return writes.flat();
 }
 
 function withLeafWrites(printed: Printed | string, kind: string, shape: FactoryShape, args: readonly unknown[], ctx: PrintContext): Printed | string {

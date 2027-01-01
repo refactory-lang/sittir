@@ -79,7 +79,7 @@ describe.each(['object', 'arena'] as const)('a held copy of a read node, built i
 			const root = engine.parse(`# c\n${SOURCE}`, { depth: Infinity });
 			const comment = root.statements()[0]!.$trivia.leading()[0]!;
 			const holder = engine.parse('y = 2\n');
-			(holder.statements()[0] as unknown as { $update(edit: (draft: any) => void): void }).$update((draft) => void draft.$trivia.with({ leading: [placedForms(comment)[form]] }));
+			(holder.statements()[0] as unknown as { $update(edit: (draft: any) => void): void }).$update((draft) => void (draft.$trivia.leading = [placedForms(comment)[form]]));
 			root[Symbol.dispose]?.();
 			engine.parse('pass\n');
 			return outcome(() => String(engine.render(holder)));

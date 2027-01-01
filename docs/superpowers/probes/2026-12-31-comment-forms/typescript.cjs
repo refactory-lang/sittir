@@ -1,0 +1,4 @@
+// Compares each changed file with its source by TypeScript's own syntax tree. node typescript.cjs <output folder of place.mjs>
+const { readFileSync } = require('node:fs'); const ts = require('typescript6'); const D = process.argv[2] + '/'; const rows = JSON.parse(readFileSync(D + 'rows.json')); const memo = new Map();
+const shape = (t) => { const sf = ts.createSourceFile('a.ts', t, 99, true); const o = []; (function w(n) { o.push(n.kind); if (n.kind < ts.SyntaxKind.FirstNode && n.getText) o.push(n.getText(sf)); ts.forEachChild(n, w); })(sf); return sf.parseDiagnostics.length + '|' + o.join(' '); };
+let ok = 0; const bad = []; for (const r of rows) { if (!memo.has(r.f)) memo.set(r.f, shape(readFileSync(r.f, 'utf8'))); shape(readFileSync(D + r.id + '.txt', 'utf8')) === memo.get(r.f) ? ok++ : bad.push(r); } console.log('typescript: same code', ok, 'of', rows.length, bad.slice(0, 5));

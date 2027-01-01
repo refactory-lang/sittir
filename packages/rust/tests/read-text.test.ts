@@ -50,14 +50,14 @@ describe.each(['object', 'arena'] as const)("a read leaf's text after writes aro
 		const named = holder.$with.name(rs.build.identifier('q'));
 		expect(leaf.$text()).toBe('a');
 		holder.$update((draft: any) => {
-			draft.$trivia.with({ leading: [comment('h')] });
+			draft.$trivia.leading = [comment('h')];
 		});
 		if (nodeStorage === 'arena') expect(() => leaf.$text()).toThrow(/read it again/);
 		else expect(leaf.$text()).toBe('a');
 		const again = holderOf().name();
 		expect(again.$text()).toBe('a');
 		again.$update((draft: any) => {
-			draft.$trivia.with({ trailing: [comment('l')] });
+			draft.$trivia.trailing = [comment('l')];
 		});
 		expect(holderOf().name().$text()).toBe('a');
 		expect(String(root.$render())).toBe('fn f() {\n    // h\n    let a // l\n    = b;\n}\n');

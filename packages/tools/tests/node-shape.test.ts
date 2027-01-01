@@ -143,7 +143,7 @@ describe.skipIf(!onV8)('a built node without an engine, or with trivia, keeps fa
 			fastCount(() => {
 				const fn = rs.build.functionItem({ name: rs.build.identifier('x'), parameters: rs.build.parameters(), body: rs.build.block() });
 				fn.name().$update((draft) => {
-					draft.$trivia.with({ leading: [comment] });
+					draft.$trivia.leading = [comment];
 				});
 				return fn.name();
 			})

@@ -17,7 +17,7 @@ describe.each(['object', 'arena'] as const)('a leaf built on its own, in %s stor
 
 	const text = (node: unknown): string => String(engine.render(node as never));
 	const rename = (to: string) => (draft: any) => void (draft.text = to);
-	const comment = (entry: string) => (draft: any) => void draft.$trivia.with({ leading: [entry] });
+	const comment = (entry: string) => (draft: any) => void (draft.$trivia.leading = [entry]);
 	const parameter = (name: unknown, type: unknown = 'T'): any => build.parameter({ name, type });
 	const leafOf = (part: unknown): unknown => (typeof part === 'string' ? build.identifier(part) : part);
 	const tupleOf = (...parts: unknown[]): any => build.tupleExpression(...parts.map(leafOf));
@@ -191,7 +191,7 @@ describe.each(['object', 'arena'] as const)('a leaf built on its own, in %s stor
 			expect(() =>
 				id.$update((draft: any) => {
 					draft.text = 'y';
-					draft.$trivia.with({ leading: ['/* c */'] });
+					draft.$trivia.leading = ['/* c */'];
 				})
 			).toThrow(UNPLACED);
 			expect(id.$text()).toBe('x');
@@ -285,7 +285,7 @@ describe.each(['object', 'arena'] as const)('the text of a leaf in a draft, in %
 		const root = parsed('fn f(x: T) {}\n');
 		root.statements()[0].parameters()[0].type().$update((draft: any) => {
 			draft.text = 'U';
-			draft.$trivia.with({ trailing: ['/* t */'] });
+			draft.$trivia.trailing = ['/* t */'];
 		});
 		expect(text(root)).toBe('fn f(x: U /* t */) {}\n');
 	});
@@ -321,7 +321,7 @@ describe.each(['object', 'arena'] as const)('the text of a leaf in a draft, in %
 		const root = parsed('fn /* a */ f /* b */ (x: T) {}\n');
 		root.statements()[0].name().$update((draft: any) => {
 			draft.text = 'g';
-			draft.$trivia.with({ leading: ['/* z */'] });
+			draft.$trivia.leading = ['/* z */'];
 		});
 		expect(text(root)).toBe('fn /* z */ g /* b */ (x: T) {}\n');
 	});

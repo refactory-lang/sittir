@@ -101,7 +101,7 @@ describe.each(['arena', 'object'] as const)('a whitespace entry written beside a
 		const [, next] = statements(root);
 		if (next === undefined || typeof next === 'number') throw new Error('expected a second statement');
 		next.$update((draft) => {
-			draft.$trivia.with({ leading: [entry] });
+			draft.$trivia.leading = [entry];
 		});
 		expect(engine.render(root).toString()).toBe(expected);
 	});
@@ -116,7 +116,7 @@ describe.each(['arena', 'object'] as const)('a whitespace entry written beside a
 		const error = next.$trivia.leading().find(isErrorNode);
 		if (error === undefined) throw new Error('expected the ERROR on the item');
 		next.$update((draft) => {
-			draft.$trivia.with({ leading: [error, entry] });
+			draft.$trivia.leading = [error, entry];
 		});
 		expect(engine.render(root).toString()).toBe(expected);
 	});

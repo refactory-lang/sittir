@@ -292,6 +292,7 @@ export default grammar(enrich(base), wire({
 		switch_section_default: { '":"/before': preference('tight'), '":"/after': preference('newline') },
 		conditional_access_expression: { '"?"/before': preference('tight') },
 		range_expression: { '".."/before': preference('tight'), '".."/after': preference('tight') },
+		alias_qualified_name: { '"::"/before': preference('tight'), '"::"/after': preference('tight') },
 		labeled_statement: { '":"/before': preference('tight'), '":"/after': preference('newline') },
 		enum_member_declaration_list: { before: preference('newline') },
 		enum_member_declaration_list_elements: { '_/separator/","/after': preference('newline') },

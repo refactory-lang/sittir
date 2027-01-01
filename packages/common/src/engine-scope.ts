@@ -80,6 +80,7 @@ export interface PartEdit {
 	readonly language: object;
 	refuse(): never;
 	held(part: Part, accessor: string): unknown;
+	setSides(part: Part, sides: unknown): void;
 }
 
 export abstract class Part {

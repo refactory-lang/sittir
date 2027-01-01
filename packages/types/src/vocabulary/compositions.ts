@@ -543,6 +543,9 @@ export interface PythonFeatures
 		WildcardImports,
 		WildcardPatterns {}
 
+/** Regex's features: none, since its bindings only say what a few of its kinds mean. */
+export interface RegexFeatures {}
+
 /** Rust's features, operator overloading through its traits included. */
 export interface RustFeatures
 	extends AlgebraicDataTypes,

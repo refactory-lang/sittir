@@ -13,8 +13,8 @@ const TREES: Readonly<Record<string, (engine: any) => any>> = {
 		const generic = (type: string): unknown => build.genericType({ type, typeArguments: build.typeArguments('u8') });
 		const int = tupleOf(engine.parse('type A = (V, i32);\n')).elements()[1];
 		const noted = build.tupleType(generic('V'), int, generic('W'), int).$withEdits((draft: any) => {
-			draft.elements[1].$trivia.with({ trailing: ['/* i */'] });
-			draft.elements[3].$trivia.with({ trailing: ['/* j */'] });
+			draft.elements[1].$trivia.trailing = ['/* i */'];
+			draft.elements[3].$trivia.trailing = ['/* j */'];
 		});
 		return build.sourceFile({ statements: [build.typeItem({ name: 'A', value: noted })] });
 	}

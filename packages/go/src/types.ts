@@ -18252,7 +18252,7 @@ export namespace QualifiedType {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.QualifiedType['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.QualifiedType>;
+	export type Loose = LooseFor<TSKindId.QualifiedType> | string;
 	export type LooseConfig = LooseConfigFor<TSKindId.QualifiedType>;
 	export type BuildArgs = [config: ConfigOf<T.QualifiedType>];
 	export type LooseArgs = [config: T.QualifiedType.Loose];

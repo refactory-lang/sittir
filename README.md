@@ -42,8 +42,11 @@ Each package's own README covers its full surface:
 
 A language package's default export creates an engine. `rs.build` has a
 builder for every kind. The default engine's builders also take strings,
-arrays and plain objects, and resolve each to the one kind the slot admits;
-an engine created with `api: 'strict'` builds with the strict builders, which
+arrays and plain objects, and resolve each to the one kind the slot admits.
+A kind that stands for a JavaScript value takes that value: a number, a
+boolean, or a whole qualified name such as `'std::fmt::Display'`
+([vocabulary-driven coercion](docs/use-cases-and-examples.md#construction-and-coercion)).
+An engine created with `api: 'strict'` builds with the strict builders, which
 take every slot as a node.
 
 ```ts

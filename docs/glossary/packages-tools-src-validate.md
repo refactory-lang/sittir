@@ -1866,7 +1866,7 @@ A leaf builder's result holds no trivia, so the rebuild gives a leaf its sides o
 
 ### `packages/tools/src/validate/common.ts::SidedDraft`
 
-What the validator uses of a draft: its `$trivia`, with the two outer sides to read and `with` to write any of them.
+What the validator uses of a draft: the sides of its `$trivia`, which it reads and assigns.
 
 ### `packages/tools/src/validate/common.ts::BuiltSided`
 

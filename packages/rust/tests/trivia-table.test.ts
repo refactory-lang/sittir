@@ -48,7 +48,7 @@ describe.each([
 	it('is accepted and renders in the whole tree', () => {
 		const root = engine.parse('fn a() {}\nfn b() { let x = 1; }\n');
 		reach(root, 1, 0).$update((draft) => {
-			draft.$trivia.with({ leading: [build.lineComment(' before')] });
+			draft.$trivia.leading = [build.lineComment(' before')];
 		});
 		rendersAs(root, 'fn a() {}\nfn b() { // before\n    let x = 1; }\n');
 	});
@@ -56,7 +56,7 @@ describe.each([
 	it('keeps a deeper-indented comment between its siblings at its source column', () => {
 		const root = engine.parse('fn f() {\n    a();\n        // deep\n    b();\n}\n');
 		reach(root, 0, 0).$update((draft) => {
-			draft.$trivia.with({ leading: [build.lineComment(' lead')] });
+			draft.$trivia.leading = [build.lineComment(' lead')];
 		});
 		rendersAs(root, 'fn f() {\n    // lead\n    a();\n        // deep\n    b();\n}\n');
 	});
@@ -66,7 +66,7 @@ describe('the sides of a parsed node come from its tree', () => {
 	it('keeps a comment between two untouched children of an edited parent', () => {
 		const root = engine.parse('fn f() {\n    a();\n    // mid\n    b();\n    c();\n}\n');
 		statementAt(root, 0, 2).$update((draft) => {
-			draft.$trivia.with({ leading: [build.lineComment(' c')] });
+			draft.$trivia.leading = [build.lineComment(' c')];
 		});
 		rendersAs(root, 'fn f() {\n    a();\n    // mid\n    b();\n    // c\n    c();\n}\n');
 	});
@@ -79,7 +79,7 @@ describe('the sides of a parsed node come from its tree', () => {
 		const content = statement.content();
 		expect(texts(content.$trivia.leading())).toEqual([]);
 		content.$update((draft) => {
-			draft.$trivia.with({ leading: [build.lineComment(' d')] });
+			draft.$trivia.leading = [build.lineComment(' d')];
 		});
 		expect(texts(statementAt(root, 0, 0).$trivia.leading())).toEqual(['// c']);
 		rendersAs(root, 'fn f() {\n    // c\n    // d\n    a();\n}\n');
@@ -90,13 +90,13 @@ describe('the sides of a parsed node come from its tree', () => {
 		const statement = statementAt(root, 1, 0);
 		expect(texts(statement.$trivia.trailing())).toEqual(['// t']);
 		statement.$update((draft) => {
-			draft.$trivia.with({ leading: [build.lineComment(' l')] });
+			draft.$trivia.leading = [build.lineComment(' l')];
 		});
 		expect(texts(statementAt(root, 1, 0).$trivia.leading())).toEqual(['// l']);
 		const body = functionAt(root, 0).body();
 		if (!engine.isEmptyNode(body)) throw new Error('expected an empty block');
 		body.$update((draft) => {
-			draft.$trivia.with({ inner: [build.lineComment(' i')] });
+			draft.$trivia.inner = [build.lineComment(' i')];
 		});
 		const written = functionAt(root, 0).body();
 		if (!engine.isEmptyNode(written)) throw new Error('expected an empty block');
@@ -107,7 +107,7 @@ describe('the sides of a parsed node come from its tree', () => {
 	it('renders a write through a parsed holder in a draft that stores its range unread', () => {
 		const root = engine.parse('fn g() {\n    a();\n}\n');
 		statementAt(root, 0, 0).$update((draft) => {
-			draft.$trivia.with({ leading: [build.lineComment(' w')] });
+			draft.$trivia.leading = [build.lineComment(' w')];
 		});
 		expect(functionAt(root, 0).$with.name(build.identifier('h')).$render()).toBe('fn h() {\n    // w\n    a();\n}');
 	});
@@ -148,7 +148,7 @@ describe('the sides of a parsed node come from its tree', () => {
 		const statement = statementAt(root, 0, 0);
 		if (!engine.is.expressionStatement(statement)) throw new Error('expected an expression statement');
 		statement.content().$update((draft) => {
-			draft.$trivia.with({ leading: [build.lineComment(' c')] });
+			draft.$trivia.leading = [build.lineComment(' c')];
 		});
 		const reparsed = engine.parse(root.$render());
 		const again = statementAt(reparsed, 0, 0);
@@ -162,7 +162,7 @@ describe('a node renders the layout its entries hold', () => {
 	it('renders a parsed one-line block on one line after a write elsewhere in its tree', () => {
 		const root = engine.parse('fn f() { a(); b(); }\n\nfn g() {}\n');
 		functionAt(root, 1).$update((draft) => {
-			draft.$trivia.with({ leading: [build.lineComment(' g')] });
+			draft.$trivia.leading = [build.lineComment(' g')];
 		});
 		rendersAs(root, 'fn f() { a(); b(); }\n\n// g\nfn g() {}\n');
 	});
@@ -182,7 +182,7 @@ describe('a node renders the layout its entries hold', () => {
 	it('keeps the pad of a comment alone in the braces, and empty braces tight, after an edit elsewhere', () => {
 		const root = engine.parse('fn h() {\n    let s = S { /* c */ };\n    let t = S {};\n}\n');
 		functionAt(root, 0).$update((draft) => {
-			draft.$trivia.with({ leading: [build.lineComment(' h')] });
+			draft.$trivia.leading = [build.lineComment(' h')];
 		});
 		rendersAs(root, '// h\nfn h() {\n    let s = S { /* c */ };\n    let t = S {};\n}\n');
 	});
@@ -204,7 +204,7 @@ describe('a snapshot of an edited tree', () => {
 	it('takes its sides from the table, with no stamps in its data', () => {
 		const root = engine.parse('fn f() {\n    // keep\n    let x = 1; // same\n}\n');
 		statementAt(root, 0, 0).$update((draft) => {
-			draft.$trivia.with({ leading: [build.lineComment(' new')] });
+			draft.$trivia.leading = [build.lineComment(' new')];
 		});
 		const snapshot = snapshotOf(root);
 		const data = JSON.stringify(snapshot);
@@ -217,7 +217,7 @@ describe('the owner a side belongs to', () => {
 	it("leaves a comment on its line's statement when the next statement's leading is written", () => {
 		const root = engine.parse('fn f() {\n    s1(); // x\n    s2();\n}\n');
 		statementAt(root, 0, 1).$update((draft) => {
-			draft.$trivia.with({ leading: [build.lineComment(' c')] });
+			draft.$trivia.leading = [build.lineComment(' c')];
 		});
 		rendersAs(root, 'fn f() {\n    s1(); // x\n    // c\n    s2();\n}\n');
 	});
@@ -225,12 +225,13 @@ describe('the owner a side belongs to', () => {
 	it('renders a write through each side with the layout of that side', () => {
 		const root = engine.parse('fn f() {}\n\nfn g() {\n    a();\n}\n');
 		statementAt(root, 1, 0).$update((draft) => {
-			draft.$trivia.with({ trailing: [build.lineComment(' t')], leading: [build.lineComment(' l')] });
+			draft.$trivia.trailing = [build.lineComment(' t')];
+			draft.$trivia.leading = [build.lineComment(' l')];
 		});
 		const body = functionAt(root, 0).body();
 		if (!engine.isEmptyNode(body)) throw new Error('expected an empty block');
 		body.$update((draft) => {
-			draft.$trivia.with({ inner: [build.lineComment(' i')] });
+			draft.$trivia.inner = [build.lineComment(' i')];
 		});
 		rendersAs(root, 'fn f() {\n    // i\n}\n\nfn g() {\n    // l\n    a(); // t\n}\n');
 	});
@@ -245,7 +246,7 @@ describe('the owner a side belongs to', () => {
 	it('reads a write through a query back through the accessors', () => {
 		const root = engine.parse('fn f() {\n    a();\n}\n');
 		viaQuery(root, 0, 0).$update((draft) => {
-			draft.$trivia.with({ leading: [build.lineComment(' q')] });
+			draft.$trivia.leading = [build.lineComment(' q')];
 		});
 		expect(texts(statementAt(root, 0, 0).$trivia.leading())).toEqual(['// q']);
 	});
@@ -276,7 +277,7 @@ describe('the owner a side belongs to', () => {
 		if (visibility === undefined || typeof visibility === 'number') throw new Error('expected a visibility modifier');
 		expect(texts(visibility.$trivia.leading())).toEqual([]);
 		visibility.$update((draft) => {
-			draft.$trivia.with({ leading: [build.lineComment(' v')] });
+			draft.$trivia.leading = [build.lineComment(' v')];
 		});
 		expect(texts(functionAt(root, 0).$trivia.leading())).toEqual(['// c']);
 	});

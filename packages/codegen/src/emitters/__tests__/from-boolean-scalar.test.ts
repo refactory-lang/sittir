@@ -5,15 +5,15 @@ import { AssembledBranch, AssembledEnum, AssembledKeyword, AssembledSupertype } 
 import type { AssembledNode } from '../../compiler/model/node-map.ts';
 import type { SeqRule } from '@sittir/model/rule';
 import { flatten } from '../../compiler/flatten.ts';
-import { kindIdTablesOf, makeNodeMapWith, withIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
+import { claiming, kindIdTablesOf, makeNodeMapWith, withIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { scalarLeafKinds } from '../shared.ts';
 import type { KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
 import { emitTypes } from '../types.ts';
 
 /**
  * A JavaScript boolean resolves to the grammar's own true/false kind id,
- * found in the model: the enum of the two texts (rust `boolean_literal`),
- * or the two keyword kinds carrying them (typescript, python's `True`).
+ * which the bindings claim: a text of an enum (rust `boolean_literal`),
+ * or a keyword kind of its own (typescript, python's `True`).
  */
 const slotRule: SeqRule<'link'> = {
 	type: SEQ,
@@ -66,7 +66,7 @@ describe('a boolean resolves to the enum member of the two texts', () => {
 		], { kindEntries })
 	);
 	nodes.set('let_declaration', new AssembledBranch('let_declaration', flatten(slotRule), flatten(slotRule), { kindEntries }));
-	return makeNodeMapWith(nodes);
+	return claiming(makeNodeMapWith(nodes), [['boolean_literal', 'literal.boolean.true', 'true'], ['boolean_literal', 'literal.boolean.false', 'false']]);
 	}, kindIdTablesOf(entries));
 
 	it('names the two member kinds, for the resolver and the scalar type map alike', () => {
@@ -114,7 +114,7 @@ describe('a boolean resolves to the keyword kinds of the two texts, whatever the
 		, { kindEntries })
 	);
 	nodes.set('let_declaration', new AssembledBranch('let_declaration', flatten(slotRule), flatten(slotRule), { kindEntries }));
-	return makeNodeMapWith(nodes);
+	return claiming(makeNodeMapWith(nodes), [['true', 'literal.boolean.true'], ['false', 'literal.boolean.false']]);
 	}, kindIdTablesOf(entries));
 
 	it('names the two keyword kinds, for the resolver and the scalar type map alike', () => {
