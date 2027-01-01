@@ -1,5 +1,5 @@
 import { EmitHaltedError } from '../../types/diagnostics.ts';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
 
 export interface EmitShapeFailure {
 	readonly code: string;

@@ -15,8 +15,8 @@
  *   --ast        include AST-mismatch breakdown alongside reparse errors
  */
 
-import { assertGrammar, stableGrammars } from '@sittir/codegen/grammars';
-import type { GrammarName } from '@sittir/model/grammars';
+import { assertGrammar, stableGrammars } from '@semmetree/codegen/grammars';
+import type { GrammarName } from '@semmetree/model/grammars';
 
 // ---------------------------------------------------------------------------
 // Local type mirrors — keeps compile-time safety without TS6307 static imports

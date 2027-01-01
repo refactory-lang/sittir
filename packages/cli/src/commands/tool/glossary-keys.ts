@@ -19,7 +19,7 @@ export const glossaryKeys: CommandModule = {
 					json?: boolean;
 					ceilings?: string;
 				}) => {
-					const { glossaryKeys: runGlossaryKeys } = await import('@sittir/tools');
+					const { glossaryKeys: runGlossaryKeys } = await import('@semmetree/tools');
 					const code = await runGlossaryKeys({
 						update: opts.update ?? false,
 						table: opts.table ?? false,

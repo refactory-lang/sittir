@@ -1,15 +1,15 @@
 import type { OptionsConfig } from '../dsl/wire/options-block.ts';
-import { assertReparseHostKeys, type ReparseHostsConfig } from '@sittir/model/reparse-hosts';
+import { assertReparseHostKeys, type ReparseHostsConfig } from '@semmetree/model/reparse-hosts';
 import { isBuilderlessPunctuationLeaf } from '../compiler/model/node-map.ts';
 import type { AssembledAlias, AssembledEnum, AssembledKeyword, AssembledList, AssembledPattern, AssembledPunctuation, AuthoredCompound, SlotBearingCompound } from '../compiler/model/node-map.ts';
 import { DiagnosticSink, EmitHaltedError } from '../types/diagnostics.ts';
 import { resolveRenderRules, whitespaceTextOf } from '../compiler/model/render-rules.ts';
-import type { Rule as EvaluatedRule } from '@sittir/model/rule';
+import type { Rule as EvaluatedRule } from '@semmetree/model/rule';
 import type { NodeMap } from '../compiler/types.ts';
 import { collectGeneratedKindEntries, type GeneratedIdTables } from '../dsl/symbol-table.ts';
 import type { EmittedTemplates } from './templates.ts';
 import type { RenderModuleDraft } from './render-module.ts';
-import type { GrammarName } from '@sittir/model/grammars';
+import type { GrammarName } from '@semmetree/model/grammars';
 
 import { FactoryEmitter } from './factories.ts';
 import { FromEmitter, type CoerceEmitDraft } from './from.ts';
@@ -37,7 +37,7 @@ import { classifyFactoryEmission, classifyFromEmission } from '../compiler/model
 import { builderNamespaceFiles, type OverlayModulePath } from './overlays/builder-namespace.ts';
 import { collectPolymorphWires } from '../compiler/model/polymorphs.ts';
 import { joinsOutsideLists, unreachedJoinSeams } from '../compiler/model/join-seams/index.ts';
-import type { JoinFacts } from '@sittir/model/join-seams';
+import type { JoinFacts } from '@semmetree/model/join-seams';
 
 export interface EmitAllConfig {
 	grammar: string;

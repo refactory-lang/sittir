@@ -20,7 +20,7 @@ import { tmpdir } from 'node:os';
 import { join, relative, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-import { REPO_ROOT } from '@sittir/codegen/grammars';
+import { REPO_ROOT } from '@semmetree/codegen/grammars';
 
 import { appendTestHistory, commitTestHistory, readTestHistory, type TestRun } from '../test-history.ts';
 
@@ -55,7 +55,7 @@ function gitOutput(args: string[]): string {
 }
 
 function runVitestJson(): VitestJsonReport {
-	const scratchDir = mkdtempSync(join(tmpdir(), 'sittir-test-history-'));
+	const scratchDir = mkdtempSync(join(tmpdir(), 'semmetree-test-history-'));
 	const outputFile = join(scratchDir, 'report.json');
 	try {
 		// vitest run exits non-zero when tests fail — that's the expected,

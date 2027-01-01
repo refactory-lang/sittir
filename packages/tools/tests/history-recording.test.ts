@@ -16,9 +16,9 @@ beforeEach(() => {
 	git('init', '-q', '-b', 'master');
 	writeFileSync(path, '');
 	git('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '--allow-empty', '-m', 'root');
-	vi.stubEnv('SITTIR_HISTORY_NO_COMMIT', '');
-	vi.stubEnv('SITTIR_INTERNAL_CODEGEN_RUN', '');
-	vi.stubEnv('SITTIR_HISTORY_COMMIT', '');
+	vi.stubEnv('SMTREE_HISTORY_NO_COMMIT', '');
+	vi.stubEnv('SMTREE_INTERNAL_CODEGEN_RUN', '');
+	vi.stubEnv('SMTREE_HISTORY_COMMIT', '');
 });
 
 afterEach(() => {
@@ -43,17 +43,17 @@ describe('historyRecording', () => {
 		expect(historyRecording(path)).toBe('none');
 	});
 
-	it('commits on any branch when SITTIR_HISTORY_COMMIT=1 asks for it', () => {
+	it('commits on any branch when SMTREE_HISTORY_COMMIT=1 asks for it', () => {
 		git('checkout', '-q', '-b', 'fix/topic');
-		vi.stubEnv('SITTIR_HISTORY_COMMIT', '1');
+		vi.stubEnv('SMTREE_HISTORY_COMMIT', '1');
 		expect(historyRecording(path)).toBe('commit');
 	});
 
-	it('appends without committing on a recording branch when SITTIR_HISTORY_NO_COMMIT=1 or a codegen-internal run asks', () => {
-		vi.stubEnv('SITTIR_HISTORY_NO_COMMIT', '1');
+	it('appends without committing on a recording branch when SMTREE_HISTORY_NO_COMMIT=1 or a codegen-internal run asks', () => {
+		vi.stubEnv('SMTREE_HISTORY_NO_COMMIT', '1');
 		expect(historyRecording(path)).toBe('append');
-		vi.stubEnv('SITTIR_HISTORY_NO_COMMIT', '');
-		vi.stubEnv('SITTIR_INTERNAL_CODEGEN_RUN', '1');
+		vi.stubEnv('SMTREE_HISTORY_NO_COMMIT', '');
+		vi.stubEnv('SMTREE_INTERNAL_CODEGEN_RUN', '1');
 		expect(historyRecording(path)).toBe('append');
 	});
 

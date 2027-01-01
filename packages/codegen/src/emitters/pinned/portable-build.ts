@@ -1,12 +1,12 @@
 import { GENERATED_HEADER_TEXT, asciiJson } from '../../util/generated-source.ts';
-import { containerLists, foldedKindsOf, holeTakerOf, leftOutWhenEmpty, refusedWordsOf, writtenModifiers } from '@sittir/model/portable-table';
-import type { PortableBuildArm, PortableBuildPath, PortableBuildTable, PortableContainer, PortableNameParts, PortablePickTest, PortablePreset, PortableReadTexts, PortableSeat, PortableSlotRoute, PortableSlotStep, PortableSlotText, PortableSpelledFact, PortableTemplate, PortableValueBuild } from '@sittir/model/portable-table';
+import { containerLists, foldedKindsOf, holeTakerOf, leftOutWhenEmpty, refusedWordsOf, writtenModifiers } from '@semmetree/model/portable-table';
+import type { PortableBuildArm, PortableBuildPath, PortableBuildTable, PortableContainer, PortableNameParts, PortablePickTest, PortablePreset, PortableReadTexts, PortableSeat, PortableSlotRoute, PortableSlotStep, PortableSlotText, PortableSpelledFact, PortableTemplate, PortableValueBuild } from '@semmetree/model/portable-table';
 import { Frame, buildText, containerSteps, descend, leavesOut, place, writeFlat, writeFrame, type FrameCode, type Given, type Part } from './portable-frames.ts';
 import { InternedUnions } from '../interned-unions.ts';
 import { PinnedGap, Unfit, codeKit, pinnedGapsOf, regexOf, type B, type Built, type Expression, type Primary, type Argument, type Operand, type Statement, type Consequence, type TypeNode } from './code.ts';
 import type { PinnedKinds } from './engine.ts';
-import { modifierFormOf } from '@sittir/model/portable-forms';
-import { buildsOnlyItem, holdsList, containersKey, kindsWithWrappers, modifierSeatsOf, mountHolderOf, readsWhole, seatsOfBuilt, setsOn } from '@sittir/model/portable-seats';
+import { modifierFormOf } from '@semmetree/model/portable-forms';
+import { buildsOnlyItem, holdsList, containersKey, kindsWithWrappers, modifierSeatsOf, mountHolderOf, readsWhole, seatsOfBuilt, setsOn } from '@semmetree/model/portable-seats';
 import type { PortableEmitDiagnostic, PortableEmitInput, PortableEmitSlot, PortableOwnTextClaim } from '../inputs/portable-build.ts';
 import type { EmitBuilt } from './index.ts';
 

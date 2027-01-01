@@ -58,7 +58,7 @@ The `layout` group key that carries the newline setting. Absent when the grammar
 
 ### `packages/types/src/engine-api.ts::TriviaFacts`
 
-The grammar facts `$trivia` checks against: each kind's name, the gaps an empty node of each kind holds inner trivia in, and `ir.comment`, which builds a loose string into its default arm (taking either the full spelling or the interior). It lives here so a language's hooks can carry it without importing `@sittir/common`, which re-exports it.
+The grammar facts `$trivia` checks against: each kind's name, the gaps an empty node of each kind holds inner trivia in, and `ir.comment`, which builds a loose string into its default arm (taking either the full spelling or the interior). It lives here so a language's hooks can carry it without importing `@semmetree/common`, which re-exports it.
 
 Every member is `readonly`, `comment` included: the facts belong to the language and are frozen where the language module builds them, so an engine cannot change them for the others. The comment coercer is a per-language fact fixed when `hooks` is built; nothing per engine sets it.
 
@@ -218,7 +218,7 @@ The item type of a slot's read when the slot is a list, else the read itself. A 
 
 ### `packages/types/src/type-utils.ts::IsExactly`
 
-Whether two types are identical, by comparing two generic signatures that differ only in `A` and `B`. The comparison is between function types, which are not generic objects, so it resolves even while `A` and `B` are still deferred type parameters. It is the one identity test of `@sittir/types`: `RenderOptionsCheck` skips its check on it, and the refusal walk stops on it (`Refusals`). It lives in a module the package does not re-export, so it is not public. type-fest's `IsEqual` is not used in its place: it first tests assignability both ways, which does not resolve while `A` and `B` are deferred type parameters, so a caller generic over the language could no longer forward options typed `API['options']`, and across the refusal walk it costs about nine percent more instantiations.
+Whether two types are identical, by comparing two generic signatures that differ only in `A` and `B`. The comparison is between function types, which are not generic objects, so it resolves even while `A` and `B` are still deferred type parameters. It is the one identity test of `@semmetree/types`: `RenderOptionsCheck` skips its check on it, and the refusal walk stops on it (`Refusals`). It lives in a module the package does not re-export, so it is not public. type-fest's `IsEqual` is not used in its place: it first tests assignability both ways, which does not resolve while `A` and `B` are deferred type parameters, so a caller generic over the language could no longer forward options typed `API['options']`, and across the refusal walk it costs about nine percent more instantiations.
 
 ### `packages/types/src/type-utils.ts::IsKindConstant`
 
@@ -488,7 +488,7 @@ The surface of every engine-bound node, computed from a kind's main interface an
 
 ### `packages/types/src/node-surface.ts::ParsedOf`
 
-The surface of a tree-bound node: the same computation as `BoundOf` with children resolved through the id-keyed map of `.Parsed` interfaces, so a parsed node's children are parsed nodes. A seated group's slot and flattened keys are left to `FlatShapesOf`, as for `BoundOf`. It receives only the parsed map. A parsed node carries its position (`$span`, a `ByteSpan`) at run time, but the position is not part of the public node type; internal tools read it through `spanOf` in `@sittir/common/utils`. The emitted `X.Parsed` interface of a kind with a structure adds `HoldsTree`, the node methods and `$with` through `WithNode`, which takes the `.Bound` map, because a slot replaced through `$with` holds a factory node until it is committed and reads as its `.Bound` surface. A terminal kind's `X.Parsed` does not go through `ParsedOf`: it is the leaf's data over `HoldsTree`, with no node methods and no `$with`, because a parsed leaf is plain data.
+The surface of a tree-bound node: the same computation as `BoundOf` with children resolved through the id-keyed map of `.Parsed` interfaces, so a parsed node's children are parsed nodes. A seated group's slot and flattened keys are left to `FlatShapesOf`, as for `BoundOf`. It receives only the parsed map. A parsed node carries its position (`$span`, a `ByteSpan`) at run time, but the position is not part of the public node type; internal tools read it through `spanOf` in `@semmetree/common/utils`. The emitted `X.Parsed` interface of a kind with a structure adds `HoldsTree`, the node methods and `$with` through `WithNode`, which takes the `.Bound` map, because a slot replaced through `$with` holds a factory node until it is committed and reads as its `.Bound` surface. A terminal kind's `X.Parsed` does not go through `ParsedOf`: it is the leaf's data over `HoldsTree`, with no node methods and no `$with`, because a parsed leaf is plain data.
 
 ### `packages/types/src/node-surface.ts::Admit`
 
@@ -708,7 +708,7 @@ Each kind's slot flags by stamped kind id and slot accessor (`slotFlagsOf`): for
 
 ### `packages/types/src/query-plan.ts::StepAnchor`
 
-The one anchor vocabulary shared by a portable read test's `via` step, a plan's `child` step and a build table's step (`PortableSlotStep::anchor`), declared with the query plan, which the build table's module in `@sittir/model` imports it from: `first`, `last`, `rest`, which reaches every value after the first, or `only`, which reaches the value only when the slot holds exactly one.
+The one anchor vocabulary shared by a portable read test's `via` step, a plan's `child` step and a build table's step (`PortableSlotStep::anchor`), declared with the query plan, which the build table's module in `@semmetree/model` imports it from: `first`, `last`, `rest`, which reaches every value after the first, or `only`, which reaches the value only when the slot holds exactly one.
 
 ### `packages/types/src/query-plan.ts::SlotSubject`
 

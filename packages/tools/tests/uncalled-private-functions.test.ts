@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { allGrammars, REPO_ROOT } from '@sittir/codegen/grammars';
+import { allGrammars, REPO_ROOT } from '@semmetree/codegen/grammars';
 
 /** The private top-level functions of a module that no exported declaration reaches. */
 function unreached(source: string): readonly string[] {

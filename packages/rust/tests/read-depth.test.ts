@@ -4,9 +4,9 @@
 // Nothing was rebuilt under either, so both fold back to the root's
 // coordinate and render the source byte for byte.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { isCoordinate, readNode, type TreeHandle } from '@sittir/common/utils';
-import type { AnyUntypedNode, NodeCoordinate } from '@sittir/types';
+import { createEngine } from '@semmetree/common';
+import { isCoordinate, readNode, type TreeHandle } from '@semmetree/common/utils';
+import type { AnyUntypedNode, NodeCoordinate } from '@semmetree/types';
 import rust from '../src/index.ts';
 
 const SOURCE = 'pub fn main() { let x = 1; }\nstruct S { a: u8 }\n';

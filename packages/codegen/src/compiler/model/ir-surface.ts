@@ -1,9 +1,9 @@
-import { isBlankVariantName } from '@sittir/model/variant';
+import { isBlankVariantName } from '@semmetree/model/variant';
 import type { NodeMap } from '../types.ts';
 import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import { splicedEnvelopesOf } from './spliced-envelopes.ts';
 import { type IrSurface, type SurfaceFacts } from './surface.ts';
-import { findOwnKindEntry } from '@sittir/model/symbol-table';
+import { findOwnKindEntry } from '@semmetree/model/symbol-table';
 import {
 	storageNodeOf,
 	AbstractAssembledCompound,

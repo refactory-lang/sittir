@@ -1,6 +1,6 @@
 // Usage: node admitted.mjs <census.jsonl>
 // Joins the census's observed leaf kinds by slot with the kinds each slot
-// admits in packages/<grammar>/.sittir/node-model.json5: a slot's values (the
+// admits in packages/<grammar>/.smtree/node-model.json5: a slot's values (the
 // rule each names), through supertypes and their subtypes, kept where the
 // kind is a variable-text leaf (modelType pattern or lexedPattern) or an alias
 // stored as one; an alias holder's slots are its storage's. The census keys

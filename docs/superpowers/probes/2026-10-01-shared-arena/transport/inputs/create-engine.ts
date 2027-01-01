@@ -14,7 +14,7 @@ import type {
 	RenderArgument,
 	RenderCallOptions,
 	RenderOptionsCheck
-} from '@sittir/types';
+} from '@semmetree/types';
 import { bindTree, engineOf, inEngine, isLive, sameLanguage, type EngineHandle } from './engine-scope.ts';
 import { metricsEnabled, recordFfi } from './metrics.ts';
 import {

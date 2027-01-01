@@ -1,4 +1,4 @@
-grammar	class	refs	title	route	line	sittir	upstream	compiler	observed	note
+grammar	class	refs	title	route	line	semmetree	upstream	compiler	observed	note
 typescript	under	typescript#370, typescript#364 (PR), typescript#361 (PR)	variance annotations on type parameters (TS 4.7)	2	production	ERROR@1:23 ERROR@2:19	ERROR@1:23 ERROR@2:19	accepts	under-accepted	
 typescript	under	typescript#348, typescript#358 (PR), typescript#360 (PR)	export type * re-exports (TS 5.0)	2	production	clean	ERROR@1:8	accepts	parses clean	
 typescript	under	typescript#369	a class member named accessor	3	production	ERROR@1:26 ERROR@1:43	ERROR@1:26 ERROR@1:43	accepts	under-accepted	

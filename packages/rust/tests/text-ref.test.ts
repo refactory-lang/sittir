@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { cellFormatOf, decodeTextRef, textRefWords } from '@sittir/common/engine';
+import { cellFormatOf, decodeTextRef, textRefWords } from '@semmetree/common/engine';
 import { textRefHead, writeTextRef, type TextRefFields } from '../../common/src/text-ref.ts';
 import { getActiveBackend } from '../src/backend.ts';
 
-const fixture = JSON.parse(readFileSync(new URL('../../../rust/crates/sittir-core/src/arena/text-ref-forms.json', import.meta.url), 'utf8')) as {
+const fixture = JSON.parse(readFileSync(new URL('../../../rust/crates/semmetree-core/src/arena/text-ref-forms.json', import.meta.url), 'utf8')) as {
 	readonly whole: number;
 	readonly extended: number;
 	readonly forms: readonly {

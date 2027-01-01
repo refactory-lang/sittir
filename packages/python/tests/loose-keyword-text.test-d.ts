@@ -2,11 +2,11 @@
  * Type-level pins: a loose builder whose children include keyword tokens
  * admits the keyword's text, in the spread form and the array form.
  *
- * Compile-time only: `pnpm --filter @sittir/python type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/python type-check`.
  */
 
 import python from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const py = await createEngine(python);
 

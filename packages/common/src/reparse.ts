@@ -26,7 +26,7 @@ export interface HostOptions {
 }
 
 const HOLE = '$r';
-const SENTINEL = '\u0001SITTIR_SENTINEL\u0001';
+const SENTINEL = '\u0001SMTREE_SENTINEL\u0001';
 
 /** The part of a syntax node the host helpers read. */
 export interface SpanNode {

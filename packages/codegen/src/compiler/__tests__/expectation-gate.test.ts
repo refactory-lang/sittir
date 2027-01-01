@@ -5,7 +5,7 @@ import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { predictedIdTablesOf } from '../../dsl/symbol-table.ts';
 import { staleExpectEntries } from '../diagnostics/grammar-diagnostics.ts';
 import { PICK_DIAGNOSTIC_CODES } from '../../types/diagnostics.ts';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
 
 const UPSTREAM = {
 	extras: '/\\s/',

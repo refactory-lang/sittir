@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { projectInterior } from '@sittir/common/utils';
-import type { NodeModelRecord } from '@sittir/model/node-model';
+import { projectInterior } from '@semmetree/common/utils';
+import type { NodeModelRecord } from '@semmetree/model/node-model';
 
-const model = JSON.parse(readFileSync(new URL('../.sittir/node-model.json5', import.meta.url), 'utf8')) as NodeModelRecord;
+const model = JSON.parse(readFileSync(new URL('../.smtree/node-model.json5', import.meta.url), 'utf8')) as NodeModelRecord;
 const interiorOf = (kind: string) => model.nodes.flatMap((node) => ('tokenInterior' in node && node.kind === kind ? [node.tokenInterior!] : []))[0]!;
 
 describe('token interior projection: slots match left to right, each greedy', () => {

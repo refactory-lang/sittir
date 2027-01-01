@@ -4,8 +4,8 @@
 // reads at its own bytes, and a span that is not one of the source's is
 // refused rather than read.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { spanOf, treeOf } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { spanOf, treeOf } from '@semmetree/common/utils';
 import rust from '../src/index.ts';
 
 const SOURCE = '// é ✓\r\nfn after() {}\r\n';

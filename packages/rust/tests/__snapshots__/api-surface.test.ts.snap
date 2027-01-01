@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`@sittir/rust — API surface snapshot (SC-008) > top-level exports 1`] = `
+exports[`@semmetree/rust — API surface snapshot (SC-008) > top-level exports 1`] = `
 {
   "default": "object",
 }

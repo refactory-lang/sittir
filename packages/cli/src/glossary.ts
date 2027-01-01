@@ -39,7 +39,7 @@ export function renderGlossary(program: Command): string {
 	lines.push('');
 	lines.push('# CLI Command Glossary');
 	lines.push('');
-	lines.push('Per-command reference for every `sittir` sub-command. This document is');
+	lines.push('Per-command reference for every `semmetree` sub-command. This document is');
 	lines.push('generated from the live commander program tree; run the command above to');
 	lines.push('refresh after adding or modifying commands.');
 	lines.push('');

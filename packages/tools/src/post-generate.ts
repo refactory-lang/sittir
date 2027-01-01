@@ -3,7 +3,7 @@
  * written all generated artifacts.
  *
  * This is the tools-side half of the codegen/validation decouple (R9): codegen
- * (`@sittir/codegen`'s `runCodegen`) now ONLY generates + builds, returning its
+ * (`@semmetree/codegen`'s `runCodegen`) now ONLY generates + builds, returning its
  * `NodeMap`. The cli orchestrator (`gen` command) then calls these functions to
  * run the post-generation validation passes that used to live inline in
  * run-codegen. That severs the `codegen → tools` dependency edge — validation is
@@ -41,7 +41,7 @@ function writeFile(path: string, content: string): void {
  *
  * Runs the round-trip validator in fixture-capture mode — a POST-BUILD pass:
  * every successfully round-tripped kind emits a paired (render, roundtrip)
- * fixture, written to `rust/crates/sittir-{grammar}/test-fixtures.json` where the
+ * fixture, written to `rust/crates/semmetree-{grammar}/test-fixtures.json` where the
  * Rust parity harness (T047) reads it via serde_json.
  *
  * MUST run after the napi rebuild (which `runCodegen` performs before returning):

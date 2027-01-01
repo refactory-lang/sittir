@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { evaluateSittirGrammar } from '../../__tests__/helpers/sittir-grammar.ts';
+import { evaluateSemmetreeGrammar } from '../../__tests__/helpers/semmetree-grammar.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 
 const RULES = "src: ($) => seq('(', $.word, ')'), owner: ($) => seq('a', $.word)";
@@ -15,7 +15,7 @@ async function withSupertypeBase(bindings: string) {
 	try {
 		const base = join(dir, 'base.js');
 		writeFileSync(base, SUPERTYPE_BASE);
-		return await evaluateSittirGrammar(base, 'demo', '', undefined, { bindings });
+		return await evaluateSemmetreeGrammar(base, 'demo', '', undefined, { bindings });
 	} finally {
 		rmSync(dir, { recursive: true, force: true });
 	}
@@ -62,7 +62,7 @@ async function withKeyBase(bindings: string) {
 	try {
 		const base = join(dir, 'base.js');
 		writeFileSync(base, KEY_BASE);
-		return await evaluateSittirGrammar(base, 'demo', '', undefined, { bindings });
+		return await evaluateSemmetreeGrammar(base, 'demo', '', undefined, { bindings });
 	} finally {
 		rmSync(dir, { recursive: true, force: true });
 	}
@@ -114,7 +114,7 @@ describe('a lead in an edit of a copy', () => {
 		try {
 			const base = join(dir, 'base.js');
 			writeFileSync(base, PARAMS_BASE);
-			const raw = await evaluateSittirGrammar(base, 'demo', '', undefined, {
+			const raw = await evaluateSemmetreeGrammar(base, 'demo', '', undefined, {
 				bindings: "rules: { function_item: ($) => seq('fn', field('parameters', edit(copy('params', { name: '_params_held' }), { '.': lead('item', 'receiver', match('self_param')) }))) }"
 			});
 			expect((raw.layerDiagnostics ?? []).map((d) => `${d.code} ${d.ownerKind ?? ''}`)).toEqual([]);

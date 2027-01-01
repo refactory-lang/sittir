@@ -1,4 +1,4 @@
-import type { KindMembership, StructureRow, StructureTable } from '@sittir/types';
+import type { KindMembership, StructureRow, StructureTable } from '@semmetree/types';
 
 export interface NamedMembership extends KindMembership {
 	readonly nameOf?: (kind: number) => string | undefined;

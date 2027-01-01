@@ -15,8 +15,8 @@ const generatedRebuild = (file: string, exportName: string) => async (): Promise
 const rebuildFormatGenerated = generatedRebuild('18-dogfood-typescript.generated.ts', 'rebuildFormatGenerated');
 const rebuildFormatLoose = generatedRebuild('18-dogfood-typescript-loose.generated.ts', 'rebuildFormatLoose');
 import { interfaceToPythonDataclass } from '../../../examples/12-cross-language-migration.ts';
-import typescript from '@sittir/typescript';
-import { createEngine } from '@sittir/common';
+import typescript from '@semmetree/typescript';
+import { createEngine } from '@semmetree/common';
 
 const ts = await createEngine(typescript);
 
@@ -31,7 +31,7 @@ describe('examples/12 cross-language migration', () => {
 	});
 });
 
-// The generated rebuild: `sittir tool emit-factory-source` over the dogfood source.
+// The generated rebuild: `semmetree tool emit-factory-source` over the dogfood source.
 describe('examples/18 generated rebuild (dogfood-typescript.ts)', () => {
 	const target = new URL('../../tools/tests/emit/__fixtures__/dogfood-typescript.ts', import.meta.url).pathname;
 	it('renders', async () => {

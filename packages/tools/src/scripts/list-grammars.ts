@@ -1,4 +1,4 @@
-import { allGrammars, stableGrammars } from '@sittir/codegen/grammars';
+import { allGrammars, stableGrammars } from '@semmetree/codegen/grammars';
 
 const GRAMMAR_SETS = { all: allGrammars, stable: stableGrammars };
 

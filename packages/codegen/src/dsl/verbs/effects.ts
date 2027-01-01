@@ -4,11 +4,11 @@ import type { MergeEntry } from '../primitives/merge.ts';
 import { isPreference } from '../primitives/preference.ts';
 import { formatPreferencePath, parsePreferencePath } from '../primitives/preference-path.ts';
 import { fieldThrough, refRule, subtypeNames, supertypesOf, transparentReach } from '../rule-patterns.ts';
-import { fieldNames, isRecord, type GrammarRecord } from '@sittir/model/rule-patterns';
+import { fieldNames, isRecord, type GrammarRecord } from '@semmetree/model/rule-patterns';
 import { LABELS_KEY } from '../wire/options-block.ts';
 import { groupLiftNames } from '../annotations.ts';
 import { REPARSE_HOST_PRIORITY } from '../wire/reparse-hosts.ts';
-import type { LeadMatch } from '@sittir/model/effects';
+import type { LeadMatch } from '@semmetree/model/effects';
 
 export interface Lead {
 	readonly list: string;

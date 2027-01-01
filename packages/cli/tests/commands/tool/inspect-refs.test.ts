@@ -1,9 +1,9 @@
 import { describe, it, expect, vi } from 'vitest';
 import { Command } from 'commander';
 
-vi.mock('@sittir/tools', () => ({ inspectRefs: vi.fn().mockResolvedValue(0) }));
+vi.mock('@semmetree/tools', () => ({ inspectRefs: vi.fn().mockResolvedValue(0) }));
 import { inspectRefs as inspectRefsCmd } from '../../../src/commands/tool/inspect-refs.ts';
-import { inspectRefs as runInspectRefs } from '@sittir/tools';
+import { inspectRefs as runInspectRefs } from '@semmetree/tools';
 
 describe('tool inspect-refs command', () => {
 	it('registers with expected options', () => {

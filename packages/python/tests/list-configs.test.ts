@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { Delimiter } from '@sittir/common/delimiter';
-import { sharedEngine } from '@sittir/common/testing';
+import { createEngine } from '@semmetree/common';
+import { Delimiter } from '@semmetree/common/delimiter';
+import { sharedEngine } from '@semmetree/common/testing';
 import python from '../src/index.ts';
 
 const STORAGES = ['object', 'arena'] as const;

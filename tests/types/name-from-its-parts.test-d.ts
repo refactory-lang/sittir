@@ -1,5 +1,5 @@
 import { expectTypeOf } from 'vitest';
-import type { DraftBuilders, DraftNode, Engine, LeafLiteral, PortableSurface } from '@sittir/types';
+import type { DraftBuilders, DraftNode, Engine, LeafLiteral, PortableSurface } from '@semmetree/types';
 import type { GoAPI, QualifiedType } from '../../packages/go/src/index.ts';
 import type { JavaAPI } from '../../packages/java/src/index.ts';
 import type { QualifiedIdentifier as RustQualifiedIdentifier, RustAPI } from '../../packages/rust/src/index.ts';

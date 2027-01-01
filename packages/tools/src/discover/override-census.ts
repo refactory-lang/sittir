@@ -14,8 +14,8 @@
  */
 
 import { invoke } from '../codegen-surface.ts';
-import { grammarPackage } from '@sittir/codegen/grammars';
-import { ruleIdOwner } from '@sittir/model/rule-catalog';
+import { grammarPackage } from '@semmetree/codegen/grammars';
+import { ruleIdOwner } from '@semmetree/model/rule-catalog';
 
 export interface OverrideCensusOptions {
 	grammar: string;

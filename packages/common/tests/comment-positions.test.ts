@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import type { QuerySlots } from '@sittir/types';
-import csharp from '@sittir/csharp';
-import python from '@sittir/python';
-import rust from '@sittir/rust';
-import typescript from '@sittir/typescript';
+import type { QuerySlots } from '@semmetree/types';
+import csharp from '@semmetree/csharp';
+import python from '@semmetree/python';
+import rust from '@semmetree/rust';
+import typescript from '@semmetree/typescript';
 import { sourceTextOf, spanOf } from '../src/node-data.ts';
 import { slotItems } from '../src/record-view.ts';
 import { hooks as csharpHooks } from '../../csharp/src/api.ts';
@@ -20,7 +20,7 @@ const SIDES = ['leading', 'inner', 'trailing'] as const;
 const RUST = '//! Ω of the file\n\n/// says é\n/** a block\n * of docs */\nfn f(/* 🦀 a */ a: T, b: T /**/) { // end\n    /* one */ g(1 /* two */); // three\n}\n// last';
 const LANGUAGES = [
 	['rust', rust, rustHooks.querySlots, RUST],
-	['rust, one of its own files', rust, rustHooks.querySlots, source('rust/crates/sittir-core/src/arena/side.rs')],
+	['rust, one of its own files', rust, rustHooks.querySlots, source('rust/crates/semmetree-core/src/arena/side.rs')],
 	['typescript', typescript, typescriptHooks.querySlots, '/** docs é */\nfunction f(/* a */ a: T /* b */): void { // end\n\treturn; // three\n}\n// last\n'],
 	['python', python, pythonHooks.querySlots, '# Ω\ndef f(a, # one\n      b):\n    # two\n    pass  # three\n'],
 	['csharp', csharp, csharpHooks.querySlots, '// Ω\nclass C {\n    /* one */ int a; // two\n#region R // three\n    int b;\n#endregion\n}\n']

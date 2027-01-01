@@ -6,12 +6,12 @@ export const checkBaseline: CommandModule = {
 	register: (program) => {
 		defineCommand(program, checkBaseline)
 			.option('--collect', 'Run collect-baseline (collect fresh baseline to stdout)')
-			.option('--metrics', 'Emit metrics file when SITTIR_METRICS=1 is set (collect mode only)')
+			.option('--metrics', 'Emit metrics file when SMTREE_METRICS=1 is set (collect mode only)')
 			.option('--base <path>', 'Base baseline JSON path (check mode)')
 			.option('--head <path>', 'Head baseline JSON path (check mode)')
 			.action(
 				async (opts: { collect?: boolean; metrics?: boolean; base?: string; head?: string }) => {
-					const { checkBaseline: runCheckBaseline } = await import('@sittir/tools');
+					const { checkBaseline: runCheckBaseline } = await import('@semmetree/tools');
 					const code = await runCheckBaseline({
 						collect: opts.collect ?? false,
 						metrics: opts.metrics ?? false,

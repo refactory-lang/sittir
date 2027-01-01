@@ -1,15 +1,15 @@
-import { createEngine } from '@sittir/common';
-import { portableOn } from '@sittir/common/testing';
-import type { PortableBuildTable, PortableSpelling } from '@sittir/model/portable-table';
+import { createEngine } from '@semmetree/common';
+import { portableOn } from '@semmetree/common/testing';
+import type { PortableBuildTable, PortableSpelling } from '@semmetree/model/portable-table';
 import { describe, expect, it } from 'vitest';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import { resolveRoutes } from '../../../codegen/src/bindings/routes.ts';
-import type { Body } from '@sittir/model/render-body';
+import type { Body } from '@semmetree/model/render-body';
 import { portableSpellingOf } from '../../../codegen/src/emitters/overlays/portable/spelled-facts.ts';
 import { loadInputs } from '../../src/inventory/index.ts';
 import { languageByName } from '../../src/languages.ts';
 import { loadRenderBodies } from '../../src/validate/render-bodies.ts';
-import { readPortableTable } from '@sittir/codegen/grammars';
+import { readPortableTable } from '@semmetree/codegen/grammars';
 
 const pythonTable = readPortableTable('python')!;
 const rustTable = readPortableTable('rust')!;

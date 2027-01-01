@@ -2,11 +2,11 @@
  * Type-level pins: a bounded range is built by what it includes, exclusive when nothing says otherwise. No form is
  * named after a token one of these sets, and a pattern with only an end takes the end.
  *
- * Compile-time only: `pnpm --filter @sittir/rust type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/rust type-check`.
  */
 
 import rust from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import type { Expect, FormReads } from '../../types/tests/support/row-is-the-call.ts';
 import type { ir as looseIr } from '../src/ir.ts';
 import type { ir as strictIr } from '../src/ir-strict.ts';

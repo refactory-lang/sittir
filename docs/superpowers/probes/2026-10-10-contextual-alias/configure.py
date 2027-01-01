@@ -20,10 +20,10 @@ LABELS = {
 SPLITS = {'rust': 'splits-block.txt', 'python': 'splits-block-python.txt'}
 DECORATED_SPLITS = {'python': 'splits-block-python-decorated.txt'}
 
-g = f'{wt}/packages/{grammar}/grammar.sittir.ts'
+g = f'{wt}/packages/{grammar}/grammar.smtree.ts'
 t = open(g).read()
 imp = "import binding from './grammar.bindings.ts';\n"
-cfg = 'export default sittirGrammar(base, {\n\tresolutions,\n'
+cfg = 'export default semmetreeGrammar(base, {\n\tresolutions,\n'
 bound = cfg.replace('resolutions,\n', 'resolutions,\n\tbindings: binding,\n')
 if mode == 'unbound':
     t = t.replace(imp, '').replace(bound, cfg)

@@ -1,5 +1,5 @@
-import { CHOICE, FIELD, IMMEDIATE_TOKEN, OPTIONAL, REPEAT, REPEAT1, SEQ, TOKEN } from '@sittir/model/rule-types'; // @rule-type-consts
-import type { FieldRule, Rule } from '@sittir/model/rule';
+import { CHOICE, FIELD, IMMEDIATE_TOKEN, OPTIONAL, REPEAT, REPEAT1, SEQ, TOKEN } from '@semmetree/model/rule-types'; // @rule-type-consts
+import type { FieldRule, Rule } from '@semmetree/model/rule';
 import { isPrecWrapper } from '../types/runtime-shapes.ts';
 import { RuleWalker } from '../dsl/rule-walker.ts';
 import { makeAnnotations } from '../dsl/annotations.ts';

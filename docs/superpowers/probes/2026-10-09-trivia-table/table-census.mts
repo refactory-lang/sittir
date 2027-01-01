@@ -124,7 +124,7 @@ function placementOf(root: unknown): Map<number, string> {
 
 for (const grammar of ['rust', 'typescript', 'python', 'scm', 'regex']) {
 	const parser = new Parser();
-	parser.setLanguage(await Language.load(`${ROOT}packages/${grammar}/.sittir/parser.wasm`));
+	parser.setLanguage(await Language.load(`${ROOT}packages/${grammar}/.smtree/parser.wasm`));
 	const engine = await createEngine(await languageByName(grammar));
 	const t: Tally = (results[grammar] = { sources: 0, entries: 0, notParent: 0, sides: { leading: 0, trailing: 0, inner: 0, unowned: 0 }, unownedBy: {}, hiddenTokens: 0, edges: 0, beforeEdge: 0, zeroWidth: 0, errors: 0, nativeElsewhere: 0, placementDiffers: 0 });
 	for (const { name, source } of loadCorpusEntries(grammar)) {

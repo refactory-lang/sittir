@@ -1,11 +1,11 @@
 #!/bin/sh
 # Makes: the fixture modules the render probes build their trees from. Each
 #   is the strict factory source that rebuilds one file of probes/fixtures/
-#   (`sittir tool emit-factory-source`), so a render of it exercises factory
+#   (`semmetree tool emit-factory-source`), so a render of it exercises factory
 #   built nodes with no source text behind them.
 # Run (from the root of the checkout to measure):
 #   sh <probes>/make-fixtures.sh [out-dir]        default: scratchpad/layout
-#   The modules import @sittir/* by package name, so they must sit inside the
+#   The modules import @semmetree/* by package name, so they must sit inside the
 #   checkout they are run against, and are regenerated per checkout (the
 #   factory surface changes between commits). The input files are pinned in
 #   probes/fixtures/, so every checkout rebuilds the same sources.

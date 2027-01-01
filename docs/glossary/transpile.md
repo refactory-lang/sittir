@@ -69,7 +69,7 @@ The first line an executable prints for `--version`. An executable that fails to
 
 ### `packages/codegen/src/transpile/tree-sitter-cli.ts::treeSitterToolchain`
 
-What builds a parser, as a list: the CLI version, then each toolchain's name and version (`toolchainSource`). It is the one derivation of that fact: `treeSitterToolchainIdentity` joins it, `ensureUpstreamWasm` hashes it into the upstream key and writes it beside the key in `.sittir/upstream.json`, and verification compares that committed list with this one (`toolchainMove`). It only reads: a missing version file or executable stands in as `<toolchain>: no <path>`, which no recorded list can contain, because every generation installs the toolchain before it fingerprints (`ensureWasmToolchain`). A check on a checkout without the toolchain therefore reads as stale, never as current, and does not throw.
+What builds a parser, as a list: the CLI version, then each toolchain's name and version (`toolchainSource`). It is the one derivation of that fact: `treeSitterToolchainIdentity` joins it, `ensureUpstreamWasm` hashes it into the upstream key and writes it beside the key in `.smtree/upstream.json`, and verification compares that committed list with this one (`toolchainMove`). It only reads: a missing version file or executable stands in as `<toolchain>: no <path>`, which no recorded list can contain, because every generation installs the toolchain before it fingerprints (`ensureWasmToolchain`). A check on a checkout without the toolchain therefore reads as stale, never as current, and does not throw.
 
 ### `packages/codegen/src/transpile/tree-sitter-cli.ts::treeSitterToolchainIdentity`
 
@@ -105,15 +105,15 @@ Runs the tree-sitter CLI with `args` in `cwd` under the current runtime's binary
 
 ### `packages/codegen/src/transpile/compile-parser.ts::syncExternalScanner`
 
-`tree-sitter generate` doesn't write a grammar's external scanner, and without it the WASM build fails with "Missing symbols" for the `tree_sitter_<lang>_external_scanner_*` functions. So upstream's `scanner.c` (`upstreamScannerDirOf`) and the headers it includes by a relative path are put in place before a build: in `.sittir/` for sittir's parser, in the staging directory for the upstream judge.
+`tree-sitter generate` doesn't write a grammar's external scanner, and without it the WASM build fails with "Missing symbols" for the `tree_sitter_<lang>_external_scanner_*` functions. So upstream's `scanner.c` (`upstreamScannerDirOf`) and the headers it includes by a relative path are put in place before a build: in `.smtree/` for semmetree's parser, in the staging directory for the upstream judge.
 
-A `scanner.c` that is already there stays: in `.sittir/` transpile wrote it (`copyExternalScannerSources`), and it may be the package's tracked copy. The headers are looked at in either case, since transpile doesn't copy them, and one that exists is never overwritten. It returns the scanner if it copied it, and every header the scanner includes.
+A `scanner.c` that is already there stays: in `.smtree/` transpile wrote it (`copyExternalScannerSources`), and it may be the package's tracked copy. The headers are looked at in either case, since transpile doesn't copy them, and one that exists is never overwritten. It returns the scanner if it copied it, and every header the scanner includes.
 
 ### `packages/codegen/src/transpile/transpile-overrides.ts::transpileOverrides`
 
-Writes a grammar package's `.sittir/` scaffolding for the tree-sitter CLI and returns the path of its `grammar.js`. Throws when the package has no `grammar.sittir.ts`. `outputDir` writes them into another folder, to compare them with the committed ones (`compile-parser.ts::generatedFromCurrentGrammar`).
+Writes a grammar package's `.smtree/` scaffolding for the tree-sitter CLI and returns the path of its `grammar.js`. Throws when the package has no `grammar.smtree.ts`. `outputDir` writes them into another folder, to compare them with the committed ones (`compile-parser.ts::generatedFromCurrentGrammar`).
 
-- `grammar.js` is the one-line re-export of the package's top layer (`grammars.ts::topLayerPath`): `export { default } from '../grammar.bindings.ts';` where the package commits a generated layer, and `'../grammar.sittir.ts'` otherwise. The specifier is `posix.join('..', basename(topLayerPath))`: `.sittir/` always sits beside the layers, and an ES module specifier uses `/` on every platform. tree-sitter's loader reads `default?.grammar ?? grammar` from the module it imports and accepts only a `.js` or `.json` path, which is why the re-export exists. Because of it, tree-sitter's loader imports the top layer itself, which imports the layer below it, and the runtime that evaluates the grammar (`tree-sitter-cli.ts::grammarRuntime`) strips their types. The file never holds a copy of the grammar, so it cannot go stale; nothing needs to run between an edit to a layer and `tree-sitter generate`.
+- `grammar.js` is the one-line re-export of the package's top layer (`grammars.ts::topLayerPath`): `export { default } from '../grammar.bindings.ts';` where the package commits a generated layer, and `'../grammar.smtree.ts'` otherwise. The specifier is `posix.join('..', basename(topLayerPath))`: `.smtree/` always sits beside the layers, and an ES module specifier uses `/` on every platform. tree-sitter's loader reads `default?.grammar ?? grammar` from the module it imports and accepts only a `.js` or `.json` path, which is why the re-export exists. Because of it, tree-sitter's loader imports the top layer itself, which imports the layer below it, and the runtime that evaluates the grammar (`tree-sitter-cli.ts::grammarRuntime`) strips their types. The file never holds a copy of the grammar, so it cannot go stale; nothing needs to run between an edit to a layer and `tree-sitter generate`.
 - `package.json` sets `"type": "module"`, so the re-export is loaded as an ES module, and carries the `name` tree-sitter reads to identify the grammar.
 - `tree-sitter.json` is required for ABI 15; without it `generate` falls back to ABI 14.
 - The external scanner sources are copied in (`copyExternalScannerSources`), and an empty `resolutions.json` is written when the package has none (`ensureConflictResolutions`), since the entry imports it.
@@ -122,11 +122,11 @@ The generated `tree-sitter.json` and `package.json` list the grammar's file type
 
 ### `packages/codegen/src/transpile/transpile-overrides.ts::copyExternalScannerSources`
 
-Put the external scanner the transpiled grammar needs into `.sittir/src/`, resolving the upstream package from the grammar package (`packageRequire`).
+Put the external scanner the transpiled grammar needs into `.smtree/src/`, resolving the upstream package from the grammar package (`packageRequire`).
 
-When the upstream package ships a scanner (`upstreamScannerDirOf`), its sources are copied on every transpile, so a change upstream reaches a package that has the file already. The headers a scanner includes by a relative path lie outside `.sittir/`, and `compile-parser.ts::syncExternalScanner` puts them in place. Only `scanner.c`/`scanner.cc` are copied — `parser.c` and `grammar.json` are regenerated by tree-sitter. Where the grammar package keeps a tracked copy of a source (`TRACKED_SCANNER_COPIES`), that copy is taken in place of upstream's, and `checkTrackedScannerCopies` first refuses one made from another upstream version. Upstream's package is never patched: it is what each change is witnessed against.
+When the upstream package ships a scanner (`upstreamScannerDirOf`), its sources are copied on every transpile, so a change upstream reaches a package that has the file already. The headers a scanner includes by a relative path lie outside `.smtree/`, and `compile-parser.ts::syncExternalScanner` puts them in place. Only `scanner.c`/`scanner.cc` are copied — `parser.c` and `grammar.json` are regenerated by tree-sitter. Where the grammar package keeps a tracked copy of a source (`TRACKED_SCANNER_COPIES`), that copy is taken in place of upstream's, and `checkTrackedScannerCopies` first refuses one made from another upstream version. Upstream's package is never patched: it is what each change is witnessed against.
 
-When the upstream has no scanner, the grammar package's own `scanner.c` is taken, which replaces nothing and so names no upstream version. Where the package has none either, a stub (`stubScannerSource`) is written: sittir's layout kinds are externals the scanner never emits, so a grammar that gains them still needs the `tree_sitter_<name>_external_scanner_*` symbols to link, both for the WASM build and the native crate.
+When the upstream has no scanner, the grammar package's own `scanner.c` is taken, which replaces nothing and so names no upstream version. Where the package has none either, a stub (`stubScannerSource`) is written: semmetree's layout kinds are externals the scanner never emits, so a grammar that gains them still needs the `tree_sitter_<name>_external_scanner_*` symbols to link, both for the WASM build and the native crate.
 
 #### body
 
@@ -138,7 +138,7 @@ When the upstream has no scanner, the grammar package's own `scanner.c` is taken
 ### `packages/codegen/src/transpile/transpile-overrides.ts::outputPath`
 
 ```text
-/** Absolute path to the generated `.sittir/grammar.js`. */
+/** Absolute path to the generated `.smtree/grammar.js`. */
 ```
 
 ### `packages/codegen/src/transpile/compile-parser.ts::copyRelativeScannerIncludes`
@@ -158,7 +158,7 @@ When the upstream has no scanner, the grammar package's own `scanner.c` is taken
 
 ### `packages/codegen/src/transpile/transpile-overrides.ts::module`
 
-Scaffolding that lets the tree-sitter CLI run a package's grammar layers. The CLI loads `.sittir/grammar.js` with its own `grammar()`/`seq()`/`choice()` globals; that file re-exports the top layer, and the runtime that evaluates the grammar, `node` or `bun`, strips its types. The layers import the DSL and the upstream base grammar by relative path, so no stripped file lives under `node_modules`, where Node refuses to strip types. Every file a layer reaches must use erasable syntax only; each grammar's `tsconfig.grammar-sittir.json` enforces that.
+Scaffolding that lets the tree-sitter CLI run a package's grammar layers. The CLI loads `.smtree/grammar.js` with its own `grammar()`/`seq()`/`choice()` globals; that file re-exports the top layer, and the runtime that evaluates the grammar, `node` or `bun`, strips its types. The layers import the DSL and the upstream base grammar by relative path, so no stripped file lives under `node_modules`, where Node refuses to strip types. Every file a layer reaches must use erasable syntax only; each grammar's `tsconfig.grammar-smtree.json` enforces that.
 
 ### `packages/codegen/src/transpile/prune-grammar-json.ts::TreeSitterGrammarDoc`
 
@@ -179,14 +179,14 @@ A doc nothing is pruned from comes back as it is; otherwise the copy keeps the d
 
 ### `packages/codegen/src/transpile/prune-grammar-json.ts::pruneOrphanedPlaceholderRules`
 
-Rewrites `.sittir/src/grammar.json` as `treeSitterPruned` gives it, when it prunes anything, so grammar.json, sittir's view of the parser, agrees with parser.c.
+Rewrites `.smtree/src/grammar.json` as `treeSitterPruned` gives it, when it prunes anything, so grammar.json, semmetree's view of the parser, agrees with parser.c.
 `compiler/canonical-rules.ts`'s `canonicalGrammar` calls the same `pruneOrphanedRules`, so the model and the parser drop the same names.
 
 Called after every `tree-sitter generate` (`run-codegen.ts::runTreeSitterGenerate`).
 
 ### `packages/codegen/src/transpile/transpile-overrides.ts::writeFileIfChanged`
 
-Content-aware write: skips a file that already holds identical bytes, so rerunning the scaffolding leaves the committed `.sittir/` files and their mtimes untouched.
+Content-aware write: skips a file that already holds identical bytes, so rerunning the scaffolding leaves the committed `.smtree/` files and their mtimes untouched.
 
 #### body
 
@@ -438,7 +438,7 @@ The child entry of `evaluateForDerivation`: evaluates the two layer files given 
 ### `packages/codegen/src/transpile/conflict-resolutions-file.ts::conflictResolutionsPath`
 
 ```text
-Where a package's derived resolutions live: `.sittir/resolutions.json`.
+Where a package's derived resolutions live: `.smtree/resolutions.json`.
 ```
 
 ### `packages/codegen/src/transpile/conflict-resolutions-file.ts::writeConflictResolutions`
@@ -449,7 +449,7 @@ Writes the resolutions one per line (`printRecordLines`), each section sorted (`
 
 ```text
 Seeds a package that has no resolutions yet with the empty set, so its
-`grammar.sittir.ts` import resolves before anything has been derived.
+`grammar.smtree.ts` import resolves before anything has been derived.
 ```
 
 ### `packages/codegen/src/transpile/conflict-resolutions-file.ts::readConflictResolutions`
@@ -530,15 +530,15 @@ never derived after a base section fails.
 
 ### `packages/codegen/src/transpile/conflict-driver.ts::GeneratedGrammar`
 
-Which grammar a `tree-sitter generate` run builds: `base`, layer 1, in a scratch entry (`scratch-entry.ts::withScratchEntry`), or `bound`, the top layer, in the package's `.sittir/`.
+Which grammar a `tree-sitter generate` run builds: `base`, layer 1, in a scratch entry (`scratch-entry.ts::withScratchEntry`), or `bound`, the top layer, in the package's `.smtree/`.
 
 ### `packages/codegen/src/transpile/conflict-driver.ts::generateWithDerivedConflicts`
 
-The conflict loop for one grammar package: read the saved resolutions (seeding them if missing), evaluate both layers once in a fresh process for each section's hash, rule count and upstream context (`evaluate-for-derivation.ts::evaluateForDerivation`), then settle the resolutions (`settleConflictResolutions`). Each probe writes its candidate set and runs `tree-sitter generate --json-summary`, a base probe in a scratch entry and a bound one in the package's `.sittir/`; the last, clean bound run leaves the generate outputs in place. Saved resolutions that turn out stale, or a derivation that cannot converge, become the blocking `conflict-resolutions-stale` or `conflict-unresolvable` record (`compiler/diagnostics/conflicts.ts`): the driver writes it as the package's `grammar-diagnostics.json` and throws `GrammarDiagnosticError`, which stops the regen. A settled run logs both sections' counts. A clean run's JSON summary goes to stdout and anything the grammar wrote to stderr before it stays on stderr (`splitGenerateStderr`), so a quiet regen shows only the latter.
+The conflict loop for one grammar package: read the saved resolutions (seeding them if missing), evaluate both layers once in a fresh process for each section's hash, rule count and upstream context (`evaluate-for-derivation.ts::evaluateForDerivation`), then settle the resolutions (`settleConflictResolutions`). Each probe writes its candidate set and runs `tree-sitter generate --json-summary`, a base probe in a scratch entry and a bound one in the package's `.smtree/`; the last, clean bound run leaves the generate outputs in place. Saved resolutions that turn out stale, or a derivation that cannot converge, become the blocking `conflict-resolutions-stale` or `conflict-unresolvable` record (`compiler/diagnostics/conflicts.ts`): the driver writes it as the package's `grammar-diagnostics.json` and throws `GrammarDiagnosticError`, which stops the regen. A settled run logs both sections' counts. A clean run's JSON summary goes to stdout and anything the grammar wrote to stderr before it stays on stderr (`splitGenerateStderr`), so a quiet regen shows only the latter.
 
 ### `packages/codegen/src/transpile/conflict-driver.ts::generateInPlace`
 
-Runs `tree-sitter generate --json-summary` in a package's `.sittir/`. tree-sitter writes `grammar.json` before it builds the tables, so a generate that stops on a conflict leaves a new `grammar.json` beside the old `parser.c`. The old one is put back then, or the new one removed where there was none: A generate that is killed can't put it back; the record of the last one that finished tells the two apart then (`compile-parser.ts::recordGeneratedParser`).
+Runs `tree-sitter generate --json-summary` in a package's `.smtree/`. tree-sitter writes `grammar.json` before it builds the tables, so a generate that stops on a conflict leaves a new `grammar.json` beside the old `parser.c`. The old one is put back then, or the new one removed where there was none: A generate that is killed can't put it back; the record of the last one that finished tells the two apart then (`compile-parser.ts::recordGeneratedParser`).
 
 ### `packages/codegen/src/transpile/tree-sitter-cli.ts::runTreeSitterCliCapturing`
 
@@ -546,15 +546,15 @@ Runs the tree-sitter CLI like `runTreeSitterCli`, with stdout passed through and
 
 ### `packages/codegen/src/transpile/compile-parser.ts::buildParserWasm`
 
-Builds `.sittir/parser.wasm` from the sources the last `tree-sitter generate` left in `.sittir/src/`, after putting the external scanner in place (`syncExternalScanner`). It never runs `generate` itself: a regen calls it right after its own generate, so every regen rebuilds the wasm. It compiles only a `parser.c` that was generated from the `grammar.json` beside it (`recordGeneratedParser`) and stops with `stale-parser` otherwise, since it would record an older grammar's parser as current. The sources are hashed before that check and before the build, so a source that changes meanwhile leaves a parser that reads as stale, never one that reads as current.
+Builds `.smtree/parser.wasm` from the sources the last `tree-sitter generate` left in `.smtree/src/`, after putting the external scanner in place (`syncExternalScanner`). It never runs `generate` itself: a regen calls it right after its own generate, so every regen rebuilds the wasm. It compiles only a `parser.c` that was generated from the `grammar.json` beside it (`recordGeneratedParser`) and stops with `stale-parser` otherwise, since it would record an older grammar's parser as current. The sources are hashed before that check and before the build, so a source that changes meanwhile leaves a parser that reads as stale, never one that reads as current.
 
 ### `packages/codegen/src/transpile/compile-parser.ts::ensureParserWasm`
 
-Returns the path to `.sittir/parser.wasm`, building it only when `builtParserWasm` reports it not fresh: missing, its sources changed since it was recorded, or its bytes differ from the recorded digest. `built` says whether it built. A fresh wasm is returned as it is.
+Returns the path to `.smtree/parser.wasm`, building it only when `builtParserWasm` reports it not fresh: missing, its sources changed since it was recorded, or its bytes differ from the recorded digest. `built` says whether it built. A fresh wasm is returned as it is.
 
 ### `packages/codegen/src/transpile/compile-parser.ts::UPSTREAM_RECORD`
 
-`.sittir/upstream.json`, the committed `UpstreamRecord`.
+`.smtree/upstream.json`, the committed `UpstreamRecord`.
 
 ### `packages/codegen/src/transpile/compile-parser.ts::UpstreamRecord`
 
@@ -562,15 +562,15 @@ What a generation built the committed `upstream.wasm` and parser with: the upstr
 
 ### `packages/codegen/src/transpile/compile-parser.ts::readUpstreamRecord`
 
-The `UpstreamRecord` in a `.sittir` directory, or `undefined` where none is or the file is no JSON. A record with a merge conflict in it counts as none, for `parser.json` too, so a full regen writes it anew. Its fields are optional, since a record written before the toolchain list was added has only the key.
+The `UpstreamRecord` in a `.smtree` directory, or `undefined` where none is or the file is no JSON. A record with a merge conflict in it counts as none, for `parser.json` too, so a full regen writes it anew. Its fields are optional, since a record written before the toolchain list was added has only the key.
 
 ### `packages/codegen/src/transpile/compile-parser.ts::writeUpstreamRecord`
 
-Writes an `UpstreamRecord` into a `.sittir` directory, tab-indented with a trailing newline.
+Writes an `UpstreamRecord` into a `.smtree` directory, tab-indented with a trailing newline.
 
 ### `packages/codegen/src/transpile/compile-parser.ts::withUpstreamGrammar`
 
-Stages the unmodified upstream grammar in a fresh temporary directory: a `grammar.js` that re-exports the package's `base.ts` (the grammar sittir builds on, with whatever its dependencies resolve to, overrides included) and, for a grammar listed in `UPSTREAM_GENERATION_CONFLICTS`, extends it with the conflicts the upstream package needs to generate at all (typescript's `using` syntax under the pinned javascript declares none), the grammar's `.sittir` `package.json` and `tree-sitter.json`, and the upstream scanner with every file it includes. The directory sits two levels deep so a scanner's relative includes (typescript's `../../common/scanner.h`) stay inside it, and it is removed afterwards. The callback receives the staged scanner files, which are the key's scanner input.
+Stages the unmodified upstream grammar in a fresh temporary directory: a `grammar.js` that re-exports the package's `base.ts` (the grammar semmetree builds on, with whatever its dependencies resolve to, overrides included) and, for a grammar listed in `UPSTREAM_GENERATION_CONFLICTS`, extends it with the conflicts the upstream package needs to generate at all (typescript's `using` syntax under the pinned javascript declares none), the grammar's `.smtree` `package.json` and `tree-sitter.json`, and the upstream scanner with every file it includes. The directory sits two levels deep so a scanner's relative includes (typescript's `../../common/scanner.h`) stay inside it, and it is removed afterwards. The callback receives the staged scanner files, which are the key's scanner input.
 
 ### `packages/codegen/src/transpile/compile-parser.ts::upstreamKeyOf`
 
@@ -578,11 +578,11 @@ The staged grammar's key: what builds the parser (the given `treeSitterToolchain
 
 ### `packages/codegen/src/transpile/compile-parser.ts::buildUpstreamWasm`
 
-Generates and builds the staged upstream grammar to the given wasm path with the same CLI that builds sittir's own parser. For a grammar on its published version the result parses as the published wasm does; for a pinned grammar (a git tag, an overridden dependency) it is the only wasm that matches what sittir builds on.
+Generates and builds the staged upstream grammar to the given wasm path with the same CLI that builds semmetree's own parser. For a grammar on its published version the result parses as the published wasm does; for a pinned grammar (a git tag, an overridden dependency) it is the only wasm that matches what semmetree builds on.
 
 ### `packages/codegen/src/transpile/compile-parser.ts::ensureUpstreamWasm`
 
-Writes `.sittir/upstream.wasm`, the upstream judge, when its key differs from the recorded one or the file is not the one its record names (`builtUpstreamWasm`: missing, unrecorded, or other bytes), after installing a missing wasm toolchain (`ensureWasmToolchain`). It then writes the `UpstreamRecord` whether or not it rebuilt, with the digest of the bytes it built or kept, so the committed toolchain list is current even when the key was. The regen runs it beside `buildParserWasm`, before the compile reads the file (`compiler/compile.ts::compileGrammar`), so the judge follows every change to the upstream grammar and costs only the key and one digest when nothing changed.
+Writes `.smtree/upstream.wasm`, the upstream judge, when its key differs from the recorded one or the file is not the one its record names (`builtUpstreamWasm`: missing, unrecorded, or other bytes), after installing a missing wasm toolchain (`ensureWasmToolchain`). It then writes the `UpstreamRecord` whether or not it rebuilt, with the digest of the bytes it built or kept, so the committed toolchain list is current even when the key was. The regen runs it beside `buildParserWasm`, before the compile reads the file (`compiler/compile.ts::compileGrammar`), so the judge follows every change to the upstream grammar and costs only the key and one digest when nothing changed.
 
 ### `packages/codegen/src/transpile/compile-parser.ts::BuiltWasm`
 
@@ -590,31 +590,31 @@ A committed wasm checked against the record beside it: when `fresh`, its bytes a
 
 ### `packages/codegen/src/transpile/compile-parser.ts::ParserWasm`
 
-The grammar's own `.sittir/parser.wasm` checked against `parser.json` (`BuiltWasm` of a `ParserRecord`).
+The grammar's own `.smtree/parser.wasm` checked against `parser.json` (`BuiltWasm` of a `ParserRecord`).
 
 ### `packages/codegen/src/transpile/compile-parser.ts::builtParserWasm`
 
-The grammar's own `.sittir/parser.wasm`, fresh when `parser.json` records the parser sources it reads now (`parserSourceKey`) and the digest of its bytes. A stale one carries the reason, which `compiler/generated-metadata.ts` reports as `stale-parser` and `ensureParserWasm` answers by rebuilding.
+The grammar's own `.smtree/parser.wasm`, fresh when `parser.json` records the parser sources it reads now (`parserSourceKey`) and the digest of its bytes. A stale one carries the reason, which `compiler/generated-metadata.ts` reports as `stale-parser` and `ensureParserWasm` answers by rebuilding.
 
 ### `packages/codegen/src/transpile/compile-parser.ts::recordGeneratedParser`
 
-Writes into `parser.json` which `grammar.json` and `parser.c` belong together, as one digest of both. Whoever runs a full `tree-sitter generate` in a `.sittir/` calls it once that has succeeded and `grammar.json` is pruned. tree-sitter writes `grammar.json` before it builds the tables, and `generate --no-parser` writes nothing else, so a killed generate or a hand-run one leaves files that don't match the record. What the last build recorded of its sources and its wasm stays, except where the file is no JSON, as after a merge conflict: a full generate writes it anew. The file is left alone when it already says so.
+Writes into `parser.json` which `grammar.json` and `parser.c` belong together, as one digest of both. Whoever runs a full `tree-sitter generate` in a `.smtree/` calls it once that has succeeded and `grammar.json` is pruned. tree-sitter writes `grammar.json` before it builds the tables, and `generate --no-parser` writes nothing else, so a killed generate or a hand-run one leaves files that don't match the record. What the last build recorded of its sources and its wasm stays, except where the file is no JSON, as after a merge conflict: a full generate writes it anew. The file is left alone when it already says so.
 
 ### `packages/codegen/src/transpile/compile-parser.ts::generatedFromCurrentGrammar`
 
-Whether the committed parser comes from the grammar as it is now. `parser.c` has to be the one generated from the `grammar.json` beside it (`recordGeneratedParser`), because the rest compares `grammar.json` alone. `transpileOverrides` writes into a scratch folder, and each file it writes (the entry, which names the top layer, the two configurations and the scanner) has to equal the committed one byte for byte. Then `tree-sitter generate --no-parser` writes the grammar's `grammar.json` there, and after the same pruning it has to equal the committed one too. A capture that renames a field changes it, as any edit of `grammar.sittir.ts` or of a rule function does. `gen --all` asks this wherever it leaves the parser as it is, with `--skip-ts-chain` or after `--transpile` alone, and stops with `stale-parser`: a native reader generated for one field beside a parser that writes another reads the slot as missing, and no type check sees it.
+Whether the committed parser comes from the grammar as it is now. `parser.c` has to be the one generated from the `grammar.json` beside it (`recordGeneratedParser`), because the rest compares `grammar.json` alone. `transpileOverrides` writes into a scratch folder, and each file it writes (the entry, which names the top layer, the two configurations and the scanner) has to equal the committed one byte for byte. Then `tree-sitter generate --no-parser` writes the grammar's `grammar.json` there, and after the same pruning it has to equal the committed one too. A capture that renames a field changes it, as any edit of `grammar.smtree.ts` or of a rule function does. `gen --all` asks this wherever it leaves the parser as it is, with `--skip-ts-chain` or after `--transpile` alone, and stops with `stale-parser`: a native reader generated for one field beside a parser that writes another reads the slot as missing, and no type check sees it.
 
 ### `packages/codegen/src/transpile/compile-parser.ts::builtUpstreamWasm`
 
-The grammar's `.sittir/upstream.wasm`, fresh when its bytes are the ones `upstream.json` records (`UpstreamRecord.wasm`). It does not compare the record's key with upstream's current inputs: computing the key runs tree-sitter, which is `ensureUpstreamWasm`'s work in the regen. Its readers are `ensureUpstreamWasm`, which rebuilds a stale file, and the loader (`compiler/generated-metadata.ts::upstreamLanguageOf`), which refuses one.
+The grammar's `.smtree/upstream.wasm`, fresh when its bytes are the ones `upstream.json` records (`UpstreamRecord.wasm`). It does not compare the record's key with upstream's current inputs: computing the key runs tree-sitter, which is `ensureUpstreamWasm`'s work in the regen. Its readers are `ensureUpstreamWasm`, which rebuilds a stale file, and the loader (`compiler/generated-metadata.ts::upstreamLanguageOf`), which refuses one.
 
 ### `packages/codegen/src/transpile/tree-sitter-cli.ts::RuntimeFloors`
 
-One text for each runtime sittir runs on, Node and Bun.
+One text for each runtime semmetree runs on, Node and Bun.
 
 ### `packages/codegen/src/transpile/tree-sitter-cli.ts::RUNTIME_FLOORS`
 
-The oldest Node and the oldest Bun sittir supports, read from `engines` in codegen's `package.json`. CI runs the suite on the newest release of Node's floor and on the Bun floor itself.
+The oldest Node and the oldest Bun semmetree supports, read from `engines` in codegen's `package.json`. CI runs the suite on the newest release of Node's floor and on the Bun floor itself.
 
 ### `packages/codegen/src/transpile/tree-sitter-cli.ts::versionParts`
 
@@ -626,7 +626,7 @@ Whether a version is at or above a floor, compared part by part as numbers.
 
 ### `packages/codegen/src/transpile/tree-sitter-cli.ts::grammarRuntimeViolation`
 
-Why tree-sitter can't evaluate the grammar with a runtime at a version, or `undefined` when it can or sittir does not know the runtime. The runtime is a name on `PATH` or a path, as `TREE_SITTER_JS_RUNTIME` gives it. A version below the floor is refused, and so is any path to Bun, which tree-sitter would call as it calls no other runtime by path and fail with Bun's own help text. Takes the version as a string, so the refusal is tested without spawning an old runtime.
+Why tree-sitter can't evaluate the grammar with a runtime at a version, or `undefined` when it can or semmetree does not know the runtime. The runtime is a name on `PATH` or a path, as `TREE_SITTER_JS_RUNTIME` gives it. A version below the floor is refused, and so is any path to Bun, which tree-sitter would call as it calls no other runtime by path and fail with Bun's own help text. Takes the version as a string, so the refusal is tested without spawning an old runtime.
 
 ### `packages/codegen/src/transpile/tree-sitter-cli.ts::runsGrammarWith`
 
@@ -646,8 +646,8 @@ Throws `grammarRuntimeViolation`'s message for the `node` or `bun` on `PATH`, wh
 
 ### `packages/codegen/src/transpile/source-parser.ts::buildSourceParser`
 
-Builds the parser of the completed authored layer, layer 1, for source-query validation. It generates in a scratch entry (`scratch-entry.ts::withScratchEntry`) whose `grammar.js` re-exports layer 1, reusing the package's settled base conflicts and its existing scanner and includes. The canonical WASM compiler builds that parser; its bytes are returned, and the scratch directory is removed on success or failure. The package's own `.sittir/` parser artifacts are never rewritten.
+Builds the parser of the completed authored layer, layer 1, for source-query validation. It generates in a scratch entry (`scratch-entry.ts::withScratchEntry`) whose `grammar.js` re-exports layer 1, reusing the package's settled base conflicts and its existing scanner and includes. The canonical WASM compiler builds that parser; its bytes are returned, and the scratch directory is removed on success or failure. The package's own `.smtree/` parser artifacts are never rewritten.
 
 ### `packages/codegen/src/transpile/scratch-entry.ts::withScratchEntry`
 
-Runs `run` in a scratch parser directory, `<tmp>/<grammar>/.sittir/`, whose `grammar.js` re-exports one of the package's layers by absolute file URL, beside a copy of the package's `tree-sitter.json`; the directory is removed after, whether `run` returns or throws. A `tree-sitter generate` there builds the chosen layer without touching the package's `.sittir/`, which holds the top layer's outputs. The layer's own relative imports, `resolutions.json` among them, resolve from the layer's file, so they are the package's.
+Runs `run` in a scratch parser directory, `<tmp>/<grammar>/.smtree/`, whose `grammar.js` re-exports one of the package's layers by absolute file URL, beside a copy of the package's `tree-sitter.json`; the directory is removed after, whether `run` returns or throws. A `tree-sitter generate` there builds the chosen layer without touching the package's `.smtree/`, which holds the top layer's outputs. The layer's own relative imports, `resolutions.json` among them, resolve from the layer's file, so they are the package's.

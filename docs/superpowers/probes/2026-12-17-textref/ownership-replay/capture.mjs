@@ -4,7 +4,7 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 const language = process.argv[2];
 assert(['rust', 'typescript', 'python'].includes(language));
-const repo = resolve(process.env.SITTIR);
+const repo = resolve(process.env.SMTREE);
 const C = await import(pathToFileURL(join(repo, 'packages/common/dist/record-cell.js')));
 const D = resolve(process.env.OUT);
 assert(!fs.existsSync(join(D, language + '.bin')) && !fs.existsSync(join(D, language + '.csv')));
@@ -20,7 +20,7 @@ function collect(key, pattern) {
 }
 switch (language) {
 	case 'rust':
-		collect('SITTIR', 'rust/crates/sittir-core/src/**/*.rs');
+		collect('SMTREE', 'rust/crates/semmetree-core/src/**/*.rs');
 		for (const crate of [
 			'serde_json-1.0.154',
 			'bytes-1.12.1',
@@ -33,7 +33,7 @@ switch (language) {
 		}
 		break;
 	case 'typescript':
-		for (const pkg of ['codegen', 'common', 'model']) collect('SITTIR', 'packages/' + pkg + '/src/**/*.ts');
+		for (const pkg of ['codegen', 'common', 'model']) collect('SMTREE', 'packages/' + pkg + '/src/**/*.ts');
 		break;
 	case 'python':
 		for (const prefix of ['', 'asyncio/', 'email/', 'multiprocessing/']) collect('PYTHON_STDLIB', prefix + '*.py');

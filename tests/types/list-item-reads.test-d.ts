@@ -1,5 +1,5 @@
 import { expectTypeOf } from 'vitest';
-import type { Engine } from '@sittir/types';
+import type { Engine } from '@semmetree/types';
 import type { CsharpAPI, CollectionElements } from '../../packages/csharp/src/index.ts';
 import type { JavaAPI, Resources } from '../../packages/java/src/index.ts';
 import type { ListPatternCasePatterns, PythonAPI, Types, WithClauseBare, WithClauseWithItems, WithItem } from '../../packages/python/src/index.ts';

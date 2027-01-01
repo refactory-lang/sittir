@@ -1,5 +1,5 @@
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
-import { CHOICE, PATTERN, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { CHOICE, PATTERN, STRING, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
 import { looseModule, type BuilderCall } from '../../__tests__/helpers/loose-module.ts';
 import {
@@ -10,7 +10,7 @@ import {
 	type AssembledNode,
 	type SeparatedListElementRule
 } from '../../compiler/model/node-map.ts';
-import type { RenderRule, SimplifiedRule } from '@sittir/model/rule';
+import type { RenderRule, SimplifiedRule } from '@semmetree/model/rule';
 import { flatten } from '../../compiler/flatten.ts';
 import {kindIdTablesOf, makeNodeMapWith, withIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import type { KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';

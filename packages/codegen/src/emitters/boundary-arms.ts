@@ -1,6 +1,6 @@
 import { layoutKindsRefOfText, type LayoutKindsRef } from '../compiler/model/layout-kinds.ts';
 import { isWhitespaceOnly } from './render-body.ts';
-import { type Body, type BodyNode } from '@sittir/model/render-body';
+import { type Body, type BodyNode } from '@semmetree/model/render-body';
 
 export type BoundarySide = 'before' | 'after';
 

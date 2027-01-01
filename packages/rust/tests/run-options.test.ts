@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import rust from '../src/index.ts';
 import { TSKindId } from '../src/types.ts';
-import { createEngine } from '@sittir/common';
-import { sharedEngine } from '@sittir/common/testing';
+import { createEngine } from '@semmetree/common';
+import { sharedEngine } from '@semmetree/common/testing';
 
 const rs = await sharedEngine(() => createEngine(rust));
 

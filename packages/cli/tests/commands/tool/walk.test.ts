@@ -1,9 +1,9 @@
 import { describe, it, expect, vi } from 'vitest';
 import { Command } from 'commander';
 
-vi.mock('@sittir/tools', () => ({ walk: vi.fn().mockResolvedValue(0) }));
+vi.mock('@semmetree/tools', () => ({ walk: vi.fn().mockResolvedValue(0) }));
 import { walk as walkCmd } from '../../../src/commands/tool/walk.ts';
-import { walk as runWalk } from '@sittir/tools';
+import { walk as runWalk } from '@semmetree/tools';
 
 describe('tool walk command', () => {
 	it('registers with expected options', () => {

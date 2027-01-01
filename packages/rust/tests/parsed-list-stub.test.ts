@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { coordinateOf } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { coordinateOf } from '@semmetree/common/utils';
 import { dataOf } from '../../common/src/handle.ts';
 import { isCoordinate } from '../../common/src/read.ts';
 import rust from '../src/index.ts';

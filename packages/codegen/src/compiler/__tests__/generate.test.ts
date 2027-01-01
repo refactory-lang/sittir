@@ -1,17 +1,17 @@
 import { readFileSync } from 'node:fs';
 import { beforeAll, describe, it, expect, vi } from 'vitest';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 
 vi.mock('../generated-metadata.ts', async () => {
 	const actual = await vi.importActual<typeof import('../generated-metadata.ts')>('../generated-metadata.ts');
 	return {
 		...actual,
 		loadGeneratedIdTables: vi.fn(async (grammar: string) => {
-			const parserCUrl = new URL(`../../../../../packages/${grammar}/.sittir/src/parser.c`, import.meta.url);
-			const grammarJsonUrl = new URL(`../../../../../packages/${grammar}/.sittir/src/grammar.json`, import.meta.url);
+			const parserCUrl = new URL(`../../../../../packages/${grammar}/.smtree/src/parser.c`, import.meta.url);
+			const grammarJsonUrl = new URL(`../../../../../packages/${grammar}/.smtree/src/grammar.json`, import.meta.url);
 			return actual.deriveGeneratedIdTablesFromParserCSource(
 				readFileSync(parserCUrl, 'utf8'),
-				`packages/${grammar}/.sittir/src/parser.c`,
+				`packages/${grammar}/.smtree/src/parser.c`,
 				JSON.parse(readFileSync(grammarJsonUrl, 'utf8'))
 			);
 		})
@@ -31,7 +31,7 @@ async function generateCapturingStderr(grammar: string): Promise<{ result: Gener
 		return true;
 	}) as typeof process.stderr.write;
 	try {
-		return { result: await generate({ grammar, outputDir: `${tmpdir()}/sittir-test-${grammar}` }), stderr };
+		return { result: await generate({ grammar, outputDir: `${tmpdir()}/semmetree-test-${grammar}` }), stderr };
 	} finally {
 		process.stderr.write = original;
 	}

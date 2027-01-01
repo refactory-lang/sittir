@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { evaluateSittirGrammar } from '../../__tests__/helpers/sittir-grammar.ts';
+import { evaluateSemmetreeGrammar } from '../../__tests__/helpers/semmetree-grammar.ts';
 
 let dir: string;
 let baseModule: string;
@@ -68,7 +68,7 @@ const VARIANTS = `edits: { declaration: { 'kind:/0': variant('plain', { default:
 
 describe('variants of a choice a field holds', () => {
 	it('hoist whole-arm by the field name, each variant keeping the field around its arm', async () => {
-		const { rules } = await evaluateSittirGrammar(baseModule, 'usingtest', VARIANTS);
+		const { rules } = await evaluateSemmetreeGrammar(baseModule, 'usingtest', VARIANTS);
 		const arms = rules.declaration as { type: string; members: { name: string; annotations?: Record<string, unknown> }[] };
 		expect(arms.type).toBe('CHOICE');
 		expect(arms.members.map((m) => [m.name, m.annotations?.variant, m.annotations?.default === true])).toEqual([
@@ -80,9 +80,9 @@ describe('variants of a choice a field holds', () => {
 	}, 120_000);
 
 	it('leave a rule that shares the hoisted arm on its own copy of the arm', async () => {
-		const unbound = await evaluateSittirGrammar(baseModule, 'usingtest');
+		const unbound = await evaluateSemmetreeGrammar(baseModule, 'usingtest');
 		expect(shape(unbound.rules.header)).toEqual(['(', { kind: ['using', 'declaration_arm'] }, { identifier: 'identifier' }, ')']);
-		const { rules } = await evaluateSittirGrammar(baseModule, 'usingtest', VARIANTS);
+		const { rules } = await evaluateSemmetreeGrammar(baseModule, 'usingtest', VARIANTS);
 		const [, kind] = shape(rules.header) as readonly Shape[];
 		const [, copy] = (kind as { kind: readonly string[] }).kind;
 		expect(copy).not.toBe('declaration_await');
@@ -92,7 +92,7 @@ describe('variants of a choice a field holds', () => {
 
 	it('keep one default when the declared default displaces one an earlier layer set', async () => {
 		const layered = `edits: { declaration: [{ 'kind:/0': arm.default }, { 'kind:/0': variant('plain'), 'kind:/1': variant('await', { default: true }) }] }`;
-		const { rules } = await evaluateSittirGrammar(baseModule, 'usingtest', layered);
+		const { rules } = await evaluateSemmetreeGrammar(baseModule, 'usingtest', layered);
 		const arms = rules.declaration as { members: { name: string; annotations?: Record<string, unknown> }[] };
 		expect(arms.members.map((m) => [m.name, m.annotations?.default === true])).toEqual([
 			['declaration_plain', false],
@@ -101,7 +101,7 @@ describe('variants of a choice a field holds', () => {
 	}, 120_000);
 
 	it('patch each arm in place when the field also sits deeper in the rule', async () => {
-		const { rules } = await evaluateSittirGrammar(nestedModule, 'nestedtest', `edits: { declaration: { 'kind:/0': variant('a'), 'kind:/1': variant('b') } }`);
+		const { rules } = await evaluateSemmetreeGrammar(nestedModule, 'nestedtest', `edits: { declaration: { 'kind:/0': variant('a'), 'kind:/1': variant('b') } }`);
 		const arms = { kind: ['declaration_a', 'declaration_b'] };
 		expect(shape(rules.declaration)).toEqual([arms, { identifier: 'identifier' }, { optional: '_declaration_optional1' }, ';']);
 		expect(shape(rules._declaration_optional1)).toEqual([',', arms]);
@@ -109,7 +109,7 @@ describe('variants of a choice a field holds', () => {
 	}, 120_000);
 
 	it('keep a default addressed from the end when each arm is patched in place', async () => {
-		const { rules } = await evaluateSittirGrammar(nestedModule, 'nestedtest', `edits: { declaration: { 'kind:/-2': variant('a'), 'kind:/-1': variant('b', { default: true }) } }`);
+		const { rules } = await evaluateSemmetreeGrammar(nestedModule, 'nestedtest', `edits: { declaration: { 'kind:/-2': variant('a'), 'kind:/-1': variant('b', { default: true }) } }`);
 		const defaults = (rule: unknown): unknown[] =>
 			((rule as { members: { type: string; content?: { members?: { name: string; annotations?: Record<string, unknown> }[] } }[] }).members.find((m) => m.type === 'FIELD')!.content!.members ?? []).map((m) => [m.name, m.annotations?.default === true]);
 		const expected = [
@@ -123,7 +123,7 @@ describe('variants of a choice a field holds', () => {
 
 describe('variants of the forms inside one form of a token', () => {
 	it('keep one default: the declared one displaces the one the forms start with', async () => {
-		const { rules } = await evaluateSittirGrammar(
+		const { rules } = await evaluateSemmetreeGrammar(
 			tokenModule,
 			'tokentest',
 			`edits: { rune: { 0: variant('plain', { default: true }), 1: variant('escaped'), '1/0': variant('hex'), '1/1': variant('simple', { default: true }) } }`

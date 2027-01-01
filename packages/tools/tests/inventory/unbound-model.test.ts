@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { grammarInput, resolveRoutes, type GrammarInput } from '@sittir/codegen/bindings';
+import { grammarInput, resolveRoutes, type GrammarInput } from '@semmetree/codegen/bindings';
 import { compileGrammarOf, evaluateGrammar, invoke } from '../../src/codegen-surface.ts';
 import { loadInputs } from '../../src/inventory/index.ts';
 

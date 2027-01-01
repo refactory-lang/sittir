@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { portableOn } from '@sittir/common/testing';
+import { createEngine } from '@semmetree/common';
+import { portableOn } from '@semmetree/common/testing';
 import rust from '../src/index.ts';
 
 const runtime = await portableOn(await createEngine(rust, { api: 'strict' }));

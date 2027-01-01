@@ -1,4 +1,4 @@
-import type { AnyUntypedNode, NodeMarker, QuerySlotEntry } from '@sittir/types';
+import type { AnyUntypedNode, NodeMarker, QuerySlotEntry } from '@semmetree/types';
 import { isCellPlace, isFlagPlace, type Arena, type BuiltPlaceRow } from './built-arena.ts';
 import { hydrateOn, type TreeEngineHandle } from './engine-scope.ts';
 import { dataOf, HANDLE, isObjectNode, isRecordPosition, resolveRoot, type ObjectLink, type RecordPosition } from './handle.ts';

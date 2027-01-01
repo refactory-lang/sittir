@@ -1,6 +1,6 @@
 import { type CommandModule, defineCommand } from '../../framework/command-module.ts';
 import { withRecursive } from '../../framework/options.ts';
-import { assertGrammar } from '@sittir/codegen/grammars';
+import { assertGrammar } from '@semmetree/codegen/grammars';
 
 export const traceRt: CommandModule = {
 	name: 'trace-rt',
@@ -9,7 +9,7 @@ export const traceRt: CommandModule = {
 		withRecursive(defineCommand(program, traceRt))
 			.argument('<grammar>', 'Grammar to trace')
 			.action(async (grammar: string, opts: { recursive: boolean }) => {
-				const { runTraceRtCli } = await import('@sittir/tools');
+				const { runTraceRtCli } = await import('@semmetree/tools');
 				await runTraceRtCli(assertGrammar(grammar), 'native', { recursive: opts.recursive });
 			});
 	}

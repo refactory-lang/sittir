@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
-import type { NodeModelRecord } from '@sittir/model/node-model';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
+import type { NodeModelRecord } from '@semmetree/model/node-model';
 import { relative } from 'node:path';
 import { bindingIssues, compileQuery } from './bindings.ts';
 import {
@@ -31,12 +31,12 @@ import {
 	type Vocabulary,
 	vocabularyDisagreements,
 	VOCABULARY_DIR
-} from '@sittir/codegen/bindings';
-import { REPO_ROOT, assertGrammar, grammarPackageDir } from '@sittir/codegen/grammars';
-import type { GrammarName } from '@sittir/model/grammars';
+} from '@semmetree/codegen/bindings';
+import { REPO_ROOT, assertGrammar, grammarPackageDir } from '@semmetree/codegen/grammars';
+import type { GrammarName } from '@semmetree/model/grammars';
 import { compileGrammarOf, evaluateGrammar, invoke, load } from '../codegen-surface.ts';
 import { readNodeModelFile } from '../validate/common.ts';
-import { formatGrammarDiagnostics } from '@sittir/model/grammar-diagnostics';
+import { formatGrammarDiagnostics } from '@semmetree/model/grammar-diagnostics';
 
 export { VOCABULARY_DIR, vocabularyDisagreements };
 export interface BindingsInventoryOptions {
@@ -141,8 +141,8 @@ export async function generatedLayerReport(grammars: readonly GrammarName[]): Pr
 		if (unsettled.length > 0) failed = true;
 		lines.push(
 			unsettled.length === 0
-				? `${grammar}: grammar.bindings.ts is enrich's fixpoint over grammar.sittir.ts`
-				: `${grammar}: grammar.bindings.ts is not enrich's fixpoint over grammar.sittir.ts\n${formatGrammarDiagnostics(unsettled)}`
+				? `${grammar}: grammar.bindings.ts is enrich's fixpoint over grammar.smtree.ts`
+				: `${grammar}: grammar.bindings.ts is not enrich's fixpoint over grammar.smtree.ts\n${formatGrammarDiagnostics(unsettled)}`
 		);
 	}
 	return { failed, text: lines.join('\n') };

@@ -20,7 +20,7 @@ describe('collectOrphanedRules', () => {
 		expect(collectOrphanedRules(rules, new Set(['kept']))).toEqual([]);
 	});
 
-	it('treats sittir\'s empty choice the same as tree-sitter\'s blank', () => {
+	it('treats semmetree\'s empty choice the same as tree-sitter\'s blank', () => {
 		const rules = { program: sym('identifier'), identifier: { type: 'PATTERN', value: 'x' }, match_block_empty: { type: 'CHOICE', members: [] } };
 		expect(collectOrphanedRules(rules, new Set())).toEqual(['match_block_empty']);
 	});

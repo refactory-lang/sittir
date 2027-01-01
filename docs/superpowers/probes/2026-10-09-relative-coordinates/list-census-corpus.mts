@@ -2,10 +2,10 @@
 // counted on every node a full-depth read returns, as absent, empty or holding items.
 // Run from a checkout root: pnpm exec tsx docs/superpowers/probes/2026-10-09-relative-coordinates/list-census-corpus.mts
 import { readdirSync, readFileSync } from 'node:fs';
-import { createEngine } from '@sittir/common';
-import python from '@sittir/python';
-import rust from '@sittir/rust';
-import typescript from '@sittir/typescript';
+import { createEngine } from '@semmetree/common';
+import python from '@semmetree/python';
+import rust from '@semmetree/rust';
+import typescript from '@semmetree/typescript';
 import { loadCorpusEntries } from '../../../../packages/tools/src/validate/common.ts';
 
 function optionalListKeys(grammar: string): Map<number, readonly string[]> {

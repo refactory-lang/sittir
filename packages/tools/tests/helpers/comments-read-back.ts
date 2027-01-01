@@ -4,7 +4,7 @@
 // where none is, or the parser refuses valid source there. The lists may only
 // shrink.
 import { expect } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { languageByName } from '../../src/languages.ts';
 import { loadCorpusEntries } from '../../src/validate/common.ts';
 

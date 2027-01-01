@@ -2,12 +2,12 @@
  * Type-level pins: a word whose literal text its slot refuses is a compile error where it is placed; a word the slot
  * admits, or whose text is only known at run time, is accepted.
  *
- * Compile-time only: `pnpm --filter @sittir/typescript type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/typescript type-check`.
  */
 
 import type * as T from '../src/types.ts';
 import typescript from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const ts = await createEngine(typescript);
 const strict = await createEngine(typescript, { api: 'strict' });

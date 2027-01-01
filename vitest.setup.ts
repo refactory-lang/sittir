@@ -2,9 +2,9 @@
  * Global vitest setup — ensure every grammar has its override parser before
  * any test runs.
  *
- * `.sittir/parser.wasm` is committed, and every regen rebuilds it after its
+ * `.smtree/parser.wasm` is committed, and every regen rebuilds it after its
  * own `tree-sitter generate`. Setup is a backstop for a parser that is missing
- * or that `.sittir/parser.json` does not record as built from the sources and
+ * or that `.smtree/parser.json` does not record as built from the sources and
  * bytes it holds now: without it, validators that call `loadLanguageForGrammar`
  * would fall back to the base WASM, which lacks override fields. A fresh wasm
  * is never rebuilt here, so a grammar edit reaches tests through a regen.
@@ -23,7 +23,7 @@ let sharedGenerated: string | undefined;
 
 export async function setup(project: TestProject) {
 	if (!project.vitest.config.watch) {
-		sharedGenerated = mkdtempSync(join(tmpdir(), 'sittir-shared-generated-'));
+		sharedGenerated = mkdtempSync(join(tmpdir(), 'semmetree-shared-generated-'));
 		process.env[SHARED_GENERATED_ENV] = sharedGenerated;
 	}
 
@@ -36,7 +36,7 @@ export async function setup(project: TestProject) {
 	// 30-50s wall-clock even when nothing changed (verified locally),
 	// versus ~2s for every TS package combined. Native binary staleness
 	// is a separate, much rarer concern (requires actual Rust source
-	// changes) already handled by the project's own SITTIR_NATIVE_DEBUG /
+	// changes) already handled by the project's own SMTREE_NATIVE_DEBUG /
 	// validate:native discipline — not something this global test setup
 	// should pay for on every run. Tests resolve via tsconfig paths (tsx
 	// runtime) in the common case anyway; only a handful of root-level
@@ -46,10 +46,10 @@ export async function setup(project: TestProject) {
 	// exact command moments earlier — rebuilding here is pure redundancy.
 	// (Historically the redundant rebuild also amplified a napi-rs
 	// index.d.ts nondeterminism bug; that root cause is fixed at
-	// `rust/crates/sittir-core/build.rs` — see its doc comment.)
+	// `rust/crates/semmetree-core/build.rs` — see its doc comment.)
 	// Local dev runs are unaffected and keep rebuilding here as before.
-	if (!process.env.CI && process.env.SITTIR_SKIP_TS_BUILD === '1') {
-		console.warn('[vitest-setup] SITTIR_SKIP_TS_BUILD set — not rebuilding packages/** dist');
+	if (!process.env.CI && process.env.SMTREE_SKIP_TS_BUILD === '1') {
+		console.warn('[vitest-setup] SMTREE_SKIP_TS_BUILD set — not rebuilding packages/** dist');
 	} else if (!process.env.CI) {
 		const t0 = Date.now();
 		try {
@@ -61,7 +61,7 @@ export async function setup(project: TestProject) {
 			const output = err instanceof Error && 'stdout' in err && 'stderr' in err ? `${err.stdout}${err.stderr}` : String(err);
 			throw new Error(
 				'[vitest-setup] pnpm --filter ./packages/** -r run build failed; tests would run against stale dist. ' +
-					'Fix the build, or set SITTIR_SKIP_TS_BUILD=1 to run without rebuilding.\n' +
+					'Fix the build, or set SMTREE_SKIP_TS_BUILD=1 to run without rebuilding.\n' +
 					output,
 				{ cause: err }
 			);

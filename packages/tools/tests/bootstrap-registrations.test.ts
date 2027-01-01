@@ -1,8 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { REPO_ROOT, allGrammars } from '@sittir/codegen/grammars';
-import { GRAMMAR_SHAPE_EMIT_SCRIPT } from '@sittir/model/grammars';
+import { REPO_ROOT, allGrammars } from '@semmetree/codegen/grammars';
+import { GRAMMAR_SHAPE_EMIT_SCRIPT } from '@semmetree/model/grammars';
 import { assertShapesCanBeEmitted, bootstrapGrammar, installCommands, plannedRegistrations } from '../src/bootstrap/grammar.ts';
 
 const SCRATCH = 'zzprobe';
@@ -20,10 +20,10 @@ describe('grammar registrations', () => {
 		expect([...edits.keys()]).toEqual(REGISTRATION_FILES);
 		expect(edits.get('tsconfig.json')).toContain(`{ "path": "./packages/${SCRATCH}/tsconfig.build.json" },`);
 		const manifest = JSON.parse(edits.get('packages/tools/package.json')!) as { dependencies: Record<string, string> };
-		expect(manifest.dependencies[`@sittir/${SCRATCH}`]).toBe('workspace:*');
+		expect(manifest.dependencies[`@semmetree/${SCRATCH}`]).toBe('workspace:*');
 		expect(Object.keys(manifest.dependencies)).toEqual(Object.keys(manifest.dependencies).sort());
 		const languages = edits.get('packages/tools/src/languages.ts')!;
-		expect(languages).toContain(`import type { ZzprobeAPI } from '@sittir/${SCRATCH}';\n`);
+		expect(languages).toContain(`import type { ZzprobeAPI } from '@semmetree/${SCRATCH}';\n`);
 		expect(languages).toContain(`\treadonly ${SCRATCH}: ZzprobeAPI;\n`);
 	});
 });

@@ -1,5 +1,5 @@
 import { afterAll, describe, expect, it, vi } from 'vitest';
-import { isCoordinate, sideOf } from '@sittir/common/utils';
+import { isCoordinate, sideOf } from '@semmetree/common/utils';
 import {
 	buildFactoryNodeFromReference,
 	buildReadHandle,
@@ -15,7 +15,7 @@ import {
 } from '../common.ts';
 import { releaseTrackedEngines } from '../../../tests/helpers/track-engines.ts';
 
-vi.mock('@sittir/common', async (importOriginal) => (await import('../../../tests/helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@sittir/common')>()));
+vi.mock('@semmetree/common', async (importOriginal) => (await import('../../../tests/helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@semmetree/common')>()));
 afterAll(releaseTrackedEngines);
 
 /** Comments on their own lines: at a file's edges, between statements and in a childless node, laid out by the layout runs their sides carry. */

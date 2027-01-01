@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { PortableBuildArm, PortableSlotRoute } from '@sittir/model/portable-table';
+import type { PortableBuildArm, PortableSlotRoute } from '@semmetree/model/portable-table';
 import { bootstrapDir, isBootstrapped } from '../../../bootstrap/bootstrap.ts';
 import { emitThroughPin } from './support.ts';
 
@@ -41,7 +41,7 @@ const pickIn = (...arms: readonly PortableBuildArm[]): string => {
 		grammar: 'python',
 		node: 'PythonNode',
 		map: 'PythonMap',
-		imports: { vocabulary: '@sittir/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@sittir/common/portable/utils', nodes: '@sittir/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@sittir/types', words: '../refused-words.js' },
+		imports: { vocabulary: '@semmetree/types/vocabulary', builders: '../ir-strict.js', map: './map.js', utils: '@semmetree/common/portable/utils', nodes: '@semmetree/common/utils', types: '../types.js', internal: '../types-internal.js', surface: '@semmetree/types', words: '../refused-words.js' },
 		table: {
 			builders: { declared: 'config', called: 'config', ...Object.fromEntries(items.map(([, , builder]) => [builder, 'nullary'])) },
 			paths: { [PATH]: { root: true, arms: [...arms] }, ...Object.fromEntries(items.map(([path, kind, builder]) => [path, nullary(kind, builder)])) }

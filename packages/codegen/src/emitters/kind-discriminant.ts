@@ -3,9 +3,9 @@ import type { TypeExpression } from './inputs/type-expression.ts';
 import { literalType, printTypeExpression, qualifiedIdentifier } from './type-expression.ts';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import type { GeneratedIdTables, GeneratedKindEntry } from '../dsl/symbol-table.ts';
-import { findEntryForLiteralText, findOwnKindEntry } from '@sittir/model/symbol-table';
+import { findEntryForLiteralText, findOwnKindEntry } from '@semmetree/model/symbol-table';
 import { kindIdText } from '../compiler/model/node-map.ts';
-import { ERROR_KIND_ID, ERROR_KIND_NAME } from '@sittir/model/error-kind';
+import { ERROR_KIND_ID, ERROR_KIND_NAME } from '@semmetree/model/error-kind';
 import { findKindEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import type { KindRefInput } from './inputs/guards.ts';
 

@@ -4,11 +4,11 @@
  * yields; then the native reads made while wrapping, and the nodes and wrappers the wrapped node
  * reaches through its stored slots, by kind.
  *
- *   cd <checkout> && SITTIR_ROOT=$PWD pnpm exec tsx --expose-gc <this file> <rust source file>
+ *   cd <checkout> && SMTREE_ROOT=$PWD pnpm exec tsx --expose-gc <this file> <rust source file>
  */
 import { readFileSync } from 'node:fs';
 
-const ROOT = process.env.SITTIR_ROOT ?? process.cwd();
+const ROOT = process.env.SMTREE_ROOT ?? process.cwd();
 const gc = (globalThis as { gc?: () => void }).gc;
 if (!gc) throw new Error('run with --expose-gc');
 const { createEngine } = (await import(`${ROOT}/packages/common/src/index.ts`)) as { createEngine: (l: unknown) => Promise<any> };

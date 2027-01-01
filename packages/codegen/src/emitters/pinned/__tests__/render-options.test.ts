@@ -34,12 +34,12 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the render options through the
 		const { text, diagnostics } = emitThroughPin('src/render/options.rs', empty);
 		expect(diagnostics).toEqual([]);
 		for (const line of [
-			'use ::sittir_core::types::{Delimiter, EdgeRow, FieldId, FlankId, KindId, SiteId};',
+			'use ::semmetree_core::types::{Delimiter, EdgeRow, FieldId, FlankId, KindId, SiteId};',
 			'pub static EDGE_ROWS: &[Option<EdgeRow>] = &[None, Some(EdgeRow(0))];',
 			'pub const LEAF_EDGES: &[u16] = &[257];',
 			'KindId(3) => "\\n",',
 			'pub static SEAT_WRAPPERS: &[Option<SeatPath>] = &[Some(SeatPath::Field(FieldId(7)))];',
-			'Some(::sittir_core::layout_kinds::LayoutKinds::TIGHT), Some(::sittir_core::layout_kinds::LayoutKinds::from_bits(120))',
+			'Some(::semmetree_core::layout_kinds::LayoutKinds::TIGHT), Some(::semmetree_core::layout_kinds::LayoutKinds::from_bits(120))',
 			'..ResolvedOptions::default()',
 			'fn a_value_the_site_does_not_admit_is_refused_with_its_path()',
 			'Err("options: no \\"a\\"".to_string())'

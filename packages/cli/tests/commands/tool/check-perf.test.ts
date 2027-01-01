@@ -1,9 +1,9 @@
 import { describe, it, expect, vi } from 'vitest';
 import { Command } from 'commander';
 
-vi.mock('@sittir/tools', () => ({ checkPerf: vi.fn().mockResolvedValue(0) }));
+vi.mock('@semmetree/tools', () => ({ checkPerf: vi.fn().mockResolvedValue(0) }));
 import { checkPerf as checkPerfCmd } from '../../../src/commands/tool/check-perf.ts';
-import { checkPerf as runCheckPerf } from '@sittir/tools';
+import { checkPerf as runCheckPerf } from '@semmetree/tools';
 
 describe('tool check-perf command', () => {
 	it('registers command named check-perf', () => {

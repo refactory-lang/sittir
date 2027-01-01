@@ -6,7 +6,7 @@ import { REPO_ROOT } from '../../grammars.ts';
 import { explainFiles, pinnedTypeEscapes } from '../pinned-types.ts';
 
 function project(admitted = 'export type Table = { readonly paths: number };\n', pinnedSource = 'export declare const pinned: number;\n'): { readonly checkout: string; readonly sibling: string; readonly pinned: string } {
-	const top = realpathSync(mkdtempSync(join(tmpdir(), 'sittir-pinned-types-')));
+	const top = realpathSync(mkdtempSync(join(tmpdir(), 'semmetree-pinned-types-')));
 	const checkout = join(top, 'checkout');
 	const sibling = join(top, 'sibling');
 	const pinned = join(top, 'pinned');
@@ -14,52 +14,52 @@ function project(admitted = 'export type Table = { readonly paths: number };\n',
 		mkdirSync(dirname(path), { recursive: true });
 		writeFileSync(path, text);
 	};
-	file(join(pinned, 'packages', 'pinned', 'package.json'), JSON.stringify({ name: '@sittir/pinned' }));
+	file(join(pinned, 'packages', 'pinned', 'package.json'), JSON.stringify({ name: '@semmetree/pinned' }));
 	file(join(pinned, 'packages', 'pinned', 'index.d.ts'), pinnedSource);
-	file(join(sibling, 'packages', 'common', 'package.json'), JSON.stringify({ name: '@sittir/common', types: './index.d.ts' }));
+	file(join(sibling, 'packages', 'common', 'package.json'), JSON.stringify({ name: '@semmetree/common', types: './index.d.ts' }));
 	file(join(sibling, 'packages', 'common', 'index.d.ts'), 'export declare const common: number;\n');
-	mkdirSync(join(sibling, 'node_modules', '@sittir'), { recursive: true });
-	symlinkSync(join(sibling, 'packages', 'common'), join(sibling, 'node_modules', '@sittir', 'common'));
-	file(join(checkout, 'packages', 'codegen', 'package.json'), JSON.stringify({ name: '@sittir/codegen' }));
-	file(join(checkout, 'packages', 'other', 'package.json'), JSON.stringify({ name: '@sittir/other' }));
-	file(join(checkout, 'packages', 'codegen', 'node_modules', '@sittir', 'nested', 'package.json'), JSON.stringify({ name: '@sittir/nested' }));
-	file(join(checkout, 'packages', 'codegen', 'node_modules', '@sittir', 'nested', 'index.d.ts'), 'export declare const nested: number;\n');
+	mkdirSync(join(sibling, 'node_modules', '@semmetree'), { recursive: true });
+	symlinkSync(join(sibling, 'packages', 'common'), join(sibling, 'node_modules', '@semmetree', 'common'));
+	file(join(checkout, 'packages', 'codegen', 'package.json'), JSON.stringify({ name: '@semmetree/codegen' }));
+	file(join(checkout, 'packages', 'other', 'package.json'), JSON.stringify({ name: '@semmetree/other' }));
+	file(join(checkout, 'packages', 'codegen', 'node_modules', '@semmetree', 'nested', 'package.json'), JSON.stringify({ name: '@semmetree/nested' }));
+	file(join(checkout, 'packages', 'codegen', 'node_modules', '@semmetree', 'nested', 'index.d.ts'), 'export declare const nested: number;\n');
 	file(join(checkout, 'node_modules', 'third', 'package.json'), JSON.stringify({ name: 'third', types: './index.d.ts' }));
 	file(join(checkout, 'node_modules', 'third', 'index.d.ts'), 'export declare const third: number;\n');
-	file(join(checkout, 'packages', 'live', 'package.json'), JSON.stringify({ name: '@sittir/live', types: './index.d.ts', exports: { '.': { types: './index.d.ts' } } }));
+	file(join(checkout, 'packages', 'live', 'package.json'), JSON.stringify({ name: '@semmetree/live', types: './index.d.ts', exports: { '.': { types: './index.d.ts' } } }));
 	file(join(checkout, 'packages', 'live', 'index.d.ts'), 'export declare const live: number;\n');
 	file(join(checkout, 'packages', 'live', 'ref.d.ts'), 'declare const referenced: number;\n');
 	file(join(checkout, 'packages', 'live', 'root.d.ts'), 'declare const rooted: number;\n');
 	file(join(checkout, 'packages', 'other', 'other.ts'), 'export const other = 1;\n');
-	file(join(checkout, 'packages', 'types', 'package.json'), JSON.stringify({ name: '@sittir/types' }));
+	file(join(checkout, 'packages', 'types', 'package.json'), JSON.stringify({ name: '@semmetree/types' }));
 	file(join(checkout, 'packages', 'types', 'src', 'query-plan.ts'), admitted);
 	file(join(checkout, 'packages', 'types', 'src', 'query.ts'), 'export type Query = number;\n');
 	file(join(checkout, 'packages', 'codegen', 'helper.ts'), 'export const helper = 1;\n');
-	file(join(checkout, 'packages', 'model', 'package.json'), JSON.stringify({ name: '@sittir/model', exports: { './render-body': './src/render-body.ts' } }));
+	file(join(checkout, 'packages', 'model', 'package.json'), JSON.stringify({ name: '@semmetree/model', exports: { './render-body': './src/render-body.ts' } }));
 	file(join(checkout, 'packages', 'model', 'src', 'render-body.ts'), "import { arm } from './join-arm.ts';\nexport const body = arm;\n");
 	file(join(checkout, 'packages', 'model', 'src', 'join-arm.ts'), 'export const arm = 1;\n');
 	file(
 		join(checkout, 'packages', 'codegen', 'emit', 'main.ts'),
 		[
 			'/// <reference path="../../live/ref.d.ts" />',
-			"import { pinned } from '@sittir/pinned';",
-			"import { live } from '@sittir/live';",
+			"import { pinned } from '@semmetree/pinned';",
+			"import { live } from '@semmetree/live';",
 			'import { helper } from "../helper.ts";',
 			"import { other } from '../../other/other.ts';",
 			"import { common } from '../../../../sibling/packages/common/index.ts';",
 			"import { third } from 'third';",
-			"import { nested } from '../node_modules/@sittir/nested/index.d.ts';",
+			"import { nested } from '../node_modules/@semmetree/nested/index.d.ts';",
 			"import type { Table } from '../../types/src/query-plan.ts';",
 			"import type { Query } from '../../types/src/query.ts';",
-			"import { body } from '@sittir/model/render-body';",
+			"import { body } from '@semmetree/model/render-body';",
 			'export type Input = [Table, Query];',
 			'export const sum = pinned + live + helper + other + common + third + nested + referenced + rooted + body;',
 			''
 		].join('\n')
 	);
-	mkdirSync(join(checkout, 'node_modules', '@sittir'), { recursive: true });
-	symlinkSync(join(checkout, 'packages', 'live'), join(checkout, 'node_modules', '@sittir', 'live'));
-	symlinkSync(join(checkout, 'packages', 'model'), join(checkout, 'node_modules', '@sittir', 'model'));
+	mkdirSync(join(checkout, 'node_modules', '@semmetree'), { recursive: true });
+	symlinkSync(join(checkout, 'packages', 'live'), join(checkout, 'node_modules', '@semmetree', 'live'));
+	symlinkSync(join(checkout, 'packages', 'model'), join(checkout, 'node_modules', '@semmetree', 'model'));
 	file(
 		join(checkout, 'tsconfig.json'),
 		JSON.stringify({
@@ -68,9 +68,9 @@ function project(admitted = 'export type Table = { readonly paths: number };\n',
 				moduleResolution: 'nodenext',
 				noEmit: true,
 				allowImportingTsExtensions: true,
-				types: ['@sittir/live', 'common'],
-				typeRoots: [join(checkout, 'node_modules'), join(sibling, 'node_modules', '@sittir')],
-				paths: { '@sittir/pinned': [join(pinned, 'packages', 'pinned', 'index.d.ts')] }
+				types: ['@semmetree/live', 'common'],
+				typeRoots: [join(checkout, 'node_modules'), join(sibling, 'node_modules', '@semmetree')],
+				paths: { '@semmetree/pinned': [join(pinned, 'packages', 'pinned', 'index.d.ts')] }
 			},
 			include: ['packages/codegen/emit'],
 			files: ['packages/live/root.d.ts']
@@ -92,7 +92,7 @@ describe('the pinned build\'s type boundary', () => {
 				join(checkout, 'packages', 'other', 'other.ts'),
 				join(checkout, 'packages', 'types', 'src', 'query.ts'),
 				join(sibling, 'packages', 'common', 'index.d.ts'),
-				join(checkout, 'packages', 'codegen', 'node_modules', '@sittir', 'nested', 'index.d.ts')
+				join(checkout, 'packages', 'codegen', 'node_modules', '@semmetree', 'nested', 'index.d.ts')
 			].sort()
 		);
 		const reasons = escapes.map(({ reason }) => reason).join('\n');
@@ -110,9 +110,9 @@ describe('the pinned build\'s type boundary', () => {
 	});
 
 	it('treats a workspace model file a pinned file imports as an escape', () => {
-		const { checkout, pinned } = project(undefined, "import type { body } from '@sittir/model/render-body';\nexport declare const pinned: typeof body;\n");
-		mkdirSync(join(pinned, 'node_modules', '@sittir'), { recursive: true });
-		symlinkSync(join(checkout, 'packages', 'model'), join(pinned, 'node_modules', '@sittir', 'model'));
+		const { checkout, pinned } = project(undefined, "import type { body } from '@semmetree/model/render-body';\nexport declare const pinned: typeof body;\n");
+		mkdirSync(join(pinned, 'node_modules', '@semmetree'), { recursive: true });
+		symlinkSync(join(checkout, 'packages', 'model'), join(pinned, 'node_modules', '@semmetree', 'model'));
 		const cwd = process.cwd();
 		const escapes = pinnedTypeEscapes(explainFiles(join(checkout, 'tsconfig.json'), cwd), { cwd, checkout, pinned });
 		const model = escapes.find(({ file }) => file === join(checkout, 'packages', 'model', 'src', 'render-body.ts'));
@@ -151,7 +151,7 @@ describe('the pinned build\'s type boundary', () => {
 		const emitters = join(REPO_ROOT, 'packages', 'codegen', 'src', 'emitters');
 		const files = ['inputs', 'pinned'].flatMap((dir) => readdirSync(join(emitters, dir)).filter((name) => name.endsWith('.ts')).map((name) => join(emitters, dir, name)));
 		const fromPin = files.flatMap((file) =>
-			[...readFileSync(file, 'utf8').matchAll(/import (?:type )?\{([^}]*)\} from '@sittir\/types';/g)].flatMap((match) =>
+			[...readFileSync(file, 'utf8').matchAll(/import (?:type )?\{([^}]*)\} from '@semmetree\/types';/g)].flatMap((match) =>
 				match[1]!.split(',').map((name) => name.trim().split(/\s+as\s+/)[0]!).filter((name) => declared.has(name)).map((name) => `${file}: ${name}`)
 			)
 		);

@@ -1,9 +1,9 @@
-import type { PortableCondition } from '@sittir/model/portable-read-table';
-import type { QueryPlan, QuerySubject, SlotModifierRefusal, SlotModifierTest, SlotSubject } from '@sittir/types';
+import type { PortableCondition } from '@semmetree/model/portable-read-table';
+import type { QueryPlan, QuerySubject, SlotModifierRefusal, SlotModifierTest, SlotSubject } from '@semmetree/types';
 import { emitShapeFailure } from '../../../compiler/diagnostics/emit-diagnostics.ts';
 import { WILDCARD } from '../../../bindings/facts.ts';
 import { capturedKinds, type SlotRoute } from '../../../bindings/routes.ts';
-import { type SlotStep } from '@sittir/model/node-model-portable';
+import { type SlotStep } from '@semmetree/model/node-model-portable';
 import { storageNodeOf, type AssembledNode, type AssembledNonterminal } from '../../../compiler/model/node-map.ts';
 import { keywordTestOf, loweredPlan, type PresenceKeywordOf, type SlotSubjectOf } from './read-tests.ts';
 

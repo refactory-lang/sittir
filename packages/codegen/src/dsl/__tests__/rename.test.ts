@@ -4,7 +4,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { evaluateDsl } from '../evaluate.ts';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import { runTreeSitterCliCapturing } from '../../transpile/tree-sitter-cli.ts';
 import { verbCtxOf } from '../verbs/copy.ts';
 import { renameMapOf, type Effect } from '../verbs/effects.ts';
@@ -221,7 +221,7 @@ describe('a rename of a factoryInline kind is refused, and a second rename in th
 
 describe('the CLI generates a layer-2 rename with the pinned tree-sitter', () => {
 	it('generates binary_op with binary_expression blank, and no binary_expression node type', () => {
-		const dir = mkdtempSync(join(tmpdir(), 'sittir-rename-cli-'));
+		const dir = mkdtempSync(join(tmpdir(), 'semmetree-rename-cli-'));
 		try {
 			writeFileSync(join(dir, 'grammar.js'), `export { default } from ${JSON.stringify(pathToFileURL(chain('rename-layer2.ts')).href)};\n`);
 			writeFileSync(join(dir, 'package.json'), JSON.stringify({ name: 'tree-sitter-rename', type: 'module' }));

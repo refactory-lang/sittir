@@ -1,4 +1,4 @@
-// Byte-level design oracle, deliberately independent of the Sittir runtime.
+// Byte-level design oracle, deliberately independent of the Semmetree runtime.
 // A string target models final bytes after the writer has checked both joins.
 import assert from "node:assert/strict";
 const buf = (s) => Buffer.from(s, "utf8");

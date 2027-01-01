@@ -9,34 +9,34 @@
  *
  * Single grammar, deep mode (default):
  * ```sh
- * sittir dump-ast-mismatches
+ * semmetree dump-ast-mismatches
  * ```
  *
  * Compare deep vs shallow — find entries that pass shallow but fail deep:
  * ```sh
- * sittir dump-ast-mismatches --grammar rust --mode diff
+ * semmetree dump-ast-mismatches --grammar rust --mode diff
  * ```
  *
  * Cluster mismatches by message pattern and print a histogram:
  * ```sh
- * sittir dump-ast-mismatches --grammar rust --cluster
+ * semmetree dump-ast-mismatches --grammar rust --cluster
  * ```
  *
  * Inspect one entry's INPUT vs RENDERED:
  * ```sh
- * sittir dump-ast-mismatches --grammar rust --filter 'Functions with mutable parameters'
+ * semmetree dump-ast-mismatches --grammar rust --filter 'Functions with mutable parameters'
  * ```
  *
  * Every stable grammar at once:
  * ```sh
- * sittir dump-ast-mismatches --all-grammars --cluster
+ * semmetree dump-ast-mismatches --all-grammars --cluster
  * ```
  */
 
 
 
-import { assertGrammar, stableGrammars } from '@sittir/codegen/grammars';
-import type { GrammarName } from '@sittir/model/grammars';
+import { assertGrammar, stableGrammars } from '@semmetree/codegen/grammars';
+import type { GrammarName } from '@semmetree/model/grammars';
 type Mode = 'deep' | 'shallow' | 'diff';
 
 export interface DumpAstMismatchesOptions {

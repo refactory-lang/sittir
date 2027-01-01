@@ -1,8 +1,8 @@
 import type { NodeMap } from '../types.ts';
 import { emitShapeFailure, emitShapeFailures, type EmitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
-import { findEntryForLiteralText, type KindEntryLike } from '@sittir/model/symbol-table';
-import { STRING } from '@sittir/model/rule-types'; // @rule-type-consts
-import type { SeamOrigin } from '@sittir/model/rule';
+import { findEntryForLiteralText, type KindEntryLike } from '@semmetree/model/symbol-table';
+import { STRING } from '@semmetree/model/rule-types'; // @rule-type-consts
+import type { SeamOrigin } from '@semmetree/model/rule';
 import { DELIMITER_LABEL, SEPARATOR_LABEL, VARIANT_LABEL } from '../../dsl/primitives/spacing.ts';
 import {
 	storageNodeOf,
@@ -26,7 +26,7 @@ import { readOptionsBlock, runDeclarationsOf, type OptionsConfig } from '../../d
 import { addressSegments, addressSites, matchAddress, optionSlotsOf, optionTargetOf, resolveLabels } from './site-addresses.ts';
 import { supertypeMembersByDisplayName } from './supertype-members.ts';
 import { RUN_SEGMENT, type PreferenceSegment } from '../../dsl/primitives/preference-path.ts';
-import type { SpacingAddress } from '@sittir/model/spacing';
+import type { SpacingAddress } from '@semmetree/model/spacing';
 import { displayNameOf, displayNameOfEntry, displayOfParserName, displayedKinds } from './display-name.ts';
 
 const UNDECLARED_ARM = '';

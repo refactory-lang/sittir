@@ -1,4 +1,4 @@
-import type { PortableValueBuild } from '@sittir/model/portable-table';
+import type { PortableValueBuild } from '@semmetree/model/portable-table';
 
 export interface PortableEmitSlot {
 	readonly paths: readonly string[];

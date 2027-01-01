@@ -1,6 +1,6 @@
 import { portablePathHasFacts, portableRowHasFacts } from '../../../bindings/read-entries.ts';
 import { aliasTargets, byCodepoint, type VocabularyAlias } from '../../../bindings/vocabulary.ts';
-import type { NamespaceLevel } from '@sittir/model/node-model-portable';
+import type { NamespaceLevel } from '@semmetree/model/node-model-portable';
 
 export interface NamespaceNode {
 	readonly path: string;

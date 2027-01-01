@@ -1,4 +1,4 @@
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import csharp from '../src/index.ts';
 
 const loose = await createEngine(csharp);

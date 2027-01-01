@@ -7,7 +7,7 @@ export const syncBase: CommandModule = {
 		defineCommand(program, syncBase)
 			.option('--base <ref>', 'The ref to merge (fetched first when it names a remote)', 'origin/master')
 			.action(async (opts: { base: string }) => {
-				const { syncBase: runSyncBase } = await import('@sittir/tools');
+				const { syncBase: runSyncBase } = await import('@semmetree/tools');
 				const code = await runSyncBase({ base: opts.base });
 				if (code !== 0) process.exitCode = code;
 			});

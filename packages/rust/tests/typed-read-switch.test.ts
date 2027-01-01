@@ -2,8 +2,8 @@
 // written while an untouched sibling keeps its tokens in order, and a read
 // text leaf crosses plain.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { treeTokenOf } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { treeTokenOf } from '@semmetree/common/utils';
 import rust from '../src/index.ts';
 
 const rs = await createEngine(rust);

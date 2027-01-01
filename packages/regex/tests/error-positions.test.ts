@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { isErrorNode } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { isErrorNode } from '@semmetree/common/utils';
 import regex from '../src/index.ts';
 
 const sideEntryOf = (node: object): object | undefined => {

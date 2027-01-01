@@ -3,9 +3,9 @@
 //! compare the query's field routes did, a walk that builds each `Child` on
 //! the stack, and the query's walk through the kind's router (`Router`), each
 //! child routed on the stack. Usage: routes_cost <file.rs> [reps]
-use sittir_core::read::{display_id, index_of, routes_at, Child, ReadTransport, Route, Router};
-use sittir_core::types::{FieldId, KindId};
-use sittir_rust::render::AnyTransport;
+use semmetree_core::read::{display_id, index_of, routes_at, Child, ReadTransport, Route, Router};
+use semmetree_core::types::{FieldId, KindId};
+use semmetree_rust::render::AnyTransport;
 use std::hint::black_box;
 use std::time::Instant;
 
@@ -15,7 +15,7 @@ fn main() {
     let reps: usize = args.next().map_or(5, |r| r.parse().unwrap());
     let source = std::fs::read_to_string(&path).unwrap();
     let mut parser = tree_sitter::Parser::new();
-    parser.set_language(&sittir_rust::language()).unwrap();
+    parser.set_language(&semmetree_rust::language()).unwrap();
     let tree = parser.parse(&source, None).unwrap();
     let total = tree.root_node().descendant_count() as u32;
     println!("{path}: {} bytes, {total} nodes", source.len());

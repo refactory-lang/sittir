@@ -11,7 +11,7 @@ export const propose14: CommandModule = {
 			.option('--staged', 'Evaluate the index (the commit snapshot) instead of the working tree')
 			.option('--baseline <path>', 'Baseline path (default: packages/codegen/.principle14-baseline.json)')
 			.action(async (opts: { update?: boolean; table?: boolean; json?: boolean; baseline?: string; staged?: boolean }) => {
-				const { propose14: runPropose14 } = await import('@sittir/tools');
+				const { propose14: runPropose14 } = await import('@semmetree/tools');
 				const code = await runPropose14({
 					update: opts.update ?? false,
 					table: opts.table ?? false,

@@ -1,0 +1,36 @@
+[package]
+name = "semmetree-parity-tests"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+# Spec 012 T047 — cross-engine parity fixture harness. Pure integration
+# tests over the extracted `rust/crates/semmetree-{lang}/test-fixtures.json`
+# corpus. It directly dispatches via each grammar crate's generated
+# `render` module. The napi binding's SemmetreeEngine is
+# covered by its own per-crate tests; this crate asserts byte-level
+# parity (SC-001a) and reparse-structure parity (SC-001b) against the
+# TS engine's captured outputs.
+
+[dependencies]
+semmetree-core = { path = "../semmetree-core" }
+semmetree-rust = { path = "../semmetree-rust", default-features = false }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+semmetree-core = { path = "../semmetree-core", features = ["read-counts"] }
+semmetree-typescript = { path = "../semmetree-typescript", default-features = false }
+semmetree-python = { path = "../semmetree-python", default-features = false }
+semmetree-regex = { path = "../semmetree-regex", default-features = false }
+semmetree-scm = { path = "../semmetree-scm", default-features = false }
+semmetree-csharp = { path = "../semmetree-csharp", default-features = false }
+semmetree-java = { path = "../semmetree-java", default-features = false }
+semmetree-go = { path = "../semmetree-go", default-features = false }
+
+[features]
+# The record writer's corpus tests (`tests/record_write.rs`).
+arena = ["semmetree-core/arena"]
+
+[lints]
+workspace = true

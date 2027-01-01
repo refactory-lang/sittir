@@ -1,13 +1,13 @@
 /**
  * post-evaluate-invariant.test.ts — structural guard for spec 006 Phase 8.
  *
- * After `evaluate()` runs on each grammar's grammar.sittir.ts, the resulting
+ * After `evaluate()` runs on each grammar's grammar.smtree.ts, the resulting
  * RawGrammar must contain ONLY tree-sitter-native rule constructs (in
- * sittir's UPPERCASE discriminant spelling — see debt PR-U — since
- * evaluate runs the sittir-injected grammarFn). Sittir-only metadata
+ * semmetree's UPPERCASE discriminant spelling — see debt PR-U — since
+ * evaluate runs the semmetree-injected grammarFn). Semmetree-only metadata
  * that the DSL extensions produce
  * (FieldPlaceholder markers from one-arg `field()` calls, raw
- * `__sittirPlaceholder` objects, etc.) MUST NOT survive into the rule
+ * `__semmetreePlaceholder` objects, etc.) MUST NOT survive into the rule
  * tree — they are interim values that resolvePatch swaps out before
  * the result reaches the pipeline.
  *
@@ -16,13 +16,13 @@
  * consumes.
  *
  * This test is the regression guard for the architectural cleanup in
- * commits 59dcb21..99d77fb. If a future change starts leaking sittir
+ * commits 59dcb21..99d77fb. If a future change starts leaking semmetree
  * placeholders into the rule tree, this test fails before the broken
  * shapes reach Link.
  */
 
 import { beforeAll, describe, it, expect } from 'vitest';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import { stableGrammars } from '../../grammars.ts';
 import { expectCompleteCatalog, serializeCatalog } from '../../__tests__/helpers/rule-catalog.ts';
 import { evaluatePackage } from '../../dsl/evaluate-package.ts';
@@ -84,17 +84,17 @@ describe('post-evaluate invariant', () => {
 			expect(violations, violations.join('\n')).toEqual([]);
 		});
 
-		it(`${grammar}: rule tree contains no sittir placeholders`, () => {
+		it(`${grammar}: rule tree contains no semmetree placeholders`, () => {
 			const raw = evaluated[grammar]!;
 
 			const violations: string[] = [];
 			for (const [ruleName, rule] of Object.entries(raw.rules)) {
 				walkRule(rule, ruleName, [], (node, ruleName, path) => {
 					if (!node || typeof node !== 'object') return;
-					if ('__sittirPlaceholder' in node) {
-						violations.push(`${ruleName}@${path.join('/')}: leaked __sittirPlaceholder`);
+					if ('__semmetreePlaceholder' in node) {
+						violations.push(`${ruleName}@${path.join('/')}: leaked __semmetreePlaceholder`);
 					}
-					// _needsContent is a legacy sittir-only marker on
+					// _needsContent is a legacy semmetree-only marker on
 					// FieldRule placeholders — also must not survive.
 					if ((node as { _needsContent?: unknown })._needsContent) {
 						violations.push(`${ruleName}@${path.join('/')}: leaked _needsContent placeholder`);
@@ -108,7 +108,7 @@ describe('post-evaluate invariant', () => {
 			const raw = evaluated[grammar]!;
 
 			// Allowed top-level fields. Anything else is a leaked
-			// sittir-only payload that the pipeline doesn't expect.
+			// semmetree-only payload that the pipeline doesn't expect.
 			const ALLOWED = new Set([
 				'name',
 				'rules',
@@ -158,7 +158,7 @@ describe('post-evaluate invariant', () => {
 				// site universe in seamRenderRules, which is the first place
 				// the sites an address names exist.
 				'options',
-				// Per-kind diagnostic exceptions from grammar.sittir.ts `expectDiagnostics:` —
+				// Per-kind diagnostic exceptions from grammar.smtree.ts `expectDiagnostics:` —
 				// read by collectGrammarDiagnostics (grammar-diagnostics.ts).
 				'expectDiagnostics',
 				// Per-kind known-failing generated-test declarations from

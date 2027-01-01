@@ -10,7 +10,7 @@
  */
 
 import { makeAnnotations } from '../../dsl/annotations.ts';
-import { CHOICE, DEDENT, INDENT, NEWLINE, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { CHOICE, DEDENT, INDENT, NEWLINE, PATTERN, SEQ, STRING, SUPERTYPE, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
 import type {
 	ChoiceRule,
@@ -23,13 +23,13 @@ import type {
 	SeqRule,
 	StringRule,
 	SymbolRule
-} from '@sittir/model/rule';
+} from '@semmetree/model/rule';
 import { AbstractAssembledCompound, type AssembledNonterminal, type NodeOrTerminal } from '../../compiler/model/node-map.ts';
 import { emitRule, type EmitCtx } from '../templates.ts';
-import { NO_JOINS } from '@sittir/model/join-seams';
+import { NO_JOINS } from '@semmetree/model/join-seams';
 import { showBody } from './support/show-body.ts';
-import type { RenderRule } from '@sittir/model/rule';
-import type { Body } from '@sittir/model/render-body';
+import type { RenderRule } from '@semmetree/model/rule';
+import type { Body } from '@semmetree/model/render-body';
 
 const shown = (rule: RenderRule, ctx: EmitCtx): string => showBody(emitRule(rule, ctx));
 const ownedBy = (slots: Record<string, AssembledNonterminal>) =>

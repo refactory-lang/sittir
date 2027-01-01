@@ -2,7 +2,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import { bindingsPath } from '../../bindings/facts.ts';
 import { generate } from '../../generate.ts';
 import { GrammarDiagnosticError, unexpectableExpectEntries } from '../diagnostics/grammar-diagnostics.ts';
@@ -14,7 +14,7 @@ vi.mock('../../bindings/input.ts', async (importOriginal) => {
 	return {
 		...actual,
 		grammarInput: async (...[grammar, raw, record, scmPath, vocabulary]: Parameters<typeof actual.grammarInput>) => {
-			const claimed = join(mkdtempSync(join(tmpdir(), 'sittir-stepless-')), 'bindings.scm');
+			const claimed = join(mkdtempSync(join(tmpdir(), 'semmetree-stepless-')), 'bindings.scm');
 			writeFileSync(claimed, `${readFileSync(scmPath ?? bindingsPath(grammar), 'utf8')}\n${SELF_TEXT_CLAIM}\n`);
 			return actual.grammarInput(grammar, raw, record, claimed, vocabulary);
 		}

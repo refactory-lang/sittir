@@ -2,13 +2,13 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** sittir's parsers reject what each language's grammar productions exclude, take the upstream fixes already released, port rust's open upstream fixes, and accept the valid syntax the trackers report as rejected.
+**Goal:** semmetree's parsers reject what each language's grammar productions exclude, take the upstream fixes already released, port rust's open upstream fixes, and accept the valid syntax the trackers report as rejected.
 
 **Architecture:**
 - A new rule cause, `reauthored('accepts-invalid-syntax', witnesses, body)`, is the mirror of `rejects-valid-syntax`. Each witness names the production that excludes its text, and the gate proves that upstream derives the form while the authored body does not.
 - Every witnessed cause takes a non-empty witness array, even for one witness. The three existing declarations migrate: python's `tuple` and `tuple_pattern`, and typescript's `export_statement`.
 - The pins come first, so authoring is written against the grammars it will ship on.
-- Then one authoring stage per grammar, each a set of `grammar.sittir.ts` rules.
+- Then one authoring stage per grammar, each a set of `grammar.smtree.ts` rules.
 - A fifth stage takes the valid syntax the trackers report as rejected. Each row there is dropped when upstream releases its fix.
 - A last stage repairs the known faults of upstream's scanners, in the grammars' own copies of them.
 - Early errors (context, labels, strict mode, duplicate names) are not parser work. They are the stated bound of "valid by construction", and the builders take the context rules ([builders](../specs/2026-12-25-builders-design.md#8-where-a-node-may-stand-contexts)).
@@ -23,11 +23,11 @@
 - Early errors are out of scope, and so are tsc checker rules on syntax newer than the TypeScript 1.8 spec, CPython symtable and compiler errors, and rustc's AST validation and later checks.
 - No context cloning: no rule is duplicated per enclosing context (`[Await]`, `[Yield]`, `[Return]`, loop, trait body).
 - One deliberate exception, ruled by the user: TypeScript tuple element order (TS1257, TS1265, TS1266) is authored, although it is a checker rule on syntax newer than the 1.8 spec. Its witnesses cite the tsc diagnostics. Task 2.6 carries it.
-- The stages don't get a PR each. Their rows go, with other grammar and bindings changes and across languages, into the one bundle `sittir-design` keeps open; a row is a commit with its witness test, and the full gate runs once per bundle (the user, 2026-12-25; `.claude/peers.md`, rule 16).
+- The stages don't get a PR each. Their rows go, with other grammar and bindings changes and across languages, into the one bundle `smtree-design` keeps open; a row is a commit with its witness test, and the full gate runs once per bundle (the user, 2026-12-25; `.claude/peers.md`, rule 16).
 - No fork pins. A fault of an upstream scanner is repaired in the grammar's own copy of that scanner, never in upstream's package (the user, 2026-12-25). Stage 6 has the known ones.
 - Each authored rule declares its cause. Over-acceptance rules use `accepts-invalid-syntax`, and ported upstream fixes use `rejects-valid-syntax`, each with its witnesses.
 - Generated outputs are never hand-edited. Regenerate with `pnpm run validate:native`.
-- PR branches never commit `validation-history.jsonl` or `test-history.jsonl` (`SITTIR_HISTORY_NO_COMMIT=1`). The rows go in the PR body.
+- PR branches never commit `validation-history.jsonl` or `test-history.jsonl` (`SMTREE_HISTORY_NO_COMMIT=1`). The rows go in the PR body.
 - A corpus case that becomes ERROR because it is invalid syntax is replaced by a corrected `local.txt` entry, never kept by loosening the rule. Replaced means not read (the maintainer, 2026-11-20: "Make replacement real"): corpus loading skips an upstream entry that a local entry replaces, and every validator reports it among its skips, named with its reason. The first is typescript's "Literal types" (`let x: 2 | -3 | +4`; `+4` is not a type, TS1110), replaced by "Literal types with a minus sign". A narrowing authored before `accepts-invalid-syntax` existed, typescript's `_number` sign, declares the cause and its witness then.
 
 ## Review Focus
@@ -64,7 +64,7 @@
   export function reauthored<F extends (...args: never[]) => unknown>(cause: 'accepts-invalid-syntax', witnesses: Witnesses<InvalidSyntaxWitness>, body: F): F;
   ```
   `RuleCauseDeclaration`'s reauthored arm replaces `witness?` with `readonly witnesses?: Witnesses<OtherKindWitness>`. Every reader of `.witness` moves to the array: `judgeOtherKindWitness`, `judgeRejectedWitness`, `override-census.ts` and the reauthor-witness test.
-- Migrates: `packages/python/grammar.sittir.ts` `tuple` and `tuple_pattern`, and `packages/typescript/grammar.sittir.ts` `export_statement`, each wrapping its one witness in an array.
+- Migrates: `packages/python/grammar.smtree.ts` `tuple` and `tuple_pattern`, and `packages/typescript/grammar.smtree.ts` `export_statement`, each wrapping its one witness in an array.
 - The witness reads the same way as `rejects-valid-syntax`'s, turned around:
   - `text` is source the language rejects and upstream's parser accepts;
   - `form` is its token sequence;
@@ -88,7 +88,7 @@
 - [ ] **Step 4: Run the tests and confirm they pass.**
 - [ ] **Step 5: Write the glossary entries.** Do not commit yet; Task 0.2 lands with this one.
 
-### Task 0.2: the witness test reads sittir's parser too
+### Task 0.2: the witness test reads semmetree's parser too
 
 **Files:**
 - Modify: `packages/tools/src/__tests__/reauthor-witness.test.ts`
@@ -96,7 +96,7 @@
 - [ ] **Step 1: Extend the case collection.** Push one case per entry of `declaration.witnesses`, with `cause: 'accepts-invalid-syntax'`.
 - [ ] **Step 2: Assert both parsers.** For that cause:
   - upstream's parser has no error and contains `kind`;
-  - sittir's `.sittir/parser.wasm` (from `loadParser(grammar)` in `validate/common.ts`) reports an error;
+  - semmetree's `.smtree/parser.wasm` (from `loadParser(grammar)` in `validate/common.ts`) reports an error;
   - every ERROR node lies inside the witness's own top-level statement. That is Review Focus 4.
 - [ ] **Step 3: Run the test.** It passes vacuously until a stage declares a witness. The first stage task fails it, as designed.
   `pnpm exec vitest run packages/tools/src/__tests__/reauthor-witness.test.ts`
@@ -108,7 +108,7 @@
 
 **Files:**
 - Modify: `pnpm-workspace.yaml` (`overrides`)
-- Modify: `packages/typescript/grammar.sittir.ts`, only if generation reports a conflict
+- Modify: `packages/typescript/grammar.smtree.ts`, only if generation reports a conflict
 - Test: the census witnesses for `js#350` and `js#355`
 
 - [ ] **Step 1:** Add `'tree-sitter-typescript>tree-sitter-javascript': 0.25.0` to `overrides`, then `pnpm install`. Confirm the result with `readlink -f packages/typescript/node_modules/tree-sitter-typescript/node_modules/tree-sitter-javascript`, which must end in `@0.25.0`.
@@ -116,7 +116,7 @@
 - [ ] **Step 2:** Run `pnpm run validate:native`.
   - 0.25.0 replaces the conflict `[primary_expression, _property_name, arrow_function]` with three conflicts over `await_expression`.
   - It also adds `reserved` sets and `using_declaration`.
-  - A conflict error goes into `grammar.sittir.ts` as an authored conflict, with its reason in the glossary.
+  - A conflict error goes into `grammar.smtree.ts` as an authored conflict, with its reason in the glossary.
 - [ ] **Step 3:** Run the census:
   `pnpm exec tsx docs/superpowers/probes/2026-10-15-grammar-over-acceptance/census.mts`
   - `using x = f();` must parse as `using_declaration`.
@@ -137,18 +137,18 @@
 
 **Files:**
 - Modify: `packages/tools/src/validate/common.ts` (`upstreamWasmPath`)
-- Modify: the gen step that writes `.sittir/parser.wasm` (`packages/codegen/src/transpile/compile-parser.ts`)
+- Modify: the gen step that writes `.smtree/parser.wasm` (`packages/codegen/src/transpile/compile-parser.ts`)
 
-Both pins make the prebuilt upstream wasm stale. TypeScript's wasm was built against JavaScript 0.23.1, and rust's git package ships no wasm at all. So "upstream's parser" stops meaning the grammar sittir builds on.
+Both pins make the prebuilt upstream wasm stale. TypeScript's wasm was built against JavaScript 0.23.1, and rust's git package ships no wasm at all. So "upstream's parser" stops meaning the grammar semmetree builds on.
 
-- [ ] **Step 1:** Generate and build the unmodified upstream grammar (`base.ts`'s export) to `packages/<g>/.sittir/upstream.wasm` in the same gen step, with the same tree-sitter CLI.
+- [ ] **Step 1:** Generate and build the unmodified upstream grammar (`base.ts`'s export) to `packages/<g>/.smtree/upstream.wasm` in the same gen step, with the same tree-sitter CLI.
 - [ ] **Step 2:** `upstreamWasmPath` returns that file. The package's own wasm is used only when that file is absent, and a missing file is an error that names the gen command.
 - [ ] **Step 3:** Run the reauthor-witness test and the census. The existing witnesses (`export type *`, python `tuple`) must keep their verdicts.
 - [ ] **Step 4:** Commit Stage 1 by pathspec, with the rows in the PR body.
 
 ## Stage 2: TypeScript authoring
 
-Every task adds witnesses to one `reauthored('accepts-invalid-syntax', [...], body)` rule in `packages/typescript/grammar.sittir.ts`. Each witness's text and production are copied from the census row named below. The gate and the witness test prove each one. A task's first step is a test listing the excluded forms and their valid neighbours (Review Focus 1). That test goes in `packages/typescript/src/__tests__/acceptance.test.ts`: create it in Task 2.1, using sittir's parser to assert ERROR or clean.
+Every task adds witnesses to one `reauthored('accepts-invalid-syntax', [...], body)` rule in `packages/typescript/grammar.smtree.ts`. Each witness's text and production are copied from the census row named below. The gate and the witness test prove each one. A task's first step is a test listing the excluded forms and their valid neighbours (Review Focus 1). That test goes in `packages/typescript/src/__tests__/acceptance.test.ts`: create it in Task 2.1, using semmetree's parser to assert ERROR or clean.
 
 ### Task 2.1: accessor arity
 
@@ -273,7 +273,7 @@ formal_parameters: reauthored('accepts-invalid-syntax', [/* six witnesses */], (
 
 ## Stage 3: Python authoring
 
-The same pattern applies, in `packages/python/grammar.sittir.ts`, with the test in `packages/python/src/__tests__/acceptance.test.ts`.
+The same pattern applies, in `packages/python/grammar.smtree.ts`, with the test in `packages/python/src/__tests__/acceptance.test.ts`.
 
 ### Task 3.1: parameter order
 
@@ -332,7 +332,7 @@ kwds: '**' param_no_default
 
 ## Stage 4: Rust authoring and ports
 
-The work is in `packages/rust/grammar.sittir.ts`, with the test in `packages/rust/src/__tests__/acceptance.test.ts`. Ports declare `rejects-valid-syntax`, with the PR's own test-corpus case as the witness. Each port is authored against the v0.24.2 rule as pinned in Stage 1; the PR diffs are against upstream master.
+The work is in `packages/rust/grammar.smtree.ts`, with the test in `packages/rust/src/__tests__/acceptance.test.ts`. Ports declare `rejects-valid-syntax`, with the PR's own test-corpus case as the witness. Each port is authored against the v0.24.2 rule as pinned in Stage 1; the PR diffs are against upstream master.
 
 ### Task 4.1: ports
 
@@ -365,7 +365,7 @@ The work is in `packages/rust/grammar.sittir.ts`, with the test in `packages/rus
 
 ## Stage 5: valid syntax the trackers report as rejected
 
-These are ports or authored structure, each with a witness array: `rejects-valid-syntax` for input upstream rejects, and `accepts-other-kind` for a mis-parse into the wrong kind (5.3, 5.9). Each is dropped from `grammar.sittir.ts` when upstream releases its fix and a pin takes it: the gate then reports that upstream already derives the witness form. The tasks follow the Task 2.1 step pattern, each with the tracker's own reproduction as its witness.
+These are ports or authored structure, each with a witness array: `rejects-valid-syntax` for input upstream rejects, and `accepts-other-kind` for a mis-parse into the wrong kind (5.3, 5.9). Each is dropped from `grammar.smtree.ts` when upstream releases its fix and a pin takes it: the gate then reports that upstream already derives the witness form. The tasks follow the Task 2.1 step pattern, each with the tracker's own reproduction as its witness.
 
 | task | grammar | row | route | change |
 | --- | --- | --- | --- | --- |

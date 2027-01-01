@@ -26,14 +26,14 @@ use std::time::Instant;
 use tree_sitter::{Parser, Tree};
 
 extern "C" {
-    fn sittir_walk_language() -> *const ();
+    fn semmetree_walk_language() -> *const ();
     fn malloc(size: usize) -> *mut c_void;
     fn calloc(count: usize, size: usize) -> *mut c_void;
     fn realloc(ptr: *mut c_void, size: usize) -> *mut c_void;
     fn free(ptr: *mut c_void);
 }
 
-const GRAMMAR: &str = env!("SITTIR_GRAMMAR");
+const GRAMMAR: &str = env!("SMTREE_GRAMMAR");
 
 #[derive(Clone, Copy, Default)]
 #[repr(C)]
@@ -139,7 +139,7 @@ unsafe extern "C" fn counting_free(ptr: *mut c_void) {
 
 fn parser() -> Parser {
     let mut parser = Parser::new();
-    parser.set_language(&unsafe { tree_sitter_language::LanguageFn::from_raw(sittir_walk_language) }.into()).expect("the language loads");
+    parser.set_language(&unsafe { tree_sitter_language::LanguageFn::from_raw(semmetree_walk_language) }.into()).expect("the language loads");
     parser
 }
 

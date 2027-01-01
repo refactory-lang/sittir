@@ -6,7 +6,7 @@ Measured at master `40b211bce` (2026-10-06), and again at `992c9b4c6` with the s
 
 ## Tool
 
-`codec-census.py` reads `rust/crates/sittir-<grammar>/src/render/transport.rs` and `kind_ids.rs` for the five grammars. For each derived enum (choices and enum kinds), it compares each variant's decode ids with the ids its `#[kind(…)]` claims. The decode ids are the kind ids its `FromNapiValue` arms send to that variant. The claims are its kinds, `display(…)` and `folded(…)` ids, and id 0 for a blank arm.
+`codec-census.py` reads `rust/crates/semmetree-<grammar>/src/render/transport.rs` and `kind_ids.rs` for the five grammars. For each derived enum (choices and enum kinds), it compares each variant's decode ids with the ids its `#[kind(…)]` claims. The decode ids are the kind ids its `FromNapiValue` arms send to that variant. The claims are its kinds, `display(…)` and `folded(…)` ids, and id 0 for a blank arm.
 
 It also lists:
 

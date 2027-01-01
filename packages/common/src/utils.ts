@@ -1,5 +1,5 @@
 import type { CellSite } from './record-cell.ts';
-import type { AnyUntypedNode, ErrorNode, NodeMarker, NodeCoordinate, Pending, TriviaEntry } from '@sittir/types';
+import type { AnyUntypedNode, ErrorNode, NodeMarker, NodeCoordinate, Pending, TriviaEntry } from '@semmetree/types';
 import { mapTriviaEntries, TRIVIA_SIDES } from './trivia.ts';
 import { arenaOf, coordinateOf, couldHold, inOwnWrappers, isSameItem, nameEdit, nodeText, PLAIN_KINDS, refuseReleasedCoordinate, sideOf, sidesOf, slotOf, slotSeparatorOf, textOf, toDetachedNodeData, toNodeData, treeHandleOf, writtenSides } from './node-data.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';

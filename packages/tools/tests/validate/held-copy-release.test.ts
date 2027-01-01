@@ -6,7 +6,7 @@
 // record's or a read's, and whoever releases what. A side write that refuses an
 // entry leaves every count as it was before the write.
 import { afterAll, describe, expect, it, vi } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { writeTrivia } from '../../../common/src/sides.ts';
 import { arenaRefOf } from '../../../common/src/built-ref.ts';
 import python from '../../../python/src/index.ts';

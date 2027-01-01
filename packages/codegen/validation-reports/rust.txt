@@ -6,7 +6,7 @@ Generating rust IR...
   'use_list': node-types=container, grammar=leaf
   'use_wildcard': node-types=branch, grammar=leaf
 
-@sittir/rust: 137 kinds
+@semmetree/rust: 137 kinds
   v 137/137 variable resolution
   v 137/137 field coverage
   v 64/64 override consistency (64 nodes with overrides)

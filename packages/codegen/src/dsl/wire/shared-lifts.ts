@@ -1,9 +1,9 @@
-import type { Rule } from '@sittir/model/rule';
-import type { RuntimeRule } from '@sittir/model/runtime-shapes';
+import type { Rule } from '@semmetree/model/rule';
+import type { RuntimeRule } from '@semmetree/model/runtime-shapes';
 import { hiddenSubsequenceName, visibleGroupSynthName } from '../automatic-groups.ts';
 import { rulesEqual, type SymbolSource } from '../rule-patterns.ts';
 import type { LiftCopy } from '../enrich-ctx.ts';
-import { isRecord } from '@sittir/model/rule-patterns';
+import { isRecord } from '@semmetree/model/rule-patterns';
 import { isEnrichGroupLiftSymbol } from '../transform/transform-path.ts';
 
 export type LiftVersions = ReadonlyMap<string, ReadonlyMap<string, RuntimeRule>>;

@@ -1,5 +1,5 @@
-import { createEngine } from '@sittir/common';
-import { ERROR_KIND_ID } from '@sittir/model/error-kind';
+import { createEngine } from '@semmetree/common';
+import { ERROR_KIND_ID } from '@semmetree/model/error-kind';
 import { describe, expect, it } from 'vitest';
 import { loadCorpusEntries } from '../../src/validate/common.ts';
 import { calleeOf, GRAMMARS, isNode, outcomeOf, refusals, slotsBeside, slotsOf, takenSlots, type Builder, type Call, type Node, type Root } from './typed-calls.ts';

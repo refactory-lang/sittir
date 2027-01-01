@@ -1,6 +1,6 @@
-import type { GrammarRule } from '@sittir/model/grammar-json';
-import type { AnyRule, Rule } from '@sittir/model/rule';
-import { CHOICE, OPTIONAL, REPEAT, SEQ, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import type { GrammarRule } from '@semmetree/model/grammar-json';
+import type { AnyRule, Rule } from '@semmetree/model/rule';
+import { CHOICE, OPTIONAL, REPEAT, SEQ, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 import type { ExternalRole } from '../../types/ir.ts';
 import { isPrecWrapper, isSymbolLike } from '../../types/runtime-shapes.ts';
 

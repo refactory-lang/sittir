@@ -112,7 +112,7 @@ describe('busy processes', () => {
 			'  100     1  31 /bin/zsh',
 			'  200   100  31 node packages/cli/dist/cli.js tool paired-refs',
 			'  201   200  31 node --expose-gc packages/tools/dist/profile/paired-worker.js {}',
-			'  300     1  31 /Users/x/.rustup/toolchains/stable/bin/rustc --crate-name sittir_core',
+			'  300     1  31 /Users/x/.rustup/toolchains/stable/bin/rustc --crate-name semmetree_core',
 			'  301     1   4 /Users/x/.rustup/toolchains/stable/bin/rustc --crate-name held_peer',
 			'  400     1  31 node /repo/node_modules/vitest/vitest.mjs run',
 			'  500     1  31 node --expose-gc packages/tools/dist/profile/paired-worker.js {}',
@@ -124,7 +124,7 @@ describe('busy processes', () => {
 
 	it('lists build, test and other benchmark work that is not held and not the run itself', () => {
 		expect(busyProcesses(rows, 200)).toEqual([
-			'/Users/x/.rustup/toolchains/stable/bin/rustc --crate-name sittir_core',
+			'/Users/x/.rustup/toolchains/stable/bin/rustc --crate-name semmetree_core',
 			'node /repo/node_modules/vitest/vitest.mjs run',
 			'node --expose-gc packages/tools/dist/profile/paired-worker.js {}',
 			'node --expose-gc packages/tools/dist/profile/paired-calls.js {}'

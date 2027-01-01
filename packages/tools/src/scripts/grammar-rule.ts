@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
-import { REPO_ROOT } from '@sittir/codegen/grammars';
+import { REPO_ROOT } from '@semmetree/codegen/grammars';
 
 export interface GrammarRuleOptions {
 	grammar: string;
@@ -85,7 +85,7 @@ export function grammarRule(path: string, kind: string): string {
 
 export async function run(opts: GrammarRuleOptions): Promise<number> {
 	try {
-		const path = resolve(join(REPO_ROOT, 'packages', opts.grammar, '.sittir', 'src', 'grammar.json'));
+		const path = resolve(join(REPO_ROOT, 'packages', opts.grammar, '.smtree', 'src', 'grammar.json'));
 		console.log(grammarRule(path, opts.kind));
 		return 0;
 	} catch (error) {

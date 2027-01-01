@@ -42,7 +42,7 @@ Keep the API typed by grammar and builder mode. Narrow occurrences, addresses, c
 
 **Work in** `packages/types/src/vocabulary/`, `packages/codegen/src/bindings/vocabulary.ts`, `packages/codegen/src/bindings/pinned-vocabulary.ts` and the engine and Rust kind emitters. Test in `packages/codegen/src/bindings/__tests__/vocabulary-names.test.ts` and `packages/types/tests/project.test-d.ts`. Add the latter to the explicit includes in `packages/types/tsconfig.json` and prove a deliberately wrong kind fails `pnpm -C packages/types run type-check` before relying on it.
 
-- [ ] Author declaration and slot facts only in the [vocabulary](../specs/2026-09-13-bindings-and-vocabulary-design.md#declarations-and-reference-bearing-slots). Derive project reads, builder input alternatives, runtime admission and native resolver roles from the composed facts. Keep `@sittir/model` free of a duplicate declaration or reference schema.
+- [ ] Author declaration and slot facts only in the [vocabulary](../specs/2026-09-13-bindings-and-vocabulary-design.md#declarations-and-reference-bearing-slots). Derive project reads, builder input alternatives, runtime admission and native resolver roles from the composed facts. Keep `@semmetree/model` free of a duplicate declaration or reference schema.
 - [ ] Complete the [predicate census](2026-12-03-vocabulary-compiler-names.md#project-predicates-after-the-naming-work). Separate structural membership from resolved declaration and reference roles. Stamp one representative per site and retain the route to its name. Register optional semantic operations with the owning features. Match generated recorder availability to the grammar's implementation.
 - [ ] Start with a failing type fixture over `Contract<F>` for a direct function reference in `expression.call.callee`. Give `Slot` a fifth argument `Target = never` holding a bare declaration kind-set. Read it in the pinned vocabulary reader before the ordinary map drops it. Check the target refinement separately from syntax overrides and `Fits`. Narrow an expression slot to an identifier and assert its target set survives. Only the project projection admits `RefTo<Target>` and compatible target nodes alongside syntax. Preserve per-element admission and read types.
 - [ ] Exercise the same contract over two grammar maps. Compose a macro feature and narrow its `callee` to a macro reference. Verify the parent admits the refinement, the ordinary call form rejects a macro reference, and a disabled slot or empty target set admits no reference. Preserve optional and repeated slots. A missing route follows the existing inventory policy and cannot materialize a reference. No language switch or hand-written second target table.
@@ -54,14 +54,14 @@ Keep the API typed by grammar and builder mode. Narrow occurrences, addresses, c
 
 ### Task 2 · Collect project contributions in the native resolver
 
-**Work in** `rust/crates/sittir-core/src/names.rs`, `lib.rs` and `napi_engine.rs`. Add native unit tests and `rust/crates/sittir-parity-tests/tests/names.rs`.
+**Work in** `rust/crates/semmetree-core/src/names.rs`, `lib.rs` and `napi_engine.rs`. Add native unit tests and `rust/crates/semmetree-parity-tests/tests/names.rs`.
 
 - [ ] Start with an anonymous root, two roots sharing a scope, nested functions, one source with nested modules and two occurrences of identical syntax. Assert the complete collected rows against annotated expectations. Require identical rows in both storages.
 - [ ] Walk the generated slots over `Nodes`. Record scope boundaries, ordered candidate sites, available access evidence, imports and exports. Retain a project contribution identity and the route of each occurrence, including physical list index and scalar slot where applicable. A scalar spelling such as `x` inside Rust's `$x` stays internal. Return the metavariable node itself. Retain no borrowed view, raw address, output path as identity or extra node stamp.
 - [ ] Use the [shared model slot decoder](../specs/2026-12-16-textref-rendered-text-design.md#model-slots-after-hydration) for scalar and node sites. Compare with direct and paged `slot_hits`. A node-only `slot_into` walk cannot distinguish a scalar value from a missing slot. Its return flag controls traversal. Keep dense slot numbers distinct from render order. Check absent versus present-empty, `TextFlag`, active forms, skipped envelopes, opaque tokens and a filtered hit whose physical list index differs from its result index. Do not manufacture a node for a scalar.
 - [ ] Exercise a transparent wrapper, aliased kind, absent slot, opaque token and `ERROR`. Preserve diagnostics in order. A name under an error region must never appear as a usable declaration.
 - [ ] Collect a batch privately before publication. Inject a bad second input. Preserve every earlier address and index and release candidate owners. On edit retain the explicit correspondence of surviving symbols and usages, including occurrences under a moved ancestor. Test donor release and forced address reuse. A new tree at the old location cannot revive a retired identity.
-- [ ] Run `cargo test -p sittir-core names` with and without the arena feature and `cargo test -p sittir-parity-tests --features arena --test names`. Check that the parity harness actually ran the named tests.
+- [ ] Run `cargo test -p semmetree-core names` with and without the arena feature and `cargo test -p semmetree-parity-tests --features arena --test names`. Check that the parity harness actually ran the named tests.
 
 ### Task 3 · Bind and resolve in the project
 
@@ -164,7 +164,7 @@ Keep the API typed by grammar and builder mode. Narrow occurrences, addresses, c
 
 ### Task 9 · Save a checked batch
 
-**Work in** `packages/common/src/project.ts` and the engine writer. Touch `rust/crates/sittir-core/src/file_io.rs` only if required for safe create or recovery. Test in `packages/tools/src/__tests__/project-save.test.ts` using a temporary directory.
+**Work in** `packages/common/src/project.ts` and the engine writer. Touch `rust/crates/semmetree-core/src/file_io.rs` only if required for safe create or recovery. Test in `packages/tools/src/__tests__/project-save.test.ts` using a temporary directory.
 
 - [ ] Confirm `print`, `files`, `staged`, `diff` and `save` agree for a given arrangement. New files have no prior text. Test a changed dependency and different `outputs` after preview. An unsuccessful preview never selects older `outputs` for save. Discard drops staged facts and output, restoring the baseline.
 - [ ] Check all destinations and promises before writing. Test an unresolved promise, an occupied new destination and a file created between validation and exclusive creation. Preserve unrelated data and refuse stale baselines. Full disk discovery and source updates remain in Phase 3.

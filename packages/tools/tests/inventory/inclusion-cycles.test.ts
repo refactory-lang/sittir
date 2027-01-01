@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { inclusionCycles } from '@sittir/codegen/bindings';
+import { inclusionCycles } from '@semmetree/codegen/bindings';
 
 const key = (grammar: string, kind: string): string => `${grammar}${String.fromCharCode(0)}${kind}`;
 

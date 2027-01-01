@@ -1,7 +1,7 @@
 import type { CoerceEmitInput } from './coerce.ts';
 import type { NodeRsEmitInput, RenderHashEmitInput } from './render-module.ts';
 import type { RenderOptionsEmitInput } from './render-options.ts';
-import type { PortableBuildTable } from '@sittir/model/portable-table';
+import type { PortableBuildTable } from '@semmetree/model/portable-table';
 import type { GrammarBindingsEmitInput } from './grammar-bindings.ts';
 import type { GrammarShapeEmitInput } from './grammar-shape.ts';
 import type { KindsEmitInput } from './kinds.ts';

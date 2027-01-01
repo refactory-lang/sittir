@@ -1,4 +1,4 @@
-import type { GrammarRule } from '@sittir/model/grammar-json';
+import type { GrammarRule } from '@semmetree/model/grammar-json';
 import { SortedMap } from './sorted.ts';
 import {
 	ENTRY,

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { scopeBuilders } from '@sittir/common/engine';
-import { snapshotOf } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { scopeBuilders } from '@semmetree/common/engine';
+import { snapshotOf } from '@semmetree/common/utils';
 import { structureOf } from '../../../examples/helpers.ts';
 import * as raw from '../src/factories/raw.ts';
 import rust from '../src/index.ts';

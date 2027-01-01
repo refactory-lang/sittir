@@ -1,0 +1,390 @@
+//! A node type's direct hydration, `semmetree_core::arena::HydrateNode`, and
+//! whether its values can be a choice's blank arm, `semmetree_core::record::Stored`. The walk
+//! routes each child by the type's own router (`__route`), the one its typed
+//! read routes by, and writes each slot's cell from its stamps: a struct's
+//! record its slots fill, a text leaf held whole, a choice its variant's
+//! value, an enum kind's member a unit. A struct's walk meets each child once:
+//! it reads the child (`Hydration::meet`), routes it, and
+//! walks into it there and then, handing it over in `ReadCtx::at`, so the
+//! child's own walk asks the tree for none of its ids or its span again. An
+//! extra it hands to its reader, which walks it whole when it reads it as a
+//! record (`Hydration::extra`). A refusal anywhere below breaks the walk out of its children's loop, and
+//! the walk steps back to its own node before passing the refusal up. Every
+//! `HydrateNode` sits inside `::semmetree_core::records_codec!`, beside the read
+//! it mirrors.
+
+use crate::attrs::KindAttrs;
+use crate::codec::WireVariant;
+use crate::expand::{capture_fields, inner_of, numbered_slots, Field, Role};
+use proc_macro2::TokenStream;
+use quote::{format_ident, quote};
+use syn::{Ident, LitStr, Type};
+
+fn gated(items: &TokenStream) -> TokenStream {
+    quote!(::semmetree_core::records_codec! { #items })
+}
+
+fn stored_impl(ident: &Ident, blank: &TokenStream) -> TokenStream {
+    quote! {
+        impl ::semmetree_core::record::Stored for #ident {
+            const BLANK: bool = #blank;
+        }
+    }
+}
+
+/// The impl's head and the admission prelude of a struct's walk.
+fn struct_impl(ident: &Ident, body: &TokenStream) -> TokenStream {
+    gated(&quote! {
+        impl ::semmetree_core::arena::HydrateNode for #ident {
+            #[allow(unused_mut, unused_variables)]
+            fn hydrate(
+                cursor: &mut ::semmetree_core::tree_sitter::TreeCursor<'_>,
+                ctx: &mut __rt::ReadCtx<'_>,
+                records: &mut ::semmetree_core::arena::Hydration<'_>,
+            ) -> ::core::result::Result<::semmetree_core::arena::Hydrated, ::semmetree_core::arena::HydrateError> {
+                let __at = ctx.current(cursor);
+                let __node = cursor.node();
+                if !<Self as __rt::ReadNode>::admits(__at.grammar, __at.display) {
+                    return ::core::result::Result::Err(__rt::ReadError::Unadmitted { kind: __at.grammar, index: __at.index }.into());
+                }
+                let index = __at.index;
+                #body
+            }
+        }
+    })
+}
+
+/// The start of the walk of a struct with a record: the kind it stores,
+/// resolved once from the node, and its record of that kind, reserved.
+fn record_start(words: u32) -> TokenStream {
+    quote! {
+        let __span = ::semmetree_core::arena::hydrated_span(&__at, ctx);
+        records.node(&__at);
+        let __kind = __stored_kind(&__node);
+        let __draft = records.draft(__kind, #words)?;
+    }
+}
+
+fn record_end(delimiter: &TokenStream, separator: &TokenStream) -> TokenStream {
+    quote!(records.finish(__draft, __span, ::semmetree_core::arena::parsed_side(#delimiter, #separator), __kind))
+}
+
+fn words_of(ident: &Ident, attrs: &KindAttrs) -> syn::Result<u32> {
+    attrs.words.ok_or_else(|| syn::Error::new_spanned(ident, format!("`{ident}` has a record, so it states its words: `#[node(words = …)]`")))
+}
+
+/// A struct's `Stored`, and its walk as its body kind reads it.
+pub fn structure(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn::Result<TokenStream> {
+    let leaf = attrs.text.is_some();
+    let stored = stored_impl(ident, &quote!(false));
+    if !leaf && attrs.words.is_none() {
+        return Ok(stored);
+    }
+    let hydrate = if leaf {
+        struct_impl(ident, &quote! {
+            records.meet_under(cursor, &__at)?;
+            ::core::result::Result::Ok(::semmetree_core::arena::Hydrated::Leaf { kind: __stored_kind(&__node), node: index, span: ::semmetree_core::types::Span { start: __at.start, end: __at.end } })
+        })
+    } else if let Some(pattern) = &attrs.interior {
+        struct_impl(ident, &interior(ident, attrs, fields, pattern)?)
+    } else if attrs.content.is_some() {
+        struct_impl(ident, &envelope(ident, attrs, fields)?)
+    } else {
+        struct_impl(ident, &routed(ident, attrs, fields)?)
+    };
+    Ok(quote!(#stored #hydrate))
+}
+
+fn site(label: &LitStr) -> TokenStream {
+    quote!(__rt::SlotSite { kind: __KIND, slot: #label, index })
+}
+
+fn routed(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn::Result<TokenStream> {
+    let words = words_of(ident, attrs)?;
+    let slots = numbered_slots(fields)?;
+    let mut starts = Vec::new();
+    let mut takes = Vec::new();
+    let mut separators = Vec::new();
+    let mut finishes = Vec::new();
+    for &(i, field, slot) in &slots {
+        let id = quote!(::semmetree_core::types::SlotId(#i));
+        let acc = format_ident!("__held{}", i);
+        let ty = field.ty;
+        let label = LitStr::new(&field.ident.to_string(), field.ident.span());
+        let site = site(&label);
+        let word = slot.cell.word.ok_or_else(|| syn::Error::new_spanned(field.ident, format!("`{}` is a record slot without its record cell (`word = …`)", field.ident)))?;
+        if slot.cell.is_presence() {
+            let (held, start, finish) = match slot.cell.bit {
+                Some(bit) => (quote!(bool), quote!(false), quote!(records.flag(__draft, #word, #bit, #acc)?;)),
+                None => (quote!(u32), quote!(0), quote!(records.count(__draft, #word, #acc)?;)),
+            };
+            starts.push(quote!(let mut #acc: #held = #start;));
+            takes.push(quote! {
+                __rt::Route::Slot { slot: #id, .. } => {
+                    if let ::core::result::Result::Err(refusal) = <#held as __rt::ReadSlot>::take(&mut #acc, cursor, ctx, __rt::Depth::ONE, #site) {
+                        break 'walk ::core::result::Result::Err(::semmetree_core::arena::HydrateError::from(refusal));
+                    }
+                    false
+                }
+            });
+            finishes.push(finish);
+            continue;
+        }
+        let shape = crate::views::cell_shape(field, slot)?;
+        starts.push(quote!(let mut #acc = <#ty as ::semmetree_core::arena::HydrateSlot>::held();));
+        takes.push(quote! {
+            __rt::Route::Slot { slot: #id, .. } => {
+                if let ::core::result::Result::Err(refusal) = <#ty as ::semmetree_core::arena::HydrateSlot>::take_held(&mut #acc, cursor, ctx, #site, records) {
+                    break 'walk ::core::result::Result::Err(refusal);
+                }
+                true
+            }
+        });
+        separators.push(quote! {
+            __rt::Route::Separator { slot: #id, tagged } => {
+                <#ty as ::semmetree_core::arena::HydrateSlot>::separator_held(&mut #acc, tagged);
+                false
+            }
+        });
+        finishes.push(quote!(<#ty as ::semmetree_core::arena::HydrateSlot>::finish_held(#acc, #site, #shape, __draft, records)?;));
+    }
+    let flank = fields.iter().find_map(|field| match &field.role {
+        Role::Flank(flank) => Some(flank),
+        _ => None,
+    });
+    let delimiter = if let Some(flank) = flank {
+        let item = attrs.item.as_ref().ok_or_else(|| syn::Error::new_spanned(ident, "a list's flank needs `#[node(item = …)]`"))?;
+        let position = slots.iter().find(|(_, field, _)| field.ident == item).map(|&(i, ..)| i).ok_or_else(|| syn::Error::new_spanned(item, "`item` names one of the list's slots"))?;
+        let option = |value: Option<u16>| value.map_or_else(|| quote!(::core::option::Option::None), |value| quote!(::core::option::Option::Some(#value)));
+        let (leading, trailing) = (option(flank.leading), option(flank.trailing));
+        quote!(::core::option::Option::Some(__rt::delimiter(::semmetree_core::types::Span::of(&__node), &children, &routes, ::semmetree_core::types::SlotId(#position), #leading, #trailing)))
+    } else {
+        quote!(::core::option::Option::None)
+    };
+    let chosen = fields.iter().any(|field| matches!(field.role, Role::SeparatorKind(_)));
+    let separator = if chosen {
+        let item = attrs.item.as_ref().ok_or_else(|| syn::Error::new_spanned(ident, "a list's separator choice needs `#[node(item = …)]`"))?;
+        let (position, slot) = slots.iter().find(|(_, field, _)| field.ident == item).map(|&(i, _, slot)| (i, slot)).ok_or_else(|| syn::Error::new_spanned(item, "`item` names one of the list's slots"))?;
+        let word = slot.cell.word.ok_or_else(|| syn::Error::new_spanned(item, "a list slot has its record cell"))?;
+        quote!(::semmetree_core::list_slots::parsed_separator(&children, &routes, ::semmetree_core::types::SlotId(#position), ctx.separator_of(__at.grammar)).map(|kind| (#word, kind)))
+    } else {
+        quote!(::core::option::Option::None)
+    };
+    let (collect, keep) = if flank.is_some() || chosen {
+        (
+            quote!(let (mut children, mut routes) = (::std::vec::Vec::new(), ::std::vec::Vec::new());),
+            quote! {
+                children.push(__child);
+                routes.push(__route);
+            },
+        )
+    } else {
+        (quote!(), quote!())
+    };
+    let start = record_start(words);
+    let end = record_end(&delimiter, &separator);
+    Ok(quote! {
+        #start
+        #(#starts)*
+        #collect
+        if cursor.goto_first_child() {
+            let __walked: ::core::result::Result<(), ::semmetree_core::arena::HydrateError> = 'walk: loop {
+                let __child = match records.meet(cursor) {
+                    ::core::result::Result::Ok(child) => child,
+                    ::core::result::Result::Err(refusal) => break 'walk ::core::result::Result::Err(refusal),
+                };
+                let __route = match __route(&__child) {
+                    ::core::result::Result::Ok(route) => route,
+                    ::core::result::Result::Err(refusal) => break 'walk ::core::result::Result::Err(::semmetree_core::arena::HydrateError::from(refusal)),
+                };
+                ctx.at = ::core::option::Option::Some(__child);
+                records.role(__route, __PRESENCES);
+                let __entered = match __route {
+                    #(#takes)*
+                    #(#separators)*
+                    __rt::Route::Trivia => match records.extra(cursor, ctx, &__child) {
+                        ::core::result::Result::Ok(entered) => entered,
+                        ::core::result::Result::Err(refusal) => break 'walk ::core::result::Result::Err(refusal),
+                    },
+                    _ => false,
+                };
+                if !__entered {
+                    if let ::core::result::Result::Err(refusal) = records.meet_under(cursor, &__child) {
+                        break 'walk ::core::result::Result::Err(refusal);
+                    }
+                }
+                #keep
+                if !cursor.goto_next_sibling() {
+                    break 'walk ::core::result::Result::Ok(());
+                }
+            };
+            cursor.goto_parent();
+            __walked?;
+        }
+        #(#finishes)*
+        #end
+    })
+}
+
+fn interior(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>], _pattern: &LitStr) -> syn::Result<TokenStream> {
+    let words = words_of(ident, attrs)?;
+    let mut cells = Vec::new();
+    for (field, capture) in capture_fields(fields)? {
+        let Role::Slot(slot) = &field.role else { continue };
+        if let Some(bit) = slot.cell.bit {
+            let word = slot.cell.word.ok_or_else(|| syn::Error::new_spanned(field.ident, "a capture's bit states its `word`"))?;
+            cells.push(quote!(records.flag(__draft, #word, #bit, captures.name(#capture).is_some())?;));
+            continue;
+        }
+        let shape = crate::views::cell_shape(field, slot)?;
+        let span = quote!(__rt::capture_span(&captures, #capture, base).map(|span| ::semmetree_core::arena::Hydrated::Text { span }));
+        if inner_of(field.ty, "Option").is_some() {
+            cells.push(quote!(records.cell(__draft, #shape, #span)?;));
+        } else {
+            cells.push(quote! {
+                let __text = #span.ok_or(__rt::ReadError::Missing { kind: __KIND, slot: #capture, index })?;
+                records.cell(__draft, #shape, ::core::option::Option::Some(__text))?;
+            });
+        }
+    }
+    let start = record_start(words);
+    Ok(quote! {
+        #start
+        records.meet_under(cursor, &__at)?;
+        let base = ::semmetree_core::types::Span::of(&__node).start;
+        let __captures = __INTERIOR.captures(ctx.text(&__node));
+        let __side = ::semmetree_core::arena::SideRecord { opaque_token: __captures.is_none(), ..::core::default::Default::default() };
+        if let ::core::option::Option::Some(captures) = __captures {
+            #(#cells)*
+        }
+        records.finish(__draft, __span, __side, __kind)
+    })
+}
+
+fn envelope(ident: &Ident, attrs: &KindAttrs, fields: &[Field<'_>]) -> syn::Result<TokenStream> {
+    let content = attrs.content.as_ref().ok_or_else(|| syn::Error::new_spanned(ident, "an envelope names its content field: `content = …`"))?;
+    let field = fields.iter().find(|f| f.ident == content).ok_or_else(|| syn::Error::new_spanned(content, "`content` names one of the envelope's fields"))?;
+    let inner: &Type = inner_of(field.ty, "SlotValue").ok_or_else(|| syn::Error::new_spanned(field.ty, "an envelope's content is a `SlotValue<…>`"))?;
+    let Role::Slot(slot) = &field.role else { return Err(syn::Error::new_spanned(content, "an envelope's content is a slot")) };
+    if attrs.content_list {
+        let refused = format!("{ident}: an envelope over a list holds the list's record, and the list hydrated to none of them");
+        return Ok(quote! {
+            match <#inner as ::semmetree_core::arena::HydrateNode>::hydrate(cursor, ctx, records)? {
+                ::semmetree_core::arena::Hydrated::Record { at, .. } => ::core::result::Result::Ok(::semmetree_core::arena::Hydrated::Record { kind: __stored_kind(&__node), at }),
+                ::semmetree_core::arena::Hydrated::Leaf { .. } | ::semmetree_core::arena::Hydrated::Unit { .. } | ::semmetree_core::arena::Hydrated::Text { .. } => ::core::result::Result::Err(::semmetree_core::arena::ArenaError::Unwritable(#refused).into()),
+            }
+        });
+    }
+    let words = words_of(ident, attrs)?;
+    let shape = crate::views::cell_shape(field, slot)?;
+    let content = quote!(let __content = ::semmetree_core::arena::hydrate_wrapped::<#inner>(cursor, ctx, records, __rt::ReadError::Unadmitted { kind: __at.grammar, index: __at.index }.into()););
+    let start = record_start(words);
+    let end = record_end(&quote!(::core::option::Option::None), &quote!(::core::option::Option::None));
+    Ok(quote! {
+        #start
+        #content
+        records.cell(__draft, #shape, ::core::option::Option::Some(__content?))?;
+        #end
+    })
+}
+
+/// A choice's `Stored`, the union of its arms', and its walk: the walk of
+/// the variant its node takes, a unit arm a unit at the node. A
+/// codec-only choice holds trivia, which no parsed record holds, so it has
+/// neither.
+pub fn choice(ident: &Ident, variants: &[WireVariant<'_>], codec_only: bool) -> TokenStream {
+    if codec_only {
+        return TokenStream::new();
+    }
+    let blank = variants
+        .iter()
+        .filter_map(|variant| match variant.payload {
+            _ if variant.blank => Some(quote!(true)),
+            _ if variant.verbatim || variant.error || variant.text.is_some() => None,
+            Some(payload) if variant.index.is_some() => Some(quote!(<#payload as ::semmetree_core::record::Stored>::BLANK)),
+            _ => None,
+        })
+        .reduce(|blank, arm| quote!(#blank || #arm))
+        .unwrap_or_else(|| quote!(false));
+    let stored = stored_impl(ident, &blank);
+    let mut fns = Vec::new();
+    let mut table = Vec::new();
+    for variant in variants {
+        let Some(at) = variant.index else { continue };
+        let slot = usize::from(at);
+        if table.len() <= slot {
+            table.resize(slot + 1, quote!(__unhydrated));
+        }
+        let name = format_ident!("__hydrate_{}", at);
+        let value = match (variant.payload, &variant.first) {
+            (Some(payload), _) => quote!(<#payload as ::semmetree_core::arena::HydrateNode>::hydrate(cursor, ctx, records)),
+            (None, Some(first)) => quote! {
+                records.meet_under(cursor, &ctx.current(cursor))?;
+                ::core::result::Result::Ok(::semmetree_core::arena::Hydrated::Unit { kind: #first, node: ::core::option::Option::Some(__rt::index_of(cursor)) })
+            },
+            (None, None) => continue,
+        };
+        fns.push(quote! {
+            #[inline(never)]
+            #[allow(unused_variables)]
+            fn #name(
+                cursor: &mut ::semmetree_core::tree_sitter::TreeCursor<'_>,
+                ctx: &mut __rt::ReadCtx<'_>,
+                records: &mut ::semmetree_core::arena::Hydration<'_>,
+            ) -> ::core::result::Result<::semmetree_core::arena::Hydrated, ::semmetree_core::arena::HydrateError> {
+                #value
+            }
+        });
+        table[slot] = quote!(#name);
+    }
+    let hydrate = gated(&quote! {
+        const _: () = {
+            type __Hydrate = fn(&mut ::semmetree_core::tree_sitter::TreeCursor<'_>, &mut __rt::ReadCtx<'_>, &mut ::semmetree_core::arena::Hydration<'_>) -> ::core::result::Result<::semmetree_core::arena::Hydrated, ::semmetree_core::arena::HydrateError>;
+            fn __unhydrated(
+                cursor: &mut ::semmetree_core::tree_sitter::TreeCursor<'_>,
+                _ctx: &mut __rt::ReadCtx<'_>,
+                _records: &mut ::semmetree_core::arena::Hydration<'_>,
+            ) -> ::core::result::Result<::semmetree_core::arena::Hydrated, ::semmetree_core::arena::HydrateError> {
+                ::core::result::Result::Err(__rt::ReadError::Unadmitted { kind: ::semmetree_core::read::grammar_id(&cursor.node()), index: __rt::index_of(cursor) }.into())
+            }
+            #(#fns)*
+            const __HYDRATES: &[__Hydrate] = &[#(#table),*];
+            impl ::semmetree_core::arena::HydrateNode for #ident {
+                fn hydrate(
+                    cursor: &mut ::semmetree_core::tree_sitter::TreeCursor<'_>,
+                    ctx: &mut __rt::ReadCtx<'_>,
+                    records: &mut ::semmetree_core::arena::Hydration<'_>,
+                ) -> ::core::result::Result<::semmetree_core::arena::Hydrated, ::semmetree_core::arena::HydrateError> {
+                    let __at = ctx.current(cursor);
+                    let (grammar, display) = (__at.grammar, __at.display);
+                    match __variant(grammar, display).and_then(|i| __HYDRATES.get(i as usize)) {
+                        ::core::option::Option::Some(hydrate) => hydrate(cursor, ctx, records),
+                        ::core::option::Option::None => ::core::result::Result::Err(__rt::ReadError::Unadmitted { kind: grammar, index: __rt::index_of(cursor) }.into()),
+                    }
+                }
+            }
+        };
+    });
+    quote!(#stored #hydrate)
+}
+
+/// An enum kind's `Stored`, a unit, and its walk: the member its node
+/// spells, at the node.
+pub fn members(ident: &Ident) -> TokenStream {
+    let stored = stored_impl(ident, &quote!(false));
+    let hydrate = gated(&quote! {
+        impl ::semmetree_core::arena::HydrateNode for #ident {
+            fn hydrate(
+                cursor: &mut ::semmetree_core::tree_sitter::TreeCursor<'_>,
+                ctx: &mut __rt::ReadCtx<'_>,
+                records: &mut ::semmetree_core::arena::Hydration<'_>,
+            ) -> ::core::result::Result<::semmetree_core::arena::Hydrated, ::semmetree_core::arena::HydrateError> {
+                let at = ctx.current(cursor);
+                let member = __resolve(&mut __rt::LentCursor::new(cursor, ctx.source.as_bytes()), &at).ok_or(__rt::ReadError::Unspelled { kind: at.grammar, index: at.index })?;
+                records.meet_under(cursor, &at)?;
+                ::core::result::Result::Ok(::semmetree_core::arena::Hydrated::Unit { kind: __id(&member), node: ::core::option::Option::Some(at.index) })
+            }
+        }
+    });
+    quote!(#stored #hydrate)
+}

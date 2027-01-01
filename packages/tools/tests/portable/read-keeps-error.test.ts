@@ -7,9 +7,9 @@
 // source has it, while a rebuild writes it after the tokens. A comment is
 // trivia and keeps its own placement.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { type PortableOn, portableOn, sharedEngine } from '@sittir/common/testing';
-import type { LanguageAPI, PortableCarry } from '@sittir/types';
+import { createEngine } from '@semmetree/common';
+import { type PortableOn, portableOn, sharedEngine } from '@semmetree/common/testing';
+import type { LanguageAPI, PortableCarry } from '@semmetree/types';
 import python from '../../../python/src/index.ts';
 import rust from '../../../rust/src/index.ts';
 import typescript from '../../../typescript/src/index.ts';

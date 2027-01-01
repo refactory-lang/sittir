@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { languageOf } from '../engine-loader.ts';
 
-const wasm = fileURLToPath(new URL('../../../rust/.sittir/parser.wasm', import.meta.url));
+const wasm = fileURLToPath(new URL('../../../rust/.smtree/parser.wasm', import.meta.url));
 
 describe('languageOf', () => {
 	it('loads a digest again after a load of it failed', async () => {

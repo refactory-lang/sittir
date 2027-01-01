@@ -4,7 +4,7 @@ import { loadPackageIdTables } from '../compiler/generated-metadata.ts';
 import { auxTokenKinds, catalogCoverage, type CatalogCoverageSite } from '../compiler/diagnostics/catalog-coverage.ts';
 import { collectGeneratedKindEntries } from '../dsl/symbol-table.ts';
 import { allGrammars, grammarPackage } from '../grammars.ts';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 
 const UNRESOLVED_ARM_CEILINGS: Readonly<Record<string, number>> = {
 	rust: 2

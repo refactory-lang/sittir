@@ -19,14 +19,14 @@ vi.mock('../src/scripts/generated-manifest.ts', async (importOriginal) => ({
 }));
 
 const repoRoot = resolve(import.meta.dirname, '..', '..', '..');
-const crateManifestChecked = () => existsSync.mock.calls.some(([path]) => path === join(repoRoot, 'rust', 'crates', 'sittir-scm', 'Cargo.toml'));
+const crateManifestChecked = () => existsSync.mock.calls.some(([path]) => path === join(repoRoot, 'rust', 'crates', 'semmetree-scm', 'Cargo.toml'));
 
 let outDir: string;
 let previousCwd: string;
 beforeEach(() => {
 	previousCwd = process.cwd();
-	outDir = mkdtempSync(join(tmpdir(), 'sittir-rust-crate-'));
-	mkdirSync(join(outDir, '.sittir'), { recursive: true });
+	outDir = mkdtempSync(join(tmpdir(), 'semmetree-rust-crate-'));
+	mkdirSync(join(outDir, '.smtree'), { recursive: true });
 	process.chdir(repoRoot);
 });
 afterEach(() => {

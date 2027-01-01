@@ -3,9 +3,9 @@
  *   has a breakable list (fixtures/tiny.rs: one call with two arguments), once
  *   where it fits and once where it must break.
  * Needs:  fixtures (make-fixtures.sh) and the validation variant built for
- *   rust (SITTIR_LAYOUT_DUMP is its switch).
+ *   rust (SMTREE_LAYOUT_DUMP is its switch).
  * Run (from the root of the checkout to measure):
- *   SITTIR_LAYOUT_DUMP=1 ./node_modules/.bin/tsx <probes>/example-table-dump.mts [width...]   default: 100 20
+ *   SMTREE_LAYOUT_DUMP=1 ./node_modules/.bin/tsx <probes>/example-table-dump.mts [width...]   default: 100 20
  * Prints (stderr): per width, the table's rows as the writer filled them,
  *   then the rendering.
  */

@@ -1,6 +1,6 @@
-import { NO_JOINS } from '@sittir/model/join-seams';
+import { NO_JOINS } from '@semmetree/model/join-seams';
 import type { GeneratedKindEntry } from '../../../codegen/src/dsl/symbol-table.ts';
-import { CHOICE, PATTERN, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { CHOICE, PATTERN, SEQ, STRING, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,15 +9,15 @@ import { describe, expect, it } from 'vitest';
 
 import { AssembledBranch, AssembledKeyword, AssembledPattern, stampConfigFacts } from '../../../codegen/src/compiler/model/node-map.ts';
 import type { GeneratedIdTables } from '../../../codegen/src/dsl/symbol-table.ts';
-import type { RenderRule, SimplifiedRule } from '@sittir/model/rule';
+import type { RenderRule, SimplifiedRule } from '@semmetree/model/rule';
 import type { NodeMap } from '../../../codegen/src/compiler/types.ts';
 import { completeRenderModule, emitRenderModule } from '../../../codegen/src/emitters/render-module.ts';
 import { emittedTemplates } from '../../../codegen/src/emitters/__tests__/support/emitted-templates.ts';
-import { concat, gate, slot, text } from '@sittir/model/render-body';
+import { concat, gate, slot, text } from '@semmetree/model/render-body';
 import { fixturesOutputPath } from '../validate/parity-fixtures.ts';
 import { FIXTURE_LINE_ENDINGS, makeNodeMapWith, withGeneratedIdTables } from '../../../codegen/src/__tests__/helpers/node-map-fixtures.ts';
 import { stableGrammars } from '../../../codegen/src/grammars.ts';
-import { nativeCrateRelDir } from '@sittir/model/grammars';
+import { nativeCrateRelDir } from '@semmetree/model/grammars';
 import { nodeRsText } from '../../../codegen/src/emitters/__tests__/node-rs-text.ts';
 
 const repoRoot = fileURLToPath(new URL('../../../..', import.meta.url)).replace(/\/$/, '');
@@ -223,21 +223,21 @@ function assertRustRenderRuntimeBehavior(): void {
 }
 
 describe('render pipeline optimization — retained baseline convergence', () => {
-	it('emits native render artifacts under rust/crates/sittir-{lang}/src/render', async () => {
+	it('emits native render artifacts under rust/crates/semmetree-{lang}/src/render', async () => {
 		const files = emittedTemplates({ function_item: slot('name') });
 
 		const { nodeMap, generatedIdTables } = withGeneratedIdTables(makeMinimalNodeMap);
 		const emitted = emitRenderModule('rust', files, nodeMap, generatedIdTables, { joins: NO_JOINS });
 		const complete = await completeRenderModule('rust', emitted, async () => '');
-		expect(complete.hashRs.path).toBe('rust/crates/sittir-rust/src/render/hash.rs');
+		expect(complete.hashRs.path).toBe('rust/crates/semmetree-rust/src/render/hash.rs');
 		expect(complete.hashTs.path).toBe('packages/rust/src/hash.ts');
-		expect(complete.nodeRs.path).toBe('rust/crates/sittir-rust/src/render/node.rs');
+		expect(complete.nodeRs.path).toBe('rust/crates/semmetree-rust/src/render/node.rs');
 	});
 
 	it('writes extracted parity fixtures beside the grammar native crate', () => {
-		expect(fixturesOutputPath('rust')).toBe('rust/crates/sittir-rust/test-fixtures.json');
-		expect(fixturesOutputPath('typescript')).toBe('rust/crates/sittir-typescript/test-fixtures.json');
-		expect(fixturesOutputPath('python')).toBe('rust/crates/sittir-python/test-fixtures.json');
+		expect(fixturesOutputPath('rust')).toBe('rust/crates/semmetree-rust/test-fixtures.json');
+		expect(fixturesOutputPath('typescript')).toBe('rust/crates/semmetree-typescript/test-fixtures.json');
+		expect(fixturesOutputPath('python')).toBe('rust/crates/semmetree-python/test-fixtures.json');
 	});
 
 	it('tracks grammar-owned native crates in the Cargo workspace instead of separate render modules', () => {
@@ -375,7 +375,7 @@ describe('render pipeline optimization — views built as locals in the kind ren
 
 		expect(nodeRs).toMatch(/pub identifier: Vec</);
 		expect(renderBody).toContain('let identifier = node.identifier();');
-		expect(renderBody).toContain('for index in 0..::sittir_core::view::SlotItems::count(&identifier) {');
+		expect(renderBody).toContain('for index in 0..::semmetree_core::view::SlotItems::count(&identifier) {');
 		expect(renderBody).not.toContain('if let Some(items)');
 	});
 
@@ -514,7 +514,7 @@ describe('render pipeline optimization — level 3 direct render path', () => {
 	});
 
 	it('renders through the node path only, with no UntypedNode render bridge', () => {
-		const rustNapi = readFileSync(resolve(repoRoot, 'rust/crates/sittir-rust/src/lib.rs'), 'utf8');
+		const rustNapi = readFileSync(resolve(repoRoot, 'rust/crates/semmetree-rust/src/lib.rs'), 'utf8');
 
 		expect(rustNapi).not.toContain('render_nodedata_into');
 		expect(rustNapi).not.toContain('build_template_context');

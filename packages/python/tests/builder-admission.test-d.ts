@@ -3,12 +3,12 @@
  * node of the slot's kinds, built, parsed or a draft, checked by kind; never
  * a node of another kind, and never the storage shape.
  *
- * Compile-time only: `pnpm --filter @sittir/python type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/python type-check`.
  */
 
 import type * as T from '../src/types.ts';
 import python from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const py = await createEngine(python);
 const pyStrict = await createEngine(python, { api: 'strict' });

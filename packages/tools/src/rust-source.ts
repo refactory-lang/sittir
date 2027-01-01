@@ -1,4 +1,4 @@
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { languageByName } from './languages.ts';
 
 const rustEngine = async () => createEngine(await languageByName('rust'));

@@ -1,8 +1,8 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
 import { peelPrecs, unwrapPrec, unwrapPrecAndOptional } from '../rule-patterns.ts';
 import { isPrecWrapper } from '../../types/runtime-shapes.ts';
-import { isPrecWrapperType } from '@sittir/model/runtime-shapes';
-import type { AnyRule, PrecRule } from '@sittir/model/rule';
+import { isPrecWrapperType } from '@semmetree/model/runtime-shapes';
+import type { AnyRule, PrecRule } from '@semmetree/model/rule';
 
 const leaf = { type: 'PATTERN', value: 'x' } as unknown as AnyRule;
 const wrap = (type: string, content: unknown) => ({ type, value: 1, content }) as unknown as AnyRule;

@@ -24,7 +24,7 @@ export const nativeImages: CommandModule = {
 			)
 			.action(async (images: string[], opts: { defined?: string; imported?: string; boundAtLoad?: string; stamp?: boolean; mapped?: string }, command: Command) => {
 				if ((opts.mapped === undefined) === (images.length === 0)) command.error('native-images takes image files or --mapped <script>, not both or neither');
-				const { nativeImages: runNativeImages } = await import('@sittir/tools');
+				const { nativeImages: runNativeImages } = await import('@semmetree/tools');
 				const code = await runNativeImages({ images, ...opts });
 				if (code !== 0) process.exitCode = code;
 			});

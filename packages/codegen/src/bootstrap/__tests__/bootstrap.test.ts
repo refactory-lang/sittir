@@ -16,7 +16,7 @@ const git = (cwd: string, ...args: string[]): string =>
 	});
 
 function checkout(): string {
-	const root = realpathSync(mkdtempSync(join(tmpdir(), 'sittir-pin-')));
+	const root = realpathSync(mkdtempSync(join(tmpdir(), 'semmetree-pin-')));
 	git(root, 'init', '-q', '-b', 'master');
 	writeFileSync(join(root, 'bootstrap.json'), JSON.stringify({ sha: SHA }));
 	git(root, 'add', '-A');
@@ -24,10 +24,10 @@ function checkout(): string {
 	return root;
 }
 
-const saved = process.env.SITTIR_BOOTSTRAP_DIR;
+const saved = process.env.SMTREE_BOOTSTRAP_DIR;
 afterEach(() => {
-	if (saved === undefined) delete process.env.SITTIR_BOOTSTRAP_DIR;
-	else process.env.SITTIR_BOOTSTRAP_DIR = saved;
+	if (saved === undefined) delete process.env.SMTREE_BOOTSTRAP_DIR;
+	else process.env.SMTREE_BOOTSTRAP_DIR = saved;
 });
 
 describe('the pin', () => {
@@ -36,26 +36,26 @@ describe('the pin', () => {
 	});
 
 	it('builds into the checkout\'s scratchpad, keyed by the commit', () => {
-		delete process.env.SITTIR_BOOTSTRAP_DIR;
+		delete process.env.SMTREE_BOOTSTRAP_DIR;
 		const root = checkout();
 		expect(bootstrapDir(root)).toBe(join(root, 'scratchpad', 'bootstrap', SHA));
 	});
 
 	it('builds into the main checkout\'s scratchpad from any of its worktrees, so they share one build', () => {
-		delete process.env.SITTIR_BOOTSTRAP_DIR;
+		delete process.env.SMTREE_BOOTSTRAP_DIR;
 		const root = checkout();
 		const worktree = `${root}-worktree`;
 		git(root, 'worktree', 'add', '-q', '--detach', worktree);
 		expect(bootstrapDir(worktree)).toBe(join(root, 'scratchpad', 'bootstrap', SHA));
 	});
 
-	it('builds where SITTIR_BOOTSTRAP_DIR says, still keyed by the commit', () => {
-		process.env.SITTIR_BOOTSTRAP_DIR = '/cache';
+	it('builds where SMTREE_BOOTSTRAP_DIR says, still keyed by the commit', () => {
+		process.env.SMTREE_BOOTSTRAP_DIR = '/cache';
 		expect(bootstrapDir(checkout())).toBe(join('/cache', SHA));
 	});
 
-	it('takes a relative SITTIR_BOOTSTRAP_DIR from the working directory, and names it absolutely', () => {
-		process.env.SITTIR_BOOTSTRAP_DIR = join('relative', 'cache');
+	it('takes a relative SMTREE_BOOTSTRAP_DIR from the working directory, and names it absolutely', () => {
+		process.env.SMTREE_BOOTSTRAP_DIR = join('relative', 'cache');
 		expect(bootstrapDir(checkout())).toBe(join(process.cwd(), 'relative', 'cache', SHA));
 	});
 });
@@ -86,24 +86,24 @@ describe('the bootstrap build', () => {
 	});
 
 	it('builds the model before common when the pinned checkout holds it', () => {
-		const dir = mkdtempSync(join(tmpdir(), 'sittir-pin-model-'));
+		const dir = mkdtempSync(join(tmpdir(), 'semmetree-pin-model-'));
 		mkdirSync(join(dir, 'packages', 'model'), { recursive: true });
-		writeFileSync(join(dir, 'packages', 'model', 'package.json'), JSON.stringify({ name: '@sittir/model' }));
+		writeFileSync(join(dir, 'packages', 'model', 'package.json'), JSON.stringify({ name: '@semmetree/model' }));
 		const built = bootstrapSteps(SHA, dir).map((s) => s.args.join(' '));
 		expect(built.slice(2, 5)).toEqual(['-C packages/types run build', '-C packages/model run build', '-C packages/common run build']);
 	});
 
 	it('lists the build steps only once the checkout is there to read', () => {
 		const root = checkout();
-		const cache = realpathSync(mkdtempSync(join(tmpdir(), 'sittir-pin-cache-')));
-		process.env.SITTIR_BOOTSTRAP_DIR = cache;
+		const cache = realpathSync(mkdtempSync(join(tmpdir(), 'semmetree-pin-cache-')));
+		process.env.SMTREE_BOOTSTRAP_DIR = cache;
 		const ran: string[] = [];
 		bootstrap(root, ({ command, args }) => {
 			ran.push([command, ...args].join(' '));
 			if (command === 'git') {
 				pinnedPackages(join(cache, SHA));
 				mkdirSync(join(cache, SHA, 'packages', 'model'), { recursive: true });
-				writeFileSync(join(cache, SHA, 'packages', 'model', 'package.json'), JSON.stringify({ name: '@sittir/model' }));
+				writeFileSync(join(cache, SHA, 'packages', 'model', 'package.json'), JSON.stringify({ name: '@semmetree/model' }));
 			}
 		});
 		expect(ran).toContain('pnpm -C packages/model run build');
@@ -112,7 +112,7 @@ describe('the bootstrap build', () => {
 
 describe('a finished build', () => {
 	it('is finished only once every bootstrap package is built into it', () => {
-		const dir = mkdtempSync(join(tmpdir(), 'sittir-pin-built-'));
+		const dir = mkdtempSync(join(tmpdir(), 'semmetree-pin-built-'));
 		expect(isBootstrapped(dir)).toBe(false);
 		writeFileSync(join(dir, '.complete'), `${SHA}\n`);
 		expect(isBootstrapped(dir)).toBe(false);
@@ -121,7 +121,7 @@ describe('a finished build', () => {
 	});
 
 	it('is not finished when its marker names only the packages from before rust joined', () => {
-		const dir = mkdtempSync(join(tmpdir(), 'sittir-pin-old-'));
+		const dir = mkdtempSync(join(tmpdir(), 'semmetree-pin-old-'));
 		writeFileSync(join(dir, '.complete'), `${SHA}\nscm typescript\n`);
 		expect(isBootstrapped(dir)).toBe(false);
 	});
@@ -129,12 +129,12 @@ describe('a finished build', () => {
 
 describe('the pinned build loader', () => {
 	it('refuses a missing build, naming the command that makes it', async () => {
-		process.env.SITTIR_BOOTSTRAP_DIR = mkdtempSync(join(tmpdir(), 'sittir-pin-empty-'));
+		process.env.SMTREE_BOOTSTRAP_DIR = mkdtempSync(join(tmpdir(), 'semmetree-pin-empty-'));
 		await expect(loadPinnedBuild()).rejects.toThrow(BOOTSTRAP_COMMAND);
 	});
 });
 
-function pinnedPackages(dir: string = realpathSync(mkdtempSync(join(tmpdir(), 'sittir-pin-types-')))): string {
+function pinnedPackages(dir: string = realpathSync(mkdtempSync(join(tmpdir(), 'semmetree-pin-types-')))): string {
 	const manifest = (folder: string, contents: object, built: readonly string[] = []): void => {
 		mkdirSync(join(dir, 'packages', folder), { recursive: true });
 		writeFileSync(join(dir, 'packages', folder, 'package.json'), JSON.stringify(contents));
@@ -143,46 +143,52 @@ function pinnedPackages(dir: string = realpathSync(mkdtempSync(join(tmpdir(), 's
 			writeFileSync(join(dir, 'packages', folder, file), '');
 		}
 	};
-	manifest('typescript', { name: '@sittir/typescript', exports: { '.': { types: './dist/index.d.ts', import: './dist/index.js' }, './api': { types: './dist/api.d.ts' } } }, ['dist/index.d.ts', 'dist/api.d.ts']);
-	manifest('types', { name: '@sittir/types', exports: { '.': { types: './src/index.ts' } } }, ['src/index.ts']);
-	manifest('rust', { name: '@sittir/rust', exports: { '.': { types: './dist/index.d.ts' } } });
-	manifest('vendored', { name: 'not-sittir', exports: { '.': { types: './index.d.ts' } } });
-	manifest('untyped', { name: '@sittir/untyped', exports: { '.': './index.js' } });
-	manifest('model', { name: '@sittir/model', exports: { './arms': { types: './src/arms.ts' } } }, ['src/arms.ts']);
+	manifest('typescript', { name: '@semmetree/typescript', exports: { '.': { types: './dist/index.d.ts', import: './dist/index.js' }, './api': { types: './dist/api.d.ts' } } }, ['dist/index.d.ts', 'dist/api.d.ts']);
+	manifest('types', { name: '@semmetree/types', exports: { '.': { types: './src/index.ts' } } }, ['src/index.ts']);
+	manifest('rust', { name: '@semmetree/rust', exports: { '.': { types: './dist/index.d.ts' } } });
+	manifest('vendored', { name: 'not-semmetree', exports: { '.': { types: './index.d.ts' } } });
+	manifest('untyped', { name: '@semmetree/untyped', exports: { '.': './index.js' } });
+	manifest('model', { name: '@semmetree/model', exports: { './arms': { types: './src/arms.ts' } } }, ['src/arms.ts']);
 	mkdirSync(join(dir, 'packages', 'no-manifest'), { recursive: true });
 	return dir;
 }
 
 describe('the pinned build\'s declarations', () => {
-	it('map every @sittir export to the declaration file its types condition names, when the pin built it', () => {
+	it('map every @semmetree export to the declaration file its types condition names, when the pin built it', () => {
 		const dir = pinnedPackages();
 		expect(pinnedTypePaths(dir, checkout())).toEqual({
-			'@sittir/typescript': [join(dir, 'packages/typescript/dist/index.d.ts')],
-			'@sittir/typescript/api': [join(dir, 'packages/typescript/dist/api.d.ts')],
-			'@sittir/types': [join(dir, 'packages/types/src/index.ts')]
+			'@semmetree/typescript': [join(dir, 'packages/typescript/dist/index.d.ts')],
+			'@semmetree/typescript/api': [join(dir, 'packages/typescript/dist/api.d.ts')],
+			'@semmetree/types': [join(dir, 'packages/types/src/index.ts')]
 		});
+	});
+
+	it('map a package that the pin still holds under the old scope to the current one', () => {
+		const dir = pinnedPackages();
+		writeFileSync(join(dir, 'packages', 'types', 'package.json'), JSON.stringify({ name: '@sittir/types', exports: { '.': { types: './src/index.ts' } } }));
+		expect(pinnedTypePaths(dir, checkout())).toMatchObject({ '@semmetree/types': [join(dir, 'packages/types/src/index.ts')] });
 	});
 
 	it('map an admitted input\'s subpath to the checkout\'s file, whatever the pin holds', () => {
 		const dir = pinnedPackages();
 		const root = checkout();
 		mkdirSync(join(root, 'packages', 'types', 'src'), { recursive: true });
-		writeFileSync(join(root, 'packages', 'types', 'package.json'), JSON.stringify({ name: '@sittir/types', exports: { '.': { types: './src/index.ts' }, './query-plan': { types: './src/query-plan.ts' } } }));
+		writeFileSync(join(root, 'packages', 'types', 'package.json'), JSON.stringify({ name: '@semmetree/types', exports: { '.': { types: './src/index.ts' }, './query-plan': { types: './src/query-plan.ts' } } }));
 		writeFileSync(join(root, 'packages', 'types', 'src', 'index.ts'), '');
 		writeFileSync(join(root, 'packages', 'types', 'src', 'query-plan.ts'), '');
 		mkdirSync(join(dir, 'packages', 'types', 'src'), { recursive: true });
-		writeFileSync(join(dir, 'packages', 'types', 'package.json'), JSON.stringify({ name: '@sittir/types', exports: { '.': { types: './src/index.ts' }, './query-plan': { types: './src/query-plan.ts' } } }));
+		writeFileSync(join(dir, 'packages', 'types', 'package.json'), JSON.stringify({ name: '@semmetree/types', exports: { '.': { types: './src/index.ts' }, './query-plan': { types: './src/query-plan.ts' } } }));
 		writeFileSync(join(dir, 'packages', 'types', 'src', 'query-plan.ts'), '');
 		expect(pinnedTypePaths(dir, root)).toMatchObject({
-			'@sittir/types': [join(dir, 'packages/types/src/index.ts')],
-			'@sittir/types/query-plan': [join(root, 'packages/types/src/query-plan.ts')]
+			'@semmetree/types': [join(dir, 'packages/types/src/index.ts')],
+			'@semmetree/types/query-plan': [join(root, 'packages/types/src/query-plan.ts')]
 		});
 	});
 
 	it('are written into the checkout on every bootstrap, a finished build included', () => {
 		const root = checkout();
-		const cache = realpathSync(mkdtempSync(join(tmpdir(), 'sittir-pin-cache-')));
-		process.env.SITTIR_BOOTSTRAP_DIR = cache;
+		const cache = realpathSync(mkdtempSync(join(tmpdir(), 'semmetree-pin-cache-')));
+		process.env.SMTREE_BOOTSTRAP_DIR = cache;
 		const dir = pinnedPackages(join(cache, SHA));
 		markBootstrapped(dir, SHA);
 		expect(bootstrap(root)).toBe(dir);

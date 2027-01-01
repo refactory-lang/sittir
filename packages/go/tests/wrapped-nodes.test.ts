@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { sharedEngine } from '@sittir/common/testing';
-import { snapshotOf } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { sharedEngine } from '@semmetree/common/testing';
+import { snapshotOf } from '@semmetree/common/utils';
 import { structureOf } from '../../../examples/helpers.ts';
 import go from '../src/index.ts';
 

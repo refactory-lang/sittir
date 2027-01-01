@@ -2,7 +2,7 @@
 
 The wiring plan's stage 2 census (`docs/superpowers/plans/2026-10-10-grammar-bindings-wiring.md`, "Census first"), taken on the authoring-DSL head b09499cf9. The DSL spec (§9) makes the rewrite's two layers 2b's activation, so part 1 is what lands with that merge and part 2 is what 2b still adds.
 
-**How it was measured.** Each grammar was generated twice with the same tree-sitter CLI: once from `grammar.sittir.ts` alone (unbound) and once from `grammar.bindings.ts` on top of it (bound). The bound build's table counts equal the committed parser's. Entries and refusals come from the derivation itself (`bindingsModule`, which `bindings-inventory --write` writes from), run without writing.
+**How it was measured.** Each grammar was generated twice with the same tree-sitter CLI: once from `grammar.smtree.ts` alone (unbound) and once from `grammar.bindings.ts` on top of it (bound). The bound build's table counts equal the committed parser's. Entries and refusals come from the derivation itself (`bindingsModule`, which `bindings-inventory --write` writes from), run without writing.
 
 ## 1. What takes effect with the DSL merge
 

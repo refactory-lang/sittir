@@ -10,9 +10,9 @@ import re
 from collections import defaultdict
 
 for grammar in ('python', 'regex', 'rust', 'scm', 'typescript'):
-    transport = open(f'rust/crates/sittir-{grammar}/src/render/transport.rs').read()
+    transport = open(f'rust/crates/semmetree-{grammar}/src/render/transport.rs').read()
     consts = {}
-    for path in (f'rust/crates/sittir-{grammar}/src/render/transport.rs', f'rust/crates/sittir-{grammar}/src/render/kind_ids.rs'):
+    for path in (f'rust/crates/semmetree-{grammar}/src/render/transport.rs', f'rust/crates/semmetree-{grammar}/src/render/kind_ids.rs'):
         try:
             text = open(path).read()
         except FileNotFoundError:

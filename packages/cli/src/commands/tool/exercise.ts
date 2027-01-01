@@ -8,7 +8,7 @@ export const exercise: CommandModule = {
 		withGrammar(defineCommand(program, exercise))
 			.option('-k, --kinds <kind,...>', 'Comma-separated kind list to exercise')
 			.action(async (opts: { grammar?: string; kinds?: string }) => {
-				const { exercise: runExercise } = await import('@sittir/tools');
+				const { exercise: runExercise } = await import('@semmetree/tools');
 				const kinds = opts.kinds
 					? opts.kinds
 							.split(',')

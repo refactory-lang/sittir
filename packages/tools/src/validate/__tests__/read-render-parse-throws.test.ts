@@ -5,8 +5,8 @@ afterAll(disposeNativeEngines);
 
 const INJECTED = 'injected detached-data failure';
 
-vi.mock('@sittir/common/utils', async (importOriginal) => {
-	const actual = await importOriginal<typeof import('@sittir/common/utils')>();
+vi.mock('@semmetree/common/utils', async (importOriginal) => {
+	const actual = await importOriginal<typeof import('@semmetree/common/utils')>();
 	return {
 		...actual,
 		toDetachedNodeData: () => {

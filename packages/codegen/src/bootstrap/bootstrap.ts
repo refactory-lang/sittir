@@ -10,7 +10,7 @@ export type BootstrapPackage = (typeof BOOTSTRAP_PACKAGES)[number];
 
 export const BOOTSTRAP_COMMAND = 'pnpm exec tsx packages/cli/src/cli.ts bootstrap';
 
-export const BOOTSTRAP_DIR_ENV = 'SITTIR_BOOTSTRAP_DIR';
+export const BOOTSTRAP_DIR_ENV = 'SMTREE_BOOTSTRAP_DIR';
 
 const COMPLETE = '.complete';
 
@@ -71,8 +71,9 @@ function exportedDeclarations(packages: string): [string, string[]][] {
 	return readdirSync(packages).flatMap((folder): [string, string[]][] => {
 		const manifestPath = join(packages, folder, 'package.json');
 		if (!existsSync(manifestPath)) return [];
-		const { name, exports = {} } = JSON.parse(readFileSync(manifestPath, 'utf8')) as PackageManifest;
-		if (name === undefined || !name.startsWith('@sittir/') || name === MODEL_PACKAGE) return [];
+		const { name: declared, exports = {} } = JSON.parse(readFileSync(manifestPath, 'utf8')) as PackageManifest;
+		const name = declared?.replace(/^@sittir\//, '@semmetree/');
+		if (name === undefined || !name.startsWith('@semmetree/') || name === MODEL_PACKAGE) return [];
 		return Object.entries(exports).flatMap(([subpath, target]): [string, string[]][] => {
 			const types = typeof target === 'string' ? undefined : target.types;
 			const declaration = types === undefined ? undefined : join(packages, folder, types);

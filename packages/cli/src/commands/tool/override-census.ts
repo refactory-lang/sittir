@@ -8,7 +8,7 @@ export const overrideCensus: CommandModule = {
 		withGrammar(defineCommand(program, overrideCensus))
 			.option('--json', 'Print the census as JSON')
 			.action(async (opts: { grammar?: string; json?: boolean }) => {
-				const { overrideCensus: runOverrideCensus } = await import('@sittir/tools');
+				const { overrideCensus: runOverrideCensus } = await import('@semmetree/tools');
 				const code = await runOverrideCensus({ grammar: opts.grammar ?? 'rust', json: opts.json ?? false });
 				if (code !== 0) process.exitCode = code;
 			});

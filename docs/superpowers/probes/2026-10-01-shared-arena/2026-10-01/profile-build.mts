@@ -1,4 +1,4 @@
-const REPO = process.env.SITTIR_ROOT ?? process.cwd();
+const REPO = process.env.SMTREE_ROOT ?? process.cwd();
 process.env.NODE_ENV ??= 'production';
 const { createEngine } = await import(`${REPO}/packages/common/src/index.ts`);
 const language = (await import(`${REPO}/packages/rust/src/index.ts`)).default;

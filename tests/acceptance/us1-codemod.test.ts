@@ -5,7 +5,7 @@
  * Runs the inline-attribute codemod (`codemod-inline.ts`) over the
  * 20-file `fixtures/codemod-sample/` corpus and asserts the output is
  * byte-identical to the JS-baseline captured by `capture-baseline.ts`
- * (one-shot, run with `SITTIR_BACKEND=js`). The codemod goes
+ * (one-shot, run with `SMTREE_BACKEND=js`). The codemod goes
  * through plain text splicing at the parsed positions, so the output does
  * not depend on the backend.
  *
@@ -20,7 +20,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { LOADED_MACHINE_TIMEOUT } from '@sittir/model/timeouts';
+import { LOADED_MACHINE_TIMEOUT } from '@semmetree/model/timeouts';
 import { runCodemodOnDir, runCodemodOnSource } from './codemod-inline.ts';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));

@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { storedSlotRead, type ViewNode } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { storedSlotRead, type ViewNode } from '@semmetree/common/utils';
 import { PACKAGES_DIR } from '../src/grammars.ts';
 import python from '../../python/src/index.ts';
 import regex from '../../regex/src/index.ts';
@@ -63,7 +63,7 @@ const CONFIG_SAMPLES: Record<string, (engine: Engine) => unknown> = {
 };
 
 function nodesOf(grammar: string): ModelNode[] {
-	const text = readFileSync(join(PACKAGES_DIR, grammar, '.sittir', 'node-model.json5'), 'utf8');
+	const text = readFileSync(join(PACKAGES_DIR, grammar, '.smtree', 'node-model.json5'), 'utf8');
 	return text
 		.split('\n')
 		.filter((line) => line.startsWith('\t\t{"kind"'))

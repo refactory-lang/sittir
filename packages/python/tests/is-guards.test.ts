@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { is } from '../src/is.ts';
 import python from '../src/index.ts';
 

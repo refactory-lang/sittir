@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { allGrammars, grammarPackageDir } from '@sittir/codegen/grammars';
-import type { KindMembership } from '@sittir/types';
+import { allGrammars, grammarPackageDir } from '@semmetree/codegen/grammars';
+import type { KindMembership } from '@semmetree/types';
 
 const ERROR_KIND = 0xffff;
 

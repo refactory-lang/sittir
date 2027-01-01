@@ -3,8 +3,8 @@
  * output to flat access. Mirrors the rust counterpart.
  */
 import { describe, expect, it } from 'vitest';
-import typescript from '@sittir/typescript';
-import { createEngine } from '@sittir/common';
+import typescript from '@semmetree/typescript';
+import { createEngine } from '@semmetree/common';
 
 const ts = await createEngine(typescript);
 const tsStrict = await createEngine(typescript, { api: 'strict' });

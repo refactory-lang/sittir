@@ -17,7 +17,7 @@
 
 **Base:** master after the grammar rule library merges, so all five grammars with bindings are on it: rust, typescript, python, go, java. The implementer is engine-api.
 
-**Status:** Written 2026-12-02 by sittir-design. Not started.
+**Status:** Written 2026-12-02 by smtree-design. Not started.
 
 **What is known (master `ea2c15a81`, read-only census):**
 - 11 rename captures reach no kind: python 6, rust 2, typescript 3. go and java have none.
@@ -27,17 +27,17 @@
 
 ## Global Constraints
 
-- **Generated outputs are never hand-edited:** `packages/*/src/*`, `packages/*/.sittir/*`, `packages/*/grammar.bindings.ts`, `rust/crates/sittir-*/src/*`.
+- **Generated outputs are never hand-edited:** `packages/*/src/*`, `packages/*/.smtree/*`, `packages/*/grammar.bindings.ts`, `rust/crates/semmetree-*/src/*`.
 - **History and commits.** No stash, amend, rebase, revert or force-push. Never `--no-verify`. Commit by pathspec. Check in one call, then commit in a separate call.
 - **Glossary, not comments.** No explanatory comments in `packages/{codegen,common,tools,types}/src`. A new exported declaration gets a glossary entry in the same PR, through `mcp__infigraph__doc_entry` (op, target, `path` = the worktree, `apply=true`).
 - **Naming.** No spec, plan, PR or task numbers in code, comments or docs, and no new jargon. The words here are the code's: owner, form, shown kind, capture, selector, spelled flag, layer, node model.
 - **Tooling.** Use `tsrs` for type-checks. grep inside a Bash command is blocked: use Infigraph `search` (`regex=true`).
-- **A failed gate stops the work.** Keep the failing state, with no revert, and report to sittir-design and sittir-brainstorm.
+- **A failed gate stops the work.** Keep the failing state, with no revert, and report to smtree-design and smtree-brainstorm.
 - **The PR.** No merge and no arming without the user's word. The body starts `Owner: <the implementer>`.
 
 ## Stop rules
 
-Stop, keep the tree as it is, and send sittir-design (copy sittir-brainstorm) the file, the step and the output, when any of these happens:
+Stop, keep the tree as it is, and send smtree-design (copy smtree-brainstorm) the file, the step and the output, when any of these happens:
 1. Step 1's census at the base differs from § What is known: a capture added or gone.
 2. A route, read entry or container differs between base and head (Task 2's gate) in any of the five grammars.
 3. `bindings-inventory --write` changes any `grammar.bindings.ts`, or `regen:all` (or `gen` for go and java) changes any generated file beyond Task 3's one `inputs` line in each `node-model.json5`.
@@ -77,7 +77,7 @@ export function captureReaches(model: SlotModel, slot: NamedSlotFact, kind: stri
   - Otherwise leave it out and say so in the PR body.
 
 **The node model's inputs stamp.**
-- **The inputs:** the grammar package's `grammar.sittir.ts`, its `base.ts` where there is one, and its `grammar.bindings.ts` with the `export const hash = …` line removed.
+- **The inputs:** the grammar package's `grammar.smtree.ts`, its `base.ts` where there is one, and its `grammar.bindings.ts` with the `export const hash = …` line removed.
   - These are the files gen evaluates the grammar from.
   - The layer's hash line is left out because it changes with the vocabulary and `bindings.scm`, and the model is derived from the layer's rules, not from them.
   - The codegen sources, the toolchain and the lockfile are left out, so a codegen change doesn't restamp every model. Gen and the generated-files manifest already cover those.
@@ -88,7 +88,7 @@ export function captureReaches(model: SlotModel, slot: NamedSlotFact, kind: stri
 - **The refusal.** `nodeModelStaleness(grammar, stamp, dir = grammarPackageDir(grammar))` in `bindings/hash.ts`, as `bindingsStaleness` is. It returns `undefined` when the stamp equals `nodeModelInputsHash(dir)`, and otherwise this line:
 
   ```text
-  <grammar>: node-model.json5 is stale against grammar.sittir.ts, base.ts and grammar.bindings.ts. Run `<regenerateGrammarCommand(grammar)>`, then bindings-inventory again.
+  <grammar>: node-model.json5 is stale against grammar.smtree.ts, base.ts and grammar.bindings.ts. Run `<regenerateGrammarCommand(grammar)>`, then bindings-inventory again.
   ```
 
   - A missing stamp counts as stale.
@@ -126,7 +126,7 @@ export function captureReaches(model: SlotModel, slot: NamedSlotFact, kind: stri
 ### Task 1: The census and the red tests
 
 - [ ] **Step 1: Census at the base.**
-  - Run the census of rename captures no `formsOf` form holds, for the five grammars through `loadInputs`. The script is in sittir-design's session scratchpad as `unreached-captures.mts`; ask for it, or write the 20 lines again from § What is known.
+  - Run the census of rename captures no `formsOf` form holds, for the five grammars through `loadInputs`. The script is in smtree-design's session scratchpad as `unreached-captures.mts`; ask for it, or write the 20 lines again from § What is known.
   - Expected: python 6, rust 2 plus 3 spelled flags, typescript 3, go 0, java 0 (stop 1).
 - [ ] **Step 2: The failing tests,** in `packages/codegen/src/bindings/__tests__/routes.test.ts`:
   - **The shown kinds.** A model with `a_scoped` and `b_scoped`, each `shownAs: ['qualified']` with a slot `qualifier`, and the capture `{ route: 'rename', owner: 'qualified', name: 'prefix', field: 'qualifier', … }`: `resolveRoutes` routes `prefix` to `qualifier` on both. Fails today: no route named `prefix`.
@@ -136,7 +136,7 @@ export function captureReaches(model: SlotModel, slot: NamedSlotFact, kind: stri
 - [ ] **Step 3: The stamp's tests,** in `packages/codegen/src/bindings/__tests__/hash.test.ts`, beside `bindingsStaleness`'s. They run over a fixture package directory.
   - `nodeModelInputsHash`:
     - is equal when only the layer's `export const hash` line changes;
-    - differs when another line of the layer, `grammar.sittir.ts` or `base.ts` changes;
+    - differs when another line of the layer, `grammar.smtree.ts` or `base.ts` changes;
     - doesn't fail when there is no `base.ts`.
   - `nodeModelStaleness`:
     - `undefined` for the current hash;
@@ -197,4 +197,4 @@ export function captureReaches(model: SlotModel, slot: NamedSlotFact, kind: stri
   - The API rows, the `node-model.json5` stamp first.
   - Whether the line origin went in.
   - It ends with the generated-with line and the session link.
-- [ ] **Step 4: Report** to sittir-brainstorm with the PR link and the head sha. Tick this plan's steps and update its Status line on the branch.
+- [ ] **Step 4: Report** to smtree-brainstorm with the PR link and the head sha. Tick this plan's steps and update its Status line on the branch.

@@ -1,14 +1,14 @@
 import { WILDCARD, isFixedText, literalClaimOf, readsAbove, refineClaims, type RefinedClaim, isIdentifierPath, type Anchor, type BindingFacts, type CaptureSite, type ChildFact, type ClaimFact, type ContainerCapture, type ContainerFact, type SlotFact, type NamedSlotFact, type ModelNode, type PredicateFact, type Sibling, type SlotModel, type TemplateFact, isNamedSlot } from './facts.ts';
-import { type ModelSlot, type SlotSelector } from '@sittir/model/node-model-portable';
-import { pathHasFacts } from '@sittir/model/path-facts';
-import { type EnumMember } from '@sittir/model/node-model-members';
-import { Delimiter } from '@sittir/model/delimiter';
+import { type ModelSlot, type SlotSelector } from '@semmetree/model/node-model-portable';
+import { pathHasFacts } from '@semmetree/model/path-facts';
+import { type EnumMember } from '@semmetree/model/node-model-members';
+import { Delimiter } from '@semmetree/model/delimiter';
 import { boundKindName, camel, snake } from './names.ts';
-import { isParserHiddenName } from '@sittir/model/rule-patterns';
+import { isParserHiddenName } from '@semmetree/model/rule-patterns';
 import { leavesOut, takesLists, type BoundNaming, textValued, type Vocabulary } from './vocabulary.ts';
-import type { Pin, SlotStep } from '@sittir/model/node-model-portable';
+import type { Pin, SlotStep } from '@semmetree/model/node-model-portable';
 import { isSymbolLayout } from '../compiler/merge-shape.ts';
-import type { ContainerUnwrap, ContainerDataSlot } from '@sittir/model/node-model-portable';
+import type { ContainerUnwrap, ContainerDataSlot } from '@semmetree/model/node-model-portable';
 
 export interface LayoutSlot {
 	readonly kind: string | null;

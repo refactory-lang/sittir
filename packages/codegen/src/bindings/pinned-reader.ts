@@ -1,5 +1,5 @@
-import type { SourceSpans } from '@sittir/common';
-import type { Engine as LanguageEngine } from '@sittir/types';
+import type { SourceSpans } from '@semmetree/common';
+import type { Engine as LanguageEngine } from '@semmetree/types';
 import type {
 	AnonymousNode,
 	Definition,
@@ -15,11 +15,11 @@ import type {
 	Predicate,
 	ScmAPI,
 	String as QueryString
-} from '@sittir/scm';
-import type { LeadMatch } from '@sittir/model/effects';
+} from '@semmetree/scm';
+import type { LeadMatch } from '@semmetree/model/effects';
 import { loadPinnedBuild, type PinnedBuild } from '../bootstrap/pinned.ts';
 import { type Anchor, type BindingFacts, type BindingPattern, type BindingsRoundTrip, type PatternReference, type ChildFact, type ClaimFact, type ContainerFact, type EmptySlotFact, type LeadLeadMatch, type MatchRead, type SlotFact, type PatternOrigin, type PredicateArgument, type CaptureSite, type PredicateFact, type TemplateFact, type UnclaimedFact, BindingsSyntaxError, WILDCARD, SUB_GRAMMARS } from './facts.ts';
-import { type SlotSelector } from '@sittir/model/node-model-portable';
+import { type SlotSelector } from '@semmetree/model/node-model-portable';
 
 type Kinds = LanguageEngine<ScmAPI>['kinds'];
 

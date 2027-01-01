@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 
-import { byteLength, sourceSpans, type ByteSpan } from '@sittir/common';
+import { byteLength, sourceSpans, type ByteSpan } from '@semmetree/common';
 
 export const UNRESOLVED_REASONS = [
 	'undeclared',

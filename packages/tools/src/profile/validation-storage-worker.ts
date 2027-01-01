@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import type { GrammarName } from '@sittir/model/grammars';
-import type { NodeStorage } from '@sittir/types';
+import type { GrammarName } from '@semmetree/model/grammars';
+import type { NodeStorage } from '@semmetree/types';
 import { loadCorpusEntries, loadNativeEngine, useValidationNodeStorage } from '../validate/common.ts';
 import { validateFactoryStorage } from '../validate/factory-storage.ts';
 import { validateReadRenderParse } from '../validate/read-render-parse.ts';

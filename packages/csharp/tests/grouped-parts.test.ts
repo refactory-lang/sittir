@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import csharp from '../src/index.ts';
 
 const parts = { integer: '1', fraction: '2', exponentSign: '+', exponent: '3', suffix: 'f' };

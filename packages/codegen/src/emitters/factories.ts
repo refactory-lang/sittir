@@ -1,20 +1,20 @@
 import { GENERATED_HEADER, asciiJson } from '../util/generated-source.ts';
 import { isListKind, itemsSlotOf, listViewTarget } from '../compiler/model/bare-text.ts';
-import type { StructureRow } from '@sittir/types';
+import type { StructureRow } from '@semmetree/types';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
-import { LIST_VIEW_MEMBERS } from '@sittir/common/utils';
-import { NO_REPARSE_HOSTS, hostTemplateFor } from '@sittir/common';
-import { armsAfter, armsRequireSlot } from '@sittir/model/arms';
+import { LIST_VIEW_MEMBERS } from '@semmetree/common/utils';
+import { NO_REPARSE_HOSTS, hostTemplateFor } from '@semmetree/common';
+import { armsAfter, armsRequireSlot } from '@semmetree/model/arms';
 import { withHoists, groupSeatReaders, triviaPositionsOf, listSelfViewParts, ObjectViewTable, ownerViewParts, seatedSetters, triviaInnerImports, appliedSetter, hoistedArgsWrap, type HeldRead, type SetterEntry, type StoredAccessor, type StoredHoist } from './node-members.ts';
 import { viewedKinds } from './viewed-kinds.ts';
-import { findOwnKindEntry } from '@sittir/model/symbol-table';
+import { findOwnKindEntry } from '@semmetree/model/symbol-table';
 import type { AssembledAlias, AuthoredCompound, NodesCtx, StorageNode } from '../compiler/model/node-map.ts';
-import type { ModelType } from '@sittir/model/node-model-members';
+import type { ModelType } from '@semmetree/model/node-model-members';
 import type { NodeMap } from '../compiler/types.ts';
 import { buildableMembersOf, delimiterPreferenceOf, holdsFixedText, isBuilderTextLeaf, isPatternValue, separatorRequired, slotFilledWhenOmitted, storesNodes, spelledReadOf, storageNodeOf, nodeOfRef, isFoldedCopy, surfaceNodeOf } from '../compiler/model/node-map.ts';
-import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
+import { BLANK_KIND_ID } from '@semmetree/model/blank-arm';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
-import type { JoinFacts } from '@sittir/model/join-seams';
+import type { JoinFacts } from '@semmetree/model/join-seams';
 import { depthTriviaKinds, whitespaceTriviaKinds, type InnerSideCtx } from '../compiler/model/trivia.ts';
 import { relaxedKeywordsOf, wordLeafKinds } from '../compiler/model/reserved-wordsets.ts';
 import { bareArrayType, foldMemberType, foldMemberTypeText, foldNarrowingsOf, foldPositionsOf, foldPositionTypes, type FoldNarrowing } from './types.ts';
@@ -89,16 +89,16 @@ function givenItems(backend: Backend, args: string): string {
 }
 
 function utilsImportLine(names: readonly string[]): string {
-	return `import { ${[...new Set(names)].join(', ')} } from '@sittir/common/utils';`;
+	return `import { ${[...new Set(names)].join(', ')} } from '@semmetree/common/utils';`;
 }
 
 type BuilderModule = Backend['name'] | 'data' | 'setters';
 
 const MODULE_IMPORTS: Readonly<Record<BuilderModule, readonly string[]>> = {
 	objects: ["import * as D from './data.js';"],
-	records: [`import type { ${RECORD_VIEW_TYPES.join(', ')} } from '@sittir/common/utils';`, "import * as D from './data.js';"],
-	setters: ["import type { RecordHandle } from '@sittir/common/utils';", "import * as D from './data.js';"],
-	drafts: ["import { stageLeaf, stageNode } from '@sittir/common/utils';", "import * as D from './data.js';", "import * as R from './raw.js';"],
+	records: [`import type { ${RECORD_VIEW_TYPES.join(', ')} } from '@semmetree/common/utils';`, "import * as D from './data.js';"],
+	setters: ["import type { RecordHandle } from '@semmetree/common/utils';", "import * as D from './data.js';"],
+	drafts: ["import { stageLeaf, stageNode } from '@semmetree/common/utils';", "import * as D from './data.js';", "import * as R from './raw.js';"],
 	data: []
 };
 
@@ -4231,9 +4231,9 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		if (optionSlots.length > 0) lines.push(`import { ${optionSlots.join(', ')} } from './option-slots.js';`);
 		const usesElementWrap = wrappedItemLists(nodeMap, kindEntries).length > 0;
 		const storageCoercionImports = collectStorageCoercionImports(nodeMap, kindEntries);
-		lines.push(`import type { ${SITTIR_TYPES_IMPORT_CANDIDATES.join(', ')} } from '@sittir/types';`);
-		if (hasDelimited(nodeMap)) lines.push(`import type { DelimitedSpec } from '@sittir/common/utils';`);
-		lines.push(`import type { ${OBJECT_MEMBER_TYPES.join(', ')} } from '@sittir/common/utils';`);
+		lines.push(`import type { ${SMTREE_TYPES_IMPORT_CANDIDATES.join(', ')} } from '@semmetree/types';`);
+		if (hasDelimited(nodeMap)) lines.push(`import type { DelimitedSpec } from '@semmetree/common/utils';`);
+		lines.push(`import type { ${OBJECT_MEMBER_TYPES.join(', ')} } from '@semmetree/common/utils';`);
 		const utilsImports = ['currentHandle', 'admitChildren', ...(hasDelimited(nodeMap) ? ['checkDelimited'] : []), ...([...nodeMap.nodes.values()].some((node) => followedBy(node) !== undefined) ? ['nodeText'] : []), ...(anyShapes(nodeMap, kindEntries) ? ['hasSlot'] : []), ...(anyOptionsOnlyRoutes(nodeMap, kindEntries) ? ['isNodeValue'] : []),...seatedSetterImports(config, kindEntries), 'rebuilt', 'refuseJSON', 'nodeEquals', 'RECEIVER', ...OBJECT_MEMBER_VALUES, ...triviaInnerImports(config), 'describeValue', 'restItems', ...blankArmImports(nodeMap), ...spelledReadImports(nodeMap), ...(usesElementWrap ? ['toElement'] : []), ...storageCoercionImports];
 		const utilsImportAt = lines.length;
 		lines.push(utilsImportLine(utilsImports));
@@ -4386,9 +4386,9 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 			GENERATED_HEADER,
 			'',
 			"import * as O from './objects.js';",
-			`import { ${['dispatched', 'recordBuilders', ...['hasLeading', 'withSidesOf'].filter((helper) => placers.some((placer) => placer.includes(`${helper}(`)))].join(', ')} } from '@sittir/common/utils';`,
+			`import { ${['dispatched', 'recordBuilders', ...['hasLeading', 'withSidesOf'].filter((helper) => placers.some((placer) => placer.includes(`${helper}(`)))].join(', ')} } from '@semmetree/common/utils';`,
 			...(placers.length === 0 ? [] : ["import { TSKindId } from '../kinds.js';"]),
-			...(placers.some((placer) => placer.includes('AnyUntypedNode')) ? ["import type { AnyUntypedNode } from '@sittir/types';"] : []),
+			...(placers.some((placer) => placer.includes('AnyUntypedNode')) ? ["import type { AnyUntypedNode } from '@semmetree/types';"] : []),
 			'',
 			"export * from './objects.js';",
 			'',
@@ -4409,7 +4409,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 			'',
 			"import * as C from './coerce.js';",
 			"import * as F from './raw.js';",
-			"import { counted } from '@sittir/common/utils';",
+			"import { counted } from '@semmetree/common/utils';",
 			...(lines.some((line) => line.includes('TSKindId.')) ? ["import { TSKindId } from '../kinds.js';"] : []),
 			'',
 			...lines,
@@ -4442,7 +4442,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 		if (module === 'records') lines.push(...this.#views.tableLines(), '');
 		if (module === 'setters') lines.push(...this.#views.withNodeLines(), '');
 		if (module === 'drafts') lines.push(...this.#draftKinds.lines(this.#kindEntries), '', ...triviaInteriorLines(viewedKinds(this.#ctx, this.#kindEntries, this.#objectViews), this.#ctx), '', ...refusedCommentsLines(this.#ctx.commentSides ?? new Map(), new Set([...whitespaceTriviaKinds(this.#ctx.nodeMap), ...depthTriviaKinds(this.#ctx.nodeMap)]), this.#kindEntries), '');
-		return pruneUnusedImports(lines, ['T', 'TSKindId', 'kindIdFromName', 'Delimiter', 'DelimitedSpec', 'D', 'R', 'stageLeaf', 'stageNode', ...SITTIR_TYPES_IMPORT_CANDIDATES, ...OBJECT_MEMBER_TYPES, ...RECORD_VIEW_TYPES, ...utils, ...optionSlotNames(this.#ctx.nodeMap, this.#kindEntries), ...this.#shared.names.map(importLocalName)]).join('\n');
+		return pruneUnusedImports(lines, ['T', 'TSKindId', 'kindIdFromName', 'Delimiter', 'DelimitedSpec', 'D', 'R', 'stageLeaf', 'stageNode', ...SMTREE_TYPES_IMPORT_CANDIDATES, ...OBJECT_MEMBER_TYPES, ...RECORD_VIEW_TYPES, ...utils, ...optionSlotNames(this.#ctx.nodeMap, this.#kindEntries), ...this.#shared.names.map(importLocalName)]).join('\n');
 	}
 
 }
@@ -4454,4 +4454,4 @@ function objectMembersOf(typeName: string): string {
 const OBJECT_MEMBER_VALUES = ['HANDLE', 'SELF', 'TREE', 'INPUT', 'ERROR_KIND_ID', 'startOf', 'placeSlot', 'callSetter', 'objectSlot', 'objectSlots', 'objectList', 'ownedList', 'listLength', 'listSeparatorOf', 'listOption', 'readInterior', 'receiverOf', 'applySetter', 'fillsSlot', 'refuseLoneDelimiter', 'refuseSeparator', 'refuseSetting', 'storedSlotRead', 'triviaLeading', 'triviaTrailing', 'triviaWith', 'handleUpdate', 'handleWithEdits', 'objectRender', 'objectEngine', 'objectQuery', 'objectDispose', 'showPosition', 'leafView', 'interiorLeafView', 'errorView', 'handleToString', 'handleSave', 'renderText', 'leafLiteral'];
 const OBJECT_MEMBER_TYPES = ['Held', 'Received', 'EngineHandle', 'ListViewWrapper', 'NodeData', 'ObjectLink', 'WithMembers'];
 
-const SITTIR_TYPES_IMPORT_CANDIDATES = ['Admit', 'BareArray', 'BareNodesAt', 'LeafLiteral', ...LIST_ROW_TYPES, 'AnyUntypedNode', 'ConfigOf', 'LooseValue', 'NonEmptyArray', 'TwoOrMoreArray', 'NumberBeside', 'NumericConfig', 'NumericLiteral', 'OmitEach', 'RefuseUndeclared', 'RefusingArgument', 'RefusingConfig', 'SupertypeSurface', 'FoldBuilt', 'WidenSlots', 'RefusedWordsAt'];
+const SMTREE_TYPES_IMPORT_CANDIDATES = ['Admit', 'BareArray', 'BareNodesAt', 'LeafLiteral', ...LIST_ROW_TYPES, 'AnyUntypedNode', 'ConfigOf', 'LooseValue', 'NonEmptyArray', 'TwoOrMoreArray', 'NumberBeside', 'NumericConfig', 'NumericLiteral', 'OmitEach', 'RefuseUndeclared', 'RefusingArgument', 'RefusingConfig', 'SupertypeSurface', 'FoldBuilt', 'WidenSlots', 'RefusedWordsAt'];

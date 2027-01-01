@@ -9,9 +9,9 @@
  * Compile-time only: `pnpm run type-check:cross-language`.
  */
 
-import type { Block, FunctionItem, Identifier, Metavariable } from '@sittir/rust';
-import type { FunctionDefinition, Identifier as PythonIdentifier } from '@sittir/python';
-import type { FunctionDeclaration, Identifier as TypescriptIdentifier } from '@sittir/typescript';
+import type { Block, FunctionItem, Identifier, Metavariable } from '@semmetree/rust';
+import type { FunctionDefinition, Identifier as PythonIdentifier } from '@semmetree/python';
+import type { FunctionDeclaration, Identifier as TypescriptIdentifier } from '@semmetree/typescript';
 
 declare const functionItem: FunctionItem.Parsed;
 declare const identifier: Identifier.Parsed;

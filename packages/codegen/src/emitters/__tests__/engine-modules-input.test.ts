@@ -53,7 +53,7 @@ describe('backendEmitInput', () => {
 		expect(backendEmitInput({ grammar: 'rust' })).toEqual({
 			grammar: 'rust',
 			loader: 'index.cjs',
-			binaryName: 'sittir-rust',
+			binaryName: 'semmetree-rust',
 			platformPackage: expect.stringContaining('rust'),
 			renderNodeAbi: NATIVE_RENDER_NODE_ABI
 		});

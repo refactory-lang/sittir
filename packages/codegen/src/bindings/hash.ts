@@ -1,10 +1,10 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { GrammarName } from '@sittir/model/grammars';
+import type { GrammarName } from '@semmetree/model/grammars';
 import { bindingsPath, VOCABULARY_DIR } from './facts.ts';
 import { vocabularySources } from './vocabulary.ts';
-import { REGENERATE_BINDINGS_COMMAND } from '@sittir/model/hash';
+import { REGENERATE_BINDINGS_COMMAND } from '@semmetree/model/hash';
 
 export function bindingsSourceHash(scmPath: string, vocabularyDir: string): string {
 	const hash = createHash('sha256').update(readFileSync(scmPath));

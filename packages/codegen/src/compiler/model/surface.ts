@@ -5,7 +5,7 @@ import { buildFactoryMap, type FactoryMapData } from './factory-map.ts';
 import { collectPolymorphWires } from './polymorphs.ts';
 import { shownAsOf, spelledSeat } from './node-model.ts';
 import { seatOf } from './sub-factories.ts';
-import { type Seat } from '@sittir/model/node-model-members';
+import { type Seat } from '@semmetree/model/node-model-members';
 import { compareOrdinal } from '../../util/ordinal.ts';
 import { interiorOf } from './interior.ts';
 import { chainReadsAsList } from './held-lists.ts';

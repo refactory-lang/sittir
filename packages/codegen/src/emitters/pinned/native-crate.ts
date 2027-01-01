@@ -110,7 +110,7 @@ export function emitBuildRs(
 									object: 'crate_dir',
 									property: 'join'
 								}),
-								arguments: str(`../../../packages/${input.name}/.sittir/src`)
+								arguments: str(`../../../packages/${input.name}/.smtree/src`)
 							})
 						}),
 						t
@@ -326,7 +326,7 @@ export function emitBuildRs(
 												object: 'cpp',
 												property: 'compile'
 											}),
-											arguments: str(`sittir-tree-sitter-${input.name}-scanner`)
+											arguments: str(`semmetree-tree-sitter-${input.name}-scanner`)
 										})
 									),
 									t.expressionStatement.withSemi(
@@ -345,7 +345,7 @@ export function emitBuildRs(
 										object: 'build',
 										property: 'compile'
 									}),
-									arguments: str(`sittir-tree-sitter-${input.name}`)
+									arguments: str(`semmetree-tree-sitter-${input.name}`)
 								})
 							)
 							.$trivia.leading('\n\n')
@@ -392,7 +392,7 @@ export function emitBuildRs(
 												function: t.fieldExpression({
 													object: t.callExpression({
 														function: path3('std', 'env', 'var'),
-														arguments: str('DEP_SITTIR_ENGINE_ALLOCATOR_SLOTS')
+														arguments: str('DEP_SMTREE_ENGINE_ALLOCATOR_SLOTS')
 													}),
 													property: 'expect'
 												}),
@@ -664,17 +664,17 @@ export function emitLibRs(
 			type: t.referenceType({
 				exclusive: true,
 				type: t.dynamicType(
-					t.genericType({ type: path3('sittir_core', 'nodes', 'Nodes'), typeArguments: t.lifetime('_') })
+					t.genericType({ type: path3('semmetree_core', 'nodes', 'Nodes'), typeArguments: t.lifetime('_') })
 				)
 			})
 		});
 	const kidParameter = () =>
-		t.parameter({ name: 'at', type: t.referenceType({ type: path3('sittir_core', 'nodes', 'Kid') }) });
-	const kindParameter = (name: string) => t.parameter({ name, type: path3('sittir_core', 'types', 'KindId') });
+		t.parameter({ name: 'at', type: t.referenceType({ type: path3('semmetree_core', 'nodes', 'Kid') }) });
+	const kindParameter = (name: string) => t.parameter({ name, type: path3('semmetree_core', 'types', 'KindId') });
 	const readNode = (name: string, ...args: Parameters<typeof t.arguments>) =>
 		t.callExpression({
 			function: t.qualifiedIdentifier({
-				qualifier: t.bracketedType({ type: 'AnyNode', trait: path3('sittir_core', 'read', 'ReadNode') }),
+				qualifier: t.bracketedType({ type: 'AnyNode', trait: path3('semmetree_core', 'read', 'ReadNode') }),
 				name
 			}),
 			arguments: t.arguments(...args)
@@ -686,7 +686,7 @@ export function emitLibRs(
 		t.identifier('ctx'),
 		kinds.Colon,
 		kinds.Amp,
-		...modulePath('sittir_core', 'prepare', 'RenderContext'),
+		...modulePath('semmetree_core', 'prepare', 'RenderContext'),
 		...anyLifetime()
 	];
 	const builtTokens = () => [
@@ -694,12 +694,12 @@ export function emitLibRs(
 		kinds.Colon,
 		kinds.Amp,
 		t.identifier('dyn'),
-		...modulePath('sittir_core', 'arena', 'ArenaRead'),
+		...modulePath('semmetree_core', 'arena', 'ArenaRead'),
 		kinds.Comma,
 		t.identifier('store'),
 		kinds.Colon,
 		kinds.Amp,
-		...modulePath('sittir_core', 'trivia_store', 'TriviaStore'),
+		...modulePath('semmetree_core', 'trivia_store', 'TriviaStore'),
 		kinds.Lt,
 		...modulePath('Self', 'Trivia'),
 		kinds.Gt,
@@ -711,7 +711,7 @@ export function emitLibRs(
 		kinds.Comma,
 		t.identifier('root'),
 		kinds.Colon,
-		...modulePath('sittir_core', 'arena', 'CellAt'),
+		...modulePath('semmetree_core', 'arena', 'CellAt'),
 		kinds.Comma,
 		t.identifier('reads'),
 		kinds.Colon,
@@ -719,7 +719,7 @@ export function emitLibRs(
 		kinds.Lt,
 		kinds.Amp,
 		t.identifier('dyn'),
-		...modulePath('sittir_core', 'arena', 'ArenaRead'),
+		...modulePath('semmetree_core', 'arena', 'ArenaRead'),
 		kinds.Gt,
 		kinds.Comma,
 		...builtTokens()
@@ -733,7 +733,7 @@ export function emitLibRs(
 		t.identifier('u8'),
 		kinds.Gt,
 		kinds.Comma,
-		...modulePath('sittir_core', 'render', 'RenderError'),
+		...modulePath('semmetree_core', 'render', 'RenderError'),
 		kinds.Gt
 	];
 	const root = t.sourceFile({
@@ -761,7 +761,7 @@ export function emitLibRs(
 				.$trivia.leading('\n\n'),
 			t
 				.useDeclaration({
-					argument: path('sittir_core', 'tree_sitter')
+					argument: path('semmetree_core', 'tree_sitter')
 				})
 				.$trivia.leading('\n\n'),
 			t.useDeclaration({
@@ -794,7 +794,7 @@ export function emitLibRs(
 				})
 				.$trivia.leading(
 					kinds.Blankline,
-					t.lineComment.docOuter(` The generated \`.sittir\` ${input.displayName} parser.\n`),
+					t.lineComment.docOuter(` The generated \`.smtree\` ${input.displayName} parser.\n`),
 					t.lineComment(` SAFETY: \`tree_sitter_${input.parserName}\` is the generated parser's entry point, compiled`),
 					t.lineComment(" and linked by build.rs; it returns the parser's static `TSLanguage`, which is"),
 					t.lineComment(' the pointer `LanguageFn::from_raw` expects.')
@@ -823,7 +823,7 @@ export function emitLibRs(
 			}),
 			t
 				.useDeclaration({
-					argument: path3('sittir_core', 'engine', 'EngineGrammar')
+					argument: path3('semmetree_core', 'engine', 'EngineGrammar')
 				})
 				.$trivia.leading('\n\n'),
 			t
@@ -944,7 +944,7 @@ export function emitLibRs(
 								parameters: t.parametersElements(
 									t.parameter({
 										name: 'kind',
-										type: path3('sittir_core', 'types', 'KindId')
+										type: path3('semmetree_core', 'types', 'KindId')
 									})
 								),
 								returnType: t.referenceType({
@@ -967,10 +967,10 @@ export function emitLibRs(
 								}),
 								returnType: t.functionType.fnForm({
 									parameters: t.parametersElements(
-										path3('sittir_core', 'types', 'KindId'),
-										path3('sittir_core', 'types', 'KindId')
+										path3('semmetree_core', 'types', 'KindId'),
+										path3('semmetree_core', 'types', 'KindId')
 									),
-									returnType: path3('sittir_core', 'types', 'KindId')
+									returnType: path3('semmetree_core', 'types', 'KindId')
 								}),
 								body: t.block({
 									trailingExpression: path3('render', 'kind_ids', 'decided_kind')
@@ -988,7 +988,7 @@ export function emitLibRs(
 								name: 'WHITESPACE',
 								type: t.referenceType({
 									lifetime: 'static',
-									type: path3('sittir_core', 'render', 'WhitespaceTable')
+									type: path3('semmetree_core', 'render', 'WhitespaceTable')
 								}),
 								value: t.referenceExpression.bare(path3('render', 'options', 'WHITESPACE'))
 							})
@@ -997,7 +997,7 @@ export function emitLibRs(
 							name: 'LAYOUT_KINDS',
 							type: t.referenceType({
 								lifetime: 'static',
-								type: t.sliceType(path3('sittir_core', 'types', 'KindId'))
+								type: t.sliceType(path3('semmetree_core', 'types', 'KindId'))
 							}),
 							value: path3('render', 'options', 'LAYOUT_KINDS')
 						}),
@@ -1007,7 +1007,7 @@ export function emitLibRs(
 								parameters: t.parametersElementsReceiver({
 									content: t.selfParameter()
 								}),
-								returnType: path3('sittir_core', 'trivia_table', 'SurfaceKinds'),
+								returnType: path3('semmetree_core', 'trivia_table', 'SurfaceKinds'),
 								body: t.block({
 									trailingExpression: path3('render', 'kind_ids', 'SURFACE_KINDS')
 								})
@@ -1021,14 +1021,14 @@ export function emitLibRs(
 								}),
 								returnType: t.referenceType({
 									lifetime: 'static',
-									type: path3('sittir_core', 'options', 'OptionTables')
+									type: path3('semmetree_core', 'options', 'OptionTables')
 								}),
 								body: t.block({
 									trailingExpression: t.referenceExpression.bare(
 										t.qualifiedIdentifier({
 											qualifier: t.bracketedType({
 												type: path3('render', 'options', 'Sites'),
-												trait: path3('sittir_core', 'options', 'OptionSites')
+												trait: path3('semmetree_core', 'options', 'OptionSites')
 											}),
 											name: 'TABLES'
 										})
@@ -1045,7 +1045,7 @@ export function emitLibRs(
 								}),
 								returnType: t.genericType({
 									type: 'Option',
-									typeArguments: path3('sittir_core', 'read', 'Routed')
+									typeArguments: path3('semmetree_core', 'read', 'Routed')
 								}),
 								body: t.block({
 									trailingExpression: readNode('routes', 'nodes', 'at')
@@ -1063,7 +1063,7 @@ export function emitLibRs(
 								}),
 								returnType: t.genericType({
 									type: 'Option',
-									typeArguments: path3('sittir_core', 'read', 'Router')
+									typeArguments: path3('semmetree_core', 'read', 'Router')
 								}),
 								body: t.block({
 									trailingExpression: readNode('router', 'grammar', 'display')
@@ -1095,7 +1095,7 @@ export function emitLibRs(
 											t.parameter({
 												name: 'at',
 												type: t.genericType({
-													type: path3('sittir_core', 'slot', 'NodeIdOrCoordinate'),
+													type: path3('semmetree_core', 'slot', 'NodeIdOrCoordinate'),
 													typeArguments: t.lifetime('_')
 												})
 											}),
@@ -1103,7 +1103,7 @@ export function emitLibRs(
 												name: 'ctx',
 												type: t.referenceType({
 													type: t.genericType({
-														type: path3('sittir_core', 'prepare', 'RenderContext'),
+														type: path3('semmetree_core', 'prepare', 'RenderContext'),
 														typeArguments: t.lifetime('_')
 													})
 												})
@@ -1112,17 +1112,17 @@ export function emitLibRs(
 												name: 'w',
 												type: t.referenceType({
 													exclusive: true,
-													type: t.dynamicType(path3('sittir_core', 'render', 'RenderSink'))
+													type: t.dynamicType(path3('semmetree_core', 'render', 'RenderSink'))
 												})
 											})
 										)
 									]
 								}),
-								returnType: path3('sittir_core', 'render', 'RenderResult'),
+								returnType: path3('semmetree_core', 'render', 'RenderResult'),
 								body: t.block({
 									trailingExpression: t.callExpression({
 										function: t.genericFunction({
-											function: path3('sittir_core', 'prepare', 'render_read_node'),
+											function: path3('semmetree_core', 'prepare', 'render_read_node'),
 											typeArguments: 'AnyNode'
 										}),
 										arguments: ['at', 'ctx', 'w']
@@ -1139,7 +1139,7 @@ export function emitLibRs(
 								}),
 								returnType: t.genericType({
 									type: 'Option',
-									typeArguments: path3('sittir_core', 'types', 'KindId')
+									typeArguments: path3('semmetree_core', 'types', 'KindId')
 								}),
 								body: t.block({
 									trailingExpression: readNode('unit_id', 'nodes', 'at')
@@ -1155,7 +1155,7 @@ export function emitLibRs(
 								}),
 								returnType: t.genericType({
 									type: 'Option',
-									typeArguments: path3('sittir_core', 'types', 'Delimiter')
+									typeArguments: path3('semmetree_core', 'types', 'Delimiter')
 								}),
 								body: t.block({
 									trailingExpression: t.callExpression({
@@ -1175,7 +1175,7 @@ export function emitLibRs(
 												function: t.qualifiedIdentifier({
 													qualifier: t.bracketedType({
 														type: 'AnyNode',
-														trait: path3('sittir_core', 'read', 'ReadNode')
+														trait: path3('semmetree_core', 'read', 'ReadNode')
 													}),
 													name: 'delimiter'
 												}),
@@ -1188,25 +1188,25 @@ export function emitLibRs(
 							.$trivia.leading('\n\n'),
 						t
 							.macroInvocation({
-								callee: path('sittir_core', 'records_codec'),
+								callee: path('semmetree_core', 'records_codec'),
 								arguments: t.delimTokenTree.brace(
 									kinds.FnKeyword,
 									t.identifier('shape'),
 									t.delimTokenTree.paren(
 										t.identifier('kind'),
 										kinds.Colon,
-										...modulePath('sittir_core', 'types', 'KindId')
+										...modulePath('semmetree_core', 'types', 'KindId')
 									),
 									kinds.DashGt,
 									t.identifier('Option'),
 									kinds.Lt,
-									...modulePath('sittir_core', 'arena', 'RecordShape'),
+									...modulePath('semmetree_core', 'arena', 'RecordShape'),
 									kinds.Gt,
 									t.delimTokenTree.brace(
 										kinds.Lt,
 										t.identifier('AnyNode'),
 										kinds.AsKeyword,
-										...modulePath('sittir_core', 'arena', 'RecordCells'),
+										...modulePath('semmetree_core', 'arena', 'RecordCells'),
 										kinds.Gt,
 										kinds.ColonColon,
 										t.identifier('shape'),
@@ -1217,12 +1217,12 @@ export function emitLibRs(
 									t.delimTokenTree.paren(
 										t.identifier('kind'),
 										kinds.Colon,
-										...modulePath('sittir_core', 'types', 'KindId')
+										...modulePath('semmetree_core', 'types', 'KindId')
 									),
 									kinds.DashGt,
 									t.identifier('bool'),
 									t.delimTokenTree.brace(
-										...modulePath('sittir_core', 'read', 'kind_is_named'),
+										...modulePath('semmetree_core', 'read', 'kind_is_named'),
 										t.delimTokenTree.paren(
 											kinds.Amp,
 											kinds.Crate,
@@ -1240,7 +1240,7 @@ export function emitLibRs(
 										kinds.Comma,
 										t.identifier('kind'),
 										kinds.Colon,
-										...modulePath('sittir_core', 'types', 'KindId'),
+										...modulePath('semmetree_core', 'types', 'KindId'),
 										kinds.Comma,
 										...builtTokens()
 									),
@@ -1255,11 +1255,11 @@ export function emitLibRs(
 									t.delimTokenTree.brace(
 										...modulePath('render', 'node', 'render_record'),
 										t.delimTokenTree.paren(
-											...modulePath('sittir_core', 'arena', 'CellAt'),
+											...modulePath('semmetree_core', 'arena', 'CellAt'),
 											t.delimTokenTree.brace(
 												t.identifier('cell'),
 												kinds.Colon,
-												...modulePath('sittir_core', 'arena', 'Cell', 'Unit'),
+												...modulePath('semmetree_core', 'arena', 'Cell', 'Unit'),
 												t.delimTokenTree.brace(t.identifier('kind')),
 												kinds.Comma,
 												t.identifier('node'),
@@ -1287,10 +1287,10 @@ export function emitLibRs(
 				.$trivia.leading('\n\n'),
 			t
 				.macroInvocation({
-					callee: path('sittir_core', 'records_codec'),
+					callee: path('semmetree_core', 'records_codec'),
 					arguments: t.delimTokenTree.brace(
 						kinds.ImplKeyword,
-						...modulePath('sittir_core', 'arena', 'RecordGrammar'),
+						...modulePath('semmetree_core', 'arena', 'RecordGrammar'),
 						kinds.ForKeyword,
 						t.identifier(`${input.displayName}Grammar`),
 						t.delimTokenTree.brace(
@@ -1312,11 +1312,11 @@ export function emitLibRs(
 								kinds.Amp,
 								kinds.MutableSpecifier,
 								t.identifier('dyn'),
-								...modulePath('sittir_core', 'render', 'RenderSink'),
+								...modulePath('semmetree_core', 'render', 'RenderSink'),
 								kinds.Comma
 							),
 							kinds.DashGt,
-							...modulePath('sittir_core', 'render', 'RenderResult'),
+							...modulePath('semmetree_core', 'render', 'RenderResult'),
 							t.delimTokenTree.brace(
 								...modulePath('render', 'node', 'render_entry_record'),
 								t.delimTokenTree.paren(
@@ -1332,7 +1332,7 @@ export function emitLibRs(
 								kinds.Comma,
 								t.identifier('at'),
 								kinds.Colon,
-								...modulePath('sittir_core', 'slot', 'NodeIdOrCoordinate'),
+								...modulePath('semmetree_core', 'slot', 'NodeIdOrCoordinate'),
 								kinds.Lt,
 								kinds.Squote,
 								kinds.Underscore,
@@ -1351,7 +1351,7 @@ export function emitLibRs(
 							t.delimTokenTree.paren(
 								t.identifier('kind'),
 								kinds.Colon,
-								...modulePath('sittir_core', 'types', 'KindId'),
+								...modulePath('semmetree_core', 'types', 'KindId'),
 								kinds.Comma,
 								t.identifier('word'),
 								kinds.Colon,
@@ -1377,7 +1377,7 @@ export function emitLibRs(
 								kinds.Lt,
 								t.identifier('AnyNode'),
 								kinds.AsKeyword,
-								...modulePath('sittir_core', 'arena', 'PrepareRecord'),
+								...modulePath('semmetree_core', 'arena', 'PrepareRecord'),
 								kinds.Lt,
 								...modulePath('Self', 'Trivia'),
 								kinds.GtGt,
@@ -1398,11 +1398,11 @@ export function emitLibRs(
 			napiOnly().$trivia.leading(
 				kinds.Blankline,
 				t.lineComment(' The engine class itself (parse, read, render, edits, and the live-tree'),
-				t.lineComment(' table) is defined once in `sittir_core::napi_engine`.')
+				t.lineComment(' table) is defined once in `semmetree_core::napi_engine`.')
 			),
 			t.expressionStatement.withSemi(
 				t.macroInvocation({
-					callee: path('sittir_core', 'napi_engine'),
+					callee: path('semmetree_core', 'napi_engine'),
 					arguments: t.delimTokenTree.paren(
 						t.identifier(`${input.displayName}Grammar`),
 						kinds.Comma,

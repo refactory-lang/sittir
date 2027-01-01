@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import regex from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 describe('the strict alternation builder', () => {
 	it('takes null at an empty alternative in its type', async () => {

@@ -3,7 +3,7 @@
  * least one child, so the empty call is refused at compile time as the
  * runtime guard refuses it.
  *
- * Compile-time only: `pnpm --filter @sittir/regex type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/regex type-check`.
  */
 
 import { ir as strictIr } from '../src/ir-strict.ts';

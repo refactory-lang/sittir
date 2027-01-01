@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 import { languageByName } from '../languages.ts';
 import { findWrappedNode, loadCorpusEntries, loadKindNameFromId, loadSlotAccessorOf, wrappedNodesOfKind } from '../validate/common.ts';

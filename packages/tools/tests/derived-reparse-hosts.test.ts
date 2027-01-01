@@ -1,5 +1,5 @@
 import { afterAll, describe, expect, it } from 'vitest';
-import { applyHost } from '@sittir/common';
+import { applyHost } from '@semmetree/common';
 import { findReparsedNodeAtOffset, hostlessReason, loadRenderReparseContext, type RenderReparseContext } from '../src/validate/read-render-parse.ts';
 import { loadLanguageForGrammar, loadNativeRender, treeParser, wrapForReparse, disposeNativeEngines } from '../src/validate/common.ts';
 

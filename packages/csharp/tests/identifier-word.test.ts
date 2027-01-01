@@ -1,8 +1,8 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { sharedEngine } from '@sittir/common/testing';
+import { createEngine } from '@semmetree/common';
+import { sharedEngine } from '@semmetree/common/testing';
 import language from '../src/index.ts';
 
 const engines = {
@@ -125,7 +125,7 @@ describe("C#'s generated outputs", () => {
 		['implicit_parameter', /implicit_parameter|ImplicitParameter/],
 		['tuple_pattern_element_name', /tuple_pattern_element_name|TuplePatternElementName/]
 	])('name no %s kind', (_, pattern) => {
-		const dirs = ['packages/csharp/src', 'packages/csharp/.sittir/src', 'rust/crates/sittir-csharp/src'].map((dir) => join(repo, dir));
+		const dirs = ['packages/csharp/src', 'packages/csharp/.smtree/src', 'rust/crates/semmetree-csharp/src'].map((dir) => join(repo, dir));
 		const naming = dirs.flatMap(filesUnder).filter((file) => pattern.test(readFileSync(file, 'utf8')));
 		expect(naming.map((file) => file.slice(repo.length + 1))).toEqual([]);
 	});
@@ -141,7 +141,7 @@ describe("C#'s reserved keywords", () => {
 		else if (whole === rule) for (const child of rule.members ?? (rule.content ? [rule.content] : [])) stringTokens(child, into);
 		return into;
 	};
-	const grammar = read('packages/csharp/.sittir/src/grammar.json');
+	const grammar = read('packages/csharp/.smtree/src/grammar.json');
 	const tokens = Object.values(grammar.rules as Record<string, Rule>).reduce((into, rule) => stringTokens(rule, into), new Set<string>());
 	const reserved: string[] = grammar.reserved?.global?.map((member: Rule) => member.value) ?? [];
 

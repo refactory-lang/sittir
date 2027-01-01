@@ -14,7 +14,7 @@
 // has a note of, by the start each had before its update. A child process,
 // because a collection can only be forced under `--expose-gc`.
 import rust, { type RustAPI } from '../../../rust/src/index.ts';
-import type { Engine } from '@sittir/types';
+import type { Engine } from '@semmetree/types';
 import { dataOf } from '../../src/handle.ts';
 import { recordOf } from '../../src/record-view.ts';
 import { treeTokenOf } from '../../src/tree-token.ts';

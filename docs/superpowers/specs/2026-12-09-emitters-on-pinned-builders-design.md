@@ -1,6 +1,6 @@
 # Every emitter writes through the pinned grammar builders
 
-**Status:** approved by the user, 2026-12-09 ("Approve"), with the calls listed for review. Written by sittir-brainstorm. Two choices here are the user's picks the same day:
+**Status:** approved by the user, 2026-12-09 ("Approve"), with the calls listed for review. Written by smtree-brainstorm. Two choices here are the user's picks the same day:
 - the surface: "Pinned grammar builders";
 - the boundary: "A: facts here, writer in child". The box's "writer" is called the emitter below.
 
@@ -8,11 +8,11 @@ The question they answered stated the contract: generated output stays byte-iden
 
 ## Why
 
-The user, 2026-12-09: "dogfooding migrating all the emitters to sittir".
+The user, 2026-12-09: "dogfooding migrating all the emitters to semmetree".
 
-Codegen writes almost every generated TypeScript and Rust module as strings. Writing them through sittir's own builders gives three things:
+Codegen writes almost every generated TypeScript and Rust module as strings. Writing them through semmetree's own builders gives three things:
 - a generated module is a tree the grammar's builders accept;
-- the emitters use the surface a sittir user writes against, so they find its gaps first;
+- the emitters use the surface a semmetree user writes against, so they find its gaps first;
 - the facts some emitters now read back out of their own output become plain data, decided before anything is written.
 
 The portable build module already works this way, at full size.
@@ -20,8 +20,8 @@ The portable build module already works this way, at full size.
 ## Today
 
 - **Strings.** `packages/codegen/src/emitters/` holds 69 files, about 35,800 lines. Apart from the portable build emitter, every module they write comes out as strings. For typescript that's about 268,000 lines of TypeScript and 70,500 lines of Rust per regeneration.
-- **The one exception.** `portable/build.ts` (130,471 lines for typescript) is built through `@sittir/typescript`'s builders from the pinned build (`bootstrap.json`) and rendered by the pinned engine. Its emitter, `emitters/overlays/portable/emit/build.ts`, runs as the `portableBuild` mode of codegen's pinned child process (`bindings/pinned-reader.child.ts`). The generator sends the child plain data (`PortableEmitInput`), as JSON over stdio (`bindings/read.ts::runPinned`).
-- **Why a child process.** The pin can't load inside the generator's own process: under tsx, the root `tsconfig.json` `paths` hand the pinned build the workspace's `@sittir/common`. The portable builders spec put the emitter in the child for that reason, and `loadPinnedBuild` refuses a mixed load (`pinned-build-unpinned`).
+- **The one exception.** `portable/build.ts` (130,471 lines for typescript) is built through `@semmetree/typescript`'s builders from the pinned build (`bootstrap.json`) and rendered by the pinned engine. Its emitter, `emitters/overlays/portable/emit/build.ts`, runs as the `portableBuild` mode of codegen's pinned child process (`bindings/pinned-reader.child.ts`). The generator sends the child plain data (`PortableEmitInput`), as JSON over stdio (`bindings/read.ts::runPinned`).
+- **Why a child process.** The pin can't load inside the generator's own process: under tsx, the root `tsconfig.json` `paths` hand the pinned build the workspace's `@semmetree/common`. The portable builders spec put the emitter in the child for that reason, and `loadPinnedBuild` refuses a mixed load (`pinned-build-unpinned`).
 - **Formatting.** Generated `.ts` passes through oxfmt before it is written (`format-source.ts::formatSource`); generated `.rs` is written as emitted.
 - **The pin's contents.** The pinned build holds `scm` and `typescript` (`bootstrap.ts::BOOTSTRAP_PACKAGES`).
 - **The memo.** The child's reads are memoized on disk, one file per distinct input, and never pruned. Under the current pin, `portableBuild` alone holds 1,017 entries, 1.9 GB (measured 2026-12-09).
@@ -53,7 +53,7 @@ Smaller string patches of emitted fragments sit beside them, such as `factories.
 - The emitters don't use the portable API (`build.<path>`). They use the grammar builders, as the portable emitter does.
 - No change to what any generated module says, and no new generated module.
 - Files other tools generate aren't codegen's: napi's `native/index.d.ts` and `index.cjs`, and tree-sitter's parser sources.
-- The vocabulary generator (`packages/tools/src/vocabulary`, `sittir tool vocabulary-features`) keeps writing its files as it does today. Its emitters seeded the vocabulary, and the tool now keeps it checked, so it isn't migrated (the user, 2026-12-10, "Leave it out").
+- The vocabulary generator (`packages/tools/src/vocabulary`, `semmetree tool vocabulary-features`) keeps writing its files as it does today. Its emitters seeded the vocabulary, and the tool now keeps it checked, so it isn't migrated (the user, 2026-12-10, "Leave it out").
 
 ## Anti-goals
 
@@ -70,7 +70,7 @@ flowchart LR
     nodeMap["NodeMap"] --> input["emit input: plain data per module"]
   end
   subgraph child["pinned child process (the build bootstrap.json names)"]
-    emitter["the module's emitter"] --> builders["pinned @sittir/typescript or @sittir/rust builders"]
+    emitter["the module's emitter"] --> builders["pinned @semmetree/typescript or @semmetree/rust builders"]
     builders --> rendered["pinned engine.render"]
   end
   input -->|"runPinned('emit', grammar, module, input)"| emitter
@@ -80,13 +80,13 @@ flowchart LR
 
 ### Scope
 
-Every file codegen or a sittir generator writes as `.ts` or `.rs`:
+Every file codegen or a semmetree generator writes as `.ts` or `.rs`:
 
 | where | modules |
 |---|---|
 | `packages/<grammar>/src/` | every generated module: `types.ts`, `types-internal.ts`, `kinds.ts`, `factories/*`, `wrap.ts`, `utils.ts`, `consts.ts`, `options.ts`, `is.ts`, `ir.ts`, `ir-strict.ts`, `hash.ts`, `descriptor.ts`, `index.ts`, `api.ts`, `backend.ts`, `render-engine.ts`, `portable/*` |
-| `packages/<grammar>/` | `tests/nodes.test.ts`, the portable fits test, `vitest.config.ts`, `.sittir/portable.typed.ts` |
-| `rust/crates/sittir-<grammar>/` | `build.rs`, `src/lib.rs`, `src/render/{node,options,hash,mod,kind_ids,field_ids}.rs` |
+| `packages/<grammar>/` | `tests/nodes.test.ts`, the portable fits test, `vitest.config.ts`, `.smtree/portable.typed.ts` |
+| `rust/crates/semmetree-<grammar>/` | `build.rs`, `src/lib.rs`, `src/render/{node,options,hash,mod,kind_ids,field_ids}.rs` |
 | outside codegen's emitters | the bindings modules (`packages/<grammar>/grammar.bindings.ts`, from `packages/tools/src/inventory`), the grammar shapes (`grammar-shapes/emit-grammar-shape.ts`), the factory-source emitter's rebuilds (`packages/tools/src/emit/factory-source.ts`) |
 
 The plan opens with a census: each of these files, the emitter code that writes it today, and its line count per grammar. Then a census of pinned gaps, taken before any emitter is written:
@@ -106,7 +106,7 @@ Whether those rebuilds work on files this large isn't checked.
 
 ### The pin
 
-- **`@sittir/rust` joins the pin.** `BOOTSTRAP_PACKAGES` is `scm`, `typescript` and `rust`. The bootstrap builds rust's package and native crate as it builds typescript's, and `PinnedBuild` gains `rust`.
+- **`@semmetree/rust` joins the pin.** `BOOTSTRAP_PACKAGES` is `scm`, `typescript` and `rust`. The bootstrap builds rust's package and native crate as it builds typescript's, and `PinnedBuild` gains `rust`.
 - **Bumping the pin** stays its own change, gated by a rebuilt bootstrap and a regeneration of every grammar that keeps what each generated file says (Goals). A bump that renames a pinned builder updates the emitters in the same change.
 
 ### Gaps
@@ -119,8 +119,8 @@ Whether those rebuilds work on files this large isn't checked.
 
 ### Type checks
 
-- **Emitters type-check against the pinned declarations** (`scratchpad/pinned-types/tsconfig.json`, which `sittir bootstrap` writes), not the workspace's, as the portable emitter does. One red case per pinned grammar proves the check binds: a misspelled slot is a type error.
-- **Emit input types are plain data:** strings, numbers, booleans, arrays and plain objects. Their modules take shared types only from what both type programs read from the workspace: codegen itself, `@sittir/model`, and the declaration files listed for emitter inputs, such as `@sittir/types/portable-build`. So an emitter and the code that fills its input see one declaration. Any other `@sittir/*` type is the pinned build's in the pinned check, so it serves only for a value the emitter writes out as it comes.
+- **Emitters type-check against the pinned declarations** (`scratchpad/pinned-types/tsconfig.json`, which `semmetree bootstrap` writes), not the workspace's, as the portable emitter does. One red case per pinned grammar proves the check binds: a misspelled slot is a type error.
+- **Emit input types are plain data:** strings, numbers, booleans, arrays and plain objects. Their modules take shared types only from what both type programs read from the workspace: codegen itself, `@semmetree/model`, and the declaration files listed for emitter inputs, such as `@semmetree/types/portable-build`. So an emitter and the code that fills its input see one declaration. Any other `@semmetree/*` type is the pinned build's in the pinned check, so it serves only for a value the emitter writes out as it comes.
 
 ### Facts that come from emitted text today
 
@@ -151,7 +151,7 @@ Each site in the table above gets its fact from the emit input instead:
 Every change in this work:
 - regenerates all eight grammars;
 - compares every generated file in scope with today's, as Goals states: unchanged, or different only in a layout a render option reproduces;
-- compares `sittir validate history` (unchanged);
+- compares `semmetree validate history` (unchanged);
 - runs the unit suites (green).
 
 Each change also reports every grammar's regeneration time, before and after. The spec sets no ceiling; the user rules on any regression.
@@ -169,7 +169,7 @@ Each change also reports every grammar's regeneration time, before and after. Th
 
 ## Left to the builder
 
-- The order of the work, one module or group of modules per change, smallest first, Rust after `@sittir/rust` joins the pin. That's the plan's.
+- The order of the work, one module or group of modules per change, smallest first, Rust after `@semmetree/rust` joins the pin. That's the plan's.
 - How each emitter's emit input is cut from its code today, and the input types' names.
 - The emitters' directory and file names.
 - Whether an emitter supplies the render options that reproduce today's layout, so its file stays byte-identical, or writes the renderer's defaults; and how the census tells a layout a render option reproduces from a layout gap. The plan settles both before any layout fix.

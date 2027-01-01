@@ -9,12 +9,12 @@
  * FieldRule / OptionalRule / RepeatRule / Repeat1Rule nodes anywhere in the tree.
  */
 
-import { CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT, SEQ, STRING, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { describe, it, expect } from 'vitest';
 import { computeSimplifiedRules, SimplifyCtx, makeNormalizedGrammar } from '../simplify.ts';
 import { DiagnosticSink } from '../../types/diagnostics.ts';
 import { flattenRules } from '../flatten.ts';
-import type { AnyRule, Rule } from '@sittir/model/rule';
+import type { AnyRule, Rule } from '@semmetree/model/rule';
 
 // ---------------------------------------------------------------------------
 // Recursive wrapper scanner

@@ -1,10 +1,10 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
+import { FULL_PIPELINE_TIMEOUT } from '@semmetree/model/timeouts';
 import { mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, posix, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BindingsSyntaxError, bindingGrammars } from '@sittir/codegen/bindings';
+import { BindingsSyntaxError, bindingGrammars } from '@semmetree/codegen/bindings';
 import { bindingIssues, compileQuery } from '../../src/inventory/bindings.ts';
 import {
 	VOCABULARY_DIR,
@@ -13,8 +13,8 @@ import {
 	vocabularyDisagreements,
 	vocabularySlots
 } from '../../src/inventory/index.ts';
-import { type Derivation, bindingPatterns, camel, grammarInput, levelSlots, vocabularyDiagnostics } from '@sittir/codegen/bindings';
-import { type Vocabulary, readVocabulary } from '@sittir/codegen/bindings';
+import { type Derivation, bindingPatterns, camel, grammarInput, levelSlots, vocabularyDiagnostics } from '@semmetree/codegen/bindings';
+import { type Vocabulary, readVocabulary } from '@semmetree/codegen/bindings';
 import { compileGrammarOf, evaluateGrammar, invoke } from '../../src/codegen-surface.ts';
 import { GENERATED_FILES } from '../../src/vocabulary/write.ts';
 

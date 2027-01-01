@@ -5,10 +5,10 @@
 //      read on its own at its index (the route a query and a past-depth coordinate take), and the query's yield.
 // Run from a checkout root: pnpm exec tsx docs/superpowers/probes/2026-10-09-relative-coordinates/registry-facts.mts
 import { readFileSync } from 'node:fs';
-import { createEngine, treeHandleOf } from '@sittir/common';
-import python from '@sittir/python';
-import rust from '@sittir/rust';
-import typescript from '@sittir/typescript';
+import { createEngine, treeHandleOf } from '@semmetree/common';
+import python from '@semmetree/python';
+import rust from '@semmetree/rust';
+import typescript from '@semmetree/typescript';
 import { loadCorpusEntries } from '../../../../packages/tools/src/validate/common.ts';
 
 type Role = 'node' | 'aliasContent';
@@ -17,13 +17,13 @@ type Record = { readonly $type?: unknown; readonly $_layout?: { readonly at?: { 
 const INDEX_RANGE = 2 ** 32;
 
 function envelopesOf(grammar: string): Map<number, string> {
-	const transport = readFileSync(`rust/crates/sittir-${grammar}/src/render/transport.rs`, 'utf-8');
+	const transport = readFileSync(`rust/crates/semmetree-${grammar}/src/render/transport.rs`, 'utf-8');
 	const out = new Map<number, string>();
 	for (const match of transport.matchAll(/#\[transport\(([^)]*\benvelope\b[^)]*)\)\]\s*pub struct (\w+) \{([\s\S]*?)\n\}/g)) {
 		const [, attrs, name, body] = match;
 		const field = /content = (\w+)/.exec(attrs!)?.[1];
 		const key = field === undefined ? undefined : new RegExp(`#\\[wire\\(key = "(\\w+)"\\)\\]\\s*(?:#\\[[^\\]]*\\]\\s*)*pub ${field}:`).exec(body!)?.[1];
-		const id = new RegExp(`impl ::sittir_core::options::Edged for ${name} \\{\\s*fn kind_id\\(&self\\) -> ::sittir_core::types::KindId \\{ ::sittir_core::types::KindId\\((\\d+)\\)`).exec(transport)?.[1];
+		const id = new RegExp(`impl ::semmetree_core::options::Edged for ${name} \\{\\s*fn kind_id\\(&self\\) -> ::semmetree_core::types::KindId \\{ ::semmetree_core::types::KindId\\((\\d+)\\)`).exec(transport)?.[1];
 		if (key === undefined || id === undefined) throw new Error(`envelope ${name}: no content key or kind id`);
 		out.set(Number(id), key);
 	}

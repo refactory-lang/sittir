@@ -19,7 +19,7 @@ const FILE = 'paired-noise-history.jsonl';
 
 export function noiseHistoryPath(output: string, platform: NodeJS.Platform = process.platform, env: NodeJS.ProcessEnv = process.env): string {
 	if (env['CI']) return join(output, 'noise-history.jsonl');
-	return join(platform === 'darwin' ? MAC_STATE_DIR : join(homedir(), '.cache', 'sittir'), FILE);
+	return join(platform === 'darwin' ? MAC_STATE_DIR : join(homedir(), '.cache', 'semmetree'), FILE);
 }
 
 export function readNoiseHistory(path: string): NoiseEntry[] {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { VOCABULARY_DIR } from '@sittir/codegen/bindings';
+import { VOCABULARY_DIR } from '@semmetree/codegen/bindings';
 import type { WithheldReport } from '../../src/vocabulary/builds.ts';
 import { WITHHELD_BUILDS } from '../../src/vocabulary/write.ts';
 
