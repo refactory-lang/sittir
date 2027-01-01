@@ -18,11 +18,11 @@ The text between a full form's delimiters, or the text itself when it does not c
 
 ### `packages/types/src/full-form.ts::LeadCheck`
 
-Walks a polymorph's sibling leads in the runtime's order and, for the first lead the interior starts with, gives an object type whose one key reads `starts the way <builder> does; build it with <builder>`. An argument intersected with it fails to compile with that key in the message. `unknown` when no lead matches.
+Walks a polymorph's sibling leads in the runtime's order and, for the first lead the interior starts with and none of the lead's third member (`LeadText.unless`) or the end behind it, gives an object type whose one key reads `starts the way <builder> does; build it with <builder>`. An argument intersected with it fails to compile with that key in the message. `unknown` when no lead matches.
 
 ### `packages/types/src/full-form.ts::SiblingLeadRefusal`
 
-The compile-time form of a loose builder's sibling-lead check (`SlotFunctions.leads`): a full-form coercer's input is `I & SiblingLeadRefusal<I, …>`, so a literal whose interior starts the way a sibling arm does is refused while it is being typed. A plain `string` and a config object pass unchanged and are checked at runtime.
+The compile-time form of a loose builder's sibling-lead check (`LeadFunctionInput`): a full-form coercer's input is `I & SiblingLeadRefusal<I, …>`, so a literal whose interior starts the way a sibling arm does is refused while it is being typed. A plain `string` and a config object pass unchanged and are checked at runtime, where the slot's resolver sees both.
 
 ### `packages/types/src/full-form.ts::AllOf`
 
@@ -1481,6 +1481,10 @@ What the return type of a fold's coercer may know of a whole name given as one t
 ### `packages/types/src/node-surface.ts::ShadowsTexts`
 
 The texts a slot's enum arms spell where the slot also admits another arm that a bare text would build, carried by the slot's declared type under an optional key no value holds, as `RefusesWords` carries words, and read from the node's `__shadowedTexts__` table. A builder's parameter refuses a string literal equal to one of them, `'<text>' is a word this slot refuses: <path>`, and takes the member's kind id instead; a leaf node holding the text is not refused, and nor is a value typed `string`. The texts also hold the reserved words that build nothing at the slot. It is a separate key from the words because a word node is refused for every reserved word, while a text such as `this` may still build. `ShadowedTextsAt` reads the table by slot key; a coercer's declared input and the loose bag's string arms carry it. An object arm carries nothing, and `Configs` reads no primitive arm as a config shape, because `keyof string` holds `number` and would admit every numeric key.
+
+### `packages/types/src/node-surface.ts::StartingWith`
+
+Every text that starts with one of `Starts`. A slot that refuses texts by how they start lists them this way in `__shadowedTexts__`, beside the texts it refuses whole.
 
 ### `packages/types/src/node-surface.ts::ShadowedTextsAt`
 

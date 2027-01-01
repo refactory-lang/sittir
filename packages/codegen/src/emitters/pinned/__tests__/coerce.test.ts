@@ -109,7 +109,7 @@ describe('the loose builders as emitted', () => {
 			{ items: [...helpers('_led'), { kind: 'leadFunction', name: '_lead', leads: [{ pattern: { name: '_pattern_doc', source: '^/', flags: 'su' }, builder: 'comment.doc' }] }] },
 			'_lead(v as string)'
 		);
-		expect(run(' note')).toBe(' note');
+		expect(() => run(' note')).not.toThrow();
 		expect(() => run('/ note')).toThrow('"/ note" starts the way comment.doc does');
 	});
 });

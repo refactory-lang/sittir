@@ -98,7 +98,7 @@ const ARGS_HELPER = [
 ].join('\n');
 
 const TYPES_IMPORT_ALWAYS = 'AnyUntypedNode';
-const TYPES_IMPORT_OPTIONAL = ['Admit', 'BareArray', 'BareNodesAt', 'LooseValue', ...LIST_ROW_TYPES, 'RefusedWordsAt', 'ShadowedTextsAt', 'NonEmptyArray', 'NumberBeside', 'NumericInput', 'PlainBuilders', 'RefuseUndeclared', 'RefusingArgument', 'RefusingInput', 'WidenSlots', 'SiblingLeadRefusal', 'CoercedSpelling', 'WithSpelling', 'SupertypeSurface', 'FoldItems', 'FoldGiven', 'FoldBuilt', 'NameGiven', 'NamesInParts'] as const;
+const TYPES_IMPORT_OPTIONAL = ['Admit', 'BareArray', 'BareNodesAt', 'LooseValue', ...LIST_ROW_TYPES, 'RefusedWordsAt', 'ShadowedTextsAt', 'NonEmptyArray', 'NumberBeside', 'NumericInput', 'PlainBuilders', 'RefuseUndeclared', 'RefusingArgument', 'RefusingInput', 'WidenSlots', 'SiblingLeadRefusal', 'ShadowsTexts', 'StartingWith', 'CoercedSpelling', 'WithSpelling', 'SupertypeSurface', 'FoldItems', 'FoldGiven', 'FoldBuilt', 'NameGiven', 'NamesInParts'] as const;
 
 export function importsOf(source: string, typeOnly: boolean, names: readonly [string, ...string[]]): ModuleImport {
 	const [first, ...rest] = names;
@@ -286,7 +286,7 @@ function siblingLeadRefusalType(fullForm: FullForm, siblings: readonly TriviaSib
 	const textless = siblings.findIndex((sibling) => sibling.texts === undefined);
 	const typed = textless === -1 ? siblings : siblings.slice(0, textless);
 	const leads = typed.flatMap((sibling) =>
-		(sibling.texts ?? []).map((text) => tupleType([literalType(text), literalType(sibling.builder)]))
+		(sibling.texts ?? []).map(({ text, unless }) => tupleType([literalType(text), literalType(sibling.builder), ...(unless === undefined ? [] : [stringUnionType(unless)])]))
 	);
 	if (leads.length === 0) return undefined;
 	const [open] = fullForm.open.texts;
@@ -557,13 +557,12 @@ function emitBranchFrom(
 		if (canDirectFactoryCall) {
 			const soleGuard = interiorSlotGuards(node.kind, node).find((guard) => guard.slot === soleField.name);
 			if (fullForm !== undefined && spelled.length > 0) body.push(`  const _spelled = typeof input === 'string' ? ${functions.spelling(node.kind, fullForm.open.texts, fullForm.close.texts)}.exec(input)?.groups : undefined;`);
-			const led = (interior: string) => (siblings.length === 0 ? interior : `${functions.leads(node.kind, siblings)}(${interior})`);
 			const bare =
 				fullForm === undefined
 					? 'input'
 					: spelled.length > 0
 						? `(_spelled === undefined ? input : _spelled.interior${isRequired(soleField) ? '' : ' || undefined'})`
-						: `(typeof input === 'string' ? ${led(`spelledInterior(input, ${asciiJson(fullForm.open.texts[0])}, ${asciiJson(fullForm.close.texts[0])}${soleGuard === undefined ? '' : `, F.${soleGuard.constName}`})`)} : input)`;
+						: `(typeof input === 'string' ? spelledInterior(input, ${asciiJson(fullForm.open.texts[0])}, ${asciiJson(fullForm.close.texts[0])}${soleGuard === undefined ? '' : `, F.${soleGuard.constName}`}) : input)`;
 			const callOptions =
 				spelled.length === 0
 					? optionsArg

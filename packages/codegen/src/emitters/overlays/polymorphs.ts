@@ -1226,7 +1226,7 @@ function referencedDecls(decls: readonly Decl[], roots: readonly string[]): Decl
 	return decls.filter((decl) => kept.has(decl.name));
 }
 
-export const SITTIR_TYPES = ['ArgsOf', 'ArmRows', 'CoOptionalRows', 'ConfigObject', 'ConfigSeat', 'ElementsOf', 'EmptyForm', 'FoldBuilt', 'FoldItems', 'FormArgs', 'FormItems', 'FormValue', 'NoneOf', 'OmitEach', 'OmitLeadingOption', 'OptionalConfigSeat', 'OptionsArg', 'RefuseUndeclared', 'RefusingInput', 'RenameKeys', 'Seat', 'ShadowedTextsAt', 'WithoutGroup'];
+export const SITTIR_TYPES = ['ArgsOf', 'ArmRows', 'CoOptionalRows', 'ConfigObject', 'ConfigSeat', 'ElementsOf', 'EmptyForm', 'FoldBuilt', 'FoldItems', 'FormArgs', 'FormItems', 'FormValue', 'NoneOf', 'OmitEach', 'OmitLeadingOption', 'OptionalConfigSeat', 'OptionsArg', 'RefuseUndeclared', 'RefusingInput', 'RenameKeys', 'Seat', 'ShadowedTextsAt', 'ShadowsTexts', 'StartingWith', 'WithoutGroup'];
 
 function entryRowsByIrPath(
 	rowKindByPath: ReadonlyMap<string, string>,

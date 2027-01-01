@@ -190,7 +190,7 @@ The literal delimiters a kind's text carries around its one text content: `open`
 
 ### `packages/model/src/node-model-members.ts::FullFormAffix`
 
-One side of a full form: the `texts` it may be spelled with (one for a fixed delimiter, several for a spelling choice), and the `slot` (a field name) that records which was typed, when there is a choice.
+One side of a full form: the `texts` it may be spelled with (one for a fixed delimiter, several for a spelling choice), the `slot` (a field name) that records which was typed, when there is a choice, and `followedBy`, the pattern source of what has to come behind an opening for it to count (`StringRule`).
 
 ### `packages/model/src/node-model-members.ts::DelimiterFacetRole`
 
@@ -1644,7 +1644,7 @@ supertype only by shape has none.
 
 ### `packages/model/src/rule.ts::StringRule`
 
-A literal aliased to a named symbol carries `aliasedTo` and `aliasedToId`, the parser's name and kind id for the node it reads as.
+A literal aliased to a named symbol carries `aliasedTo` and `aliasedToId`, the parser's name and kind id for the node it reads as. `followedBy` is the pattern source of the text that has to come next for the parser to give this token; it is no part of the token's text.
 
 ```text
 // ---------------------------------------------------------------------------

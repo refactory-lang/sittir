@@ -2828,7 +2828,7 @@ export function buildLineCommentRegular(text: string): LeafLiteral<T.LineComment
 	) as unknown as LeafLiteral<T.LineCommentRegular.Bound['$type']>;
 }
 
-export function buildBlockCommentDocOuter(value?: Admit<T.BlockCommentContent>): T.BlockCommentDocOuter.Bound {
+export function buildBlockCommentDocOuter(value: Admit<T.BlockCommentContent>): T.BlockCommentDocOuter.Bound {
 	const { _doc } = D.buildBlockCommentDocOuter$data(value);
 	return stageNode(TSKindId.BlockCommentDocOuter as const, { _doc }) as unknown as T.BlockCommentDocOuter.Bound;
 }

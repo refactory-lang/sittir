@@ -523,6 +523,13 @@ export interface ShadowsTexts<Texts extends string> {
 }
 
 /**
+ * Every text that starts with one of `Starts`, for a slot that refuses texts by how they start ({@link ShadowsTexts}).
+ *
+ * @typeParam Starts - the starts.
+ */
+export type StartingWith<Starts extends string> = `${Starts}${string}`;
+
+/**
  * How many names a text of a qualified name holds, carried by the declared input of the kind's default builder as
  * {@link RefusesWords} carries words. A string literal with fewer or more names between its marks is refused; a value
  * typed `string` is not, and the builder reads it at run time.
