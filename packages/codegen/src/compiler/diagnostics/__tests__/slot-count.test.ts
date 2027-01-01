@@ -15,7 +15,7 @@ import { describe, it, expect } from 'vitest';
 import { countSlots } from '../slot-grouping.ts';
 import { collectSlots, setUnnamedChoiceWarner } from '../../collect-slots.ts';
 import { flatten } from '../../flatten.ts';
-import type { Rule } from '@sittir/model/rule';
+import type { Rule } from '@semmetree/model/rule';
 import { afterEach } from 'vitest';
 
 const sym = (name: string) => ({ type: 'SYMBOL', name }) as any;

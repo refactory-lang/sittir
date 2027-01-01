@@ -1,9 +1,9 @@
 import { join } from 'node:path';
-import { grammarPackageDir, sittirDirOf } from '@sittir/codegen/grammars';
+import { grammarPackageDir, semmetreeDirOf } from '@semmetree/codegen/grammars';
 import { languageAt, type ParserLanguage, type TSNode } from '../validate/common.ts';
 
 export function ourLanguageOf(grammar: string): Promise<ParserLanguage> {
-	return languageAt(join(sittirDirOf({ dir: grammarPackageDir(grammar) }), 'parser.wasm'));
+	return languageAt(join(semmetreeDirOf({ dir: grammarPackageDir(grammar) }), 'parser.wasm'));
 }
 
 export interface NamedNode {

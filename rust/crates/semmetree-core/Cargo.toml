@@ -1,0 +1,68 @@
+[package]
+name = "semmetree-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Read / render primitives for semmetree — hot-path engine shared across per-grammar render crates."
+
+[features]
+# Diagnose children left over after typed slot routing.
+read-debug-checks = []
+
+# Enable napi FromNapiValue / ToNapiValue impls for core boundary types
+# (Source, Span). Activated by the per-grammar napi crates via
+# `semmetree-core = { features = ["napi-bindings"] }`. NOT enabled by
+# default so `cargo test -p semmetree-core` builds without Node.js symbols.
+napi-bindings = ["dep:napi", "dep:napi-derive"]
+
+# The counts a test reads of the work a call does (`side::run_entries_decoded`,
+# `side::side_facts_read`), and the values a slot holds as the query and the
+# slot decoder read them (`query::slot_values`, `arena::slot_values_into`).
+# Only test crates enable it, so a shipped addon keeps neither.
+read-counts = []
+
+# The record codec and its entry points, beside the object codec: additive,
+# never switching or removing the object wire.
+arena = ["dep:hashbrown"]
+
+[dependencies]
+regex = "1"
+# The string pool's table: an entry is found by a hash of its text and
+# compared against its own bytes in its chunk, so the table keeps no copy.
+hashbrown = { version = "0.17", default-features = false, optional = true }
+# The tree-sitter runtime and the process statics, one per process. The engine
+# is the only crate that declares tree-sitter: this crate reaches it through
+# the engine's re-export, so naming it loads the engine, and every addon built
+# with `-C prefer-dynamic` links the engine library rather than its own copy.
+semmetree-engine = { workspace = true }
+stacker = { workspace = true }
+semmetree-node-macros = { path = "../semmetree-node-macros" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+# napi + napi-derive: `#[napi(object)]` on boundary types expands to
+# references against the napi runtime crate. Both are pure Rust — no
+# Node.js is required at compile time, so semmetree-core builds without
+# Node.js/npm. The actual .node artifact is linked by the semmetree-*
+# grammar binding crates; these deps only buy us the boundary attribute.
+napi = { workspace = true, optional = true }
+napi-derive = { workspace = true, optional = true }
+# ast-grep-core is named in spec 012 T003 but deferred from Phase 1;
+# the version conflict that previously blocked it (grammar crates
+# requiring tree-sitter ^0.24/^0.25 while ast-grep-core >=0.40 requires
+# tree-sitter ^0.26.3) is resolved — grammar crates only use
+# tree-sitter as a *dev-dep*, production dep is tree-sitter-language 0.1.
+# ast-grep-core is only exercised by Phase 3 T022+ (pattern search via
+# `find_and_read`); the integration work belongs in that task.
+# ast-grep-core = "0.42"
+
+[dev-dependencies]
+# Grammar crates used only by the engine's tree-query tests. Kept as
+# dev-deps so the `semmetree-core` production artifact doesn't pull grammar
+# code — the real grammar binding lives in the per-grammar napi crates.
+tree-sitter-rust = "0.24"
+tree-sitter-python = "0.25"
+
+[lints]
+workspace = true

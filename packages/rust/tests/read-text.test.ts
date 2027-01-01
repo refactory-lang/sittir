@@ -1,8 +1,8 @@
 import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { chunkOf, wordOf } from '@sittir/common/engine';
-import { recordOf } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { chunkOf, wordOf } from '@semmetree/common/engine';
+import { recordOf } from '@semmetree/common/utils';
 import { routeReadOf } from '../../common/src/record-view.ts';
 import rust from '../src/index.ts';
 

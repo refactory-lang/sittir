@@ -54,7 +54,7 @@ export function capture(built = []) {
 	const native = grammars.flatMap((name) => {
 		const binaries = filesUnder(`packages/${name}/native`).filter((path) => path.endsWith('.node'));
 		assert.equal(binaries.length, 1, `one host addon required for ${name}`);
-		return [...binaries, `packages/${name}/.sittir/parser.wasm`, `packages/${name}/.sittir/upstream.wasm`];
+		return [...binaries, `packages/${name}/.smtree/parser.wasm`, `packages/${name}/.smtree/upstream.wasm`];
 	});
 	const release = readFileSync('Cargo.toml', 'utf8')
 		.split(/(?=^\[)/m)

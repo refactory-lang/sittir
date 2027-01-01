@@ -1,11 +1,11 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { hiddenTerminalNonliteralDiagnostics, unexpectableExpectEntries } from '../grammar-diagnostics.ts';
-import { blockedRecords } from '@sittir/model/grammar-diagnostics';
+import { blockedRecords } from '@semmetree/model/grammar-diagnostics';
 import type { RawGrammar } from '../../types.ts';
 import { diagnoseRuleCauses, isWitnessVerified, unverifiedRuleNames } from '../rule-causes.ts';
 import { reauthored, ruleCauseOf } from '../../../dsl/primitives/rule-cause.ts';
 import type { StageDiagnosis } from '../../stage.ts';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
 import type { RuleCauseDeclaration } from '../../../dsl/primitives/rule-cause.ts';
 import { compileWordMatcher } from '../../../util/word-matcher.ts';
 import { treeParser, type TreeParser } from '../../../engine-loader.ts';
@@ -509,13 +509,13 @@ describe('a rule reauthored because upstream accepts a form the language exclude
 		expect(ds[0]!.message).toContain("no authored rule 'getter'");
 	});
 
-	it('is a mismatch when the authored rule still derives the form through a rule sittir minted', () => {
+	it('is a mismatch when the authored rule still derives the form through a rule semmetree minted', () => {
 		const ds = check([witness], { getter: sym('getter_accessor'), getter_accessor: upstreamRules.getter });
 		expect(codesOf(ds)).toEqual(['rule-cause-mismatch:getter']);
 		expect(ds[0]!.message).toContain('the authored rule still derives');
 	});
 
-	it('is a mismatch when the authored rule still derives the form through a left-recursive rule sittir minted', () => {
+	it('is a mismatch when the authored rule still derives the form through a left-recursive rule semmetree minted', () => {
 		const upstream = { getter: seq(str('x'), str('x')) };
 		const choice = (...members: unknown[]) => ({ type: 'CHOICE', members });
 		const doubled = { text: 'x x', form: ['x', 'x'], kind: 'getter', production: 'p' };

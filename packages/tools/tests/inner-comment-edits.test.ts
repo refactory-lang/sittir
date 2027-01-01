@@ -4,7 +4,7 @@
 // belongs. A child the parser had to make up holds no comment either, so the
 // edit that replaces it is refused as well. The node stays as it was.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { languageByName } from '../src/languages.ts';
 
 const items = (value: unknown): readonly unknown[] => (typeof value === 'object' && value !== null && !('$type' in value) && Symbol.iterator in value ? [...(value as Iterable<unknown>)] : [value]);

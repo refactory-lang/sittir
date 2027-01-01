@@ -1,4 +1,4 @@
-import type { EngineIdentity, TriviaEntry, TriviaFacts } from '@sittir/types';
+import type { EngineIdentity, TriviaEntry, TriviaFacts } from '@semmetree/types';
 import { refuseForeignEntry } from './built-arena.ts';
 import { spelledForm } from './interior.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';

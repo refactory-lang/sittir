@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { REPO_ROOT } from '@sittir/codegen/grammars';
+import { REPO_ROOT } from '@semmetree/codegen/grammars';
 import {
 	codecBounds,
 	DYNAMIC_CLASSES,
@@ -155,20 +155,20 @@ describe('frameBytes', () => {
 });
 
 const whole = (kind: string): string =>
-	`<sittir_x::render::node::${kind} as sittir_core::codec::wire::Codec<sittir_x::render::node::TriviaNode>>::encode_whole`;
+	`<semmetree_x::render::node::${kind} as semmetree_core::codec::wire::Codec<semmetree_x::render::node::TriviaNode>>::encode_whole`;
 const NAMES = {
 	a: whole('ANode'),
 	b: whole('BNode'),
 	comment: whole('CommentNode'),
-	list: '<alloc::vec::Vec<sittir_core::slot::SlotValue<sittir_x::render::node::BNode>> as sittir_core::codec::wire::Codec<sittir_x::render::node::TriviaNode>>::encode_whole',
+	list: '<alloc::vec::Vec<semmetree_core::slot::SlotValue<semmetree_x::render::node::BNode>> as semmetree_core::codec::wire::Codec<semmetree_x::render::node::TriviaNode>>::encode_whole',
 	trivia:
-		'<alloc::vec::Vec<sittir_core::trivia::TriviaEntry<sittir_x::render::node::TriviaNode>> as napi::bindgen_runtime::js_values::ToNapiValue>::to_napi_value',
-	loop: 'sittir_core::codec::wire::run_encode::<sittir_x::render::node::TriviaNode>',
-	step: '<sittir_x::render::node::__EncodeFrame as sittir_core::codec::wire::EncodeStep<sittir_x::render::node::TriviaNode>>::step',
+		'<alloc::vec::Vec<semmetree_core::trivia::TriviaEntry<semmetree_x::render::node::TriviaNode>> as napi::bindgen_runtime::js_values::ToNapiValue>::to_napi_value',
+	loop: 'semmetree_core::codec::wire::run_encode::<semmetree_x::render::node::TriviaNode>',
+	step: '<semmetree_x::render::node::__EncodeFrame as semmetree_core::codec::wire::EncodeStep<semmetree_x::render::node::TriviaNode>>::step',
 	encodeStep:
-		'<sittir_x::render::node::ANode as sittir_core::codec::wire::Steps<sittir_x::render::node::TriviaNode>>::encode_step',
-	any: '<sittir_x::render::node::AnyNode as napi::bindgen_runtime::js_values::ToNapiValue>::to_napi_value',
-	callback: 'sittir_x::snapshot_c_callback'
+		'<semmetree_x::render::node::ANode as semmetree_core::codec::wire::Steps<semmetree_x::render::node::TriviaNode>>::encode_step',
+	any: '<semmetree_x::render::node::AnyNode as napi::bindgen_runtime::js_values::ToNapiValue>::to_napi_value',
+	callback: 'semmetree_x::snapshot_c_callback'
 };
 
 function fn(
@@ -236,13 +236,13 @@ describe('disassemble', () => {
 	});
 
 	it('keeps apart the functions that share a name, each with its own frame, calls and sites', async () => {
-		const route = 'sittir_x::render::node::_::__route';
+		const route = 'semmetree_x::render::node::_::__route';
 		const dis = await disassemble(
 			linked([
 				...ARM_ELF,
 				...fn(0x1000, route, ['stp x29, x30, [sp, #-16]!', 'blr x8'], []),
 				...fn(0x2000, route, ['stp x29, x30, [sp, #-16]!', 'sub sp, sp, #0x100'], [['bl', G]]),
-				...fn(0x3000, 'sittir_x::f', ['stp x29, x30, [sp, #-16]!', 'bl 0x2000 <sittir_x::render::node::_::__route>'], []),
+				...fn(0x3000, 'semmetree_x::f', ['stp x29, x30, [sp, #-16]!', 'bl 0x2000 <semmetree_x::render::node::_::__route>'], []),
 				...fn(0x4000, G, [], [])
 			]),
 			image()
@@ -252,7 +252,7 @@ describe('disassemble', () => {
 		expect([first.frame, second.frame]).toEqual([16, 16 + 0x100]);
 		expect([first.unresolved, second.unresolved]).toEqual([[{ offset: 4, ins: 'blr x8' }], []]);
 		expect(names(dis, second.calls)).toEqual([G]);
-		expect([...named(dis, 'sittir_x::f').calls]).toEqual([0x2000]);
+		expect([...named(dis, 'semmetree_x::f').calls]).toEqual([0x2000]);
 	});
 });
 
@@ -275,8 +275,8 @@ describe('encodeStack', () => {
 	});
 
 	it('costs a route into the first whole encode that bypasses the loop', async () => {
-		const direct = 'sittir_x::read';
-		const read = 'sittir_x::read_c_callback';
+		const direct = 'semmetree_x::read';
+		const read = 'semmetree_x::read_c_callback';
 		const graph = [
 			...GRAPH,
 			...fn(0x2000, read, ['stp x29, x30, [sp, #-16]!'], [['bl', direct]]),
@@ -288,9 +288,9 @@ describe('encodeStack', () => {
 	});
 
 	it('refuses a function that leads to a whole encode when no napi callback leads to it', async () => {
-		const graph = [...GRAPH, ...fn(0x2000, 'sittir_x::orphan', ['stp x29, x30, [sp, #-16]!'], [['bl', NAMES.a]])];
+		const graph = [...GRAPH, ...fn(0x2000, 'semmetree_x::orphan', ['stp x29, x30, [sp, #-16]!'], [['bl', NAMES.a]])];
 		await expect(disassemble(linked(graph)).then((dis) => encodeStack(dis, HEIGHTS))).rejects.toThrow(
-			/no known caller and no napi callback leads to sittir_x::orphan/
+			/no known caller and no napi callback leads to semmetree_x::orphan/
 		);
 	});
 
@@ -302,7 +302,7 @@ describe('encodeStack', () => {
 
 	it('classifies each indirect call the encode reaches off its measured paths, and names the ones no class covers', async () => {
 		const panic = 'std::panicking::begin_panic_handler';
-		const leaf = 'sittir_x::leaf';
+		const leaf = 'semmetree_x::leaf';
 		const graph = [
 			...GRAPH.flatMap((line) =>
 				line.endsWith(`<${NAMES.b}>:`) ? [line, `    1208: \tbl 0x0 <${panic}>`, `    120c: \tbl 0x0 <${leaf}>`] : [line]
@@ -320,7 +320,7 @@ describe('encodeStack', () => {
 
 	it('holds a class only while the addon has nothing that refutes it', async () => {
 		const drop = '<napi::bindgen_runtime::js_values::arraybuffer::Uint8Array as core::ops::drop::Drop>::drop';
-		const setter = '<napi::bindgen_runtime::js_values::arraybuffer::Uint8Array>::with_external_data::<sittir_x::Notify>';
+		const setter = '<napi::bindgen_runtime::js_values::arraybuffer::Uint8Array>::with_external_data::<semmetree_x::Notify>';
 		const graph = [
 			...GRAPH.flatMap((line) => (line.endsWith(`<${NAMES.b}>:`) ? [line, `    1208: \tbl 0x0 <${drop}>`] : [line])),
 			...fn(0x2000, drop, ['stp x29, x30, [sp, #-16]!', 'blr x8'], [])
@@ -363,13 +363,13 @@ describe('disassemble on arm64', () => {
 			'',
 			'Disassembly of section .text:',
 			'',
-			...fn(0x1000, 'sittir_x::f', ['adrp x0, 0x5000 <x>', 'ldr x1, [x0, #0x220]', 'add x0, x0, #0x220', `${op} x1`], [])
+			...fn(0x1000, 'semmetree_x::f', ['adrp x0, 0x5000 <x>', 'ldr x1, [x0, #0x220]', 'add x0, x0, #0x220', `${op} x1`], [])
 		];
 		const relocated = gotSlots(['0000000000005220 R_AARCH64_TLSDESC        *ABS*']);
 		const read = await disassemble(listing, { ...relocated, int32: () => undefined, threadLocal: () => false });
-		expect(named(read, 'sittir_x::f').unresolved).toEqual([]);
+		expect(named(read, 'semmetree_x::f').unresolved).toEqual([]);
 		const unread = await disassemble(listing, image());
-		expect(named(unread, 'sittir_x::f').unresolved.map((site) => site.ins)).toEqual([`${op} x1`]);
+		expect(named(unread, 'semmetree_x::f').unresolved.map((site) => site.ins)).toEqual([`${op} x1`]);
 	});
 
 	it.each(['blr', 'br'])('takes a Mach-O thread-local access through %s for the thunk its descriptor holds', async (op) => {
@@ -378,11 +378,11 @@ describe('disassemble on arm64', () => {
 			'',
 			'Disassembly of section __TEXT,__text:',
 			'',
-			...fn(0x1000, 'sittir_x::f', ['adrp x0, 0x5000 <x>', 'add x0, x0, #0xc8', 'ldr x8, [x0]', `${op} x8`], [])
+			...fn(0x1000, 'semmetree_x::f', ['adrp x0, 0x5000 <x>', 'add x0, x0, #0xc8', 'ldr x8, [x0]', `${op} x8`], [])
 		];
 		const tlv = { ...image(), threadLocal: (address: number) => address === 0x50c8 };
-		expect(named(await disassemble(listing, tlv), 'sittir_x::f').unresolved).toEqual([]);
-		expect(named(await disassemble(listing, image()), 'sittir_x::f').unresolved.map((site) => site.ins)).toEqual([`${op} x8`]);
+		expect(named(await disassemble(listing, tlv), 'semmetree_x::f').unresolved).toEqual([]);
+		expect(named(await disassemble(listing, image()), 'semmetree_x::f').unresolved.map((site) => site.ins)).toEqual([`${op} x8`]);
 	});
 });
 
@@ -398,7 +398,7 @@ describe('arm64 registers', () => {
 				...ARM_ELF,
 				...fn(
 					0x1000,
-					'sittir_x::f',
+					'semmetree_x::f',
 					[
 						'adrp x8, 0x2000 <x>',
 						'add x8, x8, #0x100',
@@ -419,7 +419,7 @@ describe('arm64 registers', () => {
 			],
 			image()
 		);
-		const f = named(dis, 'sittir_x::f');
+		const f = named(dis, 'semmetree_x::f');
 		expect(names(dis, f.calls)).toEqual([G]);
 		expect(f.unresolved.map((site) => site.ins)).toEqual(['blr x9', 'blraaz x10']);
 	});
@@ -491,7 +491,7 @@ describe('dynamic classes', () => {
 		expect(encodeStack(await disassemble(linked(graph)), HEIGHTS).reached).toEqual([
 			{ fn: fragment, offset: 4, ins: 'br x8', class: DYNAMIC_CLASSES[0] }
 		]);
-		const shared = [...graph, ...fn(0x2200, 'sittir_x::leaf', [`bl 0x2100 <${fragment}>`], [])];
+		const shared = [...graph, ...fn(0x2200, 'semmetree_x::leaf', [`bl 0x2100 <${fragment}>`], [])];
 		expect(encodeStack(await disassemble(linked(shared)), HEIGHTS).reached).toEqual([
 			{ fn: fragment, offset: 4, ins: 'br x8', class: undefined }
 		]);
@@ -529,7 +529,7 @@ const SLOTS = gotSlots([
 	'0000000000003008 R_X86_64_GLOB_DAT        memcpy'
 ]);
 const image = (table: ReadonlyMap<number, number> = new Map()): Image => ({ ...SLOTS, int32: (address) => table.get(address), threadLocal: () => false });
-const G = 'sittir_x::g';
+const G = 'semmetree_x::g';
 const STAR = 'core::ptr::drop_glue::<*mut u8>';
 
 describe('disassemble on x86-64', () => {
@@ -537,7 +537,7 @@ describe('disassemble on x86-64', () => {
 		const dis = await disassemble(
 			[
 				...ELF,
-				...x86(0x2000, 'sittir_x::f', [
+				...x86(0x2000, 'semmetree_x::f', [
 					'callq *0x10(%rip) # 0x3000 <x>',
 					'callq *0x10(%rip) # 0x3008 <x>',
 					'callq *0x10(%rip) # 0x3010 <x>',
@@ -549,7 +549,7 @@ describe('disassemble on x86-64', () => {
 			],
 			image()
 		);
-		const f = named(dis, 'sittir_x::f');
+		const f = named(dis, 'semmetree_x::f');
 		expect(names(dis, f.calls).sort()).toEqual([STAR, G].sort());
 		expect(f.unresolved.map((site) => site.offset)).toEqual([8]);
 	});
@@ -558,7 +558,7 @@ describe('disassemble on x86-64', () => {
 		const dis = await disassemble(
 			[
 				...ELF,
-				...x86(0x2000, 'sittir_x::f', [
+				...x86(0x2000, 'semmetree_x::f', [
 					'movq 0x10(%rip), %rbx # 0x3000 <x>',
 					'callq *%rbx',
 					'testl %eax, %eax',
@@ -573,7 +573,7 @@ describe('disassemble on x86-64', () => {
 			],
 			image()
 		);
-		const f = named(dis, 'sittir_x::f');
+		const f = named(dis, 'semmetree_x::f');
 		expect(names(dis, f.calls)).toEqual([G]);
 		expect(f.unresolved.map((site) => site.offset)).toEqual([0x1c]);
 	});
@@ -581,7 +581,7 @@ describe('disassemble on x86-64', () => {
 	it('enters a jump table only at the targets the table holds', async () => {
 		const listing = [
 			...ELF,
-			...x86(0x4000, 'sittir_x::t', [
+			...x86(0x4000, 'semmetree_x::t', [
 				'leaq 0x1000(%rip), %rbx # 0x5000 <table>',
 				'movq 0x10(%rip), %r13 # 0x3000 <x>',
 				'movq (%rdi), %rax',
@@ -603,18 +603,18 @@ describe('disassemble on x86-64', () => {
 			[0x5004, 0x4028 - 0x5000]
 		]);
 		const tabled = await disassemble(listing, image(table));
-		const read = named(tabled, 'sittir_x::t');
+		const read = named(tabled, 'semmetree_x::t');
 		expect(names(tabled, read.calls)).toEqual([G]);
 		expect(read.unresolved).toEqual([]);
 		expect(read.jumps.map((site) => site.ins)).toEqual(['jmpq *%rax']);
-		const unread = named(await disassemble(listing, image()), 'sittir_x::t');
+		const unread = named(await disassemble(listing, image()), 'semmetree_x::t');
 		expect(unread.unresolved.map((site) => site.offset)).toEqual([0x20, 0x28]);
 	});
 
 	it('ends a jump table where the next table the function reads begins', async () => {
 		const listing = [
 			...ELF,
-			...x86(0x4000, 'sittir_x::t', [
+			...x86(0x4000, 'semmetree_x::t', [
 				'leaq 0x1000(%rip), %rcx # 0x5000 <a>',
 				'movq (%rdi), %rax',
 				'movslq (%rcx,%rax,4), %rax',
@@ -646,7 +646,7 @@ describe('disassemble on x86-64', () => {
 			[0x500c, 0x4048 - 0x5008]
 		]);
 		const dis = await disassemble(listing, image(tables));
-		const read = named(dis, 'sittir_x::t');
+		const read = named(dis, 'semmetree_x::t');
 		expect(names(dis, read.calls)).toEqual([G]);
 		expect(read.unresolved).toEqual([]);
 	});
@@ -655,7 +655,7 @@ describe('disassemble on x86-64', () => {
 		const dis = await disassemble(
 			[
 				...ELF,
-				...x86(0x2000, 'sittir_x::f', [
+				...x86(0x2000, 'semmetree_x::f', [
 					'movq 0x10(%rip), %r15 ## 0x3000 <x>',
 					'movq %r15, %r12',
 					'movq (%rdi), %r15',
@@ -666,16 +666,16 @@ describe('disassemble on x86-64', () => {
 			],
 			image()
 		);
-		expect(names(dis, named(dis, 'sittir_x::f').calls)).toEqual([G]);
-		expect(named(dis, 'sittir_x::f').unresolved).toEqual([]);
+		expect(names(dis, named(dis, 'semmetree_x::f').calls)).toEqual([G]);
+		expect(named(dis, 'semmetree_x::f').unresolved).toEqual([]);
 	});
 
 	it('reads no code past a jump table the function holds inline', async () => {
 		const dis = await disassemble(
 			[
 				...ELF,
-				...x86(0x4000, 'sittir_x::t', [
-					'leaq 0xc(%rip), %rcx ## 0x4014 <sittir_x::t+0x14>',
+				...x86(0x4000, 'semmetree_x::t', [
+					'leaq 0xc(%rip), %rcx ## 0x4014 <semmetree_x::t+0x14>',
 					'movslq (%rcx,%rax,4), %rax',
 					'addq %rcx, %rax',
 					'jmpq *%rax',
@@ -685,26 +685,26 @@ describe('disassemble on x86-64', () => {
 			],
 			image()
 		);
-		expect(named(dis, 'sittir_x::t').unresolved).toEqual([]);
+		expect(named(dis, 'semmetree_x::t').unresolved).toEqual([]);
 	});
 
 	it.each(['callq', 'jmpq'])('takes a Mach-O thread-local access through %s for the thunk its descriptor holds', async (op) => {
-		const listing = [...ELF, ...x86(0x2000, 'sittir_x::f', ['leaq 0x10(%rip), %rdi ## 0x50c8 <x>', `${op} *(%rdi)`, 'retq'])];
+		const listing = [...ELF, ...x86(0x2000, 'semmetree_x::f', ['leaq 0x10(%rip), %rdi ## 0x50c8 <x>', `${op} *(%rdi)`, 'retq'])];
 		const tlv = { ...image(), threadLocal: (address: number) => address === 0x50c8 };
-		expect(named(await disassemble(listing, tlv), 'sittir_x::f').unresolved).toEqual([]);
-		expect(named(await disassemble(listing, image()), 'sittir_x::f').unresolved.map((site) => site.ins)).toEqual([`${op} *(%rdi)`]);
+		expect(named(await disassemble(listing, tlv), 'semmetree_x::f').unresolved).toEqual([]);
+		expect(named(await disassemble(listing, image()), 'semmetree_x::f').unresolved.map((site) => site.ins)).toEqual([`${op} *(%rdi)`]);
 	});
 
 	it('reads an indirect tail call like a call: through a slot a register holds, or unread', async () => {
 		const dis = await disassemble(
 			[
 				...ELF,
-				...x86(0x2000, 'sittir_x::f', ['leaq 0x10(%rip), %rax # 0x3000 <x>', 'testl %esi, %esi', 'je @4', 'jmpq *(%rax)', 'jmpq *0x18(%rdx)']),
+				...x86(0x2000, 'semmetree_x::f', ['leaq 0x10(%rip), %rax # 0x3000 <x>', 'testl %esi, %esi', 'je @4', 'jmpq *(%rax)', 'jmpq *0x18(%rdx)']),
 				...x86(0x2100, G, ['retq'])
 			],
 			image()
 		);
-		const f = named(dis, 'sittir_x::f');
+		const f = named(dis, 'semmetree_x::f');
 		expect(names(dis, f.tails)).toEqual([G]);
 		expect(f.unresolved.map((site) => site.ins)).toEqual(['jmpq *0x18(%rdx)']);
 	});
@@ -748,7 +748,7 @@ describe('disassemble on x86-64', () => {
 		const dis = await disassemble(
 			[
 				...ELF,
-				...x86(0x2000, 'sittir_x::f', [
+				...x86(0x2000, 'semmetree_x::f', [
 					'leaq 0x10(%rip), %rax # 0x3000 <x>',
 					'callq *(%rax)',
 					'leaq 0x10(%rip), %rax # 0x3000 <x>',
@@ -765,7 +765,7 @@ describe('disassemble on x86-64', () => {
 			],
 			table
 		);
-		const f = named(dis, 'sittir_x::f');
+		const f = named(dis, 'semmetree_x::f');
 		expect(names(dis, f.calls)).toEqual([G]);
 		expect(f.unresolved.map((site) => site.ins)).toEqual(['callq *0x18(%rdx)']);
 	});
@@ -776,30 +776,30 @@ describe('disassemble on x86-64', () => {
 			'',
 			'Disassembly of section .text:',
 			'',
-			...x86(0x2000, 'sittir_x::f', ['movq 0x10(%rip), %rdi # 0x3000 <x>', `callq 0x2200 <${STAR}>`, 'callq *%rdi', 'retq']),
+			...x86(0x2000, 'semmetree_x::f', ['movq 0x10(%rip), %rdi # 0x3000 <x>', `callq 0x2200 <${STAR}>`, 'callq *%rdi', 'retq']),
 			...x86(0x2100, G, ['retq']),
 			...x86(0x2200, STAR, ['retq'])
 		];
 		const coff = await disassemble(listing('coff-x86-64'), image());
-		expect(names(coff, named(coff, 'sittir_x::f').calls).sort()).toEqual([G, STAR].sort());
-		expect(named(coff, 'sittir_x::f').unresolved).toEqual([]);
+		expect(names(coff, named(coff, 'semmetree_x::f').calls).sort()).toEqual([G, STAR].sort());
+		expect(named(coff, 'semmetree_x::f').unresolved).toEqual([]);
 		const elf = await disassemble(listing('elf64-x86-64'), image());
-		expect(named(elf, 'sittir_x::f').unresolved.map((site) => site.ins)).toEqual(['callq *%rdi']);
+		expect(named(elf, 'semmetree_x::f').unresolved.map((site) => site.ins)).toEqual(['callq *%rdi']);
 	});
 
 	it('takes each frame from the unwind info the image carries, and a function it has no entry for as a leaf', async () => {
 		const dis = await disassemble(
-			[...ELF, ...x86(0x2000, 'sittir_x::f', ['pushq %rbx', 'subq $0x20, %rsp', `callq 0x2100 <${G}>`, 'retq']), ...x86(0x2100, G, ['retq'])],
+			[...ELF, ...x86(0x2000, 'semmetree_x::f', ['pushq %rbx', 'subq $0x20, %rsp', `callq 0x2100 <${G}>`, 'retq']), ...x86(0x2100, G, ['retq'])],
 			{ ...image(), frames: new Map([[0x2000, 0x50]]) }
 		);
-		expect([named(dis, 'sittir_x::f').frame, named(dis, G).frame]).toEqual([0x50, 8]);
+		expect([named(dis, 'semmetree_x::f').frame, named(dis, G).frame]).toEqual([0x50, 8]);
 	});
 
 	it('takes a PLT stub for the external function it binds', async () => {
 		const dis = await disassemble(
 			[
 				...ELF,
-				...x86(0x2000, 'sittir_x::f', ['callq 0x6010 <foo@plt>', 'retq']),
+				...x86(0x2000, 'semmetree_x::f', ['callq 0x6010 <foo@plt>', 'retq']),
 				'',
 				'Disassembly of section .plt:',
 				'',
@@ -808,8 +808,8 @@ describe('disassemble on x86-64', () => {
 			],
 			image()
 		);
-		expect([...dis.functions.values()].map((f) => f.name)).toEqual(['sittir_x::f']);
-		expect(named(dis, 'sittir_x::f').unresolved).toEqual([]);
+		expect([...dis.functions.values()].map((f) => f.name)).toEqual(['semmetree_x::f']);
+		expect(named(dis, 'semmetree_x::f').unresolved).toEqual([]);
 	});
 });
 
@@ -888,8 +888,8 @@ describe('imageOf', () => {
 });
 
 describe('function extents', () => {
-	const STEP = '<sittir_x::Node as sittir_core::codec::wire::Steps<sittir_x::TriviaNode>>::decode_step';
-	const NEXT = '<sittir_x::Node as sittir_core::codec::wire::Steps<sittir_x::TriviaNode>>::encode_step';
+	const STEP = '<semmetree_x::Node as semmetree_core::codec::wire::Steps<semmetree_x::TriviaNode>>::decode_step';
+	const NEXT = '<semmetree_x::Node as semmetree_core::codec::wire::Steps<semmetree_x::TriviaNode>>::encode_step';
 	const STUB = 'e843419@0005_000085da_344';
 	const at = (address: number, ins: string): string => `    ${address.toString(16)}: \t${ins}`;
 	const label = (address: number, name: string): string => `${address.toString(16).padStart(16, '0')} <${name}>:`;
@@ -934,10 +934,10 @@ describe('function extents', () => {
 
 	it.each(['b', 'bl', 'cbz x0,'])('reads a %s into code that no function owns as unread', async (op) => {
 		const dis = await disassemble(
-			[...erratum, label(0x3000, 'sittir_x::f'), at(0x3000, `${op} 0x1010 <${STEP}+0x10>`), at(0x3004, 'ret')],
+			[...erratum, label(0x3000, 'semmetree_x::f'), at(0x3000, `${op} 0x1010 <${STEP}+0x10>`), at(0x3004, 'ret')],
 			{ ...image(), extents: new Map([...sized, [0x3000, 8]]) }
 		);
-		const f = named(dis, 'sittir_x::f');
+		const f = named(dis, 'semmetree_x::f');
 		expect(f.unresolved.map((site) => site.ins)).toEqual([`${op} 0x1010 <${STEP}+0x10>`]);
 		expect([...f.calls, ...f.tails]).toEqual([]);
 	});
@@ -1029,12 +1029,12 @@ describe('PE images', () => {
 
 	it('appends a symbol table of the functions the linker map names', () => {
 		const bytes = peImage();
-		const long = '_RNvCs1_6sittir12long_name_fn';
+		const long = '_RNvCs1_9semmetree12long_name_fn';
 		const map = [
 			' 0000:00000000       ___safe_se_handler_count   0000000000000000     <absolute>',
-			` 0001:00000010       ${long} 0000000180001010 f   sittir.o`,
-			' 0001:00000020       short                      0000000180001020 f i sittir.o',
-			' 0002:00000000       _RNvCs1_6sittir4DATA       0000000180002000     sittir.o'
+			` 0001:00000010       ${long} 0000000180001010 f   semmetree.o`,
+			' 0001:00000020       short                      0000000180001020 f i semmetree.o',
+			' 0002:00000000       _RNvCs1_9semmetree4DATA       0000000180002000     semmetree.o'
 		].join('\r\n');
 		const named = namedCopy(bytes, map);
 		const coff = 0x44;
@@ -1055,7 +1055,7 @@ describe('codec bounds', () => {
 		expect(
 			await codecBounds('pub const ENCODE_STACK_BUDGET: usize = 64 * 1024;\n\npub const RECURSION_LIMIT: u16 = 24;\n')
 		).toEqual({ limit: 24, budget: 65_536 });
-		const bounds = await codecBounds(readFileSync(join(REPO_ROOT, 'rust/crates/sittir-core/src/codec.rs'), 'utf8'));
+		const bounds = await codecBounds(readFileSync(join(REPO_ROOT, 'rust/crates/semmetree-core/src/codec.rs'), 'utf8'));
 		expect(bounds.limit).toBeGreaterThan(0);
 		expect(bounds.budget).toBeGreaterThan(0);
 	});

@@ -3,7 +3,7 @@
  * least one child, so the empty call is refused at compile time as the
  * runtime guard refuses it.
  *
- * Compile-time only: `pnpm --filter @sittir/typescript type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/typescript type-check`.
  */
 
 import { ir } from '../src/ir.ts';

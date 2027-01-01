@@ -60,14 +60,14 @@ const collapseWrapper = (item, wrapper) => {
   return item[wrapper.content].call(item);
 };
 const defineHidden = (node, key, descriptor) => { Object.defineProperty(node, key, { enumerable: false, configurable: true, ...descriptor }); };
-const LIST_ITEMS = Symbol('sittir.listItems');
+const LIST_ITEMS = Symbol('semmetree.listItems');
 const isGroupConfig = (value, keys) => typeof value === 'object' && value !== null && !('$type' in value) && Object.keys(value).length > 0 && Object.keys(value).every((key) => keys.includes(key));
 const convertElements = (args, element) => {
   if (element === undefined) return args;
   const convert = (item) => (isGroupConfig(item, element.keys) ? element.make(item) : item);
   return args.length === 1 && Array.isArray(args[0]) ? [args[0].map(convert)] : args.map(convert);
 };
-const STORED_SLOT_READERS = Symbol('sittir.storedSlotReaders');
+const STORED_SLOT_READERS = Symbol('semmetree.storedSlotReaders');
 const storedElementsOf = (node, spec) => {
   const list = spec.list === undefined ? node : node[spec.list.storage];
   if (list == null) return [];
@@ -249,7 +249,7 @@ function ownerSpread(value) {
   return node;
 }
 // the array methods written once, each delegating to the items the node holds under a symbol
-const ITEMS = Symbol('sittir.listItems');
+const ITEMS = Symbol('semmetree.listItems');
 const DELEGATES = Object.fromEntries(READONLY_ARRAY_METHODS.map((method) => [method, function (...args) { return this[ITEMS][method](...args); }]));
 const iterateItems = function () { return this[ITEMS][Symbol.iterator](); };
 function ownerDelegates(value) {

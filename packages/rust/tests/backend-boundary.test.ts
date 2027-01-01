@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { RENDER_MODULE_HASH } from '../src/hash.ts';
 import rust from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const rs = await createEngine(rust);
 
@@ -16,7 +16,7 @@ describe('engine render boundary', () => {
 		vi.doUnmock('node:module');
 		vi.restoreAllMocks();
 		vi.resetModules();
-		delete process.env.SITTIR_BACKEND;
+		delete process.env.SMTREE_BACKEND;
 	});
 
 	function mockNativeBackend(render: (node: Record<string, unknown>) => string, functions: object = {}): void {
@@ -44,7 +44,7 @@ describe('engine render boundary', () => {
 	}
 
 	async function mockedEngine() {
-		const { createEngine } = await import('@sittir/common');
+		const { createEngine } = await import('@semmetree/common');
 		const descriptor = (await import('../src/index.ts')).default;
 		return createEngine(descriptor, { nodeStorage: 'object' });
 	}
@@ -140,8 +140,8 @@ describe('engine render boundary', () => {
 		const renderSpy = vi.fn((_node: Record<string, unknown>) => 'x');
 		mockNativeBackend(renderSpy, { read: (_treeId: number, _index: number, _depth: number): object => ({ ...identifier }) });
 
-		const { createEngine } = await import('@sittir/common');
-		const { treeTokenOf } = await import('@sittir/common/utils');
+		const { createEngine } = await import('@semmetree/common');
+		const { treeTokenOf } = await import('@semmetree/common/utils');
 		const descriptor = (await import('../src/index.ts')).default;
 		const engine = await createEngine(descriptor, { nodeStorage: 'object' });
 		// engine.render() returns a RenderHandle ({ save, print, toString }),

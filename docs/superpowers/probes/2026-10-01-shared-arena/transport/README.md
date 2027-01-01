@@ -25,7 +25,7 @@ the same input bytes and adds the probe. Release native build, Apple M4 Pro, Nod
 | `slot-storage-dump.mts`, `slot-storage-census.py` | The dump writes every slot's stamped storage facts as JSON lines (the storage class `slot.storageInfo.kind`, the primitive classification, each value's storage); the census joins them with each field's Rust type in a `transport.rs` and counts the slots per storage class and type, showing how many encodings one storage class gets. |
 | `generated-tables-census.py` | Counts every generated table the spec's Appendix B classifies, per grammar, in the checkout it is given (or the current directory): wrap projection against member lines, the route and set tables, `consts.ts` and `utils.ts` tables, `kind_ids.rs`'s constants and read tables, option sites, the node model, fixtures and the JS-only surface. Uses `transport-census.py` for `transport.rs`. |
 | `proto/slot-derive/` | The probe's proc macro: `#[transport(kind = "…", layout = […], wire = "words\|napi\|json\|all")]` on a struct whose fields carry `#[slot(field = "…")]`, `#[slot(kinds = […], tokens = […])]` or `#[trivia]`. Expands mechanically into the struct with a `kind_id` (`$type`) and storage keys `_<field>`, a one-level `TreeCursor` reader (tree → transport, children with structure as coordinates, leaves inline, anonymous tokens as kind ids, the kind's layout tokens skipped, and any other child no route takes refused with the node's kind, the child's kind and its row), the arena record writer and reader, and the napi object and serde forms the `wire` names. |
-| `proto/probe/` | A napi addon declaring rust `function_item` (eight slots, as `FunctionItemTransport` holds them) and `function_modifiers` through the macro. It compiles sittir's generated rust parser directly from the checkout. `Probe` reads them in batch and one node per call, in each wire form, decodes each form back (the render direction), and times the native read alone. `rt.rs` is the runtime the expansion calls: `Slot`, `Coord`, `Leaf`, route resolution, the refusal, the child reader, the arena encoding. |
+| `proto/probe/` | A napi addon declaring rust `function_item` (eight slots, as `FunctionItemTransport` holds them) and `function_modifiers` through the macro. It compiles semmetree's generated rust parser directly from the checkout. `Probe` reads them in batch and one node per call, in each wire form, decodes each form back (the render direction), and times the native read alone. `rt.rs` is the runtime the expansion calls: `Slot`, `Coord`, `Leaf`, route resolution, the refusal, the child reader, the arena encoding. |
 | `measure-proto.mts` | Runs the probe against today's engine on the same nodes. With `--views` it instead compares how a view's literal is built (below, "The view's construction"): it checks every form against the object form, then times it and stops before today's engine. With `--views --form=<objects|V0…V5>` it measures one form alone in its process, so no other form's shapes exist, and prints one JSON line, including how many nodes keep fast properties (`%HasFastProperties`, which needs `--allow-natives-syntax`). First it checks that the three wire forms, with the members a wrap would still attach, read the same: every slot, the trivia and the member set of every node; and that a read with the `body` route removed is refused. Then it times the native read alone, each wire form with its members, today's `$query().$descendants.ofType` read split into walk / read / wrap, retained heap (today's from one root parsed outside the measured window), and decode per form. |
 | `views-rounds.sh`, `views-report.py` | Rounds of `measure-proto.mts --views --form=…`, one form per process, the order reversing each round and each run idle-gated; the report gives each form's medians per input. |
 | `proto/synthetic/`, `proto/gen_synthetic.py`, `proto/time-synthetic.sh` | Compile-cost probe: 395 kinds with 696 slots between them (rust's `transport.rs` shape), built under seven expansions with sccache off. |
@@ -33,7 +33,7 @@ the same input bytes and adds the probe. Release native build, Apple M4 Pro, Nod
 ## Commands
 
 Run from the root of a checkout whose natives are built: each script measures the checkout in
-`SITTIR_ROOT`, or else the current directory. `T` is this folder.
+`SMTREE_ROOT`, or else the current directory. `T` is this folder.
 
 ```bash
 T=docs/superpowers/probes/2026-10-01-shared-arena/transport
@@ -42,16 +42,16 @@ pnpm exec tsx $T/measure-rebuilt.mts rust                                       
 pnpm exec tsx --expose-gc $T/function-item-heap.mts $T/inputs/engine.rs            # also spacing.rs
 
 # heap, like for like: the same script, run from a checkout at each commit with its natives built
-for co in <checkout at 69b821c18> <checkout at 106475358>; do (cd $co && SITTIR_ROOT=$PWD pnpm exec tsx --expose-gc $OLDPWD/$T/measure-heap.mts rust $OLDPWD/$T/inputs/engine.rs); done
+for co in <checkout at 69b821c18> <checkout at 106475358>; do (cd $co && SMTREE_ROOT=$PWD pnpm exec tsx --expose-gc $OLDPWD/$T/measure-heap.mts rust $OLDPWD/$T/inputs/engine.rs); done
 # a layout change, like for like: checkouts at the commits compared, natives built, one tagged base
 REBUILT=1 $T/layout-rounds.sh 6 out base=<checkout> head=<checkout> && python3 $T/layout-report.py out
 pnpm exec tsx $T/loop-native.mts rust $T/inputs/engine.rs render-fixtures 14 &      # or deep-read
-sample <node pid> 6 1 -file out.txt && python3 $T/top-of-stack.py out.txt sittir-rust
-nm -n target/aarch64-apple-darwin/release/libsittir_rust.dylib > syms.txt && python3 $T/symbolize.py out.txt syms.txt sittir-rust | c++filt
-python3 $T/transport-census.py rust/crates/sittir-{rust,typescript,python,scm,regex}/src/render/transport.rs
+sample <node pid> 6 1 -file out.txt && python3 $T/top-of-stack.py out.txt semmetree-rust
+nm -n target/aarch64-apple-darwin/release/libsemmetree_rust.dylib > syms.txt && python3 $T/symbolize.py out.txt syms.txt semmetree-rust | c++filt
+python3 $T/transport-census.py rust/crates/semmetree-{rust,typescript,python,scm,regex}/src/render/transport.rs
 python3 $T/generated-tables-census.py                                              # spec Appendix B
-python3 $T/transport-types-census.py rust/crates/sittir-{rust,typescript,python}/src/render/transport.rs   # spec phase 0
-pnpm exec tsx $T/slot-storage-dump.mts rust > slots-rust.jsonl && python3 $T/slot-storage-census.py slots-rust.jsonl rust/crates/sittir-rust/src/render/transport.rs
+python3 $T/transport-types-census.py rust/crates/semmetree-{rust,typescript,python}/src/render/transport.rs   # spec phase 0
+pnpm exec tsx $T/slot-storage-dump.mts rust > slots-rust.jsonl && python3 $T/slot-storage-census.py slots-rust.jsonl rust/crates/semmetree-rust/src/render/transport.rs
 
 cp Cargo.lock $T/proto/                                                           # the checkout's lock; not committed here
 (cd $T/proto && CARGO_TARGET_DIR=$PWD/target cargo build --release --offline -p transport-probe)
@@ -61,8 +61,8 @@ $T/views-rounds.sh 3 node_modules/.bin/tsx > runs.jsonl && python3 $T/views-repo
 $T/proto/time-synthetic.sh                                                        # writes proto/synthetic/src/kinds.rs per expansion
 
 # the real crate's build, with and without its napi code (sccache off)
-touch rust/crates/sittir-rust/src/render/transport.rs && RUSTC_WRAPPER= cargo build --release -p sittir-rust --target aarch64-apple-darwin
-touch rust/crates/sittir-rust/src/render/transport.rs && RUSTC_WRAPPER= cargo build --release -p sittir-rust --no-default-features --target aarch64-apple-darwin
+touch rust/crates/semmetree-rust/src/render/transport.rs && RUSTC_WRAPPER= cargo build --release -p semmetree-rust --target aarch64-apple-darwin
+touch rust/crates/semmetree-rust/src/render/transport.rs && RUSTC_WRAPPER= cargo build --release -p semmetree-rust --no-default-features --target aarch64-apple-darwin
 ```
 
 ## Results
@@ -128,7 +128,7 @@ since `69b821c18`.
 Profiles (`sample`, busy samples):
 
 - **Rebuilt render, the native call (rust):** V8 65.0 %, `napi_*` 10.7 %, memmove/strlen 11.1 %,
-  the addon (sittir prepare and render, napi-rs glue) 7.4 %, malloc/free 4.0 %. The runtime's
+  the addon (semmetree prepare and render, napi-rs glue) 7.4 %, malloc/free 4.0 %. The runtime's
   property and string work is about three quarters of the call; with the projection at 35–39 % of
   the wall, napi decode is nearly half of a rebuilt render.
 - **Deep read (rust):** the addon 91.4 %, of which `ts_node_child_iterator_next` 69.1 %,
@@ -210,7 +210,7 @@ route takes: read with its `body` route removed, `function_item` is refused with
 
 ### Build cost
 
-- `sittir-rust`, clean rebuild with dependencies built, sccache off: **48.4 s, 1.95 GB peak** with
+- `semmetree-rust`, clean rebuild with dependencies built, sccache off: **48.4 s, 1.95 GB peak** with
   its napi code; **17.6 s, 857 MB** with `--no-default-features` (no `napi-bindings`). The napi derive
   and the emitted napi impls are about 64 % of the crate's compile time.
 - Synthetic 395 kinds / 696 slots, release, sccache off (two runs, second shown):

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import rust from '../src/index.ts';
 
 describe.each(['arena', 'object'] as const)('a hoisted slot under runtime verification, %s storage', (nodeStorage) => {

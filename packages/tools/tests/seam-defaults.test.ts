@@ -2,7 +2,7 @@ import { afterAll, describe, expect, it, vi } from 'vitest';
 import { defaultDiff } from '../src/exercise/default-diff.ts';
 import { releaseTrackedEngines } from './helpers/track-engines.ts';
 
-vi.mock('@sittir/common', async (importOriginal) => (await import('./helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@sittir/common')>()));
+vi.mock('@semmetree/common', async (importOriginal) => (await import('./helpers/track-engines.ts')).trackingEngines(await importOriginal<typeof import('@semmetree/common')>()));
 afterAll(releaseTrackedEngines);
 
 const CASES: readonly (readonly [grammar: string, label: string, source: string])[] = [

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import type { NodeMethods } from '@sittir/types';
+import { createEngine } from '@semmetree/common';
+import type { NodeMethods } from '@semmetree/types';
 import python from '../src/index.ts';
 
 const engine = await createEngine(python);

@@ -2,8 +2,8 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { sharedEngine } from '@sittir/common/testing';
-import { createEngine } from '@sittir/common';
+import { sharedEngine } from '@semmetree/common/testing';
+import { createEngine } from '@semmetree/common';
 import { languageByName } from '../src/languages.ts';
 import { dogfoodContract } from '../../../examples/helpers.ts';
 

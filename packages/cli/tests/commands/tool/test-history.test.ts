@@ -1,13 +1,13 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { Command } from 'commander';
 
-vi.mock('@sittir/tools', () => ({
+vi.mock('@semmetree/tools', () => ({
 	recordTestRun: vi.fn(),
 	formatTestRunReport: vi.fn(() => 'formatted report'),
 	runTestHistoryCli: vi.fn()
 }));
 import { testHistory as testHistoryCmd } from '../../../src/commands/tool/test-history.ts';
-import { recordTestRun, formatTestRunReport, runTestHistoryCli } from '@sittir/tools';
+import { recordTestRun, formatTestRunReport, runTestHistoryCli } from '@semmetree/tools';
 
 function makeResult(overrides: { newlyFailing?: string[]; newlyFixed?: string[] } = {}) {
 	return {

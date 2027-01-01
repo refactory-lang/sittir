@@ -1,8 +1,8 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, realpathSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { grammarPackageDir, REPO_ROOT } from '@sittir/codegen/grammars';
-import type { GrammarName } from '@sittir/model/grammars';
+import { grammarPackageDir, REPO_ROOT } from '@semmetree/codegen/grammars';
+import type { GrammarName } from '@semmetree/model/grammars';
 
 export const runsBuilt = import.meta.url.endsWith('.js');
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import typescript from '../src/index.ts';
 
 describe('a sign before an operand that starts with the same sign', () => {

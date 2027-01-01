@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import python from '../src/index.ts';
 import { hooks } from '../src/api.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const py = await createEngine(python);
 

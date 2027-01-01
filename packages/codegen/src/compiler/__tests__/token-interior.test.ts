@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT, REPEAT1, SEQ, STRING, TOKEN } from '@sittir/model/rule-types'; // @rule-type-consts
-import type { Rule } from '@sittir/model/rule';
+import { CHOICE, FIELD, OPTIONAL, PATTERN, REPEAT, REPEAT1, SEQ, STRING, TOKEN } from '@semmetree/model/rule-types'; // @rule-type-consts
+import type { Rule } from '@semmetree/model/rule';
 import { structureTokenInterior } from '../token-interior.ts';
 import { DiagnosticSink } from '../../types/diagnostics.ts';
 import { createRuleId } from '../rule-catalog.ts';

@@ -218,7 +218,7 @@ Non-standard `node-types.json` locations inside the upstream package. Most gramm
 
 ### `packages/codegen/src/validate/node-types-loader.ts::loadPackageNodeTypes`
 
-A grammar package's node types: its `.sittir/src/node-types.json` when
+A grammar package's node types: its `.smtree/src/node-types.json` when
 tree-sitter has generated one, otherwise the upstream package's own
 `node-types.json`, resolved from the grammar package (`packageRequire`).
 

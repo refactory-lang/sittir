@@ -15,7 +15,7 @@ export const outputGate: CommandModule = {
 			.option('--check-snapshot <dir>', "Compare each grammar's evaluated grammar, per layer, with the snapshots in a directory")
 			.action(
 				async (opts: { record?: string; check?: string; rev?: string; except?: readonly string[]; snapshot?: string; checkSnapshot?: string }) => {
-					const { outputGate: runOutputGate } = await import('@sittir/tools');
+					const { outputGate: runOutputGate } = await import('@semmetree/tools');
 					const code = await runOutputGate(opts);
 					if (code !== 0) process.exitCode = code;
 				}

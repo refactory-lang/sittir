@@ -1,9 +1,9 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
-import { formatSource } from '@sittir/codegen/format-source';
-import { grammarMapName } from '@sittir/codegen';
-import { grammarPackageDir } from '@sittir/codegen/grammars';
-import { PORTABLE_MAP_FILE, type GrammarName } from '@sittir/model/grammars';
+import { formatSource } from '@semmetree/codegen/format-source';
+import { grammarMapName } from '@semmetree/codegen';
+import { grammarPackageDir } from '@semmetree/codegen/grammars';
+import { PORTABLE_MAP_FILE, type GrammarName } from '@semmetree/model/grammars';
 import { type Plan, plan } from './plan.ts';
 import {
 	AUGMENTATION,
@@ -15,7 +15,7 @@ import {
 	composedFeatures,
 	readVocabularySource,
 	vocabularySources
-} from '@sittir/codegen/bindings';
+} from '@semmetree/codegen/bindings';
 import {
 	augmentation,
 	FEATURES_INDEX,
@@ -113,7 +113,7 @@ const stale = (dir: string, files: ReadonlyMap<string, string>): [string, string
 	[...files].filter(([file, text]) => !existsSync(join(dir, file)) || readFileSync(join(dir, file), 'utf8') !== text);
 
 export function drift(dir: string, files: ReadonlyMap<string, string>): string[] {
-	return stale(dir, files).map(([file]) => `${file}: not what the feature folders generate; run sittir tool vocabulary-features --write`);
+	return stale(dir, files).map(([file]) => `${file}: not what the feature folders generate; run semmetree tool vocabulary-features --write`);
 }
 
 export async function vocabularyFeatureIssues(dir: string = VOCABULARY_DIR): Promise<string[]> {

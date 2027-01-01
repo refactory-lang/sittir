@@ -1,4 +1,4 @@
-import type { SpelledTriviaForm, SpelledTriviaTable } from '@sittir/model/node-model-members';
+import type { SpelledTriviaForm, SpelledTriviaTable } from '@semmetree/model/node-model-members';
 import { readNodeModelFile } from '../validate/common.ts';
 
 export interface SpelledTriviaModel {

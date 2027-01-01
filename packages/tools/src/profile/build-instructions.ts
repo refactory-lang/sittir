@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { loadCorpusEntries } from '@sittir/codegen/corpus';
+import { loadCorpusEntries } from '@semmetree/codegen/corpus';
 import { inputExceptions } from '../portable/input-census.ts';
 import { parsePerf, thisHost, workerCommand, type Command } from './paired-launch.ts';
 
@@ -73,7 +73,7 @@ export interface BuildInstructionsOptions {
 
 export function buildInstructions(grammar: string, { base, other, pairs = 4, rounds = 20 }: BuildInstructionsOptions): BuildInstructions | undefined {
 	for (const [name, count] of Object.entries({ pairs, rounds })) if (!Number.isInteger(count) || count < 1) throw new Error(`${name} is ${count}: it must be a whole number of 1 or more`);
-	const scratch = mkdtempSync(join(tmpdir(), 'sittir-build-instructions-'));
+	const scratch = mkdtempSync(join(tmpdir(), 'semmetree-build-instructions-'));
 	try {
 		const languages = [base, other].map((tree) => {
 			const language = join(resolve(tree), 'packages', grammar, 'dist', 'index.js');

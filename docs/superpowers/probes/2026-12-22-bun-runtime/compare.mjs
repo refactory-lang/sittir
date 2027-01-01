@@ -11,7 +11,7 @@ assert(bunPath && output, 'usage: node compare.mjs BUN OUTPUT_DIRECTORY')
 const out = resolve(output)
 const hosts = { node: process.execPath, bun: resolve(bunPath) }
 const storage = ['arena', 'object']
-const scratch = mkdtempSync(join(tmpdir(), 'sittir-compare-'))
+const scratch = mkdtempSync(join(tmpdir(), 'semmetree-compare-'))
 const temp = join(scratch, 'tmp')
 const env = { HOME: scratch, TMPDIR: temp, PATH: '/none' }
 

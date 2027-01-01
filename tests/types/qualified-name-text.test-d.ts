@@ -1,5 +1,5 @@
 import { expectTypeOf } from 'vitest';
-import type { Engine } from '@sittir/types';
+import type { Engine } from '@semmetree/types';
 import type { CsharpAPI } from '../../packages/csharp/src/index.ts';
 import type { GoAPI } from '../../packages/go/src/index.ts';
 import type { DottedName, PythonAPI } from '../../packages/python/src/index.ts';

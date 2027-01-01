@@ -1,6 +1,6 @@
-# @sittir/cli
+# @semmetree/cli
 
-The `sittir` command interface for grammar generation, diagnostics, and validation. Diagnostic implementations live in `@sittir/tools`; generation lives in `@sittir/codegen`.
+The `semmetree` command interface for grammar generation, diagnostics, and validation. Diagnostic implementations live in `@semmetree/tools`; generation lives in `@semmetree/codegen`.
 
 From a source checkout:
 

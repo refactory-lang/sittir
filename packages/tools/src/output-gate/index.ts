@@ -1,11 +1,11 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { bindingsModulePath } from '@sittir/codegen/bindings';
-import { REPO_ROOT, allGrammars, grammarPackage, layerPath, type GrammarLayer } from '@sittir/codegen/grammars';
-import { GRAMMAR_LAYERS, type GrammarName } from '@sittir/model/grammars';
+import { bindingsModulePath } from '@semmetree/codegen/bindings';
+import { REPO_ROOT, allGrammars, grammarPackage, layerPath, type GrammarLayer } from '@semmetree/codegen/grammars';
+import { GRAMMAR_LAYERS, type GrammarName } from '@semmetree/model/grammars';
 import { invoke } from '../codegen-surface.ts';
-import { canonical } from '@sittir/model/evaluate-for-derivation';
+import { canonical } from '@semmetree/model/evaluate-for-derivation';
 
 export interface GateManifest {
 	readonly entries: ReadonlyMap<string, string>;

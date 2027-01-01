@@ -1,8 +1,8 @@
 // A parsed node read shallow holds each unread child as a coordinate; from()
 // takes that coordinate as a node of its kind and stores it as it is.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { dataOf, isCoordinate } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { dataOf, isCoordinate } from '@semmetree/common/utils';
 import python from '../src/index.ts';
 
 const py = await createEngine(python, { nodeStorage: 'object' });

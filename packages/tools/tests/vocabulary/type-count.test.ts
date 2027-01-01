@@ -2,15 +2,15 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { REPO_ROOT } from '@sittir/codegen/grammars';
-import { readVocabulary } from '@sittir/codegen/bindings';
+import { REPO_ROOT } from '@semmetree/codegen/grammars';
+import { readVocabulary } from '@semmetree/codegen/bindings';
 import { parseTypeCheckDiagnostics, tsrsOutput } from '../../../codegen/src/typecheck.ts';
 
 const VOCABULARY = join(REPO_ROOT, 'packages/types/src/vocabulary');
 const TYPES_PER_KIND = 400;
 
 function typesOf(file: string): number {
-	const dir = mkdtempSync(join(tmpdir(), 'sittir-type-count-'));
+	const dir = mkdtempSync(join(tmpdir(), 'semmetree-type-count-'));
 	try {
 		const compilerOptions = { strict: true, noEmit: true, allowImportingTsExtensions: true, target: 'esnext', lib: ['esnext'], module: 'esnext', moduleResolution: 'bundler', skipLibCheck: true, types: [] };
 		writeFileSync(join(dir, 'tsconfig.json'), JSON.stringify({ compilerOptions, files: [file] }));

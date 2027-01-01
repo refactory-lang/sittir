@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { REPO_ROOT } from '@sittir/codegen/grammars';
+import { REPO_ROOT } from '@semmetree/codegen/grammars';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { staleBuilds } from '../built.ts';
 
@@ -35,7 +35,7 @@ describe('staleBuilds', () => {
 	}
 
 	beforeEach(() => {
-		root = mkdtempSync(join(tmpdir(), 'sittir-built-'));
+		root = mkdtempSync(join(tmpdir(), 'semmetree-built-'));
 		projects = {
 			dependency: project('dependency', []),
 			measured: project('measured', ['dependency']),

@@ -15,11 +15,11 @@
  */
 
 import type { GeneratedKindEntry } from '../../dsl/symbol-table.ts';
-import { FIELD, SEQ, SYMBOL, PATTERN } from '@sittir/model/rule-types'; // @rule-type-consts
+import { FIELD, SEQ, SYMBOL, PATTERN } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
 import { emitFactories } from '../../__tests__/helpers/emit-factories.ts';
 import { AssembledBranch, AssembledPattern, type AssembledNode } from '../../compiler/model/node-map.ts';
-import type { SeqRule } from '@sittir/model/rule';
+import type { SeqRule } from '@semmetree/model/rule';
 import { makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import { flatten } from '../../compiler/flatten.ts';
 

@@ -9,7 +9,7 @@ export const rebuildGaps: CommandModule = {
 			.option('--file <path>', 'one generated file, relative to the repository root')
 			.option('--json', 'print the report as one JSON line')
 			.action(async (opts: { grammar?: string; file?: string; json?: boolean }) => {
-				const { rebuildGaps: runRebuildGaps } = await import('@sittir/tools');
+				const { rebuildGaps: runRebuildGaps } = await import('@semmetree/tools');
 				const code = await runRebuildGaps({ grammar: opts.grammar, file: opts.file, json: opts.json });
 				if (code !== 0) process.exitCode = code;
 			});

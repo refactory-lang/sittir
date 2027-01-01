@@ -1,4 +1,4 @@
-import type { PortableCallShape, PortableContainer, PortableKeyedMount, PortableMount, PortableSlotStep } from '@sittir/model/portable-table';
+import type { PortableCallShape, PortableContainer, PortableKeyedMount, PortableMount, PortableSlotStep } from '@semmetree/model/portable-table';
 import { Unfit } from './code.ts';
 
 export type Given<E> = E | { readonly spread: E };

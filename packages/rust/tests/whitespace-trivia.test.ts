@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { NodeCoordinate } from '@sittir/types';
-import { createEngine } from '@sittir/common';
+import type { NodeCoordinate } from '@semmetree/types';
+import { createEngine } from '@semmetree/common';
 import { decodeIndex, isCoordinate, readNode, type TreeHandle } from '../../common/src/read.ts';
 import rust from '../src/index.ts';
 

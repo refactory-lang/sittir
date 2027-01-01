@@ -18,12 +18,12 @@ import {
 } from '../src/native-binding.ts';
 
 function nativeDir(...files: string[]): string {
-	const dir = mkdtempSync(join(tmpdir(), 'sittir-native-'));
+	const dir = mkdtempSync(join(tmpdir(), 'semmetree-native-'));
 	for (const file of files) writeFileSync(join(dir, file), '');
 	return dir;
 }
 
-const spec = (dir: string) => ({ packageName: '@sittir/rust', binaryName: 'sittir-rust', platformPackage: 'sittir-rust', dir });
+const spec = (dir: string) => ({ packageName: '@semmetree/rust', binaryName: 'semmetree-rust', platformPackage: 'semmetree-rust', dir });
 
 describe('platformSuffix', () => {
 	it('spells a host the way the binaries are named', () => {
@@ -51,29 +51,29 @@ describe('targetSuffix', () => {
 
 describe('engineLibraryName', () => {
 	it("spells the engine's file the way each platform's loader looks it up", () => {
-		expect(engineLibraryName('darwin-arm64')).toBe('libsittir_engine.dylib');
-		expect(engineLibraryName('linux-x64-gnu')).toBe('libsittir_engine.so');
-		expect(engineLibraryName('linux-arm64-musl')).toBe('libsittir_engine.so');
-		expect(engineLibraryName('win32-x64-msvc')).toBe('sittir_engine.dll');
+		expect(engineLibraryName('darwin-arm64')).toBe('libsemmetree_engine.dylib');
+		expect(engineLibraryName('linux-x64-gnu')).toBe('libsemmetree_engine.so');
+		expect(engineLibraryName('linux-arm64-musl')).toBe('libsemmetree_engine.so');
+		expect(engineLibraryName('win32-x64-msvc')).toBe('semmetree_engine.dll');
 	});
 });
 
 describe('addonFileName', () => {
 	it("names a grammar's addon the way napi builds it for a platform", () => {
-		expect(addonFileName('sittir-rust', 'linux-arm64-musl')).toBe('sittir-rust.linux-arm64-musl.node');
+		expect(addonFileName('semmetree-rust', 'linux-arm64-musl')).toBe('semmetree-rust.linux-arm64-musl.node');
 	});
 });
 
 describe('platformPackageName', () => {
 	it('names a per-platform package the way napi publishes it', () => {
-		expect(platformPackageName('sittir-rust', 'linux-arm64-musl')).toBe('sittir-rust-linux-arm64-musl');
+		expect(platformPackageName('semmetree-rust', 'linux-arm64-musl')).toBe('semmetree-rust-linux-arm64-musl');
 	});
 });
 
 describe('isStdLibrary', () => {
 	it("takes each platform's std file and nothing that only resembles one", () => {
 		expect(['libstd-0123456789abcdef.dylib', 'libstd-0123456789abcdef.so', 'std-0123456789abcdef.dll'].every(isStdLibrary)).toBe(true);
-		expect(['libstd.dylib', 'libstd-0123456789abcdef.dylib.map', 'libsittir_engine.so', 'std-XYZ.dll'].some(isStdLibrary)).toBe(false);
+		expect(['libstd.dylib', 'libstd-0123456789abcdef.dylib.map', 'libsemmetree_engine.so', 'std-XYZ.dll'].some(isStdLibrary)).toBe(false);
 	});
 });
 
@@ -88,64 +88,64 @@ describe('stdLibrariesLinkedBy', () => {
 		expect(stdLibrariesLinkedBy(image('@rpath/libstd-0123456789abcdef.dylib', '@rpath/libstd-0123456789abcdef.dylib'))).toEqual([
 			'libstd-0123456789abcdef.dylib'
 		]);
-		expect(stdLibrariesLinkedBy(image('libsittir_engine.so', 'libstd-0123456789abcdef.so'))).toEqual(['libstd-0123456789abcdef.so']);
-		expect(stdLibrariesLinkedBy(image('sittir_engine.dll', 'std-0123456789abcdef.dll'))).toEqual(['std-0123456789abcdef.dll']);
+		expect(stdLibrariesLinkedBy(image('libsemmetree_engine.so', 'libstd-0123456789abcdef.so'))).toEqual(['libstd-0123456789abcdef.so']);
+		expect(stdLibrariesLinkedBy(image('semmetree_engine.dll', 'std-0123456789abcdef.dll'))).toEqual(['std-0123456789abcdef.dll']);
 	});
 
 	it('reads none from an image that links no std', () => {
-		expect(stdLibrariesLinkedBy(image('libsittir_engine.so'))).toEqual([]);
+		expect(stdLibrariesLinkedBy(image('libsemmetree_engine.so'))).toEqual([]);
 	});
 });
 
 describe('nativeLoadFailure', () => {
 	it('names the platform, the file and package it looked for, and the platforms native/ holds', () => {
-		const dir = nativeDir('index.cjs', 'sittir-rust.darwin-arm64.node', 'sittir-rust.linux-x64-gnu.node');
+		const dir = nativeDir('index.cjs', 'semmetree-rust.darwin-arm64.node', 'semmetree-rust.linux-x64-gnu.node');
 		const message = nativeLoadFailure(spec(dir), new Error('Cannot find native binding.'), {
 			platform: 'win32',
 			arch: 'arm64'
 		});
 		expect(message).toBe(
-			'@sittir/rust has no native binary for win32-arm64-msvc: looked for native/sittir-rust.win32-arm64-msvc.node ' +
-				'and the package sittir-rust-win32-arm64-msvc; native/ holds darwin-arm64, linux-x64-gnu'
+			'@semmetree/rust has no native binary for win32-arm64-msvc: looked for native/semmetree-rust.win32-arm64-msvc.node ' +
+				'and the package semmetree-rust-win32-arm64-msvc; native/ holds darwin-arm64, linux-x64-gnu'
 		);
 	});
 
 	it('says so when native/ holds no binary and no per-platform package is installed', () => {
 		const message = nativeLoadFailure(spec(nativeDir('index.cjs')), new Error('x'), { platform: 'darwin', arch: 'x64' });
 		expect(message).toBe(
-			'@sittir/rust has no native binary for darwin-x64: looked for native/sittir-rust.darwin-x64.node ' +
-				'and the package sittir-rust-darwin-x64; native/ holds none'
+			'@semmetree/rust has no native binary for darwin-x64: looked for native/semmetree-rust.darwin-x64.node ' +
+				'and the package semmetree-rust-darwin-x64; native/ holds none'
 		);
 	});
 
 	it('looks in the installed per-platform package, where a published binary and its copies live', () => {
-		const root = mkdtempSync(join(tmpdir(), 'sittir-installed-'));
-		const dir = join(root, 'node_modules', '@sittir', 'rust', 'native');
-		const platform = join(root, 'node_modules', 'sittir-rust-linux-x64-gnu');
+		const root = mkdtempSync(join(tmpdir(), 'semmetree-installed-'));
+		const dir = join(root, 'node_modules', '@semmetree', 'rust', 'native');
+		const platform = join(root, 'node_modules', 'semmetree-rust-linux-x64-gnu');
 		mkdirSync(dir, { recursive: true });
 		mkdirSync(platform, { recursive: true });
 		writeFileSync(join(dir, 'index.cjs'), '');
-		writeFileSync(join(platform, 'package.json'), JSON.stringify({ name: 'sittir-rust-linux-x64-gnu', main: 'sittir-rust.linux-x64-gnu.node' }));
-		writeFileSync(join(platform, 'sittir-rust.linux-x64-gnu.node'), '');
-		const message = nativeLoadFailure(spec(dir), napiLoadError('libsittir_engine.so: cannot open shared object file'), {
+		writeFileSync(join(platform, 'package.json'), JSON.stringify({ name: 'semmetree-rust-linux-x64-gnu', main: 'semmetree-rust.linux-x64-gnu.node' }));
+		writeFileSync(join(platform, 'semmetree-rust.linux-x64-gnu.node'), '');
+		const message = nativeLoadFailure(spec(dir), napiLoadError('libsemmetree_engine.so: cannot open shared object file'), {
 			platform: 'linux',
 			arch: 'x64',
 			libc: 'gnu'
 		});
 		expect(message).toBe(
-			'@sittir/rust: sittir-rust-linux-x64-gnu/sittir-rust.linux-x64-gnu.node is present and failed to load: ' +
-				'libsittir_engine.so, which it links, is missing from sittir-rust-linux-x64-gnu/'
+			'@semmetree/rust: semmetree-rust-linux-x64-gnu/semmetree-rust.linux-x64-gnu.node is present and failed to load: ' +
+				'libsemmetree_engine.so, which it links, is missing from semmetree-rust-linux-x64-gnu/'
 		);
 	});
 
 	it('gives a refusal of the engine itself where there is no file to look for, as in a compiled executable', () => {
-		const refusal = new Error('sittir: /tmp/sittir-0-abc can be written by other users, so nothing is loaded from it');
+		const refusal = new Error('semmetree: /tmp/semmetree-0-abc can be written by other users, so nothing is loaded from it');
 		const message = nativeLoadFailure(spec(nativeDir('index.cjs')), refusal, { platform: 'linux', arch: 'x64', libc: 'gnu' });
-		expect(message).toBe('@sittir/rust: /tmp/sittir-0-abc can be written by other users, so nothing is loaded from it');
+		expect(message).toBe('@semmetree/rust: /tmp/semmetree-0-abc can be written by other users, so nothing is loaded from it');
 	});
 
 	it('does not blame a variable the loader reads where there is no loader, as in a compiled executable', () => {
-		const refusal = new Error('sittir: sittir-rust.linux-x64-gnu.node did not load from /tmp/sittir-0-abc: ENOSPC');
+		const refusal = new Error('semmetree: semmetree-rust.linux-x64-gnu.node did not load from /tmp/semmetree-0-abc: ENOSPC');
 		const nowhere = join(nativeDir(), 'native');
 		const message = nativeLoadFailure(
 			spec(nowhere),
@@ -153,28 +153,28 @@ describe('nativeLoadFailure', () => {
 			{ platform: 'linux', arch: 'x64', libc: 'gnu' },
 			{ NAPI_RS_NATIVE_LIBRARY_PATH: '/elsewhere/x.node' }
 		);
-		expect(message).toBe('@sittir/rust: sittir-rust.linux-x64-gnu.node did not load from /tmp/sittir-0-abc: ENOSPC');
+		expect(message).toBe('@semmetree/rust: semmetree-rust.linux-x64-gnu.node did not load from /tmp/semmetree-0-abc: ENOSPC');
 	});
 
 	it('gives the load error when the binary is there and will not load', () => {
-		const dir = nativeDir('sittir-rust.darwin-arm64.node', 'libsittir_engine.dylib');
-		const dlopen = new Error(`dlopen(${dir}/sittir-rust.darwin-arm64.node, 0x0001): mis-aligned LINKEDIT string pool`);
-		const missing = new Error("Cannot find module 'sittir-rust-darwin-arm64'", { cause: dlopen });
+		const dir = nativeDir('semmetree-rust.darwin-arm64.node', 'libsemmetree_engine.dylib');
+		const dlopen = new Error(`dlopen(${dir}/semmetree-rust.darwin-arm64.node, 0x0001): mis-aligned LINKEDIT string pool`);
+		const missing = new Error("Cannot find module 'semmetree-rust-darwin-arm64'", { cause: dlopen });
 		const top = new Error('Cannot find native binding. npm has a bug related to optional dependencies', { cause: missing });
 		const message = nativeLoadFailure(spec(dir), top, { platform: 'darwin', arch: 'arm64' });
 		expect(message).toBe(
-			`@sittir/rust: native/sittir-rust.darwin-arm64.node is present and failed to load: ${dlopen.message}`
+			`@semmetree/rust: native/semmetree-rust.darwin-arm64.node is present and failed to load: ${dlopen.message}`
 		);
 	});
 
 	it('falls back to the outermost message when no cause names the binary', () => {
-		const dir = nativeDir('sittir-rust.darwin-arm64.node', 'libsittir_engine.dylib');
+		const dir = nativeDir('semmetree-rust.darwin-arm64.node', 'libsemmetree_engine.dylib');
 		const message = nativeLoadFailure(spec(dir), new Error('boom'), { platform: 'darwin', arch: 'arm64' });
-		expect(message).toBe('@sittir/rust: native/sittir-rust.darwin-arm64.node is present and failed to load: boom');
+		expect(message).toBe('@semmetree/rust: native/semmetree-rust.darwin-arm64.node is present and failed to load: boom');
 	});
 
 	it('reports the override and the loader error when the loader was pointed at another library', () => {
-		const dir = nativeDir('sittir-rust.darwin-arm64.node');
+		const dir = nativeDir('semmetree-rust.darwin-arm64.node');
 		const message = nativeLoadFailure(
 			spec(dir),
 			new Error('Cannot find native binding.', { cause: new Error("Cannot find module '/elsewhere/x.node'") }),
@@ -182,19 +182,19 @@ describe('nativeLoadFailure', () => {
 			{ NAPI_RS_NATIVE_LIBRARY_PATH: '/elsewhere/x.node' }
 		);
 		expect(message).toBe(
-			"@sittir/rust: the native loader was redirected by NAPI_RS_NATIVE_LIBRARY_PATH=/elsewhere/x.node and did not try the packaged binary: Cannot find module '/elsewhere/x.node'"
+			"@semmetree/rust: the native loader was redirected by NAPI_RS_NATIVE_LIBRARY_PATH=/elsewhere/x.node and did not try the packaged binary: Cannot find module '/elsewhere/x.node'"
 		);
 	});
 
 	it('reports the override when the loader was forced to WASI', () => {
 		const message = nativeLoadFailure(
-			spec(nativeDir('sittir-rust.darwin-arm64.node')),
+			spec(nativeDir('semmetree-rust.darwin-arm64.node')),
 			new Error('no wasi binding'),
 			{ platform: 'darwin', arch: 'arm64' },
 			{ NAPI_RS_FORCE_WASI: '1' }
 		);
 		expect(message).toBe(
-			'@sittir/rust: the native loader was redirected by NAPI_RS_FORCE_WASI=1 and did not try the packaged binary: no wasi binding'
+			'@semmetree/rust: the native loader was redirected by NAPI_RS_FORCE_WASI=1 and did not try the packaged binary: no wasi binding'
 		);
 	});
 });
@@ -202,12 +202,12 @@ describe('nativeLoadFailure', () => {
 
 function napiLoadError(failure: string): Error {
 	const candidates = [
-		"Cannot find module './sittir-rust.universal.node'",
-		"Cannot find module 'sittir-rust-universal'",
+		"Cannot find module './semmetree-rust.universal.node'",
+		"Cannot find module 'semmetree-rust-universal'",
 		failure,
-		"Cannot find module 'sittir-rust-host'",
-		"Cannot find module './sittir-rust.wasi.cjs'",
-		"Cannot find module 'sittir-rust-wasm32-wasi'"
+		"Cannot find module 'semmetree-rust-host'",
+		"Cannot find module './semmetree-rust.wasi.cjs'",
+		"Cannot find module 'semmetree-rust-wasm32-wasi'"
 	];
 	const top = new Error('Cannot find native binding. npm has a bug related to optional dependencies');
 	top.cause = candidates.reduce<Error | null>((previous, message) => {
@@ -220,13 +220,13 @@ function napiLoadError(failure: string): Error {
 
 const registry = globalThis as Record<symbol, unknown>;
 
-const NOT_A_STAMP = Buffer.concat([Buffer.from('sittir-engine-stamp:'), Buffer.from([0xff, 0x02, 0x00])]);
+const NOT_A_STAMP = Buffer.concat([Buffer.from('semmetree-engine-stamp:'), Buffer.from([0xff, 0x02, 0x00])]);
 
 function imageHolding(...stamps: string[]): Buffer {
 	return Buffer.concat([
 		Buffer.from([0x7f, 0x45, 0x4c, 0x46]),
 		NOT_A_STAMP,
-		...stamps.flatMap((stamp) => [Buffer.from(`sittir-engine-stamp:${stamp}\0`), Buffer.from([1, 2, 3, 0])])
+		...stamps.flatMap((stamp) => [Buffer.from(`semmetree-engine-stamp:${stamp}\0`), Buffer.from([1, 2, 3, 0])])
 	]);
 }
 
@@ -259,56 +259,56 @@ describe('nativeLoadFailure across engine releases', () => {
 
 	const darwin: HostPlatform = { platform: 'darwin', arch: 'arm64' };
 	const refusal = (built: string) =>
-		`sittir: sittir-rust was built against engine ${built} but loaded engine 0.1.0@a from /engines/libsittir_engine.dylib`;
-	const presentFile = (host: HostPlatform) => `sittir-rust.${platformSuffix(host)}.node`;
+		`semmetree: semmetree-rust was built against engine ${built} but loaded engine 0.1.0@a from /engines/libsemmetree_engine.dylib`;
+	const presentFile = (host: HostPlatform) => `semmetree-rust.${platformSuffix(host)}.node`;
 	const stamped = (host: HostPlatform, ...built: string[]): string => {
 		const dir = nativeDir();
 		writeFileSync(join(dir, presentFile(host)), imageHolding(...built));
 		return dir;
 	};
 	const withEngineCopy = (dir: string): string => {
-		writeFileSync(join(dir, 'libsittir_engine.dylib'), '');
+		writeFileSync(join(dir, 'libsemmetree_engine.dylib'), '');
 		return dir;
 	};
 
 	it("gives the engine's refusal from wherever napi's loader chain holds it", () => {
 		const dir = nativeDir(presentFile(darwin));
 		const message = nativeLoadFailure(spec(dir), napiLoadError(refusal('0.1.0@b')), darwin);
-		expect(message).toBe(`@sittir/rust: native/${presentFile(darwin)} is present and failed to load: ${refusal('0.1.0@b')}`);
+		expect(message).toBe(`@semmetree/rust: native/${presentFile(darwin)} is present and failed to load: ${refusal('0.1.0@b')}`);
 	});
 
 	const symbolFailures: readonly [string, HostPlatform, (path: string) => string][] = [
-		['macOS', darwin, (path) => `dlopen(${path}, 0x0001): Symbol not found: __RNvNtCs1_13sittir_engine5stamp6LOADED`],
-		['glibc', { platform: 'linux', arch: 'x64', libc: 'gnu' }, (path) => `${path}: undefined symbol: _RNvNtCs1_13sittir_engine5stamp6LOADED`],
-		['musl', { platform: 'linux', arch: 'x64', libc: 'musl' }, (path) => `Error relocating ${path}: _RNvNtCs1_13sittir_engine5stamp6LOADED: symbol not found`],
+		['macOS', darwin, (path) => `dlopen(${path}, 0x0001): Symbol not found: __RNvNtCs1_16semmetree_engine5stamp6LOADED`],
+		['glibc', { platform: 'linux', arch: 'x64', libc: 'gnu' }, (path) => `${path}: undefined symbol: _RNvNtCs1_16semmetree_engine5stamp6LOADED`],
+		['musl', { platform: 'linux', arch: 'x64', libc: 'musl' }, (path) => `Error relocating ${path}: _RNvNtCs1_16semmetree_engine5stamp6LOADED: symbol not found`],
 		['Windows', { platform: 'win32', arch: 'x64' }, (path) => `The specified procedure could not be found.\r\n\\\\?\\${path}`]
 	];
 
 	it.each(symbolFailures)(
 		'maps a %s symbol failure to the same refusal, from the stamp the binary holds and the engine the process mapped, ahead of a copy missing beside it',
 		(_, host, failure) => {
-			registry[LOADED_ENGINE] = { stamp: '0.1.0@a', path: '/engines/libsittir_engine.dylib' };
+			registry[LOADED_ENGINE] = { stamp: '0.1.0@a', path: '/engines/libsemmetree_engine.dylib' };
 			const dir = stamped(host, '0.2.0@b');
 			const message = nativeLoadFailure(spec(dir), napiLoadError(failure(join(dir, presentFile(host)))), host);
-			expect(message).toBe(`@sittir/rust: native/${presentFile(host)} is present and failed to load: ${refusal('0.2.0@b')}`);
+			expect(message).toBe(`@semmetree/rust: native/${presentFile(host)} is present and failed to load: ${refusal('0.2.0@b')}`);
 		}
 	);
 
 	it("keeps the loader's reason when the binary was built against the engine the process mapped", () => {
-		registry[LOADED_ENGINE] = { stamp: '0.1.0@a', path: '/engines/libsittir_engine.dylib' };
+		registry[LOADED_ENGINE] = { stamp: '0.1.0@a', path: '/engines/libsemmetree_engine.dylib' };
 		const dir = withEngineCopy(stamped(darwin, '0.1.0@a'));
 		const failure = symbolFailures[0]![2](join(dir, presentFile(darwin)));
 		expect(nativeLoadFailure(spec(dir), napiLoadError(failure), darwin)).toBe(
-			`@sittir/rust: native/${presentFile(darwin)} is present and failed to load: ${failure}`
+			`@semmetree/rust: native/${presentFile(darwin)} is present and failed to load: ${failure}`
 		);
 	});
 
 	it.each([[], ['0.2.0@b', '0.3.0@c']])("keeps the loader's reason when the binary holds stamps %j, not exactly one", (...built) => {
-		registry[LOADED_ENGINE] = { stamp: '0.1.0@a', path: '/engines/libsittir_engine.dylib' };
+		registry[LOADED_ENGINE] = { stamp: '0.1.0@a', path: '/engines/libsemmetree_engine.dylib' };
 		const dir = withEngineCopy(stamped(darwin, ...built));
 		const failure = symbolFailures[0]![2](join(dir, presentFile(darwin)));
 		expect(nativeLoadFailure(spec(dir), napiLoadError(failure), darwin)).toBe(
-			`@sittir/rust: native/${presentFile(darwin)} is present and failed to load: ${failure}`
+			`@semmetree/rust: native/${presentFile(darwin)} is present and failed to load: ${failure}`
 		);
 	});
 
@@ -319,7 +319,7 @@ describe('nativeLoadFailure across engine releases', () => {
 			const dir = withEngineCopy(stamped(darwin, '0.2.0@b'));
 			const failure = symbolFailures[0]![2](join(dir, presentFile(darwin)));
 			expect(nativeLoadFailure(spec(dir), napiLoadError(failure), darwin)).toBe(
-				`@sittir/rust: native/${presentFile(darwin)} is present and failed to load: ${failure}`
+				`@semmetree/rust: native/${presentFile(darwin)} is present and failed to load: ${failure}`
 			);
 			expect(registry[LOADED_ENGINE]).toBe(entry);
 		}
@@ -328,12 +328,12 @@ describe('nativeLoadFailure across engine releases', () => {
 
 describe('nativeLoadFailure when a copy the binary links is missing', () => {
 	const hosts: readonly [string, HostPlatform, string, string][] = [
-		['macOS', { platform: 'darwin', arch: 'arm64' }, 'libsittir_engine.dylib', '@rpath/libstd-0123456789abcdef.dylib'],
-		['glibc', { platform: 'linux', arch: 'x64', libc: 'gnu' }, 'libsittir_engine.so', 'libstd-0123456789abcdef.so'],
-		['musl', { platform: 'linux', arch: 'arm64', libc: 'musl' }, 'libsittir_engine.so', 'libstd-0123456789abcdef.so'],
-		['Windows', { platform: 'win32', arch: 'x64' }, 'sittir_engine.dll', 'std-0123456789abcdef.dll']
+		['macOS', { platform: 'darwin', arch: 'arm64' }, 'libsemmetree_engine.dylib', '@rpath/libstd-0123456789abcdef.dylib'],
+		['glibc', { platform: 'linux', arch: 'x64', libc: 'gnu' }, 'libsemmetree_engine.so', 'libstd-0123456789abcdef.so'],
+		['musl', { platform: 'linux', arch: 'arm64', libc: 'musl' }, 'libsemmetree_engine.so', 'libstd-0123456789abcdef.so'],
+		['Windows', { platform: 'win32', arch: 'x64' }, 'semmetree_engine.dll', 'std-0123456789abcdef.dll']
 	];
-	const binaryOf = (host: HostPlatform) => `sittir-rust.${platformSuffix(host)}.node`;
+	const binaryOf = (host: HostPlatform) => `semmetree-rust.${platformSuffix(host)}.node`;
 	const linking = (host: HostPlatform, engine: string, std: string, ...copies: string[]): string => {
 		const dir = nativeDir(...copies);
 		writeFileSync(join(dir, binaryOf(host)), Buffer.concat([Buffer.from([0x7f, 0x45, 0x4c, 0x46, 0]), Buffer.from(`${engine}\0${std}\0`)]));
@@ -344,14 +344,14 @@ describe('nativeLoadFailure when a copy the binary links is missing', () => {
 	it.each(hosts)('names the %s engine copy a present binary links when native/ lacks it', (_, host, engine, std) => {
 		const dir = linking(host, engine, std, basename(std));
 		expect(nativeLoadFailure(spec(dir), loaderSaid(engine), host)).toBe(
-			`@sittir/rust: native/${binaryOf(host)} is present and failed to load: ${engine}, which it links, is missing from native/`
+			`@semmetree/rust: native/${binaryOf(host)} is present and failed to load: ${engine}, which it links, is missing from native/`
 		);
 	});
 
 	it.each(hosts)('names the %s std copy the binary links, read from its bytes, when native/ lacks it', (_, host, engine, std) => {
 		const dir = linking(host, engine, std, engine);
 		expect(nativeLoadFailure(spec(dir), loaderSaid(basename(std)), host)).toBe(
-			`@sittir/rust: native/${binaryOf(host)} is present and failed to load: ${basename(std)}, which it links, is missing from native/`
+			`@semmetree/rust: native/${binaryOf(host)} is present and failed to load: ${basename(std)}, which it links, is missing from native/`
 		);
 	});
 });
@@ -374,8 +374,8 @@ describe('recordLoadedEngine', () => {
 	});
 
 	it('keeps the first engine the process mapped, as text', () => {
-		recordLoadedEngine({ engineStamp: () => ({ stamp: '0.1.0@a', path: '/a/libsittir_engine.dylib' }) });
-		recordLoadedEngine({ engineStamp: () => ({ stamp: '0.1.0@b', path: '/b/libsittir_engine.dylib' }) });
-		expect(registry[LOADED_ENGINE]).toEqual({ stamp: '0.1.0@a', path: '/a/libsittir_engine.dylib' });
+		recordLoadedEngine({ engineStamp: () => ({ stamp: '0.1.0@a', path: '/a/libsemmetree_engine.dylib' }) });
+		recordLoadedEngine({ engineStamp: () => ({ stamp: '0.1.0@b', path: '/b/libsemmetree_engine.dylib' }) });
+		expect(registry[LOADED_ENGINE]).toEqual({ stamp: '0.1.0@a', path: '/a/libsemmetree_engine.dylib' });
 	});
 });

@@ -3,10 +3,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { evaluate } from '../../dsl/evaluate.ts';
-import { evaluateSittirGrammar } from '../../__tests__/helpers/sittir-grammar.ts';
+import { evaluateSemmetreeGrammar } from '../../__tests__/helpers/semmetree-grammar.ts';
 import { diagnosePredicted } from '../../__tests__/helpers/linked.ts';
 import { AbstractAssembledCompound, storageNodeOf } from '../model/node-map.ts';
-import { NO_FILE_TYPES } from '@sittir/model/upstream-file-types';
+import { NO_FILE_TYPES } from '@semmetree/model/upstream-file-types';
 
 const dir = mkdtempSync(join(tmpdir(), 'cycle-group-'));
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
@@ -18,7 +18,7 @@ const grammarFile = (name: string, body: string): string => {
 };
 
 const compile = async (path: string, enrich = false) => {
-	const raw = enrich ? await evaluateSittirGrammar(path, 'chain') : await evaluate(path, NO_FILE_TYPES);
+	const raw = enrich ? await evaluateSemmetreeGrammar(path, 'chain') : await evaluate(path, NO_FILE_TYPES);
 	return diagnosePredicted(raw);
 };
 

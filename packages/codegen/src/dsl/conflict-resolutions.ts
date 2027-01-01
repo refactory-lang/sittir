@@ -1,4 +1,4 @@
-import type { ConflictResolutionRecord, DerivedResolution, ResolutionSection, ConflictResolutionsFile } from '@sittir/model/conflict-resolutions';
+import type { ConflictResolutionRecord, DerivedResolution, ResolutionSection, ConflictResolutionsFile } from '@semmetree/model/conflict-resolutions';
 
 
 export interface SectionDraft {

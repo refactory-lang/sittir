@@ -2,7 +2,7 @@
  * Type-level tests for the arrays a slot takes beside several kinds: the items of its default list. A list whose coercer
  * takes its items bare says so in its row; for a list that has no such row the hint names the slot of the items.
  *
- * Run with: pnpm --filter @sittir/types type-check
+ * Run with: pnpm --filter @semmetree/types type-check
  */
 
 import type { BareArray, NodeMarker, LooseConfigOf, NodeNs } from '../src/index.ts';

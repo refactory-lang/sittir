@@ -5,7 +5,7 @@
  * the kind itself, where the node is that slot's value and the call wraps
  * it. This grammar has no such kind.
  *
- * Compile-time only: `pnpm --filter @sittir/scm type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/scm type-check`.
  */
 
 import type { Expect, IsNever, TakesOwnNode } from '../../types/tests/support/row-is-the-call.ts';

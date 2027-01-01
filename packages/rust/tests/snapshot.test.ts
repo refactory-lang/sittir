@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine, snapshotOf } from '@sittir/common';
+import { createEngine, snapshotOf } from '@semmetree/common';
 import language from '../src/index.ts';
 import { constructions, type Engine } from './constructions.mts';
 

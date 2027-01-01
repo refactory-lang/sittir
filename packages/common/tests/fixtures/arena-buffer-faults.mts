@@ -1,6 +1,6 @@
 // Run with `node --import tsx <this file> <scenario>`: prints one JSON line
 // reporting what an engine in arena storage does around one step of making
-// or retiring the buffers over its chunks. `SITTIR_ARENA_FAULT=<step>:<n>`
+// or retiring the buffers over its chunks. `SMTREE_ARENA_FAULT=<step>:<n>`
 // makes the `n`th run of that step fail; `at`, printed by a run without it,
 // holds the counts of the steps run before the one each scenario aims at.
 // A child process, because the variable is read once a thread, and because

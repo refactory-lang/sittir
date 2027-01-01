@@ -2,12 +2,12 @@ import { asciiJson } from '../../util/generated-source.ts';
 import type { NodeMap } from '../types.ts';
 import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import { storageNodeOf, AbstractAssembledCompound, AssembledPolymorph, AssembledSupertype, isNodeRef, storageKindOfRef, type AssembledNode } from './node-map.ts';
-import { type FullFormAffix } from '@sittir/model/node-model-members';
+import { type FullFormAffix } from '@semmetree/model/node-model-members';
 import { leadingRegex } from './leaf-pattern.ts';
 import { leadingChars, patternDfa } from './pattern-automaton.ts';
 import { escapeRegexLiteral } from '../../util/word-matcher.ts';
 import { exportedIrKeyOf } from './surface.ts';
-import type { SpelledTriviaForm, SpelledTriviaTable } from '@sittir/model/node-model-members';
+import type { SpelledTriviaForm, SpelledTriviaTable } from '@semmetree/model/node-model-members';
 
 export const COMMENT_IR_KEY = 'comment';
 

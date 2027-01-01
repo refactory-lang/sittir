@@ -1,4 +1,4 @@
-import type { AnyUntypedNode } from '@sittir/types';
+import type { AnyUntypedNode } from '@semmetree/types';
 import { loadSlotAccessorOf, loadNativeEngine, readNodeOf, materializeDetached, parseNativeTree, kindViewOf, fixtureReplayOf } from '../../common.ts';
 import { selfContainedRenderInput } from '../../read-render-parse.ts';
 

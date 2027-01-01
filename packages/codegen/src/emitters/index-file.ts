@@ -1,6 +1,6 @@
 import type { NodeMap } from '../compiler/types.ts';
 import { PORTABLE_SURFACE_FILE, moduleSpecifier } from '../grammars.ts';
-import { PORTABLE_IS_FILE, PORTABLE_MAP_FILE, languageApiName } from '@sittir/model/grammars';
+import { PORTABLE_IS_FILE, PORTABLE_MAP_FILE, languageApiName } from '@semmetree/model/grammars';
 import { grammarMapName } from './overlays/portable/grammar-map.ts';
 import type { DescriptorEmitInput, IndexEmitInput } from './inputs/small-modules.ts';
 

@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 
 import { historyRecording } from './history-recording.ts';
 import type { Backend } from './run.ts';
-import type { GrammarName } from '@sittir/model/grammars';
+import type { GrammarName } from '@semmetree/model/grammars';
 
 /** One row in `validation-history.jsonl`. */
 export interface ValidationRun {
@@ -73,12 +73,12 @@ export interface ValidationRun {
 
 /**
  * Resolve the history file path. Evaluated at call time so tests can override
- * it via the `SITTIR_HISTORY_PATH` environment variable without requiring a
+ * it via the `SMTREE_HISTORY_PATH` environment variable without requiring a
  * module reload.
  */
 function getHistoryPath(): string {
 	return (
-		process.env['SITTIR_HISTORY_PATH'] ??
+		process.env['SMTREE_HISTORY_PATH'] ??
 		resolve(fileURLToPath(new URL('..', import.meta.url)), 'validation-history.jsonl')
 	);
 }
@@ -92,7 +92,7 @@ function isValidationRun(entry: unknown): entry is ValidationRun {
 /** Append a single validation run entry to the history file, unless this branch records nothing (`historyRecording`). */
 export function appendHistory(entry: ValidationRun): void {
 	const path = getHistoryPath();
-	if (!process.env['SITTIR_HISTORY_PATH'] && historyRecording(path) === 'none') return;
+	if (!process.env['SMTREE_HISTORY_PATH'] && historyRecording(path) === 'none') return;
 	appendFileSync(path, JSON.stringify(entry) + '\n', 'utf8');
 }
 
@@ -102,7 +102,7 @@ export function appendHistory(entry: ValidationRun): void {
  * paths, so without this the appended rows are stranded as unstaged changes.
  *
  * It commits only when `historyRecording` says so (a recording branch with no
- * opt-out), never for a custom `SITTIR_HISTORY_PATH` (tests, scratch files),
+ * opt-out), never for a custom `SMTREE_HISTORY_PATH` (tests, scratch files),
  * and swallows any git failure: capturing history must never fail the run.
  *
  * `git commit -- <path>` is a partial commit: it records only the working-tree
@@ -113,7 +113,7 @@ export function appendHistory(entry: ValidationRun): void {
  * is exactly when validations run — does not govern it and must not block it.
  */
 export function commitHistory(message: string): void {
-	if (process.env['SITTIR_HISTORY_PATH']) return;
+	if (process.env['SMTREE_HISTORY_PATH']) return;
 	const path = getHistoryPath();
 	if (historyRecording(path) !== 'commit') return;
 	try {

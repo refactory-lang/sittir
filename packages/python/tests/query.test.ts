@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { holds } from '@sittir/model/plan-holds';
+import { holds } from '@semmetree/model/plan-holds';
 import { identityOf } from '../../common/tests/support/occurrences.ts';
 import { conditionReads, readRowsOf } from '../../common/tests/support/probed.ts';
 import { slotSubjects } from '../../common/tests/support/slot-subjects.ts';
 import python from '../src/index.ts';
 import { hooks } from '../src/api.ts';
-import { createEngine } from '@sittir/common';
-import { nodeAddressOf, treeOf } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { nodeAddressOf, treeOf } from '@semmetree/common/utils';
 import { routeReadOf } from '../../common/src/record-view.ts';
-import type { QueryPlan } from '@sittir/types';
+import type { QueryPlan } from '@semmetree/types';
 
 const py = await createEngine(python);
 const K = py.kinds;

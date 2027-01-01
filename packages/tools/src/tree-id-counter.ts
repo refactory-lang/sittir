@@ -1,4 +1,4 @@
-import type { Language, LanguageAPI } from '@sittir/types';
+import type { Language, LanguageAPI } from '@semmetree/types';
 
 export interface CounterSample {
 	readonly language: Language<LanguageAPI>;
@@ -18,6 +18,6 @@ export async function treeIdCounter(samples: readonly CounterSample[], parses = 
 		})
 	);
 	const ids = Array.from({ length: parses }, (_, parse) => parsers[parse % parsers.length]!());
-	const onGlobalThis = (globalThis as { __sittirNextTreeId?: unknown }).__sittirNextTreeId;
+	const onGlobalThis = (globalThis as { __semmetreeNextTreeId?: unknown }).__semmetreeNextTreeId;
 	return { outOfOrder: ids.filter((id, parse) => parse > 0 && id <= ids[parse - 1]!), ...(onGlobalThis === undefined ? {} : { onGlobalThis }) };
 }

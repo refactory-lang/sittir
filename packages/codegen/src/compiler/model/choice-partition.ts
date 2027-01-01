@@ -1,9 +1,9 @@
 import { isBlank, isFixedToken } from '../../dsl/rule-patterns.ts';
 import { RuleWalker } from '../../dsl/rule-walker.ts';
-import { CHOICE, PATTERN, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
-import type { Multiplicity } from '@sittir/model/multiplicity';
-import type { RenderRule, RuleId } from '@sittir/model/rule';
-import { guaranteesOne } from '@sittir/model/multiplicity';
+import { CHOICE, PATTERN, SEQ, STRING, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
+import type { Multiplicity } from '@semmetree/model/multiplicity';
+import type { RenderRule, RuleId } from '@semmetree/model/rule';
+import { guaranteesOne } from '@semmetree/model/multiplicity';
 import type { EmitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import { concreteKindsOf, fixedTextOfKind, isFixedTextLeaf, isMultiple, slotWrittenAt, type AssembledNode, type AssembledNonterminal } from './node-map.ts';
 import { isSeamChoice } from './render-rules.ts';

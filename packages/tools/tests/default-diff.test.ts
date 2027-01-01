@@ -133,7 +133,7 @@ describe('aggregate', () => {
 
 describe('defaultDiff', () => {
 	it("refuses a `Generated` that builds a node of a kind other than the grammar's root", async () => {
-		emitted.text = "import rust from '@sittir/rust';\nconst rs = await rust.createEngine();\nconst built = rs.build.identifier('x');\nrs.dispose();\nexport const Generated = () => built;\n";
+		emitted.text = "import rust from '@semmetree/rust';\nconst rs = await rust.createEngine();\nconst built = rs.build.identifier('x');\nrs.dispose();\nexport const Generated = () => built;\n";
 		try {
 			await expect(defaultDiff('rust', 'fn f() {}\n', { attribute: false })).rejects.toThrow("default-diff: `Generated` did not build a node of the grammar's root kind");
 		} finally {

@@ -40,4 +40,4 @@ ref, commit, files). If a `SOURCE.json` exists and records a different
 version from the one installed, it refuses unless `update` is set: moving the
 pin is a deliberate act. An archive with no corpus files throws.
 Called by `bootstrapGrammar` after install and by
-`sittir tool fetch-corpus`; no validation gate touches the network.
+`semmetree tool fetch-corpus`; no validation gate touches the network.

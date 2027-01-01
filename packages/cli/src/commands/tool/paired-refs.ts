@@ -28,7 +28,7 @@ export const pairedRefs: CommandModule = {
 					versions: string[],
 					opts: { versus?: string[]; grammars?: string[]; kinds?: string[]; rows?: string[]; gc?: boolean; identity?: string; ceilings?: string[]; aa?: string; profile?: string; holdPeers?: boolean; cpus?: string; diagnose?: boolean; cpuProfile?: string[]; trajectory?: string[]; calls?: string[]; seed: string; output: string }
 				) => {
-					const { pairedRefs: run } = await import('@sittir/tools');
+					const { pairedRefs: run } = await import('@semmetree/tools');
 					process.exitCode = await run({
 						versions,
 						versus: opts.versus,

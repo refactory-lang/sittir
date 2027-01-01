@@ -15,7 +15,7 @@ function runCase(...args: string[]): Promise<Exit> {
 	return new Promise((resolve, reject) => {
 		const child = spawn(process.execPath, ['--import', 'tsx', fixture, ...args], {
 			cwd: fileURLToPath(new URL('..', import.meta.url)),
-			env: { ...process.env, SITTIR_BACKEND: 'native' },
+			env: { ...process.env, SMTREE_BACKEND: 'native' },
 			stdio: ['ignore', 'pipe', 'inherit']
 		});
 		let out = '';

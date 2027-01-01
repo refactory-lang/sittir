@@ -1,6 +1,6 @@
 import { readFileSync, existsSync } from 'node:fs';
-import { ERROR_KIND_ID } from '@sittir/model/error-kind';
-import type { Seat } from '@sittir/model/node-model-members';
+import { ERROR_KIND_ID } from '@semmetree/model/error-kind';
+import type { Seat } from '@semmetree/model/node-model-members';
 import { join } from 'node:path';
 import {
 	NO_REPARSE_HOSTS,
@@ -12,7 +12,7 @@ import {
 	type HostOptions,
 	type HostedText,
 	type ReparseHosts
-} from '@sittir/common';
+} from '@semmetree/common';
 import {
 	coordinateOf,
 	hydrateTriviaEntry,
@@ -25,8 +25,8 @@ import {
 	spelledMember,
 	writtenSides,
 	type RefusedSlot
-} from '@sittir/common/utils';
-import { scopeBuilders } from '@sittir/common/engine';
+} from '@semmetree/common/utils';
+import { scopeBuilders } from '@semmetree/common/engine';
 import {
 	carryRoute,
 	detachCoordinate,
@@ -42,7 +42,7 @@ import {
 	treeTokenOf,
 	type KindView,
 	type TreeToken
-} from '@sittir/common/utils';
+} from '@semmetree/common/utils';
 import {
 	isNode,
 	treeOf,
@@ -54,13 +54,13 @@ import {
 	isDataKey,
 	isStorageKey,
 	type TokenInterior
-} from '@sittir/common/utils';
+} from '@semmetree/common/utils';
 import type * as TS from 'web-tree-sitter';
 import type { DisplayFamilies } from './display-families.ts';
 
-import type { AnyUntypedNode, CreateEngineOptions, Engine, EngineDiagnostics, Language, LanguageAPI, NativeLanguageEngine, NodeLayout, NodeStorage, NodeTrivia, ParseOptions, PortableSurface, PortableLanguageAPI, NodeCoordinate, QuerySlotEntry, QuerySlots, TriviaEntry } from '@sittir/types';
-import type { TriviaSides } from '@sittir/common';
-import type { TreeHandle } from '@sittir/common/utils';
+import type { AnyUntypedNode, CreateEngineOptions, Engine, EngineDiagnostics, Language, LanguageAPI, NativeLanguageEngine, NodeLayout, NodeStorage, NodeTrivia, ParseOptions, PortableSurface, PortableLanguageAPI, NodeCoordinate, QuerySlotEntry, QuerySlots, TriviaEntry } from '@semmetree/types';
+import type { TriviaSides } from '@semmetree/common';
+import type { TreeHandle } from '@semmetree/common/utils';
 import { invoke, load } from '../codegen-surface.ts';
 import { languageByName } from '../languages.ts';
 import {
@@ -69,15 +69,15 @@ import {
 	type FactoryEntry,
 	type Hydrate
 } from '../grammar-internals.ts';
-import { readableEntries, resolvedModelNodes } from '@sittir/codegen/bindings';
-import type { NodeModelRecord } from '@sittir/model/node-model';
-import { onlyPathOf, slotClaimsOf } from '@sittir/model/portable-unread';
-import { REPO_ROOT, assertGrammar, grammarPackage, grammarPackageDir, isGrammar, nodeModelPath, readPortableReadTable, readPortableTable, sittirDirOf } from '@sittir/codegen/grammars';
-import { NODE_MODEL_FILE } from '@sittir/model/grammars';
+import { readableEntries, resolvedModelNodes } from '@semmetree/codegen/bindings';
+import type { NodeModelRecord } from '@semmetree/model/node-model';
+import { onlyPathOf, slotClaimsOf } from '@semmetree/model/portable-unread';
+import { REPO_ROOT, assertGrammar, grammarPackage, grammarPackageDir, isGrammar, nodeModelPath, readPortableReadTable, readPortableTable, semmetreeDirOf } from '@semmetree/codegen/grammars';
+import { NODE_MODEL_FILE } from '@semmetree/model/grammars';
 import type { CodegenSurface, ParserLanguage, FactorySlotMeta } from '../codegen-surface.ts';
-import type { PolymorphVariantMap, FactoryShape, DelimiterFacetRole } from '@sittir/model/node-model-members';
-import { slotKindsOf } from '@sittir/model/node-model-read';
-import { storageKeyOf } from '@sittir/model/node-map';
+import type { PolymorphVariantMap, FactoryShape, DelimiterFacetRole } from '@semmetree/model/node-model-members';
+import { slotKindsOf } from '@semmetree/model/node-model-read';
+import { storageKeyOf } from '@semmetree/model/node-map';
 
 const { errorNodesOf, languageAt, languageOf, treeParser }: Pick<CodegenSurface['engineLoader'], 'errorNodesOf' | 'languageAt' | 'languageOf' | 'treeParser'> = await load('engineLoader');
 const { assertNativeBinaryFresh, hostBinaryFreshnessFor } = await load('nativeBinaryFreshness');
@@ -96,7 +96,7 @@ function createNamedSlotModel(name: string, key: string, arity: SlotArity): Slot
 	return { name, key, storageKey: `_${name}`, arity, origin: 'field' };
 }
 
-export { loadCorpusEntries, parseCorpus, type CorpusEntry } from '@sittir/codegen/corpus';
+export { loadCorpusEntries, parseCorpus, type CorpusEntry } from '@semmetree/codegen/corpus';
 
 export type TSNode = TS.Node;
 
@@ -176,11 +176,11 @@ export function unvalidatedBuild(profile: EngineDiagnostics['buildProfile']): st
 
 function releaseEngine<E extends { readonly diagnostics: Pick<EngineDiagnostics, 'buildProfile'>; dispose(): void }>(grammar: string, engine: E): E {
 	const build = unvalidatedBuild(engine.diagnostics.buildProfile);
-	if (build !== undefined && process.env.SITTIR_ALLOW_DEBUG_VALIDATE !== '1') {
+	if (build !== undefined && process.env.SMTREE_ALLOW_DEBUG_VALIDATE !== '1') {
 		engine.dispose();
 		throw new Error(
 			`Native engine for '${grammar}' is ${build}; validation takes a release or gate build. ` +
-				`Rebuild it (\`gen\` without --native-debug), or set SITTIR_ALLOW_DEBUG_VALIDATE=1 to override.`
+				`Rebuild it (\`gen\` without --native-debug), or set SMTREE_ALLOW_DEBUG_VALIDATE=1 to override.`
 		);
 	}
 	return engine;
@@ -1158,7 +1158,7 @@ export async function loadKindIdFromName(grammar: string): Promise<(name: string
 export async function loadLanguageForGrammar(grammar: string): Promise<ParserLanguage & { readonly isOverride: boolean }> {
 	const { assertGeneratedManifestsClean } = await load('generatedManifest');
 	if (isGrammar(grammar)) assertGeneratedManifestsClean([grammar]);
-	const overrideWasm = join(sittirDirOf({ dir: grammarPackageDir(grammar) }), 'parser.wasm');
+	const overrideWasm = join(semmetreeDirOf({ dir: grammarPackageDir(grammar) }), 'parser.wasm');
 	if (existsSync(overrideWasm)) return { ...(await languageAt(overrideWasm)), isOverride: true };
 	return { ...(await upstreamLanguageOf(grammar)), isOverride: false };
 }
@@ -1918,7 +1918,7 @@ export function nodeToConfig(data: ReadNodeLike, opts: NodeToConfigOpts): Record
 
 export function emitValidatorMetrics(): void {
 	if (!metricsEnabled) return;
-	const backend: 'ts' | 'native' = process.env.SITTIR_BACKEND === 'native' ? 'native' : 'ts';
+	const backend: 'ts' | 'native' = process.env.SMTREE_BACKEND === 'native' ? 'native' : 'ts';
 	dumpMetrics(backend);
 }
 

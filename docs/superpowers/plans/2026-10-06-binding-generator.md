@@ -16,9 +16,9 @@ No stage touches `packages/common/src/node-data.ts` or the native reader; the ty
 
 - `ApiSurface` is reserved (`'default' | 'strict' | 'portable'`, `packages/types/src/engine-api.ts`); `createEngine` refuses `api: 'portable'` (`refuseUnimplemented`), and `BuildSurface<…, 'portable'>` is `never`.
 - The vocabulary under `packages/types/src/vocabulary/` is authored. A member is typed by its sole role, its vocabulary refs or its scalar, and otherwise by its entry in the context slot table, `G['slots']['<kind path>']['<member>']`. Today `BaseContext` fills each entry with roles, refs or `string`. The bindings spec retires it (§3.4, §4.4): `GrammarContext<G extends GrammarContext<G>>` is the namespace map and carries those permissive fills, and portable code is generic over `G`, bounded by the features it reads. Stage work that touches the context builds on that shape, not on `BaseContext`. The inventory's `--check` reports where the vocabulary and the bindings disagree, and they agree everywhere.
-- The bindings reader (`readBindings`, `inventory/bindings.ts`) and the derivation (`derive`, and the member classification `slotEntries` and `soleRole`, `inventory/derive.ts`) live in `packages/tools`, and read `bindings.scm` through the workspace `@sittir/scm`. `packages/codegen` cannot import `packages/tools`.
+- The bindings reader (`readBindings`, `inventory/bindings.ts`) and the derivation (`derive`, and the member classification `slotEntries` and `soleRole`, `inventory/derive.ts`) live in `packages/tools`, and read `bindings.scm` through the workspace `@semmetree/scm`. `packages/codegen` cannot import `packages/tools`.
 - `bindings.scm` exists for rust, typescript and python.
-- The query facet's plan form is `QueryPlan` (`@sittir/types`), evaluated by `holds` in `packages/common/src/query.ts`.
+- The query facet's plan form is `QueryPlan` (`@semmetree/types`), evaluated by `holds` in `packages/common/src/query.ts`.
 - The form and subtype routing for kinds with no bare factory lives in `packages/tools/src/validate/common.ts` (`buildFactoryNodeFromReference` over the `ir` surface). It dispatches on a parsed node's own kind, which names its form, so the portable build derives its own pick from the routes (stage 7).
 - Probe, rust: 191 read entries, 174 build entries, 133 of 374 members rejected by the vocabulary, with the probe filling rust's context (each role's keyword text and the slot table) from rust's own derivation.
 
@@ -26,17 +26,17 @@ No stage touches `packages/common/src/node-data.ts` or the native reader; the ty
 
 `bindings.scm` is the one source. It reaches codegen two ways, split by whether the parser sees the fact:
 
-- **Parser-aware changes go through a generated module.** The grammar bindings (patches, renames, splits, merges, aliases) changes the grammar tree-sitter compiles, so it is written into a generated, committed `packages/<grammar>/grammar.bindings.ts`, which `grammar.sittir.ts` imports. The module carries a hash of `bindings.scm` and the vocabulary sources it was derived against. Codegen refuses a stale one, comparing bytes with no scm parse, with a diagnostic naming the command that regenerates it. Their derivation is a pure function in `packages/codegen/src/bindings/`, and the inventory is its one writer.
-- **Everything else is interpreted directly.** The claims (paths, kinds, refinements, predicates, member routes), the namespaces and the routes are read from `bindings.scm` at codegen time, through a pinned `@sittir/scm`: the generator runs sittir's own scm package from one pinned commit, not the workspace copy, so a change that breaks `@sittir/scm` can never break regenerating the fix. The inventory reads through the same pinned reader, so there is one reader and one derivation.
+- **Parser-aware changes go through a generated module.** The grammar bindings (patches, renames, splits, merges, aliases) changes the grammar tree-sitter compiles, so it is written into a generated, committed `packages/<grammar>/grammar.bindings.ts`, which `grammar.smtree.ts` imports. The module carries a hash of `bindings.scm` and the vocabulary sources it was derived against. Codegen refuses a stale one, comparing bytes with no scm parse, with a diagnostic naming the command that regenerates it. Their derivation is a pure function in `packages/codegen/src/bindings/`, and the inventory is its one writer.
+- **Everything else is interpreted directly.** The claims (paths, kinds, refinements, predicates, member routes), the namespaces and the routes are read from `bindings.scm` at codegen time, through a pinned `@semmetree/scm`: the generator runs semmetree's own scm package from one pinned commit, not the workspace copy, so a change that breaks `@semmetree/scm` can never break regenerating the fix. The inventory reads through the same pinned reader, so there is one reader and one derivation.
 - With the grammar bindings on, codegen binds the claims' base names through the node model's stamped provenance (`renamedFrom`); with it off, it reads them as they are.
-- Codegen stays out of the scm engine's bootstrap: regenerating `@sittir/scm` itself uses the pinned copy, never the one being regenerated.
+- Codegen stays out of the scm engine's bootstrap: regenerating `@semmetree/scm` itself uses the pinned copy, never the one being regenerated.
 
 ## The rejected members: the rule
 
 **A grammar's portable members ship only at zero rejected members.** The generated module is type-checked with its package, so a rejected member is a compile error in the package. The namespaces `kinds` and `is` carry no member types, so stage 3 emits them for every bound grammar regardless of its count. Until a grammar reaches zero (ruled by the user, 2026-10-25):
 - the runtime lands first and stays unexported: the flag guards, the build tables, the pick and the corpus round-trip lane land and are proved without types;
 - nothing new reaches the public portable API, a loosely typed `build` included: the vocabulary-typed module (the typed views, read and build of stages 5 to 7) is generated outside the package and moves in at zero;
-- its rejection count, the typed module's errors sorted by cause (the probe's `conformance.py`, promoted to `sittir tool portable-conformance`), is a ratchet that only falls.
+- its rejection count, the typed module's errors sorted by cause (the probe's `conformance.py`, promoted to `semmetree tool portable-conformance`), is a ratchet that only falls.
 
 Stage 4 drives the count to zero for each cause on the side that owns it. Rust is first, then typescript and python.
 
@@ -52,7 +52,7 @@ Stage 4 drives the count to zero for each cause on the side that owns it. Rust i
 
 ## Stage 1: bindings facts reach codegen
 
-- The facts schema and the derivation move into `packages/codegen/src/bindings/`, as pure functions of the facts and the slot model. The scm reader (`readBindings`) runs on the pinned `@sittir/scm`, called by codegen for the claims and by the inventory for the grammar bindings module it writes. Codegen refuses a grammar bindings module whose hash does not match `bindings.scm` and the vocabulary sources, naming the command that regenerates it.
+- The facts schema and the derivation move into `packages/codegen/src/bindings/`, as pure functions of the facts and the slot model. The scm reader (`readBindings`) runs on the pinned `@semmetree/scm`, called by codegen for the claims and by the inventory for the grammar bindings module it writes. Codegen refuses a grammar bindings module whose hash does not match `bindings.scm` and the vocabulary sources, naming the command that regenerates it.
 - The facts keep two things they drop today:
   - a predicate claim's predicate (operator, capture, argument), so a read entry can test it and a build entry can pin it;
   - a flag's token text, so a capture named otherwise than its token (`"async" @isAsync`) still has a route.
@@ -92,13 +92,13 @@ The causes the probe reports, each on the side that owns it:
 | token text | 1 | `parameter.name` reads keyword text (`'default'`) where rust's fill holds only its unmapped `rust:pattern` marker; it is cleared by the unmapped row's claim for `rust:pattern`. |
 | absent | 1 | Requiredness carries through containers (vocabulary projection). |
 
-- `sittir tool portable-conformance <grammar>` (the probe's tools, promoted) reports the count and causes.
+- `semmetree tool portable-conformance <grammar>` (the probe's tools, promoted) reports the count and causes.
 - The enum-read rule has unit tests: `i32` in an expression slot reads as `'i32'`, and in a type slot as `type.primitive`; `bool` in a slot that admits both reads as the enum.
 - Gate: rust's count is 0. Typescript's and python's are recorded as their ratchet baselines.
 
 ## Stage 5: type maps beside the low-level ones
 
-- `ViewForm` lives in `@sittir/types`.
+- `ViewForm` lives in `@semmetree/types`.
 - The types emitter writes `Ctx`, `VocabViews`, `ViewByKind`, `ViewOf`, `EnumViewByKind`, `ViewEnumOf` and `Backward` into a zero-conformance grammar's `types.ts`, beside `ParsedByKindId`.
 - Gate: the workspace type-check, timed before and after with the same command, does not regress beyond noise; generated-output drift is clean.
 

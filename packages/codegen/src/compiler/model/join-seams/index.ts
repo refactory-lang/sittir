@@ -1,18 +1,18 @@
 import { existsSync } from 'node:fs';
 import { corpusDir, loadCorpusEntries } from '../../../corpus.ts';
 import { collectGeneratedKindEntries, type BuiltParser, type GeneratedIdTables, type GeneratedKindEntry } from '../../../dsl/symbol-table.ts';
-import { modelKindOfEntry } from '@sittir/model/symbol-table';
-import type { GrammarRule } from '@sittir/model/grammar-json';
-import { canonical } from '@sittir/model/evaluate-for-derivation';
+import { modelKindOfEntry } from '@semmetree/model/symbol-table';
+import type { GrammarRule } from '@semmetree/model/grammar-json';
+import { canonical } from '@semmetree/model/evaluate-for-derivation';
 import type { ExternalRole } from '../../../types/ir.ts';
-import type { AnyRule, Rule, RuleId } from '@sittir/model/rule';
-import type { SeamRole } from '@sittir/model/spacing';
+import type { AnyRule, Rule, RuleId } from '@semmetree/model/rule';
+import type { SeamRole } from '@semmetree/model/spacing';
 import { ownRuleIds, ruleIdsWithin } from '../../../dsl/rule-attrs.ts';
 import { sha256 } from '../../../util/content-hash.ts';
 import { compareOrdinal } from '../../../util/ordinal.ts';
 import type { NodeMap, RawGrammar } from '../../types.ts';
 import { lineEndingsOf } from '../line-endings.ts';
-import type { CharSet } from '@sittir/model/pattern-automaton';
+import type { CharSet } from '@semmetree/model/pattern-automaton';
 import { lineTerminated } from '../trivia.ts';
 import { SeamClosure, type ConcreteSeam, type ConcreteSighting } from './closure.ts';
 import { commentSamplesOf, commentsReadAt } from './comment-trial.ts';
@@ -57,8 +57,8 @@ import { readParserTables } from './parser-tables.ts';
 import { isRuleIdUnder } from '../../rule-catalog.ts';
 import { alignRuleIds, rebasedIdsOf } from './rule-ids.ts';
 import { SeamWalk } from './walk.ts';
-import { armOf, bothArms, type JoinArm } from '@sittir/model/render-body';
-import type { JoinFacts } from '@sittir/model/join-seams';
+import { armOf, bothArms, type JoinArm } from '@semmetree/model/render-body';
+import type { JoinFacts } from '@semmetree/model/join-seams';
 
 type JoinVerdict = 'differs' | 'same' | 'unbuildable' | 'tight-only' | 'inseparable' | 'unread';
 

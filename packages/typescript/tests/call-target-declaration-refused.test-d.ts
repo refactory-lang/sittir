@@ -2,11 +2,11 @@
  * Type-level pins: a declaration is refused where a call or `new` target is expected, whether it is
  * a query result, a statement narrowed by its kind, or a built node.
  *
- * Compile-time only: `pnpm --filter @sittir/typescript type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/typescript type-check`.
  */
 
 import typescript from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const ts = await createEngine(typescript);
 const tsStrict = await createEngine(typescript, { api: 'strict' });

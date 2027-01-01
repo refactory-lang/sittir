@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { subset } from 'semver';
 import { describe, expect, it } from 'vitest';
 import { allGrammars, grammarPackage, grammarPackageDir, nativeCrateDir, nodeRangeOfNodeApi, parserNameOf, workspaceNodeApiLevel } from '../../grammars.ts';
-import { BUN_ENGINES, NATIVE_NAPI_CONFIG, NATIVE_TARGETS, NODE_ENGINES } from '@sittir/model/grammars';
+import { BUN_ENGINES, NATIVE_NAPI_CONFIG, NATIVE_TARGETS, NODE_ENGINES } from '@semmetree/model/grammars';
 import { nativeCrateFiles } from '../native-crate.ts';
 
 const nativeFloor = nodeRangeOfNodeApi(workspaceNodeApiLevel());
@@ -24,7 +24,7 @@ describe('a grammar crate builds its binding', () => {
 describe("napi reads a grammar crate's config from its own file", () => {
 	it('names the binary, the stem of the platform packages and the targets', () => {
 		const config = nativeCrateFiles('rust').find((file) => file.path === NATIVE_NAPI_CONFIG);
-		expect(JSON.parse(config?.contents ?? '{}')).toEqual({ binaryName: 'sittir-rust', packageName: 'sittir-rust', targets: [...NATIVE_TARGETS] });
+		expect(JSON.parse(config?.contents ?? '{}')).toEqual({ binaryName: 'semmetree-rust', packageName: 'semmetree-rust', targets: [...NATIVE_TARGETS] });
 	});
 
 	it('keeps the version and the napi config out of the crate manifest: the grammar package holds the one version', () => {
@@ -62,17 +62,17 @@ describe('a grammar addon links the shared engine', () => {
 	});
 
 	it('reaches each slot the engine exports through its import on MSVC', () => {
-		expect(buildScript).toContain('std::env::var("DEP_SITTIR_ENGINE_ALLOCATOR_SLOTS")');
+		expect(buildScript).toContain('std::env::var("DEP_SEMMETREE_ENGINE_ALLOCATOR_SLOTS")');
 		expect(buildScript).toContain('build.define(slot, format!("(*__imp_{slot})").as_str());');
 	});
 
 	it('depends on the engine, whose build hands it the slot names', () => {
-		expect(manifest).toMatch(/^sittir-engine = \{ workspace = true \}$/m);
+		expect(manifest).toMatch(/^semmetree-engine = \{ workspace = true \}$/m);
 	});
 
 	it('declares no tree-sitter of its own, and reaches the one the engine holds', () => {
 		expect(manifest).not.toMatch(/^tree-sitter = /m);
-		expect(crateText('src/lib.rs')).toContain('use sittir_core::tree_sitter;');
+		expect(crateText('src/lib.rs')).toContain('use semmetree_core::tree_sitter;');
 	});
 });
 

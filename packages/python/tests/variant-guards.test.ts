@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import rust from '@sittir/rust';
+import { createEngine } from '@semmetree/common';
+import rust from '@semmetree/rust';
 import python from '../src/index.ts';
 import { is } from '../src/is.ts';
 

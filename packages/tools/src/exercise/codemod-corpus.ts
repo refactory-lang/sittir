@@ -1,8 +1,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createEngine } from '@sittir/common';
-import { spanOf } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { spanOf } from '@semmetree/common/utils';
 import { languageByName } from '../languages.ts';
 
 const REPO_ROOT = fileURLToPath(new URL('../../../..', import.meta.url));

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { readVocabularySource, VOCABULARY_DIR } from '@sittir/codegen/bindings';
+import { readVocabularySource, VOCABULARY_DIR } from '@semmetree/codegen/bindings';
 import { languagePaths, type LanguagePaths } from '../../src/vocabulary/builds.ts';
 
 const BUILT = JSON.parse(readFileSync(new URL('./built-paths.json', import.meta.url), 'utf8')) as Readonly<Record<string, readonly string[]>>;

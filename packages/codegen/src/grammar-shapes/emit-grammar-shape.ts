@@ -2,8 +2,8 @@ import { asciiJson, assertAsciiSource } from '../util/generated-source.ts';
 import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { grammarPackages, packageRequire, sittirDirOf, type GrammarPackage } from '../grammars.ts';
-import { BASE_ENTRY } from '@sittir/model/grammars';
+import { grammarPackages, packageRequire, semmetreeDirOf, type GrammarPackage } from '../grammars.ts';
+import { BASE_ENTRY } from '@semmetree/model/grammars';
 import { emitFormatted } from '../emit-generated.ts';
 import { formatSource } from '../format-source.ts';
 import type { GrammarShapeEmitInput } from '../emitters/inputs/grammar-shape.ts';
@@ -38,7 +38,7 @@ export function upstreamDeclarationFile(pkg: GrammarPackage): string {
 }
 
 export function enrichedShapeFile(pkg: Pick<GrammarPackage, 'dir'>): string {
-	return join(sittirDirOf(pkg), ENRICHED_SHAPE_FILE);
+	return join(semmetreeDirOf(pkg), ENRICHED_SHAPE_FILE);
 }
 
 export function emitUpstreamDeclarationSource(pkg: GrammarPackage): string {

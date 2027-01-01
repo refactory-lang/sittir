@@ -2,9 +2,9 @@ import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { afterEach, expect, it, vi } from 'vitest';
-import { createEngine } from '@sittir/common';
-import type { NativeModuleLike } from '@sittir/common/engine';
-import type { TreeHandle } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import type { NativeModuleLike } from '@semmetree/common/engine';
+import type { TreeHandle } from '@semmetree/common/utils';
 import { bucketFingerprint, type ValidationStorageRun } from '../src/profile/validation-storage.ts';
 import { languageByName } from '../src/languages.ts';
 

@@ -9,7 +9,7 @@ export const variantDerivationProbe: CommandModule = {
 		withGrammar(defineCommand(program, variantDerivationProbe))
 			.option('--all-grammars', 'Run every stable grammar')
 			.action(async (opts: { grammar?: string; allGrammars?: boolean }) => {
-				const { variantDerivationProbe: runVariantDerivationProbe } = await import('@sittir/tools');
+				const { variantDerivationProbe: runVariantDerivationProbe } = await import('@semmetree/tools');
 				const code = await runVariantDerivationProbe({
 					grammar: opts.grammar,
 					allGrammars: opts.allGrammars ?? false

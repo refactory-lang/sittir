@@ -6,7 +6,7 @@ export const PINNED_TYPES_TSCONFIG = join('packages', 'codegen', 'tsconfig.pinne
 
 const EMITTER_PACKAGE = join('packages', 'codegen');
 
-export const MODEL_PACKAGE = '@sittir/model';
+export const MODEL_PACKAGE = '@semmetree/model';
 
 export const EMITTER_INPUTS = [join('packages', 'types', 'src', 'query-plan.ts'), join('packages', 'common', 'src', 'multiplicity.ts')];
 
@@ -61,7 +61,7 @@ export function pinnedTypeEscapes(explained: string, { cwd, checkout, pinned }: 
 	const inputs = new Set(EMITTER_INPUTS.map((input) => join(real(checkout), input)));
 	const standsAlone = (file: string): boolean => existsSync(file) && !MODULE_REFERENCE.test(readFileSync(file, 'utf8'));
 	const ownerOf = packageOwner();
-	const unpinned = (file: string): boolean => (ownerOf(file)?.name.startsWith('@sittir/') ?? false) && !within(pin, file);
+	const unpinned = (file: string): boolean => (ownerOf(file)?.name.startsWith('@semmetree/') ?? false) && !within(pin, file);
 	const importedByPin = (reason: string): boolean => {
 		const importer = IMPORTER.exec(reason)?.[2];
 		return importer !== undefined && within(pin, real(resolve(cwd, importer)));

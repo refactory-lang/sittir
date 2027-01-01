@@ -375,7 +375,7 @@ One `reserved-member-not-literal` warning per reserved-wordset member that `rese
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::triviaLineEndDiagnostics`
 
-One blocking `trivia-line-end-undetermined` error per trivia kind whose `lineTerminated` is undetermined: an arm ends in an external token with no render rule. The remedy is to author the external's render-only rule in `grammar.sittir.ts` (the text it scans), which `lineTerminated` then reads like any token body. No grammar has one today.
+One blocking `trivia-line-end-undetermined` error per trivia kind whose `lineTerminated` is undetermined: an arm ends in an external token with no render rule. The remedy is to author the external's render-only rule in `grammar.smtree.ts` (the text it scans), which `lineTerminated` then reads like any token body. No grammar has one today.
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::terminalRootDiagnostics`
 
@@ -410,7 +410,7 @@ and feed the phantom-kind ratchet; they are not grammar diagnostics.
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::UNEXPECTABLE_CODES`
 
-The codes no `expectDiagnostics` entry may name: a grammar tree-sitter rejects (`dangling-internal-ref`, `unpredictable-symbol-table`) a config declaration that does not fit the grammar (`groups-config-invalid`, `refine-config-invalid`), a `rules:` or `renderAs:` declaration that contradicts the grammar (`rule-cause-missing`, `rule-cause-mismatch`, `render-only-not-external`, `vocabulary-replaces-upstream`, `vocabulary-serves-unwitnessed`, `vocabulary-serves-unrelated`), a definition of a name enrich mints for the whitespace vocabulary (`whitespace-mint-collision`), and a conflict the grammar authors or the derivation cannot settle (`conflict-authored`, `conflict-unresolvable`, `conflict-resolutions-stale`), dynamic precedence reshaping lost (`conflict-dynamic-precedence-lost`), a receiver claim the lead derivation refuses (`lead-refused`), an `eof()` anywhere but last in the start rule or inside a token (`eof-not-last`, `eof-in-token`), an `expectDiagnostics` entry that matches no raised record (`expect-diagnostics-stale`), a kind with two slots of one storage name (`storagename-collision`, which a `field()` patch names apart; only an explicit `--allow-diagnostic` run keeps the last of them), an empty choice, which tree-sitter and sittir read differently (`empty-choice`), a portable table entry no read or build can apply (every code in `REFUSED_PORTABLE_CODES`), and a shape enrich rewrites that reaches the model as written (every code in `dsl/enrich-shapes.ts::ENRICH_SHAPES`). Each is fixed at its cause, never accepted. The debt codes `rule-reauthored-without-cause` and `patch-without-cause` stay floorable.
+The codes no `expectDiagnostics` entry may name: a grammar tree-sitter rejects (`dangling-internal-ref`, `unpredictable-symbol-table`) a config declaration that does not fit the grammar (`groups-config-invalid`, `refine-config-invalid`), a `rules:` or `renderAs:` declaration that contradicts the grammar (`rule-cause-missing`, `rule-cause-mismatch`, `render-only-not-external`, `vocabulary-replaces-upstream`, `vocabulary-serves-unwitnessed`, `vocabulary-serves-unrelated`), a definition of a name enrich mints for the whitespace vocabulary (`whitespace-mint-collision`), and a conflict the grammar authors or the derivation cannot settle (`conflict-authored`, `conflict-unresolvable`, `conflict-resolutions-stale`), dynamic precedence reshaping lost (`conflict-dynamic-precedence-lost`), a receiver claim the lead derivation refuses (`lead-refused`), an `eof()` anywhere but last in the start rule or inside a token (`eof-not-last`, `eof-in-token`), an `expectDiagnostics` entry that matches no raised record (`expect-diagnostics-stale`), a kind with two slots of one storage name (`storagename-collision`, which a `field()` patch names apart; only an explicit `--allow-diagnostic` run keeps the last of them), an empty choice, which tree-sitter and semmetree read differently (`empty-choice`), a portable table entry no read or build can apply (every code in `REFUSED_PORTABLE_CODES`), and a shape enrich rewrites that reaches the model as written (every code in `dsl/enrich-shapes.ts::ENRICH_SHAPES`). Each is fixed at its cause, never accepted. The debt codes `rule-reauthored-without-cause` and `patch-without-cause` stay floorable.
 
 ### `packages/codegen/src/compiler/diagnostics/grammar-diagnostics.ts::unexpectableExpectEntries`
 
@@ -436,7 +436,7 @@ Whether evaluate's catalog prediction failed for this grammar, which means tree-
 The records for a failed catalog prediction: one `dangling-internal-ref` per name the grammar references that
 names no rule and no external, or one `unpredictable-symbol-table` when the failure names none. A catalog that
 was predicted still yields one `kind-key-collision` per key two parser symbols derive (`KindKeyCollision`),
-naming both; the second symbol has no kind, so sittir cannot model it. Both block and
+naming both; the second symbol has no kind, so semmetree cannot model it. Both block and
 neither is expectable. This is how an upstream grammar tree-sitter rejects is reported, as a record rather than a
 throw; the hydrate-time unresolved reference in `assemble.ts::hydrateValues` is a separate invariant.
 
@@ -564,7 +564,7 @@ only grows, up to the form's length, so the passes terminate.
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::GrammarRules`
 
 A grammar's rules by name. The gate reads two such records. The upstream rules,
-as evaluated before any sittir change, are the raw stage. The authored rules are
+as evaluated before any semmetree change, are the raw stage. The authored rules are
 the evaluated grammar's own, with `rules:` applied. Witnesses that claim what
 upstream derives are judged against the upstream rules. Only
 `'accepts-invalid-syntax'` and `'ruled-narrowing'` also read the authored rules, to show the authored
@@ -609,13 +609,13 @@ not. For each witness:
   the `form`;
 - for a reserved set, that rule must derive the `form` without the set
   (`withoutSet`).
-The authored check also follows every rule sittir added, hidden or not (any rule
+The authored check also follows every rule semmetree added, hidden or not (any rule
 upstream does not declare). An authored body that moves the excluded form into
 a minted variant still accepts it, so it counts as deriving it. Upstream's own
 symbols stay items, as in the upstream check. A failure on any of these is a
 `rule-cause-mismatch`. Rules alone cannot show
 what the built parser does, so the reauthor-witness test parses every witness
-text with both parsers. Upstream's must accept it. Sittir's parses the text
+text with both parsers. Upstream's must accept it. Semmetree's parses the text
 between two valid statements of the grammar and must report an error. Every
 error must lie within the witness's text, and both surrounding statements must
 parse clean, so a recovery that swallows a neighbour fails.
@@ -710,7 +710,7 @@ The `rules:` entries the hand-written rule ratchet counts, sorted: every undecla
 
 - **A reauthored rule** is verified when every cause is witnessed (`isWitnessVerified`).
 - **A serving helper** (`vocabulary({ serves }, body)`) is verified when its `ServingVerdict` is witnessed and linked, and only then: it is explained by the reauthoring it serves, so what else reaches it neither keeps nor gives its verification.
-- **Any other helper** is verified by the rules reaching it. Those are found by walking up the evaluated references (`RawGrammar.references`) from the helper to its referrers. The walk passes through the rules sittir minted (any rule upstream does not declare and the grammar does not author: a variant, a copy, a lifted helper) and stops at the first authored or upstream rule on each path. A copy sittir minted counts, for a reference its source makes too, as the rule it copies (`dsl/automatic-variants.ts::copyBaseOf`), so the walk stops there when that rule is authored or upstream. A reference only the copy makes was put there by the rule that edits the copy, so the walk goes on to the rules that reach the copy. A copy the grammar authors as its own `rules:` entry counts as itself. The helper is verified when there is at least one such rule and every one is a verified reauthoring or a verified helper (a fixed point that only removes). A helper an upstream rule or an unverified declaration reaches stays counted, and so does one no rule reaches.
+- **Any other helper** is verified by the rules reaching it. Those are found by walking up the evaluated references (`RawGrammar.references`) from the helper to its referrers. The walk passes through the rules semmetree minted (any rule upstream does not declare and the grammar does not author: a variant, a copy, a lifted helper) and stops at the first authored or upstream rule on each path. A copy semmetree minted counts, for a reference its source makes too, as the rule it copies (`dsl/automatic-variants.ts::copyBaseOf`), so the walk stops there when that rule is authored or upstream. A reference only the copy makes was put there by the rule that edits the copy, so the walk goes on to the rules that reach the copy. A copy the grammar authors as its own `rules:` entry counts as itself. The helper is verified when there is at least one such rule and every one is a verified reauthoring or a verified helper (a fixed point that only removes). A helper an upstream rule or an unverified declaration reaches stays counted, and so does one no rule reaches.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::statesInWords`
 
@@ -902,7 +902,7 @@ The cause code for a rule with a gap in its semantics.
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::RuleCausesInput`
 
-The input the rule-causes diagnostics read. `raw` carries, when the caller has them, the references and stages the serving verdicts read (`servingVerdicts`), so the gate and the ratchet judge from one derivation, and the reserved sets' causes. `upstream` and `authored` are the two grammars the witnesses derive in (`WordGrammar`). `upstreamParser` is upstream's parser, built from `.sittir/upstream.wasm`, which reads each `'rejects-valid-syntax'` witness's text; the compile passes it when a witness is judged by text (`judgesWitnessText`).
+The input the rule-causes diagnostics read. `raw` carries, when the caller has them, the references and stages the serving verdicts read (`servingVerdicts`), so the gate and the ratchet judge from one derivation, and the reserved sets' causes. `upstream` and `authored` are the two grammars the witnesses derive in (`WordGrammar`). `upstreamParser` is upstream's parser, built from `.smtree/upstream.wasm`, which reads each `'rejects-valid-syntax'` witness's text; the compile passes it when a witness is judged by text (`judgesWitnessText`).
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::ServingVerdict`
 
@@ -945,7 +945,7 @@ Whether any part of a rule needs a sentinel (`dsl/primitives/role.ts::needsSenti
 
 ### `packages/codegen/src/compiler/diagnostics/rule-causes.ts::judgesWitnessText`
 
-Whether a witness of the grammar is judged by parsing: a `'rejects-valid-syntax'` cause, or a narrowing cause in a grammar that declares a sentinel. `compiler/compile.ts::compileGrammar` loads the parsers only then, so any other grammar compiles without `.sittir/upstream.wasm`.
+Whether a witness of the grammar is judged by parsing: a `'rejects-valid-syntax'` cause, or a narrowing cause in a grammar that declares a sentinel. `compiler/compile.ts::compileGrammar` loads the parsers only then, so any other grammar compiles without `.smtree/upstream.wasm`.
 
 ### `packages/codegen/src/compiler/diagnostics/placement.ts::placementRecords`
 
@@ -979,11 +979,11 @@ What `tokenTies` found: whether any pattern token sits under two or more `token.
 
 ### `packages/codegen/src/compiler/diagnostics/empty-choice.ts::emptyChoicesOf`
 
-Every empty choice in a set of rules, as `EmptyChoice`s in rule order and walk order (`rule-positions.ts::rulePositionsOf`): each empty `CHOICE` (`dsl/rule-patterns.ts::isEmptyChoice`) at its own path, and each record of a node's own `emptyChoices` annotation (`types/rule.ts::RuleAnnotations`) at that node's path, the node being the record's carrier. A record is the erased choice's identity (`dsl/annotations.ts::emptyChoiceIdentity`), as an empty `CHOICE` read here is, so two erased choices on one carrier are listed twice, and only a true copy, one identity reached twice at one position, is listed once. `canonicalGrammar` runs it on the rules it is handed, before its fold. There an empty `CHOICE` still comes only from an empty choice, authored or minted: sittir's `blank()` builds `BLANK`, and evaluate's `choice` rewrites no choice. After the fold a blank is an empty `CHOICE` too, so the two can no longer be told apart.
+Every empty choice in a set of rules, as `EmptyChoice`s in rule order and walk order (`rule-positions.ts::rulePositionsOf`): each empty `CHOICE` (`dsl/rule-patterns.ts::isEmptyChoice`) at its own path, and each record of a node's own `emptyChoices` annotation (`types/rule.ts::RuleAnnotations`) at that node's path, the node being the record's carrier. A record is the erased choice's identity (`dsl/annotations.ts::emptyChoiceIdentity`), as an empty `CHOICE` read here is, so two erased choices on one carrier are listed twice, and only a true copy, one identity reached twice at one position, is listed once. `canonicalGrammar` runs it on the rules it is handed, before its fold. There an empty `CHOICE` still comes only from an empty choice, authored or minted: semmetree's `blank()` builds `BLANK`, and evaluate's `choice` rewrites no choice. After the fold a blank is an empty `CHOICE` too, so the two can no longer be told apart.
 
 ### `packages/codegen/src/compiler/diagnostics/empty-choice.ts::emptyChoiceRecords`
 
-One blocking `empty-choice` diagnostic per stamped `EmptyChoice` (`RawGrammar.emptyChoices`), naming the rule and the path, with the path in `details`. The two runtimes read an empty choice differently: tree-sitter as matching nothing (a production that holds one is dropped), sittir's `isBlank` as matching the empty string. Refusing it keeps every reader of the IR, the placement check's alias count included, on one reading. `evaluateRecords` raises it, so a grammar's diagnosis and each stage's diagnosis both refuse it. The proposal is `blank()` for an alternative that matches the empty string.
+One blocking `empty-choice` diagnostic per stamped `EmptyChoice` (`RawGrammar.emptyChoices`), naming the rule and the path, with the path in `details`. The two runtimes read an empty choice differently: tree-sitter as matching nothing (a production that holds one is dropped), semmetree's `isBlank` as matching the empty string. Refusing it keeps every reader of the IR, the placement check's alias count included, on one reading. `evaluateRecords` raises it, so a grammar's diagnosis and each stage's diagnosis both refuse it. The proposal is `blank()` for an alternative that matches the empty string.
 
 ### `packages/codegen/src/compiler/diagnostics/flagged-pattern.ts::flaggedPatternsOf`
 

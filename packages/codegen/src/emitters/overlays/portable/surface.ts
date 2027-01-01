@@ -36,7 +36,7 @@ export function emitPortableSurface({ nodeType, namespaces, aliases, root, kindI
 	return [
 		GENERATED_HEADER,
 		'',
-		"import type { PortableGuard } from '@sittir/types';",
+		"import type { PortableGuard } from '@semmetree/types';",
 		`import type { TSKindId } from '${moduleSpecifier(PORTABLE_SURFACE_FILE, 'kinds.ts')}';`,
 		`import type { ${nodeType} } from '${moduleSpecifier(PORTABLE_SURFACE_FILE, 'types.ts')}';`,
 		'',

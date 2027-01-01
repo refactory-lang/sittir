@@ -3,7 +3,7 @@
 // what it held. The expression inside an interpolation still takes one, since
 // the language reads comments there, and so does the string as a whole.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import { languageByName } from '../src/languages.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */

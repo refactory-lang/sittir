@@ -15,7 +15,7 @@
 
 import { assembledRuleOf, compileGrammarOf } from '../codegen-surface.ts';
 import type { AssembledNode, Compilation } from '../codegen-surface.ts';
-import { stableGrammars } from '@sittir/codegen/grammars';
+import { stableGrammars } from '@semmetree/codegen/grammars';
 
 export interface AssembleShapeCensusOptions {
 	grammar: string;

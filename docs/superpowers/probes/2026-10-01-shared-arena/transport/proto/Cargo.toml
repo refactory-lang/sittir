@@ -1,4 +1,4 @@
-# Probe workspace for the transport refresh of the shared-arena design. Not sittir code.
+# Probe workspace for the transport refresh of the shared-arena design. Not semmetree code.
 [workspace]
 resolver = "2"
 members = ["slot-derive", "probe", "synthetic"]

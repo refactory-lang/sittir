@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import python from '@sittir/python';
+import python from '@semmetree/python';
 import { createEngine } from '../src/create-engine.ts';
 import { portableOn, sharedEngine } from '../src/testing.ts';
 

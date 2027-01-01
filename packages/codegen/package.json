@@ -1,5 +1,5 @@
 {
-	"name": "@sittir/codegen",
+	"name": "@semmetree/codegen",
 	"version": "0.1.0",
 	"private": true,
 	"description": "Generate typed IR builders from tree-sitter grammars",
@@ -101,15 +101,15 @@
 		"generate:all": "pnpm run generate:rust && pnpm run generate:ts && pnpm run generate:python"
 	},
 	"dependencies": {
-		"@sittir/model": "workspace:*",
-		"@sittir/types": "workspace:*",
-		"@sittir/common": "workspace:*",
+		"@semmetree/model": "workspace:*",
+		"@semmetree/types": "workspace:*",
+		"@semmetree/common": "workspace:*",
 		"oxfmt": "^0.45.0"
 	},
 	"devDependencies": {
 		"@ast-grep/wasm": "^0.42.1",
-		"@sittir/scm": "workspace:*",
-		"@sittir/typescript": "workspace:*",
+		"@semmetree/scm": "workspace:*",
+		"@semmetree/typescript": "workspace:*",
 		"@types/node": "^25.6.0",
 		"@types/semver": "^7.8.0",
 		"semver": "^7.8.6",

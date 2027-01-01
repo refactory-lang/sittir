@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { sharedEngine } from '@sittir/common/testing';
-import { dataOf } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { sharedEngine } from '@semmetree/common/testing';
+import { dataOf } from '@semmetree/common/utils';
 import csharp from '../src/index.ts';
 
 const cs = await sharedEngine(() => createEngine(csharp, { nodeStorage: 'object' }));

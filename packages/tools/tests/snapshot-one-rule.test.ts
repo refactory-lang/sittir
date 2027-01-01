@@ -1,7 +1,7 @@
 import { afterAll, describe, expect, it } from 'vitest';
-import { createEngine, snapshotOf } from '@sittir/common';
-import { ERROR_KIND_ID } from '@sittir/model/error-kind';
-import { recordOf, storedSlotValues } from '@sittir/common/utils';
+import { createEngine, snapshotOf } from '@semmetree/common';
+import { ERROR_KIND_ID } from '@semmetree/model/error-kind';
+import { recordOf, storedSlotValues } from '@semmetree/common/utils';
 import python from '../../python/src/index.ts';
 import rust from '../../rust/src/index.ts';
 import typescript from '../../typescript/src/index.ts';

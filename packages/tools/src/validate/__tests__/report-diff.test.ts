@@ -28,7 +28,7 @@ const rep = (rows: readonly ValidationReportEntry[], grammars: ValidationReport[
 
 let dir: string;
 beforeEach(() => {
-	dir = mkdtempSync(join(tmpdir(), 'sittir-report-diff-'));
+	dir = mkdtempSync(join(tmpdir(), 'semmetree-report-diff-'));
 });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 

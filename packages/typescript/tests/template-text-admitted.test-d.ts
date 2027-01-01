@@ -2,11 +2,11 @@
  * Type-level pins: a template literal type's bare text builds template characters, so a text that spells a predefined
  * type stays admitted.
  *
- * Compile-time only: `pnpm --filter @sittir/typescript type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/typescript type-check`.
  */
 
 import typescript from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const ts = await createEngine(typescript);
 

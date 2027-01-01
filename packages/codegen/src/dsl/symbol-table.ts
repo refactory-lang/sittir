@@ -18,20 +18,20 @@ import {
 	SUPERTYPE,
 	SYMBOL,
 	TOKEN
-} from '@sittir/model/rule-types'; // @rule-type-consts
-import type { AnyRule } from '@sittir/model/rule';
-import type { RuleAnnotations } from '@sittir/model/rule-annotations-brand';
-import type { GrammarJson, GrammarRule } from '@sittir/model/grammar-json';
+} from '@semmetree/model/rule-types'; // @rule-type-consts
+import type { AnyRule } from '@semmetree/model/rule';
+import type { RuleAnnotations } from '@semmetree/model/rule-annotations-brand';
+import type { GrammarJson, GrammarRule } from '@semmetree/model/grammar-json';
 import type { ParserLanguage } from '../engine-loader.ts';
 import type { ParserRecord } from '../transpile/compile-parser.ts';
 import { assertNever } from '../polymorph-variant.ts';
 import { collectFixedLiteral, terminalContentOf, type RuleListEntry, type SymbolFacts, symbolFactsOf, type SymbolSource } from './rule-patterns.ts';
-import { isParserHiddenName } from '@sittir/model/rule-patterns';
+import { isParserHiddenName } from '@semmetree/model/rule-patterns';
 import type { KindParserMetadata, ReservedWordsets } from '../compiler/types.ts';
 import { grammarRootNames } from '../util/reachable-rules.ts';
-import { ERROR_KIND_ID, ERROR_KIND_NAME } from '@sittir/model/error-kind';
+import { ERROR_KIND_ID, ERROR_KIND_NAME } from '@semmetree/model/error-kind';
 import { compareOrdinal } from '../util/ordinal.ts';
-import { findEntryForKindName, findEntryForLiteralText, findOwnKindEntry, isRenamedEntry, type KindEntryLike, treeNameOf } from '@sittir/model/symbol-table';
+import { findEntryForKindName, findEntryForLiteralText, findOwnKindEntry, isRenamedEntry, type KindEntryLike, treeNameOf } from '@semmetree/model/symbol-table';
 
 export interface ParserSymbolTable {
 	readonly symbols: ReadonlyMap<string, CEnumEntry>;
@@ -480,7 +480,7 @@ export interface BuiltParser {
 	readonly language: ParserLanguage;
 	readonly grammar: GrammarJson;
 	readonly record: ParserRecord;
-	readonly sittirDir: string;
+	readonly semmetreeDir: string;
 }
 
 export interface GeneratedIdTables {

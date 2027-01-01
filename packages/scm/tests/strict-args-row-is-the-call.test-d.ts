@@ -4,7 +4,7 @@
  * at every sub-builder path. What is compared, and what counts as a
  * difference, is declared once in the shared support file.
  *
- * Compile-time only: `pnpm --filter @sittir/scm type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/scm type-check`.
  */
 
 import type { Expect, IsNever, RowDiffersFromCall, SubBuilderDiffersFromRow } from '../../types/tests/support/row-is-the-call.ts';

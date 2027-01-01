@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import regex from '../src/index.ts';
 
 it('an engine for a grammar with no indent unit refuses an indent option', async () => {

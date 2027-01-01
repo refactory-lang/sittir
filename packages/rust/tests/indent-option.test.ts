@@ -2,7 +2,7 @@
 // admits (`IndentChar`, here ' ' and '\t'): checked whole at compile time
 // where the unit is a literal, and at engine construction for any string.
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import rust from '../src/index.ts';
 
 const rs = await createEngine(rust);

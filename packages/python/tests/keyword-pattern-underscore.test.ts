@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { sharedEngine } from '@sittir/common/testing';
+import { createEngine } from '@semmetree/common';
+import { sharedEngine } from '@semmetree/common/testing';
 import python from '../src/index.ts';
 
 const SOURCES = ['match x:\n    case C(_=y): pass\n', 'match x:\n    case C(p, _=_, b=1): pass\n'];

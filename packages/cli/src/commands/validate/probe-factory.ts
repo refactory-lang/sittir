@@ -13,7 +13,7 @@ export const probeFactory: CommandModule = {
 					.default('raw')
 			)
 			.action(async (grammars: string[], opts: { surface: 'raw' | 'ir' }) => {
-				const { runProbeFactoryCli } = await import('@sittir/tools');
+				const { runProbeFactoryCli } = await import('@semmetree/tools');
 				await runProbeFactoryCli(grammars, 'native', opts.surface);
 			});
 	}

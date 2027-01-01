@@ -9,7 +9,7 @@ export const astDiff: CommandModule = {
 			.argument('<a>', 'First file')
 			.argument('<b>', 'Second file')
 			.action(async (a: string, b: string, opts: { grammar?: string }) => {
-				const { astDiff: runAstDiff } = await import('@sittir/tools');
+				const { astDiff: runAstDiff } = await import('@semmetree/tools');
 				const code = await runAstDiff({ grammar: opts.grammar ?? 'rust', a, b });
 				if (code !== 0) process.exitCode = code;
 			});

@@ -16,23 +16,23 @@ import { isLiteralOnlyRule } from '../../dsl/rule-transforms.ts';
 import { boundNameOf } from '../../dsl/bind.ts';
 import type { RawGrammar, LinkedGrammar, NormalizedGrammar, ReservedWordsets, RuleCatalog } from '../types.ts';
 import { collectGeneratedKindEntries, predictedEntriesOf, predictedIdTablesOf, renameAwareSymbolSource, reservedWordset, type GeneratedIdTables } from '../../dsl/symbol-table.ts';
-import type { KindEntryLike } from '@sittir/model/symbol-table';
+import type { KindEntryLike } from '@semmetree/model/symbol-table';
 import type { CompilerDiagnostic, PickDiagnosticCode } from '../../types/diagnostics.ts';
-import type { Diagnostic, GrammarDiagnostic } from '@sittir/model/diagnostics';
+import type { Diagnostic, GrammarDiagnostic } from '@semmetree/model/diagnostics';
 import { diagnoseDistributedAliases, diagnoseInlineTokenAliases, diagnoseMixedDisplayUnions } from './alias-distributed.ts';
 import { emptyChoiceRecords } from './empty-choice.ts';
 import { flaggedPatternRecords } from './flagged-pattern.ts';
 import { listMinimumShapeRecords } from './list-minimum-shapes.ts';
 import { patternBacktrackingRecords } from './pattern-backtracking.ts';
 import { isTerminalRootRule, ruleListParts, symbolFactsOf } from '../../dsl/rule-patterns.ts';
-import { isParserHiddenName } from '@sittir/model/rule-patterns';
-import { ALIAS, SYMBOL } from '@sittir/model/rule-types';
+import { isParserHiddenName } from '@semmetree/model/rule-patterns';
+import { ALIAS, SYMBOL } from '@semmetree/model/rule-types';
 import { eofPlacements } from '../../dsl/eof-placement.ts';
 import { rootRuleName } from '../../util/reachable-rules.ts';
-import type { Rule } from '@sittir/model/rule';
+import type { Rule } from '@semmetree/model/rule';
 import { lineTerminated, triviaKinds } from '../model/trivia.ts';
 import { indentChars } from '../model/layout-kinds.ts';
-import { indentProblemOf } from '@sittir/model/layout-kinds';
+import { indentProblemOf } from '@semmetree/model/layout-kinds';
 
 import { displayedKinds } from '../model/display-name.ts';
 import { readOptionsBlock } from '../../dsl/wire/options-block.ts';
@@ -40,7 +40,7 @@ import type { NodeMap } from '../types.ts';
 import { ENRICH_SHAPES } from '../../dsl/enrich-shapes.ts';
 import { SITE_EDITS_KEY } from '../../dsl/wire/wire.ts';
 import { unresolvedEnumTextsOf } from '../model/field-storage.ts';
-import { blockedRecords, type DiagnosticFloors } from '@sittir/model/grammar-diagnostics';
+import { blockedRecords, type DiagnosticFloors } from '@semmetree/model/grammar-diagnostics';
 
 
 export interface AssembledDiagnosis {
@@ -139,7 +139,7 @@ export function fromStaleParser(grammar: string, wasmPath: string, reason: strin
 		code: 'stale-parser',
 		severity: 'error',
 		grammar,
-		message: `the parser at ${wasmPath} cannot be read: ${reason}. Run a full \`sittir gen --grammar ${grammar} --all\`, without --skip-ts-chain, to build it from the grammar`,
+		message: `the parser at ${wasmPath} cannot be read: ${reason}. Run a full \`semmetree gen --grammar ${grammar} --all\`, without --skip-ts-chain, to build it from the grammar`,
 		canProceed: false,
 		details: { wasmPath, reason }
 	};
@@ -151,7 +151,7 @@ export function fromStaleJoinSeams(grammar: string, path: string, moved: readonl
 		code: 'join-seams-stale',
 		severity: 'error',
 		grammar,
-		message: `the join seams at ${path} were derived for other ${moved.join(', ')}. Run \`sittir gen --grammar ${grammar} --all\` to re-derive them`,
+		message: `the join seams at ${path} were derived for other ${moved.join(', ')}. Run \`semmetree gen --grammar ${grammar} --all\` to re-derive them`,
 		canProceed: false,
 		details: { path, moved }
 	};
@@ -163,7 +163,7 @@ export function fromMissingParserTables(grammar: string, parserCPath: string): G
 		code: 'missing-parser-tables',
 		severity: 'error',
 		grammar,
-		message: `no parser at ${parserCPath} to read the kind-id and field-id tables from. Run \`sittir gen --grammar ${grammar} --ts-generate\` (or a full \`gen --all\` without --skip-ts-chain) to write it`,
+		message: `no parser at ${parserCPath} to read the kind-id and field-id tables from. Run \`semmetree gen --grammar ${grammar} --ts-generate\` (or a full \`gen --all\` without --skip-ts-chain) to write it`,
 		canProceed: false,
 		details: { parserCPath }
 	};
@@ -300,7 +300,7 @@ export function unresolvedEnumTextDiagnostics(grammar: string, nodeMap: NodeMap)
 					ownerKind,
 					slotName: slot.name,
 					message: `kind '${ownerKind}': ${slot.name} stores ${texts.map((text) => JSON.stringify(text)).join(', ')} as a kind id, but no single token carries that text.`,
-					proposal: `An enum value is exactly one token. Give each alternative that spells several tokens its own kind with variant(...) in grammar.sittir.ts.`,
+					proposal: `An enum value is exactly one token. Give each alternative that spells several tokens its own kind with variant(...) in grammar.smtree.ts.`,
 					canProceed: false,
 					details: { texts }
 				}
@@ -338,7 +338,7 @@ export function hiddenTerminalNonliteralDiagnostics(grammar: RawGrammar): Gramma
 		ownerKind,
 		message: `kind '${ownerKind}' references the hidden terminal '${target}' bare; its text has no kind the parse tree reports.`,
 		proposal: externals.has(target)
-			? `Give the scanner token '${target}' its text under renderAs in grammar.sittir.ts: renderAs: (_$) => ({ ${target}: string(…) }).`
+			? `Give the scanner token '${target}' its text under renderAs in grammar.smtree.ts: renderAs: (_$) => ({ ${target}: string(…) }).`
 			: `Give the text a visible rule of its own with a rule() patch.`,
 		canProceed: false,
 		details: { target }
@@ -415,7 +415,7 @@ export function triviaLineEndDiagnostics(grammar: string, nodeMap: NodeMap): Gra
 			grammar,
 			ownerKind: kind,
 			message: `trivia kind '${kind}' ends in an external token with no render rule, so whether it ends its line cannot be read from the grammar.`,
-			proposal: `Author a render-only rule for the external token in grammar.sittir.ts, giving the text it scans.`,
+			proposal: `Author a render-only rule for the external token in grammar.smtree.ts, giving the text it scans.`,
 			canProceed: false
 		}));
 }

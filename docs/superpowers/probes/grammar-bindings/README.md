@@ -1,6 +1,6 @@
 # grammar.bindings.ts prototype
 
-`grammar.sittir.ts` runs in full, enrich included, as the base. A generated `grammar.bindings.ts` (from `bindings.scm`, in base names) applies last through `bind(base, binding)`. Both pipelines see only the bound grammar: tree-sitter loads it through `.sittir/grammar.js`, and sittir's `evaluate` through the package entry. `{ unbound: true }` evaluates the base layer alone.
+`grammar.smtree.ts` runs in full, enrich included, as the base. A generated `grammar.bindings.ts` (from `bindings.scm`, in base names) applies last through `bind(base, binding)`. Both pipelines see only the bound grammar: tree-sitter loads it through `.smtree/grammar.js`, and semmetree's `evaluate` through the package entry. `{ unbound: true }` evaluates the base layer alone.
 
 The question is convergence: how close the bound grammar brings the low-level surface (kind names, field names) to the vocabulary, while parsing exactly what the base parses. Its answer feeds one decision: whether the portable API becomes a typed view over the low-level nodes, one runtime on bound names. [What the portable surface still adds](#what-the-portable-surface-still-adds) lists what such a view would carry on top.
 
@@ -182,13 +182,13 @@ In [What the portable surface still adds](#what-the-portable-surface-still-adds)
 
 ## Round 4
 
-Measured on current master with the binding written as patch sets (`bindings({ patches, renames, splits })`). The checked-in state is bindings off; `grammar.sittir.ts` passes `bindings` only while a bound run is measured.
+Measured on current master with the binding written as patch sets (`bindings({ patches, renames, splits })`). The checked-in state is bindings off; `grammar.smtree.ts` passes `bindings` only while a bound run is measured.
 
 ### What changed
 
 - **Seating is a node fact.** A hoisted group seats on its parent unless the parser declares it a supertype (`seatedOf`), and every reader takes `node.seated`. Patches carry `hoisted` like every other property, so a field-only patch no longer loses it.
 - **typescript `variable_declarator` keeps its `plain`/`definite` arms.** The portable surface presents both as `declaration.variable`, with `definite` set by which arm parsed: the view maps two low-level kinds onto one vocabulary kind. The arms stay residue in the generator (an alias target names a base rule the binding renames away), and round 3's merge row no longer applies.
-- **Options follow binding patches.** Wire records each binding patch's effect (a field renamed, a child or token wrapped, a kind aliased), and `sittirGrammar` rewrites the authored option paths with them before the kinds are renamed. The keys this moves: rust `module statements:/(impl_item_body)/after` (alias), typescript `optional_parameter "?"/before` (token wrap), python `comparison_operator/comparators:/separator` (alias) and `try_statement/except_clauses:/separator` (field rename).
+- **Options follow binding patches.** Wire records each binding patch's effect (a field renamed, a child or token wrapped, a kind aliased), and `semmetreeGrammar` rewrites the authored option paths with them before the kinds are renamed. The keys this moves: rust `module statements:/(impl_item_body)/after` (alias), typescript `optional_parameter "?"/before` (token wrap), python `comparison_operator/comparators:/separator` (alias) and `try_statement/except_clauses:/separator` (field rename).
 - **Payload pins are measured in emitted names.** A bound build settles its own pin list; the base list is unchanged. Pins that move with a rename only change spelling (`FloatPointTransport` → `FloatNumberLiteralTransport`).
 - **Reparse hosts are bound names.** The authored `reparseHosts` block is renamed with the grammar. A split kind with no host of its own reparses inside its placement's owner (`wrapRendered`), in both the render-and-reparse step and the factory row's host check.
 - **Provenance is stamped.** Link carries `{ renamedFrom, splitFrom }` as one `provenance` object; each node stamps both once, and the node model serializes them. A clone's `splitFrom` names its source kind's bound name. The tools read provenance from the node model (`parseNodeModel`, `loadBoundNameOf`) and never re-evaluate the grammar for it. Bound node models record rust 100 renamed and 6 split kinds, typescript 102 renamed, python 79 renamed.
@@ -262,13 +262,13 @@ These hold with bindings on and pass in the checked-in state:
 
 | file | what it does |
 | --- | --- |
-| `generate-bindings.mts` | The measurement copy of the grammar-bindings derivation: derives grammar bindings from `bindings.scm` and prints convergence and the residue with reasons. Flags: `--out <file>` (write the grammar-bindings module there; it never writes the package's own `grammar.bindings.ts`), `--no-aliases`, `--no-splits`, `--no-externals`, `--clone-shared` (measures the shared-hidden-rule clones; the result is not a binding to keep), `--record <file>`, `--verbose`. Production writes `packages/<grammar>/grammar.bindings.ts` (the grammar bindings, the claim rows and their hash) through `sittir tool bindings-inventory --write`, whose derivation is `packages/codegen/src/bindings/grammar-bindings.ts`. |
+| `generate-bindings.mts` | The measurement copy of the grammar-bindings derivation: derives grammar bindings from `bindings.scm` and prints convergence and the residue with reasons. Flags: `--out <file>` (write the grammar-bindings module there; it never writes the package's own `grammar.bindings.ts`), `--no-aliases`, `--no-splits`, `--no-externals`, `--clone-shared` (measures the shared-hidden-rule clones; the result is not a binding to keep), `--record <file>`, `--verbose`. Production writes `packages/<grammar>/grammar.bindings.ts` (the grammar bindings, the claim rows and their hash) through `semmetree tool bindings-inventory --write`, whose derivation is `packages/codegen/src/bindings/grammar-bindings.ts`. |
 | `parser-neutrality.py` | Compares two parser.c files: the define counts, the byte sizes, and the lines that still differ after bound names map back. |
 | `dump-corpus.mts` | Writes each corpus entry to its own file for `tree-sitter parse`. |
 | `tree-neutrality.py` | Compares the base and bound parse trees after mapping kinds, fields, wrap fields, aliases, split arms and clones back. |
 | `rule-id-stability.mts` | `snapshot` writes the base ids, and `compare` checks the bound run against them. |
 | `population-diff.py` | Attributes a change in the from/cov validators' population to kinds. |
-| `base-<grammar>/` | The base snapshot: parser.c, grammar.json, node-types.json, resolutions.json, rule-ids.json and the `.sittir` folder (typescript also needs `common/` beside it for its scanner header). |
+| `base-<grammar>/` | The base snapshot: parser.c, grammar.json, node-types.json, resolutions.json, rule-ids.json and the `.smtree` folder (typescript also needs `common/` beside it for its scanner header). |
 | `nosplit-rust/` | rust's round-2 parser and binding without splits. |
 
 ## Run
@@ -278,14 +278,14 @@ From the worktree root. Each base snapshot is taken with the grammar's `grammar.
 ```bash
 P=docs/superpowers/probes/grammar-bindings
 G=rust EXT=rs   # typescript ts, python py
-SITTIR_INTERNAL_CODEGEN_RUN=1 pnpm exec tsx packages/cli/src/cli.ts tool bindings-inventory --write
-SITTIR_INTERNAL_CODEGEN_RUN=1 pnpm exec tsx packages/cli/src/cli.ts gen --grammar $G --all --output packages/$G/src
-python3 $P/parser-neutrality.py $P/base-$G/parser.c packages/$G/.sittir/src/parser.c packages/$G/grammar.bindings.ts
-python3 $P/population-diff.py $P/base-$G/node-types.json packages/$G/.sittir/src/node-types.json packages/$G/grammar.bindings.ts
-(cd $P && SITTIR_INTERNAL_CODEGEN_RUN=1 pnpm exec tsx rule-id-stability.mts $G compare base-$G/rule-ids.json)
+SMTREE_INTERNAL_CODEGEN_RUN=1 pnpm exec tsx packages/cli/src/cli.ts tool bindings-inventory --write
+SMTREE_INTERNAL_CODEGEN_RUN=1 pnpm exec tsx packages/cli/src/cli.ts gen --grammar $G --all --output packages/$G/src
+python3 $P/parser-neutrality.py $P/base-$G/parser.c packages/$G/.smtree/src/parser.c packages/$G/grammar.bindings.ts
+python3 $P/population-diff.py $P/base-$G/node-types.json packages/$G/.smtree/src/node-types.json packages/$G/grammar.bindings.ts
+(cd $P && SMTREE_INTERNAL_CODEGEN_RUN=1 pnpm exec tsx rule-id-stability.mts $G compare base-$G/rule-ids.json)
 pnpm exec tsx $P/dump-corpus.mts $G "$OUT/corpus" $EXT
 # tree-sitter caches the compiled parser by grammar name, so give each side its own TREE_SITTER_LIBDIR:
-(cd $P/base-$G/sittir && for f in "$OUT"/corpus/*.$EXT; do TREE_SITTER_LIBDIR="$OUT/lib-base" tree-sitter parse "$f"; done) > "$OUT/base.txt"
-(cd packages/$G/.sittir && for f in "$OUT"/corpus/*.$EXT; do TREE_SITTER_LIBDIR="$OUT/lib-bound" tree-sitter parse "$f"; done) > "$OUT/bound.txt"
+(cd $P/base-$G/semmetree && for f in "$OUT"/corpus/*.$EXT; do TREE_SITTER_LIBDIR="$OUT/lib-base" tree-sitter parse "$f"; done) > "$OUT/base.txt"
+(cd packages/$G/.smtree && for f in "$OUT"/corpus/*.$EXT; do TREE_SITTER_LIBDIR="$OUT/lib-bound" tree-sitter parse "$f"; done) > "$OUT/bound.txt"
 python3 $P/tree-neutrality.py "$OUT/base.txt" "$OUT/bound.txt" packages/$G/grammar.bindings.ts
 ```

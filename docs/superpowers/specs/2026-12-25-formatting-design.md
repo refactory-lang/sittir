@@ -1,6 +1,6 @@
 # Formatting
 
-How sittir decides the whitespace and the optional tokens it writes, what a caller can set, how a style is taken from files, and how whole files are formatted.
+How semmetree decides the whitespace and the optional tokens it writes, what a caller can set, how a style is taken from files, and how whole files are formatted.
 
 **Status:** approved by the user (2026-12-25). What isn't built is marked here and in its section.
 
@@ -69,7 +69,7 @@ There is no level for a file or a parse: an engine doesn't know files, and a nod
 
 ## 3. Addresses
 
-A grammar declares its formatting in the `options` block of `grammar.sittir.ts`. A key is a path from a kind to a place, in the path language of `edits`:
+A grammar declares its formatting in the `options` block of `grammar.smtree.ts`. A key is a path from a kind to a place, in the path language of `edits`:
 
 | address | the place |
 | --- | --- |
@@ -228,7 +228,7 @@ Only the writer can decide it: whether an optional neighbour is there depends on
 
 **A token whose text varies is marked by its own kind.** A whole number before a `.` would read on into a longer number, so `1.toFixed()` is written `1 .toFixed()`; `1.5` and `0x1` are tokens of other kinds and need no space. The place before the `.` can't carry the mark, because a name that ends in a digit can stand there too, and `a1.b` must stay as it is. The generator therefore tries such a token with one text for each character it can end in, and a place's mark counts only after punctuation.
 
-The result is `.sittir/join-seams.json` in each grammar, one record per line, stamped with the hashes of the parser and of the facts the parser doesn't hold (the user, 2026-11-13). Generation derives it again when a hash differs, and a test derives every grammar anew, because no hash sees a change of the derivation itself.
+The result is `.smtree/join-seams.json` in each grammar, one record per line, stamped with the hashes of the parser and of the facts the parser doesn't hold (the user, 2026-11-13). Generation derives it again when a hash differs, and a test derives every grammar anew, because no hash sees a change of the derivation itself.
 
 One table for the whole grammar, without places, isn't enough: tried on the corpora, it repaired nothing and put a space into six outputs that were right.
 
@@ -246,7 +246,7 @@ One table for the whole grammar, without places, isn't enough: tried on the corp
 
 The first fact is derived with the joins of section 6: a space is put into the gap, the text is parsed again, and if the space ends up inside a token, or the parse fails, the gap takes nothing. It is never written by hand in a grammar.
 
-*Not built: line breaks that mean something.* Today `returnStatement: { returnKeyword: { after: kinds.Newline } }` compiles and writes `return⏎x;`, which is two statements. Under `statements: { terminator: kinds.AutomaticSemicolon }` the statements `a;` and `(b);` come out as `a⏎(b)`, which is one. What a grammar has to say about this it says once, in `grammar.sittir.ts` and never as an option (the user, 2026-10-08). From it the generator derives one fact for each gap, **whether a line may end there**. The options, the line width and the place of a comment (section 5) all read that fact. Where the gap's neighbours disagree, it is no: a break that isn't written, or a comment that goes to the end of its line, is never wrong.
+*Not built: line breaks that mean something.* Today `returnStatement: { returnKeyword: { after: kinds.Newline } }` compiles and writes `return⏎x;`, which is two statements. Under `statements: { terminator: kinds.AutomaticSemicolon }` the statements `a;` and `(b);` come out as `a⏎(b)`, which is one. What a grammar has to say about this it says once, in `grammar.smtree.ts` and never as an option (the user, 2026-10-08). From it the generator derives one fact for each gap, **whether a line may end there**. The options, the line width and the place of a comment (section 5) all read that fact. Where the gap's neighbours disagree, it is no: a break that isn't written, or a comment that goes to the end of its line, is never wrong.
 
 - **Typescript declares the automatic semicolon as the pattern it is:** a line break that no continuing character follows (`(`, `[`, `.`, an operator, a backtick). The rest is derived. Where that token could be read in a gap, the gap takes no line break. Where the next text begins with a continuing character, the writer writes the `;` although the option asks for none.
 - **Typescript marks the other places in its rules.** ECMAScript and `tsc` name the places that take no line break: after `type`, `interface`, `namespace` and `declare`, between the modifiers of a parameter or a type parameter, after `async` and `asserts`, and before a type's `[`, `<` and `extends`. Each has a marker, as `return` and `throw` have. A marker is a token the scanner never gives. It ends an arm of its own beside the rule, `choice(original, seq('return', $._no_line_break, $._refused))`, so it adds almost nothing to the parser. It tells the scanner which place it is in, since many of these words can also be names: `type⏎= 1` is an assignment. The parser then ends the statement there, or refuses the text, as `tsc` does. One place has no marker, the `?` of an optional tuple member (`[T⏎?]`): `tsc` refuses a break there, and a marker for it alone would add 4% to the parser.
@@ -330,7 +330,7 @@ A grammar takes part by declaring `layout: { newline: 'lists' }`. Python can't y
 
 *Not built. Approved as the goal (the user, 2026-12-25).*
 
-`engine.render(node, { reformat: true })` writes a parsed node anew and copies nothing. Two spellings of one type become equal, and sittir can be compared with a formatter. Without it the render of a parsed file stays as it is.
+`engine.render(node, { reformat: true })` writes a parsed node anew and copies nothing. Two spellings of one type become equal, and semmetree can be compared with a formatter. Without it the render of a parsed file stays as it is.
 
 **It takes from the options** every gap, the indentation, and every choice among equal forms: delimiters, separators, a leading `|`, a trailing comma. With a width set it breaks the lists that are too long (the user, 2026-12-25).
 
@@ -400,12 +400,12 @@ For each file, all in native code: read, parse, write anew, compare, write the f
 
 **Measured** against `oxfmt --write` and `oxfmt --check` with 1, 2, 4 and 8 threads, on the same files with the same line ending: time as a ratio, and peak memory. A probe of read, parse, render and write over matter.js (2,410 files, 17.6 MB) took 1.74 s on one thread and 0.33 s on eight.
 
-Not planned: `worker_threads` as a feature of sittir (a caller can run workers), and splitting one file's render across threads, which gained about 5 % in the same probe.
+Not planned: `worker_threads` as a feature of semmetree (a caller can run workers), and splitting one file's render across threads, which gained about 5 % in the same probe.
 
 ## 14. How the writer does it
 
 - **The options are resolved once,** when an engine is made or a call brings its own: every declaration goes into one table with one entry per place, the wider ones first. A render reads a place with one index.
-- **One writer.** Every generated render function writes through `RenderSink`, and `SpacingWriter` (`rust/crates/sittir-core/src/spacing.rs`) is its one implementation. The writer is made once per render, at the root. A copied piece of source goes through it as well.
+- **One writer.** Every generated render function writes through `RenderSink`, and `SpacingWriter` (`rust/crates/semmetree-core/src/spacing.rs`) is its one implementation. The writer is made once per render, at the root. A copied piece of source goes through it as well.
 - **Two outputs.** Without a width the writer's bytes go straight to the result. With one, a list's line is recorded from its opening to the line's end, judged, and written: one line's record and the open lists are all it holds. The choice falls once, when the writer is made, so a render without a width pays nothing. With one, the prototype's writer took 1.7 to 1.8 times as long, 6 to 7 % of a whole render.
 - **Beside a bracket two words can never touch.** The generator could mark such gaps, and the writer would skip its test there. That changes no output, and nobody has measured what it saves.
 
@@ -422,8 +422,8 @@ Considered and dropped:
 
 - **With nothing set, nothing moves.** Every validation row and every generated render stays byte-identical when an option is added, and the paired benchmark stays within its own noise.
 - **Breaking never changes the parse.** Breaking every gap that may break, in every validator case, keeps every count.
-- **No default is only an accident.** `.sittir/seam-census.json` records for each gap where its default comes from. The number of gaps with the bare fallback is known and falls.
-- **How far from the formatter:** `sittir tool default-diff` rebuilds idiomatic source with the default options and names the address behind each difference. `rebuild-gaps` does it for sittir's own generated files.
+- **No default is only an accident.** `.smtree/seam-census.json` records for each gap where its default comes from. The number of gaps with the bare fallback is known and falls.
+- **How far from the formatter:** `semmetree tool default-diff` rebuilds idiomatic source with the default options and names the address behind each difference. `rebuild-gaps` does it for semmetree's own generated files.
 
 ## 16. Later
 

@@ -1,4 +1,4 @@
-// Every combination of up to three atoms at each site (sites.mts), judged by sittir's parser and the
+// Every combination of up to three atoms at each site (sites.mts), judged by semmetree's parser and the
 // language's compiler (the over-acceptance probe's judges). A combination is:
 // - `grammar` when no order of its modifiers parses clean with the site's kind present;
 // - `valid` when some clean order compiles;
@@ -9,7 +9,7 @@
 // A minimal combination the grammar refuses is a `hole` when the builder can still build it: some
 // kind of the site has, in its node model, a slot for every atom (and admits the kind an atom
 // names). The parser then refuses what the builder renders.
-// Usage: tsx census.mts [checkout] — the checkout whose parsers (packages/<g>/.sittir/parser.wasm)
+// Usage: tsx census.mts [checkout] — the checkout whose parsers (packages/<g>/.smtree/parser.wasm)
 // and node models (packages/<g>/src/node-model.json5) are read.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -131,7 +131,7 @@ interface Row {
 
 mkdirSync(join(HERE, 'results'), { recursive: true });
 for (const [grammar, list] of Object.entries(sites)) {
-	const parse = await parserFor(join(CHECKOUT, `packages/${grammar}/.sittir/parser.wasm`));
+	const parse = await parserFor(join(CHECKOUT, `packages/${grammar}/.smtree/parser.wasm`));
 	const nodes = (JSON.parse(readFileSync(join(CHECKOUT, `packages/${grammar}/src/node-model.json5`), 'utf8')) as { nodes: ModelNode[] }).nodes;
 	const model = new Map(nodes.map((n) => [n.kind, n]));
 	const planned = list.flatMap((site) =>

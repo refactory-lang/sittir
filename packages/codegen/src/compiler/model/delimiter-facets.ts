@@ -1,9 +1,9 @@
-import { SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { SEQ, STRING, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
-import type { RenderRule } from '@sittir/model/rule';
+import type { RenderRule } from '@semmetree/model/rule';
 import { contentLeavesOf, freeTextOf, textCanClose, type ModelTrees, type RenderTable } from './delimited.ts';
 import { storageNodeOf, AbstractAssembledCompound, AssembledLeaf, AssembledLexedPattern, isNodeRef, isPatternValue, isTerminalValue, memberOf, storageKindOfRef, type AssembledNode, type AssembledNonterminal, type DelimiterPreference, type FreeTextGate } from './node-map.ts';
-import { type DelimiterArm, type DelimiterFacetRole, type DelimiterFacets } from '@sittir/model/node-model-members';
+import { type DelimiterArm, type DelimiterFacetRole, type DelimiterFacets } from '@semmetree/model/node-model-members';
 import type { NodeMap } from '../types.ts';
 
 type Nodes = ReadonlyMap<string, AssembledNode>;

@@ -10,7 +10,7 @@
 - Trivia placement, the `SourceTable` methods and the engine's tree functions run once, over the interface, in both storages.
 - In arena storage, a parsed tree lives only inside the read call. Afterwards, only the nodes and the source text remain.
 
-**Tech stack:** Rust (`sittir-core`, `sittir-node-macros`), the TypeScript engine in `packages/common`, and the tools' validators and benchmarks.
+**Tech stack:** Rust (`semmetree-core`, `semmetree-node-macros`), the TypeScript engine in `packages/common`, and the tools' validators and benchmarks.
 
 **Spec:** `docs/superpowers/specs/2026-11-06-arena-trees-from-records-design.md`. Read it first. It replaces Task 4 of `docs/superpowers/plans/2026-11-06-trees-as-objects.md`. Tasks 8–13 implement `docs/superpowers/specs/2026-11-08-lock-free-tree-state-design.md`, the lock-free arena state with no `Rc` or `Arc`; read that spec before Task 6.
 
@@ -22,7 +22,7 @@
 - A parse's records live in its `TreeArena` (`arena/rows.rs`), which maps a row to its record.
 - Prototype's spike is in its scratch git (ae1035a over a 2948b9f1c export). It has token spans, hydrate at parse and the record-coverage check. Use it as reference, not as a base.
 
-**Executor:** sittir-prototype. **Reviewer:** sittir-brainstorm, at the end of every task. **Base:** each task is its own PR from `origin/master`, once the one before it has merged. Merges wait for the user's word.
+**Executor:** smtree-prototype. **Reviewer:** smtree-brainstorm, at the end of every task. **Base:** each task is its own PR from `origin/master`, once the one before it has merged. Merges wait for the user's word.
 
 ## Order across the arena work
 
@@ -39,7 +39,7 @@ Alongside, blocking none of these: arena plan Task 7 Step 1 (the measurements), 
 
 The first numbers (4.4–6.9 and 1.34) came from the earlier harness, whose timed loops fell to a lower compiler tier at random, so they aren't comparable.
 
-sittir-prototype fixes both in the next PR after view plan Tasks 2–6 (the maintainer, 2026-12-01), starting from the leaf read path that view plan Task 5 leaves.
+smtree-prototype fixes both in the next PR after view plan Tasks 2–6 (the maintainer, 2026-12-01), starting from the leaf read path that view plan Task 5 leaves.
 
 What a view does after its record's release or its chunk's free, including a freed chunk's number being reused, is owned by view plan Task 4 (the maintainer, 2026-12-01).
 
@@ -81,10 +81,10 @@ What a view does after its record's release or its chunk's free, including a fre
 **Status:** merged as #1135 (16114e186), 2026-11-07.
 
 **Files:**
-- Create: `rust/crates/sittir-core/src/nodes.rs` (the interface, `Kid`, and the tree backer).
-- Modify: `rust/crates/sittir-core/src/trivia_table/place.rs`. `Kid` moves out. `Placer` reads through the interface. `Placer::nodes`, `Lookup` and the tree inside `Source` go.
+- Create: `rust/crates/semmetree-core/src/nodes.rs` (the interface, `Kid`, and the tree backer).
+- Modify: `rust/crates/semmetree-core/src/trivia_table/place.rs`. `Kid` moves out. `Placer` reads through the interface. `Placer::nodes`, `Lookup` and the tree inside `Source` go.
 - Modify: every caller that builds a `Source` or a `Lookup` (`engine.rs`, `read.rs`).
-- Test: `rust/crates/sittir-core/tests/nodes.rs`.
+- Test: `rust/crates/semmetree-core/tests/nodes.rs`.
 
 **Interfaces:**
 - Produces:
@@ -109,8 +109,8 @@ What a view does after its record's release or its chunk's free, including a fre
 - Modify: `trivia_table.rs`. `DepthMembers::of` reads through the interface. In object storage it's still one walk per tree, on first use.
 - Modify: `napi_engine.rs`, the engine's tree functions (`descendants`, `siblings`, `planHolds`, `snapshot`, `text`, `coordinate`, the layout baseline, stored layout, `slotLayouts`, `separatorBefore` and `framedSpan`), plus `ArenaSources`.
 - Modify: `engine.rs` (`error_regions`), which searches through the interface and still goes into only nodes that hold an error.
-- Modify: `nodes.rs`, `read.rs` (`Child`, `survey`) and the node macros (`sittir-node-macros/src/hydrate.rs`, `expand.rs`). `read::Child` folds into `Kid`, so one struct holds a node's facts and one constructor reads them from tree-sitter.
-- Test: `rust/crates/sittir-core/tests/nodes.rs`.
+- Modify: `nodes.rs`, `read.rs` (`Child`, `survey`) and the node macros (`semmetree-node-macros/src/hydrate.rs`, `expand.rs`). `read::Child` folds into `Kid`, so one struct holds a node's facts and one constructor reads them from tree-sitter.
+- Test: `rust/crates/semmetree-core/tests/nodes.rs`.
 
 **Interfaces:**
 - Consumes: Task 2's `Nodes` and `TreeNodes`.
@@ -134,7 +134,7 @@ What a view does after its record's release or its chunk's free, including a fre
 **Status:** merged as #1138 (2dac82347), 2026-11-08.
 
 **Files:**
-- Modify: the hydrate derive (`sittir-node-macros/src/hydrate.rs`) and `arena/hydrate.rs`. Every node of the tree gets a row, records included. That covers anonymous tokens, extras, named units and flags, named children a template writes, and the nodes inside a subtree the hydrate pass doesn't enter: a leaf's interior, an `ERROR`'s children, an extra's children. Such a subtree is walked once for its rows while the tree is still held.
+- Modify: the hydrate derive (`semmetree-node-macros/src/hydrate.rs`) and `arena/hydrate.rs`. Every node of the tree gets a row, records included. That covers anonymous tokens, extras, named units and flags, named children a template writes, and the nodes inside a subtree the hydrate pass doesn't enter: a leaf's interior, an `ERROR`'s children, an extra's children. Such a subtree is walked once for its rows while the tree is still held.
 - Modify: `arena/rows.rs`. A `TreeArena` keeps one dense row per node, 4 words:
   - start;
   - end;
@@ -143,12 +143,12 @@ What a view does after its record's release or its chunk's free, including a fre
   
   A sparse map holds the display kind of each aliased node. A field id that doesn't fit in 10 bits is refused by name when the arena is built. The arena also keeps the tree's depth members (`SurfaceKinds::indent` and `dedent` with their running net), recorded as the hydrate pass meets them. The record backer answers `depth_move` from these, so arena storage never walks the tree for them. A first render spent 71% of its time in that walk.
 - Modify: `nodes.rs`, adding the record backer.
-- Create: `packages/tools/src/validate/backer-parity.ts`, registered as `sittir tool backer-parity`. It's driven by prototype's corpus harness and reads `.ts` files only, never building or running anything from a corpus.
-- Test: `rust/crates/sittir-core/tests/nodes.rs` and `packages/tools/tests/backer-parity.test.ts`.
+- Create: `packages/tools/src/validate/backer-parity.ts`, registered as `semmetree tool backer-parity`. It's driven by prototype's corpus harness and reads `.ts` files only, never building or running anything from a corpus.
+- Test: `rust/crates/semmetree-core/tests/nodes.rs` and `packages/tools/tests/backer-parity.test.ts`.
 
 **Interfaces:**
 - Consumes: Task 2's `Nodes` and `Kid`.
-- Produces: `pub struct RecordNodes<'t>`, built from a `TreeArena`'s rows and the source. It's public because the five-grammar parity test lives in `sittir-parity-tests`. Its `parent` is found from the rows' subtree ends, never with a cursor. It answers every fact of Task 3's `Kid`, and its `missing` and `holds_error` queries, from rows alone.
+- Produces: `pub struct RecordNodes<'t>`, built from a `TreeArena`'s rows and the source. It's public because the five-grammar parity test lives in `semmetree-parity-tests`. Its `parent` is found from the rows' subtree ends, never with a cursor. It answers every fact of Task 3's `Kid`, and its `missing` and `holds_error` queries, from rows alone.
   - The rows are navigation's one source of node facts.
   - A record node's row repeats the bytes its side record also holds. Both are written once, by the hydrate pass, and never change.
   - Records stay word-identical.
@@ -163,7 +163,7 @@ What a view does after its record's release or its chunk's free, including a fre
   - `depth_members_match_the_walk`: for every subtree of the fixtures, the recorded members give the same `between` as `DepthMembers::of`.
 - [x] **Step 2:** Run them. They fail.
 - [x] **Step 3: Implement.** Spans and rows are written during the hydrate pass. The tree is still kept.
-- [x] **Step 4: Run `sittir tool backer-parity`** on matter.js 2078d664893d and next.js 4e5335a00314. 0 differing nodes. Then run the three-way verification in both storages.
+- [x] **Step 4: Run `semmetree tool backer-parity`** on matter.js 2078d664893d and next.js 4e5335a00314. 0 differing nodes. Then run the three-way verification in both storages.
 - [x] **Step 5: Commit:** `feat(arena): records keep token spans and node rows, read through a record backer`.
 
 ### Task 5: Arena render, queries and edits read records; baseline gaps are stamped
@@ -180,7 +180,7 @@ What a view does after its record's release or its chunk's free, including a fre
   - `unit_id`, `delimiter` and `Plan::holds` (descendants, `planHolds`);
   - `read_units`.
   The generated routers take `RecordNodes::kids` as they take `survey`'s children. Snapshot and `readNode` read the node's existing record.
-- Test: `rust/crates/sittir-parity-tests/tests/arena_from_records.rs`, since `sittir-core` can't render a grammar's records.
+- Test: `rust/crates/semmetree-parity-tests/tests/arena_from_records.rs`, since `semmetree-core` can't render a grammar's records.
 
 **Interfaces:**
 - Consumes: Task 4's `RecordNodes`.
@@ -209,7 +209,7 @@ Task 5 planned these reads on records, but its no-tree test covered render, quer
 - Modify: `engine.rs` and `napi_engine.rs`. A leaf asked by index (a query item) is answered from its holder's record. The rows' parent gives the holder, and one native call returns the cell naming the leaf's row. Modify `packages/common/src/engine.ts` (`readObjectAt`) to decode that cell with the decoder record views already use. Nothing new is stamped. Number-part interiors already have records, with `ParsedText` captures.
 - Modify: `read.rs`. A list item's number (holes counted) becomes one function over `Routed`, called by the list read and the units walk.
 - Modify: the units walk runs over `Nodes` in both storages. It takes `slot_routes`' `Route::Slot { slot, scalar }` children, and the sides come from the seating. The Rust emitter stops emitting each grammar's `read_units`, then regenerate.
-- Test: `rust/crates/sittir-parity-tests/tests/arena_from_records.rs`.
+- Test: `rust/crates/semmetree-parity-tests/tests/arena_from_records.rs`.
 
 **Interfaces:**
 - Consumes: Task 4's `RecordNodes`; Task 5's `LayoutWork::tree_reads`.
@@ -217,7 +217,7 @@ Task 5 planned these reads on records, but its no-tree test covered render, quer
   - `ParsedTree::read_leaf::<N>(&self, index: NodeIndex)`, returning the leaf's stamped kind and span, or `None`. The native walk decodes the holder's cell through `written::<N>`. A unit's span is its row's, because a unit cell holds no span. Over napi it's `readLeaf(treeId, index)`, returning `[kind, start, end]` or `null`. JS `RecordReader.leaf(index)` builds the leaf with record-view's `leafData`, and `readAt` tries the stub, then the leaf, then the native read;
   - `read::slot_items(routes, elided)` and `Routed::slot_items()`, yielding `(child, slot, item)`. They expose the list-item numbering once. `Routed` carries `elided`, from a `ReadSlot::ELIDED` const that replaces the per-type arrival and position overrides;
   - `read::units_of(routed, ctx)`, over `Nodes` for both storages, with sides taken from the seating's `unit_sides`. It replaces `EngineGrammar::read_units` and its generated bodies;
-  - `backer_parity` also checks each node's unit sides and leaf read against the stamped coordinate, so `sittir tool backer-parity` covers the corpora;
+  - `backer_parity` also checks each node's unit sides and leaf read against the stamped coordinate, so `semmetree tool backer-parity` covers the corpora;
   - the no-tree count is the existing `LayoutWork::tree_reads`, because every path to the tree passes `ParsedTree::tree()`.
 
 - [x] **Step 1: Failing tests:**
@@ -255,7 +255,7 @@ Task 5 planned these reads on records, but its no-tree test covered render, quer
   - `ParsedTree::snapshot_layouts_seated` is public, for tests;
   - `ReadCtx::hold(&Kid, &[Kid])` replaces `hold(&TreeCursor)`, so the typed read no longer holds;
   - `ParsedTree::snapshot`, `snapshot_node` and `snapshot_error` are removed;
-  - in `@sittir/common/utils`, `handleQuery` becomes a method record views call on themselves, and `handleSnapshot` is new;
+  - in `@semmetree/common/utils`, `handleQuery` becomes a method record views call on themselves, and `handleSnapshot` is new;
   - `napi_engine::answered` is public, shared by read and `snapshotLayouts`.
 
 - [x] **Step 1: Failing tests:**
@@ -307,7 +307,7 @@ This is tree lifetime only, as the spec's Tree lifetime section rules. It adds n
 - Remove the branches Task 5 keeps for trees read part-way: `edited_record`'s coordinate branch and the baseline measured through the tree. Every arena tree is now read whole at parse.
 - Modify: `packages/common/src/{read,record-view,handle,engine,create-engine,built-arena}.ts`. An arena root holds no `Tree` object and no reference to a tree. The arena's `#trees` and its `holdTree` calls go.
 - Modify: `packages/tools/src/validate/layout-runs.ts` and `packages/tools/src/profile/native-hydration.ts`, which release their roots.
-- Test: `rust/crates/sittir-parity-tests/tests/arena_tree_lifetime.rs` and `packages/common/tests/arena-tree-lifetime.test.ts`.
+- Test: `rust/crates/semmetree-parity-tests/tests/arena_tree_lifetime.rs` and `packages/common/tests/arena-tree-lifetime.test.ts`.
 
 **Interfaces:**
 - Consumes: Tasks 5, 5b and 5c. Arena parses leave the live-tree table here.
@@ -352,7 +352,7 @@ The maintainer, 2026-11-12: "needs to be a task '6b'". It was to follow Task 6 a
 - Parsed text is not interned. A parsed leaf is a span into its source's one string.
 
 **Files:**
-- Modify: `packages/common/src/built-arena.ts` (`BuiltArena.entry`, `Chunks`) and `rust/crates/sittir-core/src/{arena.rs,napi_engine.rs}` (`Arena::intern`, the addon's intern call). The pool has one writer and one write position, native's.
+- Modify: `packages/common/src/built-arena.ts` (`BuiltArena.entry`, `Chunks`) and `rust/crates/semmetree-core/src/{arena.rs,napi_engine.rs}` (`Arena::intern`, the addon's intern call). The pool has one writer and one write position, native's.
 - Test: a bench case that builds many distinct names, added before the change so the miss path has a base.
 
 **Interfaces:**
@@ -385,7 +385,7 @@ Built on `feat/arena-text-position` and merged into Task 6's branch at 44fcf67dc
 
 **Status:** landed in #1227 (`d4d9caeae`), 2026-11-25; Step 4's commits are all on master. The render that runs each node's prepare as it reaches it stays parked (Step 4, last item).
 
-**Object storage is deferred** (the maintainer, 2026-11-16, asked how object storage places comments once the placer is deleted: "Can we defer this? I don't want to invest too much time in object storage"). Steps 3 and 4 are done for arena storage only. Object storage keeps its placer and its lazy placement untouched; no walk is added to its parse and nothing of its path is rewritten. What that leaves open is already ruled, so no list is taken before step 3 (the maintainer, 2026-11-19): object storage is deferred (2026-11-16, above); both storages take gaps from the options (2026-11-16, below), so the deferral leaves no difference in output; both storages decide owners with the one `owner` function; and the fourteen sources below, in two groups, are D1 and D2, which the maintainer ruled known and intentional on 2026-11-18. Step 3 is checked by `sittir tool storage-parity` and the storage differential: a difference beyond D1 and D2 (write-backs above rust 6, python 1 and typescript 1, any list rebuild, any snapshot, render or layout-run difference) stops the work for review. Three ways to close it later were costed (a walk at object's parse, the shared rule run lazily, the placer kept for comments only); none is chosen. With the compact entry, fourteen edited sources of the record-render corpus render apart, in two groups: the in-line gap beside an `ERROR` or a line continuation, which the compact entry does not keep and the options write (typescript 143, 162 and 2792, rust 392, scm 403, python 1084 and 1091), and a root whose side holds comments alone, around which the two storages place the line break differently (rust 3487–3489, 3491, 3492 and 3495, scm 9); all fourteen are pinned in record_render's expected-divergence list.
+**Object storage is deferred** (the maintainer, 2026-11-16, asked how object storage places comments once the placer is deleted: "Can we defer this? I don't want to invest too much time in object storage"). Steps 3 and 4 are done for arena storage only. Object storage keeps its placer and its lazy placement untouched; no walk is added to its parse and nothing of its path is rewritten. What that leaves open is already ruled, so no list is taken before step 3 (the maintainer, 2026-11-19): object storage is deferred (2026-11-16, above); both storages take gaps from the options (2026-11-16, below), so the deferral leaves no difference in output; both storages decide owners with the one `owner` function; and the fourteen sources below, in two groups, are D1 and D2, which the maintainer ruled known and intentional on 2026-11-18. Step 3 is checked by `semmetree tool storage-parity` and the storage differential: a difference beyond D1 and D2 (write-backs above rust 6, python 1 and typescript 1, any list rebuild, any snapshot, render or layout-run difference) stops the work for review. Three ways to close it later were costed (a walk at object's parse, the shared rule run lazily, the placer kept for comments only); none is chosen. With the compact entry, fourteen edited sources of the record-render corpus render apart, in two groups: the in-line gap beside an `ERROR` or a line continuation, which the compact entry does not keep and the options write (typescript 143, 162 and 2792, rust 392, scm 403, python 1084 and 1091), and a root whose side holds comments alone, around which the two storages place the line break differently (rust 3487–3489, 3491, 3492 and 3495, scm 9); all fourteen are pinned in record_render's expected-divergence list.
 
 **Both storages take gaps from options** (the maintainer, 2026-11-16: "Yes, both storages take gaps from options"), so the deferral leaves no difference in output. In the lookup both storages share, an unwritten side stops emitting the source's stored whitespace and keeps only its depth members, and list slots stop storing a source layout. Object storage still places its comments lazily through its placer. It is done before step 3's arena side, so both storages move together and the expectations are retaken once. Since step 2's fact (b09726a64), an edited parsed tree in either storage keeps one blank line before each list item the source set apart; other blank lines go, except a run kept beside a comment until step 3.
 
@@ -833,16 +833,16 @@ An earlier comparison of each storage's own counter read the other way, 7–14 t
 A ratchet that every later task lowers. Each of Tasks 9–12 starts by lowering its files' ceilings, so its first test fails.
 
 **Files:**
-- Create: `rust/crates/sittir-core/tests/lock_free_census.rs`.
+- Create: `rust/crates/semmetree-core/tests/lock_free_census.rs`.
 
 **Interfaces:**
-- Produces: `const CEILINGS: &[(&str, u32)]`. This holds each `src/` file's count of uses of `Mutex`, `RwLock`, `OnceLock`, `LazyLock`, `Arc`, `Weak`, `Rc`, `RefCell` and `std::sync::atomic`, keyed by its path under `rust/crates/sittir-core/src/`. It lists every file whose count isn't 0.
+- Produces: `const CEILINGS: &[(&str, u32)]`. This holds each `src/` file's count of uses of `Mutex`, `RwLock`, `OnceLock`, `LazyLock`, `Arc`, `Weak`, `Rc`, `RefCell` and `std::sync::atomic`, keyed by its path under `rust/crates/semmetree-core/src/`. It lists every file whose count isn't 0.
 
 - [x] **Step 1: Write `lock_free_census_matches_its_ceilings`.** It scans `src/**/*.rs`, skipping comments, `#[cfg(test)]` modules and string literals, and compares each file's count with its ceiling.
   - A file over its ceiling fails, naming the file, its count and the uses found.
   - A file under its ceiling also fails, asking for the ceiling to be lowered. The ceiling equals the count; it never exceeds it.
   - A file missing from `CEILINGS` has a ceiling of 0.
-- [x] **Step 2:** Fill in `CEILINGS` from the run at the task's base. Run `cargo test -p sittir-core --test lock_free_census`. It passes.
+- [x] **Step 2:** Fill in `CEILINGS` from the run at the task's base. Run `cargo test -p semmetree-core --test lock_free_census`. It passes.
 - [x] **Step 3: Commit:** `test(core): a census of locks, atomics and shared owners, ratcheted per file`.
 
 ### Task 9: The engine owns its state; one borrow per call
@@ -850,15 +850,15 @@ A ratchet that every later task lowers. Each of Tasks 9–12 starts by lowering 
 **Files:**
 - Modify: `napi_engine.rs`. `napi_engine!`'s `EngineCell` goes from `Rc<RefCell<Engine<G>>>` to a `RefCell<Engine<G>>` the napi class owns. Every holder of an `Rc` clone today takes the engine per call instead. Any holder that can't is listed in the PR for the maintainer.
 - Modify: `engine.rs` (`Engine`).
-- Test: `rust/crates/sittir-core/tests/engine_borrow.rs`.
+- Test: `rust/crates/semmetree-core/tests/engine_borrow.rs`.
 
 **Interfaces:**
 - Produces:
   - `pub fn engine_mut<'a, G: EngineGrammar>(cell: &'a std::cell::RefCell<Engine<G>>, operation: &'static str) -> napi::Result<std::cell::RefMut<'a, Engine<G>>>`, which every `#[napi]` method calls once;
-  - the refusal message: `sittir: {operation} was called while this engine is already in a call`.
+  - the refusal message: `semmetree: {operation} was called while this engine is already in a call`.
 
-- [ ] **Step 1: Lower `napi_engine.rs`'s ceiling by the `Rc` uses it removes.** Write `a_second_borrow_of_an_engine_in_one_call_is_refused_by_name`: it holds `engine_mut(&cell, "render")` and asserts `engine_mut(&cell, "parse")` errs with `sittir: parse was called while this engine is already in a call`.
-- [ ] **Step 2:** Run `cargo test -p sittir-core --test engine_borrow --test lock_free_census`. Both fail.
+- [ ] **Step 1: Lower `napi_engine.rs`'s ceiling by the `Rc` uses it removes.** Write `a_second_borrow_of_an_engine_in_one_call_is_refused_by_name`: it holds `engine_mut(&cell, "render")` and asserts `engine_mut(&cell, "parse")` errs with `semmetree: parse was called while this engine is already in a call`.
+- [ ] **Step 2:** Run `cargo test -p semmetree-core --test engine_borrow --test lock_free_census`. Both fail.
 - [ ] **Step 3: Implement.**
 - [ ] **Step 4: Run the three-way verification** in both storages, then the census. Both pass.
 - [ ] **Step 5: Commit:** `refactor(core): the engine is owned by its object and borrowed once per call`.
@@ -868,7 +868,7 @@ A ratchet that every later task lowers. Each of Tasks 9–12 starts by lowering 
 **Files:**
 - Modify: `layout.rs`. `LayoutWorkCounter` and its nine atomics, plus Task 5's `tree_reads`, become `LayoutWork`, a plain record.
 - Modify: `nodes.rs`. `Nodes::kids` stops returning `Arc<[Kid]>`. `TreeNodes`, `RecordNodes`, `nodes::walk`, `engine.rs`'s `descendants`/`advance`, and `Placer::kids` in `trivia_table/place.rs` follow.
-- Test: `rust/crates/sittir-parity-tests/tests/arena_from_records.rs`.
+- Test: `rust/crates/semmetree-parity-tests/tests/arena_from_records.rs`.
 
 **Interfaces:**
 - Produces:
@@ -899,7 +899,7 @@ Since Task 6c, `trivia_table/place.rs` is object storage's alone. Arena storage 
 - Modify: `engine.rs` and `napi_engine.rs`. Object storage's live-tree table is its one coarse holder.
   - A render borrows the live trees mutably for the call. That's engine-api's note: `ReadTrees` holds each tree's borrow for the call, with references bound to it.
   - Object storage's locks stay outside the shared types.
-- Test: `rust/crates/sittir-core/tests/placement_plain.rs`.
+- Test: `rust/crates/semmetree-core/tests/placement_plain.rs`.
 
 **Interfaces:**
 - Produces:
@@ -930,7 +930,7 @@ Two kinds of counting are involved, and this task touches only the second.
   - Chunk memory becomes the engine's alone if every path that frees a chunk detaches its views in the same call first. The external buffer's finalizer then frees nothing.
   - The paths that free a chunk since Task 6d: a built word chunk left with no live entry; a read chunk left with no live entry by a parsed root's release; a string chunk whose cells' count reaches zero, the source's included.
   - A path that can't is listed for the maintainer, and that structure stays as it is.
-- Test: `rust/crates/sittir-parity-tests/tests/arena_from_records.rs` and `packages/common/tests/built-chunk-views.test.ts`.
+- Test: `rust/crates/semmetree-parity-tests/tests/arena_from_records.rs` and `packages/common/tests/built-chunk-views.test.ts`.
 
 - [ ] **Step 1: Lower the arena files' ceilings.** Write `freeing_a_chunk_detaches_every_view_first`, with one case per path above. Each keeps a JavaScript view of the chunk (a built chunk, a read chunk, a string chunk), releases what frees it (the built node, the parsed root, the last holder of the text), and asserts the view's `byteLength` is 0 and that the engine reports the chunk's bytes as freed.
 - [ ] **Step 2:** Run it and the census. The census fails, and the view test passes or fails as the code stands. Record which.
@@ -941,7 +941,7 @@ Two kinds of counting are involved, and this task touches only the second.
 ### Task 13: The type guard and the measurements
 
 **Files:**
-- Create: `rust/crates/sittir-core/clippy.toml`, with `disallowed-types` listing `std::sync::{Mutex, RwLock, OnceLock, LazyLock, Arc, Weak}`, `std::rc::{Rc, Weak}`, `std::cell::RefCell` and the `std::sync::atomic` types.
+- Create: `rust/crates/semmetree-core/clippy.toml`, with `disallowed-types` listing `std::sync::{Mutex, RwLock, OnceLock, LazyLock, Arc, Weak}`, `std::rc::{Rc, Weak}`, `std::cell::RefCell` and the `std::sync::atomic` types.
 - Modify: each remaining site gets `#[allow(clippy::disallowed_types)]`:
   - the process-wide init-once statics;
   - the engine cell;
@@ -953,4 +953,4 @@ Two kinds of counting are involved, and this task touches only the second.
 - [ ] **Step 2: CI.** The paired-refs benchmark and `oxc-reference`, against the base this task's branch starts from, in both storages:
   - arena storage: parse, deep read, the three render cases and peak RSS, held to "no regression past noise, except planned trade-offs stated with numbers";
   - object storage: correctness gates only.
-- [ ] **Step 3: Commit and open the PR:** `chore(core): sittir-core denies locks, atomics and shared owners outside its allowlist`. The body carries the measurements and the list of structures left for the maintainer. Merge waits for the user's word.
+- [ ] **Step 3: Commit and open the PR:** `chore(core): semmetree-core denies locks, atomics and shared owners outside its allowlist`. The body carries the measurements and the list of structures left for the maintainer. Merge waits for the user's word.

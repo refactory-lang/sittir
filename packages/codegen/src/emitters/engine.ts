@@ -1,5 +1,5 @@
 import { PORTABLE_SURFACE_FILE, grammarNodeTypeName, moduleSpecifier } from '../grammars.ts';
-import { PORTABLE_BUILD_FILE, PORTABLE_MAP_FILE, PORTABLE_PROJECT_FILE, PORTABLE_QUERY_FILE, PORTABLE_STRUCTURES_FILE, grammarTypePrefix, languageApiName } from '@sittir/model/grammars';
+import { PORTABLE_BUILD_FILE, PORTABLE_MAP_FILE, PORTABLE_PROJECT_FILE, PORTABLE_QUERY_FILE, PORTABLE_STRUCTURES_FILE, grammarTypePrefix, languageApiName } from '@semmetree/model/grammars';
 import type { NodeMap } from '../compiler/types.ts';
 import { ownTextLeaf } from '../compiler/model/shared.ts';
 import { BUILDER_MODES, irModuleOf } from './overlays/module.ts';

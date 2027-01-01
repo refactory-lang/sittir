@@ -7,13 +7,13 @@ import {
 	STRING,
 	SUPERTYPE,
 	SYMBOL,
-} from '@sittir/model/rule-types'; // @rule-type-consts
-import type { AnyRule, ChoiceRule, RuleBase, SeqRule, SimplifiedRule } from '@sittir/model/rule';
-import type { Multiplicity } from '@sittir/model/multiplicity';
-import { guaranteesOne, isRepeatedMultiplicity } from '@sittir/model/multiplicity';
+} from '@semmetree/model/rule-types'; // @rule-type-consts
+import type { AnyRule, ChoiceRule, RuleBase, SeqRule, SimplifiedRule } from '@semmetree/model/rule';
+import type { Multiplicity } from '@semmetree/model/multiplicity';
+import { guaranteesOne, isRepeatedMultiplicity } from '@semmetree/model/multiplicity';
 import { isLiteralChoiceContent } from '../dsl/rule-patterns.ts';
 import { ownRuleIds, sharedArmAttrs } from '../dsl/rule-attrs.ts';
-import { armsDiffer } from '@sittir/model/arms';
+import { armsDiffer } from '@semmetree/model/arms';
 import { widestArms } from './model/widest-arms.ts';
 import {
 	AssembledNonterminal,
@@ -102,7 +102,7 @@ export function isStructuralChoice(rule: ChoiceRule<'simplify'>): boolean {
 	return rule.members.some((m) => (m.type === SEQ && m.members.length > 1) || carriesNamedField(m, simplifyArmStage));
 }
 
-let unionSlotRouting = codegenSwitch('SITTIR_UNION_SLOT_ROUTING') !== '0';
+let unionSlotRouting = codegenSwitch('SMTREE_UNION_SLOT_ROUTING') !== '0';
 
 export function setUnionSlotRouting(on: boolean): boolean {
 	const prev = unionSlotRouting;

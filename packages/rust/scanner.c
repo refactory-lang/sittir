@@ -42,7 +42,7 @@ enum TokenType {
     BLOCK_COMMENT_CONTENT,
     LINE_DOC_CONTENT,
     ERROR_SENTINEL,
-    // sittir's layout kinds, never scanned, stand between upstream's externals
+    // semmetree's layout kinds, never scanned, stand between upstream's externals
     // and the grammar's own.
     LAYOUT_TIGHT,
     LAYOUT_SPACE,

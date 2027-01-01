@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { sharedEngine } from '@sittir/common/testing';
-import rust from '@sittir/rust';
+import { createEngine } from '@semmetree/common';
+import { sharedEngine } from '@semmetree/common/testing';
+import rust from '@semmetree/rust';
 
 import { loadSlotAccessorOf, slotValuesOf } from '../common.ts';
 

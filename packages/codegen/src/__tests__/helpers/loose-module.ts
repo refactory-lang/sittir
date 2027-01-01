@@ -1,5 +1,5 @@
-import * as utils from '@sittir/common/utils';
-import { nameRefusedWords } from '@sittir/model/portable-table';
+import * as utils from '@semmetree/common/utils';
+import { nameRefusedWords } from '@semmetree/model/portable-table';
 import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
 import { builtFromText } from '../../emitters/built-from-text.ts';
 import type { CoerceEmitDraft, EmitFromConfig } from '../../emitters/from.ts';
@@ -36,7 +36,7 @@ export function runLooseText(text: string, refusedWords: Readonly<Record<string,
 		'./comments.js': comments,
 		'../kinds.js': { TSKindId: kinds ?? new Proxy({}, { get: (_target, member) => String(member) }) },
 		'../refused-words.js': refusedWords,
-		'@sittir/common/utils': { ...utils, currentHandle: () => handle }
+		'@semmetree/common/utils': { ...utils, currentHandle: () => handle }
 	};
 	const scope: Record<string, unknown> = {};
 	for (const [, whole, names, from] of source.matchAll(IMPORT)) {

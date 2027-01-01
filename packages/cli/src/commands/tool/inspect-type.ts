@@ -12,7 +12,7 @@ export const inspectType: CommandModule = {
 			.option('--config', 'Print Config shape for comparison')
 			.action(
 				async (opts: { grammar?: string; entry?: string; namespaces?: string; slots?: boolean; config?: boolean }) => {
-					const { inspectType: runInspectType, DEFAULT_NAMESPACES } = await import('@sittir/tools');
+					const { inspectType: runInspectType, DEFAULT_NAMESPACES } = await import('@semmetree/tools');
 					const grammar = opts.grammar ?? 'rust';
 					let namespaces: string[];
 					if (opts.namespaces) {

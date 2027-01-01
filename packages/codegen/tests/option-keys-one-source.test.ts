@@ -2,9 +2,9 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import type { StructureRow } from '@sittir/types';
-import type { NodeModelRecord } from '@sittir/model/node-model';
-import { NODE_MODEL_FILE } from '@sittir/model/grammars';
+import type { StructureRow } from '@semmetree/types';
+import type { NodeModelRecord } from '@semmetree/model/node-model';
+import { NODE_MODEL_FILE } from '@semmetree/model/grammars';
 import { runLooseText, type BuilderCall } from '../src/__tests__/helpers/loose-module.ts';
 import { allGrammars, grammarPackageDir, nodeModelPath } from '../src/grammars.ts';
 

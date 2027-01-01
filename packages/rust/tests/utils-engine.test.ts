@@ -3,7 +3,7 @@
  */
 
 import { describe, expect, it } from 'vitest';
-import type { TriviaFacts } from '@sittir/types';
+import type { TriviaFacts } from '@semmetree/types';
 import { TSKindId } from '../src/types.ts';
 import { triviaFacts } from '../src/utils.ts';
 

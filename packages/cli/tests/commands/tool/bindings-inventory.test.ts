@@ -1,9 +1,9 @@
 import { describe, it, expect, vi } from 'vitest';
 import { Command } from 'commander';
 
-vi.mock('@sittir/tools', () => ({ bindingsInventory: vi.fn().mockResolvedValue(0) }));
+vi.mock('@semmetree/tools', () => ({ bindingsInventory: vi.fn().mockResolvedValue(0) }));
 import { bindingsInventory as bindingsInventoryCmd } from '../../../src/commands/tool/bindings-inventory.ts';
-import { bindingsInventory as runBindingsInventory } from '@sittir/tools';
+import { bindingsInventory as runBindingsInventory } from '@semmetree/tools';
 
 const parse = async (args: readonly string[]): Promise<void> => {
 	vi.clearAllMocks();

@@ -9,7 +9,7 @@ export const inspectRefs: CommandModule = {
 			.option('--symbol <name>', 'Target symbol name', '_type_identifier')
 			.option('--base', 'Use base grammar.js instead of overrides')
 			.action(async (opts: { grammar?: string; symbol?: string; base?: boolean }) => {
-				const { inspectRefs: runInspectRefs } = await import('@sittir/tools');
+				const { inspectRefs: runInspectRefs } = await import('@semmetree/tools');
 				const code = await runInspectRefs({
 					grammar: opts.grammar ?? 'rust',
 					symbol: opts.symbol ?? '_type_identifier',

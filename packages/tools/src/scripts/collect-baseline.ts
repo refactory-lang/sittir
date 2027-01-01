@@ -3,7 +3,7 @@
  *
  * Produces the per-backend `BackendBaseline` JSON committed under
  * `packages/tools/baselines/native.json`. Reads
- * `SITTIR_BACKEND` from the environment to select between TS-mode (the
+ * `SMTREE_BACKEND` from the environment to select between TS-mode (the
  * default Nunjucks pipeline) and native-mode (the napi engine). Inside
  * the corpus validators, `buildReadHandle()` already does the dispatch
  * — this script just wires up the validators + parity-fixture render
@@ -31,7 +31,7 @@ import { execSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import type { AnyUntypedNode } from '@sittir/types';
+import type { AnyUntypedNode } from '@semmetree/types';
 
 import { validateFactoryStorage } from '../validate/factory-storage.ts';
 import { combineBuiltRender } from '../validate/built-render.ts';
@@ -43,8 +43,8 @@ import { KindCases, type CasesByKind } from '../validate/kind-cases.ts';
 import { deriveRuleKinds } from '../validate/render-bodies.ts';
 import { load } from '../codegen-surface.ts';
 import { measureBuilt } from '../built.ts';
-import { REPO_ROOT, stableGrammars } from '@sittir/codegen/grammars';
-import type { GrammarName } from '@sittir/model/grammars';
+import { REPO_ROOT, stableGrammars } from '@semmetree/codegen/grammars';
+import type { GrammarName } from '@semmetree/model/grammars';
 
 const { renderModuleFixturesPath, renderModuleLeftOutPath } = await load('renderModulePaths');
 
@@ -219,7 +219,7 @@ export async function collectParityFixtures(
 			// emitters/types.ts). KIND_DISPLAY_NAMES carries the parser's
 			// own display label, so grammar-aliased-at-a-reference-site
 			// kinds like python's `_patterns` (aliased to `pattern_group`
-			// via `alias($._patterns, $.pattern_group)` in grammar.sittir.ts)
+			// via `alias($._patterns, $.pattern_group)` in grammar.smtree.ts)
 			// resolve their template correctly. This tolerance branch
 			// stays as a general safety net for the JS backend regardless —
 			// any kind with NO emitted template at all (rather than a
@@ -464,16 +464,16 @@ const isCli = (() => {
 })();
 
 export async function run(_argv: string[]): Promise<number> {
-	if (process.env['SITTIR_METRICS'] === '1') measureBuilt('collect-baseline', stableGrammars());
+	if (process.env['SMTREE_METRICS'] === '1') measureBuilt('collect-baseline', stableGrammars());
 	const baseline = await collectBaseline();
 	await new Promise<void>((resolve, reject) => {
 		process.stdout.write(serialiseBaseline(baseline), (error) => (error ? reject(error) : resolve()));
 	});
 
-	// Emit metrics file when SITTIR_METRICS=1 is set. The import is
+	// Emit metrics file when SMTREE_METRICS=1 is set. The import is
 	// deferred so the hot path stays free of the `os` module load.
-	if (process.env['SITTIR_METRICS'] === '1') {
-		const { dumpMetrics } = await import('@sittir/common');
+	if (process.env['SMTREE_METRICS'] === '1') {
+		const { dumpMetrics } = await import('@semmetree/common');
 		dumpMetrics('native');
 	}
 	return 0;

@@ -2,12 +2,12 @@
 import re, sys
 
 lang = sys.argv[1]
-transport = open(f'rust/crates/sittir-{lang}/src/render/transport.rs').read()
+transport = open(f'rust/crates/semmetree-{lang}/src/render/transport.rs').read()
 types = open(f'packages/{lang}/src/types.ts').read()
 rust_lists = {}
 for name, body in re.findall(r'pub struct (\w+)Transport \{([\s\S]*?)\n\}', transport):
-    for key, ty in re.findall(r'#\[wire\(key = "(_\w+)"\)\]\s*(?:#\[.*\]\s*)*pub \w+: ((?:::sittir_core::NonEmpty)?Vec<)', body):
-        rust_lists[(name, key)] = ty == '::sittir_core::NonEmptyVec<'
+    for key, ty in re.findall(r'#\[wire\(key = "(_\w+)"\)\]\s*(?:#\[.*\]\s*)*pub \w+: ((?:::semmetree_core::NonEmpty)?Vec<)', body):
+        rust_lists[(name, key)] = ty == '::semmetree_core::NonEmptyVec<'
 ts_lists = {}
 for name, body in re.findall(r'export interface (\w+) \{\n\s+readonly \$type: [^\n]*([\s\S]*?)\n\}', types):
     for key, optional, ty in re.findall(r'readonly (_\w+)(\??): (NonEmptyArray|readonly)', body):

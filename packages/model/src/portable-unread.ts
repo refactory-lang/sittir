@@ -1,4 +1,4 @@
-import type { PortableStep, QueryPlan, QuerySubject, StepAnchor } from '@sittir/types/query-plan';
+import type { PortableStep, QueryPlan, QuerySubject, StepAnchor } from '@semmetree/types/query-plan';
 import { foldedKindsOf, type PortableBuildArm, type PortableBuildTable, type PortableContainer, type PortableSeat, type PortableSlotRoute, type PortableSlotStep } from './portable-table.ts';
 
 export interface SlotCondition {

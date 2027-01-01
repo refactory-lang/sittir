@@ -1,4 +1,4 @@
-import { stableGrammars } from '@sittir/codegen/grammars';
+import { stableGrammars } from '@semmetree/codegen/grammars';
 import { validateReadRenderParse } from '../validate/read-render-parse.ts';
 
 for (const g of stableGrammars()) {

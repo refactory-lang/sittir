@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import regex from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const engine = await createEngine(regex);
 

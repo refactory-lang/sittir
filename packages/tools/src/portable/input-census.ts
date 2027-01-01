@@ -1,11 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { createEngine } from '@sittir/common';
-import { probeDiagnostics } from '@sittir/codegen';
-import { PACKAGES_DIR, REPO_ROOT, grammarPackageDir } from '@sittir/codegen/grammars';
-import { loadCorpusEntries } from '@sittir/codegen/corpus';
-import type { GrammarName } from '@sittir/model/grammars';
-import type { Language, PortableLanguageAPI } from '@sittir/types';
+import { createEngine } from '@semmetree/common';
+import { probeDiagnostics } from '@semmetree/codegen';
+import { PACKAGES_DIR, REPO_ROOT, grammarPackageDir } from '@semmetree/codegen/grammars';
+import { loadCorpusEntries } from '@semmetree/codegen/corpus';
+import type { GrammarName } from '@semmetree/model/grammars';
+import type { Language, PortableLanguageAPI } from '@semmetree/types';
 import { languageByName } from '../languages.ts';
 
 const EXCEPTIONS_FILE = join(PACKAGES_DIR, 'tools', 'portable-input-exceptions.json');

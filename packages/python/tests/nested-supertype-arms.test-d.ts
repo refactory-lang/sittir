@@ -3,11 +3,11 @@
  * decimal arm: every call HEAD accepted still type-checks, and the nested
  * arms are reachable under each mount path.
  *
- * Compile-time only: `pnpm --filter @sittir/python type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/python type-check`.
  */
 
-import python from '@sittir/python';
-import { createEngine } from '@sittir/common';
+import python from '@semmetree/python';
+import { createEngine } from '@semmetree/common';
 
 const py = await createEngine(python);
 

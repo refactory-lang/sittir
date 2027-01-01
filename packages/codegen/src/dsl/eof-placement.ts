@@ -1,5 +1,5 @@
-import { EOF, SEQ, SYMBOL } from '@sittir/model/rule-types';
-import type { Rule } from '@sittir/model/rule';
+import { EOF, SEQ, SYMBOL } from '@semmetree/model/rule-types';
+import type { Rule } from '@semmetree/model/rule';
 import { isRepeatType } from '../types/runtime-shapes.ts';
 import { rootRuleName } from '../util/reachable-rules.ts';
 import { isBlank } from './rule-patterns.ts';

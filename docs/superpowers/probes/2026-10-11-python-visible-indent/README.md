@@ -5,11 +5,11 @@ each in `grammar.json`) become visible named kinds `indent` / `dedent`, zero-wid
 parse tree? Data and render are meant not to change either way.
 
 Measured on `feat/bindings` at cc9bbfe3c (a detached worktree, python regenerated and validated
-with `sittir gen --grammar python --all` and `sittir validate counts python`).
+with `semmetree gen --grammar python --all` and `semmetree validate counts python`).
 
 ## The change
 
-One entry in `packages/python/grammar.sittir.ts`, after `externals`:
+One entry in `packages/python/grammar.smtree.ts`, after `externals`:
 
 ```ts
 visibleExternals: (_$) => ({
@@ -50,7 +50,7 @@ below.
    `expectedOutput`): 13,597 captures before, 13,597 after, no capture differs; parse errors 38
    before and after. The new nodes: 400 (181 `indent` in `suite_block`, 181 `dedent` in `block`,
    19 + 19 in `match_block_block`), all zero-width. `grammar.bindings.ts` regenerates byte-identical
-   (`sittir tool bindings-inventory --write`; 430 vocabulary kinds, 806 members).
+   (`semmetree tool bindings-inventory --write`; 430 vocabulary kinds, 806 members).
 
 3. Templates. `render-bodies.json` is byte-identical: the `indent` / `dedent` elements are the
    same depth ops (`w.indent()` / `w.dedent()`), so no template changes.
@@ -58,7 +58,7 @@ below.
 4. Validation, python (native), per lane, base → after: from 180/180, cov 147/147,
    read-render-parse 115/116 (ast-match 115), read-render-parse-shallow 115/116,
    factory-storage 1404/1404, ir-storage 1387/1387, built-render-parse 1284/1284. No lane
-   moves. Only python's `grammar.sittir.ts` changes, so no other grammar's source moves
+   moves. Only python's `grammar.smtree.ts` changes, so no other grammar's source moves
    (rust, typescript, regex and scm were not re-run).
 
 5. Public names. `TSKindId.Indent` / `Dedent`, the `Indent` / `Dedent` types and the `indent` /
@@ -73,7 +73,7 @@ Also moved by the change, not by the claims:
 
 - `EmptyMatchBlockBlock` disappears, `match_block_block` has no `inner` trivia accessor
   (`INNER_GAPS` loses its row): a block holding `indent` and `dedent` is never empty.
-- `rust/crates/sittir-python/test-fixtures.json`: 2790 entries, the same `(kind, pattern,
+- `rust/crates/semmetree-python/test-fixtures.json`: 2790 entries, the same `(kind, pattern,
   expectedOutput)` set, input payloads renumbered (170 diff lines).
 - `packages/python/tests/nodes.test.ts` gains two generated `ir.indent` / `ir.dedent` tests.
 
@@ -88,9 +88,9 @@ read-render-parse 115 → 93 (ast-match 115 → 78), built-render-parse 1284 →
 
 ```sh
 # base outputs: `git show HEAD:…` of grammar.json, node-types.json, parser.wasm
-sittir gen --grammar python --all --output packages/python/src
-sittir validate counts python
-python3 claims.py <base node-types.json> packages/python/.sittir/src/node-types.json packages/python/bindings.scm
-tsx trees.mts <base parser.wasm> packages/python/.sittir/parser.wasm packages/python/bindings.scm \
-  rust/crates/sittir-python/test-fixtures.json
+semmetree gen --grammar python --all --output packages/python/src
+semmetree validate counts python
+python3 claims.py <base node-types.json> packages/python/.smtree/src/node-types.json packages/python/bindings.scm
+tsx trees.mts <base parser.wasm> packages/python/.smtree/parser.wasm packages/python/bindings.scm \
+  rust/crates/semmetree-python/test-fixtures.json
 ```

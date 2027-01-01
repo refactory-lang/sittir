@@ -21,7 +21,7 @@ designing.
 
 **Ask**: "What external tool or consumer will also read this artifact? What shape does it require? Does my design produce that shape, or am I assuming a translation layer I haven't built yet?"
 
-**Seen in**: tree-sitter reads `grammar.sittir.ts` itself, so its content is a valid tree-sitter grammar.
+**Seen in**: tree-sitter reads `grammar.smtree.ts` itself, so its content is a valid tree-sitter grammar.
 
 ### P-002 — Mechanical vs heuristic
 
@@ -41,7 +41,7 @@ designing.
 
 **Ask**: "Can I return a value in a shape the downstream already consumes? If I can't, is that because of an essential difference or because I haven't thought about composition yet?"
 
-**Seen in**: enrich returns a tree-sitter grammar, not a sittir structure, so it composes with hand-written rules in the same `grammar(...)` call.
+**Seen in**: enrich returns a tree-sitter grammar, not a semmetree structure, so it composes with hand-written rules in the same `grammar(...)` call.
 
 ### P-004 — Effects over sentinels
 
@@ -61,7 +61,7 @@ designing.
 
 **Ask**: "Is this information already expressed somewhere else? If yes, can I read it from there instead of restating it? If I must restate, what enforces the agreement?"
 
-**Seen in**: `grammar.sittir.ts` is a grammar's only extension file.
+**Seen in**: `grammar.smtree.ts` is a grammar's only extension file.
 
 ### P-006 — Consumer alignment
 
@@ -91,7 +91,7 @@ designing.
 
 ## The compiler's principles
 
-The compiler turns a grammar and its sittir layer into one model, and writes
+The compiler turns a grammar and its semmetree layer into one model, and writes
 every generated file from that model.
 
 ### The model
@@ -119,7 +119,7 @@ every generated file from that model.
 7. **Transforms are shared and idempotent.** Each is defined once and can be
    applied again without changing its result.
 8. **One grammar for both compilers.** Enrich and wire run in tree-sitter's
-   generate and in sittir's evaluate, so the parser and the model see the same
+   generate and in semmetree's evaluate, so the parser and the model see the same
    grammar.
 
 ### The outputs
@@ -158,12 +158,12 @@ every generated file from that model.
     drive; if no, it's provenance and must not.
 16. **Synthesis only where the parser sees it.** A kind or a rule the compiler
     adds is made in enrich or wire, so tree-sitter sees it as well and gives it
-    a kind id. Nothing invents a kind on sittir's side alone. Naming a slot
+    a kind id. Nothing invents a kind on semmetree's side alone. Naming a slot
     after its one kind isn't synthesis: it renames a fact the grammar states.
 17. **Emission follows structure, not a classification.** A kind gets a builder
     per form because one of its slots has several forms, not because someone
     registered it as having them. A registration names the forms; it never
     decides whether they exist.
 18. **Names come from the parser.** A token's name is its symbol in the parser,
-    or the alias the grammar gives it. There is no table of names on sittir's
+    or the alias the grammar gives it. There is no table of names on semmetree's
     side.

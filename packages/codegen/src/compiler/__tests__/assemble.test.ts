@@ -12,12 +12,12 @@ import {
 	STRING,
 	SUPERTYPE,
 	SYMBOL
-} from '@sittir/model/rule-types'; // @rule-type-consts
+} from '@semmetree/model/rule-types'; // @rule-type-consts
 // PR-P Task 2: TERMINAL removed from import — TerminalRule deleted from Rule union.
 import { describe, it, expect } from 'vitest';
 import { assemble, AssembleCtx, classifyNode, simplifyRule, nameNode } from '../assemble.ts';
 import { flattenRules, flatten } from '../flatten.ts';
-import type { Rule, SymbolRule } from '@sittir/model/rule';
+import type { Rule, SymbolRule } from '@semmetree/model/rule';
 import {
 	deriveSlots,
 	isRequired,
@@ -529,7 +529,7 @@ describe('Assemble — classifyNode', () => {
 	// PR-137 follow-on-4 regression fixture (2026-07-05): reproduces python's
 	// `_simple_pattern` supertype chain, whose subtype resolution reaches
 	// `_simple_pattern_negative` (the polymorph-variant-adopted `-1`/`-1.0`
-	// match-pattern arm — `grammar.sittir.ts`'s `_simple_pattern: { '11':
+	// match-pattern arm — `grammar.smtree.ts`'s `_simple_pattern: { '11':
 	// 'negative' }`), a SEQ containing one anonymous optional literal ('-')
 	// plus one nonterminal (a CHOICE of `integer`/`float`). On the
 	// `normalizedRules` view (wrapper-deletion only) this stays a top-level

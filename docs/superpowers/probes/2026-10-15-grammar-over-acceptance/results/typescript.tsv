@@ -1,4 +1,4 @@
-class	witness	sittir	upstream	compiler	line	cite	source
+class	witness	semmetree	upstream	compiler	line	cite	source
 control	control	clean	clean	accepted			"export class A { get x(): number { return 1; } set x(v: number) {} }\nexport function f(a: number, b?: number, ...c: number[]) {}\n"
 accessor-arity	getter with a parameter (class)	clean	clean	TS1054 A 'get' accessor cannot have parameters.	production	ECMAScript 15.4 MethodDefinition: get ClassElementName ( )	"export class A { get x(a: number): number { return a; } }\n"
 accessor-arity	setter with no parameter (class)	clean	clean	TS1049 A 'set' accessor must have exactly one parameter. | TS7032 Property 'y' implicitly has type 'any', because its set accessor lacks a parameter type annotation.	production	ECMAScript 15.4 MethodDefinition: set ClassElementName ( PropertySetParameterList ), one FormalParameter	"export class A { set y() {} }\n"

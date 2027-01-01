@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import typescript from '../src/index.ts';
 import { coerceToObjectTypeContent, coerceToVariableDeclaration } from '../src/factories/coerce.ts';
 import { TSKindId } from '../src/kinds.ts';

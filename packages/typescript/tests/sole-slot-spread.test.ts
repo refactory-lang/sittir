@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import typescript from '../src/index.ts';
 import type * as T from '../src/types.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const ts = await createEngine(typescript, { nodeStorage: 'object' });
 const tsStrict = await createEngine(typescript, { api: 'strict', nodeStorage: 'object' });

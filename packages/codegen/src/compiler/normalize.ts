@@ -15,11 +15,11 @@ import {
 	SUPERTYPE,
 	SYMBOL,
 	TOKEN
-} from '@sittir/model/rule-types'; // @rule-type-consts
+} from '@semmetree/model/rule-types'; // @rule-type-consts
 import { RuleWalker } from '../dsl/rule-walker.ts';
-import type { Rule, RuleBase, SeqRule } from '@sittir/model/rule';
-import { isChoice } from '@sittir/model/rule';
-import { isRepeatedMultiplicity } from '@sittir/model/multiplicity';
+import type { Rule, RuleBase, SeqRule } from '@semmetree/model/rule';
+import { isChoice } from '@semmetree/model/rule';
+import { isRepeatedMultiplicity } from '@semmetree/model/multiplicity';
 import {
 	deriveComplexAliasTargetHidden,
 	isEnumChoiceRule,

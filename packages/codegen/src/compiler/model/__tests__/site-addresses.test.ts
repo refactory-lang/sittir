@@ -1,13 +1,13 @@
 import { describe, it, expect } from 'vitest';
 import { addressSites, matchAddress, matchAddressWith, resolveLabels } from '../site-addresses.ts';
 import { parseSpacingAddress } from '../../../dsl/primitives/spacing.ts';
-import { CHOICE, FIELD, PATTERN, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { CHOICE, FIELD, PATTERN, SEQ, STRING, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { assemble, AssembleCtx } from '../../assemble.ts';
 import { makeNormalized } from '../../__tests__/make-normalized.ts';
 import { supertypeMembersByDisplayName } from '../supertype-members.ts';
 import { parsePreferencePath } from '../../../dsl/primitives/preference-path.ts';
-import type { KindEntryLike } from '@sittir/model/symbol-table';
-import type { Rule } from '@sittir/model/rule';
+import type { KindEntryLike } from '@semmetree/model/symbol-table';
+import type { Rule } from '@semmetree/model/rule';
 import type { RuleSpacingSite } from '../render-rules.ts';
 import { makeSiteKindsNodeMap } from '../../../__tests__/helpers/node-map-fixtures.ts';
 

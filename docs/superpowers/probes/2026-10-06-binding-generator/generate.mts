@@ -3,7 +3,7 @@
  * out/<grammar>.vocab.ts, the grammar's live views (read) and build entries (build), typed against
  * the vocabulary interfaces in packages/types/src/vocabulary. See README.md and spec.md.
  *
- *   SITTIR_ROOT=<checkout with fresh natives> pnpm exec tsx generate.mts [grammar]
+ *   SMTREE_ROOT=<checkout with fresh natives> pnpm exec tsx generate.mts [grammar]
  *
  * Run it with the checkout as the working directory. It prints what it emitted and what it skipped.
  */
@@ -12,7 +12,7 @@ import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const ROOT = process.env.SITTIR_ROOT ?? join(HERE, '..', '..', '..', '..');
+const ROOT = process.env.SMTREE_ROOT ?? join(HERE, '..', '..', '..', '..');
 const GRAMMAR = process.argv[2] ?? 'rust';
 const OUT_DIR = join(HERE, 'out');
 

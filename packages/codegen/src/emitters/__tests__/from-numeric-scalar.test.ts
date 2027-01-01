@@ -1,9 +1,9 @@
-import { CHOICE, FIELD, PATTERN, SEQ, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { CHOICE, FIELD, PATTERN, SEQ, SYMBOL } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
 import { looseModule, type BuilderCall } from '../../__tests__/helpers/loose-module.ts';
 import { AssembledBranch, AssembledPattern, AssembledSupertype } from '../../compiler/model/node-map.ts';
 import type { AssembledNode } from '../../compiler/model/node-map.ts';
-import type { SeqRule } from '@sittir/model/rule';
+import type { SeqRule } from '@semmetree/model/rule';
 import { flatten } from '../../compiler/flatten.ts';
 import { claiming, kindIdTablesOf, makeNodeMapWith, withIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import type { KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';

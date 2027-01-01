@@ -1,5 +1,5 @@
 /*
- * The external scanner of sittir's go grammar. tree-sitter-go has none.
+ * The external scanner of semmetree's go grammar. tree-sitter-go has none.
  *
  * accepts-invalid-syntax, `f(a\n)` (an argument_list): Go ends a line with a
  * semicolon after a name, a literal, `break`, `continue`, `fallthrough`,
@@ -16,7 +16,7 @@
 #include "tree_sitter/parser.h"
 
 enum TokenType {
-    // The enum mirrors the grammar's externals list, where sittir's layout
+    // The enum mirrors the grammar's externals list, where semmetree's layout
     // kinds, never scanned, come first.
     TIGHT,
     SPACE,

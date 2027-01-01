@@ -2,7 +2,7 @@
  * Type-level pins: an attribute's input is a value after `=`, or its delimited
  * arguments. The arms exclude each other and an empty config is refused.
  *
- * Compile-time only: `pnpm --filter @sittir/rust type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/rust type-check`.
  */
 
 import type * as T from '../src/types.ts';

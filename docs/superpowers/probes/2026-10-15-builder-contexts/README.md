@@ -26,8 +26,8 @@ This is the probe behind [the contexts in the builders spec](../../specs/2026-12
     - `break` nested in blocks at the top level.
   - Six valid lines: a loop with `break` and `continue`, a labeled `break`, a generator's `yield`, `new.target` in a function, and `await` in a function body and at the top level.
   - With the directives removed, each message ends at the unmet context, for example `'"Break"' is not assignable to '"Unproven" | FunctionBody'`.
-- `tables.mts`: the kinds-only context tables for typescript, python and rust, run over sittir's own parse trees (`packages/<g>/.sittir/parser.wasm`). It does three things:
-  - checks each table against the grammar sittir generates, as the declaration's diagnostics would;
+- `tables.mts`: the kinds-only context tables for typescript, python and rust, run over semmetree's own parse trees (`packages/<g>/.smtree/parser.wasm`). It does three things:
+  - checks each table against the grammar semmetree generates, as the declaration's diagnostics would;
   - computes the masks the spec defines over the census's early-error witnesses and over each grammar's corpus;
   - asks the language's compiler about every corpus entry it refuses, through the census's `judges.mts`.
 - `coverage.tsv`: per grammar, each early-error witness, refused or accepted, and each refused corpus entry with the compiler's verdict.

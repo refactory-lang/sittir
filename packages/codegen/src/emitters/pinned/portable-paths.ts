@@ -1,5 +1,5 @@
-import { onlyPathOf, type SlotClaim, type SlotCondition } from '@sittir/model/portable-unread';
-import type { PortableStep, QueryPlan, QuerySubject, SlotSubject, StepAnchor } from '@sittir/types/query-plan';
+import { onlyPathOf, type SlotClaim, type SlotCondition } from '@semmetree/model/portable-unread';
+import type { PortableStep, QueryPlan, QuerySubject, SlotSubject, StepAnchor } from '@semmetree/types/query-plan';
 import type { PathsEmitInput } from '../inputs/portable-project.ts';
 import type { B, Operand, Primary, Statement } from './code.ts';
 import type { PinnedKinds } from './engine.ts';

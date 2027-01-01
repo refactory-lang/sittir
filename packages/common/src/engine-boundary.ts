@@ -38,7 +38,7 @@ export type {
 	NativeEngineLike,
 	NativeModuleLike,
 	ParseAndReadResult,
-	SittirEngine,
+	SemmetreeEngine,
 	ParsedRoot
 } from './engine.ts';
 export { patternRefusal } from './query-pattern.ts';

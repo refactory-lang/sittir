@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { ModelSlot } from '@sittir/model/node-model-portable';
+import type { ModelSlot } from '@semmetree/model/node-model-portable';
 import { type GrammarInput, type ModelNode, type Vocabulary, type VocabularySlot, canonicalFacts, derive, envelopeTargets, formsOf, readBindings, resolveModifiers, resolveRoutes, uncapturedKinds, unreadTokens, unenteredForms, unreadClaims, vocabularyDiagnostics } from '../index.ts';
 import { type ReadEntry, guardedOf, guaranteedBy } from '../routes.ts';
 import { isNamedSlot } from '../facts.ts';

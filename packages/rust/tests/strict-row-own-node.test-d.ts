@@ -7,7 +7,7 @@
  * its own type may hold either's tokens, so no row takes it: a tree goes in
  * as the one its tokens make it.
  *
- * Compile-time only: `pnpm --filter @sittir/rust type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/rust type-check`.
  */
 
 import type { Expect, SameKinds, TakesOwnNode } from '../../types/tests/support/row-is-the-call.ts';

@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { nodeModelPath, readPortableReadTable } from '../../codegen/src/grammars.ts';
-import { NODE_MODEL_FILE } from '@sittir/model/grammars';
+import { NODE_MODEL_FILE } from '@semmetree/model/grammars';
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
-import { portableOn } from '@sittir/common/testing';
+import { createEngine } from '@semmetree/common';
+import { portableOn } from '@semmetree/common/testing';
 import python from '../src/index.ts';
 
 type Spelling = { readonly value: string; readonly canonical?: string; readonly readOnly?: true };

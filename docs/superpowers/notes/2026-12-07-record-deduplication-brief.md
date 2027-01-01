@@ -1,6 +1,6 @@
 # Arena record deduplication and common text references: the maintainer's brief
 
-The maintainer's brief, 2026-12-07, for sittir-prototype after its current PR. It is the input to the record-deduplication spec and its plan. It is kept verbatim, except that merged PRs are named by their work rather than their numbers (the repository's rule against PR numbers in docs).
+The maintainer's brief, 2026-12-07, for smtree-prototype after its current PR. It is the input to the record-deduplication spec and its plan. It is kept verbatim, except that merged PRs are named by their work rather than their numbers (the repository's rule against PR numbers in docs).
 
 ## 1. Objective
 

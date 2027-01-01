@@ -1,5 +1,5 @@
-import { isBlankVariantName } from '@sittir/model/variant';
-import { findOwnKindEntry } from '@sittir/model/symbol-table';
+import { isBlankVariantName } from '@semmetree/model/variant';
+import { findOwnKindEntry } from '@semmetree/model/symbol-table';
 import type { NodeMap } from '../compiler/types.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { AbstractAssembledCompound, AssembledEnum, isFixedTextLeaf, isPatternLeaf, isReadAsItsFold, storageNodeOf, type AssembledNode, isAuthoredSupertype, isDeclaredSupertype } from '../compiler/model/node-map.ts';

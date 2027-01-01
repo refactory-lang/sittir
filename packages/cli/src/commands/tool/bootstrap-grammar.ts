@@ -5,7 +5,7 @@ export const bootstrapGrammar: CommandModule = {
 	describe: 'Scaffold a new grammar package from an upstream tree-sitter grammar (its native crate is scaffolded by the first gen --all)',
 	register: (program) => {
 		defineCommand(program, bootstrapGrammar)
-			.requiredOption('-n, --name <name>', 'Sittir grammar name (package dir, crate suffix, wire name)')
+			.requiredOption('-n, --name <name>', 'Semmetree grammar name (package dir, crate suffix, wire name)')
 			.option('-u, --upstream <package>', 'Upstream npm package, or a verbatim non-npm spec such as github:owner/repo#tag (default: tree-sitter-<name>)')
 			.option('-r, --range <range>', 'Upstream version range (default: ^<latest>)')
 			.option('--no-install', 'Skip pnpm install')
@@ -20,7 +20,7 @@ export const bootstrapGrammar: CommandModule = {
 					generate?: boolean;
 					dryRun?: boolean;
 				}) => {
-					const { bootstrapGrammar: runBootstrapGrammar } = await import('@sittir/tools');
+					const { bootstrapGrammar: runBootstrapGrammar } = await import('@semmetree/tools');
 					const code = await runBootstrapGrammar(opts);
 					if (code !== 0) process.exitCode = code;
 				}

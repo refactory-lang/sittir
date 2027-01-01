@@ -2,7 +2,7 @@
  * Type-level pin: a slot whose only candidate is an affixed kind takes it
  * built, never as a bare string.
  *
- * Compile-time only: `pnpm --filter @sittir/csharp type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/csharp type-check`.
  */
 
 import { ir } from '../src/ir.ts';

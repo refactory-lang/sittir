@@ -1,6 +1,6 @@
 /**
- * codegen-surface — the single coupling point between `@sittir/tools` and
- * `@sittir/codegen`'s internals.
+ * codegen-surface — the single coupling point between `@semmetree/tools` and
+ * `@semmetree/codegen`'s internals.
  *
  * Tools (the discover/inspect diagnostics, and the validators relocated in R9)
  * need to invoke codegen phases/loaders and reference codegen's types — WITHOUT
@@ -28,7 +28,7 @@
 
 // ---------------------------------------------------------------------------
 // Runtime module map — the ONLY place tools spells out codegen file paths.
-// Relative paths (not `@sittir/codegen/...` subpaths) so no package export is
+// Relative paths (not `@semmetree/codegen/...` subpaths) so no package export is
 // required. Keep in lockstep with the `CodegenSurface` literals below.
 // ---------------------------------------------------------------------------
 import { fileURLToPath } from 'node:url';

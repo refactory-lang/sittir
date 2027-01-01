@@ -1,5 +1,5 @@
-import type { SlotModifierRefusal, SlotModifierTest } from '@sittir/types';
-import type { PortableFact, PortableStep, QueryPlan, QuerySubject } from '@sittir/types/query-plan';
+import type { SlotModifierRefusal, SlotModifierTest } from '@semmetree/types';
+import type { PortableFact, PortableStep, QueryPlan, QuerySubject } from '@semmetree/types/query-plan';
 
 export interface PortableCondition {
 	readonly up: number;

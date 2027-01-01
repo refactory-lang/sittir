@@ -1,5 +1,5 @@
-import type { Engine } from '@sittir/types';
-import type { RustAPI } from '@sittir/rust';
+import type { Engine } from '@semmetree/types';
+import type { RustAPI } from '@semmetree/rust';
 
 declare const rs: Engine<RustAPI>;
 

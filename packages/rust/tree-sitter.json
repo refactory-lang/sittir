@@ -3,7 +3,7 @@
 	"grammars": [
 		{
 			"name": "rust",
-			"path": "./.sittir",
+			"path": "./.smtree",
 			"scope": "source.rust",
 			"file-types": ["rs"]
 		}

@@ -1,4 +1,4 @@
-import type { StructureRow } from '@sittir/types';
+import type { StructureRow } from '@semmetree/types';
 
 export interface WhitespaceFactsInput {
 	readonly run: { readonly source: string; readonly flags: string };

@@ -45,7 +45,7 @@ export interface WorkerResult {
 	readonly trajectory?: readonly BatchReading[];
 }
 
-const windowMs = (): number => Number(process.env['SITTIR_PAIRED_WINDOW_MS'] ?? WINDOW_MS);
+const windowMs = (): number => Number(process.env['SMTREE_PAIRED_WINDOW_MS'] ?? WINDOW_MS);
 
 function collector(request: WorkerRequest, hash: (value: unknown) => string) {
 	const rows: Record<string, number[]> = {};

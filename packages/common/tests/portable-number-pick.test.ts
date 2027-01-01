@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '../src/create-engine.ts';
 import { type PortableOn, portableOn, sharedEngine } from '../src/testing.ts';
-import type { LanguageAPI } from '@sittir/types';
-import python from '@sittir/python';
-import rust from '@sittir/rust';
-import typescript from '@sittir/typescript';
+import type { LanguageAPI } from '@semmetree/types';
+import python from '@semmetree/python';
+import rust from '@semmetree/rust';
+import typescript from '@semmetree/typescript';
 
 const surface = <API extends LanguageAPI>(runtime: PortableOn<API>) => ({
 	build: runtime.build,

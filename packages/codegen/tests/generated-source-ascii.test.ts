@@ -10,7 +10,7 @@ import { regexLiteral } from '../src/compiler/model/leaf-pattern.ts';
 
 describe('a generated module is ASCII', () => {
 	it('is refused at the write when it holds a character above 0x7F, naming where', async () => {
-		const dir = mkdtempSync(join(tmpdir(), 'sittir-ascii-'));
+		const dir = mkdtempSync(join(tmpdir(), 'semmetree-ascii-'));
 		const path = join(dir, 'module.rs');
 		try {
 			await expect(writeFile(path, 'const A: u8 = 1;\n// x — y\n')).rejects.toThrow(`${path}:2:6: U+2014`);
@@ -21,7 +21,7 @@ describe('a generated module is ASCII', () => {
 	});
 
 	it('is written when every character is ASCII', async () => {
-		const dir = mkdtempSync(join(tmpdir(), 'sittir-ascii-'));
+		const dir = mkdtempSync(join(tmpdir(), 'semmetree-ascii-'));
 		const path = join(dir, 'module.rs');
 		try {
 			await writeFile(path, '// x - y\n');

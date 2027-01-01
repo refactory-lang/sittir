@@ -1,4 +1,4 @@
-import type { NonEmptyArray, TwoOrMoreArray } from '@sittir/types';
+import type { NonEmptyArray, TwoOrMoreArray } from '@semmetree/types';
 
 export const literalValueIs = (value: unknown, literal: boolean | number | string): boolean =>
 	value === literal || (typeof value === 'bigint' && typeof literal === 'number' && Number.isInteger(literal) && value === BigInt(literal));

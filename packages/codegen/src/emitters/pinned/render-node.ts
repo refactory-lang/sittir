@@ -1,4 +1,4 @@
-import type * as Rust from '@sittir/rust';
+import type * as Rust from '@semmetree/rust';
 import type { NodeRsEmitInput, NodeRsItem, RustArgumentInput, RustAttributeInput, RustDeclarationInput, RustTypeInput, SizeAssertionInput } from '../inputs/render-module.ts';
 import { pinnedGapsOf } from './code.ts';
 import type { PinnedPrint, PinnedRead, PinnedRustBuilders, PinnedRustKinds } from './engine.ts';
@@ -46,7 +46,7 @@ export function emitNodeRs(builders: PinnedRustBuilders, input: NodeRsEmitInput,
 			case 'text':
 				return [str(arg.text)];
 			case 'kindIds':
-				return [kinds.Amp, tree.bracket(...separated(kinds.Comma, arg.ids.map((id) => [...pathOf(['sittir_core', 'types', 'KindId'], true), tree.paren(num(id))])))];
+				return [kinds.Amp, tree.bracket(...separated(kinds.Comma, arg.ids.map((id) => [...pathOf(['semmetree_core', 'types', 'KindId'], true), tree.paren(num(id))])))];
 			case 'list':
 				return [tree.bracket(...listed(arg.items))];
 			case 'tuple':
@@ -108,7 +108,7 @@ export function emitNodeRs(builders: PinnedRustBuilders, input: NodeRsEmitInput,
 	const spaced = (statement: Statement): Statement => statement.$trivia.leading('\n\n', ...statement.$trivia.leading());
 	const apart = ([first, ...rest]: readonly Statement[]): readonly Statement[] => [first!, ...rest.map(spaced)];
 	const recordsCodec = (items: readonly NodeRsItem[]): readonly Statement[] =>
-		read(`::sittir_core::records_codec! {\n${print(t.sourceFile({ statements: laid(items) }))}}`) as unknown as readonly Statement[];
+		read(`::semmetree_core::records_codec! {\n${print(t.sourceFile({ statements: laid(items) }))}}`) as unknown as readonly Statement[];
 	const grammarNodes = (trivia: string, nodes: readonly string[]): Statement =>
 		t.expressionStatement.withSemi(
 			t.macroInvocation({ callee: inRoot('grammar_nodes'), arguments: tree.paren(word(trivia), kinds.Semi, ...separated(kinds.Comma, nodes.map((name) => [word(name)]))) })

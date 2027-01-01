@@ -25,7 +25,7 @@ Thumbs.db
 !.infigraph/config.toml
 .claude/scheduled_tasks.lock
 .archive/
-# `.sittir/` is the per-grammar generated-output staging area. Its CONTENTS
+# `.smtree/` is the per-grammar generated-output staging area. Its CONTENTS
 # are ignored, EXCEPT the well-known tracked artifacts un-ignored below — so
 # they're first-class tracked (no more `git add -f`, no "ignored" warnings,
 # `git status`/`git add` just work):
@@ -33,7 +33,7 @@ Thumbs.db
 #   - package.json (codegen-emitted package manifest)
 #   - tree-sitter.json (tree-sitter metadata)
 #   - render-bodies.json (one render body per emitted kind — the validators' catalog)
-#   - resolutions.json (the derived conflict resolutions; each grammar.sittir.ts imports it)
+#   - resolutions.json (the derived conflict resolutions; each grammar.smtree.ts imports it)
 #   - node-model.json5 and node-model-portable.json5 (the assembled model and a
 #     bound grammar's portable routes, which tools, validators and tests read)
 #   - parser.wasm and src/ (the generated parser: parser.c, scanner.c, the
@@ -44,37 +44,37 @@ Thumbs.db
 #   - join-seams.json (the join facts derived from the parser, stamped with
 #     parser.json's key and the join inputs; gen re-derives it when either moves)
 #   - upstream.wasm and upstream.json (the upstream judge: the unmodified grammar
-#     sittir builds on, built by the same CLI, and the key it was built at)
+#     semmetree builds on, built by the same CLI, and the key it was built at)
 #   - enriched-shape.ts (the rules the layer's edits apply to, as a type; the
 #     upstream declaration carries it, so the layer's type check reads paths against it)
-# To track a new .sittir artifact, add a `!` negation below (must ignore the
+# To track a new .smtree artifact, add a `!` negation below (must ignore the
 # dir CONTENTS via `/*`, not the dir, or negations inside can't take effect).
-packages/*/.sittir/*
-!packages/*/.sittir/grammar.js
-!packages/*/.sittir/package.json
-!packages/*/.sittir/tree-sitter.json
-!packages/*/.sittir/grammar-diagnostics.json
-!packages/*/.sittir/render-bodies.json
-!packages/*/.sittir/resolutions.json
-!packages/*/.sittir/node-model.json5
-!packages/*/.sittir/node-model-portable.json5
-!packages/*/.sittir/portable-build-table.json
-!packages/*/.sittir/portable-read-table.json
-!packages/*/.sittir/parser.wasm
-!packages/*/.sittir/parser.json
-!packages/*/.sittir/join-seams.json
-!packages/*/.sittir/upstream.wasm
-!packages/*/.sittir/upstream.json
-!packages/*/.sittir/enriched-shape.ts
-!packages/*/.sittir/src/
+packages/*/.smtree/*
+!packages/*/.smtree/grammar.js
+!packages/*/.smtree/package.json
+!packages/*/.smtree/tree-sitter.json
+!packages/*/.smtree/grammar-diagnostics.json
+!packages/*/.smtree/render-bodies.json
+!packages/*/.smtree/resolutions.json
+!packages/*/.smtree/node-model.json5
+!packages/*/.smtree/node-model-portable.json5
+!packages/*/.smtree/portable-build-table.json
+!packages/*/.smtree/portable-read-table.json
+!packages/*/.smtree/parser.wasm
+!packages/*/.smtree/parser.json
+!packages/*/.smtree/join-seams.json
+!packages/*/.smtree/upstream.wasm
+!packages/*/.smtree/upstream.json
+!packages/*/.smtree/enriched-shape.ts
+!packages/*/.smtree/src/
 
 
-# Stray tree-sitter build artifacts (parser.wasm should be in .sittir/)
+# Stray tree-sitter build artifacts (parser.wasm should be in .smtree/)
 /tree-sitter-*.wasm
 .worktrees/
 # Ad-hoc probes and one-off debug scripts. Local only, and excluded from
 # oxlint/oxfmt too, so nothing here gates a commit. A probe worth keeping
-# belongs in packages/tools behind `sittir tool <name>`.
+# belongs in packages/tools behind `semmetree tool <name>`.
 scratch/
 # Worktrees (scratchpad/wt-<name>) and their scratch files live inside the
 # checkout, so tools resolve the shared toolchain from here; never tracked.
@@ -86,13 +86,13 @@ scratch/
 # napi-rs build outputs: platform-specific .node binaries, written into the
 # grammar package's native/ folder with the engine and Rust std libraries each
 # one loads beside it. Each developer rebuilds locally via
-# `pnpm -C rust/crates/sittir-{lang} run build`.
+# `pnpm -C rust/crates/semmetree-{lang} run build`.
 packages/*/native/*.node
 packages/*/native/*.dylib
 packages/*/native/*.so
 packages/*/native/*.dll
 rust/crates/*/*.node
-# The per-platform packages napi makes for a release (`sittir-<lang>-<platform>`).
+# The per-platform packages napi makes for a release (`semmetree-<lang>-<platform>`).
 packages/*/npm/
 .claude/worktrees/
 tmp-scripts/

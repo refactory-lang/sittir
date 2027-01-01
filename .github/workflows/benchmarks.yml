@@ -130,7 +130,7 @@ jobs:
     uses: ./.github/workflows/benchmark-corpus-reference.yml
     with:
       runner: ${{ inputs.runner }}
-      sittir-ref: ${{ inputs.feature-ref }}
+      semmetree-ref: ${{ inputs.feature-ref }}
       profile: ${{ inputs.profile }}
       grammars: ${{ inputs.grammars }}
   probe:

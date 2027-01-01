@@ -1,11 +1,11 @@
 import { asciiJson } from '../../util/generated-source.ts';
-import { CHOICE, PATTERN, STRING } from '@sittir/model/rule-types'; // @rule-type-consts
+import { CHOICE, PATTERN, STRING } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import { escapeRegexLiteral } from '../../util/word-matcher.ts';
 import { AbstractAssembledCompound, AssembledLexedPattern, AssembledNonterminal, AssembledPattern, isPatternValue, isRequired, storageNodeOf, type AssembledNode, type InteriorMember } from './node-map.ts';
 import { isTextLeaf, lexedContentSlot, registeredSlots, slotLiteralValues } from './shared.ts';
 import { anchoredLeafRegex } from './leaf-pattern.ts';
-import type { PortableDecimalParts } from '@sittir/types';
+import type { PortableDecimalParts } from '@semmetree/types';
 import { asLexed, withoutCaptures } from '../../util/pattern-pieces.ts';
 
 export type InteriorEntry =

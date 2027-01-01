@@ -3,7 +3,7 @@
 // leaf has no config, so a tag without its text is refused.
 import { describe, expect, it } from 'vitest';
 import rust from '../src/index.ts';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 
 const rs = await createEngine(rust);
 

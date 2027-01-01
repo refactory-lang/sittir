@@ -1,9 +1,9 @@
 import { emptyChoicesWithin, withEmptyChoices } from './annotations.ts';
 import { enrichShapeDiagnostics, enrichShapesOf } from './enrich-shapes.ts';
-import type { GrammarJson, SymbolRule } from '@sittir/model/grammar-json';
-import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
-import type { Rule, TokenRule } from '@sittir/model/rule';
-import { FIELD, PATTERN, STRING } from '@sittir/model/rule-types'; // @rule-type-consts
+import type { GrammarJson, SymbolRule } from '@semmetree/model/grammar-json';
+import type { GrammarDiagnostic } from '@semmetree/model/diagnostics';
+import type { Rule, TokenRule } from '@semmetree/model/rule';
+import { FIELD, PATTERN, STRING } from '@semmetree/model/rule-types'; // @rule-type-consts
 import { EMPTY_CONFLICT_RESOLUTIONS, sameConflictSet, type ConflictResolutionsInput, type ResolutionSectionInput } from './conflict-resolutions.ts';
 import {
 	enrich,
@@ -21,14 +21,14 @@ import { layerRecordOf, mergedRecords, synthesizedOf, withLayerRecord, type Laye
 import { sentinelNamesOf, withRoleScope } from './primitives/role.ts';
 import { ruleCauseOf, withRuleCause, type RuleCauseDeclaration } from './primitives/rule-cause.ts';
 import { isTokenWrapperType } from '../types/runtime-shapes.ts';
-import { type RuntimeRule } from '@sittir/model/runtime-shapes';
+import { type RuntimeRule } from '@semmetree/model/runtime-shapes';
 import { ruleOf, symbolNames } from './rule-patterns.ts';
-import { isRecord, type GrammarRecord } from '@sittir/model/rule-patterns';
+import { isRecord, type GrammarRecord } from '@semmetree/model/rule-patterns';
 import { spellingFieldsOf } from './primitives/spellings.ts';
 import { followedText, looksAround } from '../util/pattern-pieces.ts';
 import { RuleWalker } from './rule-walker.ts';
 import { shownDisplaysOf } from './rule-transforms.ts';
-import type { AnyRule } from '@sittir/model/rule';
+import type { AnyRule } from '@semmetree/model/rule';
 import { baseRulesOf, VERIFIED_TREE_SITTER } from './shared.ts';
 import { enlistWholeCopies, verbCtxOf, type VerbCtx } from './verbs/copy.ts';
 import { appendProvenance, displayFamiliesOf, effectsForOwners, provenanceOf, renameMapOf, rewriteInherited, scopedAlias, splitFromOf, type Effect, type Provenance } from './verbs/effects.ts';
@@ -182,7 +182,7 @@ interface LayerHandle {
 	consumed: boolean;
 }
 
-const LAYER_HANDLE: unique symbol = Symbol.for('sittir.layerHandle') as never;
+const LAYER_HANDLE: unique symbol = Symbol.for('semmetree.layerHandle') as never;
 
 const PENDING_KEYS = ['rules', 'extras', 'conflicts', 'precedences', 'inline', 'supertypes', 'word', 'reserved'] as const;
 

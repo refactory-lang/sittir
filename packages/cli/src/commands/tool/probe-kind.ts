@@ -26,7 +26,7 @@ export const probeKind: CommandModule = {
 			.option('--full', 'Emit complete multi-lane trace (like --trace)')
 			.option(
 				'--shipped',
-				"Also parse with the grammar's upstream parser (.sittir/upstream.wasm, the unmodified upstream grammar) and include its cst/sexp/hasError for comparison against the override parser"
+				"Also parse with the grammar's upstream parser (.smtree/upstream.wasm, the unmodified upstream grammar) and include its cst/sexp/hasError for comparison against the override parser"
 			)
 			.action(
 				async (opts: {
@@ -48,7 +48,7 @@ export const probeKind: CommandModule = {
 					full?: boolean;
 					shipped?: boolean;
 				}) => {
-					const { probeKind: runProbeKind } = await import('@sittir/tools');
+					const { probeKind: runProbeKind } = await import('@semmetree/tools');
 					// Commander stores `--no-render`/`--no-wrap` under the positive
 					// key (opts.render/opts.wrap === false when the flag is passed).
 					const code = await runProbeKind({

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { PortableBuildArm, PortableHeldSlot, PortableSeat } from '@sittir/model/portable-table';
-import { pendingSeatsOf, seatReadsOf, slotFactsOf, type SlotCondition } from '@sittir/model/portable-unread';
+import type { PortableBuildArm, PortableHeldSlot, PortableSeat } from '@semmetree/model/portable-table';
+import { pendingSeatsOf, seatReadsOf, slotFactsOf, type SlotCondition } from '@semmetree/model/portable-unread';
 
 const [METHOD, BLOCK, PARAMETERS] = [1, 2, 3];
 const PATH = 'declaration.method';

@@ -3,11 +3,11 @@
  * grammar puts there without parentheses, so building one from a looser type
  * is an error where it is written, not other code when it renders.
  *
- * Compile-time only: `pnpm --filter @sittir/typescript type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/typescript type-check`.
  */
 
-import { createEngine } from '@sittir/common';
-import { Delimiter } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { Delimiter } from '@semmetree/common/utils';
 import typescript from '../src/index.ts';
 
 const { build } = await createEngine(typescript, { api: 'strict' });

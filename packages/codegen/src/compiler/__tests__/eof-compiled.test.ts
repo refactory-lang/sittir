@@ -43,7 +43,7 @@ describe('eof() through the compiler', () => {
 
 describe('eof() in the grammar.json the CLI writes', () => {
 	it('writes EOF as the last member of a production ending in eof()', () => {
-		const dir = mkdtempSync(join(tmpdir(), 'sittir-eof-json-'));
+		const dir = mkdtempSync(join(tmpdir(), 'semmetree-eof-json-'));
 		try {
 			writeFileSync(join(dir, 'grammar.js'), "module.exports = grammar({ name: 'demo', rules: { source: ($) => seq('a', eof()) } });\n");
 			const run = runTreeSitterCliCapturing(['generate'], dir);

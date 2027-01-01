@@ -22,10 +22,10 @@ has ruled they get (below).
   - `split(…, { alias: true })` in `packages/codegen/src/dsl/bind.ts`. The target is not minted;
     each site holds `alias($.<kind>, $.<as>)`, and the ancestors toward the placement are cloned
     as before.
-  - Two measurement hooks in `render-module.ts`: `SITTIR_SCRATCH_PAYLOADS` dumps the transport
-    names and drops stale payload pins, and `SITTIR_SCRATCH_PINS` reads the generated grammar's
+  - Two measurement hooks in `render-module.ts`: `SMTREE_SCRATCH_PAYLOADS` dumps the transport
+    names and drops stale payload pins, and `SMTREE_SCRATCH_PINS` reads the generated grammar's
     pins from a file.
-  - `SITTIR_SCRATCH_LENIENT_READ_TESTS` in the portable read tests: a claim the grammar bindings leave
+  - `SMTREE_SCRATCH_LENIENT_READ_TESTS` in the portable read tests: a claim the grammar bindings leave
     unaddressed is a warning, not a failure (gap 4).
   - The validator's same-span locator also matches a node's grammar kind (gap 5).
   - The grammar bindings' attribute patch on `field_initializer`, moved from `"0/0"` to `"0"` (gap 1).

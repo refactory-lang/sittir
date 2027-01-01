@@ -3,7 +3,7 @@
  * keyword) in `ConfigOf`: a required key rejects undefined, an optional key
  * accepts it.
  *
- * Run with: pnpm --filter @sittir/types type-check
+ * Run with: pnpm --filter @semmetree/types type-check
  */
 
 import type { BooleanKeyword, ConfigOf, KindEnum } from '../src/index.ts';

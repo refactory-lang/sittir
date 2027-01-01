@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import type { QueryModifiers, QueryPaths, QuerySlotModifiers } from '@sittir/types';
+import type { QueryModifiers, QueryPaths, QuerySlotModifiers } from '@semmetree/types';
 import { bootstrapDir, isBootstrapped } from '../../../bootstrap/bootstrap.ts';
 import type { PortableQueryEmitInput } from '../../inputs/portable-query.ts';
 import { emitThroughPin, loadEmitted } from './support.ts';
@@ -11,7 +11,7 @@ const ASYNC = { op: 'present', slots: { [FUNCTION]: 1 } } as const;
 const HELD = { types: [], kinds: [FUNCTION] } as const;
 
 const input: PortableQueryEmitInput = {
-	imports: { is: './is.js', types: '@sittir/types' },
+	imports: { is: './is.js', types: '@semmetree/types' },
 	paths: [
 		{ path: 'declaration', namespace: true, kinds: [FUNCTION, METHOD], tested: [] },
 		{ path: 'expression.call', namespace: false, kinds: [CALL], tested: [] }

@@ -1,5 +1,5 @@
 import { closeSync, constants, fstatSync, openSync, readFileSync } from 'node:fs';
-import type { FileChange, FileWrite, Pending } from '@sittir/types';
+import type { FileChange, FileWrite, Pending } from '@semmetree/types';
 
 export type FileVerb = FileWrite['verb'];
 

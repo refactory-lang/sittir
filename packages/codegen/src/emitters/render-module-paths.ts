@@ -1,4 +1,4 @@
-import { nativeCrateRelDir, type GrammarName } from '@sittir/model/grammars';
+import { nativeCrateRelDir, type GrammarName } from '@semmetree/model/grammars';
 
 export function renderModuleRoot(grammar: GrammarName): string {
 	return nativeCrateRelDir(grammar);

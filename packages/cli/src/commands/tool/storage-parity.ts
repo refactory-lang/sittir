@@ -9,7 +9,7 @@ export const storageParity: CommandModule = {
 		withGrammars(defineCommand(program, storageParity))
 			.option('--json', 'Print the report and its verdict as JSON')
 			.action(async (opts: { grammar?: string[]; json?: boolean }) => {
-				const { storageParity: runStorageParity } = await import('@sittir/tools');
+				const { storageParity: runStorageParity } = await import('@semmetree/tools');
 				const code = await runStorageParity({ grammars: opts.grammar ?? [], json: opts.json ?? false });
 				if (code !== 0) process.exitCode = code;
 			});

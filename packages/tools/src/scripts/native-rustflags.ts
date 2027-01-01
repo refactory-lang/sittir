@@ -1,4 +1,4 @@
-import { nativeBuildEnv } from '@sittir/codegen/grammars';
+import { nativeBuildEnv } from '@semmetree/codegen/grammars';
 
 const target = process.argv[2];
 if (target === undefined) {

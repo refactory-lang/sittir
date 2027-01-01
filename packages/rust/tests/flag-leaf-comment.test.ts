@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createEngine } from '@sittir/common';
+import { createEngine } from '@semmetree/common';
 import rust from '../src/index.ts';
 
 const SOURCES = ['let mut /* c */ x = 1;\n', 'let mut // c\n    x = 1;\n'];

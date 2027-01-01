@@ -3,12 +3,12 @@
  * builder takes (spread items, one array, and either after the options), and refuses no items, as a never-empty list
  * does; the member's kind id passes in each form.
  *
- * Compile-time only: `pnpm --filter @sittir/rust type-check`.
+ * Compile-time only: `pnpm --filter @semmetree/rust type-check`.
  */
 
 import rust from '../src/index.ts';
-import { createEngine } from '@sittir/common';
-import { Delimiter } from '@sittir/common/utils';
+import { createEngine } from '@semmetree/common';
+import { Delimiter } from '@semmetree/common/utils';
 
 const e = await createEngine(rust);
 

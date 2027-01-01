@@ -18,7 +18,7 @@ function run(grammar: string, mode: 'default' | 'runtime', unmade: Readonly<Reco
 	const out = execFileSync(process.execPath, ['--import', 'tsx', fixture, grammar, mode, '3', JSON.stringify(unmade)], {
 		cwd: fileURLToPath(new URL('../..', import.meta.url)),
 		encoding: 'utf8',
-		env: { ...process.env, SITTIR_BACKEND: 'native' },
+		env: { ...process.env, SMTREE_BACKEND: 'native' },
 		maxBuffer: 256 * 1024 * 1024
 	});
 	return out.trim().split('\n');

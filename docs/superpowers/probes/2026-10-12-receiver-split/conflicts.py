@@ -1,8 +1,8 @@
 """Find the conflict sets a mode's split needs: python3 conflicts.py <worktree> <grammar> <out.json>.
 
-Run once configure.py has set the mode and a gen has transpiled the grammar (.sittir/grammar.js).
-Runs the worktree's `tree-sitter generate` in packages/<grammar>/.sittir with
-SITTIR_SCRATCH_LEAD_CONFLICTS naming out.json, whose sets the prototype's leadGrammar appends to the
+Run once configure.py has set the mode and a gen has transpiled the grammar (.smtree/grammar.js).
+Runs the worktree's `tree-sitter generate` in packages/<grammar>/.smtree with
+SMTREE_SCRATCH_LEAD_CONFLICTS naming out.json, whose sets the prototype's leadGrammar appends to the
 grammar's conflicts. Each time generate reports a conflict, the set it suggests is added to out.json
 and generate runs again, until it generates, suggests a set a second time, or fails without a
 suggestion. Prints each step, then tree-sitter's warnings, which name the declared sets the split
@@ -12,11 +12,11 @@ import json, os, re, subprocess, sys
 
 wt, grammar, out = sys.argv[1], sys.argv[2], os.path.abspath(sys.argv[3])
 sets = json.load(open(out)) if os.path.exists(out) else []
-env = dict(os.environ, SITTIR_SCRATCH_LEAD_CONFLICTS=out)
+env = dict(os.environ, SMTREE_SCRATCH_LEAD_CONFLICTS=out)
 text = ''
 for i in range(12):
     json.dump(sets, open(out, 'w'))
-    run = subprocess.run([f'{wt}/node_modules/.bin/tree-sitter', 'generate'], cwd=f'{wt}/packages/{grammar}/.sittir', env=env, capture_output=True, text=True)
+    run = subprocess.run([f'{wt}/node_modules/.bin/tree-sitter', 'generate'], cwd=f'{wt}/packages/{grammar}/.smtree', env=env, capture_output=True, text=True)
     text = run.stdout + run.stderr
     if run.returncode == 0:
         print(f'iteration {i}: generates with {len(sets)} added sets')

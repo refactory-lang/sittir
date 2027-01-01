@@ -1,13 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, it } from 'vitest';
-import { grammarPackageDir } from '@sittir/codegen/grammars';
+import { grammarPackageDir } from '@semmetree/codegen/grammars';
 import { compileQuery, bindingIssues } from '../../src/inventory/bindings.ts';
 import { languageAt } from '../../src/validate/common.ts';
 
 it('validates authored fields before the bindings rename them', async () => {
 	const { Query } = await import('web-tree-sitter');
-	const boundPath = join(grammarPackageDir('python'), '.sittir/parser.wasm');
+	const boundPath = join(grammarPackageDir('python'), '.smtree/parser.wasm');
 	const before = readFileSync(boundPath);
 	const { language: bound } = await languageAt(boundPath);
 	const source = '(conditional_expression body: (_) @consequence) @expression.conditional';

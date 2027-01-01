@@ -1,9 +1,9 @@
 import { RuleWalker } from '../rule-walker.ts';
-import { readAnnotations } from '@sittir/model/annotations';
-import type { AnyRule } from '@sittir/model/rule';
+import { readAnnotations } from '@semmetree/model/annotations';
+import type { AnyRule } from '@semmetree/model/rule';
 import { upstreamConflictSets, upstreamSymbolNames } from './wire.ts';
 import { liftRenames, type LiftName } from './lift-names.ts';
-import type { ConflictResolutionRecord } from '@sittir/model/conflict-resolutions';
+import type { ConflictResolutionRecord } from '@semmetree/model/conflict-resolutions';
 import { baseRulesOf } from '../shared.ts';
 import { sourceChain } from '../conflict-resolutions.ts';
 

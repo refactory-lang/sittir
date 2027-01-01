@@ -1,6 +1,6 @@
 # Hoisted groups: what the parser holds, and what inlining the hidden ones moves
 
-Measured at `f30cf542c` (the metadata Phase 2 head), 2026-12-08. Probe scripts: `hoisted-groups.cjs` and `alias-check.cjs` (read `.sittir/node-model.json5`, `.sittir/src/grammar.json` and `.sittir/src/parser.c`).
+Measured at `f30cf542c` (the metadata Phase 2 head), 2026-12-08. Probe scripts: `hoisted-groups.cjs` and `alias-check.cjs` (read `.smtree/node-model.json5`, `.smtree/src/grammar.json` and `.smtree/src/parser.c`).
 
 ## 1. The groups per grammar
 
