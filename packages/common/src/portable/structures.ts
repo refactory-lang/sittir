@@ -2,7 +2,7 @@ import { setSides } from '../sides.ts';
 import { TRIVIA_SIDES } from '../trivia.ts';
 import type { TriviaSideName } from '../read.ts';
 import { isLeafLiteral } from '../handle.ts';
-import { commentOncePlaced } from '../engine-scope.ts';
+import { commentOncePlaced, placeOnceBuilt, type Placing } from '../engine-scope.ts';
 import { sidesOf } from '../node-data.ts';
 import { handleOf } from '../utils.ts';
 import { literalValueIs, statedTextOf } from './facts.ts';
@@ -127,7 +127,7 @@ export function refuseUnheld(
 
 type Sides = Partial<Record<TriviaSideName, readonly unknown[]>>;
 type Built = { readonly $type: number };
-type CommentNodes = ((comment: unknown) => readonly unknown[]) & { readonly joins?: (path: string, value: string) => boolean };
+type CommentNodes = ((comment: unknown) => readonly unknown[]) & { readonly joins?: (path: string, value: string) => boolean; readonly placed?: Placing };
 
 type StructureKinds = (kind: number) => boolean;
 
@@ -263,6 +263,7 @@ export const commentedBuild = <N>(node: N, input: unknown, comment: CommentNodes
 	const given = typeof input === 'object' && input !== null ? (input as { readonly $trivia?: unknown }).$trivia : undefined;
 	if (given === undefined) return node;
 	const trivia = sidesGiven(given);
+	if (comment.placed !== undefined) placeOnceBuilt(comment.placed);
 	if (typeof node === 'number') {
 		if (Object.values(trivia).every((entries) => entries === undefined || entries.length === 0)) return node;
 		throw new Error(`${path ?? (input as { readonly $path?: string }).$path} holds no comments: it is written as a bare word, so put the comment on the statement that holds it`);

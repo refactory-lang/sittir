@@ -124,11 +124,11 @@ const engineIn = async (grammar: string, nodeStorage: 'arena' | 'object'): Promi
 	(await createEngine(await languageByName(grammar), { api: 'portable' as 'strict', nodeStorage })) as unknown as Builders & Disposable;
 
 describe.each(['arena', 'object'] as const)('where a carried line comment moves, in %s storage', (nodeStorage) => {
-	it.each(['typescript', 'go', 'python'])('in %s, goes above the statement that holds its place, and the structure given stays as it was', async (grammar) => {
+	it.each(['typescript', 'go', 'python'] as const)('in %s, goes above the statement that holds its place, and the structure given stays as it was', async (grammar) => {
 		using engine = await engineIn(grammar, nodeStorage);
 		const structure = frozen(functionOf([returning(added('a', named('b', { leading: [line] })), undefined, grammar)]));
-		const plain = functionOf([returning(added('a', named('b')), { leading: [line] }, grammar)]);
-		expect(String(engine.build.file(structure))).toBe(String(engine.build.file(plain)));
+		const expected = { typescript: 'function f() {\n  // n\n  return a + b;\n}\n', go: 'func f() {\n\t// n\n\treturn a + b\n}\n', python: 'def f():\n    # n\n    return a + b\n' }[grammar];
+		expect(String(engine.build.file(structure))).toBe(expected);
 		expect(JSON.stringify(structure)).toContain(JSON.stringify(named('b', { leading: [line] })));
 	});
 

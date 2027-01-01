@@ -53826,5 +53826,123 @@
 				"lineEnd": true
 			}
 		}
+	},
+	"slotLayouts": {
+		"lines": [
+			"alternative",
+			"arms",
+			"finalizer",
+			"handlers",
+			"members"
+		],
+		"bracket": [
+			"clauses",
+			"fields",
+			"index"
+		],
+		"byPath": {
+			"arguments": {
+				"lines": [],
+				"bracket": [
+					"call.construct",
+					"construct",
+					"expression.call.construct",
+					"pattern.expression.call.construct"
+				]
+			},
+			"elements": {
+				"lines": [],
+				"bracket": [
+					"collection.list",
+					"collection.map",
+					"collection.set",
+					"collection.tuple",
+					"expression.collection.list",
+					"expression.collection.map",
+					"expression.collection.set",
+					"expression.collection.tuple",
+					"list",
+					"map",
+					"pattern.expression.collection.list",
+					"pattern.expression.collection.map",
+					"pattern.expression.collection.tuple",
+					"set",
+					"tuple"
+				]
+			},
+			"parameters": {
+				"lines": [],
+				"bracket": [
+					"constructor",
+					"declaration.member.constructor",
+					"member.constructor"
+				]
+			},
+			"statements": {
+				"lines": [
+					"accessor.getter",
+					"accessor.setter",
+					"case.match",
+					"catch",
+					"class",
+					"class.private_name",
+					"clause.case.match",
+					"clause.catch",
+					"constructor",
+					"declaration.function",
+					"declaration.member.accessor.getter",
+					"declaration.member.accessor.setter",
+					"declaration.member.constructor",
+					"declaration.member.method",
+					"declaration.member.method.class",
+					"declaration.member.method.class.private_name",
+					"declaration.member.method.private_name",
+					"declaration.member.method.special",
+					"declaration.member.method.static",
+					"declaration.member.method.static.private_name",
+					"file",
+					"for_each",
+					"function",
+					"getter",
+					"if",
+					"loop.for_each",
+					"loop.while",
+					"match",
+					"member.accessor.getter",
+					"member.accessor.setter",
+					"member.constructor",
+					"member.method",
+					"member.method.class",
+					"member.method.class.private_name",
+					"member.method.private_name",
+					"member.method.special",
+					"member.method.static",
+					"member.method.static.private_name",
+					"method",
+					"method.class",
+					"method.class.private_name",
+					"method.private_name",
+					"method.special",
+					"method.static",
+					"method.static.private_name",
+					"private_name",
+					"resource",
+					"setter",
+					"special",
+					"statement.if",
+					"statement.loop.for_each",
+					"statement.loop.while",
+					"statement.resource",
+					"statement.try",
+					"static",
+					"static.private_name",
+					"try",
+					"while"
+				],
+				"bracket": []
+			}
+		},
+		"everyComment": true,
+		"frontOnly": false
 	}
 }

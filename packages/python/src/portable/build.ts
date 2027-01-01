@@ -37,6 +37,7 @@ import {
 	decimalSpelling,
 	holdsNone,
 	noFormBuildsError,
+	placingAbove,
 	refuseOtherPath,
 	refuseOtherValue,
 	refuseUnheld,
@@ -98832,37 +98833,162 @@ const isStructure = (kind: number) => {
 			return false;
 	}
 };
-const commentNodes = (comment: any) => {
-	if (comment.$path === undefined) return [comment];
-	switch (comment.$path) {
-		case 'comment.line':
-			return [comment_line(comment)];
-		case 'comment.block':
-			return blockLines(comment.$value).map((line: string) => {
-				return comment_line({ $path: 'comment.line', $value: line });
-			});
-		case 'comment.line.doc':
-			return commentLines(comment.$value).map((line: string) => {
-				return comment_line({ $path: 'comment.line', $value: line });
-			});
-		case 'comment.block.doc':
-			return blockLines(comment.$value).map((line: string) => {
-				return comment_line({ $path: 'comment.line', $value: line });
-			});
-		case 'comment.line.doc.inner':
-			return commentLines(comment.$value).map((line: string) => {
-				return comment_line({ $path: 'comment.line', $value: line });
-			});
-		case 'comment.block.doc.inner':
-			return blockLines(comment.$value).map((line: string) => {
-				return comment_line({ $path: 'comment.line', $value: line });
-			});
-		case 'comment.html':
-			return [comment_line({ $path: 'comment.line', $value: unmarkedHtml(comment.$value) })];
+const layoutOf = (slot: string, path: string) => {
+	switch (slot) {
+		case 'alternative':
+		case 'arms':
+		case 'finalizer':
+		case 'handlers':
+		case 'members':
+			return 'lines';
+		case 'clauses':
+		case 'fields':
+		case 'index':
+			return 'bracket';
+		case 'arguments':
+			switch (path) {
+				case 'call.construct':
+				case 'construct':
+				case 'expression.call.construct':
+				case 'pattern.expression.call.construct':
+					return 'bracket';
+				default:
+					return undefined;
+			}
+		case 'elements':
+			switch (path) {
+				case 'collection.list':
+				case 'collection.map':
+				case 'collection.set':
+				case 'collection.tuple':
+				case 'expression.collection.list':
+				case 'expression.collection.map':
+				case 'expression.collection.set':
+				case 'expression.collection.tuple':
+				case 'list':
+				case 'map':
+				case 'pattern.expression.collection.list':
+				case 'pattern.expression.collection.map':
+				case 'pattern.expression.collection.tuple':
+				case 'set':
+				case 'tuple':
+					return 'bracket';
+				default:
+					return undefined;
+			}
+		case 'parameters':
+			switch (path) {
+				case 'constructor':
+				case 'declaration.member.constructor':
+				case 'member.constructor':
+					return 'bracket';
+				default:
+					return undefined;
+			}
+		case 'statements':
+			switch (path) {
+				case 'accessor.getter':
+				case 'accessor.setter':
+				case 'case.match':
+				case 'catch':
+				case 'class':
+				case 'class.private_name':
+				case 'clause.case.match':
+				case 'clause.catch':
+				case 'constructor':
+				case 'declaration.function':
+				case 'declaration.member.accessor.getter':
+				case 'declaration.member.accessor.setter':
+				case 'declaration.member.constructor':
+				case 'declaration.member.method':
+				case 'declaration.member.method.class':
+				case 'declaration.member.method.class.private_name':
+				case 'declaration.member.method.private_name':
+				case 'declaration.member.method.special':
+				case 'declaration.member.method.static':
+				case 'declaration.member.method.static.private_name':
+				case 'file':
+				case 'for_each':
+				case 'function':
+				case 'getter':
+				case 'if':
+				case 'loop.for_each':
+				case 'loop.while':
+				case 'match':
+				case 'member.accessor.getter':
+				case 'member.accessor.setter':
+				case 'member.constructor':
+				case 'member.method':
+				case 'member.method.class':
+				case 'member.method.class.private_name':
+				case 'member.method.private_name':
+				case 'member.method.special':
+				case 'member.method.static':
+				case 'member.method.static.private_name':
+				case 'method':
+				case 'method.class':
+				case 'method.class.private_name':
+				case 'method.private_name':
+				case 'method.special':
+				case 'method.static':
+				case 'method.static.private_name':
+				case 'private_name':
+				case 'resource':
+				case 'setter':
+				case 'special':
+				case 'statement.if':
+				case 'statement.loop.for_each':
+				case 'statement.loop.while':
+				case 'statement.resource':
+				case 'statement.try':
+				case 'static':
+				case 'static.private_name':
+				case 'try':
+				case 'while':
+					return 'lines';
+				default:
+					return undefined;
+			}
 		default:
-			return unbuilt('$trivia', comment);
+			return undefined;
 	}
 };
+const commentNodes = placingAbove(
+	(comment: any) => {
+		if (comment.$path === undefined) return [comment];
+		switch (comment.$path) {
+			case 'comment.line':
+				return [comment_line(comment)];
+			case 'comment.block':
+				return blockLines(comment.$value).map((line: string) => {
+					return comment_line({ $path: 'comment.line', $value: line });
+				});
+			case 'comment.line.doc':
+				return commentLines(comment.$value).map((line: string) => {
+					return comment_line({ $path: 'comment.line', $value: line });
+				});
+			case 'comment.block.doc':
+				return blockLines(comment.$value).map((line: string) => {
+					return comment_line({ $path: 'comment.line', $value: line });
+				});
+			case 'comment.line.doc.inner':
+				return commentLines(comment.$value).map((line: string) => {
+					return comment_line({ $path: 'comment.line', $value: line });
+				});
+			case 'comment.block.doc.inner':
+				return blockLines(comment.$value).map((line: string) => {
+					return comment_line({ $path: 'comment.line', $value: line });
+				});
+			case 'comment.html':
+				return [comment_line({ $path: 'comment.line', $value: unmarkedHtml(comment.$value) })];
+			default:
+				return unbuilt('$trivia', comment);
+		}
+	},
+	layoutOf,
+	true,
+	false
+);
 export const portableBuild = {
 	argument: { named: argument_named },
 	attribute: attribute,

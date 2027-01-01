@@ -41138,5 +41138,57 @@
 				"lineEnd": true
 			}
 		}
+	},
+	"slotLayouts": {
+		"lines": [
+			"alternative",
+			"declarators",
+			"extends",
+			"members",
+			"statements"
+		],
+		"bracket": [
+			"cases",
+			"elements",
+			"parameters",
+			"receiver"
+		],
+		"byPath": {
+			"arguments": {
+				"lines": [],
+				"bracket": [
+					"call.member",
+					"expression.call.member",
+					"member"
+				]
+			},
+			"fields": {
+				"lines": [
+					"declaration.type.struct",
+					"declaration.type.struct.private",
+					"declaration.type.struct.public",
+					"private",
+					"public",
+					"struct.private",
+					"struct.public",
+					"type.struct",
+					"type.struct.private",
+					"type.struct.public"
+				],
+				"bracket": [
+					"collection.struct",
+					"expression.collection.struct"
+				]
+			},
+			"names": {
+				"lines": [
+					"import",
+					"statement.import"
+				],
+				"bracket": []
+			}
+		},
+		"everyComment": false,
+		"frontOnly": true
 	}
 }

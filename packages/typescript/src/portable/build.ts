@@ -38,6 +38,7 @@ import {
 	joiningRuns,
 	marked,
 	noFormBuildsError,
+	placingAbove,
 	refuseOtherPath,
 	refuseOtherValue,
 	refuseUnheld,
@@ -183134,69 +183135,259 @@ const isStructure = (kind: number) => {
 			return false;
 	}
 };
-const commentNodes = joiningRuns(
-	(path: string) => {
-		return path === 'comment.line.doc' || path === 'comment.line.doc.inner';
-	},
-	(value: string) => {
-		return comment_block_doc({ $path: 'comment.block.doc', $value: docBlock(value) });
-	},
-	(comment: any) => {
-		if (comment.$path === undefined) return [comment];
-		switch (comment.$path) {
-			case 'comment.line':
-				return [comment_line(comment)];
-			case 'comment.block':
-				return firstWritten(
-					() => [
-						comment_block({ $path: 'comment.block', $value: spacedWhere(comment.$value, readsAsDoc_comment_block) })
-					],
-					() =>
-						blockLines(comment.$value).map((line: string) => {
-							return comment_line({ $path: 'comment.line', $value: line });
-						})
-				);
-			case 'comment.line.doc':
-				return firstWritten(
-					() => [comment_block_doc({ $path: 'comment.block.doc', $value: docBlock(comment.$value) })],
-					() =>
-						commentLines(comment.$value).map((line: string) => {
-							return comment_line({ $path: 'comment.line', $value: line });
-						})
-				);
-			case 'comment.block.doc':
-				return firstWritten(
-					() => [comment_block_doc(comment)],
-					() =>
-						blockLines(comment.$value).map((line: string) => {
-							return comment_line({ $path: 'comment.line', $value: line });
-						})
-				);
-			case 'comment.line.doc.inner':
-				return firstWritten(
-					() => [comment_block_doc({ $path: 'comment.block.doc', $value: docBlock(comment.$value) })],
-					() =>
-						commentLines(comment.$value).map((line: string) => {
-							return comment_line({ $path: 'comment.line', $value: line });
-						})
-				);
-			case 'comment.block.doc.inner':
-				return firstWritten(
-					() => [comment_block_doc({ $path: 'comment.block.doc', $value: comment.$value })],
-					() =>
-						blockLines(comment.$value).map((line: string) => {
-							return comment_line({ $path: 'comment.line', $value: line });
-						})
-				);
-			case 'comment.html':
-				return firstWritten(
-					() => [comment_html(comment)],
-					() => [comment_line({ $path: 'comment.line', $value: unmarkedHtml(comment.$value) })]
-				);
-			default:
-				return unbuilt('$trivia', comment);
-		}
+const layoutOf = (slot: string, path: string) => {
+	switch (slot) {
+		case 'alternative':
+		case 'cases':
+		case 'finalizer':
+		case 'members':
+		case 'statements':
+			return 'lines';
+		case 'arguments':
+		case 'parameters':
+		case 'properties':
+			return 'bracket';
+		case 'attributes':
+			switch (path) {
+				case 'abstract':
+				case 'abstract.private':
+				case 'abstract.protected':
+				case 'abstract.public':
+				case 'assignment':
+				case 'class':
+				case 'constructor':
+				case 'constructor.private':
+				case 'constructor.protected':
+				case 'constructor.public':
+				case 'constructor.signature':
+				case 'constructor.signature.private':
+				case 'constructor.signature.protected':
+				case 'constructor.signature.public':
+				case 'declaration.member.constructor':
+				case 'declaration.member.constructor.private':
+				case 'declaration.member.constructor.protected':
+				case 'declaration.member.constructor.public':
+				case 'declaration.member.constructor.signature':
+				case 'declaration.member.constructor.signature.private':
+				case 'declaration.member.constructor.signature.protected':
+				case 'declaration.member.constructor.signature.public':
+				case 'declaration.member.field':
+				case 'declaration.member.field.definite':
+				case 'declaration.member.field.definite.private':
+				case 'declaration.member.field.definite.private_name':
+				case 'declaration.member.field.definite.protected':
+				case 'declaration.member.field.definite.public':
+				case 'declaration.member.field.optional':
+				case 'declaration.member.field.optional.private':
+				case 'declaration.member.field.optional.private_name':
+				case 'declaration.member.field.optional.protected':
+				case 'declaration.member.field.optional.public':
+				case 'declaration.member.field.private':
+				case 'declaration.member.field.private_name':
+				case 'declaration.member.field.protected':
+				case 'declaration.member.field.public':
+				case 'declaration.member.property':
+				case 'declaration.member.property.definite':
+				case 'declaration.member.property.definite.private':
+				case 'declaration.member.property.definite.private_name':
+				case 'declaration.member.property.definite.protected':
+				case 'declaration.member.property.definite.public':
+				case 'declaration.member.property.private':
+				case 'declaration.member.property.private_name':
+				case 'declaration.member.property.protected':
+				case 'declaration.member.property.public':
+				case 'declaration.member.property.signature.abstract':
+				case 'declaration.member.property.signature.abstract.private':
+				case 'declaration.member.property.signature.abstract.protected':
+				case 'declaration.member.property.signature.abstract.public':
+				case 'declaration.type.class':
+				case 'default':
+				case 'definite':
+				case 'definite.private':
+				case 'definite.private_name':
+				case 'definite.protected':
+				case 'definite.public':
+				case 'export':
+				case 'export.assignment':
+				case 'export.default':
+				case 'expression.class':
+				case 'field':
+				case 'field.definite':
+				case 'field.definite.private':
+				case 'field.definite.private_name':
+				case 'field.definite.protected':
+				case 'field.definite.public':
+				case 'field.optional':
+				case 'field.optional.private':
+				case 'field.optional.private_name':
+				case 'field.optional.protected':
+				case 'field.optional.public':
+				case 'field.private':
+				case 'field.private_name':
+				case 'field.protected':
+				case 'field.public':
+				case 'member.constructor':
+				case 'member.constructor.private':
+				case 'member.constructor.protected':
+				case 'member.constructor.public':
+				case 'member.constructor.signature':
+				case 'member.constructor.signature.private':
+				case 'member.constructor.signature.protected':
+				case 'member.constructor.signature.public':
+				case 'member.field':
+				case 'member.field.definite':
+				case 'member.field.definite.private':
+				case 'member.field.definite.private_name':
+				case 'member.field.definite.protected':
+				case 'member.field.definite.public':
+				case 'member.field.optional':
+				case 'member.field.optional.private':
+				case 'member.field.optional.private_name':
+				case 'member.field.optional.protected':
+				case 'member.field.optional.public':
+				case 'member.field.private':
+				case 'member.field.private_name':
+				case 'member.field.protected':
+				case 'member.field.public':
+				case 'member.property':
+				case 'member.property.definite':
+				case 'member.property.definite.private':
+				case 'member.property.definite.private_name':
+				case 'member.property.definite.protected':
+				case 'member.property.definite.public':
+				case 'member.property.private':
+				case 'member.property.private_name':
+				case 'member.property.protected':
+				case 'member.property.public':
+				case 'member.property.signature.abstract':
+				case 'member.property.signature.abstract.private':
+				case 'member.property.signature.abstract.protected':
+				case 'member.property.signature.abstract.public':
+				case 'optional':
+				case 'optional.private':
+				case 'optional.private_name':
+				case 'optional.protected':
+				case 'optional.public':
+				case 'private_name':
+				case 'property':
+				case 'property.definite':
+				case 'property.definite.private':
+				case 'property.definite.private_name':
+				case 'property.definite.protected':
+				case 'property.definite.public':
+				case 'property.private':
+				case 'property.private_name':
+				case 'property.protected':
+				case 'property.public':
+				case 'property.signature.abstract':
+				case 'property.signature.abstract.private':
+				case 'property.signature.abstract.protected':
+				case 'property.signature.abstract.public':
+				case 'signature':
+				case 'signature.abstract':
+				case 'signature.abstract.private':
+				case 'signature.abstract.protected':
+				case 'signature.abstract.public':
+				case 'signature.private':
+				case 'signature.protected':
+				case 'signature.public':
+				case 'statement.export':
+				case 'statement.export.assignment':
+				case 'statement.export.default':
+				case 'type.class':
+					return 'lines';
+				default:
+					return undefined;
+			}
+		case 'elements':
+			switch (path) {
+				case 'attributes':
+				case 'attributes.legacy':
+				case 'clause.import.attributes':
+				case 'clause.import.attributes.legacy':
+				case 'collection.list':
+				case 'expression.collection.list':
+				case 'import.attributes':
+				case 'import.attributes.legacy':
+				case 'legacy':
+				case 'list':
+				case 'pattern.expression.collection.list':
+					return 'bracket';
+				default:
+					return undefined;
+			}
+		default:
+			return undefined;
 	}
+};
+const commentNodes = placingAbove(
+	joiningRuns(
+		(path: string) => {
+			return path === 'comment.line.doc' || path === 'comment.line.doc.inner';
+		},
+		(value: string) => {
+			return comment_block_doc({ $path: 'comment.block.doc', $value: docBlock(value) });
+		},
+		(comment: any) => {
+			if (comment.$path === undefined) return [comment];
+			switch (comment.$path) {
+				case 'comment.line':
+					return [comment_line(comment)];
+				case 'comment.block':
+					return firstWritten(
+						() => [
+							comment_block({ $path: 'comment.block', $value: spacedWhere(comment.$value, readsAsDoc_comment_block) })
+						],
+						() =>
+							blockLines(comment.$value).map((line: string) => {
+								return comment_line({ $path: 'comment.line', $value: line });
+							})
+					);
+				case 'comment.line.doc':
+					return firstWritten(
+						() => [comment_block_doc({ $path: 'comment.block.doc', $value: docBlock(comment.$value) })],
+						() =>
+							commentLines(comment.$value).map((line: string) => {
+								return comment_line({ $path: 'comment.line', $value: line });
+							})
+					);
+				case 'comment.block.doc':
+					return firstWritten(
+						() => [comment_block_doc(comment)],
+						() =>
+							blockLines(comment.$value).map((line: string) => {
+								return comment_line({ $path: 'comment.line', $value: line });
+							})
+					);
+				case 'comment.line.doc.inner':
+					return firstWritten(
+						() => [comment_block_doc({ $path: 'comment.block.doc', $value: docBlock(comment.$value) })],
+						() =>
+							commentLines(comment.$value).map((line: string) => {
+								return comment_line({ $path: 'comment.line', $value: line });
+							})
+					);
+				case 'comment.block.doc.inner':
+					return firstWritten(
+						() => [comment_block_doc({ $path: 'comment.block.doc', $value: comment.$value })],
+						() =>
+							blockLines(comment.$value).map((line: string) => {
+								return comment_line({ $path: 'comment.line', $value: line });
+							})
+					);
+				case 'comment.html':
+					return firstWritten(
+						() => [comment_html(comment)],
+						() => [comment_line({ $path: 'comment.line', $value: unmarkedHtml(comment.$value) })]
+					);
+				default:
+					return unbuilt('$trivia', comment);
+			}
+		}
+	),
+	layoutOf,
+	false,
+	false
 );
 export const portableBuild = {
 	attribute: attribute,

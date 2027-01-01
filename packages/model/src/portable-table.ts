@@ -258,8 +258,17 @@ export interface PortableCommentText {
 	readonly close?: string;
 }
 
+export interface PortableSlotLayouts {
+	readonly lines: readonly string[];
+	readonly bracket: readonly string[];
+	readonly byPath: Readonly<Record<string, { readonly lines: readonly string[]; readonly bracket: readonly string[] }>>;
+	readonly everyComment: boolean;
+	readonly frontOnly: boolean;
+}
+
 export interface PortableBuildTable {
 	readonly builders: Readonly<Record<string, PortableCallShape>>;
+	readonly slotLayouts?: PortableSlotLayouts;
 	readonly commentTexts?: Readonly<Record<string, Readonly<Record<number, PortableCommentText>>>>;
 	readonly options?: Readonly<Record<string, readonly string[]>>;
 	readonly branches?: Readonly<Record<string, PortableBranch>>;

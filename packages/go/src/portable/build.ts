@@ -18,6 +18,7 @@ import {
 	holdsNone,
 	noFormBuildsError,
 	partIs,
+	placingAbove,
 	refuseOtherPath,
 	refuseOtherValue,
 	refuseUnheld,
@@ -86879,41 +86880,99 @@ const isStructure = (kind: number) => {
 			return false;
 	}
 };
-const commentNodes = (comment: any) => {
-	if (comment.$path === undefined) return [comment];
-	switch (comment.$path) {
-		case 'comment.line':
-			return [comment_line(comment)];
-		case 'comment.block':
-			return firstWritten(
-				() => [comment_block(comment)],
-				() =>
-					blockLines(comment.$value).map((line: string) => {
-						return comment_line({ $path: 'comment.line', $value: line });
-					})
-			);
-		case 'comment.line.doc':
-			return commentLines(comment.$value).map((line: string) => {
-				return comment_line({ $path: 'comment.line', $value: line });
-			});
-		case 'comment.block.doc':
-			return blockLines(comment.$value).map((line: string) => {
-				return comment_line({ $path: 'comment.line', $value: line });
-			});
-		case 'comment.line.doc.inner':
-			return commentLines(comment.$value).map((line: string) => {
-				return comment_line({ $path: 'comment.line', $value: line });
-			});
-		case 'comment.block.doc.inner':
-			return blockLines(comment.$value).map((line: string) => {
-				return comment_line({ $path: 'comment.line', $value: line });
-			});
-		case 'comment.html':
-			return [comment_line({ $path: 'comment.line', $value: unmarkedHtml(comment.$value) })];
+const layoutOf = (slot: string, path: string) => {
+	switch (slot) {
+		case 'alternative':
+		case 'declarators':
+		case 'extends':
+		case 'members':
+		case 'statements':
+			return 'lines';
+		case 'cases':
+		case 'elements':
+		case 'parameters':
+		case 'receiver':
+			return 'bracket';
+		case 'arguments':
+			switch (path) {
+				case 'call.member':
+				case 'expression.call.member':
+				case 'member':
+					return 'bracket';
+				default:
+					return undefined;
+			}
+		case 'fields':
+			switch (path) {
+				case 'declaration.type.struct':
+				case 'declaration.type.struct.private':
+				case 'declaration.type.struct.public':
+				case 'private':
+				case 'public':
+				case 'struct.private':
+				case 'struct.public':
+				case 'type.struct':
+				case 'type.struct.private':
+				case 'type.struct.public':
+					return 'lines';
+				case 'collection.struct':
+				case 'expression.collection.struct':
+					return 'bracket';
+				default:
+					return undefined;
+			}
+		case 'names':
+			switch (path) {
+				case 'import':
+				case 'statement.import':
+					return 'lines';
+				default:
+					return undefined;
+			}
 		default:
-			return unbuilt('$trivia', comment);
+			return undefined;
 	}
 };
+const commentNodes = placingAbove(
+	(comment: any) => {
+		if (comment.$path === undefined) return [comment];
+		switch (comment.$path) {
+			case 'comment.line':
+				return [comment_line(comment)];
+			case 'comment.block':
+				return firstWritten(
+					() => [comment_block(comment)],
+					() =>
+						blockLines(comment.$value).map((line: string) => {
+							return comment_line({ $path: 'comment.line', $value: line });
+						})
+				);
+			case 'comment.line.doc':
+				return commentLines(comment.$value).map((line: string) => {
+					return comment_line({ $path: 'comment.line', $value: line });
+				});
+			case 'comment.block.doc':
+				return blockLines(comment.$value).map((line: string) => {
+					return comment_line({ $path: 'comment.line', $value: line });
+				});
+			case 'comment.line.doc.inner':
+				return commentLines(comment.$value).map((line: string) => {
+					return comment_line({ $path: 'comment.line', $value: line });
+				});
+			case 'comment.block.doc.inner':
+				return blockLines(comment.$value).map((line: string) => {
+					return comment_line({ $path: 'comment.line', $value: line });
+				});
+			case 'comment.html':
+				return [comment_line({ $path: 'comment.line', $value: unmarkedHtml(comment.$value) })];
+			default:
+				return unbuilt('$trivia', comment);
+		}
+	},
+	layoutOf,
+	false,
+	true
+);
 export const portableBuild = {
 	clause: {
 		case: { label: { default: clause_case_label_default }, select: clause_case_select, switch: clause_case_switch },

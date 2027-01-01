@@ -29,7 +29,7 @@ import type {
 } from '@sittir/types';
 import { engineClosed, engineOpened } from './engine-census.ts';
 import { ParseErrors } from './parse-errors.ts';
-import { bindTree, builderCountOf, rootKindOf, engineOf, foreignEngine, hydrateStored, inEngine, nodeStorageOf, pendingLeaves, takePendingLeaves, stampEngineStorage, type EngineHandle, type OpenDraft, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';
+import { bindTree, builderCountOf, rootKindOf, engineOf, foreignEngine, hydrateStored, inEngine, nodeStorageOf, pendingLeaves, takePendingLeaves, takePlacing, placeOnceBuilt, stampEngineStorage, type EngineHandle, type OpenDraft, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';
 import { DraftSession, type TextCheck } from './draft.ts';
 import type { DraftFunctions } from './draft-kinds.ts';
 import { commentPlacedLeaves, draftCopy, draftUpdate } from './with-draft.ts';
@@ -131,11 +131,32 @@ interface NameRoot {
 
 type BuilderCall = (builder: Builder, self: unknown, args: readonly unknown[], path: string) => unknown;
 
+function placedCall(storage: Arena | ObjectStorage, build: (args: readonly unknown[]) => unknown, args: readonly unknown[]): unknown {
+	const outer = takePlacing();
+	let moved: readonly unknown[] | undefined;
+	try {
+		return storage.call(() => {
+			const built = build(args);
+			const next = takePlacing()?.(args);
+			if (next === undefined || next === args) return built;
+			moved = next;
+			throw moved;
+		});
+	} catch (error) {
+		if (moved === undefined || error !== moved) throw error;
+		const built = storage.call(() => build(moved!));
+		takePlacing();
+		return built;
+	} finally {
+		placeOnceBuilt(outer);
+	}
+}
+
 function engineCall(handle: EngineHandle): BuilderCall {
 	return (builder, self, args) =>
 		inEngine(handle, () => {
 			const storage = storageOf(handle);
-			const built = storage.call((): unknown => handle.settle(Reflect.apply(builder, self, args)));
+			const built = placedCall(storage, (given): unknown => handle.settle(Reflect.apply(builder, self, given)), args);
 			if (pendingLeaves.length !== 0 && !storage.building) commentPlacedLeaves(takePendingLeaves(storage));
 			return built;
 		});

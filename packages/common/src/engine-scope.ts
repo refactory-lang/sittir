@@ -183,6 +183,20 @@ export function takePendingLeaves(storage: object): readonly (readonly [leaf: ob
 	return own;
 }
 
+export type Placing = (args: readonly unknown[]) => readonly unknown[];
+
+let placing: Placing | undefined;
+
+export function placeOnceBuilt(next: Placing | undefined): void {
+	placing = next;
+}
+
+export function takePlacing(): Placing | undefined {
+	const taken = placing;
+	placing = undefined;
+	return taken;
+}
+
 export function currentHandle(): EngineHandle | undefined {
 	return active;
 }

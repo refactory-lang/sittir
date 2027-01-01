@@ -580,7 +580,7 @@ describe('a comment carried into another language leaves the code meaning what i
 	};
 	const meaning = (grammar: string, source: string): string => written(grammar, uncommented(engines.get(grammar)!.parse(source)));
 
-	it.fails.each([
+	it.each([
 		['rust', 'python', 'fn f() -> u8 {\n    return /* n */ x;\n}\n'],
 		['typescript', 'python', 'function f() {\n  return /* n */ x;\n}\n'],
 		['rust', 'typescript', 'fn f() -> u8 {\n    return // n\n        x;\n}\n'],
@@ -590,7 +590,7 @@ describe('a comment carried into another language leaves the code meaning what i
 		expect(meaning(to, out)).toBe(bare);
 	});
 
-	it.fails('does not end a Go line after an operand the next line continues', () => {
+	it('does not end a Go line after an operand the next line continues', () => {
 		const { out } = carried('rust', 'go', 'fn f() {\n    g(a // n\n        + b);\n}\n');
 		expect(out).not.toMatch(/\ba \/\/ n\n/);
 	});
