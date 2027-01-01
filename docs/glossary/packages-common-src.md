@@ -90,7 +90,7 @@ How a scoped builder namespace makes one call: the builder it reached, the `this
 
 ### `packages/common/src/create-engine.ts::engineCall`
 
-The call the engine's own `build` makes: the builder runs with the engine's handle in scope and its result passes through `settle`, as one `call` of the engine's storage, so a builder that throws leaves the nodes it was given as they were. When that leaves the storage with no build open, it places the comments the build held for its leaves (`commentOncePlaced`). An edit callback places its leaves' comments the same way once the edit is made.
+The call the engine's own `build` makes: the builder runs with the engine's handle in scope and its result passes through `settle`, as one `call` of the engine's storage, so a builder that throws leaves the nodes it was given as they were. When that leaves the storage with no build open, it places the comments the build held for its leaves (`commentOncePlaced`). An edit callback places its leaves' comments the same way once the edit is made. A portable build table marked by `placingBuilds` is scoped onto an engine with this call's twin instead (`placingEngineCall`): where the builder set a placing, the first build fails and is rolled back, and the structure's copy with its comments moved is built in its place. A draft builder does the same, with nothing to roll back (`placingDraftCall`).
 
 ### `packages/common/src/create-engine.ts::draftCall`
 
@@ -2822,6 +2822,14 @@ The arguments of a build with carried comments moved to where they can stand: th
 ### `packages/common/src/engine-scope.ts::placeOnceBuilt`
 
 Leaves the move the running build is to make once it has built. A build that writes a carried comment sets it, and only the outermost build takes it.
+
+### `packages/common/src/engine-scope.ts::placingBuilds`
+
+Marks a portable build table whose builders may set a placing, which each generated build does where its language moves carried line comments. An engine chooses the builder call when it scopes a table (`isPlacingBuilds`), so the portable engine, a test's `portableOn` and the validators all place comments alike, and no other builder call pays for it.
+
+### `packages/common/src/engine-scope.ts::isPlacingBuilds`
+
+Whether a table was marked by `placingBuilds`.
 
 ### `packages/common/src/engine-scope.ts::takePlacing`
 

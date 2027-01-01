@@ -185,6 +185,17 @@ export function takePendingLeaves(storage: object): readonly (readonly [leaf: ob
 
 export type Placing = (args: readonly unknown[]) => readonly unknown[];
 
+const placingTables = new WeakSet<object>();
+
+export function placingBuilds<T extends object>(builds: T): T {
+	placingTables.add(builds);
+	return builds;
+}
+
+export function isPlacingBuilds(builds: object): boolean {
+	return placingTables.has(builds);
+}
+
 let placing: Placing | undefined;
 
 export function placeOnceBuilt(next: Placing | undefined): void {

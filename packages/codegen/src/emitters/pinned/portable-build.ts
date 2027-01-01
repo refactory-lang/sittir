@@ -84,7 +84,7 @@ const COMMENT_FORMS: Readonly<Record<string, readonly string[]>> = {
 	'comment.html': ['comment.html', 'comment.line']
 };
 
-const VALUE_HELPERS = ['admittedStructure', 'admittedWord', 'atLeast', 'blockLines', 'commentLines', 'commentedAround', 'commentedBuild', 'counted', 'decimalSpelling', 'docBlock', 'firstWritten', 'holdsNone', 'joiningRuns', 'literalValueIs', 'marked', 'noFormBuildsError', 'partIs', 'placingAbove', 'refuseOtherPath', 'refuseOtherValue', 'refuseUnheld', 'respelled', 'spelledFrom', 'spacedWhere', 'spelledValueIs', 'standsBeside', 'statedTextOf', 'statesOnly', 'textIsOneOf', 'textMatches', 'unbuilt', 'unmarkedHtml', 'unrouted', 'unset'];
+const VALUE_HELPERS = ['admittedStructure', 'admittedWord', 'atLeast', 'blockLines', 'commentLines', 'commentedAround', 'commentedBuild', 'counted', 'decimalSpelling', 'docBlock', 'firstWritten', 'holdsNone', 'joiningRuns', 'literalValueIs', 'marked', 'noFormBuildsError', 'partIs', 'placingAbove', 'placingBuilds', 'refuseOtherPath', 'refuseOtherValue', 'refuseUnheld', 'respelled', 'spelledFrom', 'spacedWhere', 'spelledValueIs', 'standsBeside', 'statedTextOf', 'statesOnly', 'textIsOneOf', 'textMatches', 'unbuilt', 'unmarkedHtml', 'unrouted', 'unset'];
 
 export function emitPortableModule(builders: B, input: PortableEmitInput<PortableBuildTable>, pin: string, kinds: PinnedKinds): { readonly program: Built<B['program']>; readonly diagnostics: readonly PortableEmitDiagnostic[] } {
 	const t = pinnedGapsOf(builders, pin);
@@ -2503,7 +2503,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			commentNodes.push(constant('commentNodes', layouts === undefined ? joining : call(id(uses('placingAbove')), joining, id('layoutOf'), layouts.everyComment ? t.true : t.false, layouts.frontOnly ? t.true : t.false)));
 		});
 	for (const [key, slots] of settled) deps.set(`${key}$Slots`, new Set([...slots].flatMap((slot) => [...(slotItems.get(key)?.get(slot) ?? []), ...[unheld.get(key)?.get(slot) ?? []].flat().map((group) => `${group}$Slots`)])));
-	const live = new Set(pathFunctions.length === 0 ? roots : [...roots, 'counted']);
+	const placing = table.slotLayouts !== undefined;
+	const live = new Set(pathFunctions.length === 0 ? roots : [...roots, 'counted', ...(placing ? ['placingBuilds'] : [])]);
 	for (const name of live) for (const next of deps.get(name) ?? []) live.add(next);
 	const slotsDeclarations = sorted([...settled].filter(([key]) => live.has(`${key}$Slots`)), ([key]) => key).map(([key, slots]) => slotsDeclaration(key, slots));
 	const unions = new InternedUnions<TypeNode>('_I', String);
@@ -2554,7 +2555,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const wordNames = [...new Set(refusedWords.flatMap((list) => list?.name ?? []))].filter((name) => live.has(name));
 	const valueImport = (names: readonly string[], source: string) => t.importStatement.clauseFrom({ importClause: clauseOf(names), source: str(source) });
 	const header = t.comment.line(` ${GENERATED_HEADER_TEXT}`);
-	const exported = t.exportStatementDefaultDeclaration({ content: constant('portableBuild', surface(root)) });
+	const exported = t.exportStatementDefaultDeclaration({ content: constant('portableBuild', placing ? call(id('placingBuilds'), surface(root)) : surface(root)) });
 	const program = t.program({
 		statements:
 			pathFunctions.length === 0

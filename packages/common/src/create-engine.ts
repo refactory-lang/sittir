@@ -29,7 +29,7 @@ import type {
 } from '@sittir/types';
 import { engineClosed, engineOpened } from './engine-census.ts';
 import { ParseErrors } from './parse-errors.ts';
-import { bindTree, builderCountOf, rootKindOf, engineOf, foreignEngine, hydrateStored, inEngine, nodeStorageOf, pendingLeaves, takePendingLeaves, takePlacing, placeOnceBuilt, stampEngineStorage, type EngineHandle, type OpenDraft, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';
+import { bindTree, builderCountOf, rootKindOf, engineOf, foreignEngine, hydrateStored, inEngine, nodeStorageOf, pendingLeaves, takePendingLeaves, takePlacing, isPlacingBuilds, placeOnceBuilt, stampEngineStorage, type EngineHandle, type OpenDraft, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';
 import { DraftSession, type TextCheck } from './draft.ts';
 import type { DraftFunctions } from './draft-kinds.ts';
 import { commentPlacedLeaves, draftCopy, draftUpdate } from './with-draft.ts';
@@ -131,11 +131,13 @@ interface NameRoot {
 
 type BuilderCall = (builder: Builder, self: unknown, args: readonly unknown[], path: string) => unknown;
 
-function placedCall(storage: Arena | ObjectStorage, build: (args: readonly unknown[]) => unknown, args: readonly unknown[]): unknown {
+type Attempt = (run: () => unknown) => unknown;
+
+function placedCall(attempt: Attempt, build: (args: readonly unknown[]) => unknown, args: readonly unknown[]): unknown {
 	const outer = takePlacing();
 	let moved: readonly unknown[] | undefined;
 	try {
-		return storage.call(() => {
+		return attempt(() => {
 			const built = build(args);
 			const next = takePlacing()?.(args);
 			if (next === undefined || next === args) return built;
@@ -144,7 +146,7 @@ function placedCall(storage: Arena | ObjectStorage, build: (args: readonly unkno
 		});
 	} catch (error) {
 		if (moved === undefined || error !== moved) throw error;
-		const built = storage.call(() => build(moved!));
+		const built = attempt(() => build(moved!));
 		takePlacing();
 		return built;
 	} finally {
@@ -160,7 +162,21 @@ function engineCall(handle: EngineHandle): BuilderCall {
 	return (builder, self, args) =>
 		inEngine(handle, () => {
 			const storage = storageOf(handle);
-			const built = placedCall(storage, (given): unknown => handle.settle(Reflect.apply(builder, self, given)), args);
+			const built = storage.call((): unknown => handle.settle(Reflect.apply(builder, self, args)));
+			commentPlaced(storage);
+			return built;
+		});
+}
+
+function placingEngineCall(handle: EngineHandle): BuilderCall {
+	return (builder, self, args) =>
+		inEngine(handle, () => {
+			const storage = storageOf(handle);
+			const built = placedCall(
+				(run) => storage.call(run),
+				(given) => handle.settle(Reflect.apply(builder, self, given)),
+				args
+			);
 			commentPlaced(storage);
 			return built;
 		});
@@ -168,6 +184,15 @@ function engineCall(handle: EngineHandle): BuilderCall {
 
 function draftCall(session: DraftSession): BuilderCall {
 	return (builder, self, args, path) => session.build(builder, self, args, path);
+}
+
+function placingDraftCall(session: DraftSession): BuilderCall {
+	return (builder, self, args, path) =>
+		placedCall(
+			(run) => run(),
+			(given) => session.build(builder, self, given, path),
+			args
+		);
 }
 
 type KindNamer = (kind: number | string) => string;
@@ -460,7 +485,8 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 	const fileHooks = interceptors.flatMap((hook) => (hook.file === undefined ? [] : [hook.file.bind(hook)]));
 	const scopedFor = <T extends object>(table: T, call: BuilderCall): T => scopedBuild(table, call, kindName === undefined ? undefined : (named) => countingCall(call, named, kindName));
 	const call = engineCall(handle);
-	const build = scopedFor(table, call) as BuildSurface<API, M>;
+	const callOn = (table: object): BuilderCall => (isPlacingBuilds(table) ? placingEngineCall(handle) : call);
+	const build = scopedFor(table, callOn(table)) as BuildSurface<API, M>;
 	const materializeNative = (target: Parameters<typeof native.render>[0], rendered: Rendered): string => {
 		if (!metricsEnabled) return rendered.toString();
 		const kind =
@@ -684,10 +710,10 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 	handle.current = engine;
 	const frozen = Object.freeze(engine);
 	stampEngineStorage(frozen, storage);
-	builderScopes.set(frozen, (table) => scopedFor(table, call));
+	builderScopes.set(frozen, (table) => scopedFor(table, callOn(table)));
 	const openDraft = (): OpenDraft => {
 		const session = new DraftSession(handle, draftBuilders, refuseTexts, resolveSlot);
-		return { session, handle, build: scopedFor(table, draftCall(session)) };
+		return { session, handle, build: scopedFor(table, isPlacingBuilds(table) ? placingDraftCall(session) : draftCall(session)) };
 	};
 	handle.editors = Object.freeze({
 		open: openDraft,

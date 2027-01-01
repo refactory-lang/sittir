@@ -19,6 +19,7 @@ import {
 	noFormBuildsError,
 	partIs,
 	placingAbove,
+	placingBuilds,
 	refuseOtherPath,
 	refuseOtherValue,
 	refuseUnheld,
@@ -86973,7 +86974,7 @@ const commentNodes = placingAbove(
 	false,
 	true
 );
-export const portableBuild = {
+export const portableBuild = placingBuilds({
 	clause: {
 		case: { label: { default: clause_case_label_default }, select: clause_case_select, switch: clause_case_switch },
 		import: { wildcard: clause_import_wildcard }
@@ -87170,4 +87171,4 @@ export const portableBuild = {
 			string: type_primitive_string
 		})
 	}
-};
+});

@@ -39,6 +39,7 @@ import {
 	marked,
 	noFormBuildsError,
 	placingAbove,
+	placingBuilds,
 	refuseOtherPath,
 	refuseOtherValue,
 	refuseUnheld,
@@ -183389,7 +183390,7 @@ const commentNodes = placingAbove(
 	false,
 	false
 );
-export const portableBuild = {
+export const portableBuild = placingBuilds({
 	attribute: attribute,
 	clause: {
 		case: { label: { default: clause_case_label_default }, switch: clause_case_switch },
@@ -183766,4 +183767,4 @@ export const portableBuild = {
 		receiver: type_receiver,
 		template: type_template
 	}
-};
+});

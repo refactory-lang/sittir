@@ -774,6 +774,22 @@ const REFUSED: Readonly<Record<(typeof GRAMMARS)[number], readonly string[]>> = 
 	typescript: []
 };
 
+const MOVED_COMMENTS: Readonly<Record<(typeof GRAMMARS)[number], number>> = { python: 4, rust: 0, typescript: 0 };
+
+const uncommented = (value: unknown): unknown =>
+	Array.isArray(value) ? value.map(uncommented) : isStructure(value) ? Object.fromEntries(Object.entries(value).flatMap(([key, member]) => (key === '$trivia' ? [] : [[key, uncommented(member)]]))) : value;
+
+const commentsOf = (value: unknown): readonly string[] =>
+	Array.isArray(value)
+		? value.flatMap(commentsOf)
+		: isStructure(value)
+			? Object.entries(value).flatMap(([key, member]) =>
+					key === '$trivia' ? Object.values(member as Readonly<Record<string, readonly { readonly $value?: string }[]>>).flatMap((entries) => entries.map((entry) => entry.$value ?? '')) : commentsOf(member)
+				)
+			: [];
+
+const onlyMovesComments = (read: unknown, given: unknown): boolean => isDeepStrictEqual(uncommented(read), uncommented(given)) && isDeepStrictEqual([...commentsOf(read)].sort(), [...commentsOf(given)].sort());
+
 const holdsKept = (value: unknown): boolean =>
 	Array.isArray(value) ? value.some(holdsKept) : isStructure(value) ? value.$path === 'literal.string.raw' || Object.entries(value).some(([key, member]) => !key.startsWith('$') && holdsKept(member)) : typeof value === 'object' && value !== null;
 
@@ -784,6 +800,7 @@ describe.each(GRAMMARS)('the portable build of %s', (grammar) => {
 		const functions = await portableFunctions(grammar);
 		const refused = new Set<string>();
 		const differences: string[] = [];
+		let moved = 0;
 		for (const { name, source } of loadCorpusEntries(grammar))
 			for (const structure of structuresIn(portable.read(engine.parse(source)))) {
 				if (typeof functionAt(functions, structure.$path) !== 'function') continue;
@@ -792,9 +809,15 @@ describe.each(GRAMMARS)('the portable build of %s', (grammar) => {
 					const reason = REFUSED[grammar].find((known) => text.error.startsWith(known));
 					if (reason === undefined) differences.push(`${name}: ${structure.$path}: ${text.error}`);
 					else refused.add(reason);
-				} else if (!holdsKept(structure) && !isDeepStrictEqual(portable.read(portable.build(structure) as never), structure)) differences.push(`${name}: ${structure.$path}: ${text.text} reads back as another structure`);
+				} else if (!holdsKept(structure)) {
+					const read = portable.read(portable.build(structure) as never);
+					if (isDeepStrictEqual(read, structure)) continue;
+					if (onlyMovesComments(read, structure)) moved++;
+					else differences.push(`${name}: ${structure.$path}: ${text.text} reads back as another structure`);
+				}
 			}
 		expect(differences.slice(0, 20)).toEqual([]);
+		expect(moved, 'structures that read back with a line comment on the statement it had to move above').toBe(MOVED_COMMENTS[grammar]);
 		expect([...refused].sort()).toEqual([...REFUSED[grammar]].sort());
 	}, 600_000);
 });

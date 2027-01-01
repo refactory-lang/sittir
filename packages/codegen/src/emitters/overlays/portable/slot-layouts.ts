@@ -5,10 +5,10 @@ import { expandToConcreteParseKinds } from '../../shared.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
 import { NEWLINE_ARMS } from '../../../dsl/whitespace.ts';
 
-const PLACED_ABOVE: Readonly<Record<string, Pick<PortableSlotLayouts, 'everyComment' | 'frontOnly'>>> = {
-	python: { everyComment: true, frontOnly: false },
-	typescript: { everyComment: false, frontOnly: false },
-	go: { everyComment: false, frontOnly: true }
+const PLACED_ABOVE: Readonly<Record<string, Pick<PortableSlotLayouts, 'frontOnly'>>> = {
+	python: { frontOnly: false },
+	typescript: { frontOnly: false },
+	go: { frontOnly: true }
 };
 
 const LINE_ARMS: ReadonlySet<string> = new Set(['newline', 'blankline', 'double_blankline']);
@@ -148,5 +148,5 @@ export function slotLayoutsOf(grammar: string, table: PortableBuildTable, nodeMa
 		const held = { lines: labelled('lines'), bracket: labelled('bracket') };
 		if (held.lines.length > 0 || held.bracket.length > 0) byPath[name] = held;
 	}
-	return { lines, bracket, byPath, ...rules };
+	return { lines, bracket, byPath, everyComment: table.paths['comment.block'] === undefined, ...rules };
 }

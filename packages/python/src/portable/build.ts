@@ -38,6 +38,7 @@ import {
 	holdsNone,
 	noFormBuildsError,
 	placingAbove,
+	placingBuilds,
 	refuseOtherPath,
 	refuseOtherValue,
 	refuseUnheld,
@@ -98989,7 +98990,7 @@ const commentNodes = placingAbove(
 	true,
 	false
 );
-export const portableBuild = {
+export const portableBuild = placingBuilds({
 	argument: { named: argument_named },
 	attribute: attribute,
 	clause: {
@@ -99209,4 +99210,4 @@ export const portableBuild = {
 			string: type_primitive_string
 		}
 	}
-};
+});
