@@ -213799,9 +213799,9 @@ function identifier<A extends NamesFromText<identifier$Name>>(
 	...names: A & SpreadNames<A>
 ): ReturnType<typeof identifier_simple> | ReturnType<typeof identifier_qualified>;
 function identifier(input: PathInput<RustMap, 'identifier'>, ...none: never[]): ReturnType<typeof identifier_simple>;
-function identifier(input: PathInput<RustMap, 'identifier'> | identifier$Name) {
-	if (arguments.length > 1)
-		return nameOfParts('identifier', arguments, [1, 129, 130, 504], (qualifier, name) =>
+function identifier(input: PathInput<RustMap, 'identifier'> | identifier$Name, ...more: any[]) {
+	if (more.length > 0)
+		return nameOfParts('identifier', [input, ...more], [1, 129, 130, 504], (qualifier, name) =>
 			identifier_qualified({ qualifier: qualifier, name: name })
 		);
 	const one = input as PathInput<RustMap, 'identifier'>;

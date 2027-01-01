@@ -179965,9 +179965,9 @@ function identifier(
 	input: PathInput<TypeScriptMap, 'identifier'>,
 	...none: never[]
 ): ReturnType<typeof identifier_simple>;
-function identifier(input: PathInput<TypeScriptMap, 'identifier'> | identifier$Name) {
-	if (arguments.length > 1)
-		return nameOfParts('identifier', arguments, [1], (qualifier, name) =>
+function identifier(input: PathInput<TypeScriptMap, 'identifier'> | identifier$Name, ...more: any[]) {
+	if (more.length > 0)
+		return nameOfParts('identifier', [input, ...more], [1], (qualifier, name) =>
 			identifier_qualified({ qualifier: qualifier, name: name })
 		);
 	const one = input as PathInput<TypeScriptMap, 'identifier'>;

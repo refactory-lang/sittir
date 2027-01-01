@@ -12968,12 +12968,13 @@ export function coerceNamesToIdentifier<const W extends string>(
 ): LeafLiteral<T.Identifier.Bound['$type'], W>;
 
 export function coerceNamesToIdentifier(
-	text: T.Identifier.Loose
+	text: T.Identifier.Loose,
+	...more: unknown[]
 ): ReturnType<typeof F.buildIdentifier> | T.QualifiedIdentifier.Bound {
-	if (arguments.length > 1)
+	if (more.length > 0)
 		return nameOfParts(
 			'Identifier',
-			arguments,
+			[text, ...more],
 			[TSKindId.SelfModule, TSKindId.Super, TSKindId.Crate, TSKindId.Identifier],
 			(qualifier, name) => coerceToQualifiedIdentifier({ qualifier: qualifier, name: name } as never)
 		);

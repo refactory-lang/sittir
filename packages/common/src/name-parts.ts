@@ -5,7 +5,7 @@ const shownName = (name: unknown): string => {
 
 export function nameOfParts<N, T>(
 	owner: string,
-	names: ArrayLike<N>,
+	names: readonly N[],
 	kinds: readonly number[],
 	joined: (qualifier: N | T | undefined, name: N) => T,
 	{ most = Infinity, wrapsFirst = false }: { readonly most?: number; readonly wrapsFirst?: boolean } = {}

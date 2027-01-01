@@ -62,6 +62,7 @@ export interface FullFormAffix {
 	readonly texts: readonly string[];
 	readonly slot?: string;
 	readonly decided?: boolean;
+	readonly followedBy?: string;
 }
 
 export interface FullForm {

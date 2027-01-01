@@ -2,8 +2,8 @@ import { emptyChoicesWithin, withEmptyChoices } from './annotations.ts';
 import { enrichShapeDiagnostics, enrichShapesOf } from './enrich-shapes.ts';
 import type { GrammarJson, SymbolRule } from '@sittir/model/grammar-json';
 import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
-import type { Rule } from '@sittir/model/rule';
-import { FIELD } from '@sittir/model/rule-types'; // @rule-type-consts
+import type { Rule, TokenRule } from '@sittir/model/rule';
+import { FIELD, PATTERN, STRING } from '@sittir/model/rule-types'; // @rule-type-consts
 import { EMPTY_CONFLICT_RESOLUTIONS, sameConflictSet, type ConflictResolutionsInput, type ResolutionSectionInput } from './conflict-resolutions.ts';
 import {
 	enrich,
@@ -25,6 +25,7 @@ import { type RuntimeRule } from '@sittir/model/runtime-shapes';
 import { ruleOf, symbolNames } from './rule-patterns.ts';
 import { isRecord, type GrammarRecord } from '@sittir/model/rule-patterns';
 import { spellingFieldsOf } from './primitives/spellings.ts';
+import { followedText, looksAround } from '../util/pattern-pieces.ts';
 import { RuleWalker } from './rule-walker.ts';
 import { shownDisplaysOf } from './rule-transforms.ts';
 import type { AnyRule } from '@sittir/model/rule';
@@ -737,5 +738,16 @@ function definedEntries<V>(entries: Partial<Record<string, V>> | undefined): Rec
 }
 
 function normalizedBodies(bodies: Readonly<Record<string, unknown>> | undefined): Record<string, Rule<'evaluate'>> | undefined {
-	return nonEmpty(Object.fromEntries(Object.entries(bodies ?? {}).map(([name, body]) => [name, ruleOf(body, name)])));
+	return nonEmpty(Object.fromEntries(Object.entries(bodies ?? {}).map(([name, body]) => [name, withFollowing(ruleOf(body, name), name)])));
+}
+
+function withFollowing(rule: Rule<'evaluate'>, name: string): Rule<'evaluate'> {
+	if (isTokenWrapperType(rule.type)) {
+		const token = rule as TokenRule<'evaluate'>;
+		return { ...token, content: withFollowing(token.content, name) };
+	}
+	if (rule.type !== PATTERN || !looksAround(rule.value)) return rule;
+	const followed = followedText(rule.value);
+	if (followed === undefined) throw new Error(`renderAs: '${name}' is written /${rule.value}/; what stands beside a token can only be said by one (?=…) at the end of a fixed text`);
+	return { type: STRING, value: followed.text, followedBy: followed.followedBy };
 }

@@ -7278,7 +7278,11 @@ A record's entries that hold a value, or undefined when none does.
 
 ### `packages/codegen/src/dsl/layer.ts::normalizedBodies`
 
-Each render body normalized as a rule callback's value is (`rule-patterns.ts::ruleOf`), or undefined when there is none.
+Each render body normalized as a rule callback's value is (`rule-patterns.ts::ruleOf`) and with what follows it split off (`withFollowing`), or undefined when there is none.
+
+### `packages/codegen/src/dsl/layer.ts::withFollowing`
+
+A render body written as a fixed text with one `(?=…)` at its end, as that text with `followedBy` beside it (`StringRule`): `/\*(?=[^*\/])/` is the text `*` that neither `*` nor `/` follows. Every later stage reads an ordinary literal, and only what asks for the condition sees it. Any other lookahead or lookbehind throws, so none is dropped unseen.
 
 ### `packages/codegen/src/dsl/layer.ts::LAYER_LIST_RENAMES`
 

@@ -97034,11 +97034,11 @@ function identifier<A extends NamesFromText<identifier$Name>>(
 	...names: A & SpreadNames<A>
 ): ReturnType<typeof identifier_simple> | ReturnType<typeof identifier_qualified>;
 function identifier(input: PathInput<PythonMap, 'identifier'>, ...none: never[]): ReturnType<typeof identifier_simple>;
-function identifier(input: PathInput<PythonMap, 'identifier'> | identifier$Name) {
-	if (arguments.length > 1)
+function identifier(input: PathInput<PythonMap, 'identifier'> | identifier$Name, ...more: any[]) {
+	if (more.length > 0)
 		return nameOfParts(
 			'identifier',
-			arguments,
+			[input, ...more],
 			[1],
 			(qualifier, name) => identifier_qualified({ qualifier: qualifier, name: name }),
 			{ wrapsFirst: true }

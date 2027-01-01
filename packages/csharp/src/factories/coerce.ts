@@ -14063,10 +14063,11 @@ export function coerceNamesToIdentifier<const W extends string>(
 ): LeafLiteral<T.Identifier.Bound['$type'], W>;
 
 export function coerceNamesToIdentifier(
-	text: T.Identifier.Loose
+	text: T.Identifier.Loose,
+	...more: unknown[]
 ): ReturnType<typeof F.buildIdentifier> | T.QualifiedName.Bound {
-	if (arguments.length > 1)
-		return nameOfParts('Identifier', arguments, [TSKindId.Identifier], (qualifier, name) =>
+	if (more.length > 0)
+		return nameOfParts('Identifier', [text, ...more], [TSKindId.Identifier], (qualifier, name) =>
 			coerceToQualifiedName({ qualifier: qualifier, name: name } as never)
 		);
 	return F.buildIdentifier(text as string);

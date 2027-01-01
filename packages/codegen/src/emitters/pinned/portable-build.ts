@@ -83,6 +83,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const numberType = kinds.NumberKeyword;
 	const booleanType = kinds.BooleanKeyword;
 	const unknownType = kinds.UnknownKeyword;
+	const anyType = kinds.AnyKeyword;
 	const neverType = kinds.NeverKeyword;
 	const undefinedType = t.literalType(t.undefined);
 	const kinded = union([numberType, shaped('$type', numberType)]);
@@ -2329,7 +2330,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const overload = (parameters: ReturnType<typeof names>, returned: TypeNode) => t.functionSignature({ name: own, parameters, returnType: t.typeAnnotation(returned), terminator: ';' });
 		const options = [...(most === undefined ? [] : [['most', num(most)] as const]), ...(wrapsFirst === true ? [['wrapsFirst', t.true] as const] : [])];
 		const joined = lambda(call(id(uses(identifierOf(qualified))), obj([[qualifier, id(qualifier)], [name, id(name)]])), qualifier, name);
-		const built = call(id(uses('nameOfParts')), str(path), id('arguments'), t.array(...plainKinds.map(num)), joined, ...(options.length === 0 ? [] : [obj(options)]));
+		const built = call(id(uses('nameOfParts')), str(path), t.array(id('input'), t.spreadElement(id('more'))), t.array(...plainKinds.map(num)), joined, ...(options.length === 0 ? [] : [obj(options)]));
 		pathFunctions.push(
 			t.typeAliasDeclaration({ name: nameType, value: union([stringType, typeRef('Extract', t.lookupType({ objectType: t.lookupType({ objectType: input.map, indexType: t.literalType(str('nodes')) }), indexType: t.literalType(str(plain)) }), shaped('$type', unknownType)), one!]) }),
 			overload(names(taking('SeveralNames')), several!),
@@ -2341,7 +2342,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 				terminator: ';'
 			}),
 			overload(t.formalParameters(t.formalParametersElements(given, parameter(t.restPattern('none'), t.arrayType(neverType)))), one!),
-			t.functionDeclaration({ name: own, parameters: t.formalParameters(t.formalParametersElements(parameter('input', union([pathInputType(path), nameType])))), body: block(when(binary(dot(id('arguments'), 'length'), '>', num(1)), ret(built)), constant('one', t.asExpression({ expression: id('input'), type: pathInputType(path) })), ...statements) })
+			t.functionDeclaration({ name: own, parameters: t.formalParameters(t.formalParametersElements(parameter('input', union([pathInputType(path), nameType])), parameter(t.restPattern('more'), t.arrayType(anyType)))), body: block(when(binary(dot(id('more'), 'length'), '>', num(0)), ret(built)), constant('one', t.asExpression({ expression: id('input'), type: pathInputType(path) })), ...statements) })
 		);
 		placeRoot(path);
 	};

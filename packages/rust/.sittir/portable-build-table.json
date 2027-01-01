@@ -3322,7 +3322,6 @@
 									{
 										"builder": "blockComment.docOuter",
 										"key": "doc",
-										"optional": true,
 										"mounted": {
 											"call": "child",
 											"key": "content"
