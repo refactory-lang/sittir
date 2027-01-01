@@ -32,5 +32,7 @@ node "$here/bundle.mjs" "$CARGO_TARGET_DIR/counters" --count
 for lang in typescript python; do
     cp "$CARGO_TARGET_DIR/counters/$lang.mjs" "$site/$lang.count.mjs"
 done
-cp "$here"/workload.mjs "$here"/compare{.html,.mjs,-worker.mjs} "$site/"
-echo "Serve $site on localhost and open /compare.html?rounds=10&trim"
+"$probe/node_modules/.bin/esbuild" "$here/translation.mjs" --bundle --format=esm --outfile="$site/translation.mjs"
+node "$here/native-translation.mjs" "$site"
+cp "$here"/{layouts,results,workload}.mjs "$here"/compare{.html,.mjs,-worker.mjs} "$site/"
+echo "Serve $site on localhost and open /compare.html?rounds=13&placement or /compare.html?rounds=5&trim"

@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 // Stage the original browser probe. Keep its host substitutions, validation,
-// fixture logic and detachable buffers identical in all three configurations.
+// fixture logic and detachable buffers identical in all configurations.
 const root = process.cwd();
 const out = resolve(process.argv[2]);
 const original = fileURLToPath(new URL('../2026-12-29-wasm-runtime/', import.meta.url));

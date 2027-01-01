@@ -1,6 +1,7 @@
 import { measure } from './workload.mjs';
+import { layouts } from './layouts.mjs';
+import { destination, translate } from './translation.mjs';
 
-// One realm hosts either a single grammar or the two distinct side modules.
 // A worker is thrown away on any failed initialization.
 const starts = new Map();
 const live = [];
@@ -8,6 +9,8 @@ let engine;
 const options = new URL(self.location.href).searchParams;
 const trim = options.has('trim');
 const count = options.has('count');
+// The placement-only run keeps pre-timing engine work identical in both arms.
+const stress = !options.has('placement');
 const independentMiB = options.has('equal') ? 80 : 128;
 const bytes = 1024 * 1024;
 const compile = async url => {
@@ -30,7 +33,7 @@ async function runtime(WASI, wasm, layout, memory) {
 }
 
 async function load(lang, layout) {
-  const split = layout !== 'static';
+  const { split } = layouts[layout];
   const t0 = performance.now();
   const [host, wasm, core] = await Promise.all([
     import('./' + lang + (count ? '.count.mjs' : '.mjs')),
@@ -49,7 +52,7 @@ async function load(lang, layout) {
 function start(lang, layout) {
   if (!['typescript', 'python'].includes(lang)) throw Error('Unsupported grammar');
   if (!starts.has(lang)) {
-    if (starts.size && layout !== 'shared') throw Error('Expected one grammar per worker');
+    if (starts.size && layouts[layout].workers !== 1) throw Error('Expected one grammar per worker');
     starts.set(lang, load(lang, layout));
   }
   return starts.get(lang);
@@ -71,20 +74,24 @@ async function exercise({ lang, layout, input }) {
   }
   const capacity = binding.memory.buffer.byteLength;
   const paired = starts.size === 2;
-  if (layout === 'shared' && !paired) {
+  if (stress && layouts[layout].workers === 1 && !paired) {
     for (const nodeStorage of ['object', 'arena']) {
       const source = await binding.language.createEngine({ nodeStorage });
       live.push({ nodeStorage, source, ts: source.parse('client.get(url);\n') });
     }
   }
   if (paired) {
-    if ((await starts.get('typescript')).binding.memory !== binding.memory ||
-        binding.memory !== engine.memory || live.length !== 2) throw Error('Missing shared runtime');
+    const sourceMemory = (await starts.get('typescript')).binding.memory;
+    const shared = layout === 'shared';
+    if (live.length !== (stress ? 2 : 0) || (sourceMemory === binding.memory) !== shared ||
+        (sourceMemory.buffer === binding.memory.buffer) !== shared ||
+        (shared && binding.memory !== engine.memory)) throw Error('Wrong memory topology');
     for (const { nodeStorage, source, ts } of live) {
       const target = await binding.language.createEngine({ nodeStorage });
       try {
         const py = target.parse('client.get(url)\n');
-        engine.memory.grow(1);
+        sourceMemory.grow(1);
+        if (!shared) binding.memory.grow(1);
         let refused = false;
         try { String(target.render(ts)); } catch (err) { refused = /cannot render/.test(err.message); }
         if (!refused || String(source.render(ts)) !== 'client.get(url);\n') throw Error('Foreign render');
@@ -102,9 +109,42 @@ async function exercise({ lang, layout, input }) {
   return { results, exported: binding.exported, initialMiB, loadMs, initMs, fixtureMs, paired,
     capacity, phases, runtime: !!engine };
 }
+// Only one translation is in flight. Keep the page out of the timed path.
+async function dispatch(data) {
+  if (!data.op) return exercise(data);
+  const { port } = data;
+  if (data.op === 'listen') {
+    const receive = destination((await starts.get('python')).binding.language);
+    port.onmessage = async ({ data }) => {
+      try {
+        port.postMessage({ value: await receive(data) });
+      } catch (e) {
+        port.postMessage({ error: e.stack || String(e) });
+      }
+    };
+    return;
+  }
+  if (data.op !== 'translate') throw Error('Unknown operation');
+  const source = (await starts.get('typescript')).binding.language;
+  if (!port) {
+    const target = (await starts.get('python')).binding.language;
+    return translate(source, destination(target), data.round);
+  }
+  const send = message => new Promise((resolve, reject) => {
+    port.onmessage = ({ data: { error, value } }) => error ? reject(Error(error)) : resolve(value);
+    port.onmessageerror = () => reject(Error('Bad translation reply'));
+    port.postMessage(message);
+  });
+  try {
+    return await translate(source, send, data.round);
+  } finally {
+    port.close();
+  }
+}
+
 let queue = Promise.resolve();
 self.onmessage = ({ data }) => {
-  queue = queue.then(() => exercise(data)).then(
+  queue = queue.then(() => dispatch(data)).then(
     value => self.postMessage({ value }),
     e => { self.postMessage({ error: e.stack || String(e) }); self.close(); }
   );

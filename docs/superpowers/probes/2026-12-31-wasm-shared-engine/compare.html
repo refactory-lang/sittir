@@ -6,8 +6,8 @@
 <style>
   body { max-width: 55rem; margin: 2rem auto; padding: 0 1rem; font: 1rem/1.5 system-ui; color: #1f3434 }
   h1 { margin-bottom: .5rem }
-  section { padding: 1rem; background: #f1f6f5; border-radius: .6rem; overflow: auto }
-  input { width: 100%; accent-color: #006852 }
+  section { margin-bottom: 1rem; padding: 1rem; background: #f1f6f5; border-radius: .6rem; overflow: auto }
+  input[type=range] { width: 100%; accent-color: #006852 }
   table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
   th, td { text-align: right; padding: .5rem; border-bottom: 1px solid #d4dfdc }
   th:first-child { text-align: left }
@@ -26,6 +26,16 @@
     <tbody id="estimates"></tbody>
   </table>
   <small>Gzip bytes from this build. One download per Wasm file, excluding JavaScript and headers.</small>
+</section>
+<section id="bench" hidden>
+  <strong>Measured translation time · static TypeScript and Python</strong>
+  <p>Median milliseconds per translation, including projection, handoff, rebuild and verification.
+    The control sends the same selection and returns the same output without engine work.</p>
+  <label><input type="checkbox" id="skip" checked> Exclude first round</label>
+  <table>
+    <thead><tr><th>Storage · selection</th><th>One worker</th><th>Two workers</th><th>One faster</th><th>Two-worker control</th></tr></thead>
+    <tbody id="timings"></tbody>
+  </table>
 </section>
 <h2 id="status">Checking native fixtures…</h2>
 <button hidden id="save">Save JSON</button>

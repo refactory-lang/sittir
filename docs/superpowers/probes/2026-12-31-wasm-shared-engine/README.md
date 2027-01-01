@@ -1,9 +1,14 @@
 # Sharing the Wasm engine between TypeScript and Python
 
 **Keep one lazy, statically linked reactor per active grammar for the playground.**
-The native dynamic library boundary works in Wasm. Sharing its download saves at
-most 0.88% of the two-grammar gzip payload here. Sharing the instance saves no
-additional download and couples cancellation, failure and heap lifetime. If a
+For a single interactive translation, start both grammars in one browser worker.
+Load the target on demand. Keep the two memories independent. When cancellation
+or parallel requests matter, put the same modules in separate workers and send
+one complete selection or batch over a direct channel.
+
+The native dynamic library boundary also works in Wasm. Sharing its download
+saves at most 0.88% of the two-grammar gzip payload here. Sharing the instance
+saves no additional download and couples cancellation, failure and heap lifetime. If a
 larger set of grammars changes the economics, try the separately cached engine
 with private instances first.
 
@@ -18,6 +23,7 @@ entry if this becomes a package. A native load error must stay visible.
 | Layout | First request | On demand | Failure boundary |
 | --- | --- | --- | --- |
 | Static | TypeScript with its own engine | Python with its own engine | One worker per grammar |
+| Colocated | Same static TypeScript | Same static Python with independent memory | One worker for both |
 | Private | Engine and TypeScript in parallel | Python and another instance of the same cached engine file | One worker per grammar |
 | Shared | Engine and TypeScript in parallel | Python imports the live engine in the same worker | One serialized worker for both |
 
@@ -57,13 +63,15 @@ excluded. The HTTP test served raw files, so gzip here is computed offline.
 
 | Layout | First TS gzip | Added Python gzip | Pair gzip | Saved vs static | Pair stripped |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Static | 2,766,679 | 2,090,171 | 4,856,850 | 0 | 35,059,363 |
+| Static or colocated | 2,766,679 | 2,090,171 | 4,856,850 | 0 | 35,059,363 |
 | Private, full | 2,810,218 | 2,044,125 | 4,854,343 | 2,507 | 35,054,533 |
 | Shared, full | 2,810,208 | 2,045,688 | 4,855,896 | 954 | 35,054,548 |
 | Private, trimmed | 2,769,937 | 2,044,125 | 4,814,062 | 42,788 | 34,942,140 |
 | Shared, trimmed | 2,769,932 | 2,045,688 | 4,815,620 | 41,230 | 34,942,151 |
 
-The private engine alone falls from 89,501 to 49,220 gzip bytes when trimmed.
+Colocated uses the exact static artifacts. Changing worker placement adds zero
+Wasm bytes. The private engine alone falls from 89,501 to 49,220
+gzip bytes when trimmed.
 For visits starting with TypeScript, expected extra bytes for private / trimmed
 are `3258 − 46046 × probability of adding Python`. Break-even is 7.08% for
 private and 7.31% for shared. The full versions need 94.56% and 97.86%.
@@ -81,10 +89,119 @@ A browser worker executes the engine. Validate streaming, compression, cache
 reuse, real asset 404s and rollback on a preview before deploying. Recheck every
 grammar separately.
 
-## Browser results
+## Translating between live engines
 
-Headless Chromium 158.0.8127.0 on loopback, fresh workers per trial, rotating
-layout order. For each export policy we ran 10 rounds, 4 with equal initial
+[The placement benchmark](translation.mjs) uses the same stripped static Wasm,
+generated JS and two independent memories (128 MiB each initially) in both arms.
+It changes how the host connects the two grammars.
+
+- **Colocated** calls the destination in the source worker. Each grammar has its
+  own JS binding, engine state and heap.
+- **Static** uses a dedicated browser worker per grammar. A transferable
+  `MessageChannel` joins them directly. Send one plain projection per selection
+  or batch by structured clone and return one rendered string with timing data.
+  The page coordinates setup and receives the summary outside the timed loop.
+
+The engine work uses public calls. The TypeScript engine parses the source,
+queries member calls and projects the selected nodes through `portable.project`.
+An unresolved carried node fails the trial. The source scope closes before
+handoff. The Python engine lowers only the selected object case, builds a file
+through `portable.build.file`, renders it and reparses it to check the resulting
+kinds, arguments and key. Each iteration also checks the exact output bytes.
+A separate untimed check disposes both TypeScript engines before asking Python
+to rebuild a projected object. Native Node runs the same cases and assertions.
+
+| Selection | TypeScript input | Python output |
+| --- | --- | --- |
+| Direct | `client.fetch(url);` | `client.fetch(url)` |
+| Object argument only | `{url: path}` in `client.request({url: path});` | `{"url": path}` |
+| Batch | 24 calls to `client.fetch` with distinct arguments | 24 calls in order in one file |
+
+The object case uses the existing [one-property lowering](../2026-12-29-wasm-runtime/map.mjs)
+under the plain-data and ordered-map assumptions. It does not translate the
+enclosing call. These are explicit projections and destination rebuilds.
+Automatic foreign-node attachment, general lowering dispatch and arbitrary
+comment or formatting preservation remain outside this experiment.
+
+### Worker placement results
+
+Two fresh headless Chromium 158.0.8127.0 runs on Linux x86-64, each with
+13 paired rounds. All 52 layout trials passed. Excluding the first round of
+each run leaves 24 paired observations per case (3,456 timed translations).
+Each observation is a mean over 12 translations on workers created for that
+round. The table shows **median milliseconds per selection or batch**.
+The control is a separate two-worker round trip without engine work.
+
+| Storage | Selection | One worker | Two workers | Paired difference | One faster | Control |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Object | One call | 1.917 | 2.513 | +0.538 | 18/24 | 0.225 |
+| Object | Object → dict | 2.742 | 4.129 | +0.896 | 16/24 | 0.200 |
+| Object | 24 calls | 18.325 | 24.458 | +6.588 | 18/24 | 0.358 |
+| Arena | One call | 2.325 | 3.162 | +0.396 | 18/24 | 0.221 |
+| Arena | Object → dict | 3.321 | 3.646 | +0.196 | 15/24 | 0.192 |
+| Arena | 24 calls | 12.704 | 17.833 | +2.629 | 16/24 | 0.371 |
+
+The paired difference is the median of the two-worker time minus the
+one-worker time within each pair. A positive value favors one worker.
+Subtracting the two column medians gives a different statistic.
+
+The repeats give a sense of run-to-run variation. Below are median paired
+differences in milliseconds within each run, then the range of all 24
+paired differences. All observations are retained after the first round.
+
+| Storage | Selection | First run | Repeat | Min to max |
+| --- | --- | ---: | ---: | ---: |
+| Object | One call | +1.121 | +0.479 | -5.650 to +4.125 |
+| Object | Object → dict | +0.742 | +0.946 | -3.042 to +19.383 |
+| Object | 24 calls | +5.429 | +7.567 | -19.583 to +51.525 |
+| Arena | One call | +0.550 | +0.333 | -1.525 to +3.125 |
+| Arena | Object → dict | +0.538 | +0.092 | -2.950 to +5.825 |
+| Arena | 24 calls | +7.904 | +2.300 | -15.558 to +40.892 |
+
+One worker had the lower median paired time in both runs for every case.
+It won 15–18 of 24 pairs per case. Every range includes reversals. In the
+24-call batches the message-only controls took 0.358 and 0.371 ms, much
+less than the paired differences. Scheduling, garbage collection, compilation
+and engine work may also vary. This comparison does not isolate their effects
+or measure parallel throughput. Keep worker placement a host decision.
+
+### How the comparison works
+
+The placement-only run alternates which layout goes first, switches storage
+order and rotates the three cases. It omits the extra one-worker lifetime stress
+so both arms perform the same fixture work before translation. Each trial loads
+fresh workers, then reuses its engines for three warmups and twelve measured
+iterations per case per storage. One request is in flight at a time.
+
+Total time runs on the source worker's clock from parsing TypeScript to receiving
+the verified Python result. It includes scope cleanup. Load, compilation,
+initialization, engine creation and the page round trip are excluded. Source and
+target phases use local elapsed times. No timestamps are compared across workers.
+The separate control replays the last projected selection with the same reply
+size while bypassing engine work. It includes messaging and scheduling. Never
+subtract this control from the measured total.
+
+### Cross-check across all four layouts
+
+Five additional rounds with the trimmed engine exercised the four layouts
+together, including the extra one-worker ownership and growth checks. Two
+more rounds used the full engine export list, equal initial capacity and
+standalone copy counters. All 28 trials matched the original native fixtures.
+The runs with counters skip translation. The remaining 20 also passed the
+translation assertions. They are separate from the placement study.
+
+Both static configurations had exactly the same gzip size (4,856,850 bytes for
+the pair), combined linear capacity (272.3125 MiB at the original settings,
+176.3125 MiB at the smaller settings), and standalone arena copy totals.
+Putting the engines in one worker does not itself share an allocation or
+remove any arena synchronization. Buffer lengths do not measure resident memory.
+
+## Original three-layout browser results
+
+These earlier measurements predate the colocated arm. They cover the standalone
+parse, query and render workload on headless Chromium 158.0.8127.0 using loopback,
+fresh workers per trial and rotating layout order. For each export policy we
+ran 10 rounds, 4 with equal initial
 capacity and 2 with copy counters. All **96 paired trials** passed the native
 fixtures for both grammars in object and arena storage. The first round of each
 timing run is excluded from statistics. There was one server request per engine
@@ -156,10 +273,11 @@ TypeScript fixture disposes its source engines before Python rebuilds the
 projection, checks lowering warnings, renders and reparses it. The 133 public
 export names per grammar matched native after excluding loader metadata.
 Python's projected argument-count getter still gives `[1]` while its recorded
-predicate gives `[1, 2]` in native and all three layouts.
+predicate gives `[1, 2]` in native and all four layouts.
 
-In a separate stress check the shared worker keeps TypeScript roots alive in
-both storages while adding Python. It checks memory identity, forces growth,
+In the full comparison both single-worker layouts keep TypeScript roots alive in
+both storages while adding Python. The probe checks that only the shared layout
+uses the same memory, forces growth in each distinct memory,
 rejects foreign rendering and cloning a live root, re-renders TypeScript, then
 disposes the source and re-renders Python. The distinction between owning
 engines survives a shared heap. A failed trial terminates its workers.
@@ -186,28 +304,37 @@ site="${CARGO_TARGET_DIR:-target}/shared-wasm-probe/site"
 python3 -m http.server --bind 127.0.0.1 --directory "$site" 8000
 ```
 
-Open [the comparison](http://127.0.0.1:8000/compare.html?rounds=10&trim).
+Open [the placement comparison](http://127.0.0.1:8000/compare.html?rounds=13&placement)
+or [all four layouts](http://127.0.0.1:8000/compare.html?rounds=5&trim).
+The page reports measured translation times separately from the modeled gzip
+costs and lets you include or exclude the first round.
 Remove `&trim` for the full export list. Use `&equal` for equal initial capacity
-or `&count` for counters. Save the JSON and run `node "$probe/summary.mjs"
-comparison.json 1` to skip the first round. The summary prints minimum, median
-and maximum. The build records individual file sizes and ranges in `sizes.json`.
+or `&count` for standalone workload counters (skips translation).
+Save the JSON and run `node "$probe/summary.mjs" comparison.json 1` to skip
+the first round. The summary prints minimum, median and maximum. Append more
+files from the same configuration to pool separate runs. It matches the layouts
+by run and round before calculating paired differences. The build records
+individual file sizes and ranges in `sizes.json`.
 
 For automation, install Python Playwright and its Chromium browser in a virtual
 environment. The optional runner serves only the built site on loopback and
 prints the observed Wasm requests. Pass `--chromium /path/to/chromium` to use a
-local binary. Repeat without `--trim` for the other export policy.
+local binary. The placement-only run uses no split engine, so the export
+policy does not affect that comparison.
 
 ```sh
-python3 "$probe/browser.py" "$site" timing.json --rounds 10 --trim
-python3 "$probe/browser.py" "$site" equal.json --rounds 4 --trim --equal
-python3 "$probe/browser.py" "$site" copies.json --rounds 2 --trim --count
+python3 "$probe/browser.py" "$site" placement.json --rounds 13 --placement
+python3 "$probe/browser.py" "$site" repeat.json --rounds 13 --placement
+node "$probe/summary.mjs" placement.json 1 repeat.json
+python3 "$probe/browser.py" "$site" timing.json --rounds 5 --trim
+python3 "$probe/browser.py" "$site" copies.json --rounds 2 --equal --count
 node "$probe/summary.mjs" timing.json 1
-node "$probe/summary.mjs" equal.json 1
 node "$probe/summary.mjs" copies.json
 ```
 
-The measurements used development native addons and JS emitted without type
-checking. To iterate on the linker we replayed the actual gate link inputs
+The placement runs reused the original stripped binaries and matching JS
+bundles. The measurements used development native addons and JS emitted
+without type checking. To iterate on the linker we replayed the actual gate link inputs
 captured with wasm-ld's `--reproduce`. The static TypeScript result matched
 the original build byte-for-byte. The build, relinks, audit, fixtures, bundles
 and browser runs were exercised in stages. A clean one-shot invocation of the
