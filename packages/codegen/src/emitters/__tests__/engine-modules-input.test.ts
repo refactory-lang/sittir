@@ -30,7 +30,7 @@ describe('apiEmitInput', () => {
 	});
 
 	it('states the comment coercer and the spelled trivia builders', () => {
-		const spelled = [{ open: '/*', close: '*/', module: 'coerce' as const, builder: 'coerceToBlockComment' }];
+		const spelled = [{ open: '/*', close: '*/', module: 'comments' as const, builder: 'coerceToBlockComment' }];
 		const input = apiEmitInput({ ...api, commentCoercer: 'coerceToComment', spelledTrivia: spelled });
 		expect(input.commentCoercer).toBe('coerceToComment');
 		expect(input.spelledTrivia).toEqual(spelled);

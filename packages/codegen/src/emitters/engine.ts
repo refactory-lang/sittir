@@ -27,7 +27,7 @@ export function spelledTriviaBuilders(nodeMap: NodeMap): SpelledTriviaBuilder[] 
 		const leaf = form.opens.length === 1 && form.closes.length === 1 ? ownTextLeaf(node) : undefined;
 		const builder: Pick<SpelledTriviaBuilder, 'module' | 'builder' | 'spelledType'> =
 			leaf === undefined
-				? { module: 'coerce', builder: node.fromFunctionName! }
+				? { module: 'comments', builder: node.fromFunctionName! }
 				: { module: 'raw', builder: node.rawFactoryName!, spelledType: { open: leaf.open, close: leaf.close } };
 		return form.opens.flatMap((open) => form.closes.map((close) => ({ open, close, ...builder })));
 	});

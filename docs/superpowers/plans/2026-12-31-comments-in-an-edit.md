@@ -94,9 +94,10 @@ expect(namesUnder(python.build.comment)).toEqual(['line']);
 expect(namesUnder(rust.build.comment)).toEqual(['block', 'block.doc', 'block.doc.inner', 'line', 'line.doc', 'line.doc.inner']);
 ```
 
-- [ ] **Step 2:** The generated layer writes the names. Kinds that bindings claim take the name of their path anyway once [renames reach the parser](../specs/2026-12-25-grammar-rules-design.md#4-kind-renames-reach-the-parser); if that hasn't landed, only the builder's route is written here, from the same derivation. No list of comment kinds in the generator.
+- [ ] **Step 2:** C#'s arms get names in its grammar first: `variant('line', { default: true })` and `variant('block')` on `comment`, as Go and TypeScript have them. `arm1` is a number that sittir gave the arm, and in a public name it is a bug (the user, 2026-12-31). Then the generated layer writes the names. Kinds that bindings claim take the name of their path anyway once [renames reach the parser](../specs/2026-12-25-grammar-rules-design.md#4-kind-renames-reach-the-parser); if that hasn't landed, only the builder's route is written here, from the same derivation. No list of comment kinds in the generator.
 - [ ] **Step 3: A doc builder writes its marks.** `comment.block.doc('Adds two numbers.')` is `/** Adds two numbers. */`; `'a\nb'` is `/**⏎ * a⏎ * b⏎ */`; rust's and c#'s `comment.line.doc('a\nb')` is `/// a⏎/// b`. Put on a side, it stands on lines of its own. Today a block above a function stays on the function's line: `/** why */ function f() {`.
 - [ ] **Step 4: Java takes a comment as text,** `'// c'` and `'/* c */'`.
+- [ ] **Before Step 5, a question for the user:** may a plain builder refuse a text that reads as a doc comment, `comment.block('* x')`, and name the doc builder? Today it is the only way to write a doc comment by hand in typescript, java and c#, so nothing refuses it until `comment.block.doc` is there. Rust's cases are in issue 1901.
 - [ ] **Step 5:** Every name that goes and every name that comes is an API row of the PR, by language, the kind names of [the spec's table](../specs/2026-12-25-builders-design.md#comments) included.
 
 ### Task 3: `build.comment(text)` and a bare text pick the form

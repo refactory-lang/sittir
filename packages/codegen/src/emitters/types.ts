@@ -11,7 +11,8 @@ import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import { assertNever } from '../polymorph-variant.ts';
 import { NUMBER_BESIDE_KINDS, numberInputTypeOf, numericLeaves } from './interior.ts';
-import { bareInteriorText, kindNumberShape, numericLeafShape } from '../compiler/model/interior.ts';
+import { bareInteriorText, kindNumberShape, leafNumberShape, takesNumber } from '../compiler/model/interior.ts';
+import { nameTextOf } from '../compiler/model/name-text.ts';
 import { kindDiscriminantExpr, kindDiscriminantType, kindRefOf, errorKindEntry, findKindEntryForLiteral, fixedTextKinds, hasKindId, kindIdRef, kindIdType } from './kind-discriminant.ts';
 import { aliasIdsOf, collectKindEntries, findKindEntry, kindNamesById, isUncarriedCopyEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
 import { kindTypeName } from '../compiler/model/casing.ts';
@@ -677,7 +678,7 @@ function leafTextTypeOf(node: AssembledNode): TypeExpression {
 }
 
 function leafConstructionType(node: AssembledNode): TypeExpression {
-	const shape = numericLeafShape(node.kind, node);
+	const shape = leafNumberShape(node);
 	return shape === undefined ? leafTextTypeOf(node) : unionType([predefinedType('string'), ...(shape.base === 'float' ? [predefinedType('number')] : [predefinedType('number'), predefinedType('bigint')])]);
 }
 
@@ -1718,7 +1719,7 @@ function namespaceSugarOf(
 	const heldConfig = genericType('LooseConfigFor', nsKey);
 	const looseConfig = facet === undefined ? heldConfig : intersectionType(heldConfig, typeIdentifier('Options'));
 	const widenedLooseConfig = widenSlotInputsType(looseConfig, node, nodeMap, kindEntries);
-	const bareShape = lexedContentSlot(node) === bareTextSlot(node) ? kindNumberShape(kind, node) : undefined;
+	const bareShape = takesNumber(node) && lexedContentSlot(node) === bareTextSlot(node) ? kindNumberShape(kind, node) : undefined;
 	const bareSlot = fromBareInput(node, nodeMap) === 'value' ? bareValueSlot(node, nodeMap) : undefined;
 	const directSlot = directSlotOf(node, nodeMap);
 	const bareEnvelope = bareSlot === undefined ? undefined : splicedEnvelopeTypeExpression(bareSlot, nodeMap, kindEntries);
@@ -1728,7 +1729,7 @@ function namespaceSugarOf(
 			unionOf([
 				genericType('LooseFor', nsKey),
 				...(widenedLooseConfig === heldConfig ? [] : [widenedLooseConfig]),
-				...(bareInteriorText(kind, node) === undefined ? [] : [predefinedType('string')]),
+				...(bareInteriorText(kind, node) !== undefined || (directSlot === undefined && nameTextOf(node, nodeMap) !== undefined) ? [predefinedType('string')] : []),
 				...(bareShape === undefined ? [] : [numberInputTypeOf(bareShape)]),
 				...(bareEnvelope === undefined ? [] : [bareEnvelope]),
 				...(directSlot === undefined ? [] : [genericType('DirectValue', lookupType(typeIdentifier('LooseConfig'), literalType(directSlot.propertyName)))])

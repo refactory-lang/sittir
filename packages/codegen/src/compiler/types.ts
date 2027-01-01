@@ -385,4 +385,5 @@ export interface NodeMap extends NodeMapShape {
 	readonly fieldAliasMap: Readonly<Record<string, Readonly<Record<string, string>>>>;
 	wordLeafReserved?: readonly string[];
 	unbound?: true;
+	claimed?: true;
 }

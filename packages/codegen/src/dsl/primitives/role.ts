@@ -2,7 +2,7 @@ import type { GrammarRule } from '@sittir/model/grammar-json';
 import type { AnyRule, Rule } from '@sittir/model/rule';
 import { CHOICE, OPTIONAL, REPEAT, SEQ, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import type { ExternalRole } from '../../types/ir.ts';
-import { isSymbolLike } from '../../types/runtime-shapes.ts';
+import { isPrecWrapper, isSymbolLike } from '../../types/runtime-shapes.ts';
 
 let currentRoles: Map<string, ExternalRole> | null = null;
 
@@ -59,6 +59,22 @@ export function needsSentinel(rule: AnyRule | GrammarRule, sentinels: ReadonlySe
 		}
 	};
 	return needs(rule);
+}
+
+export function inOnlyReachableArm<R extends AnyRule | GrammarRule>(rule: R, sentinels: ReadonlySet<string>, within: (arm: R) => R): R | undefined {
+	if (sentinels.size === 0) return undefined;
+	if (isPrecWrapper(rule) && 'content' in rule) {
+		const content = rule.content as R;
+		const changed = inOnlyReachableArm(content, sentinels, within);
+		return changed === undefined || changed === content ? changed && rule : { ...rule, content: changed };
+	}
+	if (rule.type !== CHOICE || rule.members.length < 2) return undefined;
+	const members = rule.members as R[];
+	const reachable = members.filter((member) => !needsSentinel(member, sentinels));
+	if (reachable.length !== 1) return undefined;
+	const [arm] = reachable as [R];
+	const changed = within(arm);
+	return changed === arm ? rule : { ...rule, members: members.map((member) => (member === arm ? changed : member)) };
 }
 
 export function withRoleScope<T>(fn: () => T): {

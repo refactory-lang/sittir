@@ -483,26 +483,18 @@ export interface ScalarLeafKinds {
 	readonly boolean?: BooleanLeafKinds;
 }
 
-const BOOLEAN_TEXTS = ['true', 'false'] as const;
-
 function booleanLeafKinds(nodeMap: NodeMap): BooleanLeafKinds | undefined {
-	for (const node of nodeMap.nodes.values()) {
-		const nodeStorage = storageNodeOf(node);
-		if (!(nodeStorage instanceof AssembledEnum)) continue;
-		const byText = new Map([...nodeStorage.resolvedByText].map(([text, entry]) => [text.toLowerCase(), entry.kind]));
-		if (byText.size !== 2 || !BOOLEAN_TEXTS.every((t) => byText.has(t))) continue;
-		return { trueKind: byText.get('true')!, falseKind: byText.get('false')! };
-	}
-	const keywords = new Map<string, string>();
-	const hiddenKeywords = new Map<string, string>();
-	for (const [kind, node] of nodeMap.nodes) {
-		const nodeStorage = storageNodeOf(node);
-		if (nodeStorage instanceof AssembledKeyword && BOOLEAN_TEXTS.includes(nodeStorage.text.toLowerCase() as 'true' | 'false'))
-			(node.hidden ? hiddenKeywords : keywords).set(nodeStorage.text.toLowerCase(), node.hidden ? (nodeStorage.resolvedKind ?? kind) : kind);
-	}
-	for (const [text, kind] of hiddenKeywords) if (!keywords.has(text)) keywords.set(text, kind);
-	if (!BOOLEAN_TEXTS.every((t) => keywords.has(t))) return undefined;
-	return { trueKind: keywords.get('true')!, falseKind: keywords.get('false')! };
+	const kindOf = (value: boolean): string | undefined => {
+		for (const [kind, node] of nodeMap.nodes) {
+			const claim = node.claims.find((claimed) => claimed.value === value && claimed.path === `literal.boolean.${value}`);
+			if (claim === undefined) continue;
+			const storage = storageNodeOf(node);
+			return claim.text !== undefined && storage instanceof AssembledEnum ? storage.resolvedByText.get(claim.text)?.kind : kind;
+		}
+		return undefined;
+	};
+	const [trueKind, falseKind] = [kindOf(true), kindOf(false)];
+	return trueKind === undefined || falseKind === undefined ? undefined : { trueKind, falseKind };
 }
 
 export function scalarLeafKinds(nodeMap: NodeMap): ScalarLeafKinds {

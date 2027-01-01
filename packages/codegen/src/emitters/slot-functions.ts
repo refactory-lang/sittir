@@ -13,6 +13,7 @@ import { findKindEntry, hasCatalogEntry, kindNamesById, type KindEnumEntry } fro
 import { onlyNodeKind } from '../compiler/model/wrapper-chain.ts';
 import { slotKindNames } from '../compiler/model/slot-kinds.ts';
 import { siblingLeads, type TriviaSibling } from '../compiler/model/spelled-trivia.ts';
+import { nameTextOf } from '../compiler/model/name-text.ts';
 import { builtFromText, type BuiltFromText } from './built-from-text.ts';
 import { kindIdRef, kindRefOf } from './kind-discriminant.ts';
 import { groupedTextGuard, numericLeafFacts } from './interior.ts';
@@ -362,7 +363,7 @@ export class SlotFunctions {
 		const coercer = kind === undefined ? undefined : this.#coercerOf(kind);
 		if (coercer === undefined) return undefined;
 		const node = this.#nodeMap.nodes.get(kind!)!;
-		const content = !this.#hasCoercer(kind!) || isFoldedCopy(node) ? undefined : heldContentSlot(node, this.#nodeMap);
+		const content = !this.#hasCoercer(kind!) || isFoldedCopy(node) || nameTextOf(node, this.#nodeMap) !== undefined ? undefined : heldContentSlot(node, this.#nodeMap);
 		return content === undefined ? { coercer } : { coercer, key: content.propertyName };
 	}
 
@@ -462,7 +463,11 @@ export class SlotFunctions {
 			const target = capable.length === 1 && branchKinds.length === 1 ? capable[0] : defaultArm !== undefined && capable.includes(defaultArm) ? defaultArm : undefined;
 			const call = this.#callOf(target);
 			if (call !== undefined) text = { result: 'coerced', call };
-			else if (target === undefined) later.push(...this.#rulesByTaker(slot));
+			else if (target === undefined) {
+				const taker = rules.length === 0 && keywordTexts.length === 0 ? this.#wholeNameTaker(slot) : undefined;
+				if (taker === undefined) later.push(...this.#rulesByTaker(slot));
+				else text = { result: 'coerced', call: taker };
+			}
 		}
 		const outcomeOf = (candidate: string): { readonly rule?: TextRule; readonly becomes: TextRule['becomes'] } => {
 			const spelling = spelled.find((entry) => entry.text === candidate);
@@ -498,8 +503,18 @@ export class SlotFunctions {
 		return { fixed, patterns, text };
 	}
 
+	#textTakers(slot: AssembledNonterminal): ReturnType<typeof textTakersAt> {
+		return textTakersAt(slot, this.#ranked.map(({ kind }) => kind), this.#nodeMap);
+	}
+
+	#wholeNameTaker(slot: AssembledNonterminal): CoercerCall | undefined {
+		const [only, ...others] = this.#textTakers(slot);
+		const taker = only?.taker === undefined || others.length > 0 ? undefined : this.#nodeMap.nodes.get(only.taker);
+		return taker !== undefined && nameTextOf(taker, this.#nodeMap)?.alone === 'the name' ? this.#callOf(taker.kind) : undefined;
+	}
+
 	#rulesByTaker(slot: AssembledNonterminal): readonly TextRule[] {
-		const takers = new Map(textTakersAt(slot, this.#ranked.map(({ kind }) => kind), this.#nodeMap).map(({ leaf, taker }) => [leaf, taker]));
+		const takers = new Map(this.#textTakers(slot).map(({ leaf, taker }) => [leaf, taker]));
 		return this.#ranked.flatMap((check): readonly TextRule[] => {
 			if (!takers.has(check.kind)) return [];
 			const call = this.#callOf(takers.get(check.kind));

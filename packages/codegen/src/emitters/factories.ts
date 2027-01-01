@@ -19,7 +19,7 @@ import { depthTriviaKinds, whitespaceTriviaKinds, type InnerSideCtx } from '../c
 import { relaxedKeywordsOf, wordLeafKinds } from '../compiler/model/reserved-wordsets.ts';
 import { bareArrayType, foldMemberType, foldMemberTypeText, foldNarrowingsOf, foldPositionsOf, foldPositionTypes, type FoldNarrowing } from './types.ts';
 import { interiorSlotGuards, numberInputType, numberTextArgs, numericLiteralArgument, numericLiteralSignature, numericConfigSlots, numericSlotKeys, optionalGroupPeers, numericSlotInputs, groupedTextGuard, storedTextExpression } from './interior.ts';
-import { interiorOf, numericLeafShape, numericSlotShape } from '../compiler/model/interior.ts';
+import { interiorOf, leafNumberShape, slotNumberShape } from '../compiler/model/interior.ts';
 import type { GeneratedIdTables, GeneratedKindEntry } from '../dsl/symbol-table.ts';
 import type { PropertySignature, TypeExpression } from './inputs/type-expression.ts';
 import { genericType, literalType, objectType, predefinedType, printTypeExpression, propertyName, qualifiedIdentifier, stringPropertyName, unionType, verbatimType } from './type-expression.ts';
@@ -144,8 +144,8 @@ function collectStorageCoercionImports(nodeMap: NodeMap, kindEntries: readonly K
 		if (positional !== undefined && strictNodeExpectation(positional, nodeMap) !== undefined) imports.add('rejectBareText');
 		if (delimiterPreferenceOf(node) !== undefined) imports.add('preferredFacet');
 	}
-	for (const [kind, node] of nodeMap.nodes) {
-		if (numericSlotKeys(node).length > 0 || numericLeafShape(kind, node) !== undefined) imports.add('numberText');
+	for (const node of nodeMap.nodes.values()) {
+		if (numericSlotKeys(node).length > 0 || leafNumberShape(node) !== undefined) imports.add('numberText');
 		if (ownTextLeaf(node) !== undefined) imports.add('unaffixed');
 	}
 	return [...imports].sort();
@@ -478,7 +478,7 @@ export namespace factory {
 		const { nodeMap } = ctx;
 		const patternLeaf = (leaf: AssembledPattern | AssembledAlias<AssembledPattern>): string | undefined => {
 			const guards = buildLeafGuards(leaf, leafReConsts);
-			const shape = numericLeafShape(leaf.kind, leaf);
+			const shape = leafNumberShape(leaf);
 			if (shape !== undefined) guards.unshift(`text = numberText(${numberTextArgs(shape)}, text);`);
 			const reservedType = leafReConsts.get(reservedTypeKey(leaf.kind));
 			const reservedGuard = leafReConsts.get(reservedGuardKey(leaf.kind));
@@ -561,7 +561,7 @@ function leafTextParams(node: AssembledNode): Parameter[] {
 }
 
 function leafTextType(node: AssembledNode): string {
-	const shape = numericLeafShape(node.kind, node);
+	const shape = leafNumberShape(node);
 	return shape === undefined ? 'string' : `string | ${numberInputType(shape)}`;
 }
 
@@ -1142,7 +1142,7 @@ function fieldCarryingBuiltTypeSurface(
 }
 
 function ownTextContentType(leaf: OwnTextLeaf): string {
-	const shape = numericSlotShape(leaf.slot);
+	const shape = slotNumberShape(leaf.slot);
 	return shape === undefined ? 'string' : `string | ${numberInputType(shape)}`;
 }
 
@@ -1232,7 +1232,7 @@ export function constructionFieldElementType(
 	const spelled = buildableSpellingType(f);
 	if (spelled !== undefined) return spelled;
 	const type = withAdmittedTypes(fieldElementType(f, nodeMap, kindEntries, narrowing), f, nodeMap, kindEntries);
-	const shape = numericSlotShape(f);
+	const shape = slotNumberShape(f);
 	return shape === undefined ? type : `${type} | ${numberInputType(shape)}`;
 }
 
@@ -1703,7 +1703,7 @@ function resolveConfigFactorySurface(
 	}
 	if (singleField) {
 		const baseType = constructionChildElementType({ children: [singleField] }, nodeMap, kindEntries);
-		const singleShape = numericSlotShape(singleField);
+		const singleShape = slotNumberShape(singleField);
 		const withNumber = (type: string): string => (singleShape === undefined ? type : `${type} | ${numberInputType(singleShape)}`);
 		const elemType = withNumber(baseType);
 		const directOptional = !isRequired(singleField) || holdsFixedText(singleField);
@@ -2730,9 +2730,9 @@ function fieldCarryingFactoryText(
 		ownText === undefined
 			? [signature]
 			: [
-					numericSlotShape(ownText.slot) === undefined
+					slotNumberShape(ownText.slot) === undefined
 						? `${exportKw}function ${fn}(content: ${ownTextContentType(ownText)}, affix?: true): ${builtName};`
-						: numericLiteralSignature(fn, numericSlotShape(ownText.slot)!, 'content', builtName).replace(/\): /, ', affix?: true): '),
+						: numericLiteralSignature(fn, slotNumberShape(ownText.slot)!, 'content', builtName).replace(/\): /, ', affix?: true): '),
 					`${exportKw}function ${fn}(text: ${ownText.spelledType}, affix: false): ${builtName};`,
 					`${exportKw}function ${fn}(input: ${ownTextContentType(ownText)}, affix: boolean = true): ${builtName} {`
 				];
@@ -2780,7 +2780,7 @@ function fieldCarryingFactoryText(
 	}
 	const slotHeads = new Map<string, readonly string[]>();
 	for (const f of slotsToEmit) {
-		const shape = numericSlotShape(f);
+		const shape = slotNumberShape(f);
 		const source =
 			registeredSet.has(f)
 				? registeredSlotSource(node, f, singleField === undefined && spreadFacts === null, nodeMap, kindEntries)

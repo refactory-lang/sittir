@@ -10,7 +10,7 @@ import {
 	EMPTY_LISTS_KEPT_APART,
 	VOCABULARY_DIR,
 	type VocabularySource,
-	bindingGrammars,
+	portableGrammars,
 	compositionOf,
 	composedFeatures,
 	readVocabularySource,
@@ -54,7 +54,7 @@ export async function generate(dir: string = VOCABULARY_DIR): Promise<Generated>
 	}
 	files.set(FEATURES_INDEX, await formatSource(join(dir, FEATURES_INDEX), featuresIndex(p)));
 	for (const [file, text] of restatedSources(dir, p)) files.set(file, text);
-	for (const [file, text] of restatedTests(dir, source, p)) files.set(file, await formatSource(join(dir, file), text));
+	for (const [file, text] of await restatedTests(dir, source, p)) files.set(file, await formatSource(join(dir, file), text));
 	return { plan: p, files };
 }
 
@@ -78,12 +78,12 @@ function unfitRestated(dir: string): UnfitRestated {
 	return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
 }
 
-function restatedTests(dir: string, source: VocabularySource, p: Plan): Map<string, string> {
+async function restatedTests(dir: string, source: VocabularySource, p: Plan): Promise<Map<string, string>> {
 	const unfit = unfitRestated(dir);
 	const featuresOf = composedFeatures(source);
 	const checked = new Set<string>();
 	const out = new Map<string, string>();
-	for (const grammar of bindingGrammars()) {
+	for (const grammar of await portableGrammars()) {
 		const composition = compositionOf(grammar);
 		if (!source.compositions.has(composition)) continue;
 		const composed = featuresOf(composition);

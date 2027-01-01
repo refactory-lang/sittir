@@ -98,7 +98,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the engine modules through the
 			"import { queryPaths, queryModifiers, querySlotModifiers } from './portable/query.js';\n",
 			"import type {\n\tPortableIds,\n\tPortableIs,\n\tPortableKinds,\n\tPortableStructurePaths,\n\tPortableTexts\n} from './portable/index.js';\n",
 			"import { buildBlockComment } from './factories/raw.js';\n",
-			"import { comment } from './factories/coerce.js';\n",
+			"import { comment } from './factories/comments.js';\n",
 			'build: (text: string) => buildBlockComment(text as `/*${string}/`, false)',
 			'rootKinds: Object.freeze([1, 2]),',
 			"build: () => import('./portable/build.js').then((m) => m.portableBuild),",

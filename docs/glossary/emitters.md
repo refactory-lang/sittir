@@ -8568,6 +8568,14 @@ The arity of a keyword leaf's pair: its coercer takes one optional `<Kind>.Loose
 
 The list a slot of a kind holds through a wrapper (`hoistedListKind`), `undefined` where the slot has no wrapper chain.
 
+### `packages/codegen/src/emitters/from.ts::namePartsType`
+
+The `NamesInParts` a coercer's declared input carries for a kind that takes a whole name as one text (`nameTextOf`), so that a text written at the call is refused by the types where it has no mark or a third name where two fit. Nothing where one name alone is the kind and a longer one fits as well.
+
+### `packages/codegen/src/emitters/from.ts::nameTextReads`
+
+The lines at the top of a coercer that turn a text into the config it stands for: split at the last mark, what follows as the name, what comes before as the qualifier, handed to the coercer of the kind whose mark it still holds (`namesHeldLeft`). Each part is then what its slot makes of a text, so rust's `crate` is the kind and `A<B>` is refused there by name. A text without the mark is refused, or goes on as one name where that is the kind.
+
 ### `packages/codegen/src/emitters/from.ts::givenWhereOnlyTheListStands`
 
 The code for a slot's value where the slot holds the wrapper in a copy that takes nothing but the list. A list's config given there needs no tag, since the slot's type names one kind. The wrapper's own coercer still has several to choose from, so the config gets the list's kind (`taggedContent`) before it is handed on: java's `record R(…)` takes `parameters: { item: […] }`, though a parameter list elsewhere may also start with a receiver.
@@ -8640,7 +8648,7 @@ The kinds a slot takes as a tagged config although they have no public loose bui
 
 ### `packages/codegen/src/emitters/slot-functions.ts::SlotFunctions::slot`
 
-The function for one slot. `ids` are the ids a parse stores there (`slotStoredIds`) and those of the leaves that go inside a kind it holds; any other number is a number. A text goes to the first rule that takes it: a member's text, a leaf's text in lexical order, a keyword branch, then the branch that takes any text, and last the branches that take the text's leaf alone, by default or as a list's item. Where no rule takes a value, the function refuses it and names what the slot takes; a hidden copy of a kind goes by the name of the kind it was split from. `wrapsLone` asks for `lone`, the wrapping of one node given where a list goes.
+The function for one slot. `ids` are the ids a parse stores there (`slotStoredIds`) and those of the leaves that go inside a kind it holds; any other number is a number. A text goes to the first rule that takes it: a member's text, a leaf's text in lexical order, a keyword branch, then the branch that takes any text, and last the branches that take the text's leaf alone, by default or as a list's item. Where the only such branch takes a whole name as one text and one name alone is such a name (`nameTextOf`), every text goes to it, so python's `import` takes `os.path` as it takes `sys`. Where no rule takes a value, the function refuses it and names what the slot takes; a hidden copy of a kind goes by the name of the kind it was split from. `wrapsLone` asks for `lone`, the wrapping of one node given where a list goes.
 
 ### `packages/codegen/src/emitters/slot-functions.ts::SlotFunctions::listTest`
 
@@ -8809,11 +8817,17 @@ The place of the word lists' import among the declarations.
 
 What `FromEmitter` hands over before the word lists have names: the module's declarations and the lists themselves. The names come from `nameRefusedWords`, because the portable table shares equal lists.
 
+### `packages/codegen/src/emitters/from.ts::CoerceEmitDraft::comments`
+
+A second module, `factories/comments.ts`, holding the coercers a comment string is built by: `ir.comment`'s, each spelled form that has no strict builder of its own, and every coercer those name. Every engine needs them at its start, to take a comment given as text, and none of the other loose builders: the engine's hooks import them from here, and `factories/coerce.ts` re-exports them and imports the ones its own code names, so each is declared once. A draft's slots of a comment kind are resolved there too, by `resolveCommentSlot`, which `resolveSlot` hands every kind it has no case for, so no module builds a slot function its own builders don't call. A slot function or helper both modules need is written in both, private to each. Absent where the grammar has no comment coercer.
+
 ### `packages/codegen/src/emitters/shared.ts::slotStoredIds`
 
 The kind ids a slot can store: its members' in the slot's order, those of the kinds it holds that are stored by id, and those of its fixed tokens. The types and the loose builders both read it, so a kind constant the types take is one the builder takes.
 
 ### `packages/codegen/src/emitters/from.ts::FromEmitter::finalize`
+
+Where the grammar has comment coercers, two modules are assembled, each from a new emitter asked only for the emissions of the coercers it keeps, so that it holds what they call and nothing else: a coercer filtered out of an assembled module would leave behind what it had already asked `SlotFunctions` for. Each emission is therefore recorded as it is asked for. The comment module takes the coercers a comment string is built by and every coercer they name, found by walking the items for words, since a slot function names a coercer in its own structured fields, which `referencesOf` does not read. Each module resolves the slots of its own kinds.
 
 #### body
 

@@ -2610,7 +2610,9 @@ names (`annotateTokenFormArms`).
 
 ### `packages/codegen/src/dsl/automatic-variants.ts::stampRuleVariants`
 
-Labels one rule's choice arms. `visit` walks the rule; at a CHOICE with two
+Labels one rule's choice arms. An arm that needs a sentinel is no arm to
+choose (`dsl/primitives/role.ts::needsSentinel`), so it counts as blank here and
+is left as written. `visit` walks the rule; at a CHOICE with two
 or more non-blank members, each non-blank member goes through `stamp`: it is
 labelled on its core under any `PREC` wrappers (`throughPrec`), unless it
 already carries a `variantOf` or is a displayed literal, or its core is
@@ -4725,7 +4727,7 @@ evaluated `groups:` body patterns (`wire/wire.ts::evaluatedConfig`), and `extras
 config's `extras:` callback, which decides the extras the final grammar
 lexes (`authoredExtrasOf`). Enrich evaluates it once, and its result carries the list.
 
-`sentinels` names the externals the scanner never emits. The layer's fixpoint check passes them, since it runs before the layer record that holds the roles is attached; otherwise enrich reads them from its input's record.
+`externalRoles` holds the role of each external. Enrich mints nothing of an arm that needs a `sentinel` or a `lookahead` (`zeroWidthNamesOf`). Only an arm that needs a `sentinel` counts as one no parse reaches (`sentinelNamesOf`): the scanner does emit a `lookahead`, so an arm that needs one stays among the variants. The layer's fixpoint check passes them, since it runs before the layer record that holds the roles is attached; otherwise enrich reads them from its input's record.
 
 `fieldSites` maps each kind to the sites its authored patches mark with `field()` (`authoredFieldSites`): index path and field name. The token-form hoist leaves a choice at one of those paths unsplit, and an element choice under a fielded repeat takes the site's name as its slot (`elementChoiceSlots`).
 

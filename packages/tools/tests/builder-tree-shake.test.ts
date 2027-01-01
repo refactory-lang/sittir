@@ -68,28 +68,42 @@ describe('a bundle of one loose builder', () => {
 	});
 });
 
+/** The files of a bundle that makes an engine: all of them, and those loaded before `createEngine` can build a node, which are the entry's and the hooks'. */
+async function engineFiles(grammar: string): Promise<{ readonly all: readonly string[]; readonly atStart: readonly string[] }> {
+	const source = join(REPO_ROOT, 'packages', grammar, 'src/index.ts');
+	const { metafile } = await build({
+		stdin: { contents: `import { createEngine } from '@sittir/common';\nimport language from ${JSON.stringify(source)};\nexport const engine = createEngine(language);`, resolveDir: join(REPO_ROOT, 'packages', grammar), loader: 'ts' },
+		bundle: true,
+		splitting: true,
+		write: false,
+		metafile: true,
+		outdir: join(REPO_ROOT, 'unwritten'),
+		format: 'esm',
+		platform: 'node',
+		target: 'node26',
+		logLevel: 'error',
+		external: ['*.node']
+	});
+	const { outputs } = metafile;
+	const inputsOf = (name: string): string[] => Object.keys(outputs[name]!.inputs);
+	const atStart = new Set(Object.keys(outputs).filter((name) => outputs[name]!.entryPoint === '<stdin>' || inputsOf(name).some((input) => input.endsWith('/src/api.ts'))));
+	for (const name of atStart) for (const { path, kind } of outputs[name]!.imports) if (kind === 'import-statement' && outputs[path] !== undefined) atStart.add(path);
+	expect(atStart.size).toBeGreaterThan(1);
+	return { all: Object.keys(outputs).flatMap(inputsOf), atStart: [...atStart].flatMap(inputsOf) };
+}
+
 describe('a bundle of an engine without the runtime check', () => {
+	const module = (name: string) => (input: string) => input.endsWith(`/factories/${name}.ts`);
+
 	it.each(Object.keys(BUILDERS))('%s: loads no argument count at its start', async (grammar) => {
-		const source = join(REPO_ROOT, 'packages', grammar, 'src/index.ts');
-		const { metafile } = await build({
-			stdin: { contents: `import { createEngine } from '@sittir/common';\nimport language from ${JSON.stringify(source)};\nexport const engine = createEngine(language);`, resolveDir: join(REPO_ROOT, 'packages', grammar), loader: 'ts' },
-			bundle: true,
-			splitting: true,
-			write: false,
-			metafile: true,
-			outdir: join(REPO_ROOT, 'unwritten'),
-			format: 'esm',
-			platform: 'node',
-			target: 'node26',
-			logLevel: 'error',
-			external: ['*.node']
-		});
-		const { outputs } = metafile;
-		const atStart = new Set(Object.keys(outputs).filter((name) => outputs[name]!.entryPoint === '<stdin>'));
-		for (const name of atStart) for (const { path, kind } of outputs[name]!.imports) if (kind === 'import-statement' && outputs[path] !== undefined) atStart.add(path);
-		const counts = (names: Iterable<string>): string[] => [...names].flatMap((name) => Object.keys(outputs[name]!.inputs)).filter((input) => input.endsWith('/factories/counts.ts'));
-		expect(atStart.size).toBeGreaterThan(0);
-		expect(counts(Object.keys(outputs))).toHaveLength(1);
-		expect(counts(atStart)).toEqual([]);
+		const { all, atStart } = await engineFiles(grammar);
+		expect(all.filter(module('counts'))).toHaveLength(1);
+		expect(atStart.filter(module('counts'))).toEqual([]);
+	});
+
+	it.each(Object.keys(BUILDERS))('%s: loads no loose builder at its start', async (grammar) => {
+		const { all, atStart } = await engineFiles(grammar);
+		expect(all.filter(module('coerce'))).toHaveLength(1);
+		expect(atStart.filter(module('coerce'))).toEqual([]);
 	});
 });
