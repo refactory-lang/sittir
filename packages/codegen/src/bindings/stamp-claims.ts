@@ -15,14 +15,15 @@ function slotsNamedIn(slots: BindingFacts['slots']): ReadonlyMap<string, Readonl
 	return new Map([...Map.groupBy(renamed, ({ owner }) => owner)].map(([owner, named]) => [owner, Object.fromEntries(named.map(({ name, field }) => [name, field]))]));
 }
 
-function claimOf(claim: ClaimFact, slots: Readonly<Record<string, string>> | undefined): VocabularyClaim {
+function claimOf(claim: ClaimFact, slots: Readonly<Record<string, string>> | undefined, isDefault: boolean): VocabularyClaim {
 	const text = claimedText(claim);
 	return {
 		path: claim.vocab,
 		...(text === undefined ? {} : { text }),
 		...(claim.value === undefined ? {} : { value: claim.value }),
 		...(claim.tokens.length === 0 ? {} : { tokens: claim.tokens }),
-		...(slots === undefined ? {} : { slots })
+		...(slots === undefined ? {} : { slots }),
+		...(isDefault ? { default: true as const } : {})
 	};
 }
 
@@ -40,14 +41,17 @@ export function stampClaims(nodeMap: NodeMap, { claims, slots }: Pick<BindingFac
 	if (nodeMap.claimed === true) throw new Error('bindings: the model already has the claims of one run; a run with other bindings needs a model of its own');
 	nodeMap.claimed = true;
 	const named = slotsNamedIn(slots);
-	const own = Map.groupBy(claims.flatMap((claim) => (claim.kind === null ? [] : [{ kind: claim.kind, claim: claimOf(claim, named.get(claim.kind)) }])), ({ kind }) => kind);
+	const kindsAt = Map.groupBy(claims, ({ vocab }) => vocab);
+	const isDefault = (claim: ClaimFact): boolean => claim.default === true || kindsAt.get(claim.vocab)!.every(({ kind }) => kind === claim.kind);
+	const own = Map.groupBy(claims.flatMap((claim) => (claim.kind === null ? [] : [{ kind: claim.kind, claim: claimOf(claim, named.get(claim.kind), isDefault(claim)) }])), ({ kind }) => kind);
+	const inherited = ({ default: _, ...claim }: VocabularyClaim): VocabularyClaim => claim;
 	const holders = heldBy(nodeMap);
 	const claimsOf = (kind: string, entered: ReadonlySet<string> = new Set()): readonly VocabularyClaim[] => {
 		const held = own.get(kind);
 		if (held !== undefined) return held.map(({ claim }) => claim);
 		const within = new Set([...entered, kind]);
 		const folded = nodeMap.nodes.get(kind)?.foldedKinds ?? [];
-		return [...(holders.get(kind) ?? []), ...folded.map((held) => held.kind)].flatMap((other) => (within.has(other) ? [] : claimsOf(other, within)));
+		return [...(holders.get(kind) ?? []), ...folded.map((held) => held.kind)].flatMap((other) => (within.has(other) ? [] : claimsOf(other, within).map(inherited)));
 	};
 	for (const [kind, node] of nodeMap.nodes) {
 		node.stampClaims(claimsOf(kind));

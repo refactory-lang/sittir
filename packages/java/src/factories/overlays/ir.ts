@@ -196,7 +196,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly escapeSequenceLineBreak: typeof F.buildEscapeSequenceLineBreak;
 	readonly stringFragment: typeof F.buildStringFragment;
 	readonly multilineStringFragment: typeof F.buildMultilineStringFragment;
-	readonly identifier: typeof F.buildIdentifier;
+	readonly identifier: Builders['buildIdentifier'];
 	readonly textBlockWhiteSpace: typeof F.buildTextBlockWhiteSpace;
 	readonly catchType: Overlay.Group<Builders, 'catchType'>;
 	readonly type: Overlay.Group<Builders, 'type'>;
@@ -642,7 +642,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		class: $at('buildClassLiteral'),
 		this: F.buildThis,
 		qualifiedThis: $at('buildQualifiedThis'),
-		identifier: F.buildIdentifier,
+		identifier: $at('buildIdentifier'),
 		parenthesized: $at('buildParenthesizedExpression'),
 		objectCreation: objectCreationExpression,
 		fieldAccess: $at('buildFieldAccess'),
@@ -864,14 +864,14 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		escapeSequenceLineBreak: F.buildEscapeSequenceLineBreak,
 		stringFragment: F.buildStringFragment,
 		multilineStringFragment: F.buildMultilineStringFragment,
-		identifier: F.buildIdentifier,
+		identifier: $at('buildIdentifier'),
 		textBlockWhiteSpace: F.buildTextBlockWhiteSpace,
 		catchType: namedRoot(Object.freeze({ union: $at('buildUnionType') } as const), 'catch_type'),
 		type: namedRoot(Object.freeze({ annotated: $at('buildAnnotatedType') } as const), '_type'),
 		unannotatedType: namedRoot(
 			Object.freeze({
 				boolean: F.buildBooleanType,
-				identifier: F.buildIdentifier,
+				identifier: $at('buildIdentifier'),
 				scopedIdentifier: $at('buildScopedTypeIdentifier'),
 				generic: $at('buildGenericType'),
 				array: $at('buildArrayType')
@@ -881,7 +881,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		simpleType: namedRoot(
 			Object.freeze({
 				boolean: F.buildBooleanType,
-				identifier: F.buildIdentifier,
+				identifier: $at('buildIdentifier'),
 				scopedIdentifier: $at('buildScopedTypeIdentifier'),
 				generic: $at('buildGenericType')
 			} as const),

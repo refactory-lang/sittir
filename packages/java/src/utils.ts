@@ -4238,7 +4238,7 @@ export const structure: StructureTable = Object.freeze({
 			['_implements', 'EnumDeclaration.implements', 'a built SuperInterfaces', [256]],
 			['_body', 'EnumDeclaration.body', 'a built EnumBody', [247]]
 		],
-		hoisted: [['implements', 'EnumDeclaration.implements', 'a built SuperInterfaces', [256, 257, 280]]],
+		hoisted: [['implements', 'EnumDeclaration.implements', 'a built SuperInterfaces', [256, 257, 265, 280]]],
 		config: ['modifiers', 'name', 'implements', 'body']
 	},
 	247: {
@@ -4309,9 +4309,9 @@ export const structure: StructureTable = Object.freeze({
 		],
 		hoisted: [
 			['typeParameters', 'ClassDeclaration.typeParameters', 'a built TypeParameters', [1, 252, 253]],
-			['extends', 'ClassDeclaration.extends', 'a built Superclass', [255, 280]],
-			['implements', 'ClassDeclaration.implements', 'a built SuperInterfaces', [256, 257, 280]],
-			['permitting', 'ClassDeclaration.permitting', 'a built Permits', [257, 258, 280]],
+			['extends', 'ClassDeclaration.extends', 'a built Superclass', [255, 265, 280]],
+			['implements', 'ClassDeclaration.implements', 'a built SuperInterfaces', [256, 257, 265, 280]],
+			['permitting', 'ClassDeclaration.permitting', 'a built Permits', [257, 258, 265, 280]],
 			[
 				'body',
 				'ClassDeclaration.body',
@@ -4345,7 +4345,7 @@ export const structure: StructureTable = Object.freeze({
 			['_name', 'TypeParameter.name', 'buildIdentifier(\u2026)', [1]],
 			['_bounds', 'TypeParameter.bounds', 'a built TypeBound', [254]]
 		],
-		hoisted: [['bounds', 'TypeParameter.bounds', 'a built TypeBound', [254, 280]]],
+		hoisted: [['bounds', 'TypeParameter.bounds', 'a built TypeBound', [254, 265, 280]]],
 		config: ['attributes', 'name', 'bounds'],
 		lists: [['attributes', false, 'key']]
 	},
@@ -4367,7 +4367,7 @@ export const structure: StructureTable = Object.freeze({
 		required: [['_type_list', 'typeList']],
 		single: [['_type_list', 'SuperInterfaces.typeList']],
 		nodeOnly: [['_type_list', 'SuperInterfaces.typeList', 'a built TypeList', [257]]],
-		hoisted: [['typeList', 'SuperInterfaces.typeList', 'a built TypeList', [257, 280]]],
+		hoisted: [['typeList', 'SuperInterfaces.typeList', 'a built TypeList', [257, 265, 280]]],
 		config: ['typeList']
 	},
 	257: {
@@ -4381,7 +4381,7 @@ export const structure: StructureTable = Object.freeze({
 		required: [['_type_list', 'typeList']],
 		single: [['_type_list', 'Permits.typeList']],
 		nodeOnly: [['_type_list', 'Permits.typeList', 'a built TypeList', [257]]],
-		hoisted: [['typeList', 'Permits.typeList', 'a built TypeList', [257, 280]]],
+		hoisted: [['typeList', 'Permits.typeList', 'a built TypeList', [257, 265, 280]]],
 		config: ['typeList']
 	},
 	259: {
@@ -4435,7 +4435,7 @@ export const structure: StructureTable = Object.freeze({
 				'a built FormalParameters',
 				[281, 290, 291, 292, 293, 314, 347]
 			],
-			['thrown', 'ConstructorDeclaration.thrown', 'a built Throws', [280, 294]],
+			['thrown', 'ConstructorDeclaration.thrown', 'a built Throws', [265, 280, 294]],
 			[
 				'body',
 				'ConstructorDeclaration.body',
@@ -4510,7 +4510,7 @@ export const structure: StructureTable = Object.freeze({
 		hoisted: [
 			['typeParameters', 'RecordDeclaration.typeParameters', 'a built TypeParameters', [1, 252, 253]],
 			['parameters', 'RecordDeclaration.parameters', 'a built FormalParameters', [290, 291, 293, 314]],
-			['implements', 'RecordDeclaration.implements', 'a built SuperInterfaces', [256, 257, 280]],
+			['implements', 'RecordDeclaration.implements', 'a built SuperInterfaces', [256, 257, 265, 280]],
 			[
 				'body',
 				'RecordDeclaration.body',
@@ -4615,8 +4615,8 @@ export const structure: StructureTable = Object.freeze({
 		],
 		hoisted: [
 			['typeParameters', 'InterfaceDeclaration.typeParameters', 'a built TypeParameters', [1, 252, 253]],
-			['extends', 'InterfaceDeclaration.extends', 'a built ExtendsInterfaces', [257, 273, 280]],
-			['permitting', 'InterfaceDeclaration.permitting', 'a built Permits', [257, 258, 280]],
+			['extends', 'InterfaceDeclaration.extends', 'a built ExtendsInterfaces', [257, 265, 273, 280]],
+			['permitting', 'InterfaceDeclaration.permitting', 'a built Permits', [257, 258, 265, 280]],
 			['body', 'InterfaceDeclaration.body', 'a built InterfaceBody', [246, 250, 267, 268, 272, 274, 275, 296]]
 		],
 		config: ['modifiers', 'name', 'typeParameters', 'extends', 'permitting', 'body']
@@ -4626,7 +4626,7 @@ export const structure: StructureTable = Object.freeze({
 		required: [['_type_list', 'typeList']],
 		single: [['_type_list', 'ExtendsInterfaces.typeList']],
 		nodeOnly: [['_type_list', 'ExtendsInterfaces.typeList', 'a built TypeList', [257]]],
-		hoisted: [['typeList', 'ExtendsInterfaces.typeList', 'a built TypeList', [257, 280]]],
+		hoisted: [['typeList', 'ExtendsInterfaces.typeList', 'a built TypeList', [257, 265, 280]]],
 		config: ['typeList']
 	},
 	274: {
@@ -4733,7 +4733,7 @@ export const structure: StructureTable = Object.freeze({
 			['_type', 'GenericType.type', 'buildIdentifier(\u2026)', [1, 283]],
 			['_type_arguments', 'GenericType.typeArguments', 'a built TypeArguments', [190]]
 		],
-		hoisted: [['typeArguments', 'GenericType.typeArguments', 'a built TypeArguments', [190, 191, 280]]],
+		hoisted: [['typeArguments', 'GenericType.typeArguments', 'a built TypeArguments', [190, 191, 265, 280]]],
 		config: ['type', 'typeArguments']
 	},
 	285: {
@@ -4873,7 +4873,7 @@ export const structure: StructureTable = Object.freeze({
 			['typeParameters', 'MethodDeclaration.typeParameters', 'a built TypeParameters', [1, 252, 253]],
 			['parameters', 'MethodDeclaration.parameters', 'a built FormalParameters', [281, 290, 291, 292, 293, 314, 347]],
 			['dimensions', 'MethodDeclaration.dimensions', 'a built Dimensions', [1, 192, 227, 228, 265, 316]],
-			['thrown', 'MethodDeclaration.thrown', 'a built Throws', [280, 294]]
+			['thrown', 'MethodDeclaration.thrown', 'a built Throws', [265, 280, 294]]
 		],
 		config: [
 			'modifiers',

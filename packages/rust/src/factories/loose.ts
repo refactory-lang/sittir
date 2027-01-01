@@ -135,7 +135,7 @@ export {
 	coerceToInnerLineDocCommentMarker as buildInnerLineDocCommentMarker,
 	coerceToOuterLineDocCommentMarker as buildOuterLineDocCommentMarker,
 	coerceToBlockComment as buildBlockComment,
-	coerceToIdentifier as buildIdentifier,
+	coerceNamesToIdentifier as buildIdentifier,
 	coerceToShebang as buildShebang,
 	coerceToSelf as buildSelf,
 	coerceToSuper as buildSuper,

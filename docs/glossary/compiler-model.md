@@ -7901,6 +7901,42 @@ How a kind that claims a qualified name is written as one text: its slots of the
 
 The `NameText` of a kind that claims a path under `identifier.qualified`, and `undefined` for any other: vocabulary-driven coercion for names, as `interior.ts::takesNumber` is for numbers. The path says that the kind's default builder takes a whole name; the grammar says how the name is written. The slots are the ones the bindings capture as `@qualifier` and `@name`, or the slots of those names. A kind whose qualifier or name holds no `identifier.simple` has none, since no text of plain names spells it: python's `member_type`, whose left end has type arguments. A kind the grammar gives no single mark, no such slot, or a further required slot stops the generation (`qualified-name-unwritten`).
 
+### `packages/codegen/src/compiler/model/name-text.ts::QUALIFIED`
+
+The vocabulary path of a qualified name. The kinds that claim it take a whole name as one text (`nameTextOf`), and the one marked as its default is what several plain names build (`namePartsAt`).
+
+### `packages/codegen/src/compiler/model/name-text.ts::SIMPLE`
+
+The vocabulary path of a plain name, the default form of `identifier`.
+
+### `packages/codegen/src/compiler/model/name-text.ts::QUALIFIED_SLOTS`
+
+The two members the vocabulary gives a qualified name, by their roles: what stands on the left, and the last name.
+
+### `packages/codegen/src/compiler/model/name-text.ts::NameParts`
+
+How several plain names build a qualified one: the default kind of the path with its `NameText`, the kinds of a plain name its slots hold (`plain`), and `most`, the number of names that fit where the qualifier can't hold a qualified name itself (go).
+
+### `packages/codegen/src/compiler/model/name-text.ts::defaultNameParts`
+
+The `NameParts` of a grammar, `undefined` where its qualified name can't be built from plain names. Both APIs take them from here: the direct builder through `namePartsAt`, the portable one through `build.ts::namePartsOf`. So they agree on which kinds are a plain name: those that claim `identifier.simple` and that a slot of the default qualified name holds, which leaves out go's `iota` and typescript's `default`.
+
+### `packages/codegen/src/compiler/model/name-text.ts::namePartsAt`
+
+`defaultNameParts` for the grammar's plain name itself, and `undefined` for any other kind. The plain name is the kind of free text among the plain names that stands as the last name, so typescript's `#x` and rust's `super` are none. Its default builder is the one that takes several names (`from.ts::namesFunctionOf`).
+
+### `packages/codegen/src/compiler/model/name-text.ts::defaultNameOf`
+
+The kind that claims the qualified name's path as its default (`VocabularyClaim.default`), and `undefined` where the grammar has none. It is kept for each `NodeMap`, since every slot asks for it.
+
+### `packages/codegen/src/compiler/model/name-text.ts::plainNameTakenBy`
+
+The default qualified name, where `node` is another kind of the same path whose parts can be the same plain names, so a name of the default kind can become one (`nameChangeAt`). Python's `member_type` takes none, since its left end has type arguments.
+
+### `packages/codegen/src/compiler/model/name-text.ts::nameChangeAt`
+
+Which kind a name of plain parts becomes at a slot: `from` is the default qualified name, which the slot doesn't hold, and `to` the one kind of the path it does hold. `undefined` where the slot holds the default kind, holds no name, or holds two kinds that could take it. Kinds that share a builder count as one, since they share their stored form (`node-map.ts::surfaceNodeOf`). The slot's placements carry the change (`from.ts::nodePlacementsAt`).
+
 ### `packages/codegen/src/compiler/model/name-text.ts::namesHeldLeft`
 
 The kinds in a name's qualifier that take a whole name as one text themselves, each with its mark, the kind's own first. A left part with one of the marks in it goes to that kind's coercer: C#'s `global::B.C` is `global::B` with the name `C`. Two of them with one mark stop the generation, since the text would not say which is meant.
@@ -8263,6 +8299,8 @@ The chosen kind's own slot places the node again, so both steps are asked here: 
 
 A word that a kind's slot holds as fixed text has no node, only a kind id (C#'s `cdecl` in `unmanaged [Cdecl]`, java's `default` label). At a slot that holds one kind, the words that kind takes (`wordsTakenBy`) are listed too, less the words the slot holds itself. A slot of several kinds takes no such word, as its builder doesn't.
 
+Where the slot holds another kind of qualified name and none of its kinds takes the default one, a last placement turns the name into the slot's kind (`NodePlacement.renames`). It chooses no kind among several, so `bareNodeKindsOf`, which that choice reads, leaves it out.
+
 ### `packages/codegen/src/compiler/model/from.ts::takersAt`
 
 `nodePlacementsAt` by kind: for each kind of node the slot takes without holding it, the slot's own kind it is put into.
@@ -8297,7 +8335,7 @@ The only kind a slot holds, as the forms of it the slot takes, or the kind itsel
 
 ### `packages/codegen/src/compiler/model/from.ts::NodePlacement`
 
-One kind of node a slot takes though it doesn't hold it (`kind`), and the slot's own kind it is put into (`taker`). `takerWithLeading` is the list the node goes into instead when it has leading trivia: it is set where the list opens on a new line and its items take the node, while `taker` keeps the node on the line it opens on. Python's `while a: foo` is such a slot: a comment before `foo` ends that line, so `foo` would stand outside the loop. `nodePlacementsAt` lists the placements.
+One kind of node a slot takes though it doesn't hold it (`kind`), and the slot's own kind it is put into (`taker`). `takerWithLeading` is the list the node goes into instead when it has leading trivia: it is set where the list opens on a new line and its items take the node, while `taker` keeps the node on the line it opens on. Python's `while a: foo` is such a slot: a comment before `foo` ends that line, so `foo` would stand outside the loop. `renames` marks the one placement that puts nothing around the node: a qualified name of the grammar's default kind, which the taker, another kind of qualified name, is built from again (`name-text.ts::nameChangeAt`). `nodePlacementsAt` lists the placements.
 
 ### `packages/codegen/src/compiler/model/from.ts::opensAndCloses`
 
@@ -8378,6 +8416,10 @@ The form the slot holds its array kind in, when that form takes fewer items than
 ### `packages/codegen/src/compiler/model/from.ts::ResolvedArms`
 
 What placing a value at a slot goes by: the kinds the slot holds, sorted into leaves and kinds with a structure, the declared default, the kind an array builds there (`list`), and the narrower forms the slot holds some kinds in (`forms`). `armsOf` reads it off a slot.
+
+### `packages/codegen/src/compiler/model/from.ts::heldOrFound`
+
+An answer about a slot or a kind, worked out the first time it is asked for a node map and kept for it (`HeldPerNodeMap`). Every kept answer is a question with nothing else in it. Where a walk down has already entered some kinds, the answer depends on them, so it is worked out and not kept (`placementsWithin`). The node map must be complete by the first question, as it is when the node model is written and in every emitter.
 
 ### `packages/codegen/src/compiler/model/from.ts::armsOf`
 
@@ -8506,7 +8548,7 @@ The record's facts the surface pass writes on a node, apart from its surface. `b
 
 ### `packages/codegen/src/compiler/model/node-map.ts::VocabularyClaim`
 
-One path of the vocabulary a kind claims in its language's bindings, under the vocabulary's own name for it. `text` is the text of the kind the claim holds for, where it holds for one alone (rust's `boolean_literal` that reads `true`), and `value` the value the bindings set. `tokens` are the tokens the claim's pattern names, and `slots` the grammar's names of the slots the bindings capture under another name: typescript's `object` as `qualifier`.
+One path of the vocabulary a kind claims in its language's bindings, under the vocabulary's own name for it. `text` is the text of the kind the claim holds for, where it holds for one alone (rust's `boolean_literal` that reads `true`), and `value` the value the bindings set. `tokens` are the tokens the claim's pattern names, and `slots` the grammar's names of the slots the bindings capture under another name: typescript's `object` as `qualifier`. `default` is set on the one kind a structure of the path builds on its own: the kind the bindings mark (`facts.ts::ClaimFact::default`), or the only one that claims the path. A kind that takes the claims of another, such as a folded copy, never has it.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::SurfacedNode::stampClaims`
 

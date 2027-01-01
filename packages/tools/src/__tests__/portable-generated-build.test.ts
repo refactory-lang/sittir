@@ -770,8 +770,8 @@ describe.each(STORAGES)('rust: an enum variant whose path names its body, in %s 
 
 const REFUSED: Readonly<Record<(typeof GRAMMARS)[number], readonly string[]>> = {
 	python: ['expression.collection.tuple.bare.elements takes no expression.slice'],
-	rust: ['declaration.member.enum_member.struct has no slot attributes', 'declaration.member.enum_member.tuple has no slot attributes', 'declaration.parameter.receiver has no slot attributes', 'declaration.parameter.variadic has no slot attributes', 'declaration.type_parameter has no slot attributes'],
-	typescript: []
+	rust: ['declaration.member.enum_member.struct has no slot attributes', 'declaration.member.enum_member.tuple has no slot attributes', 'declaration.parameter.receiver has no slot attributes', 'declaration.parameter.variadic has no slot attributes', 'declaration.type_parameter has no slot attributes', 'identifier.qualified.qualifier takes no type.expression.instantiation'],
+	typescript: ["QualifiedIdentifier.qualifier: 'this' is a reserved word"]
 };
 
 const holdsKept = (value: unknown): boolean =>

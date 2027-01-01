@@ -177,7 +177,7 @@ export {
 	coerceToStringLiteralEncoding as buildStringLiteralEncoding,
 	coerceToRawStringLiteral as buildRawStringLiteral,
 	coerceToRawStringLiteralText as buildRawStringLiteralText,
-	coerceToIdentifier as buildIdentifier,
+	coerceNamesToIdentifier as buildIdentifier,
 	coerceToPreprocIf as buildPreprocIf,
 	coerceToPreprocIfText2 as buildPreprocIfText2,
 	coerceToPreprocElse as buildPreprocElse,

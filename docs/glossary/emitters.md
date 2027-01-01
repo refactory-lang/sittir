@@ -5620,6 +5620,10 @@ The expression that places one value at a slot, or the value itself where the sl
 
 The expression that places each item of an array at a slot, or the array itself where the slot has no placement function.
 
+### `packages/codegen/src/emitters/place.ts::renamerText`
+
+The generated function that turns a node of the default qualified name into another kind of name (`NodePlacement.renames`), such as java's `nameScopedIdentifierAsScopedTypeIdentifier`. It builds the other kind from the node's own parts and keeps the comments beside the name (`withSidesOf`). The left end goes through the placement function of its slot, so a name of several parts changes at each level. Every placement function of the grammar with such a case calls the same one.
+
 ### `packages/codegen/src/emitters/place.ts::placedInText`
 
 The builder call in one `case`: the kind that takes the node (`taker`) around the value. Where the taker's own slot doesn't hold the node either, that slot's placement function runs first.
@@ -8645,6 +8649,34 @@ Every function asked for so far, in the order the module declares them. A tagged
 ### `packages/codegen/src/emitters/slot-functions.ts::SlotFunctions::withoutCoercer`
 
 The kinds a slot takes as a tagged config although they have no public loose builder, each with the name of the internal one the module has to declare.
+
+### `packages/codegen/src/emitters/from.ts::emitNamesFrom`
+
+The function `namesFunctionOf` names. The signature for one name stands last, because `ReturnType` and `ArgsOf` read the last one, and its type is the raw builder's. For one text the function adds one check, of the number of arguments. The names after the first are a rest parameter and not read from `arguments`: V8 leaves the rest array out of a call that has none, and made an `arguments` object of about 50 bytes on every call of the portable builder.
+
+### `packages/codegen/src/emitters/from.ts::nameOfPartsCall`
+
+The call of `nameOfParts` in the builder of names, with the coercer of the qualified name as the one that joins two parts.
+
+### `packages/codegen/src/emitters/types.ts::nameArgsOf`
+
+The argument list of a grammar's plain name in its `LooseArgs` row (`NameArgs`), and nothing for any other leaf, whose row is its text.
+
+### `packages/codegen/src/emitters/overlays/portable/build.ts::namePartsOf`
+
+The `PortableNameParts` of a language: how the root builder of `identifier.qualified` takes the names. `undefined` where the path has no builder of its own. The facts are `name-text.ts::defaultNameParts`, with kind ids for kinds.
+
+### `packages/codegen/src/emitters/from.ts::namesFunctionOf`
+
+The name of the default builder of a grammar's plain name, `coerceNamesToIdentifier`, which `loose.ts` exports as `buildIdentifier`. It takes one text, as the raw builder does and with the same type, or several names (`name-text.ts::namePartsAt`). The kind's coercer stays a function of its own: a slot hands it a node as well, which the public builder refuses.
+
+### `packages/codegen/src/emitters/factories.ts::reservedWordTypeOf`
+
+The name of the type that lists the words a grammar's plain name refuses, for a kind whose raw builder refuses them, and `undefined` for any other kind. `raw.ts` exports the type, so the builder of names refuses the same words.
+
+### `packages/codegen/src/emitters/overlays/polymorphs.ts::leafRefOf`
+
+The builder a namespace seats for a leaf: the raw one, which the strict and the default surface share, except for the grammar's plain name, whose default builder takes several names too (`from.ts::namesFunctionOf`).
 
 ### `packages/codegen/src/emitters/slot-functions.ts::SlotFunctions::slot`
 

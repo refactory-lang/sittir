@@ -11,7 +11,7 @@ import type {
 	WrappedBuild
 } from '@sittir/types/vocabulary';
 import type { PythonMap, DottedName$314, DottedName$316, DottedName$325 } from './map.js';
-import type { NarrowingMember, SupertypeSurface } from '@sittir/types';
+import type { NarrowingMember, NamesFromText, SeveralNames, SpreadNames, SupertypeSurface } from '@sittir/types';
 import type { BoundByKindId } from '../types.js';
 import type {
 	CasePatternList,
@@ -32,6 +32,7 @@ import {
 	counted,
 	decimalSpelling,
 	holdsNone,
+	nameOfParts,
 	noFormBuildsError,
 	refuseOtherPath,
 	refuseOtherValue,
@@ -931,8 +932,8 @@ type _I4 =
 	| false
 	| number
 	| true
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$188$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$188$Slots>
+	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
+	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| PythonMap['nodes']['identifier.qualified']
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
@@ -2134,7 +2135,7 @@ type _I7 =
 	  >
 	| PythonMap['nodes']['pattern.expression.parenthesized'];
 type _I8 =
-	| ArmInput<PathInput<PythonMap, 'identifier.qualified', never, 'dotted_name'>, identifier_qualified$188$Slots>
+	| ArmInput<PathInput<PythonMap, 'identifier.qualified', never, 'dotted_name'>, identifier_qualified$Slots>
 	| PythonMap['nodes']['identifier.qualified'];
 type _I9 =
 	| Text<PythonMap, 'identifier.simple'>
@@ -7138,7 +7139,7 @@ type _I37 =
 				'identifier.qualified',
 				'dotted_name$316' | 'dotted_name$315' | 'dotted_name' | 'member_type'
 			>,
-			identifier_qualified$188$Slots
+			identifier_qualified$Slots
 	  >
 	| ArmInput<
 			TailInput<
@@ -7147,7 +7148,7 @@ type _I37 =
 				'qualified',
 				'dotted_name$316' | 'dotted_name$315' | 'dotted_name' | 'member_type'
 			>,
-			identifier_qualified$188$Slots
+			identifier_qualified$Slots
 	  >
 	| PythonMap['nodes']['identifier.qualified'];
 type _I38 =
@@ -7286,8 +7287,8 @@ type _I43 =
 	| false
 	| number
 	| true
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$188$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$188$Slots>
+	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
+	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| PythonMap['nodes']['identifier.qualified']
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
@@ -7671,8 +7672,8 @@ type _I48 =
 	| false
 	| number
 	| true
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$188$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$188$Slots>
+	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
+	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| PythonMap['nodes']['identifier.qualified']
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
@@ -7867,8 +7868,8 @@ type _I49 =
 	| false
 	| number
 	| true
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$188$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$188$Slots>
+	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
+	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| PythonMap['nodes']['identifier.qualified']
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
@@ -8161,8 +8162,8 @@ type _I52 =
 	| false
 	| number
 	| true
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$188$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$188$Slots>
+	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
+	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| PythonMap['nodes']['identifier.qualified']
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
@@ -8496,8 +8497,8 @@ type _I55 =
 	| false
 	| number
 	| true
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$188$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$188$Slots>
+	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
+	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| PythonMap['nodes']['identifier.qualified']
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
@@ -8729,8 +8730,8 @@ type _I56 =
 	| false
 	| number
 	| true
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$188$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$188$Slots>
+	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
+	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| PythonMap['nodes']['identifier.qualified']
 	| BuildInput<PythonMap, 'literal.boolean.false'>
 	| TailInput<PythonMap, 'literal.boolean.false', 'false'>
@@ -9715,15 +9716,15 @@ type _I60 =
 	| ArmInput<BuildInput<PythonMap, 'declaration.import.namespace'>, declaration_import_namespace$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.import.namespace', 'namespace'>, declaration_import_namespace$Slots>
 	| PythonMap['nodes']['declaration.import.namespace']
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$188$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$188$Slots>
+	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
+	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| PythonMap['nodes']['identifier.qualified'];
 type _I61 =
 	| ArmInput<BuildInput<PythonMap, 'clause.import.relative'>, clause_import_relative$Slots>
 	| ArmInput<TailInput<PythonMap, 'clause.import.relative', 'relative'>, clause_import_relative$Slots>
 	| PythonMap['nodes']['clause.import.relative']
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$188$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$188$Slots>
+	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
+	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| PythonMap['nodes']['identifier.qualified'];
 type _I62 =
 	| '*'
@@ -9731,15 +9732,15 @@ type _I62 =
 	| ArmInput<BuildInput<PythonMap, 'declaration.import.specifier'>, declaration_import_specifier$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.import.specifier', 'specifier'>, declaration_import_specifier$Slots>
 	| PythonMap['nodes']['declaration.import.specifier']
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$188$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$188$Slots>
+	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
+	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| PythonMap['nodes']['identifier.qualified'];
 type _I63 =
 	| ArmInput<BuildInput<PythonMap, 'declaration.import.specifier'>, declaration_import_specifier$Slots>
 	| ArmInput<TailInput<PythonMap, 'declaration.import.specifier', 'specifier'>, declaration_import_specifier$Slots>
 	| PythonMap['nodes']['declaration.import.specifier']
-	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$188$Slots>
-	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$188$Slots>
+	| ArmInput<BuildInput<PythonMap, 'identifier.qualified', 'dotted_name'>, identifier_qualified$Slots>
+	| ArmInput<TailInput<PythonMap, 'identifier.qualified', 'qualified', 'dotted_name'>, identifier_qualified$Slots>
 	| PythonMap['nodes']['identifier.qualified'];
 type _I64 =
 	| ArmInput<PathInput<PythonMap, 'clause.case.match'>, clause_case_match$Slots>
@@ -10867,7 +10868,7 @@ type expression_yield_delegate$Slots = {
 type file$Slots = {
 	readonly statements: file$134_statements$Item;
 };
-type identifier_qualified$188$Slots = {
+type identifier_qualified$Slots = {
 	readonly qualifier: identifier_qualified$188_qualifier$Item;
 };
 type identifier_qualified$234$Slots = {
@@ -71819,7 +71820,7 @@ const identifier_qualified$188_name = (value: identifier_qualified$188_name$Item
 	}
 };
 type identifier_qualified$188_qualifier$Item = _I37;
-const identifier_qualified$188_qualifier = (value: identifier_qualified$188$Slots['qualifier']) => {
+const identifier_qualified$188_qualifier = (value: identifier_qualified$Slots['qualifier']) => {
 	if (typeof value === 'string') {
 		return untexted('identifier.qualified.qualifier', value);
 	}
@@ -93746,7 +93747,7 @@ const file$134 = (input: ArmInput<PathInput<PythonMap, 'file'>, file$Slots>): Re
 	return b.module(...(input.statements ?? []).map(file$134_statements));
 };
 const identifier_qualified$188 = (
-	input: ArmInput<PathInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$188$Slots>
+	input: ArmInput<PathInput<PythonMap, 'identifier.qualified', 'qualified'>, identifier_qualified$Slots>
 ): Built$DottedName.Bound => {
 	refuseUnheld('identifier.qualified', input, ['name', 'qualifier']);
 	return b.dottedName({
@@ -96410,6 +96411,13 @@ const file = (input: ArmInput<PathInput<PythonMap, 'file'>, file$Slots>): Return
 	return file$134(input);
 };
 counted(file, 1);
+const identifier_qualified = (
+	input: ArmInput<PathInput<PythonMap, 'identifier.qualified'>, identifier_qualified$Slots>
+): Built$DottedName.Bound => {
+	refuseOtherPath('identifier.qualified', input);
+	return identifier_qualified$188(input);
+};
+counted(identifier_qualified, 1);
 const identifier_simple = (input: PathInput<PythonMap, 'identifier.simple'>): ReturnType<typeof b.identifier> => {
 	refuseOtherPath('identifier.simple', input, true);
 	return identifier_simple$1(input);
@@ -97012,14 +97020,37 @@ const type_primitive_string = (input: PathInput<PythonMap, 'type.primitive.strin
 	return type_primitive_string$229(input);
 };
 counted(type_primitive_string, 1);
-const identifier = (input: PathInput<PythonMap, 'identifier'>) => {
-	refuseOtherPath('identifier', input, true);
-	refuseUnheld('identifier', input, ['$value']);
-	if (typeof input === 'string') return identifier_simple(input);
-	if (typeof input.$value === 'string') return identifier_simple({ $path: 'identifier.simple', $value: input.$value });
-	throw noFormBuildsError('python', 'identifier', input, []);
-};
-counted(identifier, 1);
+type identifier$Name =
+	| string
+	| Extract<
+			PythonMap['nodes']['identifier.simple'],
+			{
+				readonly $type: unknown;
+			}
+	  >
+	| ReturnType<typeof identifier_simple>;
+function identifier(...names: SeveralNames<identifier$Name>): ReturnType<typeof identifier_qualified>;
+function identifier<A extends NamesFromText<identifier$Name>>(
+	...names: A & SpreadNames<A>
+): ReturnType<typeof identifier_simple> | ReturnType<typeof identifier_qualified>;
+function identifier(input: PathInput<PythonMap, 'identifier'>, ...none: never[]): ReturnType<typeof identifier_simple>;
+function identifier(input: PathInput<PythonMap, 'identifier'> | identifier$Name, ...more: any[]) {
+	if (more.length > 0)
+		return nameOfParts(
+			'identifier',
+			[input, ...more],
+			[1],
+			(qualifier, name) => identifier_qualified({ qualifier: qualifier, name: name }),
+			{ wrapsFirst: true }
+		);
+	const one = input as PathInput<PythonMap, 'identifier'>;
+	refuseOtherPath('identifier', one, true);
+	refuseUnheld('identifier', one, ['$value']);
+	if (typeof one === 'string') return identifier_simple(one);
+	if (typeof one.$value === 'string') return identifier_simple({ $path: 'identifier.simple', $value: one.$value });
+	throw noFormBuildsError('python', 'identifier', one, []);
+}
+
 const literal_boolean = (input: PathInput<PythonMap, 'literal.boolean'>) => {
 	refuseOtherPath('literal.boolean', input);
 	refuseUnheld('literal.boolean', input, ['$value']);
@@ -97159,7 +97190,7 @@ export const portableBuild = {
 		yield: Object.assign(expression_yield, { delegate: expression_yield_delegate })
 	},
 	file: file,
-	identifier: Object.assign(identifier, { simple: identifier_simple }),
+	identifier: Object.assign(identifier, { qualified: identifier_qualified, simple: identifier_simple }),
 	literal: {
 		boolean: Object.assign(literal_boolean, { false: literal_boolean_false, true: literal_boolean_true }),
 		ellipsis: literal_ellipsis,

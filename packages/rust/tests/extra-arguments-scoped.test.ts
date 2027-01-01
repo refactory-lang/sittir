@@ -49,16 +49,16 @@ describe.each(['object', 'arena'] as const)('a member replaced in a scoped table
 
 describe.each(['object', 'arena'] as const)('the name a scoped builder is refused under, in %s storage', (nodeStorage) => {
 	const checked = () => createEngine(rust, { nodeStorage, verifyStructure: 'runtime' });
-	const refusal = /^identifier: takes 1 argument, not 2$/;
+	const refusal = /^lifetime: takes 1 argument, not 2$/;
 
 	it('is the one it was read under, after its member is replaced', async () => {
 		using engine = await checked();
-		const table = { pick: ir.identifier as (...args: any[]) => unknown };
+		const table = { pick: ir.lifetime as (...args: any[]) => unknown };
 		const scoped = scopeBuilders(engine, table);
 		const held = scoped.pick;
-		table.pick = ir.lifetime as never;
+		table.pick = ir.label as never;
 		expect(() => held('a', 'b')).toThrow(refusal);
-		expect(() => scoped.pick('a', 'b')).toThrow(/^lifetime: takes 1 argument, not 2$/);
+		expect(() => scoped.pick('a', 'b')).toThrow(/^label: takes 1 argument, not 2$/);
 	});
 
 	it('is made without reading the table again', async () => {
@@ -67,7 +67,7 @@ describe.each(['object', 'arena'] as const)('the name a scoped builder is refuse
 		const table = {
 			get pick(): (...args: any[]) => unknown {
 				if (reads++ > 0) throw new Error('read twice');
-				return ir.identifier as never;
+				return ir.lifetime as never;
 			}
 		};
 		const held = scopeBuilders(engine, table).pick;

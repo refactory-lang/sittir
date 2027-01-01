@@ -288,7 +288,7 @@ function buildLeafReConsts(
 	const reserved = (nodeMap.reservedWordsets.global ?? []).filter((text) => !relaxed.has(text));
 	const leafReserved = nodeMap.wordLeafReserved ?? [];
 	if (word?.rawFactoryName) {
-		const typeName = `_ReservedWord_${word.rawFactoryName}`;
+		const typeName = reservedWordTypeName(word.rawFactoryName);
 		const sameAsGlobal = leafReserved.length === reserved.length && leafReserved.every((text) => reserved.includes(text));
 		const emitGuard = (testName: string, words: readonly string[]): void => {
 			for (const kind of wordLeafKinds(nodeMap)) {
@@ -581,6 +581,13 @@ function buildLeafGuards(node: { kind: string; textPattern?: string }, leafReCon
 	}
 	if (reConst) guards.push(`if (!${reConst}.test(text)) ${patternMismatchThrow(node.kind, 'text')}`);
 	return guards;
+}
+
+const reservedWordTypeName = (wordFactory: string): string => `_ReservedWord_${wordFactory}`;
+
+export function reservedWordTypeOf(node: { readonly kind: string }, nodeMap: NodeMap): string | undefined {
+	const word = nodeMap.word ? nodeMap.nodes.get(nodeMap.word)?.rawFactoryName : undefined;
+	return word === undefined || !wordLeafGuarded(nodeMap) || !wordLeafKinds(nodeMap).includes(node.kind) ? undefined : reservedWordTypeName(word);
 }
 
 function wordLeafGuarded(nodeMap: NodeMap): boolean {
@@ -4379,8 +4386,9 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 			GENERATED_HEADER,
 			'',
 			"import * as O from './objects.js';",
-			`import { ${['dispatched', 'recordBuilders', ...(placers.some((placer) => placer.includes('hasLeading(')) ? ['hasLeading'] : [])].join(', ')} } from '@sittir/common/utils';`,
+			`import { ${['dispatched', 'recordBuilders', ...['hasLeading', 'withSidesOf'].filter((helper) => placers.some((placer) => placer.includes(`${helper}(`)))].join(', ')} } from '@sittir/common/utils';`,
 			...(placers.length === 0 ? [] : ["import { TSKindId } from '../kinds.js';"]),
+			...(placers.some((placer) => placer.includes('AnyUntypedNode')) ? ["import type { AnyUntypedNode } from '@sittir/types';"] : []),
 			'',
 			"export * from './objects.js';",
 			'',

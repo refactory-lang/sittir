@@ -2373,6 +2373,18 @@ The fields the kind's form spells as one fixed word, by the kind that spells eac
 
 The path whose part the claimed kind's text reads as, from the pattern's `#set! part "<path>"` directive at its top. A part claim names no kind: an outer claim of the same path already names the kind its pattern captures, and the part claim says only how that kind's text reads. So kind renames and merges leave it out.
 
+### `packages/codegen/src/bindings/facts.ts::ClaimFact::default`
+
+Set by `#set! default` at the top of the pattern: of the kinds that claim one path, this is the one a structure of the path builds where no slot decides the kind (`build.identifier.qualified({ … })` on its own). The other kinds stay with the slots that hold them. A path has at most one, and only where several kinds claim it (`routes.ts::refuseDefaults`).
+
+### `packages/codegen/src/bindings/pinned-reader.ts::defaultOf`
+
+Whether a pattern carries `(#set! default)`. It refuses a value after the word, and the mark on anything but a top-level claim of one kind, naming the line.
+
+### `packages/codegen/src/bindings/routes.ts::refuseDefaults`
+
+Refuses a second `#set! default` on one path, and one on a path that a single kind claims, naming the line. It runs on the resolved entries, since two claims may spell one path by different synonyms (`identifier.scoped`, `identifier.qualified`).
+
 ### `packages/codegen/src/bindings/facts.ts::ClaimFact::place`
 
 The final PascalCase segment of a top-level claim, when present. The claim `(scoped_type_identifier) @identifier.scoped.TypePath` contributes `identifier.scoped` to the vocabulary and names the narrowed read `QualifiedIdentifier.TypePath`. A kind outside a merge cannot name a narrowing (`place-without-merge`), and the claims of one kind cannot name two (`place-ambiguous`).

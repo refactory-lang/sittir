@@ -1474,9 +1474,37 @@ The value of a config's field without the texts that some form of the config tak
 
 How many names a text of a qualified name may hold, carried by the declared input of the kind's coercer as `RefusesWords` carries words. A text written at the call is refused where it has no mark though the kind needs one (rust's `qualifiedIdentifier('a')`), or a third name where two fit (go's `qualifiedType('a.b.C')`). It is read at the whole value only: a slot that takes such a text hands it to the coercer, whose own checks at run time apply. A value typed `string` is not refused, since only the run time sees its text; nor are the parts read, so `A<B>.C` compiles and the builder refuses it.
 
+### `packages/types/src/node-surface.ts::SeveralNames`
+
+The arguments that build a qualified name from its parts, two names or more, or two at most where the left end can't be a qualified name (go).
+
+### `packages/types/src/node-surface.ts::NamesFromText`
+
+The arguments a spread gives, one name or several. The first is a text, because a plain name on its own is built from text.
+
+### `packages/types/src/node-surface.ts::SpreadNames`
+
+Refuses the spread signature for exactly one argument. That call belongs to the last signature, the one for a single name, which `ReturnType` reads.
+
+### `packages/types/src/node-surface.ts::NoMoreNames`
+
+What may follow a single name: nothing, as no value has the type. It refuses `names.map(build.identifier)`. It also carries the language's reserved words, from which an edit's builders refuse them (`draft-surface.ts::DraftBuilders`), since the overloads of a builder can't be asked about one text.
+
+### `packages/types/src/node-surface.ts::NameArgs`
+
+The `LooseArgs` row of a grammar's plain name: every argument list its default builder takes.
+
+### `packages/types/src/node-surface.ts::NamesHeld`
+
+The config that several names stand for, nested from the left end. The builder's return type reads from it what each slot of the built name holds, so a slot that takes only a path of plain names, such as rust's type slots, takes the result. `never` for a list of unknown length, which gives any node of the kind.
+
+### `packages/types/src/node-surface.ts::NameTextHeld`
+
+`NamesHeld` for a qualified name given as one text: a literal text is split at its mark. A text the types can't read, such as `string` or one that starts with the mark, gives `never`.
+
 ### `packages/types/src/node-surface.ts::NameGiven`
 
-What the return type of a fold's coercer may know of a whole name given as one text. The types don't split the text, so one with a mark in it, or one that may have it, gives `never`, for which `FoldBuilt` answers any node of the fold. Read as the name alone, python's `dottedName('a.b')` would say that it has no qualifier. A plain name stays what it is, and reads as before.
+What the return type of a fold's coercer may know of a whole name given as one text, where the left end alone is a qualified name of one part (python). Here the types don't split the text, as `NameTextHeld` does elsewhere, so one with a mark in it, or one that may have it, gives `never`, for which `FoldBuilt` answers any node of the fold. Read as the name alone, python's `dottedName('a.b')` would say that it has no qualifier. A plain name stays what it is, and reads as before.
 
 ### `packages/types/src/node-surface.ts::ShadowsTexts`
 
@@ -4811,6 +4839,14 @@ A config says that it is no draft node (`NoDraft`). Without that, TypeScript com
 ### `packages/types/src/draft-surface.ts::TextSeat`
 
 A leaf's builder as a callback's `build` offers it. Reading a generic builder's parameters loses its type parameter, and with it the reserved words it refuses, so the arguments are checked against the builder itself: assigning it to a function of those arguments fills the parameter in with the literal text, and a refused one leaves `never`.
+
+### `packages/types/src/draft-surface.ts::DraftSeat`
+
+One builder as a callback's `build` offers it. A builder of a text keeps its own refusals (`TextSeat`). The builder of names has overloads, which no single signature stands for, so it gets its own pair (`NamesSeat`); it is told by what may follow its one name (`NoMoreNames`). Any other builder takes what it takes, with drafts in the place of nodes.
+
+### `packages/types/src/draft-surface.ts::NamesSeat`
+
+The builder of names as an edit offers it: several names, each a text or a draft node of a plain name, or one text that is no reserved word.
 
 ### `packages/types/src/draft-surface.ts::DraftBuilders`
 
