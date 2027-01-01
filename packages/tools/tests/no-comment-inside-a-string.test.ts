@@ -27,21 +27,25 @@ const CASES: Readonly<Record<string, Case>> = {
 
 const commentOf = (grammar: string, engine: any): unknown => (grammar === 'java' ? engine.build.blockComment(' note ') : grammar === 'python' ? '# note' : grammar === 'scm' ? '; note' : '/* note */');
 
-type Path = readonly (readonly [slot: string, item: number | undefined])[];
+type Path = readonly (string | number)[];
 
 const isNode = (value: any): boolean => typeof value === 'object' && value !== null && typeof value.$type === 'number';
 
-/** Every node under `node` with the slots that lead to it, so that a draft of the tree reaches it too. */
+/** Every node under `node` with the slots and indices that reach it in the draft. */
 function* placesOf(node: any, path: Path = []): Generator<readonly [node: any, path: Path]> {
 	yield [node, path];
 	for (const slot of Object.keys(node.$with ?? {})) {
 		const held = typeof node[slot] === 'function' ? node[slot]() : undefined;
-		if (isNode(held)) yield* placesOf(held, [...path, [slot, undefined]]);
-		else if (typeof held === 'object' && held !== null) for (const [at, item] of [...held].entries()) if (isNode(item)) yield* placesOf(item, [...path, [slot, at]]);
+		if (isNode(held)) yield* placesOf(held, [...path, slot]);
+		else if (typeof held === 'object' && held !== null) {
+			// A list draft exposes the stored groups directly. An ordinary slot named items keeps its key.
+			const list = slot === 'items' && Symbol.iterator in node ? path : [...path, slot];
+			for (const [at, item] of [...held].entries()) if (isNode(item)) yield* placesOf(item, [...list, at]);
+		}
 	}
 }
 
-const partAt = (draft: any, path: Path): any => path.reduce((part, [slot, item]) => (item === undefined ? part[slot] : part[slot][item]), draft);
+const partAt = (draft: any, path: Path): any => path.reduce((part, key) => part[key], draft);
 
 /** Each way a comment gets beside a part of a draft. */
 const WAYS: readonly (readonly [title: string, write: (part: any, side: string, comment: unknown) => void])[] = [

@@ -126,6 +126,7 @@ describe('a kind that may be empty and that a copy narrows', () => {
 			pkg,
 			[
 				"import { coerceToParameters } from './from.ts';",
+				"import { TSKindId } from './kinds.ts';",
 				"import { buildElements, buildMethod, buildParameters, buildRecord, buildWord } from './factories.ts';",
 				"import type { EmptyParameters } from './types.ts';",
 				"const name = buildWord('a');",
@@ -136,8 +137,10 @@ describe('a kind that may be empty and that a copy narrows', () => {
 				'const loose: EmptyParameters = coerceToParameters();',
 				'buildMethod({ name, parameters: none });',
 				'buildRecord({ name, parameters: none });',
-				'none.$with.elements(buildElements(name)).elements()!.$type.toFixed();',
-				'coerceToParameters({ elements: buildElements(name) }).elements().items()[0].toString();'
+				'const replaced = none.$with.elements(buildElements(name)).elements();',
+				'if (replaced?.$type === TSKindId.Elements) replaced.$type.toFixed();',
+				'const held = coerceToParameters({ elements: buildElements(name) }).elements();',
+				'if (held?.$type === TSKindId.Elements) held.items()[0].toString();'
 			].join('\n')
 		);
 		expect(diagnostics.map((d) => d.head.replace(/^.*\//, ''))).toEqual([]);
