@@ -2,7 +2,7 @@
 import { ir as b } from '../ir-strict.js';
 import type { ArmInput, BuildInput, PathInput, TailInput, Text } from '@sittir/types/vocabulary';
 import type { JavaMap, AnnotatedType$340 } from './map.js';
-import type { NarrowingMember, SupertypeSurface } from '@sittir/types';
+import type { NarrowingMember, BuiltSurface } from '@sittir/types';
 import type { BoundByKindId } from '../types.js';
 import type { AnnotatedType as Built$AnnotatedType } from '../types.js';
 import {
@@ -90453,7 +90453,7 @@ const type_element_attributed$282 = (
 };
 const type_element_attributed$340 = (
 	input: ArmInput<PathInput<JavaMap, 'type.element.attributed', 'attributed'>, type_element_attributed$340$Slots>
-): SupertypeSurface<AnnotatedType$340, BoundByKindId> => {
+): BuiltSurface<AnnotatedType$340, BoundByKindId> => {
 	refuseUnheld('type.element.attributed', input, ['attributes', 'type']);
 	if (input.attributes === undefined) return missing('type.element.attributed.attributes');
 	return b.annotatedType({

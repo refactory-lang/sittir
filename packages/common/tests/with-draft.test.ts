@@ -77,6 +77,43 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 	const read = (source: string, pick?: (statement: any) => any): any => readIn(engine, source, pick);
 	const x = (build: any): unknown => build.parameter({ name: 'x', type: 'X' });
 
+	describe('structural list drafts', () => {
+		const list = (reading: any, source: string, kind: string) => {
+			const root = reading.parse(source);
+			return { root, xs: root.$query().$descendants.ofType(reading.kinds[kind]).at(0) };
+		};
+
+		it('forwards the text of the current identifier and keeps group fields on the group', () => {
+			const { root, xs } = list(ts, 'import { a, b as c } from "m";', 'ImportSpecifiers');
+			const result = edit(xs, (draft) => {
+				const [first, second] = draft;
+				expect([first.text, second.text]).toEqual(['a', 'c']);
+				first.name = 'local';
+				expect(first.text).toBe('local');
+				first.text = 'renamed';
+				expect(first.name.text).toBe('renamed');
+				second.typeOnly = true;
+			});
+			expect(editor === '$with' ? result.$render() : root.$render().trim()).toBe(
+				editor === '$with' ? 'renamed, type b as c' : 'import { renamed, type b as c } from "m";'
+			);
+		});
+
+		it.each([
+			['ArgumentsElements', 'fn f() { g((x)); }', 'expression', 'ParenthesizedExpression'],
+			['TypeArgumentsElements', 'type S = F<42>;', 'content', 'IntegerLiteralDecimal'],
+			['OrderedFieldDeclarationListElements', 'struct F(&T);', 'type', 'ReferenceType'],
+			['Subpatterns', 'class C { bool F(object obj) => obj is { X: (> 1 and < 10) }; }', 'pattern', 'ParenthesizedPattern']
+		] as const)('keeps the outer slot of %s when the content has the same field', (kind, source, slot, inner) => {
+			const reading: any = kind === 'Subpatterns' ? cs : engine;
+			edit(list(reading, source, kind).xs, ([group]) => {
+				expect(group[slot].$type).toBe(reading.kinds[inner]);
+				expect(group[slot][slot]).toBeDefined();
+				expect(group[slot][slot]).not.toBe(group[slot]);
+			});
+		});
+	});
+
 	describe.each(['read from source', 'built'] as const)('of a function %s', (origin) => {
 		const source = 'fn foo(a: A, b: B, c: C) {}';
 		const fn = (): any => {
@@ -834,13 +871,13 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 			const node = read(source);
 			let seen: unknown;
 			const edited = edit(node, (draft) => {
-				const side = draft.parameters[0].$trivia;
+				const side = draft.parameters[0].content.$trivia;
 				side.leading = ['/* new */'];
 				seen = [side.trailing, side.leading].map((entries) => entries.map((entry: any) => entry.content.text));
 			});
 			expect(seen).toEqual([[' z '], [' new ']]);
 			expect(text(edited)).toBe('fn foo(/* new */ a: A /* z */, b: B) {}');
-			expect(text(edit(read(source), (draft) => void Object.assign(draft.parameters[0].$trivia, { leading: [], trailing: [] })))).toBe('fn foo(a: A, b: B) {}');
+			expect(text(edit(read(source), (draft) => void Object.assign(draft.parameters[0].content.$trivia, { leading: [], trailing: [] })))).toBe('fn foo(a: A, b: B) {}');
 			if (editor === '$with') expect(text(node)).toBe(source);
 		});
 
@@ -871,7 +908,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 		it('of an item wherever it is placed again', () => {
 			const edited = edit(read(source), (draft) => {
 				const [first] = draft.parameters.splice(0, 1);
-				first.$trivia.leading = ['/* moved */'];
+				first.content.$trivia.leading = ['/* moved */'];
 				draft.parameters.push(first);
 			});
 			expect(text(edited)).toBe('fn foo(b: B, /* moved */ a: A /* z */) {}');
@@ -897,8 +934,8 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 		it('refuses a side no node has and an inner side of a node that is not empty', () => {
 			const node = read(source);
 			expect(() => edit(node, (draft) => void (draft.$trivia.above = []))).toThrow(TypeError);
-			expect(() => edit(node, (draft) => void draft.parameters[0].$trivia.inner)).toThrow(/inner site/);
-			expect(() => edit(node, (draft) => void (draft.parameters[0].$trivia.inner = ['// in']))).toThrow(/inner site/);
+			expect(() => edit(node, (draft) => void draft.parameters[0].content.$trivia.inner)).toThrow(/inner site/);
+			expect(() => edit(node, (draft) => void (draft.parameters[0].content.$trivia.inner = ['// in']))).toThrow(/inner site/);
 			expect(text(edit(read('fn foo() {}'), (draft) => void (draft.body.$trivia.inner = ['// in'])))).toMatch(/\{\s*\/\/ in\s*\}/);
 		});
 	});
@@ -906,14 +943,14 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 	describe('holds the comments beside a part as lists', () => {
 		const source = 'fn foo(/* a */ a: A /* z */, b: B) {}';
 		const kindsOf = (entries: readonly any[]): unknown[] => Array.from(entries, (entry) => entry.$type ?? entry);
-		const over = (change: (side: any, build: any) => unknown): string => text(edit(read('fn foo(/* 1 */ /* 2 */ a: A) {}'), (draft, build) => void change(draft.parameters[0].$trivia.leading, build)));
+		const over = (change: (side: any, build: any) => unknown): string => text(edit(read('fn foo(/* 1 */ /* 2 */ a: A) {}'), (draft, build) => void change(draft.parameters[0].content.$trivia.leading, build)));
 
 		it('reads each as an array of parts of the draft, and writes nothing by it', () => {
 			const node = read(source);
 			const edited = edit(node, (draft) => {
-				const { leading, trailing } = draft.parameters[0].$trivia;
+				const { leading, trailing } = draft.parameters[0].content.$trivia;
 				expect([Array.isArray(leading), kindsOf(leading), kindsOf(trailing), draft.parameters[1].$trivia.leading.length]).toEqual([true, [rust.kinds.BlockComment], [rust.kinds.BlockComment], 0]);
-				expect(draft.parameters[0].$trivia.leading).toBe(leading);
+				expect(draft.parameters[0].content.$trivia.leading).toBe(leading);
 				expect('with' in draft.$trivia).toBe(false);
 			});
 			expect(edited).toBe(node);
@@ -933,23 +970,23 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 		});
 
 		it('replaces one by an array, clears it by an empty one, and leaves the others', () => {
-			expect(text(edit(read(source), (draft) => void (draft.parameters[0].$trivia.leading = ['/* n */'])))).toBe('fn foo(/* n */ a: A /* z */, b: B) {}');
-			expect(text(edit(read(source), (draft) => void (draft.parameters[0].$trivia.trailing = [])))).toBe('fn foo(/* a */ a: A, b: B) {}');
-			expect(text(edit(read(source), (draft) => void (draft.parameters[0].$trivia.leading = draft.parameters[0].$trivia.leading.filter(() => false))))).toBe('fn foo(a: A /* z */, b: B) {}');
+			expect(text(edit(read(source), (draft) => void (draft.parameters[0].content.$trivia.leading = ['/* n */'])))).toBe('fn foo(/* n */ a: A /* z */, b: B) {}');
+			expect(text(edit(read(source), (draft) => void (draft.parameters[0].content.$trivia.trailing = [])))).toBe('fn foo(/* a */ a: A, b: B) {}');
+			expect(text(edit(read(source), (draft) => void (draft.parameters[0].content.$trivia.leading = draft.parameters[0].content.$trivia.leading.filter(() => false))))).toBe('fn foo(a: A /* z */, b: B) {}');
 		});
 
 		it('changes a comment in its place, as any part', () => {
-			const edited = edit(read(source), (draft) => void (draft.parameters[0].$trivia.leading[0].content = ' new '));
+			const edited = edit(read(source), (draft) => void (draft.parameters[0].content.$trivia.leading[0].content = ' new '));
 			expect(text(edited)).toBe('fn foo(/* new */ a: A /* z */, b: B) {}');
-			expect(text(edit(edited, (draft) => void (draft.parameters[0].$trivia.leading[0].content = ' newer ')))).toBe('fn foo(/* newer */ a: A /* z */, b: B) {}');
+			expect(text(edit(edited, (draft) => void (draft.parameters[0].content.$trivia.leading[0].content = ' newer ')))).toBe('fn foo(/* newer */ a: A /* z */, b: B) {}');
 		});
 
 		it('moves and copies a comment to another part', () => {
-			const moved = edit(read(source), (draft) => void draft.parameters[1].$trivia.leading.push(...draft.parameters[0].$trivia.leading.splice(0)));
+			const moved = edit(read(source), (draft) => void draft.parameters[1].$trivia.leading.push(...draft.parameters[0].content.$trivia.leading.splice(0)));
 			expect(text(moved)).toBe('fn foo(a: A /* z */, /* a */ b: B) {}');
 			const copied = edit(read(source), (draft) => {
-				draft.parameters[1].$trivia.leading = draft.parameters[0].$trivia.leading;
-				draft.parameters[1].$trivia.trailing.push(draft.parameters[0].$trivia.trailing[0]);
+				draft.parameters[1].$trivia.leading = draft.parameters[0].content.$trivia.leading;
+				draft.parameters[1].$trivia.trailing.push(draft.parameters[0].content.$trivia.trailing[0]);
 			});
 			expect(text(copied)).toBe('fn foo(/* a */ a: A /* z */, /* a */ b: B /* z */) {}');
 			const changed = edit(read(source), (draft) => {
@@ -963,13 +1000,13 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 
 		it('makes a text a comment as it is put in, and refuses there what is none, so the side keeps what it held', () => {
 			const edited = edit(read(source), (draft, build) => {
-				const { leading } = draft.parameters[0].$trivia;
+				const { leading } = draft.parameters[0].content.$trivia;
 				leading.push('/* b */');
 				expect(kindsOf(leading)).toEqual([rust.kinds.BlockComment, rust.kinds.BlockComment]);
 				for (const put of [undefined, null, {}, [], build.identifier('x'), engine.build.identifier('x'), draft.parameters[0].name, draft]) expect(() => leading.push(put)).toThrow(/^trivia: /);
 				expect(() => leading.push(ts.build.comment('// c'))).toThrow('cannot write a typescript node into a side of a rust node');
 				edit(read(source), (inner) => void expect(() => leading.push(inner.parameters[0].$trivia.leading[0])).toThrow('parameter: a side takes no part of another draft'));
-				for (const put of ['/* c */', undefined, engine.build.blockComment(' c ')]) expect(() => (draft.parameters[0].$trivia.leading = put)).toThrow('parameter: a side takes an array of its entries');
+				for (const put of ['/* c */', undefined, engine.build.blockComment(' c ')]) expect(() => (draft.parameters[0].content.$trivia.leading = put)).toThrow('parameter: a side takes an array of its entries');
 				expect(leading).toHaveLength(2);
 			});
 			expect(text(edited)).toBe('fn foo(/* a */ /* b */ a: A /* z */, b: B) {}');
@@ -982,7 +1019,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 
 		it('refuses a hole when the callback ends, and any use of one after that', () => {
 			let kept: any;
-			expect(() => edit(read(source), (draft) => void ((kept = draft.parameters[0].$trivia.leading).length = 3))).toThrow('parameter: its leading side has no entry at 1');
+			expect(() => edit(read(source), (draft) => void ((kept = draft.parameters[0].content.$trivia.leading).length = 3))).toThrow('parameter: its leading side has no entry at 1');
 			expect(() => kept.length).toThrow(TypeError);
 		});
 	});
@@ -1134,7 +1171,10 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 			['its parameters, one by one', 'body', (of, build) => build.block({ statements: [build.functionItem({ name: 'h', parameters: [...of('parameters')], body: build.block({}) })] })],
 			['one of its parameters', 'parameters', (of, build) => build.parameters(of('parameters')[1])],
 			['its parameters, to the builder of their own kind', 'parameters', (of, build) => build.parameters(of('parameters'))],
-			['a name and a type', 'parameters', (of, build) => build.parameters(build.parameter({ name: of('parameters')[1].content?.name ?? of('name'), type: 'T' }))]
+			['a name and a type', 'parameters', (of, build) => {
+				const second = of('parameters')[1];
+				return build.parameters(build.parameter({ name: typeof second.name === 'function' ? second.name() : second.name, type: 'T' }));
+			}]
 		];
 		it.each(makes)('places %s, with every comment and the layout the ordinary builder keeps', (_, slot, make) => {
 			const node = read(source);
@@ -1334,7 +1374,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 				for (const word of [draft.name, build.identifier('f')]) expect(() => build.identifier(word)).toThrow('identifier: text must be a string: "f"');
 				expect(() => (engine.build as any).identifier((engine.build as any).identifier('f'))).toThrow('identifier: text must be a string: "f"');
 				expect(() => build.identifier(draft.body)).toThrow('identifier: text must be a string: "block"');
-				expect(() => build.parenthesizedExpression([draft.parameters[0]])).toThrow('ParenthesizedExpression.expression: takes _expression, not ["parameter"]');
+				expect(() => build.parenthesizedExpression([draft.parameters[0]])).toThrow('ParenthesizedExpression.expression: takes _expression, not ["attributed_parameter"]');
 			});
 		});
 
@@ -1432,7 +1472,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 		const node = read('fn f(a: A) {}');
 		const refused = 'block_comment: content "a */ b" cannot sit between "/*" and "*/": it does not parse';
 		expect(() => (engine.build as any).blockComment({ content: 'a */ b' })).toThrow(refused);
-		expect(() => edit(node, (draft, build) => void (draft.parameters[0].$trivia.leading = [build.blockComment({ content: 'a */ b' })]))).toThrow(refused);
+		expect(() => edit(node, (draft, build) => void (draft.parameters[0].content.$trivia.leading = [build.blockComment({ content: 'a */ b' })]))).toThrow(refused);
 	});
 
 	it.each(['read from source', 'built'] as const)('reverses a list %s with the comments of its items', (origin) => {

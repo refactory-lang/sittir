@@ -6979,9 +6979,7 @@ export function coerceToSelectStatement<const A extends T.SelectStatement.LooseA
 	...args: RefusingInput<A, T.SelectStatement.LooseArgs>
 ): ReturnType<typeof F.buildSelectStatement>;
 
-export function coerceToSelectStatement(
-	...input: T.SelectStatement.LooseArgs
-): ReturnType<typeof F.buildSelectStatement> {
+export function coerceToSelectStatement(...input: T.SelectStatement.LooseArgs): T.SelectStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.SelectStatement, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.SelectStatement))
 		return input[0] as unknown as ReturnType<typeof F.buildSelectStatement>;

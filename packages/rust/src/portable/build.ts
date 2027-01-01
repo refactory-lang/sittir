@@ -10,7 +10,7 @@ import type {
 	WrappedBuild
 } from '@sittir/types/vocabulary';
 import type { RustMap } from './map.js';
-import type { NarrowingMember, SupertypeSurface } from '@sittir/types';
+import type { NarrowingMember, BuiltSurface } from '@sittir/types';
 import type { BoundByKindId } from '../types.js';
 import type {
 	ScopedIdentifier,
@@ -208791,7 +208791,7 @@ const identifier_lifetime$240 = (
 };
 const identifier_qualified$263 = (
 	input: ArmInput<PathInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$263_264$Slots>
-): SupertypeSurface<ScopedIdentifier, BoundByKindId> => {
+): BuiltSurface<ScopedIdentifier, BoundByKindId> => {
 	refuseUnheld('identifier.qualified', input, ['name', 'qualifier']);
 	return b.qualifiedIdentifier({
 		qualifier: input.qualifier === undefined ? undefined : identifier_qualified$263_qualifier(input.qualifier),
@@ -208800,7 +208800,7 @@ const identifier_qualified$263 = (
 };
 const identifier_qualified$264 = (
 	input: ArmInput<PathInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$263_264$Slots>
-): SupertypeSurface<ScopedTypeIdentifierInExpressionPosition, BoundByKindId> => {
+): BuiltSurface<ScopedTypeIdentifierInExpressionPosition, BoundByKindId> => {
 	refuseUnheld('identifier.qualified', input, ['name', 'qualifier']);
 	return b.qualifiedIdentifier({
 		qualifier: input.qualifier === undefined ? undefined : identifier_qualified$264_qualifier(input.qualifier),
@@ -208809,7 +208809,7 @@ const identifier_qualified$264 = (
 };
 const identifier_qualified$265 = (
 	input: ArmInput<PathInput<RustMap, 'identifier.qualified', 'qualified'>, identifier_qualified$265$Slots>
-): SupertypeSurface<ScopedTypeIdentifier, BoundByKindId> => {
+): BuiltSurface<ScopedTypeIdentifier, BoundByKindId> => {
 	refuseUnheld('identifier.qualified', input, ['name', 'qualifier']);
 	return b.qualifiedIdentifier({
 		qualifier: input.qualifier === undefined ? undefined : identifier_qualified$265_qualifier(input.qualifier),
@@ -209262,37 +209262,37 @@ const macro_repetition_zero_or_one$191 = (
 };
 const macro_token_tree_brace$416 = (
 	input: PathInput<RustMap, 'macro.token_tree.brace', 'brace'>
-): SupertypeSurface<TokenTreePatternBrace, BoundByKindId> => {
+): BuiltSurface<TokenTreePatternBrace, BoundByKindId> => {
 	refuseUnheld('macro.token_tree.brace', input, ['tokens']);
 	return b.braceTokenTreeMacro(...(input.tokens ?? []).map(macro_token_tree_brace$416_tokens));
 };
 const macro_token_tree_brace$419 = (
 	input: ArmInput<PathInput<RustMap, 'macro.token_tree.brace', 'brace'>, macro_token_tree_brace$419$Slots>
-): SupertypeSurface<TokenTreeBrace, BoundByKindId> => {
+): BuiltSurface<TokenTreeBrace, BoundByKindId> => {
 	refuseUnheld('macro.token_tree.brace', input, ['tokens']);
 	return b.braceTokenTreeMacro(...(input.tokens ?? []).map(macro_token_tree_brace$419_tokens));
 };
 const macro_token_tree_bracket$415 = (
 	input: PathInput<RustMap, 'macro.token_tree.bracket', 'bracket'>
-): SupertypeSurface<TokenTreePatternBracket, BoundByKindId> => {
+): BuiltSurface<TokenTreePatternBracket, BoundByKindId> => {
 	refuseUnheld('macro.token_tree.bracket', input, ['tokens']);
 	return b.bracketTokenTreeMacro(...(input.tokens ?? []).map(macro_token_tree_bracket$415_tokens));
 };
 const macro_token_tree_bracket$418 = (
 	input: ArmInput<PathInput<RustMap, 'macro.token_tree.bracket', 'bracket'>, macro_token_tree_bracket$418$Slots>
-): SupertypeSurface<TokenTreeBracket, BoundByKindId> => {
+): BuiltSurface<TokenTreeBracket, BoundByKindId> => {
 	refuseUnheld('macro.token_tree.bracket', input, ['tokens']);
 	return b.bracketTokenTreeMacro(...(input.tokens ?? []).map(macro_token_tree_bracket$418_tokens));
 };
 const macro_token_tree_paren$414 = (
 	input: PathInput<RustMap, 'macro.token_tree.paren', 'paren'>
-): SupertypeSurface<TokenTreePatternParen, BoundByKindId> => {
+): BuiltSurface<TokenTreePatternParen, BoundByKindId> => {
 	refuseUnheld('macro.token_tree.paren', input, ['tokens']);
 	return b.parenTokenTreeMacro(...(input.tokens ?? []).map(macro_token_tree_paren$414_tokens));
 };
 const macro_token_tree_paren$417 = (
 	input: ArmInput<PathInput<RustMap, 'macro.token_tree.paren', 'paren'>, macro_token_tree_paren$417$Slots>
-): SupertypeSurface<TokenTreeParen, BoundByKindId> => {
+): BuiltSurface<TokenTreeParen, BoundByKindId> => {
 	refuseUnheld('macro.token_tree.paren', input, ['tokens']);
 	return b.parenTokenTreeMacro(...(input.tokens ?? []).map(macro_token_tree_paren$417_tokens));
 };

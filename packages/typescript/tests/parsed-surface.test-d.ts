@@ -13,7 +13,6 @@ import { createEngine } from '@sittir/common';
 type Equals<A, B> = (<X>() => X extends A ? 1 : 2) extends <X>() => X extends B ? 1 : 2 ? true : false;
 function expectTrue<_T extends true>(): void {}
 type ParsedParameters = T.FormalParametersElements.Parsed | T.FormalParametersElementsReceiver.Parsed | readonly never[] | undefined;
-type BoundParameters = T.FormalParameters.Bound | T.FormalParametersElements.Bound | T.FormalParametersElementsReceiver.Bound | readonly never[] | undefined;
 type ItemOf<I> = I extends Iterable<infer E> ? E : never;
 
 const engine = await createEngine(typescript);
@@ -25,7 +24,7 @@ export function parsedSurface(): string {
 	expectTrue<Equals<ReturnType<typeof item.parameters>, ParsedParameters>>();
 	const edited = item.$with.parameters(engine.build.formalParameters());
 	expectTrue<Equals<ReturnType<typeof edited.$trivia.with>, T.FunctionDeclaration.Bound>>();
-	expectTrue<Equals<ReturnType<typeof edited.parameters>, BoundParameters>>();
+	expectTrue<Equals<ReturnType<typeof edited.parameters>, ReturnType<T.FunctionDeclaration.Bound['parameters']>>>();
 	expectTrue<Equals<ReturnType<typeof edited.body>, T.StatementBlock.Parsed>>();
 	return edited.$render();
 }

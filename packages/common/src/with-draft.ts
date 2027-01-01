@@ -217,6 +217,26 @@ function viewClassOf(names: ReadonlySet<string>): new (token: DraftToken) => Dra
 	return KindView;
 }
 
+function groupView(group: DraftView, wrapper: ListViewWrapper, listNode: boolean): DraftView {
+	function owner(key: PropertyKey): object {
+		if (key === '$trivia') {
+			const edit = DraftView.editOf(group);
+			if (!listNode || edit.decorated(edit.itemOf(group), wrapper)) return group;
+		} else if (typeof key !== 'string' || key.startsWith('$') || key in group) return group;
+		const content: unknown = Reflect.get(group, wrapper.content);
+		if (content instanceof DraftView || (Array.isArray(content) && !(key in Array.prototype) && !/^\d+$/.test(key))) {
+			if (key in content) return content;
+		}
+		return group;
+	}
+
+	return new Proxy(group, {
+		get: (_, key) => Reflect.get(owner(key), key),
+		set: (_, key, value) => Reflect.set(owner(key), key, value),
+		has: (_, key) => key in owner(key)
+	});
+}
+
 function storedOf(base: HolderBase): StoredNode {
 	return base.form === 'node' ? base.stored : storedNodeOf(base.node);
 }
@@ -956,10 +976,10 @@ export class DraftEdit implements PartEdit {
 		return (value.view ??= this.#viewOf(value));
 	}
 
-	#viewOf(item: DraftItem): object {
+	#viewOf(item: DraftItem, wrapper?: ListViewWrapper, listNode = false): object {
 		const plain = this.#plainView(item);
-		const items = this.#showsItems(item.kind) ? this.#itemsOf(item) : undefined;
-		const view = items === undefined ? plain : this.#proxied(items, this.#slotFace(items, plain));
+		const items = wrapper === undefined && this.#showsItems(item.kind) ? this.#itemsOf(item) : undefined;
+		const view = wrapper !== undefined ? groupView(plain, wrapper, listNode) : items === undefined ? plain : this.#proxied(items, this.#slotFace(items, plain));
 		this.#session.show(plain, item);
 		this.#session.show(view, item);
 		return view;
@@ -971,8 +991,13 @@ export class DraftEdit implements PartEdit {
 		const table = this.#handle.querySlots;
 		const classes = viewClasses.get(table) ?? new Map<number, new (token: DraftToken) => DraftView>();
 		viewClasses.set(table, classes);
-		const View = classes.get(item.kind) ?? viewClassOf(new Set([...rows.map(([accessor]) => accessor), ...this.#kinds.shownNames(item.kind)]));
-		classes.set(item.kind, View);
+		let View = classes.get(item.kind);
+		if (View === undefined) {
+			const names = new Set([...rows.map(([accessor]) => accessor), ...this.#kinds.shownNames(item.kind)]);
+			if (this.#kinds.itemsSlot(item.kind) === 'items') names.delete('items');
+			View = viewClassOf(names);
+			classes.set(item.kind, View);
+		}
 		return Object.preventExtensions(new View(this.#token));
 	}
 
@@ -989,8 +1014,14 @@ export class DraftEdit implements PartEdit {
 	}
 
 	#slotFace(list: DraftList, members?: object): DraftArrayFace {
+		const { wrapper } = this.#sites.get(list)!;
 		return {
-			expose: (item) => this.#exposed(this.#content(list, item, members !== undefined)),
+			expose: (item) => {
+				if (wrapper !== undefined && item instanceof DraftItem && item.kind === wrapper.kind) {
+					return (item.view ??= this.#viewOf(item, wrapper, members !== undefined));
+				}
+				return this.#exposed(this.#content(list, item, false));
+			},
 			admit: (value, at) => {
 				const own = at !== undefined && this.#isOutside(value) ? list.at(at) : undefined;
 				return this.#isOwn(this.#content(list, own, members !== undefined), value) ? own : this.#listed(list, value);
@@ -1003,7 +1034,7 @@ export class DraftEdit implements PartEdit {
 		const { each, wrapper } = this.#sites.get(list)!;
 		if (!(item instanceof DraftItem)) return item;
 		if (each !== undefined) return item.kind === each ? this.#contentOf(item, this.#path(item, this.#kinds.contentSlot(each)!).sites.at(-1)!) : item;
-		if (!listNode || wrapper === undefined || item.kind !== wrapper.kind || wrapper.decorated?.(item, this.#holds) === true) return item;
+		if (!listNode || wrapper === undefined || item.kind !== wrapper.kind || this.decorated(item, wrapper)) return item;
 		return this.#contentOf(item, { item, slot: wrapper.content });
 	}
 
@@ -1011,6 +1042,10 @@ export class DraftEdit implements PartEdit {
 		const content = this.#cell(item, slot);
 		if (content instanceof DraftItem) content.envelope = envelope;
 		return content;
+	}
+
+	decorated(item: DraftItem, wrapper: ListViewWrapper): boolean {
+		return wrapper.decorated?.(item, this.#holds) === true;
 	}
 
 	readonly #holds: HoldsSlot<DraftItem> = (item, accessor) => {

@@ -61,13 +61,13 @@ editRust<FunctionItem>((draft, build) => {
 	const { parameters } = draft;
 	[parameters[0], parameters[1]] = [parameters[1]!, parameters[0]!];
 	for (const part of parameters) {
-		if (part.$type !== rust.kinds.Parameter) continue;
-		const parameter: Draft<Parameter> = part;
+		if (part.content.$type !== rust.kinds.Parameter) continue;
+		const parameter: Draft<Parameter> = part.content;
 		parameter.name = build.identifier('y');
 		parameter.type = rust.kinds.U8Keyword;
 	}
 	parameters.push(build.parameter({ name: 'x', type: 'X' }), parameters[0]!);
-	draft.parameters = parameters.filter((part) => part.$type !== rust.kinds.Parameter);
+	draft.parameters = parameters.filter((part) => part.content.$type !== rust.kinds.Parameter);
 	return parameters.sort();
 });
 
@@ -90,6 +90,12 @@ editRust<LetDeclaration>((draft, build) => {
 
 editRust<CallExpression>((draft, build) => {
 	draft.arguments = [draft.arguments[0]!, live, build.identifier('x'), rust.kinds.TrueKeyword];
+	const first = draft.arguments[0]!;
+	if ('text' in first) {
+		first.text = 'y';
+		// @ts-expect-error A forwarded leaf keeps its text type.
+		first.text = 3;
+	}
 	draft.arguments.push(draft.function, build.callExpression({ function: 'f', arguments: [] }));
 	draft.arguments = draft.arguments.map((argument) => argument);
 	draft.function = build.callExpression({ function: draft.function, arguments: draft.arguments });
@@ -189,4 +195,33 @@ editRust<MacroInvocation>((draft) => {
 	// @ts-expect-error a guard tells one part of a union from the others
 	if (engine.is.identifier(draft.callee)) void draft.callee.name;
 	return last;
+});
+
+editRust<rust.ParametersElements>((draft, build) => {
+	// @ts-expect-error The draft is the array of groups.
+	void draft.items;
+	for (const group of draft) {
+		const kind: typeof rust.kinds.AttributedParameter = group.$type;
+		group.attributes.push(build.attributeItem(build.attribute({ path: 'test' })));
+		if ('name' in group) group.name = build.identifier('renamed');
+		// @ts-expect-error No content kind has this slot.
+		group.noSuchField = kind;
+	}
+});
+
+editRust<rust.ArgumentsElements>((draft) => {
+	const argument = draft[0]!;
+	const expression: Draft<rust.Expression> = argument.expression;
+	if (expression.$type === rust.kinds.ParenthesizedExpression) {
+		expression.expression = 'renamed';
+	}
+});
+
+editTypescript<typescript.ImportSpecifiers>((draft) => {
+	for (const specifier of draft) {
+		specifier.text = 'local';
+		specifier.typeOnly = true;
+		// @ts-expect-error The text of an identifier is a string.
+		specifier.text = 1;
+	}
 });

@@ -11,7 +11,7 @@ export declare const TreeMember: unique symbol;
 
 /** The brand a node carries. Type-only: no value of it is exported. */
 export declare const NodeBrand: unique symbol;
-/** The type-only key a fold's narrowed surface carries its narrowing under, so a node of it resolves to the same narrowing under another surface map. Nothing holds it at run time. */
+/** A type-only key for the input a builder supplied or the restriction a grammar position requires. No node stores it at run time. */
 export declare const NarrowingMember: unique symbol;
 
 /** The brand a `Snapshot` carries. Type-only: no value of it is exported. */
@@ -110,8 +110,21 @@ type WidenElements<R extends readonly unknown[], C> = [C] extends [never] ? R : 
 
 type NodeMarkerKeys = keyof NodeMarker | keyof HoldsTree;
 type NarrowingMarkers = NodeMarkerKeys | typeof refusedWords | typeof shadowedTexts;
-/** A node of kind `S` read as narrower than its kind: a slot in `Reads` reads as given there, and every other slot as `S` reads it. Its `$with` setters take what `S`'s take. Each returns the node with the slot read as the value given, as far as the value's type tells, and with the other slots' narrowings kept, except those that setting this slot clears. */
-export type Narrowed<S, R, Reads> = { readonly $with: NarrowedSetters<S, R, Reads> } & Omit<S, keyof Reads> & Reads & { readonly [NarrowingMember]?: Admit<R> };
+
+/** A grammar restriction on the reads of a kind at a particular position. */
+export type Narrowed<S, R, Reads> = { readonly $with: NarrowedSetters<S, R, Reads> } & Omit<S, keyof Reads> & Reads & {
+	readonly [NarrowingMember]?: Admit<R>;
+};
+
+export interface BuiltPlacement<Input> {
+	readonly [NarrowingMember]: Input;
+}
+
+/** The ordinary live reads of a kind, with the exact inputs retained for placement checks. */
+export type BuiltWith<S, R, Reads> = {
+	readonly $with: NarrowedSetters<S, R, Reads>;
+} & BuiltPlacement<Pick<R, '$type' & keyof R> & NodeMarker & BuiltInputs<R>> & Omit<S, keyof Reads> & Pick<S, keyof Reads & keyof S>;
+
 /** The slots `K` of a node read as `R`, each giving the bound node of the kind `R` names. A project's declaration file names it where it writes out the type of a read. */
 export type NarrowedReads<R, K extends keyof R, ByKindId> = { readonly [P in K]: R[P] extends () => infer X ? () => Resolve<X, ByKindId> : R[P] };
 type MembersOf<S, K extends PropertyKey> = S extends { readonly [P in K]: infer M } ? M : {};
@@ -150,8 +163,8 @@ type SetNarrowed<S, R, Reads, P extends PropertyKey, V> = SetterResults<MembersO
 type KeptReads<Set, R, Reads, P extends PropertyKey, Cleared extends PropertyKey, Declared, Read> = [Declared] extends [Read]
 	? [Exclude<keyof Reads, P | Cleared>] extends [never]
 		? Set
-		: Narrowed<Set, Omit<R, P | Cleared>, Omit<Reads, P | Cleared>>
-	: Narrowed<Set, Omit<R, P | Cleared> & { readonly [Q in P]: () => Read }, Omit<Reads, P | Cleared> & { readonly [Q in P]: () => Read }>;
+		: BuiltWith<Set, Omit<R, P | Cleared>, Omit<Reads, P | Cleared>>
+	: BuiltWith<Set, Omit<R, P | Cleared> & { readonly [Q in P]: () => Read }, Omit<Reads, P | Cleared> & { readonly [Q in P]: () => Read }>;
 type GivenRead<Declared, V> = V extends { readonly $type: unknown } ? GivenValue<Declared, V> : V extends readonly unknown[] ? GivenItems<Declared, V, Extract<Declared, readonly unknown[]>> : GivenValue<Declared, V>;
 type GivenValue<Declared, V> = V extends { readonly $type: infer Id } ? GivenNode<Declared, V, Extract<Declared, { readonly $type: Id }>> : V extends Declared ? V : Declared;
 type GivenNode<Declared, V, Same> = [Same] extends [never] ? Declared : V extends { readonly [NarrowingMember]?: infer N } ? (unknown extends N ? Same : V extends Same ? V : Same) : Same;
@@ -187,6 +200,11 @@ type Resolve<R, ByKindId> = R extends number
 
 export type SupertypeSurface<S, ByKindId> = Resolve<S, ByKindId>;
 
+/** The result of building a restricted grammar form. Keeps the form for placement and exposes live reads. */
+export type BuiltSurface<S, ByKindId> = S extends { readonly $type: infer Id extends keyof ByKindId }
+	? BuiltWith<ByKindId[Id], S, NarrowedReads<S, NarrowedKeys<S, NarrowingMarkers>, ByKindId>>
+	: never;
+
 interface FoldFacts {
 	readonly nodes: {};
 	readonly scalars: {};
@@ -201,7 +219,7 @@ type FoldReads<Given, Id, Held, Facts extends FoldFacts, Depth extends FoldDepth
 };
 type FoldNode<Given, Id, Facts extends FoldFacts, Held = FoldMember<Facts['nodes'], Id>, Depth extends FoldDepth = []> =
 	FoldReads<Given, Id, Held, Facts, Depth> extends infer Reads
-		? Narrowed<
+		? BuiltWith<
 				FoldMember<Facts['nodes'], Id>,
 				{ readonly [P in '$type' | keyof Reads]: P extends keyof Reads ? () => Reads[P] : Id },
 				{ readonly [P in keyof Reads]: () => FoldSurface<Reads[P], Facts['nodes']> }
@@ -214,11 +232,11 @@ type ReadsAsBound<R> = R extends HoldsTree ? false : R extends NodeMarker & { $r
 type OrElse<X, Otherwise> = [X] extends [never] ? Otherwise : X;
 
 /**
- * A fold builder's read of one slot value it was given: the node, kind id or list the slot holds once the value is built.
+ * The node, kind id or list a fold builder supplies for placement. The live accessor keeps the kind's declared return type.
  *
  * A node of a kind the slot holds reads as itself, a config as the node it builds, with the slots of a fold read the same
  * way, and text and scalars as the kinds they build. A list item that may be `undefined` reads as `undefined` too, which
- * no list of nodes takes. A wrapper the slot reads through reads as what its own accessor gives. What the types can't tell
+ * no list of nodes takes. A wrapper contributes the input recorded for its accessor, falling back to the accessor's return type. What the types can't tell
  * reads as the slot does, `Read`: a config of such a wrapper, a config with no kind, or an array where the slot names no list for one. A fold's config more than four configs down reads as the slot's node of
  * that fold; the builder's parameter has already refused one the slot doesn't hold. A value typed `any` reads as `any`,
  * which passes everywhere. An array of unknown length may be empty: where the slot may be absent it reads as absent or as
@@ -252,7 +270,7 @@ type FoldListed<V extends readonly unknown[], Id, Slot, Read, Facts extends Fold
 type EmptyIn<Read> = Extract<Read, undefined | readonly never[]>;
 type FoldThrough<V, Slot, Otherwise> = Slot extends { readonly through: infer Through }
 	? V extends NodeMarker & { readonly $type: infer Id extends keyof Through }
-		? ReadAt<V, Through[Id] & PropertyKey>
+		? ReadAt<V extends { readonly [NarrowingMember]: infer Input } ? Input : V, Through[Id] & PropertyKey>
 		: Otherwise
 	: Otherwise;
 type ListIn<Read> = Extract<Exclude<Read, { readonly $type: unknown }>, readonly unknown[]>;
@@ -370,7 +388,7 @@ export type FoldGiven<I, Id, Slot extends PropertyKey, SelfHeld extends boolean 
 			: [keyof I] extends [never]
 				? {}
 				: { readonly [P in Slot]: I };
-/** What a fold builder returns for the slots `Given`: the node of the fold `Id` with each slot read as {@link FoldRead} reads it, `Given` itself when it is already such a node, and any node of the fold when nothing is known of the input. */
+/** A fold builder returns the kind's live reads and records each {@link FoldRead} for placement. An existing node passes through unchanged. Unknown inputs give the whole kind. */
 export type FoldBuilt<Given, Id, Facts extends FoldFacts> = [Given] extends [infer Known] ? FoldBuiltFrom<Known, Id, Facts> : never;
 type FoldBuiltFrom<Given, Id, Facts extends FoldFacts> = [Given] extends [never]
 	? FoldMember<Facts['nodes'], Id>
@@ -423,8 +441,17 @@ export type ListView<E, O> = ReadonlyArray<E> & Readonly<ListOptionMembers<O>>;
 type ListOptionMembers<O> = Pick<O, Exclude<keyof O, 'separator'>> & { [K in Extract<keyof O, 'separator'>]: () => O[K] };
 
 type MethodKeys<N> = keyof { [P in keyof N as N[P] extends () => unknown ? P : never]: 1 };
-type Accessors<N, ByKindId> = {
-	[P in MethodKeys<N> as P extends FlatKeyNames<N> | FlatSeatSlots<FlatOf<N>> | BranchNames<BranchOf<N>> ? never : P]: N[P] extends () => infer R
+type StructuralItems<N, ByKindId> = [ListViewOf<N>] extends [never]
+	? {}
+	: N extends { items(): infer Items extends readonly unknown[] }
+		? {
+				/** @deprecated Index the list or iterate it. For structural edits index the draft in `$update` or `$withEdits`. */
+				items(): Resolve<Items, ByKindId>;
+			}
+		: {};
+
+type Accessors<N, ByKindId> = StructuralItems<N, ByKindId> & {
+	[P in MethodKeys<N> as P extends FlatKeyNames<N> | FlatSeatSlots<FlatOf<N>> | BranchNames<BranchOf<N>> | keyof StructuralItems<N, ByKindId> ? never : P]: N[P] extends () => infer R
 		? () => Resolve<R, ByKindId>
 		: never;
 };
@@ -439,12 +466,16 @@ export type Admit<V> = V extends unknown
 		: AdmitNode<V>
 	: never;
 
+type BuiltInput<V> = V extends { readonly [NarrowingMember]: infer Input } ? Input : Admit<V>;
+type BuiltInputs<V> = { readonly [P in NarrowedKeys<V, NarrowingMarkers>]: V[P] extends () => infer X ? () => BuiltInput<X> : never };
+
 export type AdmittedReads<V> = { readonly [P in NarrowedKeys<V, NarrowingMarkers>]: V[P] extends () => infer X ? () => Admit<X> : never };
 
 type AdmitNode<V> = V extends { readonly $type: infer Id extends number }
 	? [NarrowedKeys<V, NarrowingMarkers>] extends [never]
 		? { readonly $type: Id } & NodeMarker
-		: { readonly $type: Id } & NodeMarker & AdmittedReads<V>
+		: { readonly $type: Id } & NodeMarker &
+				(BuiltPlacement<AdmittedReads<V>> | AdmittedReads<V>)
 	: V extends readonly unknown[]
 		? { [I in keyof V]: Admit<V[I]> }
 		: V;
@@ -1023,11 +1054,13 @@ type BoundFormOf<Self, ByBound> = Self extends { readonly $type: infer T } ? (T 
 type EditedTrivia<Self, ByBound> = Self extends { readonly $trivia: TriviaSetter<any, infer Trivia> } ? TriviaSetter<BoundFormOf<Self, ByBound>, Trivia> : never;
 type EditedQuery<Self, ByBound> = BoundFormOf<Self, ByBound> extends { readonly $query: infer Query } ? Query : never;
 type LeftOutRead<Self, K> = K extends keyof Self ? (Self[K] extends () => infer R ? (undefined extends R ? undefined : [Extract<R, readonly unknown[]>] extends [never] ? undefined : readonly []) : undefined) : undefined;
-type SetRead<Self, K, V, ByBound> = undefined extends V ? ResolveInput<Exclude<V, undefined>, ByBound> | LeftOutRead<BoundFormOf<Self, ByBound>, K> : ResolveInput<V, ByBound>;
+type SetRead<Self, K, V, ByBound> = K extends keyof BoundFormOf<Self, ByBound>
+	? ReadAt<BoundFormOf<Self, ByBound>, K>
+	: undefined extends V ? ResolveInput<Exclude<V, undefined>, ByBound> | LeftOutRead<BoundFormOf<Self, ByBound>, K> : ResolveInput<V, ByBound>;
 export type WithSlot<Self, K extends PropertyKey, V, ByBound> = Remap<Self, K | ClearedBy<Self, K> | '$with' | '$trivia' | '$query' | '$snapshot'> & {
 	[P in K]: () => SetRead<Self, P, V, ByBound>;
 } & {
-	readonly [P in ClearedBy<Self, K>]: () => LeftOutRead<BoundFormOf<Self, ByBound>, P>;
+	readonly [P in ClearedBy<Self, K>]: () => SetRead<Self, P, undefined, ByBound>;
 } & {
 	readonly $trivia: EditedTrivia<Self, ByBound>;
 	readonly $query: EditedQuery<Self, ByBound>;

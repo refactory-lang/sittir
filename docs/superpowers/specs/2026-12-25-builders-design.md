@@ -469,7 +469,7 @@ edits: {
 | `ir.memberExpression.optional({ object, operator: '.', property })` | a type error: the form fixes `operator` |
 
 - **What a form selects.** An arm by its text, or by its index: a string, or a kind whose text is always the same (`optional_chain`). An arm with content of its own can't be selected; that is `refine-config-invalid`.
-- **What a form fixes has no setter:** "the form 'defines'" (the user, 2026-11-15). Its builder returns the kind's node with each fixed slot narrowed to what the form sets (the user, 2026-12-23: "Yes, per form"). A read gives the kind.
+- **What a form fixes has no setter:** "the form 'defines'" (the user, 2026-11-15). The form records what was set for placement. The node’s getters follow the kind and any restriction imposed by its position.
 - **The default form.** `{ default: 'dot' }` names it. The bare builder then takes the config with the fixed slots or without them, all together; a loose call that gives only some of them is refused. A kind without a declared default needs them all. `T.X.Config` is the bare builder's config.
 - **A form is added beside the kind's other routes,** never instead of them. A form with the name of a route or of a place on the kind fails generation.
 - **A form that leaves one slot takes that slot's value,** as a kind with one slot does ([a direct value](#a-direct-value)): csharp's `prefixUnaryExpression.bang(x)`, typescript's `objectType.curly(a, b)`. The loose surface takes the config too, and a bare builder whose default leaves one slot takes the value, or the config with the fixed slot. This also holds for the forms named after a token.
@@ -515,7 +515,7 @@ The model decides the rule once per holder slot and stamps the slot with its cha
 
 - **Get.** The slot's name stays. The read goes through each wrapper and returns the last one's content: a list when any step holds a list. A list without items reads as `[]`. An optional wrapper around a list that is never empty means zero or more items, as `OPTIONAL(REPEAT1(…))` does within one rule, so the slot reads `[]` without the wrapper too: python's `[]` has `elements()` = `[]`, and java's `class A {}` has `implements()` = `[]` (the user, 2026-12-26: "optional over repeat is flattened to repeat", "Multiplicity = zero or more"). Where the wrapper may itself be empty its presence says something, as in `new Foo` and `new Foo()`, and the slot is `undefined` without it. A list that always has an item reads as a non-empty array.
 - **Set.** The setter takes what is inside, `$with.parameters(a, b)` or `$with.parameters([a, b])` (the user, 2026-12-17: "Both: items or one array"). One array is the list of items, never one item. When the wrapper is there, the setter replaces what it holds and leaves the wrapper with its own facts: `$with.parameters(a, b, c)` on `def f(a, b,):` gives `def f(a, b, c,):` (the user, 2026-11-15: "Set through the existing wrapper"). When it isn't, the setter builds it with its own builder.
-- **A list has neither `items()` nor `$with`** (the user, 2026-12-30: "Yes"). A list is read as an array: by index, by iteration, by `length`. It is set from the node that holds it, `fn.$with.parameters(a, b)`, and changed with `$withEdits` or `$update`: `xs.$withEdits((draft) => { draft.push(c); })`. An option of the list is changed there too, `draft.delimiter = Delimiter.Trailing`, since the holder's setter takes items and no options. *Not built.* First `$withEdits` is timed against `$with.items` on long lists in both storages, and the kinds that read as a list and have other slots besides their items are listed; whether there are any isn't checked, and their other setters would need a decision.
+- **[Issue #1876](https://github.com/refactory-lang/sittir/issues/1876) removes both `items()` and `$with` from lists after #1869.** Read a list by index, iteration or `length`. Replace it on its parent with `fn.$with.parameters(a, b)`. Edit a list directly with `$withEdits` or `$update`. For example, `xs.$withEdits((draft) => { draft.push(c); })` appends an item to a copy. Set an option on the draft with `draft.delimiter = Delimiter.Trailing`. The [measurements and slot inventory](https://github.com/refactory-lang/sittir/pull/1869) cover both storages and all eight grammars.
 - **The wrapper itself is input too** (the user, 2026-11-18: "Input also admits the wrapper"). A builder and a setter take a wrapper of the chain whole, with what it holds.
 - **Build.** A builder takes what is inside, on both surfaces.
 - **To reach the wrapper,** go through the tree. No second getter returns it (the user, 2026-11-15).
@@ -523,12 +523,51 @@ The model decides the rule once per holder slot and stamps the slot with its cha
 - **What a form fixes** is never on a chain, since a chain runs only through node slots.
 - **The portable reader** stops at a wrapper that is a path of its own or that a binding matches inside: python's `else_clause` reads as `clause.else` (the user, 2026-11-18: "Portable reads the path").
 
+### What a builder result guarantees
+
+The kind of a node is stable. A caller can retain a second handle and change a slot with `$update`. After a strict or loose build, a forwarding call or a `$with` replacement, a getter therefore has the kind’s ordinary return type. This applies to the first read too. A supplied optional slot may later be absent, a literal or keyword may change, a choice may have another form and a list may have a different length. A setter that clears a slot also leaves its getter at the ordinary type. Unchanged slots keep restrictions the grammar gives them.
+
+For example, with Rust builders and a parameter `p`, `const ps = loose.parameters(strict.parametersElements(p, p))` records two inputs for placement. Read `ps.elements()?.length` because another handle can clear the elements. The same rule applies to the result of `$with.items`. A TypeScript pair built with `value: true` can later hold another expression. Its `value()` has the same type as on any pair.
+
+The exact inputs remain available to check a new placement. A Go pointer built from a type name fits an embedded field. One built from a slice is refused. A Rust path ending in `super` is refused in a type position. Once read in a position that requires a type path, the path keeps the grammar’s narrower reads. Enforcing the position when a later edit would violate it is tracked separately in #1870.
+
+The types distinguish the two sources of information. `FoldNode` and setter results use `BuiltWith` to retain the input on the type-only `NarrowingMember`. Forwarding follows the stored input when present. The portable emitter uses `BuiltSurface` for results of restricted forms. A read restricted by the grammar still goes through `Resolve` and `Narrowed`. Neither a runtime marker nor a branch on the slot spelling is required for placement.
+
+### Reading and editing a list
+
+Use `xs.length`, `xs[i]` and iteration on the list itself, for built and parsed nodes alike. Where an item sits in a group, the list shows the content of a bare group and keeps a group that carries extra syntax. For example, a Rust parameter with an attribute keeps its wrapper.
+
+Use `xs.$update` to edit in place or `xs.$withEdits` to make a copy. Index or iterate the draft itself. For a group that can carry extra syntax, a draft always exposes the stored group, even when the corresponding read shows just the content. This lets an edit add the first decoration without changing which object it edits. For a nonempty Rust parameter list, `draft[0]!.attributes.push(attribute)` adds an attribute. Operations such as `draft.reverse()` move whole groups. Transparent wrappers with no decoration keep their ordinary projection.
+
+Group fields take precedence. Reads, writes and `in` checks forward other draft fields one level to the current content. A Rust parameter group with a name supports `if ('name' in group) group.name = build.identifier('renamed')`. Replacing the content changes which fields are available. The group always owns `$type`. For example, a bare parameter reads as `Parameter` at `xs[0]` and edits as `AttributedParameter` at `draft[0]`. Its `$trivia` follows the visible item at the time of access. When indexing the list exposes bare content, its draft routes comments to that content. Once decorated, the group receives them. A plain array slot that exposes groups on ordinary reads also keeps comments on those groups. For example, a Rust call’s `arguments()[0]` reads the argument group, while a standalone `ArgumentsElements` list exposes a bare expression. Use `group.content.$trivia` to address the parameter in either case. A comment added to a bare parameter must be visible through `xs[0].$trivia.leading()` both immediately and after rendering and reparsing.
+
+The eight grammars have 156 list views. Of those, 27 reach the following 14 groups directly or through an outer list. The collision column gives the path to the shadowed field on the content when present.
+
+| Grammar | Group | Content slot | Shadowed field |
+| --- | --- | --- | --- |
+| Go | `ImportSpec` | `module` | — |
+| Java | `EnumConstant` | `name` | — |
+| TypeScript | `ImportSpecifier`, `ExportSpecifier`, `ReexportSpecifier`, `TypeParameter` | `name` | — |
+| Rust | `AttributedEnumVariant` | `enumVariant` | — |
+| Rust | `AttributedFieldDeclaration` | `fieldDeclaration` | — |
+| Rust | `AttributedParameter`, `AttributedTypeParameter` | `content` | — |
+| Rust | `AttributedOrderedField` | `type` | `type.type` |
+| Rust | `TypeArgument` | `content` | `content.content` |
+| Rust | `Argument` | `expression` | `expression.expression` |
+| C# | `Subpattern` | `pattern` | `pattern.pattern` |
+
+Python, regex and SCM have no such groups.
+
+A builder can use the exact tuple of arguments to check where a list fits. A live list can change through another handle, so its length and the length of its stored items read as `number`. The same rule applies after forwarding the list or editing it through `$withEdits`.
+
+In #1869, the structural list accessor `xs.items()` is deprecated and list setters still work. A list draft has no separate `items` property. Use `draft[i]` to reach the stored group, including a bare one. The follow-up #1876 removes both `xs.items()` and `xs.$with` on lists. Named grammar accessors and ordinary non-list slots named `items` keep their existing reads. Non-list setters are unaffected.
+
 ### Slots that read something else
 
 | slot | source | read | a setter |
 | --- | --- | --- | --- |
 | typescript's `parameters`, at functions and methods | `f()` | `undefined` | fills the parentheses; `undefined` empties them |
-| | `f(a, b)` | a list node whose `items()` are `[a, b]` | replaces what is in the parentheses |
+| | `f(a, b)` | a list node that iterates over `a` and `b` | replaces what is in the parentheses |
 | | `f(this: T, a)` | the form with a receiver: `receiver()`, and the group with the rest | the same |
 | typescript's setter `set x(v) {}` | `(v)` or `(v,)` | `parameter()` is `v` | replaces `v` and keeps the comma (the user, 2026-12-08) |
 | rust's `parameters` | `f()`, `f(a: u8)`, `f(&self, a: u8)` | as typescript's | the same |

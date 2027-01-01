@@ -848,7 +848,7 @@ describe('the pinned child emits a portable build module', () => {
 	it('imports the key a narrowed surface carries beside the surface, so a declaration of an inferred type that holds it can name it', async () => {
 		const narrowed = await emitted({ 1: 'PassNarrowing' });
 		expect(narrowed.diagnostics).toEqual([]);
-		expect(narrowed.text).toContain("import type { NarrowingMember, SupertypeSurface } from '@sittir/types';");
+		expect(narrowed.text).toContain("import type { NarrowingMember, BuiltSurface } from '@sittir/types';");
 		expect((await emitted({})).text).not.toContain('NarrowingMember');
 	}, 60_000);
 

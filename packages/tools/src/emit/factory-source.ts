@@ -143,7 +143,7 @@ function leafWrites(kind: string, shape: FactoryShape, args: readonly unknown[],
 			: slots.length !== 1
 				? []
 				: shape === 'spread' || shape === 'elements'
-					? reach(only(), listArgs(shape, args).items)
+					? reach(ctx.facts.modelTypes[kind] === 'list' ? nameValue('draft') : only(), listArgs(shape, args).items)
 					: reach(only(), args[0]);
 	if (writes.length !== count) {
 		throw new Error(`emit-factory-source: a ${kind} holds a leaf with trivia that its factory source reaches through no accessor`);

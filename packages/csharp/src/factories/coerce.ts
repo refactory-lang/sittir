@@ -10482,7 +10482,7 @@ export function coerceToAttributeArgumentList<const A extends T.AttributeArgumen
 
 export function coerceToAttributeArgumentList(
 	...input: T.AttributeArgumentList.LooseArgs
-): ReturnType<typeof F.buildAttributeArgumentList> {
+): T.AttributeArgumentList.Bound {
 	currentHandle()?.admit?.(TSKindId.AttributeArgumentList, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.AttributeArgumentList))
 		return input[0] as unknown as ReturnType<typeof F.buildAttributeArgumentList>;
@@ -10904,9 +10904,7 @@ export function coerceToDeclarationList<const A extends T.DeclarationList.LooseA
 	...args: RefusingInput<A, T.DeclarationList.LooseArgs>
 ): ReturnType<typeof F.buildDeclarationList>;
 
-export function coerceToDeclarationList(
-	...input: T.DeclarationList.LooseArgs
-): ReturnType<typeof F.buildDeclarationList> {
+export function coerceToDeclarationList(...input: T.DeclarationList.LooseArgs): T.DeclarationList.Bound {
 	currentHandle()?.admit?.(TSKindId.DeclarationList, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.DeclarationList))
 		return input[0] as unknown as ReturnType<typeof F.buildDeclarationList>;
@@ -11071,7 +11069,7 @@ export function coerceToAccessorList<const A extends T.AccessorList.LooseArgs>(
 	...args: RefusingInput<A, T.AccessorList.LooseArgs>
 ): ReturnType<typeof F.buildAccessorList>;
 
-export function coerceToAccessorList(...input: T.AccessorList.LooseArgs): ReturnType<typeof F.buildAccessorList> {
+export function coerceToAccessorList(...input: T.AccessorList.LooseArgs): T.AccessorList.Bound {
 	currentHandle()?.admit?.(TSKindId.AccessorList, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.AccessorList))
 		return input[0] as unknown as ReturnType<typeof F.buildAccessorList>;
@@ -11143,7 +11141,7 @@ export function coerceToBracketedParameterList<const A extends T.BracketedParame
 
 export function coerceToBracketedParameterList(
 	...input: T.BracketedParameterList.LooseArgs
-): ReturnType<typeof F.buildBracketedParameterList> {
+): T.BracketedParameterList.Bound {
 	currentHandle()?.admit?.(TSKindId.BracketedParameterList, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.BracketedParameterList))
 		return input[0] as unknown as ReturnType<typeof F.buildBracketedParameterList>;
@@ -11213,7 +11211,7 @@ export function coerceToParameterList<const A extends T.ParameterList.LooseArgs>
 	...args: RefusingInput<A, T.ParameterList.LooseArgs | ShadowedTextsAt<T.ParameterList, 'elements'>>
 ): ReturnType<typeof F.buildParameterList>;
 
-export function coerceToParameterList(...input: T.ParameterList.LooseArgs): ReturnType<typeof F.buildParameterList> {
+export function coerceToParameterList(...input: T.ParameterList.LooseArgs): T.ParameterList.Bound {
 	currentHandle()?.admit?.(TSKindId.ParameterList, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ParameterList))
 		return input[0] as unknown as ReturnType<typeof F.buildParameterList>;
@@ -11290,7 +11288,7 @@ export function coerceToArgumentList<const A extends T.ArgumentList.LooseArgs>(
 	...args: RefusingInput<A, T.ArgumentList.LooseArgs | ShadowedTextsAt<T.ArgumentList, 'arguments'>>
 ): ReturnType<typeof F.buildArgumentList>;
 
-export function coerceToArgumentList(...input: T.ArgumentList.LooseArgs): ReturnType<typeof F.buildArgumentList> {
+export function coerceToArgumentList(...input: T.ArgumentList.LooseArgs): T.ArgumentList.Bound {
 	currentHandle()?.admit?.(TSKindId.ArgumentList, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ArgumentList))
 		return input[0] as unknown as ReturnType<typeof F.buildArgumentList>;
@@ -11334,7 +11332,7 @@ export function coerceToBlock<const A extends T.Block.LooseArgs>(
 	...args: RefusingInput<A, T.Block.LooseArgs>
 ): ReturnType<typeof F.buildBlock>;
 
-export function coerceToBlock(...input: T.Block.LooseArgs): ReturnType<typeof F.buildBlock> {
+export function coerceToBlock(...input: T.Block.LooseArgs): T.Block.Bound {
 	currentHandle()?.admit?.(TSKindId.Block, input, undefined, true);
 	if (input.length === 1 && _isOwnConfigOrRefuse(input[0], 'statements', TSKindId.Block))
 		return (coerceToBlock as (...args: readonly unknown[]) => ReturnType<typeof F.buildBlock>)(
@@ -11567,9 +11565,7 @@ export function coerceToTypeArgumentList<const A extends T.TypeArgumentList.Loos
 	...args: RefusingInput<A, T.TypeArgumentList.LooseArgs | ShadowedTextsAt<T.TypeArgumentList, 'types'>>
 ): ReturnType<typeof F.buildTypeArgumentList>;
 
-export function coerceToTypeArgumentList(
-	...input: T.TypeArgumentList.LooseArgs
-): ReturnType<typeof F.buildTypeArgumentList> {
+export function coerceToTypeArgumentList(...input: T.TypeArgumentList.LooseArgs): T.TypeArgumentList.Bound {
 	currentHandle()?.admit?.(TSKindId.TypeArgumentList, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.TypeArgumentList))
 		return input[0] as unknown as ReturnType<typeof F.buildTypeArgumentList>;
@@ -11610,9 +11606,7 @@ export function coerceToArrayRankSpecifier<const A extends T.ArrayRankSpecifier.
 	...args: RefusingInput<A, T.ArrayRankSpecifier.LooseArgs | ShadowedTextsAt<T.ArrayRankSpecifier, 'lengths'>>
 ): ReturnType<typeof F.buildArrayRankSpecifier>;
 
-export function coerceToArrayRankSpecifier(
-	...input: T.ArrayRankSpecifier.LooseArgs
-): ReturnType<typeof F.buildArrayRankSpecifier> {
+export function coerceToArrayRankSpecifier(...input: T.ArrayRankSpecifier.LooseArgs): T.ArrayRankSpecifier.Bound {
 	currentHandle()?.admit?.(TSKindId.ArrayRankSpecifier, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ArrayRankSpecifier))
 		return input[0] as unknown as ReturnType<typeof F.buildArrayRankSpecifier>;
@@ -11955,7 +11949,7 @@ export function coerceToSwitchBody<const A extends T.SwitchBody.LooseArgs>(
 	...args: RefusingInput<A, T.SwitchBody.LooseArgs>
 ): ReturnType<typeof F.buildSwitchBody>;
 
-export function coerceToSwitchBody(...input: T.SwitchBody.LooseArgs): ReturnType<typeof F.buildSwitchBody> {
+export function coerceToSwitchBody(...input: T.SwitchBody.LooseArgs): T.SwitchBody.Bound {
 	currentHandle()?.admit?.(TSKindId.SwitchBody, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.SwitchBody))
 		return input[0] as unknown as ReturnType<typeof F.buildSwitchBody>;
@@ -12432,7 +12426,7 @@ export function coerceToPositionalPatternClause<const A extends T.PositionalPatt
 
 export function coerceToPositionalPatternClause(
 	...input: T.PositionalPatternClause.LooseArgs
-): ReturnType<typeof F.buildPositionalPatternClause> {
+): T.PositionalPatternClause.Bound {
 	currentHandle()?.admit?.(TSKindId.PositionalPatternClause, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.PositionalPatternClause))
 		return input[0] as unknown as ReturnType<typeof F.buildPositionalPatternClause>;
@@ -12628,7 +12622,7 @@ export function coerceToParenthesizedVariableDesignation<const A extends T.Paren
 
 export function coerceToParenthesizedVariableDesignation(
 	...input: T.ParenthesizedVariableDesignation.LooseArgs
-): ReturnType<typeof F.buildParenthesizedVariableDesignation> {
+): T.ParenthesizedVariableDesignation.Bound {
 	currentHandle()?.admit?.(TSKindId.ParenthesizedVariableDesignation, input, undefined, true);
 	if (input.length === 1 && _isOwnConfigOrRefuse(input[0], 'elements', TSKindId.ParenthesizedVariableDesignation))
 		return (

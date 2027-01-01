@@ -7686,7 +7686,7 @@ export function coerceToModule<const A extends T.Module.LooseArgs>(
 	...args: RefusingInput<A, T.Module.LooseArgs | ShadowedTextsAt<T.Module, 'statements'>>
 ): ReturnType<typeof F.buildModule>;
 
-export function coerceToModule(...input: T.Module.LooseArgs): ReturnType<typeof F.buildModule> {
+export function coerceToModule(...input: T.Module.LooseArgs): T.Module.Bound {
 	currentHandle()?.admit?.(TSKindId.Module, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.Module))
 		return input[0] as unknown as ReturnType<typeof F.buildModule>;
@@ -8136,7 +8136,7 @@ export function coerceToMatchBlock<const A extends T.MatchBlock.LooseArgs>(
 	...args: RefusingInput<A, T.MatchBlock.LooseArgs>
 ): ReturnType<typeof F.buildMatchBlock>;
 
-export function coerceToMatchBlock(...input: T.MatchBlock.LooseArgs): ReturnType<typeof F.buildMatchBlock> {
+export function coerceToMatchBlock(...input: T.MatchBlock.LooseArgs): T.MatchBlock.Bound {
 	currentHandle()?.admit?.(TSKindId.MatchBlock, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.MatchBlock))
 		return input[0] as unknown as ReturnType<typeof F.buildMatchBlock>;

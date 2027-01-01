@@ -141,3 +141,107 @@ describe.each([
 		for (const at of [0, 1]) expect(wrappers[at].expression()).toBe(list[at]);
 	});
 });
+
+describe.each(['object', 'arena'] as const)('parameter list edits in %s storage', (nodeStorage) => {
+	it.each(['built', 'parsed'] as const)(
+		'edits a wrapper and reads the current items of a %s function',
+		async (origin) => {
+			using engine = await createEngine(rust, { nodeStorage });
+			const { build, kinds } = engine;
+			const parameter = (name: string) => build.parameter({ name, type: 'T' });
+			const root =
+				origin === 'built'
+					? build.sourceFile({
+							statements: [
+								build.functionItem({
+									name: 'f',
+									parameters: build.parameters(build.parametersElements(parameter('a'), parameter('b'))),
+									body: build.block()
+								})
+							]
+						})
+					: engine.parse('fn f(a: T, b: T) {}\n');
+			const read = () => {
+				const fn = root.statements()[0];
+				if (!fn || !engine.is.functionItem(fn)) throw new Error('expected a function');
+				const list = fn.parameters();
+				if (!list || !('$type' in list) || !engine.is.parametersElements(list))
+					throw new Error('expected a parameter list');
+				return list;
+			};
+			const list = read();
+			const kindsOf = () => read().map((item) => (typeof item === 'number' ? item : item.$type));
+			expect(kindsOf()).toEqual([kinds.Parameter, kinds.Parameter]);
+			const attribute = build.attributeItem(build.attribute({ path: build.identifier('test') }));
+			const copy = list.$withEdits((draft) => {
+				draft[0]!.attributes.push(attribute);
+			});
+			expect(copy.$render()).toBe('#[test] a: T, b: T');
+			expect(kindsOf()).toEqual([kinds.Parameter, kinds.Parameter]);
+			list.$update((draft) => {
+				expect('items' in draft).toBe(false);
+				const [first] = draft;
+				expect(first).toBe(draft[0]);
+				if (!first || !('name' in first)) throw new Error('expected a named parameter');
+				expect(first.$type).toBe(kinds.AttributedParameter);
+				expect(first.content.$type).toBe(kinds.Parameter);
+				first.attributes.push(attribute);
+				first.name = build.identifier('renamed');
+				draft.reverse();
+			});
+			expect(root.$render()).toBe('fn f(b: T, #[test] renamed: T) {}\n');
+			expect(kindsOf()).toEqual([kinds.Parameter, kinds.AttributedParameter]);
+		}
+	);
+
+	it.each(['built', 'parsed'] as const)('keeps a comment on a bare %s parameter visible after editing and reparsing', async (origin) => {
+		using engine = await createEngine(rust, { nodeStorage });
+		const { build, is } = engine;
+		const root = origin === 'parsed'
+			? engine.parse('fn f(a: T, b: T) {}')
+			: build.sourceFile({
+					statements: [build.functionItem({
+						name: 'f',
+						parameters: build.parameters(build.parametersElements(build.parameter({ name: 'a', type: 'T' }), build.parameter({ name: 'b', type: 'T' }))),
+						body: build.block()
+					})]
+				});
+		const parameters = (file: typeof root) => {
+			const fn = file.statements()[0];
+			if (!fn || !is.functionItem(fn)) throw new Error('expected a function');
+			const list = fn.parameters();
+			if (!list || !('$type' in list) || !is.parametersElements(list)) throw new Error('expected a parameter list');
+			return list;
+		};
+		const leading = (file: typeof root) => {
+			const first = parameters(file)[0];
+			if (!first || typeof first === 'number' || !is.parameter(first)) throw new Error('expected a bare parameter');
+			return first.$trivia.leading();
+		};
+		const comment = build.blockComment(' note ');
+		parameters(root).$update((draft) => {
+			draft[0]!.$trivia.leading = [comment];
+		});
+		expect(leading(root)).toMatchObject([{ $type: comment.$type }]);
+		const text = root.$render();
+		expect(text.trim()).toBe('fn f(/* note */ a: T, b: T) {}');
+		expect(leading(engine.parse(text))).toMatchObject([{ $type: comment.$type }]);
+	});
+
+	it('reads the new length through an alias after removing a parameter', async () => {
+		using engine = await createEngine(rust, { nodeStorage, api: 'strict' });
+		const { build } = engine;
+		const parameter = (name: string) =>
+			build.parameter({ mutable: false, name: build.identifier(name), type: build.identifier('T') });
+		const list = build.parametersElements(parameter('a'), parameter('b'));
+		const alias = list;
+		list.$update((draft) => {
+			draft.splice(0, 1);
+		});
+		expect(alias.length).toBe(1);
+		expect(alias[1]).toBeUndefined();
+		expect(alias.at(0)).toBe(alias[0]);
+		expect([...alias]).toEqual([alias[0]]);
+		expect(alias.$render()).toBe('b: T');
+	});
+});

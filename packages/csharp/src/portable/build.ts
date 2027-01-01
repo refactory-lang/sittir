@@ -2,7 +2,7 @@
 import { ir as b } from '../ir-strict.js';
 import type { ArmInput, BuildInput, PathInput, TailInput, Text, Unmapped } from '@sittir/types/vocabulary';
 import type { CsharpMap } from './map.js';
-import type { NarrowingMember, SupertypeSurface } from '@sittir/types';
+import type { NarrowingMember, BuiltSurface } from '@sittir/types';
 import type { BoundByKindId } from '../types.js';
 import type { AttributeListTargeted, GlobalAttribute } from '../types-internal.js';
 import type { GenericName as Built$GenericName } from '../types.js';
@@ -329892,7 +329892,7 @@ const attribute$262 = (
 };
 const attribute_list$261 = (
 	input: ArmInput<PathInput<CsharpMap, 'attribute.list', 'list'>, attribute_list$Slots>
-): SupertypeSurface<GlobalAttribute, BoundByKindId> => {
+): BuiltSurface<GlobalAttribute, BoundByKindId> => {
 	refuseUnheld('attribute.list', input, ['attributes', 'target'], [], [], attribute_list$lacked);
 	if (input.attributes === undefined) return missing('attribute.list.attributes');
 	return b.listAttribute({
@@ -329902,7 +329902,7 @@ const attribute_list$261 = (
 };
 const attribute_list$568 = (
 	input: ArmInput<PathInput<CsharpMap, 'attribute.list', 'list'>, attribute_list$Slots>
-): SupertypeSurface<AttributeListTargeted, BoundByKindId> => {
+): BuiltSurface<AttributeListTargeted, BoundByKindId> => {
 	refuseUnheld('attribute.list', input, ['attributes', 'target'], [], [], attribute_list$lacked);
 	if (input.attributes === undefined) return missing('attribute.list.attributes');
 	return b.listAttribute({
@@ -355697,7 +355697,7 @@ const attribute = (
 counted(attribute, 1);
 const attribute_list = (
 	input: ArmInput<PathInput<CsharpMap, 'attribute.list'>, attribute_list$Slots>
-): SupertypeSurface<GlobalAttribute, BoundByKindId> | SupertypeSurface<AttributeListTargeted, BoundByKindId> => {
+): BuiltSurface<GlobalAttribute, BoundByKindId> | BuiltSurface<AttributeListTargeted, BoundByKindId> => {
 	refuseOtherPath('attribute.list', input);
 	if (
 		(input.target === undefined || [7, 8].includes(attribute_list$261_target$kind(input.target) ?? -1)) &&

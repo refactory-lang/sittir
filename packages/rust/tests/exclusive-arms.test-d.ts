@@ -5,6 +5,7 @@
  * Compile-time only: `pnpm --filter @sittir/rust type-check`.
  */
 
+import { expectTypeOf } from 'vitest';
 import type * as T from '../src/types.ts';
 
 declare const value: NonNullable<T.AttributeInput.LooseConfig['value']>;
@@ -56,14 +57,12 @@ export function aParsedNodesSetterForASlotItsArmRequiresTakesNoEmptyValue(): voi
 	parsed.$with.value(undefined);
 }
 
-export function aSwitchedArmReadsTheOldArmsSlotAsAbsent(): void {
+export function aSwitchedArmRetainsLiveReads(): void {
 	const switched = parsed.$with.value(strictValue).$with.arguments(strictArguments);
-	const gone: undefined = switched.value();
-	// @ts-expect-error the value was cleared when the arguments were set
+	expectTypeOf(switched.value()).toEqualTypeOf<ReturnType<T.AttributeInput.Bound['value']>>();
+	// @ts-expect-error a later edit can clear the value
 	const kept: object = switched.value();
 	const back = switched.$with.value(strictValue);
-	const arguments_: undefined = back.arguments();
-	void gone;
+	expectTypeOf(back.arguments()).toEqualTypeOf<ReturnType<T.AttributeInput.Bound['arguments']>>();
 	void kept;
-	void arguments_;
 }
