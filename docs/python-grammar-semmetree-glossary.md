@@ -34,10 +34,22 @@ Binds structural-whitespace roles onto python's existing base externals.
 Link reads to drive symbol resolution, and returns the symbol unchanged so
 `externals` still receives a valid token reference.
 
-The callback returns `prev` directly rather than spreading it alongside the
-`role()` return values: tree-sitter's `grammar()` does not dedupe the externals
-list, so a spread would emit every token twice and the generated `parser.c`
-would fail to compile.
+The three roles are recorded beside the list and not added to it:
+tree-sitter's `grammar()` does not dedupe the externals, so a token listed
+twice would keep the generated `parser.c` from compiling.
+
+The list gains the three opening brackets and two tokens no text completes,
+`_line_start`, which the scanner never gives, and `_refused`, which it gives
+where a string in single quotes isn't closed on its line and the parser's own
+lexer would pass over the line break: to a comment, a brace or a backslash on
+the next line, or in the text of a format.
+`packages/python/scanner.c` is upstream's scanner with the changes its header
+names: it gives all six brackets and counts how many are open. Inside them a line break is white space, wherever the next
+line starts; outside them it ends the line. Upstream asks the parser whether a
+closing bracket could follow, and after an operator, a dot or `=` none can, so
+it took `x = (a +⏎b)` for the end of the block when `b` stood further left. The
+count is part of the scanner's saved state, so a parse after an edit goes on
+with the right one.
 
 ### `expression_statement` (`packages/python/grammar.smtree.ts:88`)
 
@@ -742,6 +754,32 @@ CPython refuses.
 				// tree-sitter-typescript, whose string fragments are visible
 				// named tokens (`unescaped_double_string_fragment`).
 ```
+
+### `keyword_pattern` (`packages/python/grammar.smtree.ts`, `rules`)
+
+`case C(_=x):` matches the attribute named `_`. Upstream's lexer takes the
+underscore for the wildcard there, which no `=` may follow, so the name is also
+read from the wildcard's token.
+
+### `decorated_definition` (`packages/python/grammar.smtree.ts`, `rules`)
+
+The list of decorators gets a second arm, `_line_start` and then `_refused`. The
+scanner never gives the first, so no text completes the arm. It only tells the
+scanner where a line may start: a decorated definition is a statement, so
+the marker is valid wherever a statement may start, and behind a decorator.
+There the scanner passes over empty lines. Everywhere else, outside brackets, a
+line break ends the line, and a statement that isn't complete is refused:
+`x = 1 +⏎2`. The arm needs a sentinel, so it is for the parser only and the
+model never has it (`dsl/primitives/role.ts::needsSentinel`). Error recovery
+inserts one missing token and never two, so the arm lacks two.
+
+### `escape_sequence` (`packages/python/grammar.smtree.ts`, `rules`)
+
+An octal escape holds one to three of the digits 0 to 7. Upstream takes any
+decimal digit there, so it read `"\189"` as one escape, where CPython reads
+`\1` and the text `89`, and `"\8"` as an escape, where CPython keeps the
+backslash as text. The digits also give the base in which the builder writes a
+number: 12 is `\14`.
 
 ### `format_specifier` (`packages/python/grammar.smtree.ts:295`)
 

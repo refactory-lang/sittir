@@ -5051,7 +5051,7 @@ function _tagged0(
 	switch (v.$type) {
 		case TSKindId.SimpleStatements:
 			return coerceToSimpleStatements(v as never);
-		case 382:
+		case 384:
 			return coerceToSimpleStatements(v as never);
 		case TSKindId.IfStatement:
 			return coerceToIfStatement(v as never);
@@ -5883,7 +5883,7 @@ function _tagged40(
 	switch (v.$type) {
 		case TSKindId.SimplePattern:
 			return coerceToSimplePattern(v as never);
-		case 381:
+		case 383:
 			return coerceToSimplePattern(v as never);
 		case TSKindId.CaseAsPattern:
 			return coerceToCaseAsPattern(v as never);
@@ -7549,7 +7549,7 @@ function _tagged104(
 	switch (v.$type) {
 		case TSKindId.SimpleStatements:
 			return coerceToSimpleStatements(v as never);
-		case 382:
+		case 384:
 			return coerceToSimpleStatements(v as never);
 		case TSKindId.IfStatement:
 			return coerceToIfStatement(v as never);
@@ -7616,7 +7616,7 @@ function _tagged107(
 			return coerceToCasePattern(v as never);
 		case TSKindId.SimplePattern:
 			return coerceToSimplePattern(v as never);
-		case 381:
+		case 383:
 			return coerceToSimplePattern(v as never);
 		case TSKindId.CaseAsPattern:
 			return coerceToCaseAsPattern(v as never);
@@ -12230,7 +12230,7 @@ export function coerceToEscapeSequenceOctal(
 	);
 	return F.buildEscapeSequenceOctal(
 		typeof _value === 'number' || typeof _value === 'bigint'
-			? numberText(10, '', _value)
+			? numberText(8, '', _value)
 			: _resolve45(_value, 'EscapeSequenceOctal.content')
 	);
 }
@@ -14580,7 +14580,7 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 			switch (slot) {
 				case 'content':
 					return typeof value === 'number' || typeof value === 'bigint'
-						? numberText(10, '', value)
+						? numberText(8, '', value)
 						: _resolve45(value, where);
 			}
 			break;
