@@ -1,0 +1,64 @@
+name: Relative text placement probe
+on:
+  push:
+    branches: ['probe/relative-textref-1948']
+    paths:
+      - 'docs/superpowers/probes/2027-01-01-relative-textref/lifecycle.mjs'
+      - 'docs/superpowers/probes/2027-01-01-relative-textref/lifecycle.rs'
+      - '.github/workflows/relative-textref-probe.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  lifecycle:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: c7814747cbdaa5487b545bbfc188b1949f238f96
+          path: measured
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26.12.0
+          cache: pnpm
+          cache-dependency-path: measured/pnpm-lock.yaml
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 53056367833
+          name: paired-refs-bundles-53056367833-master
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/original
+      - name: Restore the matching runtime and Rust addon
+        working-directory: measured
+        run: |
+          test "$(git rev-parse HEAD)" = c7814747cbdaa5487b545bbfc188b1949f238f96
+          pnpm install --frozen-lockfile --ignore-scripts
+          node --input-type=module <<'RESTORE'
+          import { restore } from './scripts/ci/arena-benchmark-runtime.mjs';
+          import { mkdirSync, copyFileSync } from 'node:fs';
+          const temp = process.env.RUNNER_TEMP;
+          const prefix = 'ref-c7814747cbdaa5487b545bbfc188b1949f238f96-master-';
+          for (const label of ['compiled-linux-arm64-node26-12-0-7fe3a2788db04ee5d71bc42856504362', 'rust-release-linux-arm64-6bd1559c83469136e84cbf7d6b6f6ea1']) {
+            const name = prefix + label;
+            const directory = temp + '/' + label;
+            mkdirSync(directory);
+            for (const ext of ['.tar.gz','.manifest.json']) copyFileSync(temp+'/original/'+name+ext, directory+'/'+name+ext);
+            const stamp = label.startsWith('rust-') ? {label, abi: process.versions.modules} : {label};
+            restore({directory, required:[name], stamp});
+            console.log('Verified', name);
+          }
+          RESTORE
+      - name: Compare publication off and on
+        working-directory: measured
+        env:
+          SITTIR_BACKEND: native
+        run: |
+          node --version
+          uname -m
+          node --expose-gc --no-flush-bytecode ../docs/superpowers/probes/2027-01-01-relative-textref/lifecycle.mjs
