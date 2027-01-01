@@ -36,7 +36,10 @@ describe.each(['arena', 'object'] as const)('a comment in a gap where the node t
 		['rust', 'fn f() {\n    foo::<u8> /* q */ ();\n}\n', '/* q */'],
 		['rust', 'fn f() {\n    foo:: // q\n    <u8>();\n}\n', '// q'],
 		['python', 'x = (a < b  # q\n < c)\n', '# q'],
-		['rust', 'fn main( /* q */ ) {\n    ;\n}\n', '/* q */']
+		['rust', 'fn main( /* q */ ) {\n    ;\n}\n', '/* q */'],
+		['csharp', 'var a = $"{ /* q */ b}";\n', '{ /* q */'],
+		['csharp', 'var a = $"{ /* q */ f(),3:x2}";\n', '{ /* q */'],
+		['csharp', 'var a = $@"{ // q\n b}";\n', '{ // q']
 	])('%s %j', (grammar, source, comment) => {
 		const engine = engines.get(grammar)!;
 		const built = (structure: unknown): string => String(engine.render(engine.build.file(structure)));
@@ -50,12 +53,6 @@ describe.each(['arena', 'object'] as const)('a comment in a gap where the node t
 		const engine = engines.get('typescript')!;
 		const read = engine.parse('x = / /* q */ x/;\n');
 		expect(() => engine.build.file(read)).toThrow('regex_pattern holds no comment of the kind comment_block before it');
-	});
-
-	it('reads a comment after the brace that opens a C# interpolation, and refuses by name to write it before the brace', () => {
-		const engine = engines.get('csharp')!;
-		const read = engine.parse('var a = $"{ /* q */ b}";\n');
-		expect(() => engine.build.file(read)).toThrow('interpolation holds no comment of the kind comment_arm2 before it');
 	});
 
 	it('refuses by name a comment given on a part that is built with the node holding it', () => {

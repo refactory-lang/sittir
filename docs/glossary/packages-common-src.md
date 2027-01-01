@@ -2523,6 +2523,8 @@ Writes the comments a structure carries in `$trivia` onto the node a build arm m
 
 An `inner` comment on a node that takes none goes to the first node under it that takes one and holds nothing, asked of the same test the write applies (`isEmptyNode`), and otherwise goes `leading`.
 
+A node can refuse a comment before it because the text there would not be read as one, as before the `{` of an interpolation, which is still inside the string. The comment then goes after the node's first part, its opening token, which is where the source that the read took it from holds it.
+
 Where the language moves carried comments, each comment written beside the node that ends a line leaves that move (`placingAbove`) for the build to make once it stands (`placeOnceBuilt`). Whether it ends a line is read from what was written, not from the input's path, since a builder may give a comment another form: a line comment kind, or a comment holding any line terminator ECMAScript counts (line feed, carriage return, U+2028, U+2029). A comment a placement moved does not join a run (`startsApart`).
 
 ### `packages/common/src/portable/structures.ts::commentLines`

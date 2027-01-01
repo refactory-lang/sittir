@@ -2,7 +2,7 @@ import { entriesBeside, setSides, sidesRead } from '../sides.ts';
 import { TRIVIA_SIDES } from '../trivia.ts';
 import type { TriviaSideName } from '../read.ts';
 import { isLeafLiteral } from '../handle.ts';
-import { commentOncePlaced, currentHandle, placeOnceBuilt, type Placing } from '../engine-scope.ts';
+import { commentOncePlaced, currentHandle, placeOnceBuilt, type EngineHandle, type Placing } from '../engine-scope.ts';
 import { DraftNode, draftInScope, type DraftSession } from '../draft.ts';
 import { sidesOf } from '../node-data.ts';
 import { startsApart } from './placement.ts';
@@ -324,8 +324,16 @@ const attachGiven = <N>(node: N, input: object, given: unknown, comment: Comment
 	recorded();
 	const put = (target: Built, sides: Sides): void => (draft === undefined ? setSides(target, handle, sides) : draft.sided(target as unknown as DraftNode, sides));
 	if (holder !== undefined) put(holder, { inner });
-	put(built, { ...(leading.length > 0 && { leading }), ...(trailing.length > 0 && { trailing }) });
+	const opener = draft === undefined && refusesBefore(built, leading, handle) ? childrenOf(built)[0] : undefined;
+	if (opener !== undefined) setSides(opener, handle, { trailing: [...(sidesRead(opener)?.trailing ?? []), ...leading] });
+	put(built, { ...(opener === undefined && leading.length > 0 && { leading }), ...(trailing.length > 0 && { trailing }) });
 	return node;
+};
+
+const refusesBefore = (node: Built, entries: readonly unknown[], handle: EngineHandle): boolean => {
+	if (entries.length === 0) return false;
+	const refused = handle.refusedComments?.(node.$type, 'leading') ?? [];
+	return entries.some((entry) => hasKind(entry) && refused.includes(entry.$type));
 };
 
 export type SeatAgain = (value: never) => unknown;
