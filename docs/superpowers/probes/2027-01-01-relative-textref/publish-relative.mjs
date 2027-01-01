@@ -52,9 +52,13 @@ const hook = registerHooks({
           if (words[0] !== undefined) this.#dropText(words[0]);
           throw Error('cancelled relative publication');
         }
+        const t3 = probe.clock();
         this.#publications++;
         this.#drainLater();
-        p.row.commit = probe.clock() - t2;
+        const t4 = probe.clock();
+        p.row.commit = t4 - t2;
+        p.row.switchAndDrop = t3 - t2;
+        p.row.schedule = t4 - t3;
       } else {
         const t2 = probe.clock();
         $&
@@ -135,6 +139,48 @@ function build(n) {
   });
   return {layout:list(parts).layout,refs};
 }
+
+// A second relative implementation for the flat, one-edit fixture. A run
+// stores local ends once. A change splits it into prefix, one replacement
+// and suffix. Suffix positions are based on the run's new start. A callee
+// occurrence owns an immutable span relative to its body, never a pool entry.
+function packedIndex(n) {
+  const ends=new Uint32Array(n+1);
+  const refs=new Array(n);
+  for(let i=0;i<n;i++) {
+    refs[i]=Object.freeze({offset:gap.length,size:1});
+    ends[i+1]=ends[i]+3+('f'+i).length+gap.length+1+tail.length+ +(i+1<n);
+  }
+  const run={first:0,end:n,ends,refs};
+  return {layout:{size:ends[n],runs:[run]},refs};
+}
+function splitRun(layout, at, newName) {
+  const run=layout.runs[0];
+  const {ends,refs}=run;
+  const changed=ends[at+1]-ends[at]+newName.length-('f'+at).length;
+  return {
+    size:layout.size+changed-(ends[at+1]-ends[at]),
+    runs:[
+      {...run,end:at},
+      {first:at,end:at+1,ends:new Uint32Array([0,changed]),refs,shift:at},
+      {...run,first:at+1}
+    ]
+  };
+}
+function visitPacked(layout, visit, n) {
+  let base=0;
+  for(const {first,end,ends,refs,shift=0} of layout.runs) {
+    const from=ends[first-shift];
+    for(let i=first;i<end;i++) {
+      const start=base+ends[i-shift]-from;
+      const finish=base+ends[i+1-shift]-from;
+      const body=finish-tail.length-1-gap.length- +(i+1<n);
+      visit(start,body,refs[i],body+refs[i].offset);
+    }
+    base+=ends[end-shift]-from;
+  }
+}
+
 class Snapshot {
   constructor(arena, entry, layout) {
     arena.holdText(entry);
@@ -158,36 +204,39 @@ class Snapshot {
   }
 }
 function verify(snapshot,refs,expected,n) {
-  // Read only through the committed native entry after releasing the producing AST.
   const {layout,entry}=snapshot.owner;
   const text=snapshot.read();
   assert.equal(text,expected);
   let index=0, pos=0;
+  function visit(at,body,call,start) {
+    const i=index++;
+    const name=i===(n>>1)?'x':'f'+i;
+    assert.equal(at,pos);
+    assert.equal(call,refs[i]);
+    assert.equal(text.slice(at+3,body),name);
+    assert.equal(start,pos+3+name.length+gap.length);
+    assert.equal(text.slice(start,start+call.size),'a');
+    if(i===0 || i===(n>>1) || i===n-1)
+      assert.equal(snapshot.arena.probeRead1948(entry,start,start+1),'a');
+    pos+=item(name).length+ +(i+1<n);
+  }
   function walk(t,at) {
     if(t.kind==='method') {
-      const i=index++;
-      const name=i===(n>>1)?'x':'f'+i;
-      const call=t.right.right.left;
-      const start=at+t.left.size+t.right.left.size;
-      assert.equal(at,pos);
-      assert.equal(call,refs[i]);
-      assert.equal(text.slice(at+3,at+t.left.size),name);
-      assert.equal(start,pos+3+name.length+gap.length);
-      assert.equal(text.slice(start,start+call.size),'a');
-      if(i===0 || i===(n>>1) || i===n-1)
-        assert.equal(snapshot.arena.probeRead1948(entry,start,start+1),'a');
-      pos+=item(name).length+ +(i+1<n);
+      const body=at+t.left.size;
+      visit(at,body,t.right.right.left,body+t.right.left.size);
     } else {
       walk(t.left,at);
       walk(t.right,at+t.left.size);
     }
   }
-  walk(layout,0);
+  if(layout.runs) visitPacked(layout,visit,n);
+  else walk(layout,0);
   assert.equal(index,n);
   assert.equal(pos,expected.length);
 }
 async function trial(n,mode,round,cancel=false) {
-  const relative=mode==='relative';
+  const packed=mode==='packed';
+  const relative=mode==='relative' || packed;
   const row={n,round,mode};
   const source=sourceFor(n);
   const expected=source.replace('fn f'+(n>>1)+'(', 'fn x(');
@@ -203,7 +252,7 @@ async function trial(n,mode,round,cancel=false) {
   try {
     if(relative) {
       const t=clock();
-      const init=build(n);
+      const init=packed ? packedIndex(n) : build(n);
       refs=init.refs;
       p=new Snapshot(arena,old,init.layout);
       row.build=clock()-t;
@@ -213,9 +262,10 @@ async function trial(n,mode,round,cancel=false) {
     held.$update(d=>void(d.name='x'));
     if(relative) {
       const edit=counters();
-      const staged=replace(clean(p.owner.layout),n>>1,'LR','x',edit);
-      p.owner={entry:old,layout:staged.layout,clean:false};
-      row.editVisits=edit.editVisits;
+      const layout=packed ? splitRun(p.owner.layout,n>>1,'x') : replace(clean(p.owner.layout),n>>1,'LR','x',edit).layout;
+      p.owner={entry:old,layout,clean:false};
+      if (packed) row.runs=layout.runs.length;
+      else row.editVisits=edit.editVisits;
     }
     row.edit=clock()-begin;
     Object.assign(p,{node:root,at:arenaRefOf(root).at,arena,relative,row,cancel});
@@ -277,15 +327,17 @@ async function trial(n,mode,round,cancel=false) {
   }
 }
 
-const lanes=['off','current','relative'];
-const orders=[[0,1,2],[1,2,0],[2,0,1],[2,1,0],[1,0,2],[0,2,1]];
+const lanes=['off','current','relative','packed'];
+// Balance lane positions and immediate predecessors in each four-round block.
+const orders=[[0,1,3,2],[1,2,0,3],[2,3,1,0],[3,0,2,1]];
 try {
   publication.on=true;
   await trial(800,'relative',-1,true);
+  await trial(800,'packed',-1,true);
   console.log('ROLLBACK OK');
-  for(let round=-3;round<12;round++) {
+  for(let round=-4;round<16;round++) {
     for (const n of [800,6400]) {
-      for (const i of orders[(round+6)%6]) {
+      for (const i of orders[(round+4)%4]) {
         publication.on=lanes[i]!=='off';
         global.gc?.();
         await tick();
