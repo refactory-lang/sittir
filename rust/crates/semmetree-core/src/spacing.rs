@@ -282,6 +282,9 @@ pub struct SpacingWriter<'a, O: Output + ?Sized = Vec<u8>> {
     /// goes past the closing texts that come next (`past_closers`),
     /// whichever node writes them, and is written ahead of anything else.
     held: Vec<DeferredRun>,
+    /// The brackets open in the output, counted where a line may end only
+    /// inside them (`ResolvedOptions::lines_end_in_brackets_only`).
+    brackets: u32,
     line_end_held: Option<crate::render::LineHold>,
     leaf_trailing: Option<LayoutKinds>,
     leaf_lexed: bool,
@@ -734,6 +737,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             swallow_cr: false,
             deferred: Vec::new(),
             held: Vec::new(),
+            brackets: 0,
             line_end_held: None,
             leaf_trailing: None,
             open_lists: Vec::new(),
@@ -1695,6 +1699,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// is unknown.
     fn close_leaf(&mut self, kind: Option<crate::types::KindId>, text: &[u8], how: Write<'_>) {
         self.write_chunk(text, how);
+        self.count_bracket(text);
         if !text.is_empty() {
             use crate::render::TokenEnds;
             self.joins_next = match kind {
@@ -1910,6 +1915,9 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             return;
         }
         if !self.held.is_empty() && self.deferring.is_none() {
+            if self.lines_end_in_brackets_only() {
+                self.meet_held(s);
+            } else {
             let past = if self.held_breaks() { 0 } else { past_closers(s, self.closing()) };
             let past = if past > 0 && self.holds_doc_comment() { 0 } else { past };
             if past > 0 {
@@ -1919,6 +1927,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             }
             if !s[past..].iter().all(|&byte| byte == b' ' || byte == b'\t') {
                 return self.write_past_held(s, past, how);
+            }
             }
         }
         let join = std::mem::take(&mut self.join_pending);
@@ -1951,6 +1960,36 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         self.release_held();
         let from = past + indent_run(&s[past..]).len();
         self.write_chunk(&s[from..], how.offset(from));
+    }
+
+    fn lines_end_in_brackets_only(&self) -> bool {
+        self.options.is_some_and(|options| options.lines_end_in_brackets_only)
+    }
+
+    /// Where a line may end only inside brackets, meets the held comments
+    /// with `s`, about to be written: a line break between two tokens
+    /// releases them ahead of it, and other text passes them. A line break
+    /// inside a token's text is no end of a line.
+    fn meet_held(&mut self, s: &[u8]) {
+        if (self.held_breaks() && !self.held_seam_dropped()) || (!self.leaf_open && starts_with_break(s)) {
+            self.release_held();
+        } else if !s.iter().all(|&byte| byte == b' ' || byte == b'\t') {
+            for run in &mut self.held {
+                run.spaced = true;
+            }
+        }
+    }
+
+    /// Counts `s`, a token's text just written, where it is a bracket.
+    fn count_bracket(&mut self, s: &[u8]) {
+        if self.leaf_open || self.deferring.is_some() || !self.lines_end_in_brackets_only() {
+            return;
+        }
+        match s {
+            b"(" | b"[" | b"{" => self.brackets += 1,
+            b")" | b"]" | b"}" => self.brackets = self.brackets.saturating_sub(1),
+            _ => {}
+        }
     }
 
     /// Whether a held comment is a doc comment, which documents what follows
@@ -1986,7 +2025,8 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// The side's last comment as a run to hold, where it follows code and
     /// ends its line.
     fn comment_to_hold(&mut self, render: &mut crate::render::SideRender<'_>) -> Result<Option<DeferredRun>, crate::render::RenderError> {
-        if self.closing().is_empty() || !self.behind_code() {
+        let holds = if self.lines_end_in_brackets_only() { self.brackets == 0 } else { !self.closing().is_empty() };
+        if !holds || !self.behind_code() {
             return Ok(None);
         }
         Ok(self.render_apart(&mut |w| render(w, crate::render::SideEntries::Last))?.filter(DeferredRun::ends_line))
@@ -2016,6 +2056,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// (`RenderSink::text_bytes`, `RenderSink::layout_text_bytes`).
     fn leaf_text(&mut self, s: &[u8], how: Write<'_>) {
         self.write_chunk(s, how);
+        self.count_bracket(s);
         if !s.is_empty() {
             self.own_gap = false;
         }
@@ -2612,6 +2653,10 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
         let held = comment.is_some();
         self.held.extend(comment);
         Ok(held)
+    }
+
+    fn holds_leading_comments(&mut self) -> bool {
+        self.lines_end_in_brackets_only() && self.brackets == 0 && self.behind_code()
     }
 
     fn hold_line_comment(&mut self, render: &mut crate::render::SideRender<'_>) -> crate::render::RenderResult {
@@ -3771,6 +3816,110 @@ mod sink_tests {
             w.close_frame();
         });
         assert_eq!(seen, [true, true, false, false], "an envelope's content, a node of no known kind, a copy of the node, another node");
+    }
+
+    /// A render where a line may end only inside brackets.
+    fn bracketed(f: impl FnOnce(&mut SpacingWriter<'_>)) -> String {
+        let options = crate::options::ResolvedOptions { lines_end_in_brackets_only: true, ..crate::options::ResolvedOptions::default() };
+        let mut out = Vec::new();
+        let mut w = SpacingWriter::new(&mut out, WordMatcher::default_ident()).with_table(&TABLE).with_indent("  ").with_options(&options);
+        f(&mut w);
+        w.finish().unwrap();
+        String::from_utf8(out).unwrap()
+    }
+
+    fn hold_comment(w: &mut SpacingWriter<'_>, text: &'static str) {
+        use crate::render::RenderSink;
+        w.hold_line_comment(&mut one_entry(move |w| {
+            w.text_bytes(text.as_bytes())?;
+            w.hold_line_end(crate::render::LineHold::Terminated);
+            Ok(())
+        }))
+        .unwrap();
+    }
+
+    fn texts(w: &mut SpacingWriter<'_>, parts: &[&str]) {
+        for part in parts {
+            w.text(part).unwrap();
+        }
+    }
+
+    #[test]
+    fn a_comment_outside_brackets_is_written_at_the_next_line_break() {
+        let written = bracketed(|w| {
+            texts(w, &["return"]);
+            hold_comment(w, "# c");
+            texts(w, &["y", "\n", "z"]);
+        });
+        assert_eq!(written, "return y # c\nz");
+    }
+
+    #[test]
+    fn a_line_break_a_mark_asks_for_releases_a_held_comment() {
+        use crate::layout_kinds::LayoutKinds;
+        let written = bracketed(|w| {
+            texts(w, &["while"]);
+            hold_comment(w, "# c");
+            texts(w, &["c", ":"]);
+            w.indent();
+            w.seam(LayoutKinds::NEWLINE);
+            texts(w, &["g"]);
+            w.dedent(LayoutKinds::NONE);
+        });
+        assert_eq!(written, "while c: # c\n  g");
+    }
+
+    #[test]
+    fn a_comment_inside_brackets_ends_its_line_where_it_is() {
+        let written = bracketed(|w| {
+            texts(w, &["f", "(", "a", ","]);
+            hold_comment(w, "# c");
+            texts(w, &["b", ")"]);
+        });
+        assert_eq!(written, "f(a,# c\nb)");
+    }
+
+    #[test]
+    fn a_comment_after_brackets_close_is_held_again() {
+        let written = bracketed(|w| {
+            texts(w, &["g", "(", "[", "]", ")"]);
+            hold_comment(w, "# c");
+            texts(w, &[".", "h"]);
+        });
+        assert_eq!(written, "g([]).h # c\n");
+    }
+
+    #[test]
+    fn a_bracket_in_a_leaf_s_text_is_no_bracket() {
+        use crate::render::RenderSink;
+        let written = bracketed(|w| {
+            w.leaf_kind(LEXED);
+            texts(w, &["("]);
+            hold_comment(w, "# c");
+            texts(w, &[".", "h"]);
+        });
+        assert_eq!(written, "(.h # c\n");
+    }
+
+    #[test]
+    fn further_held_comments_take_the_lines_below() {
+        let written = bracketed(|w| {
+            texts(w, &["a"]);
+            hold_comment(w, "# c1");
+            hold_comment(w, "# c2");
+            texts(w, &["+", "b", "\n", "d"]);
+        });
+        assert_eq!(written, "a+b # c1\n# c2\nd");
+    }
+
+    #[test]
+    fn a_line_break_inside_a_token_releases_no_held_comment() {
+        let written = bracketed(|w| {
+            texts(w, &["a"]);
+            hold_comment(w, "# c");
+            texts(w, &["+", "'x\ny'", "\n", "d"]);
+        });
+        assert_eq!(written, "a+'x\ny' # c\nd");
     }
 
     #[test]

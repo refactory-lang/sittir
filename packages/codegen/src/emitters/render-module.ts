@@ -139,7 +139,7 @@ import {
 import { displayedKinds } from '../compiler/model/display-name.ts';
 import type { DocOpening } from './inputs/render-options.ts';
 import { collectSitePreferences, hasBlankArm, type SitePreference } from '../compiler/model/site-preferences.ts';
-import { readOptionsBlock, type OptionsConfig, listsMayBreak, lineMayEndAfter } from '../dsl/wire/options-block.ts';
+import { readOptionsBlock, type OptionsConfig, listsMayBreak, lineMayEndAfter, linesEndInBracketsOnly } from '../dsl/wire/options-block.ts';
 import { addressTablesFor, EMPTY_ADDRESSES, type AddressTables } from './options.ts';
 import {
 	anonTokenNameOfText,
@@ -896,7 +896,7 @@ function planRenderOptionsFor(
 		seatWrappersOf(nodeMap, generatedIdTables),
 		inputs.renderRules.tightSides
 	);
-	const plan = { ...planned, width: listsMayBreak(inputs.layout), docComments: inputs.docComments ?? [], lineMayEndAfter: lineMayEndAfter(inputs.layout) };
+	const plan = { ...planned, width: listsMayBreak(inputs.layout), docComments: inputs.docComments ?? [], lineMayEndAfter: lineMayEndAfter(inputs.layout), linesEndInBracketsOnly: linesEndInBracketsOnly(inputs.layout) };
 	const addresses = inputs.addresses ?? addressTablesFor(nodeMap, kindEntries, sites, inputs.options);
 	return { plan, addresses, kindEntries };
 }

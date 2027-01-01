@@ -1540,6 +1540,10 @@ impl<O: Output + ?Sized> RenderSink for Splice<'_, '_, O> {
         }
     }
 
+    fn holds_leading_comments(&mut self) -> bool {
+        self.live().is_some_and(RenderSink::holds_leading_comments)
+    }
+
     fn hold_line_comment(&mut self, render: &mut crate::render::SideRender<'_>) -> RenderResult {
         match self.live() {
             Some(w) => w.hold_line_comment(render),

@@ -1089,6 +1089,11 @@ pub trait RenderSink {
     /// line may end behind (`ResolvedOptions::line_may_end_after`) are written
     /// ahead of it; the rest it writes where the output stands.
     fn hold_line_comment(&mut self, render: &mut SideRender<'_>) -> RenderResult;
+    /// Whether leading comments written now are held as `hold_line_comment`
+    /// holds one: in place they would end a line that may not end here.
+    fn holds_leading_comments(&mut self) -> bool {
+        false
+    }
     /// Render trailing trivia that shares its owner's row, held until the
     /// anonymous tokens after the owner are written: the sink seats it before
     /// the next owner, coordinate or line break, or at the end of the render.

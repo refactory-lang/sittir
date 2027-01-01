@@ -2648,7 +2648,15 @@ The closing punctuation a grammar's `layout` names, or none.
 
 ### `packages/codegen/src/dsl/wire/options-block.ts::LayoutConfig`
 
-A grammar's `layout` declaration, beside `options`: `newline: 'lists'` states that the gaps of a separated list may hold a line break. It is what admits the `width` render option. `lineMayEndAfter` names the closing punctuation behind which a line may end wherever it stands in the language (`;`, `,`, `)`, `]`): a comment that ends its line goes past these, and a grammar that names none leaves every comment where it was set. It states a fact of the language until that fact is derived for each gap.
+A grammar's `layout` declaration, beside `options`: `newline: 'lists'` states that the gaps of a separated list may hold a line break. It is what admits the `width` render option. `newline: { outside, within }` states instead how a line break is spelled outside of `()`, `[]` and `{}` and within them, as the text that stands before it (`BreakSpellings`). `lineMayEndAfter` names the closing punctuation behind which a line may end wherever it stands in the language (`;`, `,`, `)`, `]`): a comment that ends its line goes past these, and a grammar that names none leaves every comment where it was set. It states a fact of the language until that fact is derived for each gap.
+
+### `packages/codegen/src/dsl/wire/options-block.ts::BreakSpellings`
+
+The text that stands before a line break, outside of the brackets and within them. Python's are `\` and nothing: a line may end while a bracket is open, and elsewhere only behind a `\`.
+
+### `packages/codegen/src/dsl/wire/options-block.ts::linesEndInBracketsOnly`
+
+Whether a grammar's `layout` spells a line break differently outside of brackets than within them, so that a comment that ends its line is held until the line ends when no bracket is open.
 
 ### `packages/codegen/src/dsl/wire/options-block.ts::listsMayBreak`
 

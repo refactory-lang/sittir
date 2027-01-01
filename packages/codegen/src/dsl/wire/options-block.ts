@@ -93,24 +93,36 @@ export function runDeclarationsOf(declarations: readonly PathDeclaration[]): Run
 
 const CLOSING_TEXTS: readonly string[] = [';', ',', ')', ']'];
 
+export interface BreakSpellings {
+	readonly outside: string;
+	readonly within: string;
+}
+
 export interface LayoutConfig {
-	readonly newline?: 'lists';
+	readonly newline?: 'lists' | BreakSpellings;
 	readonly lineMayEndAfter?: readonly string[];
 }
+
+const isBreakSpellings = (value: unknown): boolean =>
+	typeof value === 'object' && value !== null && Object.keys(value).length === 2 && ['outside', 'within'].every((place) => typeof (value as Record<string, unknown>)[place] === 'string');
 
 export function layoutConfigOf(layout: unknown): LayoutConfig {
 	if (layout === undefined) return {};
 	const entries = typeof layout === 'object' && layout !== null ? Object.entries(layout) : [];
 	const known = ([key, value]: readonly [string, unknown]): boolean =>
-		(key === 'newline' && value === 'lists') || (key === 'lineMayEndAfter' && Array.isArray(value) && value.every((text) => CLOSING_TEXTS.includes(text)));
+		(key === 'newline' && (value === 'lists' || isBreakSpellings(value))) || (key === 'lineMayEndAfter' && Array.isArray(value) && value.every((text) => CLOSING_TEXTS.includes(text)));
 	if (entries.length === 0 || !entries.every(known)) {
-		throw new Error(`options: layout takes { newline: 'lists' } and { lineMayEndAfter: of ${JSON.stringify(CLOSING_TEXTS)} }, not ${JSON.stringify(layout)}`);
+		throw new Error(`options: layout takes { newline: 'lists' } or { newline: { outside, within } }, and { lineMayEndAfter: of ${JSON.stringify(CLOSING_TEXTS)} }, not ${JSON.stringify(layout)}`);
 	}
 	return layout as LayoutConfig;
 }
 
 export function listsMayBreak(layout: unknown): boolean {
 	return layoutConfigOf(layout).newline === 'lists';
+}
+
+export function linesEndInBracketsOnly(layout: unknown): boolean {
+	return typeof layoutConfigOf(layout).newline === 'object';
 }
 
 export function lineMayEndAfter(layout: unknown): readonly string[] {

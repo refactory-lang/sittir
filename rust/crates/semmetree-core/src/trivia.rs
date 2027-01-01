@@ -582,8 +582,13 @@ impl<T: Render + TriviaSeam> NodeTrivia<T> {
     /// next entry, or the owner, on its line.
     pub fn render_leading(&self, w: &mut dyn RenderSink) -> RenderResult {
         let leading = self.leading.as_deref().unwrap_or(&[]);
-        render_joined(leading, LayoutKinds::SPACE, w)?;
-        if leading.last().is_some_and(|entry| !entry.is_layout()) {
+        let ends_in_entry = leading.last().is_some_and(|entry| !entry.is_layout());
+        if ends_in_entry && w.holds_leading_comments() {
+            w.hold_line_comment(&mut side_render(leading, LayoutKinds::SPACE))?;
+        } else {
+            render_joined(leading, LayoutKinds::SPACE, w)?;
+        }
+        if ends_in_entry {
             join(LayoutKinds::SPACE, w);
         }
         Ok(())

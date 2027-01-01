@@ -25,6 +25,9 @@ const empty: RenderOptionsEmitInput = {
 	indentChars: ' \t',
 	newlineArms: ['\n'],
 	width: true,
+	docComments: [],
+	lineMayEndAfter: [],
+	linesEndInBracketsOnly: true,
 	addresses: [],
 	tests: { refused: { json: '{"a":1}', error: 'options: no "a"' } }
 };
@@ -41,6 +44,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the render options through the
 			'pub static SEAT_WRAPPERS: &[Option<SeatPath>] = &[Some(SeatPath::Field(FieldId(7)))];',
 			'Some(::semmetree_core::layout_kinds::LayoutKinds::TIGHT), Some(::semmetree_core::layout_kinds::LayoutKinds::from_bits(120))',
 			'..ResolvedOptions::default()',
+			'lines_end_in_brackets_only: true',
 			'fn a_value_the_site_does_not_admit_is_refused_with_its_path()',
 			'Err("options: no \\"a\\"".to_string())'
 		]) {

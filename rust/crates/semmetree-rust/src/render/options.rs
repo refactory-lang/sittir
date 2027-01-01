@@ -1997,7 +1997,7 @@ fn doc_comment(text: &[u8]) -> bool {
 
 #[must_use]
 pub fn defaults() -> ResolvedOptions {
-    ResolvedOptions { spacing: ResolvedOptions::default_spacing(SITE_SPECS), delimiter: DELIMITER_SITES.iter().map(|s| s.3).collect(), edges: EDGE_SITES, edge_rows: EDGE_ROWS, kind_flags: KIND_FLAGS, seat_wrappers: SEAT_WRAPPERS, separator_sites: SEPARATOR_SITES, token_seams: TOKEN_SEAMS, sites: SITE_SPECS, allowed, doc_comment: Some(doc_comment), line_may_end_after: ";,)]".as_bytes(), width: None, newline: "\n".to_string(), indent: "    ".to_string() }
+    ResolvedOptions { spacing: ResolvedOptions::default_spacing(SITE_SPECS), delimiter: DELIMITER_SITES.iter().map(|s| s.3).collect(), edges: EDGE_SITES, edge_rows: EDGE_ROWS, kind_flags: KIND_FLAGS, seat_wrappers: SEAT_WRAPPERS, separator_sites: SEPARATOR_SITES, token_seams: TOKEN_SEAMS, sites: SITE_SPECS, allowed, doc_comment: Some(doc_comment), line_may_end_after: ";,)]".as_bytes(), lines_end_in_brackets_only: false, width: None, newline: "\n".to_string(), indent: "    ".to_string() }
 }
 
 #[must_use]

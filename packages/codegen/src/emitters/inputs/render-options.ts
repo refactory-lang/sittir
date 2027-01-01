@@ -102,6 +102,7 @@ export interface RenderOptionsEmitInput {
 	readonly width: boolean;
 	readonly docComments: readonly DocOpening[];
 	readonly lineMayEndAfter: readonly string[];
+	readonly linesEndInBracketsOnly: boolean;
 	readonly addresses: readonly AddressNodeInput[];
 	readonly tests: ResolveTestsInput;
 }

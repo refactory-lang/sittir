@@ -122,6 +122,7 @@ export interface RenderOptionsPlan {
 	readonly whitespaceText: readonly { readonly id: number; readonly text: string }[];
 	readonly docComments?: readonly DocOpening[];
 	readonly lineMayEndAfter?: readonly string[];
+	readonly linesEndInBracketsOnly?: boolean;
 	readonly kindFlags: readonly { readonly id: number; readonly flags: number }[];
 	readonly rootFlanks: readonly SeparatorSide[];
 	readonly leafEdges: readonly { readonly id: number; readonly flags: number }[];
@@ -877,6 +878,7 @@ export function renderOptionsInput(
 		edgeRows: denseOf('EDGE_ROWS', new Map(kinds.map((kind, row) => [kind, fitsId('EdgeRow', row)]))),
 		docComments: plan.docComments ?? [],
 		lineMayEndAfter: plan.lineMayEndAfter ?? [],
+		linesEndInBracketsOnly: plan.linesEndInBracketsOnly ?? false,
 		kindFlags: denseFlagsOf('KIND_FLAGS', plan.kindFlags),
 		leafEdges: denseFlagsOf('LEAF_EDGES', plan.leafEdges),
 		indentId: plan.indentId,
