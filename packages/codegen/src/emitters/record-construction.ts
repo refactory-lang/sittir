@@ -1,3 +1,4 @@
+import { recordViewName } from './viewed-kinds.ts';
 import { asciiJson } from '../util/generated-source.ts';
 import { storageNodeOf } from '../compiler/model/node-map.ts';
 import type { AssembledAlias, AssembledList, AssembledNode, AssembledNonterminal, AuthoredCompound } from '../compiler/model/node-map.ts';
@@ -110,7 +111,7 @@ export function recordParts(spec: RecordConstruction, nodeMap: NodeMap, views: B
 		`    const record = arena.record(${spec.kind});`,
 		...placed.flatMap((slot) => slotStore(slot).map((line) => `  ${line}`)),
 		...(listOptions === undefined ? [] : [`    storeListOptions(arena, record, ${listOptions});`]),
-		`    const node = arena.view(record${owned === undefined ? '' : `, ${owned.place.word}, ${owned.local}`});`,
+		`    const node = arena.viewAs(record, ${views.viewOfBuilt(spec.node)}${owned === undefined ? '' : `, ${owned.place.word}, ${owned.local}`});`,
 		...checked.map((line) => `  ${line}`),
 		`    return node as unknown as ${spec.result};`,
 		'  });'
@@ -200,7 +201,18 @@ export class BuiltViewTable {
 	readonly #leaves = new Map<number, { readonly name: string; readonly body: string }>();
 	readonly #required = new Map<number, string>();
 	readonly #widths = new Map<number, number>();
+	readonly #shown = new Map<number, string>();
 	readonly #places = new Map<number, string>();
+
+	viewOfBuilt(node: ViewKind): string {
+		const name = recordViewName(node.typeName);
+		this.#shown.set(viewKindId(node), name);
+		return name;
+	}
+
+	builtViews(): ReadonlyMap<number, string> {
+		return this.#shown;
+	}
 
 	with(node: ViewKind, inputs: readonly HeldRead[], readers: readonly string[], setters: readonly SetterEntry[], places: readonly string[]): string[] {
 		const kindId = viewKindId(node);

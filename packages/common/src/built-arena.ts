@@ -80,6 +80,7 @@ interface HeldTable {
 }
 
 type Wrap = (data: object, tree: TreeHandle) => unknown;
+type Show = (position: RecordPosition, tree: TreeHandle) => unknown;
 
 export interface ArenaChunks {
 	readonly words: readonly WritableWords[];
@@ -2713,20 +2714,24 @@ export class Arena {
 		return { entries, counts, textRefs, poolEntries, holds };
 	}
 
-	#view(at: number, kind: number, cache: RecordHandle['$cache'], link: Link | null, word: number, item: number, errors?: readonly unknown[]): object {
+	#view(at: number, kind: number, cache: RecordHandle['$cache'], link: Link | null, word: number, item: number, errors?: readonly unknown[], show: Show = this.#wrap): object {
 		const position: RecordPosition & Pick<RecordHandle, '$allocation' | '$cache'> = { $type: kind, $tree: this.tree, $at: at, $_layout: undefined, $allocation: this.allocationOf(at), $cache: cache, $link: link, $cellWord: word, $item: item };
 		if (errors !== undefined) (position as { $errors?: readonly unknown[] }).$errors = errors;
-		return keepExemplar(this.#exemplars, this.#wrap(position, this.tree) as object);
+		return keepExemplar(this.#exemplars, show(position, this.tree) as object);
 	}
 
 	/** The handle of the drafted `record`. Each built leaf it holds is placed at its site there, and each side of a read's leaf it names by its TextRef is held at that leaf's site there, each record it names held once more. With `word`, the handle reads `child`, what its builder stored at that word, as the slot there. */
 	view(record: BuiltDraft, word?: number, child?: unknown): object {
+		return this.viewAs(record, this.#wrap, word, child);
+	}
+
+	viewAs(record: BuiltDraft, show: Show, word?: number, child?: unknown): object {
 		const kind = headerKind(record.data[record.base]!, this.format);
 		if (record.copyOf !== undefined) this.#settleRows(record, record.copyOf, kind);
 		if (record.copyOf !== undefined || record.placedSides !== undefined) this.#writeCarried(record, kind);
 		if (record.copyOf !== undefined && !record.keeps) this.#ownChildren(record, kind);
 		const cache = word === undefined || !this.#standsAt(child, record, word) ? undefined : { $link: null, [RELEASE_COUNT]: this.#releaseCount, [word]: child };
-		const view = this.#view(record.at, kind, cache, record.start ?? this.#unread, OWN_LINK, -1);
+		const view = this.#view(record.at, kind, cache, record.start ?? this.#unread, OWN_LINK, -1, undefined, show);
 		if (record.claim !== undefined) record.claim.made = view;
 		return view;
 	}

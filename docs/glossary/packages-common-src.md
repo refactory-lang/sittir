@@ -1464,7 +1464,11 @@ The address the cell at `word` and `item` of the drafted `record` gets for an it
 
 ### `packages/common/src/built-arena.ts::Arena::view`
 
-The node of the compound record its builder just wrote: a view of the record, which also records the record's length, a fact the builder knows as it allocates and `storeInline` needs to copy the record into a parent.
+The node of a compound record whose kind the caller does not know, such as a copy: `viewAs` with the engine's view of any record, which dispatches on the kind id.
+
+### `packages/common/src/built-arena.ts::Arena::viewAs`
+
+The node of the compound record its builder just wrote: a view of the record by `show`, the view function of the builder's kind, which also records the record's length, a fact the builder knows as it allocates and `storeInline` needs to copy the record into a parent.
 
 It first gives the record the comments and layout it holds, in one side record of rows. A copy takes those of the record it came from: the layout codes in the header, the rows of its own sides, and the rows beside the units and leaves in its slots. A row at a slot the copy left alone stays where it is. At a list slot it changed, each unit's row moves with its unit (`alignedItems`, on the cells of the two lists), and a row beside a unit that is gone is left out. A leaf brings its own (below), so its row is not moved.
 

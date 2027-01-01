@@ -6,6 +6,8 @@ import { storedTextKinds } from './built-from-text.ts';
 import { kindEnumEntryOf } from './kind-discriminant.ts';
 import { triviaPositionsOf } from './node-members.ts';
 
+export const recordViewName = (typeName: string): string => `view${typeName}`;
+
 export interface ViewedNode {
 	readonly entry: KindEnumEntry;
 	readonly node: AuthoredCompound | AssembledList | AssembledAlias<AuthoredCompound | AssembledList>;
