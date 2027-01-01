@@ -382,6 +382,10 @@ export const commented = <T>(node: { readonly $type: number }, result: T, isComm
 	if (owners?.length === 0 || (result as unknown) === node || !isStructured(result)) return result;
 	const readComment: ReadComment = (entry) => read(entry, carried, 1);
 	takeConsumed(node, result, isComment, readComment);
+	if (result.$trivia?.leading !== undefined && handleOf(node)?.refusedComments?.(node.$type, 'leading').length) {
+		const { leading, ...rest } = result.$trivia;
+		result.$trivia = { ...rest, inner: [...leading, ...(rest.inner ?? [])] };
+	}
 	const own = commentsOn(node, isComment);
 	if (own !== undefined) {
 		const taken = lent.get(node);

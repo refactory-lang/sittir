@@ -55,6 +55,11 @@ describe.each(['arena', 'object'] as const)('a comment in a gap where the node t
 		expect(() => engine.build.file(read)).toThrow('regex_pattern holds no comment of the kind comment_block before it');
 	});
 
+	it('reads a comment after the brace of a C# interpolation as inner to it', () => {
+		const engine = engines.get('csharp')!;
+		expect(JSON.stringify(engine.parse('var a = $"{ /* q */ b}";\n'))).toContain('"$path":"expression.interpolation","expression":"b","$trivia":{"inner":[{"$path":"comment.block","$value":" q "}]}');
+	});
+
 	it('refuses by name a comment given on a part that is built with the node holding it', () => {
 		const { build } = engines.get('rust')! as unknown as { readonly build: { readonly expression: { call(structure: object): unknown } } };
 		const argument = { $path: 'element.type_argument', argument: 8, $trivia: { leading: [{ $path: 'comment.block', $value: ' q ' }] } };

@@ -2523,7 +2523,7 @@ Writes the comments a structure carries in `$trivia` onto the node a build arm m
 
 An `inner` comment on a node that takes none goes to the first node under it that takes one and holds nothing, asked of the same test the write applies (`isEmptyNode`), and otherwise goes `leading`.
 
-A node can refuse a comment before it because the text there would not be read as one, as before the `{` of an interpolation, which is still inside the string. The comment then goes after the node's first part, its opening token, which is where the source that the read took it from holds it.
+A node can refuse a comment before it because the text there would not be read as one, as before the `{` of an interpolation, which is still inside the string. An `inner` comment with no holder under such a node goes after the node's first part, its opening token. A `leading` one is refused, as the direct API refuses it.
 
 Where the language moves carried comments, each comment written beside the node that ends a line leaves that move (`placingAbove`) for the build to make once it stands (`placeOnceBuilt`). Whether it ends a line is read from what was written, not from the input's path, since a builder may give a comment another form: a line comment kind, or a comment holding any line terminator ECMAScript counts (line feed, carriage return, U+2028, U+2029). A comment a placement moved does not join a run (`startsApart`).
 
@@ -3555,6 +3555,8 @@ Gives the structure a node read as the comments the direct API holds for it, in 
 It also takes the comments of the nodes under it that neither read as a structure of their own nor were kept whole (`takeConsumed`): a wrapper with no path, a body whose statements the holder holds, a node read as a list or as bare text. What such a node leads goes to the structure its first item reads as, and what it trails to its last item's (`edgeShown`). Where that item is bare text, the comment goes to the neighbouring item on the comment's side and never past the bare one, and to the holder's own `leading` or `trailing` where no neighbour reads as a structure. Trailing comments with no structure or neighbour to take them go to the holder's `trailing` only where they stand in the holder's last part, as in the body of an `if` with no `else`; in an earlier part, as a body an `else` follows, they go to `leading`, so they pass no later part; its `inner` goes to the holder's `inner`. A comment beside a bare token goes to the holder's side of the same name.
 
 A kind the build writes as a plain object, part of the node that holds it, is not read with `commented`: its comments are taken by the structure holding it, as a node read as bare text is. A comment node whose own text the parser read verbatim is kept as the node, not refused.
+
+Where a node refuses a comment before it (`refusedComments`), what its parts would put on its `leading` side stands inside it, and is read as `inner`.
 
 A wrapper a reader opens to one node lends that node its comments (`openedOr`), so a commented name reads in its long form and keeps them. A wrapper opened by its parent and a wrapper read as itself (`project` on a statement) lend the same way; one that has lent then gives only its `inner`, so nothing is taken twice. A wrapper around a mark, such as `=>`, lends both its sides as `leading` to the next node in the same list. A lender's comments are taken once: by the node that read them, else by the walk above.
 

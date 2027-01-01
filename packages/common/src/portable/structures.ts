@@ -319,14 +319,14 @@ const attachGiven = <N>(node: N, input: object, given: unknown, comment: Comment
 	const { innerKinds, kindName } = handle.current.trivia;
 	const holder = (trivia.inner?.length ?? 0) === 0 ? undefined : innerHolder(built, (kind) => innerKinds.has(kindName(kind)!), isStructure, draft, handle.current.trivia);
 	const inner = nodesOf('inner', holder === undefined);
-	const leading = [...nodesOf('leading', true), ...(holder === undefined ? inner : [])];
+	const opener = holder === undefined && draft === undefined && refusesBefore(built, inner, handle) ? childrenOf(built)[0] : undefined;
+	const leading = [...nodesOf('leading', true), ...(holder === undefined && opener === undefined ? inner : [])];
 	const trailing = nodesOf('trailing', true);
 	recorded();
 	const put = (target: Built, sides: Sides): void => (draft === undefined ? setSides(target, handle, sides) : draft.sided(target as unknown as DraftNode, sides));
 	if (holder !== undefined) put(holder, { inner });
-	const opener = draft === undefined && refusesBefore(built, leading, handle) ? childrenOf(built)[0] : undefined;
-	if (opener !== undefined) setSides(opener, handle, { trailing: [...(sidesRead(opener)?.trailing ?? []), ...leading] });
-	put(built, { ...(opener === undefined && leading.length > 0 && { leading }), ...(trailing.length > 0 && { trailing }) });
+	if (opener !== undefined) setSides(opener, handle, { trailing: [...(sidesRead(opener)?.trailing ?? []), ...inner] });
+	put(built, { ...(leading.length > 0 && { leading }), ...(trailing.length > 0 && { trailing }) });
 	return node;
 };
 
