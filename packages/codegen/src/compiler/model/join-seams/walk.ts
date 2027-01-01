@@ -737,7 +737,7 @@ export class SeamWalk {
 			content.type === 'STRING'
 				? view.literalIds(content.value)
 				: content.type === 'SYMBOL' && lexicalSymbol
-					? view.namedIds(content.name)
+					? (rule.named ? view.namedIds(content.name) : view.tokenIdsOf(content.name))
 					: [];
 		if (ownTokens.length > 0 && content.type === 'SYMBOL' && !rule.named) {
 			this.note(rule, content, positions, cont);

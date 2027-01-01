@@ -2,7 +2,7 @@
 import { ir as b } from '../ir-strict.js';
 import type { ArmInput, BuildInput, PathInput, TailInput, Text, Unmapped } from '@sittir/types/vocabulary';
 import type { CsharpMap } from './map.js';
-import type { NarrowingMember, SupertypeSurface } from '@sittir/types';
+import type { NarrowingMember, NamesFromText, SeveralNames, SpreadNames, SupertypeSurface } from '@sittir/types';
 import type { BoundByKindId } from '../types.js';
 import type { AttributeListTargeted, GlobalAttribute } from '../types-internal.js';
 import type { GenericName as Built$GenericName } from '../types.js';
@@ -13,6 +13,7 @@ import {
 	counted,
 	decimalSpelling,
 	holdsNone,
+	nameOfParts,
 	noFormBuildsError,
 	partIs,
 	refuseOtherPath,
@@ -354534,16 +354535,15 @@ const literal_number_float$213 = (
 	if (typeof input.$value === 'bigint') return unnumbered('literal.number.float', 'bigint');
 	const parts = decimalSpelling(
 		input.$value,
-		{ integer: 'integer', fraction: 'fraction', marker: 'marker', exponentSign: 'exponentSign', exponent: 'exponent' },
+		{ integer: 'integer', fraction: 'fraction', exponentSign: 'exponentSign', exponent: 'exponent' },
 		false
 	);
 	if (parts === undefined) return unspelled('literal.number.float', input.$value);
-	if (parts.marker === undefined || parts.exponent === undefined)
+	if (parts.exponent === undefined)
 		return b.realLiteralPoint({
 			suffix: input.suffix === undefined ? undefined : literal_number_float$213_suffix(input.suffix),
 			integer: parts.integer,
 			fraction: parts.fraction,
-			marker: undefined,
 			exponentSign: undefined,
 			exponent: undefined
 		});
@@ -354551,7 +354551,6 @@ const literal_number_float$213 = (
 		suffix: input.suffix === undefined ? undefined : literal_number_float$213_suffix(input.suffix),
 		integer: parts.integer,
 		fraction: parts.fraction,
-		marker: parts.marker,
 		exponentSign: parts.exponentSign,
 		exponent: parts.exponent
 	});
@@ -354575,22 +354574,20 @@ const literal_number_float_leading_point$214 = (
 	if (typeof input.$value === 'bigint') return unnumbered('literal.number.float.leading_point', 'bigint');
 	const parts = decimalSpelling(
 		input.$value,
-		{ fraction: 'fraction', marker: 'marker', exponentSign: 'exponentSign', exponent: 'exponent' },
+		{ fraction: 'fraction', exponentSign: 'exponentSign', exponent: 'exponent' },
 		false
 	);
 	if (parts === undefined) return unspelled('literal.number.float.leading_point', input.$value);
-	if (parts.marker === undefined || parts.exponent === undefined)
+	if (parts.exponent === undefined)
 		return b.realLiteralLeadingPoint({
 			suffix: input.suffix === undefined ? undefined : literal_number_float_leading_point$214_suffix(input.suffix),
 			fraction: parts.fraction,
-			marker: undefined,
 			exponentSign: undefined,
 			exponent: undefined
 		});
 	return b.realLiteralLeadingPoint({
 		suffix: input.suffix === undefined ? undefined : literal_number_float_leading_point$214_suffix(input.suffix),
 		fraction: parts.fraction,
-		marker: parts.marker,
 		exponentSign: parts.exponentSign,
 		exponent: parts.exponent
 	});
@@ -354602,14 +354599,13 @@ const literal_number_float_scientific$215 = (
 	if (typeof input.$value === 'bigint') return unnumbered('literal.number.float.scientific', 'bigint');
 	const parts = decimalSpelling(
 		input.$value,
-		{ integer: 'integer', marker: 'marker', exponentSign: 'exponentSign', exponent: 'exponent' },
+		{ integer: 'integer', exponentSign: 'exponentSign', exponent: 'exponent' },
 		true
 	);
 	if (parts === undefined) return unspelled('literal.number.float.scientific', input.$value);
 	return b.realLiteralScientific({
 		suffix: input.suffix === undefined ? undefined : literal_number_float_scientific$215_suffix(input.suffix),
 		integer: parts.integer,
-		marker: parts.marker,
 		exponentSign: parts.exponentSign,
 		exponent: parts.exponent
 	});
@@ -354629,7 +354625,6 @@ const literal_number_integer_binary$212 = (
 	refuseUnheld('literal.number.integer.binary', input, ['$value', 'suffix']);
 	return b.integerLiteralBinary({
 		suffix: input.suffix === undefined ? undefined : literal_number_integer_binary$212_suffix(input.suffix),
-		radixPrefix: '0b',
 		content: input.$value
 	});
 };
@@ -354639,7 +354634,6 @@ const literal_number_integer_hex$211 = (
 	refuseUnheld('literal.number.integer.hex', input, ['$value', 'suffix']);
 	return b.integerLiteralHex({
 		suffix: input.suffix === undefined ? undefined : literal_number_integer_hex$211_suffix(input.suffix),
-		radixPrefix: '0x',
 		content: input.$value
 	});
 };
@@ -360593,14 +360587,33 @@ const type_scoped = (
 	return type_scoped$344(input);
 };
 counted(type_scoped, 1);
-const identifier = (input: PathInput<CsharpMap, 'identifier'>) => {
-	refuseOtherPath('identifier', input, true);
-	refuseUnheld('identifier', input, ['$value']);
-	if (typeof input === 'string') return identifier_simple(input);
-	if (typeof input.$value === 'string') return identifier_simple({ $path: 'identifier.simple', $value: input.$value });
-	throw noFormBuildsError('csharp', 'identifier', input, []);
-};
-counted(identifier, 1);
+type identifier$Name =
+	| string
+	| Extract<
+			CsharpMap['nodes']['identifier.simple'],
+			{
+				readonly $type: unknown;
+			}
+	  >
+	| ReturnType<typeof identifier_simple>;
+function identifier(...names: SeveralNames<identifier$Name>): ReturnType<typeof identifier_qualified>;
+function identifier<A extends NamesFromText<identifier$Name>>(
+	...names: A & SpreadNames<A>
+): ReturnType<typeof identifier_simple> | ReturnType<typeof identifier_qualified>;
+function identifier(input: PathInput<CsharpMap, 'identifier'>, ...none: never[]): ReturnType<typeof identifier_simple>;
+function identifier(input: PathInput<CsharpMap, 'identifier'> | identifier$Name, ...more: any[]) {
+	if (more.length > 0)
+		return nameOfParts('identifier', [input, ...more], [1], (qualifier, name) =>
+			identifier_qualified({ qualifier: qualifier, name: name })
+		);
+	const one = input as PathInput<CsharpMap, 'identifier'>;
+	refuseOtherPath('identifier', one, true);
+	refuseUnheld('identifier', one, ['$value']);
+	if (typeof one === 'string') return identifier_simple(one);
+	if (typeof one.$value === 'string') return identifier_simple({ $path: 'identifier.simple', $value: one.$value });
+	throw noFormBuildsError('csharp', 'identifier', one, []);
+}
+
 const literal_boolean = (input: PathInput<CsharpMap, 'literal.boolean'>) => {
 	refuseOtherPath('literal.boolean', input);
 	refuseUnheld('literal.boolean', input, ['$value']);

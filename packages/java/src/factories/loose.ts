@@ -129,7 +129,7 @@ export {
 	coerceToCompactConstructorDeclaration as buildCompactConstructorDeclaration,
 	coerceToThis as buildThis,
 	coerceToSuper as buildSuper,
-	coerceToIdentifier as buildIdentifier,
+	coerceNamesToIdentifier as buildIdentifier,
 	coerceToLineComment as buildLineComment,
 	coerceToBlockComment as buildBlockComment,
 	coerceToResources as buildResources,

@@ -155544,7 +155544,7 @@
     "wrappedText": "class _H { object _r = B<Person>; }"
   },
   {
-    "expectedOutput": "\nglobal using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global :: E.F;\nusing G = H.I;\nusing static J.K;\n\nusing Point =(int x, int y);\n\nextern alias A;\n\nnamespace Foo\n{\n  using A;\n}\n\nnamespace A\n{\n  namespace B.C.D\n  {}\n\n  namespace E.F\n  {}\n}\n",
+    "expectedOutput": "\nglobal using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global::E.F;\nusing G = H.I;\nusing static J.K;\n\nusing Point =(int x, int y);\n\nextern alias A;\n\nnamespace Foo\n{\n  using A;\n}\n\nnamespace A\n{\n  namespace B.C.D\n  {}\n\n  namespace E.F\n  {}\n}\n",
     "grammar": "csharp",
     "input": {
       "$_layout": {},
@@ -155864,13 +155864,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(compilation_unit statements: (using_directive argument: (using_directive_namespace path: (identifier))) statements: (using_directive argument: (using_directive_namespace path: (qualified_name qualifier: (identifier) name: (identifier)))) statements: (using_directive argument: (using_directive_namespace path: (identifier))) statements: (using_directive argument: (using_directive_namespace path: (qualified_name qualifier: (identifier) name: (identifier)))) statements: (using_directive argument: (using_directive_namespace path: (qualified_name qualifier: (alias_qualified_name qualifier: (identifier) name: (identifier)) name: (identifier)))) statements: (using_directive argument: (using_directive_alias name: (identifier) path: (qualified_name qualifier: (identifier) name: (identifier)))) statements: (using_directive argument: (using_directive_namespace path: (qualified_name qualifier: (identifier) name: (identifier)))) statements: (using_directive argument: (using_directive_alias name: (identifier) path: (tuple_type elements: (tuple_element type: (predefined_type) name: (identifier)) elements: (tuple_element type: (predefined_type) name: (identifier))))) statements: (extern_alias_directive module: (identifier)) statements: (namespace_declaration name: (identifier) statements: (declaration_list declarations: (using_directive argument: (using_directive_namespace path: (identifier))))) statements: (namespace_declaration name: (identifier) statements: (declaration_list declarations: (namespace_declaration name: (qualified_name qualifier: (qualified_name qualifier: (identifier) name: (identifier)) name: (identifier)) statements: (declaration_list)) declarations: (namespace_declaration name: (qualified_name qualifier: (identifier) name: (identifier)) statements: (declaration_list)))))",
-    "expectedSourceOut": "\nglobal using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global :: E.F;\nusing G = H.I;\nusing static J.K;\n\nusing Point =(int x, int y);\n\nextern alias A;\n\nnamespace Foo\n{\n  using A;\n}\n\nnamespace A\n{\n  namespace B.C.D\n  {}\n\n  namespace E.F\n  {}\n}\n",
+    "expectedSourceOut": "\nglobal using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global::E.F;\nusing G = H.I;\nusing static J.K;\n\nusing Point =(int x, int y);\n\nextern alias A;\n\nnamespace Foo\n{\n  using A;\n}\n\nnamespace A\n{\n  namespace B.C.D\n  {}\n\n  namespace E.F\n  {}\n}\n",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "compilation_unit",
     "sourceIn": "\nglobal using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global::E.F;\nusing G = H.I;\nusing static J.K;\n\nusing Point = (int x, int y);\n\nextern alias A;\n\nnamespace Foo {\n  using A;\n}\n\nnamespace A {\n  namespace B.C.D {\n  }\n\n  namespace E.F {\n  }\n}\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nglobal using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global :: E.F;\nusing G = H.I;\nusing static J.K;\n\nusing Point =(int x, int y);\n\nextern alias A;\n\nnamespace Foo\n{\n  using A;\n}\n\nnamespace A\n{\n  namespace B.C.D\n  {}\n\n  namespace E.F\n  {}\n}\n"
+    "wrappedText": "\nglobal using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global::E.F;\nusing G = H.I;\nusing static J.K;\n\nusing Point =(int x, int y);\n\nextern alias A;\n\nnamespace Foo\n{\n  using A;\n}\n\nnamespace A\n{\n  namespace B.C.D\n  {}\n\n  namespace E.F\n  {}\n}\n"
   },
   {
     "expectedOutput": "global using A;",
@@ -156011,7 +156011,7 @@
     "wrappedText": "global using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global::E.F;\nusing G = H.I;\nusing static J.K;\n\nusing B.C;\n\nextern alias A;\n\nnamespace Foo {\n  using A;\n}\n\nnamespace A {\n  namespace B.C.D {\n  }\n\n  namespace E.F {\n  }\n}\n"
   },
   {
-    "expectedOutput": "using global :: E.F;",
+    "expectedOutput": "using global::E.F;",
     "grammar": "csharp",
     "input": {
       "$type": 260,
@@ -156047,13 +156047,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(using_directive argument: (using_directive_namespace path: (qualified_name qualifier: (alias_qualified_name qualifier: (identifier) name: (identifier)) name: (identifier))))",
-    "expectedSourceOut": "using global :: E.F;",
+    "expectedSourceOut": "using global::E.F;",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "using_directive",
     "sourceIn": "using global::E.F;",
     "wrappedOffset": 115,
-    "wrappedText": "global using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global::E.F;\nusing G = H.I;\nusing static J.K;\n\nusing global :: E.F;\n\nextern alias A;\n\nnamespace Foo {\n  using A;\n}\n\nnamespace A {\n  namespace B.C.D {\n  }\n\n  namespace E.F {\n  }\n}\n"
+    "wrappedText": "global using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global::E.F;\nusing G = H.I;\nusing static J.K;\n\nusing global::E.F;\n\nextern alias A;\n\nnamespace Foo {\n  using A;\n}\n\nnamespace A {\n  namespace B.C.D {\n  }\n\n  namespace E.F {\n  }\n}\n"
   },
   {
     "expectedOutput": "using G = H.I;",
@@ -156333,7 +156333,7 @@
     "wrappedText": "global using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global::E.F;\nusing G = H.I;\nusing static J.K;\n\nusing B.C;\n\nextern alias A;\n\nnamespace Foo {\n  using A;\n}\n\nnamespace A {\n  namespace B.C.D {\n  }\n\n  namespace E.F {\n  }\n}\n"
   },
   {
-    "expectedOutput": "global :: E.F",
+    "expectedOutput": "global::E.F",
     "grammar": "csharp",
     "input": {
       "$type": 549,
@@ -156363,13 +156363,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(using_directive_namespace path: (qualified_name qualifier: (alias_qualified_name qualifier: (identifier) name: (identifier)) name: (identifier)))",
-    "expectedSourceOut": "global :: E.F",
+    "expectedSourceOut": "global::E.F",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "using_directive_namespace",
     "sourceIn": "global::E.F",
     "wrappedOffset": 121,
-    "wrappedText": "global using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global::E.F;\nusing G = H.I;\nusing static J.K;\n\nusing global :: E.F;\n\nextern alias A;\n\nnamespace Foo {\n  using A;\n}\n\nnamespace A {\n  namespace B.C.D {\n  }\n\n  namespace E.F {\n  }\n}\n"
+    "wrappedText": "global using A;\nglobal using static A.B;\n\nusing A;\nusing B.C;\nusing global::E.F;\nusing G = H.I;\nusing static J.K;\n\nusing global::E.F;\n\nextern alias A;\n\nnamespace Foo {\n  using A;\n}\n\nnamespace A {\n  namespace B.C.D {\n  }\n\n  namespace E.F {\n  }\n}\n"
   },
   {
     "expectedOutput": "J.K",
@@ -156487,7 +156487,7 @@
     "wrappedText": "class _H { object _r = typeof(B.C); }"
   },
   {
-    "expectedOutput": "global :: E.F",
+    "expectedOutput": "global::E.F",
     "grammar": "csharp",
     "input": {
       "$type": 327,
@@ -156514,13 +156514,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(qualified_name qualifier: (alias_qualified_name qualifier: (identifier) name: (identifier)) name: (identifier))",
-    "expectedSourceOut": "global :: E.F",
+    "expectedSourceOut": "global::E.F",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "qualified_name",
     "sourceIn": "global::E.F",
     "wrappedOffset": 30,
-    "wrappedText": "class _H { object _r = typeof(global :: E.F); }"
+    "wrappedText": "class _H { object _r = typeof(global::E.F); }"
   },
   {
     "expectedOutput": "H.I",
@@ -156675,7 +156675,7 @@
     "wrappedText": "class _H { object _r = typeof(E.F); }"
   },
   {
-    "expectedOutput": "global :: E",
+    "expectedOutput": "global::E",
     "grammar": "csharp",
     "input": {
       "$type": 325,
@@ -156695,13 +156695,13 @@
   {
     "edits": [],
     "expectedReparseTree": "(alias_qualified_name qualifier: (identifier) name: (identifier))",
-    "expectedSourceOut": "global :: E",
+    "expectedSourceOut": "global::E",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "alias_qualified_name",
     "sourceIn": "global::E",
     "wrappedOffset": 30,
-    "wrappedText": "class _H { object _r = typeof(global :: E.F); }"
+    "wrappedText": "class _H { object _r = typeof(global::E.F); }"
   },
   {
     "expectedOutput": "G = H.I",

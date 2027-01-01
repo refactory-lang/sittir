@@ -641,10 +641,10 @@ export function emitApi(builders: B, input: ApiEmitInput, pin: string, kinds: Pi
 	const pair = (key: string, value: Expression) => t.pair({ key, value });
 
 	const modeImports = builderModes.map(({ module, alias }) => typeImported(`./${module}.js`, renamed('ir', alias)));
-	const factoryImports = (['raw', 'coerce'] as const).flatMap((module) => {
+	const factoryImports = (['raw', 'comments'] as const).flatMap((module) => {
 		const names = [
 			...new Set([
-				...(module === 'coerce' && commentCoercer !== undefined ? [commentCoercer] : []),
+				...(module === 'comments' && commentCoercer !== undefined ? [commentCoercer] : []),
 				...spelledTrivia.filter((form) => form.module === module).map((form) => form.builder)
 			])
 		];

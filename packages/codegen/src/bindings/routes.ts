@@ -2264,6 +2264,7 @@ export function resolveRoutes(given: GrammarInput): GrammarRoutes {
 		if (entries.length > 0) readEntries.set(kind, entries);
 	}
 	stateEmptySlots(input, readEntries);
+	refuseDefaults(readEntries);
 	for (const [kind, entries] of readEntries) readEntries.set(kind, stampRefinements(entries, input.vocabulary.namespaces, (entry) => claims[entry.index]!.basePath));
 
 	for (const entries of readEntries.values()) for (const entry of entries) refuseAnchoredCaptures(input.model, entry);
@@ -2509,6 +2510,17 @@ export const uncapturedKindsText = ({ names, holder, slot, kinds, line }: Omit<U
 	const listed = kinds.length > SHOWN_KINDS ? `${kinds.slice(0, SHOWN_KINDS).join(', ')} and ${kinds.length - SHOWN_KINDS} more` : kinds.join(', ');
 	return `the claim at bindings.scm line ${line} reads ${holder}'s ${slot} slot as ${names.map((name) => `@${name}`).join(' and ')}, but the slot also holds ${listed}, which a read would leave out. Capture ${kinds.length === 1 ? 'it' : 'them'}, mark ${kinds.length === 1 ? 'it' : 'them'} @dropped, or bar ${kinds.length === 1 ? 'it' : 'them'} from the claim with #not-kind-eq?`;
 };
+
+function refuseDefaults(readEntries: ReadonlyMap<string, readonly ReadEntry[]>): void {
+	const claims = [...readEntries.values()].flat();
+	for (const [path, entries] of Map.groupBy(claims, ({ vocab }) => vocab)) {
+		const [marked, ...others] = [...new Set(entries.flatMap(({ claim }) => (claim.default === true ? [claim] : [])))].sort((a, b) => a.line - b.line);
+		if (marked === undefined) continue;
+		const refused = ({ line, kind }: ClaimFact, reason: string): Error => new Error(`bindings.scm line ${line}: #set! default marks ${kind}, ${reason}`);
+		if (others.length > 0) throw refused(others[0]!, `but line ${marked.line} marks ${marked.kind} as the default of ${path} already`);
+		if (new Set(entries.map(({ claim }) => claim.kind)).size === 1) throw refused(marked, `the only kind that claims ${path}`);
+	}
+}
 
 function stateEmptySlots({ bindings: { emptySlots = [] }, model, vocabulary }: GrammarInput, readEntries: Map<string, ReadEntry[]>): void {
 	for (const { owner, name, line } of emptySlots) {

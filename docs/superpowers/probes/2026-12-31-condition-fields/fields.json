@@ -1,0 +1,901 @@
+{
+ "declaration.function": {
+  "result": "returnType"
+ },
+ "expression.binary.shift.left": {
+  "left": "operand",
+  "right": "count"
+ },
+ "expression.binary.shift.right": {
+  "left": "operand",
+  "right": "count"
+ },
+ "expression.lambda": {
+  "name": "Name.Anonymous",
+  "result": "returnType"
+ },
+ "expression.member": {
+  "name": "property.name"
+ },
+ "identifier.simple": {
+  "name": "$value"
+ },
+ "identifier.qualified": {
+  "name": "segment.name"
+ },
+ "declaration.member.method": {
+  "result": "returnType"
+ },
+ "declaration.member.accessor.getter": {
+  "result": "type"
+ },
+ "declaration.member.accessor.setter": {
+  "result": "returnType"
+ },
+ "declaration.member.constructor": {
+  "result": "returnType"
+ },
+ "declaration.member.method.special": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.static": {
+  "result": "returnType"
+ },
+ "declaration.member.method.static": {
+  "result": "returnType"
+ },
+ "declaration.member.method.class": {
+  "result": "returnType"
+ },
+ "type.expression.instantiation": {
+  "genericTarget": "type",
+  "name": "type.name"
+ },
+ "declaration.member.accessor.setter.init.private_name": {
+  "result": "returnType"
+ },
+ "declaration.member.accessor.setter.init.signature.private_name": {
+  "result": "returnType"
+ },
+ "declaration.member.method.private_name": {
+  "result": "returnType"
+ },
+ "declaration.member.method.extern.private_name": {
+  "result": "returnType"
+ },
+ "declaration.member.accessor.getter.private_name": {
+  "result": "type"
+ },
+ "declaration.member.accessor.setter.private_name": {
+  "result": "returnType"
+ },
+ "declaration.member.accessor.getter.signature.private_name": {
+  "result": "type"
+ },
+ "declaration.member.accessor.setter.signature.private_name": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.private_name": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.extern.private_name": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.static.private_name": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.static.extern.private_name": {
+  "result": "returnType"
+ },
+ "declaration.member.method.static.private_name": {
+  "result": "returnType"
+ },
+ "declaration.member.method.static.extern.private_name": {
+  "result": "returnType"
+ },
+ "declaration.member.method.class.private_name": {
+  "result": "returnType"
+ },
+ "declaration.parameter.receiver": {
+  "name": "Name.Receiver"
+ },
+ "declaration.function.signature": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature": {
+  "result": "returnType"
+ },
+ "pattern.expression.instantiation": {
+  "genericTarget": "type",
+  "name": "type.name"
+ },
+ "expression.instantiation": {
+  "genericTarget": "function",
+  "name": "function.name"
+ },
+ "type.expression.function": {
+  "result": "returnType"
+ },
+ "type.expression.instantiation.turbofish": {
+  "genericTarget": "type",
+  "name": "type.name"
+ },
+ "declaration.function.extern": {
+  "result": "returnType"
+ },
+ "declaration.function.private": {
+  "result": "returnType"
+ },
+ "declaration.function.public": {
+  "result": "returnType"
+ },
+ "declaration.function.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.function.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.function.extern.private": {
+  "result": "returnType"
+ },
+ "declaration.function.extern.public": {
+  "result": "returnType"
+ },
+ "declaration.function.extern.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.function.extern.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.type.delegate.private": {
+  "result": "returnType"
+ },
+ "declaration.type.delegate.public": {
+  "result": "returnType"
+ },
+ "declaration.type.delegate.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.type.delegate.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.function.signature.extern": {
+  "result": "returnType"
+ },
+ "declaration.function.signature.private": {
+  "result": "returnType"
+ },
+ "declaration.function.signature.public": {
+  "result": "returnType"
+ },
+ "declaration.function.signature.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.function.signature.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.function.signature.extern.private": {
+  "result": "returnType"
+ },
+ "declaration.function.signature.extern.public": {
+  "result": "returnType"
+ },
+ "declaration.function.signature.extern.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.function.signature.extern.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.member.method.extern": {
+  "result": "returnType"
+ },
+ "declaration.member.method.private": {
+  "result": "returnType"
+ },
+ "declaration.member.method.public": {
+  "result": "returnType"
+ },
+ "declaration.member.method.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.method.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.member.method.extern.private": {
+  "result": "returnType"
+ },
+ "declaration.member.method.extern.public": {
+  "result": "returnType"
+ },
+ "declaration.member.method.extern.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.method.extern.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.abstract.private": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.abstract.public": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.abstract.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.abstract.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.extern": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.private": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.public": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.extern.private": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.extern.public": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.extern.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.extern.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.static.extern": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.static.private": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.static.public": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.static.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.static.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.static.extern.private": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.static.extern.public": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.static.extern.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.static.extern.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.member.method.static.extern": {
+  "result": "returnType"
+ },
+ "declaration.member.method.static.private": {
+  "result": "returnType"
+ },
+ "declaration.member.method.static.public": {
+  "result": "returnType"
+ },
+ "declaration.member.method.static.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.method.static.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.member.method.static.extern.private": {
+  "result": "returnType"
+ },
+ "declaration.member.method.static.extern.public": {
+  "result": "returnType"
+ },
+ "declaration.member.method.static.extern.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.method.static.extern.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.private": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.public": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.unary.not.private": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.unary.not.public": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.unary.not.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.unary.not.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.unary.bitwise_not.private": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.unary.bitwise_not.public": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.unary.bitwise_not.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.unary.bitwise_not.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.update.increment.private": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.update.increment.public": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.update.increment.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.update.increment.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.update.decrement.private": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.update.decrement.public": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.update.decrement.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.update.decrement.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.boolean.true.private": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.boolean.true.public": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.boolean.true.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.boolean.true.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.boolean.false.private": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.boolean.false.public": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.boolean.false.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.boolean.false.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.arithmetic.add.private": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.arithmetic.add.public": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.arithmetic.add.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.arithmetic.add.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.arithmetic.subtract.private": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.arithmetic.subtract.public": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.arithmetic.subtract.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.arithmetic.subtract.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.arithmetic.multiply.private": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.arithmetic.multiply.public": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.arithmetic.multiply.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.arithmetic.multiply.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.arithmetic.divide.private": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.arithmetic.divide.public": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.arithmetic.divide.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.arithmetic.divide.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.arithmetic.modulo.private": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.arithmetic.modulo.public": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.arithmetic.modulo.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.arithmetic.modulo.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.bitwise.xor.private": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.bitwise.xor.public": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.bitwise.xor.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.bitwise.xor.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.bitwise.or.private": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.bitwise.or.public": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.bitwise.or.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.bitwise.or.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.bitwise.and.private": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.bitwise.and.public": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.bitwise.and.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.bitwise.and.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.shift.left.private": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.shift.left.public": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.shift.left.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.shift.left.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.shift.right.private": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.shift.right.public": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.shift.right.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.shift.right.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.shift.right_unsigned.private": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.shift.right_unsigned.public": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.shift.right_unsigned.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.shift.right_unsigned.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.comparison.equal.private": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.comparison.equal.public": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.comparison.equal.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.comparison.equal.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.comparison.not_equal.private": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.comparison.not_equal.public": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.comparison.not_equal.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.comparison.not_equal.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.comparison.greater.private": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.comparison.greater.public": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.comparison.greater.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.comparison.greater.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.comparison.less.private": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.comparison.less.public": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.comparison.less.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.comparison.less.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.comparison.greater_equal.private": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.comparison.greater_equal.public": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.comparison.greater_equal.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.comparison.greater_equal.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.comparison.less_equal.private": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.comparison.less_equal.public": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.comparison.less_equal.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.comparison.less_equal.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.conversion.private": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.conversion.public": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.conversion.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.conversion.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.conversion.explicit.private": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.conversion.explicit.public": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.conversion.explicit.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.conversion.explicit.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.conversion.implicit.private": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.conversion.implicit.public": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.conversion.implicit.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.conversion.implicit.public.restricted": {
+  "result": "returnType"
+ },
+ "declaration.member.method.class.private": {
+  "result": "returnType"
+ },
+ "declaration.member.method.class.public": {
+  "result": "returnType"
+ },
+ "declaration.member.method.class.public.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.method.class.public.restricted": {
+  "result": "returnType"
+ },
+ "type.expression.function.extern": {
+  "result": "returnType"
+ },
+ "expression.function": {
+  "result": "returnType"
+ },
+ "declaration.member.accessor.getter.signature.abstract": {
+  "result": "type"
+ },
+ "declaration.member.accessor.getter.signature": {
+  "result": "type"
+ },
+ "declaration.member.method.signature.abstract": {
+  "result": "returnType"
+ },
+ "declaration.member.signature.call": {
+  "result": "returnType"
+ },
+ "declaration.member.signature.construct": {
+  "result": "type"
+ },
+ "type.expression.function.constructor": {
+  "result": "type"
+ },
+ "expression.binary.shift.right_unsigned": {
+  "left": "operand",
+  "right": "count"
+ },
+ "declaration.type.delegate.protected": {
+  "result": "returnType"
+ },
+ "declaration.member.method.protected": {
+  "result": "returnType"
+ },
+ "declaration.member.method.extern.protected": {
+  "result": "returnType"
+ },
+ "declaration.member.accessor.getter.private": {
+  "result": "type"
+ },
+ "declaration.member.accessor.getter.public": {
+  "result": "type"
+ },
+ "declaration.member.accessor.getter.protected": {
+  "result": "type"
+ },
+ "declaration.member.accessor.getter.signature.abstract.private": {
+  "result": "type"
+ },
+ "declaration.member.accessor.getter.signature.abstract.public": {
+  "result": "type"
+ },
+ "declaration.member.accessor.getter.signature.abstract.protected": {
+  "result": "type"
+ },
+ "declaration.member.accessor.getter.signature.private": {
+  "result": "type"
+ },
+ "declaration.member.accessor.getter.signature.public": {
+  "result": "type"
+ },
+ "declaration.member.accessor.getter.signature.protected": {
+  "result": "type"
+ },
+ "declaration.member.method.signature.abstract.protected": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.protected": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.extern.protected": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.static.protected": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.static.extern.protected": {
+  "result": "returnType"
+ },
+ "declaration.member.method.static.protected": {
+  "result": "returnType"
+ },
+ "declaration.member.method.static.extern.protected": {
+  "result": "returnType"
+ },
+ "declaration.member.method.class.protected": {
+  "result": "returnType"
+ },
+ "declaration.type.delegate": {
+  "result": "returnType"
+ },
+ "identifier.qualified.alias": {
+  "name": "segment.name"
+ },
+ "declaration.member.operator": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.unary.not": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.unary.bitwise_not": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.update.increment": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.update.decrement": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.boolean.true": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.boolean.false": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.arithmetic.add": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.arithmetic.subtract": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.arithmetic.multiply": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.arithmetic.divide": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.arithmetic.modulo": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.bitwise.xor": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.bitwise.or": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.bitwise.and": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.shift.left": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.shift.right": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.shift.right_unsigned": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.comparison.equal": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.comparison.not_equal": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.comparison.greater": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.comparison.less": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.comparison.greater_equal": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.comparison.less_equal": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.conversion": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.conversion.explicit": {
+  "result": "returnType"
+ },
+ "declaration.member.operator.conversion.implicit": {
+  "result": "returnType"
+ },
+ "expression.member.pointer": {
+  "name": "property.name"
+ },
+ "type.expression.function.pointer": {
+  "result": "returnType"
+ },
+ "declaration.type.delegate.private.file": {
+  "result": "returnType"
+ },
+ "declaration.type.delegate.private.protected": {
+  "result": "returnType"
+ },
+ "declaration.type.delegate.protected.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.method.private.protected": {
+  "result": "returnType"
+ },
+ "declaration.member.method.protected.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.method.extern.private.protected": {
+  "result": "returnType"
+ },
+ "declaration.member.method.extern.protected.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.abstract.private.protected": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.abstract.protected.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.private.protected": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.protected.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.extern.private.protected": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.extern.protected.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.static.private.protected": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.static.protected.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.static.extern.private.protected": {
+  "result": "returnType"
+ },
+ "declaration.member.method.signature.static.extern.protected.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.method.static.private.protected": {
+  "result": "returnType"
+ },
+ "declaration.member.method.static.protected.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.method.static.extern.private.protected": {
+  "result": "returnType"
+ },
+ "declaration.member.method.static.extern.protected.internal": {
+  "result": "returnType"
+ },
+ "declaration.member.method.class.private.protected": {
+  "result": "returnType"
+ },
+ "declaration.member.method.class.protected.internal": {
+  "result": "returnType"
+ },
+ "type.element.attributed": {
+  "name": "type.name"
+ },
+ "expression.member_reference": {
+  "name": "method.name"
+ }
+}

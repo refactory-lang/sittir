@@ -222,6 +222,22 @@ export function numericSlotShape(slot: AssembledNonterminal): NumberShape | unde
 	return pattern === undefined ? undefined : numberShapeOfPattern(slot.name, pattern);
 }
 
+const under = (path: string, namespace: string): boolean => path === namespace || path.startsWith(`${namespace}.`);
+
+const OCTAL_CHARACTERS = ['literal.string.escape', 'literal.character'] as const;
+
+export function takesNumber(node: AssembledNode): boolean {
+	return node.claims.some(({ path }) => (under(path, 'literal.number') && !under(path, 'literal.number.negative')) || OCTAL_CHARACTERS.some((namespace) => under(path, namespace)));
+}
+
+export const slotNumberShape = (slot: AssembledNonterminal): NumberShape | undefined => (slot.spellsNumber ? numericSlotShape(slot) : undefined);
+
+export const leafNumberShape = (node: AssembledNode): NumberShape | undefined => (takesNumber(node) ? numericLeafShape(node.kind, node) : undefined);
+
+export const bareNumberText = (node: AssembledNode): NumberShape | undefined => (takesNumber(node) ? bareInteriorText(node.kind, node)?.number : undefined);
+
+export const wholeNumberShape = (node: AssembledNode): NumberShape | undefined => (takesNumber(node) ? wholeTextShape(node.kind, node) : undefined);
+
 export function spellsItsBase(shape: NumberShape): boolean {
 	return shape.base === 'float' || shape.base === 10 || shape.prefix !== '';
 }

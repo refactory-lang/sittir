@@ -3,7 +3,7 @@ import { join, relative } from 'node:path';
 import ts from 'typescript6';
 import { REPO_ROOT, grammarPackageDir, sittirDirOf } from '@sittir/codegen/grammars';
 import { PORTABLE_MAP_FILE, type GrammarName } from '@sittir/model/grammars';
-import { VOCABULARY_DIR, bindingGrammars, readVocabulary } from '@sittir/codegen/bindings';
+import { VOCABULARY_DIR, portableGrammars, readVocabulary } from '@sittir/codegen/bindings';
 import { generate, grammarMapName, rawGroupOf, type ExactSet, type PortableMapOutput } from '@sittir/codegen';
 
 export interface AdmissionSlot {
@@ -112,7 +112,8 @@ function kindsOf(checker: ts.TypeChecker, type: ts.Type, out: Set<string>): Set<
 	return out;
 }
 
-export async function portableAdmission(grammars: readonly string[] = bindingGrammars()): Promise<AdmissionReport> {
+export async function portableAdmission(given?: readonly string[]): Promise<AdmissionReport> {
+	const grammars = given ?? (await portableGrammars());
 	const slots: AdmissionSlot[] = [];
 	const raw: AdmissionRaw[] = [];
 	const unformed: AdmissionUnformed[] = [];

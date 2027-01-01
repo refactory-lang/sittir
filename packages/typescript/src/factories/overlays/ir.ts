@@ -280,7 +280,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly unescapedSingleStringFragment: typeof F.buildUnescapedSingleStringFragment;
 	readonly regexPattern: typeof F.buildRegexPattern;
 	readonly regexFlags: typeof F.buildRegexFlags;
-	readonly identifier: typeof F.buildIdentifier;
+	readonly identifier: Builders['buildIdentifier'];
 	readonly htmlComment: typeof F.buildHtmlComment;
 	readonly jsxText: typeof F.buildJsxText;
 	readonly templateChars: typeof F.buildTemplateChars;
@@ -383,19 +383,11 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	);
 	const importAttribute$with: Overlay.Routes<Builders>['importAttribute$with'] = K.importAttribute$with(
 		$at('buildImportAttribute'),
-		$at('buildImportAttributeElements'),
-		TSKindId.ImportAttributeElements,
-		TSKindId.ImportAttribute,
-		{ operator: TSKindId.WithKeyword },
-		$loose
+		TSKindId.WithKeyword
 	);
 	const importAttribute$assert: Overlay.Routes<Builders>['importAttribute$assert'] = K.importAttribute$assert(
 		$at('buildImportAttribute'),
-		$at('buildImportAttributeElements'),
-		TSKindId.ImportAttributeElements,
-		TSKindId.ImportAttribute,
-		{ operator: TSKindId.AssertKeyword },
-		$loose
+		TSKindId.AssertKeyword
 	);
 	const importAttribute: Overlay.Routes<Builders>['importAttribute'] = Object.freeze(
 		Object.assign(delegate($at('buildImportAttribute')), {
@@ -1453,7 +1445,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		unescapedSingleStringFragment: F.buildUnescapedSingleStringFragment,
 		regexPattern: F.buildRegexPattern,
 		regexFlags: F.buildRegexFlags,
-		identifier: F.buildIdentifier,
+		identifier: $at('buildIdentifier'),
 		htmlComment: F.buildHtmlComment,
 		jsxText: F.buildJsxText,
 		templateChars: F.buildTemplateChars,
@@ -1482,7 +1474,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 				member: memberExpression,
 				parenthesized: $at('buildParenthesizedExpression'),
 				undefined: F.buildUndefined,
-				identifier: F.buildIdentifier,
+				identifier: $at('buildIdentifier'),
 				this: F.buildThis,
 				super: F.buildSuper,
 				number: number,
@@ -1516,7 +1508,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		primaryType: namedRoot(
 			Object.freeze({
 				parenthesized: $at('buildParenthesizedType'),
-				identifier: F.buildIdentifier,
+				identifier: $at('buildIdentifier'),
 				qualifiedIdentifier: $at('buildQualifiedIdentifier'),
 				generic: $at('buildGenericType'),
 				object: $at('buildObjectType'),

@@ -25,7 +25,7 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly member: Overlay.Routes<Builders>['memberExpression'];
 		readonly parenthesized: Builders['buildParenthesizedExpression'];
 		readonly undefined: typeof F.buildUndefined;
-		readonly identifier: typeof F.buildIdentifier;
+		readonly identifier: Builders['buildIdentifier'];
 		readonly this: typeof F.buildThis;
 		readonly super: typeof F.buildSuper;
 		readonly number: Overlay.Routes<Builders>['number'];
@@ -53,7 +53,7 @@ export interface Groups<Builders extends AnyBuilders> {
 	};
 	readonly primaryType: {
 		readonly parenthesized: Builders['buildParenthesizedType'];
-		readonly identifier: typeof F.buildIdentifier;
+		readonly identifier: Builders['buildIdentifier'];
 		readonly qualifiedIdentifier: Builders['buildQualifiedIdentifier'];
 		readonly generic: Builders['buildGenericType'];
 		readonly object: Builders['buildObjectType'];

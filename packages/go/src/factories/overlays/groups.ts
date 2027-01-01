@@ -8,7 +8,7 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly parenthesized: Builders['buildParenthesizedType'];
 	};
 	readonly simpleType: {
-		readonly identifier: typeof F.buildIdentifier;
+		readonly identifier: Builders['buildIdentifier'];
 		readonly generic: Builders['buildGenericType'];
 		readonly qualified: Builders['buildQualifiedType'];
 		readonly pointer: Builders['buildPointerType'];
@@ -52,7 +52,7 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly typeAssertion: Builders['buildTypeAssertionExpression'];
 		readonly typeConversion: Builders['buildTypeConversionExpression'];
 		readonly typeInstantiation: Overlay.Routes<Builders>['typeInstantiationExpression'];
-		readonly identifier: typeof F.buildIdentifier;
+		readonly identifier: Builders['buildIdentifier'];
 		readonly composite: Builders['buildCompositeLiteral'];
 		readonly func: Builders['buildFuncLiteral'];
 		readonly rawString: Builders['buildRawStringLiteral'];

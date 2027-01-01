@@ -92,6 +92,27 @@ export function patternLiteral(source: string): string | undefined {
 	return only !== undefined && 'lit' in only ? only.lit : undefined;
 }
 
+export interface FollowedText {
+	readonly text: string;
+	readonly followedBy: string;
+}
+
+const LOOKAROUND = /^\(\?<?[=!]/;
+
+export function looksAround(source: string): boolean {
+	return [...pieces(source)].some((piece) => piece.kind === 'open' && LOOKAROUND.test(source.slice(piece.at)));
+}
+
+export function followedText(source: string): FollowedText | undefined {
+	const ahead = [...pieces(source)].find((piece) => piece.kind === 'open' && source.startsWith('(?=', piece.at));
+	if (ahead === undefined) return undefined;
+	const from = ahead.at + '(?='.length;
+	const close = closingParen(source, from);
+	const text = patternLiteral(source.slice(0, ahead.at));
+	const followedBy = source.slice(from, close);
+	return text === undefined || close !== source.length - 1 || looksAround(followedBy) ? undefined : { text, followedBy };
+}
+
 const QUANTIFIERS = '*+?{';
 
 function topLevelAlternation(source: string): boolean {

@@ -153,8 +153,8 @@ export function emitCoerce(builders: B, input: CoerceEmitInput, pin: string, kin
 			{ label: 'boolean', same: item.boolean, statements: () => [orLeave(scalar(item.boolean, place, item.booleans))] },
 			{
 				label: 'string',
-				same: fixed.length + patterns.length === 0 && item.text.result === 'coerced' ? item.text.call : [item.fixed, item.patterns, item.text],
-				statements: () => [...(fixed.length === 0 ? [] : [chosen(v, fixed)]), ...patterns, orLeave(item.text.result === 'refused' ? undefined : textResult(item.text))]
+				same: item.leads === undefined && fixed.length + patterns.length === 0 && item.text.result === 'coerced' ? item.text.call : [item.leads, item.fixed, item.patterns, item.text],
+				statements: () => [...(item.leads === undefined ? [] : [t.expressionStatement(call(id(item.leads), v))]), ...(fixed.length === 0 ? [] : [chosen(v, fixed)]), ...patterns, orLeave(item.text.result === 'refused' ? undefined : textResult(item.text))]
 			},
 			{
 				label: 'object',
@@ -221,7 +221,7 @@ export function emitCoerce(builders: B, input: CoerceEmitInput, pin: string, kin
 		const given = id('text');
 		return [
 			...item.leads.map(({ pattern }) => patternConstant(pattern)),
-			declared(item.name, [['text', stringType]], stringType, ...item.leads.map(({ pattern, builder: named }) => when(call(dot(id(pattern.name), 'test'), given), ret(call(id('_led' satisfies CoerceHelper), given, str(named))))), ret(given))
+			declared(item.name, [['text', stringType]], kinds.VoidKeyword as never, ...item.leads.map(({ pattern, builder: named }) => when(call(dot(id(pattern.name), 'test'), given), t.expressionStatement(call(id('_led' satisfies CoerceHelper), given, str(named))) as Consequence)))
 		];
 	};
 

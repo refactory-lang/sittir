@@ -1,3 +1,4 @@
+import { nameChangeAt } from './name-text.ts';
 import type { NodeMap } from '../types.ts';
 import { guaranteesOne } from '@sittir/model/multiplicity';
 import { CHOICE, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
@@ -122,6 +123,19 @@ export function arrayFormAt(slot: AssembledNonterminal, nodeMap: NodeMap): Assem
 	return [...kindsTakenAsItem(list!, nodeMap)].every((kind) => items.has(kind)) ? undefined : nodeMap.nodes.get(form);
 }
 
+type HeldPerNodeMap<K, V> = WeakMap<NodeMap, Map<K, V>>;
+
+function heldOrFound<K, V>(known: HeldPerNodeMap<K, V>, nodeMap: NodeMap, key: K, find: () => V): V {
+	const held = known.get(nodeMap) ?? new Map<K, V>();
+	known.set(nodeMap, held);
+	if (held.has(key)) return held.get(key)!;
+	const found = find();
+	held.set(key, found);
+	return found;
+}
+
+const armsByNodeMap: HeldPerNodeMap<AssembledNonterminal, ResolvedArms> = new WeakMap();
+
 export interface ResolvedArms extends ReturnType<typeof classifyKindsForResolver> {
 	readonly defaultArm: string | undefined;
 	readonly list: string | undefined;
@@ -129,7 +143,7 @@ export interface ResolvedArms extends ReturnType<typeof classifyKindsForResolver
 }
 
 export function armsOf(slot: AssembledNonterminal, nodeMap: NodeMap): ResolvedArms {
-	return { ...slotResolverKinds(slot, nodeMap), defaultArm: defaultArmKindOf(slot, nodeMap), list: arrayKindAt(slot, nodeMap)?.kind, forms: narrowerFormsAt(slot, nodeMap) };
+	return heldOrFound(armsByNodeMap, nodeMap, slot, () => ({ ...slotResolverKinds(slot, nodeMap), defaultArm: defaultArmKindOf(slot, nodeMap), list: arrayKindAt(slot, nodeMap)?.kind, forms: narrowerFormsAt(slot, nodeMap) }));
 }
 
 function heldRefsOf(values: readonly NodeOrTerminal[], nodeMap: NodeMap, entered: Set<AssembledNode> = new Set()): readonly NodeBackedRef[] {
@@ -158,10 +172,23 @@ export interface NodePlacement {
 	readonly kind: string;
 	readonly taker: string;
 	readonly takerWithLeading?: string;
+	readonly renames?: true;
 }
 
-export function nodePlacementsAt(slot: AssembledNonterminal, nodeMap: NodeMap, entered: ReadonlySet<string> = new Set()): readonly NodePlacement[] {
+const placementsByNodeMap: HeldPerNodeMap<AssembledNonterminal, readonly NodePlacement[]> = new WeakMap();
+
+export function nodePlacementsAt(slot: AssembledNonterminal, nodeMap: NodeMap): readonly NodePlacement[] {
+	return heldOrFound(placementsByNodeMap, nodeMap, slot, () => placementsWithin(slot, nodeMap, new Set()));
+}
+
+function placementsWithin(slot: AssembledNonterminal, nodeMap: NodeMap, entered: ReadonlySet<string>): readonly NodePlacement[] {
 	const arms = armsOf(slot, nodeMap);
+	const placed = nodesPlacedAt(slot, arms, nodeMap, entered);
+	const change = nameChangeAt([...arms.leafKinds, ...arms.branchKinds], nodeMap);
+	return change === undefined || placed.some(({ kind }) => kind === change.from.kind) ? placed : [...placed, { kind: change.from.kind, taker: change.to.kind, renames: true }];
+}
+
+function nodesPlacedAt(slot: AssembledNonterminal, arms: ResolvedArms, nodeMap: NodeMap, entered: ReadonlySet<string>): readonly NodePlacement[] {
 	const own = new Set([...arms.leafKinds, ...arms.branchKinds]);
 	const sole = own.size === 1 ? arms.branchKinds[0] : undefined;
 	const alone = kindsTakenAlone(nodeMap);
@@ -205,7 +232,7 @@ function kindsPlacedByDefault({ defaultArm, forms }: ResolvedArms, nodeMap: Node
 
 function placedInside(kind: string, nodeMap: NodeMap, entered: ReadonlySet<string>): readonly string[] {
 	const content = entered.has(kind) || storageNodeOf(nodeMap.nodes.get(kind)!).foldsFixedWord === true ? undefined : placedSlotOf(kind, nodeMap);
-	return content === undefined ? [] : nodePlacementsAt(content, nodeMap, new Set([...entered, kind])).map((placed) => placed.kind);
+	return content === undefined ? [] : placementsWithin(content, nodeMap, new Set([...entered, kind])).map((placed) => placed.kind);
 }
 
 export function opensAndCloses(kind: string, nodeMap: NodeMap): boolean {
@@ -251,7 +278,7 @@ function soleFormsAt(slot: AssembledNonterminal, nodeMap: NodeMap): readonly str
 
 export function bareNodeKindsOf(slot: AssembledNonterminal, nodeMap: NodeMap): readonly string[] | undefined {
 	const { leafKinds, branchKinds } = slotResolverKinds(slot, nodeMap);
-	return new Set([...leafKinds, ...branchKinds]).size < 2 ? undefined : nodePlacementsAt(slot, nodeMap).map(({ kind }) => kind);
+	return new Set([...leafKinds, ...branchKinds]).size < 2 ? undefined : nodePlacementsAt(slot, nodeMap).flatMap(({ kind, renames }) => (renames === true ? [] : [kind]));
 }
 
 export function placedSlotOf(kind: string, nodeMap: NodeMap): AssembledNonterminal | undefined {
@@ -282,31 +309,27 @@ function takerOf(kind: string, arms: ResolvedArms, nodeMap: NodeMap, entered: Re
 	return list !== undefined && inAnyForm(list, (form) => placesNode(form, kind, nodeMap, entered)) ? list : undefined;
 }
 
-const takenBareByNodeMap = new WeakMap<NodeMap, Map<string, ReadonlySet<string>>>();
+const takenBareByNodeMap: HeldPerNodeMap<string, ReadonlySet<string>> = new WeakMap();
 const NO_KINDS: ReadonlySet<string> = new Set();
 
 export function kindsTakenBare(kind: string, nodeMap: NodeMap): ReadonlySet<string> {
 	const node = nodeMap.nodes.get(kind);
 	if (node === undefined || storageNodeOf(node).foldsFixedWord === true) return NO_KINDS;
 	if (node.foldedInto === undefined && !isFoldedCopy(node)) return node.bareAccepts ?? NO_KINDS;
-	const known = takenBareByNodeMap.get(nodeMap) ?? new Map<string, ReadonlySet<string>>();
-	takenBareByNodeMap.set(nodeMap, known);
-	const taken = known.get(kind) ?? acceptedBy(kind, nodeMap, new Set());
-	known.set(kind, taken);
-	return taken;
+	return heldOrFound(takenBareByNodeMap, nodeMap, kind, () => acceptedBy(kind, nodeMap, new Set()));
 }
 
 export function kindsTakenByDefault(kind: string, nodeMap: NodeMap): ReadonlySet<string> {
 	return holdsList(nodeMap.nodes.get(kind)!, nodeMap) ? NO_KINDS : new Set([...kindsTakenBare(kind, nodeMap), ...(kindsTakenAlone(nodeMap).get(kind) ?? [])]);
 }
 
-const takenAsItemByNodeMap = new WeakMap<NodeMap, Map<string, ReadonlySet<string>>>();
+const takenAsItemByNodeMap: HeldPerNodeMap<string, ReadonlySet<string>> = new WeakMap();
 
 export function kindsTakenAsItem(list: string, nodeMap: NodeMap): ReadonlySet<string> {
-	const known = takenAsItemByNodeMap.get(nodeMap) ?? new Map<string, ReadonlySet<string>>();
-	takenAsItemByNodeMap.set(nodeMap, known);
-	const held = known.get(list);
-	if (held !== undefined) return held;
+	return heldOrFound(takenAsItemByNodeMap, nodeMap, list, () => itemsTakenBy(list, nodeMap));
+}
+
+function itemsTakenBy(list: string, nodeMap: NodeMap): ReadonlySet<string> {
 	const reached = new Set<string>();
 	const entered = new Set<string>();
 	const enter = (kind: string): void => {
@@ -318,9 +341,7 @@ export function kindsTakenAsItem(list: string, nodeMap: NodeMap): ReadonlySet<st
 		for (const branch of content?.arms.branchKinds ?? []) for (const form of content!.arms.forms.get(branch) ?? [branch]) enter(form);
 	};
 	enter(list);
-	const taken = new Set([...reached].filter((kind) => placesNode(list, kind, nodeMap, new Set())));
-	known.set(list, taken);
-	return taken;
+	return new Set([...reached].filter((kind) => placesNode(list, kind, nodeMap, new Set())));
 }
 
 function takesAlone(holder: string, kind: string, nodeMap: NodeMap, entered: ReadonlySet<string>): boolean {
@@ -363,24 +384,23 @@ export function kindsTakenAlone(nodeMap: NodeMap): ReadonlyMap<string, ReadonlyS
 }
 
 const ruleWalker = new RuleWalker<RenderRule>();
-const addsNoTextByNodeMap = new WeakMap<NodeMap, Map<string, boolean>>();
+const addsNoTextByNodeMap: HeldPerNodeMap<string, boolean> = new WeakMap();
 
 export function addsNoText(kind: string, nodeMap: NodeMap): boolean {
-	const known = addsNoTextByNodeMap.get(nodeMap) ?? new Map<string, boolean>();
-	addsNoTextByNodeMap.set(nodeMap, known);
-	const held = known.get(kind);
-	if (held !== undefined) return held;
+	return heldOrFound(addsNoTextByNodeMap, nodeMap, kind, () => holdsContentAlone(kind, nodeMap));
+}
+
+function holdsContentAlone(kind: string, nodeMap: NodeMap): boolean {
 	const node = nodeMap.nodes.get(kind);
 	const storage = node === undefined ? undefined : storageNodeOf(node);
 	const content = node === undefined ? undefined : bareContentSlot(node, nodeMap);
-	const answer =
+	return (
 		storage instanceof AbstractAssembledCompound &&
 		content !== undefined &&
 		(!(storage instanceof AssembledList) || writesOneItemAlone(storage)) &&
 		storage.slots.every((slot) => slot.name === content.name || !isRequired(slot)) &&
-		textsOf(writtenBy(kind, nodeMap)).length === 0;
-	known.set(kind, answer);
-	return answer;
+		textsOf(writtenBy(kind, nodeMap)).length === 0
+	);
 }
 
 function writesOneItemAlone(list: AssembledList): boolean {
@@ -389,18 +409,14 @@ function writesOneItemAlone(list: AssembledList): boolean {
 
 type WrittenPiece = string | AssembledNonterminal | undefined;
 
-const writtenByNodeMap = new WeakMap<NodeMap, Map<string, readonly WrittenPiece[]>>();
+const writtenByNodeMap: HeldPerNodeMap<string, readonly WrittenPiece[]> = new WeakMap();
 
 function writtenBy(kind: string, nodeMap: NodeMap): readonly WrittenPiece[] {
-	const known = writtenByNodeMap.get(nodeMap) ?? new Map<string, readonly WrittenPiece[]>();
-	writtenByNodeMap.set(nodeMap, known);
-	const held = known.get(kind);
-	if (held !== undefined) return held;
-	const storage = storageNodeOf(nodeMap.nodes.get(kind));
-	const root = storage === undefined ? undefined : nodeMap.normalizedRules[storage.kind];
-	const pieces = storage === undefined || root === undefined ? [] : writtenPieces(root, storage.slots, nodeMap);
-	known.set(kind, pieces);
-	return pieces;
+	return heldOrFound(writtenByNodeMap, nodeMap, kind, () => {
+		const storage = storageNodeOf(nodeMap.nodes.get(kind));
+		const root = storage === undefined ? undefined : nodeMap.normalizedRules[storage.kind];
+		return storage === undefined || root === undefined ? [] : writtenPieces(root, storage.slots, nodeMap);
+	});
 }
 
 function writtenPieces(root: RenderRule, slots: readonly AssembledNonterminal[], nodeMap: NodeMap): readonly WrittenPiece[] {
@@ -512,7 +528,13 @@ interface ContentOf {
 	readonly arms: ResolvedArms;
 }
 
+const contentByNodeMap: HeldPerNodeMap<string, ContentOf | undefined> = new WeakMap();
+
 function contentOf(kind: string, nodeMap: NodeMap): ContentOf | undefined {
+	return heldOrFound(contentByNodeMap, nodeMap, kind, () => contentHeldBy(kind, nodeMap));
+}
+
+function contentHeldBy(kind: string, nodeMap: NodeMap): ContentOf | undefined {
 	const node = nodeMap.nodes.get(kind);
 	const slot = placedSlotOf(kind, nodeMap);
 	if (slot === undefined) return undefined;

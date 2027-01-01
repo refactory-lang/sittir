@@ -11,7 +11,7 @@ import {
 } from '../../compiler/model/node-map.ts';
 import type { RenderRule, SimplifiedRule } from '@sittir/model/rule';
 import { flatten } from '../../compiler/flatten.ts';
-import {kindIdTablesOf, makeNodeMapWith, withIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
+import { claiming, kindIdTablesOf, makeNodeMapWith, withIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
 import type { KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
 
 /**
@@ -69,7 +69,7 @@ function makeNodeMap(kindEntries: readonly GeneratedKindEntry[]) {
 	nodes.set('arguments', new AssembledBranch('arguments', envelopeRule, envelopeRule, { kindEntries }));
 	nodes.set('identifier', new AssembledPattern('identifier', { type: PATTERN, value: '[a-z]+' }, { kindEntries }));
 	nodes.set('integer_literal', new AssembledPattern('integer_literal', { type: PATTERN, value: '[0-9]+' }, { kindEntries }));
-	return makeNodeMapWith(nodes);
+	return claiming(makeNodeMapWith(nodes), [['integer_literal', 'literal.number.integer']]);
 }
 
 describe("a separated list's loose builder", () => {

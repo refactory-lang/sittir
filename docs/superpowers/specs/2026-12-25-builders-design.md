@@ -7,7 +7,7 @@ What a builder takes, what a node gives back, and what neither lets you write.
 | section | state |
 | --- | --- |
 | [1. A builder never writes wrong code](#1-a-builder-never-writes-wrong-code) | the principle. Keys, slots and texts are checked today |
-| [2. What a builder is given](#2-what-a-builder-is-given) | built, except most of [what a kind may write around a node](#what-a-kind-may-write-around-it), [what the vocabulary gives a builder](#what-the-vocabulary-gives-a-builder), and the slots of a draft, which still take what a setter takes ([issue 1726](https://github.com/refactory-lang/sittir/issues/1726)) |
+| [2. What a builder is given](#2-what-a-builder-is-given) | built, except most of [what a kind may write around a node](#what-a-kind-may-write-around-it), [a name from its parts](#a-name-from-its-parts), [comments](#comments), and the slots of a draft, which still take what a setter takes ([issue 1726](https://github.com/refactory-lang/sittir/issues/1726)) |
 | [3. Groups sit on their parent](#3-groups-sit-on-their-parent) | built |
 | [4. Optional branches and arms](#4-optional-branches-and-arms) | built, except [a node's type knows its arm](#a-nodes-type-knows-its-arm) ([plan](../plans/2026-12-02-arm-shapes.md)) |
 | [5. A parent that is only a choice](#5-a-parent-that-is-only-a-choice) | built |
@@ -95,9 +95,11 @@ A builder that needs one slot takes that slot's value itself, beside its config.
 - **A number that isn't a kind id the slot holds is a number.** Where the slot takes one it builds the literal, so typescript's `arguments(75)` is `(75)`, although 75 is also the id of `super`. Only the types can refuse a kind id there. A member of the caller's own enum is a number.
 - **Where the slot takes no number,** a loose builder refuses it at the call and names the slot. A strict one builds the node, which fails when it is printed, or at the call under `'runtime'`.
 
-### What the vocabulary gives a builder
+### Vocabulary-driven coercion
 
-*Approved as the direction (the user, 2026-12-31: "we need to formalize the concept of vocabulary-driven projection down to the low-level api (i.e. whatever is mapped to qualified identifier gains this builder, much like Boolean literals, number literals get special behavior)"). The parts that change what a builder takes are marked "Proposed".*
+*Approved as the direction (the user, 2026-12-31: "we need to formalize the concept of vocabulary-driven projection down to the low-level api (i.e. whatever is mapped to qualified identifier gains this builder, much like Boolean literals, number literals get special behavior)"), and named by the user the same day: "Vocabulary-driven coercion". The parts that change what a builder takes are marked "Proposed".*
+
+**Vocabulary-driven coercion** is what a default builder does with a JavaScript value because of the vocabulary path its kind claims: the path decides that the builder takes the value, and the grammar how the value is written. It is not projection, which reads a parsed node into the portable form, and it is no part of the portable API: the direct API's default builders do it, and the strict ones coerce nothing.
 
 A grammar's bindings say which kind is which path of the vocabulary. The path says what the kind means, so it also says which JavaScript value stands for the kind. The kind's default builder takes that value. A slot that holds the kind takes a boolean or a number as well; for a name see [below](#a-qualified-name-as-one-text).
 
@@ -118,41 +120,31 @@ A grammar's bindings say which kind is which path of the vocabulary. The path sa
 
 Neither can stand in for the other. A path can't say that go writes `0x` before a hex number. And a pattern can't say that its digits are a number.
 
-**What is so today.** Both facts are read from the grammar, so the first is guessed:
+Regex has one binding, for its digits, so `decimalDigits(3)` and with it `countQuantifier(3)` take a number (the user, 2026-12-31).
 
-- **Numbers:** a kind takes a number if its pattern looks like one (`numberShape`, `numericLeafKinds`).
-- **Booleans:** the two kinds whose texts are `true` and `false` in any case (`booleanLeafKinds`).
-- **Qualified names:** nothing.
+**Open: characters by their octal digits.** An escape or a character such as `\12` takes a number in typescript, python, go and java, although its path is `literal.string.escape` or `literal.character` and not a number's. It stays so until the user decides. *Proposed:* it takes text, as its path says.
 
-**What changes when the path decides:**
+**Which kind a bare number at a slot becomes:** of the slot's kinds that take a number, it is the first whose pattern accepts the number as JavaScript prints it, the grammar's default first. So `1` is the decimal integer, never a hex one, and c#'s `1.5f` stays a kind the caller names.
 
-| | today | then |
-| --- | --- | --- |
-| the numbers and booleans of rust, typescript, python, go, java and c# | taken | the same kinds, the same output |
-| an escape or a character by its octal digits (`\12`) in typescript, python, go and java | takes a number, because its digits look like one | takes text: its path is `literal.string.escape` or `literal.character`. *Proposed* |
-| regex's `decimalDigits`, and with it `countQuantifier(3)` | takes a number | the same: regex gets a first binding, for its digits (the user, 2026-12-31) |
-
-**Which kind a bare number at a slot becomes** goes on as now. Of the slot's kinds that take a number, it is the first whose pattern accepts the number as JavaScript prints it, the grammar's default first. So `1` is the decimal integer, never a hex one, and c#'s `1.5f` stays a kind the caller names.
-
-**Where it is stamped.** The generator reads the bindings before it writes the direct API, and puts on each kind of the model the path it claims, under the vocabulary's own name for it (`identifier.scoped` is stamped as `identifier.qualified`), with the slots that hold the path's members. Today the bindings are read only afterwards, for the portable API. The emitters of the direct API read the stamp. They never open the bindings and never compare a kind's name or its text.
+**Where it is stamped.** The generator reads the bindings before it writes the direct API, and puts on each kind of the model the path it claims, under the vocabulary's own name for it (`identifier.scoped` is stamped as `identifier.qualified`), with the slots that hold the path's members. The emitters of the direct API read the stamp. They never open the bindings and never compare a kind's name or its text.
 
 - **A claim that holds for one text of a kind** is stamped with that text: rust's `boolean_literal` is `literal.boolean.true` where it reads `true`.
 - **A kind that claims such a path but whose grammar doesn't say how to write the value** stops the generation and is named.
 - **A grammar without bindings** has no such path, so its builders take text and nodes only.
-- **Bindings that don't claim the grammar's root** only say what the kinds mean: their paths are stamped, and nothing is renamed and no portable API is made. Regex has one line, `(decimal_digits) @literal.number.integer`, and keeps the name `decimalDigits`. *Not built. Today a bindings file always makes a portable API, so generation stops until the root is claimed.*
+- **Bindings that don't claim the grammar's root** only say what the kinds mean: their paths are stamped, and nothing is renamed and no portable API is made. Regex has one line, `(decimal_digits) @literal.number.integer`, and keeps the name `decimalDigits`.
 
-  | `grammar.bindings.ts` beside `bindings.scm` | the root is claimed | generation |
+  Only `bindings.scm`, the written source, decides; `grammar.bindings.ts` is generated from it (the user, 2026-12-31: "The grammar.bindings.ts is supposed to be generated").
+
+  | `bindings.scm` | the grammar has | generation stops |
   | --- | --- | --- |
-  | yes | yes | renames and the portable API, as today |
-  | yes | no | stops, as today, so no language loses its portable API unnoticed |
-  | no | yes | asks for the file, as today |
-  | no | no | stamps the paths |
+  | claims the root | a generated `grammar.bindings.ts` with the renames, and a portable API | where that file is missing or stale; it names the command that writes it |
+  | doesn't claim the root | the stamped paths only | where a `grammar.bindings.ts` is left over |
 
   `bindings-inventory --write` writes no `grammar.bindings.ts` for bindings without the root.
 
 #### A qualified name as one text
 
-`t.qualifiedIdentifier('A.B.C')` builds what the nested config builds, `{ qualifier: { … }, name: 'C' }` with `A.B` on the left (the user, 2026-12-31: "the name's builder takes it"). *Not built. Today every one of these builders throws at a text with a mark, and the types of python's `dottedName` and rust's `qualifiedIdentifier` let it through.*
+`t.qualifiedIdentifier('A.B.C')` builds what the nested config builds, `{ qualifier: { … }, name: 'C' }` with `A.B` on the left (the user, 2026-12-31: "the name's builder takes it").
 
 | builder | mark | parts |
 | --- | --- | --- |
@@ -167,7 +159,7 @@ Neither can stand in for the other. A path can't say that go writes `0x` before 
 - **Each part is what its slot makes of a text.** Rust's `crate`, `self` and `super` need no rule: the left slot already takes them as kinds, so `crate::a` and `super::super::a` hold what the parser reads.
 - **A mark in front** means that nothing stands on the left, where the grammar allows that: rust's `::a::b` is `::a` with the name `b`, as parsed.
 - **Every part is a plain name.** `A<B>.C`, a part with a space and an empty part are refused, and the error names the part. A part with type arguments is built from nodes.
-- **A text without a mark** is refused where the grammar needs one. That changes one builder: rust's `qualifiedIdentifier('a')` writes `::a` today, which nobody reads from the call. It refuses `'a'` and takes `'::a'`, as part of this design (the user, 2026-12-31: "Let's fix this as part of that larger design").
+- **A text without a mark** is refused where the grammar needs one. So rust's `qualifiedIdentifier` refuses `'a'` and takes `'::a'`: that `'a'` would write `::a` is nothing a reader sees in the call (the user, 2026-12-31: "Let's fix this as part of that larger design").
 - **A third part where two fit** is refused at run time, and by the types in a text written at the call: go's `qualifiedType('a.b.C')`.
 - **A kind that no such text can spell** gets nothing: python's `memberType`, whose left end has type arguments.
 - **Default builders only.** The strict ones take nodes and the portable ones structures, as before.
@@ -182,26 +174,26 @@ Neither can stand in for the other. A path can't say that go writes `0x` before 
 
 #### A name from its parts
 
-*Direction by the user, 2026-12-31: "build.identifier (at the namespace level) would take one or more identifier.simple, and then route the output to identifier.simple or identifier.qualified as needed". Not built. That the direct API gets the call too and that `map(build.identifier)` is refused is the user's decision as well. The rest below is proposed.*
+*Direction by the user, 2026-12-31: "build.identifier (at the namespace level) would take one or more identifier.simple, and then route the output to identifier.simple or identifier.qualified as needed". That the direct API gets the call too and that `map(build.identifier)` is refused is the user's decision as well.*
 
 `build.identifier` stands for the family of names. One plain name gives `identifier.simple`, several give `identifier.qualified`:
 
-| call | today | then |
-| --- | --- | --- |
-| `build.identifier('a')` | `a` | the same |
-| `build.identifier('A', 'B', 'C')` | builds `A`; the others are lost without a word | `A.B.C`, in rust `A::B::C` |
-| `build.identifier('crate', 'a')` in rust | `crate` | `crate::a` |
-| `build.identifier('A.B')` | refused | refused: no mark is read from a text here |
-| `build.identifier()` | refused | refused |
-| `build.identifier.qualified({ qualifier: 'A', name: 'B' })` | c# and go only | all six languages |
+| call | builds |
+| --- | --- |
+| `build.identifier('a')` | `a` |
+| `build.identifier('A', 'B', 'C')` | `A.B.C`, in rust `A::B::C` |
+| `build.identifier('crate', 'a')` in rust | `crate::a` |
+| `build.identifier('A.B')` | refused: no mark is read from a text here |
+| `build.identifier()` | refused |
+| `build.identifier.qualified({ qualifier: 'A', name: 'B' })` | `A.B`, in all six languages |
 
 Each name is a text or a node of `identifier.simple`. The language writes its own mark, so one call works in every language. What a plain name can't say is said by the kind's own builder: a leading `::`, type arguments, c#'s `A::B`.
 
-**The number of names decides the type.** One name gives `Identifier.Simple`, as today, and still goes where only a plain name fits. Two or more give `Identifier.Qualified`. A spread `...parts` needs a type that has at least one name in it, and gives the union of the two; a `string[]` doesn't compile.
+**The number of names decides the type.** One name gives `Identifier.Simple`, as today, and still goes where only a plain name fits. Two or more give `Identifier.Qualified`. A spread `...parts` needs a type that has at least one name in it, the first of them a text, and gives the union of the two; a `string[]` doesn't compile. One node on its own is refused, as a leaf's builder takes text only.
 
 **A third name where two fit** is refused by the types and by the build: go's `build.identifier('a', 'b', 'c')`. C# isn't concerned, since its name of two parts, `A::B`, is a path of its own (`identifier.qualified.alias`), and this call never builds it.
 
-**Which kind it becomes, the slot decides.** The four languages without the builder today have several kinds on the path, and nothing says which one a name built on its own is:
+**Which kind it becomes, the slot decides.** Four languages have several kinds on the path:
 
 | language | the kinds, with the slots that hold each today |
 | --- | --- |
@@ -210,9 +202,8 @@ Each name is a text or a node of `identifier.simple`. The language writes its ow
 | rust | a path: 280; a type: 181; the type of a struct literal: 2 |
 | python | a dotted name: 19 and 2 more, by the place; a type after type arguments: 26, which no plain names can build |
 
-- **On its own** it is the kind whose binding says so, one for each language: typescript's `nested_identifier`, java's `scoped_identifier`, rust's `scoped_identifier`, python's `dotted_name`. The vocabulary marks the default form of a family with `DefaultForm`; this is the same mark for a path of several kinds, in the bindings.
-- **At a slot that holds another kind of the same path,** it becomes that kind, with the same parts, on both surfaces that take a name this way. The slot's own code does it, by one more `case` for the kind id, so a slot that fits pays nothing. Only a name of plain parts changes its kind. One with type arguments that the slot's kind has no place for is refused, as now.
-- *Today* the direct API lets such a node in, and the render throws: java's `fieldDeclaration({ type: scopedIdentifier(…) })` says `unknown kind id 265 (scoped_identifier) in UnannotatedTypeNode`.
+- **On its own** it is the kind whose binding says so, one for each language: typescript's `nested_identifier`, java's `scoped_identifier`, rust's `scoped_identifier`, python's `dotted_name`. The bindings mark it, `((scoped_identifier) @identifier.scoped.Path (#set! default))`.
+- **At a slot that holds another kind of the same path,** it becomes that kind, with the same parts, on both surfaces that take a name this way. The slot's placement does it, as it puts an expression into a statement, so a builder, a setter and an edit do the same, and java's `extends` takes the name too. Only a slot that holds another kind has the case. Kinds that share a builder share their stored form and need none: typescript's copies in types, rust's three, python's dotted names. So it is java's type names and typescript's name after `typeof` that change. The comments of the name stay. Only a name of plain parts changes its kind. One with type arguments that the slot's kind has no place for is refused, as now.
 - **In an expression** `a.b` is no qualified name in typescript, python, go, java and c#, but a member access, `build.expression.member`. There the slot refuses the name, as today: `expression.binary.arithmetic.add.left takes no identifier.qualified`. Rust's slots take it.
 
 **`names.map(build.identifier)`** builds each name today, because the index is ignored. With several names allowed, the index would arrive as a second one. So it is refused (the user, 2026-12-31: "Yes"):
@@ -230,6 +221,80 @@ The signature for one name ends in `...none: never[]`. Tried on a small declarat
 
 - *For it:* the number of arguments decides, so no text is read for its shape, and one spelling serves both surfaces.
 - *Against it:* there `identifier` is one kind of the grammar, and this makes it build another one. In go the result is a `qualifiedType`, which the call doesn't say.
+
+### Comments
+
+*Not built ([plan](../plans/2026-12-31-comments-in-an-edit.md)). Decided by the user, 2026-12-31, on [issue 1926](https://github.com/refactory-lang/sittir/issues/1926).*
+
+```ts
+fn.$update((draft, build) => {
+	draft.body.statements[0].$trivia.leading.push(build.comment('keep the order'));
+	draft.body.statements[1].expression.$trivia.leading.push(build.comment('why'));
+});
+```
+
+**The caller says where, `build.comment(text)` picks the form.** The sides `leading`, `trailing` and `inner` say where, as for any comment ("$leading/$trailing/$inner would still be used to determine where to place the block/doc/line comment"). The form follows from the place, which the edit knows ("the builder itself should have that path context \"ambiently\"").
+
+| the side | the form | typescript | python |
+| --- | --- | --- | --- |
+| `leading` of a part that starts a line | a line comment above it, one for each line of text | `// why⏎return y;` | `# why⏎return y` |
+| `trailing`, where the line ends behind the part | a line comment | `return y; // why` | `return y # why` |
+| any other, so inside a line | a block comment | `return /* why */ y;`, `f(a /* why */, b)` | the next row |
+| the same, but the language has no block comment, or it can't hold the text | the [lowering](2026-12-30-lowerings-design.md#7-the-lowerings-for-comments) for `block-comments`: line comments, at the [end of the line](2026-12-25-formatting-design.md#a-comment-that-ends-its-line) | `return y; // a⏎// b` for a text of two lines | `return y # why`, `while c: # why` |
+
+- **Python has no block comment** (the user: "build.comment calls block.comment which for python lowers to the line comments.....", and for its place "End of the line"). So the same edit works in all six languages.
+- **What a block comment can't hold** inside a line: a text with `*/`, and a text of several lines. JavaScript and go take a block comment over two lines for a line end: `return /* a⏎b */ y` returns `undefined`. Such a text becomes line comments. Where a line may end they stay, `f(a, // a⏎// b⏎b)`; elsewhere they go to the end of the line. *Until the writer can move them in typescript and go,* `build.comment` refuses such a text there and names the statement as the place for it.
+- **Picked when it is put on the side.** Right after `push`, the side shows the comment in its form. A part that the edit moves later has its comment picked again when the edit ends. A comment kept in a variable has no form yet, and put on two sides it gets one for each.
+- **A bare text is the same** (the user: "Yes, the same"): `leading.push('why')` means `leading.push(build.comment('why'))`. A text that brings its mark, `'// why'` or `'/* why */'`, states its form. (Today a bare text becomes `//why` in every place.)
+- **One space** stands between the mark and the text, unless the text brings one. The builders of one form, such as `comment.line`, take the text as it is.
+- **Outside an edit there is no place yet,** so `build.comment(text)` gives a line comment there, as today.
+
+**A side takes only a comment that can stand there** (the user: "leading/trailing shouldn't accept that as a kind in the slot"). A line comment in front of the value of typescript's `return y;` would end the statement, so that side takes a block comment and no line comment. A draft refuses comments at some places already ("holds no comment of the kind … before it", where the text would not be read as a comment); this is the same refusal for one more reason. The error names the side and `build.comment(text)`.
+
+| who can see it | typescript, go | python |
+| --- | --- | --- |
+| **the type of the side,** where the slot alone tells | before the value of `return`: no line comment | before and after what a statement holds outside of brackets, as the value of `return` or the condition of `while`: no comment by its form. In a call's arguments: any |
+| **the edit,** where only the place tells, when the comment is put there, and again when the edit ends if its part was moved | before the `a` of `return a + b` | before the `a` of `x = a + b`, but not of `x = (a + b)` |
+| **only the writer,** where the place isn't known | a node that stands alone | the same |
+
+**What counts as put there:** what a caller puts on a side of a draft, by `push`, `splice` or an assignment, as a node or as a text that states its form (`leading.push('// c')`). A type can't look into a text, so for a text it is always the edit that refuses. A comment is not put there but came with its node in these cases, and none of them refuses it:
+
+| | then |
+| --- | --- |
+| `node.$trivia.with({ leading: ['// c'] })`, or the root of a `$withEdits` | the result stands alone, so its place isn't known |
+| a node with such a comment given to a builder's config, a setter, `$with.slot(…)` or a slot of a draft, or moved within a draft | the comment is carried |
+
+The writer moves a carried comment to the [end of the line](2026-12-25-formatting-design.md#a-comment-that-ends-its-line) where it can't stay. *Until its part for a language is built, such a comment prints as it does today:* `return // c⏎y` in typescript and go. That is then the one way left to that output. Python's part comes first.
+
+An accepted comment is written as the [formatting spec](2026-12-25-formatting-design.md#a-comment-that-ends-its-line) says, so a line comment still goes past a `;` or `,` right behind it.
+
+**Each fact has one source:**
+
+| fact | source |
+| --- | --- |
+| whether a line may end at a gap | derived once per gap ([formatting, section 7](2026-12-25-formatting-design.md#7-what-an-option-may-not-do)); in python, whether a bracket is open around the place |
+| whether a part starts a line, and whether one ends behind it | the source around a part that was read; for a new one, what its list puts between two items |
+| whether the language has the form | the claim of `comment.block` in its bindings |
+
+A language's edits hold these as generated code, never as a table.
+
+**The builders of the forms are named by their paths,** and the names come from `bindings.scm`, through the generated `grammar.bindings.ts` (the user: "those paths should be added to grammar.bindings.ts automatically from bindings.scm"). No name of a form is written by hand.
+
+| path claimed in `bindings.scm` | builder | languages | today |
+| --- | --- | --- | --- |
+| `comment.line` | `comment.line(text)` | all six | `comment.line`; rust `comment.lineComment`, c# `comment.arm1`, java `lineComment`, python `comment` |
+| `comment.block` | `comment.block(text)` | all but python | `comment.block`; rust `comment.blockComment`, c# `comment.arm2`, java `blockComment` |
+| `comment.block.doc` | `comment.block.doc(text)` | typescript, java, rust, c# | by hand: `comment.block('* …')` |
+| `comment.line.doc` | `comment.line.doc(text)` | rust, c# | rust: a builder for each mark; c#: by hand |
+
+- **Java gets `comment`.** Today it has none, so its sides take no comment as text at all: "this grammar has no ir.comment".
+- **A doc builder writes its marks:** `comment.block.doc('Adds two numbers.')` gives `/** Adds two numbers. */`, and over several lines the column of `*`. It stands on lines of its own above the part.
+
+*Open: one name, `comment.doc`, for the form a language documents with. No bindings claim such a path.*
+
+**Tried** on 1,846 nodes of real code, with a line comment above what starts a line and a block comment inside a line: typescript, go and python are the same code to their own parsers, and rustfmt reads rust's. Python's end of the line was tried on [issue 1835](https://github.com/refactory-lang/sittir/issues/1835#issuecomment-8237577367): right in 1,116 of 1,119 places, and in the other 3 the comment goes on to the next real line end. The [scripts](../probes/2026-12-31-comment-forms/README.md) of the first test.
+
+**Prior art.** Babel's `addComment(node, side, text, line?)` writes a block comment unless the caller asks for a line; the caller picks the side. LibCST gives a comment to a statement or a bracket and to no expression, so python's rule is in its types. recast puts parentheses around a `return` value with a comment, which would add a node. ts-morph has `addJsDoc(text)` for a declaration. None of them picks the form by the place.
 
 ### Which kind a node goes into
 

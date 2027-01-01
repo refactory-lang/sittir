@@ -177,7 +177,7 @@ export {
 	coerceToStringLiteralEncoding as buildStringLiteralEncoding,
 	coerceToRawStringLiteral as buildRawStringLiteral,
 	coerceToRawStringLiteralText as buildRawStringLiteralText,
-	coerceToIdentifier as buildIdentifier,
+	coerceNamesToIdentifier as buildIdentifier,
 	coerceToPreprocIf as buildPreprocIf,
 	coerceToPreprocIfText2 as buildPreprocIfText2,
 	coerceToPreprocElse as buildPreprocElse,
@@ -383,7 +383,7 @@ export const realLiteralPoint$seated: Seat<
 	false,
 	false,
 	{ integer: true; fraction: true; exponent: true },
-	'marker' | 'exponent'
+	'exponent'
 > = K.realLiteralPoint$branch(C.coerceToRealLiteralPoint);
 
 export const realLiteralLeadingPoint$seated: Seat<
@@ -392,7 +392,7 @@ export const realLiteralLeadingPoint$seated: Seat<
 	false,
 	false,
 	{ fraction: true; exponent: true },
-	'marker' | 'exponent'
+	'exponent'
 > = K.realLiteralLeadingPoint$branch(C.coerceToRealLiteralLeadingPoint);
 
 export const interpolatedStringExpressionRaw$seated: Seat<

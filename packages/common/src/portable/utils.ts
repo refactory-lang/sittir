@@ -5,3 +5,4 @@ export { blockedBy, heldItems, contentText, carry, lostIn, handed, settled, with
 export { Carrying, anchoredValues, asList, delimitersOf, isNode, keywordItems, PresentKeyword, presentItems, valueKind, valueText } from './slot-values.ts';
 export { storedSlotRead } from '../stored-slot.ts';
 export { counted } from '../engine-scope.ts';
+export { nameOfParts } from '../name-parts.ts';

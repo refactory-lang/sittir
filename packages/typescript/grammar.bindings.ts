@@ -2,7 +2,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
 import { enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = '097c5586a39cccaec1a9fe9aab5b4ff8f0704db6733f8cef6b1b59f68c9382cb';
+export const hash = '82258eaca44af6bafe4d84b53899f1c944709a2f0de19e383c0d4db47c69649f';
 
 export const renames = {
 	program: 'file',
@@ -139,17 +139,21 @@ export default grammar(
 			_parameter_name: { '0/0': field('attributes'), '4': field('name') },
 			_parameter_name_without_receiver: { '0/0': field('attributes'), '4': field('name') },
 			_type_nested_identifier: { '0': field('qualifier'), '2': field('name') },
-			abstract_class_declaration: { '0/0': field('attributes'), '1': field('abstract') },
+			abstract_class_declaration: {
+				'0/0/0': field('attributes'),
+				'0/1': field('abstract'),
+				'1/0/0': field('attributes'),
+				'1/1': field('abstract')
+			},
 			abstract_method_signature_plain: { '3/0': field('generator') },
 			as_expression: { '2': field('type') },
-			asserts: { '0': field('asserts') },
 			assignment_pattern: { '0': field('name'), '2': field('default') },
 			call_expression_call: { '0/0': field('callee') },
 			call_expression_member: { '0': field('callee'), '1': field('optional_chain') },
 			call_expression_template_call: { '0': field('callee') },
 			class: { '0/0': field('attributes') },
 			class_declaration: { '0/0': field('attributes') },
-			conditional_type: { '0': field('check_type'), '2': field('extends_type') },
+			conditional_type: { '0/0': field('check_type'), '0/2': field('extends_type') },
 			constructor_declaration: { '0/0': field('attributes') },
 			constructor_signature: { '0/0': field('attributes') },
 			export_assignment_default: { '0/0': field('attributes') },
@@ -171,7 +175,7 @@ export default grammar(
 			import_specifier: { '0/0': field('type_only') },
 			import_statement: { '1': field('type_only'), '3/0': field('attributes') },
 			import_type: { '2': field('module') },
-			infer_type: { '2/0/1': field('bounds') },
+			infer_type: { '0/2/0/1': field('bounds') },
 			instantiation_expression: { '0': field('function') },
 			intersection_type_list: [
 				{ '0': field('types'), '1/0/1': field('types') },

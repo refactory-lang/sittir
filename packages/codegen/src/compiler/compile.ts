@@ -77,6 +77,15 @@ export async function compileGrammar(cfg: CompileGrammarConfig): Promise<Compila
 	};
 }
 
+export function withOwnModel(compilation: Compilation): Compilation {
+	const { grammar, evaluated, generatedIdTables } = compilation;
+	const collected = collectGrammarDiagnosticsForGrammar({ rawGrammar: evaluated, generatedIdTables });
+	const { raw, linked, normalized, nodeMap, compilerDiagnostics, slotGroupingDiagnostics } = collected;
+	if (compilation.nodeMap.unbound === true) nodeMap.unbound = true;
+	completeNodeMap(collected, grammar);
+	return { ...compilation, raw, linked, normalized, nodeMap, diagnostics: compilerDiagnostics, slotGroupingDiagnostics };
+}
+
 export function completeNodeMap({ raw, linked, nodeMap }: ReturnType<typeof collectGrammarDiagnosticsForGrammar>, grammar: string): void {
 	hydrateSlotRefs(nodeMap, {
 		inline: new Set(raw.inline),

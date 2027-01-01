@@ -132,6 +132,11 @@ interface UpdatedListModule {
 	updatedLists(engine: Engine): { timed(n: number): Promise<{ steps: Readonly<Record<string, number>>; sha256: string }> };
 }
 
+interface PlainNamesModule {
+	readonly PLAIN_NAMES: number;
+	plainNames(direct: Engine, portable: Engine): { timed(): { steps: Readonly<Record<string, number>>; sha256: string } };
+}
+
 interface HeldModule {
 	settle(): Promise<void>;
 	heldTrees(
@@ -164,9 +169,10 @@ export interface TreeRequest {
 	readonly storage: NodeStorage;
 }
 
-export const engineOf = async (request: TreeRequest): Promise<Engine> =>
-	((await import(pathToFileURL(`${request.tree}/packages/${request.grammar}/dist/index.js`).href)).default as { createEngine(options: { nodeStorage: NodeStorage }): Promise<Engine> }).createEngine({
-		nodeStorage: request.storage
+export const engineOf = async (request: TreeRequest, api?: 'portable'): Promise<Engine> =>
+	((await import(pathToFileURL(`${request.tree}/packages/${request.grammar}/dist/index.js`).href)).default as { createEngine(options: { nodeStorage: NodeStorage; api?: 'portable' }): Promise<Engine> }).createEngine({
+		nodeStorage: request.storage,
+		...(api === undefined ? {} : { api })
 	});
 
 export const addonOf = <T>(request: TreeRequest): T => createRequire(import.meta.url)(`${request.tree}/packages/${request.grammar}/native/index.cjs`) as T;
@@ -347,6 +353,23 @@ async function rustWorkload(request: WorkloadRequest, engine: Engine): Promise<W
 					identity.push({ name: updatedListName(n), rendered: sha256 });
 				}
 				return { values, identity, entries: () => identity.map(({ name, rendered }) => ({ name, rendered, edits: {} })) };
+			}
+		};
+	}
+	if (request.kind === 'names') {
+		const { PLAIN_NAMES, plainNames } = await scriptModule<PlainNamesModule>('scripts/ci/paired-refs/plain-names.mjs');
+		const names = plainNames(engine, await engineOf(request, 'portable'));
+		const name = `${PLAIN_NAMES} plain names`;
+		return {
+			calibrated: true,
+			warmup: () => void names.timed(),
+			sample: () => {
+				const { steps, sha256 } = names.timed();
+				return {
+					values: Object.fromEntries(Object.entries(steps).map(([step, ms]) => [`${name}.${step}`, ms])),
+					identity: { name, rendered: sha256 },
+					entries: () => [{ name, rendered: sha256, edits: {} }]
+				};
 			}
 		};
 	}

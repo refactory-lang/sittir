@@ -4,6 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { evaluateSittirGrammar } from '../../../__tests__/helpers/sittir-grammar.ts';
 import { compileGrammar } from '../../compile.ts';
 import { grammarPackage } from '../../../grammars.ts';
+import { SEQ } from '@sittir/model/rule-types'; // @rule-type-consts
+import { stampFullForms } from '../full-form.ts';
 import { AbstractAssembledCompound, storageNodeOf } from '../node-map.ts';
 import type { NodeMap } from '../../types.ts';
 
@@ -77,5 +79,19 @@ describe('full form stamp', () => {
 			['a', 'b', 'f', 'n', 'r', 't', 'v', '\\', "'", '"'].map((text) => [text, undefined])
 		);
 	}, COMPILE_TIMEOUT);
-});
 
+	it('keeps what has to follow an opening, and stops where nothing can test it', async () => {
+		const rust = await nodeMapOf('rust');
+		const kind = 'block_comment_doc_outer';
+		expect(fullFormOf(rust, kind)).toEqual({ open: { texts: ['*'], followedBy: '[^*\\/]' }, close: { texts: [''] } });
+		const { nodes, normalizedRules: rules, wordMatcher } = rust;
+		const rule = rules[kind]!;
+		if (rule.type !== SEQ) throw new Error(`'${kind}' is no sequence`);
+		const repeated = { ...rules, [kind]: { ...rule, members: [...rule.members, ...rule.members.slice(1)] } };
+		try {
+			expect(() => stampFullForms({ nodes, rules: repeated }, wordMatcher)).toThrow(`'${kind}' holds a text that counts only before certain text`);
+		} finally {
+			stampFullForms({ nodes, rules }, wordMatcher);
+		}
+	}, COMPILE_TIMEOUT);
+});
