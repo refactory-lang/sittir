@@ -2,7 +2,7 @@ import type { SideOwners } from '../built-arena.ts';
 import { hexFloatValue, holdsDecimal, holdsHexFloat, integerValue } from '../number.ts';
 import type { ErrorRegion, NodeTrivia, PortableCarried, PortableCarry, UnitSidesWire } from '@semmetree/types';
 import { coordinateOf, nodeText, parseErrorsOf, sidesOf, unitSidesOf } from '../node-data.ts';
-import { sideRead, unitSideRead } from '../sides.ts';
+import { sideHeld, unitSideRead } from '../sides.ts';
 import { arenaRefOf } from '../built-ref.ts';
 import { TRIVIA_SIDES } from '../trivia.ts';
 import { owners } from '../side-owners.ts';
@@ -295,7 +295,7 @@ const ownCommentsOn = (node: object, isComment: (kind: number) => boolean): Comm
 	let found: Comments | undefined;
 	for (const side of TRIVIA_SIDES) {
 		if (sides[side] === undefined) continue;
-		const comments = commentViews(sideRead(node, handle, side), isComment);
+		const comments = commentViews(sideHeld(node, handle, side), isComment);
 		if (comments.length > 0) (found ??= {})[side] = comments;
 	}
 	return found;

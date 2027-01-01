@@ -21809,14 +21809,6 @@ const read133 = (
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, []);
-	if (blocked === 'opaque')
-		throw new Error(
-			"portable read: typescript's " +
-				'comment_line' +
-				' token ' +
-				JSON.stringify(node.$verbatim) +
-				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
-		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	return comment_line$133(node, held, placed, carried, mode, extra);
@@ -21831,14 +21823,6 @@ const read134 = (
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, []);
-	if (blocked === 'opaque')
-		throw new Error(
-			"portable read: typescript's " +
-				'comment_block' +
-				' token ' +
-				JSON.stringify(node.$verbatim) +
-				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
-		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf134(node)) {
@@ -22146,14 +22130,6 @@ const read173 = (
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, []);
-	if (blocked === 'opaque')
-		throw new Error(
-			"portable read: typescript's " +
-				'html_comment' +
-				' token ' +
-				JSON.stringify(node.$verbatim) +
-				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
-		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	return comment_html$173(node, held, placed, carried, mode, extra);

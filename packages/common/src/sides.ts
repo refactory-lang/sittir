@@ -101,8 +101,12 @@ function refuseInner(node: object, facts: TriviaFacts): void {
 }
 
 export function sideRead(node: object, handle: EngineHandle | undefined, side: TriviaSideName): readonly TriviaEntry[] {
+	if (side === 'inner' && handle !== undefined) refuseInner(node, handle.current.trivia);
+	return sideHeld(node, handle, side);
+}
+
+export function sideHeld(node: object, handle: EngineHandle | undefined, side: TriviaSideName): readonly TriviaEntry[] {
 	if (handle === undefined) throw new Error(NO_ENGINE);
-	if (side === 'inner') refuseInner(node, handle.current.trivia);
 	return entryViews(node, handle, sideEntries(node, side), side);
 }
 

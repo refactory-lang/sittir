@@ -911,7 +911,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			const kept_ = ret(call(value('kept'), id('node'), object(pair('reason', id('blocked'))), id('carried')));
 			guards.push(
 				constant('blocked', blocked),
-				...(input.tokens[kind] === undefined ? [when(binary(id('blocked'), '===', str('opaque')), opaqueError(input.kindNames[kind] ?? `kind ${kind}`))] : []),
+				...(input.tokens[kind] === undefined && !commentKinds.includes(kind) ? [when(binary(id('blocked'), '===', str('opaque')), opaqueError(input.kindNames[kind] ?? `kind ${kind}`))] : []),
 				when(binary(id('blocked'), '!==', id('undefined')), kept_)
 			);
 		});
@@ -979,11 +979,15 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 	const settledBy = (at: Expression, result: Expression) => call(value('settled'), at, result, id('carried'), ...(throughCases.length === 0 ? [] : [id('readThrough')]));
 	const isWrapper = (): Operand => paren(kindIn(dot(id('node'), '$type'), wrappers));
 	const dispatched = (node: Expression) => call(id('dispatchNode'), node, id('container'), id('held'), id('carried'), id('mode'), id('fold'), id('extra'));
-	const settledRead = settledBy(id('node'), dispatched(call(value('handed'), id('node'))));
+	const settledRead = () => settledBy(id('node'), dispatched(call(value('handed'), id('node'))));
+	const builtAsPlainObject = [...armsByKind].flatMap(([kind, arms]) => (arms.every(({ arm }) => arm.builder === undefined && arm.seated === 'config') ? [kind] : [])).sort((a, b) => a - b);
+	const commentedRead = () => call(value('commented'), id('node'), settledRead(), id('isComment'), id('read'), id('carried'));
 	const settledNode =
 		commentKinds.length === 0
-			? settledRead
-			: call(value('commented'), id('node'), settledRead, id('isComment'), id('read'), id('carried'));
+			? settledRead()
+			: builtAsPlainObject.length === 0
+				? commentedRead()
+				: ternary(paren(kindIn(dot(id('node'), '$type'), builtAsPlainObject)), settledRead(), commentedRead());
 	const commentTest = commentKinds.length === 0 ? [] : [constant('isComment', lambda(kindIn(id('kind'), commentKinds), 'kind'))];
 	const readNode = constant(
 		'readNode',

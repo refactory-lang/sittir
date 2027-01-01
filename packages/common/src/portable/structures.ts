@@ -6,7 +6,8 @@ import { commentOncePlaced, currentHandle, placeOnceBuilt, type Placing } from '
 import { DraftNode, draftInScope, type DraftSession } from '../draft.ts';
 import { sidesOf } from '../node-data.ts';
 import { startsApart } from './placement.ts';
-import { handleOf } from '../utils.ts';
+import { handleOf, isEmptyNode, storesNothingIn } from '../utils.ts';
+import type { AnyUntypedNode, TriviaFacts } from '@semmetree/types';
 import { literalValueIs, statedTextOf } from './facts.ts';
 import { itemsAt, rowsOf } from './project-values.ts';
 import { hasKind } from './slot-values.ts';
@@ -135,7 +136,13 @@ type StructureKinds = (kind: number) => boolean;
 
 const childrenOf = (node: Built): readonly Built[] => rowsOf(node).flatMap((row) => itemsAt(node, row).filter(hasKind));
 
-const innerHolder = (node: Built, takes: (kind: number) => boolean, isStructure: StructureKinds, draft: DraftSession | undefined): Built | undefined => {
+const holdsNothing = (node: Built, draft: DraftSession | undefined, facts: TriviaFacts): boolean => {
+	if (draft === undefined) return isEmptyNode(node as unknown as AnyUntypedNode);
+	const data = draft.dataOf(node as unknown as DraftNode);
+	return data.form !== 'slots' || storesNothingIn({ $type: data.kind, ...data.slots } as unknown as AnyUntypedNode, facts.innerRegions.get(data.kind), facts.namedUnits);
+};
+
+const innerHolder = (node: Built, takes: (kind: number) => boolean, isStructure: StructureKinds, draft: DraftSession | undefined, facts: TriviaFacts): Built | undefined => {
 	if (takes(node.$type)) return node;
 	let level: readonly Built[] = [node];
 	while (level.length > 0) {
@@ -144,7 +151,7 @@ const innerHolder = (node: Built, takes: (kind: number) => boolean, isStructure:
 		for (const each of level) {
 			const children = draft === undefined ? childrenOf(each) : (draft.childrenOf(each as unknown as DraftNode) as unknown as readonly Built[]);
 			if (takes(each.$type)) {
-				if (children.length === 0 && (draft === undefined ? sidesOf(each) : draft.sidesOf(each))?.inner === undefined) holder = each;
+				if (children.length === 0 && holdsNothing(each, draft, facts) && (draft === undefined ? sidesOf(each) : draft.sidesOf(each))?.inner === undefined) holder = each;
 			} else if (each === node || !isStructure(each.$type)) below.push(...(draft === undefined ? children : children.filter((child) => (child as object) instanceof DraftNode)));
 		}
 		if (holder !== undefined) return holder;
@@ -278,11 +285,14 @@ export const commentedBuild = <N>(node: N, input: unknown, comment: CommentNodes
 	return given === undefined ? node : attachGiven(node, input as object, given, comment, isStructure, path);
 };
 
+const isPlainObject = (node: unknown): boolean => typeof node === 'object' && node !== null && !(node instanceof DraftNode) && (node as { readonly $type?: unknown }).$type === undefined && !isLeafLiteral(node);
+
 const attachGiven = <N>(node: N, input: object, given: unknown, comment: CommentNodes, isStructure: StructureKinds, path: string | undefined): N => {
 	const trivia = sidesGiven(given);
-	if (typeof node === 'number') {
+	if (typeof node === 'number' || isPlainObject(node)) {
 		if (Object.values(trivia).every((entries) => entries === undefined || entries.length === 0)) return node;
-		throw new Error(`${path ?? (input as { readonly $path?: string }).$path} holds no comments: it is written as a bare word, so put the comment on the statement that holds it`);
+		const written = typeof node === 'number' ? 'written as a bare word' : 'built as part of the node that holds it';
+		throw new Error(`${path ?? (input as { readonly $path?: string }).$path} holds no comments: it is ${written}, so put the comment on the statement that holds it`);
 	}
 	const ends: object[] = [];
 	const nodesOf = (side: TriviaSideName, beside: boolean): unknown[] =>
@@ -307,7 +317,7 @@ const attachGiven = <N>(node: N, input: object, given: unknown, comment: Comment
 	const draft = built instanceof DraftNode ? draftInScope()! : undefined;
 	const handle = handleOf(built) ?? currentHandle()!;
 	const { innerKinds, kindName } = handle.current.trivia;
-	const holder = (trivia.inner?.length ?? 0) === 0 ? undefined : innerHolder(built, (kind) => innerKinds.has(kindName(kind)!), isStructure, draft);
+	const holder = (trivia.inner?.length ?? 0) === 0 ? undefined : innerHolder(built, (kind) => innerKinds.has(kindName(kind)!), isStructure, draft, handle.current.trivia);
 	const inner = nodesOf('inner', holder === undefined);
 	const leading = [...nodesOf('leading', true), ...(holder === undefined ? inner : [])];
 	const trailing = nodesOf('trailing', true);

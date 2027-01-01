@@ -682,6 +682,18 @@ const kinds16 = (kind: number): any => {
 };
 const kinds17 = (kind: number): any => {
 	switch (kind) {
+		case 377:
+		case 433:
+		case 434:
+		case 435:
+		case 449:
+			return true;
+		default:
+			return false;
+	}
+};
+const kinds18 = (kind: number): any => {
+	switch (kind) {
 		case 157:
 		case 167:
 		case 168:
@@ -694,7 +706,7 @@ const kinds17 = (kind: number): any => {
 			return false;
 	}
 };
-const kinds18 = (kind: number): any => {
+const kinds19 = (kind: number): any => {
 	switch (kind) {
 		case 431:
 		case 432:
@@ -26380,14 +26392,6 @@ const read157 = (
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, []);
-	if (blocked === 'opaque')
-		throw new Error(
-			"portable read: rust's " +
-				'line_comment_regular' +
-				' token ' +
-				JSON.stringify(node.$verbatim) +
-				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
-		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	return comment_text$157(node, held, placed, carried, mode, extra);
@@ -26460,14 +26464,6 @@ const read167 = (
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, []);
-	if (blocked === 'opaque')
-		throw new Error(
-			"portable read: rust's " +
-				'_block_comment_content' +
-				' token ' +
-				JSON.stringify(node.$verbatim) +
-				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
-		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	return comment_text$167(node, held, placed, carried, mode, extra);
@@ -26482,14 +26478,6 @@ const read168 = (
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, []);
-	if (blocked === 'opaque')
-		throw new Error(
-			"portable read: rust's " +
-				'doc_comment' +
-				' token ' +
-				JSON.stringify(node.$verbatim) +
-				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
-		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	return comment_text$168(node, held, placed, carried, mode, extra);
@@ -29118,14 +29106,6 @@ const read337 = (
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, []);
-	if (blocked === 'opaque')
-		throw new Error(
-			"portable read: rust's " +
-				'line_comment' +
-				' token ' +
-				JSON.stringify(node.$verbatim) +
-				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
-		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf337(node)) {
@@ -29149,14 +29129,6 @@ const read340 = (
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, []);
-	if (blocked === 'opaque')
-		throw new Error(
-			"portable read: rust's " +
-				'block_comment' +
-				' token ' +
-				JSON.stringify(node.$verbatim) +
-				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
-		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	switch (pathOf340(node)) {
@@ -29786,14 +29758,6 @@ const read408 = (
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, []);
-	if (blocked === 'opaque')
-		throw new Error(
-			"portable read: rust's " +
-				'line_comment_extra_slashes' +
-				' token ' +
-				JSON.stringify(node.$verbatim) +
-				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
-		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	return comment_text$408(node, held, placed, carried, mode, extra);
@@ -29808,14 +29772,6 @@ const read413 = (
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, []);
-	if (blocked === 'opaque')
-		throw new Error(
-			"portable read: rust's " +
-				'block_comment_regular' +
-				' token ' +
-				JSON.stringify(node.$verbatim) +
-				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
-		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	return comment_text$413(node, held, placed, carried, mode, extra);
@@ -32370,7 +32326,7 @@ const readContainer449 = (node: any, carried: ((node: any, carry: any) => unknow
 					: read(seated, inner, 1, fold3)
 	);
 };
-const isComment = (kind: number) => kinds17(kind);
+const isComment = (kind: number) => kinds18(kind);
 const readThrough = (kind: number, accessor: any): any => {
 	switch (kind) {
 		case 200:
@@ -32893,15 +32849,17 @@ const readNode = (
 	fold?: ((kind: number) => number | undefined) | undefined,
 	extra?: any
 ): any =>
-	kinds18(node.$type)
+	kinds19(node.$type)
 		? dispatchNode(node, container, held, carried, mode, fold, extra)
-		: commented(
-				node,
-				settled(node, dispatchNode(handed(node), container, held, carried, mode, fold, extra), carried, readThrough),
-				isComment,
-				read,
-				carried
-			);
+		: kinds17(node.$type)
+			? settled(node, dispatchNode(handed(node), container, held, carried, mode, fold, extra), carried, readThrough)
+			: commented(
+					node,
+					settled(node, dispatchNode(handed(node), container, held, carried, mode, fold, extra), carried, readThrough),
+					isComment,
+					read,
+					carried
+				);
 const readId = (node: any): any => {
 	switch (node) {
 		case 118:
@@ -32927,7 +32885,7 @@ const read = (
 			: typeof node === 'number'
 				? readId(node)
 				: isNode(node)
-					? erred(node) && !kinds18(node.$type)
+					? erred(node) && !kinds19(node.$type)
 						? kept(node, { reason: 'error' }, carried)
 						: readNode(node, undefined, undefined, carried, mode, fold)
 					: node;

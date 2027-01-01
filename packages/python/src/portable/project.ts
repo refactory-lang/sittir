@@ -10061,14 +10061,6 @@ const read74 = (
 	extra?: any
 ): any => {
 	const blocked = blockedBy(node, [], readOnly);
-	if (blocked === 'opaque')
-		throw new Error(
-			"portable read: python's " +
-				'comment' +
-				' token ' +
-				JSON.stringify(node.$verbatim) +
-				' reads verbatim, but the grammar writes it as its own rule, which is its interior, so its text cannot fail it: a defect in the interior read'
-		);
 	if (blocked !== undefined) return kept(node, { reason: blocked }, carried);
 	const placed = undefined;
 	return comment_line$74(node, held, placed, carried, mode, extra);
@@ -14332,13 +14324,15 @@ const readNode = (
 ): any =>
 	node.$type === 186 || node.$type === 341
 		? dispatchNode(node, container, held, carried, mode, fold, extra)
-		: commented(
-				node,
-				settled(node, dispatchNode(handed(node), container, held, carried, mode, fold, extra), carried, readThrough),
-				isComment,
-				read,
-				carried
-			);
+		: node.$type === 314
+			? settled(node, dispatchNode(handed(node), container, held, carried, mode, fold, extra), carried, readThrough)
+			: commented(
+					node,
+					settled(node, dispatchNode(handed(node), container, held, carried, mode, fold, extra), carried, readThrough),
+					isComment,
+					read,
+					carried
+				);
 const readId = (node: any): any => {
 	switch (node) {
 		case 64:
