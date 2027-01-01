@@ -3043,7 +3043,7 @@ By kind id, the kinds whose read can be kept whole as `opaque`. A lexed token th
 
 ### `packages/model/src/portable-table.ts::PortableNameParts`
 
-How `build.identifier` builds a qualified name from several names: the `path` it builds and that path's two members, the path of a plain name and its kinds, `most` where only that many names fit, and `wrapsFirst` where the first name is a qualified name of one part. The slots read it too, to turn a name of plain parts into the kind they hold.
+How `build.identifier` builds a qualified name from several names: the `path` it builds and that path's two members, the path of a plain name and its kinds, and `most` where only that many names fit. The slots read it too, to turn a name of plain parts into the kind they hold.
 
 ### `packages/model/src/portable-table.ts::PortableDelimiterToken`
 

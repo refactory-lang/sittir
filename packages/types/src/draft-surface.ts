@@ -1,6 +1,6 @@
 import type { ArgsOf } from './index.ts';
 import type { GrammarTriviaEntry, TriviaItem } from './core-types.ts';
-import type { Admit, NodeMarker, NoMoreNames, Seat } from './node-surface.ts';
+import type { Admit, NamesFromText, NodeMarker, NoMoreNames, Seat, SeveralNames, SpreadNames } from './node-surface.ts';
 import type { ClearedBy, FlatHint, FlatKeyNames, FlatOf, IntersectionOf, IsBroadNumber, ListViewHint, SlotHintsOf, SlotInput, SlotOptional, SlotRest } from './slot-hints.ts';
 
 declare const DraftMember: unique symbol;
@@ -41,9 +41,10 @@ type TextSeat<F extends (...args: never[]) => unknown> = <const A extends readon
 
 type AfterOneName<Args> = Args extends readonly [string, ...infer None] ? (number extends None['length'] ? (None[number] extends NoMoreNames<infer Words> ? [Words] : never) : never) : never;
 
-interface NamesSeat<Names extends readonly unknown[], Words, One, Several> {
-	(...names: { [I in keyof Names]: WithDrafts<Names[I]> | DraftNodeOf<One> }): DraftNodeOf<Several>;
-	<const W extends string>(text: [W] extends Words ? never : W, ...none: NoMoreNames[]): DraftNodeOf<One>;
+interface NamesSeat<Name, Most extends number, Words, One, Several> {
+	(...names: SeveralNames<Name, Most>): DraftNodeOf<Several>;
+	<A extends NamesFromText<Name, Most>>(...names: A & SpreadNames<A>): DraftNodeOf<One> | DraftNodeOf<Several>;
+	<const W extends string>(text: Exclude<W, Words>, ...none: NoMoreNames[]): DraftNodeOf<One>;
 }
 
 type DraftSeat<F extends (...args: never[]) => unknown> = [ArgsOf<F>] extends [readonly [text: string]]
@@ -51,7 +52,7 @@ type DraftSeat<F extends (...args: never[]) => unknown> = [ArgsOf<F>] extends [r
 	: [AfterOneName<ArgsOf<F>>] extends [never]
 		? Seat<Extract<WithDrafts<ArgsOf<F>>, readonly unknown[]>, DraftNodeOf<ReturnType<F>>>
 		: F extends { (...names: infer Names extends readonly unknown[]): infer Several; (...spread: any): any; (text: any, ...none: any): infer One }
-			? NamesSeat<Names, AfterOneName<ArgsOf<F>>, One, Several>
+			? NamesSeat<WithDrafts<Names[number]> | DraftNodeOf<One>, Names['length'], AfterOneName<ArgsOf<F>>[0], One, Several>
 			: never;
 
 /**

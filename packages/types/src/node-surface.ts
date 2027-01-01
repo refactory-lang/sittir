@@ -577,7 +577,7 @@ export type SeveralNames<Name, Most extends number = number> = number extends Mo
  * @typeParam Name - one name: its text, or a node of a plain name.
  * @typeParam Most - how many names the language's qualified name has at most, `2` or any number.
  */
-export type NamesFromText<Name, Most extends number = number> = number extends Most ? [text: string, ...names: Name[]] : [text: string, name?: Name];
+export type NamesFromText<Name, Most extends number = number> = number extends Most ? [text: string, ...names: Name[]] : [text: string] | [text: string, name: Name];
 
 /**
  * What a call of a builder of names intersects its spread arguments `A` with: `never` where they are exactly one name.

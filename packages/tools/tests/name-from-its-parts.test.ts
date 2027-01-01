@@ -32,9 +32,14 @@ describe.each(['object', 'arena'] as const)('build.identifier with several names
 		expect(ts.build.identifier('A', 'B').$type).toBe(ts.build.identifier.qualified({ qualifier: 'A', name: 'B' }).$type);
 		expect(jv.build.identifier('A', 'B').$type).toBe(jv.build.identifier.qualified({ qualifier: 'A', name: 'B' }).$type);
 		expect(rs.build.identifier('A', 'B').$type).toBe(rs.build.identifier.qualified({ qualifier: 'A', name: 'B' }).$type);
-		const dotted = py.build.identifier.qualified({ qualifier: py.build.identifier.qualified({ name: 'A' }), name: 'B' });
-		expect(py.build.identifier('A', 'B').$type).toBe(dotted.$type);
-		expect(textOf(dotted)).toBe('A.B');
+		const leaf = py.build.identifier('A') as never;
+		for (const qualifier of ['A', leaf, { $path: 'identifier.simple', $value: 'A' }, { $path: 'identifier.qualified', name: 'A' }, py.build.identifier.qualified({ name: 'A' })] as const) {
+			const dotted = py.build.identifier.qualified({ qualifier, name: 'B' });
+			expect(textOf(dotted)).toBe('A.B');
+			expect(dotted.$type).toBe(py.build.identifier('A', 'B').$type);
+			expect(dotted.qualifier()?.$type).toBe(dotted.$type);
+		}
+		expect(() => py.build.identifier.qualified({ qualifier: 'class', name: 'B' })).toThrow("'class' is a reserved word");
 	});
 
 	it('builds the plain name from one, as text and as node', () => {
@@ -109,6 +114,8 @@ describe.each([
 	const portable = { ...options, api: 'portable' } as const;
 	const tsp = await sharedEngine(() => createEngine(typescript, portable));
 	const jvp = await sharedEngine(() => createEngine(java, portable));
+	const pyp = await sharedEngine(() => createEngine(python, portable));
+	const rsp = await sharedEngine(() => createEngine(rust, portable));
 
 	it('becomes that kind in the direct API, its left end too', () => {
 		const field = jv.build.fieldDeclaration({ type: jv.build.identifier('java', 'util', 'List'), declarators: ['x'] });
@@ -133,6 +140,20 @@ describe.each([
 		const parameter = jvp.build.declaration.parameter({ type: jvp.build.identifier('java', 'util', 'List'), name: 'x' });
 		expect(textOf(parameter)).toBe('java.util.List x');
 		expect(textOf(tsp.build.type.expression.unary.typeof({ expression: tsp.build.identifier('a', 'b', 'c') }))).toBe('typeof a.b.c');
+		const inner = [{ $path: 'identifier.qualified', qualifier: 'a', name: 'b' }, { $path: 'identifier.qualified', qualifier: pyp.build.identifier('a') as never, name: 'b' }, pyp.build.identifier('a', 'b')] as const;
+		for (const qualifier of inner) {
+			const path = { $path: 'identifier.qualified', qualifier, name: 'c' } as const;
+			expect(textOf(pyp.build.attribute({ path }))).toBe('@a.b.c\n');
+			expect(textOf(pyp.build.attribute({ path: pyp.build.identifier.qualified({ qualifier, name: 'c' }) as never }))).toBe('@a.b.c\n');
+			expect(textOf(pyp.build.attribute({ path: { $path: 'identifier.qualified', qualifier: path, name: 'd' } }))).toBe('@a.b.c.d\n');
+		}
+		expect(textOf(rsp.build.declaration.variable({ name: 'x', type: rsp.build.identifier('super', 'a', 'B') as never, value: 'y' }))).toBe('let x: super::a::B = y;');
+	});
+
+	it('is refused in the portable API where that kind has no place for one of its parts', () => {
+		const inType = (type: ReturnType<typeof rsp.build.identifier.qualified>) => rsp.build.declaration.variable({ name: 'x', type: type as never, value: 'y' });
+		expect(() => inType(rsp.build.identifier('a', 'super'))).toThrow('identifier.qualified.name has no seat for kind');
+		expect(textOf(rsp.build.identifier('a', 'super'))).toBe('a::super');
 	});
 
 	it('stays what it is where the slot holds it, in the languages whose kinds share a builder too', () => {
@@ -162,6 +183,27 @@ describe.each([
 			draft.type = build.identifier('java', 'util', 'List');
 		});
 		expect(textOf(field)).toBe('java.util.List x;');
+	});
+
+	it('keeps its comments in an edit: assigned, and given to a builder of the callback', () => {
+		const commented = () => jv.build.identifier('a', 'b', 'C').$trivia.with({ leading: [jv.build.blockComment(' c ')] });
+		const field = jv.build.fieldDeclaration({ type: 'A', declarators: ['x'] });
+		const expected = /^\/\* c \*\/\s*a\.b\.C x;$/;
+		expect(textOf(field.$withEdits((draft) => void (draft.type = commented())))).toMatch(expected);
+		expect(textOf(jv.build.classDeclaration({ name: 'A', body: [field] }).$withEdits((draft, build) => void (draft.body = [build.fieldDeclaration({ type: commented(), declarators: ['x'] })])))).toMatch(/\/\* c \*\/\s*a\.b\.C x;/);
+		const query = ts.build.typeQuery(ts.build.identifier('a'));
+		const name = ts.build.identifier('b', 'c').$trivia.with({ leading: [ts.build.comment.block(' c ')] });
+		expect(textOf(query.$withEdits((draft) => void (draft.expression = name)))).toMatch(/^typeof \/\* c \*\/\s*b\.c$/);
+	});
+
+	it('is taken from another place of the draft, with its comments', () => {
+		const annotation = jv.build.markerAnnotation({ path: jv.build.identifier('a', 'B').$trivia.with({ leading: [jv.build.blockComment(' c ')] }) });
+		const field = jv.build.fieldDeclaration({ modifiers: [annotation], type: 'A', declarators: ['x'] });
+		const edited = field.$withEdits((draft) => {
+			const [first] = draft.modifiers!.elements;
+			draft.type = (first as unknown as { readonly path: typeof draft.type }).path;
+		});
+		expect(textOf(edited)).toMatch(/^@\/\* c \*\/\s*a\.B\s+\/\* c \*\/\s*a\.B x;$/);
 	});
 
 	it('is refused where a slot takes no name', () => {

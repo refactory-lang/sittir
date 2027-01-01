@@ -612,6 +612,18 @@ describe('the default directive', () => {
 	});
 });
 
+describe.each(['default', 'part "literal.string.escape"', 'value true'])('#set! %s, which a claim carries', (directive) => {
+	const mark = directive.split(' ')[0];
+	it.each([
+		['a pattern that claims nothing', '(scoped_identifier path: (_) @qualifier)'],
+		['a kind marked as unclaimed', '(scoped_identifier) @unclaimed'],
+		["a container's elements", '(block (_)* @element)'],
+		['a claim below the top', '(owner (child) @identifier.scoped)']
+	])('is refused on %s', async (_what, pattern) => {
+		await expect(readBindings(`(other) @identifier.scoped\n(${pattern} (#set! ${directive}))`)).rejects.toThrow(new RegExp(`line 2: #set! ${mark} stands on a top-level claim`));
+	});
+});
+
 describe('the value directive', () => {
 	it("stamps a claim at the pattern's top with the boolean it declares", async () => {
 		const facts = await readBindings('((true) @literal.boolean.true (#set! value true))\n((false) @literal.boolean.false (#set! value false))');

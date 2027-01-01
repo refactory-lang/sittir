@@ -7133,6 +7133,7 @@ type _I36 =
 	| TailInput<PythonMap, 'literal.string.unicode', 'unicode'>
 	| PythonMap['nodes']['literal.string.unicode'];
 type _I37 =
+	| Text<PythonMap, 'identifier.simple'>
 	| ArmInput<
 			BuildInput<
 				PythonMap,
@@ -7150,7 +7151,9 @@ type _I37 =
 			>,
 			identifier_qualified$Slots
 	  >
-	| PythonMap['nodes']['identifier.qualified'];
+	| PythonMap['nodes']['identifier.qualified']
+	| BuildInput<PythonMap, 'identifier.simple'>
+	| PythonMap['nodes']['identifier.simple'];
 type _I38 =
 	| ArmInput<
 			BuildInput<
@@ -7186,6 +7189,7 @@ type _I38 =
 	  >
 	| PythonMap['nodes']['type.expression.instantiation.nullable'];
 type _I39 =
+	| Text<PythonMap, 'identifier.simple'>
 	| ArmInput<
 			BuildInput<
 				PythonMap,
@@ -7220,7 +7224,9 @@ type _I39 =
 			>,
 			identifier_qualified$316$Slots
 	  >
-	| PythonMap['nodes']['identifier.qualified'];
+	| PythonMap['nodes']['identifier.qualified']
+	| BuildInput<PythonMap, 'identifier.simple'>
+	| PythonMap['nodes']['identifier.simple'];
 type _I40 =
 	| bigint
 	| number
@@ -11407,6 +11413,7 @@ const attribute$326_path = (value: attribute$Slots['path']) => {
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 314])) return value;
+		if (seated(value, [188])) return value;
 		return unseated('attribute.path', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('attribute.path', value);
@@ -11736,6 +11743,7 @@ const attribute$327_path = (value: attribute$Slots['path']) => {
 	}
 	if (isNode(value)) {
 		if (seated(value, [1, 314])) return value;
+		if (seated(value, [188])) return value;
 		return unseated('attribute.path', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('attribute.path', value);
@@ -71822,13 +71830,16 @@ const identifier_qualified$188_name = (value: identifier_qualified$188_name$Item
 type identifier_qualified$188_qualifier$Item = _I37;
 const identifier_qualified$188_qualifier = (value: identifier_qualified$Slots['qualifier']) => {
 	if (typeof value === 'string') {
-		return untexted('identifier.qualified.qualifier', value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.dottedName({ name: b.identifier(admittedWord(value, refusedWords0, 'DottedName.name')) });
+		return b.dottedName({ name: b.identifier(admittedWord(value, refusedWords0, 'DottedName.name')) });
 	}
 	if (typeof value === 'number') {
 		return unnumbered('identifier.qualified.qualifier', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [188])) return value;
+		if (seated(value, [1])) return b.dottedName({ name: value });
 		return unseated('identifier.qualified.qualifier', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.qualifier', value);
@@ -71836,6 +71847,8 @@ const identifier_qualified$188_qualifier = (value: identifier_qualified$Slots['q
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$188(value);
+		case 'identifier.simple':
+			return b.dottedName({ name: identifier_simple$1(admittedStructure(value, refusedWords0, 'DottedName.name')) });
 		default:
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
@@ -71916,13 +71929,17 @@ const identifier_qualified$314_name = (value: identifier_qualified$314_name$Item
 type identifier_qualified$314_qualifier$Item = _I39;
 const identifier_qualified$314_qualifier = (value: identifier_qualified$314$Slots['qualifier']) => {
 	if (typeof value === 'string') {
-		return untexted('identifier.qualified.qualifier', value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.dottedName({ name: b.identifier(admittedWord(value, refusedWords0, 'DottedName.name')) });
+		return b.dottedName({ name: b.identifier(admittedWord(value, refusedWords0, 'DottedName.name')) });
 	}
 	if (typeof value === 'number') {
 		return unnumbered('identifier.qualified.qualifier', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [315, 316])) return value;
+		if (seated(value, [1])) return b.dottedName({ name: value });
+		if (seated(value, [188])) return value;
 		return unseated('identifier.qualified.qualifier', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.qualifier', value);
@@ -71931,11 +71948,13 @@ const identifier_qualified$314_qualifier = (value: identifier_qualified$314$Slot
 		case 'identifier.qualified':
 			if (
 				(value.qualifier === undefined ||
-					[315, 316].includes(identifier_qualified$315_qualifier$kind(value.qualifier) ?? -1)) &&
+					[1, 188, 315, 316].includes(identifier_qualified$315_qualifier$kind(value.qualifier) ?? -1)) &&
 				value.name !== undefined
 			)
 				return identifier_qualified$315(value);
 			return identifier_qualified$316(value);
+		case 'identifier.simple':
+			return b.dottedName({ name: identifier_simple$1(admittedStructure(value, refusedWords0, 'DottedName.name')) });
 		default:
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
@@ -71966,13 +71985,17 @@ const identifier_qualified$315_name = (value: identifier_qualified$315_name$Item
 type identifier_qualified$315_qualifier$Item = _I39;
 const identifier_qualified$315_qualifier = (value: identifier_qualified$315_316$Slots['qualifier']) => {
 	if (typeof value === 'string') {
-		return untexted('identifier.qualified.qualifier', value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.dottedName({ name: b.identifier(admittedWord(value, refusedWords0, 'DottedName.name')) });
+		return b.dottedName({ name: b.identifier(admittedWord(value, refusedWords0, 'DottedName.name')) });
 	}
 	if (typeof value === 'number') {
 		return unnumbered('identifier.qualified.qualifier', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [315, 316])) return value;
+		if (seated(value, [1])) return b.dottedName({ name: value });
+		if (seated(value, [188])) return value;
 		return unseated('identifier.qualified.qualifier', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.qualifier', value);
@@ -71981,11 +72004,13 @@ const identifier_qualified$315_qualifier = (value: identifier_qualified$315_316$
 		case 'identifier.qualified':
 			if (
 				(value.qualifier === undefined ||
-					[315, 316].includes(identifier_qualified$315_qualifier$kind(value.qualifier) ?? -1)) &&
+					[1, 188, 315, 316].includes(identifier_qualified$315_qualifier$kind(value.qualifier) ?? -1)) &&
 				value.name !== undefined
 			)
 				return identifier_qualified$315(value);
 			return identifier_qualified$316(value);
+		case 'identifier.simple':
+			return b.dottedName({ name: identifier_simple$1(admittedStructure(value, refusedWords0, 'DottedName.name')) });
 		default:
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
@@ -71994,6 +72019,10 @@ type identifier_qualified$315_qualifier$kind$Item = _I39;
 const identifier_qualified$315_qualifier$kind = (
 	value: identifier_qualified$315_316$Slots['qualifier']
 ): number | undefined => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value).$type;
+		return b.identifier(value).$type;
+	}
 	if (typeof value === 'number') {
 		return undefined;
 	}
@@ -72004,11 +72033,13 @@ const identifier_qualified$315_qualifier$kind = (
 		case 'identifier.qualified':
 			if (
 				(value.qualifier === undefined ||
-					[315, 316].includes(identifier_qualified$315_qualifier$kind(value.qualifier) ?? -1)) &&
+					[1, 188, 315, 316].includes(identifier_qualified$315_qualifier$kind(value.qualifier) ?? -1)) &&
 				value.name !== undefined
 			)
 				return 315;
 			return 316;
+		case 'identifier.simple':
+			return 1;
 		default:
 			return undefined;
 	}
@@ -72062,13 +72093,16 @@ const identifier_qualified$325_name = (value: identifier_qualified$325_name$Item
 type identifier_qualified$325_qualifier$Item = _I37;
 const identifier_qualified$325_qualifier = (value: identifier_qualified$325$Slots['qualifier']) => {
 	if (typeof value === 'string') {
-		return untexted('identifier.qualified.qualifier', value);
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value))
+			return b.dottedName({ name: b.identifier(admittedWord(value, refusedWords0, 'DottedName.name')) });
+		return b.dottedName({ name: b.identifier(admittedWord(value, refusedWords0, 'DottedName.name')) });
 	}
 	if (typeof value === 'number') {
 		return unnumbered('identifier.qualified.qualifier', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
 		if (seated(value, [188])) return value;
+		if (seated(value, [1])) return b.dottedName({ name: value });
 		return unseated('identifier.qualified.qualifier', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.qualifier', value);
@@ -72076,6 +72110,8 @@ const identifier_qualified$325_qualifier = (value: identifier_qualified$325$Slot
 		case 'qualified':
 		case 'identifier.qualified':
 			return identifier_qualified$188(value);
+		case 'identifier.simple':
+			return b.dottedName({ name: identifier_simple$1(admittedStructure(value, refusedWords0, 'DottedName.name')) });
 		default:
 			return unbuilt('identifier.qualified.qualifier', value);
 	}
@@ -73454,6 +73490,7 @@ const pattern_element_pair$194_key = (value: pattern_element_pair$Slots['key']) 
 			)
 		)
 			return value;
+		if (seated(value, [188])) return value;
 		return unseated('pattern.element.pair.key', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('pattern.element.pair.key', value);
@@ -97036,12 +97073,8 @@ function identifier<A extends NamesFromText<identifier$Name>>(
 function identifier(input: PathInput<PythonMap, 'identifier'>, ...none: never[]): ReturnType<typeof identifier_simple>;
 function identifier(input: PathInput<PythonMap, 'identifier'> | identifier$Name, ...more: any[]) {
 	if (more.length > 0)
-		return nameOfParts(
-			'identifier',
-			[input, ...more],
-			[1],
-			(qualifier, name) => identifier_qualified({ qualifier: qualifier, name: name }),
-			{ wrapsFirst: true }
+		return nameOfParts('identifier', [input, ...more], [1], (qualifier, name) =>
+			identifier_qualified({ qualifier: qualifier, name: name })
 		);
 	const one = input as PathInput<PythonMap, 'identifier'>;
 	refuseOtherPath('identifier', one, true);

@@ -681,6 +681,7 @@ function containerFact(
 }
 
 const DIRECTIVES: ReadonlySet<string> = new Set(['claim', 'default', 'empty', 'part', 'reason', 'value']);
+const CLAIM_DIRECTIVES = ['default', 'part', 'value'] as const;
 
 function directivesOf(predicates: readonly Predicate.Parsed[]): ReadonlyMap<string, string | true> {
 	const out = new Map<string, string | true>();
@@ -742,6 +743,13 @@ function emptySlotOf({ nodes, predicates }: Pattern, whole: PatternNode | undefi
 function reasonOf(predicates: readonly Predicate.Parsed[]): string | null {
 	const reason = directivesOf(predicates).get('reason');
 	return typeof reason === 'string' ? reason : null;
+}
+
+function refuseUncarried({ predicates }: Pattern, claims: readonly ClaimFact[], origin: PatternOrigin): void {
+	if (claims.some((claim) => claim.toplevel)) return;
+	const directives = directivesOf(predicates);
+	const uncarried = CLAIM_DIRECTIVES.find((directive) => directives.has(directive));
+	if (uncarried !== undefined) refuse(origin, `#set! ${uncarried} stands on a top-level claim, and this pattern has none`);
 }
 
 function patternFacts(pattern: Pattern, whole: PatternNode | undefined, facts: Facts, origin: PatternOrigin): void {
@@ -871,8 +879,12 @@ function patternsOf(
 export async function readBindingsInProcess(text: string): Promise<BindingFacts> {
 	const facts: Facts = { claims: [], slots: [], containers: [], templates: [], unclaimed: [], emptySlots: [] };
 	for (const { definition, ...origin } of await parsedPatterns(text)) {
-		for (const [top, inherited] of patternsOf(definition, []))
-			patternFacts(readPattern(top, inherited, origin), top === definition ? top : undefined, facts, origin);
+		for (const [top, inherited] of patternsOf(definition, [])) {
+			const pattern = readPattern(top, inherited, origin);
+			const before = facts.claims.length;
+			patternFacts(pattern, top === definition ? top : undefined, facts, origin);
+			refuseUncarried(pattern, facts.claims.slice(before), origin);
+		}
 	}
 	return facts;
 }

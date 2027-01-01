@@ -29,6 +29,7 @@ export function plainNames(direct, portable) {
         if (text !== texts[i]) throw new Error(`name ${i} reads as ${JSON.stringify(text)}, not ${texts[i]}`);
         hash.update(text);
       }
+      for (const node of nodes) node[Symbol.dispose]?.();
     }
     return { steps, sha256: hash.digest('hex') };
   }

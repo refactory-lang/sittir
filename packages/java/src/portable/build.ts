@@ -24,7 +24,7 @@ import {
 } from '@sittir/common/portable/utils';
 import { refusedWords0, refusedWords1, refusedWords2, refusedWords3 } from '../refused-words.js';
 import type { JavaNode } from '../types.js';
-import { isNode as isAnyNode, withSidesOf } from '@sittir/common/utils';
+import { isNode as isAnyNode, slotOf, withSidesOf } from '@sittir/common/utils';
 const isNode = (value: unknown): value is JavaNode => isAnyNode(value);
 const missing = (owner: string): never => {
 	throw new Error(owner + ' is required');
@@ -13451,7 +13451,13 @@ const clause_catch$215_type = (value: clause_catch$Slots['type']) => {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 217, 281, 283, 284, 285, 286, 287, 319]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('clause.catch.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('clause.catch.type', value);
@@ -13815,7 +13821,13 @@ const declaration_constant$275_type = (value: declaration_constant$Slots['type']
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.constant.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.constant.type', value);
@@ -13915,7 +13927,13 @@ const declaration_constant_private$275_type = (value: declaration_constant_priva
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.constant.private.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.constant.private.type', value);
@@ -14015,7 +14033,13 @@ const declaration_constant_public$275_type = (value: declaration_constant_public
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.constant.public.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.constant.public.type', value);
@@ -14448,7 +14472,13 @@ const declaration_member_constructor$261_thrown$item = (value: declaration_membe
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.constructor.thrown', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.constructor.thrown', value);
@@ -16160,7 +16190,13 @@ const declaration_member_constructor_private$261_thrown$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.constructor.private.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -16664,7 +16700,13 @@ const declaration_member_constructor_protected_internal$261_thrown$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.constructor.protected.internal.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -17163,7 +17205,13 @@ const declaration_member_constructor_public$261_thrown$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.constructor.public.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -17841,7 +17889,13 @@ const declaration_member_field$266_type = (value: declaration_member_field$Slots
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.field.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.type', value);
@@ -17949,7 +18003,13 @@ const declaration_member_field_private$266_type = (value: declaration_member_fie
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.field.private.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.private.type', value);
@@ -18066,7 +18126,13 @@ const declaration_member_field_protected_internal$266_type = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.field.protected.internal.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -18169,7 +18235,13 @@ const declaration_member_field_public$266_type = (value: declaration_member_fiel
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.field.public.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.field.public.type', value);
@@ -18403,7 +18475,13 @@ const declaration_member_method$296_returnType = (value: declaration_member_meth
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.returnType', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.returnType', value);
@@ -18699,7 +18777,13 @@ const declaration_member_method$296_thrown$item = (value: declaration_member_met
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.thrown', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.thrown', value);
@@ -18995,7 +19079,13 @@ const declaration_member_method_private$296_returnType = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.private.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -19300,7 +19390,13 @@ const declaration_member_method_private$296_thrown$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.private.thrown', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.private.thrown', value);
@@ -19612,7 +19708,13 @@ const declaration_member_method_protected_internal$296_returnType = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.protected.internal.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -19920,7 +20022,13 @@ const declaration_member_method_protected_internal$296_thrown$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.protected.internal.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -20198,7 +20306,13 @@ const declaration_member_method_public$296_returnType = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.public.returnType', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.public.returnType', value);
@@ -20496,7 +20610,13 @@ const declaration_member_method_public$296_thrown$item = (value: declaration_mem
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.public.thrown', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.public.thrown', value);
@@ -20976,7 +21096,13 @@ const declaration_member_method_signature$270_returnType = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -21304,7 +21430,13 @@ const declaration_member_method_signature$296_returnType = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -21364,7 +21496,13 @@ const declaration_member_method_signature$296_thrown$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.thrown', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.signature.thrown', value);
@@ -21850,7 +21988,13 @@ const declaration_member_method_signature_abstract$270_returnType = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.abstract.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -22184,7 +22328,13 @@ const declaration_member_method_signature_abstract$296_returnType = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.abstract.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -22247,7 +22397,13 @@ const declaration_member_method_signature_abstract$296_thrown$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.abstract.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -22564,7 +22720,13 @@ const declaration_member_method_signature_abstract_protected_internal$296_return
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.abstract.protected.internal.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -22627,7 +22789,13 @@ const declaration_member_method_signature_abstract_protected_internal$296_thrown
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.abstract.protected.internal.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -23115,7 +23283,13 @@ const declaration_member_method_signature_abstract_public$270_returnType = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.abstract.public.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -23449,7 +23623,13 @@ const declaration_member_method_signature_abstract_public$296_returnType = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.abstract.public.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -23512,7 +23692,13 @@ const declaration_member_method_signature_abstract_public$296_thrown$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.abstract.public.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -23826,7 +24012,13 @@ const declaration_member_method_signature_extern$296_returnType = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.extern.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -23889,7 +24081,13 @@ const declaration_member_method_signature_extern$296_thrown$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.extern.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -24202,7 +24400,13 @@ const declaration_member_method_signature_extern_private$296_returnType = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.extern.private.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -24265,7 +24469,13 @@ const declaration_member_method_signature_extern_private$296_thrown$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.extern.private.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -24583,7 +24793,13 @@ const declaration_member_method_signature_extern_protected_internal$296_returnTy
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.extern.protected.internal.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -24646,7 +24862,13 @@ const declaration_member_method_signature_extern_protected_internal$296_thrown$i
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.extern.protected.internal.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -24960,7 +25182,13 @@ const declaration_member_method_signature_extern_public$296_returnType = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.extern.public.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -25023,7 +25251,13 @@ const declaration_member_method_signature_extern_public$296_thrown$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.extern.public.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -25337,7 +25571,13 @@ const declaration_member_method_signature_private$296_returnType = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.private.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -25400,7 +25640,13 @@ const declaration_member_method_signature_private$296_thrown$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.private.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -25717,7 +25963,13 @@ const declaration_member_method_signature_protected_internal$296_returnType = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.protected.internal.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -25780,7 +26032,13 @@ const declaration_member_method_signature_protected_internal$296_thrown$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.protected.internal.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -26268,7 +26526,13 @@ const declaration_member_method_signature_public$270_returnType = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.public.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -26602,7 +26866,13 @@ const declaration_member_method_signature_public$296_returnType = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.public.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -26665,7 +26935,13 @@ const declaration_member_method_signature_public$296_thrown$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.public.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -26978,7 +27254,13 @@ const declaration_member_method_signature_static$296_returnType = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.static.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -27041,7 +27323,13 @@ const declaration_member_method_signature_static$296_thrown$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.static.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -27354,7 +27642,13 @@ const declaration_member_method_signature_static_extern$296_returnType = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.static.extern.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -27417,7 +27711,13 @@ const declaration_member_method_signature_static_extern$296_thrown$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.static.extern.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -27735,7 +28035,13 @@ const declaration_member_method_signature_static_extern_private$296_returnType =
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.static.extern.private.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -27798,7 +28104,13 @@ const declaration_member_method_signature_static_extern_private$296_thrown$item 
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.static.extern.private.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -28116,7 +28428,13 @@ const declaration_member_method_signature_static_extern_protected_internal$296_r
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.static.extern.protected.internal.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -28179,7 +28497,13 @@ const declaration_member_method_signature_static_extern_protected_internal$296_t
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.static.extern.protected.internal.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -28497,7 +28821,13 @@ const declaration_member_method_signature_static_extern_public$296_returnType = 
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.static.extern.public.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -28560,7 +28890,13 @@ const declaration_member_method_signature_static_extern_public$296_thrown$item =
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.static.extern.public.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -28874,7 +29210,13 @@ const declaration_member_method_signature_static_private$296_returnType = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.static.private.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -28937,7 +29279,13 @@ const declaration_member_method_signature_static_private$296_thrown$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.static.private.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -29255,7 +29603,13 @@ const declaration_member_method_signature_static_protected_internal$296_returnTy
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.static.protected.internal.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -29318,7 +29672,13 @@ const declaration_member_method_signature_static_protected_internal$296_thrown$i
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.static.protected.internal.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -29632,7 +29992,13 @@ const declaration_member_method_signature_static_public$296_returnType = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.static.public.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -29695,7 +30061,13 @@ const declaration_member_method_signature_static_public$296_thrown$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.signature.static.public.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -29974,7 +30346,13 @@ const declaration_member_method_static$296_returnType = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.static.returnType', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.static.returnType', value);
@@ -30272,7 +30650,13 @@ const declaration_member_method_static$296_thrown$item = (value: declaration_mem
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.static.thrown', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.static.thrown', value);
@@ -30584,7 +30968,13 @@ const declaration_member_method_static_private$296_returnType = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.static.private.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -30892,7 +31282,13 @@ const declaration_member_method_static_private$296_thrown$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.static.private.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -31205,7 +31601,13 @@ const declaration_member_method_static_protected_internal$296_returnType = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.static.protected.internal.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -31513,7 +31915,13 @@ const declaration_member_method_static_protected_internal$296_thrown$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.static.protected.internal.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -31827,7 +32235,13 @@ const declaration_member_method_static_public$296_returnType = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.static.public.returnType', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -32135,7 +32549,13 @@ const declaration_member_method_static_public$296_thrown$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.member.method.static.public.thrown', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -32626,7 +33046,13 @@ const declaration_parameter$291_type = (value: declaration_parameter$Slots['type
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.parameter.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.type', value);
@@ -32760,7 +33186,13 @@ const declaration_parameter_constant$291_type = (value: declaration_parameter_co
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.parameter.constant.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.constant.type', value);
@@ -32867,7 +33299,13 @@ const declaration_parameter_receiver$292_type = (value: declaration_parameter_re
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.parameter.receiver.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.receiver.type', value);
@@ -32992,7 +33430,13 @@ const declaration_parameter_variadic$293_type = (value: declaration_parameter_va
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.parameter.variadic.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.parameter.variadic.type', value);
@@ -33140,7 +33584,13 @@ const declaration_parameter_variadic_constant$293_type = (
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.parameter.variadic.constant.type', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -33221,7 +33671,13 @@ const declaration_type_class$250_extends = (value: declaration_type_class$Slots[
 			return b.superclass(value);
 		if (seated(value, [265]))
 			return b.superclass(
-				withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value)
+				withSidesOf(
+					identifier_qualified$283({
+						qualifier: slotOf(value, 'qualifier') as never,
+						name: slotOf(value, 'name') as never
+					}),
+					value
+				)
 			);
 		return unseated('declaration.type.class.extends', value);
 	}
@@ -33280,7 +33736,13 @@ const declaration_type_class$250_implements$item = (value: declaration_type_clas
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.type.class.implements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.implements', value);
@@ -33567,7 +34029,13 @@ const declaration_type_class$250_permitting$item = (value: declaration_type_clas
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.type.class.permitting', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.permitting', value);
@@ -33672,7 +34140,13 @@ const declaration_type_class_private$250_extends = (value: declaration_type_clas
 			return b.superclass(value);
 		if (seated(value, [265]))
 			return b.superclass(
-				withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value)
+				withSidesOf(
+					identifier_qualified$283({
+						qualifier: slotOf(value, 'qualifier') as never,
+						name: slotOf(value, 'name') as never
+					}),
+					value
+				)
 			);
 		return unseated('declaration.type.class.private.extends', value);
 	}
@@ -33733,7 +34207,13 @@ const declaration_type_class_private$250_implements$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.type.class.private.implements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.private.implements', value);
@@ -34022,7 +34502,13 @@ const declaration_type_class_private$250_permitting$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.type.class.private.permitting', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.private.permitting', value);
@@ -34144,7 +34630,13 @@ const declaration_type_class_protected_internal$250_extends = (
 			return b.superclass(value);
 		if (seated(value, [265]))
 			return b.superclass(
-				withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value)
+				withSidesOf(
+					identifier_qualified$283({
+						qualifier: slotOf(value, 'qualifier') as never,
+						name: slotOf(value, 'name') as never
+					}),
+					value
+				)
 			);
 		return unseated('declaration.type.class.protected.internal.extends', value);
 	}
@@ -34209,7 +34701,13 @@ const declaration_type_class_protected_internal$250_implements$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.type.class.protected.internal.implements', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -34514,7 +35012,13 @@ const declaration_type_class_protected_internal$250_permitting$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.type.class.protected.internal.permitting', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -34626,7 +35130,13 @@ const declaration_type_class_public$250_extends = (value: declaration_type_class
 			return b.superclass(value);
 		if (seated(value, [265]))
 			return b.superclass(
-				withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value)
+				withSidesOf(
+					identifier_qualified$283({
+						qualifier: slotOf(value, 'qualifier') as never,
+						name: slotOf(value, 'name') as never
+					}),
+					value
+				)
 			);
 		return unseated('declaration.type.class.public.extends', value);
 	}
@@ -34687,7 +35197,13 @@ const declaration_type_class_public$250_implements$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.type.class.public.implements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.public.implements', value);
@@ -34976,7 +35492,13 @@ const declaration_type_class_public$250_permitting$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.type.class.public.permitting', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.public.permitting', value);
@@ -35088,7 +35610,13 @@ const declaration_type_class_record$267_implements$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.type.class.record.implements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.class.record.implements', value);
@@ -35468,7 +35996,13 @@ const declaration_type_class_record_private$267_implements$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.type.class.record.private.implements', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -35861,7 +36395,13 @@ const declaration_type_class_record_protected_internal$267_implements$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.type.class.record.protected.internal.implements', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -36261,7 +36801,13 @@ const declaration_type_class_record_public$267_implements$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.type.class.record.public.implements', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -36643,7 +37189,13 @@ const declaration_type_enum$246_implements$item = (value: declaration_type_enum$
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.type.enum.implements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.enum.implements', value);
@@ -37163,7 +37715,13 @@ const declaration_type_enum_private$246_implements$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.type.enum.private.implements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.enum.private.implements', value);
@@ -37692,7 +38250,13 @@ const declaration_type_enum_protected_internal$246_implements$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.type.enum.protected.internal.implements', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -38229,7 +38793,13 @@ const declaration_type_enum_public$246_implements$item = (value: declaration_typ
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.type.enum.public.implements', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.enum.public.implements', value);
@@ -38747,7 +39317,13 @@ const declaration_type_interface$272_extends$item = (value: declaration_type_int
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.type.interface.extends', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.interface.extends', value);
@@ -39001,7 +39577,13 @@ const declaration_type_interface$272_permitting$item = (value: declaration_type_
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.type.interface.permitting', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.interface.permitting', value);
@@ -39946,7 +40528,13 @@ const declaration_type_interface_private$272_extends$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.type.interface.private.extends', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.interface.private.extends', value);
@@ -40207,7 +40795,13 @@ const declaration_type_interface_private$272_permitting$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.type.interface.private.permitting', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -40329,7 +40923,13 @@ const declaration_type_interface_protected_internal$272_extends$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.type.interface.protected.internal.extends', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -40601,7 +41201,13 @@ const declaration_type_interface_protected_internal$272_permitting$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.type.interface.protected.internal.permitting', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -40720,7 +41326,13 @@ const declaration_type_interface_public$272_extends$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.type.interface.public.extends', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type.interface.public.extends', value);
@@ -40981,7 +41593,13 @@ const declaration_type_interface_public$272_permitting$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.type.interface.public.permitting', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -41092,7 +41710,13 @@ const declaration_type_parameter$253_bounds$item = (value: declaration_type_para
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.type_parameter.bounds', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.type_parameter.bounds', value);
@@ -41574,7 +42198,13 @@ const declaration_variable$295_type = (value: declaration_variable$295$Slots['ty
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.variable.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.type', value);
@@ -41708,7 +42338,13 @@ const declaration_variable$317_type = (value: declaration_variable$317$Slots['ty
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.variable.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.type', value);
@@ -41842,7 +42478,13 @@ const declaration_variable$333$221_type = (value: declaration_variable$333$221$S
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.variable.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.type', value);
@@ -42237,7 +42879,13 @@ const declaration_variable_constant$295_type = (value: declaration_variable_cons
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.variable.constant.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.constant.type', value);
@@ -42371,7 +43019,13 @@ const declaration_variable_constant$317_type = (value: declaration_variable_cons
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.variable.constant.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.constant.type', value);
@@ -42509,7 +43163,13 @@ const declaration_variable_constant$333$221_type = (value: declaration_variable_
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('declaration.variable.constant.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('declaration.variable.constant.type', value);
@@ -56639,7 +57299,13 @@ const expression_binary_membership_instanceof$171_right = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 197, 198, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('expression.binary.membership.instanceof.right', value);
 	}
 	if (value === null || typeof value !== 'object')
@@ -59693,7 +60359,13 @@ const expression_call$329_typeArguments$item = (value: expression_call$187_329$S
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 191, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('expression.call.typeArguments', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.typeArguments', value);
@@ -60070,7 +60742,13 @@ const expression_call_construct$183_callee = (value: expression_call_construct$S
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 283, 284, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('expression.call.construct.callee', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.construct.callee', value);
@@ -60328,7 +61006,13 @@ const expression_call_construct$183_typeArguments$item = (value: expression_call
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 191, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('expression.call.construct.typeArguments', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.construct.typeArguments', value);
@@ -60705,7 +61389,13 @@ const expression_call_construct$332$182_callee = (value: expression_call_constru
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 283, 284, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('expression.call.construct.callee', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.construct.callee', value);
@@ -61126,7 +61816,13 @@ const expression_call_construct$332$182_typeArguments$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 191, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('expression.call.construct.typeArguments', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.construct.typeArguments', value);
@@ -61823,7 +62519,13 @@ const expression_call_member$187_typeArguments$item = (value: expression_call_me
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 191, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('expression.call.member.typeArguments', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.member.typeArguments', value);
@@ -62498,7 +63200,13 @@ const expression_call_member$330_typeArguments$item = (value: expression_call_me
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 191, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('expression.call.member.typeArguments', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.call.member.typeArguments', value);
@@ -62944,7 +63652,13 @@ const expression_cast$168_type = (value: expression_cast$Slots['type']) => {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287, 318]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('expression.cast.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.cast.type', value);
@@ -63966,7 +64680,13 @@ const expression_collection_list$323_type = (value: expression_collection_list$2
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 283, 284, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('expression.collection.list.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.collection.list.type', value);
@@ -64369,7 +65089,13 @@ const expression_collection_list$324_type = (value: expression_collection_list$2
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 283, 284, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('expression.collection.list.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.collection.list.type', value);
@@ -66888,7 +67614,13 @@ const expression_member_reference$189_object = (value: expression_member_referen
 			return value;
 		if (seated(value, [183, 332])) return b.objectCreationExpression(value);
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('expression.member_reference.object', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.member_reference.object', value);
@@ -67061,7 +67793,13 @@ const expression_member_reference$189_typeArguments$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 191, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('expression.member_reference.typeArguments', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.member_reference.typeArguments', value);
@@ -70713,7 +71451,13 @@ const identifier_qualified$283_qualifier = (value: identifier_qualified$283$Slot
 	if (isNode(value)) {
 		if (seated(value, [1, 283, 284])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('identifier.qualified.qualifier', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.qualifier', value);
@@ -70829,7 +71573,13 @@ const literal_class$181_type = (value: literal_class$Slots['type']) => {
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 110, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('literal.class.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('literal.class.type', value);
@@ -71196,7 +71946,13 @@ const pattern_declaration_variable$197_type = (value: pattern_declaration_variab
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('pattern.declaration.variable.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('pattern.declaration.variable.type', value);
@@ -71277,7 +72033,13 @@ const pattern_declaration_variable_constant$197_type = (value: pattern_declarati
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('pattern.declaration.variable.constant.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('pattern.declaration.variable.constant.type', value);
@@ -78616,7 +79378,13 @@ const type_element_attributed$282_type = (value: type_element_attributed$Slots['
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('type.element.attributed.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.element.attributed.type', value);
@@ -79060,7 +79828,13 @@ const type_expression_binary_logical_and$318_types = (value: type_expression_bin
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('type.expression.binary.logical.and.types', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.binary.logical.and.types', value);
@@ -79117,7 +79891,13 @@ const type_expression_binary_logical_or$319_types = (value: type_expression_bina
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('type.expression.binary.logical.or.types', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.binary.logical.or.types', value);
@@ -79195,7 +79975,13 @@ const type_expression_collection_list$285_element = (value: type_expression_coll
 	if (isNode(value)) {
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 281, 283, 284, 285, 286, 287])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('type.expression.collection.list.element', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.collection.list.element', value);
@@ -79230,7 +80016,13 @@ const type_expression_instantiation$284_type = (value: type_expression_instantia
 	if (isNode(value)) {
 		if (seated(value, [1, 283])) return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('type.expression.instantiation.type', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.instantiation.type', value);
@@ -79283,7 +80075,13 @@ const type_expression_instantiation$284_typeArguments$item = (
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 191, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('type.expression.instantiation.typeArguments', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.instantiation.typeArguments', value);
@@ -79368,7 +80166,13 @@ const type_wildcard$191_lowerBound = (value: type_wildcard$Slots['lowerBound']) 
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('type.wildcard.lowerBound', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.wildcard.lowerBound', value);
@@ -79426,7 +80230,13 @@ const type_wildcard$191_upperBound = (value: type_wildcard$Slots['upperBound']) 
 		if (seated(value, [1, 102, 103, 104, 105, 106, 107, 108, 109, 280, 281, 282, 283, 284, 285, 286, 287]))
 			return value;
 		if (seated(value, [265]))
-			return withSidesOf(identifier_qualified$283({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$283({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('type.wildcard.upperBound', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.wildcard.upperBound', value);

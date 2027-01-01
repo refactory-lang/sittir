@@ -41,7 +41,7 @@ import {
 } from '@sittir/common/portable/utils';
 import { refusedWords0, refusedWords1, refusedWords2, refusedWords3, refusedWords4 } from '../refused-words.js';
 import type { TypescriptNode } from '../types.js';
-import { isNode as isAnyNode, withSidesOf } from '@sittir/common/utils';
+import { isNode as isAnyNode, slotOf, withSidesOf } from '@sittir/common/utils';
 const isNode = (value: unknown): value is TypescriptNode => isAnyNode(value);
 const missing = (owner: string): never => {
 	throw new Error(owner + ' is required');
@@ -131765,7 +131765,13 @@ const expression_instantiation$353_function = (value: expression_instantiation$3
 	if (isNode(value)) {
 		if (seated(value, [1, 351, 352])) return value;
 		if (seated(value, [249]))
-			return withSidesOf(identifier_qualified$351({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$351({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('expression.instantiation.function', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('expression.instantiation.function', value);
@@ -140968,7 +140974,13 @@ const identifier_qualified$351_qualifier = (value: identifier_qualified$351_qual
 	if (isNode(value)) {
 		if (seated(value, [1, 284, 351, 352])) return value;
 		if (seated(value, [249]))
-			return withSidesOf(identifier_qualified$351({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$351({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('identifier.qualified.qualifier', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('identifier.qualified.qualifier', value);
@@ -164634,7 +164646,13 @@ const type_expression_unary_typeof$354_expression = (value: type_expression_unar
 	if (isNode(value)) {
 		if (seated(value, [1, 284, 351, 352, 353, 405])) return value;
 		if (seated(value, [249]))
-			return withSidesOf(identifier_qualified$351({ qualifier: value.qualifier(), name: value.name() }), value);
+			return withSidesOf(
+				identifier_qualified$351({
+					qualifier: slotOf(value, 'qualifier') as never,
+					name: slotOf(value, 'name') as never
+				}),
+				value
+			);
 		return unseated('type.expression.unary.typeof.expression', value);
 	}
 	if (value === null || typeof value !== 'object') return unbuilt('type.expression.unary.typeof.expression', value);

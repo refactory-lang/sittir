@@ -868,7 +868,7 @@ function* heldStructures(value: unknown): Generator<Structure> {
 }
 
 const TEXT_BY_PATH: Readonly<Record<(typeof GRAMMARS)[number], Readonly<Record<string, string>>>> = {
-	python: { 'literal.string.bytes.elements': `b"${BARE_TEXT}"`, 'literal.string.elements': `"${BARE_TEXT}"`, 'literal.string.multiline.elements': `"""${BARE_TEXT}"""` },
+	python: { 'identifier.qualified.qualifier': `${BARE_TEXT}.obj`, 'literal.string.bytes.elements': `b"${BARE_TEXT}"`, 'literal.string.elements': `"${BARE_TEXT}"`, 'literal.string.multiline.elements': `"""${BARE_TEXT}"""` },
 	rust: {},
 	typescript: {}
 };
