@@ -1073,9 +1073,10 @@ macro_rules! napi_engine {
             /// Has the subtrees the records of `records` root and the leaves
             /// of the `TextRef`s of `leaves`, what changed records of the
             /// tree whose root is at `owner` hold, the records of `beside`,
-            /// what their sides hold (five words of `holders` say of each
-            /// changed record where its bytes in the output start and end and
-            /// how many of the three are its), and those of `builtRecords` and
+            /// what their sides hold (six words of `holders` say of each
+            /// changed record where its bytes in the output start and end,
+            /// how many of the three are its, and how many of its leaves, the
+            /// first ones, its sides hold), and those of `builtRecords` and
             /// `builtLeaves`, what its built records hold, move onto the
             /// output at `to`, the one the last `arenaPublish` kept: what
             /// lies inside the subtrees a part each turn of `arenaDrain`, or
@@ -1112,7 +1113,7 @@ macro_rules! napi_engine {
                 let mut engine = engine.enter("arenaFinishMoves")?;
                 let owner = $crate::arena::Address($crate::napi_engine::checked_whole(owner, "owner")?);
                 let [parts, holders] = [parts, holders].map(|at| at.map(|at| at.into_iter().map($crate::arena::Address).collect::<Vec<_>>()));
-                let parts = parts.as_deref().map(|records| $crate::arena::Parts { records, holders: holders.as_deref().unwrap_or_default() });
+                let parts = (parts.is_some() || holders.is_some()).then(|| $crate::arena::Parts { records: parts.as_deref().unwrap_or_default(), holders: holders.as_deref().unwrap_or_default() });
                 $crate::napi_engine::finish_moves(&env, engine.arena_mut(), owner, parts)
             }
 
@@ -2553,31 +2554,34 @@ const BUFFER_COST: usize = 256;
 /// unchanged (`ArenaChunks::move_on`), then gives up spare memory no chunk
 /// took, each buffer detached and then let go of, and tries again those an
 /// earlier call could not detach. `budget` is how many cells the first may
-/// visit, each buffer counting as `BUFFER_COST` of them. Answers whether
-/// work is left for another turn.
+/// visit, each buffer counting as `BUFFER_COST` of them. Moves that are
+/// refused wait, and the rest of the turn goes on with what is left of
+/// `budget`. Answers whether work is left for another turn.
 ///
 /// # Errors
 ///
 /// A status napi refuses with; the buffers that failed wait for the next
 /// turn.
 #[cfg(feature = "arena")]
-pub fn drain(env: &napi::Env, arena: &mut crate::engine::BuiltArena, budget: usize) -> napi::Result<Drained> {
+pub fn drain(env: &napi::Env, arena: &mut crate::engine::BuiltArena, mut budget: usize) -> napi::Result<Drained> {
     arena.chunks.forget_output();
-    let left = arena.chunks.move_on(budget).map_err(|e| napi::Error::from_reason(e.to_string()))?;
-    let given = arena.chunks.drain_spares(left.div_ceil(BUFFER_COST));
+    let refused = arena.chunks.move_on(&mut budget).err().map(|refused| refused.to_string());
+    let given = arena.chunks.drain_spares(budget.div_ceil(BUFFER_COST));
     arena.buffers.retire_given(env, given)?;
     arena.buffers.report(env, arena.chunks.kept_bytes())?;
     let freed = arena.chunks.untold();
-    Ok(Drained { more: !freed.is_empty() || arena.chunks.moves_wait() || arena.chunks.spares_wait() || !arena.buffers.retiring.is_empty(), freed })
+    Ok(Drained { more: !freed.is_empty() || arena.chunks.moves_wait() || arena.chunks.spares_wait() || !arena.buffers.retiring.is_empty(), freed, refused })
 }
 
-/// What `arenaDrain` answers: whether another turn has work, and the freed
-/// chunks JavaScript was not told of (`ArenaChunks::untold`).
+/// What `arenaDrain` answers: whether another turn has work, the freed
+/// chunks JavaScript was not told of (`ArenaChunks::untold`), and why moves
+/// of a published tree were refused in the turn, if any were.
 #[cfg(feature = "arena")]
 #[napi_derive::napi(object)]
 pub struct Drained {
     pub more: bool,
     pub freed: Vec<u32>,
+    pub refused: Option<String>,
 }
 
 /// How many freed chunks a caller says JavaScript was told of: none for a

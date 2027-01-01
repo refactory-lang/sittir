@@ -140,6 +140,20 @@ describe('a tree whose print was published', () => {
 		expect([print(root), print(engine.parse(printed))]).toEqual([printed, printed]);
 	});
 
+	it.each([65_533, 65_534, 65_535, 65_540])('ends a list of %i bytes that has a delimiter of its own at its last value, where a comment stands behind that', async (length) => {
+		using engine = await opened('python');
+		const last = 'z'.repeat(length - 3);
+		const root = engine.parse(`a; b; ${last} # bye\nc\n`);
+		const line = (): any => root.statements()[0].statements();
+		const made = line().$with.items({ delimiter: Delimiter.None }, ...[...line().items()].slice(1));
+		root.$update((draft: any) => void (draft.statements[0].statements = made));
+		expect(String(root)).toBe(`b; ${last} # bye\nc\n`);
+		const { arena, at } = arenaRefOf(line())!;
+		expect(arena.standingText(at!)).toBe(`b; ${last}`);
+		line().$update((draft: any) => void draft.items.shift());
+		expect(String(root)).toBe(`${last} # bye\nc\n`);
+	});
+
 	it('that is no file prints its own comments once', async () => {
 		using engine = await opened('rust');
 		const made = engine.parse('// lead\nfn f() {} // trail\n').statements()[0].$withEdits((draft: any) => void (draft.name = 'g'));
@@ -245,6 +259,17 @@ describe('a tree whose print was published', () => {
 		expect([...string().elements()].map(String)).toEqual(['\\t', ' one two ', '\\n']);
 	});
 
+	it.each<[string, string, string, (root: any) => any]>([
+		['starts with a line break before a form feed', 'python', 'if a:\n\f    b\n    c\n', (root) => root.statements()[0].consequence().$withEdits((draft: any) => void draft.block.pop())],
+		['ends in a line break after a no-break space', 'go', 'package p\n\nfunc f() {\n\tswitch x {\n\tcase 1:\n\t\ta()\n\t\tb() // c\u00a0\n\tcase 2:\n\t}\n}\n', (root) => root.statements().at(-1).body().statements()[0].cases()[0].$withEdits((draft: any) => void draft.statements.shift())]
+	])('that is no file and %s prints it each time', async (_what, language, source, copyOf) => {
+		using engine = await opened(language);
+		const copy = copyOf(engine.parse(source));
+		const printed = String(copy);
+		expect(printed.trim()).not.toBe(printed);
+		expect(String(copy)).toBe(printed);
+	});
+
 	it('whose print spells the text it was read from takes an edit of what changed places', async () => {
 		using engine = await opened('rust');
 		const root = engine.parse('fn f(a: A, a: A) {}\n');
@@ -325,6 +350,26 @@ describe('a tree whose print was published', () => {
 			expect(standsAsRead(root)).toBe(true);
 			expect(texts(root)).toEqual(before);
 			expect(before).toEqual(texts(engine.parse(printed)));
+		});
+
+		it('with a built parameter that an earlier print published, beside a later change', async () => {
+			using engine = await opened('rust');
+			const first = edited(engine.parse('mod m {\n    fn f(a: A) {}\n    fn g() {}\n}\n'), (draft, build) => void draft.statements[0].body[0].parameters.push(build.parameter({ name: 'q', type: 'Q' })));
+			String(first);
+			const root = edited(first, (draft) => void (draft.statements[0].body[1].name = 'k'));
+			const printed = String(root);
+			expect(printed).toBe('mod m {\n    fn f(a: A, q: Q) {}\n    fn k() {}\n}\n');
+			expect(standsAsRead(root)).toBe(true);
+			expect(texts(root)).toEqual(texts(engine.parse(printed)));
+		});
+
+		it('with a built node in a statement a comment stands behind', async () => {
+			using engine = await opened('python');
+			const root = edited(engine.parse('b(2) # bye\nc\n'), (draft, build) => void (draft.statements[0].statements.items[0].content = build.call({ callee: 'k', arguments: [build.integer('1')] })));
+			const printed = String(root);
+			expect(printed).toBe('k(1) # bye\nc\n');
+			expect(standsAsRead(root)).toBe(true);
+			expect(texts(root)).toEqual(texts(engine.parse(printed)));
 		});
 
 		it.each<[string, string, string, string, (draft: any, name: string) => void]>([

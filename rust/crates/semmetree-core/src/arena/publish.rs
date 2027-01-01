@@ -149,8 +149,11 @@ impl<'a> Places<'a> {
     }
 
     fn piece(&mut self, from: usize, len: usize) -> Option<Copied> {
-        let alone = self.output.pieces.piece(from, len).copied();
-        alone.or_else(|| self.own.get_or_insert(self.output.within(self.out.as_ref()?)).piece(from, len).copied())
+        if let Some(alone) = self.output.pieces.piece(from, len) {
+            return Some(*alone);
+        }
+        let out = self.out.as_ref()?;
+        self.own.get_or_insert_with(|| self.output.within(out)).piece(from, len).copied()
     }
 }
 
@@ -625,20 +628,20 @@ impl ArenaChunks {
     }
 
     /// Moves on what published trees kept unchanged, each in turn, visiting
-    /// at most `budget` cells, and answers how many are left of it.
+    /// at most `budget` cells, which it takes off `budget`.
     ///
     /// # Errors
     ///
     /// What reading a record or writing a `TextRef` refuses; what was moved
-    /// stands, and what was not waits.
-    pub fn move_on(&mut self, mut budget: usize) -> Result<usize, ArenaError> {
-        while budget > 0 {
+    /// stands, what was not waits, and `budget` is what was left of it then.
+    pub fn move_on(&mut self, budget: &mut usize) -> Result<(), ArenaError> {
+        while *budget > 0 {
             let Some(mut moves) = self.moves.pop_front() else { break };
-            let moved = self.advance(&mut moves, &mut budget);
+            let moved = self.advance(&mut moves, budget);
             self.settle_moves(moves)?;
             moved?;
         }
-        Ok(budget)
+        Ok(())
     }
 
     /// Finishes the moves the tree whose root is at `owner` waits for, or
@@ -1140,7 +1143,8 @@ mod tests {
         assert_eq!(move_whole(&mut arena, copy, to, &[copy]), Ok(Some(Vec::new())));
         let mut turns = 0;
         while arena.moves_wait() {
-            assert_eq!(arena.move_on(1), Ok(0));
+            let mut budget = 1;
+            assert_eq!((arena.move_on(&mut budget), budget), (Ok(()), 0));
             let left = arena.moves.iter().flat_map(|moves| &moves.begun).map(|begun| begun.left.len()).sum::<usize>();
             assert!(left <= ITEMS_AT_ONCE as usize + 2, "{left} to visit after turn {turns}");
             turns += 1;
@@ -1171,7 +1175,9 @@ mod tests {
             assert_eq!((arena.text_holds(source), arena.text_holds(to)), (Ok(read_holds + copy_holds - 3), Ok(5)), "{attempt}: the caller's, the moves', the root's and two slices'");
             assert_eq!(texts(&arena, copy), read, "{attempt}");
         }
-        assert!(arena.move_on(100).is_err());
+        let mut budget = 100;
+        assert!(arena.move_on(&mut budget).is_err());
+        assert!(budget > 0, "what is left of the turn goes to other work");
         arena.moves[0].slices.remove(0);
         assert_eq!(arena.finish_moves(copy, None), Ok(true));
         assert_eq!((texts(&arena, copy), arena.text_holds(source), arena.text_holds(to)), (read, Ok(read_holds), Ok(copy_holds + 1)));
@@ -1219,10 +1225,10 @@ mod tests {
             let mut arena = Builder::new().arena;
             let ([source, _], copies) = two_waiting(&mut arena);
             let read = [0, 1].map(|n| texts(&arena, copies[n]));
-            arena.move_on(1).expect("moved");
+            arena.move_on(&mut 1).expect("moved");
             let inside: Vec<Address> = named_by(&arena, arena.moves[0].begun[0].left.clone()).into_iter().filter(|&at| entry_of(&arena, at) == source).collect();
             assert_ne!(inside, []);
-            arena.move_on(turns).expect("moved");
+            arena.move_on(&mut { turns }).expect("moved");
             let left = arena.moves[0].begun[0].left.clone();
             assert_ne!(left, []);
             assert_eq!((arena.finish_moves(copies[0], Some(parts(&[copies[1]], &[]))), inside_lies_in(&arena, copies[1], source)), (Ok(false), false));
@@ -1243,7 +1249,7 @@ mod tests {
             let ([source, _], copies) = two_waiting(&mut arena);
             arena.words_mut(list, 2).expect("the list")[1] = cell(copies[1]).0;
             arena.hold(copies[1]).expect("held by the list");
-            arena.move_on(begun).expect("moved");
+            arena.move_on(&mut { begun }).expect("moved");
             let on_output = |arena: &ArenaChunks| arena.moves.iter().map(|moves| moves.roots.iter().filter(|(_, root)| root.is_some()).count() + moves.begun.iter().filter(|begun| !begun.left.is_empty()).count()).sum::<usize>();
             assert_eq!((arena.finish_moves(copies[0], Some(parts(&[empty], &[]))), on_output(&arena)), (Ok(false), 2), "{begun}");
             assert_eq!((arena.finish_moves(copies[0], Some(parts(&[part], &[]))), on_output(&arena)), (Ok(false), 1), "{begun}");
@@ -1299,7 +1305,7 @@ mod tests {
             let ([source, first], copies) = two_waiting(&mut arena);
             let read = [0, 1].map(|n| texts(&arena, copies[n]));
             match turns {
-                Some(turns) => arena.move_on(turns).map(|_| ()).expect("moved"),
+                Some(turns) => arena.move_on(&mut { turns }).expect("moved"),
                 None => arena.finish_moves(copies[0], None).map(|_| ()).expect("moved"),
             }
             let next = print_onto(&mut arena, copies[0], first, &format!("{}--xx{}", &TEXT[36..44], &TEXT[..30]), &[(34, 0, 8), (2, 12, 30)], &copies);
@@ -1342,7 +1348,7 @@ mod tests {
             assert_eq!(held.len(), 2);
             let first = print_onto(&mut arena, copy, source, &format!("xx{TEXT}"), &[(0, 2, 44)], &held);
             move_root(&mut arena, copy, TextRef::Slice { kind: KindId::BLANK, entry: first, offset: 2, len: 44 });
-            arena.move_on(turns).expect("moved");
+            arena.move_on(&mut { turns }).expect("moved");
             let next = print_onto(&mut arena, copy, first, &format!("--yy{TEXT}"), &[(2, 4, 44)], &[copy]);
             assert_eq!(texts(&arena, copy), read, "{turns}: while it waits");
             assert_eq!(arena.finish_moves(copy, None), Ok(true));
@@ -1381,7 +1387,7 @@ mod tests {
             let mut arena = Builder::new().arena;
             let ([source, to], copies) = two_waiting(&mut arena);
             let read = texts(&arena, copies[0]);
-            arena.move_on(turns).expect("moved");
+            arena.move_on(&mut { turns }).expect("moved");
             arena.release(Held::Record(copies[1]), false).expect("released");
             assert!(arena.moves[0].roots.iter().all(|&(at, displaced)| at != copies[1] || displaced.is_none()) && arena.moves[0].begun.iter().all(|begun| begun.at != copies[1]), "{turns}");
             assert_eq!(arena.finish_moves(copies[0], None), Ok(true));

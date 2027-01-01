@@ -87,6 +87,7 @@ export function updatedLists(engine) {
     const copied = (tree, at) => tree.statements()[at].$with.name(engine.build.identifier('c'));
     const copies = [time('copyAfterPrintMs', () => copied(once, second)), time('copyChangedAfterPrintMs', () => copied(once, first))];
     for (const copy of copies) if (!spelled(printed(copy)).startsWith('fnc(a:A)->R{')) throw new Error(`a copy of one of the ${n} items prints as ${JSON.stringify(printed(copy))}`);
+    for (const copy of copies) copy[Symbol.dispose]?.();
     const round = (tree, k) => {
       tree.statements()[k * 3].$update((draft) => void (draft.name = `w${k}`));
       return printed(tree);
@@ -113,7 +114,7 @@ export function updatedLists(engine) {
       for (let k = 0; k < ROUNDS; k++) {
         const file = engine.parse(part);
         round(file, k);
-        copied(file, 1);
+        copied(file, 1)[Symbol.dispose]?.();
         file[Symbol.dispose]?.();
       }
     });

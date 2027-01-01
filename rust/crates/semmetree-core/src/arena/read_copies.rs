@@ -563,7 +563,8 @@ fn moves_end_where_they_do_at_once_when_each_turn_visits_one_cell_and_the_tree_r
     assert_eq!(move_whole(&mut arena, one, to, &[one]), Ok(Some(Vec::new())));
     let mut turns = 0;
     while arena.moves_wait() {
-        assert_eq!(arena.move_on(1), Ok(0));
+        let mut budget = 1;
+        assert_eq!((arena.move_on(&mut budget), budget), (Ok(()), 0));
         assert_eq!(texts(&arena, one), read, "after turn {turns}");
         turns += 1;
     }
@@ -571,7 +572,9 @@ fn moves_end_where_they_do_at_once_when_each_turn_visits_one_cell_and_the_tree_r
     let placed = copied_to(&arena, read_source(&arena, tree.side).expect("its source"), &[(0, 2, 30)]);
     arena.output = Some(super::publish::Output::of(at, placed.copies));
     assert_eq!(move_whole(&mut arena, other, at, &[other]), Ok(Some(Vec::new())));
-    assert!(arena.move_on(usize::MAX).expect("moved") > 0, "a turn with room left says so");
+    let mut budget = usize::MAX;
+    arena.move_on(&mut budget).expect("moved");
+    assert!(budget > 0, "a turn with room left says so");
     assert_eq!((texts(&arena, other), kept(&mut arena, at)), (read, kept(&mut arena, to)));
 }
 
@@ -649,7 +652,7 @@ fn a_tree_released_before_its_moves_ended_takes_them_with_it() {
         assert_eq!(move_whole(&mut arena, copy, to, &[copy]), Ok(Some(Vec::new())));
         arena.release(Held::Text(to), false).expect("the caller's hold");
         for _ in 0..turns {
-            arena.move_on(1).expect("moved");
+            arena.move_on(&mut 1).expect("moved");
         }
         arena.release(Held::Record(copy), false).expect("released");
         assert!(!arena.moves_wait());
@@ -672,7 +675,7 @@ fn a_tree_that_finishes_its_moves_leaves_another_s_and_turns_take_each_tree_in_t
     let holds = |arena: &mut ArenaChunks| trees.map(|(_, to)| arena.text_holds(to).expect("its holds"));
     assert_eq!(holds(&mut arena), [3, 3], "the caller's, the moves' and the root's");
     for _ in 0..8 {
-        arena.move_on(1).expect("moved");
+        arena.move_on(&mut 1).expect("moved");
     }
     let begun = holds(&mut arena);
     assert!(begun[0] > 3 && begun[0] == begun[1], "turns each: {begun:?}");
@@ -735,10 +738,10 @@ fn a_turn_adds_a_bounded_part_of_a_wide_list_whose_holder_moves_at_once_with_an_
     let placed = copied_to(&arena, source, &[(0, 2, 44)]);
     let to = arena.keep_output(format!("xx{TEXT}").as_bytes(), placed, crate::line_endings::BreakSpelling::Lf).expect("room").expect("kept");
     assert_eq!(move_whole(&mut arena, copy, to, &[copy]), Ok(Some(Vec::new())));
-    arena.move_on(1).expect("moved");
+    arena.move_on(&mut 1).expect("moved");
     let moved = arena.text_holds(to).expect("its holds");
     assert_eq!((moved, arena.text_holds(source)), (4, Ok(holds - 2)), "the caller's, the moves', the record's and the error's");
-    arena.move_on(100).expect("moved");
+    arena.move_on(&mut 100).expect("moved");
     let moved = arena.text_holds(to).expect("its holds");
     assert!((50..200).contains(&moved), "{moved} holds after a turn of 100 cells");
     arena.finish_moves(copy, None).expect("moved");

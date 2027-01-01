@@ -426,8 +426,8 @@ export type NativeModuleLike<TNode = unknown> = {
 	readonly arenaTextRefs?: (handle: EngineHandle, least: number, told?: number) => ReturnType<NonNullable<NativeEngineLike<TNode>['arenaTextRefs']>>;
 	/** The chunk of the built arena's strings that builders append text to, with at least `least` bytes of room, writable over its native memory, its number, and its meta, its cell count then the bytes written. Lent to the engine's arena alone, whose writes are the only ones. Present when the addon carries the record codec. */
 	readonly arenaBytes?: (handle: EngineHandle, least: number, told?: number) => Omit<ArenaChunk<Uint8Array>, 'sealed'>;
-	/** One turn of the engine's cleanup: moves on what published trees left unchanged, visiting at most `budget` of its cells, and with what is left of it gives up the memory of freed chunks no chunk took since, a buffer counting as 256 cells. `told` is as `arenaRelease` takes it. Answers whether another turn has work, and the freed chunks not told of yet. */
-	readonly arenaDrain?: (handle: EngineHandle, budget: number, told?: number) => { more: boolean; freed: number[] };
+	/** One turn of the engine's cleanup: moves on what published trees left unchanged, visiting at most `budget` of its cells, and with what is left of it gives up the memory of freed chunks no chunk took since, a buffer counting as 256 cells. `told` is as `arenaRelease` takes it. Answers whether another turn has work, the freed chunks not told of yet, and why moves of a published tree were refused, if any were: those wait, and the rest of the turn was done. */
+	readonly arenaDrain?: (handle: EngineHandle, budget: number, told?: number) => { more: boolean; freed: number[]; refused?: string };
 };
 
 const DRAIN_BUDGET = 16_384;
@@ -452,17 +452,16 @@ function drainTurn(owner: WeakRef<EngineHandle>, drain: Drain, state: DrainState
 	state.waits = false;
 	const handle = owner.deref();
 	if (handle === undefined || state.disposed) return;
-	let more: boolean;
+	let more: boolean | undefined;
 	try {
-		const drained = drain(handle, DRAIN_BUDGET, state.told);
-		if (drained.freed.length !== 0) heardFreed(state, drained.freed);
-		more = drained.more;
-		state.failed = 0;
+		const { freed, refused, more: left } = drain(handle, DRAIN_BUDGET, state.told);
+		if (freed.length !== 0) heardFreed(state, freed);
+		if (refused === undefined) more = left;
 	} catch {
-		more = ++state.failed < DRAIN_RETRIES;
-		if (!more) state.failed = 0;
+		more = undefined;
 	}
-	if (more) drainLater(owner, drain, state);
+	state.failed = more === undefined ? (state.failed + 1) % DRAIN_RETRIES : 0;
+	if (more ?? state.failed !== 0) drainLater(owner, drain, state);
 }
 
 function drainLater(owner: WeakRef<EngineHandle>, drain: Drain, state: DrainState): void {

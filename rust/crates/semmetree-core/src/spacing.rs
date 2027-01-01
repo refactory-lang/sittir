@@ -733,16 +733,11 @@ impl Pieces {
     pub fn of(mut copies: Vec<Copied>) -> (Self, Vec<Copied>) {
         copies.sort_unstable_by_key(|copy| (copy.from, copy.len));
         let mut reached = 0;
-        let mut shares = vec![false; copies.len()];
-        for at in 0..copies.len() {
-            let Copied { from, len, .. } = copies[at];
-            if from < reached {
-                shares[at] = true;
-                if let Some(before) = copies[..at].iter().rposition(|copy| copy.from + copy.len > from) {
-                    shares[before..at].iter_mut().zip(&copies[before..at]).filter(|(_, copy)| copy.from + copy.len > from).for_each(|(shares, _)| *shares = true);
-                }
-            }
-            reached = reached.max(from + len);
+        let mut shares = Vec::with_capacity(copies.len());
+        for (at, copy) in copies.iter().enumerate() {
+            let end = copy.from + copy.len;
+            shares.push(copy.from < reached || copies.get(at + 1).is_some_and(|next| next.from < end));
+            reached = reached.max(end);
         }
         let mut shares = shares.into_iter();
         let (mut shared, alone): (Vec<_>, Vec<_>) = copies.into_iter().partition(|_| shares.next().unwrap_or(false));
@@ -5102,6 +5097,32 @@ mod placed_tests {
         assert_eq!(moved(&placed, 2001, 3), None, "a node that stands twice");
         assert_eq!(moved(&placed, 3001, 3), Some(91..94), "a copy that shares none stays");
         assert_eq!(placed.0.len(), 1);
+    }
+
+    #[test]
+    fn the_copies_that_share_a_byte_with_any_other_are_told_from_those_that_share_none() {
+        let mut state = 7_usize;
+        let mut below = |most: usize| {
+            state = state.wrapping_mul(6_364_136_223_846_793_005).wrapping_add(1_442_695_040_888_963_407);
+            (state >> 33) % most
+        };
+        for _ in 0..2_000 {
+            let copies: Vec<Copied> = (0..below(9)).map(|n| Copied { from: below(40), out: 100 * n, len: below(12) }).collect();
+            let mut apart: Vec<usize> = copies.iter().filter(|one| copies.iter().all(|other| one.out == other.out || one.from + one.len <= other.from || other.from + other.len <= one.from)).map(|copy| copy.out).collect();
+            let (pieces, shared) = Pieces::of(copies.clone());
+            let mut alone: Vec<usize> = pieces.0.iter().map(|copy| copy.out).collect();
+            alone.sort_unstable();
+            apart.sort_unstable();
+            assert_eq!((alone, pieces.0.len() + shared.len()), (apart, copies.len()), "{copies:?}");
+        }
+    }
+
+    #[test]
+    fn many_copies_inside_a_long_one_are_told_in_one_pass() {
+        let inside = 50_000;
+        let copies: Vec<Copied> = std::iter::once(Copied { from: 0, out: 0, len: 2 * inside }).chain((0..inside).map(|n| Copied { from: 2 * n, out: 2 * inside + n, len: 1 })).collect();
+        let (pieces, shared) = Pieces::of(copies);
+        assert_eq!((pieces.0.len(), shared.len()), (0, inside + 1));
     }
 
     #[test]

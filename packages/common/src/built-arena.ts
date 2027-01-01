@@ -19,7 +19,7 @@ import type { NamedLeaf, TreeQuery } from './query.ts';
 import { BLANK_KIND_ID } from './blank-arm.ts';
 import { checkedKindId } from './kind-id.ts';
 import { addressOf, builtSideWords, chunkOf, decodeBuiltSide, decodeCell, decodeListCell, decodeSideAtSite, unpackedSite, decodePosition, decodeSideRows, decodeSideSource, decodeSideSpan, headerGapCodes, headerGapKinds, headerKind, headerSideBits, leafItemPastNames, packedSite, sideRowsHead, sideSiteRow, sideUnderRows, storedSeparatorIn, siteIndexIn, siteKey, sideFieldOffset, tableRowWords, type BaseSlice, type BuiltSide, type HeldSpan, type SideRowsHead, siteOfKey, type SideSpan, withKind, wordMaskOf, wordOf, type CellFormat, type CellSite, type SideRows, type RecordCell } from './record-cell.ts';
-import { decodeTextRef, textRefWords, type TextRefFields } from './text-ref.ts';
+import { decodeTextRef, textRefWords, type TextRefFields, writeTextRef } from './text-ref.ts';
 import { isKeptRun, ListChange, type KeptRun } from './draft-list.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { BaseRows, isSameSpan, OUTER_SIDES, withoutEnds, type FormerValue, type NotedRange, type OuterSide } from './base-slice.ts';
@@ -159,6 +159,14 @@ interface PublishedSide {
 	readonly holder: PublishedSide | undefined;
 	readonly valueEnds: readonly OuterSide[];
 	holdsBuilt: boolean;
+}
+
+interface ValueEnded {
+	readonly at: number;
+	readonly span: ByteSpan;
+	readonly valueEnds: readonly OuterSide[];
+	readonly set: SideToSet;
+	readonly shorter: SideToSet | undefined;
 }
 
 interface Publication {
@@ -2902,14 +2910,26 @@ export class Arena {
 
 	/** Publishes `plan` in the output at `entry`, all of it or none, and answers which of its changed records can't stand there, the first alone where no try with less can follow. */
 	#commitPublication(root: number, entry: number, plan: Publication): readonly number[] {
+		const made: SideToSet[] = [];
 		const sides: SideToSet[] = [];
+		const ended: ValueEnded[] = [];
+		const { extended } = this.format.textRef;
 		let refused: readonly number[] = [0];
 		try {
-			for (const { at, span, kept, flanks, holdsBuilt } of plan.sides) sides.push(this.#sideToSet(at, { ...this.#builtSideOf(at), base: undefined, flanks, holdsBuilt, [kept ? 'text' : 'at']: { entry, span } }, entry));
-			this.#reserve(sides.length + 1);
+			for (const { at, span, kept, flanks, valueEnds, holdsBuilt } of plan.sides) {
+				const over = (span: ByteSpan): SideToSet => {
+					const side = this.#sideToSet(at, { ...this.#builtSideOf(at), base: undefined, flanks, holdsBuilt, [kept ? 'text' : 'at']: { entry, span } }, entry);
+					made.push(side);
+					return side;
+				};
+				const set = over(span);
+				sides.push(set);
+				if (valueEnds.length > 0) ended.push({ at, span, valueEnds, set, shorter: span.end - span.start < extended ? undefined : over({ start: span.start, end: span.start }) });
+			}
+			this.#reserve(made.length + 1);
 			refused = this.#moveToOutput!(root, entry, plan.unchanged, plan.written) ?? refused;
 		} finally {
-			if (refused.length > 0) for (const { side, old } of sides) this.#dropSide(side, old, NO_REFS);
+			if (refused.length > 0) for (const { side, old } of made) this.#dropSide(side, old, NO_REFS);
 		}
 		if (refused.length > 0) return refused;
 		this.#moving.add(root);
@@ -2917,18 +2937,29 @@ export class Arena {
 		for (const [n, text] of plan.former.entries()) this.#followText(text, plan.written[4 * n]!, plan.written[4 * n + 1]!);
 		for (const { at, side } of sides) this.#setSideWord(at, side);
 		for (const { side, old } of sides) this.#dropSide(old, side, NO_REFS);
-		for (const { at, span, valueEnds } of plan.sides.toReversed()) if (valueEnds.length > 0) this.#endWithValues(at, entry, span, valueEnds);
+		for (const node of ended.toReversed()) this.#endWithValues(entry, node);
 		return refused;
 	}
 
-	#endWithValues(at: number, entry: number, { start, end }: ByteSpan, valueEnds: readonly OuterSide[]): void {
-		if (this.#reach === undefined) return;
-		const reach = this.#reach(at);
-		const span = { start: valueEnds.includes('leading') ? reach[0]! : start, end: valueEnds.includes('trailing') ? reach[1]! : end };
-		if (isSameSpan(span, { start, end })) return;
-		const { side, old } = this.#sideToSet(at, { ...this.#builtSideOf(at), at: { entry, span } }, entry);
-		this.#setSideWord(at, side);
-		this.#dropSide(old, side, NO_REFS);
+	/** Has the published record end where its values do, on the sides `valueEnds` names, in the words its publication made: in those of `shorter` where the bytes get too few for the form of the others. A record native code refuses to tell that of ends where the print ended it. */
+	#endWithValues(entry: number, { at, span: { start, end }, valueEnds, set, shorter }: ValueEnded): void {
+		const reach = this.#reachOf(at);
+		const span = { start: valueEnds.includes('leading') ? (reach?.[0] ?? start) : start, end: valueEnds.includes('trailing') ? (reach?.[1] ?? end) : end };
+		const [fits, other] = shorter !== undefined && span.end - span.start < this.format.textRef.extended ? [shorter, set] : [set, shorter];
+		const under = sideUnderRows(this.#reader, fits.side);
+		const words = this.#chunk(under, 1);
+		const from = wordOf(under, this.format);
+		writeTextRef(words, from + sideFieldOffset(words, from, words[from]!, this.format, this.format.sideAt), { kind: BLANK_KIND_ID, entry, offset: span.start, length: span.end - span.start }, this.format);
+		this.#setSideWord(at, fits.side);
+		if (other !== undefined) this.#dropSide(other.side, fits.side, NO_REFS);
+	}
+
+	#reachOf(at: number): readonly number[] | undefined {
+		try {
+			return this.#reach?.(at);
+		} catch {
+			return undefined;
+		}
 	}
 
 	/** Has the text the views of a leaf share name the TextRef its cell names now, the one `offset` words past `holder`, in place of the one at `former`. */
@@ -3056,9 +3087,12 @@ export class Arena {
 				const held = decodeCell(this.#reader, cells[item]!);
 				if (held.form === 'child') {
 					if (this.#baseIn(held.at) !== undefined) changed.push([held.at, part, side]);
-					else if (this.#spanIn(this.#sideUnder(held.at)) !== undefined) unchanged.records.push(held.at);
-					else if (!this.#planBuilt(plan, held.at, base.entry)) return false;
-					else for (let over: PublishedSide | undefined = side; over?.holdsBuilt === false; over = over.holder) over.holdsBuilt = true;
+					else {
+						const stood = this.#spanIn(this.#sideUnder(held.at)) !== undefined;
+						if (stood) unchanged.records.push(held.at);
+						else if (!this.#planBuilt(plan, held.at, base.entry)) return false;
+						if (!stood || !this.readsInOneText(held.at)) for (let over: PublishedSide | undefined = side; over?.holdsBuilt === false; over = over.holder) over.holdsBuilt = true;
+					}
 				} else if (held.form === 'leaf' || held.form === 'text') {
 					const { entry, length } = this.textRefFields(held.text);
 					const own = plan.values.get(`${at}:${word}:${item}`);
@@ -4542,9 +4576,16 @@ function foreignValue(value: unknown): string {
 	return `an object node of kind ${kind}`;
 }
 
-/** Whether blanks alone stand at the start of `text`, `length` bytes long, before the bytes `own` of it, or at its end after them. */
+function isBlankAt(text: string, at: number): boolean {
+	const code = text.charCodeAt(at);
+	return code === 0x20 || code === 0x0a || code === 0x09 || code === 0x0d;
+}
+
+/** Whether blanks alone, those a print's layout is made of, stand at the start of `text`, `length` bytes long, before the bytes `own` of it, or at its end after them. */
 function blanksBeside(text: string, length: number, own: ByteSpan): boolean {
-	const [before, after] = [text.length - text.trimStart().length, text.length - text.trimEnd().length];
+	let [before, after] = [0, 0];
+	while (isBlankAt(text, before)) before++;
+	while (isBlankAt(text, text.length - 1 - after)) after++;
 	return (before > 0 && own.start === before) || (after > 0 && own.end === length - after);
 }
 

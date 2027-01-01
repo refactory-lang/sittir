@@ -20,12 +20,14 @@ export interface BackerParityRead {
 }
 
 /**
- * What `arenaDrain` answers: whether another turn has work, and the freed
- * chunks JavaScript was not told of (`ArenaChunks::untold`).
+ * What `arenaDrain` answers: whether another turn has work, the freed
+ * chunks JavaScript was not told of (`ArenaChunks::untold`), and why moves
+ * of a published tree were refused in the turn, if any were.
  */
 export interface Drained {
   more: boolean
   freed: Array<number>
+  refused?: string
 }
 
 /**
@@ -211,9 +213,10 @@ export declare function arenaMemory(engine: object, builders: Float64Array): { c
  * r" Has the subtrees the records of `records` root and the leaves
  * r" of the `TextRef`s of `leaves`, what changed records of the
  * r" tree whose root is at `owner` hold, the records of `beside`,
- * r" what their sides hold (five words of `holders` say of each
- * r" changed record where its bytes in the output start and end and
- * r" how many of the three are its), and those of `builtRecords` and
+ * r" what their sides hold (six words of `holders` say of each
+ * r" changed record where its bytes in the output start and end,
+ * r" how many of the three are its, and how many of its leaves, the
+ * r" first ones, its sides hold), and those of `builtRecords` and
  * r" `builtLeaves`, what its built records hold, move onto the
  * r" output at `to`, the one the last `arenaPublish` kept: what
  * r" lies inside the subtrees a part each turn of `arenaDrain`, or

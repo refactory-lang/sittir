@@ -8,15 +8,21 @@ import { join } from 'node:path';
 import { afterAll, afterEach, beforeAll, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { createEngine } from '@semmetree/common';
 import { getActiveBackend } from '../../rust/src/backend.ts';
+import { getActiveBackend as getPythonBackend } from '../../python/src/backend.ts';
+import python from '../../python/src/index.ts';
 import rust from '../../rust/src/index.ts';
-import { Arena, publication } from '../src/built-arena.ts';
+import { Arena, publication, recordWordsOf } from '../src/built-arena.ts';
 import { arenaRefOf } from '../src/built-ref.ts';
-import { entryOf, textEntriesOf, turn } from './text-entries.ts';
+import { addressOf as addressIn, wordOf } from '../src/record-cell.ts';
+import { addressOf, entryOf, textEntriesOf, turn } from './text-entries.ts';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const backend = getActiveBackend();
 if (backend.name !== 'native') throw new Error(`native backend unavailable: ${backend.reason}`);
 const native = backend.native as any;
+const pythonBackend = getPythonBackend();
+if (pythonBackend.name !== 'native') throw new Error(`native backend unavailable: ${pythonBackend.reason}`);
+const pythonNative = pythonBackend.native as any;
 
 const COUNT = 40;
 const nth = (n: number): string => `// ${n}\nfn f${n}(a:  A) {\n    a( ) ; // t${n}\n    b  + ${n};\n}\n`;
@@ -338,6 +344,56 @@ describe('what a published print left unchanged', () => {
 		}
 	});
 
+	it('moves for holders alone only the subtrees at them', async () => {
+		using engine = await opened();
+		const { root, source } = printed(engine);
+		const { arena, at } = arenaRefOf(root)!;
+		const onSource = (n: number): boolean => textEntriesOf(fn(root, n)).has(source);
+		expect([onSource(5), onSource(6)]).toEqual([true, true]);
+		expect(native.arenaFinishMoves(arena.owner, at, undefined, [addressOf(fn(root, 5))])).toBe(false);
+		expect([onSource(5), onSource(6)]).toEqual([false, true]);
+	});
+
+	it('leaves the rest of a turn to other work where native code refuses to move a part of it', async () => {
+		using engine = await opened();
+		const { root, source } = printed(engine);
+		const { arena } = arenaRefOf(root)!;
+		const records = recordWordsOf(arena);
+		const body = addressOf(fn(root, 20).body());
+		const [words, side] = [records.words(body, 2) as Uint32Array, wordOf(body, records.format) + 1];
+		const stood = words[side]!;
+		engine.release(engine.parse(SOURCE));
+		arena.census();
+		words[side] = addressIn(4_000, 1, records.format);
+		const turned = native.arenaDrain(arena.owner, 16_384, 0);
+		words[side] = stood;
+		expect(turned.refused).toMatch(/4000/);
+		expect([turned.more, turned.freed.length > 0]).toEqual([true, true]);
+		await turn();
+		await turn();
+		expect([textEntriesOf(root).has(source), String(root)]).toEqual([false, RENAMED]);
+	});
+
+	it('asks for eight turns in a row at most while native code refuses its moves, and hears of freed chunks in each', async () => {
+		const turns = vi.spyOn(native, 'arenaDrain');
+		using engine = await opened();
+		const { root, source } = printed(engine);
+		const records = recordWordsOf(arenaRefOf(root)!.arena);
+		const body = addressOf(fn(root, 20).body());
+		const [words, side] = [records.words(body, 2) as Uint32Array, wordOf(body, records.format) + 1];
+		const stood = words[side]!;
+		words[side] = addressIn(4_000, 1, records.format);
+		engine.release(engine.parse(SOURCE));
+		for (let n = 0; n < 20; n++) await turn();
+		words[side] = stood;
+		const refused = turns.mock.results.filter(({ value }) => value.refused !== undefined);
+		expect([refused.length, turns.mock.results.length]).toEqual([8, 8]);
+		expect(turns.mock.calls.at(-1)![2]).toBeGreaterThan(0);
+		engine.release(engine.parse(SOURCE));
+		for (let n = 0; n < 4; n++) await turn();
+		expect([textEntriesOf(root).has(source), String(root)]).toEqual([false, RENAMED]);
+	});
+
 	it('moves for a list of copies only the parts that are copied, asked for together', async () => {
 		const finishes = vi.spyOn(native, 'arenaFinishMoves');
 		using engine = await opened();
@@ -441,6 +497,57 @@ describe('a publication that fails', () => {
 		expect(standsAsRead(root)).toBe(false);
 		String(root);
 		expect(standsAsRead(root)).toBe(true);
+	});
+
+	describe('of a statement a comment stands behind', () => {
+		const BEHIND = 'if a:\n    b # bye\nc\n';
+		const edited = (engine: any): any => {
+			const root = engine.parse(BEHIND);
+			root.$update((draft: any) => void (draft.statements[0].consequence.block[0].statements.items[0].content = 'bx'));
+			return root;
+		};
+		const behind = (root: any): string | undefined => {
+			const { arena, at } = arenaRefOf(root.statements()[0].consequence().block()[0].statements())!;
+			return arena.standingText(at!);
+		};
+
+		it('as JavaScript makes any of its new records leaves the tree as it was', async () => {
+			using engine = await createEngine(python, { nodeStorage: 'arena' }) as any;
+			const push = Arena.prototype.push;
+			let made = 0;
+			for (let last = 1, failed = true; failed; last++) {
+				const root = edited(engine);
+				const before = state(root);
+				let calls = 0;
+				const pushes = vi.spyOn(Arena.prototype, 'push').mockImplementation(function (this: Arena, ...args) {
+					if (++calls === last) throw new Error('no room');
+					return push.apply(this, args);
+				});
+				try {
+					String(root);
+				} catch {
+					expect(state(root)).toEqual(before);
+				}
+				failed = calls >= last;
+				made = calls;
+				pushes.mockRestore();
+				expect([String(root), standsAsRead(root), behind(root)]).toEqual([BEHIND.replace('b #', 'bx #'), true, 'bx']);
+			}
+			expect(made).toBeGreaterThan(3);
+		});
+
+		it('is complete once native code moved it, though where its value ends is not told', async () => {
+			const reach = vi.spyOn(pythonNative, 'arenaReach');
+			using engine = await createEngine(python, { nodeStorage: 'arena' }) as any;
+			const root = edited(engine);
+			reach.mockImplementation(() => { throw new Error('no reach'); });
+			expect([String(root), standsAsRead(root)]).toEqual([BEHIND.replace('b #', 'bx #'), true]);
+			expect(reach).toHaveBeenCalled();
+			expect(behind(root)).toBe('bx # bye');
+			reach.mockRestore();
+			root.$update((draft: any) => void (draft.statements[0].consequence.block[0].statements.items[0].content = 'by'));
+			expect([String(root), standsAsRead(root)]).toEqual([BEHIND.replace('b #', 'by #'), true]);
+		});
 	});
 
 	it.each<[string, (root: any) => unknown]>([
