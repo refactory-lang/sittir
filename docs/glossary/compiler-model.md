@@ -7885,9 +7885,13 @@ The two members the vocabulary gives a qualified name, by their roles: what stan
 
 How several plain names build a qualified one: the default kind of the path with its `NameText`, the kinds of a plain name its slots hold (`plain`), and `most`, the number of names that fit where the qualifier can't hold a qualified name itself (go).
 
+### `packages/codegen/src/compiler/model/name-text.ts::defaultNameParts`
+
+The `NameParts` of a grammar, `undefined` where its qualified name can't be built from plain names. Both APIs take them from here: the direct builder through `namePartsAt`, the portable one through `build.ts::namePartsOf`. So they agree on which kinds are a plain name: those that claim `identifier.simple` and that a slot of the default qualified name holds, which leaves out go's `iota` and typescript's `default`.
+
 ### `packages/codegen/src/compiler/model/name-text.ts::namePartsAt`
 
-The `NameParts` of the grammar's plain name, and `undefined` for any other kind. The plain name is the kind of free text that claims `identifier.simple` and that the default qualified name holds as its last name, so typescript's `#x` and rust's `super` are none. Its default builder is the one that takes several names (`from.ts::namesFunctionOf`).
+`defaultNameParts` for the grammar's plain name itself, and `undefined` for any other kind. The plain name is the kind of free text among the plain names that stands as the last name, so typescript's `#x` and rust's `super` are none. Its default builder is the one that takes several names (`from.ts::namesFunctionOf`).
 
 ### `packages/codegen/src/compiler/model/name-text.ts::defaultNameOf`
 

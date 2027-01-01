@@ -94125,8 +94125,7 @@
 				"name": "name",
 				"plain": "identifier.simple",
 				"kinds": [
-					1,
-					7
+					1
 				]
 			}
 		},

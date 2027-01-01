@@ -8652,7 +8652,7 @@ The argument list of a grammar's plain name in its `LooseArgs` row (`NameArgs`),
 
 ### `packages/codegen/src/emitters/overlays/portable/build.ts::namePartsOf`
 
-The `PortableNameParts` of a language: how the root builder of `identifier.qualified` takes the names. `undefined` where the path has no builder of its own. The kinds of a plain name come from `identifier.simple`, and whether the left end takes a plain name, a qualified one or both comes from the kinds its slot holds.
+The `PortableNameParts` of a language: how the root builder of `identifier.qualified` takes the names. `undefined` where the path has no builder of its own. The facts are `name-text.ts::defaultNameParts`, with kind ids for kinds.
 
 ### `packages/codegen/src/emitters/from.ts::namesFunctionOf`
 

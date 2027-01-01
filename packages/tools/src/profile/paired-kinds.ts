@@ -5,6 +5,7 @@ export type WorkerKind =
 	| 'list'
 	| 'commented-list'
 	| 'update'
+	| 'names'
 	| 'render'
 	| 'hydration'
 	| 'memory'
@@ -48,6 +49,7 @@ export const KINDS: Readonly<Record<WorkerKind, KindTraits>> = {
 	list: { ...timed, grammar: 'rust' },
 	'commented-list': { ...timed, grammar: 'rust', steps: true },
 	update: { ...timed, grammar: 'rust', steps: true, onlyNamed: true },
+	names: { ...timed, grammar: 'rust', steps: true, onlyNamed: true },
 	render: { ...timed, rows: ['fixtureRenderMs'] },
 	hydration: { ...timed, rows: ['recordParseMs', 'recordRenderMs', 'recordPipelineMs'] },
 	memory: { calibrated: false, forcedGc: true, unit: 'bytes', grammar: 'rust' },

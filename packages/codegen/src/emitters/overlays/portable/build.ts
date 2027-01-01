@@ -1,5 +1,5 @@
 import { type HoledSeat, type PortableBranch, type PortableBuildArm, type PortableBuildPath, type PortableBuildTable, type PortableCallShape, type PortableContainer, type PortableDelimiterToken, type PortableHeldSlot, type PortableKeyedMount, type PortableModifierStep, type PortableNameParts, type PortableMount, type PortableMountCall, type PortablePickTest, type PortablePreset, type PortableReadTexts, type PortableSeat, type PortableSlotRoute, type PortableSlotStep, type PortableSlotText, type PortableSpelledFact, type PortableTemplate, type PortableValueBuild, builtModifiers, builtSlots, builtSteps, containerSlots, takesTextValue, textBuilt } from '@sittir/model/portable-table';
-import { QUALIFIED, QUALIFIED_SLOTS, SIMPLE } from '../../../compiler/model/name-text.ts';
+import { QUALIFIED, QUALIFIED_SLOTS, SIMPLE, defaultNameParts } from '../../../compiler/model/name-text.ts';
 import { asciiJson } from '../../../util/generated-source.ts';
 import { compareOrdinal } from '../../../util/ordinal.ts';
 import { kindsWithWrappers, wrapperSeats } from '@sittir/model/portable-seats';
@@ -2164,7 +2164,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 			...(flagsOf(path).length === 0 ? {} : { modifiers: flagsOf(path) })
 		};
 	}
-	const values = valueBuilds(paths, decided, (kinds) => grammarDefault(kinds)?.kind, headOf, diagnostics);
+	const values = valueBuilds(paths, decided, (kinds) => grammarDefault(kinds)?.kind, headOf, namePartsOf(paths, nodeMap, typeOf), diagnostics);
 	const renderOnly = (kind: string): boolean => {
 		const token = storageNodeOf(nodeOf(kind));
 		return token instanceof AssembledLexedPattern && token.renderOnly;
@@ -2315,14 +2315,17 @@ const VALUE_KEYS = ['integer', 'float', 'true', 'false'] as const;
 
 type ScalarKey = (typeof VALUE_KEYS)[number];
 
-function namePartsOf(paths: Readonly<Record<string, PortableBuildPath>>): PortableNameParts | undefined {
-	const [arm, ...others] = paths[QUALIFIED]?.root === true ? paths[QUALIFIED].arms.filter(({ holders }) => holders === undefined) : [];
-	if (arm === undefined || others.length > 0) return undefined;
-	const { qualifier, name } = QUALIFIED_SLOTS;
-	const kinds = sortedIds(paths[SIMPLE]!.arms.map(({ kind }) => kind));
-	const left = new Set(arm.slots.filter((slot) => slot.name === qualifier).flatMap(({ seats }) => seats.flatMap((seat) => seat.kinds)));
-	const wrapsFirst = !kinds.some((kind) => left.has(kind));
-	return { path: QUALIFIED, qualifier, name, plain: SIMPLE, kinds, ...(left.has(arm.kind) ? {} : { most: 2 }), ...(wrapsFirst ? { wrapsFirst } : {}) };
+function namePartsOf(paths: Readonly<Record<string, PortableBuildPath>>, nodeMap: NodeMap, typeOf: (kind: string) => number | undefined): PortableNameParts | undefined {
+	const parts = paths[QUALIFIED]?.root === true ? defaultNameParts(nodeMap) : undefined;
+	if (parts === undefined) return undefined;
+	return {
+		path: QUALIFIED,
+		...QUALIFIED_SLOTS,
+		plain: SIMPLE,
+		kinds: sortedIds(parts.plain.flatMap(({ kind }) => typeOf(kind) ?? [])),
+		...(parts.most === undefined ? {} : { most: parts.most }),
+		...(parts.alone === 'the name' ? { wrapsFirst: true } : {})
+	};
 }
 
 function valueBuilds(
@@ -2330,6 +2333,7 @@ function valueBuilds(
 	decided: ReadonlyMap<string, Record<ScalarKey, string | undefined>>,
 	defaultAmong: (kinds: readonly string[]) => string | undefined,
 	headOf: (path: string) => string | undefined,
+	names: PortableNameParts | undefined,
 	diagnostics: PickDiagnostic[]
 ): Record<string, PortableValueBuild> {
 	type Target = { readonly path: string; readonly kind: string };
@@ -2367,8 +2371,7 @@ function valueBuilds(
 		[...named].sort().flatMap((path) => {
 			if (!armless(path)) return [];
 			const text = textOf(path);
-			const names = text === SIMPLE ? namePartsOf(paths) : undefined;
-			const found = { ...Object.fromEntries(Object.entries(derive(path)).map(([key, target]) => [key, target.path])), ...(text === undefined ? {} : { text }), ...(names === undefined ? {} : { names }) };
+			const found = { ...Object.fromEntries(Object.entries(derive(path)).map(([key, target]) => [key, target.path])), ...(text === undefined ? {} : { text }), ...(text !== SIMPLE || names === undefined ? {} : { names }) };
 			return Object.keys(found).length === 0 ? [] : [[path, found] as const];
 		})
 	);

@@ -85382,7 +85382,7 @@ function identifier(input: PathInput<GoMap, 'identifier'> | identifier$Name) {
 		return nameOfParts(
 			'identifier',
 			arguments,
-			[1, 249],
+			[1],
 			(qualifier, name) => identifier_qualified({ qualifier: qualifier, name: name }),
 			{ most: 2 }
 		);

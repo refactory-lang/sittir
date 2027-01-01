@@ -133,8 +133,13 @@ describe.each([
 	});
 
 	it('keeps the comments of the name and of its parts', () => {
-		const name = jv.build.identifier('a', 'B').$trivia.with({ leading: [jv.build.blockComment(' c ')] });
-		expect(textOf(jv.build.fieldDeclaration({ type: name, declarators: ['x'] }))).toContain('/* c */');
+		const comment = (text: string) => jv.build.blockComment(text);
+		const held = (type: ReturnType<typeof jv.build.scopedIdentifier>) => textOf(jv.build.fieldDeclaration({ type, declarators: ['x'] }));
+		const name = jv.build.identifier('a', 'B');
+		expect(held(name.$trivia.with({ leading: [comment(' c ')] }))).toMatch(/^\/\* c \*\/\s*a\.B x;$/);
+		expect(held(name.$trivia.with({ trailing: [comment(' c ')] }))).toMatch(/^a\.B\s*\/\* c \*\/\s*x;$/);
+		const part = jv.build.scopedIdentifier({ qualifier: 'a', name: 'b' }).$trivia.with({ trailing: [comment(' p ')] });
+		expect(held(jv.build.scopedIdentifier({ qualifier: part, name: 'C' }))).toMatch(/^a\.b\s*\/\* p \*\/\s*\.C x;$/);
 	});
 
 	it('is built by the builders of an edit, from a draft node too', () => {

@@ -92,13 +92,16 @@ export function nameChangeAt(kinds: readonly string[], nodeMap: NodeMap): { read
 	return to === undefined || others.length > 0 ? undefined : { from, to };
 }
 
+export function defaultNameParts(nodeMap: NodeMap): NameParts | undefined {
+	const node = defaultNameOf(nodeMap);
+	const text = node === undefined ? undefined : nameTextOf(node, nodeMap);
+	if (node === undefined || text === undefined) return undefined;
+	const plain = [...new Set([text.qualifier, text.name].flatMap(slotKindNames))].flatMap((kind) => nodeMap.nodes.get(kind) ?? []).filter((other) => other.claims.some(({ path }) => path === SIMPLE));
+	return { ...text, node, plain, ...(slotKindNames(text.qualifier).includes(node.kind) ? {} : { most: 2 }) };
+}
+
 export function namePartsAt({ kind }: Pick<AssembledNode, 'kind'>, nodeMap: NodeMap): NameParts | undefined {
-	const node = nodeMap.nodes.get(kind);
-	const claims = (other: AssembledNode, path: string): boolean => other.claims.some((claim) => claim.path === path);
-	if (node === undefined || !(storageNodeOf(node) instanceof AssembledPattern) || !claims(node, SIMPLE)) return undefined;
-	const qualified = defaultNameOf(nodeMap);
-	const text = qualified === undefined ? undefined : nameTextOf(qualified, nodeMap);
-	if (qualified === undefined || text === undefined || !slotKindNames(text.name).includes(node.kind)) return undefined;
-	const plain = [...new Set([text.qualifier, text.name].flatMap(slotKindNames))].flatMap((kind) => nodeMap.nodes.get(kind) ?? []).filter((other) => claims(other, SIMPLE));
-	return { ...text, node: qualified, plain, ...(slotKindNames(text.qualifier).includes(qualified.kind) ? {} : { most: 2 }) };
+	const parts = defaultNameParts(nodeMap);
+	const node = parts?.plain.find((other) => other.kind === kind);
+	return node !== undefined && storageNodeOf(node) instanceof AssembledPattern && slotKindNames(parts!.name).includes(kind) ? parts : undefined;
 }

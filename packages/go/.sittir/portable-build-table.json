@@ -35497,8 +35497,7 @@
 				"name": "name",
 				"plain": "identifier.simple",
 				"kinds": [
-					1,
-					249
+					1
 				],
 				"most": 2
 			}
