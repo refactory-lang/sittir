@@ -99068,6 +99068,42 @@ const endsLine = (kind: number) => {
 			return false;
 	}
 };
+const startsLine = (kind: number) => {
+	switch (kind) {
+		case 137:
+		case 140:
+		case 141:
+		case 147:
+		case 151:
+		case 152:
+		case 153:
+		case 154:
+		case 155:
+		case 156:
+		case 157:
+		case 160:
+		case 163:
+		case 164:
+		case 165:
+		case 168:
+		case 171:
+		case 176:
+		case 177:
+		case 178:
+		case 179:
+		case 180:
+		case 285:
+		case 286:
+		case 302:
+		case 303:
+		case 304:
+		case 335:
+		case 380:
+			return true;
+		default:
+			return false;
+	}
+};
 const commentNodes = placingAbove(
 	(comment: any) => {
 		if (comment.$path === undefined) return [comment];
@@ -99102,7 +99138,7 @@ const commentNodes = placingAbove(
 	},
 	layoutOf,
 	endsLine,
-	{ frontOnly: false, bracketsJoinLines: true }
+	{ frontOnly: false, bracketsJoinLines: true, startsLine: startsLine }
 );
 export const portableBuild = placingBuilds({
 	argument: { named: argument_named },

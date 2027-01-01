@@ -11,6 +11,7 @@ const PLACED_ABOVE: Readonly<Record<string, Pick<PortableSlotLayouts, 'frontOnly
 	go: { frontOnly: true, bracketsJoinLines: false }
 };
 
+const STANDING_ROOTS: ReadonlySet<string> = new Set(['statement', 'declaration']);
 const LINE_ARMS: ReadonlySet<string> = new Set(['newline', 'blankline', 'double_blankline']);
 const INDENTATION: ReadonlySet<string> = new Set(['_indent', '_dedent']);
 const LINE_SYMBOLS: ReadonlySet<string> = new Set([...INDENTATION, '_newline']);
@@ -148,6 +149,19 @@ export function slotLayoutsOf(grammar: string, table: PortableBuildTable, nodeMa
 			(stored instanceof AssembledList && separatorCandidateTexts(stored, nodeMap).some(({ text }) => (NEWLINE_ARMS as readonly string[]).includes(text)));
 		return onLines ? 'lines' : encloses(node, slot.name, BRACKETS) ? 'bracket' : 'other';
 	};
+	const onLines = new Set<number>();
+	const lineKindsOf = (): readonly number[] => {
+		const held = nodes.flatMap((node) =>
+			node.kindId === undefined
+				? []
+				: slotsOf(node).flatMap((slot) => (layoutAt(node.kindId!, slot.name) === 'lines' ? expandToConcreteParseKinds(valueParseKindsOf(slot), nodeMap).flatMap((each) => nodeMap.nodes.get(each)?.kindId ?? []) : []))
+		);
+		const items = new Set([...onLines, ...held]);
+		const roots = new Map<number, Set<string>>();
+		for (const [path, { arms }] of Object.entries(table.paths))
+			for (const { kind } of arms) (roots.get(kind) ?? roots.set(kind, new Set()).get(kind)!).add(path.split('.')[0]!);
+		return [...roots].flatMap(([kind, under]) => (items.has(kind) && [...under].every((root) => STANDING_ROOTS.has(root)) ? [kind] : [])).sort((a, b) => a - b);
+	};
 	const uses = new Map<string, Map<string, Set<Found>>>();
 	const skipped: (readonly [name: string, path: string, bracketed: Enclosed | undefined, single: boolean])[] = [];
 	const used = (name: string, path: string, here: Found): void => {
@@ -166,7 +180,9 @@ export function slotLayoutsOf(grammar: string, table: PortableBuildTable, nodeMa
 					skipped.push([route.name, path, bracketed, route.multiple !== true && route.list !== true]);
 					continue;
 				}
-				used(route.name, path, alone || found.includes('lines') ? 'lines' : (bracketed ?? (found.length === 0 ? 'bare' : 'other')));
+				const layout = alone || found.includes('lines') ? 'lines' : (bracketed ?? (found.length === 0 ? 'bare' : 'other'));
+				if (layout === 'lines') for (const seat of route.seats) for (const kind of seat.kinds) onLines.add(kind);
+				used(route.name, path, layout);
 			}
 	const named = new Set([...uses.keys(), ...skipped.flatMap(([name, , bracketed, single]) => (rules.bracketsJoinLines && single && bracketed !== undefined ? [name] : []))]);
 	for (const [name, path, bracketed] of skipped) if (named.has(name)) used(name, path, bracketed ?? 'other');
@@ -190,5 +206,5 @@ export function slotLayoutsOf(grammar: string, table: PortableBuildTable, nodeMa
 		const held = { lines: labelled('lines'), bracket: labelled('bracket'), ownBrackets: labelled('ownBrackets') };
 		if (Object.values(held).some((labels) => labels.length > 0)) byPath[name] = held;
 	}
-	return { ...everywhereBy, byPath, ...rules };
+	return { ...everywhereBy, byPath, lineKinds: lineKindsOf(), ...rules };
 }

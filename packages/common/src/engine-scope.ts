@@ -183,7 +183,7 @@ export function takePendingLeaves(storage: object): readonly (readonly [leaf: ob
 	return own;
 }
 
-export type Placing = (args: readonly unknown[], ends: ReadonlySet<object>) => readonly unknown[];
+export type Placing = (args: readonly unknown[], ends: ReadonlySet<object>, kind: number | undefined) => readonly unknown[];
 
 export interface PendingPlacing {
 	readonly place: Placing;

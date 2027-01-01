@@ -944,5 +944,7 @@ Where brackets join lines (`bracketsJoinLines`: python), a single value between 
 
 A route that counts as none of these is still recorded at its path where its name has an answer elsewhere, as bracketed or as neither, so that one path's answer is never read at another: an if statement's `alternative` is written on its own line, a conditional expression's is not.
 
+`lineKinds` are the kinds a value may start a line with wherever it is placed: kinds only `statement.` and `declaration.` paths build, that a list written one item per line takes. A parameter, an import's `a as b` or an expression can stand in the middle of a line, and is none.
+
 A slot name that means the same on every path is listed once. One that differs is listed by path instead, with each shortened end of a path whose paths all agree, so a structure that shortens its `$path` reads as the full one; a structure that leaves the `$path` out moves such a comment further up, which never changes the code's meaning.
 

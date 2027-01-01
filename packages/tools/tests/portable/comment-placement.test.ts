@@ -122,6 +122,11 @@ const within = (structure: unknown, matches: (node: Record<string, unknown>) => 
 	return Object.fromEntries(Object.entries(node).map(([key, member]) => [key, within(member, matches, change)]));
 };
 
+interface Composing {
+	expression: { call(input: object): unknown; binary: { arithmetic: { add(input: object): unknown } } };
+	statement: { return(input: object): unknown };
+}
+
 describe('a comment whose written form, side or place differs from what the structure gives', () => {
 	const rebuilt = (grammar: string, source: string, change: (structure: unknown) => unknown = (structure) => structure): { out: string; same: boolean } => {
 		const read = engines.get(grammar)!.parse(source);
@@ -230,6 +235,15 @@ describe('a comment whose written form, side or place differs from what the stru
 			within(read, matches, (node) => ({ ...node, [slot]: Array.isArray(node[slot]) ? (node[slot] as unknown[]).map(commented) : commented(node[slot]) }))
 		);
 		expect(out.slice(0, expected.length)).toBe(expected);
+	});
+
+	it.each([
+		['a sum', (build: Composing, right: object) => build.expression.binary.arithmetic.add({ left: 'a', right }), 'return a + // n\nx;'],
+		['a call with no $path', (build: Composing, right: object) => build.expression.call({ callee: 'g', arguments: [right] }), 'return g(// n\nx);']
+	] as const)('leaves a comment of %s where it was written, since the value may be placed anywhere', (_, value, returned) => {
+		const engine = engines.get('typescript') as unknown as { build: Composing; render(node: unknown): unknown };
+		const built = value(engine.build, { $path: 'identifier.simple', $value: 'x', $trivia: { leading: [comment('comment.line', ' n')] } });
+		expect(String(engine.render(engine.build.statement.return({ expression: built })))).toBe(returned);
 	});
 
 	it('leaves a comment in the empty body that takes it', () => {

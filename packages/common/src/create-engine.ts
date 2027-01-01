@@ -30,7 +30,7 @@ import type {
 import { engineClosed, engineOpened } from './engine-census.ts';
 import { ParseErrors } from './parse-errors.ts';
 import { bindTree, builderCountOf, rootKindOf, engineOf, foreignEngine, hydrateStored, inEngine, nodeStorageOf, pendingLeaves, takePendingLeaves, takePlacing, isPlacingBuilds, restorePlacing, stampEngineStorage, type EngineHandle, type OpenDraft, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';
-import { DraftSession, type TextCheck } from './draft.ts';
+import { DraftNode, DraftSession, type TextCheck } from './draft.ts';
 import type { DraftFunctions } from './draft-kinds.ts';
 import { commentPlacedLeaves, draftCopy, draftUpdate } from './with-draft.ts';
 import { keepLayout, layoutShell } from './exemplars.ts';
@@ -133,14 +133,14 @@ type BuilderCall = (builder: Builder, self: unknown, args: readonly unknown[], p
 
 type Attempt = (run: () => unknown) => unknown;
 
-function placedCall(attempt: Attempt, build: (args: readonly unknown[]) => unknown, args: readonly unknown[]): unknown {
+function placedCall(attempt: Attempt, build: (args: readonly unknown[]) => unknown, args: readonly unknown[], kindOf: (built: unknown) => number | undefined): unknown {
 	const outer = takePlacing();
 	let moved: readonly unknown[] | undefined;
 	try {
 		return attempt(() => {
 			const built = build(args);
 			const pending = takePlacing();
-			const next = pending?.place(args, pending.ends);
+			const next = pending?.place(args, pending.ends, kindOf(built));
 			if (next === undefined || next === args) return built;
 			moved = next;
 			throw moved;
@@ -176,7 +176,8 @@ function placingEngineCall(handle: EngineHandle): BuilderCall {
 			const built = placedCall(
 				(run) => storage.call(run),
 				(given) => handle.settle(Reflect.apply(builder, self, given)),
-				args
+				args,
+				(made) => (made as { readonly $type?: number }).$type
 			);
 			commentPlaced(storage);
 			return built;
@@ -192,7 +193,8 @@ function placingDraftCall(session: DraftSession): BuilderCall {
 		placedCall(
 			(run) => run(),
 			(given) => session.build(builder, self, given, path),
-			args
+			args,
+			(made) => (made instanceof DraftNode ? session.dataOf(made).kind : undefined)
 		);
 }
 

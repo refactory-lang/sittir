@@ -2817,7 +2817,7 @@ Takes one storage's leaves off `pendingLeaves` and leaves the others', so anothe
 
 ### `packages/common/src/engine-scope.ts::Placing`
 
-The arguments of a build with the comments in `ends` moved to where they can stand: the same array where nothing moves.
+The arguments of a build with the comments in `ends` moved to where they can stand: the same array where nothing moves. `kind` is what the first build made, which a draft's session answers, since the draft's own `$type` is read from the session in scope.
 
 ### `packages/common/src/engine-scope.ts::PendingPlacing`
 
@@ -4978,7 +4978,7 @@ The words of a chunk are looked up once for each call of `next`. They are looked
 
 Gives a language's comment builder the move a build makes before it stands. `placed(args, ends)` takes the build's arguments and the comments among them that end a line (`ends`), and returns them with each such comment moved to where a line may end.
 
-In a copy of the structure given, a comment inside an item of a list written one item per line goes to the leading side of that item, below the comments already there. Of the comments in front of a value, those up to the last one in `ends` move, in their order; those after a value move all together when one of them is in `ends`. An item of a bracketed list keeps its own comments. A single value that brings its own brackets does not: they stand before or after them, so they move, and only what is inside stays.
+In a copy of the structure given, a comment inside an item of a list written one item per line goes to the leading side of that item, below the comments already there. What is built counts as such an item too where its kind starts a line wherever it is placed (`startsLine`). A value of any other kind may be nested anywhere, as a sum after `return`, where a comment moved in front of it would change what the code does: there only the lists inside it move comments. Of the comments in front of a value, those up to the last one in `ends` move, in their order; those after a value move all together when one of them is in `ends`. An item of a bracketed list keeps its own comments. A single value that brings its own brackets does not: they stand before or after them, so they move, and only what is inside stays.
 
 An `inner` comment of an item that no node under it takes is written before the node it was given to, which a wrapper around that node can put in the middle of the statement, as `declare` does. Such a comment moves to the item's leading side too.
 

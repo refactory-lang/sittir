@@ -183502,6 +183502,76 @@ const endsLine = (kind: number) => {
 			return false;
 	}
 };
+const startsLine = (kind: number) => {
+	switch (kind) {
+		case 203:
+		case 212:
+		case 213:
+		case 214:
+		case 216:
+		case 218:
+		case 219:
+		case 220:
+		case 221:
+		case 223:
+		case 224:
+		case 225:
+		case 226:
+		case 227:
+		case 228:
+		case 229:
+		case 230:
+		case 231:
+		case 232:
+		case 233:
+		case 251:
+		case 254:
+		case 256:
+		case 294:
+		case 307:
+		case 316:
+		case 317:
+		case 318:
+		case 322:
+		case 324:
+		case 326:
+		case 327:
+		case 363:
+		case 364:
+		case 369:
+		case 370:
+		case 381:
+		case 391:
+		case 411:
+		case 412:
+		case 435:
+		case 487:
+		case 488:
+		case 489:
+		case 490:
+		case 491:
+		case 492:
+		case 494:
+		case 495:
+		case 496:
+		case 497:
+		case 498:
+		case 499:
+		case 500:
+		case 501:
+		case 504:
+		case 505:
+		case 506:
+		case 507:
+		case 508:
+		case 509:
+		case 510:
+		case 511:
+			return true;
+		default:
+			return false;
+	}
+};
 const commentNodes = placingAbove(
 	joiningRuns(
 		(path: string) => {
@@ -183569,7 +183639,7 @@ const commentNodes = placingAbove(
 	),
 	layoutOf,
 	endsLine,
-	{ frontOnly: false, bracketsJoinLines: false }
+	{ frontOnly: false, bracketsJoinLines: false, startsLine: startsLine }
 );
 export const portableBuild = placingBuilds({
 	attribute: attribute,
