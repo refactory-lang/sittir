@@ -121,8 +121,9 @@ export function listsMayBreak(layout: unknown): boolean {
 	return layoutConfigOf(layout).newline === 'lists';
 }
 
-export function linesEndInBracketsOnly(layout: unknown): boolean {
-	return typeof layoutConfigOf(layout).newline === 'object';
+export function newlineOutside(layout: unknown): string {
+	const { newline } = layoutConfigOf(layout);
+	return typeof newline === 'object' ? newline.outside : '';
 }
 
 export function lineMayEndAfter(layout: unknown): readonly string[] {

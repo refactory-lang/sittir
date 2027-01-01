@@ -283,7 +283,7 @@ pub struct SpacingWriter<'a, O: Output + ?Sized = Vec<u8>> {
     /// whichever node writes them, and is written ahead of anything else.
     held: Vec<DeferredRun>,
     /// The brackets open in the output, counted where a line may end only
-    /// inside them (`ResolvedOptions::lines_end_in_brackets_only`).
+    /// inside them (`ResolvedOptions::newline_outside`).
     brackets: u32,
     line_end_held: Option<crate::render::LineHold>,
     leaf_trailing: Option<LayoutKinds>,
@@ -1981,7 +1981,12 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     }
 
     fn lines_end_in_brackets_only(&self) -> bool {
-        self.options.is_some_and(|options| options.lines_end_in_brackets_only)
+        !self.newline_outside().is_empty()
+    }
+
+    /// What joins a line to the next (`ResolvedOptions::newline_outside`).
+    fn newline_outside(&self) -> &'static [u8] {
+        self.options.map_or(&[], |options| options.newline_outside)
     }
 
     /// Where a line may end only inside brackets, meets the held comments
@@ -2009,13 +2014,18 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     }
 
     /// Where `s`, written as `how` says, ends a line between two tokens: at
-    /// a line break that is no byte of a token's text. A text written whole
-    /// is one token, which ends a line only where it starts with a break.
+    /// a line break that is no byte of a token's text and that nothing joins
+    /// to the next line (`newline_outside`). A text written whole is one
+    /// token, which ends a line only where it starts with a break.
     fn line_end_in(&self, s: &[u8], how: Write<'_>) -> Option<usize> {
-        let Write::Spans(exact, from) = how else {
-            return (!self.leaf_open && starts_with_break(s)).then_some(0);
+        let joined = |at: usize| match &s[..at] {
+            [] => self.last.is_some_and(|last| self.newline_outside().ends_with(last.encode_utf8(&mut [0; 4]).as_bytes())),
+            before => before.ends_with(self.newline_outside()),
         };
-        crate::line_endings::breaks(s).find(|&(at, len)| !exact.iter().any(|range| range.contains(&(from + at + len - 1)))).map(|(at, _)| at)
+        let Write::Spans(exact, from) = how else {
+            return (!self.leaf_open && starts_with_break(s) && !joined(0)).then_some(0);
+        };
+        crate::line_endings::breaks(s).find(|&(at, len)| !exact.iter().any(|range| range.contains(&(from + at + len - 1))) && !joined(at)).map(|(at, _)| at)
     }
 
     /// Whether a comment is held to the next line break between two tokens:
@@ -2094,6 +2104,29 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         self.restore_context(held);
         result?;
         Ok((!text.is_empty()).then_some(DeferredRun { text, end, line_end, glued, open_before, tail, exact, held: false, spaced: true }))
+    }
+
+    /// Holds the entries `render` writes where the last of them is a comment
+    /// that would end a line here (`comment_to_hold`), writing the ones
+    /// before it where they stand unless they end their lines too; answers
+    /// whether it held one, and writes nothing where it does not.
+    fn try_hold(&mut self, render: &mut crate::render::SideRender<'_>) -> Result<bool, crate::render::RenderError> {
+        use crate::render::SideEntries;
+        let spaced = self.seam.is_some() && !self.payload_text(self.held_payload()).is_empty();
+        let Some(mut comment) = self.comment_to_hold(render)? else {
+            return Ok(false);
+        };
+        comment.spaced = spaced;
+        match self.render_apart(&mut |w| render(w, SideEntries::BeforeLast))? {
+            Some(run) if run.ends_line() => self.held.push(DeferredRun { spaced, ..run }),
+            Some(_) => {
+                render(self, SideEntries::BeforeLast)?;
+                comment.spaced = true;
+            }
+            None => {}
+        }
+        self.held.push(comment);
+        Ok(true)
     }
 
     /// Writes a leaf's text `s` as `how` says, and ends the leaf
@@ -2699,26 +2732,17 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
         Ok(held)
     }
 
-    fn holds_leading_comments(&mut self) -> bool {
-        self.lines_end_in_brackets_only() && self.brackets == 0 && self.behind_code()
+    fn hold_leading_comments(&mut self, render: &mut crate::render::SideRender<'_>) -> Result<bool, crate::render::RenderError> {
+        if !self.lines_end_in_brackets_only() {
+            return Ok(false);
+        }
+        self.try_hold(render)
     }
 
     fn hold_line_comment(&mut self, render: &mut crate::render::SideRender<'_>) -> crate::render::RenderResult {
-        use crate::render::SideEntries;
-        let spaced = self.seam.is_some() && !self.payload_text(self.held_payload()).is_empty();
-        let Some(mut comment) = self.comment_to_hold(render)? else {
-            return render(self, SideEntries::All);
-        };
-        comment.spaced = spaced;
-        match self.render_apart(&mut |w| render(w, SideEntries::BeforeLast))? {
-            Some(run) if run.ends_line() => self.held.push(DeferredRun { spaced, ..run }),
-            Some(_) => {
-                render(self, SideEntries::BeforeLast)?;
-                comment.spaced = true;
-            }
-            None => {}
+        if !self.try_hold(render)? {
+            render(self, crate::render::SideEntries::All)?;
         }
-        self.held.push(comment);
         Ok(())
     }
 
@@ -3864,7 +3888,7 @@ mod sink_tests {
 
     /// A render where a line may end only inside brackets.
     fn bracketed(f: impl FnOnce(&mut SpacingWriter<'_>)) -> String {
-        let options = crate::options::ResolvedOptions { lines_end_in_brackets_only: true, ..crate::options::ResolvedOptions::default() };
+        let options = crate::options::ResolvedOptions { newline_outside: b"\\", ..crate::options::ResolvedOptions::default() };
         let mut out = Vec::new();
         let mut w = SpacingWriter::new(&mut out, WordMatcher::default_ident()).with_table(&TABLE).with_indent("  ").with_options(&options);
         f(&mut w);
@@ -4199,7 +4223,7 @@ mod sink_tests {
     fn held_before_a_slice(source: &'static str, inside: &[u32]) -> String {
         let tokens = Tokens { source, facts: crate::byte_facts::ByteFacts::holding(crate::line_endings::BreakSpelling::Lf, inside) };
         let coord = crate::slot::NodeCoordinate::new(crate::types::TreeId(1), crate::types::NodeIndex::ROOT, crate::types::NodeIndex(1), crate::types::Span { start: 0, end: crate::types::narrow(source.len()) });
-        let options = crate::options::ResolvedOptions { lines_end_in_brackets_only: true, ..crate::options::ResolvedOptions::default() };
+        let options = crate::options::ResolvedOptions { newline_outside: b"\\", ..crate::options::ResolvedOptions::default() };
         let mut out = Vec::new();
         let mut w = SpacingWriter::new(&mut out, WordMatcher::default_ident()).with_table(&TABLE).with_options(&options).with_sources(&tokens);
         texts(&mut w, &["return"]);
@@ -4213,6 +4237,11 @@ mod sink_tests {
     fn a_held_comment_is_written_at_the_first_break_between_tokens_of_a_copied_slice() {
         assert_eq!(held_before_a_slice("{\n  a\n}", &[]), "return{ # c\n  a\n}");
         assert_eq!(held_before_a_slice("ab", &[]), "return ab # c\n");
+    }
+
+    #[test]
+    fn a_break_behind_what_joins_lines_releases_no_held_comment() {
+        assert_eq!(held_before_a_slice("a \\\nb\nc", &[]), "return a \\\nb # c\nc");
     }
 
     #[test]

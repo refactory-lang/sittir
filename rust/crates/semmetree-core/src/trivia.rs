@@ -583,11 +583,11 @@ impl<T: Render + TriviaSeam> NodeTrivia<T> {
     pub fn render_leading(&self, w: &mut dyn RenderSink) -> RenderResult {
         let leading = self.leading.as_deref().unwrap_or(&[]);
         let ends_in_entry = leading.last().is_some_and(|entry| !entry.is_layout());
-        if ends_in_entry && w.holds_leading_comments() {
-            w.hold_line_comment(&mut side_render(leading, LayoutKinds::SPACE))?;
-        } else {
-            render_joined(leading, LayoutKinds::SPACE, w)?;
+        // A held comment leaves the gap before its owner with it.
+        if ends_in_entry && w.hold_leading_comments(&mut side_render(leading, LayoutKinds::SPACE))? {
+            return Ok(());
         }
+        render_joined(leading, LayoutKinds::SPACE, w)?;
         if ends_in_entry {
             join(LayoutKinds::SPACE, w);
         }

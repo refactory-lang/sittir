@@ -92,9 +92,11 @@ pub struct ResolvedOptions {
     /// The closing punctuation a line may always end behind: a held comment
     /// goes past these, and where there is none no comment is held.
     pub line_may_end_after: &'static [u8],
-    /// Whether a line may end only inside brackets: a comment that ends its
-    /// line outside them is held until the output's next line break.
-    pub lines_end_in_brackets_only: bool,
+    /// What a line break outside brackets takes before it, so that the line
+    /// goes on. Where a grammar names it, a line may end only inside
+    /// brackets: a comment that would end its line outside them is held until
+    /// the output's next line break. Empty where a line may end anywhere.
+    pub newline_outside: &'static [u8],
     /// Per kind id, the kind's flags (`KindFlags`).
     pub kind_flags: &'static [KindFlags],
     /// Per kind id of a wrapper, the way its seat passes through to the node
@@ -111,7 +113,7 @@ pub struct ResolvedOptions {
 
 impl HeapBytes for ResolvedOptions {
     fn heap_bytes(&self) -> usize {
-        let Self { spacing, delimiter, indent, newline, width: _, edges, edge_rows, sites, allowed: _, doc_comment: _, line_may_end_after, lines_end_in_brackets_only: _, kind_flags, seat_wrappers, separator_sites, token_seams } = self;
+        let Self { spacing, delimiter, indent, newline, width: _, edges, edge_rows, sites, allowed: _, doc_comment: _, line_may_end_after, newline_outside, kind_flags, seat_wrappers, separator_sites, token_seams } = self;
         spacing.heap_bytes()
             + delimiter.heap_bytes()
             + indent.heap_bytes()
@@ -120,6 +122,7 @@ impl HeapBytes for ResolvedOptions {
             + edge_rows.heap_bytes()
             + sites.heap_bytes()
             + line_may_end_after.heap_bytes()
+            + newline_outside.heap_bytes()
             + kind_flags.heap_bytes()
             + seat_wrappers.heap_bytes()
             + separator_sites.heap_bytes()
@@ -275,7 +278,7 @@ impl Default for ResolvedOptions {
             allowed: |_| &[],
             doc_comment: None,
             line_may_end_after: &[],
-            lines_end_in_brackets_only: false,
+            newline_outside: &[],
             kind_flags: &[],
             seat_wrappers: &[],
             separator_sites: &[],

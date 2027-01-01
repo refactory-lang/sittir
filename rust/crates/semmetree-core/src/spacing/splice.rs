@@ -371,6 +371,10 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
     /// dropped, where the token passes with the bytes that are copied, save
     /// one of no text, which leaves all as it is, and none past the slice.
     fn token(&mut self, text: &[u8]) -> Option<&mut SpacingWriter<'a, O>> {
+        // A token that passes with the copied bytes is in the output too.
+        if self.is_past() || self.drops() {
+            self.w.count_bracket(text);
+        }
         if self.is_past() {
             return None;
         }
@@ -1540,8 +1544,11 @@ impl<O: Output + ?Sized> RenderSink for Splice<'_, '_, O> {
         }
     }
 
-    fn holds_leading_comments(&mut self) -> bool {
-        self.live().is_some_and(RenderSink::holds_leading_comments)
+    fn hold_leading_comments(&mut self, render: &mut crate::render::SideRender<'_>) -> Result<bool, RenderError> {
+        match self.live() {
+            Some(w) => w.hold_leading_comments(render),
+            None => Ok(false),
+        }
     }
 
     fn hold_line_comment(&mut self, render: &mut crate::render::SideRender<'_>) -> RenderResult {

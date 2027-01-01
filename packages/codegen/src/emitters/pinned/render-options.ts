@@ -404,7 +404,7 @@ export function emitRenderOptions(
 						shorthand('allowed'),
 						field('doc_comment', firstOpening === undefined ? 'None' : some('doc_comment')),
 						field('line_may_end_after', method(str(input.lineMayEndAfter.join('')), 'as_bytes')),
-						field('lines_end_in_brackets_only', bool(input.linesEndInBracketsOnly)),
+						field('newline_outside', method(str(input.newlineOutside), 'as_bytes')),
 						field('width', 'None'),
 						field('newline', owned(input.newline)),
 						input.indent === ''

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { lineMayEndAfter, linesEndInBracketsOnly, listsMayBreak, readOptionsBlock, runDeclarationsOf } from '../wire/options-block.ts';
+import { lineMayEndAfter, listsMayBreak, newlineOutside, readOptionsBlock, runDeclarationsOf } from '../wire/options-block.ts';
 import { preference } from '../primitives/preference.ts';
 
 const KINDS = new Set(['block', 'keyword_argument', 'object_type']);
@@ -117,19 +117,19 @@ describe('listsMayBreak', () => {
 	});
 });
 
-describe('linesEndInBracketsOnly', () => {
+describe('newlineOutside', () => {
 	const bracketed = { newline: { outside: '\\', within: '' } };
 
-	it('reads a newline that says what stands before a break outside of brackets and within them', () => {
-		expect(linesEndInBracketsOnly(bracketed)).toBe(true);
-		expect(linesEndInBracketsOnly({ newline: 'lists' })).toBe(false);
-		expect(linesEndInBracketsOnly(undefined)).toBe(false);
+	it('reads what a line break outside brackets takes before it', () => {
+		expect(newlineOutside(bracketed)).toBe('\\');
+		expect(newlineOutside({ newline: 'lists' })).toBe('');
+		expect(newlineOutside(undefined)).toBe('');
 		expect(listsMayBreak(bracketed)).toBe(false);
 	});
 
 	it('refuses a newline that says only part of it', () => {
-		expect(() => linesEndInBracketsOnly({ newline: { outside: '\\' } })).toThrow(/layout takes/);
-		expect(() => linesEndInBracketsOnly({ newline: { outside: '\\', within: '', else: '' } })).toThrow(/layout takes/);
-		expect(() => linesEndInBracketsOnly({ newline: { outside: 1, within: '' } })).toThrow(/layout takes/);
+		expect(() => newlineOutside({ newline: { outside: '\\' } })).toThrow(/layout takes/);
+		expect(() => newlineOutside({ newline: { outside: '\\', within: '', else: '' } })).toThrow(/layout takes/);
+		expect(() => newlineOutside({ newline: { outside: 1, within: '' } })).toThrow(/layout takes/);
 	});
 });

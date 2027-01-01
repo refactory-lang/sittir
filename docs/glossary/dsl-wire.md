@@ -2654,9 +2654,9 @@ A grammar's `layout` declaration, beside `options`: `newline: 'lists'` states th
 
 The text that stands before a line break, outside of the brackets and within them. Python's are `\` and nothing: a line may end while a bracket is open, and elsewhere only behind a `\`.
 
-### `packages/codegen/src/dsl/wire/options-block.ts::linesEndInBracketsOnly`
+### `packages/codegen/src/dsl/wire/options-block.ts::newlineOutside`
 
-Whether a grammar's `layout` spells a line break differently outside of brackets than within them, so that a comment that ends its line is held until the line ends when no bracket is open.
+What a line break takes before it outside of brackets, as a grammar's `layout` spells it, or nothing. A grammar that names it lets a line end only inside brackets: the writer holds a comment that would end a line outside them until the next line break, and takes no break behind this text for one.
 
 ### `packages/codegen/src/dsl/wire/options-block.ts::listsMayBreak`
 
