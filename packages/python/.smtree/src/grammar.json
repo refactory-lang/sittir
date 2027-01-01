@@ -779,13 +779,18 @@
           }
         },
         {
-          "type": "SYMBOL",
-          "name": "expression_list",
-          "annotations": {
-            "variant": "expression_list",
-            "variantOf": "_expressions",
-            "definedBy": "enrich"
-          }
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_expression_list_without_named",
+            "annotations": {
+              "variant": "expression_list",
+              "variantOf": "_expressions",
+              "definedBy": "enrich"
+            }
+          },
+          "named": true,
+          "value": "expression_list"
         }
       ]
     },
@@ -946,8 +951,20 @@
           "type": "FIELD",
           "name": "condition",
           "content": {
-            "type": "SYMBOL",
-            "name": "expression"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "expression"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "named_expression"
+              }
+            ]
+          },
+          "annotations": {
+            "fieldSource": "override"
           }
         },
         {
@@ -1009,8 +1026,20 @@
           "type": "FIELD",
           "name": "condition",
           "content": {
-            "type": "SYMBOL",
-            "name": "expression"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "expression"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "named_expression"
+              }
+            ]
+          },
+          "annotations": {
+            "fieldSource": "override"
           }
         },
         {
@@ -1098,8 +1127,26 @@
           "type": "FIELD",
           "name": "subject",
           "content": {
-            "type": "SYMBOL",
-            "name": "_expressions"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "expression"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "named_expression"
+                  }
+                ]
+              },
+              {
+                "type": "SYMBOL",
+                "name": "expression_list"
+              }
+            ]
           },
           "annotations": {
             "fieldSource": "override"
@@ -1323,8 +1370,20 @@
           "type": "FIELD",
           "name": "condition",
           "content": {
-            "type": "SYMBOL",
-            "name": "expression"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "expression"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "named_expression"
+              }
+            ]
+          },
+          "annotations": {
+            "fieldSource": "override"
           }
         },
         {
@@ -2322,8 +2381,17 @@
               "type": "CHOICE",
               "members": [
                 {
-                  "type": "SYMBOL",
-                  "name": "expression"
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "expression"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "named_expression"
+                    }
+                  ]
                 },
                 {
                   "type": "SYMBOL",
@@ -2361,8 +2429,17 @@
                             "type": "CHOICE",
                             "members": [
                               {
-                                "type": "SYMBOL",
-                                "name": "expression"
+                                "type": "CHOICE",
+                                "members": [
+                                  {
+                                    "type": "SYMBOL",
+                                    "name": "expression"
+                                  },
+                                  {
+                                    "type": "SYMBOL",
+                                    "name": "named_expression"
+                                  }
+                                ]
                               },
                               {
                                 "type": "SYMBOL",
@@ -3643,15 +3720,6 @@
             "variantOf": "expression",
             "definedBy": "enrich"
           }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "named_expression",
-          "annotations": {
-            "variant": "named",
-            "variantOf": "expression",
-            "definedBy": "enrich"
-          }
         }
       ]
     },
@@ -4816,31 +4884,18 @@
           }
         },
         {
-          "type": "SYMBOL",
-          "name": "expression_list",
-          "annotations": {
-            "variant": "expression_list",
-            "variantOf": "_right_hand_side",
-            "definedBy": "enrich"
-          }
-        },
-        {
-          "type": "PREC_DYNAMIC",
-          "value": -1,
+          "type": "ALIAS",
           "content": {
-            "type": "ALIAS",
-            "content": {
-              "type": "SYMBOL",
-              "name": "pattern_list",
-              "annotations": {
-                "variant": "pattern_list",
-                "variantOf": "_right_hand_side",
-                "definedBy": "enrich"
-              }
-            },
-            "named": true,
-            "value": "bare_tuple_pattern"
-          }
+            "type": "SYMBOL",
+            "name": "_expression_list_without_named",
+            "annotations": {
+              "variant": "expression_list",
+              "variantOf": "_right_hand_side",
+              "definedBy": "enrich"
+            }
+          },
+          "named": true,
+          "value": "expression_list"
         },
         {
           "type": "SYMBOL",
@@ -5641,8 +5696,17 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "SYMBOL",
-                "name": "expression"
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "expression"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "named_expression"
+                  }
+                ]
               },
               {
                 "type": "SYMBOL",
@@ -5729,8 +5793,17 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "SYMBOL",
-                "name": "expression"
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "expression"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "named_expression"
+                  }
+                ]
               },
               {
                 "type": "SYMBOL",
@@ -5773,8 +5846,17 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "SYMBOL",
-                "name": "expression"
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "expression"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "named_expression"
+                  }
+                ]
               },
               {
                 "type": "SYMBOL",
@@ -5820,8 +5902,17 @@
               "type": "CHOICE",
               "members": [
                 {
-                  "type": "SYMBOL",
-                  "name": "expression"
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "expression"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "named_expression"
+                    }
+                  ]
                 },
                 {
                   "type": "SYMBOL",
@@ -5850,20 +5941,29 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "SYMBOL",
-                "name": "expression"
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "expression"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "yield"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "list_splat"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "parenthesized_list_splat"
+                  }
+                ]
               },
               {
                 "type": "SYMBOL",
-                "name": "yield"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "list_splat"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "parenthesized_list_splat"
+                "name": "named_expression"
               }
             ]
           },
@@ -5887,20 +5987,29 @@
                   "type": "CHOICE",
                   "members": [
                     {
-                      "type": "SYMBOL",
-                      "name": "expression"
+                      "type": "CHOICE",
+                      "members": [
+                        {
+                          "type": "SYMBOL",
+                          "name": "expression"
+                        },
+                        {
+                          "type": "SYMBOL",
+                          "name": "yield"
+                        },
+                        {
+                          "type": "SYMBOL",
+                          "name": "list_splat"
+                        },
+                        {
+                          "type": "SYMBOL",
+                          "name": "parenthesized_list_splat"
+                        }
+                      ]
                     },
                     {
                       "type": "SYMBOL",
-                      "name": "yield"
-                    },
-                    {
-                      "type": "SYMBOL",
-                      "name": "list_splat"
-                    },
-                    {
-                      "type": "SYMBOL",
-                      "name": "parenthesized_list_splat"
+                      "name": "named_expression"
                     }
                   ]
                 },
@@ -5997,8 +6106,17 @@
           "type": "FIELD",
           "name": "condition",
           "content": {
-            "type": "SYMBOL",
-            "name": "expression"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "expression"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "named_expression"
+              }
+            ]
           },
           "annotations": {
             "fieldSource": "override"
@@ -6258,27 +6376,18 @@
           }
         },
         {
-          "type": "SYMBOL",
-          "name": "expression_list",
-          "annotations": {
-            "variant": "list",
-            "variantOf": "_f_expression",
-            "definedBy": "enrich"
-          }
-        },
-        {
           "type": "ALIAS",
           "content": {
             "type": "SYMBOL",
-            "name": "pattern_list",
+            "name": "_expression_list_without_named",
             "annotations": {
-              "variant": "pattern_list",
+              "variant": "list",
               "variantOf": "_f_expression",
               "definedBy": "enrich"
             }
           },
           "named": true,
-          "value": "bare_tuple_pattern"
+          "value": "expression_list"
         },
         {
           "type": "SYMBOL",
@@ -6918,24 +7027,33 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "SYMBOL",
-                "name": "expression"
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "expression"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "list_splat"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "dictionary_splat"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "parenthesized_list_splat"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "keyword_argument"
+                  }
+                ]
               },
               {
                 "type": "SYMBOL",
-                "name": "list_splat"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "dictionary_splat"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "parenthesized_list_splat"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "keyword_argument"
+                "name": "named_expression"
               }
             ]
           },
@@ -6959,24 +7077,33 @@
                   "type": "CHOICE",
                   "members": [
                     {
-                      "type": "SYMBOL",
-                      "name": "expression"
+                      "type": "CHOICE",
+                      "members": [
+                        {
+                          "type": "SYMBOL",
+                          "name": "expression"
+                        },
+                        {
+                          "type": "SYMBOL",
+                          "name": "list_splat"
+                        },
+                        {
+                          "type": "SYMBOL",
+                          "name": "dictionary_splat"
+                        },
+                        {
+                          "type": "SYMBOL",
+                          "name": "parenthesized_list_splat"
+                        },
+                        {
+                          "type": "SYMBOL",
+                          "name": "keyword_argument"
+                        }
+                      ]
                     },
                     {
                       "type": "SYMBOL",
-                      "name": "list_splat"
-                    },
-                    {
-                      "type": "SYMBOL",
-                      "name": "dictionary_splat"
-                    },
-                    {
-                      "type": "SYMBOL",
-                      "name": "parenthesized_list_splat"
-                    },
-                    {
-                      "type": "SYMBOL",
-                      "name": "keyword_argument"
+                      "name": "named_expression"
                     }
                   ]
                 },
@@ -7177,8 +7304,17 @@
               "type": "CHOICE",
               "members": [
                 {
-                  "type": "SYMBOL",
-                  "name": "expression"
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "expression"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "named_expression"
+                    }
+                  ]
                 },
                 {
                   "type": "SYMBOL",
@@ -7210,8 +7346,17 @@
                     "type": "CHOICE",
                     "members": [
                       {
-                        "type": "SYMBOL",
-                        "name": "expression"
+                        "type": "CHOICE",
+                        "members": [
+                          {
+                            "type": "SYMBOL",
+                            "name": "expression"
+                          },
+                          {
+                            "type": "SYMBOL",
+                            "name": "named_expression"
+                          }
+                        ]
                       },
                       {
                         "type": "SYMBOL",
@@ -7826,8 +7971,17 @@
                 "type": "CHOICE",
                 "members": [
                   {
-                    "type": "SYMBOL",
-                    "name": "expression"
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "SYMBOL",
+                        "name": "expression"
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "named_expression"
+                      }
+                    ]
                   },
                   {
                     "type": "SYMBOL",
@@ -7865,8 +8019,17 @@
                   "type": "CHOICE",
                   "members": [
                     {
-                      "type": "SYMBOL",
-                      "name": "expression"
+                      "type": "CHOICE",
+                      "members": [
+                        {
+                          "type": "SYMBOL",
+                          "name": "expression"
+                        },
+                        {
+                          "type": "SYMBOL",
+                          "name": "named_expression"
+                        }
+                      ]
                     },
                     {
                       "type": "SYMBOL",
@@ -7903,8 +8066,17 @@
                 "type": "CHOICE",
                 "members": [
                   {
-                    "type": "SYMBOL",
-                    "name": "expression"
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "SYMBOL",
+                        "name": "expression"
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "named_expression"
+                      }
+                    ]
                   },
                   {
                     "type": "SYMBOL",
@@ -9815,13 +9987,10 @@
       "members": [
         {
           "type": "FIELD",
-          "name": "name",
+          "name": "left",
           "content": {
             "type": "SYMBOL",
             "name": "_left_hand_side"
-          },
-          "annotations": {
-            "fieldSource": "override"
           }
         },
         {
@@ -9833,7 +10002,7 @@
             },
             {
               "type": "FIELD",
-              "name": "value",
+              "name": "right",
               "content": {
                 "type": "CHOICE",
                 "members": [
@@ -9843,7 +10012,7 @@
                   },
                   {
                     "type": "SYMBOL",
-                    "name": "assignment"
+                    "name": "assignment_untyped"
                   }
                 ]
               },
@@ -10459,6 +10628,93 @@
         ]
       }
     },
+    "_expression_list_without_named": {
+      "type": "PREC_RIGHT",
+      "value": 0,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "FIELD",
+            "name": "elements",
+            "content": {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "expression"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "list_splat"
+                }
+              ]
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "STRING",
+                "value": ","
+              },
+              {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "REPEAT1",
+                    "content": {
+                      "type": "SEQ",
+                      "members": [
+                        {
+                          "type": "STRING",
+                          "value": ","
+                        },
+                        {
+                          "type": "FIELD",
+                          "name": "elements",
+                          "content": {
+                            "type": "CHOICE",
+                            "members": [
+                              {
+                                "type": "SYMBOL",
+                                "name": "expression"
+                              },
+                              {
+                                "type": "SYMBOL",
+                                "name": "list_splat"
+                              }
+                            ]
+                          },
+                          "annotations": {
+                            "fieldSource": "override"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "STRING",
+                        "value": ","
+                      },
+                      {
+                        "type": "BLANK"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
     "_annotation_expression": {
       "type": "CHOICE",
       "members": [
@@ -10512,15 +10768,6 @@
           "name": "conditional_expression",
           "annotations": {
             "variant": "conditional",
-            "variantOf": "expression",
-            "definedBy": "enrich"
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "named_expression",
-          "annotations": {
-            "variant": "named",
             "variantOf": "expression",
             "definedBy": "enrich"
           }
@@ -11008,8 +11255,17 @@
           "type": "FIELD",
           "name": "expression",
           "content": {
-            "type": "SYMBOL",
-            "name": "expression"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "expression"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "named_expression"
+              }
+            ]
           },
           "annotations": {
             "fieldSource": "override"

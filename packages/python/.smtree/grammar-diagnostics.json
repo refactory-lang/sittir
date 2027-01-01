@@ -677,25 +677,6 @@
     "code": "conflict-dynamic-precedence-authored",
     "severity": "info",
     "grammar": "python",
-    "ownerKind": "_right_hand_side",
-    "message": "the authored '_right_hand_side' changes its dynamic precedence from [] upstream to [-1]",
-    "canProceed": true,
-    "details": {
-      "rule": "_right_hand_side",
-      "upstream": [],
-      "landed": [
-        -1
-      ],
-      "landedIn": [
-        "_right_hand_side"
-      ]
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-dynamic-precedence-authored",
-    "severity": "info",
-    "grammar": "python",
     "ownerKind": "decorator",
     "message": "the authored 'decorator' changes its dynamic precedence from [] upstream to [1, 1]",
     "canProceed": true,

@@ -30,7 +30,7 @@ export interface PortableIds {
 		| 316
 		| 318
 		| 317
-		| 327
+		| 328
 		| TSKindId.AliasedImport
 		| TSKindId.AssignmentTyped
 		| TSKindId.AssignmentUninitialized
@@ -87,7 +87,7 @@ export interface PortableIds {
 		| 316
 		| 318
 		| 317
-		| 327
+		| 328
 		| TSKindId.DefaultParameter
 		| TSKindId.MapSpreadPattern
 		| TSKindId.DottedName
@@ -102,7 +102,7 @@ export interface PortableIds {
 		| 316
 		| 318
 		| 317
-		| 327
+		| 328
 		| TSKindId.DottedName
 		| TSKindId.Identifier
 		| TSKindId.MemberType;
@@ -152,7 +152,9 @@ export interface PortableIds {
 		| 316
 		| 318
 		| 317
-		| 327
+		| 328
+		| 320
+		| TSKindId.AssignmentUntyped
 		| TSKindId.Attribute
 		| TSKindId.AugmentedAssignment
 		| TSKindId.Await
@@ -217,7 +219,7 @@ export interface PortableIds {
 		| TSKindId.TypeConversion
 		| TSKindId.UnaryOperator
 		| TSKindId.Yield;
-	'expression.assignment': TSKindId.AugmentedAssignment | TSKindId.NamedExpression;
+	'expression.assignment': TSKindId.AssignmentUntyped | TSKindId.AugmentedAssignment | TSKindId.NamedExpression;
 	'expression.assignment.compound': TSKindId.AugmentedAssignment;
 	'expression.assignment.compound.add': TSKindId.AugmentedAssignment;
 	'expression.assignment.compound.bitwise_and': TSKindId.AugmentedAssignment;
@@ -271,6 +273,7 @@ export interface PortableIds {
 	'expression.call': TSKindId.Call;
 	'expression.call.member': TSKindId.Call;
 	'expression.collection':
+		| 320
 		| TSKindId.Dictionary
 		| TSKindId.ExpressionList
 		| TSKindId.ExpressionStatementTuple
@@ -282,11 +285,16 @@ export interface PortableIds {
 	'expression.collection.map': TSKindId.Dictionary;
 	'expression.collection.set': TSKindId.Set;
 	'expression.collection.tuple':
+		| 320
 		| TSKindId.ExpressionList
 		| TSKindId.ExpressionStatementTuple
 		| TSKindId.Subscripts
 		| TSKindId.Tuple;
-	'expression.collection.tuple.bare': TSKindId.ExpressionList | TSKindId.ExpressionStatementTuple | TSKindId.Subscripts;
+	'expression.collection.tuple.bare':
+		| 320
+		| TSKindId.ExpressionList
+		| TSKindId.ExpressionStatementTuple
+		| TSKindId.Subscripts;
 	'expression.comprehension':
 		| TSKindId.DictionaryComprehension
 		| TSKindId.GeneratorExpression
@@ -297,7 +305,7 @@ export interface PortableIds {
 	'expression.comprehension.map': TSKindId.DictionaryComprehension;
 	'expression.comprehension.set': TSKindId.SetComprehension;
 	'expression.conditional': TSKindId.ConditionalExpression;
-	'expression.identifier': 316 | 318 | 317 | 327 | TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
+	'expression.identifier': 316 | 318 | 317 | 328 | TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
 	'expression.interpolation':
 		| TSKindId.FormatExpression
 		| TSKindId.FormatSpecifier
@@ -349,8 +357,8 @@ export interface PortableIds {
 	'expression.yield': TSKindId.Yield;
 	'expression.yield.delegate': TSKindId.Yield;
 	file: TSKindId.Module;
-	identifier: 316 | 318 | 317 | 327 | TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
-	'identifier.qualified': 316 | 318 | 317 | 327 | TSKindId.DottedName | TSKindId.MemberType;
+	identifier: 316 | 318 | 317 | 328 | TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
+	'identifier.qualified': 316 | 318 | 317 | 328 | TSKindId.DottedName | TSKindId.MemberType;
 	'identifier.simple': TSKindId.Identifier;
 	literal:
 		| TSKindId.ConcatenatedString
@@ -480,7 +488,7 @@ export interface PortableIds {
 		| 316
 		| 318
 		| 317
-		| 327
+		| 328
 		| TSKindId.CaseAsPattern
 		| TSKindId.CaseListPattern
 		| TSKindId.CaseParenthesizedPattern
@@ -590,7 +598,7 @@ export interface PortableIds {
 		| TSKindId.TuplePattern;
 	'pattern.expression.collection.tuple.bare': TSKindId.CasePatternList | TSKindId.BareTuplePattern;
 	'pattern.expression.parenthesized': TSKindId.CaseParenthesizedPattern | TSKindId.ParenthesizedPattern;
-	'pattern.identifier': 316 | 318 | 317 | 327 | TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
+	'pattern.identifier': 316 | 318 | 317 | 328 | TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
 	'pattern.literal':
 		| TSKindId.ConcatenatedString
 		| TSKindId.Ellipsis
@@ -628,7 +636,8 @@ export interface PortableIds {
 		| 316
 		| 318
 		| 317
-		| 327
+		| 328
+		| 320
 		| TSKindId.AliasedImport
 		| TSKindId.AssertStatement
 		| TSKindId.AssignmentTyped
@@ -747,7 +756,7 @@ export interface PortableIds {
 		| 316
 		| 318
 		| 317
-		| 327
+		| 328
 		| TSKindId.AliasedImport
 		| TSKindId.AssignmentTyped
 		| TSKindId.AssignmentUninitialized
@@ -778,7 +787,9 @@ export interface PortableIds {
 		| 316
 		| 318
 		| 317
-		| 327
+		| 328
+		| 320
+		| TSKindId.AssignmentUntyped
 		| TSKindId.Attribute
 		| TSKindId.AugmentedAssignment
 		| TSKindId.Await
@@ -862,8 +873,8 @@ export interface PortableIds {
 		| 316
 		| 318
 		| 317
-		| 327
-		| 321
+		| 328
+		| 322
 		| TSKindId.ConcatenatedString
 		| TSKindId.ConstrainedType
 		| TSKindId.DottedName
@@ -911,7 +922,7 @@ export interface PortableIds {
 	'type.expression.binary.logical.or': TSKindId.UnionType;
 	'type.expression.instantiation': TSKindId.GenericType;
 	'type.expression.instantiation.nullable': TSKindId.GenericType;
-	'type.identifier': 316 | 318 | 317 | 327 | TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
+	'type.identifier': 316 | 318 | 317 | 328 | TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
 	'type.literal':
 		| TSKindId.ConcatenatedString
 		| TSKindId.Ellipsis
@@ -943,12 +954,12 @@ export interface PortableIds {
 		| TSKindId.String
 		| TSKindId.StringFragment
 		| TSKindId.True;
-	'type.primitive': 321 | TSKindId.Type;
-	'type.primitive.boolean': 321 | TSKindId.Type;
-	'type.primitive.floating': 321 | TSKindId.Type;
-	'type.primitive.floating.float64': 321 | TSKindId.Type;
-	'type.primitive.integral': 321 | TSKindId.Type;
-	'type.primitive.string': 321 | TSKindId.Type;
+	'type.primitive': 322 | TSKindId.Type;
+	'type.primitive.boolean': 322 | TSKindId.Type;
+	'type.primitive.floating': 322 | TSKindId.Type;
+	'type.primitive.floating.float64': 322 | TSKindId.Type;
+	'type.primitive.integral': 322 | TSKindId.Type;
+	'type.primitive.string': 322 | TSKindId.Type;
 	'type.union': TSKindId.UnionType;
 }
 
@@ -4248,6 +4259,9 @@ export interface PortableIs {
 
 declare module '../types.js' {
 	interface PortableReads extends PortableIds {}
+	interface ExpressionList {
+		readonly __modifiers__?: 'trailingComma';
+	}
 	interface Attribute {
 		readonly __modifiers__?: 'privateName';
 	}
@@ -4262,9 +4276,6 @@ declare module '../types.js' {
 	}
 	interface ExceptClause {
 		readonly __modifiers__?: 'group';
-	}
-	interface ExpressionList {
-		readonly __modifiers__?: 'trailingComma';
 	}
 	interface ExpressionStatementTuple {
 		readonly __modifiers__?: 'trailingComma';
@@ -4641,8 +4652,8 @@ declare module '../types.js' {
 	}
 	interface AssignmentUntyped {
 		readonly __slotModifiers__?: {
-			readonly name: 'privateName';
-			readonly value: 'imaginary' | 'privateName' | 'trailingComma';
+			readonly left: 'privateName';
+			readonly right: 'imaginary' | 'privateName' | 'trailingComma';
 		};
 	}
 	interface AssignmentUninitialized {

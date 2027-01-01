@@ -39,8 +39,8 @@ describe.each(['arena', 'object'] as const)('a python pattern in parentheses, %s
 	});
 
 	it.each([
-		['an assignment', '(a) = 1\n', 'name', 'a'],
-		['an assignment to a member', '(a.b) = 1\n', 'name', { $path: 'expression.member' }],
+		['an assignment', '(a) = 1\n', 'left', 'a'],
+		['an assignment to a member', '(a.b) = 1\n', 'left', { $path: 'expression.member' }],
 		['an annotated assignment', '(a): int = 1\n', 'name', 'a'],
 		['an augmented assignment', '(a) += 1\n', 'left', 'a'],
 		['a for loop', 'for (a) in x:\n    pass\n', 'target', 'a']
@@ -51,7 +51,7 @@ describe.each(['arena', 'object'] as const)('a python pattern in parentheses, %s
 
 	it('reads a parenthesized item of a bare tuple target', async () => {
 		const { statement } = await statementOf('(a), b = c\n');
-		expect(statement.name).toMatchObject({ $path: 'pattern.expression.collection.tuple.bare', elements: [parenthesized('a'), 'b'] });
+		expect(statement.left).toMatchObject({ $path: 'pattern.expression.collection.tuple.bare', elements: [parenthesized('a'), 'b'] });
 	});
 
 	it.each(['(*a) = c\n', '(*a), b = c\n', cased('(*x)')])('rejects %j, a star outside a sequence', async (source) => {

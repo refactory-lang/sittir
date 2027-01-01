@@ -21,7 +21,7 @@ describe('a string whose prefix the scanner accepts outside the prefix enum', ()
 		const carried: string[] = [];
 		const read = runtime.read(engine.parse('x = bf"a"\n') as never, (node, carry) => carried.push(`${engine.trivia.kindName(node.$type)}:${carry.reason}`));
 		expect(carried).toEqual(['string:opaque']);
-		const value = (read as { readonly statements: readonly { readonly value: object }[] }).statements[0]!.value;
+		const value = (read as { readonly statements: readonly { readonly right: object }[] }).statements[0]!.right;
 		expect('$path' in value).toBe(false);
 		expect(engine.trivia.kindName((value as { readonly $type: number }).$type)).toBe('string');
 	});

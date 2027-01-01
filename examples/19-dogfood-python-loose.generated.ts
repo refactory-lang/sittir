@@ -27,14 +27,14 @@ export function rebuildPython4spaceLoose() {
 					body: py.build.suiteBlock(
 						py.build.simpleStatements(
 							py.build.assignmentUntyped({
-								name: py.build.attribute({ object: 'self', property: 'user_id' }),
-								value: 'user_id'
+								left: py.build.attribute({ object: 'self', property: 'user_id' }),
+								right: 'user_id'
 							})
 						),
 						py.build.simpleStatements(
 							py.build.assignmentUntyped({
-								name: py.build.attribute({ object: 'self', property: 'name' }),
-								value: 'name'
+								left: py.build.attribute({ object: 'self', property: 'name' }),
+								right: 'name'
 							})
 						)
 					)

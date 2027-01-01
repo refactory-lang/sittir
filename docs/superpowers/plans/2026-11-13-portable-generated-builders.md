@@ -493,7 +493,7 @@ The same check, a read printed as a literal and judged by the compiler, found th
 
 ### Task 14: Python's `x = a` is an assignment
 
-**Status:** not started. Executor: smtree-vocab, in the grammar bundle. It waits for the default form by name, `DefaultForm` in the vocabulary, which smtree-engine-api builds ([bindings spec, section 3.2](../specs/2026-09-13-bindings-and-vocabulary-design.md#32-path-and-kind-set)). Reviewer: smtree-brainstorm. It answers [issue 1928](https://github.com/refactory-lang/sittir/issues/1928).
+**Status:** built, in review. Executor: smtree-vocab. It stands on the default form by name, `DefaultForm` in the vocabulary ([bindings spec, section 3.2](../specs/2026-09-13-bindings-and-vocabulary-design.md#32-path-and-kind-set)). Reviewer: smtree-brainstorm. It answers [issue 1928](https://github.com/refactory-lang/sittir/issues/1928).
 
 **Why.** TypeScript's `x = a;` becomes `x := a` in Python, which Python refuses as a statement, and Python's `x = a` becomes `let x = a;` in Rust, a new variable each time. The rule is in the [bindings spec](../specs/2026-09-13-bindings-and-vocabulary-design.md#41-features), "Python's `x = a` is an assignment", and in the [portable spec](../specs/2026-12-25-portable-api-design.md#7-how-a-build-finds-its-form), rule 7. The [trial](../probes/2026-12-31-python-assignments/README.md) has the claims and the grammar that worked.
 
@@ -501,7 +501,7 @@ The same check, a read printed as a literal and judged by the compiler, found th
 - Modify: `packages/python/bindings.scm`, `packages/python/grammar.smtree.ts`, `packages/types/src/vocabulary/expression.ts`. The generator stays as it is.
 - Test: `packages/python/tests/assignment.test.ts` (new), the cross-language tests of the portable build
 
-- [ ] **Step 1: The failing tests in python.** Each source is parsed in its language and its structure built in python:
+- [x] **Step 1: The failing tests in python.** Each source is parsed in its language and its structure built in python:
 
 ```ts
 expect(inPython(ts, 'x = a;')).toBe('x = a');
@@ -521,14 +521,14 @@ expect(() => python.build.expression.assignment({ left: 'MAX', right: 1 })).toTh
 ```
 
 	And from python: `x = a`, `self.x = a`, `a[i] = b` and `x = y = a` give the same assignment in typescript, rust, java and c#.
-- [ ] **Step 2: The grammar.**
-  - `_expression_without_named` becomes a rule of its own: `expression` without `named_expression` and without `as_pattern`.
-  - An expression statement, `_right_hand_side`, and the items of a bare tuple at both places take it.
-  - `with_item` takes it **or an `as_pattern`**. Its copy of today keeps the `as`. With the new rule alone `with open(f) as g` doesn't read.
-  - A bare tuple as a statement needs its comma, so that `f(x)` stays an expression. `tupleElements` writes that already for `tuple`. Its builder stays `expressionStatement.tuple`: in the trial the build table named it `expressionStatementTuple`.
-  - The witness `x = a as b` of `expression` moves to the rule that refuses it now.
-  - The other places that take a bare `:=` and shouldn't go into the same pull request where the rule fits. CPython 3.15 takes one only as an item between brackets (a call's or a class's positional arguments, a list, a set, a tuple in parentheses, a subscript, the first part of a comprehension, `(x := a)` itself), after `if`, `elif`, `while`, `match` and a `case`'s `if`, and in a decorator. It refuses it after `return`, `assert`, `del`, `yield`, `raise` and `for … in`, as a keyword argument's or a parameter's value, in the body of a `lambda`, as a dict's key or value, in a slice and as an operand.
-- [ ] **Step 3: The claims,** in this order. The last two test nothing, so the first of them is read and both build:
+- [x] **Step 2: The grammar.** `expression` itself no longer holds `:=`, as it already holds no `as`, and the places where CPython takes one say so. The trial did it the other way round, with a rule without `:=` for each place that refuses one. Measured with CPython 3.15 on 124 places an expression can stand in, our parser took a bare `:=` wrongly in 71, in nearly 40 slots of the grammar, and about a dozen rules allow it. So the change is smaller this way, and it is how CPython writes its own grammar.
+  - `expressionOrNamed` stands in an item between brackets (a call's or a class's positional arguments, a list, a set, a tuple in parentheses, a subscript, the first part of a comprehension, `(x := a)` itself), after `if`, `elif`, `while`, `match` and a `case`'s `if`, and in a decorator.
+  - A list without parentheses takes `:=` only as a `match`'s subject. The other places hold a narrowed copy of `expression_list`, `_expression_list_without_named`.
+  - `with_item` stays as it is, and so do a statement's bare tuple, its builder `expressionStatement.tuple`, and the witness `x = a as b`.
+  - After `=` and in an f-string no `pattern_list` stands any more: it read values as patterns, as in `x += *a, (b, c)`.
+  - A chain holds plain assignments alone. `x = y: int = a` was taken, and CPython refuses it.
+  - 123 of the 124 places agree with CPython. The one left is a comprehension's `if`, which shares its kind with a `case`'s ([issue 1969](https://github.com/refactory-lang/sittir/issues/1969)).
+- [x] **Step 3: The claims,** in this order. The last two test nothing, so the first of them is read and both build:
 
 ```scheme
 ((assignment_untyped left: (identifier) @name right: (_) @value) @declaration.constant (#match? @name "^[A-Z][A-Z_0-9]*$"))
@@ -536,7 +536,7 @@ expect(() => python.build.expression.assignment({ left: 'MAX', right: 1 })).toTh
 (assignment_untyped left: (_) @name right: (_) @value) @declaration.variable
 ```
 
-	`named_expression` gets the name `.Named` on the same path, and the vocabulary gets `export namespace Assignment { export type DefaultForm = 'Statement' }` beside `Expression.Assignment`. That says what `build.expression.assignment(…)` writes by itself: `x = a`, and not the `x := a` of `named_expression`. The other languages have one kind on the path and need no name. `assignment` gets no `{ default: true }` in the grammar. That would only make the direct API's `assignment(…)` a function beside `assignment.untyped(…)`, and it adds tests to every build of a `declaration.variable`.
+	`named_expression` gets the name `.Named` on the same path, and the vocabulary gets `export namespace Assignment { export type DefaultForm = 'Statement' }` beside `Expression.Assignment`. That says what `build.expression.assignment(…)` writes by itself: `x = a`, and not the `x := a` of `named_expression`. Go has two kinds on the path, so its assignment statement is `.Statement` too and the one that receives from a channel `.Receive`. The other languages have one kind there and need no name. `Assignment.right` takes a constant, for `x = MAX = 1`, and `Variable.value`, which took one for that chain, no longer does. `assignment` gets no `{ default: true }` in the grammar. That would only make the direct API's `assignment(…)` a function beside `assignment.untyped(…)`, and it adds tests to every build of a `declaration.variable`.
 - [ ] **Step 4:** Python's corpus and the validation counts. If an upstream example has a `:=` that CPython refuses, it is listed as a local exception. The trial didn't run the corpus.
 - [ ] **Step 5:** The API rows of the pull request: `assignment.untyped({ name, value })` becomes `({ left, right })`; python's `x = a`, `self.x = a`, `a[i] = b` and `x = y = a` change their path; `ofType` on `declaration.variable` finds only the typed ones; `MAX = 1;` from another language is refused in python; a node that `build.expression.assignment(…)` built by itself is a statement's, so a call refuses it as an argument, while the structure gives `f(x := a)`.
 

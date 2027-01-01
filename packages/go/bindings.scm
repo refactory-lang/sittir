@@ -187,7 +187,7 @@
 (receive_statement_define names: (_) @names)
 (receive_statement_define names: (identifier_list identifier: (_) @names))
 (receive_statement_define values: (_) @values)
-(receive_statement_assign) @expression.assignment
+(receive_statement_assign) @expression.assignment.Receive
 (receive_statement_assign targets: (_) @targets)
 (receive_statement_assign targets: (expression_list expression: (_) @targets))
 (receive_statement_assign values: (_) @values)
@@ -268,7 +268,7 @@
 (unary_expression operator: "*") @expression.unary.deref
 (unary_expression operator: "&") @expression.reference
 (unary_expression operator: "<-") @expression.unary.receive
-(assignment_statement_plain) @expression.assignment
+(assignment_statement_plain) @expression.assignment.Statement
 (assignment_statement_plain targets: (_) @targets)
 (assignment_statement_plain targets: (expression_list expression: (_) @targets))
 (assignment_statement_plain values: (_) @values)

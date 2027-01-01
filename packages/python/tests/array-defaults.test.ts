@@ -38,7 +38,7 @@ describe.each(engines)("the alternative of an if ($nodeStorage storage)", ({ eng
 	const branch = { condition: 'a', consequence: [build.returnStatement('b')] };
 
 	it('is its else for a statement, a text and an array, and an elif only by name', () => {
-		const one = build.assignment.untyped({ name: 'x', value: 'y' });
+		const one = build.assignment.untyped({ left: 'x', right: 'y' });
 		const elseOf = (body: string) => `if a:\n    return b\nelse:${body}\n`;
 		expect(String(build.ifStatement({ ...branch, alternative: build.returnStatement('c') }))).toBe(elseOf(' return c'));
 		expect(String(build.ifStatement({ ...branch, alternative: 'c' }))).toBe(elseOf(' c'));

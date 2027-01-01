@@ -2,7 +2,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import semmetree from './grammar.smtree.ts';
 import { alias, copy, edit, enrich, field, merge, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = 'af80df156d0575f8e76f8253a7dcc760bb99f805ef2b83a6bcfc9bdb49c601cf';
+export const hash = 'a4f789c03b1f8dec4cd2eab53bbf2fec80813b8fb290cefa1b37ea614f414b4c';
 
 export const renames = {
 	module: 'file',
@@ -12,7 +12,8 @@ export const renames = {
 	type_param_type_var: 'type_parameter_declaration',
 	type_param_type_var_tuple: 'variadic_type_parameter_declaration',
 	type_param_param_spec: 'parameters_type_parameter_declaration',
-	assignment_untyped: 'variable_declaration',
+	assignment_untyped: 'assignment_expression',
+	assignment_typed: 'variable_declaration',
 	type_alias_statement: 'type_alias_declaration',
 	for_statement: 'for_each_loop_statement',
 	while_statement: 'while_loop_statement',
@@ -39,7 +40,6 @@ export const renames = {
 	unary_operator: 'unary_expression',
 	not_operator: 'not_unary_expression',
 	augmented_assignment: 'compound_assignment_expression',
-	named_expression: 'assignment_expression',
 	attribute: 'member_expression',
 	subscript: 'subscript_expression',
 	slice: 'slice_expression',
@@ -96,12 +96,12 @@ export default grammar(
 	wire({
 		generated: true,
 		edits: {
+			_expression_list_without_named: { '0': field('elements'), '1/1/0/0/1': field('elements') },
 			_simple_statements: { '0': field('statements') },
 			_type_param_optional1: { '1': field('bounds') },
 			aliased_import: { '0': field('export'), '2': field('name') },
 			assignment_typed: { '0': field('name'), '1/3': field('value') },
 			assignment_uninitialized: { '0': field('name') },
-			assignment_untyped: { '0': field('name'), '1/1': field('value') },
 			attribute: { '2': field('property') },
 			call: { '0': field('callee') },
 			case_pattern_list: { '0/0': field('elements'), '1/0/0': field('elements'), '2/0': field('elements') },

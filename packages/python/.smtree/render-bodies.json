@@ -276,7 +276,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name"
+			"name": "left"
 		},
 		{
 			"kind": "seam",
@@ -292,7 +292,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "value"
+			"name": "right"
 		},
 		{
 			"kind": "seam",

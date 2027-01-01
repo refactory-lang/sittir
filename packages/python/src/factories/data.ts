@@ -286,14 +286,25 @@ export function buildNamedExpressionLhs$data(
 }
 
 export function buildReturnStatement$data(
-	value: Admit<T.Expression | T.ExpressionList> | undefined
+	value:
+		| Admit<
+				| T.Expression
+				| {
+						readonly $type: TSKindId.ExpressionList;
+						readonly elements: () => NonEmptyArray<T.Expression | T.ListSplat>;
+				  }
+		  >
+		| undefined
 ): Pick<T.ReturnStatement, '_expressions'> {
 	const _expressions = kindIdStorage<NonNullable<T.ReturnStatement['_expressions']>>(value);
 	return { _expressions } as unknown as Pick<T.ReturnStatement, '_expressions'>;
 }
 
 export function buildDeleteStatement$data(
-	value: Admit<T.Expression | T.ExpressionList>
+	value: Admit<
+		| T.Expression
+		| { readonly $type: TSKindId.ExpressionList; readonly elements: () => NonEmptyArray<T.Expression | T.ListSplat> }
+	>
 ): Pick<T.DeleteStatement, '_expressions'> {
 	const _expressions = kindIdStorage<NonNullable<T.DeleteStatement['_expressions']>>(value);
 	return { _expressions } as unknown as Pick<T.DeleteStatement, '_expressions'>;
@@ -445,9 +456,7 @@ export function buildWithStatement$data(
 	return { _async, _resources, _body } as unknown as Pick<T.WithStatement, '_async' | '_resources' | '_body'>;
 }
 
-export function buildWithItem$data(
-	value: Admit<Exclude<T.Expression, T.NamedExpression> | T.AsPattern>
-): Pick<T.WithItem, '_value'> {
+export function buildWithItem$data(value: Admit<T.Expression | T.AsPattern>): Pick<T.WithItem, '_value'> {
 	const _value = kindIdStorage<NonNullable<T.WithItem['_value']>>(value);
 	return { _value } as unknown as Pick<T.WithItem, '_value'>;
 }
@@ -628,10 +637,14 @@ export function buildBlock$data(children: Admit<T.Statement[]>): Pick<T.Block, '
 }
 
 export function buildExpressionList$data(
-	elements: NonEmptyArray<Admit<T.Expression | T.ListSplat>>,
+	elements: NonEmptyArray<Admit<T.Expression | T.NamedExpression | T.ListSplat>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): Pick<T.ExpressionList, '_elements' | '_delimiter'> {
-	const _elements = rejectBareText(elements, 'ExpressionList.elements', 'a built Expression / ListSplat');
+	const _elements = rejectBareText(
+		elements,
+		'ExpressionList.elements',
+		'a built Expression / NamedExpression / ListSplat'
+	);
 	const _delimiter = options.delimiter;
 	if (
 		_delimiter !== undefined &&
@@ -929,7 +942,6 @@ export function buildAsPattern$data(
 			case 246:
 			case 64:
 			case 251:
-			case 151:
 				return buildAsPatternTarget(v as never);
 			default:
 				return v;
@@ -1008,7 +1020,16 @@ export function buildAugmentedAssignment$data(
 }
 
 export function buildYield$data(
-	value: Admit<T.YieldFromClause | T.Expression | T.ExpressionList> | undefined
+	value:
+		| Admit<
+				| T.YieldFromClause
+				| T.Expression
+				| {
+						readonly $type: TSKindId.ExpressionList;
+						readonly elements: () => NonEmptyArray<T.Expression | T.ListSplat>;
+				  }
+		  >
+		| undefined
 ): Pick<T.Yield, '_content'> {
 	const _content = kindIdStorage<NonNullable<T.Yield['_content']>>(value);
 	return { _content } as unknown as Pick<T.Yield, '_content'>;
@@ -1202,20 +1223,20 @@ export function buildGeneratorExpression$data(
 }
 
 export function buildParenthesizedExpression$data(
-	value: Admit<T.Expression | T.Yield>
+	value: Admit<T.Expression | T.NamedExpression | T.Yield>
 ): Pick<T.ParenthesizedExpression, '_expression'> {
 	const _expression = kindIdStorage<NonNullable<T.ParenthesizedExpression['_expression']>>(value);
 	return { _expression } as unknown as Pick<T.ParenthesizedExpression, '_expression'>;
 }
 
 export function buildCollectionElements$data(
-	elements: NonEmptyArray<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>,
+	elements: NonEmptyArray<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat | T.NamedExpression>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): Pick<T.CollectionElements, '_item' | '_delimiter'> {
 	const _item = rejectBareText(
 		elements,
 		'CollectionElements.items',
-		'a built Expression / Yield / ListSplat / ParenthesizedListSplat'
+		'a built Expression / Yield / ListSplat / ParenthesizedListSplat / NamedExpression'
 	);
 	const _delimiter = options.delimiter;
 	if (
@@ -1241,7 +1262,7 @@ export function buildForInClause$data(
 	return { _async, _target, _iterable } as unknown as Pick<T.ForInClause, '_async' | '_target' | '_iterable'>;
 }
 
-export function buildIfClause$data(value: Admit<T.Expression>): Pick<T.IfClause, '_condition'> {
+export function buildIfClause$data(value: Admit<T.Expression | T.NamedExpression>): Pick<T.IfClause, '_condition'> {
 	const _condition = kindIdStorage<NonNullable<T.IfClause['_condition']>>(value);
 	return { _condition } as unknown as Pick<T.IfClause, '_condition'>;
 }
@@ -1426,14 +1447,16 @@ export function buildTypes$data(
 
 export function buildArgumentListElements$data(
 	elements: NonEmptyArray<
-		Admit<T.Expression | T.ListSplat | T.DictionarySplat | T.ParenthesizedListSplat | T.KeywordArgument>
+		Admit<
+			T.Expression | T.ListSplat | T.DictionarySplat | T.ParenthesizedListSplat | T.KeywordArgument | T.NamedExpression
+		>
 	>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): Pick<T.ArgumentListElements, '_item' | '_delimiter'> {
 	const _item = rejectBareText(
 		elements,
 		'ArgumentListElements.items',
-		'a built Expression / ListSplat / DictionarySplat / ParenthesizedListSplat / KeywordArgument'
+		'a built Expression / ListSplat / DictionarySplat / ParenthesizedListSplat / KeywordArgument / NamedExpression'
 	);
 	const _delimiter = options.delimiter;
 	if (
@@ -1493,10 +1516,14 @@ export function buildDictPatternElements$data(
 }
 
 export function buildSubscripts$data(
-	elements: NonEmptyArray<Admit<T.Expression | T.Slice | T.ListSplat>>,
+	elements: NonEmptyArray<Admit<T.Expression | T.NamedExpression | T.Slice | T.ListSplat>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): Pick<T.Subscripts, '_elements' | '_delimiter'> {
-	const _elements = rejectBareText(elements, 'Subscripts.elements', 'a built Expression / Slice / ListSplat');
+	const _elements = rejectBareText(
+		elements,
+		'Subscripts.elements',
+		'a built Expression / NamedExpression / Slice / ListSplat'
+	);
 	const _delimiter = options.delimiter;
 	if (
 		_delimiter !== undefined &&
@@ -1580,13 +1607,13 @@ export function buildTuplePatternElements$data(
 }
 
 export function buildTupleElements$data(
-	elements: NonEmptyArray<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>,
+	elements: NonEmptyArray<Admit<T.Expression | T.NamedExpression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): Pick<T.TupleElements, '_item' | '_delimiter'> {
 	const _item = rejectBareText(
 		elements,
 		'TupleElements.items',
-		'a built Expression / Yield / ListSplat / ParenthesizedListSplat'
+		'a built Expression / NamedExpression / Yield / ListSplat / ParenthesizedListSplat'
 	);
 	const _delimiter = options.delimiter;
 	if (
@@ -2236,10 +2263,10 @@ export function buildParenthesizedImportList$data(
 
 export function buildAssignmentUntyped$data(
 	config: T.AssignmentUntyped.Config
-): Pick<T.AssignmentUntyped, '_name' | '_value'> {
-	const _name = config.name;
-	const _value = kindIdStorage<NonNullable<T.AssignmentUntyped['_value']>>(config.value);
-	return { _name, _value } as unknown as Pick<T.AssignmentUntyped, '_name' | '_value'>;
+): Pick<T.AssignmentUntyped, '_left' | '_right'> {
+	const _left = config.left;
+	const _right = kindIdStorage<NonNullable<T.AssignmentUntyped['_right']>>(config.right);
+	return { _left, _right } as unknown as Pick<T.AssignmentUntyped, '_left' | '_right'>;
 }
 
 export function buildAssignmentUninitialized$data(
@@ -2404,7 +2431,9 @@ export function buildDecoratorCall$data(
 	return { _path, _arguments } as unknown as Pick<T.DecoratorCall, '_path' | '_arguments'>;
 }
 
-export function buildDecoratorExpression$data(value: Admit<T.Expression>): Pick<T.DecoratorExpression, '_expression'> {
+export function buildDecoratorExpression$data(
+	value: Admit<T.Expression | T.NamedExpression>
+): Pick<T.DecoratorExpression, '_expression'> {
 	const _expression = kindIdStorage<NonNullable<T.DecoratorExpression['_expression']>>(value);
 	return { _expression } as unknown as Pick<T.DecoratorExpression, '_expression'>;
 }

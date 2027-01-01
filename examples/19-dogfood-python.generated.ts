@@ -37,22 +37,22 @@ export function rebuildPython4spaceGenerated() {
 						py.build.simpleStatements(
 							py.build.expressionStatement(
 								py.build.assignmentUntyped({
-									name: py.build.attribute({
+									left: py.build.attribute({
 										object: py.build.identifier('self'),
 										property: py.build.identifier('user_id')
 									}),
-									value: py.build.identifier('user_id')
+									right: py.build.identifier('user_id')
 								})
 							)
 						),
 						py.build.simpleStatements(
 							py.build.expressionStatement(
 								py.build.assignmentUntyped({
-									name: py.build.attribute({
+									left: py.build.attribute({
 										object: py.build.identifier('self'),
 										property: py.build.identifier('name')
 									}),
-									value: py.build.identifier('name')
+									right: py.build.identifier('name')
 								})
 							)
 						)

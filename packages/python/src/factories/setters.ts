@@ -98,19 +98,17 @@ import {
 	place3,
 	place32,
 	place33,
-	place35,
+	place36,
 	place37,
-	place38,
 	place4,
-	place45,
-	place47,
+	place44,
+	place46,
 	place5,
-	place52,
-	place54,
-	place59,
+	place51,
+	place57,
+	place58,
 	place6,
 	place60,
-	place62,
 	place7,
 	place8,
 	place9,
@@ -316,7 +314,7 @@ function withImportStatement(node: object, setter: string, args: readonly unknow
 									items: 'names',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildNames as unknown as (...items: never[]) => never)(...placeEach(items, place59))
+										(buildNames as unknown as (...items: never[]) => never)(...placeEach(items, place57))
 								},
 								(value: Admit<NonNullable<T.ImportStatement.Config>['names']>) =>
 									buildImportStatement$set(node, 'names', { names: value })
@@ -326,7 +324,7 @@ function withImportStatement(node: object, setter: string, args: readonly unknow
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						(buildNames as unknown as (...items: never[]) => never)(...(placeEach(v, place59) as never[])))(args)
+						(buildNames as unknown as (...items: never[]) => never)(...(placeEach(v, place57) as never[])))(args)
 				],
 				(kind) => kind === TSKindId.Names,
 				(kind) => kind === TSKindId.Names
@@ -1021,7 +1019,10 @@ function withNamedExpressionLhs(node: object, setter: string, args: readonly unk
 
 function buildReturnStatement$patch(
 	source: object,
-	value?: Admit<T.Expression | T.ExpressionList>
+	value?: Admit<
+		| T.Expression
+		| { readonly $type: TSKindId.ExpressionList; readonly elements: () => NonEmptyArray<T.Expression | T.ListSplat> }
+	>
 ): T.ReturnStatement.Bound {
 	const { _expressions } = D.buildReturnStatement$data(value);
 	const handle = currentHandle();
@@ -1036,8 +1037,19 @@ function withReturnStatement(node: object, setter: string, args: readonly unknow
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'expressions':
-			return applySetter(args, (value?: Admit<NonNullable<T.Expression | T.ExpressionList>>) =>
-				rebuilt(node, handle, () => buildReturnStatement$patch(node, value))
+			return applySetter(
+				args,
+				(
+					value?: Admit<
+						NonNullable<
+							| T.Expression
+							| {
+									readonly $type: TSKindId.ExpressionList;
+									readonly elements: () => NonEmptyArray<T.Expression | T.ListSplat>;
+							  }
+						>
+					>
+				) => rebuilt(node, handle, () => buildReturnStatement$patch(node, value))
 			);
 	}
 	throw new Error(`return_statement has no $with.${setter}`);
@@ -1045,7 +1057,10 @@ function withReturnStatement(node: object, setter: string, args: readonly unknow
 
 function buildDeleteStatement$patch(
 	source: object,
-	value: Admit<T.Expression | T.ExpressionList>
+	value: Admit<
+		| T.Expression
+		| { readonly $type: TSKindId.ExpressionList; readonly elements: () => NonEmptyArray<T.Expression | T.ListSplat> }
+	>
 ): T.DeleteStatement.Bound {
 	const { _expressions } = D.buildDeleteStatement$data(value);
 	const handle = currentHandle();
@@ -1060,8 +1075,19 @@ function withDeleteStatement(node: object, setter: string, args: readonly unknow
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'expressions':
-			return applySetter(args, (value: Admit<NonNullable<T.Expression | T.ExpressionList>>) =>
-				rebuilt(node, handle, () => buildDeleteStatement$patch(node, value))
+			return applySetter(
+				args,
+				(
+					value: Admit<
+						NonNullable<
+							| T.Expression
+							| {
+									readonly $type: TSKindId.ExpressionList;
+									readonly elements: () => NonEmptyArray<T.Expression | T.ListSplat>;
+							  }
+						>
+					>
+				) => rebuilt(node, handle, () => buildDeleteStatement$patch(node, value))
 			);
 	}
 	throw new Error(`delete_statement has no $with.${setter}`);
@@ -2352,7 +2378,7 @@ function withExceptClause(node: object, setter: string, args: readonly unknown[]
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) =>
-						wrapHoisted(v, (v: never) => buildExceptClauseException(place52(v)), TSKindId.ExceptClauseException)
+						wrapHoisted(v, (v: never) => buildExceptClauseException(place51(v)), TSKindId.ExceptClauseException)
 					),
 				(kind) => kind === TSKindId.ExceptClauseException
 			);
@@ -2547,10 +2573,7 @@ function withWithStatement(node: object, setter: string, args: readonly unknown[
 	throw new Error(`with_statement has no $with.${setter}`);
 }
 
-function buildWithItem$patch(
-	source: object,
-	value: Admit<Exclude<T.Expression, T.NamedExpression> | T.AsPattern>
-): T.WithItem.Bound {
+function buildWithItem$patch(source: object, value: Admit<T.Expression | T.AsPattern>): T.WithItem.Bound {
 	const { _value } = D.buildWithItem$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'with_item', { value: _value });
@@ -2562,7 +2585,7 @@ function withWithItem(node: object, setter: string, args: readonly unknown[]): u
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'value':
-			return applySetter(args, (value: Admit<NonNullable<Exclude<T.Expression, T.NamedExpression> | T.AsPattern>>) =>
+			return applySetter(args, (value: Admit<NonNullable<T.Expression | T.AsPattern>>) =>
 				rebuilt(node, handle, () => buildWithItem$patch(node, value))
 			);
 	}
@@ -3555,7 +3578,7 @@ function withClassDefinition(node: object, setter: string, args: readonly unknow
 							optional: false,
 							make: (...items: never[]) =>
 								(buildSuiteBlockClassDeclaration as unknown as (...items: never[]) => never)(
-									...placeEach(items, place60)
+									...placeEach(items, place58)
 								),
 							arrays: true,
 							inner: TSKindId.BlockClassDeclaration,
@@ -3814,7 +3837,7 @@ function withBlock(node: object, setter: string, args: readonly unknown[]): unkn
 
 function _buildExpressionList$patch(
 	source: object,
-	elements: NonEmptyArray<Admit<T.Expression | T.ListSplat>>,
+	elements: NonEmptyArray<Admit<T.Expression | T.NamedExpression | T.ListSplat>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ExpressionList.Bound {
 	currentHandle()?.admit?.(TSKindId.ExpressionList, elements);
@@ -3838,7 +3861,7 @@ function withExpressionList(node: object, setter: string, args: readonly unknown
 			const options = inputs.options as {
 				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 			};
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Expression | T.ListSplat>>) =>
+			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Expression | T.NamedExpression | T.ListSplat>>) =>
 				rebuilt(node, handle, () =>
 					typeof vs[0] === 'object' &&
 					vs[0] !== null &&
@@ -3873,7 +3896,7 @@ function withExpressionList(node: object, setter: string, args: readonly unknown
 		}
 		case 'delimiter': {
 			const inputs = builtInputs(node);
-			const elements = inputs.elements as NonEmptyArray<Admit<T.Expression | T.ListSplat>>;
+			const elements = inputs.elements as NonEmptyArray<Admit<T.Expression | T.NamedExpression | T.ListSplat>>;
 			const options = inputs.options as {
 				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 			};
@@ -5302,7 +5325,6 @@ function buildAsPattern$set(
 					case 246:
 					case 64:
 					case 251:
-					case 151:
 						return buildAsPatternTarget(v as never);
 					default:
 						return v;
@@ -5901,7 +5923,7 @@ function withAugmentedAssignment(node: object, setter: string, args: readonly un
 			);
 		case 'right':
 			return applySetter(args, (value: Admit<NonNullable<T.AugmentedAssignment.Config>['right']>) =>
-				rebuilt(node, handle, () => buildAugmentedAssignment$set(node, 'right', { right: place35(value) }))
+				rebuilt(node, handle, () => buildAugmentedAssignment$set(node, 'right', { right: value }))
 			);
 	}
 	throw new Error(`augmented_assignment has no $with.${setter}`);
@@ -5909,7 +5931,11 @@ function withAugmentedAssignment(node: object, setter: string, args: readonly un
 
 function buildYield$patch(
 	source: object,
-	value?: Admit<T.YieldFromClause | T.Expression | T.ExpressionList>
+	value?: Admit<
+		| T.YieldFromClause
+		| T.Expression
+		| { readonly $type: TSKindId.ExpressionList; readonly elements: () => NonEmptyArray<T.Expression | T.ListSplat> }
+	>
 ): T.Yield.Bound {
 	const { _content } = D.buildYield$data(value);
 	const handle = currentHandle();
@@ -5922,8 +5948,20 @@ function withYield(node: object, setter: string, args: readonly unknown[]): unkn
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'content':
-			return applySetter(args, (value?: Admit<NonNullable<T.YieldFromClause | T.Expression | T.ExpressionList>>) =>
-				rebuilt(node, handle, () => buildYield$patch(node, value))
+			return applySetter(
+				args,
+				(
+					value?: Admit<
+						NonNullable<
+							| T.YieldFromClause
+							| T.Expression
+							| {
+									readonly $type: TSKindId.ExpressionList;
+									readonly elements: () => NonEmptyArray<T.Expression | T.ListSplat>;
+							  }
+						>
+					>
+				) => rebuilt(node, handle, () => buildYield$patch(node, value))
 			);
 	}
 	throw new Error(`yield has no $with.${setter}`);
@@ -6172,7 +6210,7 @@ function withSlice(node: object, setter: string, args: readonly unknown[]): unkn
 			);
 		case 'step':
 			return applySetter(args, (value?: Admit<T.SliceGroup>) =>
-				rebuilt(node, handle, () => buildSlice$set(node, 'step', { step: place37(value) }))
+				rebuilt(node, handle, () => buildSlice$set(node, 'step', { step: place36(value) }))
 			);
 		case 'expression':
 			return applySetter(args, (...args: unknown[]) =>
@@ -6180,7 +6218,7 @@ function withSlice(node: object, setter: string, args: readonly unknown[]): unkn
 					seatWith(
 						{ slot: 'step', key: 'expression', field: 'expression', make: buildSliceGroup },
 						args,
-						(value?: Admit<T.SliceGroup>) => buildSlice$set(node, 'step', { step: place37(value) }),
+						(value?: Admit<T.SliceGroup>) => buildSlice$set(node, 'step', { step: place36(value) }),
 						() => readGroup_step.call(node)
 					)
 				)
@@ -6266,7 +6304,7 @@ function withCall(node: object, setter: string, args: readonly unknown[]): unkno
 							alone: (kind) => kind === TSKindId.ArgumentListElements
 						},
 						(value: Admit<T.GeneratorExpression | T.ArgumentList>) =>
-							buildCall$set(node, 'arguments', { arguments: place38(value) })
+							buildCall$set(node, 'arguments', { arguments: place37(value) })
 					)
 				)
 			);
@@ -7528,7 +7566,7 @@ function withGeneratorExpression(node: object, setter: string, args: readonly un
 
 function buildParenthesizedExpression$patch(
 	source: object,
-	value: Admit<T.Expression | T.Yield>
+	value: Admit<T.Expression | T.NamedExpression | T.Yield>
 ): T.ParenthesizedExpression.Bound {
 	const { _expression } = D.buildParenthesizedExpression$data(value);
 	const handle = currentHandle();
@@ -7543,7 +7581,7 @@ function withParenthesizedExpression(node: object, setter: string, args: readonl
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'expression':
-			return applySetter(args, (value: Admit<NonNullable<T.Expression | T.Yield>>) =>
+			return applySetter(args, (value: Admit<NonNullable<T.Expression | T.NamedExpression | T.Yield>>) =>
 				rebuilt(node, handle, () => buildParenthesizedExpression$patch(node, value))
 			);
 	}
@@ -7552,7 +7590,7 @@ function withParenthesizedExpression(node: object, setter: string, args: readonl
 
 function _buildCollectionElements$patch(
 	source: object,
-	elements: NonEmptyArray<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>,
+	elements: NonEmptyArray<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat | T.NamedExpression>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.CollectionElements.Bound {
 	currentHandle()?.admit?.(TSKindId.CollectionElements, elements);
@@ -7571,7 +7609,10 @@ function _buildCollectionElements$patch(
 function _buildCollectionElements$set(
 	source: object,
 	...[slot, input]:
-		| ['items', NonEmptyArray<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>]
+		| [
+				'items',
+				NonEmptyArray<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat | T.NamedExpression>>
+		  ]
 		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }]
 ): T.CollectionElements.Bound {
 	if (!patchesByCopy(source)) {
@@ -7586,7 +7627,9 @@ function _buildCollectionElements$set(
 			case 'delimiter':
 				return _buildCollectionElements$patch(
 					source,
-					inputs.elements as NonEmptyArray<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>,
+					inputs.elements as NonEmptyArray<
+						Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat | T.NamedExpression>
+					>,
 					{
 						...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
 						...input
@@ -7600,7 +7643,7 @@ function _buildCollectionElements$set(
 			const _item = rejectBareText(
 				elements,
 				'CollectionElements.items',
-				'a built Expression / Yield / ListSplat / ParenthesizedListSplat'
+				'a built Expression / Yield / ListSplat / ParenthesizedListSplat / NamedExpression'
 			);
 			return setSlot(
 				source,
@@ -7644,7 +7687,11 @@ function withCollectionElements(node: object, setter: string, args: readonly unk
 		case 'items':
 			return applySetter(
 				args,
-				(...vs: NonEmptyArray<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>) =>
+				(
+					...vs: NonEmptyArray<
+						Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat | T.NamedExpression>
+					>
+				) =>
 					rebuilt(node, handle, () =>
 						typeof vs[0] === 'object' &&
 						vs[0] !== null &&
@@ -7770,7 +7817,7 @@ function withForInClause(node: object, setter: string, args: readonly unknown[])
 	throw new Error(`for_in_clause has no $with.${setter}`);
 }
 
-function buildIfClause$patch(source: object, value: Admit<T.Expression>): T.IfClause.Bound {
+function buildIfClause$patch(source: object, value: Admit<T.Expression | T.NamedExpression>): T.IfClause.Bound {
 	const { _condition } = D.buildIfClause$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'if_clause', { condition: _condition });
@@ -7782,7 +7829,7 @@ function withIfClause(node: object, setter: string, args: readonly unknown[]): u
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'condition':
-			return applySetter(args, (value: Admit<NonNullable<T.Expression>>) =>
+			return applySetter(args, (value: Admit<NonNullable<T.Expression | T.NamedExpression>>) =>
 				rebuilt(node, handle, () => buildIfClause$patch(node, value))
 			);
 	}
@@ -8144,7 +8191,7 @@ function withInterpolation(node: object, setter: string, args: readonly unknown[
 	switch (setter) {
 		case 'expression':
 			return applySetter(args, (value: Admit<NonNullable<T.Interpolation.Config>['expression']>) =>
-				rebuilt(node, handle, () => buildInterpolation$set(node, 'expression', { expression: place35(value) }))
+				rebuilt(node, handle, () => buildInterpolation$set(node, 'expression', { expression: value }))
 			);
 		case 'debug':
 			return applySetter(args, (value?: Admit<NonNullable<T.Interpolation.Config>['debug']>) =>
@@ -8169,7 +8216,7 @@ function withInterpolation(node: object, setter: string, args: readonly unknown[
 							alone: (kind) => kind === TSKindId.FormatSpecifier
 						},
 						(value?: Admit<T.FormatSpecifier>) =>
-							buildInterpolation$set(node, 'formatSpec', { formatSpec: place45(value) })
+							buildInterpolation$set(node, 'formatSpec', { formatSpec: place44(value) })
 					)
 				)
 			);
@@ -8611,7 +8658,9 @@ function withTypes(node: object, setter: string, args: readonly unknown[]): unkn
 function _buildArgumentListElements$patch(
 	source: object,
 	elements: NonEmptyArray<
-		Admit<T.Expression | T.ListSplat | T.DictionarySplat | T.ParenthesizedListSplat | T.KeywordArgument>
+		Admit<
+			T.Expression | T.ListSplat | T.DictionarySplat | T.ParenthesizedListSplat | T.KeywordArgument | T.NamedExpression
+		>
 	>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ArgumentListElements.Bound {
@@ -8634,7 +8683,14 @@ function _buildArgumentListElements$set(
 		| [
 				'items',
 				NonEmptyArray<
-					Admit<T.Expression | T.ListSplat | T.DictionarySplat | T.ParenthesizedListSplat | T.KeywordArgument>
+					Admit<
+						| T.Expression
+						| T.ListSplat
+						| T.DictionarySplat
+						| T.ParenthesizedListSplat
+						| T.KeywordArgument
+						| T.NamedExpression
+					>
 				>
 		  ]
 		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }]
@@ -8652,7 +8708,14 @@ function _buildArgumentListElements$set(
 				return _buildArgumentListElements$patch(
 					source,
 					inputs.elements as NonEmptyArray<
-						Admit<T.Expression | T.ListSplat | T.DictionarySplat | T.ParenthesizedListSplat | T.KeywordArgument>
+						Admit<
+							| T.Expression
+							| T.ListSplat
+							| T.DictionarySplat
+							| T.ParenthesizedListSplat
+							| T.KeywordArgument
+							| T.NamedExpression
+						>
 					>,
 					{
 						...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
@@ -8667,7 +8730,7 @@ function _buildArgumentListElements$set(
 			const _item = rejectBareText(
 				elements,
 				'ArgumentListElements.items',
-				'a built Expression / ListSplat / DictionarySplat / ParenthesizedListSplat / KeywordArgument'
+				'a built Expression / ListSplat / DictionarySplat / ParenthesizedListSplat / KeywordArgument / NamedExpression'
 			);
 			return setSlot(
 				source,
@@ -8713,7 +8776,14 @@ function withArgumentListElements(node: object, setter: string, args: readonly u
 				args,
 				(
 					...vs: NonEmptyArray<
-						Admit<T.Expression | T.ListSplat | T.DictionarySplat | T.ParenthesizedListSplat | T.KeywordArgument>
+						Admit<
+							| T.Expression
+							| T.ListSplat
+							| T.DictionarySplat
+							| T.ParenthesizedListSplat
+							| T.KeywordArgument
+							| T.NamedExpression
+						>
 					>
 				) =>
 					rebuilt(node, handle, () =>
@@ -8847,7 +8917,7 @@ function withListPatternCasePatterns(node: object, setter: string, args: readonl
 					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? _buildListPatternCasePatterns$patch(
 								node,
-								placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place47),
+								placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place46),
 								{
 									delimiter:
 										(
@@ -8862,7 +8932,7 @@ function withListPatternCasePatterns(node: object, setter: string, args: readonl
 										)?.delimiter
 								} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 							)
-						: _buildListPatternCasePatterns$set(node, 'items', placeEach(restItems(vs), place47))
+						: _buildListPatternCasePatterns$set(node, 'items', placeEach(restItems(vs), place46))
 				)
 			);
 		case 'delimiter':
@@ -9014,7 +9084,7 @@ function withDictPatternElements(node: object, setter: string, args: readonly un
 
 function _buildSubscripts$patch(
 	source: object,
-	elements: NonEmptyArray<Admit<T.Expression | T.Slice | T.ListSplat>>,
+	elements: NonEmptyArray<Admit<T.Expression | T.NamedExpression | T.Slice | T.ListSplat>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.Subscripts.Bound {
 	currentHandle()?.admit?.(TSKindId.Subscripts, elements);
@@ -9033,7 +9103,7 @@ function _buildSubscripts$patch(
 function _buildSubscripts$set(
 	source: object,
 	...[slot, input]:
-		| ['elements', NonEmptyArray<Admit<T.Expression | T.Slice | T.ListSplat>>]
+		| ['elements', NonEmptyArray<Admit<T.Expression | T.NamedExpression | T.Slice | T.ListSplat>>]
 		| ['delimiter', { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }]
 ): T.Subscripts.Bound {
 	if (!patchesByCopy(source)) {
@@ -9048,7 +9118,7 @@ function _buildSubscripts$set(
 			case 'delimiter':
 				return _buildSubscripts$patch(
 					source,
-					inputs.elements as NonEmptyArray<Admit<T.Expression | T.Slice | T.ListSplat>>,
+					inputs.elements as NonEmptyArray<Admit<T.Expression | T.NamedExpression | T.Slice | T.ListSplat>>,
 					{
 						...(inputs.options as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }),
 						...input
@@ -9059,7 +9129,11 @@ function _buildSubscripts$set(
 	switch (slot) {
 		case 'elements': {
 			const elements = input;
-			const _elements = rejectBareText(elements, 'Subscripts.elements', 'a built Expression / Slice / ListSplat');
+			const _elements = rejectBareText(
+				elements,
+				'Subscripts.elements',
+				'a built Expression / NamedExpression / Slice / ListSplat'
+			);
 			return setSlot(
 				source,
 				TSKindId.Subscripts as const,
@@ -9100,32 +9174,34 @@ function withSubscripts(node: object, setter: string, args: readonly unknown[]):
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'elements':
-			return applySetter(args, (...vs: NonEmptyArray<Admit<T.Expression | T.Slice | T.ListSplat>>) =>
-				rebuilt(node, handle, () =>
-					typeof vs[0] === 'object' &&
-					vs[0] !== null &&
-					!Array.isArray(vs[0]) &&
-					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
-						? _buildSubscripts$patch(
-								node,
-								restItems(vs.slice(1)) as unknown as typeof vs,
-								{
-									delimiter:
-										(
-											vs[0] as unknown as {
-												delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-											}
-										).delimiter ??
-										(
-											listSettingsOf(node) as
-												| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
-												| undefined
-										)?.delimiter
-								} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
-							)
-						: _buildSubscripts$set(node, 'elements', restItems(vs))
-				)
+			return applySetter(
+				args,
+				(...vs: NonEmptyArray<Admit<T.Expression | T.NamedExpression | T.Slice | T.ListSplat>>) =>
+					rebuilt(node, handle, () =>
+						typeof vs[0] === 'object' &&
+						vs[0] !== null &&
+						!Array.isArray(vs[0]) &&
+						!('$type' in (vs[0] as object)) &&
+						Object.keys(vs[0] as object).every((key) => key === 'delimiter')
+							? _buildSubscripts$patch(
+									node,
+									restItems(vs.slice(1)) as unknown as typeof vs,
+									{
+										delimiter:
+											(
+												vs[0] as unknown as {
+													delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+												}
+											).delimiter ??
+											(
+												listSettingsOf(node) as
+													| { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+													| undefined
+											)?.delimiter
+									} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+								)
+							: _buildSubscripts$set(node, 'elements', restItems(vs))
+					)
 			);
 		case 'delimiter':
 			return applySetter(args, (v?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken) =>
@@ -9531,7 +9607,7 @@ function withTuplePatternElements(node: object, setter: string, args: readonly u
 
 function _buildTupleElements$patch(
 	source: object,
-	elements: NonEmptyArray<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>,
+	elements: NonEmptyArray<Admit<T.Expression | T.NamedExpression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.TupleElements.Bound {
 	currentHandle()?.admit?.(TSKindId.TupleElements, elements);
@@ -9557,7 +9633,11 @@ function withTupleElements(node: object, setter: string, args: readonly unknown[
 			};
 			return applySetter(
 				args,
-				(...vs: NonEmptyArray<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>) =>
+				(
+					...vs: NonEmptyArray<
+						Admit<T.Expression | T.NamedExpression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>
+					>
+				) =>
 					rebuilt(node, handle, () =>
 						typeof vs[0] === 'object' &&
 						vs[0] !== null &&
@@ -9593,7 +9673,7 @@ function withTupleElements(node: object, setter: string, args: readonly unknown[
 		case 'delimiter': {
 			const inputs = builtInputs(node);
 			const elements = inputs.elements as NonEmptyArray<
-				Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>
+				Admit<T.Expression | T.NamedExpression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>
 			>;
 			const options = inputs.options as {
 				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
@@ -9641,7 +9721,7 @@ function withCaseTuplePatternElements(node: object, setter: string, args: readon
 					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? _buildCaseTuplePatternElements$patch(
 								node,
-								placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place47),
+								placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place46),
 								{
 									delimiter:
 										(
@@ -9657,7 +9737,7 @@ function withCaseTuplePatternElements(node: object, setter: string, args: readon
 							)
 						: _buildCaseTuplePatternElements$patch(
 								node,
-								placeEach(restItems(vs), place47),
+								placeEach(restItems(vs), place46),
 								restItems(vs).length === 1 && options.delimiter === Delimiter.None
 									? { ...options, delimiter: undefined }
 									: options
@@ -11967,7 +12047,7 @@ function withExceptClauseException(node: object, setter: string, args: readonly 
 	switch (setter) {
 		case 'content':
 			return applySetter(args, (value: Admit<T.ExceptClauseExceptionNamed | T.ExceptClauseExceptionList>) =>
-				rebuilt(node, handle, () => buildExceptClauseException$patch(node, place52(value)))
+				rebuilt(node, handle, () => buildExceptClauseException$patch(node, place51(value)))
 			);
 	}
 	throw new Error(`except_clause_exception has no $with.${setter}`);
@@ -12036,53 +12116,53 @@ function withParenthesizedImportList(node: object, setter: string, args: readonl
 
 function buildAssignmentUntyped$patch(source: object, config: T.AssignmentUntyped.Config): T.AssignmentUntyped.Bound {
 	currentHandle()?.admit?.(TSKindId.AssignmentUntyped, [config]);
-	const { _name, _value } = D.buildAssignmentUntyped$data(config);
+	const { _left, _right } = D.buildAssignmentUntyped$data(config);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'assignment_untyped', { name: _name, value: _value });
-	handle?.verifyStored?.(TSKindId.AssignmentUntyped as const, { _name, _value });
+	if (handle !== undefined) admitChildren(handle, 'assignment_untyped', { left: _left, right: _right });
+	handle?.verifyStored?.(TSKindId.AssignmentUntyped as const, { _left, _right });
 	const node = setSlots(source, TSKindId.AssignmentUntyped as const, [
-		{ at: 0, key: '_name', value: _name },
-		{ at: 1, key: '_value', value: _value }
+		{ at: 0, key: '_left', value: _left },
+		{ at: 1, key: '_right', value: _right }
 	]);
 	return node as unknown as T.AssignmentUntyped.Bound;
 }
 function buildAssignmentUntyped$set(
 	source: object,
-	...[slot, input]: ['name', Partial<T.AssignmentUntyped.Config>] | ['value', Partial<T.AssignmentUntyped.Config>]
+	...[slot, input]: ['left', Partial<T.AssignmentUntyped.Config>] | ['right', Partial<T.AssignmentUntyped.Config>]
 ): T.AssignmentUntyped.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
-			case 'name':
-			case 'value':
+			case 'left':
+			case 'right':
 				return buildAssignmentUntyped$patch(source, { ...(inputs.config as T.AssignmentUntyped.Config), ...input });
 		}
 	}
 	switch (slot) {
-		case 'name': {
+		case 'left': {
 			const config = input;
-			const _name = config.name;
+			const _left = config.left;
 			return setSlot(
 				source,
 				TSKindId.AssignmentUntyped as const,
 				'assignment_untyped',
 				0,
-				'name',
-				'_name',
-				_name
+				'left',
+				'_left',
+				_left
 			) as unknown as T.AssignmentUntyped.Bound;
 		}
-		case 'value': {
+		case 'right': {
 			const config = input;
-			const _value = kindIdStorage<NonNullable<T.AssignmentUntyped['_value']>>(config.value);
+			const _right = kindIdStorage<NonNullable<T.AssignmentUntyped['_right']>>(config.right);
 			return setSlot(
 				source,
 				TSKindId.AssignmentUntyped as const,
 				'assignment_untyped',
 				1,
-				'value',
-				'_value',
-				_value
+				'right',
+				'_right',
+				_right
 			) as unknown as T.AssignmentUntyped.Bound;
 		}
 	}
@@ -12090,13 +12170,13 @@ function buildAssignmentUntyped$set(
 function withAssignmentUntyped(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'name':
+		case 'left':
 			return applySetter(args, (value: Admit<T.Pattern | T.BareTuplePattern.PatternElements>) =>
-				rebuilt(node, handle, () => buildAssignmentUntyped$set(node, 'name', { name: value }))
+				rebuilt(node, handle, () => buildAssignmentUntyped$set(node, 'left', { left: value }))
 			);
-		case 'value':
-			return applySetter(args, (value: Admit<NonNullable<T.AssignmentUntyped.Config>['value']>) =>
-				rebuilt(node, handle, () => buildAssignmentUntyped$set(node, 'value', { value: place54(value) }))
+		case 'right':
+			return applySetter(args, (value: Admit<NonNullable<T.AssignmentUntyped.Config>['right']>) =>
+				rebuilt(node, handle, () => buildAssignmentUntyped$set(node, 'right', { right: value }))
 			);
 	}
 	throw new Error(`assignment_untyped has no $with.${setter}`);
@@ -12292,7 +12372,7 @@ function withAssignmentTyped(node: object, setter: string, args: readonly unknow
 			);
 		case 'value':
 			return applySetter(args, (value: Admit<NonNullable<T.AssignmentTyped.Config>['value']>) =>
-				rebuilt(node, handle, () => buildAssignmentTyped$set(node, 'value', { value: place35(value) }))
+				rebuilt(node, handle, () => buildAssignmentTyped$set(node, 'value', { value: value }))
 			);
 	}
 	throw new Error(`assignment_typed has no $with.${setter}`);
@@ -12976,7 +13056,7 @@ function withCaseListPattern(node: object, setter: string, args: readonly unknow
 									optional: true,
 									make: (...items: never[]) =>
 										(buildListPatternCasePatterns as unknown as (...items: never[]) => never)(
-											...placeEach(items, place47)
+											...placeEach(items, place46)
 										)
 								},
 								(value?: Admit<NonNullable<T.ListPatternCasePatterns>>) => _buildCaseListPattern$patch(node, value)
@@ -12989,7 +13069,7 @@ function withCaseListPattern(node: object, setter: string, args: readonly unknow
 						v.length === 0
 							? undefined
 							: (buildListPatternCasePatterns as unknown as (...items: never[]) => never)(
-									...(placeEach(v, place47) as never[])
+									...(placeEach(v, place46) as never[])
 								))(args)
 				],
 				(kind) => kind === TSKindId.ListPatternCasePatterns,
@@ -13043,7 +13123,7 @@ function withCaseTuplePattern(node: object, setter: string, args: readonly unkno
 									optional: true,
 									make: (...items: never[]) =>
 										(buildCaseTuplePatternElements as unknown as (...items: never[]) => never)(
-											...placeEach(items, place47)
+											...placeEach(items, place46)
 										)
 								},
 								(value?: Admit<NonNullable<T.CaseTuplePatternElements>>) => _buildCaseTuplePattern$patch(node, value)
@@ -13056,7 +13136,7 @@ function withCaseTuplePattern(node: object, setter: string, args: readonly unkno
 						v.length === 0
 							? undefined
 							: (buildCaseTuplePatternElements as unknown as (...items: never[]) => never)(
-									...(placeEach(v, place47) as never[])
+									...(placeEach(v, place46) as never[])
 								))(args)
 				],
 				(kind) => kind === TSKindId.CaseTuplePatternElements,
@@ -13256,7 +13336,10 @@ function withDecoratorCall(node: object, setter: string, args: readonly unknown[
 	throw new Error(`decorator_call has no $with.${setter}`);
 }
 
-function buildDecoratorExpression$patch(source: object, value: Admit<T.Expression>): T.DecoratorExpression.Bound {
+function buildDecoratorExpression$patch(
+	source: object,
+	value: Admit<T.Expression | T.NamedExpression>
+): T.DecoratorExpression.Bound {
 	const { _expression } = D.buildDecoratorExpression$data(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'decorator_expression', { expression: _expression });
@@ -13270,7 +13353,7 @@ function withDecoratorExpression(node: object, setter: string, args: readonly un
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
 		case 'expression':
-			return applySetter(args, (value: Admit<NonNullable<T.Expression>>) =>
+			return applySetter(args, (value: Admit<NonNullable<T.Expression | T.NamedExpression>>) =>
 				rebuilt(node, handle, () => buildDecoratorExpression$patch(node, value))
 			);
 	}
@@ -13355,7 +13438,7 @@ function withNames(node: object, setter: string, args: readonly unknown[]): unkn
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
-						? _buildNames$patch(node, placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place59), {
+						? _buildNames$patch(node, placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place57), {
 								delimiter:
 									(vs[0] as unknown as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken })
 										.delimiter ??
@@ -13365,7 +13448,7 @@ function withNames(node: object, setter: string, args: readonly unknown[]): unkn
 											| undefined
 									)?.delimiter
 							} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken })
-						: _buildNames$set(node, 'names', placeEach(restItems(vs), place59))
+						: _buildNames$set(node, 'names', placeEach(restItems(vs), place57))
 				)
 			);
 		case 'delimiter':
@@ -14196,7 +14279,7 @@ function withBlockClassDeclaration(node: object, setter: string, args: readonly 
 						| T.DecoratedDefinitionClassDeclaration
 						| T.MethodDeclaration
 					>[]
-				) => rebuilt(node, handle, () => buildBlockClassDeclaration$patch(node, ...placeEach(restItems(vs), place60)))
+				) => rebuilt(node, handle, () => buildBlockClassDeclaration$patch(node, ...placeEach(restItems(vs), place58)))
 			);
 	}
 	throw new Error(`block_class_declaration has no $with.${setter}`);
@@ -14243,7 +14326,7 @@ function withSuiteBlockClassDeclaration(node: object, setter: string, args: read
 									optional: false,
 									make: (...items: never[]) =>
 										(buildBlockClassDeclaration as unknown as (...items: never[]) => never)(
-											...placeEach(items, place60)
+											...placeEach(items, place58)
 										)
 								},
 								(value: Admit<NonNullable<T.BlockClassDeclaration>>) =>
@@ -14257,7 +14340,7 @@ function withSuiteBlockClassDeclaration(node: object, setter: string, args: read
 						v.length === 0
 							? buildBlockClassDeclaration()
 							: (buildBlockClassDeclaration as unknown as (...items: never[]) => never)(
-									...(placeEach(v, place60) as never[])
+									...(placeEach(v, place58) as never[])
 								))(args)
 				],
 				(kind) => kind === TSKindId.BlockClassDeclaration,
@@ -14388,7 +14471,7 @@ function withBareTuplePattern(node: object, setter: string, args: readonly unkno
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
 					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
-						? _buildBareTuplePattern$patch(node, placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place62), {
+						? _buildBareTuplePattern$patch(node, placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place60), {
 								delimiter:
 									(vs[0] as unknown as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken })
 										.delimiter ??
@@ -14398,7 +14481,7 @@ function withBareTuplePattern(node: object, setter: string, args: readonly unkno
 							} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken })
 						: _buildBareTuplePattern$patch(
 								node,
-								placeEach(restItems(vs), place62),
+								placeEach(restItems(vs), place60),
 								restItems(vs).length === 1 && options.delimiter === Delimiter.None
 									? { ...options, delimiter: undefined }
 									: options
@@ -14583,7 +14666,7 @@ function withFormatExpression(node: object, setter: string, args: readonly unkno
 	switch (setter) {
 		case 'expression':
 			return applySetter(args, (value: Admit<NonNullable<T.FormatExpression.Config>['expression']>) =>
-				rebuilt(node, handle, () => buildFormatExpression$set(node, 'expression', { expression: place35(value) }))
+				rebuilt(node, handle, () => buildFormatExpression$set(node, 'expression', { expression: value }))
 			);
 		case 'debug':
 			return applySetter(args, (value?: Admit<NonNullable<T.FormatExpression.Config>['debug']>) =>
@@ -14608,7 +14691,7 @@ function withFormatExpression(node: object, setter: string, args: readonly unkno
 							alone: (kind) => kind === TSKindId.FormatSpecifier
 						},
 						(value?: Admit<T.FormatSpecifier>) =>
-							buildFormatExpression$set(node, 'formatSpec', { formatSpec: place45(value) })
+							buildFormatExpression$set(node, 'formatSpec', { formatSpec: place44(value) })
 					)
 				)
 			);
@@ -15268,41 +15351,41 @@ export function withNode(node: object, setter: string, args: readonly unknown[])
 			return withComparisonOperatorComparator(node, setter, args);
 		case 315 /* YieldFromClause */:
 			return withYieldFromClause(node, setter, args);
-		case 323 /* CaseListPattern */:
+		case 324 /* CaseListPattern */:
 			return withCaseListPattern(node, setter, args);
-		case 324 /* CaseTuplePattern */:
+		case 325 /* CaseTuplePattern */:
 			return withCaseTuplePattern(node, setter, args);
-		case 325 /* CaseParenthesizedPattern */:
+		case 326 /* CaseParenthesizedPattern */:
 			return withCaseParenthesizedPattern(node, setter, args);
-		case 328 /* DecoratorPlain */:
+		case 329 /* DecoratorPlain */:
 			return withDecoratorPlain(node, setter, args);
-		case 329 /* DecoratorCall */:
+		case 330 /* DecoratorCall */:
 			return withDecoratorCall(node, setter, args);
-		case 330 /* DecoratorExpression */:
+		case 331 /* DecoratorExpression */:
 			return withDecoratorExpression(node, setter, args);
-		case 331 /* Names */:
+		case 332 /* Names */:
 			return withNames(node, setter, args);
-		case 333 /* TypeParamTypeVar */:
+		case 334 /* TypeParamTypeVar */:
 			return withTypeParamTypeVar(node, setter, args);
-		case 334 /* TypeParamTypeVarTuple */:
+		case 335 /* TypeParamTypeVarTuple */:
 			return withTypeParamTypeVarTuple(node, setter, args);
-		case 335 /* TypeParamParamSpec */:
+		case 336 /* TypeParamParamSpec */:
 			return withTypeParamParamSpec(node, setter, args);
-		case 336 /* ParenthesizedPattern */:
+		case 337 /* ParenthesizedPattern */:
 			return withParenthesizedPattern(node, setter, args);
-		case 337 /* ConstructorDeclaration */:
+		case 338 /* ConstructorDeclaration */:
 			return withConstructorDeclaration(node, setter, args);
-		case 339 /* BlockClassDeclaration */:
+		case 340 /* BlockClassDeclaration */:
 			return withBlockClassDeclaration(node, setter, args);
-		case 340 /* SuiteBlockClassDeclaration */:
+		case 341 /* SuiteBlockClassDeclaration */:
 			return withSuiteBlockClassDeclaration(node, setter, args);
-		case 341 /* DecoratedDefinitionClassDeclaration */:
+		case 342 /* DecoratedDefinitionClassDeclaration */:
 			return withDecoratedDefinitionClassDeclaration(node, setter, args);
-		case 380 /* AsPatternTarget */:
+		case 382 /* AsPatternTarget */:
 			return withAsPatternTarget(node, setter, args);
-		case 381 /* FormatExpression */:
+		case 383 /* FormatExpression */:
 			return withFormatExpression(node, setter, args);
-		case 382 /* MethodDeclaration */:
+		case 384 /* MethodDeclaration */:
 			return withMethodDeclaration(node, setter, args);
 	}
 	throw new Error(`no builder writes kind ${kind}, so a node of that kind has no $with`);
@@ -15579,7 +15662,7 @@ export function setterTakes(kind: number, setter: string): number | undefined {
 		case 300 /* ExceptClauseException */:
 			return setter === 'content' ? 1 : undefined;
 		case 304 /* AssignmentUntyped */:
-			return setter === 'name' || setter === 'value' ? 1 : undefined;
+			return setter === 'left' || setter === 'right' ? 1 : undefined;
 		case 305 /* AssignmentUninitialized */:
 			return setter === 'name' || setter === 'type' ? 1 : undefined;
 		case 306 /* AssignmentTyped */:
@@ -15594,33 +15677,33 @@ export function setterTakes(kind: number, setter: string): number | undefined {
 			return setter === 'operators' || setter === 'primaryExpression' ? 1 : undefined;
 		case 315 /* YieldFromClause */:
 			return setter === 'expression' ? 1 : undefined;
-		case 325 /* CaseParenthesizedPattern */:
+		case 326 /* CaseParenthesizedPattern */:
 			return setter === 'pattern' ? 1 : undefined;
-		case 328 /* DecoratorPlain */:
+		case 329 /* DecoratorPlain */:
 			return setter === 'path' ? 1 : undefined;
-		case 329 /* DecoratorCall */:
+		case 330 /* DecoratorCall */:
 			return setter === 'path' ? 1 : undefined;
-		case 330 /* DecoratorExpression */:
+		case 331 /* DecoratorExpression */:
 			return setter === 'expression' ? 1 : undefined;
-		case 331 /* Names */:
+		case 332 /* Names */:
 			return setter === 'delimiter' ? 1 : undefined;
-		case 333 /* TypeParamTypeVar */:
+		case 334 /* TypeParamTypeVar */:
 			return setter === 'name' || setter === 'bounds' || setter === 'default' ? 1 : undefined;
-		case 334 /* TypeParamTypeVarTuple */:
+		case 335 /* TypeParamTypeVarTuple */:
 			return setter === 'name' || setter === 'default' ? 1 : undefined;
-		case 335 /* TypeParamParamSpec */:
+		case 336 /* TypeParamParamSpec */:
 			return setter === 'name' || setter === 'default' ? 1 : undefined;
-		case 336 /* ParenthesizedPattern */:
+		case 337 /* ParenthesizedPattern */:
 			return setter === 'pattern' ? 1 : undefined;
-		case 337 /* ConstructorDeclaration */:
+		case 338 /* ConstructorDeclaration */:
 			return setter === 'async' || setter === 'returnType' ? 1 : undefined;
-		case 341 /* DecoratedDefinitionClassDeclaration */:
+		case 342 /* DecoratedDefinitionClassDeclaration */:
 			return setter === 'definition' ? 1 : undefined;
-		case 380 /* AsPatternTarget */:
+		case 382 /* AsPatternTarget */:
 			return setter === 'content' ? 1 : undefined;
-		case 381 /* FormatExpression */:
+		case 383 /* FormatExpression */:
 			return setter === 'expression' || setter === 'debug' || setter === 'conversion' ? 1 : undefined;
-		case 382 /* MethodDeclaration */:
+		case 384 /* MethodDeclaration */:
 			return setter === 'async' || setter === 'name' || setter === 'returnType' ? 1 : undefined;
 	}
 	return undefined;

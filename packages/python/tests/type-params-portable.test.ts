@@ -12,7 +12,7 @@ describe('a python type parameter is a name with an optional bound, as CPython r
 	});
 
 	it.each([
-		['type = 1\n', '{"$path":"file","statements":[{"$path":"declaration.variable","name":"type","value":{"$path":"literal.number.integer","$value":1}}]}'],
+		['type = 1\n', '{"$path":"file","statements":[{"$path":"expression.assignment","left":"type","right":{"$path":"literal.number.integer","$value":1}}]}'],
 		['type(x)\n', '{"$path":"file","statements":[{"$path":"expression.call","callee":"type","arguments":["x"]}]}'],
 		['print(type)\n', '{"$path":"file","statements":[{"$path":"expression.call","callee":"print","arguments":["type"]}]}'],
 		[
